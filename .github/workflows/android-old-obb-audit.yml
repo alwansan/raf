@@ -1,0 +1,24 @@
+name: RAFT isolated historical OBB byte admission
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-obb-audit.yml'
+      - 'qa/old_obb_audit.py'
+permissions:
+  contents: read
+jobs:
+  inspect-published-obb:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run synthetic byte-admission controls
+        run: python3 qa/old_obb_audit.py --self-test
+      - name: Verify exact published OBB parts and assembled host bytes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 qa/old_obb_audit.py
