@@ -1,0 +1,148 @@
+"""Execute exact original two-pass managed FFT with private fixture inputs.
+ARGBFloat only: the existing same-export shader is a diagnostic format candidate.
+Compare against independently issued calls on the same imported shader and table.
+No original scene lifecycle, format substitution, layer replacement or player.
+"""
+import argparse
+import json
+import re
+import shutil
+from pathlib import Path
+from tools.gt_fft_original_cache import audit as cache
+from scripts import probe_original_fft_caller_graph as caller
+from scripts import probe_original_fft_kernel_callsites as calls
+from scripts import probe_original_fft_resource_bindings as bindings
+from scripts import verify_original_butterfly_numeric as numeric
+
+need=cache.need
+sha=cache.sha
+digest=cache.digest
+write_json=cache.write_json
+
+def dispatch_contract(text):
+    masked=calls.mask_noncode(text)
+    options=[]
+    for m in caller.METHOD.finditer(masked):
+        params,end=calls.parse_original_args(text,m.end()-1,masked=masked)
+        opener=re.match(r"\s*\{",masked[end+1:])
+        if not opener:continue
+        begin=end+1+opener.end()
+        depth=1;close=begin
+        while close<len(masked) and depth:
+            depth+=(masked[close]=="{")-(masked[close]=="}")
+            close+=1
+        need(depth==0,"method_braces")
+        body=text[begin:close-1];view=masked[begin:close-1]
+        matches=list(calls.CALL.finditer(view))
+        if sum(x[1]=="Dispatch" for x in matches)!=2:continue
+        options.append((m,params,body,view,matches))
+    need(len(options)==1,"original_two_pass_method_population")
+    m,params,body,view,matches=options[0]
+    need(len(matches)==8 and [x[1] for x in matches]==["SetTexture"]*3+["Dispatch"]+["SetTexture"]*3+["Dispatch"],"original_two_pass_order")
+    declared=[]
+    for p in params:
+        match=re.fullmatch(r"(?:(UnityEngine)\s*\.\s*)?(Texture2D|RenderTexture|Texture)\s+([A-Za-z_]\w*)",p.strip())
+        need(match is not None,"original_dispatch_parameter_shape")
+        declared.append((match[2],match[3]))
+    need(1<=len(declared)<=3,"original_dispatch_parameter_count")
+    rows=[]
+    for offset in (0,4):
+        images={}
+        for x in matches[offset:offset+3]:
+            args,_=calls.parse_original_args(body,x.end()-1,masked=view)
+            need(len(args)==3 and args[1].strip() in ('"_SourceTex"','"_ButterflyTex"','"_TargetTex"'),"original_resource_names")
+            name=args[1].strip()[1:-1]
+            need(name not in images,"duplicate_image_role")
+            images[name]=re.sub(r"\s+","",args[2]).removeprefix("this.")
+        rows.append(images)
+    need(rows[0]["_TargetTex"]==rows[1]["_SourceTex"] and rows[0]["_ButterflyTex"]==rows[1]["_ButterflyTex"],"original_intermediate_table_identity")
+    roles={"input":rows[0]["_SourceTex"],"output":rows[1]["_TargetTex"],"table":rows[0]["_ButterflyTex"]}
+    need(all(re.fullmatch(r"[A-Za-z_]\w*",roles[k]) for k in ("input","output","table")),"original_direct_resource_expressions")
+    names=[p[1] for p in declared]
+    need(roles["input"] in names and roles["output"] in names,"original_external_texture_parameters")
+    need(declared[names.index(roles["output"])][0] in ("Texture","RenderTexture"),"original_output_type")
+    args=[]
+    for kind,name in declared:
+        matched=[r for r,v in roles.items() if v==name]
+        need(bool(matched),"unbound_original_parameter")
+        need(not ("table" in matched and len(matched)>1),"table_alias")
+        role="inout" if len(matched)==2 else matched[0]
+        args.append(dict(kind=kind,role=role,name_hash=digest(name.encode())))
+    table_field="" if roles["table"] in names else digest(roles["table"].encode())
+    need(bool(table_field) or any(p["role"]=="table" for p in args),"original_table_binding")
+    return dict(method_hash=digest(m[1].encode()),method_body_sha256=digest(body.encode()),parameters=args,
+                table_field_hash=table_field,source_target_alias=roles["input"]==roles["output"],
+                two_pass_resource_flow_verified=True,original_cache_retrieve_in_body=bool(re.search(r"\bRetrieveRenderTexturesSet\s*\(",view)))
+
+def stage(source,managed,dest,cache_stage,run_id):
+    s=json.loads(cache_stage.read_text())
+    need(s["status"]=="STAGED_ORIGINAL_CACHE" and s["run_id"]==run_id,"cache_stage")
+    p=dest/"original-constructor-private.json";need(sha(p)==s["expected_sha256"],"cache_expected_identity")
+    cfg=json.loads(p.read_text())
+    dx=cache.read_unique(managed,"Dx11FFT");util=cache.read_unique(managed,"ButterflyFFTUtility")
+    need(digest(dx.encode())==cache.prev.water.ORIGINAL_SOURCE_SHA256["Dx11FFT"] and digest(util.encode())==numeric.PINS["ButterflyFFTUtility"],"source_pins")
+    r=bindings.inspect(source,managed)
+    need(r["compiled_slots_with_csharp_resource_names_matched"]==20 and r["two_pass_intermediate_output_to_input_matched"] and r["same_butterfly_image_both_passes"],"source_resource_contract")
+    c=dispatch_contract(dx)
+    ns=cache.prev.mono.NAMESPACE.findall(util)
+    need(len(ns)<=1,"utility_namespace")
+    cfg.update(dispatch_contract=c,utility_type=(ns[0]+"." if ns else "")+"ButterflyFFTUtility",
+               utility_source_sha256=numeric.PINS["ButterflyFFTUtility"],cases=[x for x in cfg["cases"] if x["format"]=="ARGBFloat" and x["resolution"] in (32,64,128,256,512)])
+    need(len(cfg["cases"])==5,"case_count")
+    write_json(p,cfg)
+    old=dest/"Assets/Editor/GTFFTOriginalCache.cs";need(old.is_file() and not old.is_symlink(),"previous_probe");old.unlink()
+    shutil.copyfile(Path(__file__).with_name("GTFFTOriginalDispatch.cs"),dest/"Assets/Editor/GTFFTOriginalDispatch.cs")
+    return dict(status="STAGED_ORIGINAL_DISPATCH",run_id=run_id,expected_sha256=sha(p),assembly_sha256=s["assembly_sha256"],
+                candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
+                original_compiled_slots_authenticated=20,original_dispatch_contract=c,original_table_utility_pin_verified=True,
+                case_count=5,diagnostic_format="ARGBFloat",android_device=False,production=False,XAPK=False)
+
+def verify(dest,s,outcome,run_id):
+    result=dict(status="INCONCLUSIVE",run_id=run_id,editor_outcome=outcome,water_rendering_verified=False,original_water_caller_executed=False,
+                four_format_runtime_selection_verified=False,android_device=False,production=False,XAPK=False)
+    try:
+        need(s["status"]=="STAGED_ORIGINAL_DISPATCH" and s["run_id"]==run_id,"stage")
+        p=dest/"original-constructor-private.json";need(sha(p)==s["expected_sha256"],"expected")
+        cfg=json.loads(p.read_text())
+        result.update(original_dll_bytes_unchanged=sha(dest/"original-managed-private.dll")==s["assembly_sha256"]==cfg["assembly_sha"],
+                      candidate_bytes_unchanged=sha(dest/"Assets/Original.compute")==s["candidate_sha256"],
+                      meta_bytes_unchanged=sha(dest/"Assets/Original.compute.meta")==s["candidate_meta_sha256"])
+        mark=dest/"editor-run-marker";native=dest/"editor-exit-code"
+        result["native_editor_exit"]=int(native.read_text()) if native.is_file() else None
+        result["native_run_marker_matched"]=mark.is_file() and mark.read_text().strip()==run_id
+        p=dest/"dispatch-receipt.json";need(p.is_file(),"managed_receipt_missing")
+        j=json.loads(p.read_text());need(j["run_id"]==run_id,"editor_run")
+        result["editor_receipt"]=j
+        rows=j["cases"];need(len(rows)<=5,"receipt_extent")
+        count=0;pixels=0
+        result["original_dispatch_cases_verified"]=0;result["verified_final_pixels"]=0
+        for got,want in zip(rows,cfg["cases"]):
+            need(all(got[k]==v for k,v in want.items()),"case_identity")
+            n=(2*want["resolution"])**2
+            need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
+            need(got["compared_pixels"]==n and got["original_written_pixels"]==n and got["reference_written_pixels"]==n and got["raw_bit_differences"]==0 and got["nonfinite_components"]==0,"final_numeric_parity")
+            need(got["wrong_order_pixel_differences"]>0,"wrong_order_control")
+            count+=1;pixels+=n
+            result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels
+        need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6,"original_dispatch_population")
+        need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
+        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True)
+    except Exception as ex:
+        result["failure_type"]=type(ex).__name__
+        if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)
+    return result
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("action",choices=("stage","verify"))
+    for k in ("source","managed","dest","cache-stage","stage-report","out"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--run-id",required=True);p.add_argument("--outcome",default="")
+    a=p.parse_args()
+    if a.action=="stage":
+        try:result=stage(a.source,a.managed,a.dest,a.cache_stage,a.run_id)
+        except Exception as ex:
+            result=dict(status="INCONCLUSIVE",run_id=a.run_id,failure_type=type(ex).__name__,android_device=False,production=False,XAPK=False)
+            if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)
+    else:result=verify(a.dest,json.loads(a.stage_report.read_text()),a.outcome,a.run_id)
+    write_json(a.out,result);print("GT_FFT_ORIGINAL_DISPATCH_"+a.action.upper()+" "+json.dumps(result,sort_keys=True))
+    return 0 if result["status"] in ("STAGED_ORIGINAL_DISPATCH","OBSERVED_ORIGINAL_MANAGED_DISPATCH") else 2
+if __name__=="__main__":raise SystemExit(main())
