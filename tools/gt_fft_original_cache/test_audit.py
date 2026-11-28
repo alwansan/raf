@@ -21,4 +21,7 @@ class Controls(unittest.TestCase):
     def test_source_calls_refuse_nonliteral_and_comments(self):
         p=a.source_calls("// _RenderTexturesSet.Hidden();\n_RenderTexturesSet.Request(index); _RenderTexturesSet.Get(-1);","")
         self.assertEqual(p,[dict(name_hash=a.digest(b"Get"),args=[-1],kinds=["int"])])
+    def test_return_probe_never_uses_unrelated_member(self):
+        p=a.source_calls("_RenderTexturesSet.Get(); other.Get();","")
+        self.assertEqual(p,[dict(name_hash=a.digest(b"Get"),args=[],kinds=[])])
 if __name__=="__main__":unittest.main()

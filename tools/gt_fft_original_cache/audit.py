@@ -80,6 +80,7 @@ def stage(managed,dest,constructor_stage,run_id):
     formats.analyze(gpu);proof=cache.source_contract(source)
     route=allocation_route(dx,gpu,source)
     candidates=source_calls(dx,gpu)
+    need(len(candidates)==1 and candidates[0]["name_hash"]=="637925d2246106b8f38672c511827527f293226bddbe8bc9115fa0dee782ee42" and candidates[0]["args"]==[],"observed_original_cache_call_identity")
     cfg.update(cache_field_hash=digest(b"_RenderTexturesSet"),cache_retrieve_hash=digest(b"RetrieveRenderTexturesSet"),
                source_candidates=candidates,**route)
     write_json(p,cfg)
@@ -92,7 +93,7 @@ def stage(managed,dest,constructor_stage,run_id):
     return dict(status="STAGED_ORIGINAL_CACHE",run_id=run_id,expected_sha256=sha(p),assembly_sha256=s["assembly_sha256"],
                 candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
                 cache_source_sha256=proof["source_sha256"],original_cache_source_verified=True,
-                original_retrieve_source_verified=True,**route,source_call_candidate_count=len(candidates),source_call_candidates=candidates,case_count=len(cfg["cases"]),dispatch_executed=False,
+                original_retrieve_source_verified=True,**route,source_call_candidate_count=len(candidates),source_call_candidates=candidates,original_return_wrapper_probe=True,case_count=len(cfg["cases"]),dispatch_executed=False,
                 production=False,android_device=False,XAPK=False)
 
 def verify(dest,s,outcome,run_id):
@@ -113,19 +114,25 @@ def verify(dest,s,outcome,run_id):
         j=json.loads(p.read_text());need(j["run_id"]==run_id,"editor_run");result["editor_receipt"]=j
         rows=j["cases"];need(len(rows)<=20,"receipt_extent")
         count=0
+        result["original_cache_retrieval_cases_verified"]=0
+        result["original_gpu_texture_cases_verified"]=0
+        result["observed_texture_cases"]=sum(row["texture_observed"] for row in rows)
         for row,expect in zip(rows,cfg["cases"]):
             need(all(row[k]==v for k,v in expect.items()),"case_source_contract")
             need(row["shader_field_matched"] and row["cache_retrieved"] and row["cache_original_type"] and row["cache_retrieve_executed"],"cache_identity")
+            result["original_cache_retrieval_cases_verified"]+=1
             if row["texture_observed"]:
                 need(row["texture_created"] and row["width"]==row["height"]==2*row["resolution"] and row["depth"]==0 and row["enable_random_write"] and not row["srgb"] and row["actual_format"]==row["format"] and row["graphics_format"]==FORMATS[row["format"]],"actual_render_texture")
-                need(row["original_allocator_called"] and row["allocator_il_field_call_verified"] and row["allocator_source_arguments_verified"],"allocation_origin")
+                need(row["original_allocator_called"] and row["allocator_il_field_call_verified"] and row["allocator_source_arguments_verified"] and row["allocator_return_type_exact"],"allocation_origin")
+                need(row["texture_origin"]=="direct_return" or (row["texture_origin"]=="original_return_fields" and row["return_wrapper_original_type"] and row["return_texture_unique_count"]==1 and 1<=row["return_texture_field_depth"]<=3),"returned_texture_origin")
                 count+=1
+                result["original_gpu_texture_cases_verified"]=count
         result["original_cache_retrieval_cases_verified"]=len(rows)
         result["original_gpu_texture_cases_verified"]=count
         need(j["original_assembly_loaded"] and j["constructor_il_nonempty"] and j["same_export_reference_resolved"] and j["vulkan"],"editor_identity")
         need(j["status"]=="PASS" and len(rows)==count==20 and j["il_verified_allocator_routes"]==1,"allocation_population")
         need(all(result[k] for k in ("original_dll_bytes_unchanged","compute_source_unchanged","compute_meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
-        result.update(status="OBSERVED_ORIGINAL_CACHE_ALLOCATION",original_cache_retrieval_verified=True,original_actual_render_texture_formats_verified=True,original_allocator_il_field_call_verified=True)
+        result.update(status="OBSERVED_ORIGINAL_CACHE_ALLOCATION",original_cache_retrieval_verified=True,original_actual_render_texture_formats_verified=True,original_allocator_il_field_call_verified=True,original_returned_texture_proven=True)
     except Exception as e:
         result["failure_type"]=type(e).__name__
         if isinstance(e,ValueError) and re.fullmatch(r"[a-z_]+",str(e)):result["failure_reason"]=str(e)

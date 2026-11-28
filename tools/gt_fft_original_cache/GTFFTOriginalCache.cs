@@ -17,7 +17,9 @@ public static class GTFFTOriginalCache
         public bool third,fourth,two_channels,high_precision,shader_field_matched;
         public string format,actual_format,graphics_format;
         public bool cache_retrieved,cache_original_type,cache_retrieve_executed,texture_observed,texture_created,enable_random_write,srgb,original_allocator_called,original_cache_owned_texture;
-        public bool allocator_il_field_call_verified,allocator_source_arguments_verified;
+        public bool allocator_il_field_call_verified,allocator_source_arguments_verified,allocator_return_type_exact,return_wrapper_original_type;
+        public int return_texture_unique_count,return_texture_field_depth,return_wrapper_objects_examined,return_wrapper_fields_examined;
+        public string texture_origin="",return_texture_field_path_sha256="";
         public int width,height,depth,cache_texture_count,allocator_signature_candidates;
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
@@ -31,7 +33,9 @@ public static class GTFFTOriginalCache
     [Serializable] sealed class Receipt {
         public string status="INCONCLUSIVE",run_id="",failure_step="",exception_category="",inner_category="";
         public bool vulkan,original_assembly_loaded,constructor_il_nonempty,same_export_reference_resolved,assembly_name_collision;
-        public int started_cases,il_methods_scanned,il_cache_field_call_count,il_texture_returning_call_count,il_verified_allocator_routes;
+        public int started_cases,il_methods_scanned,il_cache_field_call_count,il_texture_returning_call_count,il_original_wrapper_returning_call_count,il_verified_allocator_routes;
+        public string allocator_return_type_sha256="",allocator_return_kind="";
+        public int allocator_return_declared_texture_fields,allocator_return_texture_accessor_count;
         public string[] il_cache_call_shapes=new string[0];
         public List<Case> cases=new List<Case>();
     }
@@ -170,8 +174,12 @@ public static class GTFFTOriginalCache
                     string hash=Sha(target.Name);
                     string kind=target.ReturnType==typeof(RenderTexture)?"RenderTexture":target.ReturnType==typeof(void)?"void":"other";
                     shapes.Add(hash+":"+kind+":"+ps.Length);
-                    if(target.ReturnType!=typeof(RenderTexture))continue;
-                    r.il_texture_returning_call_count++;
+                    Type result=target.ReturnType;
+                    bool direct=result==typeof(RenderTexture);
+                    bool wrapper=OriginalWrapperType(result,asm);
+                    if(direct)r.il_texture_returning_call_count++;
+                    if(wrapper)r.il_original_wrapper_returning_call_count++;
+                    if(!direct&&!wrapper)continue;
                     // Require exact source spelling and argument kinds, the
                     // decoded original IL field receiver and original target.
                     var matched=e.source_candidates.Where(s=>s.name_hash==hash&&s.args.SequenceEqual(args)&&s.kinds.Length==ps.Length&&
@@ -185,7 +193,63 @@ public static class GTFFTOriginalCache
         }
         r.il_cache_call_shapes=shapes.OrderBy(x=>x).Take(24).ToArray();
         r.il_verified_allocator_routes=routes.Count;
-        return routes.Count==1?routes.Values.Single():null;
+        if(routes.Count!=1)return null;
+        Route route=routes.Values.Single();Type rt=route.target.ReturnType;
+        r.allocator_return_type_sha256=Sha(rt.FullName);
+        r.allocator_return_kind=rt==typeof(RenderTexture)?"direct":"original_wrapper";
+        if(OriginalWrapperType(rt,asm)){
+            r.allocator_return_declared_texture_fields=rt.GetFields(Declared).Count(f=>typeof(RenderTexture).IsAssignableFrom(f.FieldType));
+            r.allocator_return_texture_accessor_count=rt.GetMethods(Declared).Count(m=>m.ReturnType==typeof(RenderTexture)&&m.GetParameters().Length==0);
+        }
+        return route;
+    }
+    static bool OriginalWrapperType(Type t,Assembly asm){
+        return t!=null&&t.Assembly==asm&&!t.IsEnum&&!t.IsPrimitive&&!t.IsInterface&&!t.IsAbstract&&!t.IsByRef&&!t.IsPointer&&!t.IsArray&&!t.ContainsGenericParameters&&!typeof(UnityEngine.Object).IsAssignableFrom(t);
+    }
+    sealed class TextureField {
+        public RenderTexture texture;
+        public string path;
+        public int depth;
+    }
+    sealed class RefComparer : IEqualityComparer<object>{
+        public new bool Equals(object a,object b){return object.ReferenceEquals(a,b);}
+        public int GetHashCode(object a){return System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(a);}
+    }
+    static void InspectWrapper(object value,object cache,Assembly asm,string path,int depth,HashSet<object> seen,Dictionary<int,TextureField> found,Case v){
+        if(value==null||object.ReferenceEquals(value,cache)||depth>=3)return;
+        Type actual=value.GetType();
+        if(!OriginalWrapperType(actual,asm)||!seen.Add(value))return;
+        Need(++v.return_wrapper_objects_examined<=32);
+        for(Type t=actual;t!=null&&t.Assembly==asm;t=t.BaseType){
+            foreach(FieldInfo field in t.GetFields(Declared)){
+                Need(++v.return_wrapper_fields_examined<=256);
+                Type ft=field.FieldType;
+                string next=path+"/"+Sha(t.FullName+":"+field.Name);
+                if(typeof(RenderTexture).IsAssignableFrom(ft)){
+                    RenderTexture texture=field.GetValue(value) as RenderTexture;
+                    if(texture!=null&&!found.ContainsKey(texture.GetInstanceID()))
+                        found.Add(texture.GetInstanceID(),new TextureField{texture=texture,path=Sha(next),depth=depth+1});
+                }else if(OriginalWrapperType(ft,asm)&&depth+1<3){
+                    // Never follow UnityEngine objects, the cache itself,
+                    // external collections, or arbitrary property getters.
+                    InspectWrapper(field.GetValue(value),cache,asm,next,depth+1,seen,found,v);
+                }
+            }
+        }
+    }
+    static RenderTexture TextureFromOriginalReturn(object value,Type expected,object cache,Assembly asm,Case v){
+        v.allocator_return_type_exact=value!=null&&value.GetType()==expected;
+        if(!v.allocator_return_type_exact)return null;
+        if(value is RenderTexture direct){v.texture_origin="direct_return";return direct;}
+        v.return_wrapper_original_type=OriginalWrapperType(expected,asm);
+        Need(v.return_wrapper_original_type);
+        var found=new Dictionary<int,TextureField>();
+        InspectWrapper(value,cache,asm,"",0,new HashSet<object>(new RefComparer()),found,v);
+        v.return_texture_unique_count=found.Count;
+        if(found.Count!=1)return null;
+        var x=found.Values.Single();
+        v.texture_origin="original_return_fields";v.return_texture_field_depth=x.depth;v.return_texture_field_path_sha256=x.path;
+        return x.texture;
     }
     static object[] ExactArguments(SourceCall s){
         return s.args.Select((v,i)=>s.kinds[i]=="bool"?(object)(v!=0):(object)v).ToArray();
@@ -247,6 +311,7 @@ public static class GTFFTOriginalCache
             Need(retrieve.DeclaringType==t.BaseType&&retrieve.GetMethodBody()!=null&&retrieve.GetMethodBody().GetILAsByteArray().Length>0);
             r.failure_step="original_il_allocator_route";
             Route route=ExactAllocator(t,cacheField,e,asm,r);Save(root,r);
+            Need(route!=null);
             foreach(var c in e.cases){
                 r.failure_step="original_constructor";r.started_cases++;Save(root,r);
                 // Only the exact original constructor, with bounded synthetic inputs.
@@ -282,8 +347,10 @@ public static class GTFFTOriginalCache
                     v.allocator_signature_candidates=1;
                     v.allocator_il_field_call_verified=true;v.allocator_source_arguments_verified=true;
                     r.failure_step="original_cache_allocator";Save(root,r);
-                    selected=(RenderTexture)alloc.Invoke(cache,ExactArguments(route.source));
+                    object returned=alloc.Invoke(cache,ExactArguments(route.source));
                     v.original_allocator_called=true;
+                    r.failure_step="original_return_texture_fields";
+                    selected=TextureFromOriginalReturn(returned,alloc.ReturnType,cache,asm,v);
                 }
                 if(selected!=null){
                     v.texture_observed=true;v.texture_created=selected.IsCreated();v.width=selected.width;v.height=selected.height;v.depth=selected.depth;

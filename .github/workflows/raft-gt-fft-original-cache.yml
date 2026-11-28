@@ -1,4 +1,4 @@
-name: GT G4 original managed FFT cache IL-bound texture allocation (NO PLAYER)
+name: GT G4 original FFT cache IL-bound returned texture ownership (NO PLAYER)
 # Actual original component array and candidate GUID identity, not runtime water proof.
 on:
   workflow_dispatch:
