@@ -1,4 +1,4 @@
-name: GT G4 original managed two-pass FFT dispatch ARGBFloat (NO PLAYER)
+name: GT G4 original managed two-pass FFT dispatch existing original table (NO PLAYER)
 # Actual original component array and candidate GUID identity, not runtime water proof.
 on:
   workflow_dispatch:

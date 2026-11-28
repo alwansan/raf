@@ -23,6 +23,9 @@ public static class GTFFTOriginalDispatch
         public int width,height,depth,cache_texture_count,allocator_signature_candidates;
         public bool original_method_returned,original_table_utility_executed,original_table_encoder_executed,table_gpu_exact,input_gpu_exact,original_selector_verified,original_table_field_seeded;
         public int compared_pixels,original_written_pixels,reference_written_pixels,raw_bit_differences,nonfinite_components,wrong_order_pixel_differences;
+        public bool original_table_field_found,original_table_existing,original_table_native_equal,original_table_reference_used,original_table_unchanged_after_dispatch,original_input_unchanged;
+        public int original_table_width,original_table_height,original_table_mips,original_table_native_words,reference_table_native_words,table_native_differences,sentinel_copy_checks,sentinel_mismatch_words;
+        public string original_table_graphics_format="",original_table_texture_format="",original_table_declared_kind="",original_table_runtime_kind="",original_table_filter_mode="",original_table_wrap_mode="";
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Parameter {public string kind,role,name_hash;}
@@ -309,12 +312,45 @@ public static class GTFFTOriginalDispatch
         for(int i=0;i<p.Length;i++)for(int c=0;c<4;c++)Need(a[i*4+c]==Bits(p[i][c]));
         return t;
     }
-    static void Clear(RenderTexture t){
-        var old=RenderTexture.active;try{RenderTexture.active=t;GL.Clear(true,true,new Color(Sentinel,Sentinel,Sentinel,Sentinel));}
-        finally{RenderTexture.active=old;}
-        var a=Raw(t);Need(a.Length==t.width*t.height*4&&a.All(x=>x==Bits(Sentinel)));
+    static void Clear(RenderTexture t,Case v){
+        // Deterministic authored sentinel upload, no GL.Clear color conversion.
+        var fixture=new Texture2D(t.width,t.height,TextureFormat.RGBAFloat,false,true);
+        try{
+            var values=new uint[t.width*t.height*4];
+            for(int i=0;i<values.Length;i++)values[i]=Bits(Sentinel);
+            fixture.SetPixelData(values,0);fixture.Apply(false,false);
+            Need(Raw(fixture).SequenceEqual(values));
+            Graphics.CopyTexture(fixture,t);
+            var raw=Raw(t);Need(raw.Length==values.Length);
+            int bad=0;for(int i=0;i<raw.Length;i++)if(raw[i]!=values[i])bad++;
+            v.sentinel_mismatch_words+=bad;Need(bad==0);v.sentinel_copy_checks++;
+        }finally{DisposeTexture(fixture);}
     }
-    static Texture2D Table(Assembly asm,Type t,object o,Expected e,Case v){
+    static Color[] FloatRead(Texture t){
+        var req=AsyncGPUReadback.Request(t,0,TextureFormat.RGBAFloat);req.WaitForCompletion();Need(!req.hasError);return req.GetData<Color>().ToArray();
+    }
+    static Texture2D ExistingTable(Type t,Assembly asm,object o,Contract c,Case v,Receipt r,string root){
+        r.failure_step="original_table_field_identity";Save(root,r);
+        Need(!String.IsNullOrEmpty(c.table_field_hash));
+        var field=OriginalField(t,c.table_field_hash,asm);
+        v.original_table_field_found=true;
+        v.original_table_declared_kind=field.FieldType==typeof(Texture2D)?"Texture2D":field.FieldType==typeof(Texture)?"Texture":field.FieldType==typeof(RenderTexture)?"RenderTexture":"other";
+        object obj=field.GetValue(o);
+        v.original_table_existing=obj!=null;
+        v.original_table_runtime_kind=obj is Texture2D?"Texture2D":obj is RenderTexture?"RenderTexture":obj==null?"null":"other";
+        var existing=obj as Texture2D;
+        r.failure_step="original_table_existing_type";Save(root,r);
+        Need(existing!=null);
+        v.original_table_width=existing.width;v.original_table_height=existing.height;v.original_table_mips=existing.mipmapCount;
+        v.original_table_graphics_format=existing.graphicsFormat.ToString();v.original_table_texture_format=existing.format.ToString();
+        v.original_table_filter_mode=existing.filterMode.ToString();v.original_table_wrap_mode=existing.wrapMode.ToString();
+        r.failure_step="original_table_dimensions_and_format";Save(root,r);
+        Need(existing.width==2*v.resolution&&existing.height==v.seed&&existing.mipmapCount>=1);
+        Need((existing.format==TextureFormat.RGBAFloat&&v.original_table_graphics_format=="R32G32B32A32_SFloat")||
+             (existing.format==TextureFormat.RGBAHalf&&v.original_table_graphics_format=="R16G16B16A16_SFloat"));
+        return existing;
+    }
+    static Texture2D Table(Assembly asm,Type t,object o,Expected e,Case v,Texture2D existing){
         int n=v.resolution,stages=v.seed;
         var util=asm.GetType(e.utility_type,true,false);Need(util.Assembly==asm);
         Type ia=typeof(int[][]),va=typeof(Vector2[][]);
@@ -326,17 +362,25 @@ public static class GTFFTOriginalDispatch
         Need(indices!=null&&weights!=null&&indices.Length==stages&&weights.Length==stages);
         var encoder=t.GetMethod("FillButterflyTexture",Declared,null,new[]{typeof(Texture2D),ia,va},null);
         Need(encoder!=null&&encoder.DeclaringType==t&&encoder.ReturnType==typeof(void)&&encoder.GetMethodBody()!=null);
-        var table=new Texture2D(2*n,stages,TextureFormat.RGBAFloat,false,true);
-        table.filterMode=FilterMode.Point;table.wrapMode=TextureWrapMode.Clamp;
-        encoder.Invoke(o,new object[]{table,indices,weights});v.original_table_encoder_executed=true;
-        table.Apply(false,false);
-        Color[] pixels=table.GetPixels();uint[] raw=Raw(table);Need(pixels.Length==2*n*stages&&raw.Length==pixels.Length*4);
-        for(int i=0;i<pixels.Length;i++){
-            Color c=pixels[i];
-            Need(c.r>=0&&c.r<2*n&&c.r==Mathf.Floor(c.r)&&c.g>=0&&c.g<2*n&&c.g==Mathf.Floor(c.g)&&Mathf.Abs(c.b)<=1.001f&&Mathf.Abs(c.a)<=1.001f);
-            for(int j=0;j<4;j++)Need(Finite(raw[4*i+j])&&raw[4*i+j]==Bits(c[j]));
-        }
-        v.table_gpu_exact=true;return table;
+        // Independent object, but the exact original table's storage format.
+        // Never overwrite or assign the original field.
+        var table=new Texture2D(existing.width,existing.height,existing.format,false,true);
+        try{
+            table.filterMode=existing.filterMode;table.wrapMode=existing.wrapMode;
+            encoder.Invoke(o,new object[]{table,indices,weights});v.original_table_encoder_executed=true;
+            table.Apply(false,false);
+            Color[] pixels=table.GetPixels();uint[] raw=Raw(table);
+            int wordsPerPixel=existing.format==TextureFormat.RGBAHalf?2:4;
+            Need(table.graphicsFormat==existing.graphicsFormat&&pixels.Length==2*n*stages&&raw.Length==pixels.Length*wordsPerPixel);
+            Need(raw.SequenceEqual(table.GetRawTextureData<uint>().ToArray()));
+            var decoded=FloatRead(table);Need(decoded.Length==pixels.Length);
+            for(int i=0;i<pixels.Length;i++){
+                Color c=pixels[i];
+                Need(c.r>=0&&c.r<2*n&&c.r==Mathf.Floor(c.r)&&c.g>=0&&c.g<2*n&&c.g==Mathf.Floor(c.g)&&Mathf.Abs(c.b)<=1.001f&&Mathf.Abs(c.a)<=1.001f);
+                for(int j=0;j<4;j++)Need(Finite(Bits(decoded[i][j]))&&Bits(decoded[i][j])==Bits(c[j]));
+            }
+            v.table_gpu_exact=true;return table;
+        }catch{DisposeTexture(table);throw;}
     }
     static void Dispatch(ComputeShader shader,int k,Texture src,Texture table,RenderTexture dest){
         Need(src!=null&&dest!=null&&src!=dest&&table!=src&&table!=dest);
@@ -349,40 +393,50 @@ public static class GTFFTOriginalDispatch
         return count;
     }
     static void ExecuteOriginalPair(Type t,Assembly asm,object o,MethodInfo method,Expected e,ComputeShader shader,Case v,Receipt r,string root){
-        Texture2D input=null,table=null;RenderTexture source=null,dest=null,a=null,b=null,wrongA=null,wrongB=null;
+        Texture2D input=null,table=null,existing=null;RenderTexture source=null,dest=null,a=null,b=null,wrongA=null,wrongB=null;
         try{
             int size=2*v.resolution;var c=e.dispatch_contract;
-            r.failure_step="original_table";Save(root,r);
-            input=Input(size);table=Table(asm,t,o,e,v);
-            source=Target(size);
-            Graphics.CopyTexture(input,source);
-            Need(Raw(source).SequenceEqual(Raw(input)));v.input_gpu_exact=true;
+            existing=ExistingTable(t,asm,o,c,v,r,root);
+            r.failure_step="reference_table_generation";Save(root,r);
+            table=Table(asm,t,o,e,v,existing);
+            r.failure_step="original_table_native_readback";Save(root,r);
+            uint[] originalTable=Raw(existing),referenceTable=Raw(table);
+            v.original_table_native_words=originalTable.Length;v.reference_table_native_words=referenceTable.Length;
+            Need(originalTable.Length==referenceTable.Length);
+            v.table_native_differences=originalTable.Zip(referenceTable,(x,y)=>x==y?0:1).Sum();
+            v.original_table_native_equal=v.table_native_differences==0;Need(v.original_table_native_equal);
+            r.failure_step="fixture_input_upload";Save(root,r);
+            input=Input(size);
+            source=Target(size);Graphics.CopyTexture(input,source);
+            uint[] initial=Raw(input);Need(Raw(source).SequenceEqual(initial));v.input_gpu_exact=true;
             dest=c.source_target_alias?source:Target(size);
-            if(dest!=source)Clear(dest);
-            if(!String.IsNullOrEmpty(c.table_field_hash)){
-                var field=OriginalField(t,c.table_field_hash,asm);Need(field.FieldType.IsAssignableFrom(typeof(Texture2D)));
-                var existing=field.GetValue(o) as Texture;
-                if(existing!=null){
-                    Need(existing.width==table.width&&existing.height==table.height&&existing.graphicsFormat==table.graphicsFormat&&Raw(existing).SequenceEqual(Raw(table)));
-                }else{field.SetValue(o,table);v.original_table_field_seeded=true;}
-                Need(field.GetValue(o)!=null);
-            }
+            r.failure_step="fixture_target_sentinel_copy";Save(root,r);
+            if(dest!=source)Clear(dest,v);
             var args=new object[c.parameters.Length];
             for(int i=0;i<args.Length;i++){
                 var p=c.parameters[i];
-                args[i]=p.role=="table"?(object)table:p.role=="input"?(p.kind=="Texture2D"?(object)input:source):p.role=="output"||p.role=="inout"?(object)dest:null;
+                args[i]=p.role=="table"?(object)existing:p.role=="input"?(p.kind=="Texture2D"?(object)input:source):p.role=="output"||p.role=="inout"?(object)dest:null;
                 Need(args[i]!=null&&ParameterType(p.kind).IsInstanceOfType(args[i]));
             }
             r.failure_step="original_dispatch_method";Save(root,r);
             method.Invoke(o,args);v.original_method_returned=true;
+            r.failure_step="original_output_readback";Save(root,r);
             uint[] observed=Raw(dest);Need(observed.Length==size*size*4);
+            r.failure_step="original_resource_identity_after_dispatch";Save(root,r);
+            var field=OriginalField(t,c.table_field_hash,asm);
+            v.original_table_unchanged_after_dispatch=field.GetValue(o) is Texture2D same&&same==existing&&Raw(existing).SequenceEqual(originalTable);
+            v.original_input_unchanged=!c.source_target_alias&&Raw(source).SequenceEqual(initial);
+            Need(v.original_table_unchanged_after_dispatch&&v.original_input_unchanged);
             // Independently issue the two documented pass calls using the
             // same imported shader, fixture bytes, and original-derived table.
             r.failure_step="reference_dispatch";Save(root,r);
             a=Target(size);b=Target(size);wrongA=Target(size);wrongB=Target(size);
-            Clear(a);Clear(b);Clear(wrongA);Clear(wrongB);
-            Dispatch(shader,v.first,input,table,a);Dispatch(shader,v.first+1,a,table,b);
-            uint[] reference=Raw(b),initial=Raw(input);
+            Clear(a,v);Clear(b,v);Clear(wrongA,v);Clear(wrongB,v);
+            // Use the original field's actual texture and same original input
+            // object, not an authored replacement of that texture.
+            Dispatch(shader,v.first,source,existing,a);Dispatch(shader,v.first+1,a,existing,b);
+            v.original_table_reference_used=true;
+            uint[] reference=Raw(b);
             Need(reference.Length==observed.Length&&initial.Length==observed.Length);
             for(int i=0;i<observed.Length;i+=4){
                 bool ow=false,rw=false;
@@ -399,7 +453,7 @@ public static class GTFFTOriginalDispatch
             }
             // Alternate bank at identical workgroup width is a wrong-route
             // control. It must produce a measurably distinct final image.
-            Dispatch(shader,v.first-10,input,table,wrongA);Dispatch(shader,v.first-9,wrongA,table,wrongB);
+            Dispatch(shader,v.first-10,source,existing,wrongA);Dispatch(shader,v.first-9,wrongA,existing,wrongB);
             v.wrong_order_pixel_differences=PixelDiff(reference,Raw(wrongB));
         }finally{
             if(dest!=source)DisposeTexture(dest);
@@ -492,7 +546,7 @@ public static class GTFFTOriginalDispatch
                 try{ExecuteOriginalPair(t,asm,o,dispatch,e,shader,v,r,root);}
                 finally{r.cases.Add(v);Save(root,r);}
                 r.failure_step="final_numeric_parity";
-                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0);
+                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_copy_checks==5);
             }
             Need(r.cases.Count==5);
             r.failure_step="";r.status="PASS";

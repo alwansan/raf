@@ -74,6 +74,29 @@ def dispatch_contract(text):
                 table_field_hash=table_field,source_target_alias=roles["input"]==roles["output"],
                 two_pass_resource_flow_verified=True,original_cache_retrieve_in_body=bool(re.search(r"\bRetrieveRenderTexturesSet\s*\(",view)))
 
+def table_source_diagnostics(dx,gpu,field_hash):
+    # Identify the exact hashed field in the two authenticated sources.
+    # These are lexical diagnostics, not proof of active initialization.
+    if not field_hash:return dict(table_field_source_found=False,table_field_declaration_kinds=[],table_assignment_count=0,table_texture_constructor_count=0,table_constructor_formats=[])
+    texts=(dx,gpu)
+    names={x for text in texts for x in re.findall(r"\b[A-Za-z_]\w*\b",calls.mask_noncode(text)) if digest(x.encode())==field_hash}
+    need(len(names)==1,"table_field_source_identity")
+    name=next(iter(names));decl=[];assigns=0;constructors=0;fmt=set()
+    for text in texts:
+        masked=calls.mask_noncode(text)
+        decl.extend(re.findall(r"\b(Texture2D|Texture|RenderTexture)\s+"+re.escape(name)+r"\s*(?:;|=)",masked))
+        for m in re.finditer(r"\b"+re.escape(name)+r"\s*=(?!=)\s*",masked):
+            assigns+=1
+            start=m.end()
+            new=re.match(r"new\s+(?:UnityEngine\s*\.\s*)?Texture2D\s*\(",masked[start:])
+            if new:
+                constructors+=1
+                args,_=calls.parse_original_args(text,start+new.end()-1,masked=masked)
+                for arg in args:
+                    fmt.update(re.findall(r"\bTextureFormat\s*\.\s*(RGBAFloat|RGBAHalf)\b",arg))
+    return dict(table_field_source_found=True,table_field_declaration_kinds=sorted(set(decl)),table_assignment_count=assigns,
+                table_texture_constructor_count=constructors,table_constructor_formats=sorted(fmt))
+
 def stage(source,managed,dest,cache_stage,run_id):
     s=json.loads(cache_stage.read_text())
     need(s["status"]=="STAGED_ORIGINAL_CACHE" and s["run_id"]==run_id,"cache_stage")
@@ -84,6 +107,9 @@ def stage(source,managed,dest,cache_stage,run_id):
     r=bindings.inspect(source,managed)
     need(r["compiled_slots_with_csharp_resource_names_matched"]==20 and r["two_pass_intermediate_output_to_input_matched"] and r["same_butterfly_image_both_passes"],"source_resource_contract")
     c=dispatch_contract(dx)
+    gpu=cache.read_unique(managed,"GpuFFT")
+    cache.formats.analyze(gpu)
+    td=table_source_diagnostics(dx,gpu,c["table_field_hash"])
     ns=cache.prev.mono.NAMESPACE.findall(util)
     need(len(ns)<=1,"utility_namespace")
     cfg.update(dispatch_contract=c,utility_type=(ns[0]+"." if ns else "")+"ButterflyFFTUtility",
@@ -94,7 +120,7 @@ def stage(source,managed,dest,cache_stage,run_id):
     shutil.copyfile(Path(__file__).with_name("GTFFTOriginalDispatch.cs"),dest/"Assets/Editor/GTFFTOriginalDispatch.cs")
     return dict(status="STAGED_ORIGINAL_DISPATCH",run_id=run_id,expected_sha256=sha(p),assembly_sha256=s["assembly_sha256"],
                 candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
-                original_compiled_slots_authenticated=20,original_dispatch_contract=c,original_table_utility_pin_verified=True,
+                original_compiled_slots_authenticated=20,original_dispatch_contract=c,original_table_utility_pin_verified=True,original_table_source_diagnostics=td,
                 case_count=5,diagnostic_format="ARGBFloat",android_device=False,production=False,XAPK=False)
 
 def verify(dest,s,outcome,run_id):
@@ -120,13 +146,14 @@ def verify(dest,s,outcome,run_id):
             need(all(got[k]==v for k,v in want.items()),"case_identity")
             n=(2*want["resolution"])**2
             need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
+            need(got["original_table_field_found"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["sentinel_copy_checks"]==5 and got["original_input_unchanged"],"original_table_and_fixture_identity")
             need(got["compared_pixels"]==n and got["original_written_pixels"]==n and got["reference_written_pixels"]==n and got["raw_bit_differences"]==0 and got["nonfinite_components"]==0,"final_numeric_parity")
             need(got["wrong_order_pixel_differences"]>0,"wrong_order_control")
             count+=1;pixels+=n
             result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels
         need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6,"original_dispatch_population")
         need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
-        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True)
+        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_existing_table_used_without_replacement=True)
     except Exception as ex:
         result["failure_type"]=type(ex).__name__
         if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)

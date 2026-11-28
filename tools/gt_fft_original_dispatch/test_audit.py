@@ -21,4 +21,13 @@ class Controls(unittest.TestCase):
         self.assertEqual(r["parameters"][0]["role"],"inout")
     def test_wrong_intermediate(self):
         with self.assertRaises(ValueError):a.dispatch_contract(FIXTURE.replace('"_SourceTex", tmp','"_SourceTex", wrong'))
+    def test_table_source_diagnostics_hash_identity(self):
+        p=a.table_source_diagnostics("void F(){ s.SetTexture(0, \"_ButterflyTex\", table); }",
+                                     "protected Texture2D table; void Init(){table = new Texture2D(64, 5, TextureFormat.RGBAHalf, false);}",
+                                     a.digest(b"table"))
+        self.assertEqual(p["table_field_declaration_kinds"],["Texture2D"])
+        self.assertEqual(p["table_assignment_count"],1)
+        self.assertEqual(p["table_constructor_formats"],["RGBAHalf"])
+    def test_table_source_diagnostics_missing_field_rejected(self):
+        with self.assertRaises(ValueError):a.table_source_diagnostics("","","0"*64)
 if __name__=="__main__":unittest.main()
