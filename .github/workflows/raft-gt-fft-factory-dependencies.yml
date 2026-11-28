@@ -1,0 +1,46 @@
+name: GT G4 exact original factory nested dependencies (NO UNITY OR PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-fft-factory-dependencies.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nested-dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_fft_caller_il
+            Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Exact managed source and nested getter controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Raft/Raft_Data/Managed/Assembly-CSharp.dll)" = fc9d4ba920a178fdb89c970d9d772a01051dadc6
+          mkdir -m 700 "$RUNNER_TEMP/gt-fft-dep-safe"
+          dotnet build tools/gt_fft_caller_il/Caller.csproj -c Release
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --self-test
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --flow-self-test
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --dependency-self-test
+      - name: Resolve original resolution and precision getter declared field paths and nested force field
+        run: |
+          set -euo pipefail
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --factory-dependencies Raft/Raft_Data/Managed/Assembly-CSharp.dll "$RUNNER_TEMP/gt-fft-dep-safe/actual.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gt-fft-factory-dependencies-safe
+          path: ${{ runner.temp }}/gt-fft-dep-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14

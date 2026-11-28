@@ -1,0 +1,137 @@
+{
+  "run": 46202902112,
+  "job": 141158913960,
+  "head": "a69e8531f78d8d91a858a68c9aed6905b1970d55",
+  "conclusion": "failure",
+  "guard": {
+    "run": 46202902070,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46202902022,
+    "conclusion": "success"
+  },
+  "source_free_tests_passed": 30,
+  "artifact": {
+    "id": 15286173244,
+    "name": "gt-fft-original-factory-safe",
+    "bytes": 1516,
+    "digest": "sha256:c83edf3622bd26f70bed8e22bdb2f97d4083c43a67a126574142fd8788a1165e",
+    "archive_bytes_not_downloaded": true
+  },
+  "receipt": {
+    "status": "INCONCLUSIVE_FACTORY_INPUT_SHAPE",
+    "assembly_sha256": "0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e",
+    "factory_sha256": "4e256c0095c4b13195b501b890eb5a55cf59fb97b09a05e6c49d98f92693407d",
+    "factory_token": 100681542,
+    "plain_managed_type": true,
+    "original_constructor_il_offset": 89,
+    "shader_field_candidates": 1,
+    "resolution_field_candidates": 0,
+    "boolean_field_candidates": 0,
+    "direct_fields": [
+      {
+        "field_sha256": "40043c2b80df0e74e6031461fcda1961ede8ad9d8f0b7f2c732db0f34b1d25d0",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "type_kind": "other",
+        "same_this_type_candidate": true
+      },
+      {
+        "field_sha256": "aa2bba0e1e213813458a0c48961aed472a097634fe7b14b82a4a131ecefc253d",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "type_kind": "other",
+        "same_this_type_candidate": true
+      },
+      {
+        "field_sha256": "c2a9563f5ed221863eb5a5fea600480141865c53dfde743222673fa27fd8a5ec",
+        "owner_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+        "type_kind": "bool",
+        "same_this_type_candidate": false
+      },
+      {
+        "field_sha256": "8f6e7aad9c05b1fee141517d70d84ed342ffea6c27e115e0d0c1e40c888fe943",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "type_kind": "compute_shader",
+        "same_this_type_candidate": true
+      },
+      {
+        "field_sha256": "d57bf62e7209d06771980391bdc3eee952573cc86cc49e9e620e655704c3d1a3",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "type_kind": "other",
+        "same_this_type_candidate": true
+      }
+    ],
+    "calls": [
+      {
+        "il_offset": 6,
+        "target_sha256": "08922745180cef1898f2df77cb2d0fbd5ee1afed6095c7345145415f7fbe4608",
+        "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+        "return_kind": "int",
+        "unity_system_info": false,
+        "opcode": "Callvirt"
+      },
+      {
+        "il_offset": 32,
+        "target_sha256": "39ee6a46b16ff03957d68b0473b96c3a8259ef30ebf4ce363ec3d54ae063e512",
+        "owner_sha256": "2399af79fecc8716a54f8d6e59427d76599fae2b9db259054b1187318d142d3a",
+        "return_kind": "bool",
+        "unity_system_info": false,
+        "opcode": "Call"
+      },
+      {
+        "il_offset": 39,
+        "target_sha256": "d54fb9f486849b39bb87fd211498409258bb685c0193030637d7d57c385a0997",
+        "owner_sha256": "f3cf4fe6ea428efe2fe39e4e080a065f7a94d8a79dcf0d80169f6d3dcb9fa722",
+        "return_kind": "bool",
+        "unity_system_info": true,
+        "opcode": "Call"
+      },
+      {
+        "il_offset": 67,
+        "target_sha256": "96e78e9b33020e7e763dcbfe3ea71fe6d8be313a7403d321a7671918207f4e83",
+        "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+        "return_kind": "bool",
+        "unity_system_info": false,
+        "opcode": "Callvirt"
+      },
+      {
+        "il_offset": 89,
+        "target_sha256": "001c28b7b4a6fa75ead39418a2317a90df655414a83b6a524c088e07788fe16c",
+        "owner_sha256": "91e20ebb758dba6672a44996fdfe81ed1a995daa1321dd387cf37eccfbc7a8ab",
+        "return_kind": "other",
+        "unity_system_info": false,
+        "opcode": "Newobj"
+      },
+      {
+        "il_offset": 110,
+        "target_sha256": "96e78e9b33020e7e763dcbfe3ea71fe6d8be313a7403d321a7671918207f4e83",
+        "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+        "return_kind": "bool",
+        "unity_system_info": false,
+        "opcode": "Callvirt"
+      },
+      {
+        "il_offset": 132,
+        "target_sha256": "3f12d87ad54533f3c7eb5382fc3211bc2448cfe8d1738e4ff72ec1c7b429b600",
+        "owner_sha256": "f43a2eaf2832d78400ff92214013853270059b6e0a4c8b8db99727110601b8d2",
+        "return_kind": "other",
+        "unity_system_info": false,
+        "opcode": "Newobj"
+      },
+      {
+        "il_offset": 139,
+        "target_sha256": "7adb8507bb8e8ddd133b5e33ec3fef2fd805408c82d3f1cefdf59efc97e294aa",
+        "owner_sha256": "80d242959e7b02bb5071ce9c0fe3233fe0f362181a9a8d55e060dd7a0d4c5506",
+        "return_kind": "other",
+        "unity_system_info": false,
+        "opcode": "Callvirt"
+      }
+    ],
+    "original_factory_executed": false,
+    "original_scene_loaded": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}

@@ -168,6 +168,8 @@ internal static partial class Program
             if(args.Length==1&&args[0]=="--flow-self-test")return FlowSelfTest();
             if(args.Length==4&&args[0]=="--flow")return FlowScan(args[1],args[2],args[3]);
             if(args.Length==4&&args[0]=="--factory-plan")return FactoryPlan(args[1],args[2],args[3]);
+            if(args.Length==1&&args[0]=="--dependency-self-test")return DependencySelfTest();
+            if(args.Length==3&&args[0]=="--factory-dependencies")return FactoryDependencies(args[1],args[2]);
             if(args.Length==3)return Scan(args[0],args[1],args[2]);
             return 2;
         }catch(Exception ex){
