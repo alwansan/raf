@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEditor;
@@ -16,18 +17,22 @@ public static class GTFFTOriginalCache
         public bool third,fourth,two_channels,high_precision,shader_field_matched;
         public string format,actual_format,graphics_format;
         public bool cache_retrieved,cache_original_type,cache_retrieve_executed,texture_observed,texture_created,enable_random_write,srgb,original_allocator_called,original_cache_owned_texture;
+        public bool allocator_il_field_call_verified,allocator_source_arguments_verified;
         public int width,height,depth,cache_texture_count,allocator_signature_candidates;
     }
+    [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Expected {
         public string run_id,type_name,base_name,selector_hash,seed_hash,two_hash,high_hash,assembly_sha,compute_sha,meta_sha;
         public string cache_field_hash,cache_retrieve_hash,allocator_name_hash;
         public bool allocator_source_call_matched;
+        public SourceCall[] source_candidates;
         public Case[] cases;
     }
     [Serializable] sealed class Receipt {
         public string status="INCONCLUSIVE",run_id="",failure_step="",exception_category="",inner_category="";
         public bool vulkan,original_assembly_loaded,constructor_il_nonempty,same_export_reference_resolved,assembly_name_collision;
-        public int started_cases;
+        public int started_cases,il_methods_scanned,il_cache_field_call_count,il_texture_returning_call_count,il_verified_allocator_routes;
+        public string[] il_cache_call_shapes=new string[0];
         public List<Case> cases=new List<Case>();
     }
     const BindingFlags Declared=BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
@@ -84,6 +89,107 @@ public static class GTFFTOriginalCache
             default:throw new InvalidOperationException();
         }
     }
+    sealed class Inst {
+        public OpCode op;
+        public int operand;
+    }
+    sealed class Route {
+        public MethodInfo target;
+        public SourceCall source;
+    }
+    static readonly Dictionary<short,OpCode> Codes=typeof(OpCodes).GetFields(BindingFlags.Public|BindingFlags.Static)
+        .Where(f=>f.FieldType==typeof(OpCode)).Select(f=>(OpCode)f.GetValue(null)).GroupBy(o=>o.Value).ToDictionary(g=>g.Key,g=>g.First());
+    static List<Inst> Decode(MethodInfo m){
+        var body=m.GetMethodBody();if(body==null)return new List<Inst>();
+        byte[] b=body.GetILAsByteArray();Need(b.Length<=262144);
+        var result=new List<Inst>();int p=0;
+        while(p<b.Length){
+            short key=b[p++];
+            if(key==0xfe){Need(p<b.Length);key=unchecked((short)(0xfe00|b[p++]));}
+            Need(Codes.TryGetValue(key,out OpCode op));
+            int size;int arg=0;
+            switch(op.OperandType){
+                case OperandType.InlineNone:size=0;break;
+                case OperandType.ShortInlineBrTarget:case OperandType.ShortInlineI:case OperandType.ShortInlineVar:
+                    size=1;Need(p+size<=b.Length);arg=unchecked((sbyte)b[p]);break;
+                case OperandType.InlineVar:size=2;break;
+                case OperandType.InlineBrTarget:case OperandType.InlineField:case OperandType.InlineI:
+                case OperandType.InlineMethod:case OperandType.InlineSig:case OperandType.InlineString:
+                case OperandType.InlineTok:case OperandType.InlineType:case OperandType.ShortInlineR:
+                    size=4;Need(p+size<=b.Length);arg=BitConverter.ToInt32(b,p);break;
+                case OperandType.InlineI8:case OperandType.InlineR:size=8;break;
+                case OperandType.InlineSwitch:
+                    Need(p+4<=b.Length);int count=BitConverter.ToInt32(b,p);Need(count>=0&&count<65536);size=4+4*count;break;
+                default:throw new InvalidOperationException();
+            }
+            Need(size>=0&&p+size<=b.Length);p+=size;
+            if(op!=OpCodes.Nop)result.Add(new Inst{op=op,operand=arg});
+        }
+        return result;
+    }
+    static bool Constant(Inst i,out int v){
+        if(i.op==OpCodes.Ldc_I4||i.op==OpCodes.Ldc_I4_S){v=i.operand;return true;}
+        if(i.op==OpCodes.Ldc_I4_M1){v=-1;return true;}
+        if(i.op==OpCodes.Ldc_I4_0){v=0;return true;}
+        if(i.op==OpCodes.Ldc_I4_1){v=1;return true;}
+        if(i.op==OpCodes.Ldc_I4_2){v=2;return true;}
+        if(i.op==OpCodes.Ldc_I4_3){v=3;return true;}
+        if(i.op==OpCodes.Ldc_I4_4){v=4;return true;}
+        if(i.op==OpCodes.Ldc_I4_5){v=5;return true;}
+        if(i.op==OpCodes.Ldc_I4_6){v=6;return true;}
+        if(i.op==OpCodes.Ldc_I4_7){v=7;return true;}
+        if(i.op==OpCodes.Ldc_I4_8){v=8;return true;}
+        v=0;return false;
+    }
+    static bool SameField(FieldInfo a,FieldInfo b){return a!=null&&a.Module==b.Module&&a.MetadataToken==b.MetadataToken;}
+    static Route ExactAllocator(Type fft,FieldInfo cacheField,Expected e,Assembly asm,Receipt r){
+        Need(e.source_candidates!=null&&e.source_candidates.Length<=24);
+        var routes=new Dictionary<string,Route>();
+        var shapes=new HashSet<string>();
+        for(Type t=fft;t!=null&&t.Assembly==asm;t=t.BaseType){
+            foreach(var m in t.GetMethods(Declared)){
+                if(m.IsGenericMethod||m.IsAbstract)continue;
+                var il=Decode(m);r.il_methods_scanned++;
+                Need(r.il_methods_scanned<=256);
+                for(int n=1;n<il.Count;n++){
+                    if(il[n].op!=OpCodes.Call&&il[n].op!=OpCodes.Callvirt)continue;
+                    // First restrict by direct field-load shape. Never infer
+                    // a receiver from an arbitrary method name or byte search.
+                    int k=n-1;var args=new List<int>();
+                    while(k>=0&&args.Count<2&&Constant(il[k],out int v)){args.Insert(0,v);k--;}
+                    if(k<0||il[k].op!=OpCodes.Ldfld)continue;
+                    FieldInfo field;
+                    try{field=m.Module.ResolveField(il[k].operand);}catch(ArgumentException){continue;}
+                    if(!SameField(field,cacheField))continue;
+                    MethodInfo target;
+                    try{target=m.Module.ResolveMethod(il[n].operand) as MethodInfo;}catch(ArgumentException){continue;}
+                    if(target==null||target.IsStatic||target.IsGenericMethod||target.DeclaringType.Assembly!=asm||!target.DeclaringType.IsAssignableFrom(cacheField.FieldType))continue;
+                    var ps=target.GetParameters();
+                    if(ps.Length!=args.Count)continue;
+                    r.il_cache_field_call_count++;
+                    string hash=Sha(target.Name);
+                    string kind=target.ReturnType==typeof(RenderTexture)?"RenderTexture":target.ReturnType==typeof(void)?"void":"other";
+                    shapes.Add(hash+":"+kind+":"+ps.Length);
+                    if(target.ReturnType!=typeof(RenderTexture))continue;
+                    r.il_texture_returning_call_count++;
+                    // Require exact source spelling and argument kinds, the
+                    // decoded original IL field receiver and original target.
+                    var matched=e.source_candidates.Where(s=>s.name_hash==hash&&s.args.SequenceEqual(args)&&s.kinds.Length==ps.Length&&
+                        ps.Select(p=>p.ParameterType==typeof(int)?"int":p.ParameterType==typeof(bool)?"bool":"other").SequenceEqual(s.kinds)).ToArray();
+                    if(matched.Length!=1)continue;
+                    var body=target.GetMethodBody();if(body==null||body.GetILAsByteArray().Length==0)continue;
+                    string id=target.MetadataToken+":"+String.Join(",",args);
+                    routes[id]=new Route{target=target,source=matched[0]};
+                }
+            }
+        }
+        r.il_cache_call_shapes=shapes.OrderBy(x=>x).Take(24).ToArray();
+        r.il_verified_allocator_routes=routes.Count;
+        return routes.Count==1?routes.Values.Single():null;
+    }
+    static object[] ExactArguments(SourceCall s){
+        return s.args.Select((v,i)=>s.kinds[i]=="bool"?(object)(v!=0):(object)v).ToArray();
+    }
     static List<FieldInfo> ComputeFields(Type t){
         var fields=new List<FieldInfo>();
         for(Type p=t;p!=null&&p!=typeof(object);p=p.BaseType)
@@ -139,6 +245,8 @@ public static class GTFFTOriginalCache
             var cacheField=OriginalField(t,e.cache_field_hash,asm);
             var retrieve=OriginalMethod(t,e.cache_retrieve_hash,asm,typeof(void));
             Need(retrieve.DeclaringType==t.BaseType&&retrieve.GetMethodBody()!=null&&retrieve.GetMethodBody().GetILAsByteArray().Length>0);
+            r.failure_step="original_il_allocator_route";
+            Route route=ExactAllocator(t,cacheField,e,asm,r);Save(root,r);
             foreach(var c in e.cases){
                 r.failure_step="original_constructor";r.started_cases++;Save(root,r);
                 // Only the exact original constructor, with bounded synthetic inputs.
@@ -168,18 +276,14 @@ public static class GTFFTOriginalCache
                 r.failure_step="cache_texture_origin";Save(root,r);
                 var textures=CacheTextures(cache,asm);v.cache_texture_count=textures.Count;
                 RenderTexture selected=null;
-                if(e.allocator_source_call_matched){
-                    var alloc=OriginalMethod(cache.GetType(),e.allocator_name_hash,asm,typeof(RenderTexture));
-                    Need(alloc.GetMethodBody()!=null&&alloc.GetMethodBody().GetILAsByteArray().Length>0);
+                if(route!=null){
+                    var alloc=route.target;
+                    Need(alloc.DeclaringType.IsInstanceOfType(cache));
                     v.allocator_signature_candidates=1;
+                    v.allocator_il_field_call_verified=true;v.allocator_source_arguments_verified=true;
                     r.failure_step="original_cache_allocator";Save(root,r);
-                    selected=(RenderTexture)alloc.Invoke(cache,null);
+                    selected=(RenderTexture)alloc.Invoke(cache,ExactArguments(route.source));
                     v.original_allocator_called=true;
-                }else if(textures.Count>0){
-                    // A texture already held by the exact returned cache is
-                    // evidence of original allocation without extra calls.
-                    Need(textures.All(rt=>rt.width==2*v.resolution&&rt.height==2*v.resolution&&rt.graphicsFormat.ToString()==ExpectedGraphics(v.format)&&rt.IsCreated()&&rt.enableRandomWrite&&!rt.sRGB));
-                    selected=textures[0];v.original_cache_owned_texture=true;
                 }
                 if(selected!=null){
                     v.texture_observed=true;v.texture_created=selected.IsCreated();v.width=selected.width;v.height=selected.height;v.depth=selected.depth;
@@ -192,7 +296,7 @@ public static class GTFFTOriginalCache
                 // or allocate a substitute in this proof.
                 if(v.texture_observed)Need(v.texture_created&&v.width==2*v.resolution&&v.height==2*v.resolution&&v.depth==0&&v.enable_random_write&&!v.srgb&&v.actual_format==v.format&&v.graphics_format==ExpectedGraphics(v.format));
             }
-            r.failure_step="allocation_population";Need(r.cases.Count==20&&r.cases.All(v=>v.texture_observed&&v.texture_created));
+            r.failure_step="allocation_population";Need(r.il_verified_allocator_routes==1&&r.cases.Count==20&&r.cases.All(v=>v.texture_observed&&v.texture_created));
             r.failure_step="";r.status="PASS";
         } catch(Exception ex){r.exception_category=Category(ex);r.inner_category=Category(ex.InnerException);}
         Save(root,r);EditorApplication.Exit(r.status=="PASS"?0:2);

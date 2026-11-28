@@ -36,6 +36,39 @@ def allocation_route(dx,gpu,source):
                 allocator_source_call_matched=bool(matches),zero_arg_cache_call_candidates=len(references),
                 zero_arg_texture_methods=len(declarations),matched_allocator_count=len(matches))
 
+def source_calls(dx,gpu):
+    # Accept only direct accesses on the original cache field. Bound simple
+    # literal arguments; nonliteral or unsupported access remains diagnostic.
+    result={}
+    for source in (dx,gpu):
+        code=calls.mask_noncode(source)
+        for match in re.finditer(r"\b_RenderTexturesSet\s*(?:\.\s*([A-Za-z_]\w*)\s*|(?=\[))",code):
+            name=match[1];pos=match.end()
+            if pos<len(code) and code[pos]=="(":
+                args,_=calls.parse_original_args(source,pos)
+                if len(args)==1 and not args[0].strip():args=[]
+                names=[name];raw=args
+            elif name is None and pos<len(code) and code[pos]=="[":
+                close=code.find("]",pos+1)
+                if close<0:continue
+                names=["get_Item"];raw=[source[pos+1:close]]
+            elif name is not None:
+                names=["get_"+name];raw=[]
+            else:continue
+            if len(raw)>2:continue
+            vals=[];kinds=[]
+            for arg in raw:
+                x=arg.strip()
+                if x in ("true","false"):vals.append(1 if x=="true" else 0);kinds.append("bool")
+                elif re.fullmatch(r"-?(?:0|[1-9]\d{0,5})",x):vals.append(int(x));kinds.append("int")
+                else:break
+            if len(vals)!=len(raw):continue
+            for n in names:
+                key=(digest(n.encode()),tuple(vals),tuple(kinds))
+                result[key]=dict(name_hash=key[0],args=vals,kinds=kinds)
+    need(len(result)<=24,"source_call_population")
+    return [result[k] for k in sorted(result)]
+
 def stage(managed,dest,constructor_stage,run_id):
     s=json.loads(constructor_stage.read_text())
     need(s["status"]=="STAGED_ORIGINAL_CONSTRUCTOR" and s["run_id"]==run_id,"constructor_stage")
@@ -46,7 +79,9 @@ def stage(managed,dest,constructor_stage,run_id):
     need(digest(dx.encode())==prev.water.ORIGINAL_SOURCE_SHA256["Dx11FFT"],"derived_pin")
     formats.analyze(gpu);proof=cache.source_contract(source)
     route=allocation_route(dx,gpu,source)
-    cfg.update(cache_field_hash=digest(b"_RenderTexturesSet"),cache_retrieve_hash=digest(b"RetrieveRenderTexturesSet"),**route)
+    candidates=source_calls(dx,gpu)
+    cfg.update(cache_field_hash=digest(b"_RenderTexturesSet"),cache_retrieve_hash=digest(b"RetrieveRenderTexturesSet"),
+               source_candidates=candidates,**route)
     write_json(p,cfg)
     # Keep the previous exact import and constructor setup, replacing only
     # the authored probe with this extended diagnostic.
@@ -57,7 +92,7 @@ def stage(managed,dest,constructor_stage,run_id):
     return dict(status="STAGED_ORIGINAL_CACHE",run_id=run_id,expected_sha256=sha(p),assembly_sha256=s["assembly_sha256"],
                 candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
                 cache_source_sha256=proof["source_sha256"],original_cache_source_verified=True,
-                original_retrieve_source_verified=True,**route,case_count=len(cfg["cases"]),dispatch_executed=False,
+                original_retrieve_source_verified=True,**route,source_call_candidate_count=len(candidates),source_call_candidates=candidates,case_count=len(cfg["cases"]),dispatch_executed=False,
                 production=False,android_device=False,XAPK=False)
 
 def verify(dest,s,outcome,run_id):
@@ -83,14 +118,14 @@ def verify(dest,s,outcome,run_id):
             need(row["shader_field_matched"] and row["cache_retrieved"] and row["cache_original_type"] and row["cache_retrieve_executed"],"cache_identity")
             if row["texture_observed"]:
                 need(row["texture_created"] and row["width"]==row["height"]==2*row["resolution"] and row["depth"]==0 and row["enable_random_write"] and not row["srgb"] and row["actual_format"]==row["format"] and row["graphics_format"]==FORMATS[row["format"]],"actual_render_texture")
-                need(row["original_allocator_called"] or row["original_cache_owned_texture"],"allocation_origin")
+                need(row["original_allocator_called"] and row["allocator_il_field_call_verified"] and row["allocator_source_arguments_verified"],"allocation_origin")
                 count+=1
         result["original_cache_retrieval_cases_verified"]=len(rows)
         result["original_gpu_texture_cases_verified"]=count
         need(j["original_assembly_loaded"] and j["constructor_il_nonempty"] and j["same_export_reference_resolved"] and j["vulkan"],"editor_identity")
-        need(j["status"]=="PASS" and len(rows)==count==20,"allocation_population")
+        need(j["status"]=="PASS" and len(rows)==count==20 and j["il_verified_allocator_routes"]==1,"allocation_population")
         need(all(result[k] for k in ("original_dll_bytes_unchanged","compute_source_unchanged","compute_meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
-        result.update(status="OBSERVED_ORIGINAL_CACHE_ALLOCATION",original_cache_retrieval_verified=True,original_actual_render_texture_formats_verified=True)
+        result.update(status="OBSERVED_ORIGINAL_CACHE_ALLOCATION",original_cache_retrieval_verified=True,original_actual_render_texture_formats_verified=True,original_allocator_il_field_call_verified=True)
     except Exception as e:
         result["failure_type"]=type(e).__name__
         if isinstance(e,ValueError) and re.fullmatch(r"[a-z_]+",str(e)):result["failure_reason"]=str(e)
