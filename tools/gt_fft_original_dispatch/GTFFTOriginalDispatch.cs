@@ -29,6 +29,8 @@ public static class GTFFTOriginalDispatch
         public string original_table_origin="";
         public bool original_table_il_producer_verified,original_table_factory_reused_object;
         public int original_table_factory_invocations;
+        public int table_active_words,table_padding_words,table_active_word_differences,table_padding_word_differences,padding_control_pixel_differences;
+        public bool padding_control_executed;
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Parameter {public string kind,role,name_hash;}
@@ -461,7 +463,9 @@ public static class GTFFTOriginalDispatch
         v.original_table_graphics_format=existing.graphicsFormat.ToString();v.original_table_texture_format=existing.format.ToString();
         v.original_table_filter_mode=existing.filterMode.ToString();v.original_table_wrap_mode=existing.wrapMode.ToString();
         r.failure_step="original_table_dimensions_and_format";Save(root,r);
-        Need(existing.width==2*v.resolution&&existing.height==v.seed&&existing.mipmapCount>=1);
+        // Original allocation is allowed to pad the stage dimension. Do not
+        // infer its height from the selector seed or force it to match.
+        Need(existing.width==2*v.resolution&&existing.height>=v.seed&&existing.height<=16&&existing.mipmapCount==1);
         Need((existing.format==TextureFormat.RGBAFloat&&v.original_table_graphics_format=="R32G32B32A32_SFloat")||
              (existing.format==TextureFormat.RGBAHalf&&v.original_table_graphics_format=="R16G16B16A16_SFloat"));
         return existing;
@@ -483,16 +487,24 @@ public static class GTFFTOriginalDispatch
         var table=new Texture2D(existing.width,existing.height,existing.format,false,true);
         try{
             table.filterMode=existing.filterMode;table.wrapMode=existing.wrapMode;
+            // Initialize authored reference only; never write to original.
+            table.SetPixels(new Color[table.width*table.height]);
             encoder.Invoke(o,new object[]{table,indices,weights});v.original_table_encoder_executed=true;
+            if(existing.height>stages){
+                var orig=FloatRead(existing);Need(orig.Length==existing.width*existing.height);
+                var padding=new Color[existing.width*(existing.height-stages)];
+                for(int i=0;i<padding.Length;i++)padding[i]=new Color(0,0,0,orig[existing.width*stages+i].a==0?1:0);
+                table.SetPixels(0,stages,existing.width,existing.height-stages,padding);
+            }
             table.Apply(false,false);
             Color[] pixels=table.GetPixels();uint[] raw=Raw(table);
             int wordsPerPixel=existing.format==TextureFormat.RGBAHalf?2:4;
-            Need(table.graphicsFormat==existing.graphicsFormat&&pixels.Length==2*n*stages&&raw.Length==pixels.Length*wordsPerPixel);
+            Need(table.graphicsFormat==existing.graphicsFormat&&pixels.Length==2*n*existing.height&&raw.Length==pixels.Length*wordsPerPixel);
             Need(raw.SequenceEqual(table.GetRawTextureData<uint>().ToArray()));
             var decoded=FloatRead(table);Need(decoded.Length==pixels.Length);
             for(int i=0;i<pixels.Length;i++){
                 Color c=pixels[i];
-                Need(c.r>=0&&c.r<2*n&&c.r==Mathf.Floor(c.r)&&c.g>=0&&c.g<2*n&&c.g==Mathf.Floor(c.g)&&Mathf.Abs(c.b)<=1.001f&&Mathf.Abs(c.a)<=1.001f);
+                if(i<2*n*stages)Need(c.r>=0&&c.r<2*n&&c.r==Mathf.Floor(c.r)&&c.g>=0&&c.g<2*n&&c.g==Mathf.Floor(c.g)&&Mathf.Abs(c.b)<=1.001f&&Mathf.Abs(c.a)<=1.001f);
                 for(int j=0;j<4;j++)Need(Finite(Bits(decoded[i][j]))&&Bits(decoded[i][j])==Bits(c[j]));
             }
             v.table_gpu_exact=true;return table;
@@ -518,9 +530,18 @@ public static class GTFFTOriginalDispatch
             r.failure_step="original_table_native_readback";Save(root,r);
             uint[] originalTable=Raw(existing),referenceTable=Raw(table);
             v.original_table_native_words=originalTable.Length;v.reference_table_native_words=referenceTable.Length;
-            Need(originalTable.Length==referenceTable.Length);
-            v.table_native_differences=originalTable.Zip(referenceTable,(x,y)=>x==y?0:1).Sum();
-            v.original_table_native_equal=v.table_native_differences==0;Need(v.original_table_native_equal);
+            int words=existing.format==TextureFormat.RGBAHalf?2:4;
+            Need(originalTable.Length==referenceTable.Length&&originalTable.Length==existing.width*existing.height*words);
+            v.table_active_words=existing.width*v.seed*words;v.table_padding_words=originalTable.Length-v.table_active_words;
+            for(int i=0;i<originalTable.Length;i++)if(originalTable[i]!=referenceTable[i]){
+                if(i<v.table_active_words)v.table_active_word_differences++;
+                else v.table_padding_word_differences++;
+            }
+            v.table_native_differences=v.table_active_word_differences+v.table_padding_word_differences;
+            // Exact active-row equality is required; padding is tested by
+            // changing it in the authored reference, then executing both passes.
+            v.original_table_native_equal=v.table_active_word_differences==0;
+            Need(v.original_table_native_equal&&(v.table_padding_words==0?v.table_padding_word_differences==0:v.table_padding_word_differences>0));
             r.failure_step="fixture_input_upload";Save(root,r);
             input=Input(size);
             source=Target(size);Graphics.CopyTexture(input,source);
@@ -572,6 +593,13 @@ public static class GTFFTOriginalDispatch
             // control. It must produce a measurably distinct final image.
             Dispatch(shader,v.first-10,source,existing,wrongA);Dispatch(shader,v.first-9,wrongA,existing,wrongB);
             v.wrong_order_pixel_differences=PixelDiff(reference,Raw(wrongB));
+            if(v.table_padding_words>0){
+                r.failure_step="padding_only_mutation_gpu_control";Save(root,r);
+                Clear(a,v);Clear(b,v);
+                Dispatch(shader,v.first,source,table,a);Dispatch(shader,v.first+1,a,table,b);
+                v.padding_control_pixel_differences=PixelDiff(reference,Raw(b));
+                v.padding_control_executed=true;Need(v.padding_control_pixel_differences==0);
+            }
         }finally{
             if(dest!=source)DisposeTexture(dest);
             foreach(var x in new UnityEngine.Object[]{source,input,table,a,b,wrongA,wrongB})DisposeTexture(x);
@@ -665,7 +693,7 @@ public static class GTFFTOriginalDispatch
                 try{ExecuteOriginalPair(t,asm,o,dispatch,tableProducer,e,shader,v,r,root);}
                 finally{r.cases.Add(v);Save(root,r);}
                 r.failure_step="final_numeric_parity";
-                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_il_producer_verified&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_copy_checks==5);
+                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_il_producer_verified&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_mismatch_words==0&&v.sentinel_copy_checks==(v.table_padding_words>0?7:5)&&(v.table_padding_words==0||v.padding_control_executed&&v.padding_control_pixel_differences==0));
             }
             Need(r.cases.Count==5);
             r.failure_step="";r.status="PASS";

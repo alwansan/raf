@@ -141,6 +141,22 @@ def stage(source,managed,dest,cache_stage,run_id):
                 original_compiled_slots_authenticated=20,original_dispatch_contract=c,original_table_utility_pin_verified=True,original_table_source_diagnostics=td,
                 case_count=5,diagnostic_format="ARGBFloat",android_device=False,production=False,XAPK=False)
 
+def table_extent_contract(row):
+    n=row["resolution"];stages=row["seed"];width=row["original_table_width"];height=row["original_table_height"]
+    need(width==2*n and stages<=height<=16 and row["original_table_mips"]==1,"table_extent")
+    kind=row["original_table_graphics_format"]
+    need(kind in ("R32G32B32A32_SFloat","R16G16B16A16_SFloat"),"table_format")
+    words=4 if kind=="R32G32B32A32_SFloat" else 2
+    need(row["original_table_native_words"]==row["reference_table_native_words"]==width*height*words,"table_native_extent")
+    need(row["table_active_words"]==width*stages*words and row["table_padding_words"]==width*(height-stages)*words and row["table_active_word_differences"]==0,"active_table_identity")
+    need(row["table_native_differences"]==row["table_padding_word_differences"],"padding_difference_isolated")
+    if height>stages:
+        need(0<row["table_padding_word_differences"]<=row["table_padding_words"] and row["padding_control_executed"] and row["padding_control_pixel_differences"]==0 and row["sentinel_copy_checks"]==7,"padding_gpu_control")
+    else:
+        need(row["table_padding_word_differences"]==0 and not row["padding_control_executed"] and row["padding_control_pixel_differences"]==0 and row["sentinel_copy_checks"]==5,"unpadded_table")
+    need(row["sentinel_mismatch_words"]==0,"sentinel_copy")
+    return height-stages
+
 def verify(dest,s,outcome,run_id):
     result=dict(status="INCONCLUSIVE",run_id=run_id,editor_outcome=outcome,water_rendering_verified=False,original_water_caller_executed=False,
                 four_format_runtime_selection_verified=False,android_device=False,production=False,XAPK=False)
@@ -158,13 +174,14 @@ def verify(dest,s,outcome,run_id):
         j=json.loads(p.read_text());need(j["run_id"]==run_id,"editor_run")
         result["editor_receipt"]=j
         rows=j["cases"];need(len(rows)<=5,"receipt_extent")
-        count=0;pixels=0
-        result["original_dispatch_cases_verified"]=0;result["verified_final_pixels"]=0
+        count=0;pixels=0;padded=0
+        result["original_dispatch_cases_verified"]=0;result["verified_final_pixels"]=0;result["padding_control_cases_verified"]=0
         for got,want in zip(rows,cfg["cases"]):
             need(all(got[k]==v for k,v in want.items()),"case_identity")
             n=(2*want["resolution"])**2
             need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
-            need(got["original_table_il_producer_verified"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["sentinel_copy_checks"]==5 and got["original_input_unchanged"],"original_table_and_fixture_identity")
+            need(got["original_table_il_producer_verified"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["original_input_unchanged"],"original_table_and_fixture_identity")
+            padding=table_extent_contract(got)
             need(got["original_table_origin"] in ("instance_field","static_field","original_local_factory","original_property_getter"),"original_table_origin")
             if got["original_table_origin"]=="original_local_factory":
                 need(cfg["dispatch_contract"]["table_source_kind"]=="local_zero_arg_factory" and j["il_table_factory_hash"]==cfg["dispatch_contract"]["table_factory_hash"] and j["il_table_local_store_count"]==1 and got["original_table_factory_invocations"]==2 and got["original_table_factory_reused_object"],"original_local_factory")
@@ -173,11 +190,11 @@ def verify(dest,s,outcome,run_id):
             else:need(got["original_table_field_found"] and got["original_table_factory_invocations"]==0,"original_table_field")
             need(got["compared_pixels"]==n and got["original_written_pixels"]==n and got["reference_written_pixels"]==n and got["raw_bit_differences"]==0 and got["nonfinite_components"]==0,"final_numeric_parity")
             need(got["wrong_order_pixel_differences"]>0,"wrong_order_control")
-            count+=1;pixels+=n
-            result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels
+            count+=1;pixels+=n;padded+=int(padding>0)
+            result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels;result["padding_control_cases_verified"]=padded
         need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6 and j["il_table_binding_count"]==2 and j["il_table_producer_verified"],"original_dispatch_population")
         need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
-        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_table_producer_used_without_replacement=True,original_table_il_producer_verified=True)
+        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_table_producer_used_without_replacement=True,original_table_il_producer_verified=True,active_table_native_identity_verified=True,padded_table_output_invariance_verified=True)
     except Exception as ex:
         result["failure_type"]=type(ex).__name__
         if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)

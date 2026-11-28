@@ -50,4 +50,20 @@ class Controls(unittest.TestCase):
         p=a.table_source_diagnostics("","protected Texture2D table;",a.digest(b"table"))
         self.assertEqual(p["table_property_declaration_count"],0)
         self.assertEqual(p["table_property_getter_hash"],"")
+    def test_padded_table_requires_gpu_control(self):
+        row=dict(resolution=32,seed=5,original_table_width=64,original_table_height=8,original_table_mips=1,
+                 original_table_graphics_format="R32G32B32A32_SFloat",original_table_native_words=2048,
+                 reference_table_native_words=2048,table_active_words=1280,table_padding_words=768,
+                 table_active_word_differences=0,table_native_differences=192,table_padding_word_differences=192,
+                 padding_control_executed=True,padding_control_pixel_differences=0,sentinel_copy_checks=7,sentinel_mismatch_words=0)
+        self.assertEqual(a.table_extent_contract(row),3)
+        for key,bad in (("table_active_word_differences",1),("padding_control_executed",False),("padding_control_pixel_differences",1),("table_padding_word_differences",0)):
+            with self.assertRaises(ValueError):a.table_extent_contract(dict(row,**{key:bad}))
+    def test_unpadded_table_requires_no_padding_claim(self):
+        row=dict(resolution=256,seed=8,original_table_width=512,original_table_height=8,original_table_mips=1,
+                 original_table_graphics_format="R16G16B16A16_SFloat",original_table_native_words=8192,
+                 reference_table_native_words=8192,table_active_words=8192,table_padding_words=0,
+                 table_active_word_differences=0,table_native_differences=0,table_padding_word_differences=0,
+                 padding_control_executed=False,padding_control_pixel_differences=0,sentinel_copy_checks=5,sentinel_mismatch_words=0)
+        self.assertEqual(a.table_extent_contract(row),0)
 if __name__=="__main__":unittest.main()

@@ -1,4 +1,4 @@
-name: GT G4 original FFT dispatch IL property producer and operand diagnostics (NO PLAYER)
+name: GT G4 original FFT dispatch actual table extent and padding control (NO PLAYER)
 # Actual original component array and candidate GUID identity, not runtime water proof.
 on:
   workflow_dispatch:
