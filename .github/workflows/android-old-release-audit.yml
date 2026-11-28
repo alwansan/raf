@@ -1,0 +1,22 @@
+name: RAFT isolated historical release admission
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-release-audit.yml'
+      - 'qa/old_release_audit.sh'
+permissions:
+  contents: read
+jobs:
+  inspect-published-apk:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify only the pinned published APK and release metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash qa/old_release_audit.sh
