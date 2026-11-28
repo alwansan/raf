@@ -1,0 +1,116 @@
+{
+  "run": 46200489786,
+  "job": 141151338944,
+  "head": "f81f95471854ca7931ac8f9db7f75ed1a625d84c",
+  "conclusion": "success",
+  "guard": {
+    "run": 46200489733,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46200489777,
+    "conclusion": "success"
+  },
+  "synthetic_tests_passed": 5,
+  "artifact": {
+    "id": 15284618863,
+    "name": "gt-fft-caller-il-safe",
+    "bytes": 1316,
+    "digest": "sha256:128b1efac56f79b8577cc29808c47abe6be785e458c2fdca79cd057f20d6d338",
+    "archive_bytes_not_downloaded": true
+  },
+  "receipt": {
+    "status": "OBSERVED_ORIGINAL_FFT_CALLER_IL",
+    "run_id": "46200489786-1",
+    "assembly_sha256": "0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e",
+    "component_type_identity_sha256": "cb4d4c048bb81a9c6260539769f50e73b91b44ae5d6ccc048038d342154ed687",
+    "serialized_array_field_sha256": "44d311661c7a78efd13c90f0a556b21b538c0b223554eb1332cc29958c765f8b",
+    "original_component_array_field_type_matched": true,
+    "field_read_methods": [
+      {
+        "method_sha256": "56aaabafce6963b311a6c2607f0b57677aaeb3d07cf2afff175c8694dacbdc73",
+        "returns_compute_shader": true,
+        "array_element_loads": 2
+      }
+    ],
+    "asset_literal_methods": [
+      "e7764d71980478df9871baac9570fce7c106e89c214307a6312c24a9a8ed9aba"
+    ],
+    "asset_literal_compute_return_calls": [
+      {
+        "caller_sha256": "e7764d71980478df9871baac9570fce7c106e89c214307a6312c24a9a8ed9aba",
+        "caller_type_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "target_sha256": "56aaabafce6963b311a6c2607f0b57677aaeb3d07cf2afff175c8694dacbdc73",
+        "target_owner_sha256": "cb4d4c048bb81a9c6260539769f50e73b91b44ae5d6ccc048038d342154ed687",
+        "il_offset": 17,
+        "opcode": "Callvirt",
+        "kind": "compute_return"
+      }
+    ],
+    "component_field_reachability_paths": [
+      [
+        "e7764d71980478df9871baac9570fce7c106e89c214307a6312c24a9a8ed9aba",
+        "56aaabafce6963b311a6c2607f0b57677aaeb3d07cf2afff175c8694dacbdc73"
+      ]
+    ],
+    "constructor_caller_reachability_paths": [],
+    "exact_constructor_sites": [
+      {
+        "caller_sha256": "4e256c0095c4b13195b501b890eb5a55cf59fb97b09a05e6c49d98f92693407d",
+        "caller_type_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "target_sha256": "001c28b7b4a6fa75ead39418a2317a90df655414a83b6a524c088e07788fe16c",
+        "target_owner_sha256": "91e20ebb758dba6672a44996fdfe81ed1a995daa1321dd387cf37eccfbc7a8ab",
+        "il_offset": 89,
+        "opcode": "Newobj",
+        "kind": "newobj_exact"
+      }
+    ],
+    "exact_dispatch_sites": [],
+    "declared_base_dispatch_sites": [
+      {
+        "caller_sha256": "8e38ae09d8d734f040606af0380cbc951903f31b9fe15553cc54fe04e84bf15e",
+        "caller_type_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "target_sha256": "f153af25a9940e5452d073f228447cc1935f1011776e3043d12fedb62efc9021",
+        "target_owner_sha256": "80d242959e7b02bb5071ce9c0fe3233fe0f362181a9a8d55e060dd7a0d4c5506",
+        "il_offset": 64,
+        "opcode": "Callvirt",
+        "kind": "virtual_base_candidate"
+      },
+      {
+        "caller_sha256": "8e38ae09d8d734f040606af0380cbc951903f31b9fe15553cc54fe04e84bf15e",
+        "caller_type_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "target_sha256": "f153af25a9940e5452d073f228447cc1935f1011776e3043d12fedb62efc9021",
+        "target_owner_sha256": "80d242959e7b02bb5071ce9c0fe3233fe0f362181a9a8d55e060dd7a0d4c5506",
+        "il_offset": 83,
+        "opcode": "Callvirt",
+        "kind": "virtual_base_candidate"
+      },
+      {
+        "caller_sha256": "8e38ae09d8d734f040606af0380cbc951903f31b9fe15553cc54fe04e84bf15e",
+        "caller_type_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "target_sha256": "f153af25a9940e5452d073f228447cc1935f1011776e3043d12fedb62efc9021",
+        "target_owner_sha256": "80d242959e7b02bb5071ce9c0fe3233fe0f362181a9a8d55e060dd7a0d4c5506",
+        "il_offset": 598,
+        "opcode": "Callvirt",
+        "kind": "virtual_base_candidate"
+      }
+    ],
+    "base_dispatch_signature_candidates": [
+      "f153af25a9940e5452d073f228447cc1935f1011776e3043d12fedb62efc9021"
+    ],
+    "dispatch_method_sha256": "b20dfa18890babff8096f3e9cd5f8e463449403bb3d842e51510a1b20a289117",
+    "compute_settexture_sites": 6,
+    "compute_dispatch_sites": 2,
+    "structural_component_to_caller_path_observed": true,
+    "original_scene_loaded": false,
+    "receiver_runtime_type_verified": false,
+    "asset_argument_dataflow_verified": false,
+    "original_water_caller_executed": false,
+    "original_managed_half_dispatch_verified": false,
+    "all_four_format_runtime_selection_verified": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}

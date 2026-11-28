@@ -5,7 +5,7 @@ using System.Text.Json;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
-internal static class Program
+internal static partial class Program
 {
     const string AssemblySha="0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e";
     const string ComponentHash="cb4d4c048bb81a9c6260539769f50e73b91b44ae5d6ccc048038d342154ed687";
@@ -165,6 +165,8 @@ internal static class Program
     {
         try{
             if(args.Length==1&&args[0]=="--self-test")return SelfTest();
+            if(args.Length==1&&args[0]=="--flow-self-test")return FlowSelfTest();
+            if(args.Length==4&&args[0]=="--flow")return FlowScan(args[1],args[2],args[3]);
             if(args.Length==3)return Scan(args[0],args[1],args[2]);
             return 2;
         }catch(Exception ex){
