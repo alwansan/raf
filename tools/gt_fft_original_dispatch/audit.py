@@ -96,10 +96,11 @@ def table_source_diagnostics(dx,gpu,field_hash):
     texts=(dx,gpu)
     names={x for text in texts for x in re.findall(r"\b[A-Za-z_]\w*\b",calls.mask_noncode(text)) if digest(x.encode())==field_hash}
     need(len(names)==1,"table_field_source_identity")
-    name=next(iter(names));decl=[];assigns=0;constructors=0;fmt=set()
+    name=next(iter(names));decl=[];assigns=0;constructors=0;fmt=set();properties=0
     for text in texts:
         masked=calls.mask_noncode(text)
         decl.extend(re.findall(r"\b(Texture2D|Texture|RenderTexture)\s+"+re.escape(name)+r"\s*(?:;|=)",masked))
+        properties+=len(re.findall(r"\b(?:UnityEngine\s*\.\s*)?Texture2D\s+"+re.escape(name)+r"\s*(?:\{|=>)",masked))
         for m in re.finditer(r"\b"+re.escape(name)+r"\s*=(?!=)\s*",masked):
             assigns+=1
             start=m.end()
@@ -110,7 +111,8 @@ def table_source_diagnostics(dx,gpu,field_hash):
                 for arg in args:
                     fmt.update(re.findall(r"\bTextureFormat\s*\.\s*(RGBAFloat|RGBAHalf)\b",arg))
     return dict(table_field_source_found=True,table_field_declaration_kinds=sorted(set(decl)),table_assignment_count=assigns,
-                table_texture_constructor_count=constructors,table_constructor_formats=sorted(fmt))
+                table_texture_constructor_count=constructors,table_constructor_formats=sorted(fmt),
+                table_property_declaration_count=properties,table_property_getter_hash=digest(("get_"+name).encode()) if properties==1 else "")
 
 def stage(source,managed,dest,cache_stage,run_id):
     s=json.loads(cache_stage.read_text())
@@ -125,6 +127,7 @@ def stage(source,managed,dest,cache_stage,run_id):
     gpu=cache.read_unique(managed,"GpuFFT")
     cache.formats.analyze(gpu)
     td=table_source_diagnostics(dx,gpu,c["table_field_hash"])
+    c.update(table_property_declaration_count=td["table_property_declaration_count"],table_property_getter_hash=td["table_property_getter_hash"])
     ns=cache.prev.mono.NAMESPACE.findall(util)
     need(len(ns)<=1,"utility_namespace")
     cfg.update(dispatch_contract=c,utility_type=(ns[0]+"." if ns else "")+"ButterflyFFTUtility",
@@ -162,9 +165,11 @@ def verify(dest,s,outcome,run_id):
             n=(2*want["resolution"])**2
             need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
             need(got["original_table_il_producer_verified"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["sentinel_copy_checks"]==5 and got["original_input_unchanged"],"original_table_and_fixture_identity")
-            need(got["original_table_origin"] in ("instance_field","static_field","original_local_factory"),"original_table_origin")
+            need(got["original_table_origin"] in ("instance_field","static_field","original_local_factory","original_property_getter"),"original_table_origin")
             if got["original_table_origin"]=="original_local_factory":
                 need(cfg["dispatch_contract"]["table_source_kind"]=="local_zero_arg_factory" and j["il_table_factory_hash"]==cfg["dispatch_contract"]["table_factory_hash"] and j["il_table_local_store_count"]==1 and got["original_table_factory_invocations"]==2 and got["original_table_factory_reused_object"],"original_local_factory")
+            elif got["original_table_origin"]=="original_property_getter":
+                need(cfg["dispatch_contract"]["table_property_declaration_count"]==1 and j["il_table_factory_hash"]==cfg["dispatch_contract"]["table_property_getter_hash"] and j["il_table_property_metadata_verified"] and got["original_table_factory_invocations"]==2 and got["original_table_factory_reused_object"],"original_property_getter")
             else:need(got["original_table_field_found"] and got["original_table_factory_invocations"]==0,"original_table_field")
             need(got["compared_pixels"]==n and got["original_written_pixels"]==n and got["reference_written_pixels"]==n and got["raw_bit_differences"]==0 and got["nonfinite_components"]==0,"final_numeric_parity")
             need(got["wrong_order_pixel_differences"]>0,"wrong_order_control")

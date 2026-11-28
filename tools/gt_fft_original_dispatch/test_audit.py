@@ -41,4 +41,13 @@ class Controls(unittest.TestCase):
     def test_local_table_reassignment_refused(self):
         p=a.dispatch_contract(FIXTURE.replace("    s.SetTexture(k,", "    Texture2D table = GetTable(); table = Other();\n    s.SetTexture(k,",1))
         self.assertEqual(p["table_source_kind"],"local_unresolved")
+    def test_property_declaration_and_getter_hash(self):
+        p=a.table_source_diagnostics("void F(){s.SetTexture(0, \"_ButterflyTex\", table);}",
+                                     "protected Texture2D table {get {return held;}}",a.digest(b"table"))
+        self.assertEqual(p["table_property_declaration_count"],1)
+        self.assertEqual(p["table_property_getter_hash"],a.digest(b"get_table"))
+    def test_field_is_not_property(self):
+        p=a.table_source_diagnostics("","protected Texture2D table;",a.digest(b"table"))
+        self.assertEqual(p["table_property_declaration_count"],0)
+        self.assertEqual(p["table_property_getter_hash"],"")
 if __name__=="__main__":unittest.main()

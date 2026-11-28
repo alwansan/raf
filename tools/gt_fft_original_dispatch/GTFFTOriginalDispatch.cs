@@ -32,7 +32,7 @@ public static class GTFFTOriginalDispatch
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Parameter {public string kind,role,name_hash;}
-    [Serializable] sealed class Contract {public string method_hash,method_body_sha256,table_field_hash,table_source_kind,table_factory_hash;public Parameter[] parameters;public int table_local_declaration_count,table_local_assignment_count;public bool source_target_alias,original_cache_retrieve_in_body,two_pass_resource_flow_verified;}
+    [Serializable] sealed class Contract {public string method_hash,method_body_sha256,table_field_hash,table_source_kind,table_factory_hash,table_property_getter_hash;public Parameter[] parameters;public int table_local_declaration_count,table_local_assignment_count,table_property_declaration_count;public bool source_target_alias,original_cache_retrieve_in_body,two_pass_resource_flow_verified;}
     [Serializable] sealed class Expected {
         public string run_id,type_name,base_name,selector_hash,seed_hash,two_hash,high_hash,assembly_sha,compute_sha,meta_sha;
         public string cache_field_hash,cache_retrieve_hash,allocator_name_hash;
@@ -51,7 +51,8 @@ public static class GTFFTOriginalDispatch
         public string[] il_cache_call_shapes=new string[0];
         public int il_table_binding_count,il_table_local_store_count,il_table_local_load_count;
         public string il_table_producer_kind="",il_table_factory_hash="",il_table_field_name_hash="";
-        public bool il_table_producer_verified;
+        public bool il_table_producer_verified,il_table_property_metadata_verified;
+        public string[] il_set_texture_operand_shapes=new string[0];
         public List<Case> cases=new List<Case>();
     }
     const BindingFlags Declared=BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
@@ -316,21 +317,42 @@ public static class GTFFTOriginalDispatch
         return -1;
     }
     static bool IsCall(Inst i){return i.op==OpCodes.Call||i.op==OpCodes.Callvirt;}
+    static string OperandShape(MethodInfo owner,Inst i){
+        string op=i.op.Name;
+        if(i.op==OpCodes.Ldstr){
+            string s=owner.Module.ResolveString(i.operand);
+            return op+":"+(s=="_ButterflyTex"?"butterfly":s=="_SourceTex"?"source":s=="_TargetTex"?"target":"other");
+        }
+        if(i.op==OpCodes.Ldfld||i.op==OpCodes.Ldsfld){
+            var f=owner.Module.ResolveField(i.operand);
+            return op+":"+Sha(f.Name)+":"+(f.FieldType==typeof(Texture2D)?"Texture2D":f.FieldType==typeof(RenderTexture)?"RenderTexture":"other");
+        }
+        if(IsCall(i)){
+            var m=owner.Module.ResolveMethod(i.operand);
+            var mi=m as MethodInfo;
+            return op+":"+Sha(m.Name)+":"+(mi!=null&&mi.ReturnType==typeof(Texture2D)?"Texture2D":mi!=null&&mi.ReturnType==typeof(RenderTexture)?"RenderTexture":"other")+":"+m.GetParameters().Length;
+        }
+        return op;
+    }
     static TableProducer ResolveTableProducer(Type t,Assembly asm,MethodInfo dispatch,Contract c,Receipt r){
         var il=Decode(dispatch);
-        var consumers=new List<int>();
+        var consumers=new List<int>();var shapes=new List<string>();
         for(int n=2;n<il.Count;n++){
             if(!IsCall(il[n]))continue;
             var method=dispatch.Module.ResolveMethod(il[n].operand) as MethodInfo;
             if(method==null||method.DeclaringType!=typeof(ComputeShader)||method.Name!="SetTexture")continue;
-            // Literal resource name, then precisely one local/static field
-            // load or the this+instance-field load; no arbitrary expression.
+            Need(shapes.Count<6);
+            shapes.Add(String.Join("|",il.Skip(Math.Max(0,n-9)).Take(Math.Min(n,9)).Select(x=>OperandShape(dispatch,x))));
+            // Require the actual three-argument string overload.
+            var ps=method.GetParameters();
+            if(ps.Length!=3||ps[0].ParameterType!=typeof(int)||ps[1].ParameterType!=typeof(string)||ps[2].ParameterType!=typeof(Texture))continue;
             int literal=-1;
             if(il[n-2].op==OpCodes.Ldstr)literal=n-2;
-            else if(n>=3&&il[n-3].op==OpCodes.Ldstr&&il[n-2].op==OpCodes.Ldarg_0&&il[n-1].op==OpCodes.Ldfld)literal=n-3;
+            else if(n>=3&&il[n-3].op==OpCodes.Ldstr&&il[n-2].op==OpCodes.Ldarg_0&&(il[n-1].op==OpCodes.Ldfld||IsCall(il[n-1])))literal=n-3;
             if(literal<0||dispatch.Module.ResolveString(il[literal].operand)!="_ButterflyTex")continue;
             consumers.Add(n-1);
         }
+        r.il_set_texture_operand_shapes=shapes.ToArray();
         r.il_table_binding_count=consumers.Count;Need(consumers.Count==2);
         var first=il[consumers[0]];var second=il[consumers[1]];
         if(first.op==OpCodes.Ldfld||first.op==OpCodes.Ldsfld){
@@ -341,6 +363,24 @@ public static class GTFFTOriginalDispatch
             if(!field.IsStatic)Need(field.DeclaringType.IsAssignableFrom(t)&&consumers.All(i=>i>=1&&il[i-1].op==OpCodes.Ldarg_0));
             r.il_table_field_name_hash=Sha(field.Name);r.il_table_producer_kind=field.IsStatic?"static_field":"instance_field";
             r.il_table_producer_verified=true;return new TableProducer{field=field,kind=r.il_table_producer_kind};
+        }
+        if(IsCall(first)){
+            Need(IsCall(second)&&first.operand==second.operand);
+            var getter=dispatch.Module.ResolveMethod(first.operand) as MethodInfo;
+            Need(getter!=null&&getter.DeclaringType.Assembly==asm&&!getter.IsGenericMethod&&getter.GetParameters().Length==0&&getter.ReturnType==typeof(Texture2D)&&getter.GetMethodBody()!=null);
+            r.il_table_factory_hash=Sha(getter.Name);
+            r.il_table_producer_kind="original_property_getter";
+            Need(c.table_property_declaration_count==1&&r.il_table_factory_hash==c.table_property_getter_hash);
+            // Verify actual PropertyInfo -> exact getter metadata, rather
+            // than treating an arbitrary similarly-named method as a getter.
+            var props=getter.DeclaringType.GetProperties(BindingFlags.DeclaredOnly|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.Instance)
+                .Where(p=>Sha(p.Name)==c.table_field_hash&&p.PropertyType==typeof(Texture2D)&&p.GetIndexParameters().Length==0)
+                .Where(p=>{var g=p.GetGetMethod(true);return g!=null&&g.Module==getter.Module&&g.MetadataToken==getter.MetadataToken;}).ToArray();
+            Need(props.Length==1);
+            Need(getter.IsStatic?consumers.All(i=>i>=1&&il[i-1].op==OpCodes.Ldstr):
+                getter.DeclaringType.IsAssignableFrom(t)&&consumers.All(i=>i>=2&&il[i-1].op==OpCodes.Ldarg_0&&il[i-2].op==OpCodes.Ldstr));
+            r.il_table_property_metadata_verified=true;r.il_table_producer_verified=true;
+            return new TableProducer{factory=getter,kind=r.il_table_producer_kind};
         }
         int local=LocalIndex(first,false);Need(local>=0&&LocalIndex(second,false)==local);
         var body=dispatch.GetMethodBody();

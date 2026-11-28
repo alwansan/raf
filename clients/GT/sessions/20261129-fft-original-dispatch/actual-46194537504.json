@@ -1,0 +1,116 @@
+{
+  "run": 46194537504,
+  "job": 141132645982,
+  "head": "7f98ed6d6c2446c3435c0963154cc7e6d506b9ae",
+  "conclusion": "failure",
+  "guard": {
+    "run": 46194537485,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46194537481,
+    "conclusion": "success"
+  },
+  "source_free_tests_passed": 44,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "assembly_sha256": "0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e",
+    "candidate_meta_sha256": "7ac79785350d1e3066b8f589d24c93a4ad43da27708d1181e572294d6bf4c79f",
+    "candidate_sha256": "ffb6df91135f222397ecc660e3dea64e2f6e453c669d4b446d9cbb11bd097994",
+    "case_count": 5,
+    "diagnostic_format": "ARGBFloat",
+    "expected_sha256": "6cea38a5108070e43500b8853abe286187d942fc503707d08fa9d12e4389a475",
+    "original_compiled_slots_authenticated": 20,
+    "original_dispatch_contract": {
+      "method_body_sha256": "05d0d959a94721389cdaf98e5973632ab9729f7dd79c1bfaef47967bc171b5a9",
+      "method_hash": "1e992daf939c618a35e2d9a90d8071ac6fc88dddbe74dec13ca94d5bb9b9144c",
+      "original_cache_retrieve_in_body": false,
+      "parameters": [
+        {
+          "kind": "Texture",
+          "name_hash": "a0b04eaca76db465982af821d6a304c3b904a7f13d6a9704d135aa07b3f1f6c2",
+          "role": "input"
+        },
+        {
+          "kind": "RenderTexture",
+          "name_hash": "34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c",
+          "role": "output"
+        }
+      ],
+      "source_target_alias": false,
+      "table_factory_hash": "",
+      "table_field_hash": "a30f6a02eaa26200e5fef37612610be42ff953b75987d93deb645f83b0770845",
+      "table_local_assignment_count": 0,
+      "table_local_declaration_count": 0,
+      "table_source_kind": "field_or_other",
+      "two_pass_resource_flow_verified": true
+    },
+    "original_table_source_diagnostics": {
+      "table_assignment_count": 1,
+      "table_constructor_formats": [],
+      "table_field_declaration_kinds": [
+        "Texture2D"
+      ],
+      "table_field_source_found": true,
+      "table_texture_constructor_count": 0
+    },
+    "original_table_utility_pin_verified": true,
+    "production": false,
+    "run_id": "46194537504-1",
+    "status": "STAGED_ORIGINAL_DISPATCH"
+  },
+  "receipt": {
+    "XAPK": false,
+    "android_device": false,
+    "candidate_bytes_unchanged": true,
+    "editor_outcome": "failure",
+    "editor_receipt": {
+      "allocator_return_declared_texture_fields": 0,
+      "allocator_return_kind": "",
+      "allocator_return_texture_accessor_count": 0,
+      "allocator_return_type_sha256": "",
+      "assembly_name_collision": false,
+      "cases": [],
+      "constructor_il_nonempty": true,
+      "exception_category": "InvalidOperationException",
+      "failure_step": "original_table_il_producer",
+      "il_cache_call_shapes": [],
+      "il_cache_field_call_count": 0,
+      "il_methods_scanned": 0,
+      "il_original_wrapper_returning_call_count": 0,
+      "il_table_binding_count": 0,
+      "il_table_factory_hash": "",
+      "il_table_field_name_hash": "",
+      "il_table_local_load_count": 0,
+      "il_table_local_store_count": 0,
+      "il_table_producer_kind": "",
+      "il_table_producer_verified": false,
+      "il_texture_returning_call_count": 0,
+      "il_verified_allocator_routes": 0,
+      "inner_category": "",
+      "original_assembly_loaded": true,
+      "original_il_dispatch_calls": 2,
+      "original_il_set_texture_calls": 6,
+      "run_id": "46194537504-1",
+      "same_export_reference_resolved": true,
+      "started_cases": 0,
+      "status": "INCONCLUSIVE",
+      "vulkan": true
+    },
+    "failure_reason": "original_dispatch_population",
+    "failure_type": "ValueError",
+    "four_format_runtime_selection_verified": false,
+    "meta_bytes_unchanged": true,
+    "native_editor_exit": 2,
+    "native_run_marker_matched": true,
+    "original_dispatch_cases_verified": 0,
+    "original_dll_bytes_unchanged": true,
+    "original_water_caller_executed": false,
+    "production": false,
+    "run_id": "46194537504-1",
+    "status": "INCONCLUSIVE",
+    "verified_final_pixels": 0,
+    "water_rendering_verified": false
+  }
+}
