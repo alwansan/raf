@@ -1,0 +1,41 @@
+{
+  "run": 46198843477,
+  "job": 141146162309,
+  "head": "272eaffe2ff184fc6eb5639e99dd8c7523b9b95d",
+  "conclusion": "success",
+  "guard": {
+    "run": 46198843463,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46198843481,
+    "conclusion": "success"
+  },
+  "source_free_tests_passed": 6,
+  "log_summary": {
+    "complete_slots": 20,
+    "failure_reason": "",
+    "failure_type": "",
+    "phase": "complete",
+    "status": "OBSERVED_ORIGINAL_DERIVED_GLSL_HALF_STORAGE"
+  },
+  "verified_by_successful_audit_contract": {
+    "original_modules": 80,
+    "half_modules": 40,
+    "authored_compile_canaries": 4,
+    "final_spirv_patched": false
+  },
+  "artifact": {
+    "id": 15285156041,
+    "name": "gt-fft-glsl-half-safe",
+    "bytes": 10794,
+    "digest": "sha256:888aea14e367df247bc30663a7025edfb6ce150706b8ef9d7e41974ce08b1033",
+    "artifact_bytes_not_downloaded": true
+  },
+  "unity_compiled_half_storage_verified": false,
+  "dispatch_executed": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
