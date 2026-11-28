@@ -26,10 +26,13 @@ public static class GTFFTOriginalDispatch
         public bool original_table_field_found,original_table_existing,original_table_native_equal,original_table_reference_used,original_table_unchanged_after_dispatch,original_input_unchanged;
         public int original_table_width,original_table_height,original_table_mips,original_table_native_words,reference_table_native_words,table_native_differences,sentinel_copy_checks,sentinel_mismatch_words;
         public string original_table_graphics_format="",original_table_texture_format="",original_table_declared_kind="",original_table_runtime_kind="",original_table_filter_mode="",original_table_wrap_mode="";
+        public string original_table_origin="";
+        public bool original_table_il_producer_verified,original_table_factory_reused_object;
+        public int original_table_factory_invocations;
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Parameter {public string kind,role,name_hash;}
-    [Serializable] sealed class Contract {public string method_hash,method_body_sha256,table_field_hash;public Parameter[] parameters;public bool source_target_alias,original_cache_retrieve_in_body,two_pass_resource_flow_verified;}
+    [Serializable] sealed class Contract {public string method_hash,method_body_sha256,table_field_hash,table_source_kind,table_factory_hash;public Parameter[] parameters;public int table_local_declaration_count,table_local_assignment_count;public bool source_target_alias,original_cache_retrieve_in_body,two_pass_resource_flow_verified;}
     [Serializable] sealed class Expected {
         public string run_id,type_name,base_name,selector_hash,seed_hash,two_hash,high_hash,assembly_sha,compute_sha,meta_sha;
         public string cache_field_hash,cache_retrieve_hash,allocator_name_hash;
@@ -46,6 +49,9 @@ public static class GTFFTOriginalDispatch
         public string allocator_return_type_sha256="",allocator_return_kind="";
         public int allocator_return_declared_texture_fields,allocator_return_texture_accessor_count;
         public string[] il_cache_call_shapes=new string[0];
+        public int il_table_binding_count,il_table_local_store_count,il_table_local_load_count;
+        public string il_table_producer_kind="",il_table_factory_hash="",il_table_field_name_hash="";
+        public bool il_table_producer_verified;
         public List<Case> cases=new List<Case>();
     }
     const BindingFlags Declared=BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
@@ -123,9 +129,10 @@ public static class GTFFTOriginalDispatch
             int size;int arg=0;
             switch(op.OperandType){
                 case OperandType.InlineNone:size=0;break;
-                case OperandType.ShortInlineBrTarget:case OperandType.ShortInlineI:case OperandType.ShortInlineVar:
+                case OperandType.ShortInlineBrTarget:case OperandType.ShortInlineI:
                     size=1;Need(p+size<=b.Length);arg=unchecked((sbyte)b[p]);break;
-                case OperandType.InlineVar:size=2;break;
+                case OperandType.ShortInlineVar:size=1;Need(p+size<=b.Length);arg=b[p];break;
+                case OperandType.InlineVar:size=2;Need(p+size<=b.Length);arg=BitConverter.ToUInt16(b,p);break;
                 case OperandType.InlineBrTarget:case OperandType.InlineField:case OperandType.InlineI:
                 case OperandType.InlineMethod:case OperandType.InlineSig:case OperandType.InlineString:
                 case OperandType.InlineTok:case OperandType.InlineType:case OperandType.ShortInlineR:
@@ -285,6 +292,74 @@ public static class GTFFTOriginalDispatch
         Need(r.original_il_dispatch_calls==2&&r.original_il_set_texture_calls==6);
         return method;
     }
+    sealed class TableProducer {
+        public FieldInfo field;
+        public MethodInfo factory;
+        public string kind;
+        public Texture2D Read(object instance,Case v) {
+            if(field!=null)return field.GetValue(field.IsStatic?null:instance) as Texture2D;
+            Need(factory!=null);
+            v.original_table_factory_invocations++;
+            return factory.Invoke(factory.IsStatic?null:instance,null) as Texture2D;
+        }
+    }
+    static int LocalIndex(Inst i,bool store){
+        if(store){
+            if(i.op==OpCodes.Stloc_0)return 0;if(i.op==OpCodes.Stloc_1)return 1;
+            if(i.op==OpCodes.Stloc_2)return 2;if(i.op==OpCodes.Stloc_3)return 3;
+            if(i.op==OpCodes.Stloc||i.op==OpCodes.Stloc_S)return i.operand;
+        }else{
+            if(i.op==OpCodes.Ldloc_0)return 0;if(i.op==OpCodes.Ldloc_1)return 1;
+            if(i.op==OpCodes.Ldloc_2)return 2;if(i.op==OpCodes.Ldloc_3)return 3;
+            if(i.op==OpCodes.Ldloc||i.op==OpCodes.Ldloc_S)return i.operand;
+        }
+        return -1;
+    }
+    static bool IsCall(Inst i){return i.op==OpCodes.Call||i.op==OpCodes.Callvirt;}
+    static TableProducer ResolveTableProducer(Type t,Assembly asm,MethodInfo dispatch,Contract c,Receipt r){
+        var il=Decode(dispatch);
+        var consumers=new List<int>();
+        for(int n=2;n<il.Count;n++){
+            if(!IsCall(il[n]))continue;
+            var method=dispatch.Module.ResolveMethod(il[n].operand) as MethodInfo;
+            if(method==null||method.DeclaringType!=typeof(ComputeShader)||method.Name!="SetTexture")continue;
+            // Literal resource name, then precisely one local/static field
+            // load or the this+instance-field load; no arbitrary expression.
+            int literal=-1;
+            if(il[n-2].op==OpCodes.Ldstr)literal=n-2;
+            else if(n>=3&&il[n-3].op==OpCodes.Ldstr&&il[n-2].op==OpCodes.Ldarg_0&&il[n-1].op==OpCodes.Ldfld)literal=n-3;
+            if(literal<0||dispatch.Module.ResolveString(il[literal].operand)!="_ButterflyTex")continue;
+            consumers.Add(n-1);
+        }
+        r.il_table_binding_count=consumers.Count;Need(consumers.Count==2);
+        var first=il[consumers[0]];var second=il[consumers[1]];
+        if(first.op==OpCodes.Ldfld||first.op==OpCodes.Ldsfld){
+            Need(second.op==first.op&&first.operand==second.operand);
+            var field=dispatch.Module.ResolveField(first.operand);
+            Need(field!=null&&field.DeclaringType.Assembly==asm&&Sha(field.Name)==c.table_field_hash&&field.FieldType==typeof(Texture2D));
+            Need(field.IsStatic==(first.op==OpCodes.Ldsfld));
+            if(!field.IsStatic)Need(field.DeclaringType.IsAssignableFrom(t)&&consumers.All(i=>i>=1&&il[i-1].op==OpCodes.Ldarg_0));
+            r.il_table_field_name_hash=Sha(field.Name);r.il_table_producer_kind=field.IsStatic?"static_field":"instance_field";
+            r.il_table_producer_verified=true;return new TableProducer{field=field,kind=r.il_table_producer_kind};
+        }
+        int local=LocalIndex(first,false);Need(local>=0&&LocalIndex(second,false)==local);
+        var body=dispatch.GetMethodBody();
+        Need(local<body.LocalVariables.Count&&body.LocalVariables[local].LocalType==typeof(Texture2D));
+        r.il_table_producer_kind="original_local_factory";
+        r.il_table_local_load_count=il.Count(x=>LocalIndex(x,false)==local);
+        var stores=Enumerable.Range(0,il.Count).Where(n=>LocalIndex(il[n],true)==local).ToArray();
+        r.il_table_local_store_count=stores.Length;
+        Need(stores.Length==1&&stores[0]>0&&stores[0]<consumers[0]&&stores[0]<consumers[1]&&r.il_table_local_load_count==2);
+        Need(!il.Any(x=>(x.op==OpCodes.Ldloca||x.op==OpCodes.Ldloca_S)&&x.operand==local));
+        int call=stores[0]-1;Need(IsCall(il[call]));
+        var factory=dispatch.Module.ResolveMethod(il[call].operand) as MethodInfo;
+        Need(factory!=null&&factory.DeclaringType.Assembly==asm&&!factory.IsGenericMethod&&factory.GetParameters().Length==0&&factory.ReturnType==typeof(Texture2D)&&factory.GetMethodBody()!=null);
+        r.il_table_factory_hash=Sha(factory.Name);
+        Need(c.table_source_kind=="local_zero_arg_factory"&&c.table_local_declaration_count==1&&c.table_local_assignment_count==1&&r.il_table_factory_hash==c.table_factory_hash);
+        if(!factory.IsStatic)Need(call>0&&il[call-1].op==OpCodes.Ldarg_0&&factory.DeclaringType.IsAssignableFrom(t));
+        r.il_table_producer_verified=true;
+        return new TableProducer{factory=factory,kind=r.il_table_producer_kind};
+    }
     const float Sentinel=8192f;
     static uint Bits(float f){return unchecked((uint)BitConverter.SingleToInt32Bits(f));}
     static uint[] Raw(Texture t){
@@ -329,13 +404,14 @@ public static class GTFFTOriginalDispatch
     static Color[] FloatRead(Texture t){
         var req=AsyncGPUReadback.Request(t,0,TextureFormat.RGBAFloat);req.WaitForCompletion();Need(!req.hasError);return req.GetData<Color>().ToArray();
     }
-    static Texture2D ExistingTable(Type t,Assembly asm,object o,Contract c,Case v,Receipt r,string root){
-        r.failure_step="original_table_field_identity";Save(root,r);
-        Need(!String.IsNullOrEmpty(c.table_field_hash));
-        var field=OriginalField(t,c.table_field_hash,asm);
-        v.original_table_field_found=true;
-        v.original_table_declared_kind=field.FieldType==typeof(Texture2D)?"Texture2D":field.FieldType==typeof(Texture)?"Texture":field.FieldType==typeof(RenderTexture)?"RenderTexture":"other";
-        object obj=field.GetValue(o);
+    static Texture2D ExistingTable(object o,TableProducer producer,Case v,Receipt r,string root){
+        r.failure_step="original_table_producer_read";Save(root,r);
+        Need(producer!=null&&r.il_table_producer_verified);
+        v.original_table_il_producer_verified=true;
+        v.original_table_origin=producer.kind;
+        v.original_table_field_found=producer.field!=null;
+        v.original_table_declared_kind="Texture2D";
+        object obj=producer.Read(o,v);
         v.original_table_existing=obj!=null;
         v.original_table_runtime_kind=obj is Texture2D?"Texture2D":obj is RenderTexture?"RenderTexture":obj==null?"null":"other";
         var existing=obj as Texture2D;
@@ -392,11 +468,11 @@ public static class GTFFTOriginalDispatch
         for(int i=0;i<a.Length;i+=4)if(a[i]!=b[i]||a[i+1]!=b[i+1]||a[i+2]!=b[i+2]||a[i+3]!=b[i+3])count++;
         return count;
     }
-    static void ExecuteOriginalPair(Type t,Assembly asm,object o,MethodInfo method,Expected e,ComputeShader shader,Case v,Receipt r,string root){
+    static void ExecuteOriginalPair(Type t,Assembly asm,object o,MethodInfo method,TableProducer producer,Expected e,ComputeShader shader,Case v,Receipt r,string root){
         Texture2D input=null,table=null,existing=null;RenderTexture source=null,dest=null,a=null,b=null,wrongA=null,wrongB=null;
         try{
             int size=2*v.resolution;var c=e.dispatch_contract;
-            existing=ExistingTable(t,asm,o,c,v,r,root);
+            existing=ExistingTable(o,producer,v,r,root);
             r.failure_step="reference_table_generation";Save(root,r);
             table=Table(asm,t,o,e,v,existing);
             r.failure_step="original_table_native_readback";Save(root,r);
@@ -423,8 +499,9 @@ public static class GTFFTOriginalDispatch
             r.failure_step="original_output_readback";Save(root,r);
             uint[] observed=Raw(dest);Need(observed.Length==size*size*4);
             r.failure_step="original_resource_identity_after_dispatch";Save(root,r);
-            var field=OriginalField(t,c.table_field_hash,asm);
-            v.original_table_unchanged_after_dispatch=field.GetValue(o) is Texture2D same&&same==existing&&Raw(existing).SequenceEqual(originalTable);
+            var same=producer.Read(o,v);
+            v.original_table_factory_reused_object=producer.factory!=null&&same==existing;
+            v.original_table_unchanged_after_dispatch=same!=null&&same==existing&&Raw(existing).SequenceEqual(originalTable);
             v.original_input_unchanged=!c.source_target_alias&&Raw(source).SequenceEqual(initial);
             Need(v.original_table_unchanged_after_dispatch&&v.original_input_unchanged);
             // Independently issue the two documented pass calls using the
@@ -517,6 +594,8 @@ public static class GTFFTOriginalDispatch
             Need(retrieve.DeclaringType==t.BaseType&&retrieve.GetMethodBody()!=null&&retrieve.GetMethodBody().GetILAsByteArray().Length>0);
             r.failure_step="original_il_dispatch_route";
             var dispatch=DispatchMethod(t,e.dispatch_contract,r);Save(root,r);
+            r.failure_step="original_table_il_producer";Save(root,r);
+            var tableProducer=ResolveTableProducer(t,asm,dispatch,e.dispatch_contract,r);Save(root,r);
             Need(SystemInfo.supportsAsyncGPUReadback);
             foreach(var c in e.cases){
                 r.failure_step="original_constructor";r.started_cases++;Save(root,r);
@@ -543,10 +622,10 @@ public static class GTFFTOriginalDispatch
                     object cache=cacheField.GetValue(o);Need(cache!=null&&cache.GetType().Assembly==asm);
                 }
                 r.failure_step="execute_original_pair";
-                try{ExecuteOriginalPair(t,asm,o,dispatch,e,shader,v,r,root);}
+                try{ExecuteOriginalPair(t,asm,o,dispatch,tableProducer,e,shader,v,r,root);}
                 finally{r.cases.Add(v);Save(root,r);}
                 r.failure_step="final_numeric_parity";
-                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_copy_checks==5);
+                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_il_producer_verified&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_copy_checks==5);
             }
             Need(r.cases.Count==5);
             r.failure_step="";r.status="PASS";

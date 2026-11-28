@@ -19,6 +19,20 @@ sha=cache.sha
 digest=cache.digest
 write_json=cache.write_json
 
+def table_local_provenance(body,view,name):
+    # Exact lexical producer within the same original dispatch method.
+    # The runtime IL independently verifies local storage and both consumers.
+    decl=list(re.finditer(r"\b(?:UnityEngine\s*\.\s*)?Texture2D\s+"+re.escape(name)+r"\s*(?:=|;)",view))
+    writes=list(re.finditer(r"\b"+re.escape(name)+r"\s*=(?!=)\s*([^;]{1,600});",view))
+    hashes=[]
+    for m in writes:
+        rhs=body[m.start(1):m.end(1)].strip()
+        call=re.fullmatch(r"(?:this\s*\.\s*)?([A-Za-z_]\w*)\s*\(\s*\)",rhs)
+        if call:hashes.append(digest(call[1].encode()))
+    kind="local_zero_arg_factory" if len(decl)==len(writes)==len(hashes)==1 else "local_unresolved" if decl else "field_or_other"
+    return dict(table_source_kind=kind,table_local_declaration_count=len(decl),table_local_assignment_count=len(writes),
+                table_factory_hash=hashes[0] if kind=="local_zero_arg_factory" else "")
+
 def dispatch_contract(text):
     masked=calls.mask_noncode(text)
     options=[]
@@ -70,7 +84,8 @@ def dispatch_contract(text):
         args.append(dict(kind=kind,role=role,name_hash=digest(name.encode())))
     table_field="" if roles["table"] in names else digest(roles["table"].encode())
     need(bool(table_field) or any(p["role"]=="table" for p in args),"original_table_binding")
-    return dict(method_hash=digest(m[1].encode()),method_body_sha256=digest(body.encode()),parameters=args,
+    lineage=table_local_provenance(body,view,roles["table"]) if table_field else dict(table_source_kind="parameter",table_local_declaration_count=0,table_local_assignment_count=0,table_factory_hash="")
+    return dict(method_hash=digest(m[1].encode()),method_body_sha256=digest(body.encode()),parameters=args,**lineage,
                 table_field_hash=table_field,source_target_alias=roles["input"]==roles["output"],
                 two_pass_resource_flow_verified=True,original_cache_retrieve_in_body=bool(re.search(r"\bRetrieveRenderTexturesSet\s*\(",view)))
 
@@ -146,14 +161,18 @@ def verify(dest,s,outcome,run_id):
             need(all(got[k]==v for k,v in want.items()),"case_identity")
             n=(2*want["resolution"])**2
             need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
-            need(got["original_table_field_found"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["sentinel_copy_checks"]==5 and got["original_input_unchanged"],"original_table_and_fixture_identity")
+            need(got["original_table_il_producer_verified"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["sentinel_copy_checks"]==5 and got["original_input_unchanged"],"original_table_and_fixture_identity")
+            need(got["original_table_origin"] in ("instance_field","static_field","original_local_factory"),"original_table_origin")
+            if got["original_table_origin"]=="original_local_factory":
+                need(cfg["dispatch_contract"]["table_source_kind"]=="local_zero_arg_factory" and j["il_table_factory_hash"]==cfg["dispatch_contract"]["table_factory_hash"] and j["il_table_local_store_count"]==1 and got["original_table_factory_invocations"]==2 and got["original_table_factory_reused_object"],"original_local_factory")
+            else:need(got["original_table_field_found"] and got["original_table_factory_invocations"]==0,"original_table_field")
             need(got["compared_pixels"]==n and got["original_written_pixels"]==n and got["reference_written_pixels"]==n and got["raw_bit_differences"]==0 and got["nonfinite_components"]==0,"final_numeric_parity")
             need(got["wrong_order_pixel_differences"]>0,"wrong_order_control")
             count+=1;pixels+=n
             result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels
-        need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6,"original_dispatch_population")
+        need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6 and j["il_table_binding_count"]==2 and j["il_table_producer_verified"],"original_dispatch_population")
         need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
-        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_existing_table_used_without_replacement=True)
+        result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_table_producer_used_without_replacement=True,original_table_il_producer_verified=True)
     except Exception as ex:
         result["failure_type"]=type(ex).__name__
         if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)

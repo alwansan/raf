@@ -30,4 +30,15 @@ class Controls(unittest.TestCase):
         self.assertEqual(p["table_constructor_formats"],["RGBAHalf"])
     def test_table_source_diagnostics_missing_field_rejected(self):
         with self.assertRaises(ValueError):a.table_source_diagnostics("","","0"*64)
+    def test_local_table_factory_exact_lexical_lineage(self):
+        p=a.dispatch_contract(FIXTURE.replace("    s.SetTexture(k,", "    Texture2D table = GetTable();\n    s.SetTexture(k,",1))
+        self.assertEqual(p["table_source_kind"],"local_zero_arg_factory")
+        self.assertEqual(p["table_factory_hash"],a.digest(b"GetTable"))
+    def test_local_table_nonliteral_factory_refused(self):
+        p=a.dispatch_contract(FIXTURE.replace("    s.SetTexture(k,", "    Texture2D table = GetTable(index);\n    s.SetTexture(k,",1))
+        self.assertEqual(p["table_source_kind"],"local_unresolved")
+        self.assertEqual(p["table_factory_hash"],"")
+    def test_local_table_reassignment_refused(self):
+        p=a.dispatch_contract(FIXTURE.replace("    s.SetTexture(k,", "    Texture2D table = GetTable(); table = Other();\n    s.SetTexture(k,",1))
+        self.assertEqual(p["table_source_kind"],"local_unresolved")
 if __name__=="__main__":unittest.main()
