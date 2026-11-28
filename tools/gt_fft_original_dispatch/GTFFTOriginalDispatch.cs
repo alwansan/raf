@@ -30,7 +30,8 @@ public static class GTFFTOriginalDispatch
         public bool original_table_il_producer_verified,original_table_factory_reused_object;
         public int original_table_factory_invocations;
         public int table_active_words,table_padding_words,table_active_word_differences,table_padding_word_differences,padding_control_pixel_differences;
-        public bool padding_control_executed;
+        public bool padding_control_executed,output_format_exact;
+        public int output_storage_lanes;
     }
     [Serializable] sealed class SourceCall { public string name_hash; public int[] args; public string[] kinds; }
     [Serializable] sealed class Parameter {public string kind,role,name_hash;}
@@ -40,7 +41,7 @@ public static class GTFFTOriginalDispatch
         public string cache_field_hash,cache_retrieve_hash,allocator_name_hash;
         public bool allocator_source_call_matched;
         public SourceCall[] source_candidates;
-        public string utility_type;
+        public string utility_type,diagnostic_format;
         public Contract dispatch_contract;
         public Case[] cases;
     }
@@ -408,10 +409,12 @@ public static class GTFFTOriginalDispatch
         var req=AsyncGPUReadback.Request(t,0);req.WaitForCompletion();Need(!req.hasError);return req.GetData<uint>().ToArray();
     }
     static bool Finite(uint x){return (x&0x7f800000u)!=0x7f800000u;}
-    static RenderTexture Target(int size){
-        var t=new RenderTexture(size,size,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
+    static int Lanes(string fmt){Need(fmt=="ARGBFloat"||fmt=="RGFloat");return fmt=="RGFloat"?2:4;}
+    static string Storage(string fmt){return Lanes(fmt)==2?"R32G32_SFloat":"R32G32B32A32_SFloat";}
+    static RenderTexture Target(int size,string fmt){
+        var t=new RenderTexture(size,size,0,fmt=="RGFloat"?RenderTextureFormat.RGFloat:RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
         t.enableRandomWrite=true;t.filterMode=FilterMode.Point;t.wrapMode=TextureWrapMode.Clamp;
-        Need(t.Create()&&t.graphicsFormat.ToString()=="R32G32B32A32_SFloat");return t;
+        Need(t.Create()&&t.format.ToString()==fmt&&t.graphicsFormat.ToString()==Storage(fmt)&&t.enableRandomWrite&&!t.sRGB&&t.depth==0);return t;
     }
     static void DisposeTexture(UnityEngine.Object x){
         if(x is RenderTexture t)t.Release();
@@ -431,9 +434,11 @@ public static class GTFFTOriginalDispatch
     }
     static void Clear(RenderTexture t,Case v){
         // Deterministic authored sentinel upload, no GL.Clear color conversion.
-        var fixture=new Texture2D(t.width,t.height,TextureFormat.RGBAFloat,false,true);
+        int lanes=Lanes(t.format.ToString());
+        var fixture=new Texture2D(t.width,t.height,lanes==2?TextureFormat.RGFloat:TextureFormat.RGBAFloat,false,true);
         try{
-            var values=new uint[t.width*t.height*4];
+            Need(fixture.graphicsFormat==t.graphicsFormat);
+            var values=new uint[t.width*t.height*lanes];
             for(int i=0;i<values.Length;i++)values[i]=Bits(Sentinel);
             fixture.SetPixelData(values,0);fixture.Apply(false,false);
             Need(Raw(fixture).SequenceEqual(values));
@@ -515,15 +520,20 @@ public static class GTFFTOriginalDispatch
         shader.SetTexture(k,"_SourceTex",src);shader.SetTexture(k,"_ButterflyTex",table);shader.SetTexture(k,"_TargetTex",dest);
         shader.Dispatch(k,1,src.height,1);
     }
-    static int PixelDiff(uint[] a,uint[] b){
-        Need(a.Length==b.Length&&a.Length%4==0);int count=0;
-        for(int i=0;i<a.Length;i+=4)if(a[i]!=b[i]||a[i+1]!=b[i+1]||a[i+2]!=b[i+2]||a[i+3]!=b[i+3])count++;
+    static int PixelDiff(uint[] a,uint[] b,int lanes){
+        Need(a.Length==b.Length&&a.Length%lanes==0);int count=0;
+        for(int i=0;i<a.Length;i+=lanes){
+            bool different=false;
+            for(int c=0;c<lanes;c++)different|=a[i+c]!=b[i+c];
+            if(different)count++;
+        }
         return count;
     }
     static void ExecuteOriginalPair(Type t,Assembly asm,object o,MethodInfo method,TableProducer producer,Expected e,ComputeShader shader,Case v,Receipt r,string root){
         Texture2D input=null,table=null,existing=null;RenderTexture source=null,dest=null,a=null,b=null,wrongA=null,wrongB=null;
         try{
             int size=2*v.resolution;var c=e.dispatch_contract;
+            Need(e.diagnostic_format==v.format&&!c.source_target_alias);int lanes=Lanes(v.format);v.output_storage_lanes=lanes;
             existing=ExistingTable(o,producer,v,r,root);
             r.failure_step="reference_table_generation";Save(root,r);
             table=Table(asm,t,o,e,v,existing);
@@ -544,9 +554,10 @@ public static class GTFFTOriginalDispatch
             Need(v.original_table_native_equal&&(v.table_padding_words==0?v.table_padding_word_differences==0:v.table_padding_word_differences>0));
             r.failure_step="fixture_input_upload";Save(root,r);
             input=Input(size);
-            source=Target(size);Graphics.CopyTexture(input,source);
+            source=Target(size,"ARGBFloat");Graphics.CopyTexture(input,source);
             uint[] initial=Raw(input);Need(Raw(source).SequenceEqual(initial));v.input_gpu_exact=true;
-            dest=c.source_target_alias?source:Target(size);
+            dest=Target(size,v.format);v.actual_format=dest.format.ToString();v.graphics_format=dest.graphicsFormat.ToString();
+            v.output_format_exact=v.actual_format==v.format&&v.graphics_format==Storage(v.format);Need(v.output_format_exact);
             r.failure_step="fixture_target_sentinel_copy";Save(root,r);
             if(dest!=source)Clear(dest,v);
             var args=new object[c.parameters.Length];
@@ -558,7 +569,7 @@ public static class GTFFTOriginalDispatch
             r.failure_step="original_dispatch_method";Save(root,r);
             method.Invoke(o,args);v.original_method_returned=true;
             r.failure_step="original_output_readback";Save(root,r);
-            uint[] observed=Raw(dest);Need(observed.Length==size*size*4);
+            uint[] observed=Raw(dest);Need(observed.Length==size*size*lanes);
             r.failure_step="original_resource_identity_after_dispatch";Save(root,r);
             var same=producer.Read(o,v);
             v.original_table_factory_reused_object=producer.factory!=null&&same==existing;
@@ -568,21 +579,21 @@ public static class GTFFTOriginalDispatch
             // Independently issue the two documented pass calls using the
             // same imported shader, fixture bytes, and original-derived table.
             r.failure_step="reference_dispatch";Save(root,r);
-            a=Target(size);b=Target(size);wrongA=Target(size);wrongB=Target(size);
+            a=Target(size,v.format);b=Target(size,v.format);wrongA=Target(size,v.format);wrongB=Target(size,v.format);
             Clear(a,v);Clear(b,v);Clear(wrongA,v);Clear(wrongB,v);
             // Use the original field's actual texture and same original input
             // object, not an authored replacement of that texture.
             Dispatch(shader,v.first,source,existing,a);Dispatch(shader,v.first+1,a,existing,b);
             v.original_table_reference_used=true;
             uint[] reference=Raw(b);
-            Need(reference.Length==observed.Length&&initial.Length==observed.Length);
-            for(int i=0;i<observed.Length;i+=4){
+            Need(reference.Length==observed.Length&&initial.Length==size*size*4);
+            for(int i=0;i<observed.Length;i+=lanes){
                 bool ow=false,rw=false;
-                for(int j=0;j<4;j++){
+                for(int j=0;j<lanes;j++){
                     int k=i+j;
                     if(!Finite(observed[k])||!Finite(reference[k]))v.nonfinite_components++;
                     if(observed[k]!=reference[k])v.raw_bit_differences++;
-                    ow|=observed[k]!=(c.source_target_alias?initial[k]:Bits(Sentinel));
+                    ow|=observed[k]!=Bits(Sentinel);
                     rw|=reference[k]!=Bits(Sentinel);
                 }
                 if(ow)v.original_written_pixels++;
@@ -591,13 +602,14 @@ public static class GTFFTOriginalDispatch
             }
             // Alternate bank at identical workgroup width is a wrong-route
             // control. It must produce a measurably distinct final image.
-            Dispatch(shader,v.first-10,source,existing,wrongA);Dispatch(shader,v.first-9,wrongA,existing,wrongB);
-            v.wrong_order_pixel_differences=PixelDiff(reference,Raw(wrongB));
+            int alternate=v.first+(v.first<10?10:-10);
+            Dispatch(shader,alternate,source,existing,wrongA);Dispatch(shader,alternate+1,wrongA,existing,wrongB);
+            v.wrong_order_pixel_differences=PixelDiff(reference,Raw(wrongB),lanes);
             if(v.table_padding_words>0){
                 r.failure_step="padding_only_mutation_gpu_control";Save(root,r);
                 Clear(a,v);Clear(b,v);
                 Dispatch(shader,v.first,source,table,a);Dispatch(shader,v.first+1,a,table,b);
-                v.padding_control_pixel_differences=PixelDiff(reference,Raw(b));
+                v.padding_control_pixel_differences=PixelDiff(reference,Raw(b),lanes);
                 v.padding_control_executed=true;Need(v.padding_control_pixel_differences==0);
             }
         }finally{
@@ -693,7 +705,7 @@ public static class GTFFTOriginalDispatch
                 try{ExecuteOriginalPair(t,asm,o,dispatch,tableProducer,e,shader,v,r,root);}
                 finally{r.cases.Add(v);Save(root,r);}
                 r.failure_step="final_numeric_parity";
-                Need(v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_il_producer_verified&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_mismatch_words==0&&v.sentinel_copy_checks==(v.table_padding_words>0?7:5)&&(v.table_padding_words==0||v.padding_control_executed&&v.padding_control_pixel_differences==0));
+                Need(v.output_format_exact&&v.original_method_returned&&v.table_gpu_exact&&v.input_gpu_exact&&v.original_written_pixels==v.compared_pixels&&v.reference_written_pixels==v.compared_pixels&&v.compared_pixels==4*v.resolution*v.resolution&&v.raw_bit_differences==0&&v.nonfinite_components==0&&v.wrong_order_pixel_differences>0&&v.original_table_il_producer_verified&&v.original_table_native_equal&&v.original_table_reference_used&&v.original_table_unchanged_after_dispatch&&v.original_input_unchanged&&v.sentinel_mismatch_words==0&&v.sentinel_copy_checks==(v.table_padding_words>0?7:5)&&(v.table_padding_words==0||v.padding_control_executed&&v.padding_control_pixel_differences==0));
             }
             Need(r.cases.Count==5);
             r.failure_step="";r.status="PASS";

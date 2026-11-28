@@ -66,4 +66,7 @@ class Controls(unittest.TestCase):
                  table_active_word_differences=0,table_native_differences=0,table_padding_word_differences=0,
                  padding_control_executed=False,padding_control_pixel_differences=0,sentinel_copy_checks=5,sentinel_mismatch_words=0)
         self.assertEqual(a.table_extent_contract(row),0)
+    def test_wrong_same_export_base_refused(self):
+        with self.assertRaises(ValueError):a.typed_candidate(b"unrelated","RGFloat")
+        with self.assertRaises(ValueError):a.typed_candidate(b"unrelated","ARGBFloat")
 if __name__=="__main__":unittest.main()

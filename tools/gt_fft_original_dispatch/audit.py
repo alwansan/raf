@@ -1,5 +1,5 @@
 """Execute exact original two-pass managed FFT with private fixture inputs.
-ARGBFloat only: the existing same-export shader is a diagnostic format candidate.
+ARGBFloat or SHA-pinned reversible RGFloat diagnostic source variant.
 Compare against independently issued calls on the same imported shader and table.
 No original scene lifecycle, format substitution, layer replacement or player.
 """
@@ -114,11 +114,38 @@ def table_source_diagnostics(dx,gpu,field_hash):
                 table_texture_constructor_count=constructors,table_constructor_formats=sorted(fmt),
                 table_property_declaration_count=properties,table_property_getter_hash=digest(("get_"+name).encode()) if properties==1 else "")
 
-def stage(source,managed,dest,cache_stage,run_id):
+RG_ORIGINAL_BASE="94dc4000274106ae4bb2830beab88fbbbe7621fca3c750d805e5e5f185bdc8c4"
+RG_TYPED_SOURCE="a94dffa0e4c1c02f01c3c1c1814f3839df5cc75f555120987376e43d31b3ad03"
+ORIGINAL_RGBA_SOURCE="ffb6df91135f222397ecc660e3dea64e2f6e453c669d4b446d9cbb11bd097994"
+
+def typed_candidate(data,fmt):
+    need(fmt in ("ARGBFloat","RGFloat"),"diagnostic_format")
+    need(digest(data)==ORIGINAL_RGBA_SOURCE,"same_export_base_candidate")
+    if fmt=="ARGBFloat":return data
+    from tools.gt_fft_typed_dxc import audit as typed
+    need(data.startswith(typed.HEADER),"source_header")
+    base=data[len(typed.HEADER):]
+    need(digest(base)==RG_ORIGINAL_BASE,"prior_rg_base_source")
+    out=typed.modify(base,20,"RGFloat")
+    need(typed.reverse(out,20,"RGFloat")==base and digest(out)==RG_TYPED_SOURCE,"prior_rg_typed_source")
+    return out
+
+def candidate_verified(data,fmt,base_sha):
+    if fmt=="ARGBFloat":return digest(data)==base_sha==ORIGINAL_RGBA_SOURCE
+    from tools.gt_fft_typed_dxc import audit as typed
+    return fmt=="RGFloat" and digest(data)==RG_TYPED_SOURCE and digest(typed.HEADER+typed.reverse(data,20,"RGFloat"))==base_sha==ORIGINAL_RGBA_SOURCE
+
+def stage(source,managed,dest,cache_stage,run_id,fmt="ARGBFloat"):
     s=json.loads(cache_stage.read_text())
     need(s["status"]=="STAGED_ORIGINAL_CACHE" and s["run_id"]==run_id,"cache_stage")
     p=dest/"original-constructor-private.json";need(sha(p)==s["expected_sha256"],"cache_expected_identity")
     cfg=json.loads(p.read_text())
+    shader=dest/"Assets/Original.compute";meta=dest/"Assets/Original.compute.meta"
+    need(sha(shader)==s["candidate_sha256"]==cfg["compute_sha"] and sha(meta)==s["candidate_meta_sha256"]==cfg["meta_sha"],"same_export_copy")
+    candidate=typed_candidate(shader.read_bytes(),fmt)
+    if fmt=="RGFloat":shader.write_bytes(candidate)
+    cfg.update(compute_sha=sha(shader),diagnostic_format=fmt)
+    need(candidate_verified(shader.read_bytes(),fmt,s["candidate_sha256"]) and sha(meta)==s["candidate_meta_sha256"],"typed_candidate_identity")
     dx=cache.read_unique(managed,"Dx11FFT");util=cache.read_unique(managed,"ButterflyFFTUtility")
     need(digest(dx.encode())==cache.prev.water.ORIGINAL_SOURCE_SHA256["Dx11FFT"] and digest(util.encode())==numeric.PINS["ButterflyFFTUtility"],"source_pins")
     r=bindings.inspect(source,managed)
@@ -131,15 +158,16 @@ def stage(source,managed,dest,cache_stage,run_id):
     ns=cache.prev.mono.NAMESPACE.findall(util)
     need(len(ns)<=1,"utility_namespace")
     cfg.update(dispatch_contract=c,utility_type=(ns[0]+"." if ns else "")+"ButterflyFFTUtility",
-               utility_source_sha256=numeric.PINS["ButterflyFFTUtility"],cases=[x for x in cfg["cases"] if x["format"]=="ARGBFloat" and x["resolution"] in (32,64,128,256,512)])
+               utility_source_sha256=numeric.PINS["ButterflyFFTUtility"],cases=[x for x in cfg["cases"] if x["format"]==fmt and x["resolution"] in (32,64,128,256,512)])
     need(len(cfg["cases"])==5,"case_count")
     write_json(p,cfg)
     old=dest/"Assets/Editor/GTFFTOriginalCache.cs";need(old.is_file() and not old.is_symlink(),"previous_probe");old.unlink()
     shutil.copyfile(Path(__file__).with_name("GTFFTOriginalDispatch.cs"),dest/"Assets/Editor/GTFFTOriginalDispatch.cs")
     return dict(status="STAGED_ORIGINAL_DISPATCH",run_id=run_id,expected_sha256=sha(p),assembly_sha256=s["assembly_sha256"],
-                candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
+                candidate_sha256=sha(shader),same_export_base_candidate_sha256=s["candidate_sha256"],candidate_meta_sha256=s["candidate_meta_sha256"],
+                reversible_typed_rg_source_verified=fmt=="RGFloat",prior_rg_serialized_source_pin_matched=fmt=="RGFloat",
                 original_compiled_slots_authenticated=20,original_dispatch_contract=c,original_table_utility_pin_verified=True,original_table_source_diagnostics=td,
-                case_count=5,diagnostic_format="ARGBFloat",android_device=False,production=False,XAPK=False)
+                case_count=5,diagnostic_format=fmt,android_device=False,production=False,XAPK=False)
 
 def table_extent_contract(row):
     n=row["resolution"];stages=row["seed"];width=row["original_table_width"];height=row["original_table_height"]
@@ -163,7 +191,9 @@ def verify(dest,s,outcome,run_id):
     try:
         need(s["status"]=="STAGED_ORIGINAL_DISPATCH" and s["run_id"]==run_id,"stage")
         p=dest/"original-constructor-private.json";need(sha(p)==s["expected_sha256"],"expected")
-        cfg=json.loads(p.read_text())
+        cfg=json.loads(p.read_text());fmt=s["diagnostic_format"]
+        need(cfg["diagnostic_format"]==fmt and all(x["format"]==fmt for x in cfg["cases"]),"format_case_population")
+        result.update(diagnostic_format=fmt,candidate_reversal_verified=candidate_verified((dest/"Assets/Original.compute").read_bytes(),fmt,s["same_export_base_candidate_sha256"]))
         result.update(original_dll_bytes_unchanged=sha(dest/"original-managed-private.dll")==s["assembly_sha256"]==cfg["assembly_sha"],
                       candidate_bytes_unchanged=sha(dest/"Assets/Original.compute")==s["candidate_sha256"],
                       meta_bytes_unchanged=sha(dest/"Assets/Original.compute.meta")==s["candidate_meta_sha256"])
@@ -179,6 +209,7 @@ def verify(dest,s,outcome,run_id):
         for got,want in zip(rows,cfg["cases"]):
             need(all(got[k]==v for k,v in want.items()),"case_identity")
             n=(2*want["resolution"])**2
+            need(got["output_format_exact"] and got["output_storage_lanes"]==(2 if fmt=="RGFloat" else 4) and got["actual_format"]==fmt and got["graphics_format"]==("R32G32_SFloat" if fmt=="RGFloat" else "R32G32B32A32_SFloat"),"output_format")
             need(got["original_method_returned"] and got["original_table_utility_executed"] and got["original_table_encoder_executed"] and got["table_gpu_exact"] and got["input_gpu_exact"] and got["original_selector_verified"],"managed_execution")
             need(got["original_table_il_producer_verified"] and got["original_table_existing"] and got["original_table_native_equal"] and got["original_table_reference_used"] and not got["original_table_field_seeded"] and got["original_table_unchanged_after_dispatch"] and got["original_input_unchanged"],"original_table_and_fixture_identity")
             padding=table_extent_contract(got)
@@ -193,7 +224,7 @@ def verify(dest,s,outcome,run_id):
             count+=1;pixels+=n;padded+=int(padding>0)
             result["original_dispatch_cases_verified"]=count;result["verified_final_pixels"]=pixels;result["padding_control_cases_verified"]=padded
         need(j["status"]=="PASS" and count==5 and j["original_assembly_loaded"] and j["same_export_reference_resolved"] and j["vulkan"] and j["original_il_dispatch_calls"]==2 and j["original_il_set_texture_calls"]==6 and j["il_table_binding_count"]==2 and j["il_table_producer_verified"],"original_dispatch_population")
-        need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
+        need(all(result[k] for k in ("original_dll_bytes_unchanged","candidate_bytes_unchanged","meta_bytes_unchanged","native_run_marker_matched","candidate_reversal_verified")) and result["native_editor_exit"]==0 and outcome=="success","editor_boundary")
         result.update(status="OBSERVED_ORIGINAL_MANAGED_DISPATCH",original_two_pass_method_executed=True,diagnostic_same_shader_final_numeric_parity=True,original_table_producer_used_without_replacement=True,original_table_il_producer_verified=True,active_table_native_identity_verified=True,padded_table_output_invariance_verified=True)
     except Exception as ex:
         result["failure_type"]=type(ex).__name__
@@ -203,10 +234,10 @@ def verify(dest,s,outcome,run_id):
 def main():
     p=argparse.ArgumentParser();p.add_argument("action",choices=("stage","verify"))
     for k in ("source","managed","dest","cache-stage","stage-report","out"):p.add_argument("--"+k,type=Path)
-    p.add_argument("--run-id",required=True);p.add_argument("--outcome",default="")
+    p.add_argument("--run-id",required=True);p.add_argument("--outcome",default="");p.add_argument("--format",choices=("ARGBFloat","RGFloat"),default="ARGBFloat")
     a=p.parse_args()
     if a.action=="stage":
-        try:result=stage(a.source,a.managed,a.dest,a.cache_stage,a.run_id)
+        try:result=stage(a.source,a.managed,a.dest,a.cache_stage,a.run_id,a.format)
         except Exception as ex:
             result=dict(status="INCONCLUSIVE",run_id=a.run_id,failure_type=type(ex).__name__,android_device=False,production=False,XAPK=False)
             if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):result["failure_reason"]=str(ex)
