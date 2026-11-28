@@ -1,0 +1,1299 @@
+{
+  "run": 46198016290,
+  "job": 141143559922,
+  "head": "019c4971142802ec716704119661028d51aae682",
+  "conclusion": "failure",
+  "guard": {
+    "run": 46198016236,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46198016248,
+    "conclusion": "success"
+  },
+  "receipt": {
+    "XAPK": false,
+    "android_device": false,
+    "bundle_loaded": false,
+    "control_modules": [
+      {
+        "module": {
+          "bytes": 1088,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "sha256": "f059b028a30afb7ba80aa62d3011505c0bd8edb41e4f82a46509ec9bf011242b",
+          "validator_exit": 0
+        },
+        "slot": -1,
+        "storage_enum": 6
+      }
+    ],
+    "control_source_unchanged": true,
+    "control_storage_matches": false,
+    "dispatch_executed": false,
+    "editor_outcome": "success",
+    "editor_receipt": {
+      "bundle_sha256": [
+        "7730a5f1011ebbaa7d5c9c4030eb07accd7e0adc1a674ca99cc620b0f43af92d",
+        "c702a50a1cf26de3bc1944519a82c1d7f1a72945b160527b2e13bb22470d6e80"
+      ],
+      "control_compile_errors": 0,
+      "control_registered": true,
+      "exception_category": "",
+      "format": "RGHalf",
+      "original_compile_errors": 0,
+      "phase": "complete",
+      "registered_kernels": 20,
+      "run_id": "46198016290-1",
+      "same_export_reference": true,
+      "source_identity_verified": true,
+      "status": "BUILT",
+      "vulkan_only": true
+    },
+    "failure_reason": "explicit_half_storage_not_emitted",
+    "failure_type": "ValueError",
+    "format": "RGHalf",
+    "meta_unchanged": true,
+    "native_editor_exit": 0,
+    "native_run_marker_matched": true,
+    "original_managed_dispatch_verified": false,
+    "original_modules": [
+      {
+        "module": {
+          "bytes": 6040,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "sha256": "875c9b16099943e56fa5a350ac010e88f9ac77560600063eabba00935a33c2cf",
+          "validator_exit": 0
+        },
+        "slot": 0,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 5524,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "sha256": "a764eb0478cf863206fcadecca2c30b7ea049326340c97689cfd7926ba339414",
+          "validator_exit": 0
+        },
+        "slot": 1,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 6112,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            128,
+            1,
+            1
+          ],
+          "sha256": "464bf6dc33b74d9559b61ccb5e4f15691fd6a54b6755e9433d7addf0ad9e700a",
+          "validator_exit": 0
+        },
+        "slot": 2,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 5596,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            128,
+            1,
+            1
+          ],
+          "sha256": "9e1a071dd25e4c7c9c00395ca0d9d35d17f03e62ab161fbb78b81396166a18e2",
+          "validator_exit": 0
+        },
+        "slot": 3,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 6056,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            256,
+            1,
+            1
+          ],
+          "sha256": "d336487b5502d8236c95da9ae1e44cba072ad5c5f6350899d16239c58f4ad3d6",
+          "validator_exit": 0
+        },
+        "slot": 4,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 5540,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            256,
+            1,
+            1
+          ],
+          "sha256": "ead4c8a9aa7d764e58ec9f176eb9e6e734312cec983e99308f493caf7287d313",
+          "validator_exit": 0
+        },
+        "slot": 5,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 6112,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            512,
+            1,
+            1
+          ],
+          "sha256": "6f41c93f685cfee1320b267c49c0555ec0bfea6fb791e39979adffefbeaa2406",
+          "validator_exit": 0
+        },
+        "slot": 6,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 5596,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            512,
+            1,
+            1
+          ],
+          "sha256": "1adb6fe44c4c28589f8e081ae5c5ccf0a18e9a0de43a70e545c8774f26bc66f7",
+          "validator_exit": 0
+        },
+        "slot": 7,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 6056,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            1024,
+            1,
+            1
+          ],
+          "sha256": "8edc76f4e9967db271dc5047dc7cae61bc03197a75711aa9f11c8e72a8bdd9c1",
+          "validator_exit": 0
+        },
+        "slot": 8,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 5540,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            1024,
+            1,
+            1
+          ],
+          "sha256": "23649063eda9ed228e3bd9f4db3d975613778e62efcd8e44b48bb687bed48380",
+          "validator_exit": 0
+        },
+        "slot": 9,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7212,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "sha256": "2153331350c2f89ec1d83877aff4f561e9f0aa0051c47724282e4d26cdae24dd",
+          "validator_exit": 0
+        },
+        "slot": 10,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7276,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "sha256": "038e9914f9a55dc00a7f345ea6fde9d0a400eda4959e2cf8e8bd8b2f859c3826",
+          "validator_exit": 0
+        },
+        "slot": 11,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7316,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            128,
+            1,
+            1
+          ],
+          "sha256": "b16a614981bcaed88b73fafa3e310b7c37ce3f4cfb460d126ea37e88c3ecb1e9",
+          "validator_exit": 0
+        },
+        "slot": 12,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7400,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            128,
+            1,
+            1
+          ],
+          "sha256": "833271ac058493fb640f3117135a94afa7da9741136702755f864bf221d0ff3e",
+          "validator_exit": 0
+        },
+        "slot": 13,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7228,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            256,
+            1,
+            1
+          ],
+          "sha256": "7eb664cae2e0d278e95d6a7ebb4a637bbe69eb41316fa137fb6bb2021589d300",
+          "validator_exit": 0
+        },
+        "slot": 14,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7292,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            256,
+            1,
+            1
+          ],
+          "sha256": "44c1c49980c785867eca6c9980c39ecdb7a8c9e14299a2641b97e88d0c34ddda",
+          "validator_exit": 0
+        },
+        "slot": 15,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7316,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            512,
+            1,
+            1
+          ],
+          "sha256": "a714938f4b82bccdd3a17f9947257b1a0f647e303f331ab9e01feb82f6a33ff9",
+          "validator_exit": 0
+        },
+        "slot": 16,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7400,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            512,
+            1,
+            1
+          ],
+          "sha256": "ed7dc2656718e91f209d84c6d77a57093dacde9693b55c9c1088879b74f5cea6",
+          "validator_exit": 0
+        },
+        "slot": 17,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7212,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            1024,
+            1,
+            1
+          ],
+          "sha256": "47a41ab03599ba5065b62a64115a26f3c7a75bdf09054442caf9ef866f9642b9",
+          "validator_exit": 0
+        },
+        "slot": 18,
+        "storage_enum": 6
+      },
+      {
+        "module": {
+          "bytes": 7276,
+          "generator": {
+            "tool_id": 14,
+            "tool_version": 0
+          },
+          "images": [
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 0,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 6,
+              "multisampled": 0,
+              "sampled_enum": 2,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 1,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            },
+            {
+              "access_enum": null,
+              "arrayed": 0,
+              "binding": 2,
+              "depth_enum": 2,
+              "dimension_enum": 1,
+              "format_enum": 0,
+              "multisampled": 0,
+              "sampled_enum": 1,
+              "scalar_bits": 32,
+              "scalar_kind": "float",
+              "set": 0
+            }
+          ],
+          "local_size": [
+            1024,
+            1,
+            1
+          ],
+          "sha256": "43aae34aa4a2766aa1cb26a96a03c975c343bc7946e5dc0ce0a34390fdd911b5",
+          "validator_exit": 0
+        },
+        "slot": 19,
+        "storage_enum": 6
+      }
+    ],
+    "original_storage_matches": 0,
+    "production": false,
+    "required_storage_enum": 7,
+    "run_id": "46198016290-1",
+    "source_reversal_verified": true,
+    "source_unchanged": true,
+    "status": "INCONCLUSIVE",
+    "water_rendering_verified": false
+  }
+}

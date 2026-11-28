@@ -1,0 +1,65 @@
+name: GT G4 original-derived GLSL explicit half storage compile (NO UNITY OR PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-fft-glsl-half.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-fft-glsl-half-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compile-original-storage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_FFT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_fft_glsl_half
+      - name: Install compiler tools and run source-free controls
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-cross glslang-tools spirv-tools
+          python3 -m venv "$RUNNER_TEMP/gt-fft-glsl-venv"
+          "$RUNNER_TEMP/gt-fft-glsl-venv/bin/python" -m pip install --disable-pip-version-check UnityPy==1.25.4
+          "$RUNNER_TEMP/gt-fft-glsl-venv/bin/python" -B -m unittest discover -s tools/gt_fft_glsl_half -p 'test_*.py' -v
+          mkdir -m 700 "$RUNNER_TEMP/gt-fft-glsl-safe"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-fft-glsl
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets0.assets/
+      - name: Authenticate pinned original object and compile four storage layouts per slot
+        run: |
+          set -euo pipefail
+          umask 077
+          py="$RUNNER_TEMP/gt-fft-glsl-venv/bin/python"
+          "$py" -m scripts.stage_zip2_fft_owner --zip2-checkout zip2-fft-glsl --destination "$RUNNER_TEMP/gt-fft-glsl-source/Raft_Data/sharedassets0.assets"
+          "$py" -B -m tools.gt_fft_glsl_half.audit --source "$RUNNER_TEMP/gt-fft-glsl-source/Raft_Data" --run-id "$GT_FFT_RUN_ID" --out "$RUNNER_TEMP/gt-fft-glsl-safe/actual.json"
+      - name: Publish bounded compiler evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fft-glsl-half-safe
+          path: ${{ runner.temp }}/gt-fft-glsl-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove private source staging
+        if: always()
+        run: rm -rf zip2-fft-glsl "$RUNNER_TEMP/gt-fft-glsl-source"
