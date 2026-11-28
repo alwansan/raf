@@ -1,0 +1,56 @@
+name: GT G4 original FFT possible byref IL lineage (NO UNITY OR PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-fft-caller-byref.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-fft-caller-byref-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_fft_caller_il
+            Raft/Raft_Data/Managed/Assembly-CSharp.dll
+            clients/GT/sessions/20261128-fft-same-export
+            clients/GT/sessions/20261129-fft-original-dispatch
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Authenticate same-export component and original dispatch anchors
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Raft/Raft_Data/Managed/Assembly-CSharp.dll)" = fc9d4ba920a178fdb89c970d9d772a01051dadc6
+          test "$(git hash-object clients/GT/sessions/20261128-fft-same-export/actual-46186877315.json)" = eb5ef4be06dc03137c3529185511d2210f796787
+          test "$(git hash-object clients/GT/sessions/20261129-fft-original-dispatch/actual-46197164931.json)" = c7838cfbf7e1697334fe15598d6432e3b4c66836
+          mkdir -m 700 "$RUNNER_TEMP/gt-fft-caller-safe"
+      - name: Synthetic exact token and virtual candidate rejection controls
+        run: |
+          set -euo pipefail
+          dotnet build tools/gt_fft_caller_il/Caller.csproj -c Release
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --self-test
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --flow-self-test
+      - name: Analyze exact byref slot writes and receiver field origins
+        run: |
+          set -euo pipefail
+          dotnet run --no-build -c Release --project tools/gt_fft_caller_il/Caller.csproj -- --flow Raft/Raft_Data/Managed/Assembly-CSharp.dll "$RUNNER_TEMP/gt-fft-caller-safe/actual.json" "${{ github.run_id }}-${{ github.run_attempt }}"
+      - name: Publish bounded aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fft-caller-byref-safe
+          path: ${{ runner.temp }}/gt-fft-caller-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14

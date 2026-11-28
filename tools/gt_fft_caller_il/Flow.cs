@@ -59,6 +59,17 @@ internal static partial class Program
     static string FieldKey(FieldReference f)=>Hash(f.Name)==FieldHash&&Hash(f.DeclaringType.FullName)==ComponentHash&&f.FieldType.FullName=="UnityEngine.ComputeShader[]"
         ?ArrayField:"field:"+Hash(f.FullName);
     static string CallKey(MethodReference m)=>"call:"+Hash(m.FullName);
+    static string RefSlot(MethodReference m,int parameter)=>"byref:"+Hash(m.FullName)+":"+parameter;
+    static string Address(string storage)=>"address:"+storage;
+    static string ReadAddress(string address)=>Transform(address,a=>a.StartsWith("address:field:")||a.StartsWith("address:static:")?a[8..]:Unknown);
+    static void RecordAddressStore(string address,string value,Action<string,string> emit)
+    {
+        foreach(var atom in Atoms(address))
+            if(atom.StartsWith("address:field:")||atom.StartsWith("address:static:")||atom.StartsWith("address:byref:"))
+                emit(atom[8..],value);
+    }
+    static bool DirectBody(Instruction i,MethodDefinition target)=>i.OpCode.Code==Code.Call||
+        !target.IsVirtual||target.IsFinal||target.DeclaringType.IsSealed;
     static int StackCount(StackBehaviour behavior)
     {
         string s=behavior.ToString();
@@ -83,7 +94,10 @@ internal static partial class Program
         {
             case Code.Nop: case Code.Break: return;
             case Code.Ldarg:case Code.Ldarg_S:case Code.Ldarg_0:case Code.Ldarg_1:case Code.Ldarg_2:case Code.Ldarg_3:
-                int arg=Arg(i,m);Need(arg>=0,"arg_index");s.Push(m.HasThis&&arg==0?"this":"arg:"+arg);return;
+                int arg=Arg(i,m);Need(arg>=0,"arg_index");
+                int param=arg-(m.HasThis?1:0);
+                s.Push(m.HasThis&&arg==0?"this":param>=0&&param<m.Parameters.Count&&m.Parameters[param].ParameterType.IsByReference
+                    ?Address(RefSlot(m,param)):"arg:"+arg);return;
             case Code.Ldloc:case Code.Ldloc_S:case Code.Ldloc_0:case Code.Ldloc_1:case Code.Ldloc_2:case Code.Ldloc_3:
                 s.Push(s.Locals[Local(i)]);return;
             case Code.Stloc:case Code.Stloc_S:case Code.Stloc_0:case Code.Stloc_1:case Code.Stloc_2:case Code.Stloc_3:
@@ -106,8 +120,15 @@ internal static partial class Program
                 return;
             case Code.Stsfld:
                 EdgeTo("static:"+Hash(((FieldReference)i.Operand).FullName),s.Pop());return;
-            case Code.Ldflda:case Code.Ldsflda:
-                if(op==Code.Ldflda)s.Pop();s.Push("fieldaddr");return;
+            case Code.Ldflda:
+                var addressReceiver=s.Pop();var af=(FieldReference)i.Operand;
+                s.Push(addressReceiver=="this"&&InScope(af,m.DeclaringType,types)?Address(FieldKey(af)):Unknown);return;
+            case Code.Ldsflda:s.Push(Address("static:"+Hash(((FieldReference)i.Operand).FullName)));return;
+            case Code.Ldind_Ref:case Code.Ldobj:
+                s.Push(ReadAddress(s.Pop()));return;
+            case Code.Stind_Ref:case Code.Stobj:
+                var indirectValue=s.Pop();var indirectAddress=s.Pop();
+                RecordAddressStore(indirectAddress,indirectValue,EdgeTo);return;
             case Code.Newarr:s.Pop();s.Push("array:"+id+":"+i.Offset);return;
             case Code.Ldelem_Ref:case Code.Ldelem_Any:
                 s.Pop();var arr=s.Pop();
@@ -136,11 +157,19 @@ internal static partial class Program
                     else result=Unknown;
                 }
                 if(result!="none")s.Push(result);
+                // Join callee writes to exact byref slots with the caller's
+                // tracked same-this field address. No inference for opaque
+                // receivers, virtual overrides or non-address arguments.
+                var def=ResolveLocal(target,types);
+                if(def is not null&&DirectBody(i,def)&&(obj=="this"||obj=="none"))
+                    for(int a=0;a<args.Length;a++)
+                        if(def.Parameters[a].ParameterType.IsByReference)
+                            RecordAddressStore(args[a],RefSlot(def,a),EdgeTo);
                 // Unknown by-reference side effects must not preserve local values.
                 foreach(var a in args.Append(obj).SelectMany(Atoms))
                     if(a.StartsWith("localaddr:")&&int.TryParse(a[10..],out int index)&&index>=0&&index<s.Locals.Length)s.Locals[index]=Unknown;
                 if(targetId==GetterId||targetId==CtorId||targetId==BaseDispatchId||
-                   (ResolveLocal(target,types) is not null&&target.ReturnType.FullName!="System.Void"))
+                   (def is not null&&(target.ReturnType.FullName!="System.Void"||target.Parameters.Any(p=>p.ParameterType.IsByReference)||Id(def)==CtorCallerId)))
                     outp?.Calls.Add(new(id,i.Offset,targetId,obj,args,result));
                 return;
             case Code.Calli:case Code.Jmp:throw new InvalidDataException("unsupported_indirect_call");
@@ -231,7 +260,28 @@ internal static partial class Program
         method.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
         var f=new Flow();Analyze(method,mod.Types.ToDictionary(x=>x.FullName),f);
         Need(f.Analyzed==1&&f.Edges.Count==1&&f.Edges[0].destination==FieldKey(field)&&f.Edges[0].origin=="literal:"+Hash("fixture"),"test_stack_store");
-        Console.WriteLine("GT_FFT_CALLER_FLOW_SELFTEST 6/6");return 0;
+        // Exact byref fixture: a static helper writes a constructed marker
+        // through a reference to one instance field, not another field.
+        var other=new FieldDefinition("Other",Mono.Cecil.FieldAttributes.Public,mod.TypeSystem.String);type.Fields.Add(other);
+        var assign=new MethodDefinition("Assign",Mono.Cecil.MethodAttributes.Public|Mono.Cecil.MethodAttributes.Static,mod.TypeSystem.Void);type.Methods.Add(assign);
+        assign.Parameters.Add(new ParameterDefinition(new ByReferenceType(mod.TypeSystem.String)));
+        assign.Body.Instructions.Add(Instruction.Create(OpCodes.Ldarg_0));
+        assign.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr,"ref-fixture"));
+        assign.Body.Instructions.Add(Instruction.Create(OpCodes.Stind_Ref));
+        assign.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+        var forward=new MethodDefinition("Forward",Mono.Cecil.MethodAttributes.Public,mod.TypeSystem.Void);type.Methods.Add(forward);
+        forward.Body.Instructions.Add(Instruction.Create(OpCodes.Ldarg_0));
+        forward.Body.Instructions.Add(Instruction.Create(OpCodes.Ldflda,field));
+        forward.Body.Instructions.Add(Instruction.Create(OpCodes.Call,assign));
+        forward.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+        var refs=new Flow();var types=mod.Types.ToDictionary(x=>x.FullName);
+        Analyze(assign,types,refs);Analyze(forward,types,refs);
+        var refgraph=Graph(refs.Edges);var origin="literal:"+Hash("ref-fixture");
+        Need(refs.Analyzed==2&&OriginPath(FieldKey(field),origin,refgraph).SequenceEqual(new[]{FieldKey(field),RefSlot(assign,0),origin}),"test_indirect_exact");
+        Need(OriginPath(FieldKey(other),origin,refgraph).Length==0,"test_indirect_wrong_field");
+        Need(ReadAddress(Address(FieldKey(field)))==FieldKey(field),"test_indirect_read");
+        Need(ReadAddress("opaque")==Unknown,"test_indirect_unknown_read");
+        Console.WriteLine("GT_FFT_CALLER_FLOW_SELFTEST 10/10");return 0;
     }
     static int FlowScan(string path,string output,string run)
     {
@@ -258,6 +308,12 @@ internal static partial class Program
         bool argumentOk=ctor.Length==1&&ctorPaths[0].Length>0;
         bool receiverOk=dispatch.Length==3&&dispatchPaths.All(x=>x.Length>0);
         bool complete=core&&getterOk&&lookup.Length==1&&argumentOk&&receiverOk;
+        var receiverKeys=dispatch.SelectMany(c=>Atoms(c.receiver)).ToHashSet();
+        var fieldWriters=f.Edges.Where(e=>receiverKeys.Contains(e.destination)).ToArray();
+        var ctorRelated=f.Edges.Where(e=>Atoms(e.origin).Contains(Construct)||e.method_sha256==CtorCallerId).ToArray();
+        var factoryCalls=f.Calls.Where(c=>c.target_sha256==CtorCallerId).ToArray();
+        var ctorCaller=methods.Single(m=>Id(m)==CtorCallerId);
+        var refWrites=f.Edges.Where(e=>e.destination.StartsWith("byref:")||Atoms(e.origin).Any(x=>x.StartsWith("byref:"))).ToArray();
         var safe=new{
             status=complete?"OBSERVED_ORIGINAL_FFT_POSSIBLE_STACK_LINEAGE":"INCONCLUSIVE_STACK_LINEAGE",
             run_id=run,assembly_sha256=AssemblySha,component_field_sha256=FieldHash,
@@ -266,6 +322,10 @@ internal static partial class Program
             constructor_argument_possible_lineage=argumentOk,all_three_virtual_receiver_possible_lineage=receiverOk,
             getter_returns=returns,getter_origin_paths=getterPaths,lookup_calls=lookup,constructor_calls=ctor,constructor_origin_paths=ctorPaths,
             virtual_calls=dispatch,virtual_receiver_origin_paths=dispatchPaths,
+            receiver_field_writes=fieldWriters,constructor_related_edges=ctorRelated,
+            factory_caller_sites=factoryCalls,byref_edges=refWrites,
+            constructor_factory_parameter_kinds=ctorCaller.Parameters.Select(p=>p.ParameterType.IsByReference?"byref":p.ParameterType.IsValueType?"value":"reference").ToArray(),
+            constructor_factory_return_kind=ctorCaller.ReturnType.FullName=="System.Void"?"void":ctorCaller.ReturnType.IsValueType?"value":"reference",
             storage_and_return_edges=f.Edges.Where(e=>e.origin!=Unknown).Take(600).ToArray(),
             all_edges=f.Edges.Count,reported_edges_limit=600,
             branch_feasibility_verified=false,inter_method_execution_order_verified=false,instance_alias_verified=false,
@@ -282,6 +342,8 @@ internal static partial class Program
             safe.constructor_argument_possible_lineage,safe.all_three_virtual_receiver_possible_lineage,
             safe.getter_returns,safe.getter_origin_paths,safe.lookup_calls,safe.constructor_calls,safe.constructor_origin_paths,
             safe.virtual_calls,safe.virtual_receiver_origin_paths,safe.all_edges,
+            safe.receiver_field_writes,safe.constructor_related_edges,safe.factory_caller_sites,safe.byref_edges,
+            safe.constructor_factory_parameter_kinds,safe.constructor_factory_return_kind,
             safe.branch_feasibility_verified,safe.inter_method_execution_order_verified,safe.instance_alias_verified,
             safe.receiver_runtime_type_verified,safe.asset_argument_runtime_dataflow_verified,safe.original_water_caller_executed,
             safe.water_rendering_verified,safe.android_device,safe.production,safe.XAPK}));
