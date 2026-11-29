@@ -5,11 +5,12 @@ No guessing coordinates, creating worlds, uploading screenshots or raw OCR text.
 import csv
 import io
 import json
+import os
 import re
 import subprocess
 import time
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 import old_obb_audit as audit
 import old_release_startup as startup
 import old_release_visual as visual
@@ -17,7 +18,10 @@ import old_release_lifecycle as lifecycle
 
 TARGET = "new world"
 LABELS = {TARGET, "load world", "join world", "settings", "options", "credits",
-          "exit", "quit", "play", "new game", "continue", "create world"}
+          "exit", "quit", "play", "new game", "continue", "create world",
+          "world name", "game mode", "difficulty", "allow friends to join",
+          "friendly fire", "create", "start", "cancel", "back", "normal",
+          "easy", "hard", "peaceful", "creative"}
 ANCHORS = {"load world", "join world", "settings", "options", "credits", "exit", "quit"}
 SCALE = 3
 GAP = 100
@@ -33,7 +37,7 @@ def boxes(tsv, width, height):
                 continue
             conf=float(r["conf"])
             x,y,w,h=(int(r[k]) for k in ("left","top","width","height"))
-            word=r["text"].strip().casefold()
+            word=r["text"].strip().casefold().removesuffix(":")
             if not (0<=x<x+w<=width*SCALE and w>0 and h>0):
                 continue
             offset=height*SCALE+GAP
@@ -107,6 +111,7 @@ def self_test():
         audit.require(candidate(boxes(fixture(**opts),640,320),640,320) is None,
                       "False positive: "+label)
     print("MENU_OCR_LAYOUT_CONTROLS_PASS positive=1 negative=5",flush=True)
+    interaction_self_test()
 
 
 def capture(expected):
@@ -145,6 +150,112 @@ def recognize_pair(images):
     return boxes(p.stdout.decode("utf-8",errors="replace"),w,h)
 
 
+
+FORM_ACTIONS = {"create world", "create", "start"}
+FORM_FIELDS = {"world name", "game mode", "difficulty", "allow friends to join", "friendly fire"}
+FORM_MODES = {"normal", "easy", "hard", "peaceful", "creative"}
+
+
+def stable_box(found,label,width,height):
+    if len(found)!=2 or any(len(f.get(label,[]))!=1 for f in found):
+        return None
+    a,b=(f[label][0] for f in found)
+    if any(abs(x-y)>max(4,min(width,height)//40) for x,y in zip(a,b)):
+        return None
+    x1,y1=max(a[0],b[0]),max(a[1],b[1])
+    x2,y2=min(a[2],b[2]),min(a[3],b[3])
+    return (x1,y1,x2,y2) if 0<=x1<x2<=width and 0<=y1<y2<=height and x2-x1>=5 and y2-y1>=4 else None
+
+
+def form_evidence(before,after,width,height):
+    if len(before)!=2 or len(after)!=2:
+        return dict(actions=[],fields=[],modes=[],verified=False)
+    previous=set(before[0])|set(before[1])
+    new={label for label in (FORM_ACTIONS|FORM_FIELDS|FORM_MODES)-previous
+         if stable_box(after,label,width,height)}
+    actions=sorted(new&FORM_ACTIONS)
+    fields=sorted(new&FORM_FIELDS)
+    modes=sorted(new&FORM_MODES)
+    return dict(actions=actions,fields=fields,modes=modes,
+                verified=bool(actions and (fields or len(modes)>=2)))
+
+
+def interaction_self_test():
+    def pair(*labels):
+        return [{label:[(20+40*i,20+20*i,55+40*i,32+20*i)]
+                 for i,label in enumerate(labels)} for _ in range(2)]
+    before=pair("new world","load world")
+    good=pair("world name","create world","normal")
+    audit.require(form_evidence(before,good,640,320)["verified"],"Positive form control")
+    modes=pair("create","normal","hard")
+    audit.require(form_evidence(before,modes,640,320)["verified"],"Positive mode control")
+    duplicate=pair("create world","world name")
+    duplicate[1]["create world"].append((200,200,230,214))
+    shifted=pair("create world","world name")
+    shifted[1]["world name"]=[(200,200,230,214)]
+    missing=pair("create world","world name")
+    missing[1].pop("world name")
+    for label,prior,post in [
+        ("unchanged",before,before),("action_only",before,pair("create world")),
+        ("field_only",before,pair("world name")),("duplicate_action",before,duplicate),
+        ("shifted_field",before,shifted),("single_frame",before,missing),
+        ("old_form",good,good),("one_mode",before,pair("create","normal"))]:
+        audit.require(not form_evidence(prior,post,640,320)["verified"],"False form: "+label)
+    print("MENU_FORM_CONTROLS_PASS positive=2 negative=8",flush=True)
+
+
+def crop_difference(a,b,rect):
+    hist=ImageChops.difference(a.crop(rect).convert("RGB"),b.crop(rect).convert("RGB")).histogram()
+    return sum((i%256)*n for i,n in enumerate(hist))/(3*(rect[2]-rect[0])*(rect[3]-rect[1]))
+
+
+def open_form(expected,session,prior,images,point):
+    w,h=images[0].size
+    target=stable_box(prior,TARGET,w,h)
+    anchor=stable_box(prior,"load world",w,h)
+    audit.require(target and anchor and target[3]<anchor[1],"No distinct stable New/Load World controls")
+    audit.require(not (set(prior[0])|set(prior[1])) & (FORM_ACTIONS|FORM_FIELDS),
+                  "Creation form labels already visible before the tap")
+    # OCR can take seconds. Re-read both label regions immediately before
+    # the ordinary tap to ensure they have not materially changed.
+    fresh=capture(expected)
+    audit.require(fresh.size==(w,h),"Screen changed after menu discovery")
+    regions=(target,anchor)
+    diffs=[min(crop_difference(fresh,img,rect) for img in images) for rect in regions]
+    print("MENU_PRECLICK_REGION_CHECK "+json.dumps(dict(mean_rgb_differences=diffs)),flush=True)
+    audit.require(all(d<=18 for d in diffs),"Menu label region changed before input")
+    records,access=startup.get_records()
+    audit.require(access=="readable" and lifecycle.admitted_session(records)==session,
+                  "Application session changed before tap")
+    audit.require(startup.pids()==expected and visual.surface_state()["window_focused"],
+                  "Application focus or PID changed before tap")
+    boundary=max(e["sequence"] for e in lifecycle.event_window(records,session,0))
+    rc,_=startup.command("shell","input","tap",str(point[0]),str(point[1]))
+    print("MENU_NEW_WORLD_TAP "+json.dumps(dict(rc=rc,point=point,sequence_boundary=boundary)),flush=True)
+    audit.require(rc==0,"New World tap request failed")
+    time.sleep(20)
+    a=capture(expected)
+    time.sleep(8)
+    b=capture(expected)
+    audit.require(a.size==b.size==(w,h),"Screen geometry changed after tap")
+    after=recognize_pair([a,b])
+    evidence=form_evidence(prior,after,w,h)
+    records,access=startup.get_records()
+    same_session=access=="readable" and lifecycle.admitted_session(records)==session
+    new_frames=len(lifecycle.main_frames(lifecycle.event_window(records,session,boundary))) if same_session else 0
+    foreground=startup.pids()==expected and visual.surface_state()["window_focused"]
+    report=dict(first=after[0],second=after[1],form=evidence,
+                same_session=same_session,new_main_menu_frame_windows=new_frames,
+                foreground=foreground,recognition_calls_total=2)
+    print("MENU_NEW_WORLD_FORM_OBSERVATION "+json.dumps(report,sort_keys=True),flush=True)
+    passed=bool(evidence["verified"] and same_session and new_frames>0 and foreground)
+    print("HISTORICAL_MENU_INTERACTION_GATES build=112 menu_click_requested=true "
+          f"creation_form_verified={str(passed).lower()} "
+          "create_world_requested=false world_entry_verified=false gameplay_verified=false "
+          "screenshots_published=false raw_ocr_published=false",flush=True)
+    audit.require(passed,"New World form transition not independently established")
+
+
 def observe():
     expected=startup.pids()
     audit.require(len(expected)==1,"No unique game PID")
@@ -168,3 +279,5 @@ def observe():
           "menu_click_requested=false world_entry_verified=false "
           "screenshots_published=false raw_ocr_published=false",flush=True)
     audit.require(point is not None,"No independently stable New World label in the two screens")
+    if os.environ.get("QA_MENU_OPEN_FORM")=="true":
+        open_form(expected,session,found,[a,b],point)

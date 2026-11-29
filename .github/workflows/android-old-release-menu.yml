@@ -1,4 +1,4 @@
-name: RAFT isolated historical build 112 menu action discovery
+name: RAFT isolated historical build 112 menu action and creation form observation
 on:
   push:
     branches: ['qa/android-emulator']
@@ -24,12 +24,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
           tesseract --version
-      - name: Verify release and discover visible menu label locally
+      - name: Verify release, discover visible menu action and observe creation form
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QA_STARTUP_OBSERVATION: 'true'
           QA_VISUAL_OBSERVATION: 'true'
           QA_MENU_DISCOVERY: 'true'
+          QA_MENU_OPEN_FORM: 'true'
         run: |
           export PATH="$RUNNER_TEMP/raft-menu-venv/bin:$PATH"
           bash qa/old_obb_guest.sh
