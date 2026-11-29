@@ -113,25 +113,107 @@ def self_test():
     print("MENU_OCR_LAYOUT_CONTROLS_PASS positive=1 negative=5",flush=True)
     interaction_self_test()
     stationary_touch_self_test()
+    capture_context_self_test()
 
 
-def capture(expected):
-    pre=visual.surface_state()
-    audit.require(startup.pids()==expected and pre["window_focused"] and
-                  pre["activity_resumed"] and pre["app_surfaceview_layer_count"]>0,
-                  "No verified foreground before capture")
-    p=subprocess.run(["adb","exec-out","screencap","-p"],capture_output=True,check=True,timeout=45)
-    audit.require(p.stdout.startswith(b"\x89PNG\r\n\x1a\n") and len(p.stdout)<32*1024**2,"Bad PNG")
-    with Image.open(io.BytesIO(p.stdout)) as source:
-        audit.require(source.format=="PNG" and source.width*source.height<=8_000_000,"Bad PNG dimensions")
-        source.load()
-        image=source.convert("RGB")
-    post=visual.surface_state()
-    audit.require(startup.pids()==expected and post["window_focused"] and
-                  post["activity_resumed"] and post["app_surfaceview_layer_count"]>0,
-                  "No verified foreground after capture")
-    return image
+def capture_context(expected,status,current,state):
+    if status=="running" and current!=expected:
+        return "pid_changed"
+    if status!="running":
+        return status
+    if not state["window_focused"]:
+        return "focus_unverified"
+    if not state["activity_resumed"]:
+        return "activity_not_resumed"
+    if state["app_surfaceview_layer_count"]<1:
+        return "surface_missing"
+    return "verified"
 
+
+def probe_context(expected):
+    status,current=lifecycle.pid_probe()
+    if status!="running" or current!=expected:
+        return capture_context(expected,status,current,{}),dict(pid_status=status,same_pid=current==expected)
+    state=visual.surface_state()
+    # Check the process after the window queries as well.
+    status,current=lifecycle.pid_probe()
+    reason=capture_context(expected,status,current,state)
+    return reason,dict(pid_status=status,same_pid=current==expected,
+                       window_focused=state["window_focused"],
+                       activity_resumed=state["activity_resumed"],
+                       surface_count=state["app_surfaceview_layer_count"],
+                       focus_evidence=state["focus_evidence"],
+                       focus_details=state["focus_details"],
+                       focus_command_rc=state["focus_command_rc"])
+
+
+def capture_context_self_test():
+    good=dict(window_focused=True,activity_resumed=True,app_surfaceview_layer_count=2)
+    expected={"123"}
+    cases=[
+        ("verified","running",{"123"},good),
+        ("pid_changed","running",{"124"},good),
+        ("transport_unavailable","transport_unavailable",set(),{}),
+        ("query_unavailable","query_unavailable",set(),{}),
+        ("not_running","not_running",set(),{}),
+        ("focus_unverified","running",{"123"},dict(good,window_focused=False)),
+        ("activity_not_resumed","running",{"123"},dict(good,activity_resumed=False)),
+        ("surface_missing","running",{"123"},dict(good,app_surfaceview_layer_count=0)),
+    ]
+    for reason,status,current,state in cases:
+        audit.require(capture_context(expected,status,current,state)==reason,
+                      "Capture context control failed: "+reason)
+    print("MENU_CAPTURE_CONTEXT_CONTROLS_PASS count="+str(len(cases)),flush=True)
+
+
+def capture(expected,stage):
+    # Retry only observation, never interaction. Each accepted screenshot
+    # has its own independently verified pre/post context. An interrupted
+    # attempt cannot be used for OCR or for a tap.
+    failures=[]
+    for attempt in range(1,7):
+        pre,detail=probe_context(expected)
+        if pre=="pid_changed":
+            print("MENU_CAPTURE_CONTEXT "+json.dumps(dict(stage=stage,attempt=attempt,
+                  phase="before",reason=pre,**detail),sort_keys=True),flush=True)
+            raise ValueError("Game process changed before capture")
+        if pre!="verified":
+            failures.append(pre)
+            print("MENU_CAPTURE_CONTEXT "+json.dumps(dict(stage=stage,attempt=attempt,
+                  phase="before",reason=pre,**detail),sort_keys=True),flush=True)
+            time.sleep(4)
+            continue
+        try:
+            p=subprocess.run(["adb","exec-out","screencap","-p"],capture_output=True,check=True,timeout=45)
+            audit.require(p.stdout.startswith(b"\x89PNG\r\n\x1a\n") and len(p.stdout)<32*1024**2,"Bad PNG")
+            with Image.open(io.BytesIO(p.stdout)) as source:
+                audit.require(source.format=="PNG" and source.width*source.height<=8_000_000,"Bad PNG dimensions")
+                source.load()
+                image=source.convert("RGB")
+        except (subprocess.SubprocessError,ValueError,OSError) as exc:
+            reason=type(exc).__name__+":"+str(getattr(exc,"returncode","unavailable"))
+            failures.append(reason)
+            print("MENU_CAPTURE_ERROR "+json.dumps(dict(stage=stage,attempt=attempt,
+                  reason=reason)),flush=True)
+            time.sleep(4)
+            continue
+        post,detail=probe_context(expected)
+        if post=="pid_changed":
+            print("MENU_CAPTURE_CONTEXT "+json.dumps(dict(stage=stage,attempt=attempt,
+                  phase="after",reason=post,**detail),sort_keys=True),flush=True)
+            raise ValueError("Game process changed after capture")
+        if post!="verified":
+            failures.append(post)
+            print("MENU_CAPTURE_CONTEXT "+json.dumps(dict(stage=stage,attempt=attempt,
+                  phase="after",reason=post,**detail),sort_keys=True),flush=True)
+            time.sleep(4)
+            continue
+        print("MENU_CAPTURE_VERIFIED "+json.dumps(dict(stage=stage,attempt=attempt,
+              rejected_attempts=failures,width=image.width,height=image.height)),flush=True)
+        return image
+    print("MENU_CAPTURE_EXHAUSTED "+json.dumps(dict(stage=stage,failures=failures,
+          health=lifecycle.emulator_health()),sort_keys=True),flush=True)
+    raise ValueError("No independently verified foreground capture: "+stage)
 
 def recognize_pair(images):
     w,h=images[0].size
@@ -265,7 +347,7 @@ def open_form(expected,session,prior,images,point):
                   "Creation form labels already visible before the tap")
     # OCR can take seconds. Re-read both label regions immediately before
     # the ordinary tap to ensure they have not materially changed.
-    fresh=capture(expected)
+    fresh=capture(expected,"before_stationary_touch")
     audit.require(fresh.size==(w,h),"Screen changed after menu discovery")
     regions=(target,anchor)
     diffs=[min(crop_difference(fresh,img,rect) for img in images) for rect in regions]
@@ -274,8 +356,9 @@ def open_form(expected,session,prior,images,point):
     records,access=startup.get_records()
     audit.require(access=="readable" and lifecycle.admitted_session(records)==session,
                   "Application session changed before tap")
-    audit.require(startup.pids()==expected and visual.surface_state()["window_focused"],
-                  "Application focus or PID changed before tap")
+    reason,detail=probe_context(expected)
+    print("MENU_PRETOUCH_CONTEXT "+json.dumps(dict(reason=reason,**detail),sort_keys=True),flush=True)
+    audit.require(reason=="verified","Application focus or PID changed before touch")
     boundary=max(e["sequence"] for e in lifecycle.event_window(records,session,0))
     # Separate stationary-touch experiment. The previous short tap was
     # delivered by ADB but the menu remained unchanged. At around 1 FPS,
@@ -290,16 +373,17 @@ def open_form(expected,session,prior,images,point):
           sequence_boundary=boundary)),flush=True)
     audit.require(rc==0 and elapsed>=HOLD_MS-100,"Stationary touch request failed or returned too soon")
     time.sleep(30)
-    a=capture(expected)
+    a=capture(expected,"after_touch_first")
     time.sleep(8)
-    b=capture(expected)
+    b=capture(expected,"after_touch_second")
     audit.require(a.size==b.size==(w,h),"Screen geometry changed after tap")
     after=recognize_pair([a,b])
     evidence=form_evidence(prior,after,w,h)
     records,access=startup.get_records()
     same_session=access=="readable" and lifecycle.admitted_session(records)==session
     new_frames=len(lifecycle.main_frames(lifecycle.event_window(records,session,boundary))) if same_session else 0
-    foreground=startup.pids()==expected and visual.surface_state()["window_focused"]
+    final_reason,final_context=probe_context(expected)
+    foreground=final_reason=="verified"
     label_diffs={label:[round(crop_difference(fresh,img,rect),3) for img in (a,b)]
                  for label,rect in ((TARGET,target),("load world",anchor))}
     report=dict(first=after[0],second=after[1],form=evidence,
@@ -307,6 +391,7 @@ def open_form(expected,session,prior,images,point):
                 foreground=foreground,recognition_calls_total=2,
                 input_path_after=input_path_report(records,session) if same_session else None,
                 original_label_region_differences=label_diffs,
+                final_context_reason=final_reason,final_context=final_context,
                 gesture="stationary_touchscreen_2400ms")
     print("MENU_NEW_WORLD_FORM_OBSERVATION "+json.dumps(report,sort_keys=True),flush=True)
     passed=bool(evidence["verified"] and same_session and new_frames>0 and foreground)
@@ -324,9 +409,9 @@ def observe():
     session=lifecycle.admitted_session(records)
     audit.require(access=="readable" and session and lifecycle.main_frames(
                   lifecycle.event_window(records,session,0)),"No admitted stable menu scene")
-    a=capture(expected)
+    a=capture(expected,"discovery_first")
     time.sleep(6)
-    b=capture(expected)
+    b=capture(expected,"discovery_second")
     found=recognize_pair([a,b])
     w,h=a.size
     point=candidate(found,w,h)
