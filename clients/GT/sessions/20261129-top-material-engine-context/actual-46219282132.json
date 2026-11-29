@@ -1,0 +1,301 @@
+{
+  "run": 46219282132,
+  "job": 141210194186,
+  "head": "bd014bf834b1f40eb801dfde6f2e76814f4e71a5",
+  "conclusion": "success",
+  "guard_run": 46219282086,
+  "guard_conclusion": "success",
+  "lint_run": 46219282068,
+  "lint_conclusion": "success",
+  "source_free_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "additional_source_pairs_recovered": 25,
+    "android_device": false,
+    "assembling_pass": 3,
+    "compiled_original_route_entries": 66,
+    "completed_pairs_in_pass": 4,
+    "completed_passes": 4,
+    "distinct_paired_source_programs": 54,
+    "exact_full_candidate_unchanged": true,
+    "historical_route_receipt_verified": true,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_guid_preserved": true,
+    "original_material_bytes_preserved": true,
+    "original_pass_envelope_unchanged": true,
+    "original_passes": 4,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "shadowcaster_complete",
+    "planned_captures": 84,
+    "planned_typed_clones": 2,
+    "planned_variant_admissions": 33,
+    "private_selector_free": true,
+    "production": false,
+    "same_export_stage_verified": true,
+    "shadow_gate_entries_compiled": 8,
+    "source_pairs": 33,
+    "source_pairs_reused": 8,
+    "source_properties": 35,
+    "source_shadow_pairs": 4,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "unmapped_discard_diagnostic_only": true,
+    "vertex_only_routes_retained": 8,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "actual_shadow_receiver_contribution_verified": true,
+    "actual_shadow_route_selection_verified": true,
+    "android_device": false,
+    "counts": {
+      "matched_shadow_route_views": 6,
+      "positive_marker_views": 6,
+      "restored_views": 6,
+      "source_gate_identity_views": 6,
+      "source_meter_normal_exact_views": 6,
+      "source_shadow_views": 6
+    },
+    "editor_controls": {
+      "captures": 84,
+      "receiver_enabled": true,
+      "run_id": "46219282132-1",
+      "shader_errors": 0,
+      "shadow_only_caster": true,
+      "source_guid_identity": true,
+      "source_instancing": true,
+      "source_material_unchanged": true,
+      "supports_shadows": true,
+      "typed_clones": 2,
+      "unchanged_material_keywords": true
+    },
+    "editor_phase": "complete",
+    "invalid_capture_extents": {},
+    "observations": [
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 733,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 733,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "directional",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 733,
+          "status": "observed"
+        },
+        "view": 0
+      },
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 668,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 668,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "directional",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 668,
+          "status": "observed"
+        },
+        "view": 1
+      },
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 749,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 749,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "directional",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 749,
+          "status": "observed"
+        },
+        "view": 2
+      },
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1798,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1798,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "point",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 1798,
+          "status": "observed"
+        },
+        "view": 0
+      },
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1654,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1654,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "point",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 1654,
+          "status": "observed"
+        },
+        "view": 1
+      },
+      {
+        "marker": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1855,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "matched_source_route": true,
+        "meter": {
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "shadow": {
+            "brightened": 0,
+            "darkened": 1855,
+            "status": "observed"
+          },
+          "unchanged_count": 3
+        },
+        "scenario": "point",
+        "source_meter_normal": "exact",
+        "source_shadow": {
+          "brightened": 0,
+          "darkened": 1855,
+          "status": "observed"
+        },
+        "view": 2
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "phase": "complete",
+    "production": false,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "source_context_routes_stable": true,
+    "source_directional_vs_point_route_changed": true,
+    "status": "OBSERVED_ISOLATED_SHADOWCASTER_ROUTE_AND_RECEIVER",
+    "white_mesh_repair_verified": false
+  }
+}
