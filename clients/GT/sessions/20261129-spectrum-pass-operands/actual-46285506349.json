@@ -1,0 +1,522 @@
+{
+  "run_id": 46285506349,
+  "execution_head": "aa8b9954b370bbf9ec7bdcc829c81d8fa9b571b1",
+  "conclusion": "failure_no_observed_active_write",
+  "runner_guard": 46285506123,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46285506156,
+  "plan_guard_conclusion": "success",
+  "source_sha_authenticated": true,
+  "original_stage_variants": 28,
+  "original_render_states": 7,
+  "authored_controls_per_job": 8,
+  "observed_rows": 32,
+  "accepted_positive_draw_rows": 0,
+  "pixel_reads": 8320,
+  "active_changed_pixels": 0,
+  "camera_changed_pixels": 0,
+  "nonfinite_active_pixels": 0,
+  "mode_pairs_equal_no_write": 16,
+  "input_sensitive_pairs": 0,
+  "observations": [
+    {
+      "job": 141417104727,
+      "variant": 0,
+      "conclusion": "failure",
+      "verified": {
+        "status": "INCONCLUSIVE_PRIVATE_SOURCE_DRAW",
+        "variant": 0,
+        "run_id": "46285506349-1-aa8b9954b370bbf9ec7bdcc829c81d8fa9b571b1",
+        "accepted_destination_differential": false,
+        "rows": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          }
+        ],
+        "pairs": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "different_pixels": 0
+          }
+        ],
+        "input_sensitivity": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input_changed_pixels": 0
+          }
+        ],
+        "pixel_reads": 4160,
+        "authored_input_only": true,
+        "original_program_derived_fixed_variant": true,
+        "original_material_CB_sampler_runtime_binding_proven": false,
+        "original_keyword_runtime_selection_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "1dc58e544e73a74f8905a100ebef7b1f4627bac15efb11a7c534245c3b111228"
+      },
+      "artifact": {
+        "id": 15319918204,
+        "size_bytes": 1628,
+        "github_reported_digest": "sha256:6b303ffde563da2afbb2a815fd568a2ff07ce0b4967a10fc3562953efc8da133",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141418034455,
+      "variant": 1,
+      "conclusion": "failure",
+      "verified": {
+        "status": "INCONCLUSIVE_PRIVATE_SOURCE_DRAW",
+        "variant": 1,
+        "run_id": "46285506349-1-aa8b9954b370bbf9ec7bdcc829c81d8fa9b571b1",
+        "accepted_destination_differential": false,
+        "rows": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "explicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "mode": "implicit",
+            "changed_active_pixels": 0,
+            "nonfinite_active_pixels": 0,
+            "changed_camera_pixels": 0
+          }
+        ],
+        "pairs": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input": 1,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 0,
+            "different_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input": 1,
+            "different_pixels": 0
+          }
+        ],
+        "input_sensitivity": [
+          {
+            "format": "RGFloat",
+            "pass": 2,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "RGFloat",
+            "pass": 5,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 2,
+            "input_changed_pixels": 0
+          },
+          {
+            "format": "ARGBFloat",
+            "pass": 5,
+            "input_changed_pixels": 0
+          }
+        ],
+        "pixel_reads": 4160,
+        "authored_input_only": true,
+        "original_program_derived_fixed_variant": true,
+        "original_material_CB_sampler_runtime_binding_proven": false,
+        "original_keyword_runtime_selection_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "ecbb5e2f389c954b1a99220ef222554d1b3d1454b30e9d602078f6177eeb91b4"
+      },
+      "artifact": {
+        "id": 15319559877,
+        "size_bytes": 1627,
+        "github_reported_digest": "sha256:50960b854694252fb6fddcb75a179eb1ee182174c992bae7c086b0c2accd631a",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "original_runtime_material_binding_proven": false,
+  "original_runtime_keyword_selection_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
