@@ -93,6 +93,7 @@ def self_test():
     for label, data, a, b in cases:
         audit.require(transition_report(data,"current",a,b)!=expected,"False positive: "+label)
     print("LIFECYCLE_CONTROLS_PASS positive=1 negative=7",flush=True)
+    continuity_self_test()
 
 
 def menu_accessibility():
@@ -124,6 +125,110 @@ def menu_accessibility():
     finally:
         startup.command("shell","rm","-f",path)
 
+
+
+def pid_probe():
+    # Unlike startup.pids(), retain transport failure vs a successful query
+    # returning no running PID. Never interpret an offline guest as app death.
+    rc, state = startup.command("get-state", timeout=10)
+    state = state.strip()
+    if rc or state != "device":
+        return "transport_unavailable", set()
+    rc, raw = startup.command("shell","pidof",startup.PACKAGE,timeout=15)
+    values = {v for v in raw.split() if v.isdecimal()}
+    if rc == 0 and values:
+        return "running", values
+    if rc == 1 and not raw.strip():
+        rc2, check = startup.command("get-state",timeout=10)
+        if rc2 == 0 and check.strip() == "device":
+            return "not_running", set()
+    return "query_unavailable", set()
+
+
+def continuity(initial, status, current, admitted, access, expected):
+    if status == "running" and current != initial:
+        return "pid_changed"
+    if status == "not_running":
+        return "pid_absent"
+    if access == "readable" and admitted and admitted != expected:
+        return "session_changed"
+    if status != "running" or access != "readable" or not admitted:
+        return "unavailable"
+    return "same"
+
+
+def emulator_health():
+    # Report only bounded status facts, not raw device/emulator output.
+    from pathlib import Path
+    import os
+    from collections import Counter
+    rc, state = startup.command("get-state",timeout=10)
+    _, serials = startup.command("devices",timeout=10)
+    expected = next((line.split()[1] for line in serials.splitlines()
+                     if line.startswith("emulator-5554\t") and len(line.split())>=2),None)
+    log = Path(os.environ.get("RUNNER_TEMP","/tmp")) / "obb-emulator.log"
+    markers = Counter()
+    if log.is_file():
+        with log.open("rb") as f:
+            f.seek(max(0,log.stat().st_size-256*1024))
+            tail=f.read().decode("utf-8","replace")
+        for name, pattern in {
+            "fatal":r"\bfatal\b", "segfault":r"segmentation fault|SIGSEGV",
+            "oom":r"out of memory|oom.kill", "graphics":r"Vulkan.*(?:error|fail)|EGL.*(?:error|fail)",
+            "shutdown":r"shutting down|shutdown requested", "adb_offline":r"device offline",
+        }.items():
+            markers[name]=len(re.findall(pattern,tail,re.I))
+    return dict(adb_state_rc=rc,adb_device=(state.strip()=="device" and rc==0),
+                expected_serial_state=expected if expected in ("device","offline","unauthorized") else "absent_or_unknown",
+                emulator_log_marker_counts=dict(markers))
+
+
+def capture_resumed(initial_pids):
+    # A screenshot is optional evidence until the verified app owns the
+    # foreground. Preserve independent lifecycle facts even if ADB fails.
+    import subprocess
+    attempts=[]
+    for _ in range(5):
+        status,pids=pid_probe()
+        if status!="running" or pids!=initial_pids:
+            attempts.append(status)
+            time.sleep(3)
+            continue
+        pre=visual.surface_state()
+        if not (pre["window_focused"] and pre["activity_resumed"] and pre["app_surfaceview_layer_count"]>0):
+            attempts.append("no_foreground_context")
+            time.sleep(3)
+            continue
+        try:
+            screen,_=visual.capture()
+        except (subprocess.SubprocessError,ValueError,OSError) as exc:
+            attempts.append(type(exc).__name__+":"+str(getattr(exc,"returncode","unavailable")))
+            time.sleep(3)
+            continue
+        post=visual.surface_state()
+        status,pids=pid_probe()
+        if (status=="running" and pids==initial_pids and post["window_focused"]
+                and post["activity_resumed"] and post["app_surfaceview_layer_count"]>0):
+            return screen,True,attempts
+        attempts.append("post_context_unverified")
+        time.sleep(3)
+    return None,False,attempts
+
+
+def continuity_self_test():
+    initial={"123"}
+    cases=[
+        ("same", "running", {"123"}, "s", "readable", "same"),
+        ("offline", "transport_unavailable", set(), None, "not_accessible_or_not_created", "unavailable"),
+        ("unreadable_log", "running", {"123"}, None, "not_accessible_or_not_created", "unavailable"),
+        ("query_failed", "query_unavailable", set(), "s", "readable", "unavailable"),
+        ("actual_pid_changed", "running", {"124"}, "s", "readable", "pid_changed"),
+        ("actual_pid_absent", "not_running", set(), "s", "readable", "pid_absent"),
+        ("actual_session_changed", "running", {"123"}, "other", "readable", "session_changed"),
+    ]
+    for label,status,ids,session,access,expected in cases:
+        audit.require(continuity(initial,status,ids,session,access,"s")==expected,"Continuity control: "+label)
+    print("LIFECYCLE_CONTINUITY_CONTROLS_PASS count="+str(len(cases)),flush=True)
 
 def observe():
     initial_pids=startup.pids()
@@ -171,33 +276,62 @@ def observe():
     rc,result=startup.command("shell","am","start","-W","-a","android.intent.action.MAIN",
                               "-c","android.intent.category.LAUNCHER","-n",COMPONENT,timeout=120)
     print("LIFECYCLE_RETURN_REQUEST rc="+str(rc),flush=True)
-    deadline=time.monotonic()+120
+    deadline=time.monotonic()+180
     report={}
     same_session=False
+    observations={}
+    missing_streak=0
+    records_by_id={}
     while time.monotonic()<deadline:
-        records,_=startup.get_records()
-        report=transition_report(records,session,initial_seq,background_seq)
-        same_session=admitted_session(records)==session
-        if startup.pids()!=initial_pids or not same_session:
+        status,current=pid_probe()
+        records,access=startup.get_records() if status=="running" else ([],"transport_unavailable")
+        admitted=admitted_session(records)
+        check=continuity(initial_pids,status,current,admitted,access,session)
+        observations[check]=observations.get(check,0)+1
+        if check=="same":
+            same_session=True
+            for e in records:
+                records_by_id[(e["session"],e["sequence"])]=e
+            report=transition_report(records_by_id.values(),session,initial_seq,background_seq)
+        elif check in ("pid_changed","session_changed"):
+            same_session=False
+            print("LIFECYCLE_CONFIRMED_IDENTITY_CHANGE kind="+check,flush=True)
             break
-        if (startup.resumed() and report["focus_returned"] and report["unpaused"]
-                and report["resumed_main_menu_frame_windows"]>=2):
+        # Two successful no-PID queries are required before classifying
+        # disappearance. Unavailable transport/logs remain unknown.
+        missing_streak=missing_streak+1 if check=="pid_absent" else 0
+        print("LIFECYCLE_RETURN_POLL "+json.dumps(dict(status=status,continuity=check,
+              diagnostic_access=access,**report),sort_keys=True),flush=True)
+        if missing_streak>=2:
+            print("LIFECYCLE_PID_ABSENT_CONFIRMED",flush=True)
+            break
+        if (check=="same" and startup.resumed() and report.get("focus_returned")
+                and report.get("unpaused") and report.get("resumed_main_menu_frame_windows",0)>=2):
             break
         time.sleep(5)
-    pre=visual.surface_state()
-    screen,_=visual.capture()
-    post=visual.surface_state()
-    foreground=all(x["window_focused"] and x["activity_resumed"]
-                   and x["app_surfaceview_layer_count"]>0 for x in (pre,post))
-    same_pid=alive_before_return and startup.pids()==initial_pids
+    print("LIFECYCLE_TRANSPORT_HEALTH "+json.dumps(emulator_health(),sort_keys=True),flush=True)
+    screen,foreground,capture_attempts=capture_resumed(initial_pids)
+    final_status,final_pids=pid_probe()
+    final_records,final_access=startup.get_records() if final_status=="running" else ([],"transport_unavailable")
+    final_session=admitted_session(final_records)
+    same_session=final_access=="readable" and final_session==session
+    if same_session:
+        for e in final_records:
+            records_by_id[(e["session"],e["sequence"])]=e
+        report=transition_report(records_by_id.values(),session,initial_seq,background_seq)
+    same_pid=alive_before_return and final_status=="running" and final_pids==initial_pids
     print("LIFECYCLE_RESUME_OBSERVATION "+json.dumps(dict(
           **report, same_pid=same_pid,same_session=same_session,
-          foreground_surface=foreground,screen_nonuniform=screen["nonuniform"],
-          screen_rgb_sha256=screen["rgb_sha256"]),sort_keys=True),flush=True)
+          foreground_surface=foreground,screen_nonuniform=bool(screen and screen["nonuniform"]),
+          screen_rgb_sha256=screen["rgb_sha256"] if screen else None,
+          capture_attempts=capture_attempts,continuity_observations=observations,
+          final_pid_query=final_status,final_diagnostic_access=final_access),sort_keys=True),flush=True)
     passed=(background and rc==0 and same_pid and same_session and foreground
-            and screen["nonuniform"] and report.get("focus_lost") and report.get("paused")
+            and screen and screen["nonuniform"] and report.get("focus_lost") and report.get("paused")
             and report.get("focus_returned") and report.get("unpaused")
-            and report.get("resumed_main_menu_frame_windows",0)>=2)
+            and report.get("resumed_main_menu_frame_windows",0)>=2
+            and not observations.get("pid_changed") and not observations.get("session_changed")
+            and missing_streak<2)
     print("HISTORICAL_LIFECYCLE_GATES build=112 "
           f"background_resume_verified={str(bool(passed)).lower()} "
           "world_entry_verified=false gameplay_verified=false screenshots_published=false",flush=True)
