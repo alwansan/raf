@@ -1,0 +1,29 @@
+name: RAFT isolated complex FFT reference controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - 'qa/fft_reference.py'
+      - '.github/workflows/android-fft-reference.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify independent numerical reference and negative controls
+        run: |
+          python3 qa/fft_reference.py --output evidence/fft-reference.json
+          sha256sum qa/fft_reference.py evidence/fft-reference.json
+      - name: Upload synthetic numerical reference only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fft-reference
+          path: evidence/fft-reference.json
+          retention-days: 7
+          if-no-files-found: error

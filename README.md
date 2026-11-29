@@ -200,3 +200,10 @@ python3 qa/audit_apk_set.py --manifest /private/pinned.json --build-tools /path/
 - [46227982679](https://github.com/alwansan/raf/actions/runs/46227982679) SUCCESS على الرأس `3791bbb998a944d70e455fea8e60349a81bc6cca`: [x86_64/job 141237220876](https://github.com/alwansan/raf/actions/runs/46227982679/job/141237220876) و[translated-arm64/job 141237220987](https://github.com/alwansan/raf/actions/runs/46227982679/job/141237220987) نجحا على SwiftShader Vulkan 1.3.0. في كل مسار، rgba32f وrgba16f: storage=1، image_query=0، first_bad=0، second_bad=0، sentinel_bad=0، control_positive_mismatches=1. 16+16+16 texel لكل صيغة ومسار؛ ثبت ARM64 ELF وprimaryCpuAbi=arm64-v8a وlibndk_translation.so وJNI PASS.
 - [smoke 46227982609](https://github.com/alwansan/raf/actions/runs/46227982609): نجحت الوظائف السبع على x86_64؛ وظيفة ARM64 الأصلية وحدها فشلت. لا إثبات للهاتف أو رسوم مياه اللعبة.
 - الخطوة المقترحة التالية: اختبار FFT مركب اصطناعي 4×4 بتمرير صفوف ثم أعمدة، مرجع DFT مباشر مستقل وضوابط المحور والطور والقنوات والكتابة الناقصة، على RG32F وRG16F عند دعم storage image وميزات الصيغة اللازمة. تعذر نشر تنفيذ هذه التوسعة في هذه الدفعة؛ لم يُضف كود FFT أو يُشغّل اختباره. عائق الدخول إلى العالم ما زال مفتوحاً. لا تغيير للعبة أو الفرع العامل ولا بناء XAPK.
+
+
+## مرجع عددي مستقل لـFFT قبل ربط Vulkan — 29 نوفمبر 2026
+
+- [smoke 46229449443](https://github.com/alwansan/raf/actions/runs/46229449443) على `c19167514ccfb201aec2f223a3ee9144484ac98d`: سبعة نجاحات x86_64، وARM64 الأصلي فشل مجدداً.
+- أُضيف `qa/fft_reference.py` وworkflow `android-fft-reference.yml`: مرجع 4×4 مركب غير متناظر بقيم dyadic fractional، مقارنة DFT مباشر مع radix-2 صفوف/أعمدة، واسترجاع عكسي كامل، وضابط impulse معلوم الطور والمحاور. سبعة ضوابط رفض: اتجاه الطور، تبديل المحاور، تبديل القنوات، الصفوف وحدها، الصفر، sentinel، وNaN. يختبر تمثيل RG32F/RG16F الدقيق ويخرج القيم وترتيبها وبصمات بايتاتها. هذا مرجع CPU فقط، لا يثبت أن الصيغ مدعومة أو أن FFT يعمل داخل Vulkan. لا استخدام أصول أو APK اللعبة.
+- نتيجة CI الجديدة معلقة؛ بعد نجاح المرجع يمكن ربطه باختبار compute صفوف ثم أعمدة في المحاكي. مسار العالم والحفظ ما زال معلقاً، لا تعديل للفرع العامل أو بناء XAPK.
