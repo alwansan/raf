@@ -1,0 +1,190 @@
+name: GT G4 exact typed GLSL Half on Unity-owned Vulkan images (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-fft-unity-native-half.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-fft-unity-native-half-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-unity-half:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [RGHalf, ARGBHalf]
+    timeout-minutes: 75
+    environment: UNITY_LICENSE
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_FFT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+      GT_FFT_FORMAT: ${{ matrix.format }}
+      GT_FFT_IMAGE: raft-gt-fft-native:local
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_fft_indexed_pair
+            tools/gt_fft_source_format_pair
+            tools/gt_fft_native_bank_oracle
+            tools/gt_fft_bank_numeric
+            tools/gt_fft_cross_backend
+            tools/gt_fft_live_module
+            tools/gt_fft_reference_swap
+            tools/gt_fft_compiler_directive
+            tools/gt_fft_indexed_dxc
+            tools/gt_fft_typed_dxc
+            tools/gt_fft_glsl_half
+            tools/gt_fft_glsl_numeric
+            tools/gt_fft_unity_native_half
+            clients/GT/sessions/20261129-fft-original-dispatch/glsl-numeric-actual-46199728057.json
+            clients/GT/sessions/20261128-fft-half-image-format
+            Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Source-free receipt controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tools/gt_fft_indexed_pair -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_fft_source_format_pair -p test_audit.py -v
+          mkdir "$RUNNER_TEMP/gt-fft-native-bank-safe"
+      - name: Install CPU Vulkan and run source-free controls
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers vulkan-tools vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -B -m unittest discover -s tools/gt_fft_native_bank_oracle -p test_audit.py -v
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name '*lvp*.json' -print -quit)"
+          test -n "$VK_DRIVER_FILES"
+          python3 -B -m unittest discover -s tools/gt_fft_glsl_half -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_fft_glsl_numeric -p test_audit.py -v
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-fft-pair
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets0.assets/
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Authenticate managed DLL and decompile exact private source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Raft/Raft_Data/Managed/Assembly-CSharp.dll)" = fc9d4ba920a178fdb89c970d9d772a01051dadc6
+          dotnet tool install ilspycmd --version 11.2.0.10050 --tool-path "$RUNNER_TEMP/gt-fft-native-bank-ilspy"
+          mkdir "$RUNNER_TEMP/gt-fft-native-bank-managed"
+          timeout 300s "$RUNNER_TEMP/gt-fft-native-bank-ilspy/ilspycmd" -p -lv CSharp9_0 -o "$RUNNER_TEMP/gt-fft-native-bank-managed" Raft/Raft_Data/Managed/Assembly-CSharp.dll > "$RUNNER_TEMP/gt-fft-native-bank-ilspy.log" 2>&1
+      - name: Validate exact historical compiler receipts and observation-only feature layer
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tools/gt_fft_unity_native_half -p 'test_*.py' -v
+          bash -n tools/gt_fft_unity_native_half/private-editor.sh
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Unity-Technologies/NativeRenderingPlugin
+          ref: 522254181faf188efa8b50c3e3bf6fce720b26e4
+          path: unity-plugin-headers
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            PluginSource/source/Unity
+      - name: Build diagnostic native plugin and feature observation layer in licensed editor image
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$UNITY_LICENSE" || { test -n "$UNITY_SERIAL" && test -n "$UNITY_EMAIL" && test -n "$UNITY_PASSWORD"; }
+          test "$(git -C unity-plugin-headers rev-parse HEAD)" = 522254181faf188efa8b50c3e3bf6fce720b26e4
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          d="$RUNNER_TEMP/gt-native-docker"
+          mkdir "$d"
+          cp -r unity-plugin-headers/PluginSource/source/Unity "$d/Unity"
+          cp tools/gt_fft_unity_native_half/{plugin.cpp,private-editor.sh} "$d/"
+          cp tools/gt_fft_live_module/VkLayer_GT_fft_capture.json "$d/"
+          python3 -B -m tools.gt_fft_unity_native_half.audit layer --source tools/gt_fft_live_module/layer.cpp --out "$d/layer.cpp"
+          cat > "$d/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          USER root
+          RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev && rm -rf /var/lib/apt/lists/*
+          RUN command -v unity-editor > /opt/gt-real-unity-editor
+          COPY Unity /opt/gt-native/Unity
+          COPY plugin.cpp /opt/gt-native/plugin.cpp
+          RUN g++ -std=c++17 -O2 -fPIC -shared -pthread -I/opt/gt-native/Unity /opt/gt-native/plugin.cpp -o /opt/gt-native/libGTFFTNative.so -lvulkan
+          COPY layer.cpp VkLayer_GT_fft_capture.json /opt/gt-fft-layer/
+          RUN g++ -std=c++17 -O2 -fPIC -fvisibility=hidden -shared -pthread /opt/gt-fft-layer/layer.cpp -o /opt/gt-fft-layer/libGTfftCapture.so
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          timeout 900s docker pull unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3 > "$RUNNER_TEMP/gt-native-pull.log" 2>&1
+          timeout 360s docker build --pull=false --tag "$GT_FFT_IMAGE" "$d" > "$RUNNER_TEMP/gt-native-build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/gt-native-build.log"; exit 1; }
+          docker run --rm --network none --entrypoint /bin/cat "$GT_FFT_IMAGE" /opt/gt-native/libGTFFTNative.so > "$RUNNER_TEMP/libGTFFTNative.so"
+          test -s "$RUNNER_TEMP/libGTFFTNative.so"
+      - name: Authenticate and recompile original Half modules to exact historical SHA commitments
+        id: stage
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/gt-fft-native-bank-py"
+          "$RUNNER_TEMP/gt-fft-native-bank-py/bin/python" -m pip install --disable-pip-version-check UnityPy==1.25.4
+          "$RUNNER_TEMP/gt-fft-native-bank-py/bin/python" -m scripts.stage_zip2_fft_owner --zip2-checkout zip2-fft-pair --destination "$RUNNER_TEMP/gt-fft-native-bank-source/Raft_Data/sharedassets0.assets"
+          "$RUNNER_TEMP/gt-fft-native-bank-py/bin/python" -B -m tools.gt_fft_unity_native_half.audit stage --source "$RUNNER_TEMP/gt-fft-native-bank-source/Raft_Data" --managed "$RUNNER_TEMP/gt-fft-native-bank-managed" --project gt-fft-native-project --private gt-fft-native-private --format "$GT_FFT_FORMAT" --run-id "$GT_FFT_RUN_ID" --plugin "$RUNNER_TEMP/libGTFFTNative.so" --out "$RUNNER_TEMP/gt-fft-native-bank-safe/stage.json"
+          rm -rf zip2-fft-pair "$RUNNER_TEMP/gt-fft-native-bank-source" "$RUNNER_TEMP/gt-fft-native-bank-managed"
+      - name: Native render-thread dispatch on actual Unity Half textures
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-fft-native:local
+          projectPath: gt-fft-native-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: GTNativeHalf.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -force-vulkan -force-device-index 0 -job-worker-count 2 -gtFftRunId ${{ env.GT_FFT_RUN_ID }}
+      - name: Verify original module identity and both Unity readbacks
+        if: always() && steps.stage.outcome == 'success'
+        env:
+          EDITOR_OUTCOME: ${{ steps.unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" -- gt-fft-native-project gt-fft-native-private
+          "$RUNNER_TEMP/gt-fft-native-bank-py/bin/python" -B -m tools.gt_fft_unity_native_half.audit verify --project gt-fft-native-project --private gt-fft-native-private --stage "$RUNNER_TEMP/gt-fft-native-bank-safe/stage.json" --format "$GT_FFT_FORMAT" --run-id "$GT_FFT_RUN_ID" --outcome "$EDITOR_OUTCOME" --out "$RUNNER_TEMP/gt-fft-native-bank-safe/actual.json"
+      - name: Publish bounded aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fft-unity-native-half-${{ matrix.format }}-safe
+          path: ${{ runner.temp }}/gt-fft-native-bank-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove private experiment staging
+        if: always()
+        run: |
+          sudo rm -rf gt-fft-native-project gt-fft-native-private
+          rm -rf unity-plugin-headers zip2-fft-pair "$RUNNER_TEMP/gt-fft-native-bank-source" "$RUNNER_TEMP/gt-fft-native-bank-managed" "$RUNNER_TEMP/gt-fft-native-bank-ilspy" "$RUNNER_TEMP/gt-native-docker"
+          rm -f "$RUNNER_TEMP/gt-fft-native-bank-ilspy.log" "$RUNNER_TEMP/libGTFFTNative.so" "$RUNNER_TEMP/gt-native-pull.log" "$RUNNER_TEMP/gt-native-build.log"
+          docker image rm "$GT_FFT_IMAGE" >/dev/null 2>&1 || true
