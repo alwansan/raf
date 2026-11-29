@@ -917,6 +917,8 @@ internal static class Program
             original_spectrum_producer_definition_groups=SpectrumProducerReturnFlow.MethodGroups(sourceSpectrumProducerMethods),
             original_spectrum_producer_return_field_groups=SpectrumBlitResourceIdentity.FieldGroups(sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields)),
             original_spectrum_producer_runtime_verified=false,
+            original_spectrum_resource_field_store_groups=SpectrumFieldStoreFlow.Scan(methods,sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields),core),
+            original_spectrum_resource_field_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
             source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls=localCfgOwnCtorUnityMaterialShaderSetterCalls,
@@ -1000,6 +1002,7 @@ internal static class Program
         SpectrumBlitTextureFlow.SelfTest();
         SpectrumBlitResourceIdentity.SelfTest();
         SpectrumProducerReturnFlow.SelfTest();
+        SpectrumFieldStoreFlow.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 

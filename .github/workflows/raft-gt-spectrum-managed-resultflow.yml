@@ -168,6 +168,23 @@ jobs:
           assert all(group and set(group)<=(set(slots)|{f'pass_{i}_producer_return' for i in range(7)}) for group in fg)
           assert set(slots)<={s for group in fg for s in group}
           assert d['original_spectrum_producer_runtime_verified'] is False
+          assert len(mg)==2 and len(fg)==5
+          assert sum(r['ReturnSites']==1 and r['FieldReturns']==1 and r['UnknownReturns']==0 for r in rr.values())==6
+          stores=d['original_spectrum_resource_field_store_groups']
+          assert len(stores)==5 and sorted(sorted(g['Slots']) for g in stores)==sorted(sorted(g) for g in fg)
+          origins={'null','texture_argument','texture_field','unresolved_texture_constructor','original_managed_texture_call','core_texture_call','unresolved_texture_call','render_texture_constructor','render_texture_temporary','unknown'}
+          for g in stores:
+              assert set(g)=={'Slots','Stores','AddressSites','Rows'}
+              assert type(g['Stores']) is int and g['Stores']==len(g['Rows'])
+              assert type(g['AddressSites']) is int and g['AddressSites']>=0
+              for r in g['Rows']:
+                  assert set(r)=={'Receiver','Origin','Writer','Width','Height','Depth','Format'}
+                  assert r['Receiver'] in {'this','static','argument_receiver','unknown'} and r['Origin'] in origins and r['Writer'] in {'constructor','method'}
+                  assert all(r[k] is None or type(r[k]) is int and -1<=r[k]<=65536 for k in ('Width','Height','Depth','Format'))
+                  if r['Origin'] not in {'render_texture_constructor','render_texture_temporary'}:
+                      assert all(r[k] is None for k in ('Width','Height','Depth','Format'))
+          assert d['original_spectrum_resource_field_runtime_verified'] is False
+          print('GT_SPECTRUM_FIELD_STORE_SAFE',json.dumps({'groups':stores,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_PRODUCER_RETURN_SAFE',json.dumps({'rows':rr,'definition_groups':mg,'return_field_groups':fg,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_RESOURCE_IDENTITY_SAFE',json.dumps({'producer_categories':producers,'field_declaration_groups':groups,'managed_wrapper_rows':wrappers,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_TEXTURE_OPERANDS_SAFE',json.dumps({'rows':rows,'reproduced':sum(r['Status']=='reproduced' for r in rows.values()),'runtime_verified':False},sort_keys=True))
