@@ -1,0 +1,245 @@
+{
+  "run": 46228869912,
+  "job": 141239957238,
+  "head": "c86aed322a100444c700ec3a31a102b9afe38162",
+  "conclusion": "success",
+  "guard_run": 46228869860,
+  "guard_conclusion": "success",
+  "lint_run": 46228869801,
+  "lint_conclusion": "success",
+  "synthetic_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "authored_slot_probes": 2,
+    "compiled_candidate_control_meter_entries": 96,
+    "completed_projected_pairs": 8,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "original_stage_sharing_verified": false,
+    "paired_routes": 8,
+    "phase": "complete",
+    "planned_captures": 180,
+    "planned_typed_clones": 6,
+    "previous_failed_gate_preserved": true,
+    "production": false,
+    "production_admission_blocked": true,
+    "same_export_stage_verified": true,
+    "source_candidate_fragment_programs": 8,
+    "source_candidate_vertex_programs": 12,
+    "source_original_pairs": 8,
+    "source_projected_pairs": 8,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "XAPK": false,
+  "actual_forcepixel_slot_context_classified": true,
+  "android_device": false,
+  "authored_probe_is_not_original_stage_uniform_proof": true,
+  "authored_probe_positive_and_negative_controls_verified": true,
+  "counts": {
+    "marker_agreement": 18,
+    "negative_control": 3,
+    "normal_meter_exact": 18,
+    "pixel_candidate_intensity_response": 3,
+    "pixel_context_consistent": 3,
+    "pixel_probe_energy_increased": 3,
+    "pixel_probe_lighting_increased": 3,
+    "pixel_swap_intensity_invariant": 3,
+    "positive_control": 3,
+    "probe_classified": 18,
+    "repeat_exact": 18,
+    "restored_color_exact": 3,
+    "source_tags_match": 18,
+    "vertex_candidate_intensity_response": 3,
+    "vertex_swap_intensity_invariant": 3,
+    "visible": 18
+  },
+  "editor_controls": {
+    "actual_forward_views": 18,
+    "captures": 180,
+    "run_id": "46228869912-1",
+    "shader_errors": 0,
+    "source_keyword_projection_empty": true,
+    "typed_clones": 6,
+    "unchanged_material_keywords": true
+  },
+  "editor_phase": "complete",
+  "observations": [
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "off",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "off",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "off",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "vertex_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_a",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": 2,
+      "scenario": "pixel_b",
+      "slot_class": "keyword_on_lit_slots",
+      "stage_tag_status": "match",
+      "swap_result": "color_drift"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "restored",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "restored",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    },
+    {
+      "marker_agreement": true,
+      "nonzero_slot_count": null,
+      "scenario": "restored",
+      "slot_class": "keyword_absent",
+      "stage_tag_status": "match",
+      "swap_result": "exact"
+    }
+  ],
+  "original_game_runtime_verified": false,
+  "original_missing_fragment_program_recovered": false,
+  "original_stage_sharing_verified": false,
+  "phase": "complete",
+  "pixel_context_class": "keyword_on_lit_slots",
+  "prior_strict_gate_failure_preserved": true,
+  "production": false,
+  "production_admission_blocked": true,
+  "projected_candidate_runtime_selection_verified": false,
+  "projected_vertexlight_visual_contribution_verified": false,
+  "same_export_import_flags": {
+    "all_four_nonnull_type2": true,
+    "all_material_YAML_unchanged": true,
+    "all_six_serialized_UV_type2": true,
+    "array_identity": true,
+    "array_raw_bytes_match": true,
+    "array_sampler_match": true,
+    "material_shader_identity": true,
+    "mesh_descriptor_match": true,
+    "mesh_identity": true,
+    "mesh_index_bytes_match": true,
+    "mesh_vertex_bytes_match": true,
+    "reference_controls_expected": true,
+    "shader_identity": true,
+    "shader_supported": true
+  },
+  "status": "OBSERVED_ISOLATED_VERTEXLIGHT_SLOT_CLASSIFICATION",
+  "white_mesh_repair_verified": false
+}
