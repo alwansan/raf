@@ -1,0 +1,11 @@
+#version 450
+#ifndef FMT
+#define FMT rgba32f
+#endif
+layout(local_size_x=2,local_size_y=2) in;
+layout(set=0,binding=0,FMT) uniform writeonly image2D a;
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    float x=float(p.x), y=float(p.y);
+    imageStore(a,p,vec4(x+4*y,2*x-y,3*y+x,1+x-y));
+}

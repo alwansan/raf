@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$GITHUB_REPOSITORY" == alwansan/raf && "$GITHUB_REF" == refs/heads/qa/android-emulator ]]
+abi=x86_64
+[[ $(uname -m) == x86_64 ]]
+mode="${COMPUTE_MODE:?}"
+[[ "$mode" == x86_64 || "$mode" == translated-arm64 ]]
+mkdir -p evidence
+tmp=$(mktemp -d)
+phase=setup
+cleanup(){
+  rc=$?
+  echo "COMPUTE_JOB_EXIT phase=$phase rc=$rc"
+  if [[ -n "${emu_pid:-}" ]]; then kill "$emu_pid" 2>/dev/null || true; wait "$emu_pid" 2>/dev/null || true; fi
+  if [[ -n "${avd_root:-}" ]]; then rm -rf "$avd_root"; fi
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
+phase=sdk-discovery
+root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
+if [[ ! -d "$root" ]]; then
+  echo "Android SDK unavailable for $(uname -m) at $root"
+  ls -l /dev/kvm || true
+  exit 2
+fi
+export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
+export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
+phase=sdk
+image="system-images;android-35;google_apis;$abi"
+sdkmanager "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator
+phase=host-dependencies
+if [[ "$abi" == x86_64 ]]; then
+  qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+  test -x "$qemu"
+  ldd "$qemu" > evidence/qemu-dependencies-before.txt
+  if grep -Fq 'libpulse.so.0 => not found' evidence/qemu-dependencies-before.txt; then
+    sudo apt-get update -qq
+    sudo apt-get install -y --no-install-recommends libpulse0
+  fi
+  ldd "$qemu" > evidence/qemu-dependencies-after.txt
+  # Raw QEMU ldd does not inherit the emulator launcher's bundled library paths.
+  # Retain diagnostics, but use the supported launcher as the execution gate.
+  if grep -F '=> not found' evidence/qemu-dependencies-after.txt; then
+    echo 'Raw QEMU loader diagnostic only; checking official emulator launcher'
+  fi
+fi
+phase=emulator-launcher
+emulator -version 2>&1 | tee evidence/emulator-version.txt
+phase=kvm
+test -c /dev/kvm
+if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
+test -r /dev/kvm && test -w /dev/kvm
+emulator -accel-check 2>&1 | tee evidence/kvm-check.txt
+phase=avd-creation
+avd_root=$(mktemp -d)
+export ANDROID_USER_HOME="$avd_root/.android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_SDK_HOME="$avd_root"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+printf 'no\n' | avdmanager create avd -n raft-qa -k "$image" -p "$ANDROID_AVD_HOME/raft-qa.avd" --force 2>&1 | tee evidence/avd-create.txt
+ls -la "$ANDROID_AVD_HOME" | tee evidence/avd-directory.txt
+test -s "$ANDROID_AVD_HOME/raft-qa.ini"
+test -s "$ANDROID_AVD_HOME/raft-qa.avd/config.ini"
+emulator -list-avds | tee evidence/avd-list.txt
+grep -Fx raft-qa evidence/avd-list.txt
+phase=boot
+emulator -avd raft-qa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -accel on > evidence/emulator.log 2>&1 &
+emu_pid=$!
+export ANDROID_SERIAL=emulator-5554
+deadline=$((SECONDS + 420))
+booted=0
+while (( SECONDS < deadline )); do
+  if ! kill -0 "$emu_pid" 2>/dev/null; then
+    echo 'Emulator process exited before Android booted'
+    exit 2
+  fi
+  if [[ $(timeout -k 2s 8s adb get-state 2>/dev/null || true) == device ]]; then
+    if [[ $(timeout -k 2s 8s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true) == 1 ]]; then
+      booted=1
+      break
+    fi
+  fi
+  sleep 2
+done
+if (( booted != 1 )); then
+  echo 'Android boot deadline exceeded'
+  exit 2
+fi
+echo 'Android reported sys.boot_completed=1'
+guest=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+[[ "$guest" == "$abi" ]]
+{ uname -m; adb shell getprop ro.build.fingerprint; adb shell getprop ro.build.version.sdk; adb shell getprop ro.product.cpu.abilist; adb shell wm size; adb shell pm list features | grep -i vulkan || true; } > evidence/device.txt
+timeout 15 adb shell cmd gpu vkjson > evidence/vulkan-reported.json 2>&1 || true
+
+phase=compile
+if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null; then
+  sudo apt-get update -qq
+  sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
+fi
+glslangValidator --version
+for f in 32 16; do
+  for p in first second; do
+    glslangValidator -V --target-env vulkan1.0 -S comp "-DFMT=rgba${f}f" -o "$tmp/$p$f.spv" "qa/compute_$p.comp"
+    spirv-val --target-env vulkan1.0 "$tmp/$p$f.spv"
+  done
+done
+python3 qa/embed_compute_spirv.py "$tmp/compute_spirv.h" "$tmp/first32.spv" "$tmp/second32.spv" "$tmp/first16.spv" "$tmp/second16.spv"
+sha256sum qa/compute_*.comp "$tmp/"*.spv "$tmp/compute_spirv.h" | tee evidence/compute-shaders.txt
+ndk=27.2.12479018
+tool="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+if [[ ! -x "$tool/x86_64-linux-android24-clang" ]]; then sdkmanager "ndk;$ndk"; fi
+if [[ "$mode" == x86_64 ]]; then
+  phase=x86-compute
+  "$tool/x86_64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" qa/compute_probe.c -lvulkan -lm -o "$tmp/compute"
+  readelf -h "$tmp/compute" | tee evidence/compute-elf.txt
+  grep -Fq 'Advanced Micro Devices X86-64' evidence/compute-elf.txt
+  remote=/data/local/tmp/raft-qa-compute
+  adb push "$tmp/compute" "$remote"
+  adb shell chmod 700 "$remote"
+  [[ $(sha256sum "$tmp/compute" | cut -d ' ' -f1) == $(adb shell sha256sum "$remote" | tr -d '\r' | cut -d ' ' -f1) ]]
+  timeout -k 5s 120s adb shell "$remote" 2>&1 | tee evidence/compute-runtime.txt
+  adb shell rm -f "$remote"
+else
+  phase=translated-arm64-compute
+  adb shell getprop ro.product.cpu.abilist | tr -d '\r' | grep -E '(^|,)arm64-v8a(,|$)'
+  bridge=$(adb shell getprop ro.dalvik.vm.native.bridge | tr -d '\r')
+  [[ -n "$bridge" && "$bridge" != 0 ]]
+  echo "COMPUTE_NATIVE_BRIDGE=$bridge"
+  mkdir -p "$tmp/apk/lib/arm64-v8a" "$tmp/classes" "$tmp/dex"
+  "$tool/aarch64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared -DRAFT_ANDROID_JNI_LOG -I "$tmp" qa/arm_probe.c qa/compute_probe.c -lvulkan -llog -lm -o "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so"
+  readelf -h "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so" | tee evidence/compute-elf.txt
+  grep -E 'Machine: *AArch64' evidence/compute-elf.txt
+  bt="$root/build-tools/35.0.0"
+  jar="$root/platforms/android-35/android.jar"
+  javac --release 8 -cp "$jar" -d "$tmp/classes" qa/compute/ArmProbe.java
+  "$bt/d8" --min-api 24 --lib "$jar" --output "$tmp/dex" "$tmp/classes/org/raft/qa/armfixture/ArmProbe.class"
+  "$bt/aapt2" link -o "$tmp/unsigned.apk" -I "$jar" --manifest qa/ArmManifest.xml
+  cp "$tmp/dex/classes.dex" "$tmp/apk/classes.dex"
+  (cd "$tmp/apk"; zip -q "$tmp/unsigned.apk" classes.dex lib/arm64-v8a/libraftarmprobe.so)
+  "$bt/zipalign" -f 4 "$tmp/unsigned.apk" "$tmp/aligned.apk"
+  keytool -genkeypair -keystore "$tmp/fixture.jks" -storepass android -keypass android -alias fixture -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Ephemeral QA Compute Fixture' >/dev/null 2>&1
+  "$bt/apksigner" sign --ks "$tmp/fixture.jks" --ks-pass pass:android --out "$tmp/fixture.apk" "$tmp/aligned.apk"
+  "$bt/apksigner" verify "$tmp/fixture.apk"
+  sha256sum "$tmp/fixture.apk" "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so" | tee evidence/compute-abi-hashes.txt
+  [[ $(unzip -Z1 "$tmp/fixture.apk" | grep -E '^lib/.*\.so$') == lib/arm64-v8a/libraftarmprobe.so ]]
+  adb install --abi arm64-v8a "$tmp/fixture.apk" | tr -d '\r' | tee evidence/compute-install.txt
+  grep -Fx Success evidence/compute-install.txt
+  adb shell dumpsys package org.raft.qa.armfixture | grep -E 'primaryCpuAbi=|secondaryCpuAbi=' | tee evidence/compute-package-abi.txt
+  grep -Eq 'primaryCpuAbi=arm64-v8a([[:space:]]|$)' evidence/compute-package-abi.txt
+  adb logcat -c
+  adb shell am start -W -n org.raft.qa.armfixture/.ArmProbe | tee evidence/compute-launch.txt
+  grep -qi '^Status: ok' evidence/compute-launch.txt
+  for i in {1..90}; do
+    adb logcat -d -s RaftQaCompute:I RaftQaArmCompute:I AndroidRuntime:E > evidence/compute-runtime.txt
+    if grep -Fq 'ARM64_COMPUTE_FAIL' evidence/compute-runtime.txt; then cat evidence/compute-runtime.txt; exit 2; fi
+    if grep -Fq 'ARM64_COMPUTE_JNI_PASS' evidence/compute-runtime.txt; then break; fi
+    sleep 1
+  done
+  cat evidence/compute-runtime.txt
+  grep -Fq 'ARM64_COMPUTE_JNI_PASS' evidence/compute-runtime.txt
+  adb uninstall org.raft.qa.armfixture
+fi
+grep -Fq 'COMPUTE_FORMAT_PASS format=rgba32f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1' evidence/compute-runtime.txt
+if grep -Fq 'COMPUTE_FORMAT_PASS format=rgba16f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1' evidence/compute-runtime.txt; then
+  echo 'COMPUTE_RGBA16F=passed'
+else
+  grep -Fq 'COMPUTE_FORMAT_UNSUPPORTED format=rgba16f' evidence/compute-runtime.txt
+  echo 'COMPUTE_RGBA16F=unsupported'
+fi
+grep -Fq 'COMPUTE_PROBE_COMPLETE mandatory_rgba32f=true optional_rgba16f_reported=true' evidence/compute-runtime.txt
+echo "COMPUTE_JOB_PASS mode=$mode host=x86_64 guest=x86_64 game=false phone=false"
+phase=passed
