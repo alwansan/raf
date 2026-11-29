@@ -151,6 +151,24 @@ jobs:
           wrapper_status={'forwarded_managed_call','wrapper_unresolved','wrapper_signature_unresolved','wrapper_not_straight_forward','wrapper_callee_unresolved','wrapper_operand_unresolved','wrapper_semantic_operands_unresolved'}
           assert all(set(r)=={'Status','Source','Destination','Material','Pass','BooleanFlags'} and r['Status'] in wrapper_status and r['Source'] in {'unknown','source_argument'} and r['Destination'] in {'unknown','null_literal','destination_argument'} and r['Material'] in {'unknown','material_argument'} and r['Pass'] in {'unknown','pass_argument'} and set(r['BooleanFlags'])<={'true','false','unknown'} for r in wrappers.values())
           assert d['original_spectrum_blit_resource_runtime_verified'] is False
+          assert sum(v=='original_managed_definition' for v in producers.values())==6
+          assert all(r['Status']=='forwarded_managed_call' for r in wrappers.values())
+          rr=d['original_spectrum_producer_return_rows']
+          mg=d['original_spectrum_producer_definition_groups']
+          fg=d['original_spectrum_producer_return_field_groups']
+          assert set(rr)==set(rows)
+          keys={'ReturnSites','FieldReturns','NullReturns','CallReturns','ArgumentReturns','UnknownReturns','Branches','TextureFieldStores'}
+          for r in rr.values():
+              assert set(r)==keys|{'Status'} and r['Status'] in {'not_call','definition_unresolved','body_unsupported','no_return_sites','observed_return_sites'}
+              assert all(type(r[k]) is int and 0<=r[k]<=4096 for k in keys)
+              assert sum(r[k] for k in ('FieldReturns','NullReturns','CallReturns','ArgumentReturns','UnknownReturns'))==r['ReturnSites']
+          assert all(group for group in mg)
+          members=[s for group in mg for s in group]
+          assert len(members)==len(set(members))==6 and set(members)==set(rows)-{'pass_3'}
+          assert all(group and set(group)<=(set(slots)|{f'pass_{i}_producer_return' for i in range(7)}) for group in fg)
+          assert set(slots)<={s for group in fg for s in group}
+          assert d['original_spectrum_producer_runtime_verified'] is False
+          print('GT_SPECTRUM_PRODUCER_RETURN_SAFE',json.dumps({'rows':rr,'definition_groups':mg,'return_field_groups':fg,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_RESOURCE_IDENTITY_SAFE',json.dumps({'producer_categories':producers,'field_declaration_groups':groups,'managed_wrapper_rows':wrappers,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_TEXTURE_OPERANDS_SAFE',json.dumps({'rows':rows,'reproduced':sum(r['Status']=='reproduced' for r in rows.values()),'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_DEFINITION_SAFE',json.dumps({'distinct_calls':k,'categories':j,'shapes':shapes,'prior_five_preserved':d['original_spectrum_definition_previous_five_categories_preserved'],'runtime_verified':False},sort_keys=True))
