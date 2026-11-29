@@ -16,7 +16,8 @@ public static partial class SelectedArrayUnity {
  [Serializable] public class FullBaseConfig {public string run_id,routed_sha,marker_sha;public string[] names;}
  [Serializable] public class FullPassReceipt {public string mode;public int requested,admitted,rejected,duplicate,contained;}
  [Serializable] public class FullReceipt {
-   public string run_id;public int shader_errors,shader_passes,properties,captures,typed_clones,actual_forward_views;
+   public string run_id,phase="initial",failure_category="";public int shader_errors,shader_passes,properties,captures,typed_clones,actual_forward_views;
+   public int single_pass_imports,four_pass_imports;
    public bool source_instancing,unchanged_material_keywords,original_guid_identity;
    public List<FullPassReceipt> passes=new List<FullPassReceipt>();
  }
@@ -29,6 +30,19 @@ public static partial class SelectedArrayUnity {
      case "ShadowCaster":return PassType.ShadowCaster;
      default:throw new InvalidOperationException("GT full candidate pass");
    }
+ }
+ // Keep the shared single-pass import helper unchanged. This one private
+ // diagnostic clone must carry all four serialized pass states.
+ static Shader ImportFullNoAdd(string root,string priv,FullProjectedItem item){
+   Need(item.name=="noadd");
+   byte[] raw=File.ReadAllBytes(Path.Combine(priv,item.blob));Need(Sha(raw)==item.sha);
+   const string rel="Assets/GTDraw/Full/noadd.shader";
+   string dst=AssetPath(root,rel);Directory.CreateDirectory(Path.GetDirectoryName(dst));Need(!File.Exists(dst));
+   File.WriteAllBytes(dst,raw);
+   AssetDatabase.ImportAsset(rel,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+   var shader=AssetDatabase.LoadAssetAtPath<Shader>(rel);
+   Need(shader!=null&&shader.isSupported&&shader.passCount==4&&ShaderErrors(shader)==0);
+   return shader;
  }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
    var x=JsonUtility.FromJson<FullConfig>(File.ReadAllText(Path.Combine(priv,"full-candidate-config.json")));
@@ -45,19 +59,25 @@ public static partial class SelectedArrayUnity {
    int oldPixelLights=QualitySettings.pixelLightCount;var oldSun=RenderSettings.sun;
    var oldMaps=LightmapSettings.lightmaps;var oldMode=LightmapSettings.lightmapsMode;bool oldFog=RenderSettings.fog;
    try{
+     fr.phase="marker_import";
      string root=Directory.GetParent(Application.dataPath).FullName;
      var tex=source.GetTexture(cfg.selected_property) as Texture2DArray;Need(tex!=null&&ObjectId(tex,cfg.array_guid,18700000));
      Need(x.projected_variants.Select(i=>i.name).SequenceEqual(new[]{"base","meter","swapped","envelope","noadd"}));
      var markerShader=ImportContextShader(root,priv,"marker.shader.bytes",b.marker_sha,"Assets/GTDraw/Full/Marker.shader");
      marker=new Material(markerShader);marker.renderQueue=source.renderQueue;marker.enableInstancing=source.enableInstancing;
      foreach(var item in x.projected_variants){
-       var sh=ImportContextShader(root,priv,item.blob,item.sha,"Assets/GTDraw/Full/"+item.name+".shader");
+       fr.phase="import_"+item.name;
+       var sh=item.name=="noadd"?ImportFullNoAdd(root,priv,item):ImportContextShader(root,priv,item.blob,item.sha,"Assets/GTDraw/Full/"+item.name+".shader");
+       if(item.name=="noadd")fr.four_pass_imports++;else fr.single_pass_imports++;
+       fr.phase="clone_"+item.name;
        var m=TypedTapClone(source,sh,tex,cfg.selected_property,cfg.tap_expected_properties,out int count,item.name=="meter");
        Need(count==cfg.tap_expected_properties&&m.enableInstancing);mats.Add(item.name,m);fr.typed_clones++;
      }
      var all=mats.Values.Concat(new[]{marker}).ToArray();
      var snapshots=all.ToDictionary(m=>m,m=>FullKeywords(m));
      Need(all.All(m=>!m.shaderKeywords.Intersect(b.names).Any()));
+     fr.phase="collection";
+     Need(fr.single_pass_imports==4&&fr.four_pass_imports==1);
      collection=new ShaderVariantCollection();
      foreach(var pass in x.passes){
        var pr=new FullPassReceipt{mode=pass.mode,requested=pass.variants.Length};
@@ -73,6 +93,7 @@ public static partial class SelectedArrayUnity {
      }
      // No player or bundle build. Collection admission alone cannot prove a
      // runtime route. Independently draw full vs already proved base shader.
+     fr.phase="camera_setup";
      var go=new GameObject("GT full candidate mesh");go.layer=30;go.transform.position=-mesh.bounds.center;
      go.AddComponent<MeshFilter>().sharedMesh=mesh;var rend=go.AddComponent<MeshRenderer>();
      rend.shadowCastingMode=ShadowCastingMode.Off;rend.receiveShadows=false;
@@ -105,6 +126,7 @@ public static partial class SelectedArrayUnity {
        for(int v=0;v<views.Length;v++){
          cam.transform.position=views[v].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
          string p=Path.Combine(priv,scenarios[s]+"-"+v+"-");
+         fr.phase="capture";
          Capture(cam,rend,null,rt,p+"clear.f32");
          Capture(cam,rend,marker,rt,p+"marker.f32");
          Capture(cam,rend,mats["envelope"],rt,p+"envelope.f32");
@@ -120,12 +142,15 @@ public static partial class SelectedArrayUnity {
             all.All(m=>FullKeywords(m)==snapshots[m]&&m.enableInstancing);
        }
      }
+     fr.phase="final_checks";
      fr.shader_errors=ShaderErrors(source.shader)+all.Sum(m=>ShaderErrors(m.shader));
      fr.original_guid_identity=source.shader==originalShader&&ObjectId(source.shader,cfg.shader_guid,4800000);
      Need(fr.shader_errors==0&&fr.unchanged_material_keywords&&fr.original_guid_identity&&fr.captures==180&&fr.actual_forward_views==18);
      r.rendered_views=views.Length;
+     fr.phase="complete";
+   }catch(Exception e){fr.failure_category=e.GetType().Name;throw;}
+   finally{
      File.WriteAllText(Path.Combine(priv,"full-candidate-editor.json"),JsonUtility.ToJson(fr));
-   }finally{
      LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;RenderSettings.fog=oldFog;
      foreach(var m in mats.Values.Concat(new[]{marker}))if(m!=null)UnityEngine.Object.DestroyImmediate(m);
      QualitySettings.pixelLightCount=oldPixelLights;RenderSettings.sun=oldSun;

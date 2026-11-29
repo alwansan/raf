@@ -60,4 +60,12 @@ class FullVertex(unittest.TestCase):
     def test_discard_missing_sentinel(self):
         with self.assertRaises(ValueError):audit.discard_unmapped("original body")
 
+    def test_private_four_pass_import_contract(self):
+        from pathlib import Path
+        code=(Path(__file__).parent/"SelectedEngineRouteDraw.cs").read_text()
+        self.assertIn('item.name=="noadd"?ImportFullNoAdd',code)
+        self.assertIn("shader.passCount==4&&ShaderErrors(shader)==0",code)
+        self.assertIn('Need(item.name=="noadd")',code)
+        self.assertIn("fr.single_pass_imports==4&&fr.four_pass_imports==1",code)
+
 if __name__=="__main__":unittest.main()

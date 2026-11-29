@@ -249,6 +249,16 @@ def verify(a,out):
     need(cfg==json.loads((a.unity_project/"GTInput.json").read_text()) and cfg["run_id"]==rc["run_id"]==fc["run_id"]==a.run_id,"run_identity")
     need((p/"editor-output-private").read_text().strip()==a.run_id and (p/"editor.log").is_file(),"private_guard")
     r=json.loads((p/"draw-receipt.json").read_text());out["editor_phase"]=r.get("phase")
+    # Keep only bounded authored phase/category and integer counters on failure.
+    # Never emit raw editor logs or source-derived identifiers.
+    progress=p/"full-candidate-editor.json"
+    if progress.is_file():
+        er=json.loads(progress.read_text())
+        allowed={"initial","marker_import","collection","camera_setup","capture","final_checks","complete"}|{k+"_"+n for k in ("import","clone") for n in ("base","meter","swapped","envelope","noadd")}
+        if er.get("run_id")==a.run_id:
+            out["editor_progress"]={"phase":er.get("phase") if er.get("phase") in allowed else "unknown",
+                "failure_category":er.get("failure_category") if er.get("failure_category") in ("","InvalidOperationException","ArgumentException","IOException","NullReferenceException","UnityException") else "other",
+                **{k:er[k] for k in ("single_pass_imports","four_pass_imports","typed_clones","captures","actual_forward_views") if type(er.get(k)) is int and 0<=er[k]<=180}}
     need(a.exit_code==0 and r["status"]=="OBSERVED" and r["run_id"]==a.run_id and r["private_log_guard"] and
          r["unity_version"]=="2021.3.45f2" and r["backend"]=="Vulkan" and r["color_space"]=="Linear","editor")
     flags=("shader_identity","shader_supported","mesh_identity","mesh_vertex_bytes_match","mesh_index_bytes_match",
@@ -261,7 +271,8 @@ def verify(a,out):
          r["saved_color_runtime_matches"]==r["saved_color_runtime_declared"],"actual_full_import")
     er=json.loads((p/"full-candidate-editor.json").read_text());out["editor_controls"]=er
     need(er["run_id"]==a.run_id and er["shader_errors"]==0 and er["shader_passes"]==4 and
-         er["captures"]==180 and er["typed_clones"]==5 and er["actual_forward_views"]==18 and er["source_instancing"] and
+         er["captures"]==180 and er["typed_clones"]==5 and er["actual_forward_views"]==18 and
+         er["phase"]=="complete" and er["single_pass_imports"]==4 and er["four_pass_imports"]==1 and er["source_instancing"] and
          er["unchanged_material_keywords"] and er["original_guid_identity"] and er["properties"]==35,"editor_controls")
     asset=next(x for x in cfg["assets"] if x["path"]==cfg["shader_path"])
     need(asset["sha256"]==fc["sha"]==draw.sha((p/fc["shader_blob"]).read_bytes()) and
