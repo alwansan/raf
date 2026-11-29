@@ -1,0 +1,1427 @@
+{
+  "run_id": 46287320566,
+  "execution_head": "672713cb6d833ceb059b7f717f078f0cc8951cd4",
+  "conclusion": "success_diagnostic_only",
+  "runner_guard": 46287320505,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46287320472,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 4,
+  "verified_bank_slots": 116,
+  "default_zero_w_cases": 8,
+  "bound_clip_inside_cases": 8,
+  "default_vs_bound_different_cases": 8,
+  "observations": [
+    {
+      "job": 141422797267,
+      "variant": 0,
+      "conclusion": "success",
+      "stage": {
+        "authored_clip_raster_wrapper": true,
+        "original_game_runtime_verified": false,
+        "passes": [
+          {
+            "bank_vector_counts": [
+              4,
+              4,
+              21
+            ],
+            "input_field_count": 2,
+            "pass": 2,
+            "witness_slots": 29
+          },
+          {
+            "bank_vector_counts": [
+              4,
+              4,
+              21
+            ],
+            "input_field_count": 2,
+            "pass": 5,
+            "witness_slots": 29
+          }
+        ],
+        "source_body_retained": true,
+        "source_candidate_sha256": "0b7d94bac679cfb985973d9330f47d493d4ba284c129060f12ddec36feb26d95",
+        "source_names_published": false,
+        "status": "PRIVATE_VERTEX_CLIP_PROBE_STAGED"
+      },
+      "verified": {
+        "status": "PRIVATE_VERTEX_CLIP_OBSERVATION",
+        "run_id": "46287320566-1-672713cb6d833ceb059b7f717f078f0cc8951cd4",
+        "variant": 0,
+        "bank_counts": {
+          "2": {
+            "expected_slots": 29,
+            "verified_slots": 29
+          },
+          "5": {
+            "expected_slots": 29,
+            "verified_slots": 29
+          }
+        },
+        "rows": [
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 8,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 9,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 10,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 11,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 12,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 13,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 14,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 15,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 16,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 17,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 18,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 19,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 20,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "default",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "bound",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "default",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "bound",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 8,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 9,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 10,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 11,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 12,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 13,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 14,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 15,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 16,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 17,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 18,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 19,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 20,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "default",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "bound",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "default",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "bound",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          }
+        ],
+        "default_vs_bound": [
+          {
+            "pass": 2,
+            "input": 0,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "input": 1,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "input": 0,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "input": 1,
+            "both_observed": true,
+            "different_pixels": 64
+          }
+        ],
+        "authored_buffer_pattern_only": true,
+        "original_runtime_cb_binding_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "defa121bd0db93c27d08b6d99d1ca51e0fe2c6c7a9f41b2c20f204a893a5b514"
+      },
+      "artifact": {
+        "id": 15321175289,
+        "size_bytes": 2169,
+        "github_reported_digest": "sha256:deb6479d64a301c1f67319d9ea67df379ee0b970bba7fcf5e0da194752213c9b",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141423788167,
+      "variant": 1,
+      "conclusion": "success",
+      "stage": {
+        "authored_clip_raster_wrapper": true,
+        "original_game_runtime_verified": false,
+        "passes": [
+          {
+            "bank_vector_counts": [
+              4,
+              4,
+              21
+            ],
+            "input_field_count": 2,
+            "pass": 2,
+            "witness_slots": 29
+          },
+          {
+            "bank_vector_counts": [
+              4,
+              4,
+              21
+            ],
+            "input_field_count": 2,
+            "pass": 5,
+            "witness_slots": 29
+          }
+        ],
+        "source_body_retained": true,
+        "source_candidate_sha256": "9a97d4fd0a36a6fbb9e058489e81f825efc3496833c5ca19e4e0362bc4b57fc1",
+        "source_names_published": false,
+        "status": "PRIVATE_VERTEX_CLIP_PROBE_STAGED"
+      },
+      "verified": {
+        "status": "PRIVATE_VERTEX_CLIP_OBSERVATION",
+        "run_id": "46287320566-1-672713cb6d833ceb059b7f717f078f0cc8951cd4",
+        "variant": 1,
+        "bank_counts": {
+          "2": {
+            "expected_slots": 29,
+            "verified_slots": 29
+          },
+          "5": {
+            "expected_slots": 29,
+            "verified_slots": 29
+          }
+        },
+        "rows": [
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 8,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 9,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 10,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 11,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 12,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 13,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 14,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 15,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 16,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 17,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 18,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 19,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 20,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "default",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "bound",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "default",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 2,
+            "kind": "position",
+            "mode": "bound",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 0,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 1,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 8,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 9,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 10,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 11,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 12,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 13,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 14,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 15,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 16,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 17,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 18,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 19,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "bank",
+            "bank": 2,
+            "offset": 20,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "default",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "bound",
+            "input": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "default",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 64,
+            "clip_inside_pixels": 0
+          },
+          {
+            "pass": 5,
+            "kind": "position",
+            "mode": "bound",
+            "input": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "finite_nonseed_pixels": 64,
+            "zero_w_pixels": 0,
+            "clip_inside_pixels": 64
+          }
+        ],
+        "default_vs_bound": [
+          {
+            "pass": 2,
+            "input": 0,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "input": 1,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "input": 0,
+            "both_observed": true,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "input": 1,
+            "both_observed": true,
+            "different_pixels": 64
+          }
+        ],
+        "authored_buffer_pattern_only": true,
+        "original_runtime_cb_binding_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "d365f4ef50257635e769902cf53b1dae3415b4fbe5bd5f850bd7fd643d1146c4"
+      },
+      "artifact": {
+        "id": 15320807311,
+        "size_bytes": 2170,
+        "github_reported_digest": "sha256:464780677b526115cc495f9613e54899edb7e8bbfde44eef70c19e4a9e700c4e",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "authored_patterns_only": true,
+  "original_runtime_cb_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
