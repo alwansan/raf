@@ -71,6 +71,7 @@ def self_test():
                   and difference(at,at) == 0, "Positive or comparison control failed")
     print("VISUAL_CONTROLS_PASS positive=1 negative=4 comparison=2", flush=True)
     focus_self_test()
+    confirmation_self_test()
 
 
 def capture():
@@ -302,6 +303,144 @@ def surface_state():
                 focus_evidence=evidence, focus_details=detail, focus_command_rc=codes,
                 activity_resumed=startup.resumed())
 
+
+def immersive_token(state):
+    details = state["focus_details"]
+    claims = [window_identity(v) for v in details["wm_display_titles"]]
+    if len(claims) != 1:
+        return None
+    token, title = claims[0]
+    if not token or title != "ImmersiveModeConfirmation":
+        return None
+    inputs = details["input_display0_titles"]
+    if inputs != [token + " ImmersiveModeConfirmation"]:
+        return None
+    if any(window_identity(v) != (token, title) for v in details["wm_window_titles"]):
+        return None
+    records = details["ownership"]
+    if (len(records) != 1 or records[0]["token"] != token or
+            records[0]["record_count"] != 1 or not details["uid_available"] or
+            records[0]["owner_uid_match"] or records[0]["package_match"]):
+        return None
+    if not state["activity_resumed"] or state["app_surfaceview_layer_count"] < 1:
+        return None
+    return token
+
+
+def confirmation_button(xml, width, height):
+    """Allow only the standard system immersive confirmation's own OK button."""
+    import xml.etree.ElementTree as ET
+    if len(xml) > 2*1024**2 or "<!DOCTYPE" in xml.upper() or "<!ENTITY" in xml.upper():
+        return None
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return None
+    if root.tag != "hierarchy":
+        return None
+    candidates = []
+    for node in root.iter("node"):
+        a = node.attrib
+        if (a.get("package") not in ("android", "com.android.systemui")
+                or a.get("resource-id") not in ("android:id/ok", "com.android.systemui:id/ok")
+                or a.get("class") != "android.widget.Button"
+                or a.get("text", "").strip().casefold() not in ("got it", "ok")
+                or a.get("clickable") != "true" or a.get("enabled") != "true"):
+            continue
+        m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", a.get("bounds", ""))
+        if not m:
+            continue
+        x1,y1,x2,y2 = map(int,m.groups())
+        if 0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height:
+            candidates.append(((x1+x2)//2,(y1+y2)//2))
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def confirmation_self_test():
+    node = ('<node package="android" resource-id="android:id/ok" '
+            'class="android.widget.Button" text="Got it" clickable="true" '
+            'enabled="true" bounds="[10,20][90,60]" />')
+    def xml(s):
+        return "<hierarchy>" + s + "</hierarchy>"
+    tests = [
+        ("system_button", xml(node), (50,40)),
+        ("app_button", xml(node.replace('package="android"', 'package="com.example.app"')), None),
+        ("wrong_id", xml(node.replace("android:id/ok", "android:id/button1")), None),
+        ("permission", xml(node.replace("Got it", "Allow")), None),
+        ("disabled", xml(node.replace('enabled="true"', 'enabled="false"')), None),
+        ("not_clickable", xml(node.replace('clickable="true"', 'clickable="false"')), None),
+        ("out_of_bounds", xml(node.replace("[90,60]", "[999,60]")), None),
+        ("duplicate", xml(node+node), None),
+        ("malformed", node[:-1], None),
+    ]
+    for label, data, expected in tests:
+        audit.require(confirmation_button(data, 100, 100) == expected, "Confirmation control failed: "+label)
+    print("VISUAL_CONFIRMATION_CONTROLS_PASS count=" + str(len(tests)), flush=True)
+
+
+def dismiss_immersive_confirmation(initial_pids):
+    # Ordinary UI acknowledgment on the disposable emulator. No settings
+    # writes, root, force-stop, permission grants, or blind coordinate taps.
+    state = surface_state()
+    if state["window_focused"]:
+        print("IMMERSIVE_CONFIRMATION not_present target_already_focused=true", flush=True)
+        return
+    token = immersive_token(state)
+    if not token:
+        print("IMMERSIVE_CONFIRMATION no_verified_system_overlay", flush=True)
+        return
+    path = "/data/local/tmp/raft-qa-immersive-ui.xml"
+    for attempt in range(2):
+        try:
+            startup.command("shell", "rm", "-f", path)
+            rc, _ = startup.command("shell", "uiautomator", "dump", path, timeout=45)
+            if rc != 0:
+                print("IMMERSIVE_CONFIRMATION ui_dump_failed rc=" + str(rc), flush=True)
+                continue
+            rc, length = startup.command("shell", "stat", "-c", "%s", path)
+            if rc or not length.strip().isdecimal() or int(length.strip()) > 2*1024**2:
+                continue
+            rc, xml = startup.command("exec-out", "cat", path)
+            if rc:
+                continue
+            report, _ = capture()
+            button = confirmation_button(xml, report["width"], report["height"])
+            if button is None:
+                # Report only node counts and bounded system button identifiers;
+                # do not reveal raw hierarchy or application text.
+                import xml.etree.ElementTree as ET
+                try:
+                    nodes = list(ET.fromstring(xml).iter("node"))
+                    ids = sorted({safe_title(n.get("resource-id","")) for n in nodes
+                                  if n.get("package") in ("android","com.android.systemui")
+                                  and n.get("class") == "android.widget.Button"})
+                    print("IMMERSIVE_CONFIRMATION no_unique_system_button system_button_ids=" + json.dumps(ids[:20]), flush=True)
+                except ET.ParseError:
+                    print("IMMERSIVE_CONFIRMATION invalid_ui_xml", flush=True)
+                continue
+            if immersive_token(surface_state()) != token or startup.pids() != initial_pids:
+                print("IMMERSIVE_CONFIRMATION focus_or_pid_changed_no_tap", flush=True)
+                return
+            rc, _ = startup.command("shell", "input", "tap", str(button[0]), str(button[1]))
+            print("IMMERSIVE_CONFIRMATION normal_ui_tap rc=" + str(rc), flush=True)
+            if rc:
+                return
+            for _ in range(12):
+                time.sleep(3)
+                if startup.pids() != initial_pids:
+                    break
+                after = surface_state()
+                if after["window_focused"] and after["activity_resumed"]:
+                    print("IMMERSIVE_CONFIRMATION dismissed_target_focus_verified=true", flush=True)
+                    return
+            print("IMMERSIVE_CONFIRMATION after_tap_target_focus_unverified", flush=True)
+            return
+        finally:
+            startup.command("shell", "rm", "-f", path)
+        time.sleep(3)
+    print("IMMERSIVE_CONFIRMATION no_safe_acknowledgment", flush=True)
+
+
 def baseline():
     audit.require(not startup.pids(), "App unexpectedly running before capture")
     report, thumb = capture()
@@ -312,6 +451,7 @@ def baseline():
 def observe(before):
     initial_pids = startup.pids()
     audit.require(len(initial_pids) == 1, "No unique foreground app process after startup")
+    dismiss_immersive_confirmation(initial_pids)
     samples = []
     for i in range(3):
         if i:
