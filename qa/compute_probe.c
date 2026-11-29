@@ -24,7 +24,11 @@
 #ifdef QA_FFT_SAMPLE
 #include "fft_sample_spirv.h"
 #define IMAGE_USAGE (VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT|VK_IMAGE_USAGE_SAMPLED_BIT)
+#ifdef QA_FFT_RASTER
+#define READBACK_SIZE 2048
+#else
 #define READBACK_SIZE 1280
+#endif
 #else
 #define IMAGE_USAGE (VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT)
 #define READBACK_SIZE 768
@@ -42,10 +46,10 @@ static uint32_t mt(const VkPhysicalDeviceMemoryProperties *mp,uint32_t mask,VkMe
         if((mask&(1u<<i)) && (mp->memoryTypes[i].propertyFlags&flags)==flags) return i;
     return UINT32_MAX;
 }
-static int make_image(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkFormat format,Image *im) {
+static int make_image_usage(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkFormat format,VkImageUsageFlags usage,Image *im) {
     VkImageCreateInfo ci={.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.imageType=VK_IMAGE_TYPE_2D,
         .format=format,.extent={4,4,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,
-        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=IMAGE_USAGE,
+        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=usage,
         .sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
     VK(vkCreateImage(d,&ci,NULL,&im->image));
     VkMemoryRequirements mr; vkGetImageMemoryRequirements(d,im->image,&mr);
@@ -58,6 +62,9 @@ static int make_image(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkFo
         .viewType=VK_IMAGE_VIEW_TYPE_2D,.format=format,
         .subresourceRange={.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT,.levelCount=1,.layerCount=1}};
     VK(vkCreateImageView(d,&vi,NULL,&im->view)); return 0;
+}
+static int make_image(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkFormat format,Image *im) {
+    return make_image_usage(d,mp,format,IMAGE_USAGE,im);
 }
 static void barrier(VkCommandBuffer cb,VkImage image,VkImageLayout old,VkImageLayout next,
                     VkAccessFlags src,VkAccessFlags dst,VkPipelineStageFlags from,VkPipelineStageFlags to) {
@@ -121,6 +128,12 @@ static int pipeline(VkDevice d,VkPipelineLayout layout,const uint32_t *code,size
 #ifdef QA_FFT_SAMPLE
 #include "fft_sample_stage.h"
 #endif
+#ifdef QA_FFT_RASTER
+#include "fft_raster_stage.h"
+#define REQUIRED_QUEUE (VK_QUEUE_COMPUTE_BIT|VK_QUEUE_GRAPHICS_BIT)
+#else
+#define REQUIRED_QUEUE VK_QUEUE_COMPUTE_BIT
+#endif
 static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t family,
                       const VkPhysicalDeviceMemoryProperties *mp,int fp16) {
     const char *name=fp16?FORMAT16_NAME:FORMAT32_NAME;
@@ -155,6 +168,10 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
 #ifdef QA_FFT_SAMPLE
     SampleStage sample={0};
     REQUIRE(make_sample_stage(d,mp,fmt,&b,fp16,&sample)==0);
+#endif
+#ifdef QA_FFT_RASTER
+    RasterStage raster={0};
+    REQUIRE(make_raster(physical,d,mp,&b,sample.sampler,&raster)==0);
 #endif
     /* Slots aligned for both texel sizes. A, normal B, partial B. */
     VkBuffer buf; VkDeviceMemory mem;
@@ -206,7 +223,11 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
 #ifdef QA_FFT_SAMPLE
         barrier(cb,b.image,i?VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
             i?VK_ACCESS_SHADER_READ_BIT:0,VK_ACCESS_TRANSFER_WRITE_BIT,
-            i?VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
+            i?(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT
+#ifdef QA_FFT_RASTER
+               |VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT
+#endif
+              ):VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
 #else
         barrier(cb,b.image,i?VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
             i?VK_ACCESS_TRANSFER_READ_BIT:0,VK_ACCESS_TRANSFER_WRITE_BIT,i?VK_PIPELINE_STAGE_TRANSFER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -224,7 +245,13 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
 #ifdef QA_FFT_SAMPLE
         record_sample(cb,&sample,b.image,buf,i);
 #endif
+#ifdef QA_FFT_RASTER
+        record_raster(cb,&raster,b.image,buf,i);
+#endif
     }
+#ifdef QA_FFT_RASTER
+    record_raster(cb,&raster,b.image,buf,2);
+#endif
     barrier(cb,a.image,VK_IMAGE_LAYOUT_GENERAL,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
     copy(cb,a.image,buf,0);
@@ -251,10 +278,20 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     printf("FFT_SAMPLE_READBACK format=%s normal_bad=%d sentinel_bad=%d propagated_mismatches=%d\n",
            name,sample_normal,sample_control,sample_rejected);
 #endif
+#ifdef QA_FFT_RASTER
+    int raster_normal=raster_bad(p+1280,0),raster_control=raster_bad(p+1536,1);
+    int raster_propagated=raster_bad(p+1536,0),raster_clear=raster_bad(p+1792,2);
+    int raster_no_draw_rejected=raster_bad(p+1792,0);
+    printf("FFT_RASTER_READBACK source=%s normal_bad=%d control_bad=%d propagated=%d no_draw_bad=%d no_draw_rejected=%d\n",
+        name,raster_normal,raster_control,raster_propagated,raster_clear,raster_no_draw_rejected);
+#endif
     vkUnmapMemory(d,mem);vkDestroyFence(d,fence,NULL);vkDestroyCommandPool(d,cp,NULL);
     vkDestroyPipeline(d,p2,NULL);vkDestroyPipeline(d,p1,NULL);vkDestroyShaderModule(d,m2,NULL);vkDestroyShaderModule(d,m1,NULL);
     vkDestroyPipelineLayout(d,layout,NULL);vkDestroyDescriptorPool(d,pool,NULL);vkDestroyDescriptorSetLayout(d,ds,NULL);
- #ifdef QA_FFT_SAMPLE
+ #ifdef QA_FFT_RASTER
+    destroy_raster(d,&raster);
+#endif
+#ifdef QA_FFT_SAMPLE
     destroy_sample(d,&sample);
 #endif
     vkDestroyImageView(d,b.view,NULL);vkDestroyImage(d,b.image,NULL);vkFreeMemory(d,b.memory,NULL);
@@ -264,6 +301,10 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
 #ifdef QA_FFT_SAMPLE
     REQUIRE(!sample_normal && !sample_control && sample_rejected==4);
     printf("FFT_SAMPLE_PASS format=%s normal_pixels=16 control_pixels=16 propagated_sentinel=4\n",name);
+#endif
+#ifdef QA_FFT_RASTER
+    REQUIRE(!raster_normal&&!raster_control&&raster_propagated==4&&!raster_clear&&raster_no_draw_rejected==16);
+    printf("FFT_RASTER_PASS source=%s attachment=rgba32f drawn_pixels=16 control_pixels=16 no_draw_pixels=16 propagated_sentinel=4\n",name);
 #endif
     printf("COMPUTE_FORMAT_PASS format=%s first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1\n",name);return 0;
 }
@@ -283,7 +324,7 @@ int main(void) {
         uint32_t count=0;vkGetPhysicalDeviceQueueFamilyProperties(devices[i],&count,NULL);if(!count)continue;
         VkQueueFamilyProperties *props=calloc(count,sizeof(*props));REQUIRE(props);
         vkGetPhysicalDeviceQueueFamilyProperties(devices[i],&count,props);
-        for(uint32_t j=0;j<count;j++)if(props[j].queueCount&&(props[j].queueFlags&VK_QUEUE_COMPUTE_BIT)){phys=devices[i];family=j;break;}
+        for(uint32_t j=0;j<count;j++)if(props[j].queueCount&&((props[j].queueFlags&REQUIRED_QUEUE)==REQUIRED_QUEUE)){phys=devices[i];family=j;break;}
         free(props);
     }
     free(devices);REQUIRE(phys);

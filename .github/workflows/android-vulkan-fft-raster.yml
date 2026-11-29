@@ -1,0 +1,35 @@
+name: RAFT isolated Vulkan FFT fragment raster consumer
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-fft-raster.yml'
+      - 'qa/fft_raster*'
+permissions:
+  contents: read
+jobs:
+  compute:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [x86_64, translated-arm64]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify GPU FFT through graphics pipeline and attachment readback
+        env:
+          COMPUTE_KIND: fft-raster
+          COMPUTE_MODE: ${{ matrix.mode }}
+        run: bash qa/compute_probe.sh
+      - name: Upload synthetic diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-fft-raster-${{ matrix.mode }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
