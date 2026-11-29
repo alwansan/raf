@@ -65,7 +65,18 @@ public static partial class SelectedArrayUnity {
    public int red_tag_pixels,green_tag_pixels,common_tag_pixels,hit_pixels,endpoint_matches;
    public List<SharedRouteBucket> routes=new List<SharedRouteBucket>();
  }
+ [Serializable] public class SharedAlphaView {
+   public int native_hit_pixels,zero_witness_pixels,one_witness_pixels,positive_pixels,
+     natural_valid_pixels,natural_changed_pixels,natural_rgb_changed_pixels,natural_all_changed_pixels,
+     opaque_valid_pixels,opaque_rgb_changed_pixels,encoded_alpha_valid_pixels,encoded_alpha_changed_pixels;
+ }
+ [Serializable] public class SharedAlphaCausal {
+   public bool native_exact,restored_exact,keywords_stable;
+   public SharedImage[] restored;
+   public SharedAlphaView[] views;
+ }
  [Serializable] public class SharedRouteTap {
+   public List<SharedAlphaCausal> alpha_causal=new List<SharedAlphaCausal>();
    public bool saved_exact,slots_exact,red_exact,green_exact,restored_exact,keywords_stable;
    public SharedImage[] normal;
    public SharedRouteView[] views;
@@ -437,6 +448,53 @@ public static partial class SelectedArrayUnity {
      }
      return result;
    }
+   static bool AlphaFinite(byte[] data,int p){
+     for(int k=0;k<16;k+=4){float x=BitConverter.ToSingle(data,p+k);if(float.IsNaN(x)||float.IsInfinity(x))return false;}
+     return true;
+   }
+   static bool AlphaDifferent(byte[] a,byte[] b,int p,int bytes){
+     for(int k=0;k<bytes;k+=4)if(BitConverter.ToInt32(a,p+k)!=BitConverter.ToInt32(b,p+k))return true;
+     return false;
+   }
+   static bool AlphaEncoded(byte[] data,int p){
+     return AlphaFinite(data,p)&&BitConverter.ToSingle(data,p+4)==0.375f&&BitConverter.ToSingle(data,p+8)==0.625f&&BitConverter.ToSingle(data,p+12)==1f;
+   }
+   public SharedAlphaView[] AlphaEvidence(byte[][] nativeTag,byte[][] redTag,byte[][] greenTag,
+       byte[][][] capture,SharedRouteEntry[] table){
+     Need(capture.Length==8);
+     var known=table.ToDictionary(t=>t.mask);var result=new SharedAlphaView[3];
+     for(int v=0;v<3;v++){
+       var row=new SharedAlphaView();result[v]=row;
+       for(int p=0;p<nativeTag[v].Length;p+=16){
+         var a=capture[0][v];var b=capture[1][v];
+         if(AlphaDifferent(a,b,p,16))row.natural_all_changed_pixels++;
+         int nm,rm,gm;bool nh,rh,gh;
+         if(!RouteMarker(nativeTag[v],p,known,out nm,out nh)||!nh||
+            !RouteMarker(redTag[v],p,known,out rm,out rh)||!rh||
+            !RouteMarker(greenTag[v],p,known,out gm,out gh)||!gh||nm!=rm||nm!=gm)continue;
+         row.native_hit_pixels++;
+         bool zero=RoutePixel(capture[2][v],p,0,0.375f,0.625f,1);
+         bool one=RoutePixel(capture[3][v],p,1,0.375f,0.625f,1);
+         if(zero)row.zero_witness_pixels++;if(one)row.one_witness_pixels++;
+         if(!zero||!one)continue;
+         row.positive_pixels++;
+         if(AlphaFinite(a,p)&&AlphaFinite(b,p)){
+           row.natural_valid_pixels++;
+           if(AlphaDifferent(a,b,p,16))row.natural_changed_pixels++;
+           if(AlphaDifferent(a,b,p,12))row.natural_rgb_changed_pixels++;
+         }
+         a=capture[4][v];b=capture[5][v];
+         if(AlphaFinite(a,p)&&AlphaFinite(b,p)&&BitConverter.ToSingle(a,p+12)==1f&&BitConverter.ToSingle(b,p+12)==1f){
+           row.opaque_valid_pixels++;if(AlphaDifferent(a,b,p,12))row.opaque_rgb_changed_pixels++;
+         }
+         a=capture[6][v];b=capture[7][v];
+         if(AlphaEncoded(a,p)&&AlphaEncoded(b,p)){
+           row.encoded_alpha_valid_pixels++;if(AlphaDifferent(a,b,p,4))row.encoded_alpha_changed_pixels++;
+         }
+       }
+     }
+     return result;
+   }
    static bool RoutePixel(byte[] data,int p,float a,float b,float c,float d){
      return BitConverter.ToSingle(data,p)==a&&BitConverter.ToSingle(data,p+4)==b&&BitConverter.ToSingle(data,p+8)==c&&BitConverter.ToSingle(data,p+12)==d;
    }
@@ -519,6 +577,28 @@ public static partial class SelectedArrayUnity {
      row.restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,true);Need(row.restored_exact);
      row.keywords_stable=stable&&SharedKeys(clone)==keys;
      row.views=context.RouteEvidence(redTag,greenTag,redSample,greenSample,table);
+     if(m.selected){
+       // Keep the actual native texture, saved values, UV and keywords fixed.
+       // Change only alpha at the executed sample return, not the resource.
+       var causal=new SharedAlphaCausal();er.checkpoint="route_tap_alpha_intervention";
+       causal.native_exact=SharedArrayOverrideExact(original,clone,m,native,shader);
+       Need(causal.native_exact);clone.SetFloat(mode,1);
+       var nativeTag=context.CaptureRawViews(clone);
+       bool alphaKeys=SharedKeys(clone)==keys;
+       var capture=new byte[8][][];
+       for(int i=0;i<8;i++){
+         clone.SetFloat(mode,i+3);capture[i]=context.CaptureRawViews(clone);
+         causal.native_exact &= SharedArrayOverrideExact(original,clone,m,native,shader);
+         alphaKeys &= SharedKeys(clone)==keys;
+       }
+       Need(causal.native_exact);
+       causal.views=context.AlphaEvidence(nativeTag,redTag,greenTag,capture,table);
+       er.checkpoint="route_tap_alpha_restore";clone.SetFloat(mode,0);
+       causal.restored=context.CaptureViews(clone);
+       causal.restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,true);
+       causal.keywords_stable=alphaKeys&&SharedKeys(clone)==keys;
+       Need(causal.restored_exact);row.alpha_causal.Add(causal);
+     }
      Need(ShaderErrors(shader)==0);return row;
    }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
  }

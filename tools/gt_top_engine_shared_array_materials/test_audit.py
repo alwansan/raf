@@ -323,4 +323,54 @@ class Shared(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"route_tap_declaration"):audit.route_sample_tap(body,"_Array",3)
     def test_route_tap_rejects_nonreversible_insert(self):
         with self.assertRaisesRegex(ValueError,"route_tap_edit_overlap"):audit.reversible_inserts("abc",[(1,"x"),(1,"y")])
+    def alpha_fixture(self):
+        image={"sha":"1"*64,"visible":12,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":12,"constant_visible_rgb":False}
+        view=dict(native_hit_pixels=12,zero_witness_pixels=12,one_witness_pixels=12,positive_pixels=12,
+            natural_valid_pixels=12,natural_changed_pixels=0,natural_rgb_changed_pixels=0,natural_all_changed_pixels=0,
+            opaque_valid_pixels=12,opaque_rgb_changed_pixels=0,encoded_alpha_valid_pixels=12,encoded_alpha_changed_pixels=0)
+        c={"materials":[{"selected":True}]}
+        a=dict(native_exact=True,restored_exact=True,keywords_stable=True,restored=[image]*3,views=[dict(view) for _ in range(3)])
+        tap=dict(normal=[image]*3,views=[{"hit_pixels":12}]*3,alpha_causal=[a])
+        e={"phases":[{"name":n,"material_draws":[{"baseline":[image]*3,"route_taps":[tap] if n=="corrected" else []}]} for n in ("before","corrected","restored")]}
+        return c,e,a
+    def test_alpha_intervention_shader_modes(self):
+        body="Texture2DArray<float4> _Array; SamplerState sm; float4 gt_fs_main(float4 x:TEXCOORD0):SV_Target { float4 o=_Array.Sample(sm,x.xyz); return o; }"
+        result,row=audit.route_sample_tap(body,"_Array",3)
+        self.assertIn("v.a=(",result)
+        self.assertIn("gt_shared_array_value.a,0.375,0.625,1.0",result)
+        self.assertIn("float4(o.rgb,1.0)",result)
+        self.assertIn("float4(o.a,0.375,0.625,1.0)",result)
+        self.assertEqual(row["sites"],1)
+    def test_alpha_causal_invariant(self):
+        c,e,a=self.alpha_fixture()
+        r=audit.alpha_causal_summary(c,e)
+        self.assertEqual(r["selected_alpha_intervention_classification"],"NO_SAMPLE_ALPHA_EFFECT_IN_SELECTED_CALIBRATED_CONTEXT")
+        self.assertEqual(r["selected_alpha_intervention_counts"]["positive_pixels"],36)
+        self.assertFalse(r["original_shader_resource_contribution_verified"])
+    def test_alpha_causal_natural_response(self):
+        c,e,a=self.alpha_fixture()
+        a["views"][0].update(natural_changed_pixels=3,natural_rgb_changed_pixels=2,natural_all_changed_pixels=3)
+        self.assertEqual(audit.alpha_causal_summary(c,e)["selected_alpha_intervention_classification"],"SAMPLE_ALPHA_AFFECTS_ISOLATED_FRAMEBUFFER")
+    def test_alpha_causal_instrumented_only(self):
+        c,e,a=self.alpha_fixture()
+        a["views"][1]["encoded_alpha_changed_pixels"]=4
+        self.assertEqual(audit.alpha_causal_summary(c,e)["selected_alpha_intervention_classification"],"INSTRUMENTED_FRAGMENT_OUTPUT_SENSITIVE_NORMAL_FRAMEBUFFER_INVARIANT")
+    def test_alpha_causal_missing_positive(self):
+        c,e,a=self.alpha_fixture()
+        a["views"][0].update(zero_witness_pixels=0,positive_pixels=0,natural_valid_pixels=0,opaque_valid_pixels=0,encoded_alpha_valid_pixels=0)
+        self.assertEqual(audit.alpha_causal_summary(c,e)["selected_alpha_intervention_classification"],"INCONCLUSIVE_POSITIVE_OR_OUTPUT_COVERAGE")
+    def test_alpha_causal_rejects_impossible_counts(self):
+        c,e,a=self.alpha_fixture()
+        a["views"][0]["natural_rgb_changed_pixels"]=1
+        with self.assertRaisesRegex(ValueError,"alpha_causal_conservation"):
+            audit.alpha_causal_summary(c,e)
+    def test_alpha_causal_restore_required(self):
+        c,e,a=self.alpha_fixture()
+        a["restored_exact"]=False
+        with self.assertRaisesRegex(ValueError,"alpha_causal_restore"):
+            audit.alpha_causal_summary(c,e)
+    def test_alpha_causal_unmatched_change(self):
+        c,e,a=self.alpha_fixture()
+        a["views"][0]["natural_all_changed_pixels"]=1
+        self.assertEqual(audit.alpha_causal_summary(c,e)["selected_alpha_intervention_classification"],"INCONCLUSIVE_CHANGE_OUTSIDE_CALIBRATED_PIXELS")
 if __name__=="__main__":unittest.main()

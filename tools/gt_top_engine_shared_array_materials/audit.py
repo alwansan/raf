@@ -35,6 +35,7 @@ GPU_STATUS="OBSERVED_SHARED_ARRAY_COLOR_SCHEMA_UNIFORM_WITNESS"
 DRAW_STATUS="OBSERVED_SHARED_ARRAY_SELECTED_MESH_MATERIAL_DRAW_DIAGNOSTICS"
 ARRAY_DRAW_STATUS="OBSERVED_SHARED_ARRAY_ACTUAL_CANDIDATE_ARRAY_AND_DIRECT_DRAW_DIAGNOSTICS"
 ROUTE_TAP_STATUS="OBSERVED_SHARED_ARRAY_FORWARD_BASE_SAMPLE_ROUTE_DIAGNOSTICS"
+ALPHA_CAUSAL_STATUS="OBSERVED_SELECTED_FORWARD_BASE_SAMPLE_ALPHA_INTERVENTION"
 ROUTE_MODE="_GTSharedArrayRouteMode"
 need=tx.need
 
@@ -99,6 +100,13 @@ def stage(a,out):
         tap_history["status"]==ARRAY_DRAW_STATUS and not tap_history["legacy_strict_gate_passed"] and
         tap_history["array_direct_draw_phase_counts"][1]["counts"]["array_red_green_distinct"]==0 and
         tap_history["array_direct_draw_phase_counts"][1]["counts"]["array_repeat_restore_exact"]==42,"prior_route_tap_diagnosis")
+    alpha_history=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46260937141.json").read_text())
+    need(alpha_history["run"]==46260937141 and alpha_history["head"]=="bbf45a6153d4b1d87ceffd4cd8f7889fa3b4296e" and
+        alpha_history["status"]==ROUTE_TAP_STATUS and not alpha_history["original_shader_resource_contribution_verified"] and
+        alpha_history["base_route_tap_counts"]["normal_exact_views"]==42 and
+        alpha_history["base_route_tap_counts"]["sample_endpoint_matches"]==134107 and
+        alpha_history["base_route_tap_selected_pair_counts"]["endpoint_matches"]==9606 and
+        alpha_history["array_direct_draw_phase_counts"][1]["counts"]["array_red_green_distinct"]==0,"prior_alpha_intervention_basis")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -686,10 +694,19 @@ def route_sample_tap(body,prop,mask):
         need(len(fields)==1 and len(re.findall(r":\s*SV_Target\d*",struct,re.I))==1,"route_tap_fragment_target")
         lhs+="."+fields[0]
     declaration=("float "+ROUTE_MODE+";\nstatic float4 gt_shared_array_value;\nstatic float gt_shared_array_hit;\n"
-        "float4 GTSharedArrayCapture(float4 v){gt_shared_array_value=v;gt_shared_array_hit=1.0;return v;}\n")
+        "float4 GTSharedArrayCapture(float4 v){"
+        "if ("+ROUTE_MODE+">=3.0 && "+ROUTE_MODE+"<=10.0) "
+        "v.a=("+ROUTE_MODE+"==3.0 || "+ROUTE_MODE+"==5.0 || "+ROUTE_MODE+"==7.0 || "+ROUTE_MODE+"==9.0)?0.0:1.0;"
+        "gt_shared_array_value=v;gt_shared_array_hit=1.0;return v;}\n")
     edits=[(0,declaration),(entries[0].end(),"\ngt_shared_array_hit=0.0;gt_shared_array_value=float4(0,0,0,0);\n"),
         (pos,"\nif ("+ROUTE_MODE+"==1.0) "+lhs+"=float4("+str(mask+1)+".0,"+str(len(calls))+".0,gt_shared_array_hit,1.0);\n"
-             "else if ("+ROUTE_MODE+"==2.0) "+lhs+"=gt_shared_array_hit>0.5?gt_shared_array_value:float4(0.25,0.5,0.75,1.0);\n")]
+             "else if ("+ROUTE_MODE+"==2.0) "+lhs+"=gt_shared_array_hit>0.5?gt_shared_array_value:float4(0.25,0.5,0.75,1.0);\n"
+             # Modes 3/4 preserve the original fragment return; 5/6 expose the
+             # injected sample alpha; 7/8 force output alpha to one; 9/10 encode
+             # original fragment alpha in red with a sentinel. No texture swap.
+             "else if ("+ROUTE_MODE+"==5.0 || "+ROUTE_MODE+"==6.0) "+lhs+"=gt_shared_array_hit>0.5?float4(gt_shared_array_value.a,0.375,0.625,1.0):float4(0.25,0.5,0.75,1.0);\n"
+             "else if ("+ROUTE_MODE+"==7.0 || "+ROUTE_MODE+"==8.0) "+lhs+"=float4("+lhs+".rgb,1.0);\n"
+             "else if ("+ROUTE_MODE+"==9.0 || "+ROUTE_MODE+"==10.0) "+lhs+"=float4("+lhs+".a,0.375,0.625,1.0);\n")]
     for lo,hi in spans:edits.extend([(lo,"GTSharedArrayCapture("),(hi,")")])
     return reversible_inserts(body,edits),dict(mask=mask,sites=len(calls),declaration=bool(decl))
 
@@ -758,6 +775,52 @@ def route_tap_summary(cfg,er):
         original_shader_resource_contribution_verified=False,shared_renderer_actual_draws_verified=False,
         original_game_runtime_verified=False,white_mesh_repair_verified=False,legacy_strict_gate_passed=False,production_admission_blocked=True)
 
+def alpha_causal_summary(cfg,er):
+    # Only the authenticated Mesh/Material pairing is eligible. All counts
+    # originate from private, coordinate-matched float readbacks.
+    fields=("native_hit_pixels","zero_witness_pixels","one_witness_pixels","positive_pixels",
+        "natural_valid_pixels","natural_changed_pixels","natural_rgb_changed_pixels","natural_all_changed_pixels",
+        "opaque_valid_pixels","opaque_rgb_changed_pixels","encoded_alpha_valid_pixels","encoded_alpha_changed_pixels")
+    totals=Counter();views=0;fully_calibrated=0
+    need(sum(m["selected"] is True for m in cfg["materials"])==1,"alpha_causal_selected_population")
+    need([p["name"] for p in er["phases"]]==["before","corrected","restored"],"alpha_causal_phase")
+    for p in er["phases"]:
+        for m,r in zip(cfg["materials"],p["material_draws"],strict=True):
+            for t in r["route_taps"]:
+                rows=t["alpha_causal"]
+                need(type(rows) is list and len(rows)==int(p["name"]=="corrected" and m["selected"]),"alpha_causal_population")
+                if not rows:continue
+                c=rows[0]
+                need(all(c[k] is True for k in ("native_exact","restored_exact","keywords_stable")) and
+                    shared_views(c["restored"])==shared_views(t["normal"])==shared_views(r["baseline"]),"alpha_causal_restore")
+                need(type(c["views"]) is list and len(c["views"])==len(t["views"])==3,"alpha_causal_views")
+                for v,prior_view in zip(c["views"],t["views"],strict=True):
+                    need(set(v)==set(fields) and all(type(v[k]) is int and 0<=v[k]<=128*128 for k in fields),"alpha_causal_counts")
+                    n,z,o,pos,nv,nc,nrgb,allc,ov,oc,av,ac=(v[k] for k in fields)
+                    need(pos<=min(z,o) and max(z,o)<=n<=prior_view["hit_pixels"] and
+                        nrgb<=nc<=nv<=pos and nc<=allc and oc<=ov<=pos and ac<=av<=pos,"alpha_causal_conservation")
+                    # No inference from pixels where either forced endpoint
+                    # is not observed (e.g. an earlier discard).
+                    full=n>0 and n==prior_view["hit_pixels"]==pos==nv==ov==av
+                    fully_calibrated+=int(full);views+=1
+                    totals.update(v)
+    need(views==3,"alpha_causal_views")
+    if fully_calibrated!=3:
+        classification="INCONCLUSIVE_POSITIVE_OR_OUTPUT_COVERAGE"
+    elif totals["natural_changed_pixels"]>0:
+        classification="SAMPLE_ALPHA_AFFECTS_ISOLATED_FRAMEBUFFER"
+    elif totals["natural_all_changed_pixels"]>0:
+        classification="INCONCLUSIVE_CHANGE_OUTSIDE_CALIBRATED_PIXELS"
+    elif totals["opaque_rgb_changed_pixels"]>0 or totals["encoded_alpha_changed_pixels"]>0:
+        classification="INSTRUMENTED_FRAGMENT_OUTPUT_SENSITIVE_NORMAL_FRAMEBUFFER_INVARIANT"
+    else:
+        classification="NO_SAMPLE_ALPHA_EFFECT_IN_SELECTED_CALIBRATED_CONTEXT"
+    return dict(status=ALPHA_CAUSAL_STATUS,selected_alpha_intervention_views=views,
+        selected_alpha_fully_calibrated_views=fully_calibrated,selected_alpha_intervention_counts=dict(totals),
+        selected_alpha_intervention_classification=classification,
+        original_shader_resource_contribution_verified=False,original_game_runtime_verified=False,
+        white_mesh_repair_verified=False,legacy_strict_gate_passed=False,production_admission_blocked=True)
+
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
@@ -770,7 +833,7 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
     "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",
-    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu","material_draw_calibration","identity_before_material_draw","material_draw_baseline","material_draw_color_a","material_draw_color_b","material_draw_color_restore","identity_after_material_draw","material_draw_direct","identity_after_direct_draw","material_draw_array_controls","material_draw_array_red","material_draw_array_green","material_draw_array_restore","route_tap_import","route_tap_clone","route_tap_normal","route_tap_red","route_tap_green","route_tap_restore","identity_after_route_tap",*KEYWORD_OPERATIONS))
+    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu","material_draw_calibration","identity_before_material_draw","material_draw_baseline","material_draw_color_a","material_draw_color_b","material_draw_color_restore","identity_after_material_draw","material_draw_direct","identity_after_direct_draw","material_draw_array_controls","material_draw_array_red","material_draw_array_green","material_draw_array_restore","route_tap_import","route_tap_clone","route_tap_normal","route_tap_red","route_tap_green","route_tap_restore","route_tap_alpha_intervention","route_tap_alpha_restore","identity_after_route_tap",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -870,6 +933,7 @@ def verify(a,out):
     need(rt==sc["route_tap_table"] and draw.sha(rs.encode("utf-8"))==sc["route_tap_sha"] and
         (a.unity_project/"Assets/GTDraw/Shared/ArrayRouteWitness.shader").read_bytes()==rs.encode("utf-8"),"route_tap_hash")
     out.update(route_tap_summary(sc,er))
+    out.update(alpha_causal_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
