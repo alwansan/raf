@@ -451,6 +451,7 @@ internal static class Program
         int sourceMaterialSourceTracesStoppedUnsupported=0;
         var sourceSpectrumPassHits=new Dictionary<(MethodDefinition,int),string>();
         var sourceSpectrumDefinitionHits=new Dictionary<(MethodDefinition,int),(string Category,string Shape)>();
+        var sourceSpectrumTextureRows=new Dictionary<string,SpectrumBlitTextureFlow.Row>();
         if(source.Local is not null)
         {
             var il=source.Method.Body.Instructions;
@@ -771,6 +772,13 @@ internal static class Program
                     sourceMaterialFieldReaderMethodsWithRenderTexture++;
             }
         }
+        if(sourceDynamicSpectrumMaterialField!=null) {
+            foreach(var kv in sourceSpectrumDefinitionHits) {
+                if(!sourceSpectrumTextureRows.TryAdd(kv.Value.Category,SpectrumBlitTextureFlow.Trace(kv.Key.Item1,kv.Key.Item2,
+                    sourceDynamicSpectrumMaterialField,kv.Value.Category,core)))
+                    throw new InvalidOperationException("duplicate_pass_texture_row");
+            }
+        }
         return new {
             status="SOURCE_AUTHENTIC_SPECTRUM_TYPED_SHADERFIND_RESULT_FLOW_CENSUS",
             original_Spectrum_Shader_mName_SHA_authenticated=true,
@@ -883,6 +891,8 @@ internal static class Program
             original_spectrum_definition_public_parameter_shapes=sourceSpectrumDefinitionHits.Values.GroupBy(x=>x.Shape).ToDictionary(x=>x.Key,x=>x.Count()),
             original_spectrum_definition_previous_five_categories_preserved=sourceSpectrumPassHits.Where(kv=>kv.Value!="unrecognized_overload").All(kv=>sourceSpectrumDefinitionHits.TryGetValue(kv.Key,out var value)&&value.Category==kv.Value),
             original_spectrum_definition_runtime_verified=false,
+            original_spectrum_blit_texture_operand_rows=sourceSpectrumTextureRows,
+            original_spectrum_blit_texture_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
             source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls=localCfgOwnCtorUnityMaterialShaderSetterCalls,
@@ -963,6 +973,7 @@ internal static class Program
         OriginalMaterialCallFlow.SelfTest();
         SpectrumBlitPassFlow.SelfTest();
         SpectrumBlitDefinition.SelfTest();
+        SpectrumBlitTextureFlow.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 

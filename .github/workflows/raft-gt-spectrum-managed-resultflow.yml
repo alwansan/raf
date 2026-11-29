@@ -128,6 +128,17 @@ jobs:
           assert all(re.fullmatch(r'(unresolved|ambiguous|arity_[0-9]+_ints_[0-9]+_(no_pass|invalid_pass|pass_index_[0-9]+))',s) for s in shapes)
           assert all(type(v) is int and v>0 for v in shapes.values()) and sum(shapes.values())==k
           assert d['original_spectrum_definition_runtime_verified'] is False
+          assert j=={f'pass_{i}':1 for i in range(7)}
+          assert d['original_spectrum_definition_previous_five_categories_preserved'] is True
+          assert shapes=={'arity_3_ints_1_pass_index_2':2,'arity_4_ints_1_pass_index_3':5}
+          rows=d['original_spectrum_blit_texture_operand_rows']
+          assert set(rows)==set(j)
+          origins={'null','unknown','texture_argument','this_texture_field','static_texture_field','parameter_receiver_texture_field','unresolved_receiver_texture_field','texture_api_result','texture_constructor'}
+          statuses={'reproduced','unresolved_call','block_budget','control_boundary','unsupported','pass_not_reproduced','signature_unresolved','material_not_reproduced'}
+          setters={'not_proven','not_observed','not_applicable','invalidated_by_call'}|{f'{s}_{o}' for s in ('set_active','set_render_target') for o in origins}
+          assert all(set(r)=={'Source','Target','Setter','Status'} and r['Source'] in origins and r['Target'] in {'unknown','no_explicit_destination'}|{'explicit_'+o for o in origins} and r['Setter'] in setters and r['Status'] in statuses for r in rows.values())
+          assert d['original_spectrum_blit_texture_runtime_verified'] is False
+          print('GT_SPECTRUM_BLIT_TEXTURE_OPERANDS_SAFE',json.dumps({'rows':rows,'reproduced':sum(r['Status']=='reproduced' for r in rows.values()),'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_DEFINITION_SAFE',json.dumps({'distinct_calls':k,'categories':j,'shapes':shapes,'prior_five_preserved':d['original_spectrum_definition_previous_five_categories_preserved'],'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_PASS_OPERANDS_SAFE',json.dumps({'distinct_calls':n,'prior_material_operand_calls':7,'categories':c,'runtime_verified':False},sort_keys=True))
           assert d['actual_Unity_Shader_Find_executed'] is False
