@@ -1,0 +1,53 @@
+{
+  "run": 46244563446,
+  "job": 141288658633,
+  "head": "55b1081619ba819061d2d1cbecba7365f62a19fc",
+  "conclusion": "failure",
+  "runner_guard": 46244563407,
+  "runner_guard_conclusion": "success",
+  "documentation_guard": 46244599232,
+  "documentation_guard_conclusion": "success",
+  "status": "BLOCKED_NOBLE_HOST_SHADER_TOOL_DOWNLOAD",
+  "focused_controls": 24,
+  "focused_controls_passed": true,
+  "editor_image_ready": true,
+  "editor_base_digest": "unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee",
+  "editor_mirror": "https://ftp.osuosl.org/pub/ubuntu",
+  "offline_vulkan_device": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "host_apt_exit": 100,
+  "host_failed_packages": [
+    "libvkd3d-shader1",
+    "spirv-cross",
+    "vkd3d-compiler"
+  ],
+  "host_failure": [
+    "connection failed",
+    "HTTP 503"
+  ],
+  "source_export_executed": false,
+  "unity_executed": false,
+  "numeric_classification_verified": false,
+  "reference_tool_versions_run": 46239997813,
+  "host_packages": {
+    "libvkd3d-shader1": "1.2-15build1",
+    "vkd3d-compiler": "1.2-15build1",
+    "spirv-cross": "2021.01.15+1.3.239.0-1build1",
+    "spirv-tools": "2025.1~rc1-1~ubuntu0.24.04.2",
+    "glslang-tools": "15.1.0-2~ubuntu0.24.04.2"
+  },
+  "host_retry_mirror": "https://ftp.osuosl.org/pub/ubuntu",
+  "host_retry_suites": [
+    "noble",
+    "noble-updates",
+    "noble-backports",
+    "noble-security"
+  ],
+  "host_retry_before_editor_pull": true,
+  "strict_retry_head": "9624681af456a866c83842ba28595ded6b17e83f",
+  "strict_retry_run": 46246105329,
+  "strict_retry_job": 141293496290,
+  "strict_retry_status_at_recording": "queued",
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
