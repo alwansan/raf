@@ -249,6 +249,18 @@ def observe():
 
 def full(obb):
     guest.admission(obb)
+    if __import__("os").environ.get("QA_MENU_MOUSE")=="true":
+        import old_release_mouse as mouse
+        try:
+            mouse.prepare()
+            observe_installed()
+        finally:
+            mouse.cleanup()
+    else:
+        observe_installed()
+
+
+def observe_installed():
     if __import__("os").environ.get("QA_VISUAL_OBSERVATION") == "true":
         import old_release_visual as visual
         before = visual.baseline()

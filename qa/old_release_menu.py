@@ -347,7 +347,7 @@ def open_form(expected,session,prior,images,point):
                   "Creation form labels already visible before the tap")
     # OCR can take seconds. Re-read both label regions immediately before
     # the ordinary tap to ensure they have not materially changed.
-    fresh=capture(expected,"before_stationary_touch")
+    fresh=capture(expected,"before_mouse")
     audit.require(fresh.size==(w,h),"Screen changed after menu discovery")
     regions=(target,anchor)
     diffs=[min(crop_difference(fresh,img,rect) for img in images) for rect in regions]
@@ -360,18 +360,15 @@ def open_form(expected,session,prior,images,point):
     print("MENU_PRETOUCH_CONTEXT "+json.dumps(dict(reason=reason,**detail),sort_keys=True),flush=True)
     audit.require(reason=="verified","Application focus or PID changed before touch")
     boundary=max(e["sequence"] for e in lifecycle.event_window(records,session,0))
-    # Separate stationary-touch experiment. The previous short tap was
-    # delivered by ADB but the menu remained unchanged. At around 1 FPS,
-    # holding across frames is an independent hypothesis, not a known fix.
+    # Independent mouse-source experiment with explicit primary button state.
+    # The synthetic receiver must prove the event shape first.
     print("MENU_INPUT_PATH_BEFORE "+json.dumps(input_path_report(records,session),sort_keys=True),flush=True)
-    args=stationary_touch_args(point,target)
-    begun=time.monotonic()
-    rc,_=startup.command(*args,timeout=20)
-    elapsed=round((time.monotonic()-begun)*1000)
-    print("MENU_NEW_WORLD_STATIONARY_TOUCH "+json.dumps(dict(rc=rc,point=point,
-          requested_duration_ms=HOLD_MS,command_elapsed_ms=elapsed,
-          sequence_boundary=boundary)),flush=True)
-    audit.require(rc==0 and elapsed>=HOLD_MS-100,"Stationary touch request failed or returned too soon")
+    audit.require(target[0]<=point[0]<target[2] and target[1]<=point[1]<target[3],
+                  "Mouse target outside verified text")
+    import old_release_mouse as mouse
+    print("MENU_NEW_WORLD_MOUSE_REQUEST "+json.dumps(dict(point=point,
+          requested_duration_ms=HOLD_MS,sequence_boundary=boundary)),flush=True)
+    mouse.game_click(point)
     time.sleep(30)
     a=capture(expected,"after_touch_first")
     time.sleep(8)
@@ -392,10 +389,10 @@ def open_form(expected,session,prior,images,point):
                 input_path_after=input_path_report(records,session) if same_session else None,
                 original_label_region_differences=label_diffs,
                 final_context_reason=final_reason,final_context=final_context,
-                gesture="stationary_touchscreen_2400ms")
+                gesture="mouse_primary_instrumentation_2400ms")
     print("MENU_NEW_WORLD_FORM_OBSERVATION "+json.dumps(report,sort_keys=True),flush=True)
     passed=bool(evidence["verified"] and same_session and new_frames>0 and foreground)
-    print("HISTORICAL_MENU_INTERACTION_GATES build=112 menu_click_requested=true gesture=stationary_touchscreen_2400ms "
+    print("HISTORICAL_MENU_INTERACTION_GATES build=112 menu_click_requested=true gesture=mouse_primary_instrumentation_2400ms "
           f"creation_form_verified={str(passed).lower()} "
           "create_world_requested=false world_entry_verified=false gameplay_verified=false "
           "screenshots_published=false raw_ocr_published=false",flush=True)

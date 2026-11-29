@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.raft.qa.mouse" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34"/>
+    <application android:label="RAFT QA mouse fixture" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity android:name=".MouseProbe$FixtureActivity" android:exported="false" android:screenOrientation="landscape"/>
+    </application>
+    <instrumentation android:name=".MouseProbe" android:targetPackage="org.raft.qa.mouse" android:functionalTest="true" android:handleProfiling="false"/>
+</manifest>

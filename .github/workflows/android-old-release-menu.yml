@@ -1,4 +1,4 @@
-name: RAFT isolated historical build 112 stationary touchscreen menu interaction
+name: RAFT isolated historical build 112 verified primary mouse menu interaction
 on:
   push:
     branches: ['qa/android-emulator']
@@ -6,6 +6,10 @@ on:
       - '.github/workflows/android-old-release-menu.yml'
       - 'qa/old_release_menu.py'
       - 'qa/old_release_visual.py'
+      - 'qa/old_release_mouse.py'
+      - 'qa/MouseManifest.xml'
+      - 'qa/MouseProbe.java'
+      - 'qa/build_mouse_fixture.sh'
 permissions:
   contents: read
 jobs:
@@ -21,17 +25,18 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/raft-menu-venv"
           "$RUNNER_TEMP/raft-menu-venv/bin/python" -m pip -q install Pillow==11.3.0
-          "$RUNNER_TEMP/raft-menu-venv/bin/python" -c 'import sys; sys.path.insert(0,"qa"); import old_release_menu as m; import old_release_visual as v; v.self_test(); m.self_test()'
+          "$RUNNER_TEMP/raft-menu-venv/bin/python" -c 'import sys; sys.path.insert(0,"qa"); import old_release_menu as m; import old_release_visual as v; v.self_test(); m.self_test(); import old_release_mouse as p; p.self_test()'
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
           tesseract --version
-      - name: Verify release and observe stationary touchscreen interaction
+      - name: Verify release, synthetic mouse receiver and game menu response
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QA_STARTUP_OBSERVATION: 'true'
           QA_VISUAL_OBSERVATION: 'true'
           QA_MENU_DISCOVERY: 'true'
           QA_MENU_OPEN_FORM: 'true'
+          QA_MENU_MOUSE: 'true'
         run: |
           export PATH="$RUNNER_TEMP/raft-menu-venv/bin:$PATH"
           bash qa/old_obb_guest.sh
