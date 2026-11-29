@@ -20,4 +20,24 @@ class CallerJoin(unittest.TestCase):
         rows=self.rows();rows[0].update(ns="PrivateNamespaceSentinel",name="PrivateClassSentinel")
         r=j.partitions(rows,set(),set(),set())
         self.assertNotIn("PrivateNamespaceSentinel",str(r));self.assertNotIn("PrivateClassSentinel",str(r))
+    def test_exact_camera_pointer(self):
+        self.assertEqual(j.pointer_category({"m_FileID":0,"m_PathID":42},42),"field_same_camera")
+        self.assertEqual(j.pointer_category({"m_FileID":1,"m_PathID":42},42),"field_other_pointer")
+        self.assertEqual(j.pointer_category({"m_FileID":0,"m_PathID":0},42),"field_null")
+        self.assertEqual(j.pointer_category({"m_FileID":False,"m_PathID":42},42),"field_unproven")
+    def test_selected_receiver_scope(self):
+        rows=self.rows()
+        for row in rows:row["detail"]=dict(origin="unproven",callback="other",field_name=None,field_serializable_candidate=False,field_write_shapes={})
+        direct={("N",str(i)) for i in (0,1,4,5,14,16)}
+        rows[0]["detail"]=dict(origin="same_this_camera_field",callback="on_enable",field_name="PrivateFieldSentinel",field_serializable_candidate=True,field_write_shapes={"same_this_getcomponent_store":1})
+        r=j.receiver_evidence(rows,direct,lambda k,f:"field_same_camera")
+        self.assertEqual(r["selected_camera_field_serialized_pointer_categories"],{"field_same_camera":1,"not_a_field":5})
+        self.assertEqual(r["selected_camera_caller_receiver_origins"],{"same_this_camera_field":1,"unproven":5})
+        self.assertNotIn("PrivateFieldSentinel",str(r))
+        with self.assertRaises(j.ctx.Reject):j.receiver_evidence(rows,set(),lambda k,f:"field_same_camera")
+    def test_unknown_detail_rejected(self):
+        rows=self.rows()
+        for row in rows:row["detail"]=dict(origin="unproven",callback="other",field_name=None,field_serializable_candidate=False,field_write_shapes={})
+        rows[0]["detail"]["field_name"]="unbound"
+        with self.assertRaises(j.ctx.Reject):j.receiver_evidence(rows,set(),lambda k,f:"field_same_camera")
 if __name__=="__main__":unittest.main()

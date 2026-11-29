@@ -1,0 +1,71 @@
+{
+  "run_id": 46265387344,
+  "job_id": 141354093751,
+  "execution_head": "1bd407800360a1cd7aebd4e0be01d73bc6c6ade3",
+  "conclusion": "success",
+  "lint_run": 46265387218,
+  "lint_conclusion": "success",
+  "plan_guard_run": 46265387230,
+  "plan_guard_conclusion": "success",
+  "source_free_tests": 5,
+  "authored_csharp_selftest_passed": true,
+  "artifact": {
+    "id": 15311349871,
+    "size_bytes": 741,
+    "github_reported_digest": "sha256:4a900db51b637b03f70d9c6a8a2c97a4f6e8196cacfe700bc6a89673eb273cf8",
+    "independent_zip_download": false
+  },
+  "source_observation": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "caller_scope_counts": {
+      "camera_object": 6,
+      "not_observed": 11
+    },
+    "camera_ancestor_count": 0,
+    "depth_by_caller_scope": {
+      "camera_object": {
+        "constant_depth_off": 2,
+        "constant_depth_on": 2,
+        "other_or_unproven": 1,
+        "typed_get_or_depth_bit": 1
+      },
+      "not_observed": {
+        "constant_depth_off": 8,
+        "constant_depth_on": 2,
+        "typed_get_or_depth_bit": 1
+      }
+    },
+    "depth_categories": {
+      "constant_depth_off": 10,
+      "constant_depth_on": 4,
+      "other_or_unproven": 1,
+      "typed_get_or_depth_bit": 2
+    },
+    "eligible_emitters": 12,
+    "original_runtime_depth_bound": false,
+    "original_scene_camera_receiver_verified": false,
+    "private_payload_published": false,
+    "production": false,
+    "receiver_producer_shapes": {
+      "duplicated_getter_receiver": 2,
+      "getcomponent_camera_return": 1,
+      "other_or_unproven": 9,
+      "typed_camera_field_load": 5
+    },
+    "runtime_keyword_selection_verified": false,
+    "source_mono_counts": {
+      "camera_object_assembly_csharp_exact_metadata": 5,
+      "camera_object_components": 6,
+      "camera_object_other_assembly": 1,
+      "owner_unreadable_or_invalid": 88,
+      "scene_mono_components": 7508,
+      "scene_other_assembly_csharp_exact_metadata": 5082,
+      "scene_other_components": 7414,
+      "scene_other_other_assembly": 2332
+    },
+    "source_scene_camera_count": 1,
+    "status": "OBSERVED_PARTICLE108_CAMERA_CALLER_SCENE_TYPE_JOIN"
+  }
+}

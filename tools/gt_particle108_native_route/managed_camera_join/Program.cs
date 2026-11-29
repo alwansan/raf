@@ -116,6 +116,87 @@ internal static class Program
             return "typed_camera_field_load";
         return "other_or_unproven";
     }
+    // Only exact straight-line receiver producers are admitted. No call graph
+    // or field assignment is assumed to have executed on the selected instance.
+    static bool ThisLoad(MethodDefinition m, Instruction? i)
+        => m.HasThis && i != null && i.OpCode.Code == Code.Ldarg_0;
+    static bool GetComponentCamera(Instruction? i) =>
+        Call(i) && i!.Operand is GenericInstanceMethod gm &&
+        gm.Name=="GetComponent" && gm.HasThis && gm.Parameters.Count==0 &&
+        gm.ElementMethod.GenericParameters.Count==1 &&
+        gm.ElementMethod.ReturnType is GenericParameter gp && gp.Type==GenericParameterType.Method && gp.Position==0 &&
+        (gm.DeclaringType.FullName=="UnityEngine.Component" || gm.DeclaringType.FullName=="UnityEngine.GameObject") &&
+        UnityScope(gm.DeclaringType) && gm.GenericArguments.Count==1 &&
+        gm.GenericArguments[0].FullName==Camera && UnityScope(gm.GenericArguments[0]);
+    static FieldDefinition? ExactLocalCameraField(FieldReference fr, ModuleDefinition module) {
+        if (fr.FieldType.FullName!=Camera || !UnityScope(fr.FieldType)) return null;
+        try {
+            var f=fr.Resolve();
+            return f!=null && f.Module==module && f.FieldType.FullName==Camera && UnityScope(f.FieldType) ? f : null;
+        } catch(AssemblyResolutionException) {return null;}
+    }
+    static string Callback(MethodDefinition m) {
+        if(!m.HasThis || m.HasGenericParameters || m.Parameters.Count!=0 || m.ReturnType.FullName!="System.Void")
+            return "other";
+        return m.Name switch {
+            "Awake"=>"awake","Start"=>"start","OnEnable"=>"on_enable","OnDisable"=>"on_disable",
+            "OnDestroy"=>"on_destroy","OnPreCull"=>"on_pre_cull","OnPreRender"=>"on_pre_render",
+            "OnPostRender"=>"on_post_render","Update"=>"update","LateUpdate"=>"late_update",
+            "FixedUpdate"=>"fixed_update",_=>"other"
+        };
+    }
+    static Instruction? ExactReceiver(Instruction call, HashSet<Instruction> entries) {
+        var v=Prev(call);
+        if(v==null)return null;
+        if(I4(v)!=null && Straight(v,call,entries))return Prev(v);
+        if(DepthCategory(call,entries)=="typed_get_or_depth_bit") {
+            var dup=Prev(Prev(Prev(v)));
+            if(dup!=null && dup.OpCode.Code==Code.Dup && Straight(dup,call,entries))return Prev(dup);
+        }
+        return null;
+    }
+    static bool SameThisGet(MethodDefinition m, Instruction? get, Instruction last, HashSet<Instruction> entries) {
+        var start=Prev(get);
+        return GetComponentCamera(get) && ThisLoad(m,start) && Straight(start!,last,entries);
+    }
+    static Dictionary<string,int> FieldWrites(FieldDefinition field, MethodDefinition[] methods) {
+        var result=new Dictionary<string,int>();
+        foreach(var m in methods) {
+            var entries=Entries(m);
+            foreach(var i in m.Body.Instructions) {
+                if(i.OpCode.Code!=Code.Stfld && i.OpCode.Code!=Code.Stsfld && i.OpCode.Code!=Code.Ldflda && i.OpCode.Code!=Code.Ldsflda)continue;
+                if(i.Operand is not FieldReference fr || fr.Name!=field.Name ||
+                   fr.DeclaringType.FullName!=field.DeclaringType.FullName ||
+                   ExactLocalCameraField(fr,field.Module)!=field)continue;
+                var p=Prev(i);
+                if(i.OpCode.Code==Code.Stfld && p!=null && SameThisGet(m,p,i,entries) &&
+                   ThisLoad(m,Prev(Prev(p))) && Straight(Prev(Prev(p))!,i,entries))
+                    Inc(result,"same_this_getcomponent_store");
+                else if(i.OpCode.Code==Code.Ldflda || i.OpCode.Code==Code.Ldsflda)Inc(result,"address_taken");
+                else Inc(result,"other_store");
+            }
+        }
+        return result;
+    }
+    static object ReceiverDetail(MethodDefinition m,Instruction call,HashSet<Instruction> entries,MethodDefinition[] methods) {
+        var p=ExactReceiver(call,entries);
+        var origin="unproven";
+        string? fieldName=null;
+        var writes=new Dictionary<string,int>();
+        bool serializable=false;
+        if(p!=null && SameThisGet(m,p,call,entries))origin="same_this_getcomponent";
+        else if(p!=null && p.OpCode.Code==Code.Ldfld && p.Operand is FieldReference fr &&
+                ThisLoad(m,Prev(p)) && Straight(Prev(p)!,call,entries) &&
+                ExactLocalCameraField(fr,m.Module) is FieldDefinition f &&
+                f.DeclaringType==m.DeclaringType && !f.IsStatic) {
+            origin="same_this_camera_field";
+            fieldName=f.Name;
+            serializable=!f.IsInitOnly && !f.IsNotSerialized &&
+                (f.IsPublic || f.CustomAttributes.Any(a=>a.AttributeType.FullName=="UnityEngine.SerializeField" && UnityScope(a.AttributeType)));
+            writes=FieldWrites(f,methods);
+        }
+        return new {origin,callback=Callback(m),field_name=fieldName,field_serializable_candidate=serializable,field_write_shapes=writes};
+    }
     static object Census(ModuleDefinition module) {
         var types=Types(module.Types).ToArray();
         var nameCounts=types.GroupBy(t=>(t.Namespace,t.Name)).ToDictionary(g=>g.Key,g=>g.Count());
@@ -130,7 +211,7 @@ internal static class Program
                 if (!Call(i) || i.Operand is not MethodReference target || Target(target)!="camera_depth_set")continue;
                 var t=m.DeclaringType;
                 rows.Add(new { ns=t.Namespace, name=t.Name, joinable=!t.IsNested && nameCounts[(t.Namespace,t.Name)]==1,
-                    category=DepthCategory(i,entries), receiver=ReceiverShape(i,entries) });
+                    category=DepthCategory(i,entries), receiver=ReceiverShape(i,entries), detail=ReceiverDetail(m,i,entries,methods) });
             }
         }
         Need(rows.Count==17);
@@ -178,6 +259,22 @@ internal static class Program
         il.InsertBefore(method.Body.Instructions.Last(),ki);Need(ExactSoftKeyword(ki,Entries(method)));
         ki.Previous.Operand="WRONG_KEYWORD";Need(!ExactSoftKeyword(ki,Entries(method)));
         Need(ReceiverShape(c,Entries(method))=="duplicated_getter_receiver");
+        // Authored exact instance receiver vs static/branch-entry controls.
+        var instance=new MethodDefinition("OnEnable",MethodAttributes.Public,mod.TypeSystem.Void);
+        type.Methods.Add(instance);
+        var comp=new TypeReference("UnityEngine","Component",mod,scope);
+        var generic=new MethodReference("GetComponent",mod.TypeSystem.Void,comp){HasThis=true};
+        var gp=new GenericParameter("T",generic);generic.GenericParameters.Add(gp);generic.ReturnType=gp;
+        var gm=new GenericInstanceMethod(generic);gm.GenericArguments.Add(camera);
+        var ii=instance.Body.GetILProcessor();
+        var th=Instruction.Create(OpCodes.Ldarg_0);ii.Append(th);
+        var gc=Instruction.Create(OpCodes.Call,gm);ii.Append(gc);
+        ii.Append(Instruction.Create(OpCodes.Ldc_I4_1));var sc=Instruction.Create(OpCodes.Callvirt,set);ii.Append(sc);
+        ii.Append(Instruction.Create(OpCodes.Ret));
+        var en=Entries(instance);
+        Need(Callback(instance)=="on_enable" && SameThisGet(instance,gc,sc,en));
+        Need(ExactReceiver(sc,en)==gc && !SameThisGet(method,gc,sc,en));
+        en.Add(sc);Need(!SameThisGet(instance,gc,sc,en));
         Console.WriteLine("GT_PARTICLE108_CAMERA_CALLER_SELFTEST_PASS");
     }
     static int Main(string[] args) {

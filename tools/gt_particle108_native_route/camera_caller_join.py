@@ -33,6 +33,47 @@ def partitions(rows, direct, ancestors, scene):
     return dict(caller_scope_counts=dict(counts),depth_categories=dict(categories),receiver_producer_shapes=dict(receivers),
                 depth_by_caller_scope={k:dict(v) for k,v in by_scope.items()})
 
+ORIGINS={"unproven","same_this_getcomponent","same_this_camera_field"}
+CALLBACKS={"awake","start","on_enable","on_disable","on_destroy","on_pre_cull","on_pre_render","on_post_render","update","late_update","fixed_update","other"}
+WRITES={"same_this_getcomponent_store","other_store","address_taken"}
+SERIAL={"not_a_field","not_serializable_candidate","component_ambiguous","custom_tree_unavailable","field_unavailable","field_null","field_same_camera","field_other_pointer","field_unproven"}
+
+def pointer_category(value,camera_pid):
+    if type(value) is not dict or set(value)!={"m_FileID","m_PathID"} or any(type(v) is not int for v in value.values()) or value["m_FileID"]<0:
+        return "field_unproven"
+    if value["m_PathID"]==0:return "field_null"
+    if value["m_FileID"]==0 and value["m_PathID"]==camera_pid:return "field_same_camera"
+    return "field_other_pointer"
+
+def receiver_evidence(rows,direct,field_check):
+    counts=Counter();callbacks=Counter();origins=Counter();serial=Counter();writes=Counter()
+    for row in rows:
+        detail=row["detail"]
+        need(type(detail) is dict and set(detail)=={"origin","callback","field_name","field_serializable_candidate","field_write_shapes"} and
+             detail["origin"] in ORIGINS and detail["callback"] in CALLBACKS and
+             type(detail["field_serializable_candidate"]) is bool and
+             type(detail["field_write_shapes"]) is dict and set(detail["field_write_shapes"])<=WRITES and
+             all(type(v) is int and 0<=v<=100000 for v in detail["field_write_shapes"].values()),"receiver_detail")
+        field=detail["field_name"]
+        if detail["origin"]=="same_this_camera_field":
+            need(type(field) is str and 0<len(field)<=256,"receiver_field")
+        else:
+            need(field is None and not detail["field_write_shapes"] and not detail["field_serializable_candidate"],"receiver_nonfield")
+        key=(row["ns"],row["name"])
+        if not row["joinable"] or key not in direct:continue
+        counts[row["category"]]+=1;callbacks[detail["callback"]]+=1;origins[detail["origin"]]+=1
+        # Count writer observations per setter (not unique writer sites globally).
+        writes.update(detail["field_write_shapes"])
+        category=("not_a_field" if field is None else "not_serializable_candidate" if not detail["field_serializable_candidate"]
+                  else field_check(key,field))
+        need(category in SERIAL,"serialized_receiver_category")
+        serial[category]+=1
+    need(counts=={"constant_depth_on":2,"constant_depth_off":2,"typed_get_or_depth_bit":1,"other_or_unproven":1}
+         and sum(origins.values())==sum(callbacks.values())==sum(serial.values())==6,"camera_six_prior_scope")
+    return dict(selected_camera_caller_value_categories=dict(counts),selected_camera_caller_callback_shapes=dict(callbacks),
+                selected_camera_caller_receiver_origins=dict(origins),selected_camera_field_serialized_pointer_categories=dict(serial),
+                selected_camera_field_writer_observations_per_setter=dict(writes))
+
 def stage_sources(repo,original):
     from scripts.w1_stage_zip2_owners import ZIP2_SHA,stage
     from scripts.t2_foam_original_manifest_pptr import parse_original_manifest
@@ -116,14 +157,14 @@ def inspect(original,manifest_path,private):
         need(obj.path_id in ctx.members(read(gid,"GameObject")),"camera_reciprocal")
         active,_=ctx.hierarchy(gid,read,kind)
         eligible=sum(ctx.camera_candidate(cam,active,read(row["go_key"][1],"GameObject")["m_Layer"])[0]=="eligible_layer" for row in old.values())
-        if eligible:cameras.append((gid,eligible))
+        if eligible:cameras.append((gid,eligible,obj.path_id))
     need(len(cameras)==1 and cameras[0][1]==12,"eligible_camera_scope")
-    camera=cameras[0][0];parent=ancestors_of(camera,read,kind)-{camera}
+    camera=cameras[0][0];camera_pid=cameras[0][2];parent=ancestors_of(camera,read,kind)-{camera}
     counts=Counter();direct=set();anc=set();all_types=set()
     direct_members={i for i in ctx.members(read(camera,"GameObject")) if kind(i)=="MonoBehaviour"}
     ancestor_members={i for gid in parent for i in ctx.members(read(gid,"GameObject")) if kind(i)=="MonoBehaviour"}
     need(not direct_members.intersection(ancestor_members),"camera_mono_membership_duplicate")
-    observed_direct=set();observed_ancestor=set()
+    observed_direct=set();observed_ancestor=set();direct_components={}
     # Count unreadable or foreign script pointers separately. An absent join
     # never proves no indirect call or no runtime camera activation.
     for obj in objs.values():
@@ -154,7 +195,8 @@ def inspect(original,manifest_path,private):
             counts[scope+"_other_assembly"]+=1;continue
         key=(m[1],m[2]);all_types.add(key)
         counts[scope+"_assembly_csharp_exact_metadata"]+=1
-        if scope=="camera_object":direct.add(key)
+        if scope=="camera_object":
+            direct.add(key);direct_components.setdefault(key,[]).append((obj,h))
         elif scope=="camera_ancestor":anc.add(key)
     need(observed_direct==direct_members and observed_ancestor==ancestor_members,"camera_mono_reciprocal_population")
     need(counts["scene_mono_components"]>0 and counts["scene_mono_components"]==
@@ -162,8 +204,22 @@ def inspect(original,manifest_path,private):
     for scope in ("camera_object","camera_ancestor","scene_other"):
         need(counts[scope+"_components"]==sum(counts[scope+s] for s in ("_script_unresolved","_other_assembly","_assembly_csharp_exact_metadata")),"mono_scope_conservation")
     need(private["status"]=="PRIVATE_EXACT_CAMERA_SETTER_CALLS" and private["source_methods_with_body"]==19118 and private["source_instructions"]==491490,"private_prior_scope")
-    result=partitions(private["rows"],direct,anc,all_types)
-    return dict(status=STATUS,source_scene_camera_count=1,eligible_emitters=12,camera_ancestor_count=len(parent),source_mono_counts=dict(counts),
+    result=partitions([{k:v for k,v in row.items() if k!="detail"} for row in private["rows"]],direct,anc,all_types)
+    def field_check(key,field):
+        components=direct_components[key]
+        if len(components)!=1:return "component_ambiguous"
+        obj,h=components[0]
+        try:
+            # Require complete typetree and verify the same base-header links;
+            # never infer custom field offsets from opaque MonoBehaviour bytes.
+            tree=obj.read_typetree(check_read=True)
+            fid,pid=script_header_ptr(h)
+            need(tree["m_Script"]=={"m_FileID":fid,"m_PathID":pid} and ctx.local(tree["m_GameObject"])==camera,"full_tree_header")
+        except Exception:return "custom_tree_unavailable"
+        if field not in tree:return "field_unavailable"
+        return pointer_category(tree[field],camera_pid)
+    detail=receiver_evidence(private["rows"],direct,field_check)
+    return dict(status="OBSERVED_PARTICLE108_CAMERA_RECEIVER_SOURCE_EVIDENCE",**detail,source_scene_camera_count=1,eligible_emitters=12,camera_ancestor_count=len(parent),source_mono_counts=dict(counts),
                 **result,original_scene_camera_receiver_verified=False,original_runtime_depth_bound=False,
                 runtime_keyword_selection_verified=False,black_fire_restored=False,private_payload_published=False,android_device=False,production=False,XAPK=False)
 

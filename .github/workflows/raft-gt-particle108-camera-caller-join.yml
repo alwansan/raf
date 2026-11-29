@@ -36,6 +36,7 @@ jobs:
             tools/gt_particle108_native_import
             tools/gt_particle108_native_route
             clients/GT/sessions/20261128-particle108-native-route/actual-46264602570.json
+            clients/GT/sessions/20261128-particle108-native-route/actual-46265387344.json
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -51,6 +52,9 @@ jobs:
           p=json.loads(Path('clients/GT/sessions/20261128-particle108-native-route/actual-46264602570.json').read_text())
           assert p['run_id']==46264602570 and p['conclusion']=='success'
           assert p['source_observation']['exact_typed_call_counts']['camera_depth_set']==17
+          q=json.loads(Path('clients/GT/sessions/20261128-particle108-native-route/actual-46265387344.json').read_text())
+          assert q['run_id']==46265387344 and q['conclusion']=='success'
+          assert q['source_observation']['caller_scope_counts']=={'camera_object':6,'not_observed':11}
           PY
           dotnet publish tools/gt_particle108_native_route/managed_camera_join/CameraCallerJoin.csproj -c Release --self-contained false -o "$RUNNER_TEMP/particle108-camera-caller"
           dotnet "$RUNNER_TEMP/particle108-camera-caller/CameraCallerJoin.dll" --selftest
@@ -70,7 +74,7 @@ jobs:
           set -euo pipefail
           install -d -m 0700 "$RUNNER_TEMP/particle108-camera-original"
           python3 -B -m tools.gt_particle108_native_route.camera_caller_join stage --repo zip2-original --original "$RUNNER_TEMP/particle108-camera-original"
-      - name: Join exact source camera hierarchy and script class metadata to original setter caller TypeDefs
+      - name: Join original camera setter receiver and callback shapes with exact component fields
         run: |
           set -euo pipefail
           umask 077
