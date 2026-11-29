@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     environment: UNITY_LICENSE
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [explicit_target, implicit, explicit_null]
     concurrency:
       group: raft-native-engine-${{ github.ref }}
       cancel-in-progress: false
@@ -22,6 +27,7 @@ jobs:
       GIT_LFS_SKIP_SMUDGE: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       GT_IMAGE: raft-gt-spectrum-blit:local
+      GT_MODE: ${{ matrix.mode }}
       GT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -87,7 +93,7 @@ jobs:
           EOF
           timeout 480s docker build --quiet --tag "$GT_IMAGE" "$RUNNER_TEMP/gt-spectrum-blit-docker"
           docker run --rm --entrypoint /bin/bash "$GT_IMAGE" -c 'test -f "$VK_ICD_FILENAMES"'
-      - name: Observe actual public Blit overloads in isolated Unity Vulkan
+      - name: Observe exactly one public Blit overload in its own Unity process
         id: render
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -111,6 +117,7 @@ jobs:
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtSpectrumRunId ${{ env.GT_RUN_ID }}
+            -gtSpectrumMode ${{ matrix.mode }}
             -gtSpectrumReport /github/workspace/gt-spectrum-blit-results/raw.json
       - name: Independently verify all pre and post pixels and explicit positive controls
         if: always() && steps.stage.outcome == 'success'
@@ -121,14 +128,33 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-spectrum-blit-results
           code=1
           if [ "$RENDER_OUTCOME" = success ]; then code=0; fi
+          # Save phase inventory before the strict gate even when the editor crashes.
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          root=Path("gt-spectrum-blit-results")
+          mode=os.environ["GT_MODE"]
+          phases=[]
+          for p in sorted(root.glob(mode+"-*.txt")):
+              if not re.fullmatch(mode+r"-[01]-[25]-(pre_blit|returned_before_readback|row_saved)\.txt",p.name):
+                  continue
+              assert p.read_text().strip()==p.stem
+              phases.append(p.stem)
+          result={"mode":mode,"run_id":os.environ["GT_RUN_ID"],"editor_outcome":os.environ["RENDER_OUTCOME"],
+                  "phases":phases,"row_files":len(list(root.glob(mode+"-*-*-row.json"))),
+                  "full_receipt_exists":(root/"raw.json").is_file(),
+                  "phase_inventory_is_not_pixel_acceptance":True}
+          (root/"phase-inventory.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("GT_SPECTRUM_BLIT_PHASE_SAFE",json.dumps(result))
+          PY
           python3 -B tools/gt_spectrum_blit_target/verify.py \
             --raw gt-spectrum-blit-results/raw.json --out gt-spectrum-blit-results/verified.json \
-            --run-id "$GT_RUN_ID" --exit-code "$code"
+            --run-id "$GT_RUN_ID" --exit-code "$code" --mode "$GT_MODE"
       - name: Retain authored numeric readbacks only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gt-spectrum-blit-target-${{ github.run_id }}
+          name: gt-spectrum-blit-target-${{ github.run_id }}-${{ matrix.mode }}
           path: gt-spectrum-blit-results/
           retention-days: 14
           if-no-files-found: warn

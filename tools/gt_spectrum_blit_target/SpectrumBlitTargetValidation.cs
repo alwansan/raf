@@ -22,7 +22,7 @@ public static class SpectrumBlitTargetValidation
     }
     [Serializable] public class Receipt
     {
-        public string run_id, unity, backend, renderer, context;
+        public string run_id, unity, backend, renderer, context, mode;
         public bool authored_only, linear, completed;
         public int size, shader_pass_count;
         public string[] target_graphics_formats;
@@ -92,6 +92,21 @@ public static class SpectrumBlitTargetValidation
         for (int i=0; i<targets.Length; ++i) output[i]=Read(targets[i]);
         return output;
     }
+    static void Persist(string path, string content)
+    {
+        // Distinct phase files survive a later native crash; write and flush before next API call.
+        byte[] bytes = System.Text.Encoding.UTF8.GetBytes(content);
+        using(var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read)) {
+            stream.Write(bytes,0,bytes.Length);
+            stream.Flush(true);
+        }
+    }
+    static void Phase(string root, string mode, int swap, int pass, string phase)
+    {
+        string key=mode+"-"+swap+"-"+pass+"-"+phase;
+        Persist(Path.Combine(root,key+".txt"),key+"\n");
+        Debug.Log("GT_SPECTRUM_BLIT_PHASE "+key);
+    }
     public static void Run()
     {
         int exitCode=1;
@@ -128,9 +143,21 @@ public static class SpectrumBlitTargetValidation
             mat = new Material(shader);
             Require(mat.passCount==7, "seven_authored_pass_indices");
             var rows = new List<Row>();
+            string overload=Arg("-gtSpectrumMode");
+            Require(overload=="implicit" || overload=="explicit_null" || overload=="explicit_target",
+                "one_isolated_overload_required");
+            string report=Arg("-gtSpectrumReport");
+            string root=Path.GetDirectoryName(report);
+            var receipt=new Receipt {
+                run_id=Arg("-gtSpectrumRunId"),unity=Application.unityVersion,
+                backend=SystemInfo.graphicsDeviceType.ToString(),renderer=SystemInfo.graphicsDeviceName,
+                context="editor_execute_method_outside_camera_render_main_camera_target_assigned",
+                authored_only=true,linear=true,completed=false,size=Size,shader_pass_count=mat.passCount,
+                mode=overload,target_graphics_formats=Array.ConvertAll(targets,t=>t.graphicsFormat.ToString()),
+                rows=new Row[0]
+            };
             foreach (int swap in new[]{0,1})
-            foreach (int pass in new[]{2,5})
-            foreach (string overload in new[]{"implicit","explicit_null","explicit_target"}) {
+            foreach (int pass in new[]{2,5}) {
                 int a=swap, c=1-swap;
                 camera.targetTexture=targets[c];
                 for (int i=0; i<targets.Length; ++i) ClearTarget(targets[i],Sentinels[i]);
@@ -143,6 +170,7 @@ public static class SpectrumBlitTargetValidation
                 };
                 Require(row.before_active==a && row.main_camera_before && row.camera_target_before==c,
                     "precondition_active_vs_camera");
+                Phase(root,overload,swap,pass,"pre_blit");
                 // Exactly the two public overloads under test and a positive explicit-target control.
                 if (overload=="implicit") Graphics.Blit(source,mat,pass);
                 else if (overload=="explicit_null") Graphics.Blit(source,(RenderTexture)null,mat,pass);
@@ -151,17 +179,16 @@ public static class SpectrumBlitTargetValidation
                 row.after_active=Identity(RenderTexture.active,targets);
                 row.main_camera_after=(Camera.main==camera);
                 row.camera_target_after=Identity(camera.targetTexture,targets);
+                Phase(root,overload,swap,pass,"returned_before_readback");
                 row.post=Capture(targets);
                 rows.Add(row);
+                receipt.rows=new[]{row};
+                Persist(Path.Combine(root,overload+"-"+swap+"-"+pass+"-row.json"),JsonUtility.ToJson(receipt,true));
+                Phase(root,overload,swap,pass,"row_saved");
             }
-            var receipt=new Receipt {
-                run_id=Arg("-gtSpectrumRunId"),unity=Application.unityVersion,
-                backend=SystemInfo.graphicsDeviceType.ToString(),renderer=SystemInfo.graphicsDeviceName,
-                context="editor_execute_method_outside_camera_render_main_camera_target_assigned",
-                authored_only=true,linear=true,completed=true,size=Size,shader_pass_count=mat.passCount,
-                target_graphics_formats=Array.ConvertAll(targets,t=>t.graphicsFormat.ToString()),rows=rows.ToArray()
-            };
-            File.WriteAllText(Arg("-gtSpectrumReport"),JsonUtility.ToJson(receipt,true));
+            receipt.rows=rows.ToArray();
+            receipt.completed=true;
+            Persist(report,JsonUtility.ToJson(receipt,true));
             Debug.Log("GT_SPECTRUM_BLIT_TARGET_AUTHORED_READBACK_COMPLETE rows="+rows.Count);
             exitCode=0;
         } catch (Exception ex) {

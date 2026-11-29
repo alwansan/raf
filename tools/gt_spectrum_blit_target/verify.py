@@ -31,7 +31,7 @@ def pixel_bytes(encoded):
 def matches(pixels,color):
     return sum(all(abs(a-b)<=TOLERANCE for a,b in zip(p,color)) for p in pixels)
 
-def verify(raw, run_id, exit_code):
+def verify(raw, run_id, exit_code, mode=None):
     require(exit_code==0,"editor_completion")
     require(raw["run_id"]==run_id and bool(run_id),"run_binding")
     require(raw["unity"]=="2021.3.45f2" and raw["backend"]=="Vulkan" and bool(raw["renderer"]),
@@ -41,7 +41,10 @@ def verify(raw, run_id, exit_code):
             "fixture_contract")
     formats=raw["target_graphics_formats"]
     require(len(formats)==3 and all(isinstance(x,str) and x for x in formats),"format_observation")
-    expected={(s,p,o) for s in (0,1) for p in (2,5) for o in OVERLOADS}
+    require(mode is None or mode in OVERLOADS,"invalid_requested_mode")
+    if mode is not None:
+        require(raw.get("mode")==mode,"isolated_mode_binding")
+    expected={(s,p,o) for s in (0,1) for p in (2,5) for o in OVERLOADS if mode is None or o==mode}
     observed={}
     count=SIZE*SIZE
     for row in raw["rows"]:
@@ -79,6 +82,8 @@ def verify(raw, run_id, exit_code):
     comparisons=[]
     for s in (0,1):
         for p in (2,5):
+            if mode is not None:
+                continue
             implicit=observed[(s,p,"implicit")]
             explicit_null=observed[(s,p,"explicit_null")]
             comparisons.append({"swap":s,"pass":p,
@@ -89,7 +94,7 @@ def verify(raw, run_id, exit_code):
     return {"status":"PASS_AUTHORED_UNITY_VULKAN_TARGET_OBSERVATION_ONLY",
             "run_id":run_id,"unity":raw["unity"],"backend":raw["backend"],"renderer":raw["renderer"],
             "context":CONTEXT,"target_graphics_formats":formats,"case_count":len(observed),
-            "explicit_positive_controls":4,"target_readback_pixels":len(observed)*3*count*2,
+            "mode":mode or "all","explicit_positive_controls":sum(k[2]=="explicit_target" for k in observed),"target_readback_pixels":len(observed)*3*count*2,
             "comparisons":comparisons,"rows":[observed[key] for key in sorted(observed)],
             "no_monitored_write_is_not_backbuffer_proof":True,
             "original_game_runtime_verified":False,"source_allocation_format_verified":False,
@@ -153,6 +158,27 @@ def selftest():
     else:
         raise ValueError("failed_editor_accepted")
     print("GT_SPECTRUM_BLIT_TARGET_12_AUTHORED_VERIFIER_CONTROLS_PASS")
+    for mode in OVERLOADS:
+        isolated=copy.deepcopy(raw)
+        isolated["mode"]=mode
+        isolated["rows"]=[r for r in isolated["rows"] if r["overload"]==mode]
+        result=verify(isolated,"authored-unit-test",0,mode)
+        require(result["case_count"]==4 and result["mode"]==mode and not result["comparisons"],
+                "isolated_full_mode")
+        require(result["explicit_positive_controls"]==(4 if mode=="explicit_target" else 0),
+                "positive_control_count")
+        for why, bad, exit_code in (
+            ("wrong_mode",{**isolated,"mode":"wrong"},0),
+            ("missing_row",{**isolated,"rows":isolated["rows"][:-1]},0),
+            ("editor_failed",isolated,1),
+        ):
+            try:
+                verify(bad,"authored-unit-test",exit_code,mode)
+            except ValueError:
+                pass
+            else:
+                raise ValueError("isolated_"+why+"_accepted")
+    print("GT_SPECTRUM_BLIT_TARGET_12_ISOLATION_CONTROLS_PASS")
 
 def main():
     p=argparse.ArgumentParser()
@@ -161,6 +187,7 @@ def main():
     p.add_argument("--out",type=Path)
     p.add_argument("--run-id")
     p.add_argument("--exit-code",type=int)
+    p.add_argument("--mode",choices=OVERLOADS)
     a=p.parse_args()
     if a.selftest:
         selftest()
@@ -168,7 +195,7 @@ def main():
     require(a.raw is not None and a.out is not None and a.run_id and a.exit_code is not None,"arguments")
     require(a.raw.is_file() and not a.raw.is_symlink() and a.raw.stat().st_size<=128*1024,"raw_receipt")
     payload=a.raw.read_bytes()
-    result=verify(json.loads(payload),a.run_id,a.exit_code)
+    result=verify(json.loads(payload),a.run_id,a.exit_code,a.mode)
     result["raw_sha256"]=hashlib.sha256(payload).hexdigest()
     a.out.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
     print("GT_SPECTRUM_BLIT_TARGET_SAFE",json.dumps(result,separators=(",",":")))
