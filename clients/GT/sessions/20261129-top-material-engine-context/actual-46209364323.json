@@ -1,0 +1,303 @@
+{
+  "run": 46209364323,
+  "job": 141179341508,
+  "head": "003352bbfa8ba35e037258d06efd14c6f3fccec5",
+  "conclusion": "success",
+  "plan_guard_run": 46209364246,
+  "lint_run": 46209364241,
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "engine_keyword_ownership_inferred": false,
+    "exact_materials": 41,
+    "exact_renderer_graphs": 855,
+    "highest_material_renderer_weight": 118,
+    "material_pass_joins": 164,
+    "original_pairs": 33,
+    "original_passes": 4,
+    "original_program_translation_repeated": false,
+    "original_runtime_route_selected": false,
+    "original_shader_installed": false,
+    "original_unique_programs": 58,
+    "original_vertex_only_routes": 8,
+    "passes": [
+      {
+        "distinct_projected_saved_cohorts": 1,
+        "keyword_universe": 5,
+        "material_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 80,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 328,
+            "compatible_pairs": 328,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 328,
+            "compatible_pairs": 328,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "material_schema_counts": {
+          "split": 41
+        },
+        "pass": 0,
+        "renderer_schema_counts": {
+          "split": 855
+        },
+        "renderer_weighted_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 1467,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 6840,
+            "compatible_pairs": 6840,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 6840,
+            "compatible_pairs": 6840,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "source_export_saved_set_exact": 41,
+        "source_pairs": 8,
+        "source_vertex_only": 8,
+        "subshader": 0
+      },
+      {
+        "distinct_projected_saved_cohorts": 1,
+        "keyword_universe": 9,
+        "material_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 80,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 533,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 533,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "material_schema_counts": {
+          "split": 41
+        },
+        "pass": 1,
+        "renderer_schema_counts": {
+          "split": 855
+        },
+        "renderer_weighted_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 1467,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 11115,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 11115,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "source_export_saved_set_exact": 41,
+        "source_pairs": 13,
+        "source_vertex_only": 0,
+        "subshader": 0
+      },
+      {
+        "distinct_projected_saved_cohorts": 1,
+        "keyword_universe": 3,
+        "material_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 80,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 328,
+            "exact_orphan": 0,
+            "exact_pair": 41,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 328,
+            "exact_orphan": 0,
+            "exact_pair": 41,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "material_schema_counts": {
+          "split": 41
+        },
+        "pass": 2,
+        "renderer_schema_counts": {
+          "split": 855
+        },
+        "renderer_weighted_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 1467,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 6840,
+            "exact_orphan": 0,
+            "exact_pair": 855,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 6840,
+            "exact_orphan": 0,
+            "exact_pair": 855,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "source_export_saved_set_exact": 41,
+        "source_pairs": 8,
+        "source_vertex_only": 0,
+        "subshader": 0
+      },
+      {
+        "distinct_projected_saved_cohorts": 1,
+        "keyword_universe": 4,
+        "material_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 80,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 164,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 41,
+            "compatible_orphans": 0,
+            "compatible_pairs": 164,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "material_schema_counts": {
+          "split": 41
+        },
+        "pass": 3,
+        "renderer_schema_counts": {
+          "split": 855
+        },
+        "renderer_weighted_counts": {
+          "invalid_bits_in_pass": 0,
+          "invalid_changes_candidate_count": 0,
+          "invalid_changes_exact_projection": 0,
+          "outside_pass_saved": 1467,
+          "saved_bits_in_pass": 0,
+          "saved_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 3420,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          },
+          "valid_projection": {
+            "ambiguous": 855,
+            "compatible_orphans": 0,
+            "compatible_pairs": 3420,
+            "exact_orphan": 0,
+            "exact_pair": 0,
+            "pairless": 0,
+            "unique_pair_no_orphan": 0
+          }
+        },
+        "source_export_saved_set_exact": 41,
+        "source_pairs": 4,
+        "source_vertex_only": 0,
+        "subshader": 0
+      }
+    ],
+    "phase": "complete",
+    "production": false,
+    "rank_one_original_slots": 921,
+    "rejected_categories": {},
+    "renderer_pass_joins": 3420,
+    "runtime_keyword_selection_verified": false,
+    "same_export_material_shader_renderer_mesh_identity_verified": true,
+    "saved_keyword_union_exact": true,
+    "source_candidate_counts": {
+      "mesh_provider_outside_stage_or_null": 43,
+      "original_mesh_renderer_slots_to_top_shader": 914,
+      "original_single_slot_mesh_renderers": 898
+    },
+    "source_route_population_verified": true,
+    "status": "OBSERVED_TOP_SAME_EXPORT_MATERIAL_PASS_ROUTE_COHORTS",
+    "unity_gpu_pixels_verified": false,
+    "white_mesh_repair_verified": false
+  }
+}
