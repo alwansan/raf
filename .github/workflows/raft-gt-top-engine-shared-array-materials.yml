@@ -121,33 +121,55 @@ jobs:
           mkdir "$RUNNER_TEMP/gt-selected-array-docker"
           cp tools/gt_top_resource_closure/private-selected-array-editor.sh "$RUNNER_TEMP/gt-selected-array-docker/"
           bash -n "$RUNNER_TEMP/gt-selected-array-docker/private-selected-array-editor.sh"
+          cat > "$RUNNER_TEMP/gt-selected-array-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-selected-array-docker/signed-setup.sh"
           cat > "$RUNNER_TEMP/gt-selected-array-docker/Dockerfile" <<'DOCKERFILE'
-          FROM unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
           USER root
-          # Actual 46241491179 timed out connecting to the official Jammy HTTP
-          # archives. Keep the same signed repositories and package selection;
-          # require a successful index refresh and bound transient retries.
-          RUN find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) \
-                -exec sed -i \
-                  -e 's|http://archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' \
-                  -e 's|http://security.ubuntu.com/ubuntu|https://security.ubuntu.com/ubuntu|g' {} + && \
-              apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=20 \
-                -o Acquire::http::Timeout=20 -o APT::Update::Error-Mode=any update -qq && \
-              DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 \
-                -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20 \
-                install -y -qq --no-install-recommends \
-                libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth && \
-              rm -rf /var/lib/apt/lists/*
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
           RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
           COPY private-selected-array-editor.sh /opt/gt-private-bin/unity-editor
           RUN chmod 0755 /opt/gt-private-bin/unity-editor
           ENV PATH=/opt/gt-private-bin:$PATH
           ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
           DOCKERFILE
-          # Pull the exact existing editor tag before any original source staging.
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
           # Bound the image transfer separately from apt/wrapper setup. Do not
           # repeat original exports on an unavailable editor environment.
-          base=unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
           printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
           timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-array-base-pull.log" 2>&1 || {
             rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
@@ -159,9 +181,22 @@ jobs:
             tail -35 "$RUNNER_TEMP/gt-array-image-build.log"; exit "$rc"
           }
           printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
-          timeout 45s docker run --rm --entrypoint /bin/bash "$GT_ARRAY_IMAGE" -c 'test -f "$VK_ICD_FILENAMES" && test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_ARRAY_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Install public shader compiler and validators
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -311,11 +346,6 @@ jobs:
           PY
             exit 2
           fi
-      - name: Install public shader compiler and validators
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - name: Stage exact 14 shared array Materials with one-byte reversible pointer correction
         id: array_stage
         run: |
