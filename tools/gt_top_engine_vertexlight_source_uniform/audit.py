@@ -46,26 +46,71 @@ def split_bodies(text,names,masks):
     need(base.wrapper(names,bodies)==wrapper,"route_roundtrip")
     return bodies
 
-def source_member(body,rows):
-    # Only original VS layout, never a declaration inherited from the FS.
+def source_member(body,rows,raw_vertex="",diagnostic=None):
+    """Return the authenticated RGB prefix length, not an assumed array size.
+    An unsupported/unused route is an explicit unavailable result, never
+    silently promoted. Public diagnostics contain only schema counts.
+    """
+    from scripts.gt_original_921_cb_layout import BLOCK,constant_buffer_lanes
+    d={} if diagnostic is None else diagnostic
     need(len(rows)==2 and [r["stage"] for r in rows]==[1,0],"source_roles")
     members=[(b,m) for b in rows[0]["source_constant_buffer_layouts"] for m in b["members"] if m["name"]=="unity_LightColor"]
-    if not members:return False
+    d["original_vertex_member_count"]=len(members)
+    if not members:
+        d["classification"]="member_absent";return 0
     need(len(members)==1,"source_light_member_ambiguous")
     buffer,member=members[0]
-    need(member["type"]==0 and not member["matrix"] and member["array_size"]==4 and
-         member["columns"] in (3,4) and member["index"]%16==0,"source_light_member_shape")
+    size=member["array_size"];cols=member["columns"];offset=member["index"]
+    d.update(array_elements=size,columns=cols,numeric_type=member["type"],matrix=member["matrix"],
+             offset_aligned=type(offset) is int and offset>=0 and offset%16==0)
+    # Only a float RGB-capable bounded array is supported; preserve its
+    # exact original declaration, including arrays shorter/longer than 4.
+    if not (member["type"]==0 and member["matrix"] is False and type(size) is int and 1<=size<=16 and
+            cols in (3,4) and d["offset_aligned"]):
+        d["classification"]="unsupported_member_shape";return 0
     name=buffer["name"];need(name!="$Globals","source_light_buffer_identity")
-    blocks=re.findall(r"(?ms)^cbuffer "+re.escape(name)+r" [^\n{]*\{([^{}]*)\};",body)
-    # combine_stages strips register() leaving a single space or an opening brace.
-    if not blocks:blocks=re.findall(r"(?ms)^cbuffer "+re.escape(name)+r"\s*\{([^{}]*)\};",body)
+    blocks=re.findall(r"(?ms)^cbuffer "+re.escape(name)+r"\s*\{([^{}]*)\};",body)
     need(len(blocks)==1,"source_light_buffer_identity")
-    declaration=r"(?m)^\s*float"+str(member["columns"])+r" unity_LightColor\[4\] : packoffset\(c"+str(member["index"]//16)+r"(?:\.x)?\);"
+    declaration=r"(?m)^\s*float"+str(cols)+r" unity_LightColor\["+str(size)+r"\] : packoffset\(c"+str(offset//16)+r"(?:\.x)?\);"
     need(len(re.findall(declaration,blocks[0]))==1,"source_light_offset_identity")
-    # A genuine use must precede the VS entry return, beyond the declaration.
-    code=mask_noncode(body);_,_,_,vpos=provider.entry(body,"vs")
-    reads=re.findall(r"\bunity_LightColor\s*\[",code[:vpos])
-    return len(reads)>1
+    # Source bound-stage register span can be shorter than the declared
+    # array. Read only a prefix covered by BOTH the authenticated metadata
+    # and the original translated register span. Never invent missing lanes.
+    span=buffer["translated_register_span_bytes"];layout=buffer["variant_size_bytes"]
+    need(type(span) is int and span%16==0 and 0<span<=layout,"source_light_span")
+    prefix=max(0,min(4,size,(span-offset)//16))
+    d["covered_rgb_prefix"]=prefix
+    if not prefix:
+        d["classification"]="no_readable_prefix";return 0
+    lanes=constant_buffer_lanes(buffer)
+    for i in range(prefix):
+        for j in range(3):
+            k=offset//4+4*i+j
+            need(k<len(lanes) and lanes[k]==dict(path=["unity_LightColor",i],row=j,column=0,type=0,matrix=False),"source_light_lane_identity")
+    # Verify actual original vertex-stage raw register loads independently
+    # of the generated named-buffer helper (which lists unused members).
+    raw=mask_noncode(raw_vertex)
+    matches=[b for b in BLOCK.finditer(raw) if int(b[2])==buffer["source_slot"]]
+    need(len(matches)==1,"source_light_raw_buffer")
+    block=matches[0]
+    need(int(block[1])==buffer["translated_binding"] and int(block[3])*16==span,"source_light_raw_buffer")
+    arr=re.search(r"\b(cb\d+_0(?:_\d+)?_m0)\[",block[0])
+    need(arr is not None,"source_light_raw_buffer")
+    tail=raw[block.end():]
+    reads=list(re.finditer(r"\b"+re.escape(arr[1])+r"\s*\[([^\[\]]+)\](?:\.([xyzw]{1,4}))?",tail))
+    first=offset//16;accessed=set();dynamic=0
+    for read in reads:
+        idx=re.fullmatch(r"\s*(\d+)[uU]?\s*",read[1])
+        if idx is None:
+            dynamic+=1;continue
+        r=int(idx[1])
+        if first<=r<first+prefix and (read[2] is None or any(c in "xyz" for c in read[2])):
+            accessed.add(r-first)
+    d.update(static_rgb_slots_referenced=len(accessed),dynamic_register_reads=dynamic)
+    if not accessed:
+        d["classification"]="no_static_rgb_read_proof";return 0
+    d["classification"]="authenticated_prefix"
+    return prefix
 
 def instrument(body,ids,active,available):
     # Use the independently authenticated stage ID meter, then add an extra
@@ -90,7 +135,8 @@ def instrument(body,ids,active,available):
     target=vret+"."+FIELD
     if active and available:
         vcode=f"\n{target}=float4(0,0,1,1);\n"
-        for i in range(4):
+        need(type(available) is int and 1<=available<=4,"source_light_prefix")
+        for i in range(available):
             vcode+=f"float gt_vl_energy{i}=dot(abs(unity_LightColor[{i}].rgb),float3(1,1,1));\n"
             vcode+=f"{target}.x+=(gt_vl_energy{i}>1e-6)?1.0:0.0; {target}.y+=gt_vl_energy{i};\n"
     elif active:
@@ -132,7 +178,7 @@ def stage(a,out):
     need(len(tables)==1,"source_platform")
     table=tables[0];parsed=tree["m_ParsedForm"]
     pairs,orphans,passes,unique=enumerate_all(parsed,table,variants=stage_variants,permutation=variant_key,linker=linked_program)
-    nt=parsed["m_KeywordNames"];names=rc["names"];available={}
+    nt=parsed["m_KeywordNames"];names=rc["names"];available={};observations=[]
     for o in orphans:
         q=orphan.projection(o,pairs,nt);pair=q["candidate"]
         need(q["kind"]=="unique_one_bit_subset" and q["removed"]=={"VERTEXLIGHT_ON"} and pair is not None,"projection_rule")
@@ -147,9 +193,13 @@ def stage(a,out):
             proof=prior.body_only((folder/"combined-explicit-wrapper.txt").read_text())
             need(proof==bodies[m],"recovered_body_identity")
             rows=json.loads((folder/"original-private-parameter-records.json").read_text())["stage_records"]
-            available[m]=source_member(proof,rows)
+            d={}
+            observations.append(d)
+            out["source_member_schema_observations"]=observations
+            available[m]=source_member(proof,rows,(folder/"bound-stage-000"/"resource-bound.hlsl").read_text(),d)
         out["source_projected_route_metadata_checked"]=len(available)
-        out["source_projected_routes_with_light_member"]=sum(available.values())
+        out["source_projected_routes_with_light_member"]=sum(v>0 for v in available.values())
+        out["source_projected_routes_with_four_slot_prefix"]=sum(v==4 for v in available.values())
     need(set(available)==set(projection) and any(available.values()),"source_light_member_population")
     meter=witness.shader_clone(raw,"Hidden/GTVertexLightCandidate","Hidden/GTVertexLightSourceUniform",
         base.wrapper(names,{m:instrument(body,identity[m],m in projection,available.get(m,False)) for m,body in bodies.items()}))
@@ -161,7 +211,8 @@ def stage(a,out):
     (a.unity_project/"Assets/Editor/SelectedEngineRouteDraw.cs").write_bytes((Path(__file__).parent/"SelectedEngineRouteDraw.cs").read_bytes())
     out.update(status="PREPARED_ONLY",phase="complete",planned_captures=234,planned_typed_clones=7,
                additional_meter_entrypoints_compiled=32,source_projected_route_metadata_checked=8,
-               source_projected_routes_with_light_member=sum(available.values()))
+               source_projected_routes_with_light_member=sum(v>0 for v in available.values()),
+               source_projected_routes_with_four_slot_prefix=sum(v==4 for v in available.values()))
 
 def summarize(captures,identity,projection,bit,available):
     previous=slots.summarize(captures,identity,projection,bit)
@@ -180,6 +231,7 @@ def summarize(captures,identity,projection,bit,available):
             count["source_normal_exact"]+=int(transport.color_result(row["candidate"],row["source-normal"])=="exact")
             count["source_stage_tag_exact"]+=int(known and transport.tag_result(row["source-tag"],clear,identity[mask])["status"]=="match" and transport.color_result(row["source-tag"],row["meter-tag"])=="exact")
             observations.append(dict(scenario=s,active_original_member_available=supported,
+                authenticated_source_prefix=available.get(mask,0) if supported else None,
                 source_slot_matches_authored_probe=bool(valid),source_slots_nonzero=src[0] if supported and src is not None else None))
     for v in range(VIEWS):
         for a,b in (("vertex_a","vertex_b"),("pixel_a","pixel_b")):
@@ -193,7 +245,9 @@ def summarize(captures,identity,projection,bit,available):
     return dict(status=STATUS if ok else "INCONCLUSIVE_SOURCE_VERTEXLIGHT_UNIFORMS",
         original_derived_vertex_light_color_upload_verified_in_selected_contexts=ok,
         counts=dict(count),observations=observations,slot_controls=previous,
-        inactive_routes_are_no_read_controls=True,source_route_member_coverage=sum(available.values()),
+        inactive_routes_are_no_read_controls=True,source_route_member_coverage=sum(v>0 for v in available.values()),
+        source_four_slot_prefix_coverage=sum(v==4 for v in available.values()),
+        full_four_slot_upload_claimed=False,
         original_stage_sharing_verified=False,original_missing_fragment_program_recovered=False,
         projected_candidate_runtime_selection_verified=False,projected_vertexlight_visual_contribution_verified=False,
         original_game_runtime_verified=False,white_mesh_repair_verified=False,production_admission_blocked=True,
@@ -235,7 +289,7 @@ def verify(a,out):
             row={}
             for k in CAPTURES:row[k]=draw.read_provider_pixels(p/(s+"-"+str(v)+"-"+k+".f32"),prior.SIZE)
             captures[s].append(row)
-    need(set(available)==set(projection) and all(type(v) is bool for v in available.values()),"source_uniform_config")
+    need(set(available)==set(projection) and all(type(v) is int and 0<=v<=4 for v in available.values()),"source_uniform_config")
     out.update(summarize(captures,identity,projection,vc["bit"],available));out["phase"]="complete"
 
 def main():
@@ -259,6 +313,7 @@ def main():
                       "prior_slot_receipt","private_route_anchor","private_route_order","private_route_end","route_roundtrip",
                       "source_roles","source_light_member_ambiguous","source_light_member_shape","source_light_buffer_identity",
                       "source_light_offset_identity","source_light_member_population","source_stage_sha","recovered_body_identity",
+                      "source_light_span","source_light_lane_identity","source_light_raw_buffer","source_light_prefix",
                       "uniform_meter_collision","uniform_meter_input","uniform_meter_varying","uniform_meter_target","uniform_meter_inverse",
                       "uniform_meter_overlap","source_meter_hash","source_uniform_config"):
             out["failure_reason"]=str(e)
