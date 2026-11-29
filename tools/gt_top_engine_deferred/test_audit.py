@@ -20,6 +20,18 @@ class Deferred(unittest.TestCase):
                     for k in audit.ROUTES:r[label+"-"+str(k)]=copy(clear if k==active else r[label])
                 rows.append(r)
         return rows,dict(items=[dict(index=i) for i in audit.ROUTES])
+    def test_projection_control(self):
+        r=dict(orthographic_control_path="Forward",perspective_control_path="DeferredShading",calibration_renders=2,
+               non_deferred_renders=0,actual_deferred_path_all_renders=True,last_actual_path="DeferredShading")
+        self.assertTrue(audit.calibrated_paths(r))
+        self.assertFalse(audit.calibrated_paths(dict(r,perspective_control_path="Forward")))
+        self.assertFalse(audit.calibrated_paths(dict(r,non_deferred_renders=1)))
+        self.assertFalse(audit.calibrated_paths(dict(r,orthographic_control_path="DeferredShading")))
+    def test_progress_only_safe_fields(self):
+        r=dict(phase="projection_calibration",failure_category="InvalidOperationException",captures=0,
+               orthographic_control_path="Forward",perspective_control_path="Forward",unknown="private",last_actual_path="private")
+        self.assertEqual(audit.safe_editor_progress(r),dict(phase="projection_calibration",failure_category="InvalidOperationException",
+               captures=0,orthographic_control_path="Forward",perspective_control_path="Forward"))
     def test_complete(self):
         r=audit.summarize(*self.fixture());self.assertEqual(r["status"],audit.STATUS)
     def test_missing_GBuffer(self):

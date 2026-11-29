@@ -101,7 +101,7 @@ def stage(a,out):
     (a.unity_project/"Assets/Editor/SelectedEngineRouteDraw.cs").write_bytes((Path(__file__).parent/"SelectedEngineRouteDraw.cs").read_bytes())
     out.update(status="PREPARED_ONLY",phase="deferred_complete",source_deferred_pairs=8,source_four_MRT_routes=target_counts[4],
                deferred_gate_entries_compiled=16,original_pass_envelope_unchanged=True,
-               exact_full_candidate_unchanged=True,planned_renders=207,planned_captures=1035,planned_typed_clones=2)
+               exact_full_candidate_unchanged=True,planned_renders=207,planned_projection_calibration_renders=2,planned_captures=1035,planned_typed_clones=2)
 
 def compare(a,b,planes=PLANES):
     results={k:transport.color_result(a.get(k),b.get(k)) for k in planes}
@@ -178,6 +178,29 @@ def summarize(rows,cfg):
                 actual_deferred_route_selection_verified=bool(identity),actual_deferred_final_color_visible=counts["source_final_visible_views"]==9,
                 original_game_runtime_verified=False,white_mesh_repair_verified=False,production=False,android_device=False,XAPK=False)
 
+def calibrated_paths(er):
+    return (er.get("orthographic_control_path")=="Forward" and
+            er.get("perspective_control_path")=="DeferredShading" and
+            er.get("calibration_renders")==2 and er.get("non_deferred_renders")==0 and
+            er.get("actual_deferred_path_all_renders") is True and
+            er.get("last_actual_path")=="DeferredShading")
+
+def safe_editor_progress(r):
+    # Publish only fixed schema fields, not paths, source identifiers, raw
+    # exception messages, logs, or material values.
+    result={}
+    phases=("config","clone_import","camera_setup","projection_calibration","gbuffer_setup","capture_matrix","final_controls","complete")
+    if r.get("phase") in phases:result["phase"]=r["phase"]
+    for k in ("orthographic_control_path","perspective_control_path","last_actual_path"):
+        if r.get(k) in ("Forward","DeferredShading","DeferredLighting","VertexLit","UsePlayerSettings"):result[k]=r[k]
+    if r.get("failure_category") in ("InvalidOperationException","ArgumentException","NullReferenceException","IOException","InvalidDataException","UnityException","NotSupportedException"):
+        result["failure_category"]=r["failure_category"]
+    for k in ("renders","captures","typed_clones","shader_errors","GBuffer_copies_per_render","supported_render_target_count","calibration_renders","non_deferred_renders"):
+        if type(r.get(k)) is int and -1<=r[k]<=2000:result[k]=r[k]
+    for k in ("actual_deferred_path_all_renders","source_instancing","source_guid_identity","source_material_unchanged","unchanged_material_keywords"):
+        if type(r.get(k)) is bool:result[k]=r[k]
+    return result
+
 def verify(a,out):
     p=a.draw_private
     cfg=json.loads((p/"expected.json").read_text());fc=json.loads((p/"full-candidate-config.json").read_text())
@@ -185,6 +208,15 @@ def verify(a,out):
     need(cfg==json.loads((a.unity_project/"GTInput.json").read_text()) and cfg["run_id"]==fc["run_id"]==sc["run_id"]==a.run_id,"run_identity")
     need((p/"editor-output-private").read_text().strip()==a.run_id and (p/"editor.log").is_file(),"private_guard")
     r=json.loads((p/"draw-receipt.json").read_text());out["editor_phase"]=r.get("phase")
+    out["editor_exit_code"]=a.exit_code
+    if r.get("failure_category") in ("InvalidOperationException","ArgumentException","NullReferenceException","IOException","InvalidDataException","UnityException","NotSupportedException"):
+        out["editor_failure_category"]=r["failure_category"]
+    er=None
+    if (p/"deferred-editor.json").is_file():
+        er=json.loads((p/"deferred-editor.json").read_text())
+        need(er.get("run_id")==a.run_id,"editor_receipt_run_identity")
+        out["editor_progress"]=safe_editor_progress(er)
+        out["projection_control_verified"]=calibrated_paths(er)
     need(a.exit_code==0 and r["status"]=="OBSERVED" and r["run_id"]==a.run_id and r["private_log_guard"] and
          r["unity_version"]=="2021.3.45f2" and r["backend"]=="Vulkan" and r["color_space"]=="Linear","editor")
     flags=("shader_identity","shader_supported","mesh_identity","mesh_vertex_bytes_match","mesh_index_bytes_match",
@@ -195,7 +227,8 @@ def verify(a,out):
          r["source_asset_identities"]==r["source_asset_bytes_unchanged"]==r["source_asset_meta_bytes_unchanged"]==5 and
          r["saved_float_runtime_matches"]==r["saved_float_runtime_declared"] and
          r["saved_color_runtime_matches"]==r["saved_color_runtime_declared"],"actual_full_import")
-    er=json.loads((p/"deferred-editor.json").read_text());out["editor_controls"]=er
+    need(er is not None and er.get("phase")=="complete" and calibrated_paths(er),"projection_calibration")
+    out["editor_controls"]=safe_editor_progress(er)
     need(er["run_id"]==a.run_id and er["captures"]==1035 and er["renders"]==207 and er["typed_clones"]==2 and er["shader_errors"]==0 and er["source_instancing"] and
          er["unchanged_material_keywords"] and er["source_guid_identity"] and er["source_material_unchanged"] and
          er["actual_deferred_path_all_renders"] and er["GBuffer_copies_per_render"]==4 and er["supported_render_target_count"]>=4,"editor_controls")
@@ -229,7 +262,7 @@ def main():
         out.update(status="INCONCLUSIVE",failure_type=type(e).__name__)
         if str(e) in ("deferred_gate_identity","deferred_fragment_entry","deferred_gate_inverse","deferred_keyword_universe",
                       "deferred_route_population","deferred_route_key","source_four_MRT_targets","full_candidate_hash","source_stage_role","route_table",
-                      "capture_population","run_identity","private_guard","editor","actual_full_import","editor_controls",
+                      "capture_population","run_identity","private_guard","editor","editor_receipt_run_identity","projection_calibration","actual_full_import","editor_controls",
                       "diagnostic_shader_hash","source_route_identity","exact_edit_anchor","original_921_shaderlab_entrypoint_compile_failed"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")

@@ -12,7 +12,8 @@ public static partial class SelectedArrayUnity {
  [Serializable] public class DeferredItem {public string name,blob,sha;}
  [Serializable] public class DeferredConfig {public string run_id,source_sha;public string[] names;public DeferredItem[] shaders;}
  [Serializable] public class DeferredReceipt {
-   public string run_id;public int renders,captures,typed_clones,shader_errors,GBuffer_copies_per_render,supported_render_target_count;
+   public string run_id,phase,failure_category,orthographic_control_path,perspective_control_path,last_actual_path;
+   public int renders,captures,typed_clones,shader_errors=-1,GBuffer_copies_per_render,supported_render_target_count,calibration_renders,non_deferred_renders;
    public bool source_instancing,unchanged_material_keywords,source_guid_identity,source_material_unchanged,actual_deferred_path_all_renders;
  }
  static string DeferredKeywords(Material m){return String.Join(" ",m.shaderKeywords.OrderBy(x=>x,StringComparer.Ordinal));}
@@ -36,11 +37,15 @@ public static partial class SelectedArrayUnity {
  static void DeferredCapture(Camera cam,MeshRenderer rend,Material m,RenderTexture[] planes,RenderTexture final,string prefix,DeferredReceipt dr){
    rend.enabled=m!=null;if(m!=null)rend.sharedMaterial=m;
    cam.Render();dr.renders++;
-   dr.actual_deferred_path_all_renders &= cam.actualRenderingPath==RenderingPath.DeferredShading;
+   dr.last_actual_path=cam.actualRenderingPath.ToString();
+   if(cam.actualRenderingPath!=RenderingPath.DeferredShading){dr.non_deferred_renders++;dr.actual_deferred_path_all_renders=false;Need(false);}
    for(int i=0;i<planes.Length;i++){DeferredRead(planes[i],prefix+"-g"+i+".f32");dr.captures++;}
    DeferredRead(final,prefix+"-final.f32");dr.captures++;
  }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
+   var dr=new DeferredReceipt{run_id=cfg.run_id,phase="config",supported_render_target_count=SystemInfo.supportedRenderTargetCount,
+      actual_deferred_path_all_renders=true,unchanged_material_keywords=true};
+   try {
    var dc=JsonUtility.FromJson<DeferredConfig>(File.ReadAllText(Path.Combine(priv,"deferred-config.json")));
    Need(dc.run_id==cfg.run_id&&dc.names.Length==3&&dc.shaders.Select(x=>x.name).SequenceEqual(new[]{"meter","marker"}));
    Need(mesh!=null&&source!=null&&source.shader.passCount==4&&source.enableInstancing&&ObjectId(source.shader,cfg.shader_guid,4800000));
@@ -50,8 +55,7 @@ public static partial class SelectedArrayUnity {
    string sourcePath=AssetPath(root,AssetDatabase.GetAssetPath(source)),matHash=Sha(File.ReadAllBytes(sourcePath));
    Need(Sha(File.ReadAllBytes(AssetPath(root,cfg.shader_path)))==dc.source_sha);
    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);Need(source!=null&&source.shader==srcShader&&mesh!=null);
-   var dr=new DeferredReceipt{run_id=cfg.run_id,source_instancing=source.enableInstancing,unchanged_material_keywords=true,
-       supported_render_target_count=SystemInfo.supportedRenderTargetCount,actual_deferred_path_all_renders=true};
+   dr.source_instancing=source.enableInstancing;dr.phase="clone_import";
    var clones=new List<Material>();RenderTexture rt=null;var planes=new RenderTexture[4];CommandBuffer cmd=null;
    Camera cam=null;Texture2D lm=null;
    var oldMaps=LightmapSettings.lightmaps;var oldMode=LightmapSettings.lightmapsMode;
@@ -64,7 +68,7 @@ public static partial class SelectedArrayUnity {
        Need(count==cfg.tap_expected_properties&&m.enableInstancing&&!m.shaderKeywords.Intersect(dc.names).Any());
        TapMode(m,0);clones.Add(m);dr.typed_clones++;
      }
-     string[] keys=clones.Select(DeferredKeywords).ToArray();
+     string[] keys=clones.Select(DeferredKeywords).ToArray();dr.phase="camera_setup";
      QualitySettings.antiAliasing=0;RenderSettings.fog=false;
      LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
      lm=new Texture2D(4,4,TextureFormat.RGBA32,false,true);
@@ -75,12 +79,24 @@ public static partial class SelectedArrayUnity {
      cam=new GameObject("GT actual deferred camera").AddComponent<Camera>();cam.enabled=false;
      rt=new RenderTexture(cfg.size,cfg.size,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());
      cam.targetTexture=rt;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.173f,.217f,.389f,.67f);
-     cam.orthographic=true;cam.aspect=1;cam.cullingMask=1<<30;cam.allowHDR=true;cam.allowMSAA=false;cam.renderingPath=RenderingPath.DeferredShading;
+     // Unity 2021.3 orthographic projection falls back to Forward.
+     // https://docs.unity3d.com/2021.3/Documentation/ScriptReference/Camera-orthographic.html
+     cam.orthographic=false;cam.fieldOfView=45;cam.aspect=1;cam.cullingMask=~0;cam.allowHDR=true;cam.allowMSAA=false;cam.renderingPath=RenderingPath.DeferredShading;
      float radius=mesh.bounds.extents.magnitude;Need(radius>0&&!float.IsNaN(radius)&&!float.IsInfinity(radius));
      cam.orthographicSize=radius*1.25f;cam.nearClipPlane=Mathf.Max(.001f,radius*.01f);cam.farClipPlane=radius*10+1;
      var light=new GameObject("GT deferred directional").AddComponent<Light>();light.type=LightType.Directional;
-     light.intensity=1;light.renderMode=LightRenderMode.ForcePixel;light.color=Color.white;light.cullingMask=1<<30;
+     light.intensity=1;light.renderMode=LightRenderMode.ForcePixel;light.color=Color.white;light.cullingMask=~0;
      light.shadows=LightShadows.None;light.transform.rotation=Quaternion.Euler(40,25,0);RenderSettings.sun=light;
+     // Calibrate actual paths before attaching any Deferred-only commands.
+     // Only the selected mesh exists in this disposable empty scene.
+     dr.phase="projection_calibration";rend.enabled=false;
+     LightmapSettings.lightmaps=new LightmapData[0];
+     cam.transform.position=new Vector3(1,1,-2).normalized*(radius*3+1);
+     cam.transform.LookAt(Vector3.zero,Vector3.up);
+     cam.orthographic=true;cam.Render();dr.calibration_renders++;dr.orthographic_control_path=cam.actualRenderingPath.ToString();
+     cam.orthographic=false;cam.Render();dr.calibration_renders++;dr.perspective_control_path=cam.actualRenderingPath.ToString();
+     Need(dr.orthographic_control_path=="Forward"&&dr.perspective_control_path=="DeferredShading");
+     dr.phase="gbuffer_setup";
      cmd=new CommandBuffer{name="GT capture actual GBuffer before lighting"};
      var buffers=new[]{BuiltinRenderTextureType.GBuffer0,BuiltinRenderTextureType.GBuffer1,BuiltinRenderTextureType.GBuffer2,BuiltinRenderTextureType.GBuffer3};
      for(int i=0;i<planes.Length;i++){
@@ -88,7 +104,7 @@ public static partial class SelectedArrayUnity {
        Need(planes[i].Create());
        cmd.Blit(new RenderTargetIdentifier(buffers[i]),new RenderTargetIdentifier(planes[i]));dr.GBuffer_copies_per_render++;
      }
-     cam.AddCommandBuffer(CameraEvent.AfterGBuffer,cmd);
+     cam.AddCommandBuffer(CameraEvent.AfterGBuffer,cmd);dr.phase="capture_matrix";
      string[] scenarios={"baseline","lightmap","restored"};
      Vector3[] views={new Vector3(1,1,-2),new Vector3(-2,.7f,-1),new Vector3(0,2,1)};
      for(int s=0;s<scenarios.Length;s++){
@@ -108,11 +124,12 @@ public static partial class SelectedArrayUnity {
          dr.unchanged_material_keywords &= DeferredKeywords(source)==originalKeys&&clones.Select(DeferredKeywords).SequenceEqual(keys)&&source.enableInstancing&&clones.All(m=>m.enableInstancing);
        }
      }
+     dr.phase="final_controls";
      dr.source_guid_identity=source.shader==srcShader&&ObjectId(srcShader,cfg.shader_guid,4800000);
      dr.source_material_unchanged=Sha(File.ReadAllBytes(sourcePath))==matHash;
      dr.shader_errors=ShaderErrors(srcShader)+clones.Sum(m=>ShaderErrors(m.shader));
-     Need(dr.renders==207&&dr.captures==1035&&dr.shader_errors==0&&dr.source_guid_identity&&dr.source_material_unchanged&&dr.unchanged_material_keywords&&dr.actual_deferred_path_all_renders);
-     r.rendered_views=views.Length;File.WriteAllText(Path.Combine(priv,"deferred-editor.json"),JsonUtility.ToJson(dr));
+     Need(dr.calibration_renders==2&&dr.non_deferred_renders==0&&dr.renders==207&&dr.captures==1035&&dr.shader_errors==0&&dr.source_guid_identity&&dr.source_material_unchanged&&dr.unchanged_material_keywords&&dr.actual_deferred_path_all_renders);
+     r.rendered_views=views.Length;dr.phase="complete";
    }finally{
      if(cmd!=null){if(cam!=null)cam.RemoveCommandBuffer(CameraEvent.AfterGBuffer,cmd);cmd.Release();}
      LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;RenderSettings.fog=oldFog;QualitySettings.antiAliasing=oldAA;
@@ -121,6 +138,8 @@ public static partial class SelectedArrayUnity {
      if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}
      if(lm!=null)UnityEngine.Object.DestroyImmediate(lm);
    }
+   }catch(Exception e){dr.failure_category=e.GetType().Name;throw;}
+   finally{File.WriteAllText(Path.Combine(priv,"deferred-editor.json"),JsonUtility.ToJson(dr));}
  }
 }
 #endif
