@@ -112,6 +112,7 @@ def self_test():
                       "False positive: "+label)
     print("MENU_OCR_LAYOUT_CONTROLS_PASS positive=1 negative=5",flush=True)
     interaction_self_test()
+    stationary_touch_self_test()
 
 
 def capture(expected):
@@ -209,6 +210,52 @@ def crop_difference(a,b,rect):
     return sum((i%256)*n for i,n in enumerate(hist))/(3*(rect[2]-rect[0])*(rect[3]-rect[1]))
 
 
+
+HOLD_MS = 2400
+
+
+def stationary_touch_args(point, target):
+    x,y=point
+    if not (target[0]<=x<target[2] and target[1]<=y<target[3]):
+        raise ValueError("Touch point outside verified label")
+    return ("shell","input","touchscreen","swipe",str(x),str(y),str(x),str(y),str(HOLD_MS))
+
+
+def input_path_report(records,session):
+    selected=lifecycle.event_window(records,session,0)
+    ready=[e for e in selected if (e.get("area"),e.get("operation"))==("input","touch_pointer_ready")]
+    focus=[e for e in selected if (e.get("area"),e.get("operation"))==("lifecycle","focus")]
+    pause=[e for e in selected if (e.get("area"),e.get("operation"))==("lifecycle","pause")]
+    fps=[]
+    for e in selected:
+        if (e.get("area"),e.get("operation"))==("performance","sample"):
+            f=startup.fields(e["detail"])
+            if f.get("scene")=="MainMenuScene":
+                try:
+                    v=float(f.get("fps","nan"))
+                    if 0<v<=1000:
+                        fps.append(v)
+                except ValueError:
+                    pass
+    return dict(touch_pointer_ready_count=len(ready),
+                last_unity_focus=focus[-1]["detail"].strip().lower() if focus else None,
+                last_unity_pause=pause[-1]["detail"].strip().lower() if pause else None,
+                latest_main_menu_fps=fps[-4:])
+
+
+def stationary_touch_self_test():
+    expected=("shell","input","touchscreen","swipe","38","214","38","214","2400")
+    audit.require(stationary_touch_args((38,214),(10,208,66,220))==expected,
+                  "Stationary touch command mismatch")
+    for point in [(9,214),(66,214),(38,220),(38,207)]:
+        try:
+            stationary_touch_args(point,(10,208,66,220))
+        except ValueError:
+            continue
+        raise ValueError("Outside-label touch accepted")
+    print("MENU_STATIONARY_TOUCH_CONTROLS_PASS positive=1 negative=4",flush=True)
+
+
 def open_form(expected,session,prior,images,point):
     w,h=images[0].size
     target=stable_box(prior,TARGET,w,h)
@@ -230,10 +277,19 @@ def open_form(expected,session,prior,images,point):
     audit.require(startup.pids()==expected and visual.surface_state()["window_focused"],
                   "Application focus or PID changed before tap")
     boundary=max(e["sequence"] for e in lifecycle.event_window(records,session,0))
-    rc,_=startup.command("shell","input","tap",str(point[0]),str(point[1]))
-    print("MENU_NEW_WORLD_TAP "+json.dumps(dict(rc=rc,point=point,sequence_boundary=boundary)),flush=True)
-    audit.require(rc==0,"New World tap request failed")
-    time.sleep(20)
+    # Separate stationary-touch experiment. The previous short tap was
+    # delivered by ADB but the menu remained unchanged. At around 1 FPS,
+    # holding across frames is an independent hypothesis, not a known fix.
+    print("MENU_INPUT_PATH_BEFORE "+json.dumps(input_path_report(records,session),sort_keys=True),flush=True)
+    args=stationary_touch_args(point,target)
+    begun=time.monotonic()
+    rc,_=startup.command(*args,timeout=20)
+    elapsed=round((time.monotonic()-begun)*1000)
+    print("MENU_NEW_WORLD_STATIONARY_TOUCH "+json.dumps(dict(rc=rc,point=point,
+          requested_duration_ms=HOLD_MS,command_elapsed_ms=elapsed,
+          sequence_boundary=boundary)),flush=True)
+    audit.require(rc==0 and elapsed>=HOLD_MS-100,"Stationary touch request failed or returned too soon")
+    time.sleep(30)
     a=capture(expected)
     time.sleep(8)
     b=capture(expected)
@@ -244,12 +300,17 @@ def open_form(expected,session,prior,images,point):
     same_session=access=="readable" and lifecycle.admitted_session(records)==session
     new_frames=len(lifecycle.main_frames(lifecycle.event_window(records,session,boundary))) if same_session else 0
     foreground=startup.pids()==expected and visual.surface_state()["window_focused"]
+    label_diffs={label:[round(crop_difference(fresh,img,rect),3) for img in (a,b)]
+                 for label,rect in ((TARGET,target),("load world",anchor))}
     report=dict(first=after[0],second=after[1],form=evidence,
                 same_session=same_session,new_main_menu_frame_windows=new_frames,
-                foreground=foreground,recognition_calls_total=2)
+                foreground=foreground,recognition_calls_total=2,
+                input_path_after=input_path_report(records,session) if same_session else None,
+                original_label_region_differences=label_diffs,
+                gesture="stationary_touchscreen_2400ms")
     print("MENU_NEW_WORLD_FORM_OBSERVATION "+json.dumps(report,sort_keys=True),flush=True)
     passed=bool(evidence["verified"] and same_session and new_frames>0 and foreground)
-    print("HISTORICAL_MENU_INTERACTION_GATES build=112 menu_click_requested=true "
+    print("HISTORICAL_MENU_INTERACTION_GATES build=112 menu_click_requested=true gesture=stationary_touchscreen_2400ms "
           f"creation_form_verified={str(passed).lower()} "
           "create_world_requested=false world_entry_verified=false gameplay_verified=false "
           "screenshots_published=false raw_ocr_published=false",flush=True)
