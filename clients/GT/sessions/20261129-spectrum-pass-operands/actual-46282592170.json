@@ -1,0 +1,362 @@
+{
+  "run_id": 46282592170,
+  "execution_head": "f6594a5446ea59d36f50306dbf808170c94aa9f5",
+  "conclusion": "failure_partial_verified_modes",
+  "runner_guard": 46282592167,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46282592164,
+  "plan_guard_conclusion": "success",
+  "authored_verifier_controls": 24,
+  "accepted_rows": 8,
+  "accepted_pre_post_pixel_reads": 3072,
+  "implicit_active_target_rows": 4,
+  "explicit_target_rows": 4,
+  "explicit_null_accepted_rows": 0,
+  "mode_observations": [
+    {
+      "mode": "explicit_target",
+      "job": 141407918588,
+      "conclusion": "success",
+      "phase": {
+        "mode": "explicit_target",
+        "run_id": "46282592170-1-f6594a5446ea59d36f50306dbf808170c94aa9f5",
+        "editor_outcome": "success",
+        "phases": [
+          "explicit_target-0-2-pre_blit",
+          "explicit_target-0-2-returned_before_readback",
+          "explicit_target-0-2-row_saved",
+          "explicit_target-0-5-pre_blit",
+          "explicit_target-0-5-returned_before_readback",
+          "explicit_target-0-5-row_saved",
+          "explicit_target-1-2-pre_blit",
+          "explicit_target-1-2-returned_before_readback",
+          "explicit_target-1-2-row_saved",
+          "explicit_target-1-5-pre_blit",
+          "explicit_target-1-5-returned_before_readback",
+          "explicit_target-1-5-row_saved"
+        ],
+        "row_files": 4,
+        "full_receipt_exists": true,
+        "phase_inventory_is_not_pixel_acceptance": true
+      },
+      "verified": {
+        "status": "PASS_AUTHORED_UNITY_VULKAN_TARGET_OBSERVATION_ONLY",
+        "run_id": "46282592170-1-f6594a5446ea59d36f50306dbf808170c94aa9f5",
+        "unity": "2021.3.45f2",
+        "backend": "Vulkan",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "context": "editor_execute_method_outside_camera_render_main_camera_target_assigned",
+        "target_graphics_formats": [
+          "R8G8B8A8_UNorm",
+          "R8G8B8A8_UNorm",
+          "R8G8B8A8_UNorm"
+        ],
+        "case_count": 4,
+        "mode": "explicit_target",
+        "explicit_positive_controls": 4,
+        "target_readback_pixels": 1536,
+        "comparisons": [],
+        "rows": [
+          {
+            "swap": 0,
+            "pass": 2,
+            "overload": "explicit_target",
+            "written_roles": [
+              "explicit"
+            ],
+            "pixels_by_role": {
+              "active": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 0,
+                "pass_signal": 64
+              }
+            },
+            "active_after": "explicit"
+          },
+          {
+            "swap": 0,
+            "pass": 5,
+            "overload": "explicit_target",
+            "written_roles": [
+              "explicit"
+            ],
+            "pixels_by_role": {
+              "active": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 0,
+                "pass_signal": 64
+              }
+            },
+            "active_after": "explicit"
+          },
+          {
+            "swap": 1,
+            "pass": 2,
+            "overload": "explicit_target",
+            "written_roles": [
+              "explicit"
+            ],
+            "pixels_by_role": {
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "active": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 0,
+                "pass_signal": 64
+              }
+            },
+            "active_after": "explicit"
+          },
+          {
+            "swap": 1,
+            "pass": 5,
+            "overload": "explicit_target",
+            "written_roles": [
+              "explicit"
+            ],
+            "pixels_by_role": {
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "active": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 0,
+                "pass_signal": 64
+              }
+            },
+            "active_after": "explicit"
+          }
+        ],
+        "no_monitored_write_is_not_backbuffer_proof": true,
+        "original_game_runtime_verified": false,
+        "source_allocation_format_verified": false,
+        "water_rendering_verified": false,
+        "android_device_verified": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "756038b8ed066247f4d1a1011b33021e1fb4b432d5fbbc5a7e4dca67a12048b9"
+      },
+      "editor_exit_code": 0,
+      "warning": null,
+      "artifact": {
+        "id": 15318802351,
+        "size_bytes": 7939,
+        "github_reported_digest": "sha256:d591c6385fd3244e410e76e2ad81f4815db4a328fc02eb2d831727e4fcc5885c",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "mode": "implicit",
+      "job": 141408648616,
+      "conclusion": "success",
+      "phase": {
+        "mode": "implicit",
+        "run_id": "46282592170-1-f6594a5446ea59d36f50306dbf808170c94aa9f5",
+        "editor_outcome": "success",
+        "phases": [
+          "implicit-0-2-pre_blit",
+          "implicit-0-2-returned_before_readback",
+          "implicit-0-2-row_saved",
+          "implicit-0-5-pre_blit",
+          "implicit-0-5-returned_before_readback",
+          "implicit-0-5-row_saved",
+          "implicit-1-2-pre_blit",
+          "implicit-1-2-returned_before_readback",
+          "implicit-1-2-row_saved",
+          "implicit-1-5-pre_blit",
+          "implicit-1-5-returned_before_readback",
+          "implicit-1-5-row_saved"
+        ],
+        "row_files": 4,
+        "full_receipt_exists": true,
+        "phase_inventory_is_not_pixel_acceptance": true
+      },
+      "verified": {
+        "status": "PASS_AUTHORED_UNITY_VULKAN_TARGET_OBSERVATION_ONLY",
+        "run_id": "46282592170-1-f6594a5446ea59d36f50306dbf808170c94aa9f5",
+        "unity": "2021.3.45f2",
+        "backend": "Vulkan",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "context": "editor_execute_method_outside_camera_render_main_camera_target_assigned",
+        "target_graphics_formats": [
+          "R8G8B8A8_UNorm",
+          "R8G8B8A8_UNorm",
+          "R8G8B8A8_UNorm"
+        ],
+        "case_count": 4,
+        "mode": "implicit",
+        "explicit_positive_controls": 0,
+        "target_readback_pixels": 1536,
+        "comparisons": [],
+        "rows": [
+          {
+            "swap": 0,
+            "pass": 2,
+            "overload": "implicit",
+            "written_roles": [
+              "active"
+            ],
+            "pixels_by_role": {
+              "active": {
+                "unchanged": 0,
+                "pass_signal": 64
+              },
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 64,
+                "pass_signal": 0
+              }
+            },
+            "active_after": "active"
+          },
+          {
+            "swap": 0,
+            "pass": 5,
+            "overload": "implicit",
+            "written_roles": [
+              "active"
+            ],
+            "pixels_by_role": {
+              "active": {
+                "unchanged": 0,
+                "pass_signal": 64
+              },
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "explicit": {
+                "unchanged": 64,
+                "pass_signal": 0
+              }
+            },
+            "active_after": "active"
+          },
+          {
+            "swap": 1,
+            "pass": 2,
+            "overload": "implicit",
+            "written_roles": [
+              "active"
+            ],
+            "pixels_by_role": {
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "active": {
+                "unchanged": 0,
+                "pass_signal": 64
+              },
+              "explicit": {
+                "unchanged": 64,
+                "pass_signal": 0
+              }
+            },
+            "active_after": "active"
+          },
+          {
+            "swap": 1,
+            "pass": 5,
+            "overload": "implicit",
+            "written_roles": [
+              "active"
+            ],
+            "pixels_by_role": {
+              "camera": {
+                "unchanged": 64,
+                "pass_signal": 0
+              },
+              "active": {
+                "unchanged": 0,
+                "pass_signal": 64
+              },
+              "explicit": {
+                "unchanged": 64,
+                "pass_signal": 0
+              }
+            },
+            "active_after": "active"
+          }
+        ],
+        "no_monitored_write_is_not_backbuffer_proof": true,
+        "original_game_runtime_verified": false,
+        "source_allocation_format_verified": false,
+        "water_rendering_verified": false,
+        "android_device_verified": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "f1e38723eceb3a02c98c84d4457e43db64613c798836fcc4692e883e012bf9aa"
+      },
+      "editor_exit_code": 0,
+      "warning": null,
+      "artifact": {
+        "id": 15318489157,
+        "size_bytes": 7606,
+        "github_reported_digest": "sha256:4b6aa1560388e8a7450ce99245a5ea0b8076dab913662a8cbd1b49e62c1a26a3",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "mode": "explicit_null",
+      "job": 141409363162,
+      "conclusion": "failure",
+      "phase": {
+        "mode": "explicit_null",
+        "run_id": "46282592170-1-f6594a5446ea59d36f50306dbf808170c94aa9f5",
+        "editor_outcome": "failure",
+        "phases": [
+          "explicit_null-0-2-pre_blit",
+          "explicit_null-0-2-returned_before_readback"
+        ],
+        "row_files": 0,
+        "full_receipt_exists": false,
+        "phase_inventory_is_not_pixel_acceptance": true
+      },
+      "verified": null,
+      "editor_exit_code": 139,
+      "warning": "Missing Vulkan framebuffer attachment image?",
+      "artifact": {
+        "id": 15319355471,
+        "size_bytes": 1474,
+        "github_reported_digest": "sha256:1f7d200debe8cb127c292ff74c50465c81645a8d918dc639d116333510697b92",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "scope": {
+    "authored_only": true,
+    "original_game_runtime_verified": false,
+    "source_allocation_format_verified": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}

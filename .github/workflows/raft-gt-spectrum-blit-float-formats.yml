@@ -1,0 +1,147 @@
+name: GT Spectrum authored Vulkan float format Blit differential (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-spectrum-blit-float-formats.yml'
+      - 'tools/gt_spectrum_blit_float_formats/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authored-blit-target:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        format: [RGFloat, RGHalf, ARGBHalf, ARGBFloat]
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_IMAGE: raft-gt-spectrum-float:local
+      GT_FORMAT: ${{ matrix.format }}
+      GT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_spectrum_blit_float_formats/
+            /.github/workflows/raft-gt-spectrum-blit-float-formats.yml
+      - name: Run independent verifier controls and stage authored assets only
+        id: stage
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e zip2-original && test ! -e .gt-zip2
+          python3 -B tools/gt_spectrum_blit_float_formats/verify.py --selftest
+          mkdir gt-spectrum-float-project gt-spectrum-float-results
+          mkdir -p gt-spectrum-float-project/{Assets/Editor,Packages,ProjectSettings}
+          cp tools/gt_spectrum_blit_float_formats/SpectrumBlitFloatValidation.cs gt-spectrum-float-project/Assets/Editor/
+          cp tools/gt_spectrum_blit_float_formats/SpectrumBlitFloat.shader gt-spectrum-float-project/Assets/
+          printf '%s\n' '{"dependencies":{}}' > gt-spectrum-float-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-spectrum-float-project/ProjectSettings/ProjectVersion.txt
+          cat > gt-spectrum-float-project/ProjectSettings/ProjectSettings.asset <<'EOF'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
+            m_ObjectHideFlags: 0
+            serializedVersion: 26
+            companyName: SyntheticValidation
+            productName: SpectrumBlitFloat
+            m_ActiveColorSpace: 1
+          EOF
+          sha256sum tools/gt_spectrum_blit_float_formats/* gt-spectrum-float-project/ProjectSettings/* gt-spectrum-float-project/Packages/manifest.json > gt-spectrum-float-results/authored-source-sha256.txt
+          git rev-parse HEAD > gt-spectrum-float-results/tested-head.txt
+      - name: Require existing editor activation inputs and disk budget
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_SPECTRUM_BLIT_TARGET activation_inputs_missing=true editor_not_run=true'
+            exit 1
+          fi
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+      - name: Prepare bounded software Vulkan editor image
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/gt-spectrum-float-docker"
+          cat > "$RUNNER_TEMP/gt-spectrum-float-docker/Dockerfile" <<'EOF'
+          FROM unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          USER root
+          RUN apt-get update -qq && \
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+                libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth && \
+              rm -rf /var/lib/apt/lists/*
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          EOF
+          timeout 480s docker build --quiet --tag "$GT_IMAGE" "$RUNNER_TEMP/gt-spectrum-float-docker"
+          docker run --rm --entrypoint /bin/bash "$GT_IMAGE" -c 'test -f "$VK_ICD_FILENAMES"'
+      - name: Compare implicit and explicit active target per candidate format
+        id: render
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-spectrum-float:local
+          projectPath: gt-spectrum-float-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: SpectrumBlitFloatValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtSpectrumRunId ${{ env.GT_RUN_ID }}
+            -gtSpectrumFormat ${{ matrix.format }}
+            -gtSpectrumReport /github/workspace/gt-spectrum-float-results/raw.json
+      - name: Independently verify all pre and post pixels and explicit positive controls
+        if: always() && steps.stage.outcome == 'success'
+        env:
+          RENDER_OUTCOME: ${{ steps.render.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-spectrum-float-results
+          code=1
+          if [ "$RENDER_OUTCOME" = success ]; then code=0; fi
+          python3 -B tools/gt_spectrum_blit_float_formats/verify.py \
+            --raw gt-spectrum-float-results/raw.json --out gt-spectrum-float-results/verified.json \
+            --run-id "$GT_RUN_ID" --exit-code "$code" --format "$GT_FORMAT"
+      - name: Retain authored numeric readbacks only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-spectrum-blit-float-formats-${{ github.run_id }}-${{ matrix.format }}
+          path: gt-spectrum-float-results/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove this run's authored project and image
+        if: always()
+        run: |
+          sudo rm -rf gt-spectrum-float-project
+          docker image rm "$GT_IMAGE" >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-spectrum-float-docker"
