@@ -110,4 +110,38 @@ class Shared(unittest.TestCase):
     def test_counter_mismatch(self):
         c,e=self.phase_fixture();e["phases"][0]["runtime_numbers_exact"]=14
         with self.assertRaises(ValueError):audit.numeric_summary(c,e)
+    def setter_fixture(self):
+        c,e=self.phase_fixture()
+        for m in c["materials"]:
+            m["numbers"][0].update(source_type="Color",source_flags=0,source_range_bits=[])
+        for p in e["phases"]:
+            p["numbers"][0]["property_type"]="Color"
+            p["numbers"][0]["typed_bits"][0]+=1
+            p["setter_rows"]=[]
+            for r in p["numbers"]:
+                r.update(shader_flags=0,range_bits=[])
+                if r["material_index"]>1:continue
+                bits=c["materials"][r["material_index"]]["numbers"][0]["source_bits"]
+                p["setter_rows"].append(dict(material_index=r["material_index"],number_index=0,
+                    clone_initial=r["typed_bits"].copy(),clone_after_set=bits.copy(),fresh_after_set=bits.copy(),
+                    original_after=r["typed_bits"].copy(),clone_after_restore=r["typed_bits"].copy(),
+                    original_unchanged=True,clamp_bits=[],linear_bits=[0]*4,gamma_bits=[0]*4))
+        return c,e
+    def test_setter_diagnosis(self):
+        c,e=self.setter_fixture();r=audit.setter_summary(c,e,audit.numeric_summary(c,e))
+        self.assertEqual(r["status"],audit.CAUSAL_STATUS)
+        self.assertEqual(r["setter_phase_counts"][0]["setter_outcomes"],{"clone_exact_fresh_exact":1})
+        self.assertFalse(r["runtime_numeric_repair_verified"])
+    def test_setter_missing_row(self):
+        c,e=self.setter_fixture();e["phases"][1]["setter_rows"].pop()
+        with self.assertRaises(ValueError):audit.setter_summary(c,e,audit.numeric_summary(c,e))
+    def test_setter_mutation(self):
+        c,e=self.setter_fixture();e["phases"][0]["setter_rows"][0]["original_unchanged"]=False
+        with self.assertRaises(ValueError):audit.setter_summary(c,e,audit.numeric_summary(c,e))
+    def test_setter_control_failure(self):
+        c,e=self.setter_fixture();e["phases"][0]["setter_rows"][1]["fresh_after_set"][0]+=1
+        with self.assertRaises(ValueError):audit.setter_summary(c,e,audit.numeric_summary(c,e))
+    def test_setter_unstable(self):
+        c,e=self.setter_fixture();e["phases"][1]["setter_rows"][0]["fresh_after_set"][0]+=1
+        self.assertNotEqual(audit.setter_summary(c,e,audit.numeric_summary(c,e))["status"],audit.CAUSAL_STATUS)
 if __name__=="__main__":unittest.main()

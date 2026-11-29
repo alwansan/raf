@@ -26,6 +26,7 @@ from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 
 STATUS="OBSERVED_SHARED_NATIVE_ARRAY_MATERIAL_POINTER_COHORT"
 NUMERIC_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION"
+CAUSAL_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS"
 need=tx.need
 
 def history():
@@ -56,11 +57,26 @@ def stage(a,out):
         h["status"]=="INCONCLUSIVE_SHARED_ARRAY_MATERIAL_RUNTIME" and h["shared_array_runtime_pptr_correction_verified"] is False and
         len(h["editor_phase_counts"])==3 and all(p["array_pointer_expected"]==14 and p["declared_numbers"]==407 and
         p["runtime_numbers_exact"]==399 for p in h["editor_phase_counts"]),"prior_numeric_failure")
+    proof=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46246105329.json").read_text())
+    need(proof["run"]==46246105329 and proof["head"]=="9624681af456a866c83842ba28595ded6b17e83f" and
+        proof["status"]==NUMERIC_STATUS and proof["numeric_observations_stable"] and
+        proof["all_saved_serialized_numbers_bit_exact"] and not proof["legacy_strict_gate_passed"] and
+        all(p["categories"].get("runtime_drift_saved_exact")==8 and p["categories"].get("incompatible_property_type")==1
+            for p in proof["numeric_phase_counts"]),"prior_numeric_classification")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
     fc=json.loads((p/"full-candidate-config.json").read_text())
     plan=json.loads(a.plan.read_text());shader=tuple(plan["shader"])
+    from scripts.gt_original_921_all_variants import authenticated_shader_reader
+    parsed=authenticated_shader_reader(a.original)(shader)["m_ParsedForm"]
+    declarations={}
+    for prop in parsed["m_PropInfo"]["m_Props"]:
+        name=prop["m_Name"];typ=prop["m_Type"]
+        need(name not in declarations and type(typ) is int and 0<=typ<=4 and type(prop["m_Flags"]) is int,"source_property_schema")
+        declarations[name]=dict(source_type=("Color","Vector","Float","Range","Texture")[typ],
+            source_flags=prop["m_Flags"],source_range_bits=[signed_bits(prop["m_DefValue[1]"]),signed_bits(prop["m_DefValue[2]"])] if typ==3 else [])
+    need(len(declarations)==35,"source_property_schema")
     w,b,r=[json.loads(x.read_text()) for x in (a.w1,a.b02,a.renderer_trace)]
     need(w["schema_version"]==b["schema_version"]==r["schema_version"]==1 and graph.GUID.fullmatch(w["export_instance"]) and
          w["export_instance"]==b["export_instance"]==r["export_instance"],"same_export_instance")
@@ -113,7 +129,8 @@ def stage(a,out):
         need(not normalized["m_Ints"],"shared_int_unimplemented")
         def number(name,kind,bits):
             return dict(name=name,kind=kind,value=[draw.float_from_bits(v) for v in bits],
-                source_bits=[v if v<2**31 else v-2**32 for v in bits])
+                source_bits=[v if v<2**31 else v-2**32 for v in bits],
+                **declarations.get(name,dict(source_type="undeclared",source_flags=0,source_range_bits=[])))
         numbers.extend(number(n,"float",[v]) for n,v in sorted(normalized["m_Floats"].items()))
         numbers.extend(number(n,"color",v) for n,v in sorted(normalized["m_Colors"].items()))
         need(type(original["m_EnableInstancingVariants"]) in (bool,int),"shared_instancing_schema")
@@ -262,6 +279,61 @@ def numeric_summary(cfg,er):
         shared_array_runtime_pptr_correction_verified=previous["shared_array_runtime_pptr_correction_verified"],
         numeric_phase_counts=phase_counts,original_game_runtime_verified=False,white_mesh_repair_verified=False)
 
+def setter_summary(cfg,er,numeric):
+    # Private identity-keyed rows only; publish aggregate counts, never names/bits.
+    need(numeric["status"]==NUMERIC_STATUS and numeric["numeric_observations_stable"],"setter_baseline")
+    mats=cfg["materials"]; phases=[]
+    for p in er["phases"]:
+        counters=Counter(); by_type=Counter(); causes=Counter(); expected=[]; seen=set()
+        for row in p["numbers"]:
+            i,j=row["material_index"],row["number_index"]
+            num=mats[i]["numbers"][j]; result=classify_number(num,row)
+            typ=row["property_type"]; n=len(num["source_bits"])
+            need(type(row["shader_flags"]) is int and bit_array(row["range_bits"],2 if typ=="Range" else 0),"setter_shader_schema")
+            counters["saved_rows"]+=1
+            counters["source_type_exact"]+=int(typ==num["source_type"])
+            if result["declared"]:
+                counters["source_flags_exact"]+=int(row["shader_flags"]==num["source_flags"])
+            if typ=="Range":
+                counters["range_rows"]+=1
+                counters["source_range_exact"]+=int(row["range_bits"]==num["source_range_bits"])
+            if result["category"]=="incompatible_property_type":
+                counters["incompatible_source_type_exact"]+=int(typ==num["source_type"])
+            if not result["compatible"]:continue
+            mismatch=not result["typed_source_exact"]
+            if mismatch or typ not in seen:
+                expected.append((i,j,mismatch,typ,row,num))
+            if not mismatch:seen.add(typ)
+        actual=p["setter_rows"]
+        need([(x["material_index"],x["number_index"]) for x in actual]==[(i,j) for i,j,*_ in expected],"setter_row_population")
+        for x,(i,j,mismatch,typ,row,num) in zip(actual,expected,strict=True):
+            bits=num["source_bits"]; n=len(bits)
+            for key in ("clone_initial","clone_after_set","fresh_after_set","original_after","clone_after_restore"):
+                need(bit_array(x[key],n),"setter_bits")
+            for key,size in (("clamp_bits",1 if typ=="Range" else 0),("linear_bits",4 if typ=="Color" else 0),("gamma_bits",4 if typ=="Color" else 0)):
+                need(bit_array(x[key],size),"setter_bits")
+            need(type(x["original_unchanged"]) is bool and x["original_unchanged"] and x["original_after"]==row["typed_bits"],"setter_original_mutated")
+            counters["tested_rows"]+=1
+            counters["clone_initial_exact"]+=int(x["clone_initial"]==row["typed_bits"])
+            counters["clone_restore_exact"]+=int(x["clone_after_restore"]==x["clone_initial"])
+            if not mismatch:
+                counters["positive_controls"]+=1
+                counters["positive_controls_exact"]+=int(x["clone_after_set"]==bits and x["fresh_after_set"]==bits)
+                continue
+            counters["mismatch_rows"]+=1;by_type[typ]+=1
+            c=x["clone_after_set"]==bits;f=x["fresh_after_set"]==bits
+            causes[("clone_exact" if c else "clone_differs")+"_"+("fresh_exact" if f else "fresh_differs")]+=1
+            if x["clamp_bits"] and x["clamp_bits"]!=bits and x["clamp_bits"]==row["typed_bits"]:counters["range_clamp_prediction_exact"]+=1
+            if x["linear_bits"] and x["linear_bits"]!=bits and x["linear_bits"]==row["typed_bits"]:counters["color_linear_prediction_exact"]+=1
+            if x["gamma_bits"] and x["gamma_bits"]!=bits and x["gamma_bits"]==row["typed_bits"]:counters["color_gamma_prediction_exact"]+=1
+        need(counters["positive_controls"]>0 and counters["positive_controls"]==counters["positive_controls_exact"] and
+            counters["mismatch_rows"]>0,"setter_positive_controls")
+        phases.append(dict(name=p["name"],counts=dict(counters),mismatch_types=dict(by_type),setter_outcomes=dict(causes)))
+    stable=all({k:v for k,v in p.items() if k!="name"}=={k:v for k,v in phases[0].items() if k!="name"} for p in phases)
+    return dict(status=CAUSAL_STATUS if stable else "INCONCLUSIVE_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS",
+        setter_phase_counts=phases,setter_aggregates_stable=stable,original_material_mutation=False,
+        runtime_numeric_repair_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False)
+
 def verify(a,out):
     add_gate.verify(a,out)
     need(out["status"]==add_gate.STATUS,"prior_selected_draw")
@@ -271,9 +343,11 @@ def verify(a,out):
     er=json.loads((p/"shared-array-editor.json").read_text())
     legacy=summarize(sc,er)
     # Omit the new private per-property bit rows from all public aggregates.
-    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k!="numbers"} for row in legacy["editor_phase_counts"]]
+    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k not in ("numbers","setter_rows")} for row in legacy["editor_phase_counts"]]
     out.update(legacy)
-    out.update(numeric_summary(sc,er))
+    numeric=numeric_summary(sc,er)
+    out.update(numeric)
+    out.update(setter_summary(sc,er,numeric))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -292,10 +366,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",STATUS,NUMERIC_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",CAUSAL_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

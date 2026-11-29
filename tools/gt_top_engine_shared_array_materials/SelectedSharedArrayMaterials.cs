@@ -14,7 +14,14 @@ public static partial class SelectedArrayUnity {
  [Serializable] public class SharedNumber {public string name,kind;public float[] value;public int[] source_bits;}
  [Serializable] public class NumericRow {
    public int material_index,number_index;public string property_type,serialized_state;
+   public int shader_flags;public int[] range_bits=new int[0];
    public int[] json_bits,legacy_bits,typed_bits,default_bits,serialized_bits;
+ }
+ [Serializable] public class SetterRow {
+   public int material_index,number_index;
+   public bool original_unchanged;
+   public int[] clone_initial,clone_after_set,fresh_after_set,original_after,clone_after_restore,
+     clamp_bits=new int[0],linear_bits=new int[0],gamma_bits=new int[0];
  }
  [Serializable] public class SharedMaterial {
    public string path,guid,before_blob,before_sha,after_blob,after_sha,meta_blob,meta_sha,array_property;
@@ -25,6 +32,7 @@ public static partial class SelectedArrayUnity {
    public string name;public int materials,material_ids,shader_ids,instancing_matches,array_pointer_expected,yaml_exact,meta_exact,
      serialized_slots_and_uv,texture2d_runtime_exact,declared_numbers,runtime_numbers_exact,keywords_stable;
    public List<NumericRow> numbers=new List<NumericRow>();
+   public List<SetterRow> setter_rows=new List<SetterRow>();
  }
  [Serializable] public class SharedReceipt {
    public string run_id,phase="initial",failure_category="";public int texture_identities,texture_files_exact,texture_metas_exact;
@@ -72,11 +80,45 @@ public static partial class SelectedArrayUnity {
    if(mat.HasProperty(num.name)){
      int i=mat.shader.FindPropertyIndex(num.name);Need(i>=0);
      row.property_type=mat.shader.GetPropertyType(i).ToString();
+     row.shader_flags=(int)mat.shader.GetPropertyFlags(i);
+     if(row.property_type=="Range"){var range=mat.shader.GetPropertyRangeLimits(i);row.range_bits=new[]{SharedBits(range.x),SharedBits(range.y)};}
      row.legacy_bits=num.kind=="float"?new[]{SharedBits(mat.GetFloat(num.name))}:SharedBitsColor(mat.GetColor(num.name));
      row.typed_bits=SharedTypedBits(mat,num,row.property_type);
      row.default_bits=SharedTypedBits(defaults,num,row.property_type);
    }
    return row;
+ }
+ static float SharedFloat(int bits){return BitConverter.ToSingle(BitConverter.GetBytes(bits),0);}
+ static void SharedSetTyped(Material m,SharedNumber n,string typ,int[] bits){
+   var v=bits.Select(SharedFloat).ToArray();
+   if(typ=="Float"||typ=="Range")m.SetFloat(n.name,v[0]);
+   else if(typ=="Vector")m.SetVector(n.name,new Vector4(v[0],v[1],v[2],v[3]));
+   else if(typ=="Color")m.SetColor(n.name,new Color(v[0],v[1],v[2],v[3]));
+   else Need(false);
+ }
+ static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row){
+   var p=new SetterRow{material_index=row.material_index,number_index=row.number_index};
+   var clone=new Material(mat);var fresh=new Material(mat.shader);
+   try{
+     p.clone_initial=SharedTypedBits(clone,num,row.property_type);
+     SharedSetTyped(clone,num,row.property_type,num.source_bits);
+     p.clone_after_set=SharedTypedBits(clone,num,row.property_type);
+     SharedSetTyped(fresh,num,row.property_type,num.source_bits);
+     p.fresh_after_set=SharedTypedBits(fresh,num,row.property_type);
+     SharedSetTyped(clone,num,row.property_type,p.clone_initial);
+     p.clone_after_restore=SharedTypedBits(clone,num,row.property_type);
+     p.original_after=SharedTypedBits(mat,num,row.property_type);
+     var original=SharedObserveNumber(mat,defaults,new SerializedObject(mat),num,row.material_index,row.number_index);
+     p.original_unchanged=JsonUtility.ToJson(original)==JsonUtility.ToJson(row);
+     if(row.property_type=="Range"){
+       p.clamp_bits=new[]{SharedBits(Mathf.Clamp(SharedFloat(num.source_bits[0]),SharedFloat(row.range_bits[0]),SharedFloat(row.range_bits[1])))};
+     }
+     if(row.property_type=="Color"){
+       var v=num.source_bits.Select(SharedFloat).ToArray();var color=new Color(v[0],v[1],v[2],v[3]);
+       p.linear_bits=SharedBitsColor(color.linear);p.gamma_bits=SharedBitsColor(color.gamma);
+     }
+     return p;
+   }finally{UnityEngine.Object.DestroyImmediate(clone);UnityEngine.Object.DestroyImmediate(fresh);}
  }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
    CaptureAddRoutes(cfg,r,mesh,source,priv);
@@ -128,6 +170,7 @@ public static partial class SelectedArrayUnity {
      foreach(string phase in new[]{"before","corrected","restored"}){
        er.phase=phase;bool corrected=phase=="corrected";
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
+       var setterControls=new HashSet<string>();
        for(int mi=0;mi<x.materials.Length;mi++){
          var m=x.materials[mi];string dst=AssetPath(root,m.path);string expected=corrected?m.after_sha:m.before_sha;
          if(phase!="before"){
@@ -152,12 +195,17 @@ public static partial class SelectedArrayUnity {
          }
          var so=new SerializedObject(mat);
          for(int ni=0;ni<m.numbers.Length;ni++){
-           var row=SharedObserveNumber(mat,defaults,so,m.numbers[ni],mi,ni);pr.numbers.Add(row);
+           var num=m.numbers[ni];var row=SharedObserveNumber(mat,defaults,so,num,mi,ni);pr.numbers.Add(row);
+           if(row.typed_bits.Length==num.source_bits.Length){
+             bool mismatch=!row.typed_bits.SequenceEqual(num.source_bits);
+             if(mismatch||setterControls.Add(row.property_type))pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row));
+           }
            if(row.property_type!="undeclared"){
              pr.declared_numbers++;
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
+         Need(Sha(File.ReadAllBytes(dst))==expected&&Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha&&SharedKeys(mat)==k);
        }
      }
      Need(ShaderErrors(shader)==0);er.phase="complete";
