@@ -1,0 +1,74 @@
+name: GT Particle108 original managed camera depth and soft-particle API census (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - 'android-port/Experiments/GT/Particle108ManagedDepth/**'
+      - '.github/workflows/raft-gt-particle108-managed-depth.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gt-particle108-managed-depth-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-managed-depth:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/GT/Particle108ManagedDepth
+            clients/GT/sessions/20261128-particle108-native-route/actual-46151060360.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Verify scene-context checkpoint and compile authored typed-call controls
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('clients/GT/sessions/20261128-particle108-native-route/actual-46151060360.json').read_text())
+          s=p['source_observation']
+          assert p['run_id']==46151060360 and p['conclusion']=='success'
+          assert s['counts']['eligible_camera_depth_unknown']==12 and not s['engine_depth_texture_bound']
+          assert s['source_original_route_count']==4 and not s['runtime_keyword_selection_verified']
+          PY
+          dotnet publish android-port/Experiments/GT/Particle108ManagedDepth/Particle108ManagedDepth.csproj -c Release --self-contained false -o "$RUNNER_TEMP/particle108-managed-depth"
+          dotnet "$RUNNER_TEMP/particle108-managed-depth/Particle108ManagedDepth.dll" --selftest
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: particle108-managed-original
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Authenticate exact original managed DLL and inspect static typed IL callsites
+        run: |
+          set -euo pipefail
+          test "$(git -C particle108-managed-original rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          dotnet "$RUNNER_TEMP/particle108-managed-depth/Particle108ManagedDepth.dll" \
+            "$GITHUB_WORKSPACE/particle108-managed-original/Raft/Raft_Data/Managed/Assembly-CSharp.dll" \
+            "$RUNNER_TEMP/particle108-managed-depth-safe.json"
+      - name: Remove private managed input
+        if: always()
+        run: rm -rf -- "$GITHUB_WORKSPACE/particle108-managed-original"
+      - name: Publish safe count receipt only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: particle108-managed-depth-safe
+          path: ${{ runner.temp }}/particle108-managed-depth-safe.json
+          if-no-files-found: error
+          retention-days: 7
