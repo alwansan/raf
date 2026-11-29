@@ -1,0 +1,51 @@
+{
+  "run_id": 46264602570,
+  "job_id": 141351643542,
+  "execution_head": "db9c79816550e00f58fb9b15370cc5aa67eaadc2",
+  "conclusion": "success",
+  "lint_run": 46264602497,
+  "lint_conclusion": "success",
+  "plan_guard_run": 46264602509,
+  "plan_guard_conclusion": "success",
+  "authored_selftest_passed": true,
+  "artifact": {
+    "id": 15311960243,
+    "size_bytes": 628,
+    "github_reported_digest": "sha256:295825587928aa983602dfb99e2e7825d34a76b72f06afe0aa6a1248c58f7ad0",
+    "independent_zip_download": false
+  },
+  "source_observation": {
+    "status": "OBSERVED_PARTICLE108_ORIGINAL_MANAGED_DEPTH_AND_SOFT_API_CENSUS",
+    "original_managed_dll_sha_verified": true,
+    "source_methods_with_body": 19118,
+    "source_instructions": 491490,
+    "exact_typed_call_counts": {
+      "camera_depth_get": 3,
+      "camera_depth_set": 17,
+      "shader_keyword_disable": 1,
+      "shader_keyword_enable": 1
+    },
+    "distinct_caller_method_counts": {
+      "camera_depth_get": 3,
+      "camera_depth_set": 17,
+      "shader_keyword_disable": 1,
+      "shader_keyword_enable": 1
+    },
+    "camera_depth_value_categories": {
+      "constant_depth_on": 4,
+      "typed_get_or_depth_bit": 2,
+      "constant_depth_off": 10,
+      "other_or_unproven": 1
+    },
+    "quality_soft_value_categories": {},
+    "exact_soft_keyword_literal_calls": {},
+    "original_scene_camera_receiver_verified": false,
+    "original_runtime_depth_bound": false,
+    "runtime_keyword_selection_verified": false,
+    "black_fire_restored": false,
+    "original_identifiers_or_il_published": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}
