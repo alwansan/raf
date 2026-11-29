@@ -116,7 +116,7 @@ def self_test():
     print("OBB_SYNTHETIC_CONTROLS_PASS count=6", flush=True)
 
 
-def actual():
+def actual(consumer=None):
     require(os.environ.get("GITHUB_REPOSITORY") == REPO, "Wrong repository")
     require(os.environ.get("GITHUB_REF") == "refs/heads/qa/android-emulator", "Wrong branch")
     require(os.environ.get("GITHUB_ACTIONS") == "true", "Expected isolated Actions job")
@@ -172,6 +172,14 @@ def actual():
         sha_line = subprocess.check_output(["sha256sum", str(assembled)], text=True)
         require(sha_line.split()[0] == DIGEST, "sha256sum independent mismatch")
         print("OBB_ASSEMBLED_SHA256SUM_PASS sha256=" + DIGEST, flush=True)
+        if consumer is not None:
+            for name, *_ in PARTS:
+                (root / name).unlink()
+            print("OBB_HOST_BYTE_GATE_PASS build=112", flush=True)
+            consumer(assembled)
+    if consumer is not None:
+        print("OBB_HOST_TEMPORARY_FILES_REMOVED true", flush=True)
+        return
     print("HISTORICAL_OBB_HOST_BYTE_ADMISSION_PASS build=112 parts=3 "
           "obb_bytes_verified=true temporary_files_removed=true "
           "apk_downloaded=false xapk_downloaded=false installed=false "
