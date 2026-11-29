@@ -1,0 +1,116 @@
+{
+  "run_id": 46267158298,
+  "job_id": 141359570487,
+  "execution_head": "e06e46a057cd7232adc032d0e24cc479c2e893dd",
+  "conclusion": "success",
+  "lint_run": 46267158234,
+  "lint_conclusion": "success",
+  "plan_guard_run": 46267158266,
+  "plan_guard_conclusion": "success",
+  "focused_source_free_tests": 73,
+  "focused_source_free_tests_passed": true,
+  "artifact": {
+    "id": 15313125143,
+    "size_bytes": 4060,
+    "github_reported_digest": "sha256:dbd662e191cdf9130ad3fad65491eb35d577e3ba46ea71519feb34928b332ac6",
+    "independent_zip_download": false
+  },
+  "source_observation": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "calibrated_views": 3,
+    "classification": "NO_SOFT_ROUTE_DEPTH_EFFECT_IN_CALIBRATED_CONTEXT",
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "original_runtime_depth_bound": false,
+    "positive_depth_pixels": 6348,
+    "private_payload_published": false,
+    "production": false,
+    "rows": [
+      {
+        "clear_same": true,
+        "explicit_reference_parity": true,
+        "fully_calibrated": true,
+        "marker_outside_clear": true,
+        "marker_pixels": 2116,
+        "no_depth_witness_matching_near_pixels": 0,
+        "nonsoft_changed_pixels": 0,
+        "nonsoft_visible_pixels": 97,
+        "positive_depth_pixels": 2116,
+        "repeated_near_exact_within_tolerance": true,
+        "soft_changed_outside_positive_pixels": 0,
+        "soft_changed_pixels": 0,
+        "source_rgb_only_color_mask_preserved": true
+      },
+      {
+        "clear_same": true,
+        "explicit_reference_parity": true,
+        "fully_calibrated": true,
+        "marker_outside_clear": true,
+        "marker_pixels": 2116,
+        "no_depth_witness_matching_near_pixels": 0,
+        "nonsoft_changed_pixels": 0,
+        "nonsoft_visible_pixels": 97,
+        "positive_depth_pixels": 2116,
+        "repeated_near_exact_within_tolerance": true,
+        "soft_changed_outside_positive_pixels": 0,
+        "soft_changed_pixels": 0,
+        "source_rgb_only_color_mask_preserved": true
+      },
+      {
+        "clear_same": true,
+        "explicit_reference_parity": true,
+        "fully_calibrated": true,
+        "marker_outside_clear": true,
+        "marker_pixels": 2116,
+        "no_depth_witness_matching_near_pixels": 0,
+        "nonsoft_changed_pixels": 0,
+        "nonsoft_visible_pixels": 97,
+        "positive_depth_pixels": 2116,
+        "repeated_near_exact_within_tolerance": true,
+        "soft_changed_outside_positive_pixels": 0,
+        "soft_changed_pixels": 0,
+        "source_rgb_only_color_mask_preserved": true
+      }
+    ],
+    "runtime_keyword_selection_verified": false,
+    "soft_changed_pixels": 0,
+    "soft_source_depth_name_and_site_join": true,
+    "source_route_depth_metadata": [
+      {
+        "index": 0,
+        "instanced": 0,
+        "soft": 0,
+        "source_depth_texture_bindings": 0,
+        "translated_named_depth_declarations": 0,
+        "translated_named_depth_sample_sites": 0
+      },
+      {
+        "index": 1,
+        "instanced": 1,
+        "soft": 0,
+        "source_depth_texture_bindings": 0,
+        "translated_named_depth_declarations": 0,
+        "translated_named_depth_sample_sites": 0
+      },
+      {
+        "index": 2,
+        "instanced": 0,
+        "soft": 1,
+        "source_depth_texture_bindings": 1,
+        "translated_named_depth_declarations": 1,
+        "translated_named_depth_sample_sites": 1
+      },
+      {
+        "index": 3,
+        "instanced": 1,
+        "soft": 1,
+        "source_depth_texture_bindings": 1,
+        "translated_named_depth_declarations": 1,
+        "translated_named_depth_sample_sites": 1
+      }
+    ],
+    "status": "OBSERVED_ISOLATED_PARTICLE108_CAMERA_DEPTH_CONTEXT"
+  }
+}

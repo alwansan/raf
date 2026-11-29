@@ -30,6 +30,9 @@ def stage_source(private,project,rows,switches,sources):
     dst=project/"GTDepthSource.json"
     dst.write_text(json.dumps(result,sort_keys=True)+"\n")
     print("GT_PARTICLE108_DEPTH_SOURCE "+json.dumps(result,sort_keys=True))
+    if __import__("os").environ.get("GT_PARTICLE_DEPTH_TAP")=="1":
+        from tools.gt_particle108_native_route import depth_sample_tap as tap
+        tap.stage(private,project,rows,switches,sources)
 
 def changed(a,b,tol=1/255):
     return np.max(np.abs(a-b),axis=-1)>tol
@@ -76,11 +79,21 @@ def verify(a):
         off=next(x for x in source if x["soft"]==0 and x["instanced"]==0)
         need(r["soft"]==soft["index"] and r["nonsoft"]==off["index"],"route_identity")
         need([x["index"] for x in r["rows"]]==[0,1,2],"fixture_population")
-        data=[]
+        tap_enabled=(a.project/"GTDepthTapSource.json").is_file()
+        if tap_enabled:
+            from tools.gt_particle108_native_route import depth_sample_tap as tap
+            tm=json.loads((a.project/"GTDepthTapSource.json").read_text())
+            need(tm["index"]==soft["index"] and tm["sample_sites"]==1 and tm["compiled_entries"]==4 and tm["reversible_body_edits"] is True,"tap_source_identity")
+            out["tap_source_metadata"]=tm
+        data=[];tap_rows=[]
         for x in r["rows"]:
-            need(x["complete"] and x["submissions"]==16 and x["vertices"]==4 and x["indices"]==6 and x["particles"]==1 and
+            need(x["complete"] and x["submissions"]==(30 if tap_enabled else 16) and x["vertices"]==4 and x["indices"]==6 and x["particles"]==1 and
                  all(x[k] for k in ("exact_material","streams_preserved","fixture_unchanged","source_words_unchanged","source_properties_unchanged")),"fixture_contract")
-            data.append(classify({k:read_pixels(a.private/f"depth-{x['index']}-{k}.f32",64) for k in CASES},soft["index"],x["near_raw"],x["far_raw"]))
+            pixels={k:read_pixels(a.private/f"depth-{x['index']}-{k}.f32",64) for k in CASES}
+            data.append(classify(pixels,soft["index"],x["near_raw"],x["far_raw"]))
+            if tap_enabled:
+                need(x["tap_properties_unchanged"] is True,"tap_material_properties")
+                tap_rows.append(tap.classify(pixels,{k:read_pixels(a.private/f"depth-{x['index']}-{k}.f32",64) for k in tap.CASES},soft["index"],x["near_raw"],x["far_raw"]))
         out["rows"]=data;out["calibrated_views"]=sum(x["fully_calibrated"] for x in data)
         out["positive_depth_pixels"]=sum(x["positive_depth_pixels"] for x in data)
         out["soft_changed_pixels"]=sum(x["soft_changed_pixels"] for x in data)
@@ -90,12 +103,23 @@ def verify(a):
         elif not source_bound:out["classification"]="SOURCE_DEPTH_BINDING_OR_NAME_UNPROVEN"
         elif out["soft_changed_pixels"]>0:out["classification"]="ISOLATED_SOFT_ROUTE_DEPTH_SENSITIVE"
         else:out["classification"]="NO_SOFT_ROUTE_DEPTH_EFFECT_IN_CALIBRATED_CONTEXT"
-        if out["calibrated_views"]==3:out["status"]=STATUS
+        if tap_enabled:
+            out["tap_rows"]=tap_rows
+            out["tap_calibrated_views"]=sum(x["fully_calibrated"] for x in tap_rows)
+            for k in ("marker_pixels","sample_hit_pixels","sample_matches_camera_depth_pixels","injected_positive_pixels","natural_injected_changed_pixels","raw_injected_changed_pixels","raw_injected_alpha_changed_pixels","raw_injected_rgb_changed_pixels","raw_camera_depth_changed_pixels"):
+                out["tap_"+k]=sum(x[k] for x in tap_rows)
+            if out["calibrated_views"]!=3 or out["tap_calibrated_views"]!=3:out["tap_classification"]="INCOMPLETE_SAMPLE_TAP_CALIBRATION"
+            elif out["tap_sample_matches_camera_depth_pixels"]!=out["tap_marker_pixels"]:out["tap_classification"]="SOURCE_SAMPLE_NOT_FULLY_MATCHED_TO_CAMERA_WITNESS"
+            elif out["tap_natural_injected_changed_pixels"]:out["tap_classification"]="SAMPLED_DEPTH_FIRST_LANE_AFFECTS_NATURAL_OUTPUT"
+            elif out["tap_raw_injected_changed_pixels"]:out["tap_classification"]="SAMPLED_DEPTH_FIRST_LANE_AFFECTS_UNBLENDED_OUTPUT_ONLY"
+            else:out["tap_classification"]="NO_DEPTH_FIRST_LANE_EFFECT_IN_CALIBRATED_CONTEXT"
+            if out["calibrated_views"]==out["tap_calibrated_views"]==3:out["status"]="OBSERVED_ISOLATED_PARTICLE108_DEPTH_SAMPLE_CAUSALITY"
+        elif out["calibrated_views"]==3:out["status"]=STATUS
     except Reject as e:out["failure_category"]=str(e)
     except Exception as e:out["failure_type"]=type(e).__name__
     a.safe.write_text(json.dumps(out,sort_keys=True,allow_nan=False,indent=2)+"\n")
     print("GT_PARTICLE108_DEPTH_CONTEXT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==STATUS else 2
+    return 0 if out["status"] in (STATUS,"OBSERVED_ISOLATED_PARTICLE108_DEPTH_SAMPLE_CAUSALITY") else 2
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("project","private","safe"):p.add_argument("--"+k,type=Path,required=True)

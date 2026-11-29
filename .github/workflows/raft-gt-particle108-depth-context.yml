@@ -21,6 +21,7 @@ jobs:
       GIT_LFS_SKIP_SMUDGE: '1'
       DOTNET_PROCESSOR_COUNT: '2'
       GT_PARTICLE_DEPTH_CONTEXT: '1'
+      GT_PARTICLE_DEPTH_TAP: '1'
       GT_IMAGE: raft-gt-native-mip:local
       GT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
     steps:
@@ -40,6 +41,7 @@ jobs:
             tools/gt_particle108_native_import
             tools/gt_particle108_native_route
             tools/gt_top_resource_closure
+            clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json
             tools/gt_top_original_renderer
             tools/gt_shader_fanout
             config
@@ -49,6 +51,7 @@ jobs:
           test ! -e Raft
           test ! -e zip2-original
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 numpy==2.2.6 Pillow==12.3.0
+          python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json')); assert p['run_id']==46267158298 and p['conclusion']=='success' and p['source_observation']['positive_depth_pixels']==6348 and p['source_observation']['soft_changed_pixels']==0"
           # Compile every lane module and test before import; catch quote/indentation regressions early.
           python3 -m py_compile tools/gt_particle108_native_route/*.py
           # Fail early on missing sparse-checkout modules or dependencies before exporting originals.
@@ -281,6 +284,7 @@ jobs:
           cp tools/gt_particle108_native_route/DepthOccluder.shader gt-native-import-project/Assets/GTDepthOccluder.shader
           cp tools/gt_particle108_native_route/DepthWitness.shader gt-native-import-project/Assets/GTDepthWitness.shader
           test -s gt-native-import-project/GTDepthSource.json
+          test -s gt-native-import-project/GTDepthTapSource.json
       - name: Prepare licensed editor image with bounded software Vulkan preflight
         id: environment
         run: |
@@ -337,7 +341,7 @@ jobs:
           dockerCpuLimit: 2
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
-            -gtParticleDepthContext 1 -gtNativeRunId ${{ env.GT_RUN_ID }}
+            -gtParticleDepthContext 1 -gtParticleDepthTap 1 -gtNativeRunId ${{ env.GT_RUN_ID }}
             -gtNativeReport /github/workspace/gt-native-import-private/raw.json
             -gtNativePrivate /github/workspace/gt-native-import-private
       - name: Independently classify source depth binding and calibrated same-mesh depth differential

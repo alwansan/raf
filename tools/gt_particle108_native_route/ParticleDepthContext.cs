@@ -12,7 +12,7 @@ using UnityEngine.Experimental.Rendering;
 public static partial class NativeMipValidation {
  [Serializable] class DepthCase {
    public int index,submissions,vertices,indices,particles;
-   public bool exact_material,streams_preserved,fixture_unchanged,source_words_unchanged,source_properties_unchanged,complete;
+   public bool exact_material,streams_preserved,fixture_unchanged,source_words_unchanged,source_properties_unchanged,complete,tap_properties_unchanged;
    public float near_raw,far_raw;
    public string phase="start",failure_category="";
  }
@@ -88,12 +88,29 @@ public static partial class NativeMipValidation {
      Draw("ref_off_near",explicitOff,near);Draw("ref_off_far",explicitOff,far);
      Draw("ref_on_near",explicitOn,near);Draw("ref_on_far",explicitOn,far);
      Draw("on_repeat",routedOn,near);Draw("witness_repeat",witness,near);
+     bool tap=Arg("-gtParticleDepthTap")=="1";
+     if(tap){
+       row.phase="tap_materials";
+       var tn=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTKeywordDiagnostic/depth-tap-native.shader"),owned);
+       var tr=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTKeywordDiagnostic/depth-tap-raw.shader"),owned);
+       const string control="_GTParticleDepthTapMode";
+       foreach(var m in new[]{tn,tr}){m.CopyPropertiesFromMaterial(source);if(!SameRouteProperties(source,m,input))CopyTypedRouteValues(source,m,input);Need(m.HasProperty(control));m.SetFloat(control,0);}
+       void Tap(string name,Material m,float z,int mode){m.SetFloat(control,mode);Need(Eq(m.GetFloat(control),mode));Draw(name,m,z);}
+       Tap("tap_normal_near",tn,near,0);Tap("tap_normal_far",tn,far,0);
+       Tap("tap_sample_near",tr,near,1);Tap("tap_sample_far",tr,far,1);
+       Tap("tap_inject_witness_low",tr,near,4);Tap("tap_inject_witness_high",tr,near,5);
+       Tap("tap_natural_low",tn,near,2);Tap("tap_natural_high",tn,near,3);
+       Tap("tap_raw_near",tr,near,0);Tap("tap_raw_far",tr,far,0);
+       Tap("tap_raw_low",tr,near,2);Tap("tap_raw_high",tr,near,3);
+       Tap("tap_restore",tn,near,0);Tap("tap_raw_restore",tr,near,0);
+       row.tap_properties_unchanged=new[]{tn,tr}.All(m=>SameRouteProperties(source,m,input)&&Eq(m.GetFloat(control),0));Need(row.tap_properties_unchanged);
+     }
      var after=new List<ParticleSystemVertexStream>();ren.GetActiveVertexStreams(after);
      row.streams_preserved=streams.SequenceEqual(after);
      row.fixture_unchanged=Sha(File.ReadAllBytes(Path.Combine(root,item.path)))==item.sha;
      row.source_words_unchanged=words.SequenceEqual(source.shaderKeywords.OrderBy(x=>x));
      row.source_properties_unchanged=new[]{routedOff,routedOn,explicitOff,explicitOn}.All(m=>SameRouteProperties(source,m,input));
-     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==16);
+     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==(tap?30:16));
      row.complete=true;row.phase="complete";
    }catch(Exception e){row.failure_category=e.GetType().Name;}
    finally{
