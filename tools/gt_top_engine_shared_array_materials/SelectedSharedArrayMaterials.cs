@@ -51,17 +51,23 @@ public static partial class SelectedArrayUnity {
    public List<KeywordStep> steps=new List<KeywordStep>();
  }
  [Serializable] public class SharedImage {
-   public string sha;public int visible,nonfinite;
+   public string sha;public int visible,nonfinite,white_rgb,magenta_rgb,black_rgb,other_rgb;
+   public bool constant_visible_rgb;
  }
  [Serializable] public class SharedColorDraw {
    public int number_index;
    public bool clone_saved_a_exact,clone_saved_b_exact,clone_restored_exact,keywords_stable;
    public SharedImage[] a,b,restored;
  }
+ [Serializable] public class SharedArrayDraw {
+   public bool red_exact,green_exact,restored_exact,keywords_stable;
+   public SharedImage[] red,green,restored;
+ }
  [Serializable] public class SharedMaterialDraw {
    public int material_index;
    public bool selected_source_pair,clone_shader_exact,clone_saved_exact,clone_slots_exact,clone_keywords_initial_exact,clone_keywords_after_baseline_exact;
-   public SharedImage[] baseline,repeat;
+   public SharedImage[] baseline,repeat,direct;
+   public List<SharedArrayDraw> array_controls=new List<SharedArrayDraw>();
    public List<SharedColorDraw> colors=new List<SharedColorDraw>();
  }
  [Serializable] public class SharedPhase {
@@ -83,6 +89,7 @@ public static partial class SelectedArrayUnity {
    public bool scene_rebound,default_material_created_after_calibration;
    public int default_liveness_checks;
    public bool getter_material_alive,getter_defaults_alive,getter_shader_same;
+   public bool array_control_payloads_verified;
    public SharedImage[] draw_clear,draw_geometry_control;
    public List<SharedPhase> phases=new List<SharedPhase>();
  }
@@ -354,15 +361,27 @@ public static partial class SelectedArrayUnity {
    }
    static SharedImage Measure(byte[] bytes,byte[] background){
      Need(bytes.Length==background.Length&&bytes.Length%16==0);
-     var row=new SharedImage{sha=Sha(bytes)};
+     var row=new SharedImage{sha=Sha(bytes),constant_visible_rgb=true};
+     int[] first=null;
      for(int p=0;p<bytes.Length;p+=16){
        bool changed=false,bad=false;
        for(int k=0;k<16;k+=4){
          changed|=BitConverter.ToInt32(bytes,p+k)!=BitConverter.ToInt32(background,p+k);
          float v=BitConverter.ToSingle(bytes,p+k);bad|=float.IsNaN(v)||float.IsInfinity(v);
        }
-       if(changed)row.visible++;if(bad)row.nonfinite++;
+       if(changed){
+         row.visible++;
+         float r=BitConverter.ToSingle(bytes,p),g=BitConverter.ToSingle(bytes,p+4),b=BitConverter.ToSingle(bytes,p+8);
+         if(r==1f&&g==1f&&b==1f)row.white_rgb++;
+         else if(r==1f&&g==0f&&b==1f)row.magenta_rgb++;
+         else if(r==0f&&g==0f&&b==0f)row.black_rgb++;
+         else row.other_rgb++;
+         int[] rgb={BitConverter.ToInt32(bytes,p),BitConverter.ToInt32(bytes,p+4),BitConverter.ToInt32(bytes,p+8)};
+         if(first==null)first=rgb;else row.constant_visible_rgb &= first.SequenceEqual(rgb);
+       }
+       if(bad)row.nonfinite++;
      }
+     if(row.visible==0)row.constant_visible_rgb=false;
      return row;
    }
    public void Calibrate(SharedReceipt er){
@@ -405,8 +424,32 @@ public static partial class SelectedArrayUnity {
    }
    return true;
  }
+ static bool SharedArrayOverrideExact(Material original,Material clone,SharedMaterial m,Texture2DArray tex){
+   if(!SharedSavedExact(clone,m)||clone.shader!=original.shader||clone.enableInstancing!=original.enableInstancing)return false;
+   var entries=new SerializedObject(clone).FindProperty("m_SavedProperties.m_TexEnvs");
+   if(entries==null||!entries.isArray)return false;
+   foreach(var slot in m.slots){
+     if(slot.cls!=187){
+       if(!SerializedSlot(clone,slot,slot.file_id!=0,out bool uv)||!uv)return false;
+       bool declared=original.HasProperty(slot.name);
+       if(clone.HasProperty(slot.name)!=declared||(declared&&clone.GetTexture(slot.name)!=original.GetTexture(slot.name)))return false;
+       continue;
+     }
+     if(!clone.HasProperty(slot.name)||clone.GetTexture(slot.name)!=tex)return false;
+     int count=0;
+     for(int i=0;i<entries.arraySize;i++){
+       var e=entries.GetArrayElementAtIndex(i);
+       if(e.FindPropertyRelative("first").stringValue!=slot.name)continue;
+       count++;
+       var ptr=e.FindPropertyRelative("second.m_Texture");var scale=e.FindPropertyRelative("second.m_Scale");var offset=e.FindPropertyRelative("second.m_Offset");
+       if(ptr==null||ptr.objectReferenceValue!=tex||scale==null||offset==null||!UV(scale.vector2Value,offset.vector2Value,slot.uv))return false;
+     }
+     if(count!=1)return false;
+   }
+   return true;
+ }
  static SharedMaterialDraw SharedDrawMaterial(SharedDrawContext context,Material original,SharedMaterial m,
-     int mi,bool corrected,SharedPhase pr,SharedReceipt er,Action<string> guard){
+     int mi,bool corrected,SharedPhase pr,SharedReceipt er,Action<string> guard,Texture2DArray red,Texture2DArray green){
    var row=new SharedMaterialDraw{material_index=mi,selected_source_pair=m.selected};Material clone=null;
    try{
      clone=new Material(original);row.clone_shader_exact=clone.shader==original.shader&&clone.enableInstancing==original.enableInstancing;
@@ -414,6 +457,7 @@ public static partial class SelectedArrayUnity {
      row.clone_keywords_initial_exact=SharedKeys(clone)==SharedKeys(original);
      Need(row.clone_shader_exact&&row.clone_saved_exact&&row.clone_slots_exact&&row.clone_keywords_initial_exact);
      guard("identity_before_material_draw");string keys=SharedKeys(clone);
+     er.checkpoint="material_draw_direct";row.direct=context.CaptureViews(original);guard("identity_after_direct_draw");
      er.checkpoint="material_draw_baseline";row.baseline=context.CaptureViews(clone);row.repeat=context.CaptureViews(clone);
      row.clone_keywords_after_baseline_exact=SharedKeys(clone)==keys;
      // No color intervention on the imported Material. All saved rows and
@@ -433,6 +477,20 @@ public static partial class SelectedArrayUnity {
        Need(color.clone_restored_exact);color.restored=context.CaptureViews(clone);color.keywords_stable=stable&&SharedKeys(clone)==keys;
        row.colors.Add(color);
      }
+     if(corrected){
+       var native=original.GetTexture(m.array_property) as Texture2DArray;Need(native!=null&&red!=null&&green!=null);
+       var control=new SharedArrayDraw();
+       er.checkpoint="material_draw_array_red";clone.SetTexture(m.array_property,red);
+       control.red_exact=SharedArrayOverrideExact(original,clone,m,red);Need(control.red_exact);
+       control.red=context.CaptureViews(clone);bool stable=SharedKeys(clone)==keys;
+       er.checkpoint="material_draw_array_green";clone.SetTexture(m.array_property,green);
+       control.green_exact=SharedArrayOverrideExact(original,clone,m,green);Need(control.green_exact);
+       control.green=context.CaptureViews(clone);stable &= SharedKeys(clone)==keys;
+       er.checkpoint="material_draw_array_restore";clone.SetTexture(m.array_property,native);
+       control.restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,true);Need(control.restored_exact);
+       control.restored=context.CaptureViews(clone);control.keywords_stable=stable&&SharedKeys(clone)==keys;
+       row.array_controls.Add(control);
+     }
      guard("identity_after_material_draw");return row;
    }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
  }
@@ -442,7 +500,7 @@ public static partial class SelectedArrayUnity {
    Need(x.run_id==cfg.run_id&&x.array_guid==cfg.array_guid&&x.materials.Length==14&&x.materials.Sum(m=>m.graph_count)==631);
    string root=Directory.GetParent(Application.dataPath).FullName;
    var er=new SharedReceipt{run_id=cfg.run_id};
-   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;SharedDrawContext drawContext=null;
+   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;SharedDrawContext drawContext=null;Texture2DArray red=null,green=null;
    try{
      // CaptureAddRoutes leaves an isolated scene. Reset it before creating
      // any transient diagnostic objects, then re-acquire persistent assets.
@@ -504,6 +562,8 @@ public static partial class SelectedArrayUnity {
      Need(shader!=null&&gpuShader!=null&&ObjectId(shader,cfg.shader_guid,4800000));
      defaults=new Material(shader){hideFlags=HideFlags.HideAndDontSave};
      Need(defaults!=null&&defaults.shader==shader);er.default_material_created_after_calibration=true;
+     er.checkpoint="material_draw_array_controls";red=ConstantBC3Mask(cfg,9,true);green=ConstantBC3Mask(cfg,10,true);
+     red.hideFlags=green.hideFlags=HideFlags.HideAndDontSave;er.array_control_payloads_verified=true;
      foreach(string phase in new[]{"before","corrected","restored"}){
        er.phase=phase;bool corrected=phase=="corrected";
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
@@ -555,7 +615,7 @@ public static partial class SelectedArrayUnity {
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
-         pr.material_draws.Add(SharedDrawMaterial(drawContext,mat,m,mi,corrected,pr,er,guard));
+         pr.material_draws.Add(SharedDrawMaterial(drawContext,mat,m,mi,corrected,pr,er,guard,red,green));
          guard("material_post_probe_identity");
        }
      }
@@ -577,6 +637,7 @@ public static partial class SelectedArrayUnity {
        try{
          if(drawContext!=null)drawContext.Dispose();
          if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
+         if(red!=null)UnityEngine.Object.DestroyImmediate(red);if(green!=null)UnityEngine.Object.DestroyImmediate(green);
        }finally{File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));}
      }
    }

@@ -270,16 +270,16 @@ class Shared(unittest.TestCase):
                     constant_bits=[0]*4,control_a=[0]*4,control_b=[0]*4)
         with self.assertRaisesRegex(ValueError,"gpu_control"):audit.gpu_color_summary(c,e)
     def test_shared_draw_image_schema(self):
-        row={"sha":"1"*64,"visible":12,"nonfinite":0}
+        row={"sha":"1"*64,"visible":12,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":12,"constant_visible_rgb":False}
         self.assertEqual(audit.shared_image_valid(row),row)
         for bad in (dict(row,visible=16385),dict(row,nonfinite=True),dict(row,sha="x"),dict(row,private="secret")):
             with self.assertRaises(ValueError):audit.shared_image_valid(bad)
     def test_shared_draw_view_population(self):
-        row={"sha":"1"*64,"visible":12,"nonfinite":0}
+        row={"sha":"1"*64,"visible":12,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":12,"constant_visible_rgb":False}
         self.assertEqual(len(audit.shared_views([row]*3)),3)
         with self.assertRaises(ValueError):audit.shared_views([row]*2)
     def test_shared_draw_controls_reject_clear_geometry(self):
-        row={"sha":"1"*64,"visible":0,"nonfinite":0}
+        row={"sha":"1"*64,"visible":0,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":0,"constant_visible_rgb":False}
         with self.assertRaisesRegex(ValueError,"shared_draw_geometry_control"):
             audit.material_draw_summary({},{"draw_clear":[row]*3,"draw_geometry_control":[row]*3})
     def test_safe_progress_lifetime(self):
@@ -297,4 +297,15 @@ class Shared(unittest.TestCase):
         self.assertIsNone(r["lifetime"]["getter_defaults_alive"])
         self.assertIsNone(r["lifetime"]["default_liveness_checks"])
         self.assertNotIn("private",str(r))
+    def test_shared_draw_rgb_conservation(self):
+        row={"sha":"1"*64,"visible":5,"nonfinite":0,"white_rgb":2,"magenta_rgb":1,"black_rgb":0,"other_rgb":2,"constant_visible_rgb":False}
+        self.assertEqual(audit.shared_image_valid(row),row)
+        with self.assertRaisesRegex(ValueError,"shared_draw_image_schema"):
+            audit.shared_image_valid(dict(row,other_rgb=3))
+    def test_array_draw_control_payload_required(self):
+        with self.assertRaisesRegex(ValueError,"array_draw_control_payload"):audit.array_direct_draw_summary({},{"array_control_payloads_verified":False})
+    def test_array_draw_population_required(self):
+        row={"sha":"1"*64,"visible":0,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":0,"constant_visible_rgb":False}
+        with self.assertRaisesRegex(ValueError,"array_draw_population"):
+            audit.array_direct_draw_summary({},{"array_control_payloads_verified":True,"draw_clear":[row]*3,"draw_geometry_control":[row]*3,"phases":[{"name":"corrected","material_draws":[]}]})
 if __name__=="__main__":unittest.main()
