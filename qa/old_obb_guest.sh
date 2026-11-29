@@ -89,5 +89,9 @@ if (( booted != 1 )); then
 fi
 echo "Android reported sys.boot_completed=1"
 phase=guest-admission
-python3 qa/old_obb_guest.py
+if [[ "${QA_STARTUP_OBSERVATION:-false}" == true ]]; then
+  python3 qa/old_release_startup.py
+else
+  python3 qa/old_obb_guest.py
+fi
 phase=passed

@@ -1,0 +1,25 @@
+name: RAFT isolated historical build 112 startup observation
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-release-startup.yml'
+      - 'qa/old_release_startup.py'
+permissions:
+  contents: read
+jobs:
+  observe-startup:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check synthetic startup evidence classifier
+        run: python3 qa/old_release_startup.py --self-test
+      - name: Admit unchanged release and observe normal startup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QA_STARTUP_OBSERVATION: 'true'
+        run: bash qa/old_obb_guest.sh
