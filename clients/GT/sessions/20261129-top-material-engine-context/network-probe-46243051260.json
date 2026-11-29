@@ -1,0 +1,63 @@
+{
+  "run": 46243051260,
+  "job": 141283953772,
+  "head": "d05781499f2611bec86fd2859aac8dd510eaa15c",
+  "conclusion": "failure",
+  "runner_guard": 46243051256,
+  "runner_guard_conclusion": "success",
+  "previous_documentation_guard": 46243133308,
+  "previous_documentation_guard_conclusion": "success",
+  "status": "OFFICIAL_JAMMY_ENDPOINT_TIMEOUT_ON_RUNNER_CONTAINER_BUILD",
+  "base_pull_exit": 0,
+  "base_digest": "unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee",
+  "suites": [
+    "jammy",
+    "jammy-updates",
+    "jammy-backports",
+    "jammy-security"
+  ],
+  "per_phase": {
+    "runner": {
+      "http_success": 0,
+      "https_success": 0,
+      "timeout": 8,
+      "rc": 1
+    },
+    "container": {
+      "http_success": 0,
+      "https_success": 0,
+      "timeout": 8,
+      "rc": 1
+    },
+    "build": {
+      "http_success": 0,
+      "https_success": 0,
+      "timeout": 8,
+      "rc": 1
+    }
+  },
+  "unique_probes": 24,
+  "curl_exit_code": 28,
+  "http_status": 0,
+  "https_tcp_connected_all_phases": true,
+  "https_tls_completed": 0,
+  "signed_apt_setup": "not_run",
+  "network_fault_not_build_exclusive": true,
+  "root_cause_verified": false,
+  "environment_ready": false,
+  "source_export_executed": false,
+  "unity_executed": false,
+  "numeric_classification_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false,
+  "mirror_reference": "https://packages.ubuntu.com/jammy/amd64/apt/download",
+  "mirror_candidates": [
+    "https://mirrors.kernel.org/ubuntu",
+    "https://ftp.osuosl.org/pub/ubuntu"
+  ],
+  "mirror_probe_head": "35e96c09da46275dff6cd5ab9168274f5cb1d19c",
+  "mirror_probe_run": 46243764321,
+  "mirror_probe_job": 141286173101,
+  "mirror_probe_status_at_recording": "in_progress"
+}
