@@ -1,0 +1,1857 @@
+{
+  "run_id": 46292493952,
+  "execution_head": "1aa63d84554b4ce89a40b47efe5ced2ad906a19f",
+  "conclusion": "success_private_factorial_diagnostic",
+  "runner_guard": 46292493896,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46292493868,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 24,
+  "source_rows": 64,
+  "full_changed_rows": 64,
+  "texture_witnesses_verified": 32,
+  "cb_witnesses_verified": 18,
+  "pixel_reads": 14592,
+  "variant0_changed_edges": 0,
+  "variant1_changed_edges": 24,
+  "variant0_cb_delta_rows": 0,
+  "variant1_cb_delta_rows": 16,
+  "observations": [
+    {
+      "job": 141439019563,
+      "variant": 0,
+      "conclusion": "success",
+      "stage": {
+        "authored_texture_and_CB_patterns_only": true,
+        "candidate_matches_prior_verified_SHA": true,
+        "candidate_sha256": "ba799db4f131ab0b9fdc790f85e8671a44768be58a9e34a65ac04fdc1640adbb",
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "fragment_input_isolation": {
+          "blit_maintex_property_ordinal": 0,
+          "passes": [
+            {
+              "bank_counts": [
+                5
+              ],
+              "pass": 2,
+              "shared_vertex_fragment_block_names": 0,
+              "source_texture_property_ordinals": [
+                1,
+                0
+              ],
+              "witness_counts": [
+                5
+              ]
+            },
+            {
+              "bank_counts": [
+                5
+              ],
+              "pass": 5,
+              "shared_vertex_fragment_block_names": 0,
+              "source_texture_property_ordinals": [
+                1,
+                0
+              ],
+              "witness_counts": [
+                5
+              ]
+            }
+          ]
+        },
+        "generated_array_name_not_used": true,
+        "only_vertex_passes_changed": [
+          2,
+          5
+        ],
+        "original_fragment_bodies_retained": 7,
+        "original_game_runtime_verified": false,
+        "original_render_states_retained": true,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "input_semantics": 2,
+            "matrix_read_counts": [
+              4,
+              4
+            ],
+            "original_fragment_dxbc_sha256": "eab94afeba2eb0eb3a74b9b9fb6142ae764b1efe9dae5b4f9597e4e4d8f3715a",
+            "original_vertex_dxbc_sha256": "17ba5a945cc755b6bd743388e6a82aa55b6daf076601caf87227e6fe02435bcb",
+            "pass": 2,
+            "source_fragment_body_unchanged": true,
+            "source_fragment_retranslation_exact": true
+          },
+          {
+            "input_semantics": 2,
+            "matrix_read_counts": [
+              4,
+              4
+            ],
+            "original_fragment_dxbc_sha256": "4b43f7cacc64fac3765016f97144797b90c70061cb558b57ed20649d3fbc7615",
+            "original_vertex_dxbc_sha256": "17ba5a945cc755b6bd743388e6a82aa55b6daf076601caf87227e6fe02435bcb",
+            "pass": 5,
+            "source_fragment_body_unchanged": true,
+            "source_fragment_retranslation_exact": true
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_FRAGMENT_INPUT_ISOLATION_STAGED",
+        "variant": 0,
+        "verified_builtin_column_orientation": true
+      },
+      "verified": {
+        "status": "PRIVATE_FRAGMENT_INPUT_OBSERVATION",
+        "accepted_observation": true,
+        "run_id": "46292493952-1-1aa63d84554b4ce89a40b47efe5ced2ad906a19f",
+        "variant": 0,
+        "pixel_reads": 7424,
+        "texture_witnesses_verified": 16,
+        "texture_witnesses_expected": 16,
+        "cb_witnesses_verified": 10,
+        "cb_witnesses_expected": 10,
+        "rows": [
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          }
+        ],
+        "witness_rows": [
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 0,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 1,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 2,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 3,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 4,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 0,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 1,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 2,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 3,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 4,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          }
+        ],
+        "factor_sensitivity": [
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "default_vs_bound": [
+          {
+            "pass": 2,
+            "mask": 0,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 1,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 2,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 3,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 4,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 5,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 6,
+            "different_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mask": 7,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 0,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 1,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 2,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 3,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 4,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 5,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 6,
+            "different_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mask": 7,
+            "different_pixels": 0
+          }
+        ],
+        "shared_bank_name_counts": [
+          0,
+          0
+        ],
+        "authored_CB_and_texture_patterns_only": true,
+        "actual_game_CB_upload_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "71ed6953ab10ad28d420c476741ec74518e9f7bcf57b604c2dbbbb0d9d0a9e75"
+      },
+      "artifact": {
+        "id": 15323165529,
+        "size_bytes": 2856,
+        "github_reported_digest": "sha256:0300b94eaf787ce911ecb490054e38da88f32e00529894555f5d6eb30f52ae5d",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141439849616,
+      "variant": 1,
+      "conclusion": "success",
+      "stage": {
+        "authored_texture_and_CB_patterns_only": true,
+        "candidate_matches_prior_verified_SHA": true,
+        "candidate_sha256": "a55a291cd8d860e2f72e852f9c09b2195c864058b9bebb960dc44743f31acdc5",
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "fragment_input_isolation": {
+          "blit_maintex_property_ordinal": 0,
+          "passes": [
+            {
+              "bank_counts": [
+                4
+              ],
+              "pass": 2,
+              "shared_vertex_fragment_block_names": 0,
+              "source_texture_property_ordinals": [
+                1,
+                0
+              ],
+              "witness_counts": [
+                4
+              ]
+            },
+            {
+              "bank_counts": [
+                4
+              ],
+              "pass": 5,
+              "shared_vertex_fragment_block_names": 0,
+              "source_texture_property_ordinals": [
+                1,
+                0
+              ],
+              "witness_counts": [
+                4
+              ]
+            }
+          ]
+        },
+        "generated_array_name_not_used": true,
+        "only_vertex_passes_changed": [
+          2,
+          5
+        ],
+        "original_fragment_bodies_retained": 7,
+        "original_game_runtime_verified": false,
+        "original_render_states_retained": true,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "input_semantics": 2,
+            "matrix_read_counts": [
+              4,
+              4
+            ],
+            "original_fragment_dxbc_sha256": "140738e334c48c1f600977d91ee16e3a53f6463094cfc3aa56c46cac1cb3e03a",
+            "original_vertex_dxbc_sha256": "17ba5a945cc755b6bd743388e6a82aa55b6daf076601caf87227e6fe02435bcb",
+            "pass": 2,
+            "source_fragment_body_unchanged": true,
+            "source_fragment_retranslation_exact": true
+          },
+          {
+            "input_semantics": 2,
+            "matrix_read_counts": [
+              4,
+              4
+            ],
+            "original_fragment_dxbc_sha256": "2d5019f3ede9ffad3dab83675c03fb38be292c24658ebd6b19afbea7ba221009",
+            "original_vertex_dxbc_sha256": "17ba5a945cc755b6bd743388e6a82aa55b6daf076601caf87227e6fe02435bcb",
+            "pass": 5,
+            "source_fragment_body_unchanged": true,
+            "source_fragment_retranslation_exact": true
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_FRAGMENT_INPUT_ISOLATION_STAGED",
+        "variant": 1,
+        "verified_builtin_column_orientation": true
+      },
+      "verified": {
+        "status": "PRIVATE_FRAGMENT_INPUT_OBSERVATION",
+        "accepted_observation": true,
+        "run_id": "46292493952-1-1aa63d84554b4ce89a40b47efe5ced2ad906a19f",
+        "variant": 1,
+        "pixel_reads": 7168,
+        "texture_witnesses_verified": 16,
+        "texture_witnesses_expected": 16,
+        "cb_witnesses_verified": 8,
+        "cb_witnesses_expected": 8,
+        "rows": [
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 3,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 4,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 5,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 6,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "mask": 7,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          }
+        ],
+        "witness_rows": [
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 0,
+            "mask": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 0,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 2,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 3,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 4,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 5,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 6,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "texture_witness",
+            "pass": -1,
+            "bank": -1,
+            "offset": -1,
+            "property": 1,
+            "mask": 7,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 0,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 1,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 2,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 2,
+            "bank": 0,
+            "offset": 3,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 0,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 1,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 2,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          },
+          {
+            "kind": "cb_witness",
+            "pass": 5,
+            "bank": 0,
+            "offset": 3,
+            "property": -1,
+            "mask": -1,
+            "status": "OBSERVED",
+            "expected_pixels": 64,
+            "changed_pixels": 64,
+            "nonfinite_pixels": 0
+          }
+        ],
+        "factor_sensitivity": [
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "mode": "bound",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "blit_source",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "property_0",
+            "observed_edges": 4,
+            "changed_edges": 0,
+            "changed_pixels_per_edge": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "mode": "bound",
+            "factor": "property_1",
+            "observed_edges": 4,
+            "changed_edges": 4,
+            "changed_pixels_per_edge": [
+              64,
+              64,
+              64,
+              64
+            ]
+          }
+        ],
+        "default_vs_bound": [
+          {
+            "pass": 2,
+            "mask": 0,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 1,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 2,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 3,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 4,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 5,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 6,
+            "different_pixels": 64
+          },
+          {
+            "pass": 2,
+            "mask": 7,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 0,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 1,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 2,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 3,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 4,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 5,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 6,
+            "different_pixels": 64
+          },
+          {
+            "pass": 5,
+            "mask": 7,
+            "different_pixels": 64
+          }
+        ],
+        "shared_bank_name_counts": [
+          0,
+          0
+        ],
+        "authored_CB_and_texture_patterns_only": true,
+        "actual_game_CB_upload_proven": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "80c0aabb20baf68223a74699476544a5ba9049f4302457d05d8a516f275c3e89"
+      },
+      "artifact": {
+        "id": 15322946929,
+        "size_bytes": 2870,
+        "github_reported_digest": "sha256:005edde4f07c162253fd127ec1106a0b228db33431dabda9b71d11f464eba5e7",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "original_runtime_material_CB_sampler_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
