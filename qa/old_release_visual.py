@@ -105,14 +105,12 @@ def focus_owner(value):
     return "other:" + package
 
 
-def wm_focus(raw):
-    # The displays dump is where recent Android builds report mCurrentFocus;
-    # the windows dump may omit that field entirely.
-    return [focus_owner(m.group(1)) for line in raw.splitlines()
+def wm_values(raw):
+    return [m.group(1) for line in raw.splitlines()
             if (m := re.match(r"^\s*mCurrentFocus\s*=\s*(.*?)\s*$", line))]
 
 
-def input_focus(raw):
+def input_values(raw):
     # Only the FocusedWindows section, NOT FocusedApplications, requests,
     # touch targets or a list of visible windows. Limit to display 0.
     lines = raw.splitlines()
@@ -130,21 +128,93 @@ def input_focus(raw):
             if display is None or display.group(1) != "0":
                 continue
             match = re.search(r"\bname\s*=\s*'([^']*)'", row)
-            result.append(focus_owner(match.group(1)) if match else "unparsed")
+            result.append(match.group(1) if match else "")
         return result
     return []
 
 
-def focus_decision(displays, windows, inputs):
-    # Missing fields are not contradictory evidence, but a reported foreign,
-    # null or unparseable current window never passes. A positive InputDispatcher
-    # current-window report can support focus if WM omits the field.
-    evidence = dict(wm_displays=wm_focus(displays), wm_windows=wm_focus(windows),
-                    input_display0=input_focus(inputs))
+def window_identity(value):
+    m = re.fullmatch(r"Window\{([a-fA-F0-9]+)\s+u0\s+(.+?)\}", value.strip())
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+def safe_title(value):
+    # Disposable emulator, no owner data: only selected window identifiers,
+    # not the raw dumpsys output. Keep a bounded printable representation.
+    return re.sub(r"[^A-Za-z0-9_.$/ :{},#=()'@-]", "?", value)[:180]
+
+
+def owned_window(value, windows, uid):
+    token, title = window_identity(value)
+    result = dict(token=token, title=safe_title(title or value), record_count=0,
+                  owner_uid_match=False, package_match=False,
+                  base_application=False, activity_match=False)
+    if not token or uid is None:
+        return False, result
+    # Match a WindowManager window record by its exact identity token, not
+    # the human-visible title, which can be the same for unrelated windows.
+    sections = re.split(r"(?m)(?=^\s*Window #\d+\s+Window\{)", windows)
+    matches = []
+    for block in sections:
+        header = re.match(r"^\s*Window #\d+\s+(Window\{[^\n]+\})", block)
+        if header and window_identity(header.group(1)) == (token, title):
+            matches.append(block)
+    result["record_count"] = len(matches)
+    if len(matches) != 1:
+        return False, result
+    record = matches[0]
+    owners = re.findall(r"\bmOwnerUid=(\d+)\b", record)
+    packages = re.findall(r"\bpackage(?:Name)?=([A-Za-z0-9_.]+)\b", record)
+    result["owner_uid_match"] = owners == [str(uid)]
+    result["package_match"] = bool(packages) and all(p == startup.PACKAGE for p in packages)
+    result["base_application"] = bool(re.search(r"\b(?:ty|type)=(?:BASE_APPLICATION|1)\b", record))
+    result["activity_match"] = any(
+        focus_owner(line) == "target"
+        for line in record.splitlines()
+        if "mActivityRecord=" in line or "mActivityRecord " in line)
+    return all(result[k] for k in ("owner_uid_match", "package_match",
+                                   "base_application", "activity_match")), result
+
+
+def focus_decision(displays, windows, inputs, uid=None):
+    display_values, window_values, input_names = wm_values(displays), wm_values(windows), input_values(inputs)
+    wm_all = display_values + window_values
+    verified = {}
+    ownership = []
+    for value in set(wm_all):
+        # Never override explicit null or foreign/other activity reports.
+        if focus_owner(value) == "unparsed":
+            ok, report = owned_window(value, windows, uid)
+            ownership.append(report)
+            if ok:
+                verified[value] = window_identity(value)
+    # InputDispatcher can use a title without a component name. Corroborate
+    # it only against the exact already-verified current WM record (token
+    # + title, or unique matching title), not against a visible layer.
+    def classify_wm(value):
+        return "target" if value in verified else focus_owner(value)
+
+    def classify_input(value):
+        direct = focus_owner(value)
+        if direct != "unparsed":
+            return direct
+        candidates = set(verified.values())
+        if len(candidates) == 1:
+            token, title = next(iter(candidates))
+            if value.strip() in (title, token + " " + title):
+                return "target"
+        return direct
+
+    evidence = dict(wm_displays=[classify_wm(v) for v in display_values],
+                    wm_windows=[classify_wm(v) for v in window_values],
+                    input_display0=[classify_input(v) for v in input_names])
     claims = [v for values in evidence.values() for v in values]
     focused = bool(claims) and all(v == "target" for v in claims)
-    return focused, evidence
-
+    return focused, evidence, dict(
+        wm_display_titles=[safe_title(v) for v in display_values],
+        wm_window_titles=[safe_title(v) for v in window_values],
+        input_display0_titles=[safe_title(v) for v in input_names],
+        uid_available=uid is not None, ownership=ownership)
 
 def focus_self_test():
     target = "Window{abc u0 " + startup.PACKAGE + "/com.unity3d.player.UnityPlayerActivity}"
@@ -173,10 +243,37 @@ def focus_self_test():
         ("target_other_window", target_wm.replace("com.unity3d.player.UnityPlayerActivity", ".OtherActivity"), "", "", False),
     ]
     for label, a, b, c, expected in tests:
-        actual, _ = focus_decision(a, b, c)
+        actual, _, _ = focus_decision(a, b, c)
         audit.require(actual == expected, "Focus control failed: " + label)
         print("VISUAL_FOCUS_CONTROL_PASS " + label)
     print("VISUAL_FOCUS_CONTROLS_PASS count=" + str(len(tests)), flush=True)
+    # The title is deliberately not a component name. It is admitted only
+    # by the exact focused WindowState record, matching UID and package,
+    # base application type and actual Unity ActivityRecord association.
+    titled = "mCurrentFocus=Window{abc u0 Raft}"
+    titled_input = "  FocusedWindows:\n    displayId=0, name='abc Raft'\n  FocusRequests:\n"
+    record = ("  Window #0 Window{abc u0 Raft}:\n"
+              "    mOwnerUid=10123 package=" + startup.PACKAGE + "\n"
+              "    mAttrs={(0,0) ty=BASE_APPLICATION}\n"
+              "    mActivityRecord=ActivityRecord{987 u0 " + startup.PACKAGE
+              + "/com.unity3d.player.UnityPlayerActivity t1}\n")
+    extra = [
+        ("title_owned", titled, record, titled_input, 10123, True),
+        ("title_uid_wrong", titled, record, titled_input, 10124, False),
+        ("title_uid_missing", titled, record, titled_input, None, False),
+        ("title_token_wrong", titled, record.replace("Window{abc", "Window{def"), titled_input, 10123, False),
+        ("title_package_wrong", titled, record.replace("package=" + startup.PACKAGE, "package=com.other.app"), titled_input, 10123, False),
+        ("title_dialog_type", titled, record.replace("ty=BASE_APPLICATION", "ty=APPLICATION_OVERLAY"), titled_input, 10123, False),
+        ("title_wrong_activity", titled, record.replace("UnityPlayerActivity", "OtherActivity"), titled_input, 10123, False),
+        ("title_wrong_input", titled, record, titled_input.replace("abc Raft", "other"), 10123, False),
+        ("title_duplicate_record", titled, record + record, titled_input, 10123, False),
+        ("title_foreign_conflict", titled + "\n" + foreign_wm, record, titled_input, 10123, False),
+    ]
+    for label, a, b, c, uid, expected in extra:
+        actual, _, _ = focus_decision(a, b, c, uid)
+        audit.require(actual == expected, "Ownership control failed: " + label)
+        print("VISUAL_OWNERSHIP_CONTROL_PASS " + label)
+    print("VISUAL_OWNERSHIP_CONTROLS_PASS count=" + str(len(extra)), flush=True)
 
 
 def surface_state():
@@ -196,9 +293,13 @@ def surface_state():
         code, data = startup.command("shell", "dumpsys", *args)
         codes[name] = code
         outputs[name] = data if code == 0 else ""
-    focus, evidence = focus_decision(outputs["wm_displays"], outputs["wm_windows"], outputs["input"])
+    code, data = startup.command("shell", "pm", "list", "packages", "-U", "--user", "0", startup.PACKAGE)
+    found = [int(m.group(1)) for line in data.splitlines()
+             if (m := re.fullmatch(r"package:" + re.escape(startup.PACKAGE) + r"\s+uid:(\d+)", line.strip()))]
+    uid = found[0] if code == 0 and len(found) == 1 else None
+    focus, evidence, detail = focus_decision(outputs["wm_displays"], outputs["wm_windows"], outputs["input"], uid)
     return dict(app_surfaceview_layer_count=len(app_layers), window_focused=focus,
-                focus_evidence=evidence, focus_command_rc=codes,
+                focus_evidence=evidence, focus_details=detail, focus_command_rc=codes,
                 activity_resumed=startup.resumed())
 
 def baseline():
