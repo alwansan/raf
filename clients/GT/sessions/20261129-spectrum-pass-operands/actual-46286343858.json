@@ -1,0 +1,430 @@
+{
+  "run_id": 46286343858,
+  "execution_head": "9579dd0f691c7a349c10126343c8cec523654d94",
+  "conclusion": "success_diagnostic_only",
+  "runner_guard": 46286343760,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46286343739,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 6,
+  "rows": 16,
+  "pixel_reads": 2048,
+  "positive_authored_neutral_rows": 4,
+  "authored_vertex_source_state_full_write_rows": 4,
+  "source_vertex_neutral_state_zero_write_rows": 4,
+  "source_vertex_source_state_zero_write_rows": 4,
+  "source_vertex_or_inputs_implicated_in_fixture": true,
+  "source_fragment_executed": false,
+  "observations": [
+    {
+      "job": 141419736910,
+      "variant": 0,
+      "conclusion": "success",
+      "stage": {
+        "candidate_sha256": "0b7d94bac679cfb985973d9330f47d493d4ba284c129060f12ddec36feb26d95",
+        "constant_fragment_all_arms": true,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "private_diagnostics_sha256": {
+          "2-authored_neutral": "ec55fbf8d32e53f19d2579b67da559ec9de0890cc75587fb4f38649d29398bc0",
+          "2-authored_source": "f511bd0369c2a21141ca27c94d215b313d245fadc5865c8227976026e45a3708",
+          "2-source_neutral": "91170557435c7dc9c453ba7a5b5633225b9677de9a7eaf40c0d7128bea5617aa",
+          "2-source_source": "cb4bb91ec7588881729a3f2838e460bdb5748436d854eed1147240b66feb8a90",
+          "5-authored_neutral": "41fef0b11e3200c84c5a8c03b94f4817f613763918fa125274b23e326f14abb4",
+          "5-authored_source": "c99d6bee5a8d47b49bcbd388121ce57a0d44fb44b820e7f5f619eab51b67deea",
+          "5-source_neutral": "2f7b9c4e827891b76489a9ccaa7a099ae5673c4af9d4715cdde6e8bfd53e2854",
+          "5-source_source": "c78e93aa76361879e6c2b7229574db50f2ecb5edb6eaf0994d85808641ba5296"
+        },
+        "shader_count": 8,
+        "source_render_state_retained_arms": 4,
+        "source_vertex_retained_arms": 4,
+        "status": "PRIVATE_RASTER_DIAGNOSTICS_STAGED",
+        "water_rendering_verified": false
+      },
+      "verified": {
+        "status": "PRIVATE_RASTER_ISOLATION_OBSERVATION",
+        "run_id": "46286343858-1-9579dd0f691c7a349c10126343c8cec523654d94",
+        "variant": 0,
+        "positive_controls": 2,
+        "row_count": 8,
+        "pixel_reads": 1024,
+        "rows": [
+          {
+            "pass": 2,
+            "arm": "authored_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "authored_source",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "source_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "source_source",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "authored_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "authored_source",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "source_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "source_source",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "diagnostic_constant_fragment_only": true,
+        "source_shader_repaired": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "734dfbc505d0cb044e4c1aaf37827a8fd6e7ff7ff3325579390b384fdd455aa3"
+      },
+      "artifact": {
+        "id": 15320009261,
+        "size_bytes": 2209,
+        "github_reported_digest": "sha256:115538cf3c4d34d53b73594c070ab52d9ff4680d3343dc4dc07abb4e7f840050",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141420532087,
+      "variant": 1,
+      "conclusion": "success",
+      "stage": {
+        "candidate_sha256": "9a97d4fd0a36a6fbb9e058489e81f825efc3496833c5ca19e4e0362bc4b57fc1",
+        "constant_fragment_all_arms": true,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "private_diagnostics_sha256": {
+          "2-authored_neutral": "ec55fbf8d32e53f19d2579b67da559ec9de0890cc75587fb4f38649d29398bc0",
+          "2-authored_source": "f511bd0369c2a21141ca27c94d215b313d245fadc5865c8227976026e45a3708",
+          "2-source_neutral": "8756e2d7fe21d12cd44e9033c58d11a49fc873c4c3e7c15bcbd7f1a291351fe8",
+          "2-source_source": "d303ed456b04b1cb069807b4a5f0c49f25bf8a1d0734b7da9fc3cbc4b527a044",
+          "5-authored_neutral": "41fef0b11e3200c84c5a8c03b94f4817f613763918fa125274b23e326f14abb4",
+          "5-authored_source": "c99d6bee5a8d47b49bcbd388121ce57a0d44fb44b820e7f5f619eab51b67deea",
+          "5-source_neutral": "a62118196ae604b2df441b17ee3129817d494346d4c0ba615f7c962934cbc582",
+          "5-source_source": "cb90fe84e9651ee90571928d7c66263964aa596f0de0358e98d2a177ef6c563f"
+        },
+        "shader_count": 8,
+        "source_render_state_retained_arms": 4,
+        "source_vertex_retained_arms": 4,
+        "status": "PRIVATE_RASTER_DIAGNOSTICS_STAGED",
+        "water_rendering_verified": false
+      },
+      "verified": {
+        "status": "PRIVATE_RASTER_ISOLATION_OBSERVATION",
+        "run_id": "46286343858-1-9579dd0f691c7a349c10126343c8cec523654d94",
+        "variant": 1,
+        "positive_controls": 2,
+        "row_count": 8,
+        "pixel_reads": 1024,
+        "rows": [
+          {
+            "pass": 2,
+            "arm": "authored_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "authored_source",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "source_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 2,
+            "arm": "source_source",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "authored_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "authored_source",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "exact_constant_pixels": 64,
+            "changed_channels": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "constant_channels": [
+              64,
+              64,
+              64,
+              64
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "source_neutral",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pass": 5,
+            "arm": "source_source",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "exact_constant_pixels": 0,
+            "changed_channels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "constant_channels": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "diagnostic_constant_fragment_only": true,
+        "source_shader_repaired": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "08c7ba2222e67b181ed6a272397a9470d4b2a4468d6adc6dfe78349cbe840530"
+      },
+      "artifact": {
+        "id": 15320019738,
+        "size_bytes": 2208,
+        "github_reported_digest": "sha256:1ba5dc841f586e8691ebcae78b60b669d9c5159ad0686e436c3c9d32a0548fb2",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "source_shader_repaired": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
