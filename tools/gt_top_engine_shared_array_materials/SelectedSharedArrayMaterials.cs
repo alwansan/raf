@@ -17,7 +17,12 @@ public static partial class SelectedArrayUnity {
    public int shader_flags;public int[] range_bits=new int[0];
    public int[] json_bits,legacy_bits,typed_bits,default_bits,serialized_bits;
  }
+ [Serializable] public class ColorGpu {
+   public bool schema_exact,saved_exact,all_pixels_equal,source_getter_unchanged;
+   public int[] saved_bits,getter_bits,pixel_bits,constant_bits,control_a,control_b;
+ }
  [Serializable] public class ColorPath {
+   public ColorGpu gpu;
    public int[] original_vector,clone_color_vector,fresh_color_vector,vector_color,vector_vector,color32_prediction;
    public string clone_color_saved_state,fresh_color_saved_state,vector_saved_state;
    public int[] clone_color_saved_bits,fresh_color_saved_bits,vector_saved_bits;
@@ -34,7 +39,7 @@ public static partial class SelectedArrayUnity {
    public string path,guid,before_blob,before_sha,after_blob,after_sha,meta_blob,meta_sha,array_property;
    public long file_id;public bool instancing,selected;public int graph_count;public DrawSlot[] slots;public SharedNumber[] numbers;
  }
- [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid;public SharedMaterial[] materials;public SharedAsset[] assets;}
+ [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid,gpu_shader_sha;public string[] gpu_names;public SharedMaterial[] materials;public SharedAsset[] assets;}
  [Serializable] public class KeywordStep {
    public string operation;public int pass;
    public int before_count,after_count,added,removed;
@@ -178,7 +183,47 @@ public static partial class SelectedArrayUnity {
    }
    return outcomes.ToArray();
  }
- static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er,Action<string> guard){
+ static int[] SharedGpuRead(Material material,int pass,ref bool uniform){
+   var old=RenderTexture.active;bool srgb=GL.sRGBWrite;
+   var rt=new RenderTexture(2,2,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
+   var read=new Texture2D(2,2,TextureFormat.RGBAFloat,false,true);
+   try{
+     Need(rt.Create()&&!rt.sRGB);GL.sRGBWrite=false;
+     Graphics.Blit(Texture2D.blackTexture,rt,material,pass);
+     RenderTexture.active=rt;read.ReadPixels(new Rect(0,0,2,2),0,0,false);
+     var data=read.GetRawTextureData<float>();Need(data.Length==16);
+     var bits=new int[4];for(int i=0;i<4;i++)bits[i]=SharedBits(data[i]);
+     for(int i=4;i<16;i++)uniform &= SharedBits(data[i])==bits[i%4];
+     return bits;
+   }finally{RenderTexture.active=old;GL.sRGBWrite=srgb;rt.Release();
+     UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(read);}
+ }
+ static ColorGpu SharedColorGpu(Material original,SharedNumber num,NumericRow row,Shader witness,string[] names){
+   var q=new ColorGpu{all_pixels_equal=true};Material probe=null;
+   try{
+     int pass=Array.IndexOf(names,num.name)+1;Need(pass>0&&witness.passCount==names.Length+1);
+     var source=original.shader;
+     q.schema_exact=source.GetPropertyCount()==witness.GetPropertyCount();
+     for(int i=0;i<source.GetPropertyCount();i++){
+       string name=source.GetPropertyName(i);int j=witness.FindPropertyIndex(name);
+       q.schema_exact &= j>=0&&source.GetPropertyType(i)==witness.GetPropertyType(j)&&source.GetPropertyFlags(i)==witness.GetPropertyFlags(j);
+     }
+     Need(q.schema_exact);
+     probe=new Material(original);probe.shader=witness;
+     var saved=new NumericRow();SharedSerializedBits(new SerializedObject(probe),num,saved);
+     q.saved_bits=saved.serialized_bits;q.saved_exact=saved.serialized_state=="exact_entry"&&q.saved_bits.SequenceEqual(num.source_bits);
+     q.getter_bits=SharedBitsColor(probe.GetColor(num.name));
+     q.source_getter_unchanged=q.getter_bits.SequenceEqual(row.typed_bits);
+     Need(q.saved_exact&&q.source_getter_unchanged);
+     q.constant_bits=SharedGpuRead(probe,0,ref q.all_pixels_equal);
+     q.pixel_bits=SharedGpuRead(probe,pass,ref q.all_pixels_equal);
+     probe.SetColor(num.name,new Color(0,1,0,1));q.control_a=SharedGpuRead(probe,pass,ref q.all_pixels_equal);
+     probe.SetColor(num.name,new Color(1,0,1,0));q.control_b=SharedGpuRead(probe,pass,ref q.all_pixels_equal);
+     Need(ShaderErrors(witness)==0);
+     return q;
+   }finally{if(probe!=null)UnityEngine.Object.DestroyImmediate(probe);}
+ }
+ static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er,Action<string> guard,Shader gpuShader,string[] gpuNames){
    er.attempted_setters++;er.checkpoint="setter_clone_create";
    var p=new SetterRow{material_index=row.material_index,number_index=row.number_index};
    Material clone=null,fresh=null;
@@ -216,7 +261,8 @@ public static partial class SelectedArrayUnity {
        q.vector_saved_state=vectorSaved.serialized_state;q.vector_saved_bits=vectorSaved.serialized_bits;
        q.color32_prediction=SharedBitsColor((Color)(Color32)new Color(v[0],v[1],v[2],v[3]));
        guard("identity_after_color_path_vector");
-       p.color_paths.Add(q);
+       er.checkpoint="color_gpu_witness";q.gpu=SharedColorGpu(mat,num,row,gpuShader,gpuNames);
+       guard("identity_after_color_gpu");p.color_paths.Add(q);
      }
      er.checkpoint="setter_clone_restore";
      SharedSetTyped(clone,num,row.property_type,p.clone_initial);guard("identity_after_clone_restore");
@@ -276,6 +322,10 @@ public static partial class SelectedArrayUnity {
        if(Sha(File.ReadAllBytes(dst+".meta"))==t.meta_sha256)er.texture_metas_exact++;
      }
      Need(er.texture_identities==x.assets.Length&&er.texture_files_exact==x.assets.Length&&er.texture_metas_exact==x.assets.Length);
+     er.checkpoint="color_gpu_import";
+     const string gpuPath="Assets/GTDraw/Shared/ColorUniformWitness.shader";
+     var gpuShader=AssetDatabase.LoadAssetAtPath<Shader>(gpuPath);
+     Need(gpuShader!=null&&gpuShader.isSupported&&ShaderErrors(gpuShader)==0&&Sha(File.ReadAllBytes(AssetPath(root,gpuPath)))==x.gpu_shader_sha);
      er.checkpoint="defaults_create";defaults=new Material(shader);
      er.phase="material_import";er.checkpoint="material_stage";
      foreach(var m in x.materials){
@@ -329,7 +379,7 @@ public static partial class SelectedArrayUnity {
              bool mismatch=!row.typed_bits.SequenceEqual(num.source_bits);
              if(mismatch||setterControls.Add(row.property_type)){
                guard("identity_before_setter");
-               pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row,er,guard));
+               pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row,er,guard,gpuShader,x.gpu_names));
                guard("identity_after_setter_dispose");
              }
            }

@@ -249,4 +249,24 @@ class Shared(unittest.TestCase):
         self.assertEqual(audit.color_path_summary(c,e)["color_path_phase_counts"][0]["counts"]["noncolor_empty_lists"],1)
         e["phases"][0]["setter_rows"][-1]["color_paths"]=[{}]
         with self.assertRaisesRegex(ValueError,"color_path_unexpected_noncolor"):audit.color_path_summary(c,e)
+    def test_uniform_witness_schema_copy(self):
+        original='Shader "Source" {\nProperties {\n_C ("C", Color) = (0,0,0,1)\n}\nSubShader {\nPass {}\n}\n}'
+        result=audit.uniform_witness_shader(original,["_C"])
+        self.assertIn('Properties {\n_C ("C", Color) = (0,0,0,1)\n}\n',result)
+        self.assertEqual(result.count("HLSLPROGRAM"),2)
+        self.assertIn("return _C;",result)
+        self.assertNotIn('Shader "Source"',result)
+    def test_uniform_witness_rejects_bad_name(self):
+        original='Shader "Source" {\nProperties {\n_C ("C", Color) = (0,0,0,1)\n}\nSubShader {\nPass {}\n}\n}'
+        with self.assertRaises(ValueError):audit.uniform_witness_shader(original,["_C;evil"])
+    def test_gpu_control_rejects_invalid(self):
+        c,e=self.color_fixture()
+        for p in e["phases"]:
+            for s in p["setter_rows"]:
+                bits=c["materials"][s["material_index"]]["numbers"][0]["source_bits"]
+                r=p["numbers"][s["material_index"]]
+                s["color_paths"][0]["gpu"]=dict(schema_exact=True,saved_exact=True,all_pixels_equal=True,
+                    source_getter_unchanged=True,saved_bits=bits,getter_bits=r["typed_bits"],pixel_bits=bits,
+                    constant_bits=[0]*4,control_a=[0]*4,control_b=[0]*4)
+        with self.assertRaisesRegex(ValueError,"gpu_control"):audit.gpu_color_summary(c,e)
 if __name__=="__main__":unittest.main()

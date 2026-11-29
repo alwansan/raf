@@ -29,6 +29,7 @@ NUMERIC_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION"
 CAUSAL_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS"
 KEYWORD_STATUS="OBSERVED_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS_AND_SETTER_DIAGNOSIS"
 COLOR_STATUS="OBSERVED_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS"
+GPU_STATUS="OBSERVED_SHARED_ARRAY_COLOR_SCHEMA_UNIFORM_WITNESS"
 need=tx.need
 
 def history():
@@ -71,6 +72,11 @@ def stage(a,out):
         all(p["mismatch_types"]=={"Color":8} and p["setter_outcomes"]=={"clone_differs_fresh_differs":8}
             for p in color_history["setter_phase_counts"]) and
         all(p["changed_operations"]=={"keyword_has_property":9} for p in color_history["keyword_read_phase_counts"]),"prior_color_diagnosis")
+    gpu_history=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46253512796.json").read_text())
+    need(gpu_history["run"]==46253512796 and gpu_history["head"]=="0e9917fb7c9988bde3b1caae0509cf0ef1859904" and
+        gpu_history["status"]==COLOR_STATUS and not gpu_history["legacy_strict_gate_passed"] and
+        all(p["counts"]["vector_saved_source_exact"]==8 and p["alpha_ulp"]=={"exact":8} and
+            p["rgb_ulp"]=={"exact":12,"1_ulp":8,"2_to_4_ulp":4} for p in gpu_history["color_path_phase_counts"]),"prior_gpu_color_diagnosis")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -168,7 +174,14 @@ def stage(a,out):
     need(len(assets)==len(texture_edges)==all_counts["class_28"] and sum(x["reuse"] for x in assets)==3 and
          len({x["guid"] for x in assets+rows})==len(assets)+len(rows),"shared_texture_population")
     need({k:tx.sha_file(k) for k in hashes}==hashes,"source_resource_drift")
-    private=dict(run_id=a.run_id,shader_sha=fc["sha"],array_guid=cfg["array_guid"],materials=rows,assets=assets)
+    original_shader=(p/fc["shader_blob"]).read_bytes()
+    need(draw.sha(original_shader)==fc["sha"],"gpu_source_shader_hash")
+    names=sorted({n["name"] for m in rows for n in m["numbers"] if n["source_type"]=="Color" and n["kind"]=="color"})
+    gpu=uniform_witness_shader(original_shader.decode("utf-8"),names).encode("utf-8")
+    gpu_path=a.unity_project/"Assets/GTDraw/Shared/ColorUniformWitness.shader"
+    gpu_path.parent.mkdir(parents=True,exist_ok=True);need(not gpu_path.exists(),"gpu_witness_path");gpu_path.write_bytes(gpu)
+    private=dict(run_id=a.run_id,shader_sha=fc["sha"],array_guid=cfg["array_guid"],materials=rows,assets=assets,
+        gpu_shader_sha=draw.sha(gpu),gpu_names=names)
     prior.put(p/"shared-array-config.json",json.dumps(private,sort_keys=True).encode())
     cs=a.unity_project/"Assets/Editor/SelectedEngineRouteDraw.cs"
     cs.write_text(witness.once(cs.read_text(),"static void CaptureEngineRoutes(","static void CaptureAddRoutes("))
@@ -450,6 +463,56 @@ def color_path_summary(cfg,er):
         runtime_numeric_repair_verified=False,keyword_runtime_repair_verified=False,
         legacy_strict_gate_passed=False,shared_array_runtime_pptr_correction_verified=False,production_admission_blocked=True)
 
+def uniform_witness_shader(original,names):
+    # Copy the property declaration envelope exactly; the diagnostic shader has
+    # no original passes or claims about their use of these uniforms.
+    blocks=re.findall(r"(?ms)^Properties[ \t]*\{.*?^\}[ \t]*\n(?=SubShader[ \t]*\{)",original)
+    need(len(blocks)==1 and 0<len(names)<=35 and names==sorted(set(names)) and
+        all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*",n) and re.search(r"\b"+re.escape(n)+r"\s*\(",blocks[0]) for n in names),"gpu_property_envelope")
+    def fragment(value,decl=""):
+        return ("Pass { ZTest Always ZWrite Off Cull Off Blend Off\n"
+                "HLSLPROGRAM\n#pragma target 3.5\n#pragma vertex vert_img\n#pragma fragment frag\n"
+                '#include "UnityCG.cginc"\n'+decl+"\nfloat4 frag(v2f_img i) : SV_Target { return "+value+"; }\nENDHLSL\n}\n")
+    return 'Shader "Hidden/GT/ColorUniformWitness" {\n'+blocks[0]+"SubShader {\n"+fragment("float4(0.125,0.25,0.5,0.75)")+"".join(fragment(n,"float4 "+n+";") for n in names)+"}\nFallback Off\n}\n"
+
+def gpu_color_summary(cfg,er):
+    phases=[]
+    expected_const=[signed_bits(v) for v in (0.125,0.25,0.5,0.75)]
+    expected_a=[signed_bits(v) for v in (0,1,0,1)]
+    expected_b=[signed_bits(v) for v in (1,0,1,0)]
+    for p in er["phases"]:
+        observed={(r["material_index"],r["number_index"]):r for r in p["numbers"]}
+        counts=Counter();buckets=Counter()
+        for s in p["setter_rows"]:
+            i,j=s["material_index"],s["number_index"];r=observed[(i,j)]
+            if r["property_type"]!="Color":continue
+            bits=cfg["materials"][i]["numbers"][j]["source_bits"];q=s["color_paths"][0]["gpu"]
+            need(type(q) is dict and all(q[k] is True for k in ("schema_exact","saved_exact","all_pixels_equal","source_getter_unchanged")),"gpu_clone_identity")
+            need(all(bit_array(q[k],4) for k in ("saved_bits","getter_bits","pixel_bits","constant_bits","control_a","control_b")) and
+                q["saved_bits"]==bits and q["getter_bits"]==r["typed_bits"],"gpu_bit_binding")
+            need(q["constant_bits"]==expected_const and q["control_a"]==expected_a and q["control_b"]==expected_b,"gpu_control")
+            mismatch=r["typed_bits"]!=bits;counts["rows"]+=1
+            counts["mismatch_rows"]+=int(mismatch);counts["control_rows"]+=int(not mismatch)
+            if not mismatch:
+                counts["control_source_exact"]+=int(q["pixel_bits"]==bits)
+                continue
+            gpu=q["pixel_bits"]
+            counts["gpu_source_exact"]+=int(gpu==bits)
+            counts["gpu_getter_exact"]+=int(gpu==r["typed_bits"])
+            counts["gpu_neither_exact"]+=int(gpu!=bits and gpu!=r["typed_bits"])
+            counts["gpu_linear_prediction_exact"]+=int(gpu==s["linear_bits"])
+            counts["gpu_gamma_prediction_exact"]+=int(gpu==s["gamma_bits"])
+            for a,b in zip(bits,gpu,strict=True):buckets[ulp_bucket(a,b)]+=1
+        need(counts["rows"]==9 and counts["mismatch_rows"]==8 and counts["control_rows"]==1 and
+            sum(buckets.values())==32,"gpu_row_population")
+        phases.append(dict(name=p["name"],counts=dict(counts),source_ulp=dict(buckets)))
+    stable=all({k:v for k,v in p.items() if k!="name"}=={k:v for k,v in phases[0].items() if k!="name"} for p in phases)
+    return dict(status=GPU_STATUS if stable else "INCONCLUSIVE_SHARED_ARRAY_COLOR_SCHEMA_UNIFORM_WITNESS",
+        color_gpu_phase_counts=phases,color_gpu_aggregates_stable=stable,
+        diagnostic_schema_uniform_readback_verified=True,original_shader_uniform_binding_verified=False,
+        original_game_runtime_verified=False,color_runtime_repair_verified=False,legacy_strict_gate_passed=False,
+        keyword_runtime_repair_verified=False,production_admission_blocked=True)
+
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
@@ -460,7 +523,7 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
     "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",
-    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector",*KEYWORD_OPERATIONS))
+    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -538,6 +601,11 @@ def verify(a,out):
     need(all(p["counts"]["mismatch_rows"]==8 and p["counts"]["control_rows"]==1 and
         p["counts"]["noncolor_empty_lists"]==2 for p in color_result["color_path_phase_counts"]),"color_path_prior_population")
     out.update(color_result)
+    need(out["status"]==COLOR_STATUS,"gpu_prior_color_gate")
+    raw=(p/fc["shader_blob"]).read_bytes();gpu=uniform_witness_shader(raw.decode("utf-8"),sc["gpu_names"]).encode("utf-8")
+    need(draw.sha(raw)==fc["sha"] and draw.sha(gpu)==sc["gpu_shader_sha"] and
+        (a.unity_project/"Assets/GTDraw/Shared/ColorUniformWitness.shader").read_bytes()==gpu,"gpu_witness_hash")
+    out.update(gpu_color_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -556,10 +624,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",COLOR_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",GPU_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())
