@@ -1,0 +1,2748 @@
+{
+  "run": 46214698008,
+  "job": 141196004927,
+  "head": "86b295e3310c7ba364c51befbc542839717984da",
+  "conclusion": "success",
+  "guard_run": 46214697963,
+  "guard_conclusion": "success",
+  "lint_run": 46214697915,
+  "lint_conclusion": "success",
+  "source_free_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "factor_cases": 8,
+    "no_export_replay": true,
+    "no_retranslation": true,
+    "original_game_runtime_verified": false,
+    "planned_captures": 54,
+    "production": false,
+    "reference_cases": 1,
+    "source_keyword_count": 5,
+    "source_pairs": 8,
+    "source_vertex_only": 8,
+    "status": "PREPARED_ONLY",
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "baseline_restored_all_factors": true,
+    "calibrated_factor_draws": 48,
+    "cases_matching_reference_in_three_contexts": [
+      "cg_45_noinclude",
+      "cg_45_include",
+      "cg_50_noinclude",
+      "cg_50_include",
+      "hlsl_45_noinclude",
+      "hlsl_45_include",
+      "hlsl_50_noinclude",
+      "hlsl_50_include"
+    ],
+    "contrasts": [
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "baseline",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "lightmap",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "directional",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "restored",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "fog",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_45_include",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "dialect",
+        "from_case": "cg_50_include",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "cg_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "cg_45_include",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_45_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "cg_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "cg_50_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "cg_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_noinclude"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "target",
+        "from_case": "hlsl_45_include",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_45_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_45_include"
+      },
+      {
+        "difference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "factor": "include",
+        "from_case": "hlsl_50_noinclude",
+        "scenario": "final",
+        "stage_agreement": true,
+        "to_case": "hlsl_50_include"
+      }
+    ],
+    "draw_count": 54,
+    "editor_phase": "complete",
+    "editor_status": "OBSERVED",
+    "minimal_one_bit_pattern_reproduced": false,
+    "minimal_pattern_delta": null,
+    "observations": [
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "baseline"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "lightmap"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "directional"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "restored"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "fog"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "cg_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_45_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_noinclude",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      },
+      {
+        "after_fs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "after_stage_agree": true,
+        "after_vs_reference": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "before_stage_agree": true,
+        "case": "hlsl_50_include",
+        "classification": "paired",
+        "include_effect_fs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "include_effect_vs": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "scenario": "final"
+      }
+    ],
+    "original_derived_macro_cause_verified": false,
+    "original_game_runtime_verified": false,
+    "production": false,
+    "reference_context_verified": true,
+    "shader_errors": 0,
+    "stage_agreement_all_factors": true,
+    "status": "OBSERVED_SOURCE_MACRO_FACTOR_MATRIX",
+    "white_mesh_repair_verified": false
+  }
+}
