@@ -249,7 +249,13 @@ def observe():
 
 def full(obb):
     guest.admission(obb)
-    observe()
+    if __import__("os").environ.get("QA_VISUAL_OBSERVATION") == "true":
+        import old_release_visual as visual
+        before = visual.baseline()
+        observe()
+        visual.observe(before)
+    else:
+        observe()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+name: RAFT isolated historical build 112 foreground screen observation
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-release-visual.yml'
+      - 'qa/old_release_visual.py'
+permissions:
+  contents: read
+jobs:
+  observe-foreground-screen:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check screen metrics with synthetic controls
+        run: |
+          python3 -m venv "$RUNNER_TEMP/raft-visual-venv"
+          "$RUNNER_TEMP/raft-visual-venv/bin/python" -m pip -q install Pillow==11.3.0
+          "$RUNNER_TEMP/raft-visual-venv/bin/python" -c 'import sys; sys.path.insert(0,"qa"); import old_release_visual as v; v.self_test()'
+      - name: Verify release, observe startup and foreground screen without publishing images
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QA_STARTUP_OBSERVATION: 'true'
+          QA_VISUAL_OBSERVATION: 'true'
+        run: |
+          export PATH="$RUNNER_TEMP/raft-visual-venv/bin:$PATH"
+          bash qa/old_obb_guest.sh
