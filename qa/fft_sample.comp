@@ -1,0 +1,13 @@
+#version 450
+#ifndef FMT
+#define FMT rg32f
+#endif
+layout(local_size_x=2,local_size_y=2) in;
+layout(set=0,binding=0) uniform sampler2D fft_result;
+layout(set=0,binding=1,FMT) uniform writeonly image2D sampled_result;
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    // Midpoints between adjacent texel centers, clamp at the edges.
+    vec2 uv=(vec2(p)+vec2(1.0))/4.0;
+    imageStore(sampled_result,p,vec4(textureLod(fft_result,uv,0.0).rg,0,0));
+}

@@ -6,15 +6,16 @@ abi=x86_64
 mode="${COMPUTE_MODE:?}"
 [[ "$mode" == x86_64 || "$mode" == translated-arm64 ]]
 kind="${COMPUTE_KIND:-storage}"
-[[ "$kind" == storage || "$kind" == fft ]]
+[[ "$kind" == storage || "$kind" == fft || "$kind" == fft-sample ]]
 prefix=rgba
 shader=qa/compute
 compile_flags=()
-if [[ "$kind" == fft ]]; then
+if [[ "$kind" == fft || "$kind" == fft-sample ]]; then
   prefix=rg
   shader=qa/fft_gpu
   compile_flags=(-DQA_COMPLEX_FFT)
 fi
+if [[ "$kind" == fft-sample ]]; then compile_flags+=(-DQA_FFT_SAMPLE); fi
 mkdir -p evidence
 tmp=$(mktemp -d)
 phase=setup
@@ -111,7 +112,7 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
 glslangValidator --version
-if [[ "$kind" == fft ]]; then
+if [[ "$kind" == fft || "$kind" == fft-sample ]]; then
   python3 qa/fft_reference.py --output evidence/fft-reference.json
   python3 qa/fft_bind_reference.py evidence/fft-reference.json "$tmp"
   sha256sum evidence/fft-reference.json "$tmp/fft_expected.h" "$tmp/fft_input.glsl" | tee evidence/fft-binding.txt
@@ -124,6 +125,14 @@ for f in 32 16; do
 done
 python3 qa/embed_compute_spirv.py "$tmp/compute_spirv.h" "$tmp/first32.spv" "$tmp/second32.spv" "$tmp/first16.spv" "$tmp/second16.spv"
 sha256sum "${shader}_first.comp" "${shader}_second.comp" "$tmp/"*.spv "$tmp/compute_spirv.h" | tee evidence/compute-shaders.txt
+if [[ "$kind" == fft-sample ]]; then
+  for f in 32 16; do
+    glslangValidator -V --target-env vulkan1.0 -S comp "-DFMT=rg${f}f" -o "$tmp/sample$f.spv" qa/fft_sample.comp
+    spirv-val --target-env vulkan1.0 "$tmp/sample$f.spv"
+  done
+  python3 qa/fft_sample_reference.py evidence/fft-reference.json "$tmp/sample32.spv" "$tmp/sample16.spv" "$tmp/fft_sample_spirv.h" | tee evidence/fft-sample-reference.txt
+  sha256sum qa/fft_sample.comp qa/fft_sample_stage.h qa/fft_sample_reference.py "$tmp/sample32.spv" "$tmp/sample16.spv" "$tmp/fft_sample_spirv.h" | tee -a evidence/compute-shaders.txt
+fi
 ndk=27.2.12479018
 tool="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
 if [[ ! -x "$tool/x86_64-linux-android24-clang" ]]; then sdkmanager "ndk;$ndk"; fi
@@ -186,5 +195,11 @@ else
   echo "COMPUTE_OPTIONAL_FORMAT=${prefix}16f result=unsupported"
 fi
 grep -Fq "COMPUTE_PROBE_COMPLETE mandatory_${prefix}32f=true optional_${prefix}16f_reported=true" evidence/compute-runtime.txt
+if [[ "$kind" == fft-sample ]]; then
+  grep -Fq 'FFT_SAMPLE_PASS format=rg32f normal_pixels=16 control_pixels=16 propagated_sentinel=4' evidence/compute-runtime.txt
+  if grep -Fq 'COMPUTE_FORMAT_PASS format=rg16f' evidence/compute-runtime.txt; then
+    grep -Fq 'FFT_SAMPLE_PASS format=rg16f normal_pixels=16 control_pixels=16 propagated_sentinel=4' evidence/compute-runtime.txt
+  fi
+fi
 echo "COMPUTE_JOB_PASS mode=$mode kind=$kind host=x86_64 guest=x86_64 game=false phone=false"
 phase=passed

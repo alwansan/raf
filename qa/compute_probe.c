@@ -21,6 +21,14 @@
 #define FORMAT16 VK_FORMAT_R16G16B16A16_SFLOAT
 #endif
 
+#ifdef QA_FFT_SAMPLE
+#include "fft_sample_spirv.h"
+#define IMAGE_USAGE (VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT|VK_IMAGE_USAGE_SAMPLED_BIT)
+#define READBACK_SIZE 1280
+#else
+#define IMAGE_USAGE (VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT)
+#define READBACK_SIZE 768
+#endif
 #ifdef RAFT_ANDROID_JNI_LOG
 #include <android/log.h>
 #define printf(...) __android_log_print(ANDROID_LOG_INFO,"RaftQaCompute",__VA_ARGS__)
@@ -37,7 +45,7 @@ static uint32_t mt(const VkPhysicalDeviceMemoryProperties *mp,uint32_t mask,VkMe
 static int make_image(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkFormat format,Image *im) {
     VkImageCreateInfo ci={.sType=VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,.imageType=VK_IMAGE_TYPE_2D,
         .format=format,.extent={4,4,1},.mipLevels=1,.arrayLayers=1,.samples=VK_SAMPLE_COUNT_1_BIT,
-        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,
+        .tiling=VK_IMAGE_TILING_OPTIMAL,.usage=IMAGE_USAGE,
         .sharingMode=VK_SHARING_MODE_EXCLUSIVE,.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED};
     VK(vkCreateImage(d,&ci,NULL,&im->image));
     VkMemoryRequirements mr; vkGetImageMemoryRequirements(d,im->image,&mr);
@@ -110,6 +118,9 @@ static int pipeline(VkDevice d,VkPipelineLayout layout,const uint32_t *code,size
         .layout=layout};
     VK(vkCreateComputePipelines(d,VK_NULL_HANDLE,1,&ci,NULL,out)); return 0;
 }
+#ifdef QA_FFT_SAMPLE
+#include "fft_sample_stage.h"
+#endif
 static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t family,
                       const VkPhysicalDeviceMemoryProperties *mp,int fp16) {
     const char *name=fp16?FORMAT16_NAME:FORMAT32_NAME;
@@ -125,18 +136,29 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     VkFormatProperties fp;vkGetPhysicalDeviceFormatProperties(physical,fmt,&fp);
     VkImageFormatProperties ip;
     VkResult cap=vkGetPhysicalDeviceImageFormatProperties(physical,fmt,VK_IMAGE_TYPE_2D,VK_IMAGE_TILING_OPTIMAL,
-        VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT,0,&ip);
+        IMAGE_USAGE,0,&ip);
     printf("COMPUTE_FORMAT_CAP format=%s storage=%u image_query=%d\n",name,
            !!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT),(int)cap);
     if(!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT)||cap==VK_ERROR_FORMAT_NOT_SUPPORTED){
         printf("COMPUTE_FORMAT_UNSUPPORTED format=%s\n",name);return fp16?0:1;
     }
     REQUIRE(cap==VK_SUCCESS && ip.maxExtent.width>=4 && ip.maxExtent.height>=4);
+#ifdef QA_FFT_SAMPLE
+    VkFormatFeatureFlags needed=VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+    if((fp.optimalTilingFeatures&needed)!=needed){
+        printf("COMPUTE_FORMAT_UNSUPPORTED format=%s reason=linear_sampling\n",name);return fp16?0:1;
+    }
+    printf("FFT_SAMPLE_CAP format=%s sampled=1 linear=1\n",name);
+#endif
     Image a={0},b={0};
     REQUIRE(make_image(d,mp,fmt,&a)==0 && make_image(d,mp,fmt,&b)==0);
+#ifdef QA_FFT_SAMPLE
+    SampleStage sample={0};
+    REQUIRE(make_sample_stage(d,mp,fmt,&b,fp16,&sample)==0);
+#endif
     /* Slots aligned for both texel sizes. A, normal B, partial B. */
     VkBuffer buf; VkDeviceMemory mem;
-    VkBufferCreateInfo bi={.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=768,.usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+    VkBufferCreateInfo bi={.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=READBACK_SIZE,.usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,
         .sharingMode=VK_SHARING_MODE_EXCLUSIVE};
     VK(vkCreateBuffer(d,&bi,NULL,&buf));VkMemoryRequirements br;vkGetBufferMemoryRequirements(d,buf,&br);
     uint32_t t=mt(mp,br.memoryTypeBits,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -181,17 +203,27 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     VkClearColorValue sentinel={.float32={-99,-99,-99,-99}};
     VkImageSubresourceRange range={.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT,.levelCount=1,.layerCount=1};
     for(uint32_t i=0;i<2;i++){
+#ifdef QA_FFT_SAMPLE
+        barrier(cb,b.image,i?VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+            i?VK_ACCESS_SHADER_READ_BIT:0,VK_ACCESS_TRANSFER_WRITE_BIT,
+            i?VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
+#else
         barrier(cb,b.image,i?VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
             i?VK_ACCESS_TRANSFER_READ_BIT:0,VK_ACCESS_TRANSFER_WRITE_BIT,i?VK_PIPELINE_STAGE_TRANSFER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
+#endif
         vkCmdClearColorImage(cb,b.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,&sentinel,1,&range);
         barrier(cb,b.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,VK_IMAGE_LAYOUT_GENERAL,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_SHADER_WRITE_BIT,
             VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
         vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_COMPUTE,p2);
+        vkCmdBindDescriptorSets(cb,VK_PIPELINE_BIND_POINT_COMPUTE,layout,0,1,&set,0,NULL);
         vkCmdPushConstants(cb,layout,VK_SHADER_STAGE_COMPUTE_BIT,0,4,&i);
         vkCmdDispatch(cb,2,2,1);
         barrier(cb,b.image,VK_IMAGE_LAYOUT_GENERAL,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_ACCESS_SHADER_WRITE_BIT|VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT|VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
         copy(cb,b.image,buf,256*(i+1));
+#ifdef QA_FFT_SAMPLE
+        record_sample(cb,&sample,b.image,buf,i);
+#endif
     }
     barrier(cb,a.image,VK_IMAGE_LAYOUT_GENERAL,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -213,13 +245,26 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     int bad_control=check(p+512,fp16,1,1),rejected=check(p+512,fp16,1,0);
     printf("COMPUTE_READBACK format=%s first_bad=%d second_bad=%d sentinel_bad=%d control_positive_mismatches=%d\n",
         name,bad_a,bad_b,bad_control,rejected);
+#ifdef QA_FFT_SAMPLE
+    int sample_normal=sample_bad(p+768,fp16,0),sample_control=sample_bad(p+1024,fp16,1);
+    int sample_rejected=sample_bad(p+1024,fp16,0);
+    printf("FFT_SAMPLE_READBACK format=%s normal_bad=%d sentinel_bad=%d propagated_mismatches=%d\n",
+           name,sample_normal,sample_control,sample_rejected);
+#endif
     vkUnmapMemory(d,mem);vkDestroyFence(d,fence,NULL);vkDestroyCommandPool(d,cp,NULL);
     vkDestroyPipeline(d,p2,NULL);vkDestroyPipeline(d,p1,NULL);vkDestroyShaderModule(d,m2,NULL);vkDestroyShaderModule(d,m1,NULL);
     vkDestroyPipelineLayout(d,layout,NULL);vkDestroyDescriptorPool(d,pool,NULL);vkDestroyDescriptorSetLayout(d,ds,NULL);
+ #ifdef QA_FFT_SAMPLE
+    destroy_sample(d,&sample);
+#endif
     vkDestroyImageView(d,b.view,NULL);vkDestroyImage(d,b.image,NULL);vkFreeMemory(d,b.memory,NULL);
     vkDestroyImageView(d,a.view,NULL);vkDestroyImage(d,a.image,NULL);vkFreeMemory(d,a.memory,NULL);
     vkDestroyBuffer(d,buf,NULL);vkFreeMemory(d,mem,NULL);
     REQUIRE(!bad_a && !bad_b && !bad_control && rejected==1);
+#ifdef QA_FFT_SAMPLE
+    REQUIRE(!sample_normal && !sample_control && sample_rejected==4);
+    printf("FFT_SAMPLE_PASS format=%s normal_pixels=16 control_pixels=16 propagated_sentinel=4\n",name);
+#endif
     printf("COMPUTE_FORMAT_PASS format=%s first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1\n",name);return 0;
 }
 #ifdef RAFT_ANDROID_JNI_LOG
