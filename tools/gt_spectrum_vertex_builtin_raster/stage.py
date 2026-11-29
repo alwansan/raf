@@ -1,0 +1,265 @@
+"""Private exact source CB name/slot/extent join and authored matrix-only raster candidate."""
+import argparse,hashlib,json,re,sys,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from scripts.b09_stage_original_spectrum import _selected_original, _variant_key
+from scripts.b09_translate_original_spectrum import validate_packet
+from scripts.verify_targeted_lfs_compute_sources import EXPECTED,verify_sources
+from scripts.b09_spectrum_topology_contract import OWNER
+from scripts.w1_recover_depth_passes import stage_variants
+from scripts.w1_recover_graphics_programs import translate
+from scripts.b20_foam_cb_descriptor_lineage import reflect
+from scripts.t3_particle108_original_dxbc_operand_bindings import _private_stage_layout
+from scripts.gt_spectrum_original_sampler_source_bridge import source_bind_stage
+from scripts.gt_spectrum_private_stage_buffer_isolation import RESTORE
+from scripts.b25_foam_cb_namebridge import original_name_registry
+from tools.gt_spectrum_vertex_clip_probe.stage import parse, BUFFER, fields
+from scripts.w1_rebind_depth_resources import signature_inputs
+from tools.gt_spectrum_raster_isolation.stage import generate
+PASSES=(2,5)
+BUILTIN_MATRICES={"unity_ObjectToWorld","unity_WorldToObject","unity_MatrixVP","unity_MatrixV",
+    "unity_MatrixP","unity_MatrixInvV","unity_MatrixInvP","unity_MatrixInvVP",
+    "glstate_matrix_projection","glstate_matrix_modelview0","glstate_matrix_mvp",
+    "unity_MatrixMVP","unity_MatrixMV","unity_MatrixITMV","unity_MatrixTMV",
+    "unity_CameraProjection","unity_CameraInvProjection","unity_WorldToCamera","unity_CameraToWorld"}
+def req(ok,why):
+    if not ok:raise ValueError(why)
+def numeric_bank_join(banks,dxbc_layout,reflection,serialized_slots):
+    """Join only checked explicit coordinates and declared spans. Never parse array aliases.
+
+    DXBC immediate DCL CB slot/count, reflected original SPIR-V set0 binding
+    and extent, and the exact retranslated HLSL register/count must agree.
+    This is a numeric-coordinate diagnostic, not proof of Unity runtime upload.
+    """
+    declared={}
+    for family,opcode,indices in dxbc_layout:
+        req(family=="cbuffer" and opcode==89 and len(indices)==2,"unexpected_vertex_resource")
+        slot,count=indices
+        req(type(slot) is int and 0<=slot<16 and type(count) is int and 0<count<=64 and slot not in declared,"dcl_geometry")
+        declared[slot]=count
+    req(declared and set(declared)<=set(serialized_slots),"dcl_serialized_slot")
+    ubos={}
+    for row in reflection.get("ubos",[]):
+        slot,size=row.get("binding"),row.get("block_size")
+        req(row.get("set")==0 and type(slot) is int and slot not in ubos and type(size) is int and size>0 and size%16==0,"reflected_ubo")
+        ubos[slot]=size//16
+    for key in ("textures","separate_images","separate_samplers","images","ssbos","storage_images","push_constants"):
+        req(not reflection.get(key),"unexpected_reflected_resource")
+    translated={}
+    for b in banks:
+        slot,count=b["register"],b["count"]
+        req(type(slot) is int and slot not in translated and type(count) is int and count>0,"translated_bank")
+        translated[slot]=count
+    req(declared==ubos==translated,"numeric_slot_extent_mismatch")
+    return declared
+
+def selftest():
+    b=[{"register":1,"count":4,"members":[{"name":"arbitrary_alias_A"}]},
+       {"register":3,"count":4,"members":[{"name":"unrelated_alias_B"}]}]
+    dx=(("cbuffer",89,(1,4)),("cbuffer",89,(3,4)))
+    r={"ubos":[{"set":0,"binding":3,"block_size":64},{"set":0,"binding":1,"block_size":64}]}
+    req(numeric_bank_join(b,dx,r,{1,3})=={1:4,3:4},"positive")
+    for bad_b,bad_dx,bad_r,bad_s in (
+        (b+[b[0]],dx,r,{1,3}),
+        (b,dx+(dx[0],),r,{1,3}),
+        (b,dx,{"ubos":[{"set":0,"binding":3,"block_size":80},r["ubos"][1]]},{1,3}),
+        (b,dx,r,{1}),
+        (b,dx,{"ubos":r["ubos"],"textures":[{}]},{1,3}),
+        ([{**b[0],"register":2},b[1]],dx,r,{1,3})):
+        try:numeric_bank_join(bad_b,bad_dx,bad_r,bad_s)
+        except ValueError:pass
+        else:raise ValueError("negative_slot_control")
+    print("GT_MATRIX_7_NUMERIC_SLOT_CONTROLS_PASS")
+
+def bind(common,registry,banks,dxbc_layout,reflection):
+    buffers=common["m_ConstantBuffers"];bindings=common["m_ConstantBufferBindings"]
+    req(isinstance(buffers,list) and isinstance(bindings,list) and 0<len(buffers)<=16 and len(buffers)==len(bindings),"source_buffers")
+    byname={x["m_NameIndex"]:x for x in buffers}
+    slots={x["m_Index"]:x["m_NameIndex"] for x in bindings}
+    req(len(byname)==len(buffers)==len(slots) and set(byname)==set(slots.values()),"ambiguous_slot")
+    declared=numeric_bank_join(banks,dxbc_layout,reflection,slots)
+    result=[]
+    for b in banks:
+        slot=b["register"]
+        req(slot in declared,"numeric_slot_missing")
+        idx=slots[slot];req(idx in registry,"source_cb_name")
+        source=byname[idx];size=source["m_Size"]
+        req(type(size) is int and size>=b["count"]*16 and size<=65536,"source_extent")
+        members=[];occupied=set()
+        for kind,key,dim_key in (("matrix","m_MatrixParams","m_RowCount"),("vector","m_VectorParams","m_Dim")):
+            for m in source[key]:
+                name=registry[m["m_NameIndex"]];off=m["m_Index"];dim=m[dim_key];arr=m["m_ArraySize"];typ=m["m_Type"]
+                req(type(off) is int and off>=0 and off%4==0 and type(dim) is int and 1<=dim<=4
+                    and type(arr) is int and arr>=0 and type(typ) is int,"source_member_geometry")
+                # Source numeric index is interpreted as byte offset only for this diagnostic.
+                # Unsupported arrays/types are not assigned, and never become a guessed matrix.
+                full=kind=="matrix" and dim==4 and arr==0 and typ==0 and off%16==0
+                if full:
+                    req(off+64<=size,"matrix_outside_source")
+                    lane=set(range(off//16,off//16+4));req(not occupied&lane,"matrix_overlap");occupied|=lane
+                if full and off+64<=b["count"]*16:
+                    covered=any(mb["offset"]<=off//16 and off//16+4<=mb["offset"]+mb["count"] for mb in b["members"])
+                    req(covered,"matrix_outside_translated_member")
+                    members.append({"offset":off//16,"builtin":name in BUILTIN_MATRICES,"name":name})
+        result.append({"name":b["name"],"count":b["count"],"source_slot":slot,"source_size":size,"matrices":members,
+            "source_member_count":len(source["m_VectorParams"])+len(source["m_MatrixParams"])})
+    req(result and sum(len(b["matrices"]) for b in result)>0,"no_eligible_matrix")
+    return result
+# Exact public Unity builtin aliases only; no source-private or guessed property.
+BUILTIN_EXPRESSIONS={
+    "unity_ObjectToWorld":"unity_ObjectToWorld","unity_WorldToObject":"unity_WorldToObject",
+    "unity_MatrixVP":"UNITY_MATRIX_VP","unity_MatrixV":"UNITY_MATRIX_V",
+    "unity_MatrixP":"UNITY_MATRIX_P","unity_MatrixMVP":"UNITY_MATRIX_MVP",
+    "unity_MatrixMV":"UNITY_MATRIX_MV","unity_MatrixITMV":"UNITY_MATRIX_IT_MV",
+    "unity_MatrixTMV":"UNITY_MATRIX_T_MV",
+    "glstate_matrix_projection":"UNITY_MATRIX_P","glstate_matrix_modelview0":"UNITY_MATRIX_MV",
+    "glstate_matrix_mvp":"UNITY_MATRIX_MVP"
+}
+ARMS=("authored_control","default","semantic_only","builtin_columns","builtin_rows",
+      "semantic_builtin_columns","semantic_builtin_rows")
+def source_semantics(vs,original):
+    match=re.search(r"\bstruct\s+SPIRV_Cross_Input\s*\{([^{}]+)\}\s*;",vs,re.S)
+    req(match is not None,"input_struct")
+    found=set()
+    def replace(m):
+        n=int(m.group(1))
+        req(n in original and n not in found,"input_register")
+        value=original[n].upper()
+        req(re.fullmatch(r"(?:POSITION|TEXCOORD|NORMAL|TANGENT|COLOR)\d+",value) is not None,"unsupported_semantic")
+        found.add(n);return ": "+value
+    body=re.sub(r":\s*TEXCOORD(\d+)\b",replace,match.group(1))
+    req(found==set(original) and len(fields(vs,"SPIRV_Cross_Input"))==len(original),"input_signature")
+    return vs[:match.start(1)]+body+vs[match.end(1):],len(found)
+
+def matrix_reads(vs,banks,rows,columns):
+    req(len(banks)==len(rows),"bank_join")
+    # Transform only reads in code outside CB declarations; retain all declarations,
+    # other reads and arithmetic. Column/row orientations are separate hypotheses.
+    matches=list(BUFFER.finditer(vs))
+    req(len(matches)==len(banks),"cb_declaration_count")
+    counts=[];replacements={}
+    for b,row in zip(banks,rows):
+        req(b["name"]==row["name"] and b["count"]==row["count"],"bank_identity")
+        for m in row["matrices"]:
+            name=m["name"]
+            if not m["builtin"]:continue
+            req(name in BUILTIN_EXPRESSIONS,"unmapped_public_matrix")
+            for member in b["members"]:
+                start=member["offset"];offset=m["offset"]-start
+                if 0<=offset and offset+4<=member["count"]:
+                    arr=member["name"]
+                    req(arr not in replacements,"matrix_array_ambiguity")
+                    replacements[arr]=(offset,BUILTIN_EXPRESSIONS[name])
+    req(len(replacements)==2,"two_matrix_arrays")
+    seen={name:0 for name in replacements}
+    def segment(text):
+        for arr,(off,expr) in replacements.items():
+            pattern=re.compile(r"\b"+re.escape(arr)+r"\s*\[\s*(\d+)u?\s*\]")
+            def sub(m):
+                idx=int(m.group(1))
+                if not off<=idx<off+4:return m.group(0)
+                seen[arr]+=1
+                value="transpose("+expr+")" if columns else expr
+                return "("+value+")["+str(idx-off)+"]"
+            text=pattern.sub(sub,text)
+            # Other registers of the same bank are preserved. Dynamic access
+            # is rejected because it may reach the mapped matrix lanes.
+            req(not re.search(r"\b"+re.escape(arr)+r"\s*\[\s*(?!\d+u?\s*\])[^\]]+\]",text),"dynamic_matrix_access")
+        return text
+    chunks=[];at=0
+    for m in matches:
+        chunks.extend([segment(vs[at:m.start()]),m.group(0)]);at=m.end()
+    chunks.append(segment(vs[at:]))
+    req(all(n>0 for n in seen.values()),"missing_matrix_reads")
+    return '#include "UnityCG.cginc"\n'+"".join(chunks),list(seen.values())
+
+def probe_selftest():
+    selftest()
+    vs="struct SPIRV_Cross_Input {\n float4 p : TEXCOORD0;\n float2 uv : TEXCOORD1;\n};\n"
+    result,n=source_semantics(vs,{0:"POSITION0",1:"TEXCOORD0"})
+    req(n==2 and "POSITION0" in result,"semantic_positive")
+    for original in ({0:"POSITION0"},{0:"POSITION0",1:"SV_VertexID0"}):
+        try:source_semantics(vs,original)
+        except ValueError:pass
+        else:raise ValueError("semantic_negative")
+    b=[{"name":"B0","count":4,"members":[{"name":"x","offset":0,"count":4}]},
+       {"name":"B1","count":4,"members":[{"name":"y","offset":0,"count":4}]}]
+    r=[{"name":"B0","count":4,"matrices":[{"offset":0,"builtin":True,"name":"unity_ObjectToWorld"}]},
+       {"name":"B1","count":4,"matrices":[{"offset":0,"builtin":True,"name":"unity_MatrixVP"}]}]
+    v="cbuffer B0 : register(b0) { float4 x[4] : packoffset(c0); };\ncbuffer B1 : register(b1) { float4 y[4] : packoffset(c0); };\nfloat4 z=x[0u]+y[3];"
+    c,counts=matrix_reads(v,b,r,True)
+    req(counts==[1,1] and "transpose(unity_ObjectToWorld)" in c and "float4 x[4]" in c,"column_positive")
+    c,counts=matrix_reads(v,b,r,False)
+    req("transpose(" not in c and "(UNITY_MATRIX_VP)[3]" in c,"row_positive")
+    try:matrix_reads(v.replace("x[0u]","x[i]"),b,r,True)
+    except ValueError:pass
+    else:raise ValueError("dynamic_negative")
+    print("GT_BUILTIN_6_NEW_CONTROLS_PASS")
+
+def main():
+    a=argparse.ArgumentParser()
+    for n in ("project","states","source","packet","manifest","out"):a.add_argument("--"+n,type=Path,required=True)
+    a.add_argument("--variant",type=int,choices=(0,1),required=True);a=a.parse_args()
+    verify_sources(a.source,expected={OWNER:EXPECTED[OWNER]})
+    _,_,tree,attest=_selected_original(a.source)
+    req(attest["authenticated_variant_stage_programs"]==28,"source_auth")
+    manifest=json.loads(a.manifest.read_text());validate_packet(a.packet,manifest)
+    parsed=tree["m_ParsedForm"];passes=parsed["m_SubShaders"][0]["m_Passes"]
+    src=a.project/"Assets/GTPrivateSpectrum.shader";raw=src.read_text()
+    from scripts.gt_spectrum_private_stage_buffer_isolation import STAGE_BRANCH
+    branches=list(STAGE_BRANCH.finditer(raw));req(len(branches)==7,"seven_passes")
+    states={p:(a.states/f"source-pass-{p:02d}.state.txt").read_text() for p in PASSES}
+    shaders=generate(raw,states)
+    result=[];safe=[]
+    for p in PASSES:
+        prog=passes[p]["progVertex"];pair=manifest["stages"][p]["variant_pairs"][a.variant]["stages"]["1"]
+        variants=[m for bucket,i,m in stage_variants(prog) if bucket==pair["bucket"] and i==pair["variant_index"]]
+        req(len(variants)==1 and variants[0]["m_BlobIndex"]==pair["original_blob_index"],"exact_stage_variant")
+        packet=a.packet/f"s00-p{p:02d}"/f"pair{a.variant:03d}-stage1.dxbc"
+        req(hashlib.sha256(packet.read_bytes()).hexdigest()==pair["sha256"],"exact_dxbc")
+        vs=branches[p].group(2)
+        _,_,_,banks=parse(vs)
+        code=packet.read_bytes()
+        layout=_private_stage_layout(code,1)
+        with tempfile.TemporaryDirectory(prefix="gt-spectrum-matrix-join-",dir=a.source.parent) as folder:
+            tmp=Path(folder)
+            tr=translate(code,1,tmp)
+            req(tr.get("dxbc_sha256")==pair["sha256"] and all(tr.get(k) is True for k in
+                ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid")),"fresh_exact_translation")
+            fresh,_=source_bind_stage((tmp/"private.hlsl").read_text(),prog,code,1,passes[p]["m_NameIndices"])
+            req(RESTORE.sub(lambda m:m.group(1),vs).strip()==fresh.strip(),"candidate_vertex_source_drift")
+            reflection=reflect(tmp/"original.spv")
+            rows=bind(prog["m_CommonParameters"],original_name_registry(passes[p]["m_NameIndices"]),banks,layout,reflection)
+        signature=signature_inputs(code)
+        fixed_sem,semantic_count=source_semantics(vs,signature)
+        arms={"default":vs,"semantic_only":fixed_sem}
+        read_counts={}
+        for label,cols in (("columns",True),("rows",False)):
+            arms["builtin_"+label],counts=matrix_reads(vs,banks,rows,cols)
+            arms["semantic_builtin_"+label],_=matrix_reads(fixed_sem,banks,rows,cols)
+            read_counts[label]=counts
+        # Reuse the exact source render-state envelope and authored constant
+        # fragment. Only the source VS body in these named arms changes.
+        for arm in ARMS:
+            if arm=="authored_control":
+                text=shaders[p,"authored_source"]
+            else:
+                text,n=STAGE_BRANCH.subn(lambda m:m.group(1)+arms[arm]+m.group(3)+m.group(4)+m.group(5),shaders[p,"source_source"])
+                req(n==1,"one_stage_branch")
+            text,n=re.subn(r'^Shader "[^"\n]+" \{','Shader "Hidden/GT/BuiltinRaster/'+str(p)+'/'+arm+'" {',text,count=1)
+            req(n==1,"shader_identity")
+            with (a.project/"Assets"/f"Builtin-{p}-{arm}.shader").open("x") as f:f.write(text)
+        safe.append({"pass":p,"bank_counts":[b["count"] for b in rows],
+            "source_allocation_bytes":[b["source_size"] for b in rows],"source_input_semantics_joined":semantic_count,
+            "matrix_read_counts":read_counts})
+    data={"status":"PRIVATE_BUILTIN_VERTEX_CANDIDATES_STAGED","variant":a.variant,"passes":safe,
+        "source_dxbc_packet_authenticated":True,"source_slot_name_registry_joined":True,
+        "exact_retranslation_after_reversible_aliases":True,"dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined":True,
+        "generated_array_name_not_used":True,
+        "source_matrix_offsets_diagnostic_interpretation_only":True,"builtin_matrix_orientation_hypotheses":2,
+        "original_render_state_retained":True,"authored_constant_fragment_only":True,
+        "original_runtime_cb_binding_proven":False,"original_game_runtime_verified":False}
+    a.out.write_text(json.dumps(data,sort_keys=True)+"\n");print("GT_BUILTIN_STAGE_SAFE",json.dumps(data,sort_keys=True))
+if __name__=="__main__":
+    if sys.argv[1:]==["--selftest"]:probe_selftest()
+    else:main()

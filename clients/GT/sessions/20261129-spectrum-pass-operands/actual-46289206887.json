@@ -1,0 +1,515 @@
+{
+  "run_id": 46289206887,
+  "execution_head": "814d6ae06f0c203335f3e275f67d9066180905c7",
+  "conclusion": "success_diagnostic_partial_raster",
+  "runner_guard": 46289206808,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46289206899,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 10,
+  "rows": 32,
+  "pixel_reads": 4096,
+  "authored_control_rows": 4,
+  "identity_rows_16_of_64": 8,
+  "omit_bank0_rows_16_of_64": 4,
+  "omit_bank1_or2_zero_rows": 8,
+  "default_or_zero_rows": 8,
+  "source_numeric_slot_extent_joined": true,
+  "observations": [
+    {
+      "job": 141428697443,
+      "variant": 0,
+      "conclusion": "success",
+      "stage": {
+        "authored_identity_values_only": true,
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "generated_array_name_not_used": true,
+        "original_game_runtime_verified": false,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "eligible_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "named_source_member_counts": [
+              1,
+              1,
+              1
+            ],
+            "pass": 2,
+            "public_builtin_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ]
+          },
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "eligible_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "named_source_member_counts": [
+              1,
+              1,
+              1
+            ],
+            "pass": 5,
+            "public_builtin_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ]
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_SOURCE_MATRIX_LAYOUT_STAGED",
+        "variant": 0
+      },
+      "verified": {
+        "status": "PRIVATE_SOURCE_MATRIX_RASTER_OBSERVATION",
+        "run_id": "46289206887-1-814d6ae06f0c203335f3e275f67d9066180905c7",
+        "variant": 0,
+        "row_count": 16,
+        "pixel_reads": 2048,
+        "rows": [
+          {
+            "pass": 2,
+            "mode": "all_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "authored_control",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "builtin_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "zero",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "all_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "authored_control",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "builtin_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "zero",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          }
+        ],
+        "authored_identity_matrices_only": true,
+        "original_runtime_cb_binding_proven": false,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "14eb6cda0ee5223483eb08c99d8823aaae669df73452f6e20b7c3c4d69ac4002"
+      },
+      "artifact": {
+        "id": 15321885087,
+        "size_bytes": 2043,
+        "github_reported_digest": "sha256:82416a44073e072d0fe8776e3fa884854e023ca7e249b58a1b1b7986db1ceefd",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141429606049,
+      "variant": 1,
+      "conclusion": "success",
+      "stage": {
+        "authored_identity_values_only": true,
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "generated_array_name_not_used": true,
+        "original_game_runtime_verified": false,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "eligible_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "named_source_member_counts": [
+              1,
+              1,
+              1
+            ],
+            "pass": 2,
+            "public_builtin_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ]
+          },
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "eligible_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "named_source_member_counts": [
+              1,
+              1,
+              1
+            ],
+            "pass": 5,
+            "public_builtin_matrix_counts": [
+              0,
+              1,
+              1
+            ],
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ]
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_SOURCE_MATRIX_LAYOUT_STAGED",
+        "variant": 1
+      },
+      "verified": {
+        "status": "PRIVATE_SOURCE_MATRIX_RASTER_OBSERVATION",
+        "run_id": "46289206887-1-814d6ae06f0c203335f3e275f67d9066180905c7",
+        "variant": 1,
+        "row_count": 16,
+        "pixel_reads": 2048,
+        "rows": [
+          {
+            "pass": 2,
+            "mode": "all_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "authored_control",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "builtin_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "default",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "omit_bank",
+            "omitted_bank": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "mode": "zero",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "all_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "authored_control",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "builtin_identity",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "default",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 0,
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "omit_bank",
+            "omitted_bank": 2,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "mode": "zero",
+            "omitted_bank": -1,
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          }
+        ],
+        "authored_identity_matrices_only": true,
+        "original_runtime_cb_binding_proven": false,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "bf03c82533da7150010530ad7173ee40519380bab20181e2ac9d237d4600b441"
+      },
+      "artifact": {
+        "id": 15321975062,
+        "size_bytes": 2044,
+        "github_reported_digest": "sha256:fbfffd605dea641d78b3f028e82d96e477eb64da1b38c68738874dd5161010e9",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "original_fragment_executed": false,
+  "original_runtime_cb_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
