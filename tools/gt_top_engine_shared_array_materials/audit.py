@@ -334,7 +334,51 @@ def setter_summary(cfg,er,numeric):
         setter_phase_counts=phases,setter_aggregates_stable=stable,original_material_mutation=False,
         runtime_numeric_repair_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False)
 
+SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
+    "material_stage","material_phase_import","material_slots","material_serialized_object",
+    "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
+    "setter_clone_create","setter_fresh_create","setter_clone_initial","setter_clone_write","setter_clone_read",
+    "setter_fresh_write","setter_fresh_read","setter_clone_restore","setter_clone_restore_read",
+    "setter_original_read","setter_original_observe","setter_original_compare","setter_range_prediction",
+    "setter_color_prediction","material_post_probe_identity","shader_errors","complete"))
+SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
+SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
+    "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
+    "InvalidCastException","NotSupportedException","ObjectDisposedException"))
+def safe_shared_progress(er,run_id):
+    if type(er) is not dict or er.get("run_id")!=run_id:
+        return {"receipt_state":"missing_or_unbound"}
+    def safe_choice(v,allowed):
+        return v if type(v) is str and v in allowed else "unknown"
+    def bounded(v,maximum):
+        return v if type(v) is int and 0<=v<=maximum else None
+    phases=[]
+    raw=er.get("phases")
+    if type(raw) is list and len(raw)<=3:
+        for p in raw:
+            if type(p) is not dict:continue
+            phases.append(dict(name=safe_choice(p.get("name"),SHARED_PHASES),
+                materials=bounded(p.get("materials"),14),
+                numeric_rows=bounded(len(p["numbers"]),748) if type(p.get("numbers")) is list else None,
+                setter_rows=bounded(len(p["setter_rows"]),748) if type(p.get("setter_rows")) is list else None))
+    return dict(receipt_state="present",phase=safe_choice(er.get("phase"),SHARED_PHASES),
+        checkpoint=safe_choice(er.get("checkpoint"),SHARED_CHECKPOINTS),
+        failure_category=safe_choice(er.get("failure_category"),SAFE_EXCEPTION_TYPES|{""}),
+        attempted_setters=bounded(er.get("attempted_setters"),2244),
+        completed_setters=bounded(er.get("completed_setters"),2244),phase_progress=phases)
+
+def read_shared_progress(a):
+    p=a.draw_private/"shared-array-editor.json"
+    try:
+        if p.is_symlink() or p.stat().st_size>16*1024*1024:
+            return {"receipt_state":"unavailable"}
+        return safe_shared_progress(json.loads(p.read_text()),a.run_id)
+    except (OSError,ValueError):
+        return {"receipt_state":"unavailable"}
+
 def verify(a,out):
+    # Record allowlisted progress before upstream verification can reject a failed editor.
+    out["shared_editor_progress"]=read_shared_progress(a)
     add_gate.verify(a,out)
     need(out["status"]==add_gate.STATUS,"prior_selected_draw")
     p=a.draw_private;sc=json.loads((p/"shared-array-config.json").read_text())
@@ -365,7 +409,7 @@ def main():
             "same_export_instance","source_candidate_identity","same_cohort_census","shared_slot_identity","shared_material_shape",
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
-            "prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
+            "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
             "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)

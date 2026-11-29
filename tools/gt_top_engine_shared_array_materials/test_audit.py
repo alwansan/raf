@@ -144,4 +144,20 @@ class Shared(unittest.TestCase):
     def test_setter_unstable(self):
         c,e=self.setter_fixture();e["phases"][1]["setter_rows"][0]["fresh_after_set"][0]+=1
         self.assertNotEqual(audit.setter_summary(c,e,audit.numeric_summary(c,e))["status"],audit.CAUSAL_STATUS)
+    def test_safe_progress_allowlist(self):
+        private={"run_id":"1","phase":"before","checkpoint":"setter_clone_write","failure_category":"ArgumentException",
+                 "attempted_setters":2,"completed_setters":1,"phases":[{"name":"before","materials":1,
+                 "numbers":[{"private_name":"SECRET","bits":[123]}],"setter_rows":[]}]}
+        out=audit.safe_shared_progress(private,"1")
+        self.assertEqual(out["checkpoint"],"setter_clone_write")
+        self.assertEqual(out["phase_progress"][0]["numeric_rows"],1)
+        self.assertNotIn("SECRET",str(out));self.assertNotIn("bits",str(out))
+    def test_safe_progress_rejects_unbound(self):
+        self.assertEqual(audit.safe_shared_progress({"run_id":"old"},"1"),{"receipt_state":"missing_or_unbound"})
+    def test_safe_progress_unknown_and_bounds(self):
+        out=audit.safe_shared_progress({"run_id":"1","phase":"private","checkpoint":"private","failure_category":"private",
+            "attempted_setters":9999,"completed_setters":True},"1")
+        self.assertEqual(out["phase"],"unknown");self.assertEqual(out["checkpoint"],"unknown")
+        self.assertEqual(out["failure_category"],"unknown")
+        self.assertIsNone(out["attempted_setters"]);self.assertIsNone(out["completed_setters"])
 if __name__=="__main__":unittest.main()

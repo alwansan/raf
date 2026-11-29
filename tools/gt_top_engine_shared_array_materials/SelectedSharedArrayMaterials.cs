@@ -35,7 +35,7 @@ public static partial class SelectedArrayUnity {
    public List<SetterRow> setter_rows=new List<SetterRow>();
  }
  [Serializable] public class SharedReceipt {
-   public string run_id,phase="initial",failure_category="";public int texture_identities,texture_files_exact,texture_metas_exact;
+   public string run_id,phase="initial",failure_category="",checkpoint="initial";public int texture_identities,texture_files_exact,texture_metas_exact,attempted_setters,completed_setters;
    public bool native_array_identity,native_array_bytes_exact,native_array_sampler_exact;
    public List<SharedPhase> phases=new List<SharedPhase>();
  }
@@ -72,16 +72,22 @@ public static partial class SelectedArrayUnity {
    }
    if(found>1){r.serialized_state="duplicate";r.serialized_bits=new int[0];}
  }
- static NumericRow SharedObserveNumber(Material mat,Material defaults,SerializedObject so,SharedNumber num,int mi,int ni){
+ static NumericRow SharedObserveNumber(Material mat,Material defaults,SerializedObject so,SharedNumber num,int mi,int ni,SharedReceipt er=null){
+   if(er!=null)er.checkpoint="numeric_input";
    var row=new NumericRow{material_index=mi,number_index=ni,json_bits=num.value.Select(SharedBits).ToArray(),
       property_type="undeclared",legacy_bits=new int[0],typed_bits=new int[0],default_bits=new int[0]};
    Need(num.source_bits.Length==(num.kind=="float"?1:4)&&row.json_bits.Length==num.source_bits.Length);
+   if(er!=null)er.checkpoint="numeric_serialized";
    SharedSerializedBits(so,num,row);
    if(mat.HasProperty(num.name)){
+     if(er!=null)er.checkpoint="numeric_property_index";
      int i=mat.shader.FindPropertyIndex(num.name);Need(i>=0);
      row.property_type=mat.shader.GetPropertyType(i).ToString();
+     if(er!=null)er.checkpoint="numeric_flags";
      row.shader_flags=(int)mat.shader.GetPropertyFlags(i);
+     if(er!=null)er.checkpoint="numeric_range";
      if(row.property_type=="Range"){var range=mat.shader.GetPropertyRangeLimits(i);row.range_bits=new[]{SharedBits(range.x),SharedBits(range.y)};}
+     if(er!=null)er.checkpoint="numeric_getters";
      row.legacy_bits=num.kind=="float"?new[]{SharedBits(mat.GetFloat(num.name))}:SharedBitsColor(mat.GetColor(num.name));
      row.typed_bits=SharedTypedBits(mat,num,row.property_type);
      row.default_bits=SharedTypedBits(defaults,num,row.property_type);
@@ -96,29 +102,43 @@ public static partial class SelectedArrayUnity {
    else if(typ=="Color")m.SetColor(n.name,new Color(v[0],v[1],v[2],v[3]));
    else Need(false);
  }
- static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row){
+ static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er){
+   er.attempted_setters++;er.checkpoint="setter_clone_create";
    var p=new SetterRow{material_index=row.material_index,number_index=row.number_index};
-   var clone=new Material(mat);var fresh=new Material(mat.shader);
+   Material clone=null,fresh=null;
    try{
+     clone=new Material(mat);er.checkpoint="setter_fresh_create";fresh=new Material(mat.shader);
+     er.checkpoint="setter_clone_initial";
      p.clone_initial=SharedTypedBits(clone,num,row.property_type);
+     er.checkpoint="setter_clone_write";
      SharedSetTyped(clone,num,row.property_type,num.source_bits);
+     er.checkpoint="setter_clone_read";
      p.clone_after_set=SharedTypedBits(clone,num,row.property_type);
+     er.checkpoint="setter_fresh_write";
      SharedSetTyped(fresh,num,row.property_type,num.source_bits);
+     er.checkpoint="setter_fresh_read";
      p.fresh_after_set=SharedTypedBits(fresh,num,row.property_type);
+     er.checkpoint="setter_clone_restore";
      SharedSetTyped(clone,num,row.property_type,p.clone_initial);
+     er.checkpoint="setter_clone_restore_read";
      p.clone_after_restore=SharedTypedBits(clone,num,row.property_type);
+     er.checkpoint="setter_original_read";
      p.original_after=SharedTypedBits(mat,num,row.property_type);
+     er.checkpoint="setter_original_observe";
      var original=SharedObserveNumber(mat,defaults,new SerializedObject(mat),num,row.material_index,row.number_index);
+     er.checkpoint="setter_original_compare";
      p.original_unchanged=JsonUtility.ToJson(original)==JsonUtility.ToJson(row);
+     er.checkpoint="setter_range_prediction";
      if(row.property_type=="Range"){
        p.clamp_bits=new[]{SharedBits(Mathf.Clamp(SharedFloat(num.source_bits[0]),SharedFloat(row.range_bits[0]),SharedFloat(row.range_bits[1])))};
      }
+     er.checkpoint="setter_color_prediction";
      if(row.property_type=="Color"){
        var v=num.source_bits.Select(SharedFloat).ToArray();var color=new Color(v[0],v[1],v[2],v[3]);
        p.linear_bits=SharedBitsColor(color.linear);p.gamma_bits=SharedBitsColor(color.gamma);
      }
-     return p;
-   }finally{UnityEngine.Object.DestroyImmediate(clone);UnityEngine.Object.DestroyImmediate(fresh);}
+     er.completed_setters++;return p;
+   }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(fresh!=null)UnityEngine.Object.DestroyImmediate(fresh);}
  }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
    CaptureAddRoutes(cfg,r,mesh,source,priv);
@@ -128,18 +148,18 @@ public static partial class SelectedArrayUnity {
    var er=new SharedReceipt{run_id=cfg.run_id};
    var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;
    try{
-     er.phase="source_array";
+     er.phase="source_array";er.checkpoint="array_identity";
      var shader=source.shader;Need(shader!=null&&ObjectId(shader,cfg.shader_guid,4800000)&&shader.passCount==4&&ShaderErrors(shader)==0&&
        Sha(File.ReadAllBytes(AssetPath(root,cfg.shader_path)))==x.shader_sha);
      var array=source.GetTexture(cfg.selected_property) as Texture2DArray;
      er.native_array_identity=ObjectId(array,cfg.array_guid,18700000)&&array.width==1024&&array.height==1024&&array.depth==2&&array.mipmapCount==11;
      Need(er.native_array_identity);
-     Raw(array,Path.Combine(priv,"shared-array-readback.bytes"));
+     er.checkpoint="array_readback";Raw(array,Path.Combine(priv,"shared-array-readback.bytes"));
      er.native_array_bytes_exact=Sha(File.ReadAllBytes(Path.Combine(priv,"shared-array-readback.bytes")))==cfg.array_sha;
      er.native_array_sampler_exact=(int)array.filterMode==cfg.sampler[0]&&array.anisoLevel==cfg.sampler[1]&&
        (int)array.wrapModeU==cfg.sampler[2]&&(int)array.wrapModeV==cfg.sampler[3]&&(int)array.wrapModeW==cfg.sampler[4]&&FloatBits(array.mipMapBias,cfg.mip_bias);
      Need(er.native_array_bytes_exact&&er.native_array_sampler_exact);
-     er.phase="texture_import";
+     er.phase="texture_import";er.checkpoint="texture_stage";
      foreach(var t in x.assets){
        string dst=AssetPath(root,t.path);
        if(!t.reuse){
@@ -156,8 +176,8 @@ public static partial class SelectedArrayUnity {
        if(Sha(File.ReadAllBytes(dst+".meta"))==t.meta_sha256)er.texture_metas_exact++;
      }
      Need(er.texture_identities==x.assets.Length&&er.texture_files_exact==x.assets.Length&&er.texture_metas_exact==x.assets.Length);
-     defaults=new Material(shader);
-     er.phase="material_import";
+     er.checkpoint="defaults_create";defaults=new Material(shader);
+     er.phase="material_import";er.checkpoint="material_stage";
      foreach(var m in x.materials){
        Need(m.file_id==2100000&&m.slots.Length==6&&m.slots.Count(s=>s.cls==187)==1&&String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(m.guid)));
        string dst=AssetPath(root,m.path);Need(!File.Exists(dst));
@@ -172,6 +192,7 @@ public static partial class SelectedArrayUnity {
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
        var setterControls=new HashSet<string>();
        for(int mi=0;mi<x.materials.Length;mi++){
+         er.checkpoint="material_phase_import";
          var m=x.materials[mi];string dst=AssetPath(root,m.path);string expected=corrected?m.after_sha:m.before_sha;
          if(phase!="before"){
            File.WriteAllBytes(dst,corrected?SharedRead(priv,m.after_blob,m.after_sha):before[m.path]);
@@ -185,6 +206,7 @@ public static partial class SelectedArrayUnity {
          if(Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha)pr.meta_exact++;
          string k=SharedKeys(mat);if(phase=="before")keys.Add(m.path,k);
          if(keys[m.path]==k)pr.keywords_stable++;
+         er.checkpoint="material_slots";
          foreach(var slot in m.slots){
            bool isArray=slot.cls==187;bool positive=slot.file_id!=0&&(!isArray||corrected);
            bool serialized=SerializedSlot(mat,slot,positive,out bool uv);
@@ -193,26 +215,28 @@ public static partial class SelectedArrayUnity {
            if(isArray&&mat.HasProperty(slot.name)&&serialized&&runtime==corrected)pr.array_pointer_expected++;
            if(slot.cls==28&&runtime&&serialized)pr.texture2d_runtime_exact++;
          }
-         var so=new SerializedObject(mat);
+         er.checkpoint="material_serialized_object";var so=new SerializedObject(mat);
          for(int ni=0;ni<m.numbers.Length;ni++){
-           var num=m.numbers[ni];var row=SharedObserveNumber(mat,defaults,so,num,mi,ni);pr.numbers.Add(row);
+           var num=m.numbers[ni];var row=SharedObserveNumber(mat,defaults,so,num,mi,ni,er);pr.numbers.Add(row);
            if(row.typed_bits.Length==num.source_bits.Length){
              bool mismatch=!row.typed_bits.SequenceEqual(num.source_bits);
-             if(mismatch||setterControls.Add(row.property_type))pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row));
+             if(mismatch||setterControls.Add(row.property_type))pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row,er));
            }
            if(row.property_type!="undeclared"){
              pr.declared_numbers++;
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
+         er.checkpoint="material_post_probe_identity";
          Need(Sha(File.ReadAllBytes(dst))==expected&&Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha&&SharedKeys(mat)==k);
        }
      }
-     Need(ShaderErrors(shader)==0);er.phase="complete";
+     er.checkpoint="shader_errors";Need(ShaderErrors(shader)==0);er.phase="complete";er.checkpoint="complete";
    }catch(Exception e){er.failure_category=e.GetType().Name;throw;}
    finally{
      // Private import project is discarded by CI; still restore each
      // original Material byte sequence even when a diagnostic fails.
+     try{
      foreach(var m in x.materials){
        if(before.TryGetValue(m.path,out byte[] raw)){
          string dst=AssetPath(root,m.path);
@@ -221,8 +245,10 @@ public static partial class SelectedArrayUnity {
          }
        }
      }
-     if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
-     File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));
+     }finally{
+       if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
+       File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));
+     }
    }
  }
 }
