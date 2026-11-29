@@ -70,7 +70,7 @@ def compose(parsed,passes,wrappers):
     need("GT_ORIGINAL_921_" not in raw,"private_selector_in_candidate")
     return raw
 
-def stage(a,out):
+def stage(a,out,route_observer=None):
     from scripts.gt_original_921_all_variants import authenticated_shader_reader, enumerate_all,stage_parameter_records
     from scripts.gt_original_921_keyword_routes import keyword_routes
     from scripts.w1_recover_graphics_programs import decoded_platforms,records,translate
@@ -127,6 +127,7 @@ def stage(a,out):
                 bodies[active]=prior.body_only((q/"combined-explicit-wrapper.txt").read_text())
             new_pairs+=1
             out.update(additional_source_pairs_recovered=new_pairs,completed_pairs_in_pass=len(bodies))
+        if route_observer is not None:route_observer(i,row,bodies,parsed,passes)
         wrappers.append(route_body(row,bodies,i))
         full_keys.append([list(sorted(r["enabled"])) for r in row["routes"]])
         unity_keys.append([list(k) for k in engine_route_keys(row,i)])

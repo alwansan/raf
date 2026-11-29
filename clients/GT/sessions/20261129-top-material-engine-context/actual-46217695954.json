@@ -1,0 +1,221 @@
+{
+  "run": 46217695954,
+  "job": 141205397185,
+  "head": "b3f26ccd91ffcaf6b647abc06ed64778a990dcab",
+  "conclusion": "success",
+  "guard_run": 46217695928,
+  "guard_conclusion": "success",
+  "lint_run": 46217695935,
+  "lint_conclusion": "success",
+  "source_free_controls": 11,
+  "stage": {
+    "XAPK": false,
+    "additional_source_pairs_recovered": 25,
+    "android_device": false,
+    "assembling_pass": 3,
+    "compiled_original_route_entries": 66,
+    "completed_pairs_in_pass": 4,
+    "completed_passes": 4,
+    "distinct_paired_source_programs": 54,
+    "historical_route_receipt_verified": true,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_guid_preserved": true,
+    "original_material_bytes_preserved": true,
+    "original_passes": 4,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "full_candidate_complete",
+    "planned_captures": 36,
+    "planned_variant_admissions": 33,
+    "private_selector_free": true,
+    "production": false,
+    "same_export_stage_verified": true,
+    "source_pairs": 33,
+    "source_pairs_reused": 8,
+    "source_properties": 35,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "unmapped_discard_diagnostic_only": true,
+    "vertex_only_routes_retained": 8,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "all_33_collection_variants_admitted": true,
+    "android_device": false,
+    "collection_admission_is_not_runtime_route_execution": true,
+    "editor_controls": {
+      "captures": 36,
+      "original_guid_identity": true,
+      "passes": [
+        {
+          "admitted": 8,
+          "contained": 8,
+          "duplicate": 0,
+          "mode": "ForwardBase",
+          "rejected": 0,
+          "requested": 8
+        },
+        {
+          "admitted": 13,
+          "contained": 13,
+          "duplicate": 0,
+          "mode": "ForwardAdd",
+          "rejected": 0,
+          "requested": 13
+        },
+        {
+          "admitted": 8,
+          "contained": 8,
+          "duplicate": 0,
+          "mode": "Deferred",
+          "rejected": 0,
+          "requested": 8
+        },
+        {
+          "admitted": 4,
+          "contained": 4,
+          "duplicate": 0,
+          "mode": "ShadowCaster",
+          "rejected": 0,
+          "requested": 4
+        }
+      ],
+      "properties": 35,
+      "run_id": "46217695954-1",
+      "shader_errors": 0,
+      "shader_passes": 4,
+      "source_instancing": true,
+      "typed_clones": 1,
+      "unchanged_material_keywords": true
+    },
+    "editor_phase": "complete",
+    "full_forward_base_exact_views": 9,
+    "full_forward_base_isolated_parity_verified": true,
+    "full_forward_base_visible_views": 9,
+    "full_repeat_exact_views": 9,
+    "invalid_capture_extents": {},
+    "isolated_full_pass_guid_import_verified": true,
+    "observations": [
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "baseline",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "baseline",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "baseline",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "lightmap",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "lightmap",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "lightmap",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "restored",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "restored",
+        "visible": true
+      },
+      {
+        "full_vs_base": "exact",
+        "repeat": "exact",
+        "scenario": "restored",
+        "visible": true
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "other_three_pass_runtime_pixels_verified": false,
+    "phase": "complete",
+    "production": false,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "status": "OBSERVED_ISOLATED_FULL_FOUR_PASS_CANDIDATE",
+    "unmapped_diagnostic_discard_not_production": true,
+    "variant_collection_admission_counts": [
+      8,
+      13,
+      8,
+      4
+    ],
+    "variant_collection_admission_receipts": [
+      {
+        "admitted": 8,
+        "contained": 8,
+        "duplicate": 0,
+        "mode": "ForwardBase",
+        "rejected": 0,
+        "requested": 8
+      },
+      {
+        "admitted": 13,
+        "contained": 13,
+        "duplicate": 0,
+        "mode": "ForwardAdd",
+        "rejected": 0,
+        "requested": 13
+      },
+      {
+        "admitted": 8,
+        "contained": 8,
+        "duplicate": 0,
+        "mode": "Deferred",
+        "rejected": 0,
+        "requested": 8
+      },
+      {
+        "admitted": 4,
+        "contained": 4,
+        "duplicate": 0,
+        "mode": "ShadowCaster",
+        "rejected": 0,
+        "requested": 4
+      }
+    ],
+    "white_mesh_repair_verified": false
+  }
+}
