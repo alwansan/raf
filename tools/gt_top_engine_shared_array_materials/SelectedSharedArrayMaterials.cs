@@ -80,6 +80,9 @@ public static partial class SelectedArrayUnity {
    public bool identity_observed,identity_yaml_exact,identity_meta_exact,identity_keywords_exact,
      identity_material_exact,identity_shader_exact,identity_instancing_exact,identity_dirty_unchanged;
 
+   public bool scene_rebound,default_material_created_after_calibration;
+   public int default_liveness_checks;
+   public bool getter_material_alive,getter_defaults_alive,getter_shader_same;
    public SharedImage[] draw_clear,draw_geometry_control;
    public List<SharedPhase> phases=new List<SharedPhase>();
  }
@@ -131,9 +134,17 @@ public static partial class SelectedArrayUnity {
      row.shader_flags=(int)mat.shader.GetPropertyFlags(i);
      if(er!=null)er.checkpoint="numeric_range";
      if(row.property_type=="Range"){var range=mat.shader.GetPropertyRangeLimits(i);row.range_bits=new[]{SharedBits(range.x),SharedBits(range.y)};}
-     if(er!=null)er.checkpoint="numeric_getters";
+     if(er!=null){
+       er.checkpoint="numeric_getter_liveness";er.default_liveness_checks++;
+       er.getter_material_alive=mat!=null;er.getter_defaults_alive=defaults!=null;
+       er.getter_shader_same=mat!=null&&defaults!=null&&mat.shader==defaults.shader;
+     }
+     Need(mat!=null&&defaults!=null&&mat.shader==defaults.shader);
+     if(er!=null)er.checkpoint="numeric_legacy_getter";
      row.legacy_bits=num.kind=="float"?new[]{SharedBits(mat.GetFloat(num.name))}:SharedBitsColor(mat.GetColor(num.name));
+     if(er!=null)er.checkpoint="numeric_typed_getter";
      row.typed_bits=SharedTypedBits(mat,num,row.property_type);
+     if(er!=null)er.checkpoint="numeric_default_getter";
      row.default_bits=SharedTypedBits(defaults,num,row.property_type);
    }
    return row;
@@ -316,7 +327,7 @@ public static partial class SelectedArrayUnity {
    public SharedDrawContext(Mesh sourceMesh,int size){
      Need(sourceMesh!=null&&size==128&&sourceMesh.subMeshCount>0);
      mesh=sourceMesh;radius=mesh.bounds.extents.magnitude;Need(radius>0&&!float.IsNaN(radius)&&!float.IsInfinity(radius));
-     EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     // Scene is already reset and persistent assets rebound by the caller.
      oldPixelLights=QualitySettings.pixelLightCount;oldFog=RenderSettings.fog;oldMaps=LightmapSettings.lightmaps;oldMode=LightmapSettings.lightmapsMode;
      QualitySettings.pixelLightCount=4;RenderSettings.fog=false;LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
      go=new GameObject("GT shared material diagnostic mesh");go.layer=30;go.transform.position=-mesh.bounds.center;
@@ -364,8 +375,10 @@ public static partial class SelectedArrayUnity {
    }
    public SharedImage[] CaptureViews(Material m){
      Need(clear!=null&&m!=null);var result=new SharedImage[3];
-     for(int v=0;v<3;v++)result[v]=Measure(CaptureRaw(m,v),clear[v]);
-     rend.enabled=false;return result;
+     try{
+       for(int v=0;v<3;v++)result[v]=Measure(CaptureRaw(m,v),clear[v]);
+       return result;
+     }finally{rend.enabled=false;rend.sharedMaterials=new Material[0];}
    }
    public void Dispose(){
      rend.enabled=false;cam.targetTexture=null;RenderSettings.sun=null;
@@ -431,6 +444,19 @@ public static partial class SelectedArrayUnity {
    var er=new SharedReceipt{run_id=cfg.run_id};
    var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;SharedDrawContext drawContext=null;
    try{
+     // CaptureAddRoutes leaves an isolated scene. Reset it before creating
+     // any transient diagnostic objects, then re-acquire persistent assets.
+     er.checkpoint="material_draw_scene_reset";
+     string sourcePath=AssetDatabase.GetAssetPath(source);
+     Need(!String.IsNullOrEmpty(sourcePath));
+     Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(source,out string sourceGuid,out long sourceId));
+     Need(ObjectId(mesh,cfg.mesh_guid,cfg.mesh_id));
+     EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     er.checkpoint="material_draw_scene_rebind";
+     source=AssetDatabase.LoadAssetAtPath<Material>(sourcePath);
+     mesh=AssetDatabase.LoadAssetAtPath<Mesh>(cfg.mesh_path);
+     Need(ObjectId(source,sourceGuid,sourceId)&&ObjectId(mesh,cfg.mesh_guid,cfg.mesh_id));
+     er.scene_rebound=true;
      er.phase="source_array";er.checkpoint="array_identity";
      var shader=source.shader;Need(shader!=null&&ObjectId(shader,cfg.shader_guid,4800000)&&shader.passCount==4&&ShaderErrors(shader)==0&&
        Sha(File.ReadAllBytes(AssetPath(root,cfg.shader_path)))==x.shader_sha);
@@ -463,7 +489,6 @@ public static partial class SelectedArrayUnity {
      const string gpuPath="Assets/GTDraw/Shared/ColorUniformWitness.shader";
      var gpuShader=AssetDatabase.LoadAssetAtPath<Shader>(gpuPath);
      Need(gpuShader!=null&&gpuShader.isSupported&&ShaderErrors(gpuShader)==0&&Sha(File.ReadAllBytes(AssetPath(root,gpuPath)))==x.gpu_shader_sha);
-     er.checkpoint="defaults_create";defaults=new Material(shader);
      er.phase="material_import";er.checkpoint="material_stage";
      foreach(var m in x.materials){
        Need(m.file_id==2100000&&m.slots.Length==6&&m.slots.Count(s=>s.cls==187)==1&&String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(m.guid)));
@@ -475,6 +500,10 @@ public static partial class SelectedArrayUnity {
      }
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      er.checkpoint="material_draw_calibration";drawContext=new SharedDrawContext(mesh,cfg.size);drawContext.Calibrate(er);
+     er.checkpoint="defaults_create";
+     Need(shader!=null&&gpuShader!=null&&ObjectId(shader,cfg.shader_guid,4800000));
+     defaults=new Material(shader){hideFlags=HideFlags.HideAndDontSave};
+     Need(defaults!=null&&defaults.shader==shader);er.default_material_created_after_calibration=true;
      foreach(string phase in new[]{"before","corrected","restored"}){
        er.phase=phase;bool corrected=phase=="corrected";
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
@@ -545,9 +574,10 @@ public static partial class SelectedArrayUnity {
        }
      }
      }finally{
-       if(drawContext!=null)drawContext.Dispose();
-       if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
-       File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));
+       try{
+         if(drawContext!=null)drawContext.Dispose();
+         if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
+       }finally{File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));}
      }
    }
  }

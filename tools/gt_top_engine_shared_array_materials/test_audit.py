@@ -282,4 +282,19 @@ class Shared(unittest.TestCase):
         row={"sha":"1"*64,"visible":0,"nonfinite":0}
         with self.assertRaisesRegex(ValueError,"shared_draw_geometry_control"):
             audit.material_draw_summary({},{"draw_clear":[row]*3,"draw_geometry_control":[row]*3})
+    def test_safe_progress_lifetime(self):
+        private={"run_id":"1","phase":"before","checkpoint":"numeric_default_getter",
+            "scene_rebound":True,"default_material_created_after_calibration":True,
+            "getter_defaults_alive":False,"getter_shader_same":False,"default_liveness_checks":4,
+            "phases":[{"name":"before","materials":1,"numbers":[{}],"setter_rows":[],"material_draws":[]}]}
+        r=audit.safe_shared_progress(private,"1")
+        self.assertEqual(r["checkpoint"],"numeric_default_getter")
+        self.assertEqual(r["lifetime"]["default_liveness_checks"],4)
+        self.assertFalse(r["lifetime"]["getter_defaults_alive"])
+        self.assertEqual(r["phase_progress"][0]["material_draws"],0)
+    def test_safe_progress_lifetime_rejects_private_values(self):
+        r=audit.safe_shared_progress({"run_id":"1","getter_defaults_alive":"private","default_liveness_checks":9999},"1")
+        self.assertIsNone(r["lifetime"]["getter_defaults_alive"])
+        self.assertIsNone(r["lifetime"]["default_liveness_checks"])
+        self.assertNotIn("private",str(r))
 if __name__=="__main__":unittest.main()

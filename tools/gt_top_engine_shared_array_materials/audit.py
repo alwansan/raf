@@ -589,6 +589,8 @@ def material_draw_summary(cfg,er):
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
+    "numeric_getter_liveness","numeric_legacy_getter","numeric_typed_getter","numeric_default_getter",
+    "material_draw_scene_reset","material_draw_scene_rebind",
     "setter_clone_create","setter_fresh_create","setter_clone_initial","setter_clone_write","setter_clone_read",
     "setter_fresh_write","setter_fresh_read","setter_clone_restore","setter_clone_restore_read",
     "setter_original_read","setter_original_observe","setter_original_compare","setter_range_prediction",
@@ -616,7 +618,8 @@ def safe_shared_progress(er,run_id):
             phases.append(dict(name=safe_choice(p.get("name"),SHARED_PHASES),
                 materials=bounded(p.get("materials"),14),
                 numeric_rows=bounded(len(p["numbers"]),748) if type(p.get("numbers")) is list else None,
-                setter_rows=bounded(len(p["setter_rows"]),748) if type(p.get("setter_rows")) is list else None))
+                setter_rows=bounded(len(p["setter_rows"]),748) if type(p.get("setter_rows")) is list else None,
+                material_draws=bounded(len(p["material_draws"]),14) if type(p.get("material_draws")) is list else None))
     identity={}
     if er.get("identity_observed") is True:
         identity=dict(checkpoint=safe_choice(er.get("identity_checkpoint"),SHARED_CHECKPOINTS),
@@ -624,7 +627,11 @@ def safe_shared_progress(er,run_id):
         for k in ("yaml_exact","meta_exact","keywords_exact","material_exact","shader_exact","instancing_exact","dirty_unchanged"):
             v=er.get("identity_"+k)
             identity[k]=v if type(v) is bool else None
-    return dict(receipt_state="present",phase=safe_choice(er.get("phase"),SHARED_PHASES),identity=identity,
+    lifetime={}
+    for k in ("scene_rebound","default_material_created_after_calibration","getter_material_alive","getter_defaults_alive","getter_shader_same"):
+        v=er.get(k);lifetime[k]=v if type(v) is bool else None
+    lifetime["default_liveness_checks"]=bounded(er.get("default_liveness_checks"),2244)
+    return dict(receipt_state="present",phase=safe_choice(er.get("phase"),SHARED_PHASES),identity=identity,lifetime=lifetime,
         checkpoint=safe_choice(er.get("checkpoint"),SHARED_CHECKPOINTS),
         failure_category=safe_choice(er.get("failure_category"),SAFE_EXCEPTION_TYPES|{""}),
         attempted_setters=bounded(er.get("attempted_setters"),2244),
@@ -680,6 +687,9 @@ def verify(a,out):
         (a.unity_project/"Assets/GTDraw/Shared/ColorUniformWitness.shader").read_bytes()==gpu,"gpu_witness_hash")
     out.update(gpu_color_summary(sc,er))
     need(out["status"]==GPU_STATUS,"shared_draw_prior_gpu_gate")
+    need(er.get("scene_rebound") is True and er.get("default_material_created_after_calibration") is True and
+        er.get("getter_material_alive") is True and er.get("getter_defaults_alive") is True and er.get("getter_shader_same") is True and
+        er.get("default_liveness_checks")==3*407,"shared_draw_lifetime_gate")
     out.update(material_draw_summary(sc,er))
 
 def main():
@@ -699,7 +709,7 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","prior_material_draw_diagnosis","shared_draw_image_schema","shared_draw_view_population","shared_draw_geometry_control","shared_draw_material_population","shared_draw_clone_identity","shared_draw_color_population","shared_draw_clear_relation","shared_draw_color_identity","shared_draw_phase_population","shared_draw_prior_gpu_gate","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","prior_material_draw_diagnosis","shared_draw_image_schema","shared_draw_view_population","shared_draw_geometry_control","shared_draw_material_population","shared_draw_clone_identity","shared_draw_color_population","shared_draw_clear_relation","shared_draw_color_identity","shared_draw_phase_population","shared_draw_prior_gpu_gate","shared_draw_lifetime_gate","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")

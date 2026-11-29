@@ -1,0 +1,185 @@
+{
+  "run": 46256038244,
+  "job": 141324736651,
+  "head": "7ee08ae86faba3150607630ee201a52200e64d13",
+  "conclusion": "failure",
+  "guard_run": 46256095418,
+  "guard_conclusion": "success",
+  "synthetic_controls": 53,
+  "synthetic_controls_passed": true,
+  "original_export_completed": true,
+  "stage": {
+    "XAPK": false,
+    "add_gate_entrypoints_compiled": 26,
+    "add_tag_entrypoints_compiled": 26,
+    "additional_source_pairs_recovered": 25,
+    "android_device": false,
+    "assembling_pass": 3,
+    "compiled_full_entries": 82,
+    "compiled_original_route_entries": 66,
+    "compiled_projected_route_entries": 16,
+    "completed_pairs_in_pass": 4,
+    "completed_passes": 4,
+    "distinct_paired_source_programs": 54,
+    "exact_full_candidate_unchanged": true,
+    "historical_route_receipt_verified": true,
+    "nonnull_texture2d_slots": 42,
+    "null_slots": 28,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_guid_preserved": true,
+    "original_material_bytes_preserved": true,
+    "original_pass_envelope_unchanged": true,
+    "original_passes": 4,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "shared_array_materials_prepared",
+    "planned_captures": 300,
+    "planned_material_import_observations": 42,
+    "planned_typed_clones": 4,
+    "planned_variant_admissions": 41,
+    "previous_failed_gate_preserved": true,
+    "private_selector_free": true,
+    "private_single_byte_repairs": 14,
+    "production": false,
+    "production_admission_blocked": true,
+    "resource_census": {
+      "all_cohort_material_values_exact": true,
+      "all_cohort_saved_texenv_edges_exact": true,
+      "all_cohort_texture_payloads_verified": false,
+      "exact_typed_material_documents": 41,
+      "linked_slot_class_counts": {
+        "28": 124,
+        "187": 14
+      },
+      "material_classifications": {
+        "slots_exact": 41,
+        "values_exact": 41
+      },
+      "material_slot_counts": {
+        "class_187_slots": 14,
+        "class_28_slots": 124,
+        "export_slots": 246,
+        "extra_slots": 0,
+        "missing_slots": 0,
+        "numeric_texenv_schema_pairs": 41,
+        "numeric_value_schema_pairs": 41,
+        "slot_null_exact": 108,
+        "slot_typed_exact": 138,
+        "source_slots": 246,
+        "value_color": 293,
+        "value_float": 1738,
+        "value_int": 0
+      },
+      "numeric_texenv_schema_pairs": 41,
+      "numeric_value_schema_pairs": 41,
+      "physical_resource_files_and_metas": 250,
+      "physical_target_classifications": {
+        "array_grid_incomplete": 1,
+        "texture2d_importer_identity": 124
+      },
+      "previous_lexical_only_census_not_accepted_as_numeric": true,
+      "renderer_weighted_classifications": {
+        "slots_exact": 855,
+        "values_exact": 855
+      },
+      "selected_six_slot_numeric_positive_control": true,
+      "source_texture_target_alias_conflicts": 0,
+      "unique_original_texture_objects": 125,
+      "unique_typed_texture_edge_identities": 125
+    },
+    "reused_exact_texture2d": 3,
+    "same_export_stage_verified": true,
+    "saved_slots": 84,
+    "shared_array_slots": 14,
+    "shared_materials": 14,
+    "shared_renderer_graphs": 631,
+    "source_add_pairs": 13,
+    "source_add_unique_fs": 13,
+    "source_add_unique_vs": 7,
+    "source_export_unchanged": true,
+    "source_pairs": 33,
+    "source_pairs_reused": 8,
+    "source_projected_pairs": 8,
+    "source_properties": 35,
+    "source_saved_schema_census": {
+      "compatible": 406,
+      "incompatible": 1,
+      "undeclared": 341
+    },
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "unique_texture2d_imports": 42,
+    "unmapped_discard_diagnostic_only": true,
+    "vertex_only_routes_retained": 8,
+    "white_mesh_repair_verified": false
+  },
+  "verification": {
+    "XAPK": false,
+    "android_device": false,
+    "editor_phase": "render",
+    "failure_reason": "editor",
+    "failure_type": "ValueError",
+    "keyword_read_diagnosis_complete": false,
+    "keyword_read_phase_counts": [
+      {
+        "changed_operations": {
+          "keyword_has_property": 1
+        },
+        "counts": {
+          "added": 1,
+          "first_pass_changes": 1,
+          "materials_observed": 1,
+          "materials_with_changes": 1,
+          "removed": 0,
+          "second_pass_keywords_exact": 1,
+          "second_pass_slots_exact": 1,
+          "steps": 50
+        },
+        "name": "before"
+      }
+    ],
+    "keyword_read_transitions_observed": true,
+    "keyword_runtime_repair_verified": false,
+    "original_game_runtime_verified": false,
+    "phase": "authenticate",
+    "pre_read_keyword_identity_verified": false,
+    "production": false,
+    "shared_editor_progress": {
+      "attempted_setters": 0,
+      "checkpoint": "numeric_getters",
+      "completed_setters": 0,
+      "failure_category": "MissingReferenceException",
+      "identity": {
+        "checkpoint": "identity_after_numeric_read",
+        "checks": 53,
+        "dirty_unchanged": true,
+        "instancing_exact": true,
+        "keywords_exact": true,
+        "material_exact": true,
+        "meta_exact": true,
+        "shader_exact": true,
+        "yaml_exact": true
+      },
+      "phase": "before",
+      "phase_progress": [
+        {
+          "materials": 1,
+          "name": "before",
+          "numeric_rows": 1,
+          "setter_rows": 0
+        }
+      ],
+      "receipt_state": "present"
+    },
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "material_draw_result_verified": false,
+  "scene_reset_default_material_lifetime_hypothesis_unverified": true,
+  "previous_gpu_witness_run": 46254474944,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
