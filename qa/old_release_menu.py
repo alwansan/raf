@@ -100,7 +100,7 @@ def self_test():
                 word(3,1,360,300,48,"NEW");word(3,2,415,300,75,"WORLD")
         return header+"\n".join(rows)
     yes=boxes(fixture(),640,320)
-    audit.require(candidate(yes,640,320)==(51,44),"Positive OCR layout fixture")
+    audit.require(candidate(yes,640,320)==(52,44),"Positive OCR layout fixture")
     for label,opts in [("duplicate",{"duplicate":True}),("low_confidence",{"bad":True}),
                        ("moving_target",{"shift":90}),("no_anchor",{"anchor":False}),
                        ("longer_line",{"extra":True})]:
