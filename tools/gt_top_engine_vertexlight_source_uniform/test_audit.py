@@ -70,7 +70,12 @@ class SourceUniform(unittest.TestCase):
         body,rows,raw=self.source_fixture()
         with self.assertRaises(ValueError):audit.source_member(body,rows,raw.replace("register(b5)","register(b6)"))
     def test_two_prefix_no_full_claim(self):
-        f=self.fixture();f[4]={m:2 for m in f[4]}
-        r=audit.summarize(*f);self.assertEqual(r["status"],audit.STATUS);self.assertFalse(r["full_four_slot_upload_claimed"])
+        rows,ids,projection,bit,available=self.fixture()
+        prefix={m:2 for m in available}
+        r=audit.summarize(rows,ids,projection,bit,prefix)
+        self.assertEqual(r["status"],audit.STATUS)
+        self.assertEqual(r["source_four_slot_prefix_coverage"],0)
+        self.assertEqual(r["source_route_member_coverage"],8)
+        self.assertFalse(r["full_four_slot_upload_claimed"])
 
 if __name__=="__main__":unittest.main()
