@@ -1,0 +1,236 @@
+{
+  "run_id": 46280812129,
+  "job_id": 141402317028,
+  "execution_head": "b9332101df7f645c2b415c03497c1c580587a610",
+  "conclusion": "success",
+  "lint_run": 46280812100,
+  "lint_conclusion": "success",
+  "record_plan_guard_run": 46280863820,
+  "record_plan_guard_conclusion": "success",
+  "ancillary_offline_adapter_run": 46280812151,
+  "ancillary_offline_adapter_conclusion": "success",
+  "new_focused_controls": 12,
+  "previous_focused_controls": 68,
+  "controls_passed": true,
+  "artifact": {
+    "id": 15318011692,
+    "size_bytes": 3086,
+    "github_reported_digest": "sha256:47f557dc73ca929324237f18d0d75b4c9e127fa5459e6be8c8ec83f71f4a3999",
+    "independent_zip_download": false
+  },
+  "source_observation": {
+    "rows": [
+      {
+        "JoinInstructions": 4,
+        "Operands": [
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [
+              "none"
+            ],
+            "Origin": "constant",
+            "Values": [
+              0
+            ]
+          },
+          {
+            "EnumNames": [
+              "RGFloat",
+              "RGHalf"
+            ],
+            "Origin": "finite",
+            "Values": [
+              12,
+              13
+            ]
+          },
+          {
+            "EnumNames": [
+              "Linear"
+            ],
+            "Origin": "constant",
+            "Values": [
+              1
+            ]
+          }
+        ],
+        "RelevantInstructions": 89,
+        "Slots": [
+          "pass_0_producer_return",
+          "pass_1_producer_return",
+          "pass_2_producer_return",
+          "pass_3_target",
+          "pass_5_producer_return",
+          "pass_6_target"
+        ],
+        "Status": "bounded_alternatives"
+      },
+      {
+        "JoinInstructions": 1,
+        "Operands": [
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [
+              "none"
+            ],
+            "Origin": "constant",
+            "Values": [
+              0
+            ]
+          },
+          {
+            "EnumNames": [
+              "RGFloat",
+              "RGHalf"
+            ],
+            "Origin": "finite",
+            "Values": [
+              12,
+              13
+            ]
+          },
+          {
+            "EnumNames": [
+              "Linear"
+            ],
+            "Origin": "constant",
+            "Values": [
+              1
+            ]
+          }
+        ],
+        "RelevantInstructions": 26,
+        "Slots": [
+          "pass_0_target"
+        ],
+        "Status": "bounded_alternatives"
+      },
+      {
+        "JoinInstructions": 2,
+        "Operands": [
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [
+              "none"
+            ],
+            "Origin": "constant",
+            "Values": [
+              0
+            ]
+          },
+          {
+            "EnumNames": [
+              "ARGBHalf",
+              "ARGBFloat"
+            ],
+            "Origin": "finite",
+            "Values": [
+              2,
+              11
+            ]
+          },
+          {
+            "EnumNames": [
+              "Linear"
+            ],
+            "Origin": "constant",
+            "Values": [
+              1
+            ]
+          }
+        ],
+        "RelevantInstructions": 47,
+        "Slots": [
+          "pass_1_target"
+        ],
+        "Status": "bounded_alternatives"
+      },
+      {
+        "JoinInstructions": 3,
+        "Operands": [
+          {
+            "EnumNames": [],
+            "Origin": "numeric_field",
+            "Values": []
+          },
+          {
+            "EnumNames": [],
+            "Origin": "numeric_expression",
+            "Values": []
+          },
+          {
+            "EnumNames": [
+              "RGBAFloat"
+            ],
+            "Origin": "constant",
+            "Values": [
+              20
+            ]
+          },
+          {
+            "EnumNames": [
+              "none"
+            ],
+            "Origin": "constant",
+            "Values": [
+              0
+            ]
+          },
+          {
+            "EnumNames": [
+              "none"
+            ],
+            "Origin": "constant",
+            "Values": [
+              1
+            ]
+          }
+        ],
+        "RelevantInstructions": 87,
+        "Slots": [
+          "pass_4_producer_return",
+          "pass_6_producer_return"
+        ],
+        "Status": "bounded_alternatives"
+      }
+    ],
+    "runtime_verified": false
+  },
+  "scope": {
+    "source_only": true,
+    "actual_selected_format_verified": false,
+    "actual_dimensions_verified": false,
+    "runtime_verified": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}
