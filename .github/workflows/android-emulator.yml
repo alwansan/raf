@@ -2,6 +2,9 @@ name: RAFT isolated Android emulator smoke
 on:
   push:
     branches: ['qa/android-emulator']
+    paths-ignore:
+      - '*.md'
+      - '**/*.md'
   workflow_dispatch:
     inputs:
       capture_video:
