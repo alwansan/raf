@@ -174,4 +174,31 @@ class Shared(unittest.TestCase):
         self.assertFalse(out["keywords_exact"]);self.assertIsNone(out["dirty_unchanged"])
     def test_identity_progress_unobserved(self):
         self.assertEqual(audit.safe_shared_progress({"run_id":"1","identity_yaml_exact":True},"1")["identity"],{})
+    def keyword_fixture(self):
+        steps=[];n=1
+        for p in (1,2):
+            for op in audit.KEYWORD_OPERATIONS:
+                add=int(p==1 and op=="keyword_serialized_slot" and n==1)
+                steps.append(dict(pass_=p,operation=op,before_count=n,after_count=n+add,added=add,removed=0))
+                steps[-1]["pass"]=steps[-1].pop("pass_");n+=add
+        return [{"name":"before","keyword_reads":[dict(material_index=i,steps=deepcopy(steps),
+            second_pass_slots_exact=True,second_pass_keywords_exact=True) for i in range(14)]}]
+    def test_keyword_diagnosis_keeps_strict_failure(self):
+        r=audit.keyword_read_summary(self.keyword_fixture(),complete=True)
+        self.assertTrue(r["keyword_read_transitions_observed"])
+        self.assertFalse(r["pre_read_keyword_identity_verified"])
+        self.assertFalse(r["keyword_runtime_repair_verified"])
+        self.assertEqual(r["keyword_read_phase_counts"][0]["changed_operations"],{"keyword_serialized_slot":14})
+    def test_keyword_bad_delta(self):
+        p=self.keyword_fixture();p[0]["keyword_reads"][0]["steps"][1]["added"]=9
+        with self.assertRaises(ValueError):audit.keyword_read_summary(p,complete=True)
+    def test_keyword_incomplete_second_pass(self):
+        p=self.keyword_fixture();p[0]["keyword_reads"][0]["steps"].pop()
+        with self.assertRaises(ValueError):audit.keyword_read_summary(p,complete=True)
+    def test_keyword_partial_report(self):
+        p=self.keyword_fixture();p[0]["keyword_reads"]=p[0]["keyword_reads"][:1]
+        p[0]["keyword_reads"][0]["steps"]=p[0]["keyword_reads"][0]["steps"][:2]
+        r=audit.keyword_read_summary(p,complete=False)
+        self.assertFalse(r["keyword_read_diagnosis_complete"])
+        self.assertEqual(r["keyword_read_phase_counts"][0]["counts"]["steps"],2)
 if __name__=="__main__":unittest.main()

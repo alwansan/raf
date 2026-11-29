@@ -28,11 +28,21 @@ public static partial class SelectedArrayUnity {
    public long file_id;public bool instancing,selected;public int graph_count;public DrawSlot[] slots;public SharedNumber[] numbers;
  }
  [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid;public SharedMaterial[] materials;public SharedAsset[] assets;}
+ [Serializable] public class KeywordStep {
+   public string operation;public int pass;
+   public int before_count,after_count,added,removed;
+ }
+ [Serializable] public class KeywordRead {
+   public int material_index;
+   public bool second_pass_slots_exact,second_pass_keywords_exact;
+   public List<KeywordStep> steps=new List<KeywordStep>();
+ }
  [Serializable] public class SharedPhase {
    public string name;public int materials,material_ids,shader_ids,instancing_matches,array_pointer_expected,yaml_exact,meta_exact,
      serialized_slots_and_uv,texture2d_runtime_exact,declared_numbers,runtime_numbers_exact,keywords_stable;
    public List<NumericRow> numbers=new List<NumericRow>();
    public List<SetterRow> setter_rows=new List<SetterRow>();
+   public List<KeywordRead> keyword_reads=new List<KeywordRead>();
  }
  [Serializable] public class SharedReceipt {
    public string run_id,phase="initial",failure_category="",checkpoint="initial";public int texture_identities,texture_files_exact,texture_metas_exact,attempted_setters,completed_setters;
@@ -108,7 +118,7 @@ public static partial class SelectedArrayUnity {
    else Need(false);
  }
  // Guard the actual imported asset; check every component without short circuit.
- static void SharedIdentityGuard(SharedReceipt er,Material mat,Shader shader,SharedMaterial m,string dst,string expected,string keywords,bool dirty,string checkpoint){
+ static void SharedIdentityGuard(SharedReceipt er,Material mat,Shader shader,SharedMaterial m,string dst,string expected,string keywords,bool dirty,string checkpoint,bool keywordObservationOnly=false){
    er.checkpoint=checkpoint;er.identity_checkpoint=checkpoint;er.identity_checks++;
    er.identity_yaml_exact=File.Exists(dst)&&Sha(File.ReadAllBytes(dst))==expected;
    er.identity_meta_exact=File.Exists(dst+".meta")&&Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha;
@@ -119,8 +129,47 @@ public static partial class SelectedArrayUnity {
    er.identity_dirty_unchanged=EditorUtility.IsDirty(mat)==dirty;
    er.identity_observed=true;
    // Dirty status is a diagnostic, not evidence of a changed serialized asset.
-   Need(er.identity_yaml_exact&&er.identity_meta_exact&&er.identity_keywords_exact&&er.identity_material_exact&&
+   Need(er.identity_yaml_exact&&er.identity_meta_exact&&(keywordObservationOnly||er.identity_keywords_exact)&&er.identity_material_exact&&
      er.identity_shader_exact&&er.identity_instancing_exact);
+ }
+ // The first slot-read pass is explicitly observational: preserve and count
+ // any keyword transition, not an accepted identity repair. All other
+ // identity checks still apply. The second pass must be idempotent.
+ static void SharedKeywordStep(KeywordRead record,int pass,string operation,ref string previous,Material mat,
+     SharedReceipt er,Shader shader,SharedMaterial m,string dst,string expected,bool dirty){
+   string current=SharedKeys(mat);
+   var a=new HashSet<string>(previous.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries),StringComparer.Ordinal);
+   var b=new HashSet<string>(current.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries),StringComparer.Ordinal);
+   record.steps.Add(new KeywordStep{operation=operation,pass=pass,before_count=a.Count,after_count=b.Count,
+     added=b.Except(a).Count(),removed=a.Except(b).Count()});
+   SharedIdentityGuard(er,mat,shader,m,dst,expected,previous,dirty,operation,pass==1);
+   // A separate identity-guard query may itself trigger lazy reconciliation.
+   // Require its result agrees with the just-sampled state.
+   Need(er.identity_keywords_exact==(previous==current));
+   previous=current;
+ }
+ static bool[] SharedReadSlots(KeywordRead record,int pass,ref string previous,Material mat,SharedReceipt er,
+     Shader shader,SharedMaterial m,string dst,string expected,bool dirty,bool corrected,SharedPhase pr){
+   var outcomes=new List<bool>();
+   SharedKeywordStep(record,pass,"keyword_repeat_query",ref previous,mat,er,shader,m,dst,expected,dirty);
+   foreach(var slot in m.slots){
+     bool isArray=slot.cls==187;bool positive=slot.file_id!=0&&(!isArray||corrected);
+     bool serialized=SerializedSlot(mat,slot,positive,out bool uv);
+     SharedKeywordStep(record,pass,"keyword_serialized_slot",ref previous,mat,er,shader,m,dst,expected,dirty);
+     bool declared=mat.HasProperty(slot.name);
+     SharedKeywordStep(record,pass,"keyword_has_property",ref previous,mat,er,shader,m,dst,expected,dirty);
+     Texture tex=declared?mat.GetTexture(slot.name):null;
+     SharedKeywordStep(record,pass,"keyword_get_texture",ref previous,mat,er,shader,m,dst,expected,dirty);
+     bool runtime=declared&&ObjectId(tex,slot.guid,slot.file_id);
+     SharedKeywordStep(record,pass,"keyword_texture_identity",ref previous,mat,er,shader,m,dst,expected,dirty);
+     outcomes.AddRange(new[]{serialized,uv,declared,runtime});
+     if(pass==1){
+       if(serialized&&uv)pr.serialized_slots_and_uv++;
+       if(isArray&&declared&&serialized&&runtime==corrected)pr.array_pointer_expected++;
+       if(slot.cls==28&&runtime&&serialized)pr.texture2d_runtime_exact++;
+     }
+   }
+   return outcomes.ToArray();
  }
  static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er,Action<string> guard){
    er.attempted_setters++;er.checkpoint="setter_clone_create";
@@ -231,15 +280,17 @@ public static partial class SelectedArrayUnity {
          guard("identity_after_import");
          if(keys[m.path]==k)pr.keywords_stable++;
          er.checkpoint="material_slots";
-         foreach(var slot in m.slots){
-           bool isArray=slot.cls==187;bool positive=slot.file_id!=0&&(!isArray||corrected);
-           bool serialized=SerializedSlot(mat,slot,positive,out bool uv);
-           if(serialized&&uv)pr.serialized_slots_and_uv++;
-           bool runtime=mat.HasProperty(slot.name)&&ObjectId(mat.GetTexture(slot.name),slot.guid,slot.file_id);
-           if(isArray&&mat.HasProperty(slot.name)&&serialized&&runtime==corrected)pr.array_pointer_expected++;
-           if(slot.cls==28&&runtime&&serialized)pr.texture2d_runtime_exact++;
-         }
-         guard("identity_after_slots");
+         var keywordRead=new KeywordRead{material_index=mi};pr.keyword_reads.Add(keywordRead);
+         string observed=k;
+         var first=SharedReadSlots(keywordRead,1,ref observed,mat,er,shader,m,dst,expected,dirty,corrected,pr);
+         // Keep legacy pre-read cross-phase counts above; use an explicitly
+         // separate stabilized baseline for the diagnostic setter only.
+         string stabilized=observed;
+         var second=SharedReadSlots(keywordRead,2,ref observed,mat,er,shader,m,dst,expected,dirty,corrected,pr);
+         keywordRead.second_pass_slots_exact=first.SequenceEqual(second);
+         keywordRead.second_pass_keywords_exact=observed==stabilized;
+         Need(keywordRead.second_pass_slots_exact&&keywordRead.second_pass_keywords_exact);
+         k=stabilized;guard("identity_after_slots");
          er.checkpoint="material_serialized_object";var so=new SerializedObject(mat);
          for(int ni=0;ni<m.numbers.Length;ni++){
            var num=m.numbers[ni];var row=SharedObserveNumber(mat,defaults,so,num,mi,ni,er);pr.numbers.Add(row);

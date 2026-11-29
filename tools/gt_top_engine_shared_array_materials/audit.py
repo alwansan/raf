@@ -27,6 +27,7 @@ from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 STATUS="OBSERVED_SHARED_NATIVE_ARRAY_MATERIAL_POINTER_COHORT"
 NUMERIC_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION"
 CAUSAL_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS"
+KEYWORD_STATUS="OBSERVED_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS_AND_SETTER_DIAGNOSIS"
 need=tx.need
 
 def history():
@@ -292,6 +293,37 @@ def source_saved_schema_census(materials):
             else:counts["incompatible"]+=1
     return dict(counts)
 
+KEYWORD_OPERATIONS=("keyword_repeat_query",)+("keyword_serialized_slot","keyword_has_property","keyword_get_texture","keyword_texture_identity")*6
+def keyword_read_summary(phases,*,complete):
+    phase_counts=[];any_change=False
+    for p in phases:
+        reads=p.get("keyword_reads",[])
+        need(type(reads) is list and len(reads)<=14,"keyword_read_population")
+        if complete:need(len(reads)==14,"keyword_read_population")
+        changed=Counter();counts=Counter()
+        for i,r in enumerate(reads):
+            need(r["material_index"]==i and type(r["steps"]) is list,"keyword_read_population")
+            steps=r["steps"];expected=[(n,op) for n in (1,2) for op in KEYWORD_OPERATIONS]
+            need(len(steps)<=len(expected) and [(x["pass"],x["operation"]) for x in steps]==expected[:len(steps)],"keyword_step_population")
+            if complete:need(len(steps)==len(expected) and r["second_pass_slots_exact"] is True and r["second_pass_keywords_exact"] is True,"keyword_second_pass")
+            prev=None;material_changed=False
+            for s in steps:
+                a,b,add,rem=(s[k] for k in ("before_count","after_count","added","removed"))
+                need(all(type(x) is int and 0<=x<=1024 for x in (a,b,add,rem)) and rem<=a and add<=b and a-rem+add==b and (prev is None or a==prev),"keyword_delta_schema")
+                prev=b;counts["steps"]+=1
+                if add or rem:
+                    changed[s["operation"]]+=1
+                    counts["first_pass_changes" if s["pass"]==1 else "second_pass_changes"]+=1
+                    counts["added"]+=add;counts["removed"]+=rem
+                    material_changed=True;any_change=True
+            counts["materials_observed"]+=1;counts["materials_with_changes"]+=int(material_changed)
+            counts["second_pass_slots_exact"]+=int(r.get("second_pass_slots_exact") is True)
+            counts["second_pass_keywords_exact"]+=int(r.get("second_pass_keywords_exact") is True)
+        phase_counts.append(dict(name=p["name"],counts=dict(counts),changed_operations=dict(changed)))
+    return dict(keyword_read_phase_counts=phase_counts,pre_read_keyword_identity_verified=bool(complete and not any_change),
+        keyword_read_transitions_observed=any_change,keyword_read_diagnosis_complete=complete,
+        keyword_runtime_repair_verified=False)
+
 def setter_summary(cfg,er,numeric):
     # Private identity-keyed rows only; publish aggregate counts, never names/bits.
     need(numeric["status"]==NUMERIC_STATUS and numeric["numeric_observations_stable"],"setter_baseline")
@@ -356,7 +388,7 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "setter_color_prediction","material_post_probe_identity","shader_errors","complete",
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
-    "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose"))
+    "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -402,6 +434,12 @@ def read_shared_progress(a):
 def verify(a,out):
     # Record allowlisted progress before upstream verification can reject a failed editor.
     out["shared_editor_progress"]=read_shared_progress(a)
+    try:
+        partial=json.loads((a.draw_private/"shared-array-editor.json").read_text())
+        if partial.get("run_id")==a.run_id:
+            out.update(keyword_read_summary(partial["phases"],complete=False))
+    except (OSError,ValueError,KeyError,TypeError):
+        out["keyword_read_partial_unavailable"]=True
     add_gate.verify(a,out)
     need(out["status"]==add_gate.STATUS,"prior_selected_draw")
     p=a.draw_private;sc=json.loads((p/"shared-array-config.json").read_text())
@@ -410,11 +448,19 @@ def verify(a,out):
     er=json.loads((p/"shared-array-editor.json").read_text())
     legacy=summarize(sc,er)
     # Omit the new private per-property bit rows from all public aggregates.
-    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k not in ("numbers","setter_rows")} for row in legacy["editor_phase_counts"]]
+    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k not in ("numbers","setter_rows","keyword_reads")} for row in legacy["editor_phase_counts"]]
     out.update(legacy)
     numeric=numeric_summary(sc,er)
     out.update(numeric)
-    out.update(setter_summary(sc,er,numeric))
+    setter=setter_summary(sc,er,numeric)
+    out.update(setter)
+    kw=keyword_read_summary(er["phases"],complete=True)
+    out.update(kw)
+    if kw["keyword_read_transitions_observed"]:
+        # Do not turn the known original identity failure into a strict pass.
+        out.update(status=KEYWORD_STATUS if setter["status"]==CAUSAL_STATUS else "INCONCLUSIVE_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS",
+            legacy_strict_gate_passed=False,shared_array_runtime_pptr_correction_verified=False,
+            runtime_numeric_repair_verified=False,production_admission_blocked=True)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -433,10 +479,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",CAUSAL_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",CAUSAL_STATUS,KEYWORD_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())
