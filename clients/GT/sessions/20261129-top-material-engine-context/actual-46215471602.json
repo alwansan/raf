@@ -1,0 +1,632 @@
+{
+  "run": 46215471602,
+  "job": 141198461308,
+  "head": "c14f65f894cf046e3fd3c4f053a152b29bf5476e",
+  "conclusion": "success",
+  "guard_run": 46215471506,
+  "guard_conclusion": "success",
+  "lint_run": 46215471542,
+  "lint_conclusion": "success",
+  "source_free_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "diagnostic_mode2_source_mask": true,
+    "explicit_witness_entries_compiled": 16,
+    "extra_instancing_captures": 99,
+    "old_witness_unchanged": true,
+    "original_color_gate_unchanged": true,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "instance_complete",
+    "planned_captures": 243,
+    "planned_typed_clones": 20,
+    "production": false,
+    "routed_witness_entries_compiled": 16,
+    "same_export_stage_verified": true,
+    "selfmask_entries_compiled": 16,
+    "source_envelope_exact": true,
+    "source_game_runtime_verified": false,
+    "source_stage_hash_identities": 16,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "editor_controls": {
+      "captures": 243,
+      "run_id": "46215471602-1",
+      "shader_errors": 0,
+      "source_keyword_projection_empty": true,
+      "typed_clones": 20,
+      "unchanged_material_keywords": true
+    },
+    "editor_phase": "complete",
+    "exact_envelope_matches_source_views": 9,
+    "instancing_cause_verified": true,
+    "instancing_changes_both_shader_views": 9,
+    "instancing_controls": {
+      "captures": 99,
+      "clones_initial_match": true,
+      "run_id": "46215471602-1",
+      "settings_restored": true,
+      "source_instancing": true,
+      "source_keyword_changes": 0
+    },
+    "invalid_capture_extents": {},
+    "matched_instancing_explains_views": 9,
+    "matched_instancing_public_keyword_counts": {
+      "other_source_bit_count": 0
+    },
+    "observations": [
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "baseline",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "baseline",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "baseline",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "lightmap",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "lightmap",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "lightmap",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "restored",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "restored",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      },
+      {
+        "envelope_vs_marker_off": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "envelope_vs_marker_on": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "instancing_changes_marker_and_derived": true,
+        "marker_matches_derived_both_instancing_states": true,
+        "matched_instancing_delta": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_derived_status": "known_branch",
+        "off_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "off_tag_status": "known_pair",
+        "old_delta": {
+          "added_bits": 1,
+          "different_bits": 1,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [
+            "INSTANCING_ON"
+          ],
+          "removed_bits": 0
+        },
+        "old_one_bit_difference": true,
+        "on_derived_status": "known_branch",
+        "on_marker_to_derived": {
+          "added_bits": 0,
+          "different_bits": 0,
+          "other_source_bit_count": 0,
+          "public_builtin_keywords": [],
+          "removed_bits": 0
+        },
+        "on_tag_status": "known_pair",
+        "restored_mask_exact": true,
+        "scenario": "restored",
+        "source_case_identity_valid": true,
+        "source_derived_matches_old": true,
+        "source_envelope_matches_actual": true,
+        "source_normal_exact": true
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "phase": "complete",
+    "previous_color_uniqueness_verified": false,
+    "prior_mismatch_public_keyword_counts": {
+      "INSTANCING_ON": 9,
+      "other_source_bit_count": 0
+    },
+    "production": false,
+    "restored_mask_exact_views": 9,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "source_context_reversible": true,
+    "source_envelope_context_equivalence_verified": true,
+    "source_identity_views": 9,
+    "source_instancing": true,
+    "source_normal_exact_views": 9,
+    "status": "OBSERVED_ISOLATED_SOURCE_INSTANCING_CONTEXT",
+    "white_mesh_repair_verified": false
+  }
+}
