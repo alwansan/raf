@@ -1,0 +1,51 @@
+{
+  "run": 46243764321,
+  "job": 141286173101,
+  "head": "35e96c09da46275dff6cd5ab9168274f5cb1d19c",
+  "conclusion": "success",
+  "runner_guard": 46243764286,
+  "runner_guard_conclusion": "success",
+  "previous_documentation_guard": 46243802418,
+  "previous_documentation_guard_conclusion": "success",
+  "status": "SIGNED_JAMMY_MIRROR_AND_ISOLATED_VULKAN_READY",
+  "base_digest": "unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee",
+  "mirrors": {
+    "https://mirrors.kernel.org/ubuntu": {
+      "runner_https_success": 0,
+      "build_https_success": 4,
+      "signed_update": true,
+      "package_install": false,
+      "reason": "package download connection timeout"
+    },
+    "https://ftp.osuosl.org/pub/ubuntu": {
+      "runner_https_success": 4,
+      "build_https_success": 4,
+      "signed_update": true,
+      "package_install": true,
+      "vulkan_ready": true
+    }
+  },
+  "selected_mirror": "https://ftp.osuosl.org/pub/ubuntu",
+  "packages": {
+    "libvulkan1": "1.3.204.1-2",
+    "mesa-vulkan-drivers": "23.2.1-1ubuntu3.1~22.04.4",
+    "vulkan-tools": "1.3.204.0+dfsg1-1",
+    "xauth": "1:1.1-1build2",
+    "xvfb": "2:21.1.4-2ubuntu1.7~22.04.16"
+  },
+  "signed_archive_keyring": true,
+  "normal_tls_and_expiry": true,
+  "vulkan_device": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "vulkan_network_none": true,
+  "root_cause_verified": false,
+  "source_export_executed": false,
+  "unity_executed": false,
+  "numeric_classification_verified": false,
+  "strict_retry_head": "55b1081619ba819061d2d1cbecba7365f62a19fc",
+  "strict_retry_run": 46244563446,
+  "strict_retry_job": 141288658633,
+  "strict_retry_status_at_recording": "in_progress",
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
