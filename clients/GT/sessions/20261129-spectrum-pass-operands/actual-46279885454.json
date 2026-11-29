@@ -1,0 +1,1055 @@
+{
+  "run_id": 46279885454,
+  "job_id": 141399421173,
+  "execution_head": "25b326ff7ab8cef0312fb38765bf32dd2c2e55f7",
+  "conclusion": "success",
+  "lint_run": 46279885439,
+  "lint_conclusion": "success",
+  "record_plan_guard_run": 46279931624,
+  "record_plan_guard_conclusion": "success",
+  "ancillary_offline_adapter_run": 46279885460,
+  "ancillary_offline_adapter_conclusion": "success",
+  "new_focused_controls": 8,
+  "previous_focused_controls": 60,
+  "controls_passed": true,
+  "artifact": {
+    "id": 15317487800,
+    "size_bytes": 2923,
+    "github_reported_digest": "sha256:7aa99656d7f297d388f82c89f771447b7c2a90e3ecb626eeb0034aee2bed786b",
+    "independent_zip_download": false
+  },
+  "source_observation": {
+    "status": "SOURCE_AUTHENTIC_SPECTRUM_TYPED_SHADERFIND_RESULT_FLOW_CENSUS",
+    "original_Spectrum_Shader_mName_SHA_authenticated": true,
+    "original_Assembly_CSharp_DLL_SHA_authenticated": true,
+    "original_compiled_method_bodies_scanned": 19118,
+    "total_typed_UnityEngine_Shader_Find_calls": 81,
+    "exact_original_name_literal_sites": 1,
+    "exact_original_name_direct_typed_Shader_Find_calls": 1,
+    "source_return_immediate_instance_shader_field": 0,
+    "source_return_immediate_static_shader_field": 0,
+    "source_return_immediate_shader_local_unfollowed": 1,
+    "source_return_immediate_shader_return": 0,
+    "source_return_immediate_direct_material_constructor": 0,
+    "source_return_immediate_discarded": 0,
+    "source_return_immediate_unresolved": 0,
+    "original_Shader_field_definition_resolved": 0,
+    "original_Shader_field_loads": 0,
+    "original_Shader_field_reader_methods": 0,
+    "original_Shader_field_reader_methods_containing_Material_Shader_ctor": 0,
+    "original_Shader_field_loads_directly_into_Material_ctor": 0,
+    "original_source_Shader_local_resolved": 1,
+    "source_local_linear_basic_block_loads": 0,
+    "source_local_linear_shader_returns": 0,
+    "source_local_linear_Material_Shader_ctor_candidates": 0,
+    "source_local_linear_typed_Shader_field_store_candidates": 0,
+    "source_local_linear_typed_oneShader_argument_call_candidates": 0,
+    "source_local_linear_unclassified_uses": 0,
+    "source_local_linear_control_flow_boundaries": 1,
+    "source_local_linear_overwrites": 0,
+    "source_local_interprocedural_runtime_equivalence_proven": false,
+    "source_local_cfg_reached_instructions": 35,
+    "source_local_cfg_branch_nodes": 3,
+    "source_local_cfg_loads_before_overwrite_on_some_path": 1,
+    "source_local_cfg_shader_return_candidates": 0,
+    "source_local_cfg_Material_ctor_candidates": 0,
+    "source_local_cfg_typed_Shader_field_store_candidates": 0,
+    "source_local_cfg_typed_Shader_argument_call_candidates": 0,
+    "source_local_cfg_unclassified_uses": 1,
+    "source_local_cfg_actual_next_reference_branch_guard": 0,
+    "source_local_cfg_actual_next_Unity_Object_truthiness": 0,
+    "source_local_cfg_actual_next_null_equality_check": 0,
+    "source_local_cfg_actual_next_Unity_Object_null_comparison": 0,
+    "source_local_cfg_actual_next_Shader_instance_receiver": 0,
+    "source_local_cfg_actual_next_local_alias_candidate": 0,
+    "source_local_cfg_actual_next_discarded": 0,
+    "source_local_cfg_actual_next_additional_stack_operand_pending": 0,
+    "source_local_cfg_actual_next_field_read_candidate": 0,
+    "source_local_cfg_actual_next_field_store_candidate": 0,
+    "source_local_cfg_actual_next_constructor_candidate": 1,
+    "source_local_cfg_next_ctor_declaring_type_is_UnityEngine_Material": 0,
+    "source_local_cfg_next_ctor_declaring_type_is_other_UnityEngine": 0,
+    "source_local_cfg_next_ctor_declaring_type_is_own_managed_module": 1,
+    "source_local_cfg_next_ctor_declaring_type_other": 0,
+    "source_local_cfg_next_ctor_parameter_count_sum": 3,
+    "source_local_cfg_next_ctor_has_exact_UnityEngine_Shader_parameter": 1,
+    "source_local_cfg_next_ctor_last_parameter_exact_Shader": 1,
+    "source_local_cfg_next_own_ctor_resolved_body": 1,
+    "source_local_cfg_next_own_ctor_body_instructions": 44,
+    "source_local_cfg_next_own_ctor_shader_field_stores": 0,
+    "source_local_cfg_next_own_ctor_direct_last_shader_arg_field_stores": 0,
+    "source_local_cfg_next_own_ctor_Unity_Material_Shader_newobj": 1,
+    "source_local_cfg_next_own_ctor_Unity_Material_immediate_original_last_Shader_argument": 1,
+    "source_local_cfg_next_own_ctor_Unity_Material_direct_own_field_store": 0,
+    "source_local_cfg_next_own_ctor_Unity_Material_direct_local_store": 0,
+    "source_local_cfg_own_ctor_Material_result_next_Renderer_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_Graphics_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_Material_method_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_typed_collection_add_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_own_game_method_handoff_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_other_method_handoff_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_field_store_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_local_store_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_array_element_store_candidate": 0,
+    "source_local_cfg_own_ctor_Material_result_next_stack_duplication": 1,
+    "source_local_cfg_own_ctor_Material_result_next_discarded": 0,
+    "source_local_cfg_own_ctor_Material_result_next_extra_stack_operand": 0,
+    "source_local_cfg_own_ctor_Material_result_next_unclassified": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_setter_then_own_Material_field": 1,
+    "source_local_cfg_own_ctor_Material_dupe_then_setter_then_local": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_setter_other": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_other_method": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_integer_without_call": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_literal_without_call": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_immediate_call": 0,
+    "source_local_cfg_own_ctor_Material_dupe_then_other": 0,
+    "original_dynamic_Spectrum_Material_owned_field_identity_resolved": true,
+    "original_dynamic_Spectrum_Material_owned_field_read_sites": 24,
+    "original_dynamic_Spectrum_Material_owned_field_reader_methods": 8,
+    "original_dynamic_Spectrum_Material_field_read_immediate_Material_instance_calls": 0,
+    "original_dynamic_Spectrum_Material_field_reader_methods_containing_Graphics_calls": 7,
+    "original_dynamic_Spectrum_Material_field_reader_methods_containing_Renderer_calls": 0,
+    "original_dynamic_Spectrum_Material_field_reader_methods_containing_RenderTexture_calls": 2,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_Graphics_material_args": 7,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_Graphics_Blit_material_args": 7,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_Graphics_other_material_args": 0,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_RenderTexture_material_args": 0,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_other_methods_material_args": 0,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_Material_receiver_calls": 17,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_field_stores": 0,
+    "original_dynamic_Spectrum_Material_intra_block_exact_typed_local_stores": 0,
+    "original_dynamic_Spectrum_Material_intra_block_trace_branch_boundaries": 0,
+    "original_dynamic_Spectrum_Material_intra_block_trace_unsupported": 0,
+    "original_dynamic_Spectrum_Material_intra_block_typed_argument_not_runtime_or_GPU_proof": true,
+    "original_spectrum_strict_blit_pass_distinct_calls": 7,
+    "original_spectrum_strict_blit_pass_categories": {
+      "pass_0": 1,
+      "pass_1": 1,
+      "unrecognized_overload": 2,
+      "pass_4": 1,
+      "pass_3": 1,
+      "pass_6": 1
+    },
+    "original_spectrum_strict_blit_pass_runtime_verified": false,
+    "original_spectrum_definition_join_distinct_calls": 7,
+    "original_spectrum_definition_join_same_calls": true,
+    "original_spectrum_definition_pass_categories": {
+      "pass_0": 1,
+      "pass_1": 1,
+      "pass_5": 1,
+      "pass_2": 1,
+      "pass_4": 1,
+      "pass_3": 1,
+      "pass_6": 1
+    },
+    "original_spectrum_definition_public_parameter_shapes": {
+      "arity_4_ints_1_pass_index_3": 5,
+      "arity_3_ints_1_pass_index_2": 2
+    },
+    "original_spectrum_definition_previous_five_categories_preserved": true,
+    "original_spectrum_definition_runtime_verified": false,
+    "original_spectrum_blit_texture_operand_rows": {
+      "pass_0": {
+        "Source": "texture_api_result",
+        "Target": "explicit_this_texture_field",
+        "Setter": "not_applicable",
+        "Status": "reproduced"
+      },
+      "pass_1": {
+        "Source": "texture_api_result",
+        "Target": "explicit_this_texture_field",
+        "Setter": "not_applicable",
+        "Status": "reproduced"
+      },
+      "pass_5": {
+        "Source": "texture_api_result",
+        "Target": "no_explicit_destination",
+        "Setter": "not_observed",
+        "Status": "reproduced"
+      },
+      "pass_2": {
+        "Source": "texture_api_result",
+        "Target": "no_explicit_destination",
+        "Setter": "not_observed",
+        "Status": "reproduced"
+      },
+      "pass_4": {
+        "Source": "texture_api_result",
+        "Target": "explicit_unknown",
+        "Setter": "not_applicable",
+        "Status": "reproduced"
+      },
+      "pass_3": {
+        "Source": "this_texture_field",
+        "Target": "explicit_this_texture_field",
+        "Setter": "not_applicable",
+        "Status": "reproduced"
+      },
+      "pass_6": {
+        "Source": "texture_api_result",
+        "Target": "explicit_this_texture_field",
+        "Setter": "not_applicable",
+        "Status": "reproduced"
+      }
+    },
+    "original_spectrum_blit_texture_runtime_verified": false,
+    "original_spectrum_blit_source_producer_categories": {
+      "pass_0": "original_managed_definition",
+      "pass_1": "original_managed_definition",
+      "pass_5": "original_managed_definition",
+      "pass_2": "original_managed_definition",
+      "pass_4": "original_managed_definition",
+      "pass_3": "not_call",
+      "pass_6": "original_managed_definition"
+    },
+    "original_spectrum_blit_field_declaration_groups": [
+      [
+        "pass_0_target"
+      ],
+      [
+        "pass_1_target"
+      ],
+      [
+        "pass_3_source"
+      ],
+      [
+        "pass_3_target",
+        "pass_6_target"
+      ]
+    ],
+    "original_spectrum_blit_managed_wrapper_rows": {
+      "pass_0": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "destination_argument",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "true"
+        ]
+      },
+      "pass_1": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "destination_argument",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "true"
+        ]
+      },
+      "pass_5": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "null_literal",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "false"
+        ]
+      },
+      "pass_2": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "null_literal",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "false"
+        ]
+      },
+      "pass_4": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "destination_argument",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "true"
+        ]
+      },
+      "pass_3": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "destination_argument",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "true"
+        ]
+      },
+      "pass_6": {
+        "Status": "forwarded_managed_call",
+        "Source": "source_argument",
+        "Destination": "destination_argument",
+        "Material": "material_argument",
+        "Pass": "pass_argument",
+        "BooleanFlags": [
+          "true"
+        ]
+      }
+    },
+    "original_spectrum_blit_resource_runtime_verified": false,
+    "original_spectrum_producer_return_rows": {
+      "pass_0": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 3,
+        "TextureFieldStores": 0
+      },
+      "pass_1": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 3,
+        "TextureFieldStores": 0
+      },
+      "pass_5": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 3,
+        "TextureFieldStores": 0
+      },
+      "pass_2": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 3,
+        "TextureFieldStores": 0
+      },
+      "pass_4": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 1,
+        "TextureFieldStores": 0
+      },
+      "pass_3": {
+        "Status": "not_call",
+        "ReturnSites": 0,
+        "FieldReturns": 0,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 0,
+        "TextureFieldStores": 0
+      },
+      "pass_6": {
+        "Status": "observed_return_sites",
+        "ReturnSites": 1,
+        "FieldReturns": 1,
+        "NullReturns": 0,
+        "CallReturns": 0,
+        "ArgumentReturns": 0,
+        "UnknownReturns": 0,
+        "Branches": 1,
+        "TextureFieldStores": 0
+      }
+    },
+    "original_spectrum_producer_definition_groups": [
+      [
+        "pass_0",
+        "pass_1",
+        "pass_2",
+        "pass_5"
+      ],
+      [
+        "pass_4",
+        "pass_6"
+      ]
+    ],
+    "original_spectrum_producer_return_field_groups": [
+      [
+        "pass_0_producer_return",
+        "pass_1_producer_return",
+        "pass_2_producer_return",
+        "pass_3_target",
+        "pass_5_producer_return",
+        "pass_6_target"
+      ],
+      [
+        "pass_0_target"
+      ],
+      [
+        "pass_1_target"
+      ],
+      [
+        "pass_3_source"
+      ],
+      [
+        "pass_4_producer_return",
+        "pass_6_producer_return"
+      ]
+    ],
+    "original_spectrum_producer_runtime_verified": false,
+    "original_spectrum_resource_field_store_groups": [
+      {
+        "Slots": [
+          "pass_0_producer_return",
+          "pass_1_producer_return",
+          "pass_2_producer_return",
+          "pass_3_target",
+          "pass_5_producer_return",
+          "pass_6_target"
+        ],
+        "Stores": 2,
+        "AddressSites": 0,
+        "Rows": [
+          {
+            "Receiver": "unknown",
+            "Origin": "render_texture_constructor",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "null",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_0_target"
+        ],
+        "Stores": 2,
+        "AddressSites": 0,
+        "Rows": [
+          {
+            "Receiver": "unknown",
+            "Origin": "render_texture_constructor",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "null",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_1_target"
+        ],
+        "Stores": 2,
+        "AddressSites": 0,
+        "Rows": [
+          {
+            "Receiver": "unknown",
+            "Origin": "render_texture_constructor",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "null",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_3_source"
+        ],
+        "Stores": 3,
+        "AddressSites": 0,
+        "Rows": [
+          {
+            "Receiver": "this",
+            "Origin": "unknown",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "original_managed_texture_call",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "null",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_4_producer_return",
+          "pass_6_producer_return"
+        ],
+        "Stores": 2,
+        "AddressSites": 0,
+        "Rows": [
+          {
+            "Receiver": "this",
+            "Origin": "null",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          },
+          {
+            "Receiver": "this",
+            "Origin": "unresolved_texture_constructor",
+            "Writer": "method",
+            "Width": null,
+            "Height": null,
+            "Depth": null,
+            "Format": null
+          }
+        ]
+      }
+    ],
+    "original_spectrum_exact_allocation_signature_rows": [
+      {
+        "Slots": [
+          "pass_0_producer_return",
+          "pass_1_producer_return",
+          "pass_2_producer_return",
+          "pass_3_target",
+          "pass_5_producer_return",
+          "pass_6_target"
+        ],
+        "Api": "render_texture_constructor",
+        "Status": "exact_definition",
+        "Operands": [
+          {
+            "Type": "int32",
+            "Role": "width",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "height",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "depth",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_format",
+            "Role": "format",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_read_write",
+            "Role": "read_write",
+            "Origin": "int",
+            "Literal": 1
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_0_target"
+        ],
+        "Api": "render_texture_constructor",
+        "Status": "exact_definition",
+        "Operands": [
+          {
+            "Type": "int32",
+            "Role": "width",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "height",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "depth",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_format",
+            "Role": "format",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_read_write",
+            "Role": "read_write",
+            "Origin": "int",
+            "Literal": 1
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_1_target"
+        ],
+        "Api": "render_texture_constructor",
+        "Status": "exact_definition",
+        "Operands": [
+          {
+            "Type": "int32",
+            "Role": "width",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "height",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "depth",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_format",
+            "Role": "format",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "render_texture_read_write",
+            "Role": "read_write",
+            "Origin": "int",
+            "Literal": 1
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_4_producer_return",
+          "pass_6_producer_return"
+        ],
+        "Api": "texture_2d_constructor",
+        "Status": "exact_definition",
+        "Operands": [
+          {
+            "Type": "int32",
+            "Role": "width",
+            "Origin": "numeric_field",
+            "Literal": null
+          },
+          {
+            "Type": "int32",
+            "Role": "height",
+            "Origin": "unknown",
+            "Literal": null
+          },
+          {
+            "Type": "texture_format",
+            "Role": "other",
+            "Origin": "int",
+            "Literal": 20
+          },
+          {
+            "Type": "bool",
+            "Role": "mip_chain",
+            "Origin": "int",
+            "Literal": 0
+          },
+          {
+            "Type": "bool",
+            "Role": "linear",
+            "Origin": "int",
+            "Literal": 1
+          }
+        ]
+      }
+    ],
+    "original_spectrum_allocation_runtime_verified": false,
+    "original_spectrum_allocation_cfg_rows": [
+      {
+        "Slots": [
+          "pass_0_producer_return",
+          "pass_1_producer_return",
+          "pass_2_producer_return",
+          "pass_3_target",
+          "pass_5_producer_return",
+          "pass_6_target"
+        ],
+        "Status": "consensus",
+        "RelevantInstructions": 89,
+        "JoinInstructions": 4,
+        "Operands": [
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 0,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "unknown",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 1,
+            "EnumName": "Linear"
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_0_target"
+        ],
+        "Status": "consensus",
+        "RelevantInstructions": 26,
+        "JoinInstructions": 1,
+        "Operands": [
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 0,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "unknown",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 1,
+            "EnumName": "Linear"
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_1_target"
+        ],
+        "Status": "consensus",
+        "RelevantInstructions": 47,
+        "JoinInstructions": 2,
+        "Operands": [
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 0,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "unknown",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 1,
+            "EnumName": "Linear"
+          }
+        ]
+      },
+      {
+        "Slots": [
+          "pass_4_producer_return",
+          "pass_6_producer_return"
+        ],
+        "Status": "consensus",
+        "RelevantInstructions": 87,
+        "JoinInstructions": 3,
+        "Operands": [
+          {
+            "Origin": "numeric_field",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "numeric_expression",
+            "Literal": null,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 20,
+            "EnumName": "RGBAFloat"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 0,
+            "EnumName": "none"
+          },
+          {
+            "Origin": "constant",
+            "Literal": 1,
+            "EnumName": "none"
+          }
+        ]
+      }
+    ],
+    "original_spectrum_allocation_cfg_runtime_verified": false,
+    "original_spectrum_resource_field_runtime_verified": false,
+    "original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof": true,
+    "source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven": true,
+    "source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls": 0,
+    "source_local_cfg_next_own_ctor_Unity_Graphics_calls": 0,
+    "source_local_cfg_next_own_ctor_Unity_RenderTexture_calls": 0,
+    "source_local_cfg_actual_next_duplicate_stack_reference": 0,
+    "source_local_cfg_actual_next_comparison_consumer": 0,
+    "source_local_cfg_actual_next_runtime_reference_type_check": 0,
+    "source_local_cfg_actual_next_boxing_or_unboxing": 0,
+    "source_local_cfg_actual_next_unconditional_branch": 0,
+    "source_local_cfg_actual_next_other_method_call": 0,
+    "source_local_cfg_actual_next_multi_parameter_Shader_call": 0,
+    "source_local_cfg_typed_consumer_only_not_Material_or_pixel_proof": true,
+    "source_local_cfg_local_overwrite_boundaries": 0,
+    "source_local_cfg_path_existence_only_not_runtime_proof": true,
+    "exact_original_Material_renderer_assignment_verified": false,
+    "original_CB0_sampler_RT_binding_verified": false,
+    "actual_Unity_Shader_Find_executed": false,
+    "Adreno_water_pixels_verified": false,
+    "original_identifier_and_IL_exported": false
+  },
+  "cfg_summary": {
+    "rows": [
+      {
+        "JoinInstructions": 4,
+        "Operands": [
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": 0,
+            "Origin": "constant"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "unknown"
+          },
+          {
+            "EnumName": "Linear",
+            "Literal": 1,
+            "Origin": "constant"
+          }
+        ],
+        "RelevantInstructions": 89,
+        "Slots": [
+          "pass_0_producer_return",
+          "pass_1_producer_return",
+          "pass_2_producer_return",
+          "pass_3_target",
+          "pass_5_producer_return",
+          "pass_6_target"
+        ],
+        "Status": "consensus"
+      },
+      {
+        "JoinInstructions": 1,
+        "Operands": [
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": 0,
+            "Origin": "constant"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "unknown"
+          },
+          {
+            "EnumName": "Linear",
+            "Literal": 1,
+            "Origin": "constant"
+          }
+        ],
+        "RelevantInstructions": 26,
+        "Slots": [
+          "pass_0_target"
+        ],
+        "Status": "consensus"
+      },
+      {
+        "JoinInstructions": 2,
+        "Operands": [
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "none",
+            "Literal": 0,
+            "Origin": "constant"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "unknown"
+          },
+          {
+            "EnumName": "Linear",
+            "Literal": 1,
+            "Origin": "constant"
+          }
+        ],
+        "RelevantInstructions": 47,
+        "Slots": [
+          "pass_1_target"
+        ],
+        "Status": "consensus"
+      },
+      {
+        "JoinInstructions": 3,
+        "Operands": [
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_field"
+          },
+          {
+            "EnumName": "none",
+            "Literal": null,
+            "Origin": "numeric_expression"
+          },
+          {
+            "EnumName": "RGBAFloat",
+            "Literal": 20,
+            "Origin": "constant"
+          },
+          {
+            "EnumName": "none",
+            "Literal": 0,
+            "Origin": "constant"
+          },
+          {
+            "EnumName": "none",
+            "Literal": 1,
+            "Origin": "constant"
+          }
+        ],
+        "RelevantInstructions": 87,
+        "Slots": [
+          "pass_4_producer_return",
+          "pass_6_producer_return"
+        ],
+        "Status": "consensus"
+      }
+    ],
+    "runtime_verified": false
+  },
+  "limits": {
+    "original_runtime_pass_selection_verified": false,
+    "original_water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  },
+  "decision": "Preserve 4/4 CFG consensus: depth0 and Linear for three RTs, RGBAFloat/no mip/linear for Texture2D. Next bounded finite union at exact format operand and symbolic dimension leaf shape, no inferred active branch. Use result to choose an actual rendering experiment."
+}
