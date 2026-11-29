@@ -1,0 +1,122 @@
+name: GT Jammy runner container build network probe (NO EXPORT)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-jammy-network-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-jammy-network-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  isolate-jammy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - name: Probe exact official indexes on runner and same editor base
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/gt-jammy.XXXXXX")"
+          trap 'rm -rf "$work"' EXIT
+          cat > "$work/probe.sh" <<'PROBE'
+          #!/bin/bash
+          set -u
+          phase="$1"
+          if ! command -v curl >/dev/null; then
+            printf 'GT_NET phase=%s curl_missing=1\n' "$phase"
+            exit 2
+          fi
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          urls=(
+            archive.ubuntu.com/ubuntu/dists/jammy/InRelease
+            archive.ubuntu.com/ubuntu/dists/jammy-updates/InRelease
+            archive.ubuntu.com/ubuntu/dists/jammy-backports/InRelease
+            security.ubuntu.com/ubuntu/dists/jammy-security/InRelease
+          )
+          for scheme in http https; do
+            for i in "${!urls[@]}"; do
+              (
+                url="$scheme://${urls[$i]}"
+                rc=0
+                metrics="$(curl -q --silent --fail --connect-timeout 6 --max-time 12 \
+                  --output /dev/null --write-out 'http=%{http_code} remote=%{remote_ip} connect=%{time_connect} tls=%{time_appconnect} total=%{time_total}' \
+                  "$url" 2>/dev/null)" || rc=$?
+                printf 'GT_NET phase=%s url=%s rc=%s %s\n' "$phase" "$url" "$rc" "$metrics" > "$tmp/$scheme-$i"
+                if [[ "$scheme" == https ]] && { [[ "$rc" != 0 ]] || [[ "$metrics" != http=200\ * ]]; }; then
+                  touch "$tmp/https-fail-$i"
+                fi
+              ) &
+            done
+          done
+          wait
+          for scheme in http https; do
+            for i in "${!urls[@]}"; do
+              if [[ ! -s "$tmp/$scheme-$i" ]]; then
+                printf 'GT_NET phase=%s missing=%s-%s\n' "$phase" "$scheme" "$i"
+                exit 2
+              fi
+              cat "$tmp/$scheme-$i"
+            done
+          done
+          if compgen -G "$tmp/https-fail-*" >/dev/null; then exit 1; fi
+          exit 0
+          PROBE
+          bash -n "$work/probe.sh"
+          runner_rc=0
+          timeout 40s bash "$work/probe.sh" runner || runner_rc=$?
+          printf 'GT_NET_RUNNER_RC=%s\n' "$runner_rc"
+          base=unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          pull_rc=0
+          timeout 900s docker pull "$base" || pull_rc=$?
+          printf 'GT_NET_PULL_RC=%s\n' "$pull_rc"
+          if [[ "$pull_rc" != 0 ]]; then exit "$pull_rc"; fi
+          digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "$base")"
+          [[ "$digest" =~ @sha256:[a-f0-9]{64}$ ]]
+          printf 'GT_NET_BASE_DIGEST=%s\n' "$digest"
+          container_rc=0
+          timeout 50s docker run --rm --network bridge --entrypoint /bin/bash \
+            --mount "type=bind,source=$work/probe.sh,target=/tmp/gt-probe.sh,readonly" \
+            "$digest" /tmp/gt-probe.sh container || container_rc=$?
+          printf 'GT_NET_CONTAINER_RC=%s\n' "$container_rc"
+          cat > "$work/Dockerfile" <<'DOCKERFILE'
+          ARG BASE
+          FROM ${BASE} AS network-probe
+          USER root
+          COPY probe.sh /tmp/gt-probe.sh
+          RUN /bin/bash /tmp/gt-probe.sh build
+          FROM network-probe AS apt-probe
+          RUN find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) \
+                -exec sed -i \
+                  -e 's|http://archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' \
+                  -e 's|http://security.ubuntu.com/ubuntu|https://security.ubuntu.com/ubuntu|g' {} + && \
+              apt-get -o Acquire::Retries=0 -o Acquire::https::Timeout=20 \
+                -o Acquire::http::Timeout=20 -o APT::Update::Error-Mode=any update -qq && \
+              DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=0 \
+                -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20 \
+                install -y -qq --no-install-recommends \
+                libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth && \
+              test -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json && \
+              command -v vulkaninfo && command -v Xvfb && command -v xauth && \
+              rm -rf /var/lib/apt/lists/*
+          DOCKERFILE
+          build_rc=0
+          timeout 100s docker build --no-cache --pull=false --network=default --progress=plain \
+            --build-arg "BASE=$digest" --target network-probe \
+            --tag gt-jammy-network-probe:local "$work" || build_rc=$?
+          printf 'GT_NET_BUILD_RC=%s\n' "$build_rc"
+          apt_rc=not_run
+          if [[ "$build_rc" == 0 ]]; then
+            apt_rc=0
+            timeout 300s docker build --pull=false --network=default --progress=plain \
+              --build-arg "BASE=$digest" --target apt-probe \
+              --tag gt-jammy-apt-probe:local "$work" || apt_rc=$?
+          fi
+          printf 'GT_NET_APT_RC=%s\n' "$apt_rc"
+          printf 'Runner HTTPS rc: %s\n\nContainer HTTPS rc: %s\n\nBuild HTTPS rc: %s\n\nSigned apt setup rc: %s\n\nBase: %s\n' \
+            "$runner_rc" "$container_rc" "$build_rc" "$apt_rc" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          # Only a successful signed setup qualifies as environment readiness.
+          [[ "$build_rc" == 0 && "$apt_rc" == 0 ]]
