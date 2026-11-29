@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 from tools.gt_top_engine_full_candidate import audit
 class Full(unittest.TestCase):
@@ -9,6 +10,12 @@ class Full(unittest.TestCase):
         passes=[dict(mode=m,requested=n,admitted=n,rejected=0,duplicate=0,contained=n)
                 for m,n in zip(audit.PASS_MODES,audit.COUNTS)]
         return rows,passes
+    def test_missing_history_stops_before_source_export_preparation(self):
+        out={}
+        with patch('tools.gt_top_material_pass_routes.audit.load_history',side_effect=FileNotFoundError), patch.object(audit.prior,'prepare') as prep:
+            with self.assertRaises(FileNotFoundError):audit.stage(None,out)
+            prep.assert_not_called()
+        self.assertEqual(out['phase'],'authenticate_historical_route_receipt')
     def test_complete(self):
         r=audit.summarize(*self.fixture());self.assertEqual(r["status"],audit.STATUS)
         self.assertFalse(r["other_three_pass_runtime_pixels_verified"])

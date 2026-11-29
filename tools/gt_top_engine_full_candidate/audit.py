@@ -76,6 +76,9 @@ def stage(a,out):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records,translate
     from scripts.w1_recover_depth_passes import linked_program,stage_variants,variant_key
     from tools.gt_top_material_pass_routes import audit as cohort
+    out.update(phase="authenticate_historical_route_receipt")
+    historical=cohort.load_history()
+    out["historical_route_receipt_verified"]=True
     prior.prepare(a,out)
     out.update(status="INCONCLUSIVE",phase="full_source_route_assembly")
     p=a.draw_private;rc=json.loads((p/"engine-route-config.json").read_text())
@@ -88,12 +91,13 @@ def stage(a,out):
     packet,stats=keyword_routes(parsed,pairs,orphans,passes)
     need(len(packet)==4 and len(pairs)==33 and len(orphans)==8 and len(unique)==58 and
          tuple(len(r["routes"]) for r in packet)==COUNTS,"source_route_population")
-    historical=cohort.load_history()
     for k in ("source_exact_keyword_routes_by_pass","source_keyword_universe_size_by_pass","source_unmatched_vertex_keyword_sets_by_pass"):
         need(stats[k]==historical[k],"historical_route_shape")
     name_table=parsed["m_KeywordNames"]
     wrappers=[];full_keys=[];unity_keys=[];all_programs=set();reused=0;new_pairs=0
+    out.update(phase="assemble_paired_source_routes",completed_passes=0,source_pairs_reused=0,additional_source_pairs_recovered=0)
     for i,row in enumerate(packet):
+        out.update(assembling_pass=i,completed_pairs_in_pass=0)
         need((row["subshader"],row["pass"])==(0,i),"source_pass_identity")
         bodies={}
         for pair in pairs:
@@ -107,6 +111,7 @@ def stage(a,out):
                 item=next(x for x in rc["oracles"] if x["mask"]==m)
                 raw=(p/item["blob"]).read_bytes();need(draw.sha(raw)==item["sha"],"reused_oracle_hash")
                 bodies[active]=prior.body_only(witness.shader_body(raw.decode()));reused+=1
+                out.update(source_pairs_reused=reused,completed_pairs_in_pass=len(bodies))
                 continue
             with tempfile.TemporaryDirectory(prefix="gt-full-pair-",dir=a.out.parent) as td:
                 q=Path(td);dirs={}
@@ -121,14 +126,18 @@ def stage(a,out):
                 abi.combined_candidate(q,rows,pair,dirs)
                 bodies[active]=prior.body_only((q/"combined-explicit-wrapper.txt").read_text())
             new_pairs+=1
+            out.update(additional_source_pairs_recovered=new_pairs,completed_pairs_in_pass=len(bodies))
         wrappers.append(route_body(row,bodies,i))
         full_keys.append([list(sorted(r["enabled"])) for r in row["routes"]])
         unity_keys.append([list(k) for k in engine_route_keys(row,i)])
+        out["completed_passes"]=i+1
     need(reused==8 and new_pairs==25 and len(all_programs)<=58,"candidate_stage_population")
+    out.update(phase="compose_serialized_pass_states")
     raw=compose(parsed,passes,wrappers)
     out.update(phase="compile_exact_paired_entries",source_pairs_reused=reused,additional_source_pairs_recovered=new_pairs,
                distinct_paired_source_programs=len(all_programs),vertex_only_routes_retained=len(orphans))
     verify_entrypoints(raw,p,routes=full_keys)
+    out.update(phase="stage_exact_guid_candidate",compiled_original_route_entries=66)
     # Install ONLY into the disposable exact-source import project. Preserve
     # the original GUID, importer meta, material YAML and all other bytes.
     cfg=json.loads((p/"expected.json").read_text())

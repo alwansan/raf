@@ -1,0 +1,34 @@
+{
+  "run": 46217047993,
+  "job": 141203403589,
+  "head": "f71350ffe25bb51a06fefff1aa562a173672ca2a",
+  "conclusion": "failure",
+  "guard_run": 46217047838,
+  "guard_conclusion": "success",
+  "lint_run": 46217047825,
+  "lint_conclusion": "success",
+  "source_free_controls": 10,
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "failure_type": "FileNotFoundError",
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "full_source_route_assembly",
+    "production": false,
+    "same_export_stage_verified": true,
+    "status": "INCONCLUSIVE",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "workflow_inspection": {
+    "historical_receipt_present_in_git": true,
+    "expected_blob": "91c2bf852287739623ca50bfb717bb4e599840e6",
+    "historical_receipt_missing_from_sparse_checkout": true,
+    "exception_path_logged": false,
+    "unity_step_skipped": true
+  }
+}

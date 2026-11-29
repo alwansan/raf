@@ -6,6 +6,7 @@ on:
     branches: [feature/android-native-port]
     paths:
       - .github/workflows/raft-gt-top-engine-full-candidate.yml
+      - tools/gt_top_engine_full_candidate/**
 permissions:
   contents: read
 concurrency:
@@ -43,12 +44,16 @@ jobs:
             tools/gt_top_engine_route_instance
             tools/gt_top_engine_full_candidate
             tools/gt_top_material_pass_routes
+            clients/GT/evidence/20261113_original_921_routes_layout_parameters.json
       - name: Check disk budget and synthetic original/export parity tests
         run: |
           set -euo pipefail
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0 numpy==2.2.6
           python3 -m py_compile tools/gt_top_resource_closure/selected_original_draw.py tools/gt_top_resource_closure/selected_array_causal.py tools/gt_top_resource_closure/selected_array_basis.py tools/gt_top_resource_closure/selected_stage_provider.py tools/gt_top_resource_closure/selected_probe_context.py tools/gt_top_resource_closure/selected_forward_context.py
+          # Fail before pulling the editor or staging original assets if the pinned evidence is absent.
+          test "$(git hash-object clients/GT/evidence/20261113_original_921_routes_layout_parameters.json)" = 91c2bf852287739623ca50bfb717bb4e599840e6
+          python3 -B -c 'from tools.gt_top_material_pass_routes.audit import load_history; load_history(); print("GT_FULL_CANDIDATE_HISTORY_PIN_VERIFIED=1")'
           python3 -B -m unittest discover -s tools/gt_top_engine_full_candidate -p 'test_*.py' -v
           python3 -B -m unittest discover -s tools/gt_top_engine_route_instance -p 'test_*.py' -v
           python3 -B -m unittest discover -s tools/gt_top_engine_route_selfmask -p 'test_*.py' -v
