@@ -23,7 +23,8 @@ public static partial class SelectedArrayUnity {
    public int[] clone_color_saved_bits,fresh_color_saved_bits,vector_saved_bits;
  }
  [Serializable] public class SetterRow {
-   public ColorPath color_path;
+   // Unity inline serializable classes do not reliably encode null. Explicit cardinality.
+   public List<ColorPath> color_paths=new List<ColorPath>();
    public int material_index,number_index;
    public bool original_unchanged;
    public int[] clone_initial,clone_after_set,fresh_after_set,original_after,clone_after_restore,
@@ -196,7 +197,7 @@ public static partial class SelectedArrayUnity {
      p.fresh_after_set=SharedTypedBits(fresh,num,row.property_type);
      if(row.property_type=="Color"){
        er.checkpoint="color_path_getters";
-       var q=new ColorPath();p.color_path=q;
+       var q=new ColorPath();
        q.original_vector=SharedBits4(mat.GetVector(num.name));
        q.clone_color_vector=SharedBits4(clone.GetVector(num.name));
        q.fresh_color_vector=SharedBits4(fresh.GetVector(num.name));
@@ -215,6 +216,7 @@ public static partial class SelectedArrayUnity {
        q.vector_saved_state=vectorSaved.serialized_state;q.vector_saved_bits=vectorSaved.serialized_bits;
        q.color32_prediction=SharedBitsColor((Color)(Color32)new Color(v[0],v[1],v[2],v[3]));
        guard("identity_after_color_path_vector");
+       p.color_paths.Add(q);
      }
      er.checkpoint="setter_clone_restore";
      SharedSetTyped(clone,num,row.property_type,p.clone_initial);guard("identity_after_clone_restore");

@@ -402,11 +402,15 @@ def color_path_summary(cfg,er):
         counts=Counter();rgb=Counter();alpha=Counter();saved=Counter()
         for s in phase["setter_rows"]:
             i,j=s["material_index"],s["number_index"];r=observed[(i,j)];n=mats[i]["numbers"][j]
+            paths=s.get("color_paths")
+            need(type(paths) is list,"color_path_list_schema")
             if r["property_type"]!="Color":
-                need(s.get("color_path") in (None,{}),"color_path_population")
+                need(len(paths)==0,"color_path_unexpected_noncolor")
+                counts["noncolor_empty_lists"]+=1
                 continue
-            bits=n["source_bits"];q=s["color_path"]
-            need(type(q) is dict and bit_array(bits,4),"color_path_population")
+            need(len(paths)==1,"color_path_color_cardinality")
+            bits=n["source_bits"];q=paths[0]
+            need(type(q) is dict and bit_array(bits,4),"color_path_bits_schema")
             for k in ("original_vector","clone_color_vector","fresh_color_vector","vector_color","vector_vector","color32_prediction"):
                 need(bit_array(q[k],4),"color_path_bits")
             for k in ("clone_color","fresh_color","vector"):
@@ -437,7 +441,8 @@ def color_path_summary(cfg,er):
                 (rgb if index<3 else alpha)[ulp_bucket(a,b)]+=1
         need(counts["rows"]==counts["mismatch_rows"]+counts["control_rows"] and
             counts["mismatch_rows"]>0 and counts["control_rows"]>0 and
-            sum(rgb.values())==3*counts["mismatch_rows"] and sum(alpha.values())==counts["mismatch_rows"],"color_path_population")
+            sum(rgb.values())==3*counts["mismatch_rows"] and sum(alpha.values())==counts["mismatch_rows"] and
+            counts["rows"]+counts["noncolor_empty_lists"]==len(phase["setter_rows"]),"color_path_count_conservation")
         phases.append(dict(name=phase["name"],counts=dict(counts),rgb_ulp=dict(rgb),alpha_ulp=dict(alpha),saved_states=dict(saved)))
     stable=all({k:v for k,v in p.items() if k!="name"}=={k:v for k,v in phases[0].items() if k!="name"} for p in phases)
     return dict(status=COLOR_STATUS if stable else "INCONCLUSIVE_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS",
@@ -529,7 +534,10 @@ def verify(a,out):
             legacy_strict_gate_passed=False,shared_array_runtime_pptr_correction_verified=False,
             runtime_numeric_repair_verified=False,production_admission_blocked=True)
     need(out["status"]==KEYWORD_STATUS,"color_prior_gate")
-    out.update(color_path_summary(sc,er))
+    color_result=color_path_summary(sc,er)
+    need(all(p["counts"]["mismatch_rows"]==8 and p["counts"]["control_rows"]==1 and
+        p["counts"]["noncolor_empty_lists"]==2 for p in color_result["color_path_phase_counts"]),"color_path_prior_population")
+    out.update(color_result)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -548,7 +556,7 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","color_prior_gate","color_path_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")

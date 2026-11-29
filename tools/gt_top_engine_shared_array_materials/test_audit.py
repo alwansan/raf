@@ -212,7 +212,7 @@ class Shared(unittest.TestCase):
                        color32_prediction=[0]*4)
                 for k in ("clone_color","fresh_color","vector"):
                     q[k+"_saved_state"]="exact_entry";q[k+"_saved_bits"]=bits.copy()
-                s["color_path"]=q
+                s["color_paths"]=[q]
         return c,e
     def test_color_path_and_ulp(self):
         c,e=self.color_fixture();r=audit.color_path_summary(c,e)
@@ -220,16 +220,33 @@ class Shared(unittest.TestCase):
         self.assertEqual(r["color_path_phase_counts"][0]["rgb_ulp"],{"1_ulp":1,"exact":2})
         self.assertFalse(r["runtime_numeric_repair_verified"])
     def test_color_path_missing(self):
-        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_path"]=None
+        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_paths"]=[]
         with self.assertRaises(ValueError):audit.color_path_summary(c,e)
     def test_color_path_bad_saved(self):
-        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_path"]["vector_saved_bits"]=[]
+        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_paths"][0]["vector_saved_bits"]=[]
         with self.assertRaises(ValueError):audit.color_path_summary(c,e)
     def test_color_path_unstable(self):
-        c,e=self.color_fixture();e["phases"][1]["setter_rows"][0]["color_path"]["vector_color"][0]+=1
+        c,e=self.color_fixture();e["phases"][1]["setter_rows"][0]["color_paths"][0]["vector_color"][0]+=1
         self.assertNotEqual(audit.color_path_summary(c,e)["status"],audit.COLOR_STATUS)
     def test_ulp_signed_and_nonfinite(self):
         self.assertEqual(audit.ulp_bucket(0,-2**31),"signed_zero")
         self.assertEqual(audit.ulp_bucket(-1082130432,-1082130431),"1_ulp")
         self.assertEqual(audit.ulp_bucket(0,0x7f800000),"nonfinite")
+    def test_color_path_list_schema(self):
+        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_paths"]=None
+        with self.assertRaisesRegex(ValueError,"color_path_list_schema"):audit.color_path_summary(c,e)
+    def test_color_path_duplicate(self):
+        c,e=self.color_fixture();s=e["phases"][0]["setter_rows"][0];s["color_paths"]*=2
+        with self.assertRaisesRegex(ValueError,"color_path_color_cardinality"):audit.color_path_summary(c,e)
+    def test_noncolor_path_must_be_empty(self):
+        c,e=self.color_fixture()
+        for phase in e["phases"]:
+            r=deepcopy(phase["numbers"][0]);r.update(material_index=0,number_index=1,property_type="Float")
+            phase["numbers"].append(r)
+            s=deepcopy(phase["setter_rows"][0]);s.update(number_index=1,color_paths=[])
+            phase["setter_rows"].append(s)
+        c["materials"][0]["numbers"].append({"source_bits":[0]})
+        self.assertEqual(audit.color_path_summary(c,e)["color_path_phase_counts"][0]["counts"]["noncolor_empty_lists"],1)
+        e["phases"][0]["setter_rows"][-1]["color_paths"]=[{}]
+        with self.assertRaisesRegex(ValueError,"color_path_unexpected_noncolor"):audit.color_path_summary(c,e)
 if __name__=="__main__":unittest.main()
