@@ -47,6 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B tools/gt_spectrum_vertex_matrix_raster/verify.py --selftest
+          python3 -B tools/gt_spectrum_vertex_matrix_raster/stage.py --selftest
           bash -n tools/gt_spectrum_vertex_matrix_raster/private-editor.sh
           python3 -m unittest discover -s tests -p test_gt_spectrum_private_unity_project.py -v
           python3 -m unittest discover -s tests -p test_gt_spectrum_private_stage_buffer_isolation.py -v

@@ -1,0 +1,47 @@
+{
+  "run_id": 46288363377,
+  "execution_head": "12818d557c4ef3d0ce0af69361701e40086b8df6",
+  "conclusion": "failure_pre_editor_source_slot_parser",
+  "runner_guard": 46288363294,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46288363313,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 3,
+  "source_owner_and_pair_staging_success": true,
+  "observed_raster_rows": 0,
+  "editor_executed": false,
+  "observations": [
+    {
+      "job": 141426059429,
+      "variant": 0,
+      "conclusion": "failure",
+      "failure_phase": "stage_before_editor",
+      "failure_category": "unsupported_array_slot",
+      "artifact": {
+        "id": 15320876999,
+        "size_bytes": 560,
+        "github_reported_digest": "sha256:fdc9fbf153882b7eb19306840755e1f0ccef57a5b310bd07d26bdcde74f11fd9",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141426323111,
+      "variant": 1,
+      "conclusion": "failure",
+      "failure_phase": "stage_before_editor",
+      "failure_category": "unsupported_array_slot",
+      "artifact": {
+        "id": 15321267022,
+        "size_bytes": 560,
+        "github_reported_digest": "sha256:5489eb2d189dd91e7cb268947408a779bafa7639421bba62051b7f5922cf5ec6",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "original_runtime_cb_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
