@@ -1,0 +1,20 @@
+{
+  "run": 46223698205,
+  "job": 141223865329,
+  "head": "3f32e27e3ba56ae8092a671496c1c58eb4281b09",
+  "conclusion": "failure",
+  "guard_run": 46223698164,
+  "guard_conclusion": "success",
+  "lint_run": 46223698190,
+  "lint_conclusion": "success",
+  "status": "INCONCLUSIVE_TEST_IMPORT",
+  "failed_step": "Validate synthetic projection and inventory controls",
+  "failure_type": "SyntaxError",
+  "source_free_test_module_import_failed": true,
+  "source_analysis_started": false,
+  "source_assets_checkout_performed": false,
+  "verified_test_fixture_error": "Python reserved word pass used as dict keyword argument in two test fixtures",
+  "original_stage_sharing_verified": false,
+  "production": false,
+  "XAPK": false
+}

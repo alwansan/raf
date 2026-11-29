@@ -123,7 +123,7 @@ def run(a,out):
     # All exact source passes retained. Only compare unpaired vertex variants
     # against the eight *same-pass* authenticated fragment variants.
     out["phase"]="source_keyword_projection"
-    observations=[];projected=[];removed_sets=[];used=set();sig_ok=0;compiled=0
+    observations=[];projected=[];removed_sets=[];used=set();fs_programs=set();sig_ok=0;compiled=0
     for o in orphans:
         q=projection(o,pairs,names);p=q["candidate"];removed=q["removed"]
         row=dict(projection=q["kind"],same_scope_fragments=q["same_scope"],nearest_count=q["nearest"],
@@ -131,7 +131,8 @@ def run(a,out):
                  other_removed_bit_count=len(removed-PUBLIC_ENGINE_BITS),signature_compatible=False,
                  private_combined_candidate_compiled=False)
         if p is not None:
-            projected.append(p);removed_sets.append(removed);used.add(p["fs"]["program_ref"])
+            projected.append(p);removed_sets.append(removed)
+            fs=p["fs"];used.add((fs["player_bucket"],fs["bucket_ordinal"]));fs_programs.add(fs["program_ref"])
             vs=unique[o["variant"]["program_ref"]]["source_code"];fs=unique[p["fs"]["program_ref"]]["source_code"]
             try:
                 row["compatible_original_fragment_varying_records"]=verify_varyings(vs,fs)
@@ -144,7 +145,7 @@ def run(a,out):
                         counts=compile_candidate(Path(td),o,p,passes,table,unique)
                     row.update(private_combined_candidate_compiled=True,parameter_records_verified=2,
                                named_constant_buffer_offsets_verified=counts["named_constant_buffer_reflected_offsets_verified"],
-                               original_varying_records_verified=counts["original_variant_stages_with_parameter_records"])
+                               original_varying_records_verified=counts["original_vertex_fragment_varying_records_matched"])
                     compiled+=1
                 except (ValueError,RuntimeError,OSError,KeyError,TypeError) as e:
                     row["candidate_compile_failure_type"]=type(e).__name__
@@ -155,7 +156,7 @@ def run(a,out):
                projection_population=dict(Counter(x["projection"] for x in observations)),
                unique_one_bit_projected_candidates=len(projected),one_common_removed_keyword=one_rule,
                common_public_engine_bits=sorted(removed_sets[0]&PUBLIC_ENGINE_BITS) if one_rule else [],
-               one_to_one_eight_fragment_projection=all_exact,original_signature_compatible_candidates=sig_ok,
+               one_to_one_eight_fragment_projection=all_exact,distinct_projected_fragment_programs=len(fs_programs),original_signature_compatible_candidates=sig_ok,
                combined_candidate_pairs_compiled=compiled,combined_candidate_entries_compiled=compiled*2,
                all_eight_source_derived_candidate_pairs_feasible=all_exact and sig_ok==compiled==8,
                original_stage_sharing_verified=False,original_missing_fragment_program_recovered=False,

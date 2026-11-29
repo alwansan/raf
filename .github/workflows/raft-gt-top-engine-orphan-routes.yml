@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0 numpy==2.2.6
           test "$(git hash-object clients/GT/evidence/20261113_original_921_routes_layout_parameters.json)" = 91c2bf852287739623ca50bfb717bb4e599840e6
+          python3 -m py_compile tools/gt_top_engine_orphan_routes/audit.py tools/gt_top_engine_orphan_routes/test_audit.py
           python3 -B -m unittest discover -s tools/gt_top_engine_orphan_routes -p 'test_*.py' -v
           python3 -B -m unittest discover -s tests -p 'test_gt_original_921_all_variants.py' -v
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

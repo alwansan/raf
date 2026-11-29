@@ -4,9 +4,9 @@ class Orphans(unittest.TestCase):
     def v(self,bits,bucket=0,tier=0):
         return dict(player_bucket=bucket,original_variant_metadata=dict(m_KeywordIndices=bits,m_ShaderHardwareTier=tier))
     def p(self,bits,bucket=0,tier=0,pass_id=0):
-        return dict(subshader=0,pass=pass_id,fs=self.v(bits,bucket,tier))
+        return {"subshader":0,"pass":pass_id,"fs":self.v(bits,bucket,tier)}
     def orphan(self,bits):
-        return dict(subshader=0,pass=0,variant=self.v(bits))
+        return {"subshader":0,"pass":0,"variant":self.v(bits)}
     def check(self,bits,fs):
         return audit.projection(self.orphan(bits),fs,["A","B","C"])
     def test_unique_subset(self):
