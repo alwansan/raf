@@ -1,0 +1,32 @@
+name: RAFT isolated historical build 112 lifecycle observation
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-release-lifecycle.yml'
+      - 'qa/old_release_lifecycle.py'
+permissions:
+  contents: read
+jobs:
+  observe-lifecycle:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check lifecycle evidence controls
+        run: |
+          python3 -m venv "$RUNNER_TEMP/raft-lifecycle-venv"
+          "$RUNNER_TEMP/raft-lifecycle-venv/bin/python" -m pip -q install Pillow==11.3.0
+          "$RUNNER_TEMP/raft-lifecycle-venv/bin/python" -c 'import sys; sys.path.insert(0,"qa"); import old_release_lifecycle as p; p.self_test()'
+      - name: Admit release and observe Home and normal return
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QA_STARTUP_OBSERVATION: 'true'
+          QA_VISUAL_OBSERVATION: 'true'
+          QA_LIFECYCLE_OBSERVATION: 'true'
+        run: |
+          export PATH="$RUNNER_TEMP/raft-lifecycle-venv/bin:$PATH"
+          bash qa/old_obb_guest.sh

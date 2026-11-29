@@ -254,6 +254,9 @@ def full(obb):
         before = visual.baseline()
         observe()
         visual.observe(before)
+        if __import__("os").environ.get("QA_LIFECYCLE_OBSERVATION") == "true":
+            import old_release_lifecycle as lifecycle
+            lifecycle.observe()
     else:
         observe()
 
