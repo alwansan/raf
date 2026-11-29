@@ -1,0 +1,102 @@
+{
+  "run": 46211148084,
+  "job": 141184910476,
+  "head": "f895dbc1e6964e7a8fccdba119191e9fd7d4b5f2",
+  "conclusion": "failure",
+  "guard_run": 46211148034,
+  "guard_conclusion": "success",
+  "lint_run": 46211147892,
+  "lint_conclusion": "success",
+  "source_free_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "complete",
+    "production": false,
+    "same_export_stage_verified": true,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "baseline_context_restored": true,
+    "editor_controls": {
+      "captures": 108,
+      "run_id": "46211148084-1",
+      "shader_errors": 0,
+      "source_keyword_projection_empty": true,
+      "typed_clones": 9,
+      "unchanged_material_keywords": true
+    },
+    "editor_phase": "complete",
+    "lightmap_control_changed": true,
+    "original_game_runtime_verified": false,
+    "phase": "authenticate",
+    "production": false,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "scenarios": [
+      {
+        "distinguished_other_oracles": 4,
+        "exact_repeat_views": 3,
+        "lightmap_macro": false,
+        "marker_paired": true,
+        "marker_vertex_fragment_agree": true,
+        "matching_oracle_count": 4,
+        "scenario": "baseline",
+        "selected_oracle_unique": false,
+        "selected_oracle_within_1_div_255": true,
+        "visible_views": 3
+      },
+      {
+        "distinguished_other_oracles": 4,
+        "exact_repeat_views": 3,
+        "lightmap_macro": true,
+        "marker_paired": true,
+        "marker_vertex_fragment_agree": true,
+        "matching_oracle_count": 4,
+        "scenario": "lightmap",
+        "selected_oracle_unique": false,
+        "selected_oracle_within_1_div_255": true,
+        "visible_views": 3
+      },
+      {
+        "distinguished_other_oracles": 4,
+        "exact_repeat_views": 3,
+        "lightmap_macro": false,
+        "marker_paired": true,
+        "marker_vertex_fragment_agree": true,
+        "matching_oracle_count": 4,
+        "scenario": "restored",
+        "selected_oracle_unique": false,
+        "selected_oracle_within_1_div_255": true,
+        "visible_views": 3
+      }
+    ],
+    "source_original_program_selection_isolated_verified": false,
+    "source_route_changed": true,
+    "status": "INCONCLUSIVE_ORIGINAL_DERIVED_ENGINE_ROUTE_DRAW",
+    "white_mesh_repair_verified": false
+  }
+}
