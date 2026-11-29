@@ -53,6 +53,7 @@ jobs:
             tools/gt_top_engine_export_transaction
             tools/gt_top_engine_projected_cohort
             clients/GT/sessions/20261129-top-material-engine-context/actual-46235506238.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46236972825.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46234668472.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46233912615.json
             tools/gt_top_engine_vertexlight_slots

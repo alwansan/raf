@@ -17,6 +17,7 @@ from tools.gt_top_resource_closure import selected_original_draw as draw
 from scripts.gt_install_original_particle108 import traced_shader
 from scripts.b45_install_original_blur import check_safe_ancestors
 from scripts import gt_material_route_values as values
+from scripts import gt_particle108_local_texture_document as native
 from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 from scripts import t3_audit_exported_material_programs as quality
 from tools.gt_shader_fanout import audit as fanout
@@ -50,18 +51,42 @@ def slot(before,after,owner,export_guid,source,trace):
     need(src==key,"typed_source_edge")
     return "typed_exact",(key,exp,kind,cls)
 
+def typed_material(body,lexical):
+    # Graph traversal deliberately uses BaseLoader (all scalars are strings).
+    # Reparse the SAME class21 body using the proven numeric YAML reader;
+    # do not coerce arbitrary strings or weaken the existing pointer checks.
+    need(fanout.document(body,21)==lexical,"cohort_lexical_document_drift")
+    tree=native.strict_mapping(body)
+    need(set(tree)=={"Material"} and type(tree["Material"]) is dict,"cohort_typed_document_root")
+    return tree["Material"]
+
 def material_row(source_mat,actual,owner,export_guid,source,trace):
     c=Counter()
+    # Distinguish unreadable source/export schemas from a real value drift.
+    source_ok=export_ok=False
     try:
-        counts=values.compare(source_mat,actual);value_status="exact"
-        c.update({"value_"+k:v for k,v in counts.items()})
-    except values.Mismatch:value_status="drift"
-    except Exception:value_status="unproven"
+        values.normalize(source_mat);source_ok=True
+    except (values.Unproven,ValueError,TypeError,KeyError,OverflowError):
+        c["source_values_schema_unproven"]+=1
     try:
-        before=normalize_texenvs(source_mat["m_SavedProperties"]["m_TexEnvs"])
-        after=normalize_texenvs(actual["m_SavedProperties"]["m_TexEnvs"],exported=True)
-    except Exception:
+        values.normalize(actual,exported=True);export_ok=True
+    except (values.Unproven,ValueError,TypeError,KeyError,OverflowError):
+        c["export_values_schema_unproven"]+=1
+    value_status="unproven"
+    if source_ok and export_ok:
+        c["numeric_value_schema_pairs"]+=1
+        try:
+            counts=values.compare(source_mat,actual);value_status="exact"
+            c.update({"value_"+k:v for k,v in counts.items()})
+        except values.Mismatch:value_status="drift"
+    before=after=None
+    try:before=normalize_texenvs(source_mat["m_SavedProperties"]["m_TexEnvs"])
+    except (ValueError,TypeError,KeyError,OverflowError):c["source_texenv_schema_unproven"]+=1
+    try:after=normalize_texenvs(actual["m_SavedProperties"]["m_TexEnvs"],exported=True)
+    except (ValueError,TypeError,KeyError,OverflowError):c["export_texenv_schema_unproven"]+=1
+    if before is None or after is None:
         return dict(values=value_status,slots="schema_unproven",counts=dict(c)),[]
+    c["numeric_texenv_schema_pairs"]+=1
     c["source_slots"]=len(before);c["export_slots"]=len(after)
     c["missing_slots"]=len(before.keys()-after.keys());c["extra_slots"]=len(after.keys()-before.keys())
     edges=[]
@@ -96,6 +121,11 @@ def census(a,candidates,graphs,mats,b02):
     for g,f in mats.values():wanted[g].add(f)
     actual=graph.actual_docs(a.project,wanted)
     need(len(actual)==41 and set(actual)==set(mats.values()) and all(x[0]==21 for x in actual.values()),"cohort_material_docs")
+    index=resources.file_index(a.project,set(wanted))
+    need(set(index)==set(wanted),"cohort_material_index")
+    selected=tuple(json.loads(a.plan.read_text())["material"])
+    need(selected in mats,"cohort_selected_material")
+    selected_control=False;typed_reads=0
     sources={}
     for matkey,rkey,keys,tree in candidates:
         if rkey not in graphs:continue
@@ -109,7 +139,18 @@ def census(a,candidates,graphs,mats,b02):
         # Reauthenticate exact Material owner before comparing typed values.
         original=source.obj(key,"Material").read_typetree(check_read=False)
         need(original==sources[key],"cohort_material_source_drift")
-        dest=mats[key];row,linked=material_row(original,actual[dest][1],key[0],dest[0],source,trace)
+        dest=mats[key]
+        # Exact class21 anchor and GUID from the same graph, never a guessed path.
+        body=resources.document(index[dest[0]][0],dest[1],21)
+        typed=typed_material(body,actual[dest][1]);typed_reads+=1
+        row,linked=material_row(original,typed,key[0],dest[0],source,trace)
+        if key==selected:
+            rc=row["counts"]
+            selected_control=(row["values"]==row["slots"]=="exact" and
+                rc.get("source_slots")==rc.get("export_slots")==6 and
+                rc.get("slot_null_exact")==2 and rc.get("slot_typed_exact")==4 and
+                rc.get("class_187_slots")==1 and rc.get("class_28_slots")==3)
+            need(selected_control,"cohort_selected_numeric_control")
         for k in ("values","slots"):
             label=k+"_"+row[k];counts[label]+=1;weighted[label]+=freq[key]
         slot_counts.update(row["counts"]);edges.update(linked)
@@ -128,7 +169,12 @@ def census(a,candidates,graphs,mats,b02):
     # Counts include aliases as observed edge identities; a single source
     # linked with different kind/target is explicitly reported, not merged.
     need(sum(tc.values())==len(edges),"resource_count_conservation")
+    need(typed_reads==41 and selected_control and len(edges)>=4 and len(resource_files)>0,"cohort_numeric_read_coverage")
     safe=dict(material_classifications=dict(counts),renderer_weighted_classifications=dict(weighted),
+        exact_typed_material_documents=typed_reads,selected_six_slot_numeric_positive_control=selected_control,
+        numeric_value_schema_pairs=slot_counts["numeric_value_schema_pairs"],
+        numeric_texenv_schema_pairs=slot_counts["numeric_texenv_schema_pairs"],
+        previous_lexical_only_census_not_accepted_as_numeric=True,
         material_slot_counts=dict(slot_counts),linked_slot_class_counts=dict(classes),
         unique_typed_texture_edge_identities=len(edges),unique_original_texture_objects=len(by_source),
         source_texture_target_alias_conflicts=sum(len(v)>1 for v in by_source.values()),
@@ -145,6 +191,11 @@ def stage(a,out):
     need(history["run"]==46235506238 and history["head"]=="b742ea440c0b686ecc1f745bb238254b8267d001" and
          history["status"]==add_gate.STATUS and history["forwardadd_stage_identity_verified"] is True and
          history["isolated_full_projected_vertexlight_verified"] is False,"prior_projected_add_receipt")
+    previous=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46236972825.json").read_text())
+    need(previous["run"]==46236972825 and previous["head"]=="ebfbe24f48905a4a0729ddf7342f2e30540a0b26" and
+        previous["exact_graphs_during"]==855 and previous["original_dummy_restored_after_transaction"] is True and
+        previous["resource_census"]["material_classifications"]=={"slots_schema_unproven":41,"values_unproven":41} and
+        previous["resource_census"]["unique_typed_texture_edge_identities"]==0,"prior_lexical_census_receipt")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="same_export_graph_preflight")
     p=check_safe_ancestors(a.draw_private);project=check_safe_ancestors(a.project)
@@ -217,8 +268,13 @@ def verify(a,out):
          ("full_reference_census_unchanged","actual_export_shader_guid_preserved","actual_export_shader_dummy_replaced_in_transaction",
           "original_dummy_restored_after_transaction","production_admission_blocked")),"transaction_receipt")
     rc=x["resource_census"]
-    need(x["resource_files_and_metas_unchanged"]==rc["physical_resource_files_and_metas"] and
-         sum(rc["physical_target_classifications"].values())==rc["unique_typed_texture_edge_identities"] and
+    need(x["resource_files_and_metas_unchanged"]==rc["physical_resource_files_and_metas"]>0 and
+         rc["exact_typed_material_documents"]==41 and rc["selected_six_slot_numeric_positive_control"] is True and
+         rc["previous_lexical_only_census_not_accepted_as_numeric"] is True and
+         1<=rc["numeric_value_schema_pairs"]<=41 and 1<=rc["numeric_texenv_schema_pairs"]<=41 and
+         rc["numeric_value_schema_pairs"]==41-rc["material_classifications"].get("values_unproven",0) and
+         rc["numeric_texenv_schema_pairs"]==41-rc["material_classifications"].get("slots_schema_unproven",0) and
+         sum(rc["physical_target_classifications"].values())==rc["unique_typed_texture_edge_identities"]>=4 and
          rc["all_cohort_texture_payloads_verified"] is False and x["original_stage_sharing_verified"] is False,"resource_census_receipt")
     out.update(x,status=STATUS,same_candidate_isolated_Unity_import_verified=True,production=False,
                original_game_runtime_verified=False,white_mesh_repair_verified=False,android_device=False,XAPK=False)
@@ -243,7 +299,9 @@ def main():
                       "actual_export_candidate_profile","cohort_rollback_drift","same_candidate_editor_gate","transaction_candidate_binding","transaction_receipt",
                       "prior_projected_add_receipt","typed_source_edge","cohort_material_docs","cohort_material_binding","cohort_source_material_drift",
                       "cohort_source_population","cohort_material_source_drift","cohort_count_conservation","resource_count_conservation",
-                      "resource_shader_alias","resource_bytes_changed","resource_census_receipt"):
+                      "resource_shader_alias","resource_bytes_changed","resource_census_receipt",
+                      "cohort_lexical_document_drift","cohort_typed_document_root","cohort_material_index",
+                      "cohort_selected_material","cohort_selected_numeric_control","cohort_numeric_read_coverage","prior_lexical_census_receipt"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_PROJECTED_COHORT "+json.dumps(out,sort_keys=True))

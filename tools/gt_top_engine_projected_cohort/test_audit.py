@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 from types import SimpleNamespace
 from tools.gt_top_engine_projected_cohort import audit
 
@@ -54,4 +55,71 @@ class Cohort(unittest.TestCase):
     def test_value_and_slot_schema_separate(self):
         row,edges=audit.material_row({},{},"source.assets","3"*32,Source(),{})
         self.assertEqual(row["values"],"unproven");self.assertEqual(row["slots"],"schema_unproven");self.assertEqual(edges,[])
+    def numeric_fixture(self):
+        uv=dict(m_Scale=dict(x=1.,y=1.),m_Offset=dict(x=0.,y=0.))
+        source=dict(m_SavedProperties=dict(m_Floats=[("_Gloss",.5)],m_Ints=[("_Mode",1)],
+            m_Colors=[("_Tint",dict(r=.25,g=.5,b=.75,a=1.))],
+            m_TexEnvs=[("_Main",dict(m_Texture=dict(m_FileID=0,m_PathID=3),**uv)),
+                ("_Null",dict(m_Texture=dict(m_FileID=0,m_PathID=0),**uv))]))
+        body="""
+Material:
+  m_SavedProperties:
+    m_Floats: {_Gloss: 0.5}
+    m_Ints: {_Mode: 1}
+    m_Colors: {_Tint: {r: 0.25, g: 0.5, b: 0.75, a: 1}}
+    m_TexEnvs:
+      _Main:
+        m_Texture: {fileID: 2800000, guid: 11111111111111111111111111111111, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Null:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+"""
+        return source,body,audit.fanout.document(body,21)
+    def test_lexical_loader_negative_and_numeric_positive(self):
+        src,body,lex=self.numeric_fixture();_,_,trace=self.fixture()
+        bad,_=audit.material_row(src,lex,"source.assets","3"*32,Source(),trace)
+        self.assertEqual((bad["values"],bad["slots"]),("unproven","schema_unproven"))
+        typed=audit.typed_material(body,lex)
+        row,edges=audit.material_row(src,typed,"source.assets","3"*32,Source(),trace)
+        self.assertEqual((row["values"],row["slots"]),("exact","exact"))
+        self.assertEqual(row["counts"]["slot_typed_exact"],1)
+        self.assertEqual(row["counts"]["slot_null_exact"],1)
+        self.assertEqual(len(edges),1)
+        self.assertEqual(row["counts"]["numeric_value_schema_pairs"],1)
+        self.assertEqual(row["counts"]["numeric_texenv_schema_pairs"],1)
+    def test_same_body_required(self):
+        _,body,lex=self.numeric_fixture()
+        with self.assertRaises(ValueError):audit.typed_material(body.replace("0.5","0.6"),lex)
+    def test_duplicate_key_rejected(self):
+        _,body,_=self.numeric_fixture()
+        with self.assertRaises(ValueError):
+            audit.typed_material(body.replace("_Gloss: 0.5","_Gloss: 0.5, _Gloss: 0.6"),{})
+    def test_true_value_drift_is_not_schema_failure(self):
+        src,body,_=self.numeric_fixture();_,_,trace=self.fixture()
+        body=body.replace("_Gloss: 0.5","_Gloss: 0.6")
+        row,_=audit.material_row(src,audit.typed_material(body,audit.fanout.document(body,21)),
+            "source.assets","3"*32,Source(),trace)
+        self.assertEqual(row["values"],"drift")
+        self.assertEqual(row["counts"]["numeric_value_schema_pairs"],1)
+        self.assertEqual(row["slots"],"exact")
+    def test_numeric_texenv_drift_distinguished(self):
+        src,body,_=self.numeric_fixture();_,_,trace=self.fixture()
+        body=body.replace("m_Scale: {x: 1, y: 1}","m_Scale: {x: 2, y: 1}",1)
+        row,_=audit.material_row(src,audit.typed_material(body,audit.fanout.document(body,21)),
+            "source.assets","3"*32,Source(),trace)
+        self.assertEqual(row["values"],"exact")
+        self.assertEqual(row["slots"],"not_all_exact")
+        self.assertEqual(row["counts"]["slot_uv_drift"],1)
+    def test_no_numeric_string_coercion(self):
+        src,body,_=self.numeric_fixture();_,_,trace=self.fixture()
+        body=body.replace("_Gloss: 0.5",'_Gloss: "0.5"')
+        row,_=audit.material_row(src,audit.typed_material(body,audit.fanout.document(body,21)),
+            "source.assets","3"*32,Source(),trace)
+        self.assertEqual(row["values"],"unproven")
+        self.assertEqual(row["counts"]["export_values_schema_unproven"],1)
+
 if __name__=="__main__":unittest.main()
+
