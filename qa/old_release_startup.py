@@ -257,6 +257,9 @@ def full(obb):
         if __import__("os").environ.get("QA_LIFECYCLE_OBSERVATION") == "true":
             import old_release_lifecycle as lifecycle
             lifecycle.observe()
+        if __import__("os").environ.get("QA_MENU_DISCOVERY") == "true":
+            import old_release_menu as menu
+            menu.observe()
     else:
         observe()
 

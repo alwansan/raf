@@ -1,0 +1,35 @@
+name: RAFT isolated historical build 112 menu action discovery
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-old-release-menu.yml'
+      - 'qa/old_release_menu.py'
+permissions:
+  contents: read
+jobs:
+  discover-menu-action:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check menu evidence parser with synthetic fixtures
+        run: |
+          python3 -m venv "$RUNNER_TEMP/raft-menu-venv"
+          "$RUNNER_TEMP/raft-menu-venv/bin/python" -m pip -q install Pillow==11.3.0
+          "$RUNNER_TEMP/raft-menu-venv/bin/python" -c 'import sys; sys.path.insert(0,"qa"); import old_release_menu as m; m.self_test()'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+          tesseract --version
+      - name: Verify release and discover visible menu label locally
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QA_STARTUP_OBSERVATION: 'true'
+          QA_VISUAL_OBSERVATION: 'true'
+          QA_MENU_DISCOVERY: 'true'
+        run: |
+          export PATH="$RUNNER_TEMP/raft-menu-venv/bin:$PATH"
+          bash qa/old_obb_guest.sh
