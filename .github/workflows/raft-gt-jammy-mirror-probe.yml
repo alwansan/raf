@@ -1,0 +1,142 @@
+name: GT signed Jammy mirror and Vulkan readiness probe (NO EXPORT)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-jammy-mirror-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-jammy-mirror-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  signed-mirror-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Compare documented Ubuntu archive mirrors and verify signed packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/gt-jammy-mirror.XXXXXX")"
+          trap 'rm -rf "$work"' EXIT
+          # Documented by https://packages.ubuntu.com/jammy/amd64/apt/download
+          # Preserve Jammy and the Ubuntu archive keyring, TLS and apt verification.
+          # No source checkout, license, private resources or editor invocation.
+          mirrors=(https://mirrors.kernel.org/ubuntu https://ftp.osuosl.org/pub/ubuntu)
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          cat > "$work/network.sh" <<'PROBE'
+          #!/bin/bash
+          set -u
+          phase="$1"
+          mirror="$2"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          command -v curl >/dev/null || exit 2
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          suites=(jammy jammy-updates jammy-backports jammy-security)
+          for suite in "${suites[@]}"; do
+            (
+              rc=0
+              metrics="$(curl -q --silent --fail --location --max-redirs 3 \
+                --proto '=https' --proto-redir '=https' --connect-timeout 8 --max-time 20 \
+                --output /dev/null --write-out 'http=%{http_code} tls=%{time_appconnect} total=%{time_total}' \
+                "$mirror/dists/$suite/InRelease" 2>/dev/null)" || rc=$?
+              printf 'GT_MIRROR phase=%s mirror=%s suite=%s rc=%s %s\n' "$phase" "$mirror" "$suite" "$rc" "$metrics" > "$tmp/$suite"
+              if [[ "$rc" != 0 || "$metrics" != http=200\ * ]]; then touch "$tmp/$suite.fail"; fi
+            ) &
+          done
+          wait
+          for suite in "${suites[@]}"; do
+            test -s "$tmp/$suite" || exit 2
+            cat "$tmp/$suite"
+          done
+          if compgen -G "$tmp/*.fail" >/dev/null; then exit 1; fi
+          exit 0
+          PROBE
+          cat > "$work/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$work/network.sh" "$work/signed-setup.sh"
+          for mirror in "${mirrors[@]}"; do
+            rc=0
+            timeout 40s bash "$work/network.sh" runner "$mirror" || rc=$?
+            printf 'GT_MIRROR_RUNNER_RC mirror=%s rc=%s\n' "$mirror" "$rc"
+          done
+          timeout 900s docker pull "$base"
+          cat > "$work/Dockerfile" <<'DOCKERFILE'
+          ARG BASE=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          FROM ${BASE} AS network
+          USER root
+          ARG MIRROR
+          COPY network.sh /tmp/gt-network.sh
+          RUN /bin/bash /tmp/gt-network.sh build "$MIRROR"
+          FROM network AS setup
+          ARG MIRROR
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh "$MIRROR"
+          DOCKERFILE
+          ready=0
+          for mirror in "${mirrors[@]}"; do
+            rc=0
+            timeout 75s docker build --no-cache --pull=false --network=default --progress=plain \
+              --build-arg "BASE=$base" --build-arg "MIRROR=$mirror" --target network \
+              --tag gt-jammy-mirror-network:local "$work" || rc=$?
+            printf 'GT_MIRROR_BUILD_RC mirror=%s rc=%s\n' "$mirror" "$rc"
+            if [[ "$rc" != 0 ]]; then continue; fi
+            rc=0
+            timeout 300s docker build --pull=false --network=default --progress=plain \
+              --build-arg "BASE=$base" --build-arg "MIRROR=$mirror" --target setup \
+              --tag gt-jammy-mirror-setup:local "$work" || rc=$?
+            printf 'GT_MIRROR_SIGNED_SETUP_RC mirror=%s rc=%s\n' "$mirror" "$rc"
+            if [[ "$rc" != 0 ]]; then continue; fi
+            rc=0
+            timeout 60s docker run --rm --network none --entrypoint /bin/bash gt-jammy-mirror-setup:local -c '
+              set -euo pipefail
+              export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+              export XDG_RUNTIME_DIR="$(mktemp -d)"
+              xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+              grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+            ' || rc=$?
+            printf 'GT_MIRROR_VULKAN_RC mirror=%s rc=%s\n' "$mirror" "$rc"
+            if [[ "$rc" == 0 ]]; then
+              printf 'GT_MIRROR_ENVIRONMENT_READY=%s\n' "$mirror"
+              printf 'Validated signed mirror and isolated Vulkan readiness: %s\n' "$mirror" >> "$GITHUB_STEP_SUMMARY"
+              ready=1
+              break
+            fi
+          done
+          [[ "$ready" == 1 ]]
