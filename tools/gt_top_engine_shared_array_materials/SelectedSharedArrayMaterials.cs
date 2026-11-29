@@ -17,7 +17,13 @@ public static partial class SelectedArrayUnity {
    public int shader_flags;public int[] range_bits=new int[0];
    public int[] json_bits,legacy_bits,typed_bits,default_bits,serialized_bits;
  }
+ [Serializable] public class ColorPath {
+   public int[] original_vector,clone_color_vector,fresh_color_vector,vector_color,vector_vector,color32_prediction;
+   public string clone_color_saved_state,fresh_color_saved_state,vector_saved_state;
+   public int[] clone_color_saved_bits,fresh_color_saved_bits,vector_saved_bits;
+ }
  [Serializable] public class SetterRow {
+   public ColorPath color_path;
    public int material_index,number_index;
    public bool original_unchanged;
    public int[] clone_initial,clone_after_set,fresh_after_set,original_after,clone_after_restore,
@@ -188,6 +194,28 @@ public static partial class SelectedArrayUnity {
      SharedSetTyped(fresh,num,row.property_type,num.source_bits);guard("identity_after_fresh_write");
      er.checkpoint="setter_fresh_read";
      p.fresh_after_set=SharedTypedBits(fresh,num,row.property_type);
+     if(row.property_type=="Color"){
+       er.checkpoint="color_path_getters";
+       var q=new ColorPath();p.color_path=q;
+       q.original_vector=SharedBits4(mat.GetVector(num.name));
+       q.clone_color_vector=SharedBits4(clone.GetVector(num.name));
+       q.fresh_color_vector=SharedBits4(fresh.GetVector(num.name));
+       var cloneSaved=new NumericRow();SharedSerializedBits(new SerializedObject(clone),num,cloneSaved);
+       var freshSaved=new NumericRow();SharedSerializedBits(new SerializedObject(fresh),num,freshSaved);
+       q.clone_color_saved_state=cloneSaved.serialized_state;q.clone_color_saved_bits=cloneSaved.serialized_bits;
+       q.fresh_color_saved_state=freshSaved.serialized_state;q.fresh_color_saved_bits=freshSaved.serialized_bits;
+       guard("identity_after_color_path_getters");
+       er.checkpoint="color_path_vector_set";
+       // The fresh Material is disposable; do not change the imported asset.
+       var v=num.source_bits.Select(SharedFloat).ToArray();
+       fresh.SetVector(num.name,new Vector4(v[0],v[1],v[2],v[3]));
+       q.vector_color=SharedBitsColor(fresh.GetColor(num.name));
+       q.vector_vector=SharedBits4(fresh.GetVector(num.name));
+       var vectorSaved=new NumericRow();SharedSerializedBits(new SerializedObject(fresh),num,vectorSaved);
+       q.vector_saved_state=vectorSaved.serialized_state;q.vector_saved_bits=vectorSaved.serialized_bits;
+       q.color32_prediction=SharedBitsColor((Color)(Color32)new Color(v[0],v[1],v[2],v[3]));
+       guard("identity_after_color_path_vector");
+     }
      er.checkpoint="setter_clone_restore";
      SharedSetTyped(clone,num,row.property_type,p.clone_initial);guard("identity_after_clone_restore");
      er.checkpoint="setter_clone_restore_read";

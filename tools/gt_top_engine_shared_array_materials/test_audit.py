@@ -201,4 +201,35 @@ class Shared(unittest.TestCase):
         r=audit.keyword_read_summary(p,complete=False)
         self.assertFalse(r["keyword_read_diagnosis_complete"])
         self.assertEqual(r["keyword_read_phase_counts"][0]["counts"]["steps"],2)
+    def color_fixture(self):
+        c,e=self.setter_fixture()
+        for p in e["phases"]:
+            for s in p["setter_rows"]:
+                r=p["numbers"][s["material_index"]]
+                bits=c["materials"][s["material_index"]]["numbers"][0]["source_bits"]
+                q=dict(original_vector=r["typed_bits"].copy(),clone_color_vector=bits.copy(),
+                       fresh_color_vector=bits.copy(),vector_color=bits.copy(),vector_vector=bits.copy(),
+                       color32_prediction=[0]*4)
+                for k in ("clone_color","fresh_color","vector"):
+                    q[k+"_saved_state"]="exact_entry";q[k+"_saved_bits"]=bits.copy()
+                s["color_path"]=q
+        return c,e
+    def test_color_path_and_ulp(self):
+        c,e=self.color_fixture();r=audit.color_path_summary(c,e)
+        self.assertEqual(r["status"],audit.COLOR_STATUS)
+        self.assertEqual(r["color_path_phase_counts"][0]["rgb_ulp"],{"1_ulp":1,"exact":2})
+        self.assertFalse(r["runtime_numeric_repair_verified"])
+    def test_color_path_missing(self):
+        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_path"]=None
+        with self.assertRaises(ValueError):audit.color_path_summary(c,e)
+    def test_color_path_bad_saved(self):
+        c,e=self.color_fixture();e["phases"][0]["setter_rows"][0]["color_path"]["vector_saved_bits"]=[]
+        with self.assertRaises(ValueError):audit.color_path_summary(c,e)
+    def test_color_path_unstable(self):
+        c,e=self.color_fixture();e["phases"][1]["setter_rows"][0]["color_path"]["vector_color"][0]+=1
+        self.assertNotEqual(audit.color_path_summary(c,e)["status"],audit.COLOR_STATUS)
+    def test_ulp_signed_and_nonfinite(self):
+        self.assertEqual(audit.ulp_bucket(0,-2**31),"signed_zero")
+        self.assertEqual(audit.ulp_bucket(-1082130432,-1082130431),"1_ulp")
+        self.assertEqual(audit.ulp_bucket(0,0x7f800000),"nonfinite")
 if __name__=="__main__":unittest.main()

@@ -28,6 +28,7 @@ STATUS="OBSERVED_SHARED_NATIVE_ARRAY_MATERIAL_POINTER_COHORT"
 NUMERIC_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION"
 CAUSAL_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS"
 KEYWORD_STATUS="OBSERVED_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS_AND_SETTER_DIAGNOSIS"
+COLOR_STATUS="OBSERVED_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS"
 need=tx.need
 
 def history():
@@ -64,6 +65,12 @@ def stage(a,out):
         proof["all_saved_serialized_numbers_bit_exact"] and not proof["legacy_strict_gate_passed"] and
         all(p["categories"].get("runtime_drift_saved_exact")==8 and p["categories"].get("incompatible_property_type")==1
             for p in proof["numeric_phase_counts"]),"prior_numeric_classification")
+    color_history=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46251074835.json").read_text())
+    need(color_history["run"]==46251074835 and color_history["head"]=="1391465f3d5f766140704f63293508429e5024ab" and
+        color_history["status"]==KEYWORD_STATUS and not color_history["legacy_strict_gate_passed"] and
+        all(p["mismatch_types"]=={"Color":8} and p["setter_outcomes"]=={"clone_differs_fresh_differs":8}
+            for p in color_history["setter_phase_counts"]) and
+        all(p["changed_operations"]=={"keyword_has_property":9} for p in color_history["keyword_read_phase_counts"]),"prior_color_diagnosis")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -379,6 +386,65 @@ def setter_summary(cfg,er,numeric):
         setter_phase_counts=phases,setter_aggregates_stable=stable,original_material_mutation=False,
         runtime_numeric_repair_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False)
 
+def ulp_bucket(a,b):
+    if a==b:return "exact"
+    if {a,b}=={0,-2**31}:return "signed_zero"
+    ua=a&0xffffffff;ub=b&0xffffffff
+    if (ua&0x7f800000)==0x7f800000 or (ub&0x7f800000)==0x7f800000:return "nonfinite"
+    def ordered(u):return (0xffffffff-u) if u&0x80000000 else (u|0x80000000)
+    d=abs(ordered(ua)-ordered(ub))
+    return "1_ulp" if d==1 else "2_to_4_ulp" if d<=4 else "5_to_16_ulp" if d<=16 else "over_16_ulp"
+
+def color_path_summary(cfg,er):
+    mats=cfg["materials"];phases=[]
+    for phase in er["phases"]:
+        observed={(r["material_index"],r["number_index"]):r for r in phase["numbers"]}
+        counts=Counter();rgb=Counter();alpha=Counter();saved=Counter()
+        for s in phase["setter_rows"]:
+            i,j=s["material_index"],s["number_index"];r=observed[(i,j)];n=mats[i]["numbers"][j]
+            if r["property_type"]!="Color":
+                need(s.get("color_path") in (None,{}),"color_path_population")
+                continue
+            bits=n["source_bits"];q=s["color_path"]
+            need(type(q) is dict and bit_array(bits,4),"color_path_population")
+            for k in ("original_vector","clone_color_vector","fresh_color_vector","vector_color","vector_vector","color32_prediction"):
+                need(bit_array(q[k],4),"color_path_bits")
+            for k in ("clone_color","fresh_color","vector"):
+                state=q[k+"_saved_state"];data=q[k+"_saved_bits"]
+                need(state in ("exact_entry","missing","duplicate","unsupported") and
+                     (bit_array(data,4) if state=="exact_entry" else data==[]),"color_path_saved_schema")
+            mismatch=r["typed_bits"]!=bits;counts["rows"]+=1
+            counts["mismatch_rows"]+=int(mismatch);counts["control_rows"]+=int(not mismatch)
+            if not mismatch:
+                # Do not require the alternate API to match a legacy positive:
+                # record its result separately without admitting a repair.
+                counts["control_original_vector_exact"]+=int(q["original_vector"]==bits)
+                counts["control_vector_color_exact"]+=int(q["vector_color"]==bits)
+                counts["control_vector_vector_exact"]+=int(q["vector_vector"]==bits)
+                continue
+            for k in ("original_vector","clone_color_vector","fresh_color_vector","vector_color","vector_vector"):
+                counts[k+"_source_exact"]+=int(q[k]==bits)
+            counts["original_vector_matches_color_getter"]+=int(q["original_vector"]==r["typed_bits"])
+            counts["fresh_color_vector_matches_color_getter"]+=int(q["fresh_color_vector"]==s["fresh_after_set"])
+            counts["clone_fresh_color_getter_equal"]+=int(s["clone_after_set"]==s["fresh_after_set"])
+            counts["original_fresh_color_getter_equal"]+=int(r["typed_bits"]==s["fresh_after_set"])
+            counts["color32_prediction_matches_runtime"]+=int(q["color32_prediction"]==r["typed_bits"] and q["color32_prediction"]!=bits)
+            for k in ("clone_color","fresh_color","vector"):
+                state=q[k+"_saved_state"];data=q[k+"_saved_bits"]
+                saved[k+"_"+state]+=1
+                counts[k+"_saved_source_exact"]+=int(state=="exact_entry" and data==bits)
+            for index,(a,b) in enumerate(zip(bits,r["typed_bits"],strict=True)):
+                (rgb if index<3 else alpha)[ulp_bucket(a,b)]+=1
+        need(counts["rows"]==counts["mismatch_rows"]+counts["control_rows"] and
+            counts["mismatch_rows"]>0 and counts["control_rows"]>0 and
+            sum(rgb.values())==3*counts["mismatch_rows"] and sum(alpha.values())==counts["mismatch_rows"],"color_path_population")
+        phases.append(dict(name=phase["name"],counts=dict(counts),rgb_ulp=dict(rgb),alpha_ulp=dict(alpha),saved_states=dict(saved)))
+    stable=all({k:v for k,v in p.items() if k!="name"}=={k:v for k,v in phases[0].items() if k!="name"} for p in phases)
+    return dict(status=COLOR_STATUS if stable else "INCONCLUSIVE_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS",
+        color_path_phase_counts=phases,color_path_aggregates_stable=stable,color_runtime_repair_verified=False,
+        runtime_numeric_repair_verified=False,keyword_runtime_repair_verified=False,
+        legacy_strict_gate_passed=False,shared_array_runtime_pptr_correction_verified=False,production_admission_blocked=True)
+
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
@@ -388,7 +454,8 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "setter_color_prediction","material_post_probe_identity","shader_errors","complete",
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
-    "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",*KEYWORD_OPERATIONS))
+    "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",
+    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -461,6 +528,8 @@ def verify(a,out):
         out.update(status=KEYWORD_STATUS if setter["status"]==CAUSAL_STATUS else "INCONCLUSIVE_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS",
             legacy_strict_gate_passed=False,shared_array_runtime_pptr_correction_verified=False,
             runtime_numeric_repair_verified=False,production_admission_blocked=True)
+    need(out["status"]==KEYWORD_STATUS,"color_prior_gate")
+    out.update(color_path_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -479,10 +548,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","color_prior_gate","color_path_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",CAUSAL_STATUS,KEYWORD_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",COLOR_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())
