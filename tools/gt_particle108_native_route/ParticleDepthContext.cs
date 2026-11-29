@@ -10,16 +10,48 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Experimental.Rendering;
 public static partial class NativeMipValidation {
+ [Serializable] class TapShaderObservation {
+   public bool loaded,supported,control_declared,typed_properties_match,mode0_readback;
+   public int passes=-1,errors=-1,syntax_errors,undeclared_errors,conversion_errors,unsupported_errors,other_errors;
+ }
  [Serializable] class DepthCase {
    public int index,submissions,vertices,indices,particles;
    public bool exact_material,streams_preserved,fixture_unchanged,source_words_unchanged,source_properties_unchanged,complete,tap_properties_unchanged;
    public float near_raw,far_raw;
+   public TapShaderObservation tap_native,tap_raw;
+   public string tap_native_phase="not_attempted",tap_raw_phase="not_attempted";
+   public bool baseline_completed;
    public string phase="start",failure_category="";
  }
- [Serializable] class DepthResult {public string run_id;public DepthCase[] rows;public int nonsoft,soft;public bool quality_restored,globals_restored;}
+ [Serializable] class DepthResult {public string run_id;public DepthCase[] rows;public int nonsoft,soft;public bool quality_restored,globals_restored;public string phase="start";}
  static Material DepthMat(Shader shader,List<Material> owned){
    Need(shader!=null&&shader.isSupported&&ShaderErrors(shader)==0&&shader.passCount>=1);
    var m=new Material(shader);m.hideFlags=HideFlags.HideAndDontSave;owned.Add(m);return m;
+ }
+ static Material LoadTapMaterial(string path,Material source,Input input,TapShaderObservation obs,List<Material> owned){
+   const string control="_GTParticleDepthTapMode";
+   AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+   var shader=AssetDatabase.LoadAssetAtPath<Shader>(path);
+   obs.loaded=shader!=null;if(shader==null)return null;
+   obs.supported=shader.isSupported;obs.passes=shader.passCount;
+   var messages=ShaderUtil.GetShaderMessages(shader).Where(x=>x.severity.ToString()=="Error").ToArray();
+   obs.errors=messages.Length;
+   foreach(var msg in messages){
+     string word=(msg.message??"").ToLowerInvariant();
+     if(word.Contains("syntax")||word.Contains("unexpected token")||word.Contains("parse error"))obs.syntax_errors++;
+     else if(word.Contains("undeclared")||word.Contains("unrecognized identifier")||word.Contains("redefinition"))obs.undeclared_errors++;
+     else if(word.Contains("convert")||word.Contains("type mismatch")||word.Contains("invalid subscript"))obs.conversion_errors++;
+     else if(word.Contains("not supported")||word.Contains("unsupported"))obs.unsupported_errors++;
+     else obs.other_errors++;
+   }
+   if(!obs.supported||obs.passes!=1||obs.errors!=0)return null;
+   var m=new Material(shader){hideFlags=HideFlags.HideAndDontSave,enableInstancing=false,renderQueue=source.renderQueue};owned.Add(m);
+   obs.control_declared=m.HasProperty(control);
+   CopyTypedRouteValues(source,m,input);
+   obs.typed_properties_match=SameRouteProperties(source,m,input);
+   if(!obs.control_declared||!obs.typed_properties_match)return null;
+   m.SetFloat(control,0);obs.mode0_readback=Eq(m.GetFloat(control),0);
+   return obs.mode0_readback?m:null;
  }
  static void DepthDraw(Camera cam,Mesh mesh,Material m,RenderTexture rt,GameObject plane,float z,DepthTextureMode mode,string path){
    var p=plane.transform.position;p.z=z;plane.transform.position=p;
@@ -88,29 +120,42 @@ public static partial class NativeMipValidation {
      Draw("ref_off_near",explicitOff,near);Draw("ref_off_far",explicitOff,far);
      Draw("ref_on_near",explicitOn,near);Draw("ref_on_far",explicitOn,far);
      Draw("on_repeat",routedOn,near);Draw("witness_repeat",witness,near);
+     row.baseline_completed=row.submissions==16;
      bool tap=Arg("-gtParticleDepthTap")=="1";
      if(tap){
        row.phase="tap_materials";
-       var tn=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTKeywordDiagnostic/depth-tap-native.shader"),owned);
-       var tr=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTKeywordDiagnostic/depth-tap-raw.shader"),owned);
        const string control="_GTParticleDepthTapMode";
-       foreach(var m in new[]{tn,tr}){m.CopyPropertiesFromMaterial(source);if(!SameRouteProperties(source,m,input))CopyTypedRouteValues(source,m,input);Need(m.HasProperty(control));m.SetFloat(control,0);}
-       void Tap(string name,Material m,float z,int mode){m.SetFloat(control,mode);Need(Eq(m.GetFloat(control),mode));Draw(name,m,z);}
-       Tap("tap_normal_near",tn,near,0);Tap("tap_normal_far",tn,far,0);
-       Tap("tap_sample_near",tr,near,1);Tap("tap_sample_far",tr,far,1);
-       Tap("tap_inject_witness_low",tr,near,4);Tap("tap_inject_witness_high",tr,near,5);
-       Tap("tap_natural_low",tn,near,2);Tap("tap_natural_high",tn,near,3);
-       Tap("tap_raw_near",tr,near,0);Tap("tap_raw_far",tr,far,0);
-       Tap("tap_raw_low",tr,near,2);Tap("tap_raw_high",tr,near,3);
-       Tap("tap_restore",tn,near,0);Tap("tap_raw_restore",tr,near,0);
-       row.tap_properties_unchanged=new[]{tn,tr}.All(m=>SameRouteProperties(source,m,input)&&Eq(m.GetFloat(control),0));Need(row.tap_properties_unchanged);
+       row.tap_native=new TapShaderObservation();row.tap_raw=new TapShaderObservation();
+       Material tn=null,tr=null;
+       row.tap_native_phase="load";
+       try{tn=LoadTapMaterial("Assets/GTKeywordDiagnostic/depth-tap-native.shader",source,input,row.tap_native,owned);row.tap_native_phase=tn!=null?"ready":"rejected";}
+       catch(Exception){row.tap_native_phase="load_exception";}
+       row.tap_raw_phase="load";
+       try{tr=LoadTapMaterial("Assets/GTKeywordDiagnostic/depth-tap-raw.shader",source,input,row.tap_raw,owned);row.tap_raw_phase=tr!=null?"ready":"rejected";}
+       catch(Exception){row.tap_raw_phase="load_exception";}
+       void Tap(string name,Material m,float z,int mode){row.phase="set_"+name;m.SetFloat(control,mode);Need(Eq(m.GetFloat(control),mode));Draw(name,m,z);}
+       if(tn!=null)try{
+         Tap("tap_normal_near",tn,near,0);Tap("tap_normal_far",tn,far,0);
+         Tap("tap_natural_low",tn,near,2);Tap("tap_natural_high",tn,near,3);
+         Tap("tap_restore",tn,near,0);row.tap_native_phase="complete";
+       }catch(Exception){row.tap_native_phase=row.phase;}
+       if(tr!=null)try{
+         Tap("tap_sample_near",tr,near,1);Tap("tap_sample_far",tr,far,1);
+         Tap("tap_inject_witness_low",tr,near,4);Tap("tap_inject_witness_high",tr,near,5);
+         Tap("tap_raw_near",tr,near,0);Tap("tap_raw_far",tr,far,0);
+         Tap("tap_raw_low",tr,near,2);Tap("tap_raw_high",tr,near,3);
+         Tap("tap_raw_restore",tr,near,0);row.tap_raw_phase="complete";
+       }catch(Exception){row.tap_raw_phase=row.phase;}
+       row.phase="tap_postconditions";
+       row.tap_properties_unchanged=tn!=null&&tr!=null&&new[]{tn,tr}.All(m=>SameRouteProperties(source,m,input)&&Eq(m.GetFloat(control),0));
      }
      var after=new List<ParticleSystemVertexStream>();ren.GetActiveVertexStreams(after);
      row.streams_preserved=streams.SequenceEqual(after);
      row.fixture_unchanged=Sha(File.ReadAllBytes(Path.Combine(root,item.path)))==item.sha;
      row.source_words_unchanged=words.SequenceEqual(source.shaderKeywords.OrderBy(x=>x));
      row.source_properties_unchanged=new[]{routedOff,routedOn,explicitOff,explicitOn}.All(m=>SameRouteProperties(source,m,input));
-     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==(tap?30:16));
+     row.phase="postconditions";
+     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==(tap?30:16)&&(!tap||(row.tap_properties_unchanged&&row.tap_native_phase=="complete"&&row.tap_raw_phase=="complete")));
      row.complete=true;row.phase="complete";
    }catch(Exception e){row.failure_category=e.GetType().Name;}
    finally{
@@ -132,10 +177,12 @@ public static partial class NativeMipValidation {
    bool quality=QualitySettings.softParticles;
    var globals=GlobalBits(c);
    try{
-     QualitySettings.softParticles=false;
+     result.phase="quality";QualitySettings.softParticles=false;
      Need(!QualitySettings.softParticles);
      Need(GlobalBits(c).All(x=>!x));
-     result.rows=cfg.scenes.OrderBy(x=>x.index).Take(3).Select(x=>DepthObserve(x,input,source,root,priv,method,off,on)).ToArray();
+     result.phase="fixtures";var rows=new List<DepthCase>();
+     foreach(var x in cfg.scenes.OrderBy(x=>x.index).Take(3)){rows.Add(DepthObserve(x,input,source,root,priv,method,off,on));result.rows=rows.ToArray();}
+     result.phase="final_contract";
    }finally{
      QualitySettings.softParticles=quality;
      result.quality_restored=QualitySettings.softParticles==quality;result.globals_restored=globals.SequenceEqual(GlobalBits(c));

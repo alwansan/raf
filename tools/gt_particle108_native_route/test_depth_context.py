@@ -29,4 +29,20 @@ class DepthContext(unittest.TestCase):
     def test_background_change_rejected(self):
         p=self.fixture();p["clear_far"][0,0,0]=0
         self.assertFalse(d.classify(p,1,.3,.7)["fully_calibrated"])
+    def test_partial_receipt_safe_fields(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as td:
+            p=Path(td);(p/"depth-0-clear_near.f32").touch()
+            row=dict(index=0,submissions=16,phase="postconditions",failure_category="InvalidOperationException",
+                     tap_native_phase="rejected",tap_raw_phase="PrivateTextSentinel",baseline_completed=True,
+                     tap_native=dict(loaded=True,supported=False,errors=2,passes=1,syntax_errors=1,other_errors=1,message="PrivateTextSentinel"))
+            r=d.safe_partial(dict(phase="final_contract",rows=[row]),p)
+            self.assertEqual(r["rows"][0]["base_pixel_files"],1)
+            self.assertEqual(r["rows"][0]["tap_native"]["errors"],2)
+            self.assertEqual(r["rows"][0]["tap_raw_phase"],"unclassified")
+            self.assertNotIn("PrivateTextSentinel",str(r))
+    def test_partial_invalid_population(self):
+        from pathlib import Path
+        self.assertEqual(d.safe_partial(dict(rows=[{}]*4),Path("."))["rows"],[])
 if __name__=="__main__":unittest.main()

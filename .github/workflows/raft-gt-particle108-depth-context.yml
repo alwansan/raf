@@ -42,6 +42,7 @@ jobs:
             tools/gt_particle108_native_route
             tools/gt_top_resource_closure
             clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json
+            clients/GT/sessions/20261128-particle108-native-route/actual-46268001414.json
             tools/gt_top_original_renderer
             tools/gt_shader_fanout
             config
@@ -52,6 +53,7 @@ jobs:
           test ! -e zip2-original
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 numpy==2.2.6 Pillow==12.3.0
           python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json')); assert p['run_id']==46267158298 and p['conclusion']=='success' and p['source_observation']['positive_depth_pixels']==6348 and p['source_observation']['soft_changed_pixels']==0"
+          python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46268001414.json')); assert p['run_id']==46268001414 and p['conclusion']=='failure' and p['source_stage_tap']['compiled_entries']==4 and p['source_observation']['failure_category']=='editor_completion'"
           # Compile every lane module and test before import; catch quote/indentation regressions early.
           python3 -m py_compile tools/gt_particle108_native_route/*.py
           # Fail early on missing sparse-checkout modules or dependencies before exporting originals.

@@ -54,7 +54,11 @@ def instrument(body):
               +"gt_depth_tap_sample="+lane+";gt_depth_tap_hit=1.0;return v;}\n")
     finish=("\nif ("+MODE+"==1.0 || "+MODE+"==4.0 || "+MODE+"==5.0) "+lhs+
             "=gt_depth_tap_hit>0.5?float4(gt_depth_tap_sample,0.375,0.625,1.0):float4(0.25,0.5,0.75,1.0);\n")
-    result=insert(body,[(0,decltext),(entries[0].end(),"\ngt_depth_tap_sample=0.0;gt_depth_tap_hit=0.0;\n"),
+    # Preserve original Unity pragma placement; glslang strips pragmas.
+    pragma=list(re.finditer(r"(?m)^#pragma [^\n]*\n",code))
+    declpos=pragma[-1].end() if pragma else 0
+    need(declpos<entries[0].start() and declpos<=call.start(),"tap_declaration_placement")
+    result=insert(body,[(declpos,decltext),(entries[0].end(),"\ngt_depth_tap_sample=0.0;gt_depth_tap_hit=0.0;\n"),
                          (pos,finish),(call.start(),"GTDepthTapCapture("),(end,")")])
     return result,dict(sample_sites=1,typed_sample_width=1 if kind in ("float","float1") else int(kind[-1]),first_lane_intervention=True,reversible_body_edits=True)
 

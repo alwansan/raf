@@ -63,6 +63,40 @@ def classify(p,soft,near,far):
                 clear_same=bool(clear_same),marker_outside_clear=bool(clear_marker_outside),repeated_near_exact_within_tolerance=bool(repeat),
                 explicit_reference_parity=bool(ref_equal),source_rgb_only_color_mask_preserved=bool(alpha_ok),fully_calibrated=complete)
 
+TAP_NAMES=("tap_normal_near","tap_normal_far","tap_restore","tap_sample_near","tap_sample_far",
+           "tap_inject_witness_low","tap_inject_witness_high","tap_natural_low","tap_natural_high",
+           "tap_raw_near","tap_raw_far","tap_raw_low","tap_raw_high","tap_raw_restore")
+DRAW_PHASES={"start","fixture","bake","camera","materials","tap_materials","tap_postconditions","postconditions","complete",
+             "not_attempted","load","ready","rejected","load_exception"}|{"draw_"+k for k in CASES+TAP_NAMES}|{"set_"+k for k in TAP_NAMES}
+FAILURES={"","InvalidOperationException","ArgumentException","IOException","NullReferenceException","UnityException","IndexOutOfRangeException"}
+TAP_FLAGS=("loaded","supported","control_declared","typed_properties_match","mode0_readback")
+TAP_COUNTS=("passes","errors","syntax_errors","undeclared_errors","conversion_errors","unsupported_errors","other_errors")
+
+def safe_tap_material(m):
+    if type(m) is not dict:return None
+    result={k:m[k] if type(m.get(k)) is bool else None for k in TAP_FLAGS}
+    result.update({k:m[k] if type(m.get(k)) is int and -1<=m[k]<=4096 else None for k in TAP_COUNTS})
+    return result
+
+def safe_partial(r,private):
+    if type(r) is not dict:return None
+    out=dict(phase=r.get("phase") if r.get("phase") in ("start","quality","fixtures","final_contract") else "unclassified",
+             quality_restored=r.get("quality_restored") is True,globals_restored=r.get("globals_restored") is True,rows=[])
+    rows=r.get("rows")
+    if not isinstance(rows,list) or len(rows)>3:return out
+    for x in rows:
+        if type(x) is not dict or type(x.get("index")) is not int or not 0<=x["index"]<3:continue
+        row={k:x[k] if type(x.get(k)) is int and 0<=x[k]<=100000 else None for k in ("index","submissions","vertices","indices","particles")}
+        for k in ("phase","tap_native_phase","tap_raw_phase"):
+            row[k]=x[k] if type(x.get(k)) is str and x[k] in DRAW_PHASES else "unclassified"
+        row["failure_category"]=x["failure_category"] if type(x.get("failure_category")) is str and x["failure_category"] in FAILURES else "unclassified"
+        row.update({k:x.get(k) is True for k in ("complete","baseline_completed","tap_properties_unchanged","exact_material","streams_preserved","fixture_unchanged","source_words_unchanged","source_properties_unchanged")})
+        row["tap_native"]=safe_tap_material(x.get("tap_native"));row["tap_raw"]=safe_tap_material(x.get("tap_raw"))
+        row["base_pixel_files"]=sum((private/f"depth-{row['index']}-{k}.f32").is_file() for k in CASES)
+        row["tap_pixel_files"]=sum((private/f"depth-{row['index']}-{k}.f32").is_file() for k in TAP_NAMES)
+        out["rows"].append(row)
+    return out
+
 def verify(a):
     out=dict(status="INCONCLUSIVE",original_runtime_depth_bound=False,runtime_keyword_selection_verified=False,
              black_fire_restored=False,android_device=False,production=False,XAPK=False,private_payload_published=False)
@@ -71,9 +105,28 @@ def verify(a):
         cfg=json.loads((a.private/"expected.json").read_text());need(cfg==json.loads((a.project/"GTInput.json").read_text()) and cfg["run_id"]==a.run_id,"input_identity")
         source=json.loads((a.project/"GTDepthSource.json").read_text());need(len(source)==4,"source_population");out["source_route_depth_metadata"]=source
         editor=json.loads((a.private/"geometry-receipt.json").read_text());out["editor_phase"]=editor["phase"];out["editor_failure_category"]=editor.get("failure_category","")
+        out["editor_exit_code"]=a.exit_code
+        rp=a.private/"depth-context-receipt.json"
+        partial=json.loads(rp.read_text()) if rp.is_file() else None
+        if partial is not None:
+            need(partial.get("run_id")==a.run_id,"partial_receipt_identity")
+            out["partial_depth_observation"]=safe_partial(partial,a.private)
+        if (a.project/"GTDepthTapSource.json").is_file():
+            tm=json.loads((a.project/"GTDepthTapSource.json").read_text())
+            need(tm.get("index") in (0,1,2,3) and tm.get("sample_sites")==1 and tm.get("compiled_entries")==4 and tm.get("typed_sample_width") in (1,2,3,4) and tm.get("reversible_body_edits") is True and tm.get("first_lane_intervention") is True,"tap_source_metadata")
+            out["tap_source_metadata"]={k:tm[k] for k in ("index","sample_sites","compiled_entries","typed_sample_width","reversible_body_edits","first_lane_intervention")}
+        if partial is not None and isinstance(partial.get("rows"),list) and len(partial["rows"])<=3:
+            base_rows=[]
+            for x in partial["rows"]:
+                if type(x) is dict and type(x.get("index")) is int and 0<=x["index"]<3 and x.get("baseline_completed") is True and x.get("exact_material") is True:
+                    try:
+                        q=classify({k:read_pixels(a.private/f"depth-{x['index']}-{k}.f32",64) for k in CASES},partial["soft"],x["near_raw"],x["far_raw"])
+                        base_rows.append(dict(index=x["index"],**q))
+                    except Exception:pass
+            out["partial_baseline_rows"]=base_rows
         need(editor["run_id"]==a.run_id and editor["status"]=="OBSERVED" and a.exit_code==0 and editor["backend"]=="Vulkan" and editor["source_assets_unchanged"] and editor["control_verified"],"editor_completion")
         need(editor["asset_identities"]==4 and editor["slots_matched"]==editor["uv_matched"]==2 and editor["numeric_matched"]==11 and editor["scenes_imported"]==12,"source_contract")
-        r=json.loads((a.private/"depth-context-receipt.json").read_text())
+        r=partial;need(type(r) is dict,"missing_depth_receipt")
         need(r["run_id"]==a.run_id and r["quality_restored"] and r["globals_restored"],"context_restore")
         soft=next(x for x in source if x["soft"]==1 and x["instanced"]==0)
         off=next(x for x in source if x["soft"]==0 and x["instanced"]==0)
