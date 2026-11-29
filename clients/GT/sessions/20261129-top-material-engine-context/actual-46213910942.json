@@ -1,0 +1,222 @@
+{
+  "run": 46213910942,
+  "job": 141193504260,
+  "head": "a2af14cdd41e091a2d3d00945f4997b8456958b6",
+  "conclusion": "failure",
+  "guard_run": 46213910795,
+  "guard_conclusion": "success",
+  "lint_run": 46213910797,
+  "lint_conclusion": "success",
+  "source_free_controls": 12,
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "diagnostic_mode2_source_mask": true,
+    "explicit_witness_entries_compiled": 16,
+    "old_witness_unchanged": true,
+    "original_color_gate_unchanged": true,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "selfmask_complete",
+    "planned_captures": 144,
+    "production": false,
+    "routed_witness_entries_compiled": 16,
+    "same_export_stage_verified": true,
+    "selfmask_entries_compiled": 16,
+    "source_game_runtime_verified": false,
+    "source_stage_hash_identities": 16,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "editor_controls": {
+      "captures": 144,
+      "run_id": "46213910942-1",
+      "shader_errors": 0,
+      "source_keyword_projection_empty": true,
+      "typed_clones": 19,
+      "unchanged_material_keywords": true
+    },
+    "editor_phase": "complete",
+    "explicit_calibrated_pairs": 4,
+    "explicit_oracle_outcomes": {
+      "expected_pair": 12,
+      "invisible": 12
+    },
+    "independent_marker_outcomes": {
+      "match": 9
+    },
+    "invalid_capture_extents": {},
+    "isolated_source_route_selection_verified": false,
+    "lightmap_control_changed": true,
+    "marker_context_restored": true,
+    "marker_route_changed": true,
+    "meter_tag_outcomes": {
+      "other_pair": 9
+    },
+    "normal_color_outcomes": {
+      "meter_exact": 9,
+      "oracle_exact": 24,
+      "witness_exact": 9
+    },
+    "old_tag_outcomes": {
+      "other_pair": 9
+    },
+    "original_game_runtime_verified": false,
+    "phase": "complete",
+    "previous_color_uniqueness_verified": false,
+    "production": false,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "scenarios": [
+      {
+        "independent_marker_consistent": true,
+        "scenario": "baseline",
+        "selfmask_branch_consistent": true,
+        "views": [
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          }
+        ]
+      },
+      {
+        "independent_marker_consistent": true,
+        "scenario": "lightmap",
+        "selfmask_branch_consistent": true,
+        "views": [
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          }
+        ]
+      },
+      {
+        "independent_marker_consistent": true,
+        "scenario": "restored",
+        "selfmask_branch_consistent": true,
+        "views": [
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          },
+          {
+            "marker_expected_pair": false,
+            "meter_tag": "other_pair",
+            "old_and_meter_tag_exact": true,
+            "old_tag": "other_pair",
+            "original_and_meter_tag_same_pair": true,
+            "selfmask": "other_branch",
+            "selfmask_source_bit_difference_count": 1,
+            "tag_agrees_with_internal_branch": true,
+            "visible_normal": true
+          }
+        ]
+      }
+    ],
+    "selfmask_context_restored": true,
+    "selfmask_outcomes": {
+      "other_branch": 9
+    },
+    "selfmask_route_changed": true,
+    "status": "INCONCLUSIVE_SOURCE_ROUTE_SELFMASK",
+    "tag_and_internal_branch_agree_all_views": true,
+    "white_mesh_repair_verified": false
+  }
+}

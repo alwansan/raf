@@ -75,7 +75,7 @@ ENDCG
 } } Fallback Off }
 """
 
-def stage(a):
+def stage(a, marker_factory=marker):
     from scripts import t3_original_renderer_shader_impact as scenes
     from scripts import t3_original_top_shader_dxbc_feasibility as top
     from scripts.gt_original_921_all_variants import authenticated_shader_reader, enumerate_all
@@ -119,7 +119,7 @@ def stage(a):
     need(not (set(names) & probe.keywords(selected[3])), "selected_saved_projection")
     need(not a.private.exists() and not a.unity_project.exists(), "fresh_stage")
     a.private.mkdir(mode=0o700)
-    shader_bytes = marker(names).encode()
+    shader_bytes = marker_factory(names).encode()
     (a.private / "marker.shader.bytes").write_bytes(shader_bytes)
     cfg = dict(run_id=a.run_id, shader_sha=sha(shader_bytes), paired=paired, orphan=orphan,
                source_keyword_count=5, sample_renderer_weight=118, cohort_materials=41,
