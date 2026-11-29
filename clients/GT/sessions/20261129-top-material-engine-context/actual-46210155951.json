@@ -1,0 +1,92 @@
+{
+  "run": 46210155951,
+  "job": 141181837037,
+  "head": "6e3e74a82fc3477d56cc7eebd578fef762f7f092",
+  "conclusion": "success",
+  "plan_guard_run": 46210155910,
+  "lint_run": 46210155946,
+  "source_free_controls": 10,
+  "stage": {
+    "status": "PREPARED_ONLY",
+    "cohort_materials": 41,
+    "cohort_renderers": 855,
+    "selected_renderer_weight": 118,
+    "source_pass_pairs": 8,
+    "source_pass_vertex_only": 8,
+    "source_keyword_count": 5,
+    "source_saved_projection_count": 0,
+    "no_retranslation": true,
+    "no_export_replay": true,
+    "authored_marker_only": true
+  },
+  "report": {
+    "XAPK": false,
+    "android_device": false,
+    "authored_camera_marker_only": true,
+    "baseline_restored": true,
+    "changed_paired_contexts": 2,
+    "independent_control_changes": 3,
+    "observations": [
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": false,
+        "lightmap_macro": false,
+        "linear_fog_macro": false,
+        "scenario": "baseline",
+        "source_bits_changed_from_baseline": 0,
+        "source_bits_enabled": 2
+      },
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": false,
+        "lightmap_macro": true,
+        "linear_fog_macro": false,
+        "scenario": "lightmap",
+        "source_bits_changed_from_baseline": 1,
+        "source_bits_enabled": 1
+      },
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": true,
+        "lightmap_macro": true,
+        "linear_fog_macro": false,
+        "scenario": "directional",
+        "source_bits_changed_from_baseline": 1,
+        "source_bits_enabled": 1
+      },
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": false,
+        "lightmap_macro": false,
+        "linear_fog_macro": false,
+        "scenario": "restored",
+        "source_bits_changed_from_baseline": 0,
+        "source_bits_enabled": 2
+      },
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": false,
+        "lightmap_macro": false,
+        "linear_fog_macro": true,
+        "scenario": "fog",
+        "source_bits_changed_from_baseline": 0,
+        "source_bits_enabled": 2
+      },
+      {
+        "classification": "paired",
+        "directional_lightmap_macro": false,
+        "lightmap_macro": false,
+        "linear_fog_macro": false,
+        "scenario": "final",
+        "source_bits_changed_from_baseline": 0,
+        "source_bits_enabled": 2
+      }
+    ],
+    "original_game_shader_executed": false,
+    "production": false,
+    "runtime_keyword_selection_verified": false,
+    "status": "OBSERVED_SOURCE_ROUTE_CAMERA_CONTEXT",
+    "unchanged_material_keywords": true,
+    "white_mesh_repair_verified": false
+  }
+}
