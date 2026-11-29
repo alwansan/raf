@@ -104,11 +104,17 @@ def verify(project,private,s,outcome,run_id):
         result=[]
         for row,case in zip(rows,cfg["cases"]):
             need(row["first"]==case["first"] and row["mode"]==case["mode"],"case_identity")
-            if not all(row[k] for k in ("source_exact","table_exact","sentinel0_exact","sentinel1_exact","formats_exact")):break
+            if not all(row[k] for k in ("source_exact","table_exact","source_renderbuffer_copy_exact","table_renderbuffer_copy_exact","sentinel0_exact","sentinel1_exact","formats_exact")):break
             for p in (0,1):
                 raw=private/f"{case['first']}-{case['mode']}-p{p}.raw"
                 if not raw.is_file():break
                 b=raw.read_bytes();profile=typed.profile(b,fmt)
+                obs=row[f"p{p}_observations"];need(len(obs)==9,"observation_population")
+                for role in range(3):
+                    rb=next(x for x in obs if x["role"]==role and x["phase"]==1)
+                    barrier=next(x for x in obs if x["role"]==role and x["phase"]==2)
+                    need(rb["accessed"]==barrier["accessed"]==1 and rb["mismatch"]==barrier["mismatch"]==0 and barrier["route"]==2 and barrier["layout"]==(1 if role==2 else 5),"renderbuffer_access")
+                    need(all(rb[k]==barrier[k] for k in ("format","usage","aspect","width","height","depth","type","samples","layers","mips","image_present")),"native_metadata_identity")
                 exact=row[f"p{p}_status"]==2 and digest(b)==row[f"p{p}_sha256"]==case[f"p{p}_sha256"] and profile["written_pixels"]==n.COUNT and profile["nonfinite_lanes"]==0
                 result.append(dict(first=case["first"],mode=case["mode"],pass_index=p,sha256=digest(b),exact=exact,**profile))
                 r["verified_passes"]+=int(exact);r["verified_pixels"]+=n.COUNT*int(exact)
@@ -117,7 +123,7 @@ def verify(project,private,s,outcome,run_id):
         need(j["status"]=="PASS" and j["source_modules_unchanged"] and len(rows)==4 and r["verified_passes"]==8 and all(x["input_unchanged"] and x["table_unchanged"] for x in rows),"numeric_or_native_gate")
         need(rows[0]["p1_sha256"]!=rows[2]["p1_sha256"],"bank_control")
         need(outcome=="success" and r["native_editor_exit"]==0 and r["native_run_marker_matched"],"native_editor_boundary")
-        r.update(status="OBSERVED_UNITY_NATIVE_HALF_TWO_PASS",unity_owned_image_dispatch_verified=True,actual_device_extended_storage_enabled=True,source_compiled_modules_executed_without_rewrite=True,bank_control=True)
+        r.update(status="OBSERVED_UNITY_NATIVE_HALF_TWO_PASS",unity_owned_image_dispatch_verified=True,actual_device_extended_storage_enabled=True,source_compiled_modules_executed_without_rewrite=True,bank_control=True,renderbuffer_access_verified=True,source_and_table_copied_without_conversion=True)
     except Exception as ex:
         r["failure_type"]=type(ex).__name__
         if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):r["failure_reason"]=str(ex)

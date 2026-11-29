@@ -16,3 +16,11 @@ class NativeHalfTests(unittest.TestCase):
         p=load_pin()
         self.assertEqual(p["exact_cases"],8)
         self.assertEqual([x["slot"] for x in p["modules"]],[6,7,16,17])
+
+    def test_native_access_separation(self):
+        s=Path("tools/gt_fft_unity_native_half/plugin.cpp").read_text()
+        self.assertIn("kUnityVulkanResourceAccess_ObserveOnly",s)
+        self.assertIn("AccessRenderBufferTexture",s)
+        self.assertIn("if(!accessed){fail(70+i);return;}",s)
+        self.assertIn("if(images[i].layout!=layout){fail(90+i);return;}",s)
+        self.assertIn("GTObserve",s)

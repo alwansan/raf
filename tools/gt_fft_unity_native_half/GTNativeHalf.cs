@@ -13,12 +13,14 @@ public static class GTNativeHalf {
     const int Size=512,Event=7615;
     const string Library="GTFFTNative";
     [DllImport(Library)] static extern IntPtr GTEvent();
-    [DllImport(Library)] static extern IntPtr GTPrepare(IntPtr a,IntPtr b,IntPtr c,byte[] module,int len,int lanes,int pass);
+    [DllImport(Library)] static extern IntPtr GTPrepare(IntPtr a,IntPtr b,IntPtr c,IntPtr ra,IntPtr rb,IntPtr rc,byte[] module,int len,int lanes,int pass,int useBuffers);
+    [DllImport(Library)] static extern int GTObserve(IntPtr p,int role,int phase,[Out] int[] result,int count);
     [DllImport(Library)] static extern int GTStatus(IntPtr p);
     [Serializable] sealed class Module {public int slot;public string sha256;}
     [Serializable] sealed class Case {public int first;public string mode,input_sha256,p0_sha256,p1_sha256;}
     [Serializable] sealed class Config {public string run_id,format,table_sha256;public int lanes;public Module[] modules;public Case[] cases;}
-    [Serializable] sealed class Row {public int first,p0_status,p1_status;public string mode,p0_sha256="",p1_sha256="";public bool source_exact,table_exact,sentinel0_exact,sentinel1_exact,input_unchanged,table_unchanged,formats_exact;}
+    [Serializable] sealed class Observation {public int role,phase,accessed,format,layout,usage,aspect,width,height,depth,type,samples,layers,mips,image_present,mismatch,route;}
+    [Serializable] sealed class Row {public int first,p0_status,p1_status;public List<Observation> p0_observations=new List<Observation>(),p1_observations=new List<Observation>();public string mode,p0_sha256="",p1_sha256="";public bool source_exact,table_exact,sentinel0_exact,sentinel1_exact,input_unchanged,table_unchanged,formats_exact,source_renderbuffer_copy_exact,table_renderbuffer_copy_exact;}
     [Serializable] sealed class Receipt {public string status="INCONCLUSIVE",run_id="",format="",failure_step="",exception_category="";public bool vulkan,plugin_event_available,source_modules_unchanged;public List<Row> rows=new List<Row>();}
     static void Need(bool ok){if(!ok)throw new InvalidOperationException();}
     static string Sha(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
@@ -31,16 +33,25 @@ public static class GTNativeHalf {
         var t=new Texture2D(Size,h,fmt,false,true);t.filterMode=FilterMode.Point;t.wrapMode=TextureWrapMode.Clamp;
         t.LoadRawTextureData(data);t.Apply(false,false);return t;
     }
-    static RenderTexture Target(GraphicsFormat fmt){
-        var d=new RenderTextureDescriptor(Size,Size,fmt,0){enableRandomWrite=true,useMipMap=false,autoGenerateMips=false,msaaSamples=1};
+    static RenderTexture Target(GraphicsFormat fmt,int height=Size,bool randomWrite=true){
+        var d=new RenderTextureDescriptor(Size,height,fmt,0){enableRandomWrite=randomWrite,useMipMap=false,autoGenerateMips=false,msaaSamples=1};
         var t=new RenderTexture(d);Need(t.Create()&&t.graphicsFormat==fmt);return t;
     }
     static byte[] Sentinel(int lanes){var b=new byte[Size*Size*lanes*2];for(int i=1;i<b.Length;i+=2)b[i]=0x70;return b;}
     static void Save(string path,Receipt r){File.WriteAllText(Path.Combine(path,"editor-receipt.json"),JsonUtility.ToJson(r));}
-    static byte[] Pass(Texture input,Texture table,RenderTexture output,byte[] program,int lanes,int index,IntPtr ev,Row row){
-        var p=GTPrepare(input.GetNativeTexturePtr(),table.GetNativeTexturePtr(),output.GetNativeTexturePtr(),program,program.Length,lanes,index);
+    static byte[] Pass(RenderTexture input,RenderTexture table,RenderTexture output,byte[] program,int lanes,int index,IntPtr ev,Row row){
+        var p=GTPrepare(input.GetNativeTexturePtr(),table.GetNativeTexturePtr(),output.GetNativeTexturePtr(),
+            input.colorBuffer.GetNativeRenderBufferPtr(),table.colorBuffer.GetNativeRenderBufferPtr(),output.colorBuffer.GetNativeRenderBufferPtr(),
+            program,program.Length,lanes,index,1);
         Need(p!=IntPtr.Zero);using(var cmd=new CommandBuffer()){cmd.IssuePluginEventAndData(ev,Event,p);Graphics.ExecuteCommandBuffer(cmd);}
-        byte[] read=Read(output);int status=GTStatus(p);if(index==0)row.p0_status=status;else row.p1_status=status;Need(status==2);return read;
+        byte[] read=Read(output);int status=GTStatus(p);if(index==0)row.p0_status=status;else row.p1_status=status;
+        var list=index==0?row.p0_observations:row.p1_observations;
+        for(int role=0;role<3;role++)for(int phase=0;phase<3;phase++){
+            int[] v=new int[15];if(GTObserve(p,role,phase,v,v.Length)==1)
+                list.Add(new Observation{role=role,phase=phase,accessed=v[0],format=v[1],layout=v[2],usage=v[3],aspect=v[4],
+                    width=v[5],height=v[6],depth=v[7],type=v[8],samples=v[9],layers=v[10],mips=v[11],image_present=v[12],mismatch=v[13],route=v[14]});
+        }
+        Need(status==2);return read;
     }
     public static void Run(){
         string root=Path.GetFullPath(Path.Combine(Application.dataPath,"../../gt-fft-native-private"));var r=new Receipt();
@@ -57,19 +68,24 @@ public static class GTNativeHalf {
             Need(SystemInfo.IsFormatSupported(fmt,FormatUsage.LoadStore));
             var modules=new Dictionary<int,byte[]>();foreach(var m in c.modules){var b=File.ReadAllBytes(Path.Combine(root,"module-"+m.slot+".spv"));Need(Sha(b)==m.sha256);modules.Add(m.slot,b);}
             var tableRaw=File.ReadAllBytes(Path.Combine(root,"table.raw"));Need(Sha(tableRaw)==c.table_sha256);
-            var table=Tex(8,TextureFormat.RGBAHalf,tableRaw);keep.Add(table);
+            var tableSeed=Tex(8,TextureFormat.RGBAHalf,tableRaw);keep.Add(tableSeed);
+            var table=Target(GraphicsFormat.R16G16B16A16_SFloat,8,false);keep.Add(table);
+            Graphics.CopyTexture(tableSeed,table);
             var sentinel=Sentinel(c.lanes);var sentinelTexture=Tex(Size,tf,sentinel);keep.Add(sentinelTexture);
             foreach(var ca in c.cases){
                 r.failure_step="case_inputs";
                 var row=new Row{first=ca.first,mode=ca.mode};r.rows.Add(row);Save(root,r);
                 var srcRaw=File.ReadAllBytes(Path.Combine(root,"source-"+ca.mode+".raw"));Need(Sha(srcRaw)==ca.input_sha256);
-                var src=Tex(Size,TextureFormat.RGBAFloat,srcRaw);keep.Add(src);
+                var srcSeed=Tex(Size,TextureFormat.RGBAFloat,srcRaw);keep.Add(srcSeed);
+                var src=Target(GraphicsFormat.R32G32B32A32_SFloat,Size,false);keep.Add(src);
+                Graphics.CopyTexture(srcSeed,src);
                 var a=Target(fmt);var b=Target(fmt);keep.Add(a);keep.Add(b);
                 row.formats_exact=a.graphicsFormat==fmt&&b.graphicsFormat==fmt&&src.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat&&table.graphicsFormat==GraphicsFormat.R16G16B16A16_SFloat&&sentinelTexture.graphicsFormat==fmt;
-                row.source_exact=Read(src).SequenceEqual(srcRaw);row.table_exact=Read(table).SequenceEqual(tableRaw);
+                row.source_exact=Read(srcSeed).SequenceEqual(srcRaw);row.table_exact=Read(tableSeed).SequenceEqual(tableRaw);
+                row.source_renderbuffer_copy_exact=Read(src).SequenceEqual(srcRaw);row.table_renderbuffer_copy_exact=Read(table).SequenceEqual(tableRaw);
                 Graphics.CopyTexture(sentinelTexture,a);Graphics.CopyTexture(sentinelTexture,b);
                 row.sentinel0_exact=Read(a).SequenceEqual(sentinel);row.sentinel1_exact=Read(b).SequenceEqual(sentinel);Save(root,r);
-                Need(row.formats_exact&&row.source_exact&&row.table_exact&&row.sentinel0_exact&&row.sentinel1_exact);
+                Need(row.formats_exact&&row.source_exact&&row.table_exact&&row.source_renderbuffer_copy_exact&&row.table_renderbuffer_copy_exact&&row.sentinel0_exact&&row.sentinel1_exact);
                 r.failure_step="native_first_pass";byte[] p0=Pass(src,table,a,modules[ca.first],c.lanes,0,ev,row);
                 row.p0_sha256=Sha(p0);File.WriteAllBytes(Path.Combine(root,ca.first+"-"+ca.mode+"-p0.raw"),p0);Save(root,r);
                 Need(row.p0_sha256==ca.p0_sha256);

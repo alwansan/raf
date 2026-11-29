@@ -1,0 +1,100 @@
+{
+  "run": 46206135894,
+  "job": 141169143258,
+  "head": "0f902d508e213c486c85df6005d12532d3dba569",
+  "conclusion": "failure",
+  "guard": {
+    "run": 46206135854,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46206135878,
+    "conclusion": "success"
+  },
+  "source_free_tests_passed": 23,
+  "artifact": {
+    "id": 15287503666,
+    "name": "gt-fft-unity-native-half-RGHalf-safe",
+    "bytes": 1284,
+    "digest": "sha256:89d139d0adfda0e4000c2edc9bd2169582055c7d7ddc509d58bc918c9d88760e",
+    "archive_bytes_not_downloaded": true
+  },
+  "stage": {
+    "XAPK": false,
+    "android_device": false,
+    "config_sha256": "8ab3967b02fb0fc310d4e1bc4ec4e851904debabb35e053666d20a3458c1d4a9",
+    "format": "RGHalf",
+    "modules": [
+      {
+        "sha256": "3f3f483156cc6455f8f12a52d33aaf9eca12328e94a791b581dc3615a906c60c",
+        "slot": 6
+      },
+      {
+        "sha256": "3171947179d7317d0d278aee7a0e5e0d1145e73e618481a4ba0db85710cda060",
+        "slot": 7
+      },
+      {
+        "sha256": "bda7fe07342089a2fb38a9d78ae8be808d1a60e716668af71aaa79d336f15cae",
+        "slot": 16
+      },
+      {
+        "sha256": "bfd6af97b302343b4db6c34b928add10f8e3c81bf2e0515eba3fe04dcb086dfd",
+        "slot": 17
+      }
+    ],
+    "original_shader_modules_unchanged": true,
+    "plugin_sha256": "52cd41dfd113add42f47c79392a6d8a9753d4b69464541ec815e422f8c87d542",
+    "prior_numeric_receipt_pin": "b6f518a38ef91cc528fba099f93f40b967574329",
+    "production": false,
+    "run_id": "46206135894-1",
+    "status": "STAGED_UNITY_NATIVE_HALF",
+    "table_sha256": "4014d74468986685069bd2c47b675c7b6c6ad40a5d9e106df61e18ada78ea4ed",
+    "unity_owned_image_dispatch_verified": false
+  },
+  "receipt": {
+    "XAPK": false,
+    "android_device": false,
+    "editor_outcome": "failure",
+    "editor_receipt": {
+      "exception_category": "InvalidOperationException",
+      "failure_step": "native_first_pass",
+      "format": "RGHalf",
+      "plugin_event_available": true,
+      "rows": [
+        {
+          "first": 6,
+          "formats_exact": true,
+          "input_unchanged": false,
+          "mode": "signed",
+          "p0_sha256": "",
+          "p0_status": -10,
+          "p1_sha256": "",
+          "p1_status": 0,
+          "sentinel0_exact": true,
+          "sentinel1_exact": true,
+          "source_exact": true,
+          "table_exact": true,
+          "table_unchanged": false
+        }
+      ],
+      "run_id": "46206135894-1",
+      "source_modules_unchanged": false,
+      "status": "INCONCLUSIVE",
+      "vulkan": true
+    },
+    "failure_reason": "numeric_or_native_gate",
+    "failure_type": "ValueError",
+    "format": "RGHalf",
+    "native_editor_exit": 2,
+    "native_run_marker_matched": true,
+    "original_managed_half_dispatch_verified": false,
+    "passes": [],
+    "production": false,
+    "run_id": "46206135894-1",
+    "status": "INCONCLUSIVE",
+    "unity_owned_image_dispatch_verified": false,
+    "verified_passes": 0,
+    "verified_pixels": 0,
+    "water_rendering_verified": false
+  }
+}
