@@ -795,6 +795,7 @@ internal static class Program
                     throw new InvalidOperationException("duplicate_pass_texture_row");
             }
         }
+        var spectrumAllocationCensus=SpectrumFieldStoreFlow.ScanWithAllocations(methods,sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields),core);
         return new {
             status="SOURCE_AUTHENTIC_SPECTRUM_TYPED_SHADERFIND_RESULT_FLOW_CENSUS",
             original_Spectrum_Shader_mName_SHA_authenticated=true,
@@ -917,7 +918,9 @@ internal static class Program
             original_spectrum_producer_definition_groups=SpectrumProducerReturnFlow.MethodGroups(sourceSpectrumProducerMethods),
             original_spectrum_producer_return_field_groups=SpectrumBlitResourceIdentity.FieldGroups(sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields)),
             original_spectrum_producer_runtime_verified=false,
-            original_spectrum_resource_field_store_groups=SpectrumFieldStoreFlow.Scan(methods,sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields),core),
+            original_spectrum_resource_field_store_groups=spectrumAllocationCensus.Groups,
+            original_spectrum_exact_allocation_signature_rows=spectrumAllocationCensus.Allocations,
+            original_spectrum_allocation_runtime_verified=false,
             original_spectrum_resource_field_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
@@ -1003,6 +1006,7 @@ internal static class Program
         SpectrumBlitResourceIdentity.SelfTest();
         SpectrumProducerReturnFlow.SelfTest();
         SpectrumFieldStoreFlow.SelfTest();
+        SpectrumAllocationSignature.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 
@@ -1037,7 +1041,7 @@ internal static class Program
                 new ReaderParameters{InMemory=true,ReadSymbols=false});
             using var core=AssemblyDefinition.ReadAssembly(coreFile.FullName,new ReaderParameters{InMemory=true,ReadSymbols=false});
             string report=JsonSerializer.Serialize(Scan(asm,target,core));
-            if(report.Length>16384)throw new InvalidOperationException();
+            if(report.Length>24576)throw new InvalidOperationException();
             File.WriteAllText(output.FullName,report+"\n");
             Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SAFE "+report);
             return 0;
