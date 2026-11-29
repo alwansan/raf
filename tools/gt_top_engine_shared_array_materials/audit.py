@@ -11,6 +11,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import struct
 from tools.gt_top_engine_full_vertexlight_add_gate import audit as add_gate
 from tools.gt_top_engine_projected_cohort import audit as cohort
 from tools.gt_top_engine_export_transaction import audit as tx
@@ -24,6 +25,7 @@ from scripts import gt_particle108_local_texture_document as native
 from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 
 STATUS="OBSERVED_SHARED_NATIVE_ARRAY_MATERIAL_POINTER_COHORT"
+NUMERIC_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION"
 need=tx.need
 
 def history():
@@ -49,6 +51,11 @@ def material_bytes(raw,body,prop,guid,fid):
 
 def stage(a,out):
     history()
+    h=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46239997813.json").read_text())
+    need(h["run"]==46239997813 and h["head"]=="f2240fc499b800ead246927d8f6e78ae984f9f08" and
+        h["status"]=="INCONCLUSIVE_SHARED_ARRAY_MATERIAL_RUNTIME" and h["shared_array_runtime_pptr_correction_verified"] is False and
+        len(h["editor_phase_counts"])==3 and all(p["array_pointer_expected"]==14 and p["declared_numbers"]==407 and
+        p["runtime_numbers_exact"]==399 for p in h["editor_phase_counts"]),"prior_numeric_failure")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -104,8 +111,11 @@ def stage(a,out):
         numbers=[]
         normalized=values.normalize(original)
         need(not normalized["m_Ints"],"shared_int_unimplemented")
-        numbers.extend(dict(name=n,kind="float",value=[draw.float_from_bits(v)]) for n,v in sorted(normalized["m_Floats"].items()))
-        numbers.extend(dict(name=n,kind="color",value=[draw.float_from_bits(x) for x in v]) for n,v in sorted(normalized["m_Colors"].items()))
+        def number(name,kind,bits):
+            return dict(name=name,kind=kind,value=[draw.float_from_bits(v) for v in bits],
+                source_bits=[v if v<2**31 else v-2**32 for v in bits])
+        numbers.extend(number(n,"float",[v]) for n,v in sorted(normalized["m_Floats"].items()))
+        numbers.extend(number(n,"color",v) for n,v in sorted(normalized["m_Colors"].items()))
         need(type(original["m_EnableInstancingVariants"]) in (bool,int),"shared_instancing_schema")
         rows.append(dict(path="Assets/GTDraw/Shared/Materials/"+str(idx)+".mat",guid=dest[0],file_id=dest[1],
             before_blob=blob+".before",before_sha=draw.sha(raw),after_blob=blob+".after",after_sha=draw.sha(fixed),
@@ -164,6 +174,94 @@ def summarize(cfg,er):
         shared_renderer_actual_draws_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,
         production_admission_blocked=True,production=False,android_device=False,XAPK=False)
 
+def signed_bits(v):
+    return struct.unpack("<i",struct.pack("<f",v))[0]
+
+def bit_array(v,n):
+    return type(v) is list and len(v)==n and all(type(x) is int and -2**31<=x<2**31 for x in v)
+
+def zero_sign_only(a,b):
+    return a!=b and len(a)==len(b) and all(x==y or {x,y}=={0,-2**31} for x,y in zip(a,b))
+
+def classify_number(num,row):
+    n=1 if num["kind"]=="float" else 4
+    expected=num["source_bits"]
+    need(bit_array(expected,n) and [signed_bits(v) for v in num["value"]]==expected,"numeric_source_bits")
+    need(bit_array(row["json_bits"],n),"numeric_json_bits")
+    need(row["serialized_state"] in ("exact_entry","missing","duplicate","unsupported") and
+        (bit_array(row["serialized_bits"],n) if row["serialized_state"]=="exact_entry" else row["serialized_bits"]==[]),"numeric_serialized_schema")
+    typ=row["property_type"]
+    need(typ in ("undeclared","Float","Range","Color","Vector","Texture","Int"),"numeric_property_type")
+    declared=typ!="undeclared"
+    compatible=(num["kind"]=="float" and typ in ("Float","Range")) or (num["kind"]=="color" and typ in ("Color","Vector"))
+    need((bit_array(row["legacy_bits"],n) if declared else row["legacy_bits"]==[]) and
+        (bit_array(row["typed_bits"],n) and bit_array(row["default_bits"],n) if compatible else
+        row["typed_bits"]==row["default_bits"]==[]),"numeric_getter_schema")
+    serialized=row["serialized_bits"]
+    runtime=row["typed_bits"]
+    if not declared:category="undeclared"
+    elif not compatible:category="incompatible_property_type"
+    elif runtime==expected:
+        if row["legacy_bits"]!=expected:category="typed_getter_exact_legacy_differs"
+        elif row["json_bits"]!=expected:category="source_bits_exact_json_differs"
+        else:category="typed_runtime_exact"
+    elif zero_sign_only(runtime,expected):category="typed_runtime_signed_zero_only"
+    elif serialized==expected and runtime==row["default_bits"]:category="runtime_default_match_saved_exact"
+    elif serialized==expected:category="runtime_drift_saved_exact"
+    else:category="runtime_drift_saved_not_exact"
+    return dict(category=category,declared=declared,compatible=compatible,
+        legacy_json_exact=declared and row["legacy_bits"]==row["json_bits"],
+        legacy_source_exact=declared and row["legacy_bits"]==expected,
+        typed_source_exact=compatible and runtime==expected,
+        json_source_exact=row["json_bits"]==expected,
+        serialized_source_exact=row["serialized_state"]=="exact_entry" and serialized==expected,
+        serialized_zero_sign_only=row["serialized_state"]=="exact_entry" and zero_sign_only(serialized,expected),
+        serialized_state=row["serialized_state"],property_type=typ)
+
+def numeric_summary(cfg,er):
+    # Preserve the old strict gate verbatim. New classification never turns
+    # an unexplained discrepancy into an accepted numeric value.
+    previous=summarize(cfg,er)
+    mats=cfg["materials"];assets=cfg["assets"]
+    need(len(mats)==14 and all(m["numbers"] for m in mats),"numeric_material_population")
+    expected=[(i,j) for i,m in enumerate(mats) for j,n in enumerate(m["numbers"])]
+    phases=er["phases"]
+    snapshots=[];phase_counts=[]
+    for p in phases:
+        rows=p["numbers"]
+        need([(r["material_index"],r["number_index"]) for r in rows]==expected,"numeric_row_population")
+        counts=Counter();categories=Counter();types=Counter();serialized=Counter();affected=set()
+        for row,(i,j) in zip(rows,expected,strict=True):
+            result=classify_number(mats[i]["numbers"][j],row)
+            categories[result["category"]]+=1
+            types[result["property_type"]]+=1
+            serialized[result["serialized_state"]]+=1
+            for k,v in result.items():
+                if type(v) is bool:counts[k]+=int(v)
+            if result["declared"] and not result["typed_source_exact"]:affected.add(i)
+        need(counts["declared"]==p["declared_numbers"] and counts["legacy_json_exact"]==p["runtime_numbers_exact"],"numeric_legacy_conservation")
+        need(sum(categories.values())==len(expected) and sum(types.values())==len(expected) and sum(serialized.values())==len(expected),"numeric_count_conservation")
+        phase_counts.append(dict(name=p["name"],saved_numbers=len(expected),counts=dict(counts),
+            categories=dict(categories),property_types=dict(types),serialized_states=dict(serialized),
+            materials_with_typed_runtime_mismatch=len(affected),renderer_graphs_with_typed_runtime_mismatch=sum(mats[i]["graph_count"] for i in affected)))
+        snapshots.append(rows)
+    stable=snapshots[0]==snapshots[1]==snapshots[2]
+    pointers=(er["phase"]=="complete" and er["failure_category"]=="" and
+        er["texture_identities"]==er["texture_files_exact"]==er["texture_metas_exact"]==len(assets) and
+        all(er[k] is True for k in ("native_array_identity","native_array_bytes_exact","native_array_sampler_exact")) and
+        all(p["materials"]==p["material_ids"]==p["shader_ids"]==p["instancing_matches"]==p["array_pointer_expected"]==
+            p["yaml_exact"]==p["meta_exact"]==p["keywords_stable"]==14 and p["serialized_slots_and_uv"]==84 and
+            p["texture2d_runtime_exact"]==42 for p in phases))
+    complete=bool(stable and pointers and len(expected)>0 and all(p["counts"]["declared"]>0 for p in phase_counts))
+    all_typed=complete and all(p["counts"]["typed_source_exact"]==p["counts"]["declared"] for p in phase_counts)
+    all_saved=complete and all(p["counts"]["serialized_source_exact"]==len(expected) for p in phase_counts)
+    return dict(status=NUMERIC_STATUS if complete else "INCONCLUSIVE_SHARED_ARRAY_NUMERIC_RUNTIME_CLASSIFICATION",
+        previous_strict_gate_preserved=True,legacy_strict_gate_passed=previous["status"]==STATUS,
+        shared_array_pointer_only_controls_verified=bool(pointers),numeric_observations_stable=stable,
+        all_declared_typed_runtime_numbers_bit_exact=bool(all_typed),all_saved_serialized_numbers_bit_exact=bool(all_saved),
+        shared_array_runtime_pptr_correction_verified=previous["shared_array_runtime_pptr_correction_verified"],
+        numeric_phase_counts=phase_counts,original_game_runtime_verified=False,white_mesh_repair_verified=False)
+
 def verify(a,out):
     add_gate.verify(a,out)
     need(out["status"]==add_gate.STATUS,"prior_selected_draw")
@@ -171,7 +269,11 @@ def verify(a,out):
     fc=json.loads((p/"full-candidate-config.json").read_text());cfg=json.loads((p/"expected.json").read_text())
     need(sc["run_id"]==fc["run_id"]==cfg["run_id"]==a.run_id and sc["shader_sha"]==fc["sha"] and sc["array_guid"]==cfg["array_guid"],"shared_candidate_binding")
     er=json.loads((p/"shared-array-editor.json").read_text())
-    out.update(summarize(sc,er))
+    legacy=summarize(sc,er)
+    # Omit the new private per-property bit rows from all public aggregates.
+    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k!="numbers"} for row in legacy["editor_phase_counts"]]
+    out.update(legacy)
+    out.update(numeric_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -189,9 +291,11 @@ def main():
             "same_export_instance","source_candidate_identity","same_cohort_census","shared_slot_identity","shared_material_shape",
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
-            "prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population"):
+            "prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
+            "prior_numeric_failure","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",STATUS,NUMERIC_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

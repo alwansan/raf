@@ -11,14 +11,20 @@ public static partial class SelectedArrayUnity {
  [Serializable] public class SharedAsset {
    public string path,blob,meta_blob,guid,sha256,meta_sha256;public long file_id;public bool reuse;
  }
+ [Serializable] public class SharedNumber {public string name,kind;public float[] value;public int[] source_bits;}
+ [Serializable] public class NumericRow {
+   public int material_index,number_index;public string property_type,serialized_state;
+   public int[] json_bits,legacy_bits,typed_bits,default_bits,serialized_bits;
+ }
  [Serializable] public class SharedMaterial {
    public string path,guid,before_blob,before_sha,after_blob,after_sha,meta_blob,meta_sha,array_property;
-   public long file_id;public bool instancing,selected;public int graph_count;public DrawSlot[] slots;public DrawNumber[] numbers;
+   public long file_id;public bool instancing,selected;public int graph_count;public DrawSlot[] slots;public SharedNumber[] numbers;
  }
  [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid;public SharedMaterial[] materials;public SharedAsset[] assets;}
  [Serializable] public class SharedPhase {
    public string name;public int materials,material_ids,shader_ids,instancing_matches,array_pointer_expected,yaml_exact,meta_exact,
      serialized_slots_and_uv,texture2d_runtime_exact,declared_numbers,runtime_numbers_exact,keywords_stable;
+   public List<NumericRow> numbers=new List<NumericRow>();
  }
  [Serializable] public class SharedReceipt {
    public string run_id,phase="initial",failure_category="";public int texture_identities,texture_files_exact,texture_metas_exact;
@@ -30,13 +36,55 @@ public static partial class SelectedArrayUnity {
  }
  static void SharedImport(string path){AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);}
  static string SharedKeys(Material m){return String.Join(" ",m.shaderKeywords.OrderBy(x=>x,StringComparer.Ordinal));}
+ static int SharedBits(float x){return BitConverter.ToInt32(BitConverter.GetBytes(x),0);}
+ static int[] SharedBits4(Vector4 v){return new[]{SharedBits(v.x),SharedBits(v.y),SharedBits(v.z),SharedBits(v.w)};}
+ static int[] SharedBitsColor(Color v){return new[]{SharedBits(v.r),SharedBits(v.g),SharedBits(v.b),SharedBits(v.a)};}
+ static int[] SharedTypedBits(Material m,SharedNumber n,string typ){
+   if(n.kind=="float"&&(typ=="Float"||typ=="Range"))return new[]{SharedBits(m.GetFloat(n.name))};
+   if(n.kind=="color"&&typ=="Vector")return SharedBits4(m.GetVector(n.name));
+   if(n.kind=="color"&&typ=="Color")return SharedBitsColor(m.GetColor(n.name));
+   return new int[0];
+ }
+ static void SharedSerializedBits(SerializedObject so,SharedNumber n,NumericRow r){
+   r.serialized_bits=new int[0];r.serialized_state="missing";
+   var a=so.FindProperty(n.kind=="float"?"m_SavedProperties.m_Floats":"m_SavedProperties.m_Colors");
+   if(a==null||!a.isArray)return;
+   int found=0;
+   for(int i=0;i<a.arraySize;i++){
+     var entry=a.GetArrayElementAtIndex(i);var key=entry.FindPropertyRelative("first");
+     if(key==null||key.stringValue!=n.name)continue;
+     found++;
+     var v=entry.FindPropertyRelative("second");
+     if(v==null){r.serialized_state="unsupported";continue;}
+     if(n.kind=="float"&&v.propertyType==SerializedPropertyType.Float)r.serialized_bits=new[]{SharedBits(v.floatValue)};
+     else if(n.kind=="color"&&v.propertyType==SerializedPropertyType.Color)r.serialized_bits=SharedBitsColor(v.colorValue);
+     else if(n.kind=="color"&&v.propertyType==SerializedPropertyType.Vector4)r.serialized_bits=SharedBits4(v.vector4Value);
+     else {r.serialized_state="unsupported";continue;}
+     r.serialized_state="exact_entry";
+   }
+   if(found>1){r.serialized_state="duplicate";r.serialized_bits=new int[0];}
+ }
+ static NumericRow SharedObserveNumber(Material mat,Material defaults,SerializedObject so,SharedNumber num,int mi,int ni){
+   var row=new NumericRow{material_index=mi,number_index=ni,json_bits=num.value.Select(SharedBits).ToArray(),
+      property_type="undeclared",legacy_bits=new int[0],typed_bits=new int[0],default_bits=new int[0]};
+   Need(num.source_bits.Length==(num.kind=="float"?1:4)&&row.json_bits.Length==num.source_bits.Length);
+   SharedSerializedBits(so,num,row);
+   if(mat.HasProperty(num.name)){
+     int i=mat.shader.FindPropertyIndex(num.name);Need(i>=0);
+     row.property_type=mat.shader.GetPropertyType(i).ToString();
+     row.legacy_bits=num.kind=="float"?new[]{SharedBits(mat.GetFloat(num.name))}:SharedBitsColor(mat.GetColor(num.name));
+     row.typed_bits=SharedTypedBits(mat,num,row.property_type);
+     row.default_bits=SharedTypedBits(defaults,num,row.property_type);
+   }
+   return row;
+ }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
    CaptureAddRoutes(cfg,r,mesh,source,priv);
    var x=JsonUtility.FromJson<SharedConfig>(File.ReadAllText(Path.Combine(priv,"shared-array-config.json")));
    Need(x.run_id==cfg.run_id&&x.array_guid==cfg.array_guid&&x.materials.Length==14&&x.materials.Sum(m=>m.graph_count)==631);
    string root=Directory.GetParent(Application.dataPath).FullName;
    var er=new SharedReceipt{run_id=cfg.run_id};
-   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();
+   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;
    try{
      er.phase="source_array";
      var shader=source.shader;Need(shader!=null&&ObjectId(shader,cfg.shader_guid,4800000)&&shader.passCount==4&&ShaderErrors(shader)==0&&
@@ -66,6 +114,7 @@ public static partial class SelectedArrayUnity {
        if(Sha(File.ReadAllBytes(dst+".meta"))==t.meta_sha256)er.texture_metas_exact++;
      }
      Need(er.texture_identities==x.assets.Length&&er.texture_files_exact==x.assets.Length&&er.texture_metas_exact==x.assets.Length);
+     defaults=new Material(shader);
      er.phase="material_import";
      foreach(var m in x.materials){
        Need(m.file_id==2100000&&m.slots.Length==6&&m.slots.Count(s=>s.cls==187)==1&&String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(m.guid)));
@@ -79,8 +128,8 @@ public static partial class SelectedArrayUnity {
      foreach(string phase in new[]{"before","corrected","restored"}){
        er.phase=phase;bool corrected=phase=="corrected";
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
-       foreach(var m in x.materials){
-         string dst=AssetPath(root,m.path);string expected=corrected?m.after_sha:m.before_sha;
+       for(int mi=0;mi<x.materials.Length;mi++){
+         var m=x.materials[mi];string dst=AssetPath(root,m.path);string expected=corrected?m.after_sha:m.before_sha;
          if(phase!="before"){
            File.WriteAllBytes(dst,corrected?SharedRead(priv,m.after_blob,m.after_sha):before[m.path]);
            SharedImport(m.path);
@@ -101,13 +150,12 @@ public static partial class SelectedArrayUnity {
            if(isArray&&mat.HasProperty(slot.name)&&serialized&&runtime==corrected)pr.array_pointer_expected++;
            if(slot.cls==28&&runtime&&serialized)pr.texture2d_runtime_exact++;
          }
-         foreach(var num in m.numbers){
-           if(!mat.HasProperty(num.name))continue;
-           pr.declared_numbers++;
-           if(num.kind=="float"&&FloatBits(mat.GetFloat(num.name),num.value[0]))pr.runtime_numbers_exact++;
-           if(num.kind=="color"){
-             var c=mat.GetColor(num.name);
-             if(FloatBits(c.r,num.value[0])&&FloatBits(c.g,num.value[1])&&FloatBits(c.b,num.value[2])&&FloatBits(c.a,num.value[3]))pr.runtime_numbers_exact++;
+         var so=new SerializedObject(mat);
+         for(int ni=0;ni<m.numbers.Length;ni++){
+           var row=SharedObserveNumber(mat,defaults,so,m.numbers[ni],mi,ni);pr.numbers.Add(row);
+           if(row.property_type!="undeclared"){
+             pr.declared_numbers++;
+             if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
        }
@@ -125,6 +173,7 @@ public static partial class SelectedArrayUnity {
          }
        }
      }
+     if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
      File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));
    }
  }

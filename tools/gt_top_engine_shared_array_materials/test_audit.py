@@ -46,4 +46,68 @@ class Shared(unittest.TestCase):
     def test_no_values(self):
         c,e=self.fixture();e["phases"][1]["declared_numbers"]=e["phases"][1]["runtime_numbers_exact"]=0
         self.assertNotEqual(audit.summarize(c,e)["status"],audit.STATUS)
+    def numeric_fixture(self):
+        v=[.5,1.,0.,-.25];bits=[audit.signed_bits(x) for x in v]
+        num=dict(name="synthetic",kind="color",value=v,source_bits=bits)
+        row=dict(material_index=0,number_index=0,property_type="Color",serialized_state="exact_entry",
+            json_bits=bits.copy(),legacy_bits=bits.copy(),typed_bits=bits.copy(),
+            default_bits=[0]*4,serialized_bits=bits.copy())
+        return num,row
+    def test_numeric_exact(self):
+        n,r=self.numeric_fixture();s=audit.classify_number(n,r)
+        self.assertEqual(s["category"],"typed_runtime_exact");self.assertTrue(s["serialized_source_exact"])
+    def test_vector_getter(self):
+        n,r=self.numeric_fixture();r["property_type"]="Vector";r["legacy_bits"]=[0]*4
+        self.assertEqual(audit.classify_number(n,r)["category"],"typed_getter_exact_legacy_differs")
+    def test_json_loss(self):
+        n,r=self.numeric_fixture();r["json_bits"]=[0]*4
+        self.assertEqual(audit.classify_number(n,r)["category"],"source_bits_exact_json_differs")
+    def test_signed_zero(self):
+        n,r=self.numeric_fixture();r["typed_bits"][2]=-2**31
+        self.assertEqual(audit.classify_number(n,r)["category"],"typed_runtime_signed_zero_only")
+        self.assertFalse(audit.classify_number(n,r)["typed_source_exact"])
+    def test_actual_drift(self):
+        n,r=self.numeric_fixture();r["typed_bits"][0]+=1
+        self.assertEqual(audit.classify_number(n,r)["category"],"runtime_drift_saved_exact")
+    def test_default_match(self):
+        n,r=self.numeric_fixture();r["typed_bits"]=[0]*4
+        self.assertEqual(audit.classify_number(n,r)["category"],"runtime_default_match_saved_exact")
+    def test_missing_serialized(self):
+        n,r=self.numeric_fixture();r["serialized_state"]="missing";r["serialized_bits"]=[];r["typed_bits"][0]+=1
+        self.assertEqual(audit.classify_number(n,r)["category"],"runtime_drift_saved_not_exact")
+    def test_undeclared(self):
+        n,r=self.numeric_fixture();r["property_type"]="undeclared";r["legacy_bits"]=r["typed_bits"]=r["default_bits"]=[]
+        self.assertEqual(audit.classify_number(n,r)["category"],"undeclared")
+    def test_incompatible(self):
+        n,r=self.numeric_fixture();r["property_type"]="Float";r["typed_bits"]=r["default_bits"]=[]
+        self.assertEqual(audit.classify_number(n,r)["category"],"incompatible_property_type")
+    def test_source_bits_mismatch(self):
+        n,r=self.numeric_fixture();n["source_bits"][0]+=1
+        with self.assertRaises(ValueError):audit.classify_number(n,r)
+    def phase_fixture(self):
+        cfg,er=self.fixture()
+        for m in cfg["materials"]:m["numbers"]=[self.numeric_fixture()[0]]
+        for p in er["phases"]:
+            p["numbers"]=[]
+            for i in range(14):
+                n,r=self.numeric_fixture();r["material_index"]=i
+                if i==0:r["legacy_bits"]=[0]*4;r["property_type"]="Vector"
+                p["numbers"].append(r)
+            p["declared_numbers"]=14;p["runtime_numbers_exact"]=13
+        return cfg,er
+    def test_new_classification_preserves_old_failure(self):
+        c,e=self.phase_fixture();r=audit.numeric_summary(c,e)
+        self.assertEqual(r["status"],audit.NUMERIC_STATUS);self.assertFalse(r["legacy_strict_gate_passed"])
+        self.assertTrue(r["all_declared_typed_runtime_numbers_bit_exact"])
+        self.assertTrue(r["shared_array_pointer_only_controls_verified"])
+        self.assertFalse(r["shared_array_runtime_pptr_correction_verified"])
+    def test_missing_row(self):
+        c,e=self.phase_fixture();e["phases"][1]["numbers"].pop()
+        with self.assertRaises(ValueError):audit.numeric_summary(c,e)
+    def test_unstable_values(self):
+        c,e=self.phase_fixture();e["phases"][1]["numbers"][0]["typed_bits"][0]+=1
+        self.assertNotEqual(audit.numeric_summary(c,e)["status"],audit.NUMERIC_STATUS)
+    def test_counter_mismatch(self):
+        c,e=self.phase_fixture();e["phases"][0]["runtime_numbers_exact"]=14
+        with self.assertRaises(ValueError):audit.numeric_summary(c,e)
 if __name__=="__main__":unittest.main()
