@@ -1,0 +1,135 @@
+name: GT source-derived ForwardBase vertex-light pair equivalence (NO PLAYER)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-top-engine-vertexlight-equivalence.yml
+      - tools/gt_top_engine_vertexlight_equivalence/**
+permissions:
+  contents: read
+concurrency:
+  group: gt-top-engine-vertexlight-equivalence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            tools/gt_top_engine_orphan_routes
+            tools/gt_top_engine_vertexlight_equivalence
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46230939922.json
+            tools/gt_top_material_pass_routes
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_shader_fanout
+            clients/GT/evidence/20261113_original_921_routes_layout_parameters.json
+      - name: Validate synthetic stage equivalence and metadata identity controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0 numpy==2.2.6
+          test "$(git hash-object clients/GT/evidence/20261113_original_921_routes_layout_parameters.json)" = 91c2bf852287739623ca50bfb717bb4e599840e6
+          python3 -m py_compile tools/gt_top_engine_vertexlight_equivalence/audit.py tools/gt_top_engine_vertexlight_equivalence/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_top_engine_vertexlight_equivalence -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_top_engine_orphan_routes/audit.py tools/gt_top_engine_orphan_routes/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_top_engine_orphan_routes -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tests -p 'test_gt_original_921_all_variants.py' -v
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+      - name: Select four original Shader48 owners without LFS
+        run: |
+          set -euo pipefail
+          git -C zip2-original sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' \
+            '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' \
+            '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' \
+            '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/resources.assets/*' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets'
+          test "$(git -C zip2-original rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+
+      - name: SHA-authenticate six actual scenes and four original Shader48 owners
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import stage
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b21_scene_lightmap_links import PIN,verify_source
+          from scripts.t3_original_renderer_shader_impact import SHADER_OWNERS_SELECTED
+          root=Path('zip2-original')
+          output=Path(os.environ['RUNNER_TEMP'])/'gt-921-original'
+          pins={'Raft_Data/'+owner:SHADER_OWNERS[owner] for owner in SHADER_OWNERS_SELECTED}
+          result=stage(root,output,pins)
+          assert len(result['owners'])==4 and result['verified_bytes']==269007288
+          assert result['lfs_used'] is False
+          for name,pin in PIN.items():
+              original=root/'Raft/Raft_Data'/name
+              verify_source(original,pin)
+              target=output/'Raft_Data'/name
+              if target.exists() or target.is_symlink():
+                  raise ValueError('original_scene_collision')
+              with original.open('rb') as src, target.open('xb') as dst:
+                  while block:=src.read(1024*1024):
+                      dst.write(block)
+              verify_source(target,pin)
+          print('GT_921_REAL_SOURCE_SHA_VERIFIED scenes=6 owners=4 original_owner_bytes=269007288')
+          PY
+
+      - name: Install original Unity reader and source DXBC to SPIR-V HLSL tooling
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check 'UnityPy==1.23.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            vkd3d-compiler spirv-tools spirv-cross glslang-tools
+
+      - name: Compare authentic paired and projected vertex stages with separate source metadata
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_top_engine_vertexlight_equivalence.audit \
+            --original "$RUNNER_TEMP/gt-921-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --out "$RUNNER_TEMP/gt-vertexlight-equivalence-safe.json"
+      - name: Publish aggregate source observations only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-top-engine-vertexlight-equivalence-safe
+          path: ${{ runner.temp }}/gt-vertexlight-equivalence-safe.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove original private data
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/gt-921-original" zip2-original

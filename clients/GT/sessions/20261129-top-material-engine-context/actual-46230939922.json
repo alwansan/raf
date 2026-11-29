@@ -1,0 +1,469 @@
+{
+  "run": 46230939922,
+  "job": 141246351325,
+  "head": "58a3d5f3c62edf0ff1b273023e5f5f7bf6ca812b",
+  "conclusion": "success",
+  "guard_run": 46230939888,
+  "guard_conclusion": "success",
+  "lint_run": null,
+  "lint_conclusion": "not_listed_for_head",
+  "synthetic_controls": 19,
+  "stage": {
+    "XAPK": false,
+    "additional_meter_entrypoints_compiled": 32,
+    "android_device": false,
+    "authored_slot_probes": 2,
+    "compiled_candidate_control_meter_entries": 96,
+    "completed_projected_pairs": 8,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "original_stage_sharing_verified": false,
+    "paired_routes": 8,
+    "phase": "complete",
+    "planned_captures": 234,
+    "planned_typed_clones": 7,
+    "previous_failed_gate_preserved": true,
+    "production": false,
+    "production_admission_blocked": true,
+    "same_export_stage_verified": true,
+    "source_candidate_fragment_programs": 8,
+    "source_candidate_vertex_programs": 12,
+    "source_member_schema_observations": [
+      {
+        "classification": "member_absent",
+        "original_vertex_member_count": 0
+      },
+      {
+        "array_elements": 8,
+        "classification": "authenticated_prefix",
+        "columns": 4,
+        "covered_rgb_prefix": 4,
+        "dynamic_register_reads": 0,
+        "matrix": false,
+        "numeric_type": 0,
+        "offset_aligned": true,
+        "original_vertex_member_count": 1,
+        "static_rgb_slots_referenced": 4
+      },
+      {
+        "classification": "member_absent",
+        "original_vertex_member_count": 0
+      },
+      {
+        "array_elements": 8,
+        "classification": "authenticated_prefix",
+        "columns": 4,
+        "covered_rgb_prefix": 4,
+        "dynamic_register_reads": 0,
+        "matrix": false,
+        "numeric_type": 0,
+        "offset_aligned": true,
+        "original_vertex_member_count": 1,
+        "static_rgb_slots_referenced": 4
+      },
+      {
+        "classification": "member_absent",
+        "original_vertex_member_count": 0
+      },
+      {
+        "array_elements": 8,
+        "classification": "authenticated_prefix",
+        "columns": 4,
+        "covered_rgb_prefix": 4,
+        "dynamic_register_reads": 0,
+        "matrix": false,
+        "numeric_type": 0,
+        "offset_aligned": true,
+        "original_vertex_member_count": 1,
+        "static_rgb_slots_referenced": 4
+      },
+      {
+        "classification": "member_absent",
+        "original_vertex_member_count": 0
+      },
+      {
+        "array_elements": 8,
+        "classification": "authenticated_prefix",
+        "columns": 4,
+        "covered_rgb_prefix": 4,
+        "dynamic_register_reads": 0,
+        "matrix": false,
+        "numeric_type": 0,
+        "offset_aligned": true,
+        "original_vertex_member_count": 1,
+        "static_rgb_slots_referenced": 4
+      }
+    ],
+    "source_original_pairs": 8,
+    "source_projected_pairs": 8,
+    "source_projected_route_metadata_checked": 8,
+    "source_projected_routes_with_four_slot_prefix": 4,
+    "source_projected_routes_with_light_member": 4,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "white_mesh_repair_verified": false
+  },
+  "XAPK": false,
+  "android_device": false,
+  "counts": {
+    "active_source_member_views": 12,
+    "active_source_uniform_matches": 12,
+    "inactive_no_read_controls": 6,
+    "source_intensity_response": 6,
+    "source_normal_exact": 18,
+    "source_stage_tag_exact": 18
+  },
+  "editor_controls": {
+    "actual_forward_views": 18,
+    "captures": 234,
+    "run_id": "46230939922-1",
+    "shader_errors": 0,
+    "source_keyword_projection_empty": true,
+    "typed_clones": 7,
+    "unchanged_material_keywords": true
+  },
+  "editor_phase": "complete",
+  "full_four_slot_upload_claimed": false,
+  "inactive_routes_are_no_read_controls": true,
+  "observations": [
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "off",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    },
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "off",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    },
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "off",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "vertex_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_a",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": true,
+      "authenticated_source_prefix": 4,
+      "scenario": "pixel_b",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": 2
+    },
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "restored",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    },
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "restored",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    },
+    {
+      "active_original_member_available": false,
+      "authenticated_source_prefix": null,
+      "scenario": "restored",
+      "source_slot_matches_authored_probe": true,
+      "source_slots_nonzero": null
+    }
+  ],
+  "original_derived_vertex_light_color_upload_verified_in_selected_contexts": true,
+  "original_game_runtime_verified": false,
+  "original_missing_fragment_program_recovered": false,
+  "original_stage_sharing_verified": false,
+  "phase": "complete",
+  "production": false,
+  "production_admission_blocked": true,
+  "projected_candidate_runtime_selection_verified": false,
+  "projected_vertexlight_visual_contribution_verified": false,
+  "same_export_import_flags": {
+    "all_four_nonnull_type2": true,
+    "all_material_YAML_unchanged": true,
+    "all_six_serialized_UV_type2": true,
+    "array_identity": true,
+    "array_raw_bytes_match": true,
+    "array_sampler_match": true,
+    "material_shader_identity": true,
+    "mesh_descriptor_match": true,
+    "mesh_identity": true,
+    "mesh_index_bytes_match": true,
+    "mesh_vertex_bytes_match": true,
+    "reference_controls_expected": true,
+    "shader_identity": true,
+    "shader_supported": true
+  },
+  "slot_controls": {
+    "XAPK": false,
+    "actual_forcepixel_slot_context_classified": true,
+    "android_device": false,
+    "authored_probe_is_not_original_stage_uniform_proof": true,
+    "authored_probe_positive_and_negative_controls_verified": true,
+    "counts": {
+      "marker_agreement": 18,
+      "negative_control": 3,
+      "normal_meter_exact": 18,
+      "pixel_candidate_intensity_response": 3,
+      "pixel_context_consistent": 3,
+      "pixel_probe_energy_increased": 3,
+      "pixel_probe_lighting_increased": 3,
+      "pixel_swap_intensity_invariant": 3,
+      "positive_control": 3,
+      "probe_classified": 18,
+      "repeat_exact": 18,
+      "restored_color_exact": 3,
+      "source_tags_match": 18,
+      "vertex_candidate_intensity_response": 3,
+      "vertex_swap_intensity_invariant": 3,
+      "visible": 18
+    },
+    "observations": [
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "off",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "off",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "off",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "vertex_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_a",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": 2,
+        "scenario": "pixel_b",
+        "slot_class": "keyword_on_lit_slots",
+        "stage_tag_status": "match",
+        "swap_result": "color_drift"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "restored",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "restored",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      },
+      {
+        "marker_agreement": true,
+        "nonzero_slot_count": null,
+        "scenario": "restored",
+        "slot_class": "keyword_absent",
+        "stage_tag_status": "match",
+        "swap_result": "exact"
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "original_missing_fragment_program_recovered": false,
+    "original_stage_sharing_verified": false,
+    "pixel_context_class": "keyword_on_lit_slots",
+    "prior_strict_gate_failure_preserved": true,
+    "production": false,
+    "production_admission_blocked": true,
+    "projected_candidate_runtime_selection_verified": false,
+    "projected_vertexlight_visual_contribution_verified": false,
+    "status": "OBSERVED_ISOLATED_VERTEXLIGHT_SLOT_CLASSIFICATION",
+    "white_mesh_repair_verified": false
+  },
+  "source_four_slot_prefix_coverage": 4,
+  "source_route_member_coverage": 4,
+  "status": "OBSERVED_ISOLATED_SOURCE_VERTEXLIGHT_UNIFORMS",
+  "white_mesh_repair_verified": false
+}
