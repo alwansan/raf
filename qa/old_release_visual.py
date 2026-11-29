@@ -70,6 +70,7 @@ def self_test():
     audit.require(a["nonuniform"] and difference(at, bt) > 20
                   and difference(at,at) == 0, "Positive or comparison control failed")
     print("VISUAL_CONTROLS_PASS positive=1 negative=4 comparison=2", flush=True)
+    focus_self_test()
 
 
 def capture():
@@ -84,17 +85,121 @@ def capture():
         return metrics(image)
 
 
+def focus_owner(value):
+    """Classify a single *current* window name, never a focused-app hint."""
+    value = value.strip()
+    if value in ("null", "None", "<none>"):
+        return "null"
+    # WindowManager and InputDispatcher both use a component name in an
+    # activity window's title. Parse the complete package, not a substring.
+    match = re.search(r"(?<![A-Za-z0-9_.])([A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)/([A-Za-z0-9_.$]+)(?![A-Za-z0-9_.$])", value)
+    if not match:
+        if "PermissionController" in value or "permissioncontroller" in value.lower():
+            return "other:permission_controller"
+        return "unparsed"
+    package, cls = match.groups()
+    if package == startup.PACKAGE:
+        if cls in ("com.unity3d.player.UnityPlayerActivity", ".UnityPlayerActivity"):
+            return "target"
+        return "other:target_package_other_window"
+    return "other:" + package
+
+
+def wm_focus(raw):
+    # The displays dump is where recent Android builds report mCurrentFocus;
+    # the windows dump may omit that field entirely.
+    return [focus_owner(m.group(1)) for line in raw.splitlines()
+            if (m := re.match(r"^\s*mCurrentFocus\s*=\s*(.*?)\s*$", line))]
+
+
+def input_focus(raw):
+    # Only the FocusedWindows section, NOT FocusedApplications, requests,
+    # touch targets or a list of visible windows. Limit to display 0.
+    lines = raw.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() != "FocusedWindows:":
+            continue
+        indent = len(line) - len(line.lstrip())
+        result = []
+        for row in lines[i+1:]:
+            if not row.strip():
+                continue
+            if len(row) - len(row.lstrip()) <= indent:
+                break
+            display = re.search(r"\bdisplayId\s*=\s*(\d+)\b", row)
+            if display is None or display.group(1) != "0":
+                continue
+            match = re.search(r"\bname\s*=\s*'([^']*)'", row)
+            result.append(focus_owner(match.group(1)) if match else "unparsed")
+        return result
+    return []
+
+
+def focus_decision(displays, windows, inputs):
+    # Missing fields are not contradictory evidence, but a reported foreign,
+    # null or unparseable current window never passes. A positive InputDispatcher
+    # current-window report can support focus if WM omits the field.
+    evidence = dict(wm_displays=wm_focus(displays), wm_windows=wm_focus(windows),
+                    input_display0=input_focus(inputs))
+    claims = [v for values in evidence.values() for v in values]
+    focused = bool(claims) and all(v == "target" for v in claims)
+    return focused, evidence
+
+
+def focus_self_test():
+    target = "Window{abc u0 " + startup.PACKAGE + "/com.unity3d.player.UnityPlayerActivity}"
+    foreign = "Window{def u0 com.android.permissioncontroller/.GrantPermissionsActivity}"
+    spoof = target.replace(startup.PACKAGE + "/", startup.PACKAGE + ".other/")
+    target_wm = "  mCurrentFocus=" + target
+    foreign_wm = "  mCurrentFocus=" + foreign
+    target_input = "  FocusedWindows:\n    displayId=0, name='abc " + startup.PACKAGE + "/com.unity3d.player.UnityPlayerActivity'\n  FocusRequests:\n"
+    other_input = target_input.replace(startup.PACKAGE + "/", "com.android.systemui/")
+    tests = [
+        ("displays_only", target_wm, "", "", True),
+        ("windows_only", "", target_wm, "", True),
+        ("input_only", "", "", target_input, True),
+        ("agree", target_wm, target_wm, target_input, True),
+        ("no_fields", "", "", "", False),
+        ("foreign_dialog", foreign_wm, "", "", False),
+        ("spoofed_package", "mCurrentFocus=" + spoof, "", "", False),
+        ("null", "mCurrentFocus=null", "", "", False),
+        ("focused_app_not_window", "mFocusedApp=" + target, "", "", False),
+        ("input_apps_not_windows", "", "", target_input.replace("FocusedWindows:", "FocusedApplications:"), False),
+        ("secondary_input_display", "", "", target_input.replace("displayId=0", "displayId=2"), False),
+        ("conflicting_wm", target_wm, foreign_wm, "", False),
+        ("conflicting_input", target_wm, "", other_input, False),
+        ("null_not_overridden", "mCurrentFocus=null", "", target_input, False),
+        ("unknown_window", "mCurrentFocus=Window{abc u0 unknown}", "", "", False),
+        ("target_other_window", target_wm.replace("com.unity3d.player.UnityPlayerActivity", ".OtherActivity"), "", "", False),
+    ]
+    for label, a, b, c, expected in tests:
+        actual, _ = focus_decision(a, b, c)
+        audit.require(actual == expected, "Focus control failed: " + label)
+        print("VISUAL_FOCUS_CONTROL_PASS " + label)
+    print("VISUAL_FOCUS_CONTROLS_PASS count=" + str(len(tests)), flush=True)
+
+
 def surface_state():
     rc, raw = startup.command("shell", "dumpsys", "SurfaceFlinger", "--list")
     app_layers = [line for line in raw.splitlines()
                   if startup.PACKAGE in line and "SurfaceView" in line
                   and "Background for" not in line] if rc == 0 else []
-    rc, raw = startup.command("shell", "dumpsys", "window", "windows")
-    focus = rc == 0 and any("mCurrentFocus=" in line and startup.PACKAGE + "/" in line
-                           for line in raw.splitlines())
+    # Do not remove focus from the foreground gate: query the actual display
+    # state and input-dispatcher current-window records as well as windows.
+    outputs = {}
+    codes = {}
+    for name, args in (
+        ("wm_displays", ("window", "displays")),
+        ("wm_windows", ("window", "windows")),
+        ("input", ("input",)),
+    ):
+        code, data = startup.command("shell", "dumpsys", *args)
+        codes[name] = code
+        outputs[name] = data if code == 0 else ""
+    focus, evidence = focus_decision(outputs["wm_displays"], outputs["wm_windows"], outputs["input"])
     return dict(app_surfaceview_layer_count=len(app_layers), window_focused=focus,
+                focus_evidence=evidence, focus_command_rc=codes,
                 activity_resumed=startup.resumed())
-
 
 def baseline():
     audit.require(not startup.pids(), "App unexpectedly running before capture")
