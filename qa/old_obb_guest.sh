@@ -6,6 +6,32 @@ cleanup() {
   local rc=$?
   echo "GUEST_PROBE_END phase=$phase exit=$rc"
   if [[ -n "${emu_pid:-}" ]]; then
+    # Snapshot host emulator liveness before cleanup, never dump game data.
+    if kill -0 "$emu_pid" 2>/dev/null; then
+      state=$(ps -p "$emu_pid" -o stat= 2>/dev/null | tr -d '[:space:]' || true)
+      echo "GUEST_HOST_EMULATOR_AT_EXIT alive=true process_state=$state"
+    else
+      echo "GUEST_HOST_EMULATOR_AT_EXIT alive=false"
+    fi
+    if [[ -r "${RUNNER_TEMP:-/tmp}/obb-emulator.log" ]]; then
+      python3 - "$RUNNER_TEMP/obb-emulator.log" <<'PYHEALTH' || true
+import json, re, sys
+from pathlib import Path
+p=Path(sys.argv[1])
+with p.open("rb") as f:
+    f.seek(max(0,p.stat().st_size-512*1024))
+    tail=f.read().decode("utf-8","replace")
+patterns={"fatal":r"\bfatal\b","segfault":r"segmentation fault|SIGSEGV",
+          "oom":r"out of memory|oom.kill","killed":r"\bkilled\b",
+          "shutdown":r"shutting down|shutdown requested",
+          "graphics":r"Vulkan.*(?:error|fail)|EGL.*(?:error|fail)",
+          "adb_offline":r"device offline"}
+print("GUEST_HOST_EMULATOR_LOG_MARKERS "+json.dumps({k:len(re.findall(v,tail,re.I)) for k,v in patterns.items()},sort_keys=True))
+PYHEALTH
+    fi
+    timeout -k 2s 8s adb get-state 2>/dev/null | grep -Ex 'device|offline|unauthorized' || true
+  fi
+  if [[ -n "${emu_pid:-}" ]]; then
     kill "$emu_pid" 2>/dev/null || true
     wait "$emu_pid" 2>/dev/null || true
   fi

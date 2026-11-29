@@ -72,6 +72,7 @@ def self_test():
     print("VISUAL_CONTROLS_PASS positive=1 negative=4 comparison=2", flush=True)
     focus_self_test()
     confirmation_self_test()
+    capture_context_self_test()
 
 
 def capture():
@@ -403,7 +404,11 @@ def dismiss_immersive_confirmation(initial_pids):
             rc, xml = startup.command("exec-out", "cat", path)
             if rc:
                 continue
-            report, _ = capture()
+            try:
+                report, _ = capture()
+            except (subprocess.SubprocessError,ValueError,OSError) as exc:
+                print("IMMERSIVE_CONFIRMATION capture_unavailable="+type(exc).__name__,flush=True)
+                continue
             button = confirmation_button(xml, report["width"], report["height"])
             if button is None:
                 # Report only node counts and bounded system button identifiers;
@@ -441,12 +446,101 @@ def dismiss_immersive_confirmation(initial_pids):
     print("IMMERSIVE_CONFIRMATION no_safe_acknowledgment", flush=True)
 
 
-def baseline():
-    audit.require(not startup.pids(), "App unexpectedly running before capture")
-    report, thumb = capture()
-    print("VISUAL_PRELAUNCH_SCREEN " + json.dumps(report, sort_keys=True), flush=True)
-    return thumb
+def sample_context(expected, pid, state):
+    return bool(pid == expected and state["activity_resumed"] and
+                state["window_focused"] and state["app_surfaceview_layer_count"] > 0)
 
+
+def sample_failure(label, attempt, reason, **detail):
+    print("VISUAL_CAPTURE_REJECTED "+json.dumps(dict(stage=label,attempt=attempt,
+          reason=reason,**detail),sort_keys=True),flush=True)
+
+
+def capture_foreground(expected, label, attempts=4):
+    # Retry the read only, not the UI action or process launch. Every accepted
+    # sample must be bracketed by fresh PID and foreground observations.
+    import old_release_lifecycle as lifecycle
+    failures=[]
+    for attempt in range(1,attempts+1):
+        status,pre_pid=lifecycle.pid_probe()
+        if status=="running" and pre_pid!=expected:
+            sample_failure(label,attempt,"pid_changed_before")
+            raise ValueError("Game PID changed before visual observation")
+        if status!="running":
+            failures.append(status)
+            sample_failure(label,attempt,status)
+            time.sleep(4)
+            continue
+        pre=surface_state()
+        if not sample_context(expected,pre_pid,pre):
+            failures.append("pre_context_unverified")
+            sample_failure(label,attempt,failures[-1],context=pre)
+            time.sleep(4)
+            continue
+        try:
+            report,thumb=capture()
+        except (subprocess.SubprocessError,ValueError,OSError) as exc:
+            failures.append(type(exc).__name__+":"+str(getattr(exc,"returncode","unavailable")))
+            sample_failure(label,attempt,failures[-1],health=lifecycle.emulator_health())
+            time.sleep(4)
+            continue
+        post=surface_state()
+        status,post_pid=lifecycle.pid_probe()
+        if status=="running" and post_pid!=expected:
+            sample_failure(label,attempt,"pid_changed_after")
+            raise ValueError("Game PID changed after visual observation")
+        if status!="running" or not sample_context(expected,post_pid,post):
+            failures.append("post_context_unverified")
+            sample_failure(label,attempt,failures[-1],pid_status=status,context=post)
+            time.sleep(4)
+            continue
+        report.update(foreground_surface_context=True,pre=pre,post=post,
+                      capture_attempt=attempt,rejected_attempts=failures)
+        return report,thumb
+    print("VISUAL_CAPTURE_EXHAUSTED "+json.dumps(dict(stage=label,failures=failures,
+          health=lifecycle.emulator_health()),sort_keys=True),flush=True)
+    return None,None
+
+
+def capture_context_self_test():
+    p={"123"}
+    state=dict(activity_resumed=True,window_focused=True,app_surfaceview_layer_count=1)
+    for label,ids,st,expected in [
+        ("valid",p,state,True),("wrong_pid",{"124"},state,False),
+        ("missing_pid",set(),state,False),
+        ("missing_focus",p,dict(state,window_focused=False),False),
+        ("not_resumed",p,dict(state,activity_resumed=False),False),
+        ("missing_surface",p,dict(state,app_surfaceview_layer_count=0),False)]:
+        audit.require(sample_context(p,ids,st)==expected,"Visual context control "+label)
+    print("VISUAL_CAPTURE_CONTEXT_CONTROLS_PASS count=6",flush=True)
+
+
+def baseline():
+    # The installed game must remain stopped before and after this read.
+    import old_release_lifecycle as lifecycle
+    for attempt in range(1,5):
+        status,_=lifecycle.pid_probe()
+        audit.require(status!="running","App unexpectedly running before capture")
+        if status!="not_running":
+            sample_failure("baseline",attempt,status)
+            time.sleep(4)
+            continue
+        try:
+            report,thumb=capture()
+        except (subprocess.SubprocessError,ValueError,OSError) as exc:
+            sample_failure("baseline",attempt,type(exc).__name__+":"+str(getattr(exc,"returncode","unavailable")))
+            time.sleep(4)
+            continue
+        status,_=lifecycle.pid_probe()
+        audit.require(status!="running","App unexpectedly started during baseline")
+        if status!="not_running":
+            sample_failure("baseline",attempt,status)
+            time.sleep(4)
+            continue
+        print("VISUAL_PRELAUNCH_SCREEN "+json.dumps(report,sort_keys=True),flush=True)
+        return thumb
+    print("VISUAL_BASELINE_EXHAUSTED "+json.dumps(lifecycle.emulator_health(),sort_keys=True),flush=True)
+    raise ValueError("No verified prelaunch baseline")
 
 def observe(before):
     initial_pids = startup.pids()
@@ -456,16 +550,10 @@ def observe(before):
     for i in range(3):
         if i:
             time.sleep(6)
-        pre = surface_state()
-        pre_pid = startup.pids()
-        report, thumb = capture()
-        post = surface_state()
-        post_pid = startup.pids()
-        bound = (pre_pid == initial_pids == post_pid and all(
-            state["activity_resumed"] and state["window_focused"] and
-            state["app_surfaceview_layer_count"] > 0 for state in (pre, post)))
-        report.update(sample=i+1, foreground_surface_context=bound,
-                      pre=pre, post=post, mean_rgb_difference_from_prelaunch=round(difference(thumb,before), 4))
+        report,thumb=capture_foreground(initial_pids,"foreground_"+str(i+1))
+        if report is None:
+            continue
+        report.update(sample=i+1,mean_rgb_difference_from_prelaunch=round(difference(thumb,before),4))
         samples.append(report)
         print("VISUAL_FOREGROUND_SCREEN " + json.dumps(report, sort_keys=True), flush=True)
     records, access = startup.get_records()
@@ -499,7 +587,7 @@ def observe(before):
     qualified = sum(s["nonuniform"] and s["foreground_surface_context"]
                     and s["mean_rgb_difference_from_prelaunch"] >= 3 for s in samples)
     print("VISUAL_OBSERVATION " + json.dumps(dict(qualified_screens=qualified,
-          samples=len(samples), diagnostics=access, loaded_scene_names=sorted(scenes),
+          samples=len(samples), requested_samples=3, diagnostics=access, loaded_scene_names=sorted(scenes),
           graphics_backends=sorted(backends), unity_reported_fps_windows=fps,
           **summary), sort_keys=True), flush=True)
     passed = (qualified >= 2 and summary["positive_frame_windows"] >= 2
