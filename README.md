@@ -1,5 +1,7 @@
 # RAFT: مختبر أندرويد منفصل
 
+**[خلاصة الأدلة وحدود المختبر (29 نوفمبر)](LAB_EVIDENCE_AR.md)** — مرجع مختصر للنتائج المثبتة والبوابات المفتوحة.
+
 هذا الفرع مستقل بمحتواه: لا ينسخ CP، ولا يحمل كود اللعبة أو أصولها، ولا يبني XAPK. دفع تغييرات لهذا الفرع فقط يشغّل فحصاً على Android API 35 في GitHub Actions. النتيجة لا تغلق أي بوابة RAFT ولا تعوّض تجربة الهاتف.
 
 - يختبر كل Runner معماريته وصورة Android المطابقة وتسريع KVM؛ لا يعتبر محاكاة x86 دليلاً على ARM64. إذا تعذّر محاكي ARM64 أو KVM يظهر الفشل مستقلاً ولا يتحول إلى نجاح x86.
@@ -232,3 +234,8 @@ python3 qa/audit_apk_set.py --manifest /private/pinned.json --build-tools /path/
 
 - الرأس `9e2a473aa0f1dbee9f031436f0701247f9084c26`: [46235468641](https://github.com/alwansan/raf/actions/runs/46235468641) SUCCESS؛ [x86_64/job 141260397717](https://github.com/alwansan/raf/actions/runs/46235468641/job/141260397717) و[ARM64 المترجم/job 141260397924](https://github.com/alwansan/raf/actions/runs/46235468641/job/141260397924). RG32F/RG16F إلى RGBA32F على SwiftShader 1.3.0: normal_bad=0 control_bad=0 propagated=4 no_draw_bad=0 no_draw_rejected=16. FFT وCompute regression [46235468559](https://github.com/alwansan/raf/actions/runs/46235468559) و[46235468485](https://github.com/alwansan/raf/actions/runs/46235468485) SUCCESS.
 - المرحلة الجديدة `android-vulkan-fft-blend.yml`: وضع fft-blend اصطناعي على المسارين نفسيهما، يحافظ على FFT وsample. شيدر Fragment يقرأ نفس الصورة ويخرج RGB مستقلاً عن Alpha، أربع درجات alpha=0,0.25,0.5,1 فوق clear RGBA=(0.125,0.25,0.5,0.5). تحقق دعم COLOR_ATTACHMENT_BLEND قبل الإنشاء؛ srcColor=SRC_ALPHA dstColor=ONE_MINUS_SRC_ALPHA، srcAlpha=ONE dstAlpha=ONE_MINUS_SRC_ALPHA. مرجع CPU من قيم FFT الموثقة مع مقارنات القنوات الأربع لكل بكسل. أربع لقطات offscreen: الطبيعي، sentinel، no draw، وpipeline ثانية بنفس الشيدر والصورة لكن blendEnable=false. يطلب رفض 12 بكسلاً عند غياب الرسم أو تعطيل المزج مقارنة بالنتيجة الصحيحة (أربع حالات alpha=0 أو alpha=1 متوقعة لكل ضابط)، وانتشار sentinel في أربعة. نتيجة التنفيذ معلقة. لا إثبات لإصلاح النار أو المياه أو Unity أو هاتف؛ لا أصول لعبة ولا XAPK ولا تعديل للفرع العامل.
+
+
+## نتيجة مزج الشفافية — 29 نوفمبر 2026
+
+- [46236792463](https://github.com/alwansan/raf/actions/runs/46236792463) SUCCESS عند `d78ca8dcc6e98b782fd619dda23bfe2124a47b4a`: RG32F/RG16F على x86_64 وARM64 المترجم، كل الحالات 16 بكسلاً صحيحة، 12 مخالفة عند تعطيل المزج، 12 عند غياب الرسم، sentinel ينتشر إلى 4. الاختبارات السابقة نجحت. جمعت الأدلة والحدود وخطوات الاستئناف في [LAB_EVIDENCE_AR.md](LAB_EVIDENCE_AR.md). لا تغيير لكود الاختبار في هذه الدفعة ولا ادعاء بأن العالم أو رسوم اللعبة ثبتت.

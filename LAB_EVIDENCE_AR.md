@@ -1,0 +1,55 @@
+# RAFT — خلاصة الأدلة وحدود مختبر Android
+
+تاريخ التحقق: 29 نوفمبر 2026. الفرع الوحيد: `qa/android-emulator`. رأس الكود الذي اختُبر: `d78ca8dcc6e98b782fd619dda23bfe2124a47b4a`. هذه خلاصة مستقلة، وليست قرار إغلاق بوابات الفرع العامل. جميع اختبارات الرسوم الجديدة اصطناعية، وليس فيها شيدر أو أصل للعبة. اختبارات الإصدار التاريخي تستعمل APK وOBB مطابقين للإصدار المثبت فقط؛ لا بناء XAPK جديد.
+
+## 1. إمكانات البيئة
+
+Android API 35، مضيف وضيف x86_64، Vulkan SwiftShader Device (Subzero) API 1.3.0 (تنفيذ برمجي، لا GPU الهاتف). مسار JNI ARM64 داخل الحزمة مترجم عبر libndk_translation.so، وليس ضيف ARM64 أصلياً.
+
+[Smoke 46236792360](https://github.com/alwansan/raf/actions/runs/46236792360) كرر سبعة نجاحات مستقلة (GLES/إدخال/لقطات، Vulkan transfer، فيديو، ARM64 JNI، ARM64 Vulkan، ARM64 shader، split). [الوظيفة الثامنة](https://github.com/alwansan/raf/actions/runs/46236792360/job/141264493229) فشلت قبل الإقلاع: Android SDK unavailable for aarch64، و/dev/kvm غير موجود. لا تعتبر run الإجمالي نجاحاً.
+
+## 2. سلسلة الرسوم الاصطناعية المثبتة
+
+| المرحلة | التنفيذ | دليل Actions |
+|---|---|---|
+| Compute بصور RGBA32F/RGBA16F | 2/2 مسارين، 16+16 بكسلاً صحيحاً، sentinel يرفض واحداً | [46236792404](https://github.com/alwansan/raf/actions/runs/46236792404) |
+| مرجع DFT/FFT مستقل CPU | 16 وسيطة، 16 نهائية، 16 مسترجعة، 7 ضوابط | [46230876136](https://github.com/alwansan/raf/actions/runs/46230876136/job/141246150811) |
+| FFT 4×4 على RG32F/RG16F | 2/2 مسارين، تطابق المرجع المثبت | [46236792356](https://github.com/alwansan/raf/actions/runs/46236792356) |
+| قراءة FFT بالفلترة الخطية | 2/2 مسارين، 16 طبيعية و16 ضابطاً، انتشار sentinel إلى 4 | [46233872257](https://github.com/alwansan/raf/actions/runs/46233872257) |
+| Fragment Shader إلى RGBA32F | 2/2 مسارين، 16 صحيحة، رفض غياب الرسم في 16 | [46236792365](https://github.com/alwansan/raf/actions/runs/46236792365) |
+| مزج straight alpha 0/0.25/0.5/1 | 2/2 مسارين، لكل صيغة 16 صحيحة، تعطيل المزج يختلف في 12، غياب الرسم يختلف في 12 | [46236792463](https://github.com/alwansan/raf/actions/runs/46236792463) |
+
+آخر دليل كامل: [x86_64/job 141264493603](https://github.com/alwansan/raf/actions/runs/46236792463/job/141264493603) و[ARM64 translated/job 141264493364](https://github.com/alwansan/raf/actions/runs/46236792463/job/141264493364). كل صيغة في كل وظيفة: COMPUTE_READBACK first_bad=0 second_bad=0 sentinel_bad=0 control_positive_mismatches=1؛ FFT_BLEND_DISABLED_CONTROL unblended_bad=0 rejected_as_blended=12؛ FFT_RASTER_READBACK normal_bad=0 control_bad=0 propagated=4 no_draw_bad=0 no_draw_rejected=12.
+
+SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786e2e5e5986df849e701d5d4eb777721f8`.
+
+النتيجة: ثبت مسار Vulkan الحسابي والرسم والمزج المصطنع من نفس الصورة في البيئة المذكورة. لا يثبت ذلك أي مسار استيراد Unity أو بايتات شيدرات RAFT أو صحة ماء/نار/رغوة/ظلال أو أداء هاتف.
+
+## 3. الإصدار التاريخي الحقيقي build 112
+
+مرجع الإصدار: `android-early-test-44053092399-1` عند `f5115a4eb3593e91228d2f05727604ab69b1eaf6`، package=`com.alwansan.raft.androidtest`، versionCode=112. ليس أحدث build ولا build 89.
+
+| البوابة | الحالة الدقيقة | الدليل |
+|---|---|---|
+| APK | بصمة وتوقيع وهوية ABI ومكتبات Unity/IL2CPP مثبتة | [46200344493](https://github.com/alwansan/raf/actions/runs/46200344493/job/141150887260) |
+| OBB المضيف | أجزاء ثلاثة وإعادة تجميع وبصمة مثبتة | [46203550624](https://github.com/alwansan/raf/actions/runs/46203550624/job/141160940984) |
+| التثبيت وقراءة OBB في الضيف | APK مثبت ABI arm64-v8a مترجم؛ shell يقرأ الملف المطابق كاملاً | [46205187535](https://github.com/alwansan/raf/actions/runs/46205187535/job/141166130998) |
+| بدء Unity وقراءة OBB من التطبيق | logger.ready، قراءة أول بايت لعينة من Unity ZIP، scene.loaded | [46206768568](https://github.com/alwansan/raf/actions/runs/46206768568/job/141171140942) |
+| العرض | MainMenuScene، OpenGLES3، 3/3 لقطات foreground غير متجانسة، ليست مقارنة مرجعية للرسوم | [46212940024](https://github.com/alwansan/raf/actions/runs/46212940024/job/141190484505) |
+| HOME ثم العودة | pause/focus وعكسهما، نفس PID/session، 3 نوافذ إطارات بعد العودة | [46216076164](https://github.com/alwansan/raf/actions/runs/46216076164/job/141200399955) |
+| اكتشاف New World | تسمية بصرية ثابتة في لقطتين، OCR مقيد، لا يثبت معالج الزر | [46217641190](https://github.com/alwansan/raf/actions/runs/46217641190/job/141205225376) |
+| فتح نموذج العالم | غير مثبت بعد النقرة، اللمس المستمر، والفأرة | [tap](https://github.com/alwansan/raf/actions/runs/46219235385/job/141210052076)، [hold](https://github.com/alwansan/raf/actions/runs/46223561562/job/141223441904)، [mouse](https://github.com/alwansan/raf/actions/runs/46226547270/job/141232785694) |
+
+بصمة APK: `bcd1afd47ec5b482edb57c425639225bf3abc8afcda3b06d2b19178eb706e7a8`، 675178937 بايت.
+بصمة OBB: `62fe4d5d136911a0b5f96780df41929d1bb727d32406a2c10c95ce364bdd450a`، 2328611160 بايت.
+
+ملاحظات: FPS الخاص بالقائمة منخفض جداً في المحاكي البرمجي (مثلاً 0.05–1.14 في اختبار الفأرة قبل الحدث)، ولا يمثل أداء الهاتف. main_obb_guid_warning_count=0 وoptional_patch_guid_warning_count=2 في بدء التشغيل الموثق؛ ليست هذه دليلاً على تحميل موارد المحرك كاملة. اختبار قراءة عينة OBB ليس إثبات فتح موارد المحرك الفعلية. إرسال حدث Android ونجاح المستقبل الاصطناعي للفأرة ليسا إثبات وصول الحدث إلى معالج Unity للزر.
+
+## 4. ما بقي مفتوحاً ومتى نتابع
+
+- **العالم والحفظ واللعب:** لم يثبت إنشاء العالم أو دخوله. لا ادعاء بحفظ/تحميل أو حركة أو تزامن. لا تكرر الاختبارات الثلاثة نفسها بلا دليل جديد. يمكن استئناف هذا المسار عند توفر دليل مستقل من تجربة المستخدم أو تشخيص مصدر مسار الإدخال يحدد فرضية قابلة للفصل.
+- **ARM64 الأصلي:** يحتاج runner فيه SDK مناسب وKVM قابل للاستخدام، أو جهاز فعلي متاح. الترجمة الثنائية لا تحل هذه البوابة.
+- **المياه والنار والمجسمات:** تحتاج أدلة source-bound من الفرع العامل أو نسخة يوافق المستخدم على اختبارها، ثم تجربة جهاز. لا يُبنى XAPK في المختبر ولا تُغلق مراحل G0–G6 استناداً إلى الاختبارات الاصطناعية.
+- **التجارب التالية:** إذا ظهر عائق تقني محدد في الفرع العامل، أضف اختباراً اصطناعياً مستقلاً يعزله ويحدد ضابط رفض قبل التنفيذ. لا تستنزف CI بتوسعة عامة بلا سؤال هندسي جديد. يمكن استعمال دليل المختبر الحالي كمرجع اختياري دون تعديل الفرع العامل أو إيقافه.
+
+هذه الخلاصة لا تحتوي ملفات اللعبة أو صورها أو OCR خاماً؛ الروابط إلى سجلات النتائج الرقمية. لا تعتبر تاريخ README نفسه إصداراً جديداً أو إعادة تحقق لجميع بوابات اللعبة.
