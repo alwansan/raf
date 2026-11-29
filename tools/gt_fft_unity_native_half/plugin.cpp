@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <dlfcn.h>
 
 namespace {
 constexpr int Event=7615;
@@ -25,6 +26,8 @@ struct Request {
     struct Obs {int accessed=0,format=0,layout=0,usage=0,aspect=0,width=0,height=0,depth=0,type=0,samples=0,layers=0,mips=0,image_present=0,mismatch=0;};
     Obs observations[3][3]{};
     int route[3]{};
+    int barriers[3][8]{};
+    int barrier_verified[3]{};
     bool all_render_buffers=false;
     std::vector<uint32_t> words;
     int format=0,pass=0;
@@ -79,7 +82,11 @@ void UNITY_INTERFACE_API render(int event,void* data){
     VkFormatProperties props{};vkGetPhysicalDeviceFormatProperties(inst.physicalDevice,fmt,&props);
     if((props.optimalTilingFeatures&VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT)==0){fail(3);return;}
     vk->EnsureOutsideRenderPass();
+    // All images are single mip/layer; use the explicit color subresource.
+    const VkImageSubresource subresource{VK_IMAGE_ASPECT_COLOR_BIT,0,0};
     UnityVulkanImage images[3]{};
+    VkImageLayout requested[3]{};
+    VkAccessFlags accesses[3]{};
     for(int i=0;i<3;i++){
         const auto layout=i==2?VK_IMAGE_LAYOUT_GENERAL:VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
         const VkAccessFlags access=i==2?VK_ACCESS_SHADER_WRITE_BIT:VK_ACCESS_SHADER_READ_BIT;
@@ -87,11 +94,11 @@ void UNITY_INTERFACE_API render(int event,void* data){
         const auto expected=i==0?(r->pass==0?VK_FORMAT_R32G32B32A32_SFLOAT:fmt):(i==1?VK_FORMAT_R16G16B16A16_SFLOAT:fmt);
         const uint32_t height=i==1?8u:512u;
         UnityVulkanImage observed{},rb{};
-        bool textureOk=vk->AccessTexture(r->tex[i],UnityVulkanWholeImage,VK_IMAGE_LAYOUT_UNDEFINED,0,0,kUnityVulkanResourceAccess_ObserveOnly,&observed);
+        bool textureOk=vk->AccessTexture(r->tex[i],&subresource,VK_IMAGE_LAYOUT_UNDEFINED,0,0,kUnityVulkanResourceAccess_ObserveOnly,&observed);
         record(r->observations[i][0],textureOk,observed,expected,height,usage);
         bool bufferOk=false;
         if(r->buffers[i]){
-            bufferOk=vk->AccessRenderBufferTexture(r->buffers[i],UnityVulkanWholeImage,VK_IMAGE_LAYOUT_UNDEFINED,0,0,kUnityVulkanResourceAccess_ObserveOnly,&rb);
+            bufferOk=vk->AccessRenderBufferTexture(r->buffers[i],&subresource,VK_IMAGE_LAYOUT_UNDEFINED,0,0,kUnityVulkanResourceAccess_ObserveOnly,&rb);
             record(r->observations[i][1],bufferOk,rb,expected,height,usage);
         }
         // If both entry points expose an image, their VkImage must agree.
@@ -104,18 +111,43 @@ void UNITY_INTERFACE_API render(int event,void* data){
         if(mismatch(before,expected,height,usage)){fail(60+i);return;}
         r->route[i]=useBuffer?2:1;
         bool accessed=useBuffer?
-            vk->AccessRenderBufferTexture(r->buffers[i],UnityVulkanWholeImage,layout,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,access,kUnityVulkanResourceAccess_PipelineBarrier,&images[i]):
-            vk->AccessTexture(r->tex[i],UnityVulkanWholeImage,layout,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,access,kUnityVulkanResourceAccess_PipelineBarrier,&images[i]);
+            vk->AccessRenderBufferTexture(r->buffers[i],&subresource,layout,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,access,kUnityVulkanResourceAccess_PipelineBarrier,&images[i]):
+            vk->AccessTexture(r->tex[i],&subresource,layout,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,access,kUnityVulkanResourceAccess_PipelineBarrier,&images[i]);
         record(r->observations[i][2],accessed,images[i],expected,height,usage);
         if(!accessed){fail(70+i);return;}
         if(mismatch(images[i],expected,height,usage)||images[i].image!=before.image){fail(80+i);return;}
-        if(images[i].layout!=layout){fail(90+i);return;}
+        // A zero returned layout is not evidence of a usable transition.
+        // Only the independently observed barrier below can admit it.
+        if(images[i].layout!=VK_IMAGE_LAYOUT_UNDEFINED&&images[i].layout!=layout){fail(90+i);return;}
+        requested[i]=layout;accesses[i]=access;
         VkImageViewCreateInfo ci{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
         ci.image=images[i].image;ci.viewType=VK_IMAGE_VIEW_TYPE_2D;ci.format=expected;
         ci.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
         if(vkCreateImageView(d,&ci,nullptr,&r->views[i])!=VK_SUCCESS){fail(20+i);return;}
     }
     if(images[0].image==images[1].image||images[0].image==images[2].image||images[1].image==images[2].image){fail(23);return;}
+    // AccessTexture invalidates previously acquired recording state. Query only
+    // after all three resource accesses, before any descriptor update/dispatch.
+    UnityVulkanRecordingState state{};
+    if(!vk->CommandRecordingState(&state,kUnityVulkanGraphicsQueueAccess_DontCare)||!state.commandBuffer||state.renderPass!=VK_NULL_HANDLE){fail(36);return;}
+    // Query the already loaded observation layer in this process. No second
+    // instance/device, no inserted barriers or guessed image layout.
+    void* handle=dlopen("/opt/gt-fft-layer/libGTfftCapture.so",RTLD_NOW|RTLD_NOLOAD);
+    if(!handle){fail(100);return;}
+    using Query=int(*)(VkCommandBuffer,VkImage,int*,int);
+    auto query=reinterpret_cast<Query>(dlsym(handle,"GTFFTBarrierEvidence"));
+    if(!query){dlclose(handle);fail(101);return;}
+    bool all=true;
+    for(int i=0;i<3;i++){
+        int* b=r->barriers[i];
+        bool found=query(state.commandBuffer,images[i].image,b,8)==1;
+        bool ok=found&&b[0]==1&&b[1]!=VK_IMAGE_LAYOUT_UNDEFINED&&b[2]==requested[i]&&
+            (uint32_t(b[3])&(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT|VK_PIPELINE_STAGE_ALL_COMMANDS_BIT))&&
+            (uint32_t(b[4])&accesses[i])==accesses[i]&&b[5]==1&&b[6]==1&&b[7]==1;
+        r->barrier_verified[i]=ok?1:0;all=all&&ok;
+    }
+    dlclose(handle);
+    if(!all){fail(102);return;}
     VkDescriptorSetLayoutBinding bindings[3]{};
     for(uint32_t i=0;i<3;i++){bindings[i].binding=i;bindings[i].descriptorCount=1;bindings[i].descriptorType=i==2?VK_DESCRIPTOR_TYPE_STORAGE_IMAGE:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;bindings[i].stageFlags=VK_SHADER_STAGE_COMPUTE_BIT;}
     VkDescriptorSetLayoutCreateInfo sc{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};sc.bindingCount=3;sc.pBindings=bindings;
@@ -130,7 +162,7 @@ void UNITY_INTERFACE_API render(int event,void* data){
     if(vkAllocateDescriptorSets(d,&ac,&set)!=VK_SUCCESS){fail(33);return;}
     VkDescriptorImageInfo infos[3]{};VkWriteDescriptorSet writes[3]{};
     for(uint32_t i=0;i<3;i++){
-        infos[i].imageView=r->views[i];infos[i].imageLayout=images[i].layout;
+        infos[i].imageView=r->views[i];infos[i].imageLayout=requested[i];
         writes[i].sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;writes[i].dstSet=set;writes[i].dstBinding=i;
         writes[i].descriptorCount=1;writes[i].descriptorType=bindings[i].descriptorType;writes[i].pImageInfo=&infos[i];
     }
@@ -140,8 +172,9 @@ void UNITY_INTERFACE_API render(int event,void* data){
     VkComputePipelineCreateInfo cc{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
     cc.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;cc.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;cc.stage.module=r->module;cc.stage.pName="main";cc.layout=r->pipelineLayout;
     if(vkCreateComputePipelines(d,VK_NULL_HANDLE,1,&cc,nullptr,&r->pipeline)!=VK_SUCCESS){fail(35);return;}
-    UnityVulkanRecordingState state{};
-    if(!vk->CommandRecordingState(&state,kUnityVulkanGraphicsQueueAccess_DontCare)||!state.commandBuffer||state.renderPass!=VK_NULL_HANDLE){fail(36);return;}
+    // Ensure Unity did not switch command buffers while building resources.
+    UnityVulkanRecordingState finalState{};
+    if(!vk->CommandRecordingState(&finalState,kUnityVulkanGraphicsQueueAccess_DontCare)||finalState.commandBuffer!=state.commandBuffer||finalState.renderPass!=VK_NULL_HANDLE){fail(103);return;}
     vkCmdBindPipeline(state.commandBuffer,VK_PIPELINE_BIND_POINT_COMPUTE,r->pipeline);
     vkCmdBindDescriptorSets(state.commandBuffer,VK_PIPELINE_BIND_POINT_COMPUTE,r->pipelineLayout,0,1,&set,0,nullptr);
     vkCmdDispatch(state.commandBuffer,1,512,1);
@@ -193,5 +226,11 @@ int UNITY_INTERFACE_EXPORT UNITY_INTERFACE_API GTObserve(void* p,int role,int ph
     const auto& o=r->observations[role][phase];
     const int a[]={o.accessed,o.format,o.layout,o.usage,o.aspect,o.width,o.height,o.depth,o.type,o.samples,o.layers,o.mips,o.image_present,o.mismatch,r->route[role]};
     std::memcpy(out,a,sizeof(a));return 1;
+}
+int UNITY_INTERFACE_EXPORT UNITY_INTERFACE_API GTBarrier(void* p,int role,int* out,int count){
+    if(!p||role<0||role>2||!out||count!=9)return 0;
+    auto r=static_cast<Request*>(p);
+    if(r->status.load(std::memory_order_acquire)==1)return 0;
+    std::memcpy(out,r->barriers[role],8*sizeof(int));out[8]=r->barrier_verified[role];return 1;
 }
 }

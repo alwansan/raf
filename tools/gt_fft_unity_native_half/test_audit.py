@@ -22,5 +22,17 @@ class NativeHalfTests(unittest.TestCase):
         self.assertIn("kUnityVulkanResourceAccess_ObserveOnly",s)
         self.assertIn("AccessRenderBufferTexture",s)
         self.assertIn("if(!accessed){fail(70+i);return;}",s)
-        self.assertIn("if(images[i].layout!=layout){fail(90+i);return;}",s)
+        self.assertIn("if(images[i].layout!=VK_IMAGE_LAYOUT_UNDEFINED&&images[i].layout!=layout)",s)
+        self.assertIn("if(!all){fail(102);return;}",s)
+        self.assertIn("infos[i].imageLayout=requested[i]",s)
         self.assertIn("GTObserve",s)
+
+    def test_observer_records_only_actual_barriers(self):
+        source=Path("tools/gt_fft_live_module/layer.cpp").read_text()
+        out=layer(source)
+        self.assertIn('downstream<PFN_vkCmdPipelineBarrier>(d,"vkCmdPipelineBarrier")(c,src,dst,flags',out)
+        self.assertIn("d->barriers.erase(c)",out)
+        self.assertIn("GTFFTBarrierSelfTest",out)
+        self.assertIn("GTFFTBarrierEvidence",out)
+        self.assertIn("e.oldLayout!=VK_IMAGE_LAYOUT_UNDEFINED",out)
+        self.assertNotIn("half_patch",out)

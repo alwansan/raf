@@ -22,6 +22,21 @@ def load_pin():
     j=json.loads(raw)
     need(j["run"]==46199728057 and j["conclusion"]=="success" and j["receipt"]["exact_cases"]==8,"numeric_receipt")
     return j["receipt"]
+def barrier_layer(source):
+    patches = (
+        ("struct Device {", "// Observe only exact command-buffer-local barriers for color mip0/layer0.\n// Fail closed if recording state is unknown; never assume global queue order.\nstruct BarrierEvidence {\n    VkImageLayout oldLayout{},newLayout{};\n    VkPipelineStageFlags dstStage{};\n    VkAccessFlags dstAccess{};\n    bool covers=false;\n    uint32_t srcFamily=0,dstFamily=0;\n};\nbool covers_color0(const VkImageSubresourceRange& r){\n    return (r.aspectMask&VK_IMAGE_ASPECT_COLOR_BIT)&&r.baseMipLevel==0&&r.levelCount!=0&&r.baseArrayLayer==0&&r.layerCount!=0;\n}\nbool barrier_matches(const BarrierEvidence& e,VkImageLayout layout,VkAccessFlags access){\n    return e.covers&&e.oldLayout!=VK_IMAGE_LAYOUT_UNDEFINED&&e.newLayout==layout&&\n        (e.dstStage&(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT|VK_PIPELINE_STAGE_ALL_COMMANDS_BIT))&&\n        (e.dstAccess&access)==access&&e.srcFamily==e.dstFamily;\n}\n\nstruct Device {"),
+        ("    std::unordered_map<VkCommandBuffer,VkPipeline> bound;", "    std::unordered_map<VkCommandBuffer,VkPipeline> bound;\n    std::unordered_map<VkCommandBuffer,std::unordered_map<VkImage,BarrierEvidence>> barriers;"),
+        ('"vkCmdBindPipeline","vkCmdDispatch"};', '"vkCmdBindPipeline","vkCmdDispatch","vkCmdPipelineBarrier"};'),
+        ("d->bound.erase(c);}", "d->bound.erase(c);d->barriers.erase(c);}"),
+        ("for(uint32_t j=0;j<n;j++)d->bound.erase(c[j]);", "for(uint32_t j=0;j<n;j++){d->bound.erase(c[j]);d->barriers.erase(c[j]);}"),
+        ("VKAPI_ATTR void VKAPI_CALL bind_pipeline(", "VKAPI_ATTR void VKAPI_CALL pipeline_barrier(VkCommandBuffer c,VkPipelineStageFlags src,VkPipelineStageFlags dst,VkDependencyFlags flags,\n    uint32_t memCount,const VkMemoryBarrier* mem,uint32_t bufferCount,const VkBufferMemoryBarrier* buffers,\n    uint32_t imageCount,const VkImageMemoryBarrier* images){\n    auto d=dev(c);if(!d)return;\n    downstream<PFN_vkCmdPipelineBarrier>(d,\"vkCmdPipelineBarrier\")(c,src,dst,flags,memCount,mem,bufferCount,buffers,imageCount,images);\n    if(!images||imageCount==0)return;\n    std::lock_guard<std::mutex> lock(mu);\n    auto it=d->barriers.find(c);\n    if(it==d->barriers.end()){\n        if(d->barriers.size()>=4096)return;\n        it=d->barriers.emplace(c,std::unordered_map<VkImage,BarrierEvidence>{}).first;\n    }\n    for(uint32_t j=0;j<imageCount;j++){\n        const auto& b=images[j];if(!b.image||!covers_color0(b.subresourceRange))continue;\n        if(it->second.size()>=4096&&!it->second.count(b.image))continue;\n        it->second[b.image]={b.oldLayout,b.newLayout,dst,b.dstAccessMask,true,b.srcQueueFamilyIndex,b.dstQueueFamilyIndex};\n    }\n}\nVKAPI_ATTR void VKAPI_CALL bind_pipeline("),
+        ('    HOOK("vkCmdDispatch",dispatch);', '    HOOK("vkCmdDispatch",dispatch);\n    HOOK("vkCmdPipelineBarrier",pipeline_barrier);'),
+    )
+    for old,new in patches:
+        need(source.count(old)==1,"barrier_observer_anchor")
+        source=source.replace(old,new,1)
+    return source+"\nextern \"C\" __attribute__((visibility(\"default\"))) int GTFFTBarrierEvidence(VkCommandBuffer cmd,VkImage image,int* values,int count){\n    if(!cmd||!image||!values||count!=8)return 0;\n    auto d=dev(cmd);if(!d)return 0;\n    std::lock_guard<std::mutex> lock(mu);\n    auto c=d->barriers.find(cmd);if(c==d->barriers.end())return 0;\n    auto i=c->second.find(image);if(i==c->second.end())return 0;\n    const auto& b=i->second;\n    const int out[]={1,int(b.oldLayout),int(b.newLayout),int(b.dstStage),int(b.dstAccess),b.covers?1:0,b.srcFamily==b.dstFamily?1:0,\n        barrier_matches(b,b.newLayout,b.dstAccess)?1:0};\n    std::memcpy(values,out,sizeof(out));return 1;\n}\nextern \"C\" __attribute__((visibility(\"default\"))) int GTFFTBarrierSelfTest(){\n    VkImageSubresourceRange range{VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};\n    if(!covers_color0(range))return 1;\n    range.baseMipLevel=1;if(covers_color0(range))return 2;\n    BarrierEvidence e{VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_ACCESS_SHADER_READ_BIT,true,VK_QUEUE_FAMILY_IGNORED,VK_QUEUE_FAMILY_IGNORED};\n    if(!barrier_matches(e,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,VK_ACCESS_SHADER_READ_BIT))return 3;\n    if(barrier_matches(e,VK_IMAGE_LAYOUT_GENERAL,VK_ACCESS_SHADER_READ_BIT))return 4;\n    if(barrier_matches(e,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,VK_ACCESS_SHADER_WRITE_BIT))return 5;\n    e.oldLayout=VK_IMAGE_LAYOUT_UNDEFINED;if(barrier_matches(e,e.newLayout,e.dstAccess))return 6;\n    e.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;e.dstStage=VK_PIPELINE_STAGE_TRANSFER_BIT;if(barrier_matches(e,e.newLayout,e.dstAccess))return 7;\n    e.dstStage=VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;e.dstFamily=1;if(barrier_matches(e,e.newLayout,e.dstAccess))return 8;\n    return 0;\n}\n"
+
 def layer(source):
     # Reuse proven observation-only loader chaining. No capture marker or
     # shader modification; add only enabled-feature evidence per VkDevice.
@@ -38,7 +53,7 @@ def layer(source):
             exclusive_write(std::string(dir)+"/device-"+std::to_string(reinterpret_cast<uintptr_t>(*out)),&flag,1);
         }"""
     need(source.count(old)==1 and "half_patch" not in source and "replacement_for" not in source,"observation_layer_anchor")
-    return "#include <cstdint>\n"+source.replace(old,new,1)
+    return barrier_layer("#include <cstdint>\n"+source.replace(old,new,1))
 def stage(src,managed,project,private,fmt,run_id,plugin):
     import UnityPy
     from scripts.probe_original_compute_containers import scan_blob
@@ -113,8 +128,13 @@ def verify(project,private,s,outcome,run_id):
                 for role in range(3):
                     rb=next(x for x in obs if x["role"]==role and x["phase"]==1)
                     barrier=next(x for x in obs if x["role"]==role and x["phase"]==2)
-                    need(rb["accessed"]==barrier["accessed"]==1 and rb["mismatch"]==barrier["mismatch"]==0 and barrier["route"]==2 and barrier["layout"]==(1 if role==2 else 5),"renderbuffer_access")
+                    need(rb["accessed"]==barrier["accessed"]==1 and rb["mismatch"]==barrier["mismatch"]==0 and barrier["route"]==2 and barrier["layout"] in (0,1 if role==2 else 5),"renderbuffer_access")
                     need(all(rb[k]==barrier[k] for k in ("format","usage","aspect","width","height","depth","type","samples","layers","mips","image_present")),"native_metadata_identity")
+                evidence=row[f"p{p}_barriers"];need(len(evidence)==3,"barrier_population")
+                for role,b in enumerate(evidence):
+                    need(b["role"]==role and b["found"]==b["covers_color0"]==b["same_family"]==b["observer_valid"]==b["verified"]==1 and
+                         b["old_layout"]!=0 and b["new_layout"]==(1 if role==2 else 5) and
+                         b["dst_stage"]&(0x800|0x10000) and b["dst_access"]&(0x40 if role==2 else 0x20),"same_command_buffer_barrier_evidence")
                 exact=row[f"p{p}_status"]==2 and digest(b)==row[f"p{p}_sha256"]==case[f"p{p}_sha256"] and profile["written_pixels"]==n.COUNT and profile["nonfinite_lanes"]==0
                 result.append(dict(first=case["first"],mode=case["mode"],pass_index=p,sha256=digest(b),exact=exact,**profile))
                 r["verified_passes"]+=int(exact);r["verified_pixels"]+=n.COUNT*int(exact)
@@ -123,7 +143,7 @@ def verify(project,private,s,outcome,run_id):
         need(j["status"]=="PASS" and j["source_modules_unchanged"] and len(rows)==4 and r["verified_passes"]==8 and all(x["input_unchanged"] and x["table_unchanged"] for x in rows),"numeric_or_native_gate")
         need(rows[0]["p1_sha256"]!=rows[2]["p1_sha256"],"bank_control")
         need(outcome=="success" and r["native_editor_exit"]==0 and r["native_run_marker_matched"],"native_editor_boundary")
-        r.update(status="OBSERVED_UNITY_NATIVE_HALF_TWO_PASS",unity_owned_image_dispatch_verified=True,actual_device_extended_storage_enabled=True,source_compiled_modules_executed_without_rewrite=True,bank_control=True,renderbuffer_access_verified=True,source_and_table_copied_without_conversion=True)
+        r.update(status="OBSERVED_UNITY_NATIVE_HALF_TWO_PASS",unity_owned_image_dispatch_verified=True,actual_device_extended_storage_enabled=True,source_compiled_modules_executed_without_rewrite=True,bank_control=True,renderbuffer_access_verified=True,source_and_table_copied_without_conversion=True,independent_same_command_buffer_layout_barriers_verified=True)
     except Exception as ex:
         r["failure_type"]=type(ex).__name__
         if isinstance(ex,ValueError) and re.fullmatch(r"[a-z_]+",str(ex)):r["failure_reason"]=str(ex)
