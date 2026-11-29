@@ -78,6 +78,9 @@ def stage(parsed,table,pairs,switches,routes,selected,private,project,out,make_s
     if __import__("os").environ.get("GT_PARTICLE_DEPTH_CONTEXT")=="1":
         from tools.gt_particle108_native_route import depth_context as dc
         dc.stage_source(private,project,rows,switches,sources)
+    if __import__("os").environ.get("GT_PARTICLE_AUTO_CONTEXT")=="1":
+        from tools.gt_particle108_native_route import auto_depth_context as auto
+        auto.stage(private,project,rows,switches,routes,sources,candidate)
     out["keyword_candidate_stage"]=dict(original_routes=4,paired_entrypoints_validated=8,original_switches=2,strict_no_route_fallback=True,engine_instancing_pragma=True,original_keyword_scope_verified=False)
     return candidate.encode(),dict(switches=list(switches),selected=selected,instancing_index=instancing_index,rows=[dict(index=r["index"],bits=r["bits"]) for r in rows])
 def different(a,b):

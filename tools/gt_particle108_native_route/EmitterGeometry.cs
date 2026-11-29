@@ -695,6 +695,7 @@ public static partial class NativeMipValidation {
  }
  // Optional implementation is staged only by the dedicated depth workflow.
  static partial void DepthContext(Input input,Config cfg,Material source,string root,string priv,int method);
+ static partial void AutoContext(Input input,Config cfg,Material source,string root,string priv,int method);
  public static void Run(){
    var r=new Receipt{run_id=Arg("-gtNativeRunId"),unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString()};
    string priv=Arg("-gtNativePrivate");int code=2;bool async=ShaderUtil.allowAsyncCompilation;
@@ -758,6 +759,15 @@ public static partial class NativeMipValidation {
      }finally{if(marker!=null)UnityEngine.Object.DestroyImmediate(marker);}
      // The independent depth-context workflow deliberately skips prior
      // alpha and instanced-route replay after the same import/calibration gates.
+     if(Arg("-gtParticleAutoContext")=="1"){
+       r.phase="auto_context";Need(r.control_verified);
+       AutoContext(c,cfg,mat,root,priv,r.selected_calibration_method);
+       Need(File.Exists(Path.Combine(priv,"auto-depth-receipt.json")));
+       r.phase="post_auto_asset_contract";
+       r.source_assets_unchanged=AssetsSame(c,root)&&MaterialSame(c,mat,shader,tex,r);
+       Need(r.source_assets_unchanged);
+       r.phase="complete";r.status="OBSERVED";code=0;return;
+     }
      if(Arg("-gtParticleDepthContext")=="1"){
        r.phase="depth_context";Need(r.control_verified);
        DepthContext(c,cfg,mat,root,priv,r.selected_calibration_method);

@@ -21,7 +21,8 @@ jobs:
       GIT_LFS_SKIP_SMUDGE: '1'
       DOTNET_PROCESSOR_COUNT: '2'
       GT_PARTICLE_DEPTH_CONTEXT: '1'
-      GT_PARTICLE_DEPTH_TAP: '1'
+      GT_PARTICLE_DEPTH_TAP: '0'
+      GT_PARTICLE_AUTO_CONTEXT: '1'
       GT_PARTICLE_DEPTH_PROJECTION: '1'
       GT_IMAGE: raft-gt-native-mip:local
       GT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
@@ -45,6 +46,7 @@ jobs:
             clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json
             clients/GT/sessions/20261128-particle108-native-route/actual-46268001414.json
             clients/GT/sessions/20261128-particle108-native-route/actual-46268939690.json
+            clients/GT/sessions/20261128-particle108-native-route/actual-46269853584.json
             tools/gt_top_original_renderer
             tools/gt_shader_fanout
             config
@@ -57,6 +59,7 @@ jobs:
           python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46267158298.json')); assert p['run_id']==46267158298 and p['conclusion']=='success' and p['source_observation']['positive_depth_pixels']==6348 and p['source_observation']['soft_changed_pixels']==0"
           python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46268001414.json')); assert p['run_id']==46268001414 and p['conclusion']=='failure' and p['source_stage_tap']['compiled_entries']==4 and p['source_observation']['failure_category']=='editor_completion'"
           python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46268939690.json')); assert p['run_id']==46268939690 and p['conclusion']=='success' and p['source_observation']['tap_sample_matches_camera_depth_pixels']==6348 and p['source_observation']['tap_natural_injected_changed_pixels']==291"
+          python3 -c "import json; p=json.load(open('clients/GT/sessions/20261128-particle108-native-route/actual-46269853584.json')); assert p['run_id']==46269853584 and p['conclusion']=='success' and p['source_observation']['projection_zparams_expected_match_pixels']==6348 and p['source_observation']['soft_changed_pixels']==345"
           # Compile every lane module and test before import; catch quote/indentation regressions early.
           python3 -m py_compile tools/gt_particle108_native_route/*.py
           # Fail early on missing sparse-checkout modules or dependencies before exporting originals.
@@ -291,11 +294,11 @@ jobs:
       - name: Stage independent authored depth calibration and targeted editor method
         run: |
           set -euo pipefail
-          cp tools/gt_particle108_native_route/ParticleDepthContext.cs gt-native-import-project/Assets/Editor/
+          cp tools/gt_particle108_native_route/AutoDepthContext.cs gt-native-import-project/Assets/Editor/
           cp tools/gt_particle108_native_route/DepthOccluder.shader gt-native-import-project/Assets/GTDepthOccluder.shader
           cp tools/gt_particle108_native_route/DepthWitness.shader gt-native-import-project/Assets/GTDepthWitness.shader
           test -s gt-native-import-project/GTDepthSource.json
-          test -s gt-native-import-project/GTDepthTapSource.json
+          test -s gt-native-import-project/GTAutoRouteSource.json
       - name: Prepare licensed editor image with bounded software Vulkan preflight
         id: environment
         run: |
@@ -329,7 +332,7 @@ jobs:
           echo "$code" > gt-native-import-private/vulkan-preflight-exit.txt
           # Preflight timeout is inconclusive, not a reason to declare GPU success or failure.
           # The actual editor checks the Vulkan backend and float blend/readback support.
-      - name: Measure engine camera depth on original-derived nonsoft and soft routes
+      - name: Observe actual emitter automatic soft route and compare particles pragma
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -352,10 +355,10 @@ jobs:
           dockerCpuLimit: 2
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
-            -gtParticleDepthContext 1 -gtParticleDepthTap 1 -gtParticleDepthProjection 1 -gtNativeRunId ${{ env.GT_RUN_ID }}
+            -gtParticleAutoContext 1 -gtNativeRunId ${{ env.GT_RUN_ID }}
             -gtNativeReport /github/workspace/gt-native-import-private/raw.json
             -gtNativePrivate /github/workspace/gt-native-import-private
-      - name: Independently classify source depth binding and calibrated same-mesh depth differential
+      - name: Independently classify actual emitter tag and explicit reference route parity
         if: always() && steps.native_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.unity.outcome }}
@@ -364,7 +367,7 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-native-import-private gt-native-import-project
           code=1
           if [ "$UNITY_OUTCOME" = success ]; then code=0; fi
-          python3 -B -m tools.gt_particle108_native_route.depth_context \
+          python3 -B -m tools.gt_particle108_native_route.auto_depth_context \
             --project gt-native-import-project --private gt-native-import-private \
             --safe "$RUNNER_TEMP/gt-particle108-depth-context-safe.json" --run-id "$GT_RUN_ID" --exit-code "$code"
       - name: Publish only aggregate observations
