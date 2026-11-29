@@ -10,7 +10,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Experimental.Rendering;
-public static class NativeMipValidation {
+public static partial class NativeMipValidation {
  [Serializable] class Asset {public string path,blob,guid,sha,meta_sha;public long file_id;}
  [Serializable] class Slot {public string name,guid;public long file_id;public float[] uv;}
  [Serializable] class Number {public string name,kind;public float[] value;}
@@ -693,6 +693,8 @@ public static class NativeMipValidation {
    finally{if(cam!=null)UnityEngine.Object.DestroyImmediate(cam.gameObject);}
    return row;
  }
+ // Optional implementation is staged only by the dedicated depth workflow.
+ static partial void DepthContext(Input input,Config cfg,Material source,string root,string priv,int method);
  public static void Run(){
    var r=new Receipt{run_id=Arg("-gtNativeRunId"),unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString()};
    string priv=Arg("-gtNativePrivate");int code=2;bool async=ShaderUtil.allowAsyncCompilation;
@@ -754,6 +756,17 @@ public static class NativeMipValidation {
        }
        r.control_verified=r.selected_calibration_method>=0;
      }finally{if(marker!=null)UnityEngine.Object.DestroyImmediate(marker);}
+     // The independent depth-context workflow deliberately skips prior
+     // alpha and instanced-route replay after the same import/calibration gates.
+     if(Arg("-gtParticleDepthContext")=="1"){
+       r.phase="depth_context";Need(r.control_verified);
+       DepthContext(c,cfg,mat,root,priv,r.selected_calibration_method);
+       Need(File.Exists(Path.Combine(priv,"depth-context-receipt.json")));
+       r.phase="post_depth_asset_contract";
+       r.source_assets_unchanged=AssetsSame(c,root)&&MaterialSame(c,mat,shader,tex,r);
+       Need(r.source_assets_unchanged);
+       r.phase="complete";r.status="OBSERVED";code=0;return;
+     }
      // Never promote manual seed or roundtrip to ordinary emission proof.
      r.phase="vertex_lane_control";r.lane_control_completed=ProbeControl(cfg.vertex_requirements,priv);
      r.phase="geometry";int method=r.control_verified?r.selected_calibration_method:0;

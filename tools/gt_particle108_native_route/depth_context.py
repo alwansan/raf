@@ -1,0 +1,103 @@
+"""Source-authenticated isolated camera depth context; no device/runtime admission."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+import numpy as np
+from tools.gt_particle108_native_route.draw import read_pixels
+
+STATUS="OBSERVED_ISOLATED_PARTICLE108_CAMERA_DEPTH_CONTEXT"
+CASES=("clear_near","clear_far","marker","witness_near","witness_far","witness_none","off_near","off_far","on_near","on_far","ref_off_near","ref_off_far","ref_on_near","ref_on_far","on_repeat","witness_repeat")
+class Reject(ValueError):pass
+def need(ok,code):
+    if not ok:raise Reject(code)
+def stage_source(private,project,rows,switches,sources):
+    si=switches.index("SOFTPARTICLES_ON");ii=switches.index("INSTANCING_ON")
+    result=[]
+    for row,code in zip(rows,sources,strict=True):
+        idx=row["index"]
+        stage=json.loads((private/str(idx)/"original-private-parameter-records.json").read_text())["stage_records"]
+        fs=[x for x in stage if x["stage"]==0];need(len(fs)==1,"fragment_stage")
+        bindings=fs[0]["source_texture_sampler_bindings"]
+        names=sum(x["kind"]=="t" and x["source_texture_name"]=="_CameraDepthTexture" for x in bindings)
+        declarations=len(re.findall(r"(?m)^Texture2D(?:<[^>]+>)?\s+_CameraDepthTexture\s*;",code))
+        samples=len(re.findall(r"\b_CameraDepthTexture\s*\.\s*(?:Sample\w*|Load|Gather\w*)\s*\(",code))
+        result.append(dict(index=idx,soft=row["bits"][si],instanced=row["bits"][ii],
+                           source_depth_texture_bindings=names,translated_named_depth_declarations=declarations,translated_named_depth_sample_sites=samples))
+    need(len(result)==4 and {(x["soft"],x["instanced"]) for x in result}=={(0,0),(0,1),(1,0),(1,1)},"source_routes")
+    # Keep metadata of all four original route bodies; no unproved binding repair.
+    dst=project/"GTDepthSource.json"
+    dst.write_text(json.dumps(result,sort_keys=True)+"\n")
+    print("GT_PARTICLE108_DEPTH_SOURCE "+json.dumps(result,sort_keys=True))
+
+def changed(a,b,tol=1/255):
+    return np.max(np.abs(a-b),axis=-1)>tol
+def classify(p,soft,near,far):
+    need(set(p)==set(CASES) and all(x.shape==(64,64,4) and np.isfinite(x).all() for x in p.values()),"pixel_population")
+    need(0<near<1 and 0<far<1 and abs(near-far)>.01,"depth_reference")
+    marker=np.array([(soft+1)/8,.375,.625,1])
+    mask=np.max(np.abs(p["marker"]-marker),axis=-1)<=1e-5
+    need(int(mask.sum())>=4,"marker_coverage")
+    clear_same=not changed(p["clear_near"],p["clear_far"]).any()
+    clear_marker_outside=not changed(p["marker"][~mask],p["clear_near"][~mask]).any() if (~mask).any() else True
+    def witness(key,z):
+        x=p[key]
+        return (np.abs(x[...,0]-z)<=.01)&(np.max(np.abs(x[...,1:]-np.array([.375,.625,1])),axis=-1)<=1e-5)&mask
+    positive=witness("witness_near",near)&witness("witness_far",far)
+    repeat=not changed(p["witness_near"],p["witness_repeat"],1e-5).any() and not changed(p["on_near"],p["on_repeat"]).any()
+    off_visible=changed(p["off_near"][...,:3],p["clear_near"][...,:3])&mask
+    off_changed=changed(p["off_near"],p["off_far"])
+    on_changed=changed(p["on_near"],p["on_far"])
+    ref_equal=all(not changed(p[key],p["ref_"+key]).any() for key in ("off_near","off_far","on_near","on_far"))
+    alpha_ok=all(not changed(p[key][...,3:],p["clear_"+key.split("_")[-1]][...,3:]).any() for key in ("off_near","off_far","on_near","on_far"))
+    complete=bool(clear_same and clear_marker_outside and repeat and ref_equal and alpha_ok and
+                  positive.sum()==mask.sum() and off_visible.any() and not off_changed.any() and not (on_changed&~positive).any())
+    return dict(marker_pixels=int(mask.sum()),positive_depth_pixels=int(positive.sum()),
+                no_depth_witness_matching_near_pixels=int(witness("witness_none",near).sum()),
+                nonsoft_visible_pixels=int(off_visible.sum()),nonsoft_changed_pixels=int(off_changed.sum()),
+                soft_changed_pixels=int(on_changed.sum()),soft_changed_outside_positive_pixels=int((on_changed&~positive).sum()),
+                clear_same=bool(clear_same),marker_outside_clear=bool(clear_marker_outside),repeated_near_exact_within_tolerance=bool(repeat),
+                explicit_reference_parity=bool(ref_equal),source_rgb_only_color_mask_preserved=bool(alpha_ok),fully_calibrated=complete)
+
+def verify(a):
+    out=dict(status="INCONCLUSIVE",original_runtime_depth_bound=False,runtime_keyword_selection_verified=False,
+             black_fire_restored=False,android_device=False,production=False,XAPK=False,private_payload_published=False)
+    try:
+        need((a.private/"editor-output-private").read_text().strip()==a.run_id and (a.private/"editor.log").is_file(),"private_log_guard")
+        cfg=json.loads((a.private/"expected.json").read_text());need(cfg==json.loads((a.project/"GTInput.json").read_text()) and cfg["run_id"]==a.run_id,"input_identity")
+        source=json.loads((a.project/"GTDepthSource.json").read_text());need(len(source)==4,"source_population");out["source_route_depth_metadata"]=source
+        editor=json.loads((a.private/"geometry-receipt.json").read_text());out["editor_phase"]=editor["phase"];out["editor_failure_category"]=editor.get("failure_category","")
+        need(editor["run_id"]==a.run_id and editor["status"]=="OBSERVED" and a.exit_code==0 and editor["backend"]=="Vulkan" and editor["source_assets_unchanged"] and editor["control_verified"],"editor_completion")
+        need(editor["asset_identities"]==4 and editor["slots_matched"]==editor["uv_matched"]==2 and editor["numeric_matched"]==11 and editor["scenes_imported"]==12,"source_contract")
+        r=json.loads((a.private/"depth-context-receipt.json").read_text())
+        need(r["run_id"]==a.run_id and r["quality_restored"] and r["globals_restored"],"context_restore")
+        soft=next(x for x in source if x["soft"]==1 and x["instanced"]==0)
+        off=next(x for x in source if x["soft"]==0 and x["instanced"]==0)
+        need(r["soft"]==soft["index"] and r["nonsoft"]==off["index"],"route_identity")
+        need([x["index"] for x in r["rows"]]==[0,1,2],"fixture_population")
+        data=[]
+        for x in r["rows"]:
+            need(x["complete"] and x["submissions"]==16 and x["vertices"]==4 and x["indices"]==6 and x["particles"]==1 and
+                 all(x[k] for k in ("exact_material","streams_preserved","fixture_unchanged","source_words_unchanged","source_properties_unchanged")),"fixture_contract")
+            data.append(classify({k:read_pixels(a.private/f"depth-{x['index']}-{k}.f32",64) for k in CASES},soft["index"],x["near_raw"],x["far_raw"]))
+        out["rows"]=data;out["calibrated_views"]=sum(x["fully_calibrated"] for x in data)
+        out["positive_depth_pixels"]=sum(x["positive_depth_pixels"] for x in data)
+        out["soft_changed_pixels"]=sum(x["soft_changed_pixels"] for x in data)
+        source_bound=soft["source_depth_texture_bindings"]==1 and soft["translated_named_depth_declarations"]==1 and soft["translated_named_depth_sample_sites"]>0
+        out["soft_source_depth_name_and_site_join"]=source_bound
+        if out["calibrated_views"]!=3:out["classification"]="INCOMPLETE_DEPTH_CAUSAL_CALIBRATION"
+        elif not source_bound:out["classification"]="SOURCE_DEPTH_BINDING_OR_NAME_UNPROVEN"
+        elif out["soft_changed_pixels"]>0:out["classification"]="ISOLATED_SOFT_ROUTE_DEPTH_SENSITIVE"
+        else:out["classification"]="NO_SOFT_ROUTE_DEPTH_EFFECT_IN_CALIBRATED_CONTEXT"
+        if out["calibrated_views"]==3:out["status"]=STATUS
+    except Reject as e:out["failure_category"]=str(e)
+    except Exception as e:out["failure_type"]=type(e).__name__
+    a.safe.write_text(json.dumps(out,sort_keys=True,allow_nan=False,indent=2)+"\n")
+    print("GT_PARTICLE108_DEPTH_CONTEXT "+json.dumps(out,sort_keys=True))
+    return 0 if out["status"]==STATUS else 2
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    for k in ("project","private","safe"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--run-id",required=True);p.add_argument("--exit-code",type=int,required=True)
+    raise SystemExit(verify(p.parse_args()))
