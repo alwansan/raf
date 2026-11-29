@@ -202,6 +202,26 @@ jobs:
                   assert op['Type'] in kinds and op['Role'] in roles and op['Origin'] in arg_origins
                   assert op['Literal'] is None or type(op['Literal']) is int and -1<=op['Literal']<=65536
           assert d['original_spectrum_allocation_runtime_verified'] is False
+          assert all(a['Status']=='exact_definition' and len(a['Operands'])==5 for a in alloc)
+          cfg=d['original_spectrum_allocation_cfg_rows']
+          assert len(cfg)==4 and [r['Slots'] for r in cfg]==[r['Slots'] for r in alloc]
+          statuses={'consensus','body_unsupported','site_unresolved','cfg_unresolved','entry_unreachable','analysis_budget','instruction_unsupported','stack_unresolved','stack_merge_mismatch','site_unreachable'}
+          enums={'none','unresolved','ambiguous','other_public_enum','Linear','sRGB','Default','RGBAFloat','RGBAHalf','RGFloat','RGHalf','ARGBFloat','ARGBHalf','RFloat','RHalf','ARGB32','RGBA32','RGB24','R8'}
+          for a,r in zip(alloc,cfg):
+              assert set(r)=={'Slots','Status','RelevantInstructions','JoinInstructions','Operands'}
+              assert r['Status'] in statuses and 0<=r['JoinInstructions']<=r['RelevantInstructions']<=4096
+              if r['Status']=='consensus':
+                  assert len(r['Operands'])==len(a['Operands'])
+                  for prior,op in zip(a['Operands'],r['Operands']):
+                      assert set(op)=={'Origin','Literal','EnumName'}
+                      assert op['Origin'] in {'constant','numeric_argument','numeric_field','numeric_call','numeric_expression','null','unknown'}
+                      assert op['EnumName'] in enums and (op['Literal'] is None or type(op['Literal']) is int and -1<=op['Literal']<=65536)
+                      if prior['Literal'] is not None and op['Literal'] is not None:
+                          assert prior['Literal']==op['Literal']
+              else:
+                  assert not r['Operands']
+          assert d['original_spectrum_allocation_cfg_runtime_verified'] is False
+          print('GT_SPECTRUM_ALLOCATION_CFG_SAFE',json.dumps({'rows':cfg,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_ALLOCATION_SIGNATURE_SAFE',json.dumps({'rows':alloc,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_FIELD_STORE_SAFE',json.dumps({'groups':stores,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_PRODUCER_RETURN_SAFE',json.dumps({'rows':rr,'definition_groups':mg,'return_field_groups':fg,'runtime_verified':False},sort_keys=True))

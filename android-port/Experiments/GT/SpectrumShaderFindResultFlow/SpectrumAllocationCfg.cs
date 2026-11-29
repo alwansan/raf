@@ -1,0 +1,183 @@
+// Independent forward CFG consensus at the exact constructor instruction
+// whose value was linked to the original resource field. All syntactic paths
+// are considered; merges never choose a favored predecessor or execute game IL.
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+internal static class SpectrumAllocationCfg
+{
+    internal sealed record Operand(string Origin,int? Literal,string EnumName);
+    internal sealed record Row(string[] Slots,string Status,int RelevantInstructions,int JoinInstructions,Operand[] Operands);
+    private readonly record struct V(string Kind,int? Number=null);
+    private static readonly V Unknown=new("unknown");
+    private sealed record Frame(V[] Stack,V[] Locals);
+    private static bool Core(TypeReference t,AssemblyDefinition core)=>t.Scope is AssemblyNameReference a?
+        a.FullName==core.Name.FullName:t.Scope is ModuleDefinition m&&m.Assembly==core;
+    private static bool NumberType(TypeReference t,AssemblyDefinition core)=>t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Boolean||
+        Core(t,core)&&SpectrumAllocationSignature.TypeKind(t,core) is "render_texture_format" or "render_texture_read_write" or "texture_format" or "graphics_format" or "texture_creation_flags";
+    private static int? Lit(Instruction i)=>i.OpCode.Code switch {
+        Code.Ldc_I4_M1=>-1,Code.Ldc_I4_0=>0,Code.Ldc_I4_1=>1,Code.Ldc_I4_2=>2,
+        Code.Ldc_I4_3=>3,Code.Ldc_I4_4=>4,Code.Ldc_I4_5=>5,Code.Ldc_I4_6=>6,Code.Ldc_I4_7=>7,Code.Ldc_I4_8=>8,
+        Code.Ldc_I4 when i.Operand is int n=>n,Code.Ldc_I4_S when i.Operand is sbyte n=>n,_=>null
+    };
+    private static int Local(Instruction i)=>i.OpCode.Code switch {
+        Code.Ldloc_0 or Code.Stloc_0=>0,Code.Ldloc_1 or Code.Stloc_1=>1,Code.Ldloc_2 or Code.Stloc_2=>2,Code.Ldloc_3 or Code.Stloc_3=>3,
+        Code.Ldloc or Code.Ldloc_S or Code.Stloc or Code.Stloc_S or Code.Ldloca or Code.Ldloca_S when i.Operand is VariableDefinition v=>v.Index,_=>-1
+    };
+    private static bool Load(Instruction i)=>i.OpCode.Code is Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc or Code.Ldloc_S;
+    private static bool Save(Instruction i)=>i.OpCode.Code is Code.Stloc_0 or Code.Stloc_1 or Code.Stloc_2 or Code.Stloc_3 or Code.Stloc or Code.Stloc_S;
+    private static int Arg(MethodDefinition m,Instruction i)=>i.OpCode.Code switch {
+        Code.Ldarg_0=>0,Code.Ldarg_1=>1,Code.Ldarg_2=>2,Code.Ldarg_3=>3,
+        Code.Ldarg or Code.Ldarg_S when i.Operand is ParameterDefinition p=>p.Index+(m.HasThis?1:0),_=>-1
+    };
+    private static bool Count(string n,string z,out int c) {
+        c=0;if(n==z)return true;if(n is "Varpop" or "Varpush" or "PopAll")return false;
+        c=n.Split('_',StringSplitOptions.RemoveEmptyEntries).Length;return c is >=1 and <=3;
+    }
+    private static V Merge(V a,V b)=>a==b?a:Unknown;
+    private static V Calc(Code c,V a,V b) {
+        if(a.Number is int x&&b.Number is int y) {
+            try {
+                int? n=c switch {
+                    Code.Add=>unchecked(x+y),Code.Sub=>unchecked(x-y),Code.Mul=>unchecked(x*y),
+                    Code.And=>x&y,Code.Or=>x|y,Code.Xor=>x^y,Code.Shl=>x<<(y&31),
+                    Code.Shr=>x>>(y&31),Code.Shr_Un=>unchecked((int)((uint)x>>(y&31))),
+                    Code.Div when y!=0=>x/y,Code.Rem when y!=0=>x%y,
+                    Code.Ceq=>x==y?1:0,Code.Clt=>x<y?1:0,Code.Cgt=>x>y?1:0,_=>null
+                };
+                if(n!=null)return new("constant",n);
+            }catch(OverflowException){}
+        }
+        return new("numeric_expression");
+    }
+    private static string EnumName(TypeReference t,int? value,AssemblyDefinition core) {
+        if(value==null||!Core(t,core))return "none";
+        var d=core.MainModule.GetType(t.FullName);
+        if(d==null||!d.IsEnum)return "none";
+        // Public source enum metadata only. A duplicate alias is not resolved.
+        var hits=d.Fields.Where(f=>f.IsPublic&&f.IsStatic&&f.HasConstant&&f.Constant is int n&&n==value).ToArray();
+        if(hits.Length!=1)return hits.Length==0?"unresolved":"ambiguous";
+        return hits[0].Name switch {
+            "Linear" or "sRGB" or "Default" or "RGBAFloat" or "RGBAHalf" or "RGFloat" or "RGHalf" or
+            "ARGBFloat" or "ARGBHalf" or "RFloat" or "RHalf" or "ARGB32" or "RGBA32" or "RGB24" or "R8"=>hits[0].Name,
+            _=>"other_public_enum"
+        };
+    }
+    internal static Row Inspect(string[] slots,MethodDefinition m,int target,MethodReference expected,AssemblyDefinition core) {
+        Row Fail(string reason,int n=0,int j=0)=>new(slots,reason,n,j,Array.Empty<Operand>());
+        if(!m.HasBody||m.Body.ExceptionHandlers.Count!=0||m.Body.Instructions.Count>4096||m.Body.Variables.Count>256)
+            return Fail("body_unsupported");
+        var il=m.Body.Instructions;
+        if(target<0||target>=il.Count||il[target].OpCode.Code is not(Code.Newobj or Code.Call or Code.Callvirt)||il[target].Operand!=expected)
+            return Fail("site_unresolved");
+        var indices=il.Select((x,i)=>(x,i)).ToDictionary(x=>x.x,x=>x.i);
+        var succ=new int[il.Count][];var pred=Enumerable.Range(0,il.Count).Select(_=>new List<int>()).ToArray();
+        for(int i=0;i<il.Count;i++) {
+            var op=il[i];var s=new List<int>();
+            if(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch) {
+                if(op.Operand is Instruction x&&indices.TryGetValue(x,out int k))s.Add(k);
+                else if(op.Operand is Instruction[] xs) {foreach(var b in xs){if(!indices.TryGetValue(b,out int v))return Fail("cfg_unresolved");s.Add(v);}}
+                else return Fail("cfg_unresolved");
+            }
+            if(op.OpCode.FlowControl is not(FlowControl.Branch or FlowControl.Return or FlowControl.Throw)&&i+1<il.Count)s.Add(i+1);
+            succ[i]=s.Distinct().ToArray();foreach(int k in succ[i])pred[k].Add(i);
+        }
+        var relevant=new HashSet<int>{target};var backward=new Queue<int>();backward.Enqueue(target);
+        while(backward.Count>0)foreach(int p in pred[backward.Dequeue()])if(relevant.Add(p))backward.Enqueue(p);
+        int joins=relevant.Count(i=>pred[i].Count(relevant.Contains)>1);
+        if(!relevant.Contains(0))return Fail("entry_unreachable",relevant.Count,joins);
+        var addressed=il.Where(i=>i.OpCode.Code is Code.Ldloca or Code.Ldloca_S).Select(Local).ToHashSet();
+        bool argsMutable=il.Any(i=>i.OpCode.Code is Code.Starg or Code.Starg_S or Code.Ldarga or Code.Ldarga_S);
+        var frames=new Dictionary<int,Frame>{{0,new(Array.Empty<V>(),Enumerable.Repeat(Unknown,m.Body.Variables.Count).ToArray())}};
+        var pending=new Queue<int>();pending.Enqueue(0);
+        int steps=0;
+        while(pending.Count>0) {
+            if(++steps>200000)return Fail("analysis_budget",relevant.Count,joins);
+            int i=pending.Dequeue();var frame=frames[i];
+            var s=frame.Stack.ToList();var locals=(V[])frame.Locals.Clone();var op=il[i];
+            bool Pop(int n,out V[] a) {
+                a=Array.Empty<V>();if(n<0||n>s.Count)return false;
+                a=s.GetRange(s.Count-n,n).ToArray();s.RemoveRange(s.Count-n,n);return true;
+            }
+            if(op.OpCode.Code is Code.Leave or Code.Leave_S or Code.Endfinally or Code.Calli or Code.Jmp)
+                return Fail("instruction_unsupported",relevant.Count,joins);
+            if(Lit(op) is int n)s.Add(new("constant",n));
+            else if(op.OpCode.Code==Code.Nop){}
+            else if(op.OpCode.Code==Code.Ldnull)s.Add(new("null"));
+            else if(Arg(m,op) is int arg&&arg>=0){
+                int k=arg-(m.HasThis?1:0);
+                s.Add(!argsMutable&&k>=0&&k<m.Parameters.Count&&NumberType(m.Parameters[k].ParameterType,core)?new("numeric_argument"):Unknown);
+            }
+            else if(Load(op)) {int k=Local(op);if(k<0||k>=locals.Length)return Fail("instruction_unsupported",relevant.Count,joins);s.Add(locals[k]);}
+            else if(Save(op)) {int k=Local(op);if(k<0||k>=locals.Length||!Pop(1,out var a))return Fail("stack_unresolved",relevant.Count,joins);locals[k]=addressed.Contains(k)?Unknown:a[0];}
+            else if(op.OpCode.Code is Code.Ldloca or Code.Ldloca_S) {int k=Local(op);if(k>=0&&k<locals.Length)locals[k]=Unknown;s.Add(Unknown);}
+            else if(op.OpCode.Code==Code.Dup) {if(!Pop(1,out var a))return Fail("stack_unresolved",relevant.Count,joins);s.Add(a[0]);s.Add(a[0]);}
+            else if(op.OpCode.Code is Code.Ldfld or Code.Ldsfld) {
+                if(op.OpCode.Code==Code.Ldfld&&!Pop(1,out _))return Fail("stack_unresolved",relevant.Count,joins);
+                s.Add(op.Operand is FieldReference f&&NumberType(f.FieldType,core)?new("numeric_field"):Unknown);
+            }
+            else if(op.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj){
+                if(op.Operand is not MethodReference call)return Fail("instruction_unsupported",relevant.Count,joins);
+                bool ctor=op.OpCode.Code==Code.Newobj;
+                if(!Pop(call.Parameters.Count+(call.HasThis&&!ctor?1:0),out _))return Fail("stack_unresolved",relevant.Count,joins);
+                if(ctor||call.ReturnType.FullName!="System.Void")s.Add(!ctor&&NumberType(call.ReturnType,core)?new("numeric_call"):Unknown);
+            }
+            else if(op.OpCode.Code is Code.Add or Code.Sub or Code.Mul or Code.And or Code.Or or Code.Xor or Code.Shl or Code.Shr or Code.Shr_Un or Code.Div or Code.Rem or Code.Ceq or Code.Clt or Code.Cgt) {
+                if(!Pop(2,out var a))return Fail("stack_unresolved",relevant.Count,joins);s.Add(Calc(op.OpCode.Code,a[0],a[1]));
+            }
+            else if(op.OpCode.Code is Code.Conv_I4 or Code.Conv_U4) {
+                if(!Pop(1,out var a))return Fail("stack_unresolved",relevant.Count,joins);s.Add(a[0].Number is int v?new("constant",v):new("numeric_expression"));
+            }
+            else {
+                if(!Count(op.OpCode.StackBehaviourPop.ToString(),"Pop0",out int pops)||!Count(op.OpCode.StackBehaviourPush.ToString(),"Push0",out int pushes))
+                    return Fail("instruction_unsupported",relevant.Count,joins);
+                if(!Pop(pops,out _))return Fail("stack_unresolved",relevant.Count,joins);
+                for(int j=0;j<pushes;j++)s.Add(Unknown);
+            }
+            if(s.Count>256)return Fail("analysis_budget",relevant.Count,joins);
+            var next=new Frame(s.ToArray(),locals);
+            foreach(int k in succ[i].Where(relevant.Contains)){
+                if(!frames.TryGetValue(k,out var prior)){frames[k]=next;pending.Enqueue(k);continue;}
+                if(prior.Stack.Length!=next.Stack.Length)return Fail("stack_merge_mismatch",relevant.Count,joins);
+                var merged=new Frame(prior.Stack.Zip(next.Stack,Merge).ToArray(),prior.Locals.Zip(next.Locals,Merge).ToArray());
+                if(!prior.Stack.SequenceEqual(merged.Stack)||!prior.Locals.SequenceEqual(merged.Locals)){frames[k]=merged;pending.Enqueue(k);}
+            }
+        }
+        if(!frames.TryGetValue(target,out var at)||at.Stack.Length<expected.Parameters.Count)
+            return Fail("site_unreachable",relevant.Count,joins);
+        var vals=at.Stack.Skip(at.Stack.Length-expected.Parameters.Count).ToArray();
+        var ops=vals.Select((v,i)=>new Operand(v.Kind,v.Number is >=-1 and <=65536?v.Number:null,
+            EnumName(expected.Parameters[i].ParameterType,v.Number,core))).ToArray();
+        return new(slots,"consensus",relevant.Count,joins,ops);
+    }
+    internal static void SelfTest(){
+        using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"UnityEngine.CoreModule",ModuleKind.Dll);
+        using var game=ModuleDefinition.CreateModule("Synthetic",ModuleKind.Dll);
+        var t=new TypeDefinition("Synthetic","Owner",TypeAttributes.Public,game.TypeSystem.Object);game.Types.Add(t);
+        var ctor=new MethodReference(".ctor",game.TypeSystem.Void,t){HasThis=true};ctor.Parameters.Add(new ParameterDefinition(game.TypeSystem.Int32));
+        MethodDefinition M(params Instruction[] il){var m=new MethodDefinition("M"+t.Methods.Count,MethodAttributes.Public|MethodAttributes.Static,game.TypeSystem.Void);t.Methods.Add(m);m.Parameters.Add(new ParameterDefinition(game.TypeSystem.Int32));m.Body.Variables.Add(new VariableDefinition(game.TypeSystem.Int32));foreach(var i in il)m.Body.Instructions.Add(i);return m;}
+        Instruction N(int n)=>Instruction.Create(OpCodes.Ldc_I4,n);
+        Instruction C()=>Instruction.Create(OpCodes.Newobj,ctor);
+        Instruction P()=>Instruction.Create(OpCodes.Pop);
+        Instruction R()=>Instruction.Create(OpCodes.Ret);
+        Row I(MethodDefinition m,Instruction c)=>Inspect(new[]{"slot"},m,m.Body.Instructions.IndexOf(c),ctor,core);
+        void Need(bool b){if(!b)throw new InvalidOperationException("allocation_cfg_control");}
+        var c=C();Need(I(M(N(4),N(8),Instruction.Create(OpCodes.Mul),c,P(),R()),c).Operands.Single().Literal==32);
+        c=C();var alt=N(64);var join=Instruction.Create(OpCodes.Nop);
+        var both=M(Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Brtrue,alt),N(64),Instruction.Create(OpCodes.Br,join),alt,join,c,P(),R());
+        Need(I(both,c).Operands.Single().Literal==64&&I(both,c).JoinInstructions>=1);
+        alt.OpCode=OpCodes.Ldc_I4;alt.Operand=32;
+        Need(I(both,c).Operands.Single().Literal==null);
+        c=C();join=Instruction.Create(OpCodes.Ldloc_0);
+        Need(I(M(N(128),Instruction.Create(OpCodes.Stloc_0),Instruction.Create(OpCodes.Br,join),join,c,P(),R()),c).Operands.Single().Literal==128);
+        c=C();Need(I(M(Instruction.Create(OpCodes.Ldarg_0),c,P(),R()),c).Operands.Single().Origin=="numeric_argument");
+        c=C();Need(I(M(c,P(),R()),c).Status=="stack_unresolved");
+        c=C();alt=N(1);join=Instruction.Create(OpCodes.Nop);
+        Need(I(M(Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Brtrue,alt),N(1),N(2),Instruction.Create(OpCodes.Br,join),alt,join,c,P(),R()),c).Status=="stack_merge_mismatch");
+        c=C();var address=Instruction.Create(OpCodes.Ldloca_S,new VariableDefinition(game.TypeSystem.Int32));
+        var addrMethod=M(N(64),Instruction.Create(OpCodes.Stloc_0),address,P(),Instruction.Create(OpCodes.Ldloc_0),c,P(),R());
+        address.Operand=addrMethod.Body.Variables[0];
+        Need(I(addrMethod,c).Operands.Single().Literal==null);
+        Console.WriteLine("GT_SPECTRUM_ALLOCATION_CFG_8_CONTROLS_PASS");
+    }
+}

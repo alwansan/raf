@@ -7,8 +7,8 @@ internal static class SpectrumFieldStoreFlow
 {
     internal sealed record Store(string Receiver,string Origin,string Writer,int? Width,int? Height,int? Depth,int? Format);
     internal sealed record Group(string[] Slots,int Stores,int AddressSites,Store[] Rows);
-    private readonly record struct V(string Kind,int? Number=null,MethodReference? Call=null,int?[]? Args=null,string[]? ArgOrigins=null);
-    internal sealed record Census(Group[] Groups,SpectrumAllocationSignature.Row[] Allocations);
+    private readonly record struct V(string Kind,int? Number=null,MethodReference? Call=null,int?[]? Args=null,string[]? ArgOrigins=null,int CallIndex=-1);
+    internal sealed record Census(Group[] Groups,SpectrumAllocationSignature.Row[] Allocations,SpectrumAllocationCfg.Row[] CfgRows);
     private static bool Numeric(TypeReference t)=>t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Boolean;
     private static string OperandOrigin(V v)=>v.Kind is "int" or "null" or "texture_argument" or "texture_field" or "texture_constructor" or
         "texture_call" or "descriptor_argument" or "descriptor_field" or "descriptor_call" or "descriptor_constructor" or
@@ -97,7 +97,7 @@ internal static class SpectrumFieldStoreFlow
         };
         return new(recv,origin,wk,null,null,null,null);
     }
-    private static Store Trace(MethodDefinition m,int end,AssemblyDefinition core,Action<MethodReference,string[],int?[]>? capture=null) {
+    private static Store Trace(MethodDefinition m,int end,AssemblyDefinition core,Action<MethodReference,string[],int?[],int>? capture=null) {
         var il=m.Body.Instructions;var entries=new HashSet<Instruction>();
         foreach(var i in il) {
             if(i.Operand is Instruction t)entries.Add(t);
@@ -146,7 +146,7 @@ internal static class SpectrumFieldStoreFlow
                     var type=ctor?call.DeclaringType:call.ReturnType;
                     var operands=a.Skip(call.HasThis&&!ctor?1:0).ToArray();
                     stack.Add(Texture(type,core)?new(ctor?"texture_constructor":"texture_call",Call:call,
-                        Args:operands.Select(x=>x.Number).ToArray(),ArgOrigins:operands.Select(OperandOrigin).ToArray()):
+                        Args:operands.Select(x=>x.Number).ToArray(),ArgOrigins:operands.Select(OperandOrigin).ToArray(),CallIndex:i):
                         SpectrumAllocationSignature.Descriptor(type,core)?new(ctor?"descriptor_constructor":"descriptor_call"):
                         Numeric(type)?new("numeric_call"):Unknown);
                 }
@@ -161,13 +161,14 @@ internal static class SpectrumFieldStoreFlow
         var value=vals[^1];
         if(value.Call!=null&&value.Args!=null&&value.ArgOrigins!=null&&
            (value.Kind=="texture_constructor"||value.Call.Name=="GetTemporary"&&value.Kind=="texture_call"))
-            capture?.Invoke(value.Call,value.ArgOrigins,value.Args);
+            capture?.Invoke(value.Call,value.ArgOrigins,value.Args,value.CallIndex);
         return Classify(m,isStatic?new V("static"):vals[0],value,core);
     }
     internal static Group[] Scan(IEnumerable<MethodDefinition> methods,IEnumerable<(string Slot,FieldDefinition Field)> slots,AssemblyDefinition core)=>
         ScanWithAllocations(methods,slots,core).Groups;
     internal static Census ScanWithAllocations(IEnumerable<MethodDefinition> methods,IEnumerable<(string Slot,FieldDefinition Field)> slots,AssemblyDefinition core) {
         var allocations=new List<SpectrumAllocationSignature.Row>();
+        var cfg=new List<SpectrumAllocationCfg.Row>();
         var groups=slots.GroupBy(x=>x.Field).ToDictionary(g=>g.Key,g=>g.Select(x=>x.Slot).OrderBy(x=>x,StringComparer.Ordinal).ToArray());
         var rows=groups.Keys.ToDictionary(f=>f,f=>new List<Store>());var address=groups.Keys.ToDictionary(f=>f,f=>0);
         foreach(var m in methods){
@@ -177,10 +178,13 @@ internal static class SpectrumFieldStoreFlow
                 var op=il[i];if(op.OpCode.Code is not(Code.Stfld or Code.Stsfld or Code.Ldflda or Code.Ldsflda)||op.Operand is not FieldReference fr)continue;
                 var field=OwnField(fr,m.Module);if(field==null||!groups.ContainsKey(field))continue;
                 if(op.OpCode.Code is Code.Ldflda or Code.Ldsflda)address[field]++;
-                else rows[field].Add(Trace(m,i,core,(call,origins,values)=>allocations.Add(SpectrumAllocationSignature.Inspect(groups[field],call,origins,values,core))));
+                else rows[field].Add(Trace(m,i,core,(call,origins,values,index)=>{
+                    allocations.Add(SpectrumAllocationSignature.Inspect(groups[field],call,origins,values,core));
+                    cfg.Add(SpectrumAllocationCfg.Inspect(groups[field],m,index,call,core));
+                }));
             }
         }
-        return new(groups.Select(g=>new Group(g.Value,rows[g.Key].Count,address[g.Key],rows[g.Key].ToArray())).OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),allocations.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray());
+        return new(groups.Select(g=>new Group(g.Value,rows[g.Key].Count,address[g.Key],rows[g.Key].ToArray())).OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),allocations.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),cfg.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray());
     }
     internal static void SelfTest(){
         using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"UnityEngine.CoreModule",ModuleKind.Dll);
