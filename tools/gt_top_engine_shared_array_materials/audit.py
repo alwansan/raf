@@ -21,6 +21,8 @@ from tools.gt_top_resource_closure import selected_original_draw as draw
 from tools.gt_top_engine_route_draw import audit as prior
 from tools.gt_top_engine_route_witness import audit as witness
 from scripts import gt_material_route_values as values
+from tools.gt_top_resource_closure import selected_array_causal as sample_tap, selected_stage_provider as stage_provider
+from scripts.gt_resource_register_contract import mask_noncode
 from scripts import gt_particle108_local_texture_document as native
 from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 
@@ -32,6 +34,8 @@ COLOR_STATUS="OBSERVED_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS"
 GPU_STATUS="OBSERVED_SHARED_ARRAY_COLOR_SCHEMA_UNIFORM_WITNESS"
 DRAW_STATUS="OBSERVED_SHARED_ARRAY_SELECTED_MESH_MATERIAL_DRAW_DIAGNOSTICS"
 ARRAY_DRAW_STATUS="OBSERVED_SHARED_ARRAY_ACTUAL_CANDIDATE_ARRAY_AND_DIRECT_DRAW_DIAGNOSTICS"
+ROUTE_TAP_STATUS="OBSERVED_SHARED_ARRAY_FORWARD_BASE_SAMPLE_ROUTE_DIAGNOSTICS"
+ROUTE_MODE="_GTSharedArrayRouteMode"
 need=tx.need
 
 def history():
@@ -90,6 +94,11 @@ def stage(a,out):
         array_draw_history["material_draw_pointer_comparison"]["pointer_corrected_changed_views"]==0 and
         all(p["counts"]["color_a_b_distinct_views"]==0 and p["counts"]["repeat_exact_views"]==42
             for p in array_draw_history["material_draw_phase_counts"]),"prior_array_draw_diagnosis")
+    tap_history=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46259298941.json").read_text())
+    need(tap_history["run"]==46259298941 and tap_history["head"]=="ba9797c913ca6c37beeb8c2fb112748dd772f2ae" and
+        tap_history["status"]==ARRAY_DRAW_STATUS and not tap_history["legacy_strict_gate_passed"] and
+        tap_history["array_direct_draw_phase_counts"][1]["counts"]["array_red_green_distinct"]==0 and
+        tap_history["array_direct_draw_phase_counts"][1]["counts"]["array_repeat_restore_exact"]==42,"prior_route_tap_diagnosis")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -193,8 +202,17 @@ def stage(a,out):
     gpu=uniform_witness_shader(original_shader.decode("utf-8"),names).encode("utf-8")
     gpu_path=a.unity_project/"Assets/GTDraw/Shared/ColorUniformWitness.shader"
     gpu_path.parent.mkdir(parents=True,exist_ok=True);need(not gpu_path.exists(),"gpu_witness_path");gpu_path.write_bytes(gpu)
+    need({m["array_property"] for m in rows}=={cfg["selected_property"]},"route_tap_shared_property")
+    rc=json.loads((p/"engine-route-config.json").read_text())
+    route_shader,route_table,route_block=route_tap_shader(original_shader.decode("utf-8"),fc,rc,cfg["selected_property"])
+    from scripts.gt_original_921_shaderlab import verify_entrypoints
+    verify_entrypoints(route_block,p,routes=[fc["all_source_keyword_routes"][0]])
+    route_bytes=route_shader.encode("utf-8")
+    route_path=a.unity_project/"Assets/GTDraw/Shared/ArrayRouteWitness.shader"
+    need(not route_path.exists(),"route_tap_path");route_path.write_bytes(route_bytes)
+    out.update(base_route_tap_compiled_entries=32,base_route_static_site_histogram=dict(Counter(str(r["sites"]) for r in route_table)))
     private=dict(run_id=a.run_id,shader_sha=fc["sha"],array_guid=cfg["array_guid"],materials=rows,assets=assets,
-        gpu_shader_sha=draw.sha(gpu),gpu_names=names)
+        gpu_shader_sha=draw.sha(gpu),gpu_names=names,route_tap_sha=draw.sha(route_bytes),route_tap_table=route_table)
     prior.put(p/"shared-array-config.json",json.dumps(private,sort_keys=True).encode())
     cs=a.unity_project/"Assets/Editor/SelectedEngineRouteDraw.cs"
     cs.write_text(witness.once(cs.read_text(),"static void CaptureEngineRoutes(","static void CaptureAddRoutes("))
@@ -637,6 +655,109 @@ def array_direct_draw_summary(cfg,er):
         shared_renderer_actual_draws_verified=False,original_game_runtime_verified=False,
         white_mesh_repair_verified=False,legacy_strict_gate_passed=False,production_admission_blocked=True)
 
+def reversible_inserts(body,edits):
+    need(len({i for i,_ in edits})==len(edits) and all(0<=i<=len(body) for i,_ in edits),"route_tap_edit_overlap")
+    result=body
+    for i,addition in sorted(edits,reverse=True):result=result[:i]+addition+result[i:]
+    inverse=result
+    for i,addition in sorted(edits):
+        need(inverse[i:i+len(addition)]==addition,"route_tap_inverse")
+        inverse=inverse[:i]+inverse[i+len(addition):]
+    need(inverse==body,"route_tap_inverse")
+    return result
+
+def route_sample_tap(body,prop,mask):
+    need(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,127}",prop) is not None and 0<=mask<32 and
+        not any(x in body for x in (ROUTE_MODE,"GTSharedArrayCapture","gt_shared_array_")),"route_tap_identifier")
+    code=mask_noncode(body);ident=re.escape(prop)
+    calls=list(re.finditer(r"\b"+ident+r"\s*\.\s*([A-Za-z_]\w*)\s*\(",code))
+    need(len(calls)<=32 and all(x[1] in ("Sample","SampleLevel","SampleBias","SampleGrad","Load") for x in calls),"route_tap_sample_methods")
+    decl=re.findall(r"\bTexture2DArray\s*<\s*float4\s*>\s+"+ident+r"\s*;",code)
+    need(len(decl)<=1 and (not calls or len(decl)==1),"route_tap_declaration")
+    spans=[(x.start(),sample_tap.matching(code,x.end()-1,"(",")")+1) for x in calls]
+    need(all(x[1]<y[0] for x,y in zip(spans,spans[1:])),"route_tap_nested")
+    typ,_,ret,pos=stage_provider.entry(body,"fs")
+    entries=list(re.finditer(r"\b[A-Za-z_]\w*\s+gt_fs_main\s*\([^;{}]*\)\s*(?::\s*SV_Target0?)?\s*\{",code))
+    need(len(entries)==1,"route_tap_fragment_entry")
+    lhs=ret
+    if typ!="float4":
+        struct=stage_provider.struct_anchor(body,typ)[2]
+        fields=re.findall(r"\bfloat4\s+([A-Za-z_]\w*)\s*:\s*SV_Target0?\s*;",struct,re.I)
+        need(len(fields)==1 and len(re.findall(r":\s*SV_Target\d*",struct,re.I))==1,"route_tap_fragment_target")
+        lhs+="."+fields[0]
+    declaration=("float "+ROUTE_MODE+";\nstatic float4 gt_shared_array_value;\nstatic float gt_shared_array_hit;\n"
+        "float4 GTSharedArrayCapture(float4 v){gt_shared_array_value=v;gt_shared_array_hit=1.0;return v;}\n")
+    edits=[(0,declaration),(entries[0].end(),"\ngt_shared_array_hit=0.0;gt_shared_array_value=float4(0,0,0,0);\n"),
+        (pos,"\nif ("+ROUTE_MODE+"==1.0) "+lhs+"=float4("+str(mask+1)+".0,"+str(len(calls))+".0,gt_shared_array_hit,1.0);\n"
+             "else if ("+ROUTE_MODE+"==2.0) "+lhs+"=gt_shared_array_hit>0.5?gt_shared_array_value:float4(0.25,0.5,0.75,1.0);\n")]
+    for lo,hi in spans:edits.extend([(lo,"GTSharedArrayCapture("),(hi,")")])
+    return reversible_inserts(body,edits),dict(mask=mask,sites=len(calls),declaration=bool(decl))
+
+def route_tap_shader(raw,fc,rc,prop):
+    wrappers=add_gate.add.blocks(raw);original=wrappers[0];names=rc["names"]
+    need(len(names)==len(set(names))==5 and len(fc["all_source_keyword_routes"][0])==16,"route_tap_population")
+    masks=sorted(sum(1<<names.index(n) for n in key) for key in fc["all_source_keyword_routes"][0])
+    need(len(set(masks))==16,"route_tap_population")
+    anchors=[("#if " if i==0 else "#elif ")+prior.condition(names,mask)+"\n" for i,mask in enumerate(masks)]
+    need(all(original.count(a)==1 for a in anchors),"route_tap_branch_anchors")
+    positions=[original.index(a) for a in anchors];need(positions==sorted(positions),"route_tap_branch_anchors")
+    tail='\n#else\n#include "UnityCG.cginc"\nfloat4 gt_vs_main(float4 p:POSITION):SV_POSITION {return UnityObjectToClipPos(p);}'
+    need(original.count(tail)==1,"route_tap_branch_anchors")
+    end=original.index(tail);need(end>positions[-1],"route_tap_branch_anchors")
+    bodies={m:original[positions[i]+len(anchors[i]):positions[i+1]-1 if i+1<len(masks) else end] for i,m in enumerate(masks)}
+    projected=add_gate.projected
+    need(projected.discard_unmapped(projected.base.wrapper(names,bodies))==original,"route_tap_branch_inverse")
+    tagged={};table=[]
+    for m in masks:
+        tagged[m],row=route_sample_tap(bodies[m],prop,m);table.append(row)
+    new=projected.discard_unmapped(projected.base.wrapper(names,tagged))
+    prop_edit='Properties {\n'+ROUTE_MODE+' ("GT shared array route witness", Float) = 0'
+    name=re.match(r'^Shader "[^"\n]+"',raw)
+    need(name is not None and ROUTE_MODE not in raw,"route_tap_shader_name")
+    new_name='Shader "Hidden/GT/SharedArrayRouteWitness"'
+    changed=witness.once(witness.once(witness.once(raw,original,new),"Properties {",prop_edit),name[0],new_name)
+    need(witness.once(witness.once(witness.once(changed,new,original),prop_edit,"Properties {"),new_name,name[0])==raw,"route_tap_shader_inverse")
+    return changed,table,new
+
+def route_tap_summary(cfg,er):
+    table=cfg["route_tap_table"];sites={r["mask"]:r["sites"] for r in table}
+    need(len(table)==len(sites)==16 and all(type(k) is int and 0<=k<32 and type(v) is int and 0<=v<=32 for k,v in sites.items()),"route_tap_table")
+    phases=er["phases"];need([p["name"] for p in phases]==["before","corrected","restored"],"route_tap_phase")
+    counts=Counter();selected=Counter();observed=set()
+    for p in phases:
+        for m,r in zip(cfg["materials"],p["material_draws"],strict=True):
+            taps=r["route_taps"];need(type(taps) is list and len(taps)==int(p["name"]=="corrected"),"route_tap_population")
+            if not taps:continue
+            t=taps[0]
+            need(all(t[k] is True for k in ("saved_exact","slots_exact","red_exact","green_exact","restored_exact")) and type(t["keywords_stable"]) is bool,"route_tap_clone_identity")
+            normal=shared_views(t["normal"]);base=shared_views(r["baseline"])
+            need(len(t["views"])==3,"route_tap_view_population")
+            for n,b,v in zip(normal,base,t["views"],strict=True):
+                need(all(type(v[k]) is int and 0<=v[k]<=128*128 for k in ("red_tag_pixels","green_tag_pixels","common_tag_pixels","hit_pixels","endpoint_matches")),"route_tap_counts")
+                need(v["endpoint_matches"]<=v["hit_pixels"]<=v["common_tag_pixels"]<=min(v["red_tag_pixels"],v["green_tag_pixels"]),"route_tap_counts")
+                buckets=v["routes"];need(type(buckets) is list and len(buckets)<=16 and len({q["mask"] for q in buckets})==len(buckets),"route_tap_counts")
+                for q in buckets:
+                    need(q["mask"] in sites and q["sites"]==sites[q["mask"]] and type(q["pixels"]) is int and type(q["hits"]) is int and
+                        0<=q["hits"]<=q["pixels"]<=128*128 and (q["sites"]>0 or q["hits"]==0),"route_tap_counts")
+                need(sum(q["pixels"] for q in buckets)==v["common_tag_pixels"] and sum(q["hits"] for q in buckets)==v["hit_pixels"],"route_tap_counts")
+                valid=n==b and n["nonfinite"]==0 and n["visible"]>0 and t["keywords_stable"]
+                calibrated=valid and v["common_tag_pixels"]>0
+                counts["views"]+=1;counts["normal_exact_views"]+=int(valid);counts["common_route_tag_views"]+=int(calibrated)
+                if calibrated:
+                    observed.update(q["mask"] for q in buckets)
+                    counts["tag_pixels"]+=v["common_tag_pixels"];counts["sample_hit_pixels"]+=v["hit_pixels"]
+                    counts["sample_endpoint_matches"]+=v["endpoint_matches"]
+                    counts["route_no_static_sample_pixels"]+=sum(q["pixels"] for q in buckets if q["sites"]==0)
+                    counts["sample_hit_views"]+=int(v["hit_pixels"]>0)
+                    counts["sample_endpoint_exact_views"]+=int(v["hit_pixels"]>0 and v["hit_pixels"]==v["endpoint_matches"])
+                    if m["selected"]:selected["tag_pixels"]+=v["common_tag_pixels"];selected["hit_pixels"]+=v["hit_pixels"];selected["endpoint_matches"]+=v["endpoint_matches"]
+    need(counts["views"]==42,"route_tap_view_population")
+    return dict(status=ROUTE_TAP_STATUS,base_route_static_site_histogram=dict(Counter(str(v) for v in sites.values())),
+        base_route_array_declarations=sum(r["declaration"] is True for r in table),base_route_tap_counts=dict(counts),
+        base_route_tap_distinct_observed_routes=len(observed),base_route_tap_selected_pair_counts=dict(selected),
+        original_shader_resource_contribution_verified=False,shared_renderer_actual_draws_verified=False,
+        original_game_runtime_verified=False,white_mesh_repair_verified=False,legacy_strict_gate_passed=False,production_admission_blocked=True)
+
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
@@ -649,7 +770,7 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
     "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",
-    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu","material_draw_calibration","identity_before_material_draw","material_draw_baseline","material_draw_color_a","material_draw_color_b","material_draw_color_restore","identity_after_material_draw","material_draw_direct","identity_after_direct_draw","material_draw_array_controls","material_draw_array_red","material_draw_array_green","material_draw_array_restore",*KEYWORD_OPERATIONS))
+    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu","material_draw_calibration","identity_before_material_draw","material_draw_baseline","material_draw_color_a","material_draw_color_b","material_draw_color_restore","identity_after_material_draw","material_draw_direct","identity_after_direct_draw","material_draw_array_controls","material_draw_array_red","material_draw_array_green","material_draw_array_restore","route_tap_import","route_tap_clone","route_tap_normal","route_tap_red","route_tap_green","route_tap_restore","identity_after_route_tap",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -743,6 +864,12 @@ def verify(a,out):
         er.get("default_liveness_checks")==3*407,"shared_draw_lifetime_gate")
     out.update(material_draw_summary(sc,er))
     out.update(array_direct_draw_summary(sc,er))
+    need(out["status"]==ARRAY_DRAW_STATUS,"route_tap_prior_gate")
+    rc=json.loads((p/"engine-route-config.json").read_text())
+    rs,rt,_=route_tap_shader(raw.decode("utf-8"),fc,rc,cfg["selected_property"])
+    need(rt==sc["route_tap_table"] and draw.sha(rs.encode("utf-8"))==sc["route_tap_sha"] and
+        (a.unity_project/"Assets/GTDraw/Shared/ArrayRouteWitness.shader").read_bytes()==rs.encode("utf-8"),"route_tap_hash")
+    out.update(route_tap_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -761,10 +888,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","prior_material_draw_diagnosis","prior_array_draw_diagnosis","array_draw_control_payload","array_draw_population","array_draw_clear_relation","array_draw_control_identity","shared_draw_image_schema","shared_draw_view_population","shared_draw_geometry_control","shared_draw_material_population","shared_draw_clone_identity","shared_draw_color_population","shared_draw_clear_relation","shared_draw_color_identity","shared_draw_phase_population","shared_draw_prior_gpu_gate","shared_draw_lifetime_gate","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","prior_material_draw_diagnosis","prior_array_draw_diagnosis","prior_route_tap_diagnosis","route_tap_edit_overlap","route_tap_inverse","route_tap_identifier","route_tap_sample_methods","route_tap_declaration","route_tap_nested","route_tap_fragment_entry","route_tap_fragment_target","route_tap_population","route_tap_branch_anchors","route_tap_branch_inverse","route_tap_shader_name","route_tap_shader_inverse","route_tap_shared_property","route_tap_path","route_tap_prior_gate","route_tap_hash","route_tap_table","route_tap_phase","route_tap_clone_identity","route_tap_view_population","route_tap_counts","array_draw_control_payload","array_draw_population","array_draw_clear_relation","array_draw_control_identity","shared_draw_image_schema","shared_draw_view_population","shared_draw_geometry_control","shared_draw_material_population","shared_draw_clone_identity","shared_draw_color_population","shared_draw_clear_relation","shared_draw_color_identity","shared_draw_phase_population","shared_draw_prior_gpu_gate","shared_draw_lifetime_gate","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",ARRAY_DRAW_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",ROUTE_TAP_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

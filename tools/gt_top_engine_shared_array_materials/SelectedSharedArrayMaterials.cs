@@ -40,7 +40,7 @@ public static partial class SelectedArrayUnity {
    public string path,guid,before_blob,before_sha,after_blob,after_sha,meta_blob,meta_sha,array_property;
    public long file_id;public bool instancing,selected;public int graph_count;public DrawSlot[] slots;public SharedNumber[] numbers;
  }
- [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid,gpu_shader_sha;public string[] gpu_names;public SharedMaterial[] materials;public SharedAsset[] assets;}
+ [Serializable] public class SharedConfig {public string run_id,shader_sha,array_guid,gpu_shader_sha,route_tap_sha;public string[] gpu_names;public SharedRouteEntry[] route_tap_table;public SharedMaterial[] materials;public SharedAsset[] assets;}
  [Serializable] public class KeywordStep {
    public string operation;public int pass;
    public int before_count,after_count,added,removed;
@@ -59,6 +59,17 @@ public static partial class SelectedArrayUnity {
    public bool clone_saved_a_exact,clone_saved_b_exact,clone_restored_exact,keywords_stable;
    public SharedImage[] a,b,restored;
  }
+ [Serializable] public class SharedRouteEntry {public int mask,sites;public bool declaration;}
+ [Serializable] public class SharedRouteBucket {public int mask,sites,pixels,hits;}
+ [Serializable] public class SharedRouteView {
+   public int red_tag_pixels,green_tag_pixels,common_tag_pixels,hit_pixels,endpoint_matches;
+   public List<SharedRouteBucket> routes=new List<SharedRouteBucket>();
+ }
+ [Serializable] public class SharedRouteTap {
+   public bool saved_exact,slots_exact,red_exact,green_exact,restored_exact,keywords_stable;
+   public SharedImage[] normal;
+   public SharedRouteView[] views;
+ }
  [Serializable] public class SharedArrayDraw {
    public bool red_exact,green_exact,restored_exact,keywords_stable;
    public SharedImage[] red,green,restored;
@@ -68,6 +79,7 @@ public static partial class SelectedArrayUnity {
    public bool selected_source_pair,clone_shader_exact,clone_saved_exact,clone_slots_exact,clone_keywords_initial_exact,clone_keywords_after_baseline_exact;
    public SharedImage[] baseline,repeat,direct;
    public List<SharedArrayDraw> array_controls=new List<SharedArrayDraw>();
+   public List<SharedRouteTap> route_taps=new List<SharedRouteTap>();
    public List<SharedColorDraw> colors=new List<SharedColorDraw>();
  }
  [Serializable] public class SharedPhase {
@@ -399,6 +411,42 @@ public static partial class SelectedArrayUnity {
        return result;
      }finally{rend.enabled=false;rend.sharedMaterials=new Material[0];}
    }
+   public byte[][] CaptureRawViews(Material m){
+     var result=new byte[3][];
+     try{for(int v=0;v<3;v++)result[v]=CaptureRaw(m,v);return result;}
+     finally{rend.enabled=false;rend.sharedMaterials=new Material[0];}
+   }
+   public SharedRouteView[] RouteEvidence(byte[][] redTag,byte[][] greenTag,byte[][] redSample,byte[][] greenSample,SharedRouteEntry[] table){
+     var result=new SharedRouteView[3];
+     var known=table.ToDictionary(t=>t.mask);
+     for(int v=0;v<3;v++){
+       var row=new SharedRouteView();result[v]=row;
+       var buckets=new Dictionary<int,SharedRouteBucket>();
+       for(int p=0;p<redTag[v].Length;p+=16){
+         int rm,gm;bool rh,gh;
+         bool r=RouteMarker(redTag[v],p,known,out rm,out rh),g=RouteMarker(greenTag[v],p,known,out gm,out gh);
+         if(r)row.red_tag_pixels++;if(g)row.green_tag_pixels++;
+         if(!r||!g||rm!=gm||rh!=gh)continue;
+         row.common_tag_pixels++;
+         if(!buckets.TryGetValue(rm,out SharedRouteBucket b)){b=new SharedRouteBucket{mask=rm,sites=known[rm].sites};buckets.Add(rm,b);}
+         b.pixels++;if(!rh)continue;
+         row.hit_pixels++;b.hits++;
+         if(RoutePixel(redSample[v],p,1,0,0,1)&&RoutePixel(greenSample[v],p,0,1,0,1))row.endpoint_matches++;
+       }
+       row.routes=buckets.Values.OrderBy(b=>b.mask).ToList();
+     }
+     return result;
+   }
+   static bool RoutePixel(byte[] data,int p,float a,float b,float c,float d){
+     return BitConverter.ToSingle(data,p)==a&&BitConverter.ToSingle(data,p+4)==b&&BitConverter.ToSingle(data,p+8)==c&&BitConverter.ToSingle(data,p+12)==d;
+   }
+   static bool RouteMarker(byte[] data,int p,Dictionary<int,SharedRouteEntry> known,out int mask,out bool hit){
+     float x=BitConverter.ToSingle(data,p),y=BitConverter.ToSingle(data,p+4),h=BitConverter.ToSingle(data,p+8);
+     mask=-1;hit=false;
+     if(!(x>=1&&x<=32)||x!=(int)x||!(h==0||h==1)||BitConverter.ToSingle(data,p+12)!=1)return false;
+     mask=(int)x-1;hit=h==1;
+     return known.TryGetValue(mask,out SharedRouteEntry t)&&y==t.sites&&(!hit||t.sites>0);
+   }
    public void Dispose(){
      rend.enabled=false;cam.targetTexture=null;RenderSettings.sun=null;
      QualitySettings.pixelLightCount=oldPixelLights;RenderSettings.fog=oldFog;LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;
@@ -424,8 +472,8 @@ public static partial class SelectedArrayUnity {
    }
    return true;
  }
- static bool SharedArrayOverrideExact(Material original,Material clone,SharedMaterial m,Texture2DArray tex){
-   if(!SharedSavedExact(clone,m)||clone.shader!=original.shader||clone.enableInstancing!=original.enableInstancing)return false;
+ static bool SharedArrayOverrideExact(Material original,Material clone,SharedMaterial m,Texture2DArray tex,Shader expectedShader=null){
+   if(!SharedSavedExact(clone,m)||clone.shader!=(expectedShader==null?original.shader:expectedShader)||clone.enableInstancing!=original.enableInstancing)return false;
    var entries=new SerializedObject(clone).FindProperty("m_SavedProperties.m_TexEnvs");
    if(entries==null||!entries.isArray)return false;
    foreach(var slot in m.slots){
@@ -448,8 +496,34 @@ public static partial class SelectedArrayUnity {
    }
    return true;
  }
+ static SharedRouteTap SharedProbeRoute(SharedDrawContext context,Material original,SharedMaterial m,Shader shader,
+     SharedRouteEntry[] table,Texture2DArray red,Texture2DArray green,SharedReceipt er){
+   const string mode="_GTSharedArrayRouteMode";var row=new SharedRouteTap();Material clone=null;
+   try{
+     er.checkpoint="route_tap_clone";clone=new Material(original);clone.shader=shader;
+     Need(clone.shader==shader&&clone.HasProperty(mode)&&clone.enableInstancing==original.enableInstancing);
+     row.saved_exact=SharedSavedExact(clone,m);row.slots_exact=SharedCloneSlotsExact(original,clone,m,true);
+     Need(row.saved_exact&&row.slots_exact);
+     string keys=SharedKeys(original);bool stable=SharedKeys(clone)==keys;
+     er.checkpoint="route_tap_normal";clone.SetFloat(mode,0);row.normal=context.CaptureViews(clone);stable &= SharedKeys(clone)==keys;
+     var native=original.GetTexture(m.array_property) as Texture2DArray;Need(native!=null);
+     er.checkpoint="route_tap_red";clone.SetTexture(m.array_property,red);
+     row.red_exact=SharedArrayOverrideExact(original,clone,m,red,shader);Need(row.red_exact);
+     clone.SetFloat(mode,1);var redTag=context.CaptureRawViews(clone);
+     clone.SetFloat(mode,2);var redSample=context.CaptureRawViews(clone);stable &= SharedKeys(clone)==keys;
+     er.checkpoint="route_tap_green";clone.SetTexture(m.array_property,green);
+     row.green_exact=SharedArrayOverrideExact(original,clone,m,green,shader);Need(row.green_exact);
+     clone.SetFloat(mode,1);var greenTag=context.CaptureRawViews(clone);
+     clone.SetFloat(mode,2);var greenSample=context.CaptureRawViews(clone);stable &= SharedKeys(clone)==keys;
+     er.checkpoint="route_tap_restore";clone.SetTexture(m.array_property,native);clone.SetFloat(mode,0);
+     row.restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,true);Need(row.restored_exact);
+     row.keywords_stable=stable&&SharedKeys(clone)==keys;
+     row.views=context.RouteEvidence(redTag,greenTag,redSample,greenSample,table);
+     Need(ShaderErrors(shader)==0);return row;
+   }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
+ }
  static SharedMaterialDraw SharedDrawMaterial(SharedDrawContext context,Material original,SharedMaterial m,
-     int mi,bool corrected,SharedPhase pr,SharedReceipt er,Action<string> guard,Texture2DArray red,Texture2DArray green){
+     int mi,bool corrected,SharedPhase pr,SharedReceipt er,Action<string> guard,Texture2DArray red,Texture2DArray green,Shader routeShader,SharedRouteEntry[] routeTable){
    var row=new SharedMaterialDraw{material_index=mi,selected_source_pair=m.selected};Material clone=null;
    try{
      clone=new Material(original);row.clone_shader_exact=clone.shader==original.shader&&clone.enableInstancing==original.enableInstancing;
@@ -490,6 +564,7 @@ public static partial class SelectedArrayUnity {
        control.restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,true);Need(control.restored_exact);
        control.restored=context.CaptureViews(clone);control.keywords_stable=stable&&SharedKeys(clone)==keys;
        row.array_controls.Add(control);
+       row.route_taps.Add(SharedProbeRoute(context,original,m,routeShader,routeTable,red,green,er));guard("identity_after_route_tap");
      }
      guard("identity_after_material_draw");return row;
    }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
@@ -562,6 +637,10 @@ public static partial class SelectedArrayUnity {
      Need(shader!=null&&gpuShader!=null&&ObjectId(shader,cfg.shader_guid,4800000));
      defaults=new Material(shader){hideFlags=HideFlags.HideAndDontSave};
      Need(defaults!=null&&defaults.shader==shader);er.default_material_created_after_calibration=true;
+     er.checkpoint="route_tap_import";const string routePath="Assets/GTDraw/Shared/ArrayRouteWitness.shader";
+     var routeShader=AssetDatabase.LoadAssetAtPath<Shader>(routePath);
+     Need(routeShader!=null&&routeShader.isSupported&&routeShader.passCount==4&&ShaderErrors(routeShader)==0&&
+       Sha(File.ReadAllBytes(AssetPath(root,routePath)))==x.route_tap_sha&&x.route_tap_table.Length==16);
      er.checkpoint="material_draw_array_controls";red=ConstantBC3Mask(cfg,9,true);green=ConstantBC3Mask(cfg,10,true);
      red.hideFlags=green.hideFlags=HideFlags.HideAndDontSave;er.array_control_payloads_verified=true;
      foreach(string phase in new[]{"before","corrected","restored"}){
@@ -615,7 +694,7 @@ public static partial class SelectedArrayUnity {
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
-         pr.material_draws.Add(SharedDrawMaterial(drawContext,mat,m,mi,corrected,pr,er,guard,red,green));
+         pr.material_draws.Add(SharedDrawMaterial(drawContext,mat,m,mi,corrected,pr,er,guard,red,green,routeShader,x.route_tap_table));
          guard("material_post_probe_identity");
        }
      }

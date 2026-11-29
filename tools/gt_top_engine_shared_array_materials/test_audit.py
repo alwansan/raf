@@ -308,4 +308,19 @@ class Shared(unittest.TestCase):
         row={"sha":"1"*64,"visible":0,"nonfinite":0,"white_rgb":0,"magenta_rgb":0,"black_rgb":0,"other_rgb":0,"constant_visible_rgb":False}
         with self.assertRaisesRegex(ValueError,"array_draw_population"):
             audit.array_direct_draw_summary({},{"array_control_payloads_verified":True,"draw_clear":[row]*3,"draw_geometry_control":[row]*3,"phases":[{"name":"corrected","material_draws":[]}]})
+    def test_route_sample_tap_reversible(self):
+        body="Texture2DArray<float4> _Array; SamplerState sm; float4 gt_fs_main(float4 x:TEXCOORD0):SV_Target { float4 o=_Array.Sample(sm,x.xyz); return o; }"
+        result,row=audit.route_sample_tap(body,"_Array",3)
+        self.assertEqual(row,{"mask":3,"sites":1,"declaration":True})
+        self.assertIn("GTSharedArrayCapture(_Array.Sample(sm,x.xyz))",result)
+        self.assertIn("float4(4.0,1.0,gt_shared_array_hit,1.0)",result)
+    def test_route_tap_absent(self):
+        result,row=audit.route_sample_tap("float4 gt_fs_main(float4 x:TEXCOORD0):SV_Target { float4 o=x; return o; }","_Array",0)
+        self.assertEqual(row["sites"],0)
+        self.assertFalse(row["declaration"])
+    def test_route_tap_rejects_undeclared_sample(self):
+        body="float4 gt_fs_main(float4 x:TEXCOORD0):SV_Target { float4 o=_Array.Sample(sm,x.xyz); return o; }"
+        with self.assertRaisesRegex(ValueError,"route_tap_declaration"):audit.route_sample_tap(body,"_Array",3)
+    def test_route_tap_rejects_nonreversible_insert(self):
+        with self.assertRaisesRegex(ValueError,"route_tap_edit_overlap"):audit.reversible_inserts("abc",[(1,"x"),(1,"y")])
 if __name__=="__main__":unittest.main()
