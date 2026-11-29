@@ -1,0 +1,276 @@
+name: GT Spectrum private fragment texture and CB input isolation (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-spectrum-fragment-input-isolation.yml'
+      - 'tools/gt_spectrum_fragment_input_isolation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  private-source-blit:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        variant: [0, 1]
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_IMAGE: raft-gt-spectrum-source:local
+      GT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      GT_VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            tests
+            tools/gt_spectrum_fragment_input_isolation
+            tools/gt_spectrum_blit_float_formats
+            tools/gt_spectrum_vertex_clip_probe
+            tools/gt_spectrum_raster_isolation
+            tools/gt_spectrum_blit_float_formats
+            config
+      - name: Verify source-free draw receipt controls
+        run: |
+          set -euo pipefail
+          python3 -B tools/gt_spectrum_fragment_input_isolation/verify.py --selftest
+          python3 -B tools/gt_spectrum_fragment_input_isolation/stage.py --selftest
+          bash -n tools/gt_spectrum_fragment_input_isolation/private-editor.sh
+          python3 -m unittest discover -s tests -p test_gt_spectrum_private_unity_project.py -v
+          python3 -m unittest discover -s tests -p test_gt_spectrum_private_stage_buffer_isolation.py -v
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-spectrum-zip2
+          lfs: false
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets0.assets/*
+      - name: Reassemble only original SHA-pinned Spectrum owner without Git LFS
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, subprocess
+          from scripts.w1_stage_zip2_owners import ZIP2_SHA, PINS, stage
+          repo = Path("gt-spectrum-zip2")
+          assert subprocess.check_output(
+              ["git","-C",str(repo),"rev-parse","HEAD"], text=True).strip() == ZIP2_SHA
+          destination = Path(os.environ["RUNNER_TEMP"]) / "gt-spectrum-original"
+          result = stage(repo, destination, {
+              "Raft_Data/sharedassets0.assets": PINS["Raft_Data/sharedassets0.assets"]})
+          assert result["verified_bytes"] == 115978112
+          assert result["lfs_used"] is False
+          # B09's SHA-verified source contract reads a flat ./sharedassets0.assets,
+          # while the generic ZIP2 stager restores canonical Raft_Data/.. paths.
+          # Move ONLY the runner-private verified copy; ZIP2 is read-only.
+          original = destination / "Raft_Data" / "sharedassets0.assets"
+          flat = destination / "sharedassets0.assets"
+          assert original.is_file() and not original.is_symlink()
+          assert not flat.exists() and not flat.is_symlink()
+          original.rename(flat)
+          assert flat.is_file() and flat.stat().st_size == 115978112
+          print("GT_SPECTRUM_ORIGINAL_SHA_PIN_OK owners=1 bytes=115978112 LFS=false B09flat=true")
+          PY
+      - name: Load original reader and private shader translators
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.25.4 -q
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Stage exact original 7passes x2 variants x VS/FS into ephemeral scratch
+        run: |
+          set -euo pipefail
+          timeout 300s python3 -m scripts.b09_stage_original_spectrum \
+            --source "$RUNNER_TEMP/gt-spectrum-original" \
+            --repo "$GITHUB_WORKSPACE" \
+            --private "$RUNNER_TEMP/gt-spectrum-original-private" \
+            --out "$RUNNER_TEMP/gt-spectrum-original-private-manifest.json"
+      - name: Serialize exactly seven source original Spectrum Pass render states privately
+        run: |
+          set -euo pipefail
+          timeout 180s python3 -m scripts.gt_spectrum_original_pass_states \
+            --source "$RUNNER_TEMP/gt-spectrum-original" \
+            --repo "$GITHUB_WORKSPACE" \
+            --private "$RUNNER_TEMP/gt-spectrum-states-private" \
+            --out "$RUNNER_TEMP/gt-spectrum-states-safe.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) /
+              "gt-spectrum-states-safe.json").read_text())
+          assert result["status"] == "ORIGINAL_SPECTRUM_SEVEN_SOURCE_RENDER_STATES_PRIVATE"
+          assert result["original_passes"] == 7
+          assert result["state_hashes_privately_verified"] == 7
+          assert result["Unity_ShaderLab_installed"] is False
+          print("GT_SPECTRUM_ORIGINAL_RENDER_STATES_PRIVATE originalPasses=7 originalStates=7 UnityShaderLabInstalled=false")
+          PY
+      - name: Assemble two isolated original seven-pass Spectrum private ShaderLab envelopes (not game install)
+        run: |
+          set -euo pipefail
+          timeout 480s python3 -m scripts.gt_spectrum_original_private_seven_pass_shaderlab \
+            --source "$RUNNER_TEMP/gt-spectrum-original" \
+            --repo "$GITHUB_WORKSPACE" \
+            --packet "$RUNNER_TEMP/gt-spectrum-original-private" \
+            --manifest "$RUNNER_TEMP/gt-spectrum-original-private-manifest.json" \
+            --states "$RUNNER_TEMP/gt-spectrum-states-private" \
+            --private-dest "$RUNNER_TEMP/gt-spectrum-seven-pass-shaderlab-private" \
+            --out "$RUNNER_TEMP/gt-spectrum-private-shaderlab-safe.json" \
+            --source-authentic-resource-names
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads((Path(os.environ["RUNNER_TEMP"]) /
+              "gt-spectrum-private-shaderlab-safe.json").read_text())
+          assert result["status"] == "PRIVATE_ORIGINAL_SPECTRUM_TWO_SEVEN_PASS_SHADERLAB_CANDIDATES"
+          assert result["original_exact_pass_count"] == 7
+          assert result["original_keyword_permutations"] == 2
+          assert result["private_seven_pass_ShaderLab_candidates"] == 2
+          assert result["private_shaderlab_structural_passes"] == 14
+          assert result["original_stage_variants_included"] == 28
+          assert result["original_authored_property_count"] == 6
+          assert result["original_authored_texture_property_count"] == 2
+          assert result["source_original_resource_name_rebinding_enabled"] is True
+          assert result["source_original_resource_stages_bound"] == 28
+          assert result["source_original_sampler_symbol_bindings"] > 0
+          assert result["original_sampler_filter_wrap_or_exported_Material_binding_proven"] is False
+          assert result["original_game_shader_installed"] is False
+          assert result["Unity2021_import_or_Adreno_pixels_proven"] is False
+          print("GT_SPECTRUM_SEVEN_PASS_PRIVATE_SHADERLAB_SAFE candidateShaders=2 exactPassesEach=7 sourceStages=28 originalProperties=6 originalTextures=2 originalGameInstalled=false")
+          PY
+      - name: Stage one authenticated fixed variant and private draw harness
+        id: stage
+        run: |
+          set -euo pipefail
+          mkdir -m 700 gt-spectrum-source-private
+          mkdir "$RUNNER_TEMP/gt-source-blit-safe"
+          args=(--diagnostic-stage-buffers)
+          if [ "$GT_VARIANT" = 1 ]; then args+=(--diagnostic-uniform-blocks); fi
+          python3 -m scripts.gt_spectrum_private_unity_project \
+            --candidate "$RUNNER_TEMP/gt-spectrum-seven-pass-shaderlab-private/original-spectrum-7pass-variant-$GT_VARIANT.shader" \
+            --manifest "$RUNNER_TEMP/gt-spectrum-private-shaderlab-safe.json" \
+            --editor tools/gt_spectrum_fragment_input_isolation/SpectrumFragmentInputIsolation.cs \
+            --project gt-spectrum-source-project \
+            --out "$RUNNER_TEMP/gt-source-blit-safe/stage.json" \
+            --variant-index "$GT_VARIANT" "${args[@]}"
+          python3 -B tools/gt_spectrum_fragment_input_isolation/stage.py \
+            --project gt-spectrum-source-project --states "$RUNNER_TEMP/gt-spectrum-states-private" \
+            --source "$RUNNER_TEMP/gt-spectrum-original" --packet "$RUNNER_TEMP/gt-spectrum-original-private" \
+            --manifest "$RUNNER_TEMP/gt-spectrum-original-private-manifest.json" --variant "$GT_VARIANT" \
+            --out "$RUNNER_TEMP/gt-source-blit-safe/fragment-input-stage.json"
+          cp tools/gt_spectrum_blit_float_formats/SpectrumBlitFloat.shader gt-spectrum-source-project/Assets/
+          cat > gt-spectrum-source-project/ProjectSettings/ProjectSettings.asset <<'EOF'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
+            m_ObjectHideFlags: 0
+            serializedVersion: 26
+            companyName: SyntheticValidation
+            productName: SpectrumSourceDraw
+            m_ActiveColorSpace: 1
+          EOF
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          p=Path("gt-spectrum-source-project/Assets/GTPrivateSpectrum.shader")
+          proof=json.loads((root/"gt-spectrum-private-shaderlab-safe.json").read_text())
+          assert proof["original_SHA_authenticated"] is True
+          assert proof["original_stage_variants_included"] == 28
+          (root/"gt-source-blit-safe/source.json").write_text(json.dumps({
+            "variant":int(os.environ["GT_VARIANT"]),"source_authenticated":True,
+            "private_staged_candidate_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
+            "authored_inputs_only":True,"stage_alias_diagnostic_only":True,
+            "original_runtime_material_binding_proven":False
+          })+"\n")
+          PY
+      - name: Prepare private Unity software Vulkan editor image
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-source-blit-docker"
+          cp tools/gt_spectrum_fragment_input_isolation/private-editor.sh "$RUNNER_TEMP/gt-source-blit-docker/"
+          cat > "$RUNNER_TEMP/gt-source-blit-docker/Dockerfile" <<'EOF'
+          FROM unityci/editor:ubuntu-2021.3.45f2-linux-il2cpp-3
+          USER root
+          RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth && rm -rf /var/lib/apt/lists/*
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          EOF
+          timeout 480s docker build --quiet --tag "$GT_IMAGE" "$RUNNER_TEMP/gt-source-blit-docker"
+      - name: Isolate independent source texture and fragment buffer inputs
+        id: render
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-spectrum-source:local
+          projectPath: gt-spectrum-source-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: SpectrumFragmentInputIsolation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtSpectrumRunId ${{ env.GT_RUN_ID }} -gtSpectrumVariant ${{ matrix.variant }}
+            -gtSpectrumReport /github/workspace/gt-spectrum-source-private/raw.json
+      - name: Independently verify input witnesses and classify factorial sensitivity
+        if: always() && steps.stage.outcome == 'success'
+        env:
+          RENDER_OUTCOME: ${{ steps.render.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-spectrum-source-private
+          test "$(cat gt-spectrum-source-private/editor-output-private)" = "$GT_RUN_ID"
+          python3 -B tools/gt_spectrum_fragment_input_isolation/verify.py \
+            --raw gt-spectrum-source-private/raw.json --stage "$RUNNER_TEMP/gt-source-blit-safe/fragment-input-stage.json" --out "$RUNNER_TEMP/gt-source-blit-safe/draw.json" \
+            --run-id "$GT_RUN_ID" --variant "$GT_VARIANT" --outcome "$RENDER_OUTCOME"
+      - name: Retain only numeric safe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-spectrum-source-blit-${{ github.run_id }}-${{ matrix.variant }}
+          path: ${{ runner.temp }}/gt-source-blit-safe/*.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove all private shader source and editor results
+        if: always()
+        run: |
+          sudo rm -rf gt-spectrum-source-project gt-spectrum-source-private gt-spectrum-zip2
+          rm -rf "$RUNNER_TEMP/gt-spectrum-original" "$RUNNER_TEMP/gt-spectrum-original-private" \
+            "$RUNNER_TEMP/gt-spectrum-states-private" "$RUNNER_TEMP/gt-spectrum-seven-pass-shaderlab-private" \
+            "$RUNNER_TEMP/gt-spectrum-original-private-manifest.json" "$RUNNER_TEMP/gt-source-blit-docker"
+          docker image rm "$GT_IMAGE" >/dev/null 2>&1 || true
