@@ -452,6 +452,9 @@ internal static class Program
         var sourceSpectrumPassHits=new Dictionary<(MethodDefinition,int),string>();
         var sourceSpectrumDefinitionHits=new Dictionary<(MethodDefinition,int),(string Category,string Shape)>();
         var sourceSpectrumTextureRows=new Dictionary<string,SpectrumBlitTextureFlow.Row>();
+        var sourceSpectrumProducerRows=new Dictionary<string,string>();
+        var sourceSpectrumFieldSlots=new List<(string Slot,FieldDefinition Field)>();
+        var sourceSpectrumWrappers=new Dictionary<string,SpectrumBlitResourceIdentity.Wrapper>();
         if(source.Local is not null)
         {
             var il=source.Method.Body.Instructions;
@@ -775,7 +778,13 @@ internal static class Program
         if(sourceDynamicSpectrumMaterialField!=null) {
             foreach(var kv in sourceSpectrumDefinitionHits) {
                 if(!sourceSpectrumTextureRows.TryAdd(kv.Value.Category,SpectrumBlitTextureFlow.Trace(kv.Key.Item1,kv.Key.Item2,
-                    sourceDynamicSpectrumMaterialField,kv.Value.Category,core)))
+                    sourceDynamicSpectrumMaterialField,kv.Value.Category,core,operands=>{
+                        string key=kv.Value.Category;
+                        sourceSpectrumProducerRows.Add(key,SpectrumBlitResourceIdentity.Producer(operands.SourceProducer,kv.Key.Item1.Module,core));
+                        if(operands.SourceField!=null)sourceSpectrumFieldSlots.Add((key+"_source",operands.SourceField));
+                        if(operands.TargetField!=null)sourceSpectrumFieldSlots.Add((key+"_target",operands.TargetField));
+                        sourceSpectrumWrappers.Add(key,SpectrumBlitResourceIdentity.Forward(operands.Call,core));
+                    })))
                     throw new InvalidOperationException("duplicate_pass_texture_row");
             }
         }
@@ -893,6 +902,10 @@ internal static class Program
             original_spectrum_definition_runtime_verified=false,
             original_spectrum_blit_texture_operand_rows=sourceSpectrumTextureRows,
             original_spectrum_blit_texture_runtime_verified=false,
+            original_spectrum_blit_source_producer_categories=sourceSpectrumProducerRows,
+            original_spectrum_blit_field_declaration_groups=SpectrumBlitResourceIdentity.FieldGroups(sourceSpectrumFieldSlots),
+            original_spectrum_blit_managed_wrapper_rows=sourceSpectrumWrappers,
+            original_spectrum_blit_resource_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
             source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls=localCfgOwnCtorUnityMaterialShaderSetterCalls,
@@ -974,6 +987,7 @@ internal static class Program
         SpectrumBlitPassFlow.SelfTest();
         SpectrumBlitDefinition.SelfTest();
         SpectrumBlitTextureFlow.SelfTest();
+        SpectrumBlitResourceIdentity.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 

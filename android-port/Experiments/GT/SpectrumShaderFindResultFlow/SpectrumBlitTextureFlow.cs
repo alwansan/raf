@@ -7,7 +7,8 @@ using Mono.Cecil.Cil;
 internal static class SpectrumBlitTextureFlow
 {
     internal sealed record Row(string Source,string Target,string Setter,string Status);
-    private readonly record struct Value(string Kind,int? Number=null,FieldDefinition? Field=null);
+    private readonly record struct Value(string Kind,int? Number=null,FieldDefinition? Field=null,MethodReference? Producer=null);
+    internal sealed record PrivateOperands(FieldDefinition? SourceField,FieldDefinition? TargetField,MethodReference? SourceProducer,MethodReference? TargetProducer,MethodReference Call);
     private static readonly Value Unknown=new("unknown");
     private static bool Scope(TypeReference t,AssemblyDefinition core)=>t.Scope is AssemblyNameReference a?
         a.FullName==core.Name.FullName:t.Scope is ModuleDefinition m&&m.Assembly==core;
@@ -69,7 +70,7 @@ internal static class SpectrumBlitTextureFlow
             x.Parameters.Count==1&&Typed(x.Parameters[0].ParameterType,core,"UnityEngine.RenderTexture"))!=1)return null;
         return kind;
     }
-    internal static Row Trace(MethodDefinition m,int end,FieldDefinition expectedMaterial,string expectedPass,AssemblyDefinition core) {
+    internal static Row Trace(MethodDefinition m,int end,FieldDefinition expectedMaterial,string expectedPass,AssemblyDefinition core,Action<PrivateOperands>? capture=null) {
         var il=m.Body.Instructions;
         Row Fail(string reason)=>new("unknown","unknown","not_proven",reason);
         if(end<0||end>=il.Count||il[end].OpCode.Code is not(Code.Call or Code.Callvirt))return Fail("unresolved_call");
@@ -124,6 +125,7 @@ internal static class SpectrumBlitTextureFlow
                        (a.Length==4&&!Typed(call.Parameters[1].ParameterType,core,"UnityEngine.RenderTexture")))
                         return Fail("signature_unresolved");
                     if(a[mi].Field!=expectedMaterial||a[mi].Kind!="exact_material")return Fail("material_not_reproduced");
+                    capture?.Invoke(new(a[0].Field,a.Length==4?a[1].Field:null,a[0].Producer,a.Length==4?a[1].Producer:null,call));
                     return new(Origin(a[0]),a.Length==4?"explicit_"+Origin(a[1]):"no_explicit_destination",
                         a.Length==3?setter:"not_applicable","reproduced");
                 }
@@ -131,7 +133,7 @@ internal static class SpectrumBlitTextureFlow
                 if(sk!=null)setter=sk+"_"+Origin(a[0]);
                 else if(setter!="not_observed")setter="invalidated_by_call";
                 if(op.OpCode.Code==Code.Newobj)s.Add(Texture(call.DeclaringType,core)?new("texture_constructor"):Unknown);
-                else if(call.ReturnType.FullName!="System.Void")s.Add(Texture(call.ReturnType,core)?new("texture_api_result"):Unknown);
+                else if(call.ReturnType.FullName!="System.Void")s.Add(Texture(call.ReturnType,core)?new("texture_api_result",Producer:call):Unknown);
             }
             else {
                 if(!Count(op.OpCode.StackBehaviourPop.ToString(),"Pop0",out int pops)||
