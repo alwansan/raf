@@ -1,0 +1,182 @@
+{
+  "run": 46226617098,
+  "job": 141233005663,
+  "head": "04e2b92814af7db23e1e56d4f846749c9f05a4d3",
+  "conclusion": "success",
+  "guard_run": 46226617121,
+  "guard_conclusion": "success",
+  "lint_run": 46226617109,
+  "lint_conclusion": "success",
+  "synthetic_controls": 10,
+  "XAPK": false,
+  "all_eight_source_derived_candidate_pairs_feasible": true,
+  "android_device": false,
+  "combined_candidate_entries_compiled": 16,
+  "combined_candidate_pairs_compiled": 8,
+  "common_public_engine_bits": [
+    "VERTEXLIGHT_ON"
+  ],
+  "completed_orphan_analyses": 8,
+  "distinct_projected_fragment_programs": 8,
+  "observations": [
+    {
+      "compatible_original_fragment_varying_records": 6,
+      "named_constant_buffer_offsets_verified": 55,
+      "nearest_count": 1,
+      "original_varying_records_verified": 6,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 7,
+      "named_constant_buffer_offsets_verified": 67,
+      "nearest_count": 1,
+      "original_varying_records_verified": 7,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 6,
+      "named_constant_buffer_offsets_verified": 59,
+      "nearest_count": 1,
+      "original_varying_records_verified": 6,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 7,
+      "named_constant_buffer_offsets_verified": 71,
+      "nearest_count": 1,
+      "original_varying_records_verified": 7,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 7,
+      "named_constant_buffer_offsets_verified": 79,
+      "nearest_count": 1,
+      "original_varying_records_verified": 7,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 8,
+      "named_constant_buffer_offsets_verified": 100,
+      "nearest_count": 1,
+      "original_varying_records_verified": 8,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 7,
+      "named_constant_buffer_offsets_verified": 83,
+      "nearest_count": 1,
+      "original_varying_records_verified": 7,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    },
+    {
+      "compatible_original_fragment_varying_records": 8,
+      "named_constant_buffer_offsets_verified": 104,
+      "nearest_count": 1,
+      "original_varying_records_verified": 8,
+      "other_removed_bit_count": 0,
+      "parameter_records_verified": 2,
+      "private_combined_candidate_compiled": true,
+      "projection": "unique_one_bit_subset",
+      "public_engine_bits": [
+        "VERTEXLIGHT_ON"
+      ],
+      "removed_keyword_count": 1,
+      "same_scope_fragments": 8,
+      "signature_compatible": true
+    }
+  ],
+  "one_common_removed_keyword": true,
+  "one_to_one_eight_fragment_projection": true,
+  "original_D3D11_records": 120,
+  "original_distinct_referenced_programs": 58,
+  "original_game_runtime_verified": false,
+  "original_missing_fragment_program_recovered": false,
+  "original_paired_routes": 33,
+  "original_serialized_platform_count": 1,
+  "original_signature_compatible_candidates": 8,
+  "original_stage_sharing_verified": false,
+  "original_vertex_only_routes": 8,
+  "phase": "complete",
+  "production": false,
+  "production_admission_blocked": true,
+  "production_installation_performed": false,
+  "projection_population": {
+    "unique_one_bit_subset": 8
+  },
+  "raw_distinct_programs": 58,
+  "raw_distinct_unlinked_fragment_programs": 0,
+  "raw_distinct_unlinked_vertex_programs": 0,
+  "raw_multi_program_records": 0,
+  "raw_program_entries_by_stage": {
+    "0": 33,
+    "1": 41
+  },
+  "raw_table_inventory_verified": true,
+  "raw_unlinked_entries_by_stage": {},
+  "status": "OBSERVED_ORIGINAL_FORWARD_VERTEX_ONLY_SOURCE_CLASSIFICATION",
+  "unique_one_bit_projected_candidates": 8,
+  "white_mesh_repair_verified": false
+}
