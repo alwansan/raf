@@ -221,6 +221,27 @@ jobs:
               else:
                   assert not r['Operands']
           assert d['original_spectrum_allocation_cfg_runtime_verified'] is False
+          assert all(r['Status']=='consensus' for r in cfg)
+          finite=d['original_spectrum_allocation_finite_rows']
+          assert len(finite)==4 and [r['Slots'] for r in finite]==[r['Slots'] for r in cfg]
+          for prior,r in zip(cfg,finite):
+              assert set(r)=={'Slots','Status','RelevantInstructions','JoinInstructions','Operands'}
+              assert r['Status'] in (statuses-{'consensus'})|{'bounded_alternatives'}
+              assert 0<=r['JoinInstructions']<=r['RelevantInstructions']<=4096
+              if r['Status']=='bounded_alternatives':
+                  assert len(r['Operands'])==len(prior['Operands'])
+                  for prev,op in zip(prior['Operands'],r['Operands']):
+                      assert set(op)=={'Origin','Values','EnumNames'}
+                      assert op['Origin'] in {'constant','finite','numeric_argument','numeric_field','numeric_call','numeric_expression','null','unknown'}
+                      assert len(op['Values'])<=8 and op['Values']==sorted(set(op['Values']))
+                      assert all(type(n) is int and -1<=n<=65536 for n in op['Values'])
+                      assert len(op['EnumNames'])==len(op['Values']) and set(op['EnumNames'])<=enums
+                      if prev['Literal'] is not None:
+                          assert op['Values']==[prev['Literal']] and op['EnumNames']==[prev['EnumName']]
+              else:
+                  assert not r['Operands']
+          assert d['original_spectrum_allocation_finite_runtime_verified'] is False
+          print('GT_SPECTRUM_ALLOCATION_FINITE_SAFE',json.dumps({'rows':finite,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_ALLOCATION_CFG_SAFE',json.dumps({'rows':cfg,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_ALLOCATION_SIGNATURE_SAFE',json.dumps({'rows':alloc,'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_FIELD_STORE_SAFE',json.dumps({'groups':stores,'runtime_verified':False},sort_keys=True))

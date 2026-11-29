@@ -923,6 +923,8 @@ internal static class Program
             original_spectrum_allocation_runtime_verified=false,
             original_spectrum_allocation_cfg_rows=spectrumAllocationCensus.CfgRows,
             original_spectrum_allocation_cfg_runtime_verified=false,
+            original_spectrum_allocation_finite_rows=spectrumAllocationCensus.FiniteRows,
+            original_spectrum_allocation_finite_runtime_verified=false,
             original_spectrum_resource_field_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
@@ -1010,6 +1012,7 @@ internal static class Program
         SpectrumFieldStoreFlow.SelfTest();
         SpectrumAllocationSignature.SelfTest();
         SpectrumAllocationCfg.SelfTest();
+        SpectrumAllocationFinite.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 
