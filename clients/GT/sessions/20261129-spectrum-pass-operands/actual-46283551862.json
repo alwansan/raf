@@ -1,0 +1,152 @@
+{
+  "run_id": 46283551862,
+  "execution_head": "f791fedf0120822de8e26aea79af123b20b0547b",
+  "conclusion": "success",
+  "runner_guard": 46283551698,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46283551712,
+  "plan_guard_conclusion": "success",
+  "authored_controls_per_job": 32,
+  "actual_rows": 32,
+  "exact_pairs": 16,
+  "pre_post_pixel_reads": 12288,
+  "source_calibration_pixels": 256,
+  "total_pixel_reads": 12544,
+  "max_abs_error": 0,
+  "observations": [
+    {
+      "job": 141410935266,
+      "verified": {
+        "status": "PASS_AUTHORED_FLOAT_FORMAT_BLIT_ONLY",
+        "run_id": "46283551862-1-f791fedf0120822de8e26aea79af123b20b0547b",
+        "format": "RGFloat",
+        "graphics_format": "R32G32_SFloat",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "case_count": 8,
+        "exact_mode_pairs": 4,
+        "pre_post_pixels": 3072,
+        "source_sample_pixels": 64,
+        "max_abs_error": 0,
+        "negative_and_hdr_rg_values_verified": true,
+        "camera_and_third_target_unchanged": true,
+        "source_allocation_format_selected_in_game": false,
+        "original_shader_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "a95e7a92fe69f80eaf64a193a592b31b2a3a680e818f84f12dd9eff4027cbdb3"
+      },
+      "artifact": {
+        "id": 15319256658,
+        "size_bytes": 8962,
+        "github_reported_digest": "sha256:a98221dc5ff06f16aee4d8f53564379c9e116dc1df6421e897de4a3050a7cfb1",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141411620940,
+      "verified": {
+        "status": "PASS_AUTHORED_FLOAT_FORMAT_BLIT_ONLY",
+        "run_id": "46283551862-1-f791fedf0120822de8e26aea79af123b20b0547b",
+        "format": "RGHalf",
+        "graphics_format": "R16G16_SFloat",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "case_count": 8,
+        "exact_mode_pairs": 4,
+        "pre_post_pixels": 3072,
+        "source_sample_pixels": 64,
+        "max_abs_error": 0,
+        "negative_and_hdr_rg_values_verified": true,
+        "camera_and_third_target_unchanged": true,
+        "source_allocation_format_selected_in_game": false,
+        "original_shader_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "2d4bf3551714b050624a99a4d3991db1726dab3860b90482a620a42cd6489db0"
+      },
+      "artifact": {
+        "id": 15319311148,
+        "size_bytes": 9005,
+        "github_reported_digest": "sha256:76adb47acd2fc67e79f0242e35ce78a3df3f663f327e0d96f551655615e13aac",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141412343218,
+      "verified": {
+        "status": "PASS_AUTHORED_FLOAT_FORMAT_BLIT_ONLY",
+        "run_id": "46283551862-1-f791fedf0120822de8e26aea79af123b20b0547b",
+        "format": "ARGBHalf",
+        "graphics_format": "R16G16B16A16_SFloat",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "case_count": 8,
+        "exact_mode_pairs": 4,
+        "pre_post_pixels": 3072,
+        "source_sample_pixels": 64,
+        "max_abs_error": 0,
+        "negative_and_hdr_rg_values_verified": true,
+        "camera_and_third_target_unchanged": true,
+        "source_allocation_format_selected_in_game": false,
+        "original_shader_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "566bf39cce40e2e5f9c857977dc806bf47a4a486d630275d8fc7103de98dd252"
+      },
+      "artifact": {
+        "id": 15319556614,
+        "size_bytes": 9242,
+        "github_reported_digest": "sha256:a640155269a921c8b12bd3f42aa9d8f032551bf5cad3970247b28a7ca317d1dc",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141413135318,
+      "verified": {
+        "status": "PASS_AUTHORED_FLOAT_FORMAT_BLIT_ONLY",
+        "run_id": "46283551862-1-f791fedf0120822de8e26aea79af123b20b0547b",
+        "format": "ARGBFloat",
+        "graphics_format": "R32G32B32A32_SFloat",
+        "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "case_count": 8,
+        "exact_mode_pairs": 4,
+        "pre_post_pixels": 3072,
+        "source_sample_pixels": 64,
+        "max_abs_error": 0,
+        "negative_and_hdr_rg_values_verified": true,
+        "camera_and_third_target_unchanged": true,
+        "source_allocation_format_selected_in_game": false,
+        "original_shader_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "raw_sha256": "896b3156d23e469235f5161706b32c2b9c9258531aa0aa0b05d416dd7ad2781e"
+      },
+      "artifact": {
+        "id": 15320055144,
+        "size_bytes": 9149,
+        "github_reported_digest": "sha256:6e3bf90afa167dc147f72f8bf0e60f72f4d9c31b63a5f472f0072249aae2fb5b",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "scope": {
+    "authored_only": true,
+    "source_allocation_format_selected_in_game": false,
+    "original_shader_executed": false,
+    "original_game_runtime_verified": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}
