@@ -6,7 +6,7 @@ using Mono.Cecil.Cil;
 
 internal static class SpectrumBlitPassFlow
 {
-    internal sealed record Hit(int Index,string Category);
+    internal sealed record Hit(int Index,string Category,string Shape="");
     private readonly record struct Value(bool Material,int? Int);
     private static readonly Value Unknown = new(false,null);
     private static bool Unity(TypeReference t) => t.Scope is AssemblyNameReference a &&
@@ -66,7 +66,7 @@ internal static class SpectrumBlitPassFlow
         if(v>=0&&v<=6)return "pass_"+v.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
         return "explicit_out_of_range";
     }
-    internal static IReadOnlyList<Hit> Trace(MethodDefinition m,int start) {
+    internal static IReadOnlyList<Hit> Trace(MethodDefinition m,int start,AssemblyDefinition? core=null) {
         var il=m.Body.Instructions;
         if(start<0||start>=il.Count||il[start].OpCode.Code is not (Code.Ldfld or Code.Ldsfld)||
            il[start].Operand is not FieldReference f||!Typed(f.FieldType,"UnityEngine.Material"))
@@ -90,7 +90,13 @@ internal static class SpectrumBlitPassFlow
             else if(op.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj) {
                 if(op.Operand is not MethodReference call)break;
                 var a=Take(stack,call.Parameters.Count+((call.HasThis&&op.OpCode.Code!=Code.Newobj)?1:0));
-                if(op.OpCode.Code!=Code.Newobj&&Classify(call,a) is string category)hits.Add(new(i,category));
+                if(op.OpCode.Code!=Code.Newobj&&Classify(call,a) is string category) {
+                    if(core==null)hits.Add(new(i,category));
+                    else {
+                        var exact=SpectrumBlitDefinition.Match(call,core,a.Select(v=>v.Int).ToArray());
+                        hits.Add(new(i,exact.Category,exact.Shape));
+                    }
+                }
                 if(op.OpCode.Code==Code.Newobj||call.ReturnType.FullName!="System.Void")stack.Add(Unknown);
             }
             else {

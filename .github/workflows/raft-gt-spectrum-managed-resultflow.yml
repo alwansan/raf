@@ -52,6 +52,7 @@ jobs:
             /RAFT_FILE_MANIFEST.tsv
             /Raft/Raft_Data/sharedassets0.assets/*
             /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+            /Raft/Raft_Data/Managed/UnityEngine.CoreModule.dll
       - name: Verify original SHA source and stage private target name
         run: |
           set -euo pipefail
@@ -66,6 +67,10 @@ jobs:
                 if r['path']=='Raft_Data/Managed/Assembly-CSharp.dll']
           assert len(dlls)==1 and dlls[0]['kind']=='plain' and dlls[0]['bytes']==3211776
           assert fingerprint(repo/'Raft'/dlls[0]['path'])==(dlls[0]['bytes'],dlls[0]['sha256'])
+          cores=[r for r in parse_original_manifest(repo/'RAFT_FILE_MANIFEST.tsv') if r['path']=='Raft_Data/Managed/UnityEngine.CoreModule.dll']
+          assert len(cores)==1 and cores[0]['kind']=='plain'
+          assert (cores[0]['bytes'],cores[0]['sha256'])==(1275640,'6305c82c17ffe111a016e8d8ca3e8b2d9203980b4f58cb6e90171e5629994290')
+          assert fingerprint(repo/'Raft'/cores[0]['path'])==(cores[0]['bytes'],cores[0]['sha256'])
           dest=Path(os.environ['RUNNER_TEMP'])/'gt-spectrum-flow-original'
           result=stage(repo,dest,{'Raft_Data/sharedassets0.assets':PINS['Raft_Data/sharedassets0.assets']})
           assert result['verified_bytes']==115978112 and result['lfs_used'] is False
@@ -82,7 +87,8 @@ jobs:
           dotnet "$RUNNER_TEMP/gt-spectrum-resultflow/SpectrumShaderFindResultFlow.dll" \
             "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll" \
             "$RUNNER_TEMP/gt-spectrum-flow-private-name.txt" \
-            "$RUNNER_TEMP/gt-spectrum-flow-safe.json"
+            "$RUNNER_TEMP/gt-spectrum-flow-safe.json" \
+            "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2/Raft/Raft_Data/Managed/UnityEngine.CoreModule.dll"
           python3 - <<'PY'
           import json,os
           from pathlib import Path
@@ -111,6 +117,18 @@ jobs:
           assert type(n) is int and 0<=n<=7
           assert set(c)<=allowed and all(type(v) is int and v>0 for v in c.values()) and sum(c.values())==n
           assert d['original_spectrum_strict_blit_pass_runtime_verified'] is False
+          assert n==7 and c=={'pass_0':1,'pass_1':1,'pass_3':1,'pass_4':1,'pass_6':1,'unrecognized_overload':2}
+          k=d['original_spectrum_definition_join_distinct_calls']
+          j=d['original_spectrum_definition_pass_categories']
+          shapes=d['original_spectrum_definition_public_parameter_shapes']
+          assert k==7 and d['original_spectrum_definition_join_same_calls'] is True
+          assert set(j)<=allowed|{'definition_unresolved','definition_ambiguous','definition_no_named_pass','definition_invalid_named_pass'}
+          assert all(type(v) is int and v>0 for v in j.values()) and sum(j.values())==k
+          import re
+          assert all(re.fullmatch(r'(unresolved|ambiguous|arity_[0-9]+_ints_[0-9]+_(no_pass|invalid_pass|pass_index_[0-9]+))',s) for s in shapes)
+          assert all(type(v) is int and v>0 for v in shapes.values()) and sum(shapes.values())==k
+          assert d['original_spectrum_definition_runtime_verified'] is False
+          print('GT_SPECTRUM_BLIT_DEFINITION_SAFE',json.dumps({'distinct_calls':k,'categories':j,'shapes':shapes,'prior_five_preserved':d['original_spectrum_definition_previous_five_categories_preserved'],'runtime_verified':False},sort_keys=True))
           print('GT_SPECTRUM_BLIT_PASS_OPERANDS_SAFE',json.dumps({'distinct_calls':n,'prior_material_operand_calls':7,'categories':c,'runtime_verified':False},sort_keys=True))
           assert d['actual_Unity_Shader_Find_executed'] is False
           assert d['Adreno_water_pixels_verified'] is False

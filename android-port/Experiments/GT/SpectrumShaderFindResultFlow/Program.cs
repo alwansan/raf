@@ -315,7 +315,7 @@ internal static class Program
             foreach(var item in Types(n)) yield return item;
     }
 
-    private static object Scan(AssemblyDefinition asm, string target)
+    private static object Scan(AssemblyDefinition asm, string target, AssemblyDefinition core)
     {
         var methods=asm.Modules.SelectMany(m=>m.Types.SelectMany(Types))
             .SelectMany(t=>t.Methods).Where(m=>m.HasBody).ToArray();
@@ -450,6 +450,7 @@ internal static class Program
         int sourceMaterialSourceTracesReachedBranch=0;
         int sourceMaterialSourceTracesStoppedUnsupported=0;
         var sourceSpectrumPassHits=new Dictionary<(MethodDefinition,int),string>();
+        var sourceSpectrumDefinitionHits=new Dictionary<(MethodDefinition,int),(string Category,string Shape)>();
         if(source.Local is not null)
         {
             var il=source.Method.Body.Instructions;
@@ -730,6 +731,12 @@ internal static class Program
                             throw new InvalidOperationException("source_pass_category_conflict");
                         sourceSpectrumPassHits[key]=hit.Category;
                     }
+                    foreach(var hit in SpectrumBlitPassFlow.Trace(method,j,core)) {
+                        var key=(method,hit.Index);var value=(hit.Category,hit.Shape);
+                        if(sourceSpectrumDefinitionHits.TryGetValue(key,out var priorDefinition) && priorDefinition!=value)
+                            throw new InvalidOperationException("source_definition_category_conflict");
+                        sourceSpectrumDefinitionHits[key]=value;
+                    }
                     sourceMaterialSourceToGraphicsTypedArgs += flow.GraphicsMaterialArguments;
                     sourceMaterialSourceToGraphicsBlitTypedArgs += flow.GraphicsBlitMaterialArguments;
                     sourceMaterialSourceToGraphicsOtherTypedArgs += flow.GraphicsOtherMaterialArguments;
@@ -870,6 +877,12 @@ internal static class Program
             original_spectrum_strict_blit_pass_distinct_calls=sourceSpectrumPassHits.Count,
             original_spectrum_strict_blit_pass_categories=sourceSpectrumPassHits.Values.GroupBy(x=>x).ToDictionary(x=>x.Key,x=>x.Count()),
             original_spectrum_strict_blit_pass_runtime_verified=false,
+            original_spectrum_definition_join_distinct_calls=sourceSpectrumDefinitionHits.Count,
+            original_spectrum_definition_join_same_calls=sourceSpectrumDefinitionHits.Keys.ToHashSet().SetEquals(sourceSpectrumPassHits.Keys),
+            original_spectrum_definition_pass_categories=sourceSpectrumDefinitionHits.Values.GroupBy(x=>x.Category).ToDictionary(x=>x.Key,x=>x.Count()),
+            original_spectrum_definition_public_parameter_shapes=sourceSpectrumDefinitionHits.Values.GroupBy(x=>x.Shape).ToDictionary(x=>x.Key,x=>x.Count()),
+            original_spectrum_definition_previous_five_categories_preserved=sourceSpectrumPassHits.Where(kv=>kv.Value!="unrecognized_overload").All(kv=>sourceSpectrumDefinitionHits.TryGetValue(kv.Key,out var value)&&value.Category==kv.Value),
+            original_spectrum_definition_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
             source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls=localCfgOwnCtorUnityMaterialShaderSetterCalls,
@@ -949,6 +962,7 @@ internal static class Program
             throw new InvalidOperationException("synthetic_source_shader_consumer_guard_failed");
         OriginalMaterialCallFlow.SelfTest();
         SpectrumBlitPassFlow.SelfTest();
+        SpectrumBlitDefinition.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 
@@ -961,10 +975,16 @@ internal static class Program
         }
         try
         {
-            if(args.Length!=3)throw new InvalidOperationException();
+            if(args.Length!=4)throw new InvalidOperationException();
             var dll=new FileInfo(args[0]);
             var name=new FileInfo(args[1]);
             var output=new FileInfo(args[2]);
+            var coreFile=new FileInfo(args[3]);
+            if(!coreFile.Exists||coreFile.Length!=1275640)throw new InvalidOperationException();
+            using(var stream=coreFile.OpenRead())
+                if(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant()!="6305c82c17ffe111a016e8d8ca3e8b2d9203980b4f58cb6e90171e5629994290")throw new InvalidOperationException();
+            using(var stream=dll.OpenRead())
+                if(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant()!="0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e")throw new InvalidOperationException();
             if(!dll.Exists || dll.Length!=3211776 || !name.Exists ||
                name.Length<1 || name.Length>1024 || output.Exists ||
                output.Directory is null || !output.Directory.Exists)
@@ -975,7 +995,8 @@ internal static class Program
                 throw new InvalidOperationException();
             using var asm=AssemblyDefinition.ReadAssembly(dll.FullName,
                 new ReaderParameters{InMemory=true,ReadSymbols=false});
-            string report=JsonSerializer.Serialize(Scan(asm,target));
+            using var core=AssemblyDefinition.ReadAssembly(coreFile.FullName,new ReaderParameters{InMemory=true,ReadSymbols=false});
+            string report=JsonSerializer.Serialize(Scan(asm,target,core));
             if(report.Length>16384)throw new InvalidOperationException();
             File.WriteAllText(output.FullName,report+"\n");
             Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SAFE "+report);
