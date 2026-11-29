@@ -1,0 +1,269 @@
+{
+  "run": 46203619320,
+  "job": 141161154896,
+  "head": "ad69bfcbcc885fe656cef9539dd8fdd63d862783",
+  "conclusion": "success",
+  "guard": {
+    "run": 46203619263,
+    "conclusion": "success"
+  },
+  "lint": {
+    "run": 46203619278,
+    "conclusion": "success"
+  },
+  "synthetic_tests_passed": 20,
+  "artifact": {
+    "id": 15286628356,
+    "name": "gt-fft-factory-dependencies-safe",
+    "bytes": 1634,
+    "digest": "sha256:aa594f73b7503fc56fe11bd2792013110718f4a38a01210b0742be3d4f7f736a",
+    "archive_bytes_not_downloaded": true
+  },
+  "receipt": {
+    "status": "OBSERVED_FACTORY_NESTED_DEPENDENCIES",
+    "assembly_sha256": "0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e",
+    "factory_sha256": "4e256c0095c4b13195b501b890eb5a55cf59fb97b09a05e6c49d98f92693407d",
+    "factory_token": 100681542,
+    "getter_sites": [
+      {
+        "role": "resolution",
+        "site_offset": 6,
+        "method_sha256": "08922745180cef1898f2df77cb2d0fbd5ee1afed6095c7345145415f7fbe4608",
+        "receiver_path": [
+          {
+            "field_sha256": "40043c2b80df0e74e6031461fcda1961ede8ad9d8f0b7f2c732db0f34b1d25d0",
+            "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+            "metadata_token": 67124051,
+            "kind": "reference",
+            "declared_type_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "type_boundary": "plain_managed",
+            "readonly_field": true,
+            "static_field": false
+          }
+        ],
+        "receiver_declared_type_join": true,
+        "receiver_boundary": "plain_managed",
+        "getter_return_kind": "int",
+        "declared_body_trivial_field_path": [
+          {
+            "field_sha256": "8d045a16caeab42f400a157633c263182fdab9ce22fbc580e20bf6e00fe33854",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "metadata_token": 67124118,
+            "kind": "int",
+            "declared_type_sha256": "1a4c5b3f3707b26139928eec75d4faf76764837ad07c75d4e6a90e8a01ef7889",
+            "type_boundary": "value",
+            "readonly_field": false,
+            "static_field": false
+          }
+        ],
+        "getter_instructions": 3,
+        "declared_body_dispatch_exact": true,
+        "getter_fields": [
+          {
+            "field_sha256": "8d045a16caeab42f400a157633c263182fdab9ce22fbc580e20bf6e00fe33854",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "kind": "int"
+          }
+        ],
+        "getter_calls": []
+      },
+      {
+        "role": "high_precision",
+        "site_offset": 67,
+        "method_sha256": "96e78e9b33020e7e763dcbfe3ea71fe6d8be313a7403d321a7671918207f4e83",
+        "receiver_path": [
+          {
+            "field_sha256": "40043c2b80df0e74e6031461fcda1961ede8ad9d8f0b7f2c732db0f34b1d25d0",
+            "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+            "metadata_token": 67124051,
+            "kind": "reference",
+            "declared_type_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "type_boundary": "plain_managed",
+            "readonly_field": true,
+            "static_field": false
+          }
+        ],
+        "receiver_declared_type_join": true,
+        "receiver_boundary": "plain_managed",
+        "getter_return_kind": "bool",
+        "declared_body_trivial_field_path": [
+          {
+            "field_sha256": "ee7f867db346b4178fa4114a03e242c081d6ddc3cd784b5c0b0c1b0cb2804f6c",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "metadata_token": 67124119,
+            "kind": "bool",
+            "declared_type_sha256": "5a0c2631bf09f7b05cfec50008c8a444ffb8400d35ce416697905239202c2c8c",
+            "type_boundary": "value",
+            "readonly_field": false,
+            "static_field": false
+          }
+        ],
+        "getter_instructions": 3,
+        "declared_body_dispatch_exact": true,
+        "getter_fields": [
+          {
+            "field_sha256": "ee7f867db346b4178fa4114a03e242c081d6ddc3cd784b5c0b0c1b0cb2804f6c",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "kind": "bool"
+          }
+        ],
+        "getter_calls": []
+      },
+      {
+        "role": "high_precision",
+        "site_offset": 110,
+        "method_sha256": "96e78e9b33020e7e763dcbfe3ea71fe6d8be313a7403d321a7671918207f4e83",
+        "receiver_path": [
+          {
+            "field_sha256": "40043c2b80df0e74e6031461fcda1961ede8ad9d8f0b7f2c732db0f34b1d25d0",
+            "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+            "metadata_token": 67124051,
+            "kind": "reference",
+            "declared_type_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "type_boundary": "plain_managed",
+            "readonly_field": true,
+            "static_field": false
+          }
+        ],
+        "receiver_declared_type_join": true,
+        "receiver_boundary": "plain_managed",
+        "getter_return_kind": "bool",
+        "declared_body_trivial_field_path": [
+          {
+            "field_sha256": "ee7f867db346b4178fa4114a03e242c081d6ddc3cd784b5c0b0c1b0cb2804f6c",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "metadata_token": 67124119,
+            "kind": "bool",
+            "declared_type_sha256": "5a0c2631bf09f7b05cfec50008c8a444ffb8400d35ce416697905239202c2c8c",
+            "type_boundary": "value",
+            "readonly_field": false,
+            "static_field": false
+          }
+        ],
+        "getter_instructions": 3,
+        "declared_body_dispatch_exact": true,
+        "getter_fields": [
+          {
+            "field_sha256": "ee7f867db346b4178fa4114a03e242c081d6ddc3cd784b5c0b0c1b0cb2804f6c",
+            "owner_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+            "kind": "bool"
+          }
+        ],
+        "getter_calls": []
+      }
+    ],
+    "getter_site_count": 3,
+    "getter_exact_declared_dispatch_sites": 3,
+    "receiver_path_resolved_sites": 3,
+    "trivial_getter_sites": 3,
+    "force_field": {
+      "field_sha256": "c2a9563f5ed221863eb5a5fea600480141865c53dfde743222673fa27fd8a5ec",
+      "owner_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+      "metadata_token": 67124073,
+      "kind": "bool",
+      "declared_type_sha256": "5a0c2631bf09f7b05cfec50008c8a444ffb8400d35ce416697905239202c2c8c",
+      "type_boundary": "value",
+      "readonly_field": false,
+      "static_field": false
+    },
+    "force_field_site_offset": 18,
+    "force_receiver_path": [
+      {
+        "field_sha256": "aa2bba0e1e213813458a0c48961aed472a097634fe7b14b82a4a131ecefc253d",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "metadata_token": 67124052,
+        "kind": "reference",
+        "declared_type_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+        "type_boundary": "plain_managed",
+        "readonly_field": true,
+        "static_field": false
+      }
+    ],
+    "direct_factory_fields": [
+      {
+        "field_sha256": "40043c2b80df0e74e6031461fcda1961ede8ad9d8f0b7f2c732db0f34b1d25d0",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "metadata_token": 67124051,
+        "kind": "reference",
+        "declared_type_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+        "type_boundary": "plain_managed",
+        "readonly_field": true,
+        "static_field": false
+      },
+      {
+        "field_sha256": "aa2bba0e1e213813458a0c48961aed472a097634fe7b14b82a4a131ecefc253d",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "metadata_token": 67124052,
+        "kind": "reference",
+        "declared_type_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+        "type_boundary": "plain_managed",
+        "readonly_field": true,
+        "static_field": false
+      },
+      {
+        "field_sha256": "c2a9563f5ed221863eb5a5fea600480141865c53dfde743222673fa27fd8a5ec",
+        "owner_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+        "metadata_token": 67124073,
+        "kind": "bool",
+        "declared_type_sha256": "5a0c2631bf09f7b05cfec50008c8a444ffb8400d35ce416697905239202c2c8c",
+        "type_boundary": "value",
+        "readonly_field": false,
+        "static_field": false
+      },
+      {
+        "field_sha256": "8f6e7aad9c05b1fee141517d70d84ed342ffea6c27e115e0d0c1e40c888fe943",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "metadata_token": 67124064,
+        "kind": "compute_shader",
+        "declared_type_sha256": "cbbe7717eb4c738ea9b4f1aac51535264deecbad8f7074c6d9d848d6a87bf649",
+        "type_boundary": "external_or_unresolved",
+        "readonly_field": false,
+        "static_field": false
+      },
+      {
+        "field_sha256": "d57bf62e7209d06771980391bdc3eee952573cc86cc49e9e620e655704c3d1a3",
+        "owner_sha256": "cdadc587759261eeaf19315a608d1d515398a22984209047a2c12e2b85ed7073",
+        "metadata_token": 67124048,
+        "kind": "shader",
+        "declared_type_sha256": "33937af46456de70d435cdfac384c1dd5d6cdbabead3e3b7129e19eb29be538c",
+        "type_boundary": "external_or_unresolved",
+        "readonly_field": false,
+        "static_field": false
+      }
+    ],
+    "dependency_types": [
+      {
+        "type_sha256": "0e51255faa266a29b7a7c3f23459390ca8e52c0972a85e7feb2803c4990538ff",
+        "metadata_token": 33557193,
+        "boundary": "plain_managed",
+        "constructors": [
+          {
+            "token": 100681605,
+            "argument_count": 2,
+            "instruction_count": 73
+          }
+        ],
+        "unity_lifecycle_declared": 0
+      },
+      {
+        "type_sha256": "f9ae7be18bcb18be0ab09223fd097aef443e26978b94fae324e7504c44a262d0",
+        "metadata_token": 33557183,
+        "boundary": "plain_managed",
+        "constructors": [
+          {
+            "token": 100681551,
+            "argument_count": 0,
+            "instruction_count": 9
+          }
+        ],
+        "unity_lifecycle_declared": 0
+      }
+    ],
+    "original_factory_executed": false,
+    "original_scene_loaded": false,
+    "water_rendering_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}

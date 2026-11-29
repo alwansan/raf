@@ -24,18 +24,18 @@ public static class GTFFTOriginalConstructor
         public Case[] cases;
     }
     [Serializable] sealed class Plan {
-        public int factory_token,shader_token,resolution_token,force_candidate_token;
+        public int factory_token,shader_token,settings_token,resolution_token,precision_token,force_owner_token,force_candidate_token,resolution_getter_token,precision_getter_token;
         public string waves_type,dx_type,assembly_sha256;
     }
     [Serializable] sealed class Row {
         public int resolution,first,seed,first_workgroup,second_workgroup;
-        public bool requested_two_channels,high_precision,two_channels,shader_identity,original_factory_returned,compute_type,field_inputs_unchanged,ctor_contract_match;
+        public bool requested_two_channels,requested_high_precision,high_precision,two_channels,shader_identity,original_factory_returned,compute_type,field_inputs_unchanged,ctor_contract_match,original_getter_values_match;
         public string format="",returned_type_sha256="";
     }
     [Serializable] sealed class Receipt {
         public string status="INCONCLUSIVE",run_id="",failure_step="",exception_category="",inner_category="";
         public bool vulkan,original_assembly_loaded,same_export_reference_resolved,original_factory_il_nonempty,isolated_plain_receiver,
-            factory_plan_fields_resolved,original_scene_loaded=false;
+            factory_plan_fields_resolved,three_plain_managed_fixture_types,original_scene_loaded=false;
         public int started_cases;
         public List<Row> rows=new List<Row>();
     }
@@ -52,6 +52,17 @@ public static class GTFFTOriginalConstructor
     }
     static FieldInfo TokenField(Module mod,Type owner,int token,Type kind){
         var f=mod.ResolveField(token);Need(f!=null&&!f.IsStatic&&f.FieldType==kind&&f.DeclaringType.IsAssignableFrom(owner));return f;
+    }
+    static FieldInfo OwnerField(Module mod,Type owner,int token,Assembly asm){
+        var f=mod.ResolveField(token);
+        Need(f!=null&&!f.IsStatic&&f.DeclaringType.IsAssignableFrom(owner)&&f.FieldType.Assembly==asm&&Plain(f.FieldType));
+        return f;
+    }
+    static bool Plain(Type t)=>!typeof(UnityEngine.Object).IsAssignableFrom(t)&&!t.IsAbstract&&!t.IsValueType&&!t.IsInterface;
+    static MethodInfo Getter(Module mod,int token,Type owner,Type kind){
+        var m=mod.ResolveMethod(token) as MethodInfo;
+        Need(m!=null&&!m.IsStatic&&m.DeclaringType==owner&&m.GetParameters().Length==0&&m.ReturnType==kind&&(!m.IsVirtual||m.IsFinal||owner.IsSealed));
+        Need(m.GetMethodBody()!=null&&m.GetMethodBody().GetILAsByteArray().Length>0);return m;
     }
     static string Category(Exception e){
         if(e==null)return "";string n=e.GetType().Name;
@@ -89,29 +100,44 @@ public static class GTFFTOriginalConstructor
             r.original_factory_il_nonempty=method.GetMethodBody()!=null&&method.GetMethodBody().GetILAsByteArray().Length>0;Need(r.original_factory_il_nonempty);
             r.failure_step="field_tokens";
             var sf=TokenField(asm.ManifestModule,waves,plan.shader_token,typeof(ComputeShader));
-            var rf=TokenField(asm.ManifestModule,waves,plan.resolution_token,typeof(int));
-            var ff=plan.force_candidate_token==0?null:TokenField(asm.ManifestModule,waves,plan.force_candidate_token,typeof(bool));
+            var settings=OwnerField(asm.ManifestModule,waves,plan.settings_token,asm);
+            var forceOwner=OwnerField(asm.ManifestModule,waves,plan.force_owner_token,asm);
+            var rf=TokenField(asm.ManifestModule,settings.FieldType,plan.resolution_token,typeof(int));
+            var pf=TokenField(asm.ManifestModule,settings.FieldType,plan.precision_token,typeof(bool));
+            var ff=TokenField(asm.ManifestModule,forceOwner.FieldType,plan.force_candidate_token,typeof(bool));
+            Need(settings.IsInitOnly&&forceOwner.IsInitOnly&&!rf.IsInitOnly&&!pf.IsInitOnly&&!ff.IsInitOnly);
+            var rg=Getter(asm.ManifestModule,plan.resolution_getter_token,settings.FieldType,typeof(int));
+            var pg=Getter(asm.ManifestModule,plan.precision_getter_token,settings.FieldType,typeof(bool));
+            r.three_plain_managed_fixture_types=Plain(waves)&&Plain(settings.FieldType)&&Plain(forceOwner.FieldType);
+            Need(r.three_plain_managed_fixture_types);
             var first=Field(dx,e.selector_hash,typeof(int));var seed=Field(dx,e.seed_hash,typeof(int));var two=Field(dx,e.two_hash,typeof(bool));var high=Field(dx,e.high_hash,typeof(bool));
             var computeFields=new List<FieldInfo>();for(Type p=dx;p!=null&&p.Assembly==asm;p=p.BaseType)computeFields.AddRange(p.GetFields(Declared).Where(f=>f.FieldType==typeof(ComputeShader)));
             Need(computeFields.Count>0);r.factory_plan_fields_resolved=true;
-            foreach(int n in new[]{32,64,128,256,512})foreach(bool request in new[]{false,true}){
+            foreach(int n in new[]{32,64,128,256,512})foreach(bool precision in new[]{false,true})foreach(bool request in new[]{false,true}){
                 r.failure_step="factory_receiver";r.started_cases++;Save(root,r);
                 // Fresh non-Unity managed object. Only preflight-identified input fields seeded.
                 var receiver=FormatterServices.GetUninitializedObject(waves);
-                sf.SetValue(receiver,shader);rf.SetValue(receiver,n);if(ff!=null)ff.SetValue(receiver,false);
+                var config=FormatterServices.GetUninitializedObject(settings.FieldType);
+                var options=FormatterServices.GetUninitializedObject(forceOwner.FieldType);
+                sf.SetValue(receiver,shader);rf.SetValue(config,n);pf.SetValue(config,precision);ff.SetValue(options,false);
+                settings.SetValue(receiver,config);forceOwner.SetValue(receiver,options);
+                r.failure_step="original_getters";
+                bool getterMatch=(int)rg.Invoke(config,null)==n&&(bool)pg.Invoke(config,null)==precision
+                    &&ReferenceEquals(settings.GetValue(receiver),config)&&ReferenceEquals(forceOwner.GetValue(receiver),options);
+                Need(getterMatch);
                 r.failure_step="invoke_original_factory";
                 var result=method.Invoke(receiver,new object[]{request});
-                var row=new Row{resolution=n,requested_two_channels=request,original_factory_returned=result!=null,
+                var row=new Row{resolution=n,requested_two_channels=request,requested_high_precision=precision,original_getter_values_match=getterMatch,original_factory_returned=result!=null,
                     compute_type=result!=null&&result.GetType()==dx,returned_type_sha256=result==null?"":Sha(result.GetType().FullName)};
                 r.rows.Add(row);Save(root,r);Need(row.compute_type);
                 row.first=(int)first.GetValue(result);row.seed=(int)seed.GetValue(result);
                 row.two_channels=(bool)two.GetValue(result);row.high_precision=(bool)high.GetValue(result);
                 row.format=(row.two_channels?"ARGB":"RG")+(row.high_precision?"Float":"Half");
                 row.shader_identity=computeFields.Count(f=>(ComputeShader)f.GetValue(result)==shader)==1;
-                row.field_inputs_unchanged=(ComputeShader)sf.GetValue(receiver)==shader&&(int)rf.GetValue(receiver)==n&&(ff==null||!(bool)ff.GetValue(receiver));
+                row.field_inputs_unchanged=(ComputeShader)sf.GetValue(receiver)==shader&&ReferenceEquals(settings.GetValue(receiver),config)&&ReferenceEquals(forceOwner.GetValue(receiver),options)&&(int)rf.GetValue(config)==n&&(bool)pf.GetValue(config)==precision&&!(bool)ff.GetValue(options);
                 var matches=e.cases.Where(c=>c.resolution==n&&c.fourth==request&&c.third==row.high_precision&&c.first==row.first&&c.seed==row.seed&&c.two_channels==row.two_channels&&c.format==row.format).ToArray();
                 row.ctor_contract_match=matches.Length==1;
-                Need(row.ctor_contract_match&&row.two_channels==request&&row.shader_identity&&row.field_inputs_unchanged);
+                Need(row.ctor_contract_match&&row.two_channels==request&&row.high_precision==precision&&row.shader_identity&&row.field_inputs_unchanged);
                 r.failure_step="registered_pair";
                 shader.GetKernelThreadGroupSizes(row.first,out uint x,out uint y,out uint z);Need(x==2u*(uint)n&&y==1&&z==1);row.first_workgroup=(int)x;
                 shader.GetKernelThreadGroupSizes(row.first+1,out x,out y,out z);Need(x==2u*(uint)n&&y==1&&z==1);row.second_workgroup=(int)x;Save(root,r);
