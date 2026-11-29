@@ -37,6 +37,11 @@ public static partial class SelectedArrayUnity {
  [Serializable] public class SharedReceipt {
    public string run_id,phase="initial",failure_category="",checkpoint="initial";public int texture_identities,texture_files_exact,texture_metas_exact,attempted_setters,completed_setters;
    public bool native_array_identity,native_array_bytes_exact,native_array_sampler_exact;
+   public int identity_checks;
+   public string identity_checkpoint="";
+   public bool identity_observed,identity_yaml_exact,identity_meta_exact,identity_keywords_exact,
+     identity_material_exact,identity_shader_exact,identity_instancing_exact,identity_dirty_unchanged;
+
    public List<SharedPhase> phases=new List<SharedPhase>();
  }
  static byte[] SharedRead(string priv,string blob,string sha){
@@ -102,24 +107,40 @@ public static partial class SelectedArrayUnity {
    else if(typ=="Color")m.SetColor(n.name,new Color(v[0],v[1],v[2],v[3]));
    else Need(false);
  }
- static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er){
+ // Guard the actual imported asset; check every component without short circuit.
+ static void SharedIdentityGuard(SharedReceipt er,Material mat,Shader shader,SharedMaterial m,string dst,string expected,string keywords,bool dirty,string checkpoint){
+   er.checkpoint=checkpoint;er.identity_checkpoint=checkpoint;er.identity_checks++;
+   er.identity_yaml_exact=File.Exists(dst)&&Sha(File.ReadAllBytes(dst))==expected;
+   er.identity_meta_exact=File.Exists(dst+".meta")&&Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha;
+   er.identity_keywords_exact=SharedKeys(mat)==keywords;
+   er.identity_material_exact=ObjectId(mat,m.guid,m.file_id);
+   er.identity_shader_exact=mat.shader==shader;
+   er.identity_instancing_exact=mat.enableInstancing==m.instancing;
+   er.identity_dirty_unchanged=EditorUtility.IsDirty(mat)==dirty;
+   er.identity_observed=true;
+   // Dirty status is a diagnostic, not evidence of a changed serialized asset.
+   Need(er.identity_yaml_exact&&er.identity_meta_exact&&er.identity_keywords_exact&&er.identity_material_exact&&
+     er.identity_shader_exact&&er.identity_instancing_exact);
+ }
+ static SetterRow SharedSetterProbe(Material mat,Material defaults,SharedNumber num,NumericRow row,SharedReceipt er,Action<string> guard){
    er.attempted_setters++;er.checkpoint="setter_clone_create";
    var p=new SetterRow{material_index=row.material_index,number_index=row.number_index};
    Material clone=null,fresh=null;
    try{
-     clone=new Material(mat);er.checkpoint="setter_fresh_create";fresh=new Material(mat.shader);
+     clone=new Material(mat);guard("identity_after_clone_create");
+     er.checkpoint="setter_fresh_create";fresh=new Material(mat.shader);guard("identity_after_fresh_create");
      er.checkpoint="setter_clone_initial";
      p.clone_initial=SharedTypedBits(clone,num,row.property_type);
      er.checkpoint="setter_clone_write";
-     SharedSetTyped(clone,num,row.property_type,num.source_bits);
+     SharedSetTyped(clone,num,row.property_type,num.source_bits);guard("identity_after_clone_write");
      er.checkpoint="setter_clone_read";
      p.clone_after_set=SharedTypedBits(clone,num,row.property_type);
      er.checkpoint="setter_fresh_write";
-     SharedSetTyped(fresh,num,row.property_type,num.source_bits);
+     SharedSetTyped(fresh,num,row.property_type,num.source_bits);guard("identity_after_fresh_write");
      er.checkpoint="setter_fresh_read";
      p.fresh_after_set=SharedTypedBits(fresh,num,row.property_type);
      er.checkpoint="setter_clone_restore";
-     SharedSetTyped(clone,num,row.property_type,p.clone_initial);
+     SharedSetTyped(clone,num,row.property_type,p.clone_initial);guard("identity_after_clone_restore");
      er.checkpoint="setter_clone_restore_read";
      p.clone_after_restore=SharedTypedBits(clone,num,row.property_type);
      er.checkpoint="setter_original_read";
@@ -137,7 +158,7 @@ public static partial class SelectedArrayUnity {
        var v=num.source_bits.Select(SharedFloat).ToArray();var color=new Color(v[0],v[1],v[2],v[3]);
        p.linear_bits=SharedBitsColor(color.linear);p.gamma_bits=SharedBitsColor(color.gamma);
      }
-     er.completed_setters++;return p;
+     guard("identity_after_original_observe");er.completed_setters++;return p;
    }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(fresh!=null)UnityEngine.Object.DestroyImmediate(fresh);}
  }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
@@ -205,6 +226,9 @@ public static partial class SelectedArrayUnity {
          if(Sha(File.ReadAllBytes(dst))==expected)pr.yaml_exact++;
          if(Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha)pr.meta_exact++;
          string k=SharedKeys(mat);if(phase=="before")keys.Add(m.path,k);
+         bool dirty=EditorUtility.IsDirty(mat);
+         Action<string> guard=step=>SharedIdentityGuard(er,mat,shader,m,dst,expected,k,dirty,step);
+         guard("identity_after_import");
          if(keys[m.path]==k)pr.keywords_stable++;
          er.checkpoint="material_slots";
          foreach(var slot in m.slots){
@@ -215,20 +239,25 @@ public static partial class SelectedArrayUnity {
            if(isArray&&mat.HasProperty(slot.name)&&serialized&&runtime==corrected)pr.array_pointer_expected++;
            if(slot.cls==28&&runtime&&serialized)pr.texture2d_runtime_exact++;
          }
+         guard("identity_after_slots");
          er.checkpoint="material_serialized_object";var so=new SerializedObject(mat);
          for(int ni=0;ni<m.numbers.Length;ni++){
            var num=m.numbers[ni];var row=SharedObserveNumber(mat,defaults,so,num,mi,ni,er);pr.numbers.Add(row);
+           guard("identity_after_numeric_read");
            if(row.typed_bits.Length==num.source_bits.Length){
              bool mismatch=!row.typed_bits.SequenceEqual(num.source_bits);
-             if(mismatch||setterControls.Add(row.property_type))pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row,er));
+             if(mismatch||setterControls.Add(row.property_type)){
+               guard("identity_before_setter");
+               pr.setter_rows.Add(SharedSetterProbe(mat,defaults,num,row,er,guard));
+               guard("identity_after_setter_dispose");
+             }
            }
            if(row.property_type!="undeclared"){
              pr.declared_numbers++;
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
-         er.checkpoint="material_post_probe_identity";
-         Need(Sha(File.ReadAllBytes(dst))==expected&&Sha(File.ReadAllBytes(dst+".meta"))==m.meta_sha&&SharedKeys(mat)==k);
+         guard("material_post_probe_identity");
        }
      }
      er.checkpoint="shader_errors";Need(ShaderErrors(shader)==0);er.phase="complete";er.checkpoint="complete";

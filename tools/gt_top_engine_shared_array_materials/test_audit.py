@@ -160,4 +160,18 @@ class Shared(unittest.TestCase):
         self.assertEqual(out["phase"],"unknown");self.assertEqual(out["checkpoint"],"unknown")
         self.assertEqual(out["failure_category"],"unknown")
         self.assertIsNone(out["attempted_setters"]);self.assertIsNone(out["completed_setters"])
+    def test_source_schema_counts(self):
+        m=[{"numbers":[{"kind":"float","source_type":"Range"},{"kind":"float","source_type":"Texture"},
+             {"kind":"color","source_type":"undeclared"},{"kind":"color","source_type":"Color"}]}]
+        self.assertEqual(audit.source_saved_schema_census(m),{"compatible":2,"incompatible":1,"undeclared":1})
+    def test_identity_progress_components(self):
+        private={"run_id":"1","identity_observed":True,"identity_checkpoint":"identity_after_clone_write",
+                 "identity_checks":7,"identity_yaml_exact":True,"identity_meta_exact":True,
+                 "identity_keywords_exact":False,"identity_dirty_unchanged":"private"}
+        out=audit.safe_shared_progress(private,"1")["identity"]
+        self.assertEqual(out["checkpoint"],"identity_after_clone_write")
+        self.assertEqual(out["checks"],7);self.assertTrue(out["yaml_exact"])
+        self.assertFalse(out["keywords_exact"]);self.assertIsNone(out["dirty_unchanged"])
+    def test_identity_progress_unobserved(self):
+        self.assertEqual(audit.safe_shared_progress({"run_id":"1","identity_yaml_exact":True},"1")["identity"],{})
 if __name__=="__main__":unittest.main()

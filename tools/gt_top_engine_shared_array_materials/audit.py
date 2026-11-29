@@ -138,6 +138,7 @@ def stage(a,out):
             before_blob=blob+".before",before_sha=draw.sha(raw),after_blob=blob+".after",after_sha=draw.sha(fixed),
             meta_blob=blob+".meta",meta_sha=draw.sha(meta_bytes),slots=slots,numbers=numbers,
             array_property=prop,instancing=bool(original["m_EnableInstancingVariants"]),graph_count=freq[key],selected=key==selected))
+    out["source_saved_schema_census"]=source_saved_schema_census(rows)
     need(len(rows)==14 and sum(x["graph_count"] for x in rows)==631 and sum(x["selected"] for x in rows)==1 and
          all_counts["class_187"]==14 and sum(all_counts.values())==84,"shared_material_population")
     targets=resources.file_index(a.project,{e[1][0] for e in texture_edges})
@@ -279,6 +280,18 @@ def numeric_summary(cfg,er):
         shared_array_runtime_pptr_correction_verified=previous["shared_array_runtime_pptr_correction_verified"],
         numeric_phase_counts=phase_counts,original_game_runtime_verified=False,white_mesh_repair_verified=False)
 
+def source_saved_schema_census(materials):
+    counts=Counter()
+    for m in materials:
+        for n in m["numbers"]:
+            typ=n["source_type"]
+            kind=n["kind"]
+            need(kind in ("float","color") and typ in ("Color","Vector","Float","Range","Texture","undeclared"),"source_property_schema")
+            if typ=="undeclared":counts["undeclared"]+=1
+            elif (kind=="float" and typ in ("Float","Range")) or (kind=="color" and typ in ("Color","Vector")):counts["compatible"]+=1
+            else:counts["incompatible"]+=1
+    return dict(counts)
+
 def setter_summary(cfg,er,numeric):
     # Private identity-keyed rows only; publish aggregate counts, never names/bits.
     need(numeric["status"]==NUMERIC_STATUS and numeric["numeric_observations_stable"],"setter_baseline")
@@ -340,7 +353,10 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "setter_clone_create","setter_fresh_create","setter_clone_initial","setter_clone_write","setter_clone_read",
     "setter_fresh_write","setter_fresh_read","setter_clone_restore","setter_clone_restore_read",
     "setter_original_read","setter_original_observe","setter_original_compare","setter_range_prediction",
-    "setter_color_prediction","material_post_probe_identity","shader_errors","complete"))
+    "setter_color_prediction","material_post_probe_identity","shader_errors","complete",
+    "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
+    "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
+    "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose"))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -361,7 +377,14 @@ def safe_shared_progress(er,run_id):
                 materials=bounded(p.get("materials"),14),
                 numeric_rows=bounded(len(p["numbers"]),748) if type(p.get("numbers")) is list else None,
                 setter_rows=bounded(len(p["setter_rows"]),748) if type(p.get("setter_rows")) is list else None))
-    return dict(receipt_state="present",phase=safe_choice(er.get("phase"),SHARED_PHASES),
+    identity={}
+    if er.get("identity_observed") is True:
+        identity=dict(checkpoint=safe_choice(er.get("identity_checkpoint"),SHARED_CHECKPOINTS),
+            checks=bounded(er.get("identity_checks"),20000))
+        for k in ("yaml_exact","meta_exact","keywords_exact","material_exact","shader_exact","instancing_exact","dirty_unchanged"):
+            v=er.get("identity_"+k)
+            identity[k]=v if type(v) is bool else None
+    return dict(receipt_state="present",phase=safe_choice(er.get("phase"),SHARED_PHASES),identity=identity,
         checkpoint=safe_choice(er.get("checkpoint"),SHARED_CHECKPOINTS),
         failure_category=safe_choice(er.get("failure_category"),SAFE_EXCEPTION_TYPES|{""}),
         attempted_setters=bounded(er.get("attempted_setters"),2244),
