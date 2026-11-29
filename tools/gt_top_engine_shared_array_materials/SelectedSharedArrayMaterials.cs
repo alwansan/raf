@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 public static partial class SelectedArrayUnity {
@@ -49,11 +50,26 @@ public static partial class SelectedArrayUnity {
    public bool second_pass_slots_exact,second_pass_keywords_exact;
    public List<KeywordStep> steps=new List<KeywordStep>();
  }
+ [Serializable] public class SharedImage {
+   public string sha;public int visible,nonfinite;
+ }
+ [Serializable] public class SharedColorDraw {
+   public int number_index;
+   public bool clone_saved_a_exact,clone_saved_b_exact,clone_restored_exact,keywords_stable;
+   public SharedImage[] a,b,restored;
+ }
+ [Serializable] public class SharedMaterialDraw {
+   public int material_index;
+   public bool selected_source_pair,clone_shader_exact,clone_saved_exact,clone_slots_exact,clone_keywords_initial_exact,clone_keywords_after_baseline_exact;
+   public SharedImage[] baseline,repeat;
+   public List<SharedColorDraw> colors=new List<SharedColorDraw>();
+ }
  [Serializable] public class SharedPhase {
    public string name;public int materials,material_ids,shader_ids,instancing_matches,array_pointer_expected,yaml_exact,meta_exact,
      serialized_slots_and_uv,texture2d_runtime_exact,declared_numbers,runtime_numbers_exact,keywords_stable;
    public List<NumericRow> numbers=new List<NumericRow>();
    public List<SetterRow> setter_rows=new List<SetterRow>();
+   public List<SharedMaterialDraw> material_draws=new List<SharedMaterialDraw>();
    public List<KeywordRead> keyword_reads=new List<KeywordRead>();
  }
  [Serializable] public class SharedReceipt {
@@ -64,6 +80,7 @@ public static partial class SelectedArrayUnity {
    public bool identity_observed,identity_yaml_exact,identity_meta_exact,identity_keywords_exact,
      identity_material_exact,identity_shader_exact,identity_instancing_exact,identity_dirty_unchanged;
 
+   public SharedImage[] draw_clear,draw_geometry_control;
    public List<SharedPhase> phases=new List<SharedPhase>();
  }
  static byte[] SharedRead(string priv,string blob,string sha){
@@ -286,13 +303,133 @@ public static partial class SelectedArrayUnity {
      guard("identity_after_original_observe");er.completed_setters++;return p;
    }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(fresh!=null)UnityEngine.Object.DestroyImmediate(fresh);}
  }
+ // Same source Mesh on all diagnostic materials; only the selected
+ // source pair is an authenticated original Mesh/Material association.
+ sealed class SharedDrawContext : IDisposable {
+   readonly GameObject go,cameraGO,lightGO;
+   readonly Camera cam;readonly MeshRenderer rend;
+   readonly Mesh mesh;readonly RenderTexture rt;readonly Texture2D read;
+   readonly int oldPixelLights;readonly bool oldFog;readonly LightmapData[] oldMaps;readonly LightmapsMode oldMode;
+   readonly Vector3[] views={new Vector3(1,1,-2),new Vector3(-2,.7f,-1),new Vector3(0,2,1)};
+   readonly float radius;
+   byte[][] clear;
+   public SharedDrawContext(Mesh sourceMesh,int size){
+     Need(sourceMesh!=null&&size==128&&sourceMesh.subMeshCount>0);
+     mesh=sourceMesh;radius=mesh.bounds.extents.magnitude;Need(radius>0&&!float.IsNaN(radius)&&!float.IsInfinity(radius));
+     EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     oldPixelLights=QualitySettings.pixelLightCount;oldFog=RenderSettings.fog;oldMaps=LightmapSettings.lightmaps;oldMode=LightmapSettings.lightmapsMode;
+     QualitySettings.pixelLightCount=4;RenderSettings.fog=false;LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
+     go=new GameObject("GT shared material diagnostic mesh");go.layer=30;go.transform.position=-mesh.bounds.center;
+     go.AddComponent<MeshFilter>().sharedMesh=mesh;rend=go.AddComponent<MeshRenderer>();rend.shadowCastingMode=ShadowCastingMode.Off;rend.receiveShadows=false;rend.lightmapIndex=-1;
+     cameraGO=new GameObject("GT shared material camera");cam=cameraGO.AddComponent<Camera>();cam.enabled=false;
+     rt=new RenderTexture(size,size,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create()&&!rt.sRGB);
+     read=new Texture2D(size,size,TextureFormat.RGBAFloat,false,true);
+     cam.targetTexture=rt;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.173f,.217f,.389f,.67f);
+     cam.orthographic=true;cam.aspect=1;cam.cullingMask=1<<30;cam.allowHDR=true;cam.allowMSAA=false;cam.renderingPath=RenderingPath.Forward;
+     cam.orthographicSize=radius*1.25f;cam.nearClipPlane=Mathf.Max(.001f,radius*.01f);cam.farClipPlane=radius*10+1;
+     lightGO=new GameObject("GT shared material sun");var light=lightGO.AddComponent<Light>();light.type=LightType.Directional;light.intensity=2;
+     light.renderMode=LightRenderMode.ForcePixel;light.color=Color.white;light.cullingMask=1<<30;light.shadows=LightShadows.None;
+     light.transform.rotation=Quaternion.Euler(40,25,0);RenderSettings.sun=light;
+   }
+   byte[] CaptureRaw(Material m,int view){
+     rend.enabled=m!=null;if(m!=null)rend.sharedMaterials=Enumerable.Repeat(m,mesh.subMeshCount).ToArray();
+     cam.transform.position=views[view].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
+     cam.Render();Need(cam.actualRenderingPath==RenderingPath.Forward);
+     var old=RenderTexture.active;
+     try{
+       RenderTexture.active=rt;read.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0,false);
+       var data=read.GetRawTextureData<byte>().ToArray();Need(data.Length==rt.width*rt.height*16);return data;
+     }finally{RenderTexture.active=old;}
+   }
+   static SharedImage Measure(byte[] bytes,byte[] background){
+     Need(bytes.Length==background.Length&&bytes.Length%16==0);
+     var row=new SharedImage{sha=Sha(bytes)};
+     for(int p=0;p<bytes.Length;p+=16){
+       bool changed=false,bad=false;
+       for(int k=0;k<16;k+=4){
+         changed|=BitConverter.ToInt32(bytes,p+k)!=BitConverter.ToInt32(background,p+k);
+         float v=BitConverter.ToSingle(bytes,p+k);bad|=float.IsNaN(v)||float.IsInfinity(v);
+       }
+       if(changed)row.visible++;if(bad)row.nonfinite++;
+     }
+     return row;
+   }
+   public void Calibrate(SharedReceipt er){
+     clear=new byte[3][];er.draw_clear=new SharedImage[3];
+     for(int v=0;v<3;v++){clear[v]=CaptureRaw(null,v);er.draw_clear[v]=Measure(clear[v],clear[v]);}
+     var dummyShader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDrawControl.shader");
+     Need(dummyShader!=null&&dummyShader.isSupported);var dummy=new Material(dummyShader);
+     try{er.draw_geometry_control=CaptureViews(dummy);Need(er.draw_geometry_control.All(x=>x.visible>0&&x.nonfinite==0));}
+     finally{rend.enabled=false;UnityEngine.Object.DestroyImmediate(dummy);}
+   }
+   public SharedImage[] CaptureViews(Material m){
+     Need(clear!=null&&m!=null);var result=new SharedImage[3];
+     for(int v=0;v<3;v++)result[v]=Measure(CaptureRaw(m,v),clear[v]);
+     rend.enabled=false;return result;
+   }
+   public void Dispose(){
+     rend.enabled=false;cam.targetTexture=null;RenderSettings.sun=null;
+     QualitySettings.pixelLightCount=oldPixelLights;RenderSettings.fog=oldFog;LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;
+     rt.Release();UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(read);
+     UnityEngine.Object.DestroyImmediate(go);UnityEngine.Object.DestroyImmediate(cameraGO);UnityEngine.Object.DestroyImmediate(lightGO);
+   }
+ }
+ static bool SharedSavedExact(Material mat,SharedMaterial m,int changedIndex=-1,int[] changedBits=null){
+   var so=new SerializedObject(mat);
+   for(int i=0;i<m.numbers.Length;i++){
+     var row=new NumericRow();SharedSerializedBits(so,m.numbers[i],row);
+     if(row.serialized_state!="exact_entry"||!row.serialized_bits.SequenceEqual(i==changedIndex?changedBits:m.numbers[i].source_bits))return false;
+   }
+   return true;
+ }
+ static bool SharedCloneSlotsExact(Material original,Material clone,SharedMaterial m,bool corrected){
+   foreach(var slot in m.slots){
+     bool positive=slot.file_id!=0&&(slot.cls!=187||corrected);
+     if(!SerializedSlot(clone,slot,positive,out bool uv)||!uv)return false;
+     bool declared=original.HasProperty(slot.name);
+     if(clone.HasProperty(slot.name)!=declared)return false;
+     if(declared&&clone.GetTexture(slot.name)!=original.GetTexture(slot.name))return false;
+   }
+   return true;
+ }
+ static SharedMaterialDraw SharedDrawMaterial(SharedDrawContext context,Material original,SharedMaterial m,
+     int mi,bool corrected,SharedPhase pr,SharedReceipt er,Action<string> guard){
+   var row=new SharedMaterialDraw{material_index=mi,selected_source_pair=m.selected};Material clone=null;
+   try{
+     clone=new Material(original);row.clone_shader_exact=clone.shader==original.shader&&clone.enableInstancing==original.enableInstancing;
+     row.clone_saved_exact=SharedSavedExact(clone,m);row.clone_slots_exact=SharedCloneSlotsExact(original,clone,m,corrected);
+     row.clone_keywords_initial_exact=SharedKeys(clone)==SharedKeys(original);
+     Need(row.clone_shader_exact&&row.clone_saved_exact&&row.clone_slots_exact&&row.clone_keywords_initial_exact);
+     guard("identity_before_material_draw");string keys=SharedKeys(clone);
+     er.checkpoint="material_draw_baseline";row.baseline=context.CaptureViews(clone);row.repeat=context.CaptureViews(clone);
+     row.clone_keywords_after_baseline_exact=SharedKeys(clone)==keys;
+     // No color intervention on the imported Material. All saved rows and
+     // texture references on the clone must remain exact except the target.
+     foreach(var number in pr.numbers.Where(n=>n.material_index==mi&&n.property_type=="Color"&&!n.typed_bits.SequenceEqual(m.numbers[n.number_index].source_bits))){
+       int ni=number.number_index;var num=m.numbers[ni];var color=new SharedColorDraw{number_index=ni};
+       int[] a={SharedBits(0),SharedBits(1),SharedBits(0),num.source_bits[3]};
+       int[] b={SharedBits(1),SharedBits(0),SharedBits(1),num.source_bits[3]};
+       er.checkpoint="material_draw_color_a";SharedSetTyped(clone,num,"Color",a);
+       color.clone_saved_a_exact=SharedSavedExact(clone,m,ni,a)&&SharedCloneSlotsExact(original,clone,m,corrected);
+       Need(color.clone_saved_a_exact);color.a=context.CaptureViews(clone);bool stable=SharedKeys(clone)==keys;
+       er.checkpoint="material_draw_color_b";SharedSetTyped(clone,num,"Color",b);
+       color.clone_saved_b_exact=SharedSavedExact(clone,m,ni,b)&&SharedCloneSlotsExact(original,clone,m,corrected);
+       Need(color.clone_saved_b_exact);color.b=context.CaptureViews(clone);stable &= SharedKeys(clone)==keys;
+       er.checkpoint="material_draw_color_restore";SharedSetTyped(clone,num,"Color",num.source_bits);
+       color.clone_restored_exact=SharedSavedExact(clone,m)&&SharedCloneSlotsExact(original,clone,m,corrected);
+       Need(color.clone_restored_exact);color.restored=context.CaptureViews(clone);color.keywords_stable=stable&&SharedKeys(clone)==keys;
+       row.colors.Add(color);
+     }
+     guard("identity_after_material_draw");return row;
+   }finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
+ }
  static void CaptureEngineRoutes(DrawInput cfg,DrawReceipt r,Mesh mesh,Material source,string priv){
    CaptureAddRoutes(cfg,r,mesh,source,priv);
    var x=JsonUtility.FromJson<SharedConfig>(File.ReadAllText(Path.Combine(priv,"shared-array-config.json")));
    Need(x.run_id==cfg.run_id&&x.array_guid==cfg.array_guid&&x.materials.Length==14&&x.materials.Sum(m=>m.graph_count)==631);
    string root=Directory.GetParent(Application.dataPath).FullName;
    var er=new SharedReceipt{run_id=cfg.run_id};
-   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;
+   var before=new Dictionary<string,byte[]>();var keys=new Dictionary<string,string>();Material defaults=null;SharedDrawContext drawContext=null;
    try{
      er.phase="source_array";er.checkpoint="array_identity";
      var shader=source.shader;Need(shader!=null&&ObjectId(shader,cfg.shader_guid,4800000)&&shader.passCount==4&&ShaderErrors(shader)==0&&
@@ -337,6 +474,7 @@ public static partial class SelectedArrayUnity {
        File.WriteAllBytes(dst,raw);File.WriteAllBytes(dst+".meta",SharedRead(priv,m.meta_blob,m.meta_sha));
      }
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+     er.checkpoint="material_draw_calibration";drawContext=new SharedDrawContext(mesh,cfg.size);drawContext.Calibrate(er);
      foreach(string phase in new[]{"before","corrected","restored"}){
        er.phase=phase;bool corrected=phase=="corrected";
        var pr=new SharedPhase{name=phase};er.phases.Add(pr);
@@ -388,6 +526,7 @@ public static partial class SelectedArrayUnity {
              if(row.legacy_bits.SequenceEqual(row.json_bits))pr.runtime_numbers_exact++;
            }
          }
+         pr.material_draws.Add(SharedDrawMaterial(drawContext,mat,m,mi,corrected,pr,er,guard));
          guard("material_post_probe_identity");
        }
      }
@@ -406,6 +545,7 @@ public static partial class SelectedArrayUnity {
        }
      }
      }finally{
+       if(drawContext!=null)drawContext.Dispose();
        if(defaults!=null)UnityEngine.Object.DestroyImmediate(defaults);
        File.WriteAllText(Path.Combine(priv,"shared-array-editor.json"),JsonUtility.ToJson(er));
      }

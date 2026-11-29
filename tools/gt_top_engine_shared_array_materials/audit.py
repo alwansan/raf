@@ -30,6 +30,7 @@ CAUSAL_STATUS="OBSERVED_SHARED_ARRAY_NUMERIC_SETTER_AND_SCHEMA_DIAGNOSIS"
 KEYWORD_STATUS="OBSERVED_SHARED_ARRAY_READ_KEYWORD_TRANSITIONS_AND_SETTER_DIAGNOSIS"
 COLOR_STATUS="OBSERVED_SHARED_ARRAY_COLOR_STORAGE_AND_GETTER_PATHS"
 GPU_STATUS="OBSERVED_SHARED_ARRAY_COLOR_SCHEMA_UNIFORM_WITNESS"
+DRAW_STATUS="OBSERVED_SHARED_ARRAY_SELECTED_MESH_MATERIAL_DRAW_DIAGNOSTICS"
 need=tx.need
 
 def history():
@@ -77,6 +78,11 @@ def stage(a,out):
         gpu_history["status"]==COLOR_STATUS and not gpu_history["legacy_strict_gate_passed"] and
         all(p["counts"]["vector_saved_source_exact"]==8 and p["alpha_ulp"]=={"exact":8} and
             p["rgb_ulp"]=={"exact":12,"1_ulp":8,"2_to_4_ulp":4} for p in gpu_history["color_path_phase_counts"]),"prior_gpu_color_diagnosis")
+    draw_history=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46254474944.json").read_text())
+    need(draw_history["run"]==46254474944 and draw_history["head"]=="6cc374a48ef78bf48ffffc4cb3c67e0bb3bd4b40" and
+        draw_history["status"]==GPU_STATUS and not draw_history["legacy_strict_gate_passed"] and
+        all(p["counts"]["gpu_linear_prediction_exact"]==8 and p["counts"]["control_source_exact"]==1
+            for p in draw_history["color_gpu_phase_counts"]),"prior_material_draw_diagnosis")
     add_gate.stage(a,out)
     out.update(status="INCONCLUSIVE",phase="shared_array_material_population")
     p=a.draw_private;cfg=json.loads((p/"expected.json").read_text())
@@ -513,6 +519,73 @@ def gpu_color_summary(cfg,er):
         original_game_runtime_verified=False,color_runtime_repair_verified=False,legacy_strict_gate_passed=False,
         keyword_runtime_repair_verified=False,production_admission_blocked=True)
 
+def shared_image_valid(x):
+    need(type(x) is dict and set(x)=={"sha","visible","nonfinite"} and
+        type(x["sha"]) is str and re.fullmatch(r"[0-9a-f]{64}",x["sha"]) and
+        all(type(x[k]) is int and 0<=x[k]<=128*128 for k in ("visible","nonfinite")),"shared_draw_image_schema")
+    return x
+
+def shared_views(x):
+    need(type(x) is list and len(x)==3,"shared_draw_view_population")
+    return [shared_image_valid(v) for v in x]
+
+def material_draw_summary(cfg,er):
+    clear=shared_views(er["draw_clear"]);geometry=shared_views(er["draw_geometry_control"])
+    need(all(x["visible"]==x["nonfinite"]==0 for x in clear) and
+        all(x["visible"]>0 and x["nonfinite"]==0 and x["sha"]!=c["sha"] for x,c in zip(geometry,clear,strict=True)),"shared_draw_geometry_control")
+    mats=cfg["materials"];phases=[];baselines={};controls={}
+    for p in er["phases"]:
+        rows=p["material_draws"];observed={(r["material_index"],r["number_index"]):r for r in p["numbers"]}
+        need([r["material_index"] for r in rows]==list(range(len(mats))),"shared_draw_material_population")
+        counts=Counter();phase_baseline={};phase_controls={}
+        for i,(r,m) in enumerate(zip(rows,mats,strict=True)):
+            need(r["selected_source_pair"] is m["selected"] and all(r[k] is True for k in
+                ("clone_shader_exact","clone_saved_exact","clone_slots_exact","clone_keywords_initial_exact")),"shared_draw_clone_identity")
+            need(type(r["clone_keywords_after_baseline_exact"]) is bool,"shared_draw_clone_identity")
+            expected=[j for j,n in enumerate(m["numbers"]) if observed[(i,j)]["property_type"]=="Color" and observed[(i,j)]["typed_bits"]!=n["source_bits"]]
+            need([x["number_index"] for x in r["colors"]]==expected,"shared_draw_color_population")
+            base=shared_views(r["baseline"]);repeat=shared_views(r["repeat"]);phase_baseline[i]=base
+            for v,(b,rep) in enumerate(zip(base,repeat,strict=True)):
+                need((b["visible"]==0)==(b["sha"]==clear[v]["sha"]) and (rep["visible"]==0)==(rep["sha"]==clear[v]["sha"]),"shared_draw_clear_relation")
+                counts["baseline_views"]+=1
+                counts["finite_baseline_views"]+=int(b["nonfinite"]==0)
+                counts["visible_baseline_views"]+=int(b["visible"]>0 and b["nonfinite"]==0)
+                counts["repeat_exact_views"]+=int(b==rep)
+                counts["selected_source_pair_views"]+=int(m["selected"])
+                counts["selected_source_pair_visible_views"]+=int(m["selected"] and b["visible"]>0 and b["nonfinite"]==0)
+            counts["clone_keywords_baseline_exact"]+=int(r["clone_keywords_after_baseline_exact"])
+            for c in r["colors"]:
+                j=c["number_index"]
+                need(all(c[k] is True for k in ("clone_saved_a_exact","clone_saved_b_exact","clone_restored_exact")) and type(c["keywords_stable"]) is bool,"shared_draw_color_identity")
+                a,b,rest=[shared_views(c[k]) for k in ("a","b","restored")]
+                phase_controls[(i,j)]=(a,b,rest)
+                for v,(x,y,z,orig,rep) in enumerate(zip(a,b,rest,base,repeat,strict=True)):
+                    need(all((t["visible"]==0)==(t["sha"]==clear[v]["sha"]) for t in (x,y,z)),"shared_draw_clear_relation")
+                    counts["color_view_pairs"]+=1
+                    stable=orig==rep==z and all(t["nonfinite"]==0 for t in (x,y,z,orig)) and c["keywords_stable"] and r["clone_keywords_after_baseline_exact"]
+                    counts["color_repeat_restore_controls_exact"]+=int(stable)
+                    counts["color_a_b_distinct_views"]+=int(stable and x["sha"]!=y["sha"] and (x["visible"]>0 or y["visible"]>0))
+                    counts["color_baseline_distinct_views"]+=int(stable and (x["sha"]!=orig["sha"] or y["sha"]!=orig["sha"]))
+        phases.append(dict(name=p["name"],counts=dict(counts)))
+        baselines[p["name"]]=phase_baseline;controls[p["name"]]=phase_controls
+    need(list(baselines)==["before","corrected","restored"] and all(p["counts"]["baseline_views"]==42 and p["counts"]["color_view_pairs"]==24 for p in phases),"shared_draw_phase_population")
+    compare=Counter()
+    for i,m in enumerate(mats):
+        a,b,c=(baselines[k][i] for k in baselines)
+        for x,y,z in zip(a,b,c,strict=True):
+            compare["baseline_view_triplets"]+=1
+            compare["before_restored_exact"]+=int(x==z)
+            compare["pointer_corrected_changed_views"]+=int(x==z and x["nonfinite"]==y["nonfinite"]==0 and x["sha"]!=y["sha"])
+            compare["pointer_corrected_visible_views"]+=int(y["visible"]>0 and y["nonfinite"]==0)
+            compare["selected_pair_pointer_changed_views"]+=int(m["selected"] and x==z and x["nonfinite"]==y["nonfinite"]==0 and x["sha"]!=y["sha"])
+    # Observation only. A nonfinite, invisible, unstable or unaffected view
+    # is retained, never turned into a positive causal control.
+    return dict(status=DRAW_STATUS,material_draw_phase_counts=phases,material_draw_pointer_comparison=dict(compare),
+        selected_mesh_all_material_diagnostics_complete=True,original_mesh_material_pair_count=sum(m["selected"] for m in mats),
+        shared_renderer_actual_draws_verified=False,original_shader_uniform_binding_verified=False,
+        original_game_runtime_verified=False,white_mesh_repair_verified=False,legacy_strict_gate_passed=False,
+        shared_array_runtime_pptr_correction_verified=False,production_admission_blocked=True)
+
 SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","texture_stage","defaults_create",
     "material_stage","material_phase_import","material_slots","material_serialized_object",
     "numeric_input","numeric_serialized","numeric_property_index","numeric_flags","numeric_range","numeric_getters",
@@ -523,7 +596,7 @@ SHARED_CHECKPOINTS=frozenset(("initial","array_identity","array_readback","textu
     "identity_after_import","identity_after_slots","identity_after_numeric_read","identity_before_setter",
     "identity_after_clone_create","identity_after_fresh_create","identity_after_clone_write","identity_after_fresh_write",
     "identity_after_clone_restore","identity_after_original_observe","identity_after_setter_dispose",
-    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu",*KEYWORD_OPERATIONS))
+    "color_path_getters","color_path_vector_set","identity_after_color_path_getters","identity_after_color_path_vector","color_gpu_import","color_gpu_witness","identity_after_color_gpu","material_draw_calibration","identity_before_material_draw","material_draw_baseline","material_draw_color_a","material_draw_color_b","material_draw_color_restore","identity_after_material_draw",*KEYWORD_OPERATIONS))
 SHARED_PHASES=frozenset(("initial","source_array","texture_import","material_import","before","corrected","restored","complete"))
 SAFE_EXCEPTION_TYPES=frozenset(("Exception","InvalidOperationException","ArgumentException","ArgumentOutOfRangeException",
     "IndexOutOfRangeException","NullReferenceException","IOException","UnityException","MissingReferenceException",
@@ -583,7 +656,7 @@ def verify(a,out):
     er=json.loads((p/"shared-array-editor.json").read_text())
     legacy=summarize(sc,er)
     # Omit the new private per-property bit rows from all public aggregates.
-    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k not in ("numbers","setter_rows","keyword_reads")} for row in legacy["editor_phase_counts"]]
+    legacy["editor_phase_counts"]=[{k:v for k,v in row.items() if k not in ("numbers","setter_rows","keyword_reads","material_draws")} for row in legacy["editor_phase_counts"]]
     out.update(legacy)
     numeric=numeric_summary(sc,er)
     out.update(numeric)
@@ -606,6 +679,8 @@ def verify(a,out):
     need(draw.sha(raw)==fc["sha"] and draw.sha(gpu)==sc["gpu_shader_sha"] and
         (a.unity_project/"Assets/GTDraw/Shared/ColorUniformWitness.shader").read_bytes()==gpu,"gpu_witness_hash")
     out.update(gpu_color_summary(sc,er))
+    need(out["status"]==GPU_STATUS,"shared_draw_prior_gpu_gate")
+    out.update(material_draw_summary(sc,er))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("mode",choices=("stage","verify"))
@@ -624,10 +699,10 @@ def main():
             "shared_array_identity","shared_material_meta","shared_texture_type","shared_int_unimplemented","shared_instancing_schema",
             "shared_material_population","shared_texture_importer","shared_existing_texture_identity","shared_texture_population","source_resource_drift",
             "editor","private_guard","run_identity","actual_full_import","editor_controls","full_candidate_hash","prior_selected_draw","shared_candidate_binding","shared_run_identity","shared_config_population","shared_config_slots","shared_phase_population",
-            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
+            "prior_numeric_failure","prior_numeric_classification","source_property_schema","setter_baseline","setter_shader_schema","setter_row_population","setter_bits","setter_original_mutated","setter_positive_controls","keyword_read_population","keyword_step_population","keyword_second_pass","keyword_delta_schema","prior_color_diagnosis","prior_gpu_color_diagnosis","prior_material_draw_diagnosis","shared_draw_image_schema","shared_draw_view_population","shared_draw_geometry_control","shared_draw_material_population","shared_draw_clone_identity","shared_draw_color_population","shared_draw_clear_relation","shared_draw_color_identity","shared_draw_phase_population","shared_draw_prior_gpu_gate","gpu_source_shader_hash","gpu_property_envelope","gpu_witness_path","gpu_clone_identity","gpu_bit_binding","gpu_control","gpu_row_population","gpu_prior_color_gate","gpu_witness_hash","color_prior_gate","color_path_population","color_path_list_schema","color_path_unexpected_noncolor","color_path_color_cardinality","color_path_bits_schema","color_path_count_conservation","color_path_prior_population","color_path_bits","color_path_saved_schema","numeric_source_bits","numeric_json_bits","numeric_serialized_schema","numeric_property_type","numeric_getter_schema",
             "numeric_material_population","numeric_row_population","numeric_legacy_conservation","numeric_count_conservation"):
             out["failure_reason"]=str(e)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_TOP_ENGINE_SHARED_ARRAY_MATERIALS "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",GPU_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",DRAW_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

@@ -269,4 +269,17 @@ class Shared(unittest.TestCase):
                     source_getter_unchanged=True,saved_bits=bits,getter_bits=r["typed_bits"],pixel_bits=bits,
                     constant_bits=[0]*4,control_a=[0]*4,control_b=[0]*4)
         with self.assertRaisesRegex(ValueError,"gpu_control"):audit.gpu_color_summary(c,e)
+    def test_shared_draw_image_schema(self):
+        row={"sha":"1"*64,"visible":12,"nonfinite":0}
+        self.assertEqual(audit.shared_image_valid(row),row)
+        for bad in (dict(row,visible=16385),dict(row,nonfinite=True),dict(row,sha="x"),dict(row,private="secret")):
+            with self.assertRaises(ValueError):audit.shared_image_valid(bad)
+    def test_shared_draw_view_population(self):
+        row={"sha":"1"*64,"visible":12,"nonfinite":0}
+        self.assertEqual(len(audit.shared_views([row]*3)),3)
+        with self.assertRaises(ValueError):audit.shared_views([row]*2)
+    def test_shared_draw_controls_reject_clear_geometry(self):
+        row={"sha":"1"*64,"visible":0,"nonfinite":0}
+        with self.assertRaisesRegex(ValueError,"shared_draw_geometry_control"):
+            audit.material_draw_summary({},{"draw_clear":[row]*3,"draw_geometry_control":[row]*3})
 if __name__=="__main__":unittest.main()
