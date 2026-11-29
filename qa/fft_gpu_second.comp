@@ -1,0 +1,24 @@
+#version 450
+#ifndef FMT
+#define FMT rg32f
+#endif
+layout(local_size_x=2,local_size_y=2) in;
+layout(set=0,binding=0,FMT) uniform readonly image2D a;
+layout(set=0,binding=1,FMT) uniform writeonly image2D b;
+layout(push_constant) uniform Flags { uint skip; } flags;
+vec2 fft4(vec2 a, vec2 b, vec2 c, vec2 d, int k) {
+    vec2 e0=a+c, e1=a-c, o0=b+d, o1=b-d;
+    vec2 t=vec2(o1.y,-o1.x);
+    if(k==0) return e0+o0;
+    if(k==1) return e1+t;
+    if(k==2) return e0-o0;
+    return e1-t;
+}
+
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    if(flags.skip!=0u && all(equal(p,ivec2(2,1)))) return;
+    vec2 v=fft4(imageLoad(a,ivec2(p.x,0)).rg,imageLoad(a,ivec2(p.x,1)).rg,
+                imageLoad(a,ivec2(p.x,2)).rg,imageLoad(a,ivec2(p.x,3)).rg,p.y);
+    imageStore(b,p,vec4(v,0,0));
+}

@@ -5,6 +5,16 @@ abi=x86_64
 [[ $(uname -m) == x86_64 ]]
 mode="${COMPUTE_MODE:?}"
 [[ "$mode" == x86_64 || "$mode" == translated-arm64 ]]
+kind="${COMPUTE_KIND:-storage}"
+[[ "$kind" == storage || "$kind" == fft ]]
+prefix=rgba
+shader=qa/compute
+compile_flags=()
+if [[ "$kind" == fft ]]; then
+  prefix=rg
+  shader=qa/fft_gpu
+  compile_flags=(-DQA_COMPLEX_FFT)
+fi
 mkdir -p evidence
 tmp=$(mktemp -d)
 phase=setup
@@ -101,20 +111,25 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
 glslangValidator --version
+if [[ "$kind" == fft ]]; then
+  python3 qa/fft_reference.py --output evidence/fft-reference.json
+  python3 qa/fft_bind_reference.py evidence/fft-reference.json "$tmp"
+  sha256sum evidence/fft-reference.json "$tmp/fft_expected.h" "$tmp/fft_input.glsl" | tee evidence/fft-binding.txt
+fi
 for f in 32 16; do
   for p in first second; do
-    glslangValidator -V --target-env vulkan1.0 -S comp "-DFMT=rgba${f}f" -o "$tmp/$p$f.spv" "qa/compute_$p.comp"
+    glslangValidator -V --target-env vulkan1.0 -S comp "-DFMT=${prefix}${f}f" -I"$tmp" -o "$tmp/$p$f.spv" "${shader}_$p.comp"
     spirv-val --target-env vulkan1.0 "$tmp/$p$f.spv"
   done
 done
 python3 qa/embed_compute_spirv.py "$tmp/compute_spirv.h" "$tmp/first32.spv" "$tmp/second32.spv" "$tmp/first16.spv" "$tmp/second16.spv"
-sha256sum qa/compute_*.comp "$tmp/"*.spv "$tmp/compute_spirv.h" | tee evidence/compute-shaders.txt
+sha256sum "${shader}_first.comp" "${shader}_second.comp" "$tmp/"*.spv "$tmp/compute_spirv.h" | tee evidence/compute-shaders.txt
 ndk=27.2.12479018
 tool="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
 if [[ ! -x "$tool/x86_64-linux-android24-clang" ]]; then sdkmanager "ndk;$ndk"; fi
 if [[ "$mode" == x86_64 ]]; then
   phase=x86-compute
-  "$tool/x86_64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" qa/compute_probe.c -lvulkan -lm -o "$tmp/compute"
+  "$tool/x86_64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" "${compile_flags[@]}" qa/compute_probe.c -lvulkan -lm -o "$tmp/compute"
   readelf -h "$tmp/compute" | tee evidence/compute-elf.txt
   grep -Fq 'Advanced Micro Devices X86-64' evidence/compute-elf.txt
   remote=/data/local/tmp/raft-qa-compute
@@ -130,7 +145,7 @@ else
   [[ -n "$bridge" && "$bridge" != 0 ]]
   echo "COMPUTE_NATIVE_BRIDGE=$bridge"
   mkdir -p "$tmp/apk/lib/arm64-v8a" "$tmp/classes" "$tmp/dex"
-  "$tool/aarch64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared -DRAFT_ANDROID_JNI_LOG -I "$tmp" qa/arm_probe.c qa/compute_probe.c -lvulkan -llog -lm -o "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so"
+  "$tool/aarch64-linux-android24-clang" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared -DRAFT_ANDROID_JNI_LOG -I "$tmp" "${compile_flags[@]}" qa/arm_probe.c qa/compute_probe.c -lvulkan -llog -lm -o "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so"
   readelf -h "$tmp/apk/lib/arm64-v8a/libraftarmprobe.so" | tee evidence/compute-elf.txt
   grep -E 'Machine: *AArch64' evidence/compute-elf.txt
   bt="$root/build-tools/35.0.0"
@@ -163,13 +178,13 @@ else
   grep -Fq 'ARM64_COMPUTE_JNI_PASS' evidence/compute-runtime.txt
   adb uninstall org.raft.qa.armfixture
 fi
-grep -Fq 'COMPUTE_FORMAT_PASS format=rgba32f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1' evidence/compute-runtime.txt
-if grep -Fq 'COMPUTE_FORMAT_PASS format=rgba16f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1' evidence/compute-runtime.txt; then
-  echo 'COMPUTE_RGBA16F=passed'
+grep -Fq "COMPUTE_FORMAT_PASS format=${prefix}32f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1" evidence/compute-runtime.txt
+if grep -Fq "COMPUTE_FORMAT_PASS format=${prefix}16f first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1" evidence/compute-runtime.txt; then
+  echo "COMPUTE_OPTIONAL_FORMAT=${prefix}16f result=passed"
 else
-  grep -Fq 'COMPUTE_FORMAT_UNSUPPORTED format=rgba16f' evidence/compute-runtime.txt
-  echo 'COMPUTE_RGBA16F=unsupported'
+  grep -Fq "COMPUTE_FORMAT_UNSUPPORTED format=${prefix}16f" evidence/compute-runtime.txt
+  echo "COMPUTE_OPTIONAL_FORMAT=${prefix}16f result=unsupported"
 fi
-grep -Fq 'COMPUTE_PROBE_COMPLETE mandatory_rgba32f=true optional_rgba16f_reported=true' evidence/compute-runtime.txt
-echo "COMPUTE_JOB_PASS mode=$mode host=x86_64 guest=x86_64 game=false phone=false"
+grep -Fq "COMPUTE_PROBE_COMPLETE mandatory_${prefix}32f=true optional_${prefix}16f_reported=true" evidence/compute-runtime.txt
+echo "COMPUTE_JOB_PASS mode=$mode kind=$kind host=x86_64 guest=x86_64 game=false phone=false"
 phase=passed

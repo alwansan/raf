@@ -207,3 +207,10 @@ python3 qa/audit_apk_set.py --manifest /private/pinned.json --build-tools /path/
 - [smoke 46229449443](https://github.com/alwansan/raf/actions/runs/46229449443) على `c19167514ccfb201aec2f223a3ee9144484ac98d`: سبعة نجاحات x86_64، وARM64 الأصلي فشل مجدداً.
 - أُضيف `qa/fft_reference.py` وworkflow `android-fft-reference.yml`: مرجع 4×4 مركب غير متناظر بقيم dyadic fractional، مقارنة DFT مباشر مع radix-2 صفوف/أعمدة، واسترجاع عكسي كامل، وضابط impulse معلوم الطور والمحاور. سبعة ضوابط رفض: اتجاه الطور، تبديل المحاور، تبديل القنوات، الصفوف وحدها، الصفر، sentinel، وNaN. يختبر تمثيل RG32F/RG16F الدقيق ويخرج القيم وترتيبها وبصمات بايتاتها. هذا مرجع CPU فقط، لا يثبت أن الصيغ مدعومة أو أن FFT يعمل داخل Vulkan. لا استخدام أصول أو APK اللعبة.
 - نتيجة CI الجديدة معلقة؛ بعد نجاح المرجع يمكن ربطه باختبار compute صفوف ثم أعمدة في المحاكي. مسار العالم والحفظ ما زال معلقاً، لا تعديل للفرع العامل أو بناء XAPK.
+
+
+## ربط المرجع الحسابي الناجح بمسار Vulkan FFT — 29 نوفمبر 2026
+
+- الرأس `2eac5b7b9bd57689d44ccbac51bf1983ca38603b`: [46230876136/job 141246150811](https://github.com/alwansan/raf/actions/runs/46230876136/job/141246150811) SUCCESS. 16 قيمة وسيطة و16 نهائية و16 مسترجعة، 7 ضوابط رفض: inverse_sign=12 transpose=12 channel_swap=15 row_only=16 zero_output=16 sentinel=1 nonfinite=1. RG32F/RG16F exact CPU. SHA256 JSON `a3ee962c94d68f1ffae375f70b188786e2e5e5986df849e701d5d4eb777721f8`.
+- أضيف `qa/fft_bind_reference.py` لتوليد مدخل GLSL ومرجع C من JSON المطابق للبصمة المثبتة؛ رفض أي اختلاف قبل التجميع. شيدرا `fft_gpu_first.comp` و`fft_gpu_second.comp` ينفذان radix-2 صفوف/أعمدة، 4×4 بقناتين، مع ضابط sentinel في تمرير الأعمدة. نفس مشغل Vulkan السابق، وضع FFT اختياري لا يستبدل اختبار RGBA الافتراضي. دعم extended storage formats واستعلام الصيغة إلزاميان، RG32F مطلوب وRG16F مشروط بالدعم. تقارن القراءة الفعلية كل قيم القناتين في التمريرين والضابط، لا مجرد نجاح dispatch.
+- workflow مستقل `android-vulkan-fft.yml` بمساري x86_64 وARM64 المترجم؛ اختبار RGBA يعاد تشغيله كضابط عدم انحدار. نتيجة GPU لم تثبت بعد؛ لا أصول أو شيدر أو APK للعبة، لا تعديل الفرع العامل أو بناء XAPK.

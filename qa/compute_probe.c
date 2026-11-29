@@ -6,6 +6,20 @@
 #include <string.h>
 #include <math.h>
 #include "compute_spirv.h"
+#ifdef QA_COMPLEX_FFT
+#include "fft_expected.h"
+#define CHANNELS 2
+#define FORMAT32_NAME "rg32f"
+#define FORMAT16_NAME "rg16f"
+#define FORMAT32 VK_FORMAT_R32G32_SFLOAT
+#define FORMAT16 VK_FORMAT_R16G16_SFLOAT
+#else
+#define CHANNELS 4
+#define FORMAT32_NAME "rgba32f"
+#define FORMAT16_NAME "rgba16f"
+#define FORMAT32 VK_FORMAT_R32G32B32A32_SFLOAT
+#define FORMAT16 VK_FORMAT_R16G16B16A16_SFLOAT
+#endif
 
 #ifdef RAFT_ANDROID_JNI_LOG
 #include <android/log.h>
@@ -58,6 +72,7 @@ static float scalar(const unsigned char *p,int index,int fp16) {
     if(fp16){uint16_t h;memcpy(&h,p+2*index,2);return half(h);}
     float f;memcpy(&f,p+4*index,4);return f;
 }
+#ifndef QA_COMPLEX_FFT
 static void authored(int x,int y,float *v) {
     v[0]=x+4*y; v[1]=2*x-y; v[2]=3*y+x; v[3]=1+x-y;
 }
@@ -65,15 +80,21 @@ static void transformed(int x,int y,float *v) {
     float a[4];authored((y+1)&3,3-x,a);
     v[0]=a[2]+1;v[1]=a[0]-a[1];v[2]=a[3]*2;v[3]=a[1]-2;
 }
+#endif
 static int check(const unsigned char *p,int fp16,int stage,int control) {
     int bad=0;
     for(int y=0;y<4;y++)for(int x=0;x<4;x++) {
-        float want[4];
+        float want[CHANNELS];
+#ifdef QA_COMPLEX_FFT
+        const float *reference=stage==0?fft_first[y*4+x]:fft_second[y*4+x];
+        for(int k=0;k<CHANNELS;k++)want[k]=reference[k];
+#else
         if(stage==0)authored(x,y,want);else transformed(x,y,want);
-        if(control && x==2 && y==1)for(int k=0;k<4;k++)want[k]=-99.f;
+#endif
+        if(control && x==2 && y==1)for(int k=0;k<CHANNELS;k++)want[k]=-99.f;
         int pixel_bad=0;
-        for(int k=0;k<4;k++){
-            float value=scalar(p,(y*4+x)*4+k,fp16);
+        for(int k=0;k<CHANNELS;k++){
+            float value=scalar(p,(y*4+x)*CHANNELS+k,fp16);
             if(!isfinite(value)||value!=want[k])pixel_bad=1;
         }
         bad+=pixel_bad;
@@ -91,8 +112,16 @@ static int pipeline(VkDevice d,VkPipelineLayout layout,const uint32_t *code,size
 }
 static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t family,
                       const VkPhysicalDeviceMemoryProperties *mp,int fp16) {
-    const char *name=fp16?"rgba16f":"rgba32f";
-    VkFormat fmt=fp16?VK_FORMAT_R16G16B16A16_SFLOAT:VK_FORMAT_R32G32B32A32_SFLOAT;
+    const char *name=fp16?FORMAT16_NAME:FORMAT32_NAME;
+    VkFormat fmt=fp16?FORMAT16:FORMAT32;
+#ifdef QA_COMPLEX_FFT
+    VkPhysicalDeviceFeatures features;
+    vkGetPhysicalDeviceFeatures(physical,&features);
+    if(!features.shaderStorageImageExtendedFormats){
+        printf("COMPUTE_FORMAT_UNSUPPORTED format=%s reason=extended_storage_formats\n",name);
+        return fp16?0:1;
+    }
+#endif
     VkFormatProperties fp;vkGetPhysicalDeviceFormatProperties(physical,fmt,&fp);
     VkImageFormatProperties ip;
     VkResult cap=vkGetPhysicalDeviceImageFormatProperties(physical,fmt,VK_IMAGE_TYPE_2D,VK_IMAGE_TILING_OPTIMAL,
@@ -225,6 +254,6 @@ int main(void) {
     int rc=run_format(phys,d,q,family,&mp,0);
     if(!rc)rc=run_format(phys,d,q,family,&mp,1);
     vkDestroyDevice(d,NULL);vkDestroyInstance(inst,NULL);
-    if(!rc)printf("COMPUTE_PROBE_COMPLETE mandatory_rgba32f=true optional_rgba16f_reported=true\n");
+    if(!rc)printf("COMPUTE_PROBE_COMPLETE mandatory_%s=true optional_%s_reported=true\n",FORMAT32_NAME,FORMAT16_NAME);
     return rc;
 }
