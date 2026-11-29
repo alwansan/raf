@@ -1,0 +1,128 @@
+{
+  "run": 46239251601,
+  "job": 141272103629,
+  "head": "fe1750b5b6ac2b1a52d725d8e796018356ead87c",
+  "conclusion": "success",
+  "guard_run": 46239251486,
+  "guard_conclusion": "success",
+  "lint_run": 46239251453,
+  "lint_conclusion": "success",
+  "synthetic_controls": 10,
+  "stage": {
+    "XAPK": false,
+    "additional_provider_bytes": 0,
+    "additional_provider_count": 0,
+    "all_stream_dependencies_prepared": true,
+    "android_device": false,
+    "original_game_runtime_verified": false,
+    "phase": "authenticate",
+    "production": false,
+    "resource_preparation": {
+      "inline_or_nonstream": 1,
+      "prepared": 124
+    },
+    "source_graphs": 855,
+    "source_materials": 41,
+    "source_resources": 125,
+    "status": "PREPARED_ONLY",
+    "stream_provider_preparation": {
+      "prepared": 1
+    },
+    "unique_stream_providers": 1,
+    "white_mesh_repair_verified": false
+  },
+  "XAPK": false,
+  "all_cohort_files_and_metas_unchanged": 416,
+  "all_cohort_texture_payloads_verified": false,
+  "all_lower_mip_pixels_verified": false,
+  "all_resource_files_and_metas_unchanged": 250,
+  "all_texture2d_top_mips_semantically_exact": true,
+  "android_device": false,
+  "exact_graphs": 855,
+  "exact_materials": 41,
+  "exposure_groups_may_overlap": true,
+  "format_classifications": {
+    "10_raw_rgba_exact": 29,
+    "12_declared_dxt5nm_exact": 41,
+    "12_raw_rgba_exact": 54
+  },
+  "material_exposure_by_status": {
+    "declared_dxt5nm_exact": 41,
+    "raw_rgba_exact": 41
+  },
+  "original_game_runtime_verified": false,
+  "phase": "complete",
+  "production": false,
+  "renderer_exposure_by_status": {
+    "declared_dxt5nm_exact": 855,
+    "raw_rgba_exact": 855
+  },
+  "resource_census": {
+    "all_cohort_material_values_exact": true,
+    "all_cohort_saved_texenv_edges_exact": true,
+    "all_cohort_texture_payloads_verified": false,
+    "exact_typed_material_documents": 41,
+    "linked_slot_class_counts": {
+      "28": 124,
+      "187": 14
+    },
+    "material_classifications": {
+      "slots_exact": 41,
+      "values_exact": 41
+    },
+    "material_slot_counts": {
+      "class_187_slots": 14,
+      "class_28_slots": 124,
+      "export_slots": 246,
+      "extra_slots": 0,
+      "missing_slots": 0,
+      "numeric_texenv_schema_pairs": 41,
+      "numeric_value_schema_pairs": 41,
+      "slot_null_exact": 108,
+      "slot_typed_exact": 138,
+      "source_slots": 246,
+      "value_color": 293,
+      "value_float": 1738,
+      "value_int": 0
+    },
+    "numeric_texenv_schema_pairs": 41,
+    "numeric_value_schema_pairs": 41,
+    "physical_resource_files_and_metas": 250,
+    "physical_target_classifications": {
+      "array_grid_incomplete": 1,
+      "texture2d_importer_identity": 124
+    },
+    "previous_lexical_only_census_not_accepted_as_numeric": true,
+    "renderer_weighted_classifications": {
+      "slots_exact": 855,
+      "values_exact": 855
+    },
+    "selected_six_slot_numeric_positive_control": true,
+    "source_texture_target_alias_conflicts": 0,
+    "unique_original_texture_objects": 125,
+    "unique_typed_texture_edge_identities": 125
+  },
+  "shared_array": {
+    "mip_byte_extents_verified": 22,
+    "original_meta_restored": true,
+    "private_grid_repair_observed": true,
+    "raw_lower_mip_pixel_equivalence_verified": false,
+    "renderer_graphs_using_array": 631,
+    "shared_materials": 14,
+    "top_mip_layers_exact": 2,
+    "unity_import_verified": false
+  },
+  "status": "OBSERVED_COHORT_TEXTURE_TOP_MIP_AND_ARRAY_GRID",
+  "texture2d_pixel_counts": {
+    "alpha_mismatch_pixels": 74397093,
+    "pixel_coordinates_compared": 204734464,
+    "rgb_mismatch_pixels": 74448896
+  },
+  "texture2d_top_mip_classifications": {
+    "declared_dxt5nm_exact": 41,
+    "raw_rgba_exact": 83
+  },
+  "unity_gpu_verified": false,
+  "unproven_categories": {},
+  "white_mesh_repair_verified": false
+}
