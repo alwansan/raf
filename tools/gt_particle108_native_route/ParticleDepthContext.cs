@@ -17,12 +17,14 @@ public static partial class NativeMipValidation {
  [Serializable] class DepthCase {
    public int index,submissions,vertices,indices,particles;
    public bool exact_material,streams_preserved,fixture_unchanged,source_words_unchanged,source_properties_unchanged,complete,tap_properties_unchanged;
-   public float near_raw,far_raw;
+   public float near_raw,far_raw,mid_raw,clip_near,clip_far;
+   public bool perspective,reversed_z,projection_completed;
    public TapShaderObservation tap_native,tap_raw;
    public string tap_native_phase="not_attempted",tap_raw_phase="not_attempted";
    public bool baseline_completed;
    public string phase="start",failure_category="";
  }
+ [Serializable] class ProjectionMeta {public bool source_zparams_float4_join;}
  [Serializable] class DepthResult {public string run_id;public DepthCase[] rows;public int nonsoft,soft;public bool quality_restored,globals_restored;public string phase="start";}
  static Material DepthMat(Shader shader,List<Material> owned){
    Need(shader!=null&&shader.isSupported&&ShaderErrors(shader)==0&&shader.passCount>=1);
@@ -79,6 +81,18 @@ public static partial class NativeMipValidation {
      Need(row.vertices==4&&row.indices==6&&row.particles==1&&mesh.vertices.All(x=>Fin(x)));
      ren.enabled=false;
      row.phase="camera";cam=CameraFor(Vector3.zero);var bounds=MeshBounds(mesh);Frame(cam,bounds);
+     row.perspective=Arg("-gtParticleDepthProjection")=="1";
+     if(row.perspective){
+       float extent=Mathf.Max(bounds.extents.x,bounds.extents.y);
+       float d=bounds.extents.z+Mathf.Max(2f*extent,.05f);
+       cam.transform.position=bounds.center-new Vector3(0,0,d);
+       cam.orthographic=false;
+       cam.nearClipPlane=Mathf.Max(.0001f,(d-bounds.extents.z)*.25f);
+       cam.farClipPlane=d+bounds.extents.z+4f;
+       cam.fieldOfView=2f*Mathf.Atan(1.4f*extent/(d-bounds.extents.z))*Mathf.Rad2Deg;
+       Need(Fin(cam.fieldOfView)&&cam.fieldOfView>=1&&cam.fieldOfView<175&&cam.nearClipPlane>0);
+     }
+     row.clip_near=cam.nearClipPlane;row.clip_far=cam.farClipPlane;row.reversed_z=SystemInfo.usesReversedZBuffer;
      cam.cullingMask=unchecked((int)(1u<<31));
      rt=new RenderTexture(64,64,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
      Need(rt.Create()&&!rt.sRGB&&rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat);
@@ -88,9 +102,17 @@ public static partial class NativeMipValidation {
      plane.transform.localScale=new Vector3(cam.orthographicSize*4f,cam.orthographicSize*4f,1);
      plane.GetComponent<Renderer>().sharedMaterial=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDepthOccluder.shader"),owned);
      plane.GetComponent<Renderer>().shadowCastingMode=ShadowCastingMode.On;
-     float near=bounds.max.z+.125f,far=bounds.max.z+2f;
-     float Raw(float z){float t=(z-cam.transform.position.z-cam.nearClipPlane)/(cam.farClipPlane-cam.nearClipPlane);return SystemInfo.usesReversedZBuffer?1-t:t;}
-     row.near_raw=Raw(near);row.far_raw=Raw(far);
+     float near=bounds.max.z+(row.perspective?.005f:.125f),far=bounds.max.z+2f,mid=(near+far)*.5f;
+     if(row.perspective){
+       float half=Mathf.Tan(cam.fieldOfView*Mathf.Deg2Rad*.5f)*(far-cam.transform.position.z);
+       plane.transform.localScale=new Vector3(half*4f,half*4f,1);
+     }
+     float Raw(float z){
+       float eye=z-cam.transform.position.z,n=cam.nearClipPlane,f=cam.farClipPlane;
+       float t=row.perspective?(f/(f-n))*(1f-n/eye):(eye-n)/(f-n);
+       return row.reversed_z?1-t:t;
+     }
+     row.near_raw=Raw(near);row.far_raw=Raw(far);row.mid_raw=Raw(mid);
      Need(Fin(row.near_raw)&&Fin(row.far_raw)&&row.near_raw>0&&row.near_raw<1&&row.far_raw>0&&row.far_raw<1&&Mathf.Abs(row.near_raw-row.far_raw)>.01f);
      row.phase="materials";
      var witness=DepthMat(AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDepthWitness.shader"),owned);
@@ -146,6 +168,23 @@ public static partial class NativeMipValidation {
          Tap("tap_raw_low",tr,near,2);Tap("tap_raw_high",tr,near,3);
          Tap("tap_raw_restore",tr,near,0);row.tap_raw_phase="complete";
        }catch(Exception){row.tap_raw_phase=row.phase;}
+       if(row.perspective && tr!=null && row.tap_raw_phase=="complete"){
+         row.phase="projection";
+         const string value="_GTParticleDepthTapValue";
+         Need(tr.HasProperty(value));
+         string[] tags={"near","mid","far"};float[] zs={near,mid,far},vs={row.near_raw,row.mid_raw,row.far_raw};
+         for(int i=0;i<3;i++){
+           Draw("projection_witness_"+tags[i],witness,zs[i]);
+           Tap("projection_raw_"+tags[i],tr,zs[i],0);
+           tr.SetFloat(value,vs[i]);Need(Eq(tr.GetFloat(value),vs[i]));
+           Tap("projection_force_"+tags[i],tr,near,6);
+           Tap("projection_value_"+tags[i],tr,near,7);
+         }
+         var metadata=JsonUtility.FromJson<ProjectionMeta>(File.ReadAllText(Path.Combine(root,"GTDepthTapSource.json")));
+         if(metadata.source_zparams_float4_join)Tap("projection_zparams",tr,near,8);
+         tr.SetFloat(control,0);tr.SetFloat(value,0);
+         Need(Eq(tr.GetFloat(control),0)&&Eq(tr.GetFloat(value),0));row.projection_completed=true;
+       }
        row.phase="tap_postconditions";
        row.tap_properties_unchanged=tn!=null&&tr!=null&&new[]{tn,tr}.All(m=>SameRouteProperties(source,m,input)&&Eq(m.GetFloat(control),0));
      }
@@ -155,7 +194,7 @@ public static partial class NativeMipValidation {
      row.source_words_unchanged=words.SequenceEqual(source.shaderKeywords.OrderBy(x=>x));
      row.source_properties_unchanged=new[]{routedOff,routedOn,explicitOff,explicitOn}.All(m=>SameRouteProperties(source,m,input));
      row.phase="postconditions";
-     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==(tap?30:16)&&(!tap||(row.tap_properties_unchanged&&row.tap_native_phase=="complete"&&row.tap_raw_phase=="complete")));
+     Need(row.streams_preserved&&row.fixture_unchanged&&row.source_words_unchanged&&row.source_properties_unchanged&&row.submissions==(row.perspective?42+(JsonUtility.FromJson<ProjectionMeta>(File.ReadAllText(Path.Combine(root,"GTDepthTapSource.json"))).source_zparams_float4_join?1:0):tap?30:16)&&(!row.perspective||row.projection_completed)&&(!tap||(row.tap_properties_unchanged&&row.tap_native_phase=="complete"&&row.tap_raw_phase=="complete")));
      row.complete=true;row.phase="complete";
    }catch(Exception e){row.failure_category=e.GetType().Name;}
    finally{

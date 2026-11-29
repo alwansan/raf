@@ -29,7 +29,7 @@ def insert(body,edits):
         inverse=inverse[:i]+inverse[i+len(v):]
     need(inverse==body,"tap_edit_inverse")
     return out
-def instrument(body):
+def instrument(body,projection=False,zparam=False):
     need(MODE not in body and "gt_depth_tap_" not in body and "GTDepthTapCapture" not in body,"tap_name_collision")
     code=mask_noncode(body)
     decl=re.findall(r"(?m)^Texture2D(?:\s*<\s*(float(?:[1-4])?)\s*>)?\s+_CameraDepthTexture\s*;",code)
@@ -54,6 +54,11 @@ def instrument(body):
               +"gt_depth_tap_sample="+lane+";gt_depth_tap_hit=1.0;return v;}\n")
     finish=("\nif ("+MODE+"==1.0 || "+MODE+"==4.0 || "+MODE+"==5.0) "+lhs+
             "=gt_depth_tap_hit>0.5?float4(gt_depth_tap_sample,0.375,0.625,1.0):float4(0.25,0.5,0.75,1.0);\n")
+    if projection:
+        decltext=decltext.replace("static float gt_depth_tap_sample;","float _GTParticleDepthTapValue;\nstatic float gt_depth_tap_sample;",1)
+        decltext=once(decltext,"gt_depth_tap_sample="+lane+";","if ("+MODE+"==6.0 || "+MODE+"==7.0) "+lane+"=_GTParticleDepthTapValue;\ngt_depth_tap_sample="+lane+";")
+        finish=once(finish,MODE+"==5.0)",MODE+"==5.0 || "+MODE+"==7.0)")
+        if zparam:finish+="if ("+MODE+"==8.0) "+lhs+"=_ZBufferParams;\n"
     # Preserve original Unity pragma placement; glslang strips pragmas.
     pragma=list(re.finditer(r"(?m)^#pragma [^\n]*\n",code))
     declpos=pragma[-1].end() if pragma else 0
@@ -62,15 +67,16 @@ def instrument(body):
                          (pos,finish),(call.start(),"GTDepthTapCapture("),(end,")")])
     return result,dict(sample_sites=1,typed_sample_width=1 if kind in ("float","float1") else int(kind[-1]),first_lane_intervention=True,reversible_body_edits=True)
 
-def shaders(source):
+def shaders(source,projection=False,zparam=False):
     prefix,body=source.split("HLSLPROGRAM\n",1)
     program,suffix=body.split("\nENDHLSL",1)
-    new,meta=instrument(program)
+    new,meta=instrument(program,projection,zparam)
     name=re.match(r'^Shader "[^"\n]+"',prefix)
     need(name is not None,"tap_shader_name")
     prop="Properties {"
     # Change only shader identity, added diagnostic control, and instrumentation.
     prefix=once(prefix,prop,prop+"\n"+MODE+' ("GT depth tap mode", Float) = 0\n')
+    if projection:prefix=once(prefix,prop,prop+'\n_GTParticleDepthTapValue ("GT depth numeric value", Float) = 0\n')
     native=once(prefix,name[0],'Shader "Hidden/GTParticleDepthTapNative"')
     raw=once(native,'Shader "Hidden/GTParticleDepthTapNative"','Shader "Hidden/GTParticleDepthTapRaw"')
     # Only unblended diagnostic shader changes fixed function blend and mask.
@@ -83,14 +89,24 @@ def stage(private,project,rows,switches,sources):
     si=switches.index("SOFTPARTICLES_ON");ii=switches.index("INSTANCING_ON")
     selected=[(r,s) for r,s in zip(rows,sources,strict=True) if r["bits"][si]==1 and r["bits"][ii]==0]
     need(len(selected)==1,"tap_soft_route")
-    row,source=selected[0];native,raw,meta=shaders(source)
+    row,source=selected[0]
+    projection=__import__("os").environ.get("GT_PARTICLE_DEPTH_PROJECTION")=="1"
+    zparam=False
+    if projection:
+        import json
+        fs=[x for x in json.loads((private/str(row["index"])/"original-private-parameter-records.json").read_text())["stage_records"] if x["stage"]==0]
+        need(len(fs)==1,"projection_source_stage")
+        members=[m for cb in fs[0]["source_constant_buffer_layouts"] for m in cb["members"] if m["name"]=="_ZBufferParams"]
+        declarations=re.findall(r"(?m)^float4\s+_ZBufferParams\s*(?::\s*packoffset\([^)]*\))?\s*;",mask_noncode(source))
+        zparam=(len(members)==1 and len(declarations)==1 and members[0]["type"]==0 and members[0]["columns"]==4 and not members[0]["matrix"] and not members[0]["array_size"])
+    native,raw,meta=shaders(source,projection,zparam)
     verify_entrypoints(native,private,routes=[[[]]])
     verify_entrypoints(raw,private,routes=[[[]]])
     folder=project/"Assets/GTKeywordDiagnostic"
     (folder/"depth-tap-native.shader").write_text(native)
     (folder/"depth-tap-raw.shader").write_text(raw)
     import json
-    result=dict(index=row["index"],**meta,compiled_entries=4)
+    result=dict(index=row["index"],**meta,compiled_entries=4,projection=projection,source_zparams_float4_join=zparam)
     (project/"GTDepthTapSource.json").write_text(json.dumps(result,sort_keys=True)+"\n")
     print("GT_PARTICLE108_DEPTH_TAP_SOURCE "+json.dumps(result,sort_keys=True))
 

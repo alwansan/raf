@@ -16,6 +16,13 @@ float4 gt_fs_main(float4 p:SV_POSITION):SV_Target0 {
         self.assertIn("GTDepthTapCapture(_CameraDepthTexture.Sample(s,p.xy))",out)
         self.assertIn("v.x=",out)
         self.assertIn("gt_depth_tap_hit>0.5",out)
+    def test_numeric_injection_and_source_uniform_opt_in(self):
+        body="#pragma target 5.0\n"+self.body()
+        out,_=t.instrument(body,projection=True,zparam=True)
+        self.assertTrue(out.startswith("#pragma target 5.0\n"))
+        self.assertIn("v.x=_GTParticleDepthTapValue",out)
+        self.assertIn("==7.0)",out)
+        self.assertIn("=_ZBufferParams;",out)
     def test_scalar(self):
         out,m=t.instrument(self.body().replace("Texture2D<float4>","Texture2D<float>"))
         self.assertEqual(m["typed_sample_width"],1)

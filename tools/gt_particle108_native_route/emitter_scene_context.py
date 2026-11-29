@@ -179,6 +179,7 @@ def observe(original, manifest, out):
     out["source_quality"] = quality_context(quality[0].read_typetree(check_read=False) if quality else {})
     out["phase"] = "source_scene_hierarchy_camera_context"
     counts = Counter()
+    projections=[]
     for owner in sorted({key[0] for key in rows}):
         verify_source(data / owner, PIN[owner])
         scene = load(owner, PIN[owner])
@@ -203,6 +204,11 @@ def observe(original, manifest, out):
             cameras.append((cam, active))
         counts["source_scenes_with_selected_emitters"] += 1
         counts["scene_camera_components"] += len(cameras)
+        if __import__("os").environ.get("GT_PARTICLE_DEPTH_PROJECTION")=="1":
+            from tools.gt_particle108_native_route.depth_projection import source_projection
+            for cam,cam_active in cameras:
+                eligible=sum(camera_candidate(cam,cam_active,read(row["go_key"][1],"GameObject")["m_Layer"])[0]=="eligible_layer" for (own,_),row in rows.items() if own==owner)
+                if eligible:projections.append(dict(eligible_emitters=eligible,**source_projection(cam)))
         for (own, rid), row in sorted(rows.items()):
             if own != owner:
                 continue
@@ -230,6 +236,7 @@ def observe(original, manifest, out):
             counts["emitters_with_multiple_layer_eligible_cameras"] += int(eligible > 1)
     need(counts["emitters_with_hierarchy"] == 12, "scene_context_coverage")
     out["counts"] = dict(counts)
+    out["eligible_camera_projection"]=projections
     out.update(status=STATUS, phase="complete", source_scene_context_observed=True)
 
 def main():
