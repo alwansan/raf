@@ -10,6 +10,9 @@ typedef struct {
     VkShaderModule vertex,fragment;
     VkPipelineLayout layout;
     VkPipeline pipeline;
+#ifdef QA_FFT_BLEND
+    VkPipeline no_blend;
+#endif
 } RasterStage;
 
 #define RASTER_FORMAT VK_FORMAT_R32G32B32A32_SFLOAT
@@ -20,6 +23,11 @@ static int make_raster(VkPhysicalDevice physical,VkDevice d,const VkPhysicalDevi
     VkFormatProperties fp;
     vkGetPhysicalDeviceFormatProperties(physical,RASTER_FORMAT,&fp);
     REQUIRE(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT);
+#ifdef QA_FFT_BLEND
+    printf("FFT_BLEND_CAP attachment=rgba32f blend=%u\n",
+           !!(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT));
+    REQUIRE(fp.optimalTilingFeatures&VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT);
+#endif
     VkImageFormatProperties ip;
     VK(vkGetPhysicalDeviceImageFormatProperties(physical,RASTER_FORMAT,VK_IMAGE_TYPE_2D,
         VK_IMAGE_TILING_OPTIMAL,RASTER_USAGE,0,&ip));
@@ -84,6 +92,15 @@ static int make_raster(VkPhysicalDevice physical,VkDevice d,const VkPhysicalDevi
         .rasterizationSamples=VK_SAMPLE_COUNT_1_BIT};
     VkPipelineColorBlendAttachmentState blend={.colorWriteMask=VK_COLOR_COMPONENT_R_BIT|VK_COLOR_COMPONENT_G_BIT|
         VK_COLOR_COMPONENT_B_BIT|VK_COLOR_COMPONENT_A_BIT};
+#ifdef QA_FFT_BLEND
+    blend.blendEnable=VK_TRUE;
+    blend.srcColorBlendFactor=VK_BLEND_FACTOR_SRC_ALPHA;
+    blend.dstColorBlendFactor=VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+    blend.colorBlendOp=VK_BLEND_OP_ADD;
+    blend.srcAlphaBlendFactor=VK_BLEND_FACTOR_ONE;
+    blend.dstAlphaBlendFactor=VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+    blend.alphaBlendOp=VK_BLEND_OP_ADD;
+#endif
     VkPipelineColorBlendStateCreateInfo bs={.sType=VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO,
         .attachmentCount=1,.pAttachments=&blend};
     VkGraphicsPipelineCreateInfo gp={.sType=VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO,
@@ -91,25 +108,42 @@ static int make_raster(VkPhysicalDevice physical,VkDevice d,const VkPhysicalDevi
         .pViewportState=&vs,.pRasterizationState=&rs,.pMultisampleState=&ms,
         .pColorBlendState=&bs,.layout=s->layout,.renderPass=s->pass,.basePipelineIndex=-1};
     VK(vkCreateGraphicsPipelines(d,VK_NULL_HANDLE,1,&gp,NULL,&s->pipeline));
+#ifdef QA_FFT_BLEND
+    // Identical shader, attachment, sampler and geometry; only blendEnable changes.
+    blend.blendEnable=VK_FALSE;
+    VK(vkCreateGraphicsPipelines(d,VK_NULL_HANDLE,1,&gp,NULL,&s->no_blend));
+#endif
     return 0;
 }
 
 static void record_raster(VkCommandBuffer cb,const RasterStage *s,VkImage source,VkBuffer buf,uint32_t frame) {
-    if(frame<2){
+    int draw=frame<2;
+#ifdef QA_FFT_BLEND
+    draw=frame!=2;
+#endif
+    if(draw){
         barrier(cb,source,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_ACCESS_SHADER_WRITE_BIT|VK_ACCESS_TRANSFER_READ_BIT,VK_ACCESS_SHADER_READ_BIT,
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT|VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
+            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT|VK_PIPELINE_STAGE_TRANSFER_BIT|VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
     }
     barrier(cb,s->out.image,frame?VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL:VK_IMAGE_LAYOUT_UNDEFINED,
-        VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,frame?VK_ACCESS_TRANSFER_READ_BIT:0,VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+        VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,frame?VK_ACCESS_TRANSFER_READ_BIT:0,VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT|VK_ACCESS_COLOR_ATTACHMENT_READ_BIT,
         frame?VK_PIPELINE_STAGE_TRANSFER_BIT:VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
+#ifdef QA_FFT_BLEND
+    VkClearValue clear={.color={.float32={0.125f,0.25f,0.5f,0.5f}}};
+#else
     VkClearValue clear={.color={.float32={-123,-123,-123,-123}}};
+#endif
     VkRenderPassBeginInfo bi={.sType=VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
         .renderPass=s->pass,.framebuffer=s->framebuffer,.renderArea={.extent={4,4}},
         .clearValueCount=1,.pClearValues=&clear};
     vkCmdBeginRenderPass(cb,&bi,VK_SUBPASS_CONTENTS_INLINE);
-    if(frame<2){
+    if(draw){
+#ifdef QA_FFT_BLEND
+        vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_GRAPHICS,frame==3?s->no_blend:s->pipeline);
+#else
         vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_GRAPHICS,s->pipeline);
+#endif
         vkCmdBindDescriptorSets(cb,VK_PIPELINE_BIND_POINT_GRAPHICS,s->layout,0,1,&s->set,0,NULL);
         vkCmdDraw(cb,3,1,0,0);
     }
@@ -125,9 +159,23 @@ static void record_raster(VkCommandBuffer cb,const RasterStage *s,VkImage source
 static int raster_bad(const unsigned char *p,int mode) {
     int bad=0;
     for(int i=0;i<16;i++){
+#ifdef QA_FFT_BLEND
+        const float opacity[4]={0,0.25f,0.5f,1};
+        const float background[4]={0.125f,0.25f,0.5f,0.5f};
+        const float *v=sample_expected[0][mode==1||mode==3][i];
+        float a=opacity[i%4];
+        float expected[4]={v[0]/256.f+0.5f,v[1]/256.f+0.5f,(float)(i+1)/32.f,a};
+        if(mode==2){
+            memcpy(expected,background,sizeof(expected));
+        }else if(mode!=3){
+            for(int k=0;k<3;k++)expected[k]=a*expected[k]+(1-a)*background[k];
+            expected[3]=a+(1-a)*background[3];
+        }
+#else
         float expected[4]={sample_expected[0][mode==1][i][0],
                            sample_expected[0][mode==1][i][1],(float)i,1};
         if(mode==2)for(int k=0;k<4;k++)expected[k]=-123.f;
+#endif
         int mismatch=0;
         for(int k=0;k<4;k++){
             float value=scalar(p,4*i+k,0);
@@ -140,6 +188,9 @@ static int raster_bad(const unsigned char *p,int mode) {
 
 static void destroy_raster(VkDevice d,RasterStage *s) {
     vkDestroyPipeline(d,s->pipeline,NULL);
+#ifdef QA_FFT_BLEND
+    vkDestroyPipeline(d,s->no_blend,NULL);
+#endif
     vkDestroyShaderModule(d,s->fragment,NULL);vkDestroyShaderModule(d,s->vertex,NULL);
     vkDestroyPipelineLayout(d,s->layout,NULL);
     vkDestroyDescriptorPool(d,s->pool,NULL);vkDestroyDescriptorSetLayout(d,s->ds,NULL);

@@ -25,7 +25,11 @@
 #include "fft_sample_spirv.h"
 #define IMAGE_USAGE (VK_IMAGE_USAGE_STORAGE_BIT|VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT|VK_IMAGE_USAGE_SAMPLED_BIT)
 #ifdef QA_FFT_RASTER
+#ifdef QA_FFT_BLEND
+#define READBACK_SIZE 2304
+#else
 #define READBACK_SIZE 2048
+#endif
 #else
 #define READBACK_SIZE 1280
 #endif
@@ -251,6 +255,9 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     }
 #ifdef QA_FFT_RASTER
     record_raster(cb,&raster,b.image,buf,2);
+#ifdef QA_FFT_BLEND
+    record_raster(cb,&raster,b.image,buf,3);
+#endif
 #endif
     barrier(cb,a.image,VK_IMAGE_LAYOUT_GENERAL,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -282,6 +289,10 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     int raster_normal=raster_bad(p+1280,0),raster_control=raster_bad(p+1536,1);
     int raster_propagated=raster_bad(p+1536,0),raster_clear=raster_bad(p+1792,2);
     int raster_no_draw_rejected=raster_bad(p+1792,0);
+#ifdef QA_FFT_BLEND
+    int unblended_bad=raster_bad(p+2048,3),unblended_rejected=raster_bad(p+2048,1);
+    printf("FFT_BLEND_DISABLED_CONTROL source=%s unblended_bad=%d rejected_as_blended=%d\n",name,unblended_bad,unblended_rejected);
+#endif
     printf("FFT_RASTER_READBACK source=%s normal_bad=%d control_bad=%d propagated=%d no_draw_bad=%d no_draw_rejected=%d\n",
         name,raster_normal,raster_control,raster_propagated,raster_clear,raster_no_draw_rejected);
 #endif
@@ -303,8 +314,14 @@ static int run_format(VkPhysicalDevice physical,VkDevice d,VkQueue q,uint32_t fa
     printf("FFT_SAMPLE_PASS format=%s normal_pixels=16 control_pixels=16 propagated_sentinel=4\n",name);
 #endif
 #ifdef QA_FFT_RASTER
+#ifdef QA_FFT_BLEND
+    REQUIRE(!raster_normal&&!raster_control&&raster_propagated==4&&!raster_clear&&raster_no_draw_rejected==12);
+    REQUIRE(!unblended_bad&&unblended_rejected==12);
+    printf("FFT_BLEND_PASS source=%s attachment=rgba32f blended_pixels=16 control_pixels=16 no_draw_rejected=12 blend_disabled_rejected=12 propagated_sentinel=4\n",name);
+#else
     REQUIRE(!raster_normal&&!raster_control&&raster_propagated==4&&!raster_clear&&raster_no_draw_rejected==16);
     printf("FFT_RASTER_PASS source=%s attachment=rgba32f drawn_pixels=16 control_pixels=16 no_draw_pixels=16 propagated_sentinel=4\n",name);
+#endif
 #endif
     printf("COMPUTE_FORMAT_PASS format=%s first_pixels=16 second_pixels=16 control_pixels=16 sentinel=1\n",name);return 0;
 }
