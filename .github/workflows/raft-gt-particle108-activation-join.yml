@@ -1,0 +1,93 @@
+name: GT Particle108 original activation receiver source join (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-particle108-activation-join.yml'
+      - 'tools/gt_particle108_native_route/activation_join.py'
+      - 'tools/gt_particle108_native_route/test_activation_join.py'
+      - 'tools/gt_particle108_native_route/managed_activation_join/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gt-particle108-activation-join-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  activation-source-join:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tests
+            android-port/Experiments/ExportLineage
+            tools/gt_skybox_binding_calibration
+            tools/gt_skybox_actual_abi
+            tools/gt_particle108_redirect_target
+            tools/gt_particle108_native_mips
+            tools/gt_particle108_native_import
+            tools/gt_particle108_native_route
+            clients/GT/sessions/20261128-particle108-native-route/actual-46270762231.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Source-free strict activation shape and scope controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m py_compile tools/gt_particle108_native_route/activation_join.py tools/gt_particle108_native_route/test_activation_join.py
+          python3 -B -m unittest discover -s tools/gt_particle108_native_route -p test_activation_join.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('clients/GT/sessions/20261128-particle108-native-route/actual-46270762231.json').read_text())
+          assert p['run_id']==46270762231 and p['conclusion']=='success'
+          assert p['ancillary_source_scene_context']['source_observation']['counts']['emitter_hierarchy_inactive']==12
+          assert p['limits']['original_hierarchy_natural_activation_verified'] is False
+          PY
+          dotnet publish tools/gt_particle108_native_route/managed_activation_join/ActivationJoin.csproj -c Release --self-contained false -o "$RUNNER_TEMP/particle108-activation"
+          dotnet "$RUNNER_TEMP/particle108-activation/ActivationJoin.dll" --selftest
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Stage SHA-authenticated original scene MonoScript and managed providers
+        run: |
+          set -euo pipefail
+          install -d -m 0700 "$RUNNER_TEMP/particle108-activation-original"
+          python3 -B -m tools.gt_particle108_native_route.camera_caller_join stage --repo zip2-original --original "$RUNNER_TEMP/particle108-activation-original"
+      - name: Join static typed SetActive and Play receivers to exact source emitter and parent hierarchy
+        run: |
+          set -euo pipefail
+          umask 077
+          dotnet "$RUNNER_TEMP/particle108-activation/ActivationJoin.dll" \
+            "$RUNNER_TEMP/particle108-activation-original/Raft_Data/Managed/Assembly-CSharp.dll" "$RUNNER_TEMP/particle108-activation-private.json"
+          python3 -B -m tools.gt_particle108_native_route.activation_join \
+            --original "$RUNNER_TEMP/particle108-activation-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --private "$RUNNER_TEMP/particle108-activation-private.json" --out "$RUNNER_TEMP/particle108-activation-safe.json"
+      - name: Clean private source and rows
+        if: always()
+        run: rm -rf -- zip2-original "$RUNNER_TEMP/particle108-activation-original" "$RUNNER_TEMP/particle108-activation-private.json"
+      - name: Publish only safe aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: particle108-activation-join-safe
+          path: ${{ runner.temp }}/particle108-activation-safe.json
+          if-no-files-found: error
+          retention-days: 7
