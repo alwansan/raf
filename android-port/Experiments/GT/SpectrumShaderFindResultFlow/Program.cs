@@ -449,6 +449,7 @@ internal static class Program
         int sourceMaterialIntraBlockLocalStores=0;
         int sourceMaterialSourceTracesReachedBranch=0;
         int sourceMaterialSourceTracesStoppedUnsupported=0;
+        var sourceSpectrumPassHits=new Dictionary<(MethodDefinition,int),string>();
         if(source.Local is not null)
         {
             var il=source.Method.Body.Instructions;
@@ -723,6 +724,12 @@ internal static class Program
                     // same straight-line CIL region; method co-presence alone
                     // must NOT turn into a purported Graphics argument.
                     var flow = OriginalMaterialCallFlow.Trace(method,j);
+                    foreach(var hit in SpectrumBlitPassFlow.Trace(method,j)) {
+                        var key=(method,hit.Index);
+                        if(sourceSpectrumPassHits.TryGetValue(key,out var prior) && prior!=hit.Category)
+                            throw new InvalidOperationException("source_pass_category_conflict");
+                        sourceSpectrumPassHits[key]=hit.Category;
+                    }
                     sourceMaterialSourceToGraphicsTypedArgs += flow.GraphicsMaterialArguments;
                     sourceMaterialSourceToGraphicsBlitTypedArgs += flow.GraphicsBlitMaterialArguments;
                     sourceMaterialSourceToGraphicsOtherTypedArgs += flow.GraphicsOtherMaterialArguments;
@@ -860,6 +867,9 @@ internal static class Program
             original_dynamic_Spectrum_Material_intra_block_trace_branch_boundaries=sourceMaterialSourceTracesReachedBranch,
             original_dynamic_Spectrum_Material_intra_block_trace_unsupported=sourceMaterialSourceTracesStoppedUnsupported,
             original_dynamic_Spectrum_Material_intra_block_typed_argument_not_runtime_or_GPU_proof=true,
+            original_spectrum_strict_blit_pass_distinct_calls=sourceSpectrumPassHits.Count,
+            original_spectrum_strict_blit_pass_categories=sourceSpectrumPassHits.Values.GroupBy(x=>x).ToDictionary(x=>x.Key,x=>x.Count()),
+            original_spectrum_strict_blit_pass_runtime_verified=false,
             original_dynamic_Spectrum_Material_field_reader_calls_not_auto_render_proof=true,
             source_local_cfg_original_Shader_material_constructor_direct_arg_source_identity_proven=localCfgOwnCtorMaterialDirectLastShaderArgument>0,
             source_local_cfg_next_own_ctor_Unity_Material_set_shader_calls=localCfgOwnCtorUnityMaterialShaderSetterCalls,
@@ -938,6 +948,7 @@ internal static class Program
            SafeShaderLocalConsumer(nonShader,0)!="additional_stack_operand_pending")
             throw new InvalidOperationException("synthetic_source_shader_consumer_guard_failed");
         OriginalMaterialCallFlow.SelfTest();
+        SpectrumBlitPassFlow.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 
@@ -965,7 +976,7 @@ internal static class Program
             using var asm=AssemblyDefinition.ReadAssembly(dll.FullName,
                 new ReaderParameters{InMemory=true,ReadSymbols=false});
             string report=JsonSerializer.Serialize(Scan(asm,target));
-            if(report.Length>8192)throw new InvalidOperationException();
+            if(report.Length>16384)throw new InvalidOperationException();
             File.WriteAllText(output.FullName,report+"\n");
             Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SAFE "+report);
             return 0;

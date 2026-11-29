@@ -105,6 +105,13 @@ jobs:
           assert d['original_dynamic_Spectrum_Material_intra_block_exact_typed_Graphics_other_material_args']==0
           assert d['original_dynamic_Spectrum_Material_intra_block_trace_unsupported']==0
           assert d['original_dynamic_Spectrum_Material_intra_block_typed_argument_not_runtime_or_GPU_proof'] is True
+          n=d['original_spectrum_strict_blit_pass_distinct_calls']
+          c=d['original_spectrum_strict_blit_pass_categories']
+          allowed={'implicit_overload','explicit_unknown','explicit_all_passes','explicit_out_of_range','unrecognized_overload'}|{f'pass_{i}' for i in range(7)}
+          assert type(n) is int and 0<=n<=7
+          assert set(c)<=allowed and all(type(v) is int and v>0 for v in c.values()) and sum(c.values())==n
+          assert d['original_spectrum_strict_blit_pass_runtime_verified'] is False
+          print('GT_SPECTRUM_BLIT_PASS_OPERANDS_SAFE',json.dumps({'distinct_calls':n,'prior_material_operand_calls':7,'categories':c,'runtime_verified':False},sort_keys=True))
           assert d['actual_Unity_Shader_Find_executed'] is False
           assert d['Adreno_water_pixels_verified'] is False
           assert d['original_identifier_and_IL_exported'] is False
