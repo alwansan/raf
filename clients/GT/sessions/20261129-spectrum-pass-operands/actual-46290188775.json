@@ -1,0 +1,784 @@
+{
+  "run_id": 46290188775,
+  "execution_head": "150e5be3188415609bc33e3a9922b6af9f5dba4e",
+  "conclusion": "success_diagnostic_full_raster",
+  "runner_guard": 46290188704,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46290188706,
+  "plan_guard_conclusion": "success",
+  "controls_per_job": 16,
+  "rows": 56,
+  "pixel_reads": 8680,
+  "full_coverage_arms": [
+    "builtin_columns",
+    "semantic_builtin_columns"
+  ],
+  "column_full_rows": 16,
+  "row_orientation_partial_rows": 16,
+  "default_or_semantic_only_zero_rows": 16,
+  "authored_control_full_rows": 8,
+  "source_input_signature_joined": true,
+  "observations": [
+    {
+      "job": 141431810487,
+      "variant": 0,
+      "conclusion": "success",
+      "stage": {
+        "authored_constant_fragment_only": true,
+        "builtin_matrix_orientation_hypotheses": 2,
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "generated_array_name_not_used": true,
+        "original_game_runtime_verified": false,
+        "original_render_state_retained": true,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "matrix_read_counts": {
+              "columns": [
+                4,
+                4
+              ],
+              "rows": [
+                4,
+                4
+              ]
+            },
+            "pass": 2,
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ],
+            "source_input_semantics_joined": 2
+          },
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "matrix_read_counts": {
+              "columns": [
+                4,
+                4
+              ],
+              "rows": [
+                4,
+                4
+              ]
+            },
+            "pass": 5,
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ],
+            "source_input_semantics_joined": 2
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_BUILTIN_VERTEX_CANDIDATES_STAGED",
+        "variant": 0
+      },
+      "verified": {
+        "status": "PRIVATE_BUILTIN_VERTEX_RASTER_OBSERVATION",
+        "run_id": "46290188775-1-150e5be3188415609bc33e3a9922b6af9f5dba4e",
+        "variant": 0,
+        "row_count": 28,
+        "pixel_reads": 4340,
+        "rows": [
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          }
+        ],
+        "full_coverage_arms": [
+          "builtin_columns",
+          "semantic_builtin_columns"
+        ],
+        "authored_constant_fragment_only": true,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "1e27d1822712f3a3416ce075fef3169e4977746da6cbde976c95b11a13c2b847"
+      },
+      "artifact": {
+        "id": 15322070861,
+        "size_bytes": 2166,
+        "github_reported_digest": "sha256:0f945538ab76d91289c27668d3bd1340b335fa5d2f745a23eb700b96d3601fe7",
+        "independent_zip_download": false
+      }
+    },
+    {
+      "job": 141432742337,
+      "variant": 1,
+      "conclusion": "success",
+      "stage": {
+        "authored_constant_fragment_only": true,
+        "builtin_matrix_orientation_hypotheses": 2,
+        "dxbc_dcl_spirv_hlsl_numeric_slot_extent_joined": true,
+        "exact_retranslation_after_reversible_aliases": true,
+        "generated_array_name_not_used": true,
+        "original_game_runtime_verified": false,
+        "original_render_state_retained": true,
+        "original_runtime_cb_binding_proven": false,
+        "passes": [
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "matrix_read_counts": {
+              "columns": [
+                4,
+                4
+              ],
+              "rows": [
+                4,
+                4
+              ]
+            },
+            "pass": 2,
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ],
+            "source_input_semantics_joined": 2
+          },
+          {
+            "bank_counts": [
+              4,
+              4,
+              21
+            ],
+            "matrix_read_counts": {
+              "columns": [
+                4,
+                4
+              ],
+              "rows": [
+                4,
+                4
+              ]
+            },
+            "pass": 5,
+            "source_allocation_bytes": [
+              112,
+              176,
+              368
+            ],
+            "source_input_semantics_joined": 2
+          }
+        ],
+        "source_dxbc_packet_authenticated": true,
+        "source_matrix_offsets_diagnostic_interpretation_only": true,
+        "source_slot_name_registry_joined": true,
+        "status": "PRIVATE_BUILTIN_VERTEX_CANDIDATES_STAGED",
+        "variant": 1
+      },
+      "verified": {
+        "status": "PRIVATE_BUILTIN_VERTEX_RASTER_OBSERVATION",
+        "run_id": "46290188775-1-150e5be3188415609bc33e3a9922b6af9f5dba4e",
+        "variant": 1,
+        "row_count": 28,
+        "pixel_reads": 4340,
+        "rows": [
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 2,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 64,
+            "constant_pixels": 64,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 16,
+            "constant_pixels": 16,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 8,
+            "height": 8,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "authored_control",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "default",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_columns",
+            "status": "OBSERVED",
+            "changed_pixels": 91,
+            "constant_pixels": 91,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_builtin_rows",
+            "status": "OBSERVED",
+            "changed_pixels": 28,
+            "constant_pixels": 28,
+            "other_pixels": 0
+          },
+          {
+            "pass": 5,
+            "width": 13,
+            "height": 7,
+            "arm": "semantic_only",
+            "status": "OBSERVED",
+            "changed_pixels": 0,
+            "constant_pixels": 0,
+            "other_pixels": 0
+          }
+        ],
+        "full_coverage_arms": [
+          "builtin_columns",
+          "semantic_builtin_columns"
+        ],
+        "authored_constant_fragment_only": true,
+        "original_fragment_executed": false,
+        "original_game_runtime_verified": false,
+        "water_rendering_verified": false,
+        "android_device": false,
+        "production": false,
+        "XAPK": false,
+        "private_raw_sha256": "e67633969893329e4f314ffcb89d5d7e5d9adf3a596a4552dcc69ffab9e8aad0"
+      },
+      "artifact": {
+        "id": 15321887374,
+        "size_bytes": 2166,
+        "github_reported_digest": "sha256:1d7c959b327fc0a9a2da2934a096daaaffa08c4732d954bbef9a4e99b4678901",
+        "independent_zip_download": false
+      }
+    }
+  ],
+  "original_fragment_executed": false,
+  "original_runtime_material_CB_sampler_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
