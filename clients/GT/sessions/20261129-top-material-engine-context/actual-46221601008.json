@@ -1,0 +1,703 @@
+{
+  "run": 46221601008,
+  "job": 141217316048,
+  "head": "e131804e76e320d10878c1d4594f929e4c4263f8",
+  "conclusion": "success",
+  "guard_run": 46221601018,
+  "guard_conclusion": "success",
+  "source_free_controls": 12,
+  "stage": {
+    "XAPK": false,
+    "additional_source_pairs_recovered": 25,
+    "android_device": false,
+    "assembling_pass": 3,
+    "compiled_original_route_entries": 66,
+    "completed_pairs_in_pass": 4,
+    "completed_passes": 4,
+    "deferred_gate_entries_compiled": 16,
+    "distinct_paired_source_programs": 54,
+    "exact_full_candidate_unchanged": true,
+    "historical_route_receipt_verified": true,
+    "original_game_runtime_verified": false,
+    "original_game_scene": false,
+    "original_guid_preserved": true,
+    "original_material_bytes_preserved": true,
+    "original_pass_envelope_unchanged": true,
+    "original_passes": 4,
+    "original_shader_installation": false,
+    "original_stage_entries": 16,
+    "paired_routes": 8,
+    "phase": "deferred_complete",
+    "planned_captures": 1035,
+    "planned_projection_calibration_renders": 2,
+    "planned_renders": 207,
+    "planned_typed_clones": 2,
+    "planned_variant_admissions": 33,
+    "private_selector_free": true,
+    "production": false,
+    "same_export_stage_verified": true,
+    "source_deferred_pairs": 8,
+    "source_four_MRT_routes": 8,
+    "source_pairs": 33,
+    "source_pairs_reused": 8,
+    "source_properties": 35,
+    "status": "PREPARED_ONLY",
+    "unique_source_programs": 16,
+    "unmapped_discard_diagnostic_only": true,
+    "vertex_only_routes_retained": 8,
+    "white_mesh_repair_verified": false
+  },
+  "report": {
+    "XAPK": false,
+    "actual_deferred_GBuffer_verified": true,
+    "actual_deferred_final_color_visible": true,
+    "actual_deferred_route_selection_verified": true,
+    "android_device": false,
+    "counts": {
+      "matched_deferred_route_views": 9,
+      "positive_marker_views": 9,
+      "repeat_exact_views": 9,
+      "restored_context_views": 3,
+      "source_GBuffer_views": 9,
+      "source_final_visible_views": 9,
+      "source_gate_identity_views": 9,
+      "source_meter_normal_exact_views": 9,
+      "stable_clear_views": 9
+    },
+    "editor_controls": {
+      "GBuffer_copies_per_render": 4,
+      "actual_deferred_path_all_renders": true,
+      "calibration_renders": 2,
+      "captures": 1035,
+      "last_actual_path": "DeferredShading",
+      "non_deferred_renders": 0,
+      "orthographic_control_path": "Forward",
+      "perspective_control_path": "DeferredShading",
+      "phase": "complete",
+      "renders": 207,
+      "shader_errors": 0,
+      "source_guid_identity": true,
+      "source_instancing": true,
+      "source_material_unchanged": true,
+      "supported_render_target_count": 8,
+      "typed_clones": 2,
+      "unchanged_material_keywords": true
+    },
+    "editor_exit_code": 0,
+    "editor_phase": "complete",
+    "editor_progress": {
+      "GBuffer_copies_per_render": 4,
+      "actual_deferred_path_all_renders": true,
+      "calibration_renders": 2,
+      "captures": 1035,
+      "last_actual_path": "DeferredShading",
+      "non_deferred_renders": 0,
+      "orthographic_control_path": "Forward",
+      "perspective_control_path": "DeferredShading",
+      "phase": "complete",
+      "renders": 207,
+      "shader_errors": 0,
+      "source_guid_identity": true,
+      "source_instancing": true,
+      "source_material_unchanged": true,
+      "supported_render_target_count": 8,
+      "typed_clones": 2,
+      "unchanged_material_keywords": true
+    },
+    "invalid_capture_extents": {},
+    "observations": [
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "baseline",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1696,
+            "g1": 1696,
+            "g2": 1696,
+            "g3": 1696
+          },
+          "status": "observed",
+          "union_pixels": 1696
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 0
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "baseline",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1388,
+            "g1": 1388,
+            "g2": 1388,
+            "g3": 1388
+          },
+          "status": "observed",
+          "union_pixels": 1388
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 1
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "baseline",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 2954,
+            "g1": 2954,
+            "g2": 2954,
+            "g3": 2954
+          },
+          "status": "observed",
+          "union_pixels": 2954
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 2
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "lightmap",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1696,
+            "g1": 1696,
+            "g2": 1696,
+            "g3": 1696
+          },
+          "status": "observed",
+          "union_pixels": 1696
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 0
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "lightmap",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1388,
+            "g1": 1388,
+            "g2": 1388,
+            "g3": 1388
+          },
+          "status": "observed",
+          "union_pixels": 1388
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 1
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": null,
+        "scenario": "lightmap",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 2954,
+            "g1": 2954,
+            "g2": 2954,
+            "g3": 2954
+          },
+          "status": "observed",
+          "union_pixels": 2954
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 2
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1696,
+              "g1": 1696,
+              "g2": 1696,
+              "g3": 1696
+            },
+            "status": "observed",
+            "union_pixels": 1696
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": true,
+        "scenario": "restored",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1696,
+            "g1": 1696,
+            "g2": 1696,
+            "g3": 1696
+          },
+          "status": "observed",
+          "union_pixels": 1696
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 0
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 1388,
+              "g1": 1388,
+              "g2": 1388,
+              "g3": 1388
+            },
+            "status": "observed",
+            "union_pixels": 1388
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": true,
+        "scenario": "restored",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 1388,
+            "g1": 1388,
+            "g2": 1388,
+            "g3": 1388
+          },
+          "status": "observed",
+          "union_pixels": 1388
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 1
+      },
+      {
+        "clear_repeat": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "final_visible": true,
+        "marker": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "matched_source_route": true,
+        "meter": {
+          "coverage": {
+            "changed_pixels_by_plane": {
+              "g0": 2954,
+              "g1": 2954,
+              "g2": 2954,
+              "g3": 2954
+            },
+            "status": "observed",
+            "union_pixels": 2954
+          },
+          "other_count": 0,
+          "removed_count": 1,
+          "repeat_exact": true,
+          "unchanged_count": 7
+        },
+        "restored_context": true,
+        "scenario": "restored",
+        "source_coverage": {
+          "changed_pixels_by_plane": {
+            "g0": 2954,
+            "g1": 2954,
+            "g2": 2954,
+            "g3": 2954
+          },
+          "status": "observed",
+          "union_pixels": 2954
+        },
+        "source_meter_normal": {
+          "final": "exact",
+          "g0": "exact",
+          "g1": "exact",
+          "g2": "exact",
+          "g3": "exact"
+        },
+        "view": 2
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "phase": "complete",
+    "production": false,
+    "projection_control_verified": true,
+    "same_export_import_flags": {
+      "all_four_nonnull_type2": true,
+      "all_material_YAML_unchanged": true,
+      "all_six_serialized_UV_type2": true,
+      "array_identity": true,
+      "array_raw_bytes_match": true,
+      "array_sampler_match": true,
+      "material_shader_identity": true,
+      "mesh_descriptor_match": true,
+      "mesh_identity": true,
+      "mesh_index_bytes_match": true,
+      "mesh_vertex_bytes_match": true,
+      "reference_controls_expected": true,
+      "shader_identity": true,
+      "shader_supported": true
+    },
+    "source_context_routes_stable": true,
+    "source_lightmap_route_changed": true,
+    "source_route_restored": true,
+    "status": "OBSERVED_ISOLATED_DEFERRED_GBUFFER_AND_ROUTE",
+    "white_mesh_repair_verified": false
+  }
+}
