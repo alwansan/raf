@@ -48,6 +48,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_t3_smoke34_sameexport_shaderlab.py' -v
           python3 -m unittest discover -s tests -p 'test_t3_original_smoke34_pass_probe.py' -v
           python3 -m unittest discover -s tests -p 'test_t3_particle108_shaderlab_export_quality.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_stage_particle_nonexportable_trace.py' -v
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
 
       - uses: actions/setup-dotnet@v4
@@ -72,19 +73,24 @@ jobs:
           python3 -m scripts.b21_stage_light_lineage \
             --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
             --destination "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineage.cs"
+          # The instrumenter authenticates the untouched W1 base, then edits
+          # the already-existing exact B21 composition in runner temp only.
           python3 -m scripts.t3_stage_particle_nonexportable_trace \
-            --base-helper "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineage.cs" \
-            --staged-helper "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineageNonexportable.cs" \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --staged-helper "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineage.cs" \
             --capture-collection-implementation
+          git diff --exit-code -- android-port/Experiments/ExportLineage
           python3 -m scripts.patch_export_lineage \
             --tool-source ar-host \
-            --helper "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineageNonexportable.cs"
+            --helper "$RUNNER_TEMP/gt-fire34-same-export-helper/RaftExportLineage.cs"
           if ! timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
             -c Release -p:PublishAot=false -p:PublishTrimmed=false \
             -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
             --self-contained false -o "$RUNNER_TEMP/gt-fire34-same-export-tool" \
             > "$RUNNER_TEMP/gt-fire34-same-export-private-tool-build.log" 2>&1; then
             echo "::error::Bounded public exporter helper compile failed; private log suppressed"
+            # Only public compiler error codes; no arbitrary log lines.
+            grep -oE "error (CS|NETSDK|NU|MSB)[0-9]{3,5}" "$RUNNER_TEMP/gt-fire34-same-export-private-tool-build.log" | sort | uniq -c || true
             exit 2
           fi
           dotnet "$RUNNER_TEMP/gt-fire34-same-export-tool/ExportLineage.dll" --probe-tool >/dev/null
