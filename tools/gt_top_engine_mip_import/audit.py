@@ -12,6 +12,7 @@ from tools.gt_top_engine_cohort_payload import mip_census as mip
 
 STATUS="OBSERVED_SELECTED_NATIVE_PNG_MIP_READBACK"
 TRANSACTION_STATUS="OBSERVED_SAVED_NATIVE_TEXTURE2D_REVERSIBLE_TRANSACTION"
+LINK_STATUS="OBSERVED_SAVED_NATIVE_TEXTURE2D_AND_EXACT_MATERIAL_PPTR_TRANSACTION"
 CLASSES=("bc1_color","bc3_color","bc3_normal")
 LIMIT=4096
 AUTHORED_SAMPLER=dict(filter_mode=0,aniso=1,mip_bias_bits=0,wrap_u=1,wrap_v=1,wrap_w=1)
@@ -100,6 +101,74 @@ def source_sampler(tree):
     return dict(filter_mode=values[0],aniso=values[1],mip_bias_bits=signed_binary32_transport(values[2]),
                 wrap_u=values[3],wrap_v=values[4],wrap_w=values[5])
 
+def saved_native_prior():
+    p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46370838625.json").read_text())
+    need(p["run"]==46370838625 and p["head"]=="5e536d3b8f54db31b1ff35f952ddbe78f1fcd1db" and p["artifact_digest_independently_verified"] is True and
+         p["status"]==TRANSACTION_STATUS and p["all_four_native_transactions_accepted"] is True and
+         p["source_mip_levels"]==30 and p["source_native_gpu_exact_samples"]==1407 and
+         p["lower_before_different_pixels"]==647 and p["lower_after_different_pixels"]==0 and
+         p["original_material_pointer_conversion_verified"] is False,"prior_saved_native_receipt")
+
+def patch_texture_pointer(raw,guid,file_id):
+    import re
+    need(type(raw) is bytes and type(guid) is str and re.fullmatch("[0-9a-f]{32}",guid) is not None and file_id==2800000,
+         "material_pointer_input")
+    pattern=rb"(?m)^([ \t]*m_Texture: \{fileID: 2800000, guid: "+guid.encode()+rb", type: )3(\}[ \t]*\r?)$"
+    fixed,n=re.subn(pattern,lambda m:m[1]+b"2"+m[2],raw)
+    need(n==1 and len(fixed)==len(raw) and sum(x!=y for x,y in zip(raw,fixed,strict=True))==1,"material_pointer_byte")
+    return fixed
+
+def stage_material_links(a,cfg,source,selected,weights,mats,trace,sg):
+    # Original material and dummy shader from this very export instance.
+    # The dummy is only the original serialized binding context, NOT an
+    # original shader implementation or a render proof.
+    from tools.gt_top_resource_closure import probe as resources
+    from tools.gt_top_engine_projected_cohort import audit as cohort
+    from scripts.gt_particle108_local_texture_document import strict_mapping
+    from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+    idx=resources.file_index(a.project,{g for g,_ in mats.values()}|{sg[0]})
+    def put(name,data):
+        p=a.private/name
+        if p.exists():need(p.read_bytes()==data,"material_blob_alias")
+        else:p.write_bytes(data)
+    def blob(path,prefix,asset_path,guid,fid):
+        raw=path.read_bytes();meta=path.with_name(path.name+".meta").read_bytes()
+        need(len(raw)>0 and len(raw)<=16*1024*1024 and 0<len(meta)<=256*1024,"material_blob_extent")
+        put(prefix+".bytes",raw);put(prefix+".meta.bytes",meta)
+        return dict(asset_path=asset_path,blob=prefix+".bytes",meta_blob=prefix+".meta.bytes",sha256=digest(raw),meta_sha256=digest(meta),guid=guid,file_id=fid)
+    sp=idx[sg[0]][0]
+    need(sp.suffix.lower()==".shader" and b"DummyShaderTextExporter" in sp.read_bytes(),"exported_dummy_shader_identity")
+    cfg["link_shader"]=blob(sp,"link-shader","Assets/GTLink/Shader/"+sp.name,sg[0],sg[1])
+    linked_materials={}
+    for item in cfg["items"]:
+        label=item["label"];key,_,exp=selected[label]
+        need(len(weights[(key,28)])==1,"selected_unique_material_owner")
+        matkey=next(iter(weights[(key,28)]));dest=mats[matkey];path=idx[dest[0]][0]
+        need(path.suffix.lower()==".mat" and dest[1]==2100000,"selected_material_native_id")
+        original=source.obj(matkey,"Material").read_typetree(check_read=False)
+        before=normalize_texenvs(original["m_SavedProperties"]["m_TexEnvs"])
+        body=resources.document(path,dest[1],21)
+        actual=strict_mapping(body)["Material"]
+        after=normalize_texenvs(actual["m_SavedProperties"]["m_TexEnvs"],exported=True)
+        matched=[]
+        for name in before:
+            status,edge=cohort.slot(before[name],after[name],matkey[0],dest[0],source,trace)
+            need(status in ("null_exact","typed_exact"),"selected_material_source_edge")
+            if edge is not None and edge[0]==key and edge[3]==28:
+                need(edge[1]==exp and edge[2]==3 and after[name][0]==(item["file_id"],item["guid"],3),"selected_material_pointer")
+                matched.append(name)
+        need(len(matched)==1 and before[matched[0]][1] is not None,"selected_material_slot_population")
+        name=matched[0];raw=path.read_bytes();fixed=patch_texture_pointer(raw,item["guid"],item["file_id"])
+        # Exact source/serialized UV and property identity already proved;
+        # one changed ASCII byte means every other material byte is retained.
+        n=linked_materials.setdefault(dest,len(linked_materials))
+        m=blob(path,"link-mat"+str(n),"Assets/GTLink/Materials/"+str(n)+".mat",dest[0],dest[1])
+        fixed_name="link-fixed-"+label+".bytes";put(fixed_name,fixed)
+        item["material_link"]=dict(m,property_name=name,uv_bits=[signed_binary32_transport(struct.unpack("<I",struct.pack("<f",x))[0]) for x in before[name][1]],
+            fixed_blob=fixed_name,fixed_sha256=digest(fixed),shader_guid=sg[0],shader_file_id=sg[1])
+    need(len(linked_materials) in (1,2,3),"material_link_population")
+    return len(linked_materials)
+
 def stage(a,out):
     from tools.gt_top_engine_cohort_payload import audit as payload
     from tools.gt_top_engine_projected_cohort import audit as cohort
@@ -107,7 +176,7 @@ def stage(a,out):
     from tools.gt_top_original_renderer import probe as graph
     from tools.gt_top_resource_closure import probe as resources,prestage
     from scripts import gt_particle108_source_pixel_parity as pixels
-    prior();transaction_prior();payload.history()
+    prior();transaction_prior();saved_native_prior();payload.history()
     need(not a.unity_project.exists() and not a.private.exists(),"fresh_private_stage")
     plan=json.loads(a.plan.read_text());rp=json.loads(a.resource_plan.read_text());shader=tuple(plan["shader"])
     source,objects,weights,freq=payload.source_population(a,shader)
@@ -180,11 +249,12 @@ def stage(a,out):
             guid=guid,file_id=anchor,levels=reference(raw,w,h,n,fmt),
             source_sampler=source_sampler(t),
             weighted_graphs=sum(freq[m] for m in weights[(key,28)])))
+    linked_count=stage_material_links(a,cfg,source,selected,weights,mats,trace,sg)
     need(all(tx.sha_file(p)==s for p,s in resource_hashes.items()) and tx.file_snapshot(a.project,graphs)==mat_hashes,"original_export_unchanged")
     dump(a.private/"input.json",cfg)
     out.update(status="PREPARED_ONLY",phase="complete",selected_routes=list(CLASSES),
         selected_top_mip_exact=3,selected_full_source_chains=3,source_assets_outside_unity_until_private_guard=True,
-        original_export_files_unchanged=True,planned_reversible_native_transactions=3)
+        original_export_files_unchanged=True,planned_reversible_native_transactions=3,planned_original_material_edges=3,selected_material_documents=linked_count)
 def check_native(expected,actual):
     need(actual["raw_sha256"]==expected["raw_sha256"] and actual["native_width"]==expected["width"]
         and actual["native_height"]==expected["height"] and actual["native_mips"]==expected["mips"]
@@ -228,10 +298,11 @@ def evaluate(cfg,r,unchanged,code):
     need(any(x["lower_compared_levels"]>0 for x in rows),"no_accepted_lower_comparison")
     authored=verify_authored_lifecycle(cfg,r)
     txrows=verify_transactions(cfg,r,unchanged)
-    return dict(status=TRANSACTION_STATUS,phase="complete",calibration_pixels=cal,routes=rows,
+    links=[verify_material_link(x,t) for x,t in zip(cfg["items"],r["transactions"],strict=True)]
+    return dict(status=LINK_STATUS,phase="complete",calibration_pixels=cal,routes=rows,
         native_transactions=txrows,authored_lifecycle=authored,authored_lifecycle_verified=True,all_saved_native_transactions_verified=True,
         all_three_exact_raw_chains_restored_in_disposable_native_assets=True,
-        original_png_rollback_verified=True,original_material_pointer_conversion_verified=False,
+        original_png_rollback_verified=True,original_material_pointer_conversion_verified=True,material_links=links,material_link_context="same_export_dummy_only",
         original_readability_policy_restored=False,
         exact_source_native_raw_and_oracle_routes=sum(x["native_oracle_mismatch_channels"]==0 for x in rows),
         all_imported_asset_meta_unchanged=all(unchanged),normal_vector_equivalence_verified=False,
@@ -289,7 +360,8 @@ def sampler_fields(x,t):
     return {k:type(a.get(k)) is int and type(b.get(k)) is int and a[k]==b[k] for k in SAMPLER_FIELDS}
 
 def reason(exc):
-    return str(exc) if isinstance(exc,Failure) and str(exc) in FAILURE_REASONS else "other_or_schema_failure"
+    allow=FAILURE_REASONS|{"material_link_transaction","material_link_phase_population","material_link_identity","material_link_saved_pointer","material_link_final_file_parity","material_pointer_input","material_pointer_byte","material_blob_alias","material_blob_extent","exported_dummy_shader_identity","selected_unique_material_owner","selected_material_native_id","selected_material_source_edge","selected_material_pointer","selected_material_slot_population","material_link_population","prior_saved_native_receipt"}
+    return str(exc) if isinstance(exc,Failure) and str(exc) in allow else "other_or_schema_failure"
 
 def transaction_diagnosis(x,base,t):
     # Retain every independently observed gate even if acceptance stops
@@ -375,6 +447,30 @@ def safe_checkpoint(t,labels):
         **{k:t.get(k) is True for k in ("delete_returned_true","png_files_absent","existing_png_guid_absent","png_object_absent",
             "rollback_attempted","png_restored","meta_restored","restored_identity","existing_native_guid_absent_after_rollback")})
 
+def link_diagnosis(x,t):
+    r=t.get("material_link",{})
+    phases=("before","uncorrected","corrected","restored")
+    result=dict(route=x["label"],phase_complete=r.get("phase")=="complete",one_byte_verified=r.get("one_byte_verified") is True,
+                material_file_rollback=r.get("material_file_rollback") is True,observations={})
+    for phase in phases:
+        q=r.get(phase)
+        if type(q) is not dict:continue
+        result["observations"][phase]=dict(pointer=q.get("pointer") if q.get("pointer") in ("expected","missing","other") else "unobserved",
+            runtime_pointer=q.get("runtime_pointer") if q.get("runtime_pointer") in ("expected","missing","other","undeclared","not_texture_property") else "unobserved",
+            entries=q.get("entries") if type(q.get("entries")) is int and 0<=q["entries"]<=32 else -1,
+            **{k:q.get(k) is True for k in ("material_identity","shader_identity","material_file_exact","meta_exact","saved_uv_exact","property_declared")})
+    return result
+
+def verify_material_link(x,t):
+    q=link_diagnosis(x,t)
+    need(q["phase_complete"] and q["one_byte_verified"] and q["material_file_rollback"],"material_link_transaction")
+    obs=q["observations"];need(set(obs)=={"before","uncorrected","corrected","restored"},"material_link_phase_population")
+    for k,v in obs.items():
+        need(v["entries"]==1 and all(v[z] for z in ("material_identity","shader_identity","material_file_exact","meta_exact","saved_uv_exact")),"material_link_identity")
+        need(v["pointer"] in (("expected","missing") if k=="uncorrected" else ("expected",)),"material_link_saved_pointer")
+    q["accepted"]=True;q["weighted_graphs"]=x["weighted_graphs"]
+    return q
+
 def private_receipt_state(private,run_id):
     # Publish only run-bound presence facts, never marker/log/input contents.
     input_present=(private/"input.json").is_file()
@@ -417,6 +513,14 @@ def verify(a,out):
         unchanged.append(p.is_file() and p.with_name(p.name+".meta").is_file()
             and digest(p.read_bytes())==x["png_sha256"] and digest(p.with_name(p.name+".meta").read_bytes())==x["meta_sha256"])
     out["original_png_meta_file_parity_after_rollback"]=sum(unchanged)
+    mats=[x["material_link"] for x in cfg["items"]]+[cfg["link_shader"]]
+    link_files=set()
+    for m in mats:
+        p=a.unity_project/m["asset_path"];mp=p.with_name(p.name+".meta")
+        need(p.is_file() and mp.is_file() and digest(p.read_bytes())==m["sha256"] and digest(mp.read_bytes())==m["meta_sha256"],"material_link_final_file_parity")
+        link_files.add(m["asset_path"])
+    out["original_material_and_dummy_files_exact_after"]=len(link_files)
+    out["material_link_diagnoses"]=[link_diagnosis(x,t) for x,t in zip(cfg["items"],r.get("transactions",[])) if t.get("label")==x["label"]]
     if r.get("status")=="OBSERVED" and a.exit_code==0:
         base=r.get("authored_transaction_base");t=r.get("authored_transaction")
         if type(base) is dict and type(t) is dict:
@@ -440,5 +544,5 @@ def main():
     try:(stage if a.mode=="stage" else verify)(a,out)
     except Exception as exc:out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__,failure_reason=reason(exc))
     dump(a.out,out);print("GT_TOP_MIP_IMPORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",TRANSACTION_STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",LINK_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

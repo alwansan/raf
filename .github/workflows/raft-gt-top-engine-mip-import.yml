@@ -54,6 +54,7 @@ jobs:
             tools/gt_top_engine_projected_cohort
             tools/gt_top_engine_cohort_payload
             tools/gt_top_engine_mip_import
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46370838625.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46364675109.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46361422211.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46238495173.json
@@ -114,7 +115,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_b21_stage_light_lineage.py' -v
           python3 -m unittest discover -s tests -p 'test_b21_compare_export_lights.py' -v
           python3 -m unittest discover -s tests -p 'test_b21_compare_light_owners.py' -v
-      - name: Check thirty-one focused mip import and native transaction controls
+      - name: Check thirty-seven focused mip, native and Material link controls
         run: |
           set -euo pipefail
           python3 -m py_compile tools/gt_top_engine_mip_import/audit.py tools/gt_top_engine_mip_import/test_audit.py
@@ -389,7 +390,7 @@ jobs:
             }
           cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" zip2-original
-      - name: Observe exact mip loads and reversible saved native Texture2D transaction
+      - name: Observe exact mip loads, native storage and original saved Material PPtr transaction
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00

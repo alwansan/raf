@@ -16,9 +16,29 @@ public static class MipImportValidation {
  [Serializable] public class Sampler {
    public int filter_mode,aniso,mip_bias_bits,wrap_u,wrap_v,wrap_w;
  }
+ [Serializable] public class Blob {
+   public string asset_path,blob,meta_blob,sha256,meta_sha256,guid;
+   public long file_id;
+ }
+ [Serializable] public class Link : Blob {
+   public string property_name,fixed_blob,fixed_sha256,shader_guid;
+   public long shader_file_id;
+   public int[] uv_bits;
+ }
+ [Serializable] public class LinkObservation {
+   public string pointer="unobserved",runtime_pointer="unobserved";
+   public bool material_identity,shader_identity,material_file_exact,meta_exact,saved_uv_exact;
+   public bool property_declared;
+   public int entries;
+ }
+ [Serializable] public class LinkReceipt {
+   public string phase="start";
+   public LinkObservation before,uncorrected,corrected,restored;
+   public bool one_byte_verified,material_file_rollback;
+ }
  [Serializable] public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;
-   public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; public Sampler source_sampler; }
- [Serializable] public class Input {public string run_id;public Item[] items,calibration;}
+   public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; public Sampler source_sampler; public Link material_link; }
+ [Serializable] public class Input {public string run_id;public Item[] items,calibration;public Blob link_shader;}
  [Serializable] public class Samples {public int level,width,height;public float[] native,imported;}
  [Serializable] public class Row {
    public string label,raw_sha256,guid;public long file_id;
@@ -32,6 +52,7 @@ public static class MipImportValidation {
  [Serializable] public class Transaction {
    public string label,raw_sha256,guid,phase="start",deleted_guid_lookup="unobserved",importer_kind="unobserved",saved_asset_sha256,saved_meta_sha256;
    public Sampler saved_sampler;
+   public LinkReceipt material_link;
    public bool saved_persistent,saved_main_asset,saved_main_type_texture2d,saved_main_object_exact,saved_path_exact;
    public long file_id;
    public int width,height,mips,format;
@@ -135,6 +156,73 @@ public static class MipImportValidation {
    string next=text.Replace(tag,"guid: "+wanted);Need(next!=text&&next.Length==text.Length);
    File.WriteAllText(path,next,new UTF8Encoding(false));
  }
+ static void StageBlob(Blob b,string root,string priv){
+   Need(b!=null&&b.asset_path.StartsWith("Assets/GTLink/",StringComparison.Ordinal));
+   string p=Path.GetFullPath(Path.Combine(root,b.asset_path));
+   Need(p.StartsWith(Path.Combine(root,"Assets","GTLink")+Path.DirectorySeparatorChar,StringComparison.Ordinal));
+   var raw=File.ReadAllBytes(Path.Combine(priv,b.blob));var meta=File.ReadAllBytes(Path.Combine(priv,b.meta_blob));
+   Need(Sha(raw)==b.sha256&&Sha(meta)==b.meta_sha256);
+   if(!File.Exists(p)){
+     Need(!File.Exists(p+".meta"));Directory.CreateDirectory(Path.GetDirectoryName(p));
+     File.WriteAllBytes(p,raw);File.WriteAllBytes(p+".meta",meta);
+   }
+   Need(File.Exists(p+".meta")&&Sha(File.ReadAllBytes(p))==b.sha256&&Sha(File.ReadAllBytes(p+".meta"))==b.meta_sha256);
+ }
+ static string PointerKind(UnityEngine.Object value,Item item,string texturePath){
+   if(value==null)return "missing";
+   if(!(value is Texture2D))return "other";
+   return AssetDatabase.TryGetGUIDAndLocalFileIdentifier(value,out string g,out long id)&&
+      g==item.guid&&id==item.file_id&&AssetDatabase.GetAssetPath(value)==texturePath?"expected":"other";
+ }
+ static LinkObservation ObserveLink(Item i,string root,string texturePath,bool corrected){
+   var link=i.material_link;var row=new LinkObservation();
+   string path=link.asset_path,p=Path.Combine(root,path);
+   AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+   var m=AssetDatabase.LoadAssetAtPath<Material>(path);Need(m!=null);
+   row.material_identity=AssetDatabase.TryGetGUIDAndLocalFileIdentifier(m,out string mg,out long mid)&&mg==link.guid&&mid==link.file_id&&AssetDatabase.GetAssetPath(m)==path;
+   row.shader_identity=m.shader!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(m.shader,out string sg,out long sid)&&sg==link.shader_guid&&sid==link.shader_file_id;
+   row.material_file_exact=Sha(File.ReadAllBytes(p))==(corrected?link.fixed_sha256:link.sha256);
+   row.meta_exact=Sha(File.ReadAllBytes(p+".meta"))==link.meta_sha256;
+   var entries=new SerializedObject(m).FindProperty("m_SavedProperties.m_TexEnvs");Need(entries!=null&&entries.isArray&&link.uv_bits.Length==4);
+   for(int j=0;j<entries.arraySize;j++){
+     var el=entries.GetArrayElementAtIndex(j);var key=el.FindPropertyRelative("first");
+     if(key==null||key.stringValue!=link.property_name)continue;
+     row.entries++;
+     var ptr=el.FindPropertyRelative("second.m_Texture");var scale=el.FindPropertyRelative("second.m_Scale");var offset=el.FindPropertyRelative("second.m_Offset");
+     Need(ptr!=null&&scale!=null&&offset!=null);
+     row.pointer=PointerKind(ptr.objectReferenceValue,i,texturePath);
+     var a=scale.vector2Value;var b=offset.vector2Value;
+     row.saved_uv_exact=Bits(a.x)==link.uv_bits[0]&&Bits(a.y)==link.uv_bits[1]&&Bits(b.x)==link.uv_bits[2]&&Bits(b.y)==link.uv_bits[3];
+   }
+   // Runtime getter is a separate diagnostic, only when the dummy declares
+   // this property as a texture. It never stands for original shader parity.
+   row.property_declared=m.HasProperty(link.property_name);
+   if(row.property_declared){
+     int n=m.shader.FindPropertyIndex(link.property_name);
+     if(n>=0&&m.shader.GetPropertyType(n)==ShaderPropertyType.Texture)
+       row.runtime_pointer=PointerKind(m.GetTexture(link.property_name),i,texturePath);
+     else row.runtime_pointer="not_texture_property";
+   }else row.runtime_pointer="undeclared";
+   Resources.UnloadAsset(m);
+   return row;
+ }
+ static void ObserveNativeLink(Item i,string root,string priv,string nativePath,LinkReceipt r){
+   var l=i.material_link;string path=Path.Combine(root,l.asset_path);
+   var raw=File.ReadAllBytes(Path.Combine(priv,l.blob));var fixedBytes=File.ReadAllBytes(Path.Combine(priv,l.fixed_blob));
+   Need(Sha(raw)==l.sha256&&Sha(fixedBytes)==l.fixed_sha256&&raw.Length==fixedBytes.Length&&Sha(File.ReadAllBytes(path))==l.sha256);
+   int count=0;for(int j=0;j<raw.Length;j++)if(raw[j]!=fixedBytes[j]){Need(raw[j]==(byte)'3'&&fixedBytes[j]==(byte)'2');count++;}
+   r.one_byte_verified=count==1;Need(r.one_byte_verified);
+   r.phase="uncorrected_native";r.uncorrected=ObserveLink(i,root,nativePath,false);
+   try{
+     r.phase="corrected_native";File.WriteAllBytes(path,fixedBytes);
+     r.corrected=ObserveLink(i,root,nativePath,true);
+   }finally{
+     File.WriteAllBytes(path,raw);
+     r.material_file_rollback=Sha(File.ReadAllBytes(path))==l.sha256&&Sha(File.ReadAllBytes(path+".meta"))==l.meta_sha256;
+     Need(r.material_file_rollback);
+   }
+   r.phase="await_png_restore";
+ }
  static void NativeTransaction(Item i,string priv,string root,ComputeShader compute,Transaction tr){
    string png=Path.Combine(root,i.asset_path),nativePath=Path.ChangeExtension(i.asset_path,".asset").Replace('\\','/');
    string native=Path.Combine(root,nativePath);
@@ -146,6 +234,7 @@ public static class MipImportValidation {
    Texture2D created=null;
    try{
      tr.phase="verify_png_identity";Need(LoadIdentity(i.asset_path,i)!=null);
+     if(i.material_link!=null){tr.material_link=new LinkReceipt{phase="baseline_png"};tr.material_link.before=ObserveLink(i,root,i.asset_path,false);}
      started=true;
      tr.phase="delete_png";
      tr.delete_returned_true=AssetDatabase.DeleteAsset(i.asset_path);
@@ -217,6 +306,7 @@ public static class MipImportValidation {
      Need(tr.readable);
      tr.raw_sha256=Sha(saved.GetRawTextureData<byte>().ToArray());
      foreach(var l in i.levels)tr.levels.Add(new SavedLevel{level=l.level,width=l.width,height=l.height,saved=Read(compute,saved,l)});
+     if(i.material_link!=null)ObserveNativeLink(i,root,priv,nativePath,tr.material_link);
      Resources.UnloadAsset(saved);
    }finally{
      if(started){
@@ -241,6 +331,10 @@ public static class MipImportValidation {
        foreach(var l in tr.levels){
          var spec=i.levels[l.level];
          l.restored=Read(compute,restored,spec);
+       }
+       if(i.material_link!=null&&tr.material_link!=null){
+         tr.material_link.restored=ObserveLink(i,root,i.asset_path,false);
+         if(tr.material_link.phase=="await_png_restore")tr.material_link.phase="complete";
        }
      }
      if(created!=null&&!EditorUtility.IsPersistent(created))UnityEngine.Object.DestroyImmediate(created);
@@ -291,6 +385,7 @@ public static class MipImportValidation {
      r.phase="authored_lifecycle";AuthoredLifecycle(cfg.calibration[0],priv,root,compute,r);
      r.phase="stage";
      foreach(var item in cfg.items)Stage(item,root,priv);
+     StageBlob(cfg.link_shader,root,priv);foreach(var item in cfg.items)StageBlob(item.material_link,root,priv);
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      r.phase="compare";foreach(var item in cfg.items)r.items.Add(Observe(item,priv,compute,true));
      r.phase="native_transaction";

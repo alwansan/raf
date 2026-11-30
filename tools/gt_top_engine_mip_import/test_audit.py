@@ -168,4 +168,35 @@ class Controls(unittest.TestCase):
     def test_failure_reason_is_allowlisted(self):
         self.assertEqual(a.reason(a.Failure("native_sampler_bits")),"native_sampler_bits")
         self.assertEqual(a.reason(a.Failure("private unapproved text")),"other_or_schema_failure")
+    def test_material_pointer_patch_exact_byte(self):
+        g="1"*32;raw=("\n        m_Texture: {fileID: 2800000, guid: "+g+", type: 3}\n        m_Scale: {x: 1, y: 1}\n").encode()
+        fixed=a.patch_texture_pointer(raw,g,2800000)
+        self.assertEqual(fixed,raw.replace(b"type: 3",b"type: 2"))
+    def test_material_pointer_patch_rejects_wrong_and_duplicate(self):
+        g="1"*32;raw=("  m_Texture: {fileID: 2800000, guid: "+g+", type: 3}\n").encode()
+        for b,guid in ((raw,"2"*32),(raw+raw,g),(raw.replace(b"type: 3",b"type: 2"),g)):
+            with self.assertRaisesRegex(a.Failure,"material_pointer_byte"):a.patch_texture_pointer(b,guid,2800000)
+    def material_link_fixture(self):
+        obs=dict(pointer="expected",runtime_pointer="expected",entries=1,material_identity=True,shader_identity=True,
+                 material_file_exact=True,meta_exact=True,saved_uv_exact=True,property_declared=True)
+        t=dict(material_link=dict(phase="complete",one_byte_verified=True,material_file_rollback=True,
+             before=dict(obs),uncorrected=dict(obs,pointer="missing",runtime_pointer="missing"),corrected=dict(obs),restored=dict(obs)))
+        return dict(label="bc1_color",weighted_graphs=11),t
+    def test_material_link_expected_and_missing_negative(self):
+        x,t=self.material_link_fixture()
+        self.assertTrue(a.verify_material_link(x,t)["accepted"])
+        t["material_link"]["uncorrected"]["pointer"]="expected"
+        self.assertTrue(a.verify_material_link(x,t)["accepted"])
+    def test_material_link_rejects_wrong_native_pointer(self):
+        x,t=self.material_link_fixture();t["material_link"]["corrected"]["pointer"]="other"
+        with self.assertRaisesRegex(a.Failure,"material_link_saved_pointer"):a.verify_material_link(x,t)
+    def test_material_link_rejects_uv_and_rollback(self):
+        x,t=self.material_link_fixture();t["material_link"]["restored"]["saved_uv_exact"]=False
+        with self.assertRaisesRegex(a.Failure,"material_link_identity"):a.verify_material_link(x,t)
+        x,t=self.material_link_fixture();t["material_link"]["material_file_rollback"]=False
+        with self.assertRaisesRegex(a.Failure,"material_link_transaction"):a.verify_material_link(x,t)
+    def test_material_link_no_private_identities_in_diagnosis(self):
+        x,t=self.material_link_fixture();t["material_link"]["corrected"]["guid"]="private"
+        q=a.link_diagnosis(x,t)
+        self.assertNotIn("guid",q["observations"]["corrected"])
 if __name__=="__main__":unittest.main()
