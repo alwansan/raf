@@ -464,6 +464,29 @@ jobs:
                       'AllMinimumCandidatesPositive','AllMinimumCandidatesPowerOfTwo'))
                   assert not ma['AllElementsFinite'] or ma['ClosedLocalBuilder'] and ma['AllIndicesCovered'] and ma['MinimumCandidateCount']>0
                   assert ma['AllElementsFinite'] or ma['MinimumCandidateCount']==0
+                  fs=ma['FieldSources']
+                  if ma['Status']=='observed_array_builder':
+                      assert isinstance(fs,dict) and set(fs)=={'Status','ElementPaths','DestinationGroup','Fields','AllocationSites','DimensionOperands','ObservedDimensionTraces','PartialDimensionTraces','OriginalIdentifiersExported','OriginalNumericValuesExported','RuntimeIdentityVerified','RuntimeOrderVerified'}
+                      assert fs['Status'] in {'observed_declaration_census','allocation_budget'}
+                      assert all(fs[k] is False for k in ('OriginalIdentifiersExported','OriginalNumericValuesExported','RuntimeIdentityVerified','RuntimeOrderVerified'))
+                      assert all(type(fs[k]) is int and 0<=fs[k]<=1024 for k in ('AllocationSites','DimensionOperands','ObservedDimensionTraces','PartialDimensionTraces'))
+                      assert fs['AllocationSites']<=32 and fs['ObservedDimensionTraces']+fs['PartialDimensionTraces']==fs['DimensionOperands']
+                      assert len(fs['ElementPaths'])==len(ma['Elements']) and len(fs['Fields'])<=32
+                      assert fs['DestinationGroup'] is None or type(fs['DestinationGroup']) is int and 1<=fs['DestinationGroup']<=len(fs['Fields'])
+                      for path in fs['ElementPaths']:
+                          assert set(path)=={'Status','Groups'} and path['Status'] in {'not_field_operand','resolved_declaration_chain','partial_declaration_chain','unresolved_field'}
+                          assert len(path['Groups'])<=6 and all(type(g) is int and 1<=g<=len(fs['Fields']) for g in path['Groups'])
+                          assert bool(path['Groups'])==(path['Status'] in {'resolved_declaration_chain','partial_declaration_chain'})
+                      for j,f in enumerate(fs['Fields'],1):
+                          assert set(f)=={'Group','TypeKind','Static','Readonly','MetadataConstant','Reads','Stores','ConstructorStores','StaticConstructorStores','MethodStores','AddressSites','ObservedInt32Stores','FiniteInt32Stores','AllocationMethodStores','AllocationDimensionTraces'}
+                          assert f['Group']==j and f['TypeKind'] in type_kinds
+                          assert all(type(f[k]) is bool for k in ('Static','Readonly','MetadataConstant'))
+                          assert all(type(f[k]) is int and 0<=f[k]<=1000000 for k in ('Reads','Stores','ConstructorStores','StaticConstructorStores','MethodStores','AddressSites','ObservedInt32Stores','FiniteInt32Stores','AllocationMethodStores','AllocationDimensionTraces'))
+                          assert f['Stores']==f['ConstructorStores']+f['StaticConstructorStores']+f['MethodStores']
+                          assert f['FiniteInt32Stores']<=f['ObservedInt32Stores']<=min(128,f['Stores'])
+                          assert f['AllocationMethodStores']<=f['Stores'] and f['AllocationDimensionTraces']<=fs['DimensionOperands']
+                          assert f['TypeKind']=='int32' or f['ObservedInt32Stores']==0
+                  else: assert fs is None
                   for e in ma['Elements']:
                       assert set(e)=={'IndexResolved','WithinLength','ValueOrigin','FiniteCandidates','ValueTrace'}
                       assert type(e['IndexResolved']) is bool and type(e['WithinLength']) is bool

@@ -55,7 +55,7 @@ internal static class SpectrumMemberIntegerFlow
         }
         return hits.ToArray();
     }
-    internal static Report Inspect(MethodDefinition[] methods,FieldDefinition input,FieldDefinition field,MethodDefinition getter,AssemblyDefinition core){
+    internal static Report Inspect(MethodDefinition[] methods,FieldDefinition input,FieldDefinition field,MethodDefinition getter,AssemblyDefinition core,SpectrumFieldStoreFlow.AllocationSite[]? allocations=null){
         const int depthLimit=4;
         if(field.FieldType.MetadataType!=MetadataType.Int32||getter.DeclaringType!=field.DeclaringType||
             !getter.HasThis||getter.Parameters.Count!=0||getter.ReturnType.MetadataType!=MetadataType.Int32)
@@ -139,7 +139,7 @@ internal static class SpectrumMemberIntegerFlow
             }
             if(Observed(a,1)){
                 var op=a.Operands[0];origin=op.Origin;argOrdinal=op.ArgumentIndex;status="observed_unique_integer_store";
-                if(op.Origin=="numeric_call")numericCall=SpectrumMemberNumericCallFlow.Inspect(s.Method,op,core);
+                if(op.Origin=="numeric_call")numericCall=SpectrumMemberNumericCallFlow.Inspect(s.Method,op,core,field,allocations);
                 Follow(s.Method,op,0,Array.Empty<(MethodDefinition,int)>());
                 while(queue.Count!=0){
                     if(++work>128){while(queue.Count!=0){queue.Dequeue();depthLimited++;Terminal("work_budget",Array.Empty<int>());}break;}

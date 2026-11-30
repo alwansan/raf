@@ -12,7 +12,7 @@ internal static class SpectrumMemberMinArray
         int ObservedElementStores,int UnknownIndexStores,int DistinctCoveredIndices,int UnmatchedElementStores,
         bool ClosedLocalBuilder,bool AllIndicesCovered,bool AllElementsFinite,int MinimumCandidateCount,
         bool AllMinimumCandidatesPositive,bool AllMinimumCandidatesPowerOfTwo,ElementRow[] Elements,
-        bool OriginalNumericValuesExported,bool OriginalRuntimeValueVerified);
+        SpectrumMemberFieldSources.Report? FieldSources,bool OriginalNumericValuesExported,bool OriginalRuntimeValueVerified);
     private static bool Observed(string s)=>s is "bounded_alternatives" or "eh_conservative_observed";
     private static SpectrumAllocationFinite.PrivateResult Inputs(MethodDefinition m,int index,AssemblyDefinition core){
         var il=m.Body.Instructions;
@@ -86,9 +86,9 @@ internal static class SpectrumMemberMinArray
         }
         return !entries.Contains(il[target])&&stack.Count>0&&stack[^1]&&used.SetEquals(observedStores);
     }
-    internal static Report Inspect(MethodDefinition m,int target,MethodReference call,SpectrumAllocationFinite.PrivateOperand argument,AssemblyDefinition core){
+    internal static Report Inspect(MethodDefinition m,int target,MethodReference call,SpectrumAllocationFinite.PrivateOperand argument,AssemblyDefinition core,FieldDefinition? destination=null,SpectrumFieldStoreFlow.AllocationSite[]? allocations=null){
         Report Empty(string status,int sites=0)=>new(status,sites,0,null,0,0,0,0,false,false,false,0,false,false,
-            Array.Empty<ElementRow>(),false,false);
+            Array.Empty<ElementRow>(),null,false,false);
         if(SpectrumMemberNumericCallFlow.PublicIdentity(call,core)!="UnityEngine.Mathf.Min"||call.HasThis||
             call.ReturnType.MetadataType!=MetadataType.Int32||call.Parameters.Count!=1||
             !SpectrumMemberNumericCallFlow.Int32Vector(call.Parameters[0].ParameterType))return Empty("signature_unresolved");
@@ -102,7 +102,7 @@ internal static class SpectrumMemberMinArray
         var len=Inputs(m,a,core);
         var lengths=Observed(len.Status)&&len.Operands.Length==1?len.Operands[0].Values:Array.Empty<int>();
         int? count=lengths.Length==1&&lengths[0] is >=1 and <=64?lengths[0]:null;
-        var stores=new HashSet<int>();var values=new Dictionary<int,int[]>();var rows=new List<ElementRow>();
+        var stores=new HashSet<int>();var values=new Dictionary<int,int[]>();var rows=new List<ElementRow>();var inputs=new List<SpectrumAllocationFinite.PrivateOperand>();
         int unknown=0,unmatched=0;
         for(int j=a+1;j<target;j++){
             if(!ElementStore(il[j]))continue;
@@ -117,6 +117,7 @@ internal static class SpectrumMemberMinArray
                 if(values.ContainsKey(ix[0]))values[ix[0]]=Array.Empty<int>();
                 else values.Add(ix[0],v.Operands[2].Values);
             }
+            inputs.Add(v.Operands[2]);
             rows.Add(new(resolved,within,v.Operands[2].Origin,v.Operands[2].Values.Length,
                 SpectrumMemberInputTrace.Inspect(m,v.Operands[2],core)));
         }
@@ -128,7 +129,8 @@ internal static class SpectrumMemberMinArray
         var minimum=finite?values.OrderBy(kv=>kv.Key).Select(kv=>kv.Value).Aggregate((x,y)=>x.SelectMany(i=>y.Select(j=>Math.Min(i,j))).Distinct().ToArray()):Array.Empty<int>();
         return new("observed_array_builder",1,lengths.Length,count,stores.Count,unknown,values.Count,unmatched,
             closed,covered,finite,minimum.Length,minimum.Length>0&&minimum.All(n=>n>0),
-            minimum.Length>0&&minimum.All(n=>n>0&&(n&(n-1))==0),rows.ToArray(),false,false);
+            minimum.Length>0&&minimum.All(n=>n>0&&(n&(n-1))==0),rows.ToArray(),
+            SpectrumMemberFieldSources.Inspect(m,inputs.ToArray(),destination,allocations??Array.Empty<SpectrumFieldStoreFlow.AllocationSite>(),core),false,false);
     }
     internal static void SelfTest(){
         using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"AuthoredCore",ModuleKind.Dll);
@@ -153,6 +155,7 @@ internal static class SpectrumMemberMinArray
         var duplicate=Inspect(m,10,call,arg,core);
         Need(!duplicate.AllIndicesCovered&&!duplicate.AllElementsFinite&&duplicate.MinimumCandidateCount==0);
         Need(Inspect(m,10,call,arg with {TraceSites=Array.Empty<int>()},core).Status=="allocation_unresolved");
+        SpectrumMemberFieldSources.SelfTest();
         Console.WriteLine("GT_MEMBER_MIN_ARRAY_CONTROLS_PASS");
     }
 }

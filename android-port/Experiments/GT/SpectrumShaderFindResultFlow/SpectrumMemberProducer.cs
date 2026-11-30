@@ -139,7 +139,7 @@ internal static class SpectrumMemberProducer
     }
     private static int LocalAddress(Instruction i)=>i.Operand is VariableDefinition v?v.Index:-1;
     internal static object Scan(MethodDefinition[] methods,FieldDefinition owned,AssemblyDefinition core,string name,
-        (MethodDefinition Method,int Index,string Pass)[] exactPasses){
+        (MethodDefinition Method,int Index,string Pass)[] exactPasses,SpectrumFieldStoreFlow.AllocationSite[]? allocations=null){
         if(core.Name.Name!="UnityEngine.CoreModule"||owned.FieldType.FullName!="UnityEngine.Material"||
             exactPasses.Length!=7||exactPasses.Select(p=>p.Pass).Distinct().Count()!=7)throw new InvalidOperationException("member_scan_scope");
         var first=Trace(methods,owned,core,name,new());
@@ -165,7 +165,7 @@ internal static class SpectrumMemberProducer
         var callOrder=exact.Length==1?SpectrumMemberCallOrder.Inspect(methods,exact[0].Method,exactPasses):null;
         SpectrumMemberIntegerFlow.Report? integerFlow=null;
         var helper=exact.Length==1?SpectrumMemberValueFlow.InspectHelper(methods,exact[0].Method,exact[0].Index,exact[0].Block,core,
-            (input,field,getter)=>integerFlow=SpectrumMemberIntegerFlow.Inspect(methods,input,field,getter,core)):null;
+            (input,field,getter)=>integerFlow=SpectrumMemberIntegerFlow.Inspect(methods,input,field,getter,core,allocations)):null;
         var ancestry=exact.Length==1?SpectrumMemberCallOrder.Ancestors(methods,exact[0].Method,exactPasses):null;
         return new {
             status="SOURCE_MEMBER_PRODUCER_STATIC_CENSUS",source_material_field_resolved=true,

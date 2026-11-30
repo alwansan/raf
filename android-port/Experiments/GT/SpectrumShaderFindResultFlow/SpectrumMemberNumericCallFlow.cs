@@ -49,7 +49,7 @@ internal static class SpectrumMemberNumericCallFlow
         return "other_public_core";
     }
     private static bool Observed(string s)=>s is "bounded_alternatives" or "eh_conservative_observed";
-    internal static Report Inspect(MethodDefinition writer,SpectrumAllocationFinite.PrivateOperand value,AssemblyDefinition core){
+    internal static Report Inspect(MethodDefinition writer,SpectrumAllocationFinite.PrivateOperand value,AssemblyDefinition core,FieldDefinition? destination=null,SpectrumFieldStoreFlow.AllocationSite[]? allocations=null){
         Report Result(string status,CallRow[] rows)=>new(status,value.SourceSites.Length,rows,false,false,false);
         if(value.Origin!="numeric_call"||value.SourceSites.Length==0)return Result("call_identity_unresolved",Array.Empty<CallRow>());
         if(value.SourceSites.Length>8||value.SourceSites.Distinct().Count()!=value.SourceSites.Length)return Result("source_site_budget",Array.Empty<CallRow>());
@@ -81,7 +81,7 @@ internal static class SpectrumMemberNumericCallFlow
             }
             var traces=context.Operands.Select(op=>SpectrumMemberInputTrace.Inspect(writer,op,core)).ToArray();
             var minArray=api=="mathf_min_int32_array"&&context.Operands.Length==1?
-                SpectrumMemberMinArray.Inspect(writer,index,c,context.Operands[0],core):null;
+                SpectrumMemberMinArray.Inspect(writer,index,c,context.Operands[0],core,destination,allocations):null;
             rows.Add(new(scope,api,PublicIdentity(c,core),Kind(c.ReturnType),c.Parameters.Count,c.Parameters.Select(x=>Kind(x.ParameterType)).ToArray(),
                 c.HasThis,exact,context.Status,context.Receiver==null?null:Shape(context.Receiver),context.Operands.Select(Shape).ToArray(),traces,minArray,
                 ins,handlers,returnSites,returns.ToArray()));

@@ -1,0 +1,51 @@
+{
+  "run_id": 46356978960,
+  "execution_head": "161a439af8b36958ad921234c30766789760b380",
+  "job": 141643242039,
+  "conclusion": "success_diagnostic_closed_int32_array_builder",
+  "artifact_id": 15348757360,
+  "artifact_zip_sha256": "0259ba88194a6d9f70407979129a73a734fbc00b5c6f76785919642de3925a13",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46356978891,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46356978899,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46356978958,
+    "conclusion": "success"
+  },
+  "array_builder": {
+    "authenticated_public_api": "UnityEngine.Mathf.Min",
+    "parameter_kind": "int32_array",
+    "allocation_sites": 1,
+    "element_count": 3,
+    "observed_element_stores": 3,
+    "distinct_covered_indices": 3,
+    "unknown_index_stores": 0,
+    "unmatched_element_stores": 0,
+    "closed_local_builder": true,
+    "all_indices_covered": true,
+    "all_elements_finite": false,
+    "minimum_candidate_count": 0,
+    "element_origins": [
+      "nested_field",
+      "direct_field",
+      "authenticated_public_SystemInfo_maxTextureSize"
+    ],
+    "field_declaration_identity_verified": false
+  },
+  "original_identifiers_exported": false,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}

@@ -8,7 +8,8 @@ internal static class SpectrumFieldStoreFlow
     internal sealed record Store(string Receiver,string Origin,string Writer,int? Width,int? Height,int? Depth,int? Format);
     internal sealed record Group(string[] Slots,int Stores,int AddressSites,Store[] Rows);
     private readonly record struct V(string Kind,int? Number=null,MethodReference? Call=null,int?[]? Args=null,string[]? ArgOrigins=null,int CallIndex=-1);
-    internal sealed record Census(Group[] Groups,SpectrumAllocationSignature.Row[] Allocations,SpectrumAllocationCfg.Row[] CfgRows,SpectrumAllocationFinite.Row[] FiniteRows);
+    internal sealed record AllocationSite(MethodDefinition Method,int Index,MethodReference Call,string[] Roles);
+    internal sealed record Census(Group[] Groups,SpectrumAllocationSignature.Row[] Allocations,SpectrumAllocationCfg.Row[] CfgRows,SpectrumAllocationFinite.Row[] FiniteRows,AllocationSite[] ExactSites);
     private static bool Numeric(TypeReference t)=>t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Boolean;
     private static string OperandOrigin(V v)=>v.Kind is "int" or "null" or "texture_argument" or "texture_field" or "texture_constructor" or
         "texture_call" or "descriptor_argument" or "descriptor_field" or "descriptor_call" or "descriptor_constructor" or
@@ -169,7 +170,7 @@ internal static class SpectrumFieldStoreFlow
     internal static Census ScanWithAllocations(IEnumerable<MethodDefinition> methods,IEnumerable<(string Slot,FieldDefinition Field)> slots,AssemblyDefinition core) {
         var allocations=new List<SpectrumAllocationSignature.Row>();
         var cfg=new List<SpectrumAllocationCfg.Row>();
-        var finite=new List<SpectrumAllocationFinite.Row>();
+        var finite=new List<SpectrumAllocationFinite.Row>();var sites=new List<AllocationSite>();
         var groups=slots.GroupBy(x=>x.Field).ToDictionary(g=>g.Key,g=>g.Select(x=>x.Slot).OrderBy(x=>x,StringComparer.Ordinal).ToArray());
         var rows=groups.Keys.ToDictionary(f=>f,f=>new List<Store>());var address=groups.Keys.ToDictionary(f=>f,f=>0);
         foreach(var m in methods){
@@ -180,13 +181,15 @@ internal static class SpectrumFieldStoreFlow
                 var field=OwnField(fr,m.Module);if(field==null||!groups.ContainsKey(field))continue;
                 if(op.OpCode.Code is Code.Ldflda or Code.Ldsflda)address[field]++;
                 else rows[field].Add(Trace(m,i,core,(call,origins,values,index)=>{
-                    allocations.Add(SpectrumAllocationSignature.Inspect(groups[field],call,origins,values,core));
+                    var signature=SpectrumAllocationSignature.Inspect(groups[field],call,origins,values,core);
+                    allocations.Add(signature);
+                    if(signature.Status=="exact_definition")sites.Add(new(m,index,call,signature.Operands.Select(o=>o.Role).ToArray()));
                     cfg.Add(SpectrumAllocationCfg.Inspect(groups[field],m,index,call,core));
                     finite.Add(SpectrumAllocationFinite.Inspect(groups[field],m,index,call,core));
                 }));
             }
         }
-        return new(groups.Select(g=>new Group(g.Value,rows[g.Key].Count,address[g.Key],rows[g.Key].ToArray())).OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),allocations.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),cfg.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),finite.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray());
+        return new(groups.Select(g=>new Group(g.Value,rows[g.Key].Count,address[g.Key],rows[g.Key].ToArray())).OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),allocations.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),cfg.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),finite.OrderBy(x=>x.Slots[0],StringComparer.Ordinal).ToArray(),sites.ToArray());
     }
     internal static void SelfTest(){
         using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"UnityEngine.CoreModule",ModuleKind.Dll);

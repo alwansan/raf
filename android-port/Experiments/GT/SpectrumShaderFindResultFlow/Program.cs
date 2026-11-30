@@ -799,7 +799,7 @@ internal static class Program
         if(memberName!=null&&memberOutput!=null){
             if(sourceDynamicSpectrumMaterialField==null)throw new InvalidOperationException("member_source_material_field");
             var exactPasses=sourceSpectrumDefinitionHits.Select(k=>(k.Key.Item1,k.Key.Item2,k.Value.Category)).ToArray();
-            var memberReport=SpectrumMemberProducer.Scan(methods,sourceDynamicSpectrumMaterialField,core,memberName,exactPasses);
+            var memberReport=SpectrumMemberProducer.Scan(methods,sourceDynamicSpectrumMaterialField,core,memberName,exactPasses,spectrumAllocationCensus.ExactSites);
             string safe=JsonSerializer.Serialize(memberReport);
             if(safe.Length>32768)throw new InvalidOperationException("member_safe_report_budget");
             File.WriteAllText(memberOutput,safe+"\n");
