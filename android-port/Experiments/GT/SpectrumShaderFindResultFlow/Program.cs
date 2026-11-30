@@ -315,7 +315,7 @@ internal static class Program
             foreach(var item in Types(n)) yield return item;
     }
 
-    private static object Scan(AssemblyDefinition asm, string target, AssemblyDefinition core)
+    private static object Scan(AssemblyDefinition asm, string target, AssemblyDefinition core, string? memberName=null, string? memberOutput=null)
     {
         var methods=asm.Modules.SelectMany(m=>m.Types.SelectMany(Types))
             .SelectMany(t=>t.Methods).Where(m=>m.HasBody).ToArray();
@@ -796,6 +796,14 @@ internal static class Program
             }
         }
         var spectrumAllocationCensus=SpectrumFieldStoreFlow.ScanWithAllocations(methods,sourceSpectrumFieldSlots.Concat(sourceSpectrumReturnFields),core);
+        if(memberName!=null&&memberOutput!=null){
+            if(sourceDynamicSpectrumMaterialField==null)throw new InvalidOperationException("member_source_material_field");
+            var exactPasses=sourceSpectrumDefinitionHits.Select(k=>(k.Key.Item1,k.Key.Item2,k.Value.Category)).ToArray();
+            var memberReport=SpectrumMemberProducer.Scan(methods,sourceDynamicSpectrumMaterialField,core,memberName,exactPasses);
+            string safe=JsonSerializer.Serialize(memberReport);
+            if(safe.Length>32768)throw new InvalidOperationException("member_safe_report_budget");
+            File.WriteAllText(memberOutput,safe+"\n");
+        }
         return new {
             status="SOURCE_AUTHENTIC_SPECTRUM_TYPED_SHADERFIND_RESULT_FLOW_CENSUS",
             original_Spectrum_Shader_mName_SHA_authenticated=true,
@@ -1013,6 +1021,7 @@ internal static class Program
         SpectrumAllocationSignature.SelfTest();
         SpectrumAllocationCfg.SelfTest();
         SpectrumAllocationFinite.SelfTest();
+        SpectrumMemberProducer.SelfTest();
         Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SYNTHETIC_PASS");
     }
 
@@ -1025,7 +1034,7 @@ internal static class Program
         }
         try
         {
-            if(args.Length!=4)throw new InvalidOperationException();
+            if(args.Length!=4&&args.Length!=6)throw new InvalidOperationException();
             var dll=new FileInfo(args[0]);
             var name=new FileInfo(args[1]);
             var output=new FileInfo(args[2]);
@@ -1046,7 +1055,16 @@ internal static class Program
             using var asm=AssemblyDefinition.ReadAssembly(dll.FullName,
                 new ReaderParameters{InMemory=true,ReadSymbols=false});
             using var core=AssemblyDefinition.ReadAssembly(coreFile.FullName,new ReaderParameters{InMemory=true,ReadSymbols=false});
-            string report=JsonSerializer.Serialize(Scan(asm,target,core));
+            string? member=null,memberOutput=null;
+            if(args.Length==6){
+                var m=new FileInfo(args[4]);var o=new FileInfo(args[5]);
+                if(!m.Exists||m.Length<1||m.Length>256||o.Exists||o.Directory==null||!o.Directory.Exists)
+                    throw new InvalidOperationException("member_private_file_contract");
+                member=File.ReadAllText(m.FullName);memberOutput=o.FullName;
+                if(member.Length<1||member.Length>256||!System.Text.RegularExpressions.Regex.IsMatch(member,@"^[A-Za-z_][A-Za-z0-9_]*$"))
+                    throw new InvalidOperationException("member_private_name_contract");
+            }
+            string report=JsonSerializer.Serialize(Scan(asm,target,core,member,memberOutput));
             if(report.Length>24576)throw new InvalidOperationException();
             File.WriteAllText(output.FullName,report+"\n");
             Console.WriteLine("GT_SPECTRUM_TYPED_RESULTFLOW_SAFE "+report);

@@ -1,0 +1,88 @@
+{
+  "run_id": 46346759702,
+  "execution_head": "8e74303b78844f0315b63bb3e4ceaa85eda97b96",
+  "conclusion": "success_private_mrt_finite_domain_diagnostic",
+  "plan_guard": 46346759717,
+  "plan_guard_conclusion": "success",
+  "runner_guard": 46346759631,
+  "runner_guard_conclusion": "success",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "observations": [
+    {
+      "variant": 0,
+      "job": 141610727207,
+      "artifact_id": 15344920952,
+      "zip_sha256": "45c7ef44c9eb4a58b7f1110d648accd5f12717525994d2566ce8ad4e3e0b6886",
+      "private_raw_sha256": "a7e219d2e24203e0333956577e8e4da048a7c8747d835d9a7c826956640ca20e"
+    },
+    {
+      "variant": 1,
+      "job": 141611788722,
+      "artifact_id": 15344244545,
+      "zip_sha256": "532cf7e66edba4a88b80c05bc5cedc135c3318a1cdd343e259c9bbfb610e2e3c",
+      "private_raw_sha256": "747d3ab7e549ffd99aabb3e542df08b6b951c2226158a98a29d73fd2060c1d8b"
+    }
+  ],
+  "each_variant": {
+    "source_bound_rows": 300,
+    "finite_source_bound_rows": 276,
+    "nonfinite_source_bound_rows": 24,
+    "authored_calibration_rows": 12,
+    "negative_control_rows": 12,
+    "pixel_reads": 49152,
+    "permutation_comparisons": 150,
+    "finite_different_lanes": 0,
+    "class_mismatch_lanes": 0,
+    "same_nonfinite_class_lanes": 3072,
+    "passes": [
+      {
+        "pass": 2,
+        "target": 2
+      },
+      {
+        "pass": 5,
+        "target": 1
+      }
+    ],
+    "selected_member_ordinal": 2,
+    "member_offset_lanes": 10,
+    "member_byte_offset": 40,
+    "member_lane_count": 2,
+    "member_lane_byte_offsets": [
+      40,
+      44
+    ],
+    "nonfinite_modes": [
+      2,
+      1000,
+      1003
+    ],
+    "finite_modes": [
+      3,
+      6,
+      1001,
+      1002,
+      1004,
+      1005,
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105
+    ],
+    "nonfinite_class": "all_four_lanes_nan_all_64_pixels",
+    "both_masks_and_attachment_orders": true
+  },
+  "all_source_outputs_finite": false,
+  "nonfinite_class_match_not_numeric_equivalence": true,
+  "original_candidate_unchanged": true,
+  "original_live_material_values_used": false,
+  "original_runtime_mrt_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}

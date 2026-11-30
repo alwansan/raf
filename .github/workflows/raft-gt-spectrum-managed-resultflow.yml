@@ -5,6 +5,7 @@ on:
     paths:
       - android-port/Experiments/GT/SpectrumShaderFindResultFlow/**
       - .github/workflows/raft-gt-spectrum-managed-resultflow.yml
+      - scripts/gt_spectrum_member_producer_name.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -81,6 +82,10 @@ jobs:
           python3 -m scripts.gt_spectrum_original_shaderfind_name \
             --source "$RUNNER_TEMP/gt-spectrum-flow-original" \
             --private-out "$RUNNER_TEMP/gt-spectrum-flow-private-name.txt"
+          python3 -m scripts.gt_spectrum_member_producer_name --selftest
+          python3 -m scripts.gt_spectrum_member_producer_name \
+            --source "$RUNNER_TEMP/gt-spectrum-flow-original" \
+            --private-out "$RUNNER_TEMP/gt-spectrum-flow-private-member.txt"
       - name: Read actual typed next consumer and same-field Material constructor candidates
         run: |
           set -euo pipefail
@@ -88,7 +93,9 @@ jobs:
             "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll" \
             "$RUNNER_TEMP/gt-spectrum-flow-private-name.txt" \
             "$RUNNER_TEMP/gt-spectrum-flow-safe.json" \
-            "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2/Raft/Raft_Data/Managed/UnityEngine.CoreModule.dll"
+            "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2/Raft/Raft_Data/Managed/UnityEngine.CoreModule.dll" \
+            "$RUNNER_TEMP/gt-spectrum-flow-private-member.txt" \
+            "$RUNNER_TEMP/gt-spectrum-member-producer-safe.json"
           python3 - <<'PY'
           import json,os
           from pathlib import Path
@@ -255,16 +262,43 @@ jobs:
           assert d['original_identifier_and_IL_exported'] is False
           print('GT_SPECTRUM_TYPED_RESULTFLOW_AUTHENTIC exactOriginalFind=1 sourceConsumerKindMeasured=true runtimeWater=false')
           PY
+      - name: Verify original member producer receipt without exporting identifiers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'gt-spectrum-member-producer-safe.json').read_text())
+          assert r['status']=='SOURCE_MEMBER_PRODUCER_STATIC_CENSUS'
+          assert r['source_material_field_resolved'] is True
+          assert r['exact_blit_sites']==7 and r['selected_member_byte_offset']==40 and r['selected_member_lanes']==2
+          assert r['original_identifiers_exported'] is False and r['runtime_value_verified'] is False
+          counts=('matching_string_literal_sites','exact_property_id_calls','exact_id_static_fields','unresolved_id_static_fields',
+                  'exact_member_setter_sites','owned_material_setter_sites','global_setter_sites',
+                  'other_or_unknown_receiver_sites','setter_sites_same_method_as_exact_blit','setter_sites_preceding_blit_same_block',
+                  'unsupported_blocks','methods_scanned')
+          assert all(type(r[k]) is int and 0<=r[k]<=1000000 for k in counts)
+          assert r['owned_material_setter_sites']+r['global_setter_sites']+r['other_or_unknown_receiver_sites']==r['exact_member_setter_sites']
+          assert r['setter_sites_preceding_blit_same_block']<=r['setter_sites_same_method_as_exact_blit']<=r['exact_member_setter_sites']
+          assert r['exact_id_static_fields']<=r['exact_property_id_calls']
+          allowed={'SetVector','SetFloat','SetInt','SetInteger','SetColor','SetTexture','SetMatrix','SetVectorArray','SetFloatArray','SetBuffer','SetConstantBuffer',
+                   'SetGlobalVector','SetGlobalFloat','SetGlobalInt','SetGlobalInteger','SetGlobalColor','SetGlobalTexture','SetGlobalMatrix','SetGlobalVectorArray','SetGlobalFloatArray','SetGlobalBuffer','SetGlobalConstantBuffer'}
+          assert set(r['setter_api_counts'])<=allowed and all(type(v) is int and v>0 for v in r['setter_api_counts'].values())
+          assert sum(r['setter_api_counts'].values())==r['exact_member_setter_sites']
+          print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
+          PY
       - name: Upload only safe counts
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: gt-spectrum-original-typed-resultflow-safe
-          path: ${{ runner.temp }}/gt-spectrum-flow-safe.json
+          path: |
+            ${{ runner.temp }}/gt-spectrum-flow-safe.json
+            ${{ runner.temp }}/gt-spectrum-member-producer-safe.json
           if-no-files-found: error
           retention-days: 7
       - name: Delete source originals and private name
         if: always()
         run: |
-          rm -rf -- "$RUNNER_TEMP/gt-spectrum-flow-original" "$RUNNER_TEMP/gt-spectrum-flow-private-name.txt"
+          rm -rf -- "$RUNNER_TEMP/gt-spectrum-flow-original" "$RUNNER_TEMP/gt-spectrum-flow-private-name.txt" "$RUNNER_TEMP/gt-spectrum-flow-private-member.txt"
           rm -rf -- "$GITHUB_WORKSPACE/gt-spectrum-flow-zip2"
