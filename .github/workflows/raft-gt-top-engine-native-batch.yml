@@ -1,4 +1,4 @@
-name: GT multi-material native consumer final identity diagnosis (NO PLAYER)
+name: GT first draw keyword origin and source membership (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -57,6 +57,7 @@ jobs:
             tools/gt_top_engine_native_cohort
             tools/gt_top_engine_native_batch
             tools/gt_top_engine_native_consumer
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46393243695.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46390060873.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46388391480.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46385497142.json
@@ -411,7 +412,7 @@ jobs:
             }
           cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" zip2-original
-      - name: Observe per-draw keyword and material identity on the twelve representative pairs
+      - name: Separate first material assignment, camera render, readback and repeat keyword reads
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -436,7 +437,7 @@ jobs:
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
             -gtMipPrivate /github/workspace/gt-mip-import-private
-      - name: Verify strict identity separately from completed private pixel observations
+      - name: Classify private keyword membership against authenticated original routes without weakening strict gate
         if: always() && steps.mip_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}

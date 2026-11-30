@@ -21,11 +21,14 @@ public static partial class MipImportValidation {
  }
  [Serializable] public class BatchKeyStep {
    public string step;public int view=-1,added,removed,initial_added,initial_removed,count;
-   public bool disk_exact,material_identity,shader_identity;
+   public bool disk_exact,material_identity,shader_identity,read_repeat_exact;public string[] private_names;
  }
  [Serializable] public class BatchReceipt {
    public string run_id,phase="start",failure_category;public bool scene_before_source_load,shader_identity,shader_supported;
    public int shader_passes,shader_errors;public List<BatchCaseReceipt> cases=new List<BatchCaseReceipt>();
+   public List<BatchKeywordSpace> private_keyword_space=new List<BatchKeywordSpace>();
+ }
+ [Serializable] public class BatchKeywordSpace {public string name;public bool overridable;
  }
  static bool BatchId(UnityEngine.Object o,Blob b){
    return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out string g,out long id)&&g==b.guid&&id==b.file_id&&AssetDatabase.GetAssetPath(o)==b.asset_path;
@@ -34,10 +37,10 @@ public static partial class MipImportValidation {
  static void BatchObserveKeys(BatchCaseReceipt r,Material mat,CohortMaterial m,Shader shader,string path,
                             string step,int view,string[] initial,ref string[] prior){
    r.checkpoint=step;
-   var now=BatchKeys(mat);
+   var now=BatchKeys(mat);var repeated=BatchKeys(mat);
    Need(now.Distinct().Count()==now.Length);
    var p=prior??now;var origin=initial??now;
-   r.key_steps.Add(new BatchKeyStep{step=step,view=view,count=now.Length,
+   r.key_steps.Add(new BatchKeyStep{step=step,view=view,count=now.Length,private_names=now,read_repeat_exact=now.SequenceEqual(repeated),
       added=now.Except(p,StringComparer.Ordinal).Count(),removed=p.Except(now,StringComparer.Ordinal).Count(),
       initial_added=now.Except(origin,StringComparer.Ordinal).Count(),initial_removed=origin.Except(now,StringComparer.Ordinal).Count(),
       disk_exact=Sha(File.ReadAllBytes(path))==m.sha256&&Sha(File.ReadAllBytes(path+".meta"))==m.meta_sha256,
@@ -47,6 +50,9 @@ public static partial class MipImportValidation {
  static void BatchCapture(Camera cam,MeshRenderer rend,Material mat,RenderTexture rt,string path,bool draw,BatchCaseReceipt r){
    Need(cam!=null&&rend!=null&&rt!=null&&rt.IsCreated()&&(!draw?ReferenceEquals(mat,null):mat!=null&&mat.shader!=null));
    rend.enabled=draw;if(draw)rend.sharedMaterial=mat;cam.Render();
+   BatchRead(rt,path,r);
+ }
+ static void BatchRead(RenderTexture rt,string path,BatchCaseReceipt r){
    var old=RenderTexture.active;RenderTexture.active=rt;var read=new Texture2D(rt.width,rt.height,TextureFormat.RGBAFloat,false,true);
    try{
      read.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0,false);
@@ -79,7 +85,7 @@ public static partial class MipImportValidation {
      sun.renderMode=LightRenderMode.ForcePixel;sun.color=Color.white;sun.cullingMask=1<<30;sun.shadows=LightShadows.None;
      sun.transform.rotation=Quaternion.Euler(40,25,0);RenderSettings.sun=sun;
      BatchObserveKeys(r,mat,m,shader,path,"after_setup",-1,keys,ref prior);
-     Vector3[] views={new Vector3(1,1,-2),new Vector3(-2,.7f,-1),new Vector3(0,2,1)};
+     Vector3[] views={new Vector3(1,1,-2)};
      for(int v=0;v<views.Length;v++){
        cam.transform.position=views[v].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
        string p=Path.Combine(priv,"case-"+spec.case_index.ToString("D2")+"-view-"+v+"-");
@@ -87,8 +93,11 @@ public static partial class MipImportValidation {
        BatchObserveKeys(r,mat,m,shader,path,"after_clear",v,keys,ref prior);
        r.checkpoint="capture_control";BatchCapture(cam,rend,control,rt,p+"control.f32",true,r);
        BatchObserveKeys(r,mat,m,shader,path,"after_control",v,keys,ref prior);
-       r.checkpoint="capture_source";BatchCapture(cam,rend,mat,rt,p+"source.f32",true,r);
-       BatchObserveKeys(r,mat,m,shader,path,"after_source",v,keys,ref prior);
+       r.checkpoint="capture_source";Need(mat!=null&&mat.shader!=null&&rt.IsCreated());
+       rend.enabled=true;BatchObserveKeys(r,mat,m,shader,path,"after_enable",v,keys,ref prior);
+       rend.sharedMaterial=mat;BatchObserveKeys(r,mat,m,shader,path,"after_assignment",v,keys,ref prior);
+       cam.Render();BatchObserveKeys(r,mat,m,shader,path,"after_render",v,keys,ref prior);
+       BatchRead(rt,p+"source.f32",r);BatchObserveKeys(r,mat,m,shader,path,"after_readback",v,keys,ref prior);
        r.checkpoint="capture_repeat";BatchCapture(cam,rend,mat,rt,p+"repeat.f32",true,r);
        BatchObserveKeys(r,mat,m,shader,path,"after_repeat",v,keys,ref prior);
        r.checkpoint="forward_path";Need(cam.actualRenderingPath==RenderingPath.Forward);r.forward_views++;
@@ -98,7 +107,7 @@ public static partial class MipImportValidation {
      r.material_unchanged=r.key_steps.Last().disk_exact;r.disk_final_observed=true;
      r.checkpoint="keyword_final";Need(r.keywords_unchanged);
      r.checkpoint="material_disk_final";Need(r.material_unchanged);
-     r.checkpoint="capture_population";Need(r.captures==12&&r.forward_views==3);
+     r.checkpoint="capture_population";Need(r.captures==4&&r.forward_views==1);
      r.checkpoint="all_checkpoint_identity";Need(r.key_steps.All(x=>x.disk_exact&&x.material_identity&&x.shader_identity));
      r.checkpoint="cleanup";
    }finally{
@@ -139,7 +148,7 @@ public static partial class MipImportValidation {
      var cfg=JsonUtility.FromJson<CohortInput>(File.ReadAllText(Path.Combine(priv,"input.json")));
      var spec=JsonUtility.FromJson<BatchInput>(File.ReadAllText(Path.Combine(priv,"batch.json")));
      Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&cfg.items.Length==spec.texture_count&&cfg.array!=null
-          &&cfg.materials.Length==spec.cases.Length&&spec.cases.Length>=8&&spec.cases.Length<=12&&spec.planned_captures==12*spec.cases.Length);
+          &&cfg.materials.Length==spec.cases.Length&&spec.cases.Length>=8&&spec.cases.Length<=12&&spec.planned_captures==4*spec.cases.Length);
      b.phase="scene";var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
      Need(scene.IsValid()&&scene.isLoaded);b.scene_before_source_load=true;
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");var ac=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipArrayRead.compute");
@@ -162,6 +171,7 @@ public static partial class MipImportValidation {
        catch(Exception e){cr.failure_category=e.GetType().Name;}
      }
      b.shader_errors=ShaderUtil.GetShaderMessages(sh).Count(x=>x.severity.ToString()=="Error");
+     foreach(var k in sh.keywordSpace.keywords)b.private_keyword_space.Add(new BatchKeywordSpace{name=k.name,overridable=k.isOverridable});
      Need(b.shader_errors==0&&b.cases.All(x=>x.phase=="complete"));
      r.status="OBSERVED";r.phase="complete";b.phase="complete";code=0;
    }catch(Exception e){b.failure_category=e.GetType().Name;}

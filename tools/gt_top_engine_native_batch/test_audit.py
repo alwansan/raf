@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 import numpy as np
-from tools.gt_top_engine_native_batch.audit import groups,pixels,case_progress,EXPECTED_STEPS
+from tools.gt_top_engine_native_batch.audit import groups,pixels,case_progress,EXPECTED_STEPS,inspect_trace,classify_keyword
 class BatchTest(unittest.TestCase):
     def mat(self,key,n,arr=False):
         slots=[28,28,28,187 if arr else 0,0,0]
@@ -44,21 +44,21 @@ class BatchTest(unittest.TestCase):
         self.assertIn("DestroyImmediate(lo)",c)
 
     def test_keyword_checkpoint_trace(self):
-        steps=[dict(step=s,view=v,added=1 if i==4 else 0,removed=0,initial_added=1 if i>=4 else 0,
-                    initial_removed=0,count=2 if i>=4 else 1,disk_exact=True,material_identity=True,shader_identity=True)
+        steps=[dict(step=s,view=v,added=1 if i==6 else 0,removed=0,initial_added=1 if i>=6 else 0,
+                    initial_removed=0,count=2 if i>=6 else 1,disk_exact=True,material_identity=True,shader_identity=True,read_repeat_exact=True)
                for i,(s,v) in enumerate(EXPECTED_STEPS)]
-        q=case_progress(dict(checkpoint="keyword_final",failure_category="InvalidOperationException",captures=12,forward_views=3,
+        q=case_progress(dict(checkpoint="keyword_final",failure_category="InvalidOperationException",captures=4,forward_views=1,
                              keywords_unchanged=False,keyword_final_observed=True,key_steps=steps))
         self.assertTrue(q["keyword_checkpoint_complete"])
         self.assertFalse(q["keywords_unchanged"])
-        self.assertEqual(q["keyword_transitions"],[dict(step="after_source",view=0,added=1,removed=0,initial_added=1,initial_removed=0)])
+        self.assertEqual(q["keyword_transitions"],[dict(step="after_render",view=0,added=1,removed=0,initial_added=1,initial_removed=0)])
         self.assertTrue(q["all_checkpoint_disk_identity"])
     def test_keyword_trace_rejects_unrecognized_and_private_values(self):
         q=case_progress(dict(checkpoint="private/name",failure_category="private details",key_steps=[dict(step="private/name",view=-1)]))
         self.assertEqual(q,dict(keyword_trace_schema_valid=False))
     def test_incomplete_trace_not_full_identity(self):
         step=dict(step="initial",view=-1,added=0,removed=0,initial_added=0,initial_removed=0,count=3,
-                  disk_exact=True,material_identity=True,shader_identity=True)
+                  disk_exact=True,material_identity=True,shader_identity=True,read_repeat_exact=True)
         q=case_progress(dict(checkpoint="capture_source",key_steps=[step]))
         self.assertTrue(q["keyword_trace_schema_valid"]);self.assertFalse(q["keyword_checkpoint_complete"])
     def test_no_keyword_setter_and_strict_final_gate(self):
@@ -66,3 +66,25 @@ class BatchTest(unittest.TestCase):
         self.assertNotIn("shaderKeywords=",c.replace(" ",""))
         self.assertIn('r.checkpoint="keyword_final";Need(r.keywords_unchanged)',c)
         self.assertIn("keys.SequenceEqual(prior)",c)
+
+    def test_keyword_membership_is_not_route_selection(self):
+        p=[dict(universe=["A"],paired=[["A"]],orphan=[])]+[dict(universe=[],paired=[[]],orphan=[]) for _ in range(3)]
+        q=classify_keyword("A",set(),dict(names=["A"],toggle_convention_names=["A"]),p,{"A":True})
+        self.assertEqual(q["source_paired_route_memberships"],1)
+        self.assertTrue(q["forwardbase_universe_member"])
+        self.assertFalse(q["in_original_material_saved"])
+        self.assertNotIn("A",str(q))
+    def test_trace_recomputes_private_delta_and_never_exports_names(self):
+        sp=dict(source_saved_keywords=["B"])
+        spec=dict(source_declarations=dict(names=["B","A"],toggle_convention_names=[]),
+                  source_passes=[dict(universe=["A"],paired=[["A"]],orphan=[]) for _ in range(4)])
+        steps=[]
+        for i,(s,v) in enumerate(EXPECTED_STEPS):
+            names=["B"] if i<6 else ["A","B"]
+            steps.append(dict(step=s,view=v,private_names=names,count=len(names),added=int(i==6),removed=0,
+                initial_added=int(i>=6),initial_removed=0,disk_exact=True,material_identity=True,shader_identity=True,read_repeat_exact=True))
+        q,names=inspect_trace(dict(key_steps=steps),sp,spec,{"A":True})
+        self.assertEqual(names,{"A"})
+        self.assertEqual(q["net_added"],1);self.assertNotIn("private_names",str(q))
+        steps[6]["added"]=0
+        with self.assertRaises(Exception):inspect_trace(dict(key_steps=steps),sp,spec,{"A":True})

@@ -11,7 +11,7 @@ import numpy as np
 from tools.gt_top_engine_native_consumer import audit as previous
 from tools.gt_top_engine_native_cohort import audit as native
 
-STATUS="OBSERVED_MULTI_MATERIAL_NATIVE_CONSUMER"
+STATUS="OBSERVED_BATCH_FIRST_DRAW_KEYWORD_ORIGIN"
 need=native.need
 digest=native.digest
 dump=native.dump
@@ -34,6 +34,11 @@ def history():
          and b["actual_materials_verified"]==b["actual_meshes_verified"]==12
          and b["case_failure_categories"]=={"InvalidOperationException":5}
          and b["failure_reason"]=="editor_completion","previous_batch_failure")
+    d=json.loads((previous.SESSION/"actual-46393243695.json").read_text())
+    need(d["run"]==46393243695 and d["head"]=="3d308a44c4196d5e1db17996afa4c8063adbab3b"
+         and d["case_failure_checkpoints"]=={"keyword_final":5} and d["actual_draw_cases_verified"]==7
+         and d["pixel_observation_cases"]==12 and d["keyword_transition_cases"]==5
+         and d["initial_keyword_strict_gate_preserved"] is True,"previous_keyword_actual")
 
 def key(m):
     return m["guid"],m["file_id"]
@@ -100,6 +105,11 @@ def stage(a,out):
     excluded_m={prior_m,key(m0)};excluded_x={prior_x,key(mesh0)}
     candidates,_=graph.source_candidates(a.original,sk,mt,rt)
     graphs,matmap,_=tx.exact_graphs(a.project,candidates,cfg["shader"]["guid"])
+    source_keys={}
+    for src,_,keys,tree in candidates:
+        if src in matmap and keys[2]==matmap[src]:
+            ks=sorted(graph.keywords(tree));need(source_keys.setdefault(src,ks)==ks,"saved_keyword_identity")
+    need(set(source_keys)==set(matmap),"saved_keyword_identity")
     g=groups(cfg,graphs,excluded_m,excluded_x)
     wanted={x for rows in g.values() for _,entries in rows for _,_,x in entries}
     rev={}
@@ -123,16 +133,30 @@ def stage(a,out):
                 except Exception as e:
                     reason=str(e);rejections[reason if reason in {"stream_not_prepared","mesh_extent","mesh_descriptor","geometry_drift"} else "source_or_export_mesh_unavailable"]+=1
                     continue
-                row.update(case_index=len(cases),material_label=m["label"],graph_count=m["graph_count"],array_linked=bool(group))
+                row.update(case_index=len(cases),material_label=m["label"],graph_count=m["graph_count"],array_linked=bool(group),source_saved_keywords=source_keys[src])
                 cases.append(row);materials.append(m);used.add(xk);selected[group]+=1
                 break
     out.update(selected_array_materials=selected[1],selected_nonarray_materials=selected[0],
                mesh_checks_array=checks[1],mesh_checks_nonarray=checks[0],mesh_rejections=dict(rejections))
-    need(all(selected[g]==6 for g in (0,1)) and sum(x["graph_count"] for x in cases)==535,"prior_batch_selection_shape")
+    old_batch=json.loads((previous.SESSION/"actual-46393243695.json").read_text())
+    need(all(selected[g]==6 for g in (0,1)) and [(x["array_linked"],x["graph_count"]) for x in cases]==[(x["array_linked"],x["graph_exposure"]) for x in old_batch["cases"]],"prior_batch_selection_shape")
     need(len({key(m) for m in materials})==len({key(c["mesh"]) for c in cases})==len(cases),"distinct_population")
     out["phase"]="paired_candidate_stage"
     b=copy.copy(a);b.draw_private=a.private/"paired-source-private";b.unity_project=a.private/"paired-source-project"
-    derived={};shader.stage(b,derived)
+    source_passes=[];declarations={}
+    def observe(i,row,bodies,parsed,passes):
+        need(i==len(source_passes),"source_keyword_packet")
+        source_passes.append(dict(universe=[k["name"] for k in row["keyword_universe"]],paired=[k["enabled"] for k in row["routes"]],orphan=row["unmatched_vertex_keywords"]))
+        if i==0:
+            declarations["names"]=list(parsed["m_KeywordNames"])
+            toggles=[]
+            for prop in parsed["m_PropInfo"]["m_Props"]:
+                for attr in prop["m_Attributes"]:
+                    if attr=="Toggle":toggles.append(prop["m_Name"].upper()+"_ON")
+                    elif attr.startswith("Toggle(") and attr.endswith(")"):toggles.append(attr[7:-1])
+            declarations["toggle_convention_names"]=sorted(set(toggles))
+    derived={};shader.stage(b,derived,route_observer=observe)
+    need(len(source_passes)==4 and [len(p["paired"]) for p in source_passes]==[8,13,8,4] and sum(len(p["orphan"]) for p in source_passes)==8,"source_keyword_packet")
     ex=json.loads((b.draw_private/"expected.json").read_text());fc=json.loads((b.draw_private/"full-candidate-config.json").read_text())
     need(derived["status"]=="PREPARED_ONLY" and derived["compiled_original_route_entries"]==66
          and derived["source_pairs"]==33 and derived["private_selector_free"] is True
@@ -158,15 +182,15 @@ def stage(a,out):
         if x["label"] not in mkeep:
             for k in ("blob","meta_blob","original_blob"):(a.private/x[k]).unlink()
     cfg["items"]=items;cfg["materials"]=materials
-    spec=dict(run_id=a.run_id,candidate=candidate,cases=cases,planned_captures=len(cases)*12,texture_count=len(items))
+    spec=dict(run_id=a.run_id,candidate=candidate,cases=cases,planned_captures=len(cases)*4,texture_count=len(items),source_passes=source_passes,source_declarations=declarations)
     dump(a.private/"input.json",cfg);dump(a.private/"batch.json",spec)
     shutil.rmtree(b.draw_private);shutil.rmtree(b.unity_project)
     out.update(status="PREPARED_ONLY",phase="complete",selected_materials=len(cases),selected_meshes=len(cases),
                mapped_graph_exposure=sum(x["graph_count"] for x in cases),actual_original_renderer_draws=0,
-               selected_texture2d=len(items),selected_array=1,planned_captures=len(cases)*12,
+               selected_texture2d=len(items),selected_array=1,planned_captures=len(cases)*4,
                source_paired_routes=33,source_vertex_only_routes_unresolved=8,private_selector_free=True,
                previous_selection_rules_excluded=True,cross_export_identity_hash_verified=False,
-               prior_batch_selection_shape_matched=True,planned_keyword_checkpoint_observation=True)
+               prior_batch_selection_shape_matched=True,planned_first_draw_keyword_origin=True)
 
 def pixels(clear,control,source,repeat):
     need(all(x.shape==clear.shape and np.isfinite(x).all() for x in (clear,control,source,repeat)),"pixel_shape")
@@ -188,19 +212,21 @@ def diskcheck(a,row):
          and digest(p.with_name(p.name+".meta").read_bytes())==row["meta_sha256"]
          ==digest((a.private/row["meta_blob"]).read_bytes()),"disk_identity")
 
-KEY_STEPS=("initial","after_setup","after_clear","after_control","after_source","after_repeat","final")
+KEY_STEPS=("initial","after_setup","after_clear","after_control","after_enable","after_assignment","after_render","after_readback","after_repeat","final")
 CASE_CHECKPOINTS=set(KEY_STEPS)|{"none","setup","capture_clear","capture_control","capture_source","capture_repeat",
     "forward_path","keyword_final","material_disk_final","capture_population","all_checkpoint_identity","cleanup",
     "mesh_identity","material_identity","complete"}
-EXPECTED_STEPS=[("initial",-1),("after_setup",-1)]+[(name,v) for v in range(3) for name in KEY_STEPS[2:6]]+[("final",-1)]
+EXPECTED_STEPS=[(s,-1 if s in ("initial","after_setup","final") else 0) for s in KEY_STEPS]
+def keyword_set(names):
+    need(isinstance(names,list) and len(names)<=512 and all(type(x) is str and 0<len(x)<=256 for x in names) and len(set(names))==len(names),"keyword_name_schema")
+    return set(names)
 def case_progress(cr):
-    # Fixed public phase/step vocabulary only. No keyword names or IDs.
     result={}
     if cr.get("checkpoint") in CASE_CHECKPOINTS:result["checkpoint"]=cr["checkpoint"]
     if cr.get("failure_category") in previous.FAILURE_TYPES:result["failure_category"]=cr["failure_category"]
     for k in ("forward_views","captures"):
         v=cr.get(k)
-        if type(v) is int and 0<=v<=(3 if k=="forward_views" else 12):result[k]=v
+        if type(v) is int and 0<=v<=(1 if k=="forward_views" else 4):result[k]=v
     for k in ("keywords_unchanged","material_unchanged","keyword_final_observed","disk_final_observed","material_identity"):
         if type(cr.get(k)) is bool:result[k]=cr[k]
     steps=cr.get("key_steps",[])
@@ -211,7 +237,7 @@ def case_progress(cr):
                 good=False;break
             if any(type(s.get(k)) is not int or not 0<=s[k]<=512 for k in ("added","removed","initial_added","initial_removed","count")):
                 good=False;break
-            if any(type(s.get(k)) is not bool for k in ("disk_exact","material_identity","shader_identity")):
+            if any(type(s.get(k)) is not bool for k in ("disk_exact","material_identity","shader_identity","read_repeat_exact")):
                 good=False;break
     result["keyword_trace_schema_valid"]=good
     if good:
@@ -221,9 +247,38 @@ def case_progress(cr):
                                        for s in steps if s["added"] or s["removed"]]
         result["all_checkpoint_disk_identity"]=bool(steps) and all(s["disk_exact"] for s in steps)
         result["all_checkpoint_object_identity"]=bool(steps) and all(s["material_identity"] and s["shader_identity"] for s in steps)
-        result["initial_keyword_count"]=steps[0]["count"] if steps else 0
-        result["final_keyword_count"]=steps[-1]["count"] if len(steps)==len(EXPECTED_STEPS) else None
+        result["all_repeated_keyword_reads_exact"]=bool(steps) and all(s["read_repeat_exact"] for s in steps)
     return result
+
+def classify_keyword(name,saved,source,passes,local):
+    # No private string is returned, including names or hashes.
+    return dict(in_original_material_saved=name in saved,in_original_shader_declarations=name in source["names"],
+                matches_original_toggle_convention=name in source["toggle_convention_names"],
+                in_imported_candidate_keyword_space=name in local,
+                candidate_keyword_overridable=local.get(name),
+                source_pass_universe_memberships=sum(name in p["universe"] for p in passes),
+                source_paired_route_memberships=sum(name in k for p in passes for k in p["paired"]),
+                source_unpaired_vertex_memberships=sum(name in k for p in passes for k in p["orphan"]),
+                forwardbase_universe_member=name in passes[0]["universe"])
+
+def inspect_trace(cr,sp,spec,local):
+    p=case_progress(cr)
+    need(p.get("keyword_checkpoint_complete") and p.get("all_checkpoint_disk_identity")
+         and p.get("all_checkpoint_object_identity") and p.get("all_repeated_keyword_reads_exact"),"keyword_trace_incomplete")
+    steps=cr["key_steps"];sets=[keyword_set(x["private_names"]) for x in steps]
+    initial=sets[0];prior=initial
+    for s,now in zip(steps,sets,strict=True):
+        need((s["count"],s["added"],s["removed"],s["initial_added"],s["initial_removed"])==
+             (len(now),len(now-prior),len(prior-now),len(now-initial),len(initial-now)),"keyword_delta_mismatch")
+        prior=now
+    saved=keyword_set(sp["source_saved_keywords"])
+    added=sets[-1]-initial;removed=initial-sets[-1]
+    additions=[classify_keyword(n,saved,spec["source_declarations"],spec["source_passes"],local) for n in sorted(added)]
+    p.update(initial_saved_keyword_set_exact=initial==saved,final_saved_keyword_set_exact=sets[-1]==saved,
+             initial_runtime_added_vs_saved=len(initial-saved),initial_runtime_missing_vs_saved=len(saved-initial),
+             final_runtime_added_vs_saved=len(sets[-1]-saved),final_runtime_missing_vs_saved=len(saved-sets[-1]),
+             net_added=len(added),net_removed=len(removed),added_keyword_classifications=additions)
+    return p,added
 
 def verify(a,out):
     out["phase"]="private_receipt"
@@ -246,7 +301,10 @@ def verify(a,out):
     if isinstance(r.get("array"),dict):check("native_array",lambda: native.verify_array(a.unity_project,a.private,cfg["array"],r["array"]))
     if c.get("shader_identity"):check("candidate",lambda: diskcheck(a,spec["candidate"]))
     out.update(prerequisite_checks_passed=dict(passed),prerequisite_checks_failed=dict(failed))
-    out["phase"]="per_case_receipts";rows=[];all_slots=Counter();categories=Counter();checkpoints=Counter()
+    out["phase"]="per_case_receipts";rows=[];all_slots=Counter();categories=Counter();checkpoints=Counter();origins=Counter();added_names=set()
+    space=c.get("private_keyword_space",[])
+    local={k["name"]:k["overridable"] for k in space}
+    need(len(local)==len(space) and keyword_set(list(local))==set(local) and all(type(x) is bool for x in local.values()),"keyword_space_schema")
     for i,(sp,m) in enumerate(zip(spec["cases"],cfg["materials"],strict=True)):
         row=dict(case=i,array_linked=sp["array_linked"],graph_exposure=sp["graph_count"],
                  mesh_bytes_exact=False,material_links_exact=False,completed=False)
@@ -255,6 +313,10 @@ def verify(a,out):
         cr=c["cases"][i]
         need(cr["case_index"]==sp["case_index"]==i and sp["material_label"]==m["label"] and sp["source_geometry_exact"] is True,"case_identity")
         progress=case_progress(cr);row["identity_observation"]=progress
+        if progress.get("keyword_checkpoint_complete"):
+            progress,names=inspect_trace(cr,sp,spec,local);row["identity_observation"]=progress;added_names.update(names)
+            for edge in progress["keyword_transitions"]:
+                if edge["added"]:origins[edge["step"]]+=1
         if cr.get("failure_category") in previous.FAILURE_TYPES:
             categories[cr["failure_category"]]+=1
             checkpoints[progress.get("checkpoint","unobserved")]+=1
@@ -269,23 +331,23 @@ def verify(a,out):
                 need(slots==exp,"runtime_material_links")
                 all_slots.update(slots)
             row["material_links_exact"]=check("material",matcheck)
-        row["capture_count"]=cr["captures"] if type(cr.get("captures")) is int and 0<=cr["captures"]<=12 else 0
-        row["completed"]=cr.get("phase")=="complete" and all(cr.get(k) is True for k in ("material_identity","material_unchanged","keywords_unchanged","keyword_final_observed","disk_final_observed")) and row["capture_count"]==12 and cr.get("forward_views")==3 and progress.get("keyword_checkpoint_complete") is True and progress.get("all_checkpoint_disk_identity") is True and progress.get("all_checkpoint_object_identity") is True
+        row["capture_count"]=cr["captures"] if type(cr.get("captures")) is int and 0<=cr["captures"]<=4 else 0
+        row["completed"]=cr.get("phase")=="complete" and all(cr.get(k) is True for k in ("material_identity","material_unchanged","keywords_unchanged","keyword_final_observed","disk_final_observed")) and row["capture_count"]==4 and cr.get("forward_views")==1 and progress.get("keyword_checkpoint_complete") is True and progress.get("all_checkpoint_disk_identity") is True and progress.get("all_checkpoint_object_identity") is True
         # Pixel evidence remains a separate observation, even on a failed identity gate.
-        if row["capture_count"]!=12:continue
+        if row["capture_count"]!=4:continue
         def drawcheck():
             results=[]
-            for v in range(3):
+            for v in range(1):
                 stem="case-%02d-view-%d-"%(i,v)
                 results.append(pixels(*(previous.read(a.private/(stem+k+".f32")) for k in ("clear","control","source","repeat"))))
             row.update({k:sum(x[k] for x in results) for k in results[0]})
             row["visible_views"]=sum(x["source_contribution"]>0 for x in results)
-            row["repeat_exact_views"]=3
+            row["repeat_exact_views"]=1
         row["pixels_verified"]=check("pixel_observation",drawcheck)
         if row["completed"] and row["pixels_verified"]:passed["draw"]+=1
     accepted=[x for x in rows if x["completed"] and x.get("pixels_verified")]
     observed=[x for x in rows if x.get("pixels_verified")]
-    out.update(cases=rows,case_failure_categories=dict(categories),case_failure_checkpoints=dict(checkpoints),prerequisite_checks_passed=dict(passed),prerequisite_checks_failed=dict(failed),
+    out.update(cases=rows,case_failure_categories=dict(categories),case_failure_checkpoints=dict(checkpoints),keyword_added_operation_counts=dict(origins),distinct_added_keyword_count=len(added_names),prerequisite_checks_passed=dict(passed),prerequisite_checks_failed=dict(failed),
                pixel_observation_cases=len(observed),identity_rejected_pixel_observation_cases=len(observed)-len(accepted),
                keyword_transition_cases=sum(bool(x.get("identity_observation",{}).get("keyword_transitions")) for x in rows),
                initial_keyword_strict_gate_preserved=True,prior_batch_selection_shape_matched=True,
@@ -298,20 +360,30 @@ def verify(a,out):
                magenta_like_pixels=sum(x.get("magenta_like",0) for x in accepted),chromatic_pixels=sum(x.get("chromatic",0) for x in accepted),
                observed_near_white_pixels=sum(x.get("near_white",0) for x in observed),observed_near_black_pixels=sum(x.get("near_black",0) for x in observed),
                observed_magenta_like_pixels=sum(x.get("magenta_like",0) for x in observed),observed_chromatic_pixels=sum(x.get("chromatic",0) for x in observed))
-    need(a.exit_code==0 and c["phase"]==r["phase"]=="complete" and r["status"]=="OBSERVED"
-         and c.get("scene_before_source_load") is True and c.get("shader_identity") is True and c.get("shader_supported") is True
+    # Diagnostic completion is separate from the original strict acceptance.
+    # A nonzero Unity exit is expected if the five strict keyword gates fail again.
+    need(c.get("scene_before_source_load") is True and c.get("shader_identity") is True and c.get("shader_supported") is True
          and c.get("shader_passes")==4 and c.get("shader_errors")==0,"editor_completion")
-    need(not failed and passed=={"native_texture2d":len(cfg["items"]),"native_array":1,"candidate":1,
-                                "mesh":count,"material":count,"draw":count,"pixel_observation":count},"batch_identity")
-    need(all(x["mesh_bytes_exact"] and x["material_links_exact"] and x["completed"] and x.get("pixels_verified") for x in rows)
-         and out["actual_captures"]==spec["planned_captures"]==count*12,"batch_capture_population")
-    need(out["visible_materials"]==count,"batch_invisible_material")
+    need(not failed and passed=={"native_texture2d":36,"native_array":1,"candidate":1,"mesh":count,"material":count,"draw":7,"pixel_observation":count},"batch_identity")
+    need(all(x["mesh_bytes_exact"] and x["material_links_exact"] and x.get("pixels_verified") and x.get("identity_observation",{}).get("all_repeated_keyword_reads_exact") for x in rows)
+         and out["actual_captures"]==spec["planned_captures"]==48,"batch_capture_population")
+    need(out["pixel_observation_visible_cases"]==12,"batch_invisible_material")
+    rejected=[x for x in rows if not x["completed"]]
+    old=json.loads((previous.SESSION/"actual-46393243695.json").read_text())
+    need([x["case"] for x in rejected]==[x["case"] for x in old["cases"] if not x["completed"]]
+         and checkpoints=={"keyword_final":5} and len(rejected)==5
+         and all(x["identity_observation"]["net_added"]==1 and x["identity_observation"]["net_removed"]==0
+                 and len(x["identity_observation"]["keyword_transitions"])==1 for x in rejected)
+         and all(x["identity_observation"]["net_added"]==x["identity_observation"]["net_removed"]==0 for x in accepted)
+         and sum(origins.values())==5,"prior_keyword_transition_not_reproduced")
     out.update(status=STATUS,phase="complete",source_paired_routes=33,source_vertex_only_routes_unresolved=8,
+               diagnostic_only=True,strict_batch_accepted=False,strict_batch_failed_cases=5,
                original_shader_full_equivalence_verified=False,engine_runtime_route_identity_verified=False,
                normal_vector_equivalence_verified=False,actual_representative_material_mesh_draws=count,
-               authored_scene_context_only=True,color_target_contribution_only=True)
+               authored_scene_context_only=True,color_target_contribution_only=True,
+               original_keyword_names_exported=False,source_keyword_membership_not_runtime_route_proof=True)
 
-SAFE=set("""previous_factor_actual previous_batch_failure prior_batch_selection_shape disposable_scope previous_selection_shape mesh_trace_alias material_graph_join representative_mesh_population distinct_population
+SAFE=set("""previous_factor_actual previous_batch_failure previous_keyword_actual saved_keyword_identity source_keyword_packet keyword_name_schema keyword_trace_incomplete keyword_delta_mismatch keyword_space_schema prior_keyword_transition_not_reproduced prior_batch_selection_shape disposable_scope previous_selection_shape mesh_trace_alias material_graph_join representative_mesh_population distinct_population
 candidate_identity candidate_bytes native_dependencies receipt_readiness run_identity case_population case_identity editor_completion batch_identity batch_capture_population batch_invisible_material
 mesh_extent mesh_descriptor geometry_drift stream_not_prepared disk_identity runtime_material_links pixel_shape clear_not_uniform source_repeat_mismatch control_not_visible""".split())
 def main():
