@@ -1,0 +1,16 @@
+// Authored diagnostic: exact integer texel loads, never original fragment logic.
+#pragma kernel ReadAlpha
+Texture2D<float4> _Input;
+RWStructuredBuffer<float> _Output;
+int _Width;
+int _Height;
+int _Mip;
+[numthreads(64,1,1)]
+void ReadAlpha(uint3 tid : SV_DispatchThreadID)
+{
+    uint count = (uint)(_Width * _Height);
+    if (tid.x >= count) return;
+    int x = (int)(tid.x % (uint)_Width);
+    int y = (int)(tid.x / (uint)_Width);
+    _Output[tid.x] = _Input.Load(int3(x,y,_Mip)).a;
+}

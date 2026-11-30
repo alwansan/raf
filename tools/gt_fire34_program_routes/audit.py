@@ -22,7 +22,7 @@ from scripts.b25_foam_cb_namebridge import original_name_registry
 STATUS="OBSERVED_FIRE34_ORIGINAL_PROGRAM_ROUTES"
 MAX_STAGE_VARIANTS=16
 
-def select_shader(root,manifest):
+def select_shader(root,manifest,*,admit_material=None):
     import UnityPy
     ranks={};mats={}
     q=source.load_original(root,manifest,private_particle_slot_counts=ranks,private_particle_materials=mats)
@@ -81,6 +81,8 @@ def select_shader(root,manifest):
     need(kind=="split" and n==1779131136 and size==1392 and
          tree.get("m_TextureFormat")==12 and tree.get("m_MipCount")==6 and
          tree.get("m_CompleteImageSize")==1392,"prior_payload_shape_drift")
+    if admit_material is not None:
+        admit_material(d,name,uv,tree,tex)
     return shader,name
 
 
