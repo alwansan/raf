@@ -434,8 +434,39 @@ jobs:
           for x in q['Calls']:
               assert x['DeclarationScope'] in {'own_module','authenticated_public_core','external_or_unresolved'}
               assert x['PublicApiClass'] in {'none','other_public_core','texture_width','texture_height','texture_depth','texture_mip_count',
-                  'render_texture_volume_depth','compute_buffer_count'}
-              assert x['ReturnKind'] in {'int32','uint32','boolean','other'} and x['ContextStatus'] in eh_status
+                  'render_texture_volume_depth','compute_buffer_count','mathf_round_to_int','mathf_floor_to_int','mathf_ceil_to_int',
+                  'mathf_closest_power_of_two','mathf_next_power_of_two','mathf_abs_int'}
+              import re
+              def public_identity(s):
+                  return s=='none' or (isinstance(s,str) and len(s)<=160 and re.fullmatch(r'UnityEngine\.(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-Za-z0-9_]*',s) is not None)
+              assert public_identity(x['PublicApiIdentity'])
+              assert x['PublicApiIdentity']=='none' or x['DeclarationScope']=='authenticated_public_core'
+              type_kinds={'int32','uint32','boolean','single','double','int64','uint64','string','void','other'}
+              assert x['ReturnKind'] in type_kinds and x['ContextStatus'] in eh_status
+              assert len(x['ParameterKinds'])==x['Parameters'] and set(x['ParameterKinds'])<=type_kinds
+              assert len(x['ArgumentTraces'])==len(x['Arguments'])
+              trace_ops={'none','literal_int32','literal_int64','literal_single','literal_double','literal_string','literal_null',
+                  'argument_load','argument_address','local_load','local_address','Ldfld','Ldsfld','Ldflda','Ldsflda','Call','Callvirt','Newobj',
+                  'Conv_I4','Conv_U4','Conv_I8','Conv_U8','Conv_R4','Conv_R8','Conv_R_Un','Conv_I','Conv_U','Add','Sub','Mul','Div','Div_Un','Rem','Rem_Un',
+                  'Neg','Not','And','Or','Xor','Shl','Shr','Shr_Un','Ceq','Clt','Clt_Un','Cgt','Cgt_Un','Ldlen','Ldelem_Any','Ldelem_I4','Ldelem_U4','Ldelem_R4',
+                  'Ldelem_R8','Ldelem_Ref','Ldind_I4','Ldind_U4','Ldind_R4','Ldind_R8','Ldind_Ref','Ldobj','Box','Unbox','Unbox_Any','Castclass','Isinst'}
+              for t in x['ArgumentTraces']:
+                  assert set(t)=={'Status','Nodes','OriginalIdentifiersExported','OriginalNumericValuesExported'}
+                  assert t['Status'] in {'observed_trace','partial_trace','bounded_truncated'}
+                  assert t['OriginalIdentifiersExported'] is False and t['OriginalNumericValuesExported'] is False
+                  assert 1<=len(t['Nodes'])<=48
+                  prior={}
+                  for j,n in enumerate(t['Nodes'],1):
+                      assert set(n)=={'Id','Parent','Slot','Depth','Kind','Operation','TypeKind','PublicApiIdentity','InputStatus','InputCount'}
+                      assert n['Id']==j and type(n['Parent']) is int and 0<=n['Parent']<j and 0<=n['Depth']<=5
+                      assert n['Kind'] in {'unknown','literal','argument','local','field','call','conversion','array','indirect','type_operation','arithmetic'}
+                      assert n['Operation'] in trace_ops and n['TypeKind'] in type_kinds and public_identity(n['PublicApiIdentity'])
+                      assert n['InputStatus'] in eh_status|{'source_unresolved','cycle'}
+                      assert type(n['InputCount']) is int and 0<=n['InputCount']<=256
+                      assert type(n['Slot']) is int and n['Slot']>=0
+                      if n['Parent']==0: assert n['Depth']==0 and n['Slot']==0
+                      else: assert n['Depth']==prior[n['Parent']]['Depth']+1 and n['Slot']<prior[n['Parent']]['InputCount']
+                      prior[j]=n
               assert all(type(x[k]) is bool for k in ('InstanceMethod','ExactOwnDispatch'))
               assert all(type(x[k]) is int and 0<=x[k]<=1000000 for k in ('Parameters','BodyInstructions','ExceptionHandlers','ReturnSites'))
               assert len(x['Arguments'])<=x['Parameters'] and len(x['Returns'])<=min(16,x['ReturnSites'])

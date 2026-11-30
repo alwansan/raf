@@ -9,7 +9,7 @@ internal static class SpectrumAllocationFinite
     internal sealed record Operand(string Origin,int[] Values,string[] EnumNames);
     internal sealed record Row(string[] Slots,string Status,int RelevantInstructions,int JoinInstructions,Operand[] Operands);
     private readonly record struct V(string Kind,int? Number=null,string? Alternatives=null,int? ArgumentIndex=null,
-        string? SourceSites=null,string? ReferenceOrigin=null,int? ReferenceArgumentIndex=null);
+        string? SourceSites=null,string? ReferenceOrigin=null,int? ReferenceArgumentIndex=null,string? TraceSites=null);
     private static string Site(int n)=>n.ToString(System.Globalization.CultureInfo.InvariantCulture);
     private static int[] Sites(string? s)=>s==null?Array.Empty<int>():s.Split(',').Select(x=>int.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
     private static string? UnionSites(string? a,string? b){
@@ -50,7 +50,14 @@ internal static class SpectrumAllocationFinite
         c=0;if(n==z)return true;if(n is "Varpop" or "Varpush" or "PopAll")return false;
         c=n.Split('_',StringSplitOptions.RemoveEmptyEntries).Length;return c is >=1 and <=3;
     }
-    private static V Merge(V a,V b) {
+    private static V Merge(V a,V b){
+        if(a==b)return a;
+        // The original finite domain is unchanged. A separate private source
+        // domain retains only complete, bounded sets from both predecessors.
+        var trace=UnionSites(a.TraceSites,b.TraceSites);
+        return MergeCore(a with {TraceSites=null},b with {TraceSites=null}) with {TraceSites=trace};
+    }
+    private static V MergeCore(V a,V b) {
         if(a==b)return a;
         // A call-site set is only complete when both incoming sets are known.
         // Distinct reference producers are not silently treated as one object.
@@ -98,10 +105,29 @@ internal static class SpectrumAllocationFinite
         };
     }
     internal sealed record PrivateOperand(string Origin,int[] Values,int? ArgumentIndex,int[] SourceSites,
-        string? ReferenceOrigin,int? ReferenceArgumentIndex);
+        string? ReferenceOrigin,int? ReferenceArgumentIndex,int[] TraceSites);
     internal sealed record PrivateResult(string Status,PrivateOperand[] Operands,PrivateOperand? Receiver=null);
     private static PrivateOperand Private(V v)=>new(v.Kind,Values(v)??Array.Empty<int>(),v.ArgumentIndex,Sites(v.SourceSites),
-        v.ReferenceOrigin,v.ReferenceArgumentIndex);
+        v.ReferenceOrigin,v.ReferenceArgumentIndex,Sites(v.TraceSites));
+    // Inputs of a bounded non-call producer. Site identity is private and
+    // checked against the actual instruction; no original IL is serialized.
+    internal static PrivateResult InspectInputs(MethodDefinition m,int index,Instruction expected,AssemblyDefinition core,bool ehConservative=false){
+        PrivateOperand[] operands=Array.Empty<PrivateOperand>();
+        var row=Inspect(Array.Empty<string>(),m,index,null,core,null,x=>operands=x,false,ehConservative,false,null,expected);
+        return new(row.Status,operands);
+    }
+    internal static bool TraceInstruction(Code op)=>op is Code.Ldc_I4_M1 or Code.Ldc_I4_0 or Code.Ldc_I4_1 or Code.Ldc_I4_2 or
+        Code.Ldc_I4_3 or Code.Ldc_I4_4 or Code.Ldc_I4_5 or Code.Ldc_I4_6 or Code.Ldc_I4_7 or Code.Ldc_I4_8 or Code.Ldc_I4 or Code.Ldc_I4_S or
+        Code.Ldc_I8 or Code.Ldc_R4 or Code.Ldc_R8 or Code.Ldnull or Code.Ldstr or
+        Code.Ldarg_0 or Code.Ldarg_1 or Code.Ldarg_2 or Code.Ldarg_3 or Code.Ldarg or Code.Ldarg_S or Code.Ldarga or Code.Ldarga_S or
+        Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc or Code.Ldloc_S or Code.Ldloca or Code.Ldloca_S or
+        Code.Ldfld or Code.Ldsfld or Code.Ldflda or Code.Ldsflda or Code.Call or Code.Callvirt or Code.Newobj or
+        Code.Conv_I4 or Code.Conv_U4 or Code.Conv_I8 or Code.Conv_U8 or Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I or Code.Conv_U or
+        Code.Add or Code.Sub or Code.Mul or Code.Div or Code.Div_Un or Code.Rem or Code.Rem_Un or Code.Neg or Code.Not or
+        Code.And or Code.Or or Code.Xor or Code.Shl or Code.Shr or Code.Shr_Un or Code.Ceq or Code.Clt or Code.Clt_Un or Code.Cgt or Code.Cgt_Un or
+        Code.Ldlen or Code.Ldelem_Any or Code.Ldelem_I4 or Code.Ldelem_U4 or Code.Ldelem_R4 or Code.Ldelem_R8 or Code.Ldelem_Ref or
+        Code.Ldind_I4 or Code.Ldind_U4 or Code.Ldind_R4 or Code.Ldind_R8 or Code.Ldind_Ref or Code.Ldobj or Code.Box or Code.Unbox or Code.Unbox_Any or
+        Code.Castclass or Code.Isinst;
     internal static PrivateResult InspectReturn(MethodDefinition m,int index,AssemblyDefinition core,bool ehConservative=false){
         PrivateOperand[] operands=Array.Empty<PrivateOperand>();
         var row=Inspect(Array.Empty<string>(),m,index,null,core,null,x=>operands=x,false,ehConservative,true);
@@ -124,7 +150,7 @@ internal static class SpectrumAllocationFinite
     }
     internal static Row Inspect(string[] slots,MethodDefinition m,int target,MethodReference? expected,AssemblyDefinition core,
         FieldReference? expectedStore=null,Action<PrivateOperand[]>? capture=null,bool localOnly=false,bool ehConservative=false,
-        bool returnSite=false,Action<PrivateOperand>? captureReceiver=null) {
+        bool returnSite=false,Action<PrivateOperand>? captureReceiver=null,Instruction? expectedInput=null) {
         Row Fail(string reason,int n=0,int j=0)=>new(slots,reason,n,j,Array.Empty<Operand>());
         // The existing whole-body analysis remains unchanged. The optional
         // site-local mode never treats exception handlers as ordinary edges.
@@ -141,7 +167,13 @@ internal static class SpectrumAllocationFinite
         if(target<0||target>=il.Count)return Fail("site_unresolved");
         TypeReference[] types;
         int receiverSlots;
-        if(returnSite){
+        if(expectedInput!=null){
+            if(expectedStore!=null||expected!=null||returnSite||capture==null||il[target]!=expectedInput||
+                !TraceInstruction(expectedInput.OpCode.Code)||expectedInput.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj||
+                !Count(expectedInput.OpCode.StackBehaviourPop.ToString(),"Pop0",out int n))
+                return Fail("site_unresolved");
+            types=Enumerable.Repeat<TypeReference>(m.Module.TypeSystem.Object,n).ToArray();receiverSlots=0;
+        }else if(returnSite){
             if(expectedStore!=null||expected!=null||capture==null||il[target].OpCode.Code!=Code.Ret||
                 m.ReturnType.MetadataType!=MetadataType.Int32)return Fail("site_unresolved");
             types=new[]{m.ReturnType};receiverSlots=0;
@@ -236,7 +268,7 @@ internal static class SpectrumAllocationFinite
             // The requested operand is measured BEFORE its store/call. For
             // terminal target sites the instruction itself need not be modeled.
             // Keep the existing no-EH public analyzer behavior unchanged.
-            if((ehConservative||returnSite||captureReceiver!=null)&&i==target&&!succ[i].Any(relevant.Contains))continue;
+            if((ehConservative||returnSite||captureReceiver!=null||expectedInput!=null)&&i==target&&!succ[i].Any(relevant.Contains))continue;
             if(op.OpCode.Code is Code.Calli or Code.Jmp||
                 !ehConservative&&(op.OpCode.Code is Code.Leave or Code.Leave_S or Code.Endfinally)||
                 localOnly&&(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw||
@@ -291,6 +323,12 @@ internal static class SpectrumAllocationFinite
                     return Fail("instruction_unsupported",relevant.Count,joins);
                 if(!Pop(pops,out _))return Fail("stack_unresolved",relevant.Count,joins);
                 for(int j=0;j<pushes;j++)s.Add(Unknown);
+            }
+            if(capture!=null&&s.Count!=0&&TraceInstruction(op.OpCode.Code)&&
+                !((op.OpCode.Code is Code.Call or Code.Callvirt)&&op.Operand is MethodReference mc&&mc.ReturnType.MetadataType==MetadataType.Void)){
+                // Loads from locals retain their actual incoming producer.
+                // If it is unknown, the load itself is a bounded unresolved leaf.
+                if(!Load(op)||s[^1].TraceSites==null)s[^1]=s[^1] with {TraceSites=Site(i)};
             }
             if(s.Count>256)return Fail("analysis_budget",relevant.Count,joins);
             var next=new Frame(s.ToArray(),locals);
@@ -410,6 +448,15 @@ internal static class SpectrumAllocationFinite
         var referenceCaller=M(Instruction.Create(OpCodes.Ldarg_0),rc,P(),R());
         referenceCaller.Parameters[0].ParameterType=t;
         Need(InspectCallContext(referenceCaller,1,recvMethod,core).Receiver?.ReferenceArgumentIndex==0);
+        var fl=Instruction.Create(OpCodes.Ldc_R4,17.5f);var cv=Instruction.Create(OpCodes.Conv_I4);
+        var stTrace=Instruction.Create(OpCodes.Stsfld,field);
+        var tr=M(fl,cv,stTrace,R());
+        Need(InspectStore(tr,2,field,core).Operands.Single().TraceSites.SequenceEqual(new[]{1}));
+        var inp=InspectInputs(tr,1,cv,core);
+        Need(inp.Status=="bounded_alternatives"&&inp.Operands.Single().TraceSites.SequenceEqual(new[]{0}));
+        Need(InspectInputs(tr,0,fl,core).Operands.Length==0);
+        Need(InspectInputs(tr,0,cv,core).Status=="site_unresolved");
+        Console.WriteLine("GT_MEMBER_PRIVATE_INPUT_TRACE_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_NUMERIC_SOURCE_SITE_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_EH_CONSERVATIVE_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_SITE_LOCAL_EH_CONTROLS_PASS");

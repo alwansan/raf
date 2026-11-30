@@ -7,15 +7,26 @@ internal static class SpectrumMemberNumericCallFlow
 {
     internal sealed record OperandRow(string Origin,string ReferenceOrigin,bool SameWriterParameter,int SourceSites,int FiniteCandidates);
     internal sealed record ReturnRow(string AnalysisStatus,OperandRow Operand);
-    internal sealed record CallRow(string DeclarationScope,string PublicApiClass,string ReturnKind,int Parameters,bool InstanceMethod,
-        bool ExactOwnDispatch,string ContextStatus,OperandRow? Receiver,OperandRow[] Arguments,
-        int BodyInstructions,int ExceptionHandlers,int ReturnSites,ReturnRow[] Returns);
+    internal sealed record CallRow(string DeclarationScope,string PublicApiClass,string PublicApiIdentity,string ReturnKind,int Parameters,
+        string[] ParameterKinds,bool InstanceMethod,bool ExactOwnDispatch,string ContextStatus,OperandRow? Receiver,OperandRow[] Arguments,
+        SpectrumMemberInputTrace.TraceReport[] ArgumentTraces,int BodyInstructions,int ExceptionHandlers,int ReturnSites,ReturnRow[] Returns);
     internal sealed record Report(string Status,int SourceSiteCount,CallRow[] Calls,
         bool OriginalIdentifiersExported,bool OriginalNumericValuesExported,bool OriginalRuntimeValueVerified);
     private static OperandRow Shape(SpectrumAllocationFinite.PrivateOperand p)=>new(p.Origin,p.ReferenceOrigin??"none",
         p.ReferenceArgumentIndex==0||p.ArgumentIndex==0,p.SourceSites.Length,p.Values.Length);
-    private static string Kind(TypeReference t)=>t.MetadataType switch {
-        MetadataType.Int32=>"int32",MetadataType.UInt32=>"uint32",MetadataType.Boolean=>"boolean",_=>"other"};
+    internal static string Kind(TypeReference t)=>t.MetadataType switch {
+        MetadataType.Int32=>"int32",MetadataType.UInt32=>"uint32",MetadataType.Boolean=>"boolean",MetadataType.Single=>"single",
+        MetadataType.Double=>"double",MetadataType.Int64=>"int64",MetadataType.UInt64=>"uint64",MetadataType.String=>"string",
+        MetadataType.Void=>"void",_=>"other"};
+    // Only an independently authenticated public Unity core declaration may
+    // expose its public API identity. No game-owned identifier is returned.
+    internal static string PublicIdentity(MethodReference c,AssemblyDefinition core){
+        if(!SpectrumMemberProducer.ExactApi(c,core))return "none";
+        var t=core.MainModule.GetType(c.DeclaringType.FullName);
+        if(t==null||!t.IsPublic||!t.FullName.StartsWith("UnityEngine.",StringComparison.Ordinal))return "none";
+        string identity=t.FullName+"."+c.Name;
+        return System.Text.RegularExpressions.Regex.IsMatch(identity,@"\AUnityEngine\.(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-Za-z0-9_]*\z")&&identity.Length<=160?identity:"none";
+    }
     private static string Api(MethodReference c,AssemblyDefinition core){
         if(!SpectrumMemberProducer.ExactApi(c,core))return "none";
         if(c.HasThis&&c.ReturnType.MetadataType==MetadataType.Int32&&c.Parameters.Count==0){
@@ -24,6 +35,13 @@ internal static class SpectrumMemberNumericCallFlow
                 return c.Name switch {"get_width"=>"texture_width","get_height"=>"texture_height","get_depth"=>"texture_depth",
                     "get_mipmapCount"=>"texture_mip_count","get_volumeDepth"=>"render_texture_volume_depth",_=>"other_public_core"};
             if(c.DeclaringType.FullName=="UnityEngine.ComputeBuffer"&&c.Name=="get_count")return "compute_buffer_count";
+        }
+        if(!c.HasThis&&c.ReturnType.MetadataType==MetadataType.Int32&&c.Parameters.Count==1&&c.DeclaringType.FullName=="UnityEngine.Mathf"){
+            var k=c.Parameters[0].ParameterType.MetadataType;
+            if(k==MetadataType.Single)return c.Name switch {"RoundToInt"=>"mathf_round_to_int","FloorToInt"=>"mathf_floor_to_int",
+                "CeilToInt"=>"mathf_ceil_to_int",_=>"other_public_core"};
+            if(k==MetadataType.Int32)return c.Name switch {"ClosestPowerOfTwo"=>"mathf_closest_power_of_two","NextPowerOfTwo"=>"mathf_next_power_of_two",
+                "Abs"=>"mathf_abs_int",_=>"other_public_core"};
         }
         return "other_public_core";
     }
@@ -58,8 +76,9 @@ internal static class SpectrumMemberNumericCallFlow
                     }
                 }
             }
-            rows.Add(new(scope,api,Kind(c.ReturnType),c.Parameters.Count,c.HasThis,exact,context.Status,
-                context.Receiver==null?null:Shape(context.Receiver),context.Operands.Select(Shape).ToArray(),
+            var traces=context.Operands.Select(op=>SpectrumMemberInputTrace.Inspect(writer,op,core)).ToArray();
+            rows.Add(new(scope,api,PublicIdentity(c,core),Kind(c.ReturnType),c.Parameters.Count,c.Parameters.Select(x=>Kind(x.ParameterType)).ToArray(),
+                c.HasThis,exact,context.Status,context.Receiver==null?null:Shape(context.Receiver),context.Operands.Select(Shape).ToArray(),traces,
                 ins,handlers,returnSites,returns.ToArray()));
         }
         return Result("observed_exact_source_call_sites",rows.ToArray());
@@ -84,6 +103,7 @@ internal static class SpectrumMemberNumericCallFlow
             row.Receiver.ReferenceOrigin=="argument"&&row.ReturnSites==1&&row.Returns[0].Operand.FiniteCandidates==1);
         Need(Inspect(m,op with {SourceSites=Array.Empty<int>()},core).Status=="call_identity_unresolved");
         Need(Inspect(m,op with {SourceSites=new[]{0}},core).Status=="source_site_unresolved");
+        SpectrumMemberInputTrace.SelfTest();
         Console.WriteLine("GT_MEMBER_NUMERIC_CALL_FLOW_CONTROLS_PASS");
     }
 }
