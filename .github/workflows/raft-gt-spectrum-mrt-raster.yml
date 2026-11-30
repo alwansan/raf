@@ -1,4 +1,4 @@
-name: GT Spectrum private explicit MRT target isolation (NO PLAYER)
+name: GT Spectrum private explicit MRT finite-domain member lane isolation (NO PLAYER)
 on:
   push:
     branches: [feature/android-native-port]
@@ -224,7 +224,7 @@ jobs:
           ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
           EOF
           timeout 480s docker build --quiet --tag "$GT_IMAGE" "$RUNNER_TEMP/gt-source-blit-docker"
-      - name: Draw exact source candidate with explicit 2 or 3 MRT attachments and authored controls
+      - name: Draw exact source candidate with bounded member lane finite-domain sweep and MRT controls
         id: render
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -249,7 +249,7 @@ jobs:
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtSpectrumRunId ${{ env.GT_RUN_ID }} -gtSpectrumVariant ${{ matrix.variant }}
             -gtSpectrumReport /github/workspace/gt-spectrum-source-private/raw.json
-      - name: Independently verify per-target writes, calibration, and binding permutations
+      - name: Independently classify finite lanes and verify MRT controls and anchored domain
         if: always() && steps.stage.outcome == 'success'
         env:
           RENDER_OUTCOME: ${{ steps.render.outcome }}
@@ -258,7 +258,7 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-spectrum-source-private
           test "$(cat gt-spectrum-source-private/editor-output-private)" = "$GT_RUN_ID"
           python3 -B tools/gt_spectrum_mrt_raster/verify.py \
-            --raw gt-spectrum-source-private/raw.json --stage "$RUNNER_TEMP/gt-source-blit-safe/fragment-member-stage.json" --out "$RUNNER_TEMP/gt-source-blit-safe/draw.json" \
+            --raw gt-spectrum-source-private/raw.json --stage "$RUNNER_TEMP/gt-source-blit-safe/fragment-member-stage.json" --private-spec gt-spectrum-source-project/GTFragmentPrivate.json --out "$RUNNER_TEMP/gt-source-blit-safe/draw.json" \
             --run-id "$GT_RUN_ID" --variant "$GT_VARIANT" --outcome "$RENDER_OUTCOME"
       - name: Retain only numeric safe evidence
         if: always()

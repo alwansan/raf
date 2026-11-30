@@ -61,6 +61,25 @@ public static class SpectrumMrtRaster {
         }
         return data;
     }
+    static IEnumerable<int> Modes(Bank bank){
+        Need(bank.members.Length==4,"source_members");
+        var member=bank.members[2];
+        Need(member.count>=1&&member.count<=16&&member.offset>=0&&member.offset+member.count<=bank.count*4,"selected_member_geometry");
+        yield return 2;yield return 3;yield return 6;
+        for(int background=0;background<2;background++)
+            for(int lane=0;lane<member.count;lane++)
+                for(int choice=0;choice<3;choice++)
+                    yield return 1000+background*100+lane*3+choice;
+    }
+    static Vector4[] SweepValues(Bank bank,int mode){
+        if(mode<1000){Need(mode==2||mode==3||mode==6,"anchor");return Values(bank,mode);}
+        int code=mode-1000,background=code/100,lane=(code%100)/3,choice=(code%100)%3;
+        var member=bank.members[2];
+        Need(background>=0&&background<=1&&lane>=0&&lane<member.count,"sweep_mode");
+        var data=Values(bank,background==0?2:3);
+        SetLane(data,member.offset+lane,choice==0?0f:choice==1?.5f:-.5f);
+        return data;
+    }
     static Shader Load(string path){
         var s=AssetDatabase.LoadAssetAtPath<Shader>(path);Need(s!=null,"shader");return s;
     }
@@ -135,14 +154,14 @@ public static class SpectrumMrtRaster {
                 Need(p.banks.Length==1,"one_bank");var bank=p.banks[0];
                 Need(bank.count>0&&bank.count<=64&&bank.members.Length<=32,"bank");
                 using(var buffer=new ComputeBuffer(bank.count,16,ComputeBufferType.Constant)){
-                    for(int mode=0;mode<4+bank.members.Length;mode++){
-                        if(mode!=0)buffer.SetData(Values(bank,mode));
-                        for(int mask=0;mask<4;mask++){
+                    foreach(int mode in Modes(bank)){
+                        buffer.SetData(SweepValues(bank,mode));
+                        foreach(int mask in new[]{0,3}){
                             var mat=new Material(source);
                             try{
                                 Need(mat.passCount==7,"source_pass_count");
                                 mat.SetTexture(spec.properties[0],tex[mask&1]);mat.SetTexture(spec.properties[1],tex[(mask>>1)&1]);
-                                if(mode!=0)mat.SetConstantBuffer(bank.name,buffer,0,bank.count*16);
+                                mat.SetConstantBuffer(bank.name,buffer,0,bank.count*16);
                                 for(int order=0;order<2;order++)Draw(rows,color,depth,mesh,mat,"source",p.pass,mode,mask,order,p.pass);
                             }finally{UnityEngine.Object.DestroyImmediate(mat);}
                         }

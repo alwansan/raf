@@ -1,0 +1,89 @@
+{
+  "run_id": 46345642967,
+  "execution_head": "d0414ac1b39002bd2a40450b0aed4407984d220d",
+  "conclusion": "failure_explicit_mrt_nonfinite_last_targets",
+  "runner_guard": 46345642986,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46345642870,
+  "plan_guard_conclusion": "success",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "observations": [
+    {
+      "variant": 0,
+      "job": 141607175936,
+      "artifact_id": 15343869329,
+      "zip_sha256": "206cba989d5cbf72640c53bc545c42333ceb85d456f911da36eabdb1071cbcc0",
+      "private_raw_sha256": "c3677c787d4def3fd82a6e6cb1c0ae3bb1fb98f84cc1a972cb486a790fb12de1"
+    },
+    {
+      "variant": 1,
+      "job": 141608298673,
+      "artifact_id": 15344326690,
+      "zip_sha256": "2102603eda2571a6899b00d0eb2f6bdcc7eeb74df2ca83aea3a6075ca43237c4",
+      "private_raw_sha256": "851291835ad9a482ceef49fc01b1489f605123a089ee78a956b670919a490cac"
+    }
+  ],
+  "each_variant": {
+    "unity_render_step": "success",
+    "verifier": "failure",
+    "authored_calibration_rows": 12,
+    "negative_rows": 12,
+    "source_bound_rows": 320,
+    "source_bound_finite_full_write_rows": 224,
+    "source_bound_nonfinite_rows": 96,
+    "nonfinite_pixels_per_failed_row": 64,
+    "unbound_rows_unchanged": 64,
+    "pixel_reads": 52224,
+    "permutation_comparisons": 160,
+    "finite_equal_comparisons": 112,
+    "nonfinite_pairs_reported_different_by_old_comparator": 48,
+    "last_target_rows_by_pass": [
+      {
+        "pass": 2,
+        "target": 2,
+        "finite_modes": [
+          3,
+          6
+        ],
+        "nonfinite_modes": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "all_four_texture_masks": true,
+        "both_attachment_orders": true
+      },
+      {
+        "pass": 5,
+        "target": 1,
+        "finite_modes": [
+          3,
+          6
+        ],
+        "nonfinite_modes": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7
+        ],
+        "all_four_texture_masks": true,
+        "both_attachment_orders": true
+      }
+    ]
+  },
+  "selected_member_ordinal_for_next_test": 2,
+  "original_candidate_unchanged": true,
+  "explicit_mrt_mesh_draw_not_original_blit": true,
+  "original_runtime_mrt_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
