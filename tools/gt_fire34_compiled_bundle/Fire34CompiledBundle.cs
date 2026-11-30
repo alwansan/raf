@@ -49,7 +49,7 @@ public static class Fire34CompiledBundle {
             Need(i>=0&&i+1<args.Length);r.runId=args[i+1];
             Need(File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==r.runId);
             var p=JsonUtility.FromJson<Packet>(File.ReadAllText(Path.Combine(priv,"bundle-packet.json")));
-            string[] names={"fixed_corrected","fixed_reemit","fixed_restored","fixed_source"};
+            string[] names={"fixed_corrected","fixed_reemit","fixed_restored","fixed_source","fixed_interstage"};
             Need(p!=null&&p.runId==r.runId&&p.arms.Select(x=>x.name).SequenceEqual(names));
             r.unityVersion=Application.unityVersion;r.editorVulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;
             Need(r.unityVersion=="2021.3.45f2"&&r.editorVulkan&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.StandaloneLinux64);

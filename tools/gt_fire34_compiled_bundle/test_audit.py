@@ -4,7 +4,7 @@ from tools.gt_fire34_dynamic_numeric.test_audit import FIXTURE
 from tools.gt_fire34_compiled_bundle.numeric_compare import join_inputs,join_uniform,normalize_names,join_sample
 from tools.gt_fire34_alpha_numeric.audit import parse
 from tools.gt_fire34_compiled_bundle.parameter_join import selected_metadata,layout,uniform_identity,sample_identity
-from tools.gt_fire34_compiled_bundle import calibration
+from tools.gt_fire34_compiled_bundle import calibration,interface_link
 from tools.gt_fire34_dynamic_numeric.audit import external_rows
 def module(model,id):return dict(model=model,raw=id,canonical=id,counts={})
 def tree():
@@ -100,4 +100,20 @@ class Bundle(unittest.TestCase):
         self.assertTrue(calibration.match((meta,slots,pairs,"fs"),v))
         self.assertFalse(calibration.match((meta,slots,set(),"fs"),v))
         self.assertFalse(calibration.match((meta,slots,pairs,"fs"),(8,8,4)))
+    def test_interface_identity_not_location(self):
+        row=lambda name,loc,width:dict(name=name,semantic=None,location=loc,component=0,width=width,kind="float",interp=())
+        a=[row("out.var.TEXCOORD2",1,2),row("out.var.TEXCOORD3",0,2)]
+        self.assertEqual(interface_link.identify(a,"o0","TEXCOORD2","Output")["location"],1)
+        self.assertIsNone(interface_link.identify(a,"o0","TEXCOORD0","Output"))
+        f=row("in.var.TEXCOORD2",0,2)
+        self.assertNotEqual(interface_link.coords(a[0]),interface_link.coords(f))
+        self.assertEqual(interface_link.coords(a[1]),interface_link.coords(f))
+    def test_interface_conflicting_semantic(self):
+        r=dict(name="stage_input.v0",semantic="TEXCOORD1")
+        with self.assertRaisesRegex(ValueError,"serialized_link_identity_conflict"):
+            interface_link.identify([r],"v0","TEXCOORD2","Input")
+    def test_interface_ambiguous_name(self):
+        r=dict(name="out.var.TEXCOORD2",semantic=None)
+        with self.assertRaisesRegex(ValueError,"serialized_link_identity_conflict"):
+            interface_link.identify([r,r],"o0","TEXCOORD2","Output")
 if __name__=="__main__":unittest.main()

@@ -53,6 +53,8 @@ jobs:
             tools/gt_fire34_uniform_lanes
             tools/gt_fire34_reemit_unity
             tools/gt_fire34_compiled_bundle
+            tools/gt_fire34_interstage_repair
+            tools/gt_fire34_live_input_replay
             tools/gt_skybox_binding_calibration
             tools/gt_skybox_actual_abi
             tools/gt_fire34_uniform_read
@@ -71,7 +73,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0
           bash -n tools/gt_fire34_compiled_bundle/private-editor.sh
-          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/numeric_compare.py tools/gt_fire34_compiled_bundle/parameter_join.py tools/gt_fire34_compiled_bundle/calibration.py tools/gt_fire34_compiled_bundle/test_audit.py
+          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/numeric_compare.py tools/gt_fire34_compiled_bundle/parameter_join.py tools/gt_fire34_compiled_bundle/calibration.py tools/gt_fire34_compiled_bundle/interface_link.py tools/gt_fire34_compiled_bundle/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_compiled_bundle -p 'test_*.py' -v
           python3 -m py_compile tools/gt_fire34_reemit_unity/audit.py tools/gt_fire34_reemit_unity/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_reemit_unity -p 'test_*.py' -v
@@ -308,7 +310,7 @@ jobs:
             --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
             --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" \
             --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-reemit-unity-source-safe.json"
-      - name: Compile pinned public SMOL-V decoder and stage four exact private shader arms
+      - name: Compile pinned public SMOL-V decoder and stage five exact private shader arms
         id: import_stage
         run: |
           set -euo pipefail
@@ -328,7 +330,7 @@ jobs:
           test ! -e "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw"
           rm -rf -- zip2-original "$RUNNER_TEMP/gt-fire34-native-same-export-original" "$RUNNER_TEMP/gt-fire34-native-same-export-private"
 
-      - name: Build four private shader-only Standalone Vulkan bundles with exact routes
+      - name: Build five private shader-only Standalone Vulkan bundles with exact routes
         id: fire_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -352,7 +354,7 @@ jobs:
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtFireRunId ${{ env.GT_FIRE_RUN_ID }}
-      - name: Decode serialized Vulkan programs and compare route-stage identities and anonymous operation counts
+      - name: Decode serialized Vulkan interfaces and compare source-joined vertex fragment coordinates
         if: always() && steps.import_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.fire_unity.outcome }}
