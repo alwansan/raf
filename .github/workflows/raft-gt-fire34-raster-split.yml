@@ -277,20 +277,19 @@ jobs:
           print("GT_SHA_ORIGINAL_FIRE34_SIX_SCENE_FOUR_SHADER_OWNERS_AND_GLOBALS_VERIFIED=true")
           PY
 
-      - name: Privately recover exact original Fire34 candidate and approve exact source identity
+      - name: Privately recover exact Fire34 shader candidate before acquiring large texture provider
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
-          python3 -B -m tools.gt_fire34_native_same_export.audit prepare \
+          python3 -B -m tools.gt_fire34_source_export.audit prepare \
             --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
             --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
             --private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
-            --out "$RUNNER_TEMP/gt-fire34-native-same-export-safe-prepare.json"
+            --out "$RUNNER_TEMP/gt-fire34-raster-split-shader-source-safe.json"
           test "$(stat -c '%a' "$RUNNER_TEMP/gt-fire34-native-same-export-private/approval.json")" = 600
-          test "$(stat -c '%a' "$RUNNER_TEMP/gt-fire34-native-same-export-private/texture-approval.json")" = 600
-          test "$(stat -c '%s' "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw")" = 1392
+          test ! -e "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw"
       - name: Authenticate exact baseline and correct only six vertex input semantic tokens
         run: |
           set -euo pipefail
@@ -307,6 +306,16 @@ jobs:
             --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
             --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
             --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-raster-split-source-safe.json"
+      - name: Acquire exact native texture range only after successful shader variant preflight
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m tools.gt_fire34_raster_split.audit acquire \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-native-same-export-safe-prepare.json"
+          test "$(stat -c '%a' "$RUNNER_TEMP/gt-fire34-native-same-export-private/texture-approval.json")" = 600
+          test "$(stat -c '%s' "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw")" = 1392
       - name: Export exact SHA-pinned original graph with scoped Fire34 candidate and private W1 B02 trace
         env:
           RAFT_GT_FIRE34_SOURCE_APPROVAL: ${{ runner.temp }}/gt-fire34-native-same-export-private/approval.json
@@ -422,6 +431,7 @@ jobs:
         with:
           name: gt-fire34-raster-split-safe
           path: |
+            ${{ runner.temp }}/gt-fire34-raster-split-shader-source-safe.json
             ${{ runner.temp }}/gt-fire34-native-same-export-safe-prepare.json
             ${{ runner.temp }}/gt-fire34-native-same-export-safe-quality.json
             ${{ runner.temp }}/gt-fire34-import-stage-safe.json

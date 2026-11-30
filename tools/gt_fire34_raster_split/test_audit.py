@@ -16,6 +16,21 @@ class Split(unittest.TestCase):
         out=neutral_state("header\n"+state+"\nHLSLPROGRAM",state)
         self.assertIn("ZClip On",out);self.assertIn("Cull Off",out);self.assertIn("ColorMask RGBA",out)
         with self.assertRaises(ValueError):neutral_state(state+state,state)
+    def test_legacy_fog_stencil_neutral_only(self):
+        state="Tags { }\nBlend SrcAlpha One, One One\nBlendOp Add, Add\nColorMask RGB\nZClip On\nFog {\nMode Linear\nColor [SyntheticColor]\nRange 0, 1\n}\nStencil {\nRef 3\nReadMask 255\nWriteMask 255\nCompFront Equal\nPassFront Replace\n}\nLighting Off"
+        text="header\n"+state+"\nHLSLPROGRAM"
+        out=neutral_state(text,state)
+        self.assertIn("Fog {\nMode Off\n}",out)
+        self.assertIn("Stencil {\nRef 0\nReadMask 255\nWriteMask 0\nComp Always\nPass Keep\nFail Keep\nZFail Keep\n}",out)
+        self.assertNotIn("SyntheticColor",out)
+        self.assertNotIn("CompFront Equal",out)
+        self.assertIn("ZClip On",out)
+        self.assertIn("Lighting Off",out)
+    def test_unknown_duplicate_unterminated_block_rejected(self):
+        prefix="Tags { }\nBlend SrcAlpha One, One One\nBlendOp Add, Add\nColorMask RGB\n"
+        for bad in ("Fog {\nMode Off", "Fog {\nUnknown 0\n}", "Fog {\nMode Off\nMode Linear\n}", "Fog {\nMode Off\n}\nFog {\nMode Off\n}", "Stencil {\nComp Always\n}"):
+            state=prefix+bad
+            with self.subTest(bad=bad),self.assertRaises(ValueError):neutral_state(state,state)
     def test_neutral_exact_constant(self):
         self.assertEqual(frames(sample(list(CONSTANT),True),neutral=True,constant=True)["overwritten_rgba_pixels"],1)
     def test_neutral_zero_output_is_write(self):
@@ -26,6 +41,9 @@ class Split(unittest.TestCase):
     def test_classification_and_rollback(self):
         data={n:sample() for n in ("baseline","corrected","fixed_constant","neutral_constant","neutral_original","rollback")}
         self.assertEqual(evaluate(data)["classification"],"NO_RASTER_COVERAGE_WITH_NEUTRAL_CONSTANT")
+        data["fixed_constant"]=sample([.25,.25,.25,.375])
+        self.assertEqual(evaluate(data)["classification"],"INCONSISTENT_NEUTRAL_CONSTANT_COVERAGE")
+        data["fixed_constant"]=sample()
         data["neutral_constant"]=sample(list(CONSTANT),True)
         self.assertEqual(evaluate(data)["classification"],"NEUTRAL_STATE_RECOVERS_CONSTANT_COVERAGE")
         data["fixed_constant"]=sample([.25,.25,.25,.375])

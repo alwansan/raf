@@ -43,14 +43,58 @@ def constant_fragment(text):
     need(envelope(changed)==envelope(text),"non_fragment_drift")
     return changed
 
+def neutral_lines(original):
+    """Consume only render_state's bounded grammar, including whole legacy blocks.
+
+    Original state is generated from the authenticated parsed pass, not arbitrary
+    ShaderLab. Unknown, duplicate, nested or incomplete blocks still fail closed.
+    Neutralization applies exclusively to the two diagnostic replacement passes.
+    """
+    lines=original.splitlines()
+    need(1<=len(lines)<=128,"unsupported_neutral_scope")
+    keep=[];seen=set();blocks=set();i=0
+    removable={"Blend","BlendOp","ColorMask","AlphaToMask","ZTest","ZWrite","Cull","Offset"}
+    retained={"Name","Tags","ZClip","Lighting"}
+    stencil_fields={"Ref","ReadMask","WriteMask"}|{s+t for s in ("Comp","Pass","Fail","ZFail") for t in ("","Front","Back")}
+    fog_fields={"Mode","Color","Density","Range"}
+    while i<len(lines):
+        line=lines[i];i+=1
+        if line in ("Fog {","Stencil {"):
+            block=line.split()[0]
+            need(block not in blocks,"duplicate_state_block")
+            blocks.add(block);fields=set()
+            allowed=fog_fields if block=="Fog" else stencil_fields
+            while i<len(lines) and lines[i]!="}":
+                row=lines[i];i+=1
+                parts=row.split(maxsplit=1)
+                need(len(parts)==2 and parts[0] in allowed and parts[0] not in fields
+                     and not any(c in parts[1] for c in ("{","}","\n","\r")),"unsupported_state_block_field")
+                fields.add(parts[0])
+            need(i<len(lines) and lines[i]=="}" and fields,"unterminated_state_block")
+            if block=="Stencil":
+                need({"Ref","ReadMask","WriteMask"}<=fields,"unsupported_state_block_field")
+            i+=1
+            continue
+        parts=line.split(maxsplit=1)
+        need(len(parts)==2 and parts[0] in removable|retained and parts[0] not in seen,
+             "unsupported_neutral_scope")
+        key,value=parts;seen.add(key)
+        if key=="ColorMask":need(value=="RGB","unsupported_neutral_scope")
+        if key in retained:keep.append(line)
+    need({"Tags","Blend","BlendOp","ColorMask"}<=seen,"unsupported_neutral_scope")
+    # Explicit diagnostic state; retain original tags/name/ZClip/Lighting.
+    # Fog/Stencil are NOT dropped from corrected or fixed-constant arms.
+    keep+=["Blend Off","ColorMask RGBA","AlphaToMask Off","ZTest Always","ZWrite Off",
+           "Cull Off","Offset 0, 0","Fog {","Mode Off","}",
+           "Stencil {","Ref 0","ReadMask 255","WriteMask 0","Comp Always",
+           "Pass Keep","Fail Keep","ZFail Keep","}"]
+    return "\n".join(keep),dict(original_fog_block_present="Fog" in blocks,
+                               original_stencil_block_present="Stencil" in blocks,
+                               diagnostic_fog_off=True,diagnostic_stencil_always_keep=True)
+
 def neutral_state(text,original):
     need(text.count(original)==1,"state_identity")
-    lines=original.splitlines()
-    need("ColorMask RGB" in lines and sum(l.startswith("Blend ") for l in lines)==1
-         and sum(l.startswith("BlendOp ") for l in lines)==1
-         and not any(l in ("Stencil {","Fog {") for l in lines),"unsupported_neutral_scope")
-    keep=[l for l in lines if not l.startswith(("Blend ","BlendOp ","ColorMask ","AlphaToMask ","ZTest ","ZWrite ","Cull ","Offset "))]
-    replacement="\n".join(keep+["Blend Off","ColorMask RGBA","AlphaToMask Off","ZTest Always","ZWrite Off","Cull Off","Offset 0, 0"])
+    replacement,_=neutral_lines(original)
     corrected=text.replace(original,replacement,1)
     need(corrected.replace(replacement,original,1)==text,"state_only_change")
     return corrected
@@ -74,6 +118,7 @@ def prepare(a):
     need(len(common)==2 and uv==uf==0,"route_population")
     keyword,_=switch_contract(parsed,groups,common)
     source_state=render_state(pass_["m_State"],allow_selective_color_mask=True)
+    _,state_scope=neutral_lines(source_state)
     text=corrected.decode("utf8")
     fixed=constant_fragment(text)
     variants={"corrected":text,"fixed_constant":fixed,"neutral_constant":neutral_state(fixed,source_state),
@@ -102,7 +147,44 @@ def prepare(a):
         manifest["arms"].append(dict(name=name,sha=sha(data)))
     with (p/"split.json").open("x",encoding="utf8") as f:json.dump(manifest,f)
     (p/"split.json").chmod(0o600)
-    return dict(status=STAGED,phase="complete",**counts,private_variants=4,**FALSE)
+    return dict(status=STAGED,phase="complete",**counts,private_variants=4,**state_scope,**FALSE)
+
+def acquire(a):
+    from tools.gt_fire34_native_same_export import audit as native
+    import os
+    p=a.source_private
+    approval=imported.read(p/"approval.json",65536)
+    baseline=same.bounded(p/"candidate.shader",repair.SIZE)
+    proof=imported.read(p/"repair.json",65536)
+    m=imported.read(p/"split.json",65536)
+    need(proof["runId"]==m["runId"]==a.run_id
+         and sha(baseline)==approval["candidate_sha256"]==proof["baselineSha"]==m["baselineSha"]
+         and len(baseline)==approval["candidate_bytes"] and proof["semanticRows"]==6 and proof["fragmentExact"]==2
+         and [x["name"] for x in m["arms"]]==list(NAMES),"provider_preflight_identity")
+    for item in m["arms"]:
+        need(sha(same.bounded(p/("split-"+item["name"]+".shader"),repair.SIZE))==item["sha"],"provider_preflight_identity")
+    source=native.shader.source_data(a.original,a.manifest)
+    need(source["keys"][0]==(approval["owner"],approval["path_id"]),"provider_preflight_identity")
+    d=native.capture(a.original,a.manifest)
+    rel,n,digest,off,size=d["request"]
+    need(shutil.disk_usage(a.manifest.parent).free>=n+1024**3,"provider_disk_budget")
+    native.payload.sparse_checkout.select_provider(a.manifest.parent,rel,"split")
+    need(native.zip2.manifest(a.manifest.parent).get(rel)==("split",n,digest),"provider_identity")
+    raw=native.payload.verified_split_range(a.manifest.parent/"Raft"/rel,n,digest,off,size)
+    need(len(raw)==1392,"source_range_length")
+    rows=native.payload.layout(32,32,6,12)
+    need(sum(r[3] for r in rows)==len(raw),"source_mip_extent")
+    top=native.payload.alpha_metrics(native.payload.decode_level(raw[:rows[0][3]],32,32,12))
+    need((top["alpha_zero"],top["alpha_partial"],top["alpha_opaque"])==(365,542,117),"prior_alpha_population")
+    packet=native.approval_fields(d,raw)
+    for name,data in (("native.raw",raw),("texture-approval.json",json.dumps(packet).encode("utf8"))):
+        target=p/name
+        with target.open("xb") as f:f.write(data)
+        os.chmod(target,0o600)
+    return dict(status="FIRE34_PRIVATE_SHADER_AND_NATIVE_RANGE_STAGED",phase="complete",
+                source_provider_sha_verified=True,source_native_bytes=1392,source_native_mips=6,
+                full_provider_reconstructed=False,private_texture_packet_staged=True,
+                source_preflight_completed_before_provider=True,**FALSE)
 
 def transfer(a):
     packet=imported.read(a.private/"packet.json",65536);p=a.source_private
@@ -159,7 +241,8 @@ def evaluate(arms):
     summary={name:frames(v,neutral=name.startswith("neutral_"),constant=name=="neutral_constant") for name,v in arms.items()}
     fixed=summary["fixed_constant"]["rgb_black"];neutral=summary["neutral_constant"]["overwritten_rgba_pixels"]
     raw=summary["neutral_original"]["overwritten_rgba_pixels"]
-    if not neutral:classification="NO_RASTER_COVERAGE_WITH_NEUTRAL_CONSTANT"
+    if not neutral and (fixed or raw):classification="INCONSISTENT_NEUTRAL_CONSTANT_COVERAGE"
+    elif not neutral:classification="NO_RASTER_COVERAGE_WITH_NEUTRAL_CONSTANT"
     elif not fixed:classification="NEUTRAL_STATE_RECOVERS_CONSTANT_COVERAGE"
     elif not raw:classification="CONSTANT_RASTER_COVERAGE_BUT_ORIGINAL_FRAGMENT_NO_WRITE"
     elif not summary["neutral_original"]["positive_alpha_pixels"]:classification="ORIGINAL_FRAGMENT_WRITES_NO_POSITIVE_ALPHA"
@@ -191,16 +274,18 @@ def verify(a):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices=("prepare","transfer","verify"))
+    p.add_argument("mode",choices=("prepare","acquire","transfer","verify"))
     for k in ("original","manifest","source-private","private","out"):p.add_argument("--"+k,type=Path)
     p.add_argument("--run-id",required=True);p.add_argument("--exit-code",type=int,default=1)
     a=p.parse_args()
     need(a.out is not None and not a.out.exists() and not any(x.is_symlink() for x in (a.out,*a.out.parents))
          and all(not a.out.resolve().is_relative_to(x.resolve()) for x in (a.private,a.source_private) if x is not None),"unsafe_report")
-    try:q={"prepare":prepare,"transfer":transfer,"verify":verify}[a.mode](a)
+    try:q={"prepare":prepare,"acquire":acquire,"transfer":transfer,"verify":verify}[a.mode](a)
     except Exception as e:
         known={"prior_semantic_repair","route_population","fragment_arms","fragment_bounds","constant_fragment_count",
-               "non_fragment_drift","state_identity","unsupported_neutral_scope","state_only_change","keyword_switch",
+               "non_fragment_drift","state_identity","unsupported_neutral_scope","duplicate_state_block","unsupported_state_block_field",
+               "unterminated_state_block","state_only_change","keyword_switch","provider_preflight_identity","provider_disk_budget",
+               "provider_identity","source_range_length","source_mip_extent","prior_alpha_population",
                "state_program_drift","program_binary_drift","variant_size","transfer_identity","transfer_digest",
                "fresh_private_output","frame_schema","frame_shape","repeat_drift","canary_mask","canary_zero","original_rgb_mask",
                "neutral_background_dependency","constant_color_drift","arm_population","canary_drift","rollback_drift",
@@ -208,5 +293,5 @@ def main():
         q=dict(status="INCONCLUSIVE",phase=a.mode,failure_reason=str(e) if str(e) in known else "private_failure_"+type(e).__name__,**FALSE)
     a.out.write_text(json.dumps(q,sort_keys=True,indent=2)+"\n")
     print(json.dumps(q,sort_keys=True))
-    return 0 if q["status"] in (STATUS,STAGED,"FIRE34_RASTER_SPLIT_TRANSFERRED") else 2
+    return 0 if q["status"] in (STATUS,STAGED,"FIRE34_RASTER_SPLIT_TRANSFERRED","FIRE34_PRIVATE_SHADER_AND_NATIVE_RANGE_STAGED") else 2
 if __name__=="__main__":raise SystemExit(main())
