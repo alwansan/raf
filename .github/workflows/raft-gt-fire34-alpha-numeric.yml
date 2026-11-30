@@ -1,0 +1,160 @@
+name: GT G5 Fire34 controlled direct fragment arithmetic Vulkan (NO PLAYER)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-fire34-alpha-numeric.yml
+      - tools/gt_fire34_alpha_numeric/**
+permissions:
+  contents: read
+concurrency:
+  group: gt-fire34-alpha-numeric
+  cancel-in-progress: false
+
+jobs:
+  original-fire34-alpha-numeric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout only T3 scripts and source-free tests
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            tools/gt_fire34_source_contract
+            tools/gt_fire34_texture_payload
+            tools/gt_fire34_program_routes
+            tools/gt_fire34_keyword_candidate
+            tools/gt_fire34_vertex_abi
+            tools/gt_fire34_interstage
+            tools/gt_fire34_fragment_alpha_flow
+            tools/gt_fire34_alpha_numeric
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+
+      - name: Negative and semantic privacy fixture regression
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==12.3.0
+          python3 -m py_compile tools/gt_fire34_alpha_numeric/audit.py tools/gt_fire34_alpha_numeric/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_alpha_numeric -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_interstage/audit.py tools/gt_fire34_interstage/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_interstage -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_vertex_abi/audit.py tools/gt_fire34_vertex_abi/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_vertex_abi -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_program_routes/audit.py tools/gt_fire34_program_routes/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_program_routes -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tests -p 'test_gt_particle108_source_sampling_pairs.py' -v
+          python3 -B -m unittest discover -s tests -p 'test_gt_particle108_unity_bindings.py' -v
+          python3 -m py_compile tools/gt_fire34_source_contract/audit.py tools/gt_fire34_source_contract/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_source_contract -p 'test_*.py' -v
+          python3 -m py_compile scripts/t3_original_particle_emitter_semantics.py
+          python3 -m unittest discover -s tests -p 'test_t3_original_particle_emitter_semantics.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_original_renderer_shader_impact.py' -v
+
+      - name: Checkout immutable original ZIP2 6 scenes
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-source
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+
+      - name: Sparse restore only four pinned original shader-material owners
+        run: |
+          set -euo pipefail
+          git -C zip2-source sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' \
+            '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' \
+            '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' \
+            '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/resources.assets/*' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets'
+          test "$(git -C zip2-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+
+      - name: Verify six original scene hashes and four original owner hashes
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import stage
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b21_scene_lightmap_links import PIN, verify_source
+          from scripts.t3_original_renderer_shader_impact import SHADER_OWNERS_SELECTED
+
+          zip2 = Path("zip2-source")
+          dest = Path(os.environ["RUNNER_TEMP"]) / "t3-original-emitter"
+          selected = {"Raft_Data/" + n: SHADER_OWNERS[n] for n in SHADER_OWNERS_SELECTED}
+          report = stage(zip2, dest, selected)
+          assert len(report["owners"]) == 4
+          assert report["verified_bytes"] == 269007288
+          assert report["lfs_used"] is False
+          for name, pin in PIN.items():
+              src = zip2 / "Raft" / "Raft_Data" / name
+              verify_source(src, pin)
+              target = dest / "Raft_Data" / name
+              with src.open("rb") as infile, target.open("xb") as outfile:
+                  while chunk := infile.read(1024 * 1024):
+                      outfile.write(chunk)
+              verify_source(target, pin)
+          assert len(PIN) == 6
+          print("SHA_ORIGINAL_SIX_SCENES_FOUR_OWNERS_VERIFIED true")
+          PY
+
+      - name: Install bounded source-only shader toolchain
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Build bounded software Vulkan raster runner with anonymous alpha counts
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 tools/gt_fire34_alpha_numeric/raster.cpp -o "$RUNNER_TEMP/gt-fire34-alpha-raster" -lvulkan
+          test -x "$RUNNER_TEMP/gt-fire34-alpha-raster"
+          test -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+      - name: Compare controlled direct, raw and named fragment arithmetic on CPU Vulkan
+        env:
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m tools.gt_fire34_alpha_numeric.audit \
+            --original "$RUNNER_TEMP/t3-original-emitter" \
+            --manifest zip2-source/RAFT_FILE_MANIFEST.tsv \
+            --runner "$RUNNER_TEMP/gt-fire34-alpha-raster" \
+            --out "$RUNNER_TEMP/gt-fire34-alpha-numeric-safe.json"
+      - name: Publish only anonymous aggregate source counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fire34-alpha-numeric-safe
+          path: ${{ runner.temp }}/gt-fire34-alpha-numeric-safe.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Remove staged private source
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/t3-original-emitter" "$RUNNER_TEMP"/gt-fire34-private-alpha-numeric-* "$RUNNER_TEMP/gt-fire34-alpha-raster" zip2-source

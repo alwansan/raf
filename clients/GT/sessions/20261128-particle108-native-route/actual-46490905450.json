@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "run": 46490905450,
+  "job": 142102912889,
+  "head": "132ea4b458fb1b0346f4e3ff69d2f067b8025a17",
+  "conclusion": "success",
+  "artifact": 15411813222,
+  "plan_run": 46490905067,
+  "plan_conclusion": "success",
+  "runner_run": 46490905053,
+  "runner_conclusion": "success",
+  "source_stage": {
+    "status": "FIRE34_PRIVATE_SAMPLE_CAUSE_STAGED",
+    "source_routes": 2,
+    "exact_material_sample_sites": 2,
+    "validated_compiles": 24,
+    "vertex_stage_binary_matches": 10
+  },
+  "actual_report": {
+    "status": "OBSERVED_FIRE34_SAMPLE_SITE_ALPHA_COUNTERFACTUAL",
+    "probe_coverage": 484,
+    "passthrough_pixel_parity": true,
+    "rollback_pixel_parity": true,
+    "saved_keyword_diagnostic_route_matches": true,
+    "stimuli": {
+      "alpha": {
+        "alpha_one": {
+          "coverage": 484,
+          "near_zero_alpha": 0,
+          "negative_alpha": 0,
+          "positive_alpha": 484
+        },
+        "alpha_zero": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "one_vs_original_alpha_changed_pixels": 484,
+        "one_vs_zero_alpha_changed_pixels": 484,
+        "one_vs_zero_rgb_changed_pixels": 0,
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 106,
+          "positive_sample_alpha": 378,
+          "positive_sample_but_no_positive_output_alpha": 378,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "zero_vs_original_alpha_changed_pixels": 0
+      },
+      "uv": {
+        "alpha_one": {
+          "coverage": 484,
+          "near_zero_alpha": 0,
+          "negative_alpha": 0,
+          "positive_alpha": 484
+        },
+        "alpha_zero": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "one_vs_original_alpha_changed_pixels": 484,
+        "one_vs_zero_alpha_changed_pixels": 484,
+        "one_vs_zero_rgb_changed_pixels": 0,
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 0,
+          "positive_sample_alpha": 484,
+          "positive_sample_but_no_positive_output_alpha": 484,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "zero_vs_original_alpha_changed_pixels": 0
+      },
+      "white": {
+        "alpha_one": {
+          "coverage": 484,
+          "near_zero_alpha": 0,
+          "negative_alpha": 0,
+          "positive_alpha": 484
+        },
+        "alpha_zero": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "one_vs_original_alpha_changed_pixels": 484,
+        "one_vs_zero_alpha_changed_pixels": 484,
+        "one_vs_zero_rgb_changed_pixels": 0,
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 106,
+          "positive_sample_alpha": 378,
+          "positive_sample_but_no_positive_output_alpha": 378,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "zero_vs_original_alpha_changed_pixels": 0
+      }
+    },
+    "tap_uv_stimulus_rgba_changed_pixels": 484,
+    "tap_vertex_alpha_stimulus_rgba_changed_pixels": 0,
+    "gpu_alpha_texels": 1365,
+    "gpu_alpha_mismatches": 0,
+    "original_material_binding_verified": true,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "black_fire_restored": false,
+    "production": false,
+    "android_device": false,
+    "XAPK": false
+  }
+}
