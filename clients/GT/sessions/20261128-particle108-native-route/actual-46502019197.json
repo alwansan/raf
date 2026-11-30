@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "run": 46502019197,
+  "job": 142142257180,
+  "head": "5090feb0424b24da08b12b8454784a37e2c49d5c",
+  "conclusion": "success",
+  "artifact": 15417318378,
+  "plan_run": 46502018989,
+  "plan_conclusion": "success",
+  "runner_run": 46502018854,
+  "runner_conclusion": "success",
+  "sourcefree_preflight": {
+    "XAPK": false,
+    "android_device": false,
+    "authenticated_load_counts": {
+      "color": 1,
+      "sample": 1,
+      "texcoord": 1,
+      "uniform": 2
+    },
+    "authored_runtime_load_comparisons": 4,
+    "black_fire_restored": false,
+    "coverage": 185,
+    "dynamic_literal_parity": true,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_uniform_upload_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_texture_sample_runtime_verified": false,
+    "phase": "complete",
+    "production": false,
+    "residual_runtime_roles": 3,
+    "runtime_buffer_mutation_verified": true,
+    "sample_negative_detected": true,
+    "sourcefree": true,
+    "status": "OBSERVED_FIRE34_RUNTIME_LOAD_SOURCEFREE_PREFLIGHT",
+    "uniform_negative_detected": true,
+    "unity_compiler_cause_verified": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_runtime_ubo_loads_verified": true,
+    "android_device": false,
+    "black_fire_restored": false,
+    "completed_raster_comparisons": 40,
+    "completed_scenarios": 8,
+    "large_texture_provider_acquired": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_uniform_upload_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_texture_sample_runtime_verified": false,
+    "phase": "complete",
+    "production": false,
+    "runtime_cross_translation_mismatch_scenarios": {
+      "named_hlsl": 0,
+      "raw_hlsl": 0
+    },
+    "runtime_vs_literal_mismatch_scenarios": {
+      "direct": 0,
+      "named_hlsl": 0,
+      "raw_hlsl": 0
+    },
+    "same_profile_bytes_dynamic_and_literal": true,
+    "scenarios": [
+      {
+        "alpha_index": 0,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 1,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 2,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 3,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 0,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 1,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 2,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      },
+      {
+        "alpha_index": 3,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_named_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_raw_hlsl_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "named_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "raw_hlsl_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "load_counts": {
+          "direct": {
+            "color": 2,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          },
+          "named_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 4
+          },
+          "raw_hlsl": {
+            "color": 1,
+            "sample": 1,
+            "texcoord": 1,
+            "uniform": 1
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "named_hlsl": 3,
+          "raw_hlsl": 3
+        }
+      }
+    ],
+    "source_color_register_joined": true,
+    "source_input_rows": 2,
+    "source_reference_is_direct_dxbc_derived_spirv": true,
+    "source_sample_sites": 1,
+    "source_saved_color_profile_verified": true,
+    "source_uniform_lane_count": 4,
+    "status": "OBSERVED_FIRE34_RUNTIME_LOAD_VS_LITERAL_NUMERIC",
+    "synthetic_sample_and_interpolants": true,
+    "unity_compiler_cause_verified": false,
+    "unity_editor_executed": false
+  }
+}
