@@ -127,38 +127,85 @@ def measure(clear,control,source,repeat,low,high):
                 common_visible=int(shared.sum()),contrast_color=int(contrast.sum()),
                 source_color_influence=int(influence.sum()),coverage_difference=int(((vis!=a)|(vis!=b)).sum()))
 
-def verify(a,out):
-    out["phase"]="verify_guard"
-    state=native.base.private_receipt_state(a.private,a.run_id)
-    need(state["receipt_readiness"]=="ready_for_receipt_validation",state["receipt_readiness"])
-    cfg=json.loads((a.private/"input.json").read_text());spec=json.loads((a.private/"consumer.json").read_text())
-    r=json.loads((a.private/"receipt.json").read_text());c=json.loads((a.private/"consumer-receipt.json").read_text())
-    allowed={"start","environment","guard","selected_dependencies","stage_original_consumer","mesh_identity","material_identity","render","complete"}
-    out["editor_phase"]=c.get("phase") if c.get("phase") in allowed else "unobserved"
-    if c.get("failure_category") in {"InvalidOperationException","ArgumentException","IOException","UnityException",
-                                    "NullReferenceException","MissingReferenceException","FileNotFoundException"}:
-        out["editor_failure_category"]=c["failure_category"]
-    need(a.exit_code==0 and c["phase"]=="complete" and r["phase"]=="complete" and r["status"]=="OBSERVED"
-         and cfg["run_id"]==spec["run_id"]==r["run_id"]==c["run_id"]==a.run_id and r["private_guard"] is True
-         and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["color_space"]=="Linear","editor_receipt")
-    out["phase"]="selected_prerequisite_identity"
-    need(len(cfg["materials"])==len(r["materials"])==1 and len(cfg["items"])==len(r["textures"])==3,"selected_prerequisite_population")
-    for item,t in zip(cfg["items"],r["textures"],strict=True):native.verify_texture(a.unity_project,a.private,item,t)
-    native.verify_array(a.unity_project,a.private,cfg["array"],r["array"])
+PHASES=set("start environment guard scene_lifecycle selected_dependencies stage_original_consumer mesh_identity material_identity render complete".split())
+CHECKPOINTS=set("""none lifecycle_old_create lifecycle_scene_switch lifecycle_new_create render_entry clone_source_reference
+clone_alternative clone_material clone_verify render_control render_scene_setup render_mesh_camera render_light render_view_setup
+capture_clear capture_control capture_source capture_low capture_high capture_repeat render_forward_path render_final_identity complete""".split())
+FAILURE_TYPES=set("InvalidOperationException ArgumentException IOException UnityException NullReferenceException MissingReferenceException FileNotFoundException".split())
+
+def editor_progress(c):
+    result=dict(editor_phase=c.get("phase") if c.get("phase") in PHASES else "unobserved",
+                editor_checkpoint=c.get("checkpoint") if c.get("checkpoint") in CHECKPOINTS else "unobserved")
+    if c.get("failure_category") in FAILURE_TYPES:result["editor_failure_category"]=c["failure_category"]
+    for key,lo,hi in (("mutations",0,8),("captures",0,36),("forward_views",0,3),
+                      ("shader_passes",0,4),("shader_errors",0,1000),
+                      ("old_order_alive",-1,4),("new_order_alive",-1,4)):
+        val=c.get(key)
+        if type(val) is int and lo<=val<=hi:result["editor_"+key]=val
+    for key in ("scene_before_source_load","shader_identity","shader_supported","mesh_identity","mesh_bytes_exact",
+                "material_identity","material_unchanged","keywords_unchanged","exact_clone_slots"):
+        if type(c.get(key)) is bool:result["editor_"+key]=c[key]
+    return result
+
+def inspect_prerequisites(a,cfg,spec,r,c,out):
+    # Record independent, bounded evidence even when the draw fails. Never
+    # let a secondary verification error erase the editor phase/cause.
+    passed=Counter();failed=Counter()
+    def check(label,fn):
+        try:fn();passed[label]+=1
+        except Exception:failed[label]+=1
+    items=cfg["items"];textures=r.get("textures",[])
+    need(len(items)==3 and len(cfg["materials"])==1 and len(textures)<=3 and len(r.get("materials",[]))<=1,
+         "selected_prerequisite_population")
+    for item,t in zip(items,textures):
+        check("native_texture2d",lambda: native.verify_texture(a.unity_project,a.private,item,t))
+    if isinstance(r.get("array"),dict) and r["array"].get("phase")=="complete":
+        check("native_array",lambda: native.verify_array(a.unity_project,a.private,cfg["array"],r["array"]))
     material=cfg["materials"][0]
-    counts=native.verify_material(a.unity_project,a.private,material,r["materials"][0])
-    need(counts=={"native":3,"runtime_expected":3,"array":1,"array_runtime_expected":1,"null":2},"actual_shader_material_links")
-    for key in ("candidate","mesh"):
-        row=spec[key];p=a.unity_project/row["asset_path"]
+    def matcheck():
+        counts=native.verify_material(a.unity_project,a.private,material,r["materials"][0])
+        need(counts=={"native":3,"runtime_expected":3,"array":1,"array_runtime_expected":1,"null":2},
+             "actual_shader_material_links")
+    if r.get("materials"):check("material_links",matcheck)
+    def diskcheck(row):
+        p=a.unity_project/row["asset_path"]
         need(digest(p.read_bytes())==row["sha256"]==digest((a.private/row["blob"]).read_bytes())
              and digest(p.with_name(p.name+".meta").read_bytes())==row["meta_sha256"]
              ==digest((a.private/row["meta_blob"]).read_bytes()),"consumer_disk_identity")
+    if c.get("shader_identity") is True:check("candidate_disk",lambda: diskcheck(spec["candidate"]))
+    if c.get("mesh_identity") is True:check("mesh_disk",lambda: diskcheck(spec["mesh"]))
+    out.update(prerequisite_checks_passed=dict(passed),prerequisite_checks_failed=dict(failed),
+               selected_native_prerequisites_verified=passed["native_texture2d"]+passed["native_array"],
+               actual_shader_native_links_verified=4 if passed["material_links"]==1 else 0,
+               selected_original_mesh_bytes_verified=passed["mesh_disk"]==1 and c.get("mesh_bytes_exact") is True,
+               actual_candidate_passes=4 if passed["candidate_disk"]==1 and c.get("shader_passes")==4
+               and c.get("shader_supported") is True and c.get("shader_errors")==0 else 0)
+    return passed,failed
+
+def verify(a,out):
+    out["phase"]="verify_guard"
+    state=native.base.private_receipt_state(a.private,a.run_id);out.update(state)
+    need(state["receipt_readiness"]=="ready_for_receipt_validation",state["receipt_readiness"])
+    cfg=json.loads((a.private/"input.json").read_text());spec=json.loads((a.private/"consumer.json").read_text())
+    r=json.loads((a.private/"receipt.json").read_text())
+    need((a.private/"consumer-receipt.json").is_file(),"consumer_receipt_missing")
+    c=json.loads((a.private/"consumer-receipt.json").read_text())
+    need(cfg["run_id"]==spec["run_id"]==r["run_id"]==c["run_id"]==a.run_id and r["private_guard"] is True
+         and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["color_space"]=="Linear","editor_run_identity")
+    out.update(editor_progress(c))
+    out["phase"]="selected_prerequisite_identity"
+    passed,failed=inspect_prerequisites(a,cfg,spec,r,c,out)
+    # Do not weaken the original completion or color-causality acceptance.
+    need(a.exit_code==0 and c["phase"]=="complete" and r["phase"]=="complete" and r["status"]=="OBSERVED","editor_receipt")
+    need(passed=={"native_texture2d":3,"native_array":1,"material_links":1,"candidate_disk":1,"mesh_disk":1}
+         and not failed,"consumer_prerequisites")
+    need(c.get("scene_before_source_load") is True and type(c.get("old_order_alive")) is int
+         and 0<=c["old_order_alive"]<=4 and c.get("new_order_alive")==4 and c.get("checkpoint")=="complete","scene_lifecycle")
+    material=cfg["materials"][0]
     need(all(c.get(k) is True for k in ("shader_identity","shader_supported","mesh_identity","mesh_bytes_exact",
          "material_identity","material_unchanged","keywords_unchanged","exact_clone_slots"))
          and c["shader_passes"]==4 and c["shader_errors"]==0 and c["mutations"]==8
          and c["captures"]==36 and c["forward_views"]==3,"consumer_editor_gates")
-    out.update(selected_native_prerequisites_verified=4,actual_shader_native_links_verified=4,
-               selected_original_mesh_bytes_verified=True,actual_candidate_passes=4)
     out["phase"]="private_pixel_causality";results=[]
     for i,slot in enumerate(s for s in material["slots"] if s["cls"] in (28,187)):
         views=[]
@@ -186,7 +233,7 @@ SAFE=set("""previous_native_actual previous_paired_shader_actual disposable_scop
 selected_texenv_population selected_native_dependencies selected_array_dependency paired_candidate_stage
 same_export_consumer_identity same_export_slot_identity shader_byte_identity selected_mesh_blob
 selected_mesh_byte_identity capture_extent capture_nonfinite capture_shape_or_finite source_repeat_mismatch
-clear_not_uniform editor_receipt selected_prerequisite_population actual_shader_material_links consumer_disk_identity
+clear_not_uniform editor_receipt editor_run_identity consumer_receipt_missing consumer_prerequisites scene_lifecycle selected_prerequisite_population actual_shader_material_links consumer_disk_identity
 consumer_editor_gates source_draw_not_visible no_native_texture2d_color_influence""".split())
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))

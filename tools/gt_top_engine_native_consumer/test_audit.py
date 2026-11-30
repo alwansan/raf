@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
-from tools.gt_top_engine_native_consumer.audit import measure,select
+from pathlib import Path
+from tools.gt_top_engine_native_consumer.audit import measure,select,editor_progress
 class ConsumerTest(unittest.TestCase):
     def setUp(self):
         self.clear=np.zeros((3,3,4),dtype=np.float32)
@@ -30,3 +31,20 @@ class ConsumerTest(unittest.TestCase):
         self.assertEqual(select(cfg,("m",21)),(m,items[:3]))
         items[0]["source_readable"]=True
         with self.assertRaises(Exception):select(cfg,("m",21))
+
+    def test_safe_editor_progress_keeps_exact_failure(self):
+        result=editor_progress(dict(phase="render",checkpoint="capture_source",failure_category="MissingReferenceException",mutations=8,captures=2,forward_views=0,scene_before_source_load=True))
+        self.assertEqual(result,dict(editor_phase="render",editor_checkpoint="capture_source",editor_failure_category="MissingReferenceException",editor_mutations=8,editor_captures=2,editor_forward_views=0,editor_scene_before_source_load=True))
+    def test_safe_editor_progress_drops_private_or_invalid_fields(self):
+        result=editor_progress(dict(phase="private/path",checkpoint="private asset",failure_category="private text",mutations=9,captures=-1,forward_views=True,old_order_alive=5,mesh_identity="true"))
+        self.assertEqual(result,dict(editor_phase="unobserved",editor_checkpoint="unobserved"))
+    def test_scene_precedes_source_load_and_explicit_draw_guard(self):
+        cs=Path(__file__).with_name("NativeConsumerValidation.cs").read_text()
+        run=cs.split("public static void RunConsumer(){",1)[1]
+        draw=cs.split("static void ConsumerDraw(",1)[1].split("public static void RunConsumer(){",1)[0]
+        self.assertLess(run.index("ConsumerLifecycle(c)"),run.index("InstallCohortTexture("))
+        self.assertLess(run.index("ConsumerLifecycle(c)"),run.index("StageBlob("))
+        self.assertEqual(cs.count("EditorSceneManager.NewScene("),1)
+        self.assertNotIn("NewScene(",draw)
+        self.assertIn("mat!=null&&mat.shader!=null",cs)
+        self.assertIn("r.captures++",cs)

@@ -8,16 +8,19 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 public static partial class MipImportValidation {
  [Serializable] public class ConsumerInput {
    public string run_id,vertex_sha,index_sha;public Blob candidate,mesh;
    public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride;
  }
  [Serializable] public class ConsumerReceipt {
-   public string run_id,phase="start",failure_category;
+   public string run_id,phase="start",checkpoint="none",failure_category;
    public bool shader_identity,shader_supported,mesh_identity,mesh_bytes_exact,material_identity,
       material_unchanged,keywords_unchanged,exact_clone_slots;
    public int shader_passes,shader_errors,mutations,captures,forward_views;
+   public int old_order_alive=-1,new_order_alive=-1;
+   public bool scene_before_source_load;
  }
  static bool ConsumerId(UnityEngine.Object o,Blob b) {
    return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out string g,out long id)
@@ -66,8 +69,39 @@ public static partial class MipImportValidation {
      return arr;
    }catch{UnityEngine.Object.DestroyImmediate(arr);throw;}
  }
- static void ConsumerCapture(Camera cam,MeshRenderer rend,Material mat,RenderTexture rt,string file){
-   rend.enabled=mat!=null;if(mat!=null)rend.sharedMaterial=mat;
+ // One authored lifecycle discriminator before any original assets enter Assets.
+ // Old-order liveness is observational only: it is not assumed to fail.
+ static int ConsumerAlive(params UnityEngine.Object[] objects){
+   return objects.Count(x=>x!=null);
+ }
+ static void ConsumerDispose(params UnityEngine.Object[] objects){
+   foreach(var o in objects)if(o!=null)UnityEngine.Object.DestroyImmediate(o);
+ }
+ static void ConsumerLifecycle(ConsumerReceipt r){
+   r.checkpoint="lifecycle_old_create";
+   var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDrawControl.shader");
+   Need(sh!=null&&sh.isSupported);
+   var m=new Material(sh);var clone=new Material(m);var tex=new Texture2D(4,4,TextureFormat.RGBA32,false,true);var mesh=new Mesh();
+   try{
+     Need(ConsumerAlive(m,clone,tex,mesh)==4);
+     r.checkpoint="lifecycle_scene_switch";
+     var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     Need(scene.IsValid()&&scene.isLoaded&&SceneManager.GetActiveScene().handle==scene.handle);
+     r.old_order_alive=ConsumerAlive(m,clone,tex,mesh);
+   }finally{ConsumerDispose(clone,m,tex,mesh);}
+   r.checkpoint="lifecycle_new_create";
+   sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDrawControl.shader");Need(sh!=null&&sh.isSupported);
+   m=new Material(sh);clone=new Material(m);tex=new Texture2D(4,4,TextureFormat.RGBA32,false,true);mesh=new Mesh();
+   try{
+     r.new_order_alive=ConsumerAlive(m,clone,tex,mesh);
+     Need(r.new_order_alive==4&&clone.shader==sh&&tex.width==4&&mesh.vertexCount==0);
+     r.scene_before_source_load=true;
+   }finally{ConsumerDispose(clone,m,tex,mesh);}
+ }
+ static void ConsumerCapture(Camera cam,MeshRenderer rend,Material mat,RenderTexture rt,string file,bool draw){
+   // A destroyed draw material must never silently turn into a clear frame.
+   Need(cam!=null&&rend!=null&&rt!=null&&rt.IsCreated()&&(!draw?ReferenceEquals(mat,null):mat!=null&&mat.shader!=null));
+   rend.enabled=draw;if(draw)rend.sharedMaterial=mat;
    cam.Render();var old=RenderTexture.active;RenderTexture.active=rt;
    var read=new Texture2D(rt.width,rt.height,TextureFormat.RGBAFloat,false,true);
    try{
@@ -76,7 +110,13 @@ public static partial class MipImportValidation {
        foreach(var c in read.GetPixels()){writer.Write(c.r);writer.Write(c.g);writer.Write(c.b);writer.Write(c.a);}
    }finally{RenderTexture.active=old;UnityEngine.Object.DestroyImmediate(read);}
  }
+ static void ConsumerRecordCapture(ConsumerReceipt r,Camera cam,MeshRenderer rend,Material mat,RenderTexture rt,string file,bool draw,string kind){
+   r.checkpoint=kind;
+   ConsumerCapture(cam,rend,mat,rt,file,draw);
+   r.captures++;
+ }
  static void ConsumerDraw(CohortInput cfg,ConsumerReceipt r,Mesh mesh,Material mat,string priv,string root){
+   r.checkpoint="render_entry";Need(r.scene_before_source_load&&mesh!=null&&mat!=null&&mat.shader!=null);
    var slots=cfg.materials[0].slots.Where(s=>s.cls==28||s.cls==187).ToArray();Need(slots.Length==4);
    var clones=new List<Material>();var textures=new List<Texture>();Material control=null;RenderTexture rt=null;
    string keys=ConsumerKeys(mat),mp=Path.Combine(root,cfg.materials[0].asset_path);
@@ -86,14 +126,20 @@ public static partial class MipImportValidation {
    bool oldFog=RenderSettings.fog;int oldLights=QualitySettings.pixelLightCount;
    try{
      foreach(var s in slots){
-       Need(mat.HasProperty(s.name));int n=mat.shader.FindPropertyIndex(s.name);
+       r.checkpoint="clone_source_reference";
+       Need(mat!=null&&mat.shader!=null&&mesh!=null&&mat.HasProperty(s.name));int n=mat.shader.FindPropertyIndex(s.name);
        Need(n>=0&&mat.shader.GetPropertyType(n)==ShaderPropertyType.Texture);
        Texture original=mat.GetTexture(s.name);Need(CohortPointer(original,s)=="expected");
        var scale=mat.GetTextureScale(s.name);var offset=mat.GetTextureOffset(s.name);
        Need(Bits(scale.x)==s.uv_bits[0]&&Bits(scale.y)==s.uv_bits[1]&&Bits(offset.x)==s.uv_bits[2]&&Bits(offset.y)==s.uv_bits[3]);
        for(int i=0;i<2;i++){
+         r.checkpoint="clone_alternative";
+         Need(original!=null&&mat!=null&&mat.shader!=null);
          var alt=ConsumerAlternative(cfg,s,original,priv,i==1);textures.Add(alt);
+         r.checkpoint="clone_material";
+         Need(alt!=null&&mat!=null&&mat.shader!=null);
          var clone=new Material(mat);clones.Add(clone);clone.SetTexture(s.name,alt);
+         r.checkpoint="clone_verify";
          Need(clone.shader==mat.shader&&clone.renderQueue==mat.renderQueue&&clone.enableInstancing==mat.enableInstancing
               &&ConsumerKeys(clone)==keys&&clone.GetTexture(s.name)==alt);
          foreach(var k in cfg.materials[0].slots){
@@ -102,11 +148,16 @@ public static partial class MipImportValidation {
          }r.mutations++;
        }
      }r.exact_clone_slots=true;
+     r.checkpoint="render_control";
      var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDrawControl.shader");Need(sh!=null&&sh.isSupported);
      control=new Material(sh);
-     EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     // Scene creation occurred BEFORE loading any original or transient draw asset.
+     r.checkpoint="render_scene_setup";
+     Need(mesh!=null&&mat!=null&&mat.shader!=null&&control!=null&&clones.Count==8&&textures.Count==8
+          &&clones.All(x=>x!=null&&x.shader==mat.shader)&&textures.All(x=>x!=null));
      QualitySettings.pixelLightCount=1;RenderSettings.fog=false;
      LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
+     r.checkpoint="render_mesh_camera";
      var go=new GameObject("GT native consumer mesh");go.layer=30;go.transform.position=-mesh.bounds.center;
      go.AddComponent<MeshFilter>().sharedMesh=mesh;var rend=go.AddComponent<MeshRenderer>();
      rend.shadowCastingMode=ShadowCastingMode.Off;rend.receiveShadows=false;rend.lightmapIndex=-1;
@@ -116,21 +167,27 @@ public static partial class MipImportValidation {
      cam.orthographic=true;cam.aspect=1;cam.cullingMask=1<<30;cam.allowHDR=true;cam.allowMSAA=false;cam.renderingPath=RenderingPath.Forward;
      float radius=mesh.bounds.extents.magnitude;Need(radius>0&&!float.IsInfinity(radius)&&!float.IsNaN(radius));
      cam.orthographicSize=radius*1.25f;cam.nearClipPlane=Mathf.Max(.001f,radius*.01f);cam.farClipPlane=radius*10+1;
+     r.checkpoint="render_light";
      var sun=new GameObject("GT native consumer light").AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=2;
      sun.renderMode=LightRenderMode.ForcePixel;sun.color=Color.white;sun.cullingMask=1<<30;sun.shadows=LightShadows.None;
      sun.transform.rotation=Quaternion.Euler(40,25,0);RenderSettings.sun=sun;
      Vector3[] views={new Vector3(1,1,-2),new Vector3(-2,.7f,-1),new Vector3(0,2,1)};
      for(int v=0;v<views.Length;v++){
+       r.checkpoint="render_view_setup";
        cam.transform.position=views[v].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
        string p=Path.Combine(priv,"view-"+v+"-");
-       ConsumerCapture(cam,rend,null,rt,p+"clear.f32");ConsumerCapture(cam,rend,control,rt,p+"control.f32");
-       ConsumerCapture(cam,rend,mat,rt,p+"source.f32");
+       ConsumerRecordCapture(r,cam,rend,null,rt,p+"clear.f32",false,"capture_clear");
+       ConsumerRecordCapture(r,cam,rend,control,rt,p+"control.f32",true,"capture_control");
+       ConsumerRecordCapture(r,cam,rend,mat,rt,p+"source.f32",true,"capture_source");
        for(int j=0;j<slots.Length;j++){
-         ConsumerCapture(cam,rend,clones[2*j],rt,p+"slot-"+j+"-low.f32");ConsumerCapture(cam,rend,clones[2*j+1],rt,p+"slot-"+j+"-high.f32");
+         ConsumerRecordCapture(r,cam,rend,clones[2*j],rt,p+"slot-"+j+"-low.f32",true,"capture_low");
+         ConsumerRecordCapture(r,cam,rend,clones[2*j+1],rt,p+"slot-"+j+"-high.f32",true,"capture_high");
        }
-       ConsumerCapture(cam,rend,mat,rt,p+"repeat.f32");r.captures+=12;
-       Need(cam.actualRenderingPath==RenderingPath.Forward);r.forward_views++;
+       ConsumerRecordCapture(r,cam,rend,mat,rt,p+"repeat.f32",true,"capture_repeat");
+       r.checkpoint="render_forward_path";Need(cam.actualRenderingPath==RenderingPath.Forward);r.forward_views++;
      }
+     r.checkpoint="render_final_identity";
+     Need(mat!=null&&mat.shader!=null&&clones.All(x=>x!=null));
      r.keywords_unchanged=ConsumerKeys(mat)==keys&&clones.All(x=>ConsumerKeys(x)==keys);
      r.material_unchanged=Sha(File.ReadAllBytes(mp))==mh&&Sha(File.ReadAllBytes(mp+".meta"))==meta;
      r.shader_errors=ShaderUtil.GetShaderMessages(mat.shader).Count(x=>x.severity.ToString()=="Error");
@@ -138,8 +195,8 @@ public static partial class MipImportValidation {
    }finally{
      LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;RenderSettings.fog=oldFog;
      QualitySettings.pixelLightCount=oldLights;
-     foreach(var x in clones)UnityEngine.Object.DestroyImmediate(x);
-     foreach(var x in textures)UnityEngine.Object.DestroyImmediate(x);
+     foreach(var x in clones)if(x!=null)UnityEngine.Object.DestroyImmediate(x);
+     foreach(var x in textures)if(x!=null)UnityEngine.Object.DestroyImmediate(x);
      if(control!=null)UnityEngine.Object.DestroyImmediate(control);
      if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}
    }
@@ -154,6 +211,8 @@ public static partial class MipImportValidation {
      var cfg=JsonUtility.FromJson<CohortInput>(File.ReadAllText(Path.Combine(priv,"input.json")));
      var spec=JsonUtility.FromJson<ConsumerInput>(File.ReadAllText(Path.Combine(priv,"consumer.json")));
      Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&cfg.items.Length==3&&cfg.materials.Length==1);
+     c.phase="scene_lifecycle";ConsumerLifecycle(c);Need(c.scene_before_source_load);
+     c.checkpoint="none";
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");var ac=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipArrayRead.compute");
      Need(compute!=null&&ac!=null);string root=Directory.GetParent(Application.dataPath).FullName;
      c.phase="selected_dependencies";
@@ -179,7 +238,7 @@ public static partial class MipImportValidation {
      ObserveCohortMaterial(m,root,receipt);var mat=AssetDatabase.LoadAssetAtPath<Material>(m.asset_path);
      c.material_identity=ConsumerId(mat,m)&&mat.shader==sh;Need(c.material_identity);
      c.phase="render";ConsumerDraw(cfg,c,mesh,mat,priv,root);
-     r.status="OBSERVED";r.phase="complete";c.phase="complete";code=0;
+     r.status="OBSERVED";r.phase="complete";c.phase="complete";c.checkpoint="complete";code=0;
    }catch(Exception e){c.failure_category=e.GetType().Name;}
    try{
      File.WriteAllText(Path.Combine(priv,"receipt.json"),JsonUtility.ToJson(r,true)+"\n");
