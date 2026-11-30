@@ -1,0 +1,30 @@
+name: RAFT Android authored lighting normal color and depth measurement
+on:
+  push:
+    branches: ['qa/android-visual-validation']
+    paths:
+      - 'qa/android-visual-validation/lighting/**'
+      - '.github/workflows/android-visual-lighting.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighting:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-visual-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/android-visual-validation
+      - name: Measure authored light intensity normal color transfer and depth controls
+        run: bash qa/android-visual-validation/lighting/run.sh
+      - name: Upload authored evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lighting-authored-gles-x86
+          path: evidence-lighting/
+          retention-days: 7
+          if-no-files-found: error

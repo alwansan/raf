@@ -22,3 +22,9 @@
 
 ### المجسمات/UV/الخامات/الأرض — المرحلة التالية
 [mesh/README.md](mesh/README.md): ثمانية ألواح indexed VBO/EBO مؤلفة، A أبيض من ربط texture أبيض، B texture ملون، A رجوع، ثابتة هندسة/UV/shader/tint. ضوابط reference وU/V flip وtint وwhite tint وground repeat/single. فحص بصمات مدخلات upload مستقلة، 768 GL و37632 ROI عبر ست لقطات. اختبار GLES x86_64 فقط، النتيجة غير مثبتة إلى أن ينتهي CI. لا ادعاء سبب أو إصلاح RAFT الأصلي ولا تعديل للفرعين المرجعيين.
+
+### المجسمات 46508034753 — PASS للقياس الاصطناعي
+[إيصال آمن](receipts/mesh-46508034753.json)، [الأثر](https://github.com/alwansan/raf/actions/runs/46508034753/artifacts/15421198362). تحقق مستقل من ZIP/APK وPNG: 768/768 GL و37632/37632 ROI حرفياً، صفر فرق؛ 25600 بكسل متغير في الهدف لكل تكرار، الصور الكاملة A/rollback وإعادة التشغيل متطابقة. 5/5 بصمات مدخلات upload تطابق المرجع (ليست قراءة GPU bytes). GLES SwiftShader x86_64، لا استعادة مجسمات اللعبة. تكرر PASS للماء 46508034174 على رأس توثيق/mesh ولم يُدقق أثره مجدداً؛ الدليل الأساسي للماء 46506345324.
+
+### الإضاءة والـNormal وفضاء الألوان والعمق
+[lighting/README.md](lighting/README.md): اختبار مؤلف محدود لشدة الضوء 0/1/0، normal texture RGB مع اتجاه معاكس/flat، مقارنة code-space وsRGB صريح في الشيدر، depth test on/off حقيقي. ست إطارات، 192 GL و9408 ROI. ليس DXT5nm أو sRGB import/attachment أو shadow map أو استعادة اللعبة. بعد النجاح اجمع خط أساس مختبر القياس ولا توسع اصطناعياً بلا سؤال مفيد. GT [46507161980](https://github.com/alwansan/raf/actions/runs/46507161980) مرشح re-emission اجتاز البوابة الرقمية، ووفق الاستعادة الحية اختبار Unity A/B/A ما زال الخطوة التالية؛ ليس مرشح Android مؤهلاً بعد. لا تعديل للفرعين الآخرين.
