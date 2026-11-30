@@ -123,7 +123,7 @@ def _strict_destination(path: Path, source: Path, project: Path):
 
 def real_authenticated_queue(original_root: Path, manifest: Path,
                              project: Path, w1_trace: Path,
-                             b02_trace: Path):
+                             b02_trace: Path, *, private_source_graph=None):
     # Full original/authentic six-scene and material Shader48 linkage; same
     # export instance, source owner SHA/trace and post-vendor program quality.
     published = lineage.run(original_root,manifest,project,w1_trace,b02_trace)
@@ -131,7 +131,8 @@ def real_authenticated_queue(original_root: Path, manifest: Path,
         raise ValueError("verified_original_to_export_source_graph_missing")
     exact_slots = {}
     report = originals.load_original(original_root,manifest,
-                                     private_slot_counts=exact_slots)
+                                     private_slot_counts=exact_slots,
+                                     private_source_graph=private_source_graph)
     typed = {key: v for key,v in exact_slots.items()
              if key[0] in originals.SHADER_OWNERS_SELECTED}
     project_assets = project/"Assets"

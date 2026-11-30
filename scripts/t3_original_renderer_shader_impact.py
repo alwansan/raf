@@ -257,7 +257,11 @@ def summarize(original_edges:list, materials:dict, typed_shaders:dict,
 
 def load_original(source:Path, manifest:Path, *, private_slot_counts:dict|None=None,
                   private_particle_slot_counts:dict|None=None,
-                  private_particle_materials:dict|None=None):
+                  private_particle_materials:dict|None=None,
+                  private_source_graph:dict|None=None):
+    # Optional in-memory private edge/material/typed Shader48 map, never returned by CLI.
+    if private_source_graph is not None and (type(private_source_graph) is not dict or private_source_graph):
+        raise ValueError("private_original_source_graph_outparam_not_empty")
     import UnityPy
     root=source/"Raft_Data"
     if any(p.is_symlink() for p in (source,root,*source.parents)):
@@ -308,6 +312,7 @@ def load_original(source:Path, manifest:Path, *, private_slot_counts:dict|None=N
     by_owner=defaultdict(set)
     for owner,pid in used:by_owner[owner].add(pid)
     mats={}
+    private_material_trees={}
     for owner in MATERIAL_OWNERS:
         file=UnityPy.load(str(root/owner)).file
         ext=[r.path for r in file.externals]
@@ -324,6 +329,8 @@ def load_original(source:Path, manifest:Path, *, private_slot_counts:dict|None=N
                 or ptr["m_PathID"]<0):
                 raise ValueError("invalid_original_Shader_PathID")
             mats[(owner,obj.path_id)]=resolve_pointer(owner,ext,ptr)
+            if private_source_graph is not None:
+                private_material_trees[(owner,obj.path_id)]=tree
     if set(mats)!=used:
         raise ValueError("incomplete_original_material_source_dependency")
     needed={v for v in mats.values() if v is not None and v[0] in SHADER_OWNERS_SELECTED}
@@ -351,10 +358,13 @@ def load_original(source:Path, manifest:Path, *, private_slot_counts:dict|None=N
             typed[(owner,obj.path_id)]={"passes":passes,"subshaders":len(sub)}
     if set(typed)!=needed:
         raise ValueError("incomplete_typed_original_Shader48_sources")
-    return summarize(original_edges,mats,typed,source_sha_authenticated=True,
+    result=summarize(original_edges,mats,typed,source_sha_authenticated=True,
                      private_slot_counts=private_slot_counts,
                      private_particle_slot_counts=private_particle_slot_counts,
                      private_particle_materials=private_particle_materials)
+    if private_source_graph is not None:
+        private_source_graph.update(edges=original_edges,materials=mats,typed=typed,material_trees=private_material_trees)
+    return result
 
 
 def main(argv=None):
