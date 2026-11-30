@@ -1,0 +1,44 @@
+import unittest
+from pathlib import Path
+import numpy as np
+from tools.gt_top_engine_native_batch.audit import groups,pixels
+class BatchTest(unittest.TestCase):
+    def mat(self,key,n,arr=False):
+        slots=[28,28,28,187 if arr else 0,0,0]
+        return dict(guid=key,file_id=21,graph_count=n,slots=[dict(cls=x) for x in slots])
+    def test_group_rank_and_exclusion(self):
+        a=self.mat("a",80,True);b=self.mat("b",20,True);c=self.mat("c",22);d=self.mat("d",10)
+        def graph(m,x):return ((m,1),(("r",23),("f",33),(m,21),(x,43)))
+        g={("s",1):graph("a","x"),("s",2):graph("b","y"),("s",3):graph("c","z"),("s",4):graph("d","w")}
+        result=groups(dict(materials=[a,b,c,d]),g,{("a",21)},{("w",43)})
+        self.assertEqual([x[0]["guid"] for x in result[1]],["b"])
+        self.assertEqual([x[0]["guid"] for x in result[0]],["c"])
+    def test_two_groups_sorted(self):
+        a=self.mat("a",5,True);b=self.mat("b",9,True)
+        g={("s",1):(("a",1),(("r",23),("f",33),("a",21),("x",43))),
+           ("s",2):(("b",1),(("r",23),("f",33),("b",21),("y",43)))}
+        self.assertEqual([x[0]["guid"] for x in groups(dict(materials=[a,b]),g,set(),set())[1]],["b","a"])
+    def fixture(self):
+        clear=np.zeros((3,3,4),dtype=np.float32);clear[:]=[.17,.21,.39,.67]
+        ctrl=clear.copy();ctrl[0,0]=[1,0,1,1];ctrl[0,1]=[1,0,1,1]
+        src=clear.copy();src[0,0]=[1,1,1,1];src[0,1]=[.3,.4,.6,1];src[2,2]=[0,0,0,1]
+        return clear,ctrl,src
+    def test_contribution_not_background(self):
+        clear,ctrl,src=self.fixture();r=pixels(clear,ctrl,src,src.copy())
+        self.assertEqual((r["source_contribution"],r["control_contribution"],r["overlap"],r["outside_control"]),(3,2,2,1))
+        self.assertEqual((r["near_white"],r["near_black"],r["magenta_like"],r["chromatic"]),(1,1,0,1))
+    def test_invisible_source_observed_not_guessed(self):
+        clear,ctrl,src=self.fixture();r=pixels(clear,ctrl,clear,clear)
+        self.assertEqual(r["source_contribution"],0)
+    def test_bad_repeat_and_control_rejected(self):
+        clear,ctrl,src=self.fixture()
+        with self.assertRaises(Exception):pixels(clear,ctrl,src,clear)
+        with self.assertRaises(Exception):pixels(clear,clear,src,src)
+    def test_scene_lifecycle_and_cleanup(self):
+        c=Path(__file__).with_name("BatchConsumerValidation.cs").read_text()
+        run=c.split("public static void RunConsumer()",1)[1]
+        self.assertEqual(c.count("EditorSceneManager.NewScene("),1)
+        self.assertLess(run.index("EditorSceneManager.NewScene("),run.index("InstallCohortTexture("))
+        self.assertIn("DestroyImmediate(go)",c)
+        self.assertIn("DestroyImmediate(co)",c)
+        self.assertIn("DestroyImmediate(lo)",c)
