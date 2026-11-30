@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3
-          python3 -m py_compile tools/gt_active_dummy_graphs/audit.py tools/gt_active_dummy_graphs/test_audit.py
+          python3 -m py_compile tools/gt_active_dummy_graphs/audit.py tools/gt_active_dummy_graphs/test_audit.py tools/gt_active_dummy_graphs/trace_contract.py
           python3 -B -m unittest discover -s tools/gt_active_dummy_graphs -p 'test_*.py' -v
           python3 -B -m unittest discover -s tools/gt_shader_fanout -p 'test_*.py' -v
           python3 -m unittest discover -s tests -p 'test_t3_external_texture_lineage.py' -v
@@ -78,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/b21"
-          python3 -m tools.gt_top_resource_closure.stage \
+          python3 -m tools.gt_top_original_renderer.stage \
             --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
             --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
           python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
@@ -202,6 +202,14 @@ jobs:
           PY
             exit 2
           fi
+      - name: Admit exact Texture2D-only B02 and native renderer traces from one export
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_active_dummy_graphs.trace_contract \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" \
+            --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --renderer "$RUNNER_TEMP/gt-renderer-private.json" \
+            --out "$RUNNER_TEMP/gt-active-dummy-trace-contract-safe.json"
       - name: Prove all selected 41 Material shader source PPtrs, Shader48 trace and real Unity YAML/ShaderLab metadata
         run: |
           set -euo pipefail
@@ -338,6 +346,7 @@ jobs:
             ${{ runner.temp }}/t3-shader-parity-safe.json
             ${{ runner.temp }}/t3-bounded-delta-safe.json
             ${{ runner.temp }}/gt-active-dummy-graphs-safe.json
+            ${{ runner.temp }}/gt-active-dummy-trace-contract-safe.json
           retention-days: 14
           if-no-files-found: warn
       - name: Remove original bounded export and private traces

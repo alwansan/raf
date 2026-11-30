@@ -1,4 +1,8 @@
 import unittest
+from pathlib import Path
+from tools.gt_top_original_renderer.stage import render as renderer_stage
+from tools.gt_top_resource_closure.stage import render as extended_stage
+from scripts.t3_same_export_material_texenv import combine_same_export
 from tools.gt_active_dummy_graphs.audit import state,indexed_priority,choose_next
 
 class ActiveDummyGraphs(unittest.TestCase):
@@ -40,4 +44,21 @@ class ActiveDummyGraphs(unittest.TestCase):
               dict(source_rank=4,actual_export_rank=2,active_exact_single_slot_graphs=1,renderer_slots=70)]
         self.assertEqual(choose_next(rows)["source_rank"],4)
         self.assertIsNone(choose_next(rows[:2]))
+    def test_real_pinned_exporter_composition_preserves_b02(self):
+        base=(Path(__file__).resolve().parents[2]/"android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()
+        exact=renderer_stage(base)
+        extended=extended_stage(base)
+        self.assertEqual(exact.count(b"if (asset.ClassID != 28) // Exact Unity Texture2D class, no inference."),1)
+        self.assertEqual(exact.count(b'json.WriteNumber("class_id", 28);'),1)
+        self.assertEqual(exact.count(b"if (asset.ClassID is not (23 or 33 or 43))"),1)
+        self.assertNotIn(b"if (asset.ClassID is not (28 or 84 or 89 or 117 or 187))",exact)
+        self.assertIn(b"if (asset.ClassID is not (28 or 84 or 89 or 117 or 187))",extended)
+    def test_b02_unchanged_strict_gate_rejects_extended_classes(self):
+        w1={"schema_version":1,"export_instance":"a"*32,"objects":[{"class_id":21},{"class_id":48}]}
+        b02={"schema_version":1,"export_instance":"a"*32,"objects":[{"class_id":28}]}
+        self.assertEqual(len(combine_same_export(w1,b02)["objects"]),3)
+        for c in (84,89,117,187):
+            mixed=dict(b02,objects=[*b02["objects"],{"class_id":c}])
+            with self.assertRaisesRegex(ValueError,"Texture trace lacks real Texture2D28 lineage"):
+                combine_same_export(w1,mixed)
 if __name__=="__main__":unittest.main()

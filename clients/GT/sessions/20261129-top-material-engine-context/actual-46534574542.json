@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run": 46534574542,
+  "job": 142257010576,
+  "head": "00d7ec091790f5d7142e25af39954aad3287b4b3",
+  "conclusion": "failure",
+  "plan_run": 46534574429,
+  "plan_conclusion": "success",
+  "runner_run": 46534574199,
+  "runner_conclusion": "success",
+  "reference_t3_run": 46534574137,
+  "reference_t3_conclusion": "success",
+  "reference_priority_run": 46534574245,
+  "reference_priority_conclusion": "success",
+  "artifact": {
+    "id": 15432758418,
+    "name": "gt-active-dummy-graphs-safe",
+    "digest": "sha256:a216a2d9faed655ab8878511c154bb6bbc73b5d11548a2d4de3ab18336767c16",
+    "size_in_bytes": 354
+  },
+  "source_free_controls_passed": 6,
+  "original_sha_verified_providers": 12,
+  "bounded_export_completed": true,
+  "three_trace_files_present": true,
+  "material_shader_gate_report": {
+    "exception_type": "ValueError",
+    "experiment": "T3-41-original-Material-to-Shader-same-export",
+    "original_Material_Shader_pptr_target_preserved": false,
+    "original_Shader_program_variants_or_GPU_pixels_verified": false,
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+  },
+  "active_graph_census_executed": false,
+  "classification": "INCONCLUSIVE_T3_MATERIAL_SHADER_PREREQUISITE",
+  "source_code_diagnosis": "legacy T3 requires all B02 rows class28; resource_closure.stage expands to 28/84/89/117/187; direct private reason unavailable; incompatible composition identified from source, exact runtime offending class not logged",
+  "original_renderer_draw_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "XAPK": false
+}
