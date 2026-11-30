@@ -221,9 +221,10 @@ def evaluate(cfg,r,unchanged,code):
                 if k=="lower":row["lower_compared_levels"]+=1;row["lower_levels_with_differences"]+=int(d>0)
         rows.append(row)
     need(any(x["lower_compared_levels"]>0 for x in rows),"no_accepted_lower_comparison")
+    authored=verify_authored_lifecycle(cfg,r)
     txrows=verify_transactions(cfg,r,unchanged)
     return dict(status=TRANSACTION_STATUS,phase="complete",calibration_pixels=cal,routes=rows,
-        native_transactions=txrows,all_saved_native_transactions_verified=True,
+        native_transactions=txrows,authored_lifecycle=authored,authored_lifecycle_verified=True,all_saved_native_transactions_verified=True,
         all_three_exact_raw_chains_restored_in_disposable_native_assets=True,
         original_png_rollback_verified=True,original_material_pointer_conversion_verified=False,
         original_readability_policy_restored=False,
@@ -240,31 +241,57 @@ def verify_transactions(cfg,r,unchanged):
     need(len(unchanged)==3 and all(x is True for x in unchanged),"original_png_meta_not_restored")
     txs=r.get("transactions",[])
     need([x.get("label") for x in txs]==list(CLASSES),"native_transaction_population")
-    rows=[]
-    for x,base,t in zip(cfg["items"],r["items"],txs,strict=True):
-        need(t["phase"]=="complete" and t["guid"]==x["guid"] and t["file_id"]==x["file_id"]
-             and t["raw_sha256"]==x["raw_sha256"],"native_transaction_identity")
-        need((t["width"],t["height"],t["mips"],t["format"],t["srgb"])==
-             (x["width"],x["height"],x["mips"],x["format"],x["srgb"]),"native_transaction_descriptor")
-        need(all(t.get(k) is True for k in ("native_importer","readable","source_sampler_exact","png_restored",
-              "meta_restored","native_removed","restored_identity","source_guid_only_one_path")),"native_transaction_gate")
-        need(len(t["levels"])==len(base["levels"])==len(x["levels"]),"native_transaction_level_population")
-        count=0;lower=0;fixed=0
-        for er,br,tr in zip(x["levels"],base["levels"],t["levels"],strict=True):
-            need((er["level"],er["width"],er["height"])==(br["level"],br["width"],br["height"])==
-                 (tr["level"],tr["width"],tr["height"]),"native_transaction_level_identity")
-            need(raw_match(tr["saved"],er["expected"],x["srgb"])==[0,0,0,0],"saved_native_source_oracle")
-            need(exact_samples(br["native"],tr["saved"]),"saved_native_gpu_drift")
-            need(exact_samples(br["imported"],tr["restored"]),"rollback_imported_gpu_drift")
-            n=len(tr["saved"])//4;count+=n
-            if er["level"]:
-                lower+=n;fixed+=diff(br["native"],br["imported"])[0]
-        need(lower>0 and fixed>0,"native_transaction_nonvacuous")
-        rows.append(dict(route=x["label"],source_mips=x["mips"],native_exact_raw_payload=True,
-            native_guid_file_id_exact=True,source_sampler_exact=True,source_native_gpu_exact_samples=count,
-            lower_samples=lower,lower_preexisting_different_samples=fixed,lower_after_native_different_samples=0,
-            original_png_meta_and_gpu_restored=True,native_asset_removed_after_test=True,temporary_readable=True))
-    return rows
+    return [verify_one_transaction(x,base,t) for x,base,t in zip(cfg["items"],r["items"],txs,strict=True)]
+
+def verify_one_transaction(x,base,t):
+    need(t["phase"]=="complete" and t["guid"]==x["guid"] and t["file_id"]==x["file_id"]
+         and t["raw_sha256"]==x["raw_sha256"],"native_transaction_identity")
+    need((t["width"],t["height"],t["mips"],t["format"],t["srgb"])==
+         (x["width"],x["height"],x["mips"],x["format"],x["srgb"]),"native_transaction_descriptor")
+    need(all(t.get(k) is True for k in ("native_importer","readable","source_sampler_exact","png_restored",
+          "meta_restored","native_removed","restored_identity","source_guid_only_one_path","delete_returned_true",
+          "png_files_absent","existing_png_guid_absent","png_object_absent","existing_native_guid_absent_after_rollback")),"native_transaction_gate")
+    need(t.get("deleted_guid_lookup") in ("empty","cached_deleted_path"),"deleted_guid_lookup")
+    need(len(t["levels"])==len(base["levels"])==len(x["levels"]),"native_transaction_level_population")
+    count=0;lower=0;fixed=0
+    for er,br,tr in zip(x["levels"],base["levels"],t["levels"],strict=True):
+        need((er["level"],er["width"],er["height"])==(br["level"],br["width"],br["height"])==
+             (tr["level"],tr["width"],tr["height"]),"native_transaction_level_identity")
+        need(raw_match(tr["saved"],er["expected"],x["srgb"])==[0,0,0,0],"saved_native_source_oracle")
+        need(exact_samples(br["native"],tr["saved"]),"saved_native_gpu_drift")
+        need(exact_samples(br["imported"],tr["restored"]),"rollback_imported_gpu_drift")
+        n=len(tr["saved"])//4;count+=n
+        if er["level"]:
+            lower+=n;fixed+=diff(br["native"],br["imported"])[0]
+    need(lower>0 and fixed>0,"native_transaction_nonvacuous")
+    return dict(route=x["label"],source_mips=x["mips"],native_exact_raw_payload=True,
+        native_guid_file_id_exact=True,source_sampler_exact=True,source_native_gpu_exact_samples=count,
+        lower_samples=lower,lower_preexisting_different_samples=fixed,lower_after_native_different_samples=0,
+        original_png_meta_and_gpu_restored=True,native_asset_removed_after_test=True,temporary_readable=True,deleted_guid_lookup=t["deleted_guid_lookup"])
+
+def verify_authored_lifecycle(cfg,r):
+    x=cfg["calibration"][0]
+    base=r["authored_transaction_base"];t=r["authored_transaction"]
+    import re
+    need(x["label"]==base["label"]==t["label"]=="calibration" and x["format"]==10 and
+         x["width"]==x["height"]==8 and x["mips"]==4 and x["srgb"] is False,"authored_lifecycle_fixture")
+    need(base["texture_importer"] is True and base["file_id"]==2800000 and
+         type(base["guid"]) is str and re.fullmatch("[0-9a-f]{32}",base["guid"]) is not None,"authored_lifecycle_identity")
+    n,b=check_native(x,base);need(n==85 and b==0,"authored_lifecycle_oracle")
+    result=verify_one_transaction(dict(x,guid=base["guid"],file_id=base["file_id"]),base,t)
+    need(result["source_native_gpu_exact_samples"]==85,"authored_lifecycle_samples")
+    return result
+
+def safe_checkpoint(t,labels):
+    allowed=("start","verify_png_identity","delete_png","verify_png_files_absent","verify_png_existing_guid_absent",
+        "verify_png_object_absent","verify_deleted_guid_lookup","create_native","save_native","unload_generated_native",
+        "rebind_native_guid","refresh_rebound_native","read_saved_native","complete")
+    if type(t) is not dict or t.get("label") not in labels or t.get("phase") not in allowed or type(t.get("levels")) is not list or len(t["levels"])>15:
+        return None
+    return dict(route=t["label"],phase=t["phase"],levels_observed=len(t["levels"]),
+        deleted_guid_lookup=t["deleted_guid_lookup"] if t.get("deleted_guid_lookup") in ("empty","cached_deleted_path","unexpected_path","unobserved") else "unobserved",
+        **{k:t.get(k) is True for k in ("delete_returned_true","png_files_absent","existing_png_guid_absent","png_object_absent",
+            "rollback_attempted","png_restored","meta_restored","restored_identity","existing_native_guid_absent_after_rollback")})
 
 def private_receipt_state(private,run_id):
     # Publish only run-bound presence facts, never marker/log/input contents.
@@ -291,19 +318,16 @@ def verify(a,out):
     cfg=json.loads((a.private/"input.json").read_text())
     r=json.loads((a.private/"receipt.json").read_text())
     need(cfg["run_id"]==a.run_id and r.get("run_id")==a.run_id,"run_identity")
-    if r.get("phase") in ("start","environment","guard","calibration","stage","compare","native_transaction","complete"):
+    if r.get("phase") in ("start","environment","guard","calibration","authored_lifecycle","stage","compare","native_transaction","complete"):
         out["editor_phase"]=r["phase"]
     if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException",
             "FileNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException"):
         out["editor_failure_category"]=r["failure_category"]
+    authored=safe_checkpoint(r.get("authored_transaction"),("calibration",))
+    if authored is not None:out["authored_lifecycle_checkpoint"]=authored
     if type(r.get("transactions")) is list:
-        allowed=("start","remove_png","create_native","rebind_native_guid","read_saved_native","complete")
-        out["native_transaction_checkpoints"]=[dict(route=t["label"],phase=t["phase"],
-            rollback_attempted=t.get("rollback_attempted") is True,
-            rollback_png_meta_observed=t.get("png_restored") is True and t.get("meta_restored") is True,
-            levels_observed=len(t.get("levels",[])))
-            for t in r["transactions"][:3] if type(t) is dict and t.get("label") in CLASSES and t.get("phase") in allowed
-            and type(t.get("levels")) is list and len(t["levels"])<=15]
+        out["native_transaction_checkpoints"]=[q for t in r["transactions"][:3]
+            if (q:=safe_checkpoint(t,CLASSES)) is not None]
     need(r.get("private_guard") is True,"editor_receipt_guard_unproved")
     unchanged=[]
     for x in cfg["items"]:

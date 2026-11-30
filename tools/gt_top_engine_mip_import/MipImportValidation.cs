@@ -30,10 +30,10 @@ public static class MipImportValidation {
    public int level,width,height; public float[] saved,restored;
  }
  [Serializable] public class Transaction {
-   public string label,raw_sha256,guid,phase="start";
+   public string label,raw_sha256,guid,phase="start",deleted_guid_lookup="unobserved";
    public long file_id;
    public int width,height,mips,format;
-   public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path,rollback_attempted;
+   public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path,rollback_attempted,delete_returned_true,png_files_absent,existing_png_guid_absent,png_object_absent,existing_native_guid_absent_after_rollback;
    public List<SavedLevel> levels=new List<SavedLevel>();
  }
  [Serializable] public class Receipt {
@@ -41,6 +41,8 @@ public static class MipImportValidation {
    public bool private_guard;
    public List<Row> items=new List<Row>(),calibration=new List<Row>();
    public List<Transaction> transactions=new List<Transaction>();
+   public Row authored_transaction_base;
+   public Transaction authored_transaction;
  }
  static void Need(bool x){if(!x)throw new InvalidOperationException("GT Mip Import");}
  static string Arg(string name){var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,name);return i>=0&&i+1<args.Length?args[i+1]:"";}
@@ -141,30 +143,53 @@ public static class MipImportValidation {
    bool started=false;
    Texture2D created=null;
    try{
-     tr.phase="remove_png";Need(LoadIdentity(i.asset_path,i)!=null);
+     tr.phase="verify_png_identity";Need(LoadIdentity(i.asset_path,i)!=null);
      started=true;
-     Need(AssetDatabase.DeleteAsset(i.asset_path));
+     tr.phase="delete_png";
+     tr.delete_returned_true=AssetDatabase.DeleteAsset(i.asset_path);
+     Need(tr.delete_returned_true);
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-     Need(String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(i.guid))&&!File.Exists(png)&&!File.Exists(png+".meta"));
+     tr.phase="verify_png_files_absent";
+     tr.png_files_absent=!File.Exists(png)&&!File.Exists(png+".meta");
+     Need(tr.png_files_absent);
+     tr.phase="verify_png_existing_guid_absent";
+     // AssetDatabase's default GUID lookup can retain deleted assets within
+     // the same editor session. Require no existing asset, no object and
+     // no unexpected GUID location; distinguish an exact stale old path.
+     tr.existing_png_guid_absent=String.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(i.asset_path,AssetPathToGUIDOptions.OnlyExistingAssets));
+     Need(tr.existing_png_guid_absent);
+     tr.phase="verify_png_object_absent";
+     tr.png_object_absent=AssetDatabase.LoadAssetAtPath<Texture2D>(i.asset_path)==null;
+     Need(tr.png_object_absent);
+     tr.phase="verify_deleted_guid_lookup";
+     string priorPath=AssetDatabase.GUIDToAssetPath(i.guid);
+     tr.deleted_guid_lookup=String.IsNullOrEmpty(priorPath)?"empty":priorPath==i.asset_path?"cached_deleted_path":"unexpected_path";
+     Need(tr.deleted_guid_lookup=="empty"||tr.deleted_guid_lookup=="cached_deleted_path");
      tr.phase="create_native";
      created=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
      created.name=Path.GetFileNameWithoutExtension(i.asset_path);
      created.LoadRawTextureData(raw);ApplySampler(created,i.source_sampler);created.Apply(false,false);
      Need(Sha(created.GetRawTextureData<byte>().ToArray())==i.raw_sha256);
+     tr.phase="save_native";
      AssetDatabase.CreateAsset(created,nativePath);AssetDatabase.SaveAssets();
      string generated=AssetDatabase.AssetPathToGUID(nativePath);
      Need(File.Exists(native)&&File.Exists(native+".meta")&&generated!=i.guid);
      // Explicit unload and import after meta identity change. No two live
      // files with the source GUID; verify the observed imported local ID.
+     tr.phase="unload_generated_native";
      Resources.UnloadAsset(created);created=null;
      tr.phase="rebind_native_guid";
      SwapGeneratedMetaGuid(native+".meta",generated,i.guid);
+     tr.phase="refresh_rebound_native";
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      AssetDatabase.ImportAsset(nativePath,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
      tr.phase="read_saved_native";
      var saved=LoadIdentity(nativePath,i);
      Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(saved,out string g,out long id));
-     tr.guid=g;tr.file_id=id;tr.source_guid_only_one_path=AssetDatabase.GUIDToAssetPath(i.guid)==nativePath&&!File.Exists(png)&&!File.Exists(png+".meta");
+     tr.guid=g;tr.file_id=id;tr.source_guid_only_one_path=AssetDatabase.GUIDToAssetPath(i.guid)==nativePath&&
+       AssetDatabase.AssetPathToGUID(nativePath,AssetPathToGUIDOptions.OnlyExistingAssets)==i.guid&&
+       String.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(i.asset_path,AssetPathToGUIDOptions.OnlyExistingAssets))&&
+       !File.Exists(png)&&!File.Exists(png+".meta");
      var imp=AssetImporter.GetAtPath(nativePath);
      tr.native_importer=imp!=null&&imp.GetType().FullName=="UnityEditor.NativeFormatImporter";
      tr.width=saved.width;tr.height=saved.height;tr.mips=saved.mipmapCount;tr.format=(int)saved.format;
@@ -190,9 +215,10 @@ public static class MipImportValidation {
        tr.png_restored=Sha(File.ReadAllBytes(png))==Sha(pngBytes);
        tr.meta_restored=Sha(File.ReadAllBytes(png+".meta"))==Sha(metaBytes);
        tr.native_removed=!File.Exists(native)&&!File.Exists(native+".meta");
+       tr.existing_native_guid_absent_after_rollback=String.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(nativePath,AssetPathToGUIDOptions.OnlyExistingAssets));
        var restored=LoadIdentity(i.asset_path,i);
        tr.restored_identity=AssetImporter.GetAtPath(i.asset_path) is TextureImporter;
-       Need(tr.png_restored&&tr.meta_restored&&tr.native_removed&&tr.restored_identity);
+       Need(tr.png_restored&&tr.meta_restored&&tr.native_removed&&tr.restored_identity&&tr.existing_native_guid_absent_after_rollback);
        foreach(var l in tr.levels){
          var spec=i.levels[l.level];
          l.restored=Read(compute,restored,spec);
@@ -201,6 +227,35 @@ public static class MipImportValidation {
      if(created!=null&&!EditorUtility.IsPersistent(created))UnityEngine.Object.DestroyImmediate(created);
    }
    tr.phase="complete";
+ }
+ static void AuthoredLifecycle(Item i,string priv,string root,ComputeShader compute,Receipt receipt){
+   // Authored calibration only, before any original PNG or meta enters Assets.
+   // Reuse the exact lifecycle implementation used for original assets.
+   Need(i.label=="calibration"&&i.width==8&&i.height==8&&i.format==10&&i.mips==4&&!i.srgb);
+   i.asset_path="Assets/GTSource/Authored/GTAuthored.png";
+   i.png_file="authored-lifecycle.png.bytes";i.meta_file="authored-lifecycle.meta.bytes";
+   i.source_sampler=new Sampler{filter_mode=0,aniso=1,mip_bias_bits=0,wrap_u=1,wrap_v=1,wrap_w=1};
+   string p=Path.Combine(root,i.asset_path);Need(!File.Exists(p)&&!File.Exists(p+".meta"));
+   Directory.CreateDirectory(Path.GetDirectoryName(p));
+   var tex=new Texture2D(8,8,TextureFormat.RGBA32,false,true);
+   try{
+     var colors=new Color32[64];
+     for(int n=0;n<colors.Length;n++)colors[n]=new Color32(5,17,233,255);
+     tex.SetPixels32(colors);tex.Apply(false,false);
+     File.WriteAllBytes(p,tex.EncodeToPNG());
+   }finally{UnityEngine.Object.DestroyImmediate(tex);}
+   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+   var imp=AssetImporter.GetAtPath(i.asset_path) as TextureImporter;Need(imp!=null);
+   imp.sRGBTexture=false;imp.mipmapEnabled=true;imp.isReadable=true;imp.npotScale=TextureImporterNPOTScale.None;
+   imp.textureCompression=TextureImporterCompression.Uncompressed;imp.SaveAndReimport();
+   var loaded=AssetDatabase.LoadAssetAtPath<Texture2D>(i.asset_path);
+   Need(loaded!=null&&loaded.mipmapCount==4);
+   Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(loaded,out string guid,out long fid)&&fid==2800000);
+   i.guid=guid;i.file_id=fid;
+   File.Copy(p,Path.Combine(priv,i.png_file),false);File.Copy(p+".meta",Path.Combine(priv,i.meta_file),false);
+   receipt.authored_transaction_base=Observe(i,priv,compute,true);
+   var tr=new Transaction{label=i.label};receipt.authored_transaction=tr;
+   NativeTransaction(i,priv,root,compute,tr);
  }
  public static void Run(){
    string priv=Arg("-gtMipPrivate"),run=Arg("-gtMipRunId");int code=2;
@@ -213,7 +268,9 @@ public static class MipImportValidation {
      Need(cfg!=null&&cfg.run_id==run&&cfg.items.Length==3&&cfg.calibration.Length==2);
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");Need(compute!=null);
      r.phase="calibration";foreach(var item in cfg.calibration)r.calibration.Add(Observe(item,priv,compute,false));
-     r.phase="stage";string root=Directory.GetParent(Application.dataPath).FullName;
+     string root=Directory.GetParent(Application.dataPath).FullName;
+     r.phase="authored_lifecycle";AuthoredLifecycle(cfg.calibration[0],priv,root,compute,r);
+     r.phase="stage";
      foreach(var item in cfg.items)Stage(item,root,priv);
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      r.phase="compare";foreach(var item in cfg.items)r.items.Add(Observe(item,priv,compute,true));

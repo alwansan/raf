@@ -1,0 +1,58 @@
+{
+  "run": 46365871090,
+  "job": 141673154115,
+  "head": "38aa676d5cc92a96c9b93574e31e26974b1fe3b1",
+  "conclusion": "failure",
+  "artifact_id": 15351864694,
+  "artifact_zip_sha256": "364c9499101a597d26100b441fd3e2d61cc5fc426da6134c58e3cefdb6c4e91c",
+  "artifact_digest_independently_verified": true,
+  "plan_guard": {
+    "run": 46365870992,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46365870999,
+    "conclusion": "success"
+  },
+  "prior_same_boundary": {
+    "run": 46365806783,
+    "job": 141671118181,
+    "head": "dfded69218f8d414712d1e68655ca1a1c1f9d822",
+    "conclusion": "failure",
+    "artifact_id": 15352881143,
+    "artifact_zip_sha256": "017df8c1074c5350b906b36db6831e743688431179a66aefb11605ea614e0726",
+    "artifact_digest_independently_verified": true,
+    "editor_phase": "native_transaction",
+    "precise_remove_png_checkpoint_not_in_prior_schema": true
+  },
+  "focused_controls_passed": 21,
+  "source_export_executed": true,
+  "exact_graphs": 855,
+  "exact_materials": 41,
+  "selected_top_mip_exact": 3,
+  "selected_full_source_chains": 3,
+  "original_export_files_unchanged": true,
+  "unity_step_exit": 1,
+  "editor_guard_run_matches": true,
+  "editor_receipt_present": true,
+  "editor_phase": "native_transaction",
+  "editor_failure_category": "InvalidOperationException",
+  "native_transaction_checkpoints": [
+    {
+      "route": "bc1_color",
+      "phase": "remove_png",
+      "levels_observed": 0,
+      "rollback_attempted": true,
+      "rollback_png_meta_observed": true
+    }
+  ],
+  "exact_failing_subcondition_unknown": true,
+  "stale_guid_lookup_hypothesis_not_proved": true,
+  "accepted_saved_native_transactions": 0,
+  "previous_import_drift_receipt_preserved": true,
+  "white_mesh_repair_verified": false,
+  "original_material_pointer_conversion_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

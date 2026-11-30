@@ -89,8 +89,8 @@ class Controls(unittest.TestCase):
             x.append(dict(label=label,guid="1"*32,file_id=2800000,raw_sha256="raw",width=2,height=2,mips=2,format=10,srgb=False,levels=levels))
             rows.append(dict(label=label,levels=[dict(level=k,width=2-k,height=2-k,native=base,imported=changed if k else base) for k in range(2)]))
             t=dict(label=label,phase="complete",guid="1"*32,file_id=2800000,raw_sha256="raw",width=2,height=2,mips=2,format=10,srgb=False,
-              levels=[dict(level=k,width=2-k,height=2-k,saved=base,restored=changed if k else base) for k in range(2)])
-            t.update({k:True for k in ("native_importer","readable","source_sampler_exact","png_restored","meta_restored","native_removed","restored_identity","source_guid_only_one_path")})
+              deleted_guid_lookup="empty",levels=[dict(level=k,width=2-k,height=2-k,saved=base,restored=changed if k else base) for k in range(2)])
+            t.update({k:True for k in ("native_importer","readable","source_sampler_exact","png_restored","meta_restored","native_removed","restored_identity","source_guid_only_one_path","delete_returned_true","png_files_absent","existing_png_guid_absent","png_object_absent","existing_native_guid_absent_after_rollback")})
             trs.append(t)
         return dict(items=x),dict(items=rows,transactions=trs)
     def test_complete_native_transaction(self):
@@ -113,4 +113,21 @@ class Controls(unittest.TestCase):
     def test_transaction_rejects_native_gpu_drift(self):
         x,r=self.fixture_transactions();r["transactions"][2]["levels"][1]["saved"]=[.001,0,0,1]
         with self.assertRaisesRegex(a.Failure,"saved_native_gpu_drift"):a.verify_transactions(x,r,[True]*3)
+    def test_deleted_guid_cache_requires_no_live_asset(self):
+        x,r=self.fixture_transactions()
+        r["transactions"][0]["deleted_guid_lookup"]="cached_deleted_path"
+        self.assertEqual(a.verify_transactions(x,r,[True]*3)[0]["deleted_guid_lookup"],"cached_deleted_path")
+        r["transactions"][0]["existing_png_guid_absent"]=False
+        with self.assertRaisesRegex(a.Failure,"native_transaction_gate"):a.verify_transactions(x,r,[True]*3)
+    def test_unexpected_deleted_guid_path_rejected(self):
+        x,r=self.fixture_transactions();r["transactions"][1]["deleted_guid_lookup"]="unexpected_path"
+        with self.assertRaisesRegex(a.Failure,"deleted_guid_lookup"):a.verify_transactions(x,r,[True]*3)
+    def test_safe_checkpoint_allowlist(self):
+        x,r=self.fixture_transactions();t=r["transactions"][0]
+        t["phase"]="verify_deleted_guid_lookup";t["deleted_guid_lookup"]="cached_deleted_path"
+        q=a.safe_checkpoint(t,a.CLASSES)
+        self.assertEqual(q["deleted_guid_lookup"],"cached_deleted_path")
+        self.assertNotIn("guid",q);self.assertNotIn("raw_sha256",q)
+        t["phase"]="unapproved_private_text"
+        self.assertIsNone(a.safe_checkpoint(t,a.CLASSES))
 if __name__=="__main__":unittest.main()
