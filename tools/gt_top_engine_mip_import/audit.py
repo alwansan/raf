@@ -14,6 +14,11 @@ STATUS="OBSERVED_SELECTED_NATIVE_PNG_MIP_READBACK"
 TRANSACTION_STATUS="OBSERVED_SAVED_NATIVE_TEXTURE2D_REVERSIBLE_TRANSACTION"
 CLASSES=("bc1_color","bc3_color","bc3_normal")
 LIMIT=4096
+AUTHORED_SAMPLER=dict(filter_mode=0,aniso=1,mip_bias_bits=0,wrap_u=1,wrap_v=1,wrap_w=1)
+STORAGE_FIELDS=("saved_persistent","saved_main_asset","saved_main_type_texture2d","saved_main_object_exact","saved_path_exact")
+TRANSACTION_FIELDS=("readable","source_sampler_exact","png_restored","meta_restored","native_removed","restored_identity","source_guid_only_one_path","delete_returned_true","png_files_absent","existing_png_guid_absent","png_object_absent","existing_native_guid_absent_after_rollback")
+SAMPLER_FIELDS=tuple(AUTHORED_SAMPLER)
+FAILURE_REASONS=frozenset(("native_transaction_identity","native_transaction_descriptor","native_transaction_gate","native_storage_identity","native_sampler_bits","deleted_guid_lookup","native_transaction_level_population","native_transaction_level_identity","saved_native_source_oracle","saved_native_gpu_drift","rollback_imported_gpu_drift","native_transaction_nonvacuous","transaction_sample_population","transaction_nonfinite_sample","readback_population","nonfinite_or_out_of_range_read","comparison_population","nonfinite_comparison","authored_lifecycle_fixture","authored_lifecycle_identity","authored_lifecycle_oracle","authored_lifecycle_samples","native_identity","level_population","level_identity","editor_receipt","calibration_population","calibration_oracle","route_population","imported_identity","no_accepted_lower_comparison","original_png_meta_not_restored","native_transaction_population","editor_receipt_guard_unproved","run_identity","private_input_missing","editor_guard_missing","editor_guard_run_mismatch","editor_receipt_missing"))
 class Failure(ValueError):pass
 def need(ok,reason):
     if not ok:raise Failure(reason)
@@ -243,14 +248,91 @@ def verify_transactions(cfg,r,unchanged):
     need([x.get("label") for x in txs]==list(CLASSES),"native_transaction_population")
     return [verify_one_transaction(x,base,t) for x,base,t in zip(cfg["items"],r["items"],txs,strict=True)]
 
+def snapshot_proof(private,t):
+    # Independent exact snapshot digest and native meta structure, no data
+    # or original identity exposed by this function's output.
+    import re
+    label=t.get("label")
+    out=dict(saved_asset_snapshot_sha_match=False,saved_meta_snapshot_sha_match=False,
+             saved_native_meta_guid_match=False,saved_native_meta_schema_match=False,
+             saved_native_meta_main_id_match=False)
+    if label not in (*CLASSES,"calibration"):return out
+    asset=private/f"saved-{label}.asset.bytes"
+    meta=private/f"saved-{label}.meta.bytes"
+    if asset.is_file() and not asset.is_symlink() and 0<asset.stat().st_size<=64*1024*1024:
+        out["saved_asset_snapshot_sha_match"]=digest(asset.read_bytes())==t.get("saved_asset_sha256")
+    if meta.is_file() and not meta.is_symlink() and 0<meta.stat().st_size<=256*1024:
+        raw=meta.read_bytes()
+        out["saved_meta_snapshot_sha_match"]=digest(raw)==t.get("saved_meta_sha256")
+        try:body=raw.decode("utf-8-sig")
+        except UnicodeError:return out
+        guid=re.findall(r"(?m)^guid: ([0-9a-f]{32})\r?$",body)
+        out["saved_native_meta_guid_match"]=guid==[t.get("guid")]
+        out["saved_native_meta_schema_match"]=len(re.findall(r"(?m)^NativeFormatImporter:[ \t]*\r?$",body))==1 and re.search(r"(?m)^TextureImporter:",body) is None
+        ids=re.findall(r"(?m)^  mainObjectFileID: ([0-9]+)\r?$",body)
+        out["saved_native_meta_main_id_match"]=ids==[str(t.get("file_id"))]
+    return out
+
+def storage_identity(t):
+    proof=t.get("snapshot_proof",{})
+    kind=t.get("importer_kind")
+    # Unity 2021 can expose generic AssetImporter for a native .asset.
+    # Accept it only with stronger affirmative persisted-object and exact
+    # independently parsed NativeFormatImporter metadata evidence.
+    return ((kind=="native_format" and t.get("native_importer") is True) or
+            (kind=="generic_asset" and t.get("native_importer") is False)) and all(t.get(k) is True for k in STORAGE_FIELDS) and all(
+        proof.get(k) is True for k in ("saved_asset_snapshot_sha_match","saved_meta_snapshot_sha_match",
+        "saved_native_meta_guid_match","saved_native_meta_schema_match","saved_native_meta_main_id_match"))
+
+def sampler_fields(x,t):
+    a=x.get("source_sampler",{});b=t.get("saved_sampler",{})
+    return {k:type(a.get(k)) is int and type(b.get(k)) is int and a[k]==b[k] for k in SAMPLER_FIELDS}
+
+def reason(exc):
+    return str(exc) if isinstance(exc,Failure) and str(exc) in FAILURE_REASONS else "other_or_schema_failure"
+
+def transaction_diagnosis(x,base,t):
+    # Retain every independently observed gate even if acceptance stops
+    # at the first failure. No identity, bytes, raw pixels or scalar values.
+    out=dict(route=x["label"],phase_complete=t.get("phase")=="complete",
+        guid_match=t.get("guid")==x.get("guid"),file_id_match=t.get("file_id")==x.get("file_id"),
+        raw_sha_match=t.get("raw_sha256")==x.get("raw_sha256"),
+        descriptor_matches={k:t.get(k)==x.get(k) for k in ("width","height","mips","format","srgb")},
+        importer_kind=t.get("importer_kind") if t.get("importer_kind") in ("native_format","generic_asset","missing","other") else "unobserved",
+        native_importer_type_matches=t.get("native_importer") is True,storage_identity_verified=storage_identity(t),
+        storage_fields={k:t.get(k) is True for k in STORAGE_FIELDS},
+        snapshot_checks={k:t.get("snapshot_proof",{}).get(k) is True for k in ("saved_asset_snapshot_sha_match","saved_meta_snapshot_sha_match","saved_native_meta_guid_match","saved_native_meta_schema_match","saved_native_meta_main_id_match")},
+        transaction_fields={k:t.get(k) is True for k in TRANSACTION_FIELDS},sampler_fields=sampler_fields(x,t),
+        compared_levels=0,source_oracle_mismatch_channels=0,native_exact_sample_levels=0,rollback_exact_sample_levels=0,
+        sampled_pixels=0,lower_before_different_pixels=0,lower_after_different_pixels=0,sample_population_valid=False,
+        accepted=False)
+    try:
+        need(len(t["levels"])==len(base["levels"])==len(x["levels"]),"native_transaction_level_population")
+        for er,br,tr in zip(x["levels"],base["levels"],t["levels"],strict=True):
+            need((er["level"],er["width"],er["height"])==(br["level"],br["width"],br["height"])==
+                 (tr["level"],tr["width"],tr["height"]),"native_transaction_level_identity")
+            out["source_oracle_mismatch_channels"]+=sum(raw_match(tr["saved"],er["expected"],x["srgb"]))
+            out["native_exact_sample_levels"]+=int(exact_samples(br["native"],tr["saved"]))
+            out["rollback_exact_sample_levels"]+=int(exact_samples(br["imported"],tr["restored"]))
+            out["compared_levels"]+=1;out["sampled_pixels"]+=len(tr["saved"])//4
+            if er["level"]:
+                out["lower_before_different_pixels"]+=diff(br["native"],br["imported"])[0]
+                out["lower_after_different_pixels"]+=diff(br["native"],tr["saved"])[0]
+        out["sample_population_valid"]=True
+    except (Failure,KeyError,TypeError,ValueError) as exc:out["sample_failure_reason"]=reason(exc)
+    try:
+        verify_one_transaction(x,base,t);out["accepted"]=True
+    except (Failure,KeyError,TypeError,ValueError) as exc:out["first_failed_gate"]=reason(exc)
+    return out
+
 def verify_one_transaction(x,base,t):
     need(t["phase"]=="complete" and t["guid"]==x["guid"] and t["file_id"]==x["file_id"]
          and t["raw_sha256"]==x["raw_sha256"],"native_transaction_identity")
     need((t["width"],t["height"],t["mips"],t["format"],t["srgb"])==
          (x["width"],x["height"],x["mips"],x["format"],x["srgb"]),"native_transaction_descriptor")
-    need(all(t.get(k) is True for k in ("native_importer","readable","source_sampler_exact","png_restored",
-          "meta_restored","native_removed","restored_identity","source_guid_only_one_path","delete_returned_true",
-          "png_files_absent","existing_png_guid_absent","png_object_absent","existing_native_guid_absent_after_rollback")),"native_transaction_gate")
+    need(all(t.get(k) is True for k in TRANSACTION_FIELDS),"native_transaction_gate")
+    need(storage_identity(t),"native_storage_identity")
+    need(all(sampler_fields(x,t).values()),"native_sampler_bits")
     need(t.get("deleted_guid_lookup") in ("empty","cached_deleted_path"),"deleted_guid_lookup")
     need(len(t["levels"])==len(base["levels"])==len(x["levels"]),"native_transaction_level_population")
     count=0;lower=0;fixed=0
@@ -267,7 +349,7 @@ def verify_one_transaction(x,base,t):
     return dict(route=x["label"],source_mips=x["mips"],native_exact_raw_payload=True,
         native_guid_file_id_exact=True,source_sampler_exact=True,source_native_gpu_exact_samples=count,
         lower_samples=lower,lower_preexisting_different_samples=fixed,lower_after_native_different_samples=0,
-        original_png_meta_and_gpu_restored=True,native_asset_removed_after_test=True,temporary_readable=True,deleted_guid_lookup=t["deleted_guid_lookup"])
+        original_png_meta_and_gpu_restored=True,native_asset_removed_after_test=True,temporary_readable=True,deleted_guid_lookup=t["deleted_guid_lookup"],importer_kind=t["importer_kind"],native_importer_type_matches=t["native_importer"],native_storage_identity_verified=True)
 
 def verify_authored_lifecycle(cfg,r):
     x=cfg["calibration"][0]
@@ -278,7 +360,7 @@ def verify_authored_lifecycle(cfg,r):
     need(base["texture_importer"] is True and base["file_id"]==2800000 and
          type(base["guid"]) is str and re.fullmatch("[0-9a-f]{32}",base["guid"]) is not None,"authored_lifecycle_identity")
     n,b=check_native(x,base);need(n==85 and b==0,"authored_lifecycle_oracle")
-    result=verify_one_transaction(dict(x,guid=base["guid"],file_id=base["file_id"]),base,t)
+    result=verify_one_transaction(dict(x,guid=base["guid"],file_id=base["file_id"],source_sampler=AUTHORED_SAMPLER),base,t)
     need(result["source_native_gpu_exact_samples"]==85,"authored_lifecycle_samples")
     return result
 
@@ -334,6 +416,20 @@ def verify(a,out):
         p=a.unity_project/x["asset_path"]
         unchanged.append(p.is_file() and p.with_name(p.name+".meta").is_file()
             and digest(p.read_bytes())==x["png_sha256"] and digest(p.with_name(p.name+".meta").read_bytes())==x["meta_sha256"])
+    out["original_png_meta_file_parity_after_rollback"]=sum(unchanged)
+    if r.get("status")=="OBSERVED" and a.exit_code==0:
+        base=r.get("authored_transaction_base");t=r.get("authored_transaction")
+        if type(base) is dict and type(t) is dict:
+            t["snapshot_proof"]=snapshot_proof(a.private,t)
+            x=dict(cfg["calibration"][0],guid=base.get("guid"),file_id=base.get("file_id"),source_sampler=AUTHORED_SAMPLER)
+            out["authored_lifecycle_diagnosis"]=transaction_diagnosis(x,base,t)
+        diagnostics=[]
+        bases=r.get("items",[]);txs=r.get("transactions",[])
+        if [y.get("label") for y in bases]==[y.get("label") for y in txs]==list(CLASSES):
+            for x,base,t in zip(cfg["items"],bases,txs,strict=True):
+                t["snapshot_proof"]=snapshot_proof(a.private,t)
+                diagnostics.append(transaction_diagnosis(x,base,t))
+        out["native_transaction_diagnoses"]=diagnostics
     out.update(evaluate(cfg,r,unchanged,a.exit_code))
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
@@ -342,7 +438,7 @@ def main():
     p.add_argument("--run-id",required=True);p.add_argument("--exit-code",type=int,default=0)
     a=p.parse_args();out=dict(status="INCONCLUSIVE",phase="start",production=False,android_device=False,XAPK=False,white_mesh_repair_verified=False)
     try:(stage if a.mode=="stage" else verify)(a,out)
-    except Exception as exc:out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__)
+    except Exception as exc:out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__,failure_reason=reason(exc))
     dump(a.out,out);print("GT_TOP_MIP_IMPORT "+json.dumps(out,sort_keys=True))
     return 0 if out["status"] in ("PREPARED_ONLY",TRANSACTION_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

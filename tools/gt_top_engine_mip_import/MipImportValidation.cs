@@ -30,7 +30,9 @@ public static class MipImportValidation {
    public int level,width,height; public float[] saved,restored;
  }
  [Serializable] public class Transaction {
-   public string label,raw_sha256,guid,phase="start",deleted_guid_lookup="unobserved";
+   public string label,raw_sha256,guid,phase="start",deleted_guid_lookup="unobserved",importer_kind="unobserved",saved_asset_sha256,saved_meta_sha256;
+   public Sampler saved_sampler;
+   public bool saved_persistent,saved_main_asset,saved_main_type_texture2d,saved_main_object_exact,saved_path_exact;
    public long file_id;
    public int width,height,mips,format;
    public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path,rollback_attempted,delete_returned_true,png_files_absent,existing_png_guid_absent,png_object_absent,existing_native_guid_absent_after_rollback;
@@ -192,9 +194,26 @@ public static class MipImportValidation {
        !File.Exists(png)&&!File.Exists(png+".meta");
      var imp=AssetImporter.GetAtPath(nativePath);
      tr.native_importer=imp!=null&&imp.GetType().FullName=="UnityEditor.NativeFormatImporter";
+     tr.importer_kind=tr.native_importer?"native_format":imp==null?"missing":
+       imp.GetType().FullName=="UnityEditor.AssetImporter"?"generic_asset":"other";
+     tr.saved_persistent=EditorUtility.IsPersistent(saved);
+     tr.saved_main_asset=AssetDatabase.IsMainAsset(saved);
+     tr.saved_main_type_texture2d=AssetDatabase.GetMainAssetTypeAtPath(nativePath)==typeof(Texture2D);
+     tr.saved_main_object_exact=AssetDatabase.LoadMainAssetAtPath(nativePath)==saved;
+     tr.saved_path_exact=AssetDatabase.GetAssetPath(saved)==nativePath;
+     Need(i.label=="calibration"||i.label=="bc1_color"||i.label=="bc3_color"||i.label=="bc3_normal");
+     // Capture the actual persisted file and its generated metadata after
+     // unload/reimport, before rollback; only runner-private copies.
+     string snapshot=Path.Combine(priv,"saved-"+i.label+".asset.bytes");
+     string snapshotMeta=Path.Combine(priv,"saved-"+i.label+".meta.bytes");
+     Need(File.Exists(native)&&File.Exists(native+".meta")&&new FileInfo(native).Length>0&&new FileInfo(native).Length<=64L*1024*1024&&new FileInfo(native+".meta").Length<=256*1024);
+     File.Copy(native,snapshot,false);File.Copy(native+".meta",snapshotMeta,false);
+     tr.saved_asset_sha256=Sha(File.ReadAllBytes(snapshot));tr.saved_meta_sha256=Sha(File.ReadAllBytes(snapshotMeta));
      tr.width=saved.width;tr.height=saved.height;tr.mips=saved.mipmapCount;tr.format=(int)saved.format;
      tr.srgb=GraphicsFormatUtility.IsSRGBFormat(saved.graphicsFormat);tr.readable=saved.isReadable;
      tr.source_sampler_exact=SamplerEqual(saved,i.source_sampler);
+     tr.saved_sampler=new Sampler{filter_mode=(int)saved.filterMode,aniso=saved.anisoLevel,
+       mip_bias_bits=Bits(saved.mipMapBias),wrap_u=(int)saved.wrapModeU,wrap_v=(int)saved.wrapModeV,wrap_w=(int)saved.wrapModeW};
      Need(tr.readable);
      tr.raw_sha256=Sha(saved.GetRawTextureData<byte>().ToArray());
      foreach(var l in i.levels)tr.levels.Add(new SavedLevel{level=l.level,width=l.width,height=l.height,saved=Read(compute,saved,l)});
