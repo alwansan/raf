@@ -285,6 +285,20 @@ jobs:
                    'SetGlobalVector','SetGlobalFloat','SetGlobalInt','SetGlobalInteger','SetGlobalColor','SetGlobalTexture','SetGlobalMatrix','SetGlobalVectorArray','SetGlobalFloatArray','SetGlobalBuffer','SetGlobalConstantBuffer'}
           assert set(r['setter_api_counts'])<=allowed and all(type(v) is int and v>0 for v in r['setter_api_counts'].values())
           assert sum(r['setter_api_counts'].values())==r['exact_member_setter_sites']
+          assert r['owned_material_setter_sites']==1 and r['setter_api_counts']=={'SetVector':1}
+          v=r['selected_setter_value_flow']
+          assert isinstance(v,dict) and v['value_status'] in {'observed_block_operand','unresolved_block_operand','unsupported_block'}
+          origins={'unknown','literal_zero','literal_positive','literal_negative','literal_nonfinite','argument','field','method_return',
+                   'numeric_operation','vector_constructor','vector_conversion','vector_method_return','local_address','null'}
+          types={'unknown','scalar','vector2','vector3','vector4','other'}
+          assert v['value_origin'] in origins and v['value_type'] in types
+          assert len(v['constructor_input_origins'])<=4 and set(v['constructor_input_origins'])<=origins
+          assert len(v['dependency_kinds'])<=8 and set(v['dependency_kinds'])<={'literal','argument','field','call','arithmetic','unknown'}
+          assert v['value_status']!='observed_block_operand' or v['value_type']=='vector4'
+          assert len(v['blit_relations'])==7 and {x['Pass'] for x in v['blit_relations']}=={f'pass_{i}' for i in range(7)}
+          assert all(x['Relation'] in {'different_method','cfg_unsupported','unreachable','setter_dominates_blit','setter_can_reach_blit_not_dominate','no_setter_to_blit_path'}
+                     and type(x['BlitCanReachSetter']) is bool for x in v['blit_relations'])
+          assert v['original_runtime_execution_order_verified'] is False and v['original_value_numeric_verified'] is False
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY
       - name: Upload only safe counts

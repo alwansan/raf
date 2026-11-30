@@ -1,0 +1,172 @@
+// Bounded private IL operand origin and syntactic reachability, not runtime values.
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using System.Text.Json.Serialization;
+
+internal static class SpectrumMemberValueFlow
+{
+    private sealed record V(string Origin,string Type,int Dependencies,string[] Inputs);
+    private const int Literal=1,Argument=2,Field=4,Call=8,Arithmetic=16,UnknownBit=32;
+    private static readonly V Unknown=new("unknown","unknown",UnknownBit,Array.Empty<string>());
+    private static V Val(string origin,string type,int deps)=>new(origin,type,deps,Array.Empty<string>());
+    internal sealed record RelationRow(string Pass,string Relation,bool BlitCanReachSetter);
+    internal sealed record Report(
+        [property:JsonPropertyName("value_status")] string ValueStatus,
+        [property:JsonPropertyName("value_origin")] string ValueOrigin,
+        [property:JsonPropertyName("value_type")] string ValueType,
+        [property:JsonPropertyName("constructor_input_origins")] string[] ConstructorInputOrigins,
+        [property:JsonPropertyName("dependency_kinds")] string[] DependencyKinds,
+        [property:JsonPropertyName("blit_relations")] RelationRow[] BlitRelations,
+        [property:JsonPropertyName("original_runtime_execution_order_verified")] bool OriginalRuntimeExecutionOrderVerified,
+        [property:JsonPropertyName("original_value_numeric_verified")] bool OriginalValueNumericVerified);
+    private static bool Core(TypeReference t,AssemblyDefinition core)=>t.Scope is AssemblyNameReference a?
+        a.FullName==core.Name.FullName:t.Scope is ModuleDefinition m&&m.Assembly==core;
+    private static string Type(TypeReference t,AssemblyDefinition core) {
+        if(t.MetadataType is MetadataType.Single or MetadataType.Double or MetadataType.Int32 or MetadataType.UInt32
+            or MetadataType.Boolean or MetadataType.Int64 or MetadataType.UInt64)return "scalar";
+        return Core(t,core)?t.FullName switch {
+            "UnityEngine.Vector2"=>"vector2","UnityEngine.Vector3"=>"vector3","UnityEngine.Vector4"=>"vector4",_=>"other"}:"other";
+    }
+    private static bool Vector(string t)=>t is "vector2" or "vector3" or "vector4";
+    private static int Count(StackBehaviour b,string zero){
+        string n=b.ToString();if(n==zero)return 0;if(n is "Varpop" or "Varpush" or "PopAll")return -1;
+        int k=n.Split('_',StringSplitOptions.RemoveEmptyEntries).Length;return k<=3?k:-1;
+    }
+    private static V[] Take(List<V> s,int n){
+        if(n<0||n>64)throw new InvalidOperationException("member_value_stack_budget");
+        if(s.Count<n)s.InsertRange(0,Enumerable.Repeat(Unknown,n-s.Count));
+        var a=s.GetRange(s.Count-n,n).ToArray();s.RemoveRange(s.Count-n,n);return a;
+    }
+    private static int Local(Instruction i)=>i.OpCode.Code switch {
+        Code.Ldloc_0 or Code.Stloc_0=>0,Code.Ldloc_1 or Code.Stloc_1=>1,Code.Ldloc_2 or Code.Stloc_2=>2,Code.Ldloc_3 or Code.Stloc_3=>3,
+        Code.Ldloc or Code.Ldloc_S or Code.Stloc or Code.Stloc_S or Code.Ldloca or Code.Ldloca_S when i.Operand is VariableDefinition v=>v.Index,_=>-1};
+    private static int Arg(MethodDefinition m,Instruction i)=>i.OpCode.Code switch {
+        Code.Ldarg_0=>0,Code.Ldarg_1=>1,Code.Ldarg_2=>2,Code.Ldarg_3=>3,
+        Code.Ldarg or Code.Ldarg_S when i.Operand is ParameterDefinition p=>p.Index+(m.HasThis?1:0),_=>-1};
+    private static bool Load(Instruction i)=>i.OpCode.Code is Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc or Code.Ldloc_S;
+    private static bool Store(Instruction i)=>i.OpCode.Code is Code.Stloc_0 or Code.Stloc_1 or Code.Stloc_2 or Code.Stloc_3 or Code.Stloc or Code.Stloc_S;
+    private static double? Lit(Instruction i)=>i.OpCode.Code switch {
+        Code.Ldc_I4_M1=>-1,Code.Ldc_I4_0=>0,Code.Ldc_I4_1=>1,Code.Ldc_I4_2=>2,Code.Ldc_I4_3=>3,
+        Code.Ldc_I4_4=>4,Code.Ldc_I4_5=>5,Code.Ldc_I4_6=>6,Code.Ldc_I4_7=>7,Code.Ldc_I4_8=>8,
+        Code.Ldc_I4 when i.Operand is int n=>n,Code.Ldc_I4_S when i.Operand is sbyte n=>n,
+        Code.Ldc_I8 when i.Operand is long n=>n,Code.Ldc_R4 when i.Operand is float n=>n,Code.Ldc_R8 when i.Operand is double n=>n,_=>null};
+    private static int Dependencies(IEnumerable<V> a)=>a.Aggregate(0,(bits,v)=>bits|v.Dependencies);
+    private static (string Status,V Value) Operand(MethodDefinition m,int index,int block,AssemblyDefinition core){
+        var il=m.Body.Instructions;
+        if(block<0||index<=block||index>=il.Count||index-block>1024||
+           il[index].Operand is not MethodReference setter||setter.Name!="SetVector"||!setter.HasThis||
+           setter.Parameters.Count!=2||Type(setter.Parameters[1].ParameterType,core)!="vector4"||
+           !SpectrumMemberProducer.ExactApi(setter,core))return ("unsupported_block",Unknown);
+        var s=new List<V>();var locals=new Dictionary<int,V>();
+        // Address-taken locals are conservatively unknown throughout this block.
+        var addressed=il.Skip(block).Take(index-block).Where(x=>x.OpCode.Code is Code.Ldloca or Code.Ldloca_S).Select(Local).ToHashSet();
+        bool mutableArgs=il.Any(x=>x.OpCode.Code is Code.Starg or Code.Starg_S or Code.Ldarga or Code.Ldarga_S);
+        for(int j=block;j<index;j++){
+            var i=il[j];var op=i.OpCode.Code;
+            if(i.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw)
+                return ("unsupported_block",Unknown);
+            if(op==Code.Nop)continue;
+            if(Lit(i) is double n){s.Add(Val(!double.IsFinite(n)?"literal_nonfinite":n==0?"literal_zero":n>0?"literal_positive":"literal_negative","scalar",Literal));continue;}
+            if(op==Code.Ldnull){s.Add(Val("null","other",Literal));continue;}
+            int arg=Arg(m,i);
+            if(arg>=0){int k=arg-(m.HasThis?1:0);s.Add(!mutableArgs&&k>=0&&k<m.Parameters.Count?Val("argument",Type(m.Parameters[k].ParameterType,core),Argument):Unknown);continue;}
+            if(Load(i)){s.Add(locals.GetValueOrDefault(Local(i),Unknown));continue;}
+            if(Store(i)){int k=Local(i);var v=Take(s,1)[0];locals[k]=addressed.Contains(k)?Unknown:v;continue;}
+            if(op is Code.Ldloca or Code.Ldloca_S){locals.Remove(Local(i));s.Add(Val("local_address","other",UnknownBit));continue;}
+            if(op==Code.Dup){var v=Take(s,1)[0];s.Add(v);s.Add(v);continue;}
+            if(op is Code.Ldfld or Code.Ldsfld){if(op==Code.Ldfld)Take(s,1);
+                s.Add(i.Operand is FieldReference f?Val("field",Type(f.FieldType,core),Field):Unknown);continue;}
+            if(op is Code.Call or Code.Callvirt or Code.Newobj){
+                if(i.Operand is not MethodReference call||call.Parameters.Count>60)return ("unsupported_block",Unknown);
+                bool ctor=op==Code.Newobj;var args=Take(s,call.Parameters.Count+(call.HasThis&&!ctor?1:0));
+                string t=Type(ctor?call.DeclaringType:call.ReturnType,core);
+                if(!ctor&&call.ReturnType.MetadataType==MetadataType.Void)continue;
+                if(ctor&&Vector(t)&&SpectrumMemberProducer.ExactApi(call,core)&&
+                   call.Parameters.Count is >=2 and <=4&&call.Parameters.All(p=>p.ParameterType.MetadataType==MetadataType.Single)){
+                    s.Add(new("vector_constructor",t,Dependencies(args),args.Select(a=>a.Origin).ToArray()));continue;}
+                if(!ctor&&Vector(t)&&call.Name is "op_Implicit" or "op_Explicit"&&
+                   SpectrumMemberProducer.ExactApi(call,core)&&args.Length==1){
+                    // Input origin only: no implicit-conversion lane mapping assumed.
+                    s.Add(new("vector_conversion",t,Call|Dependencies(args),new[]{args[0].Origin}));continue;}
+                s.Add(Val(Vector(t)?"vector_method_return":"method_return",t,Call|Dependencies(args)));continue;
+            }
+            if(op is Code.Add or Code.Sub or Code.Mul or Code.Div or Code.Div_Un or Code.Rem or Code.Rem_Un or Code.Neg or
+                Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4){
+                int k=op is Code.Neg or Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4?1:2;
+                var a=Take(s,k);s.Add(Val("numeric_operation","scalar",Arithmetic|Dependencies(a)));continue;
+            }
+            int pop=Count(i.OpCode.StackBehaviourPop,"Pop0"),push=Count(i.OpCode.StackBehaviourPush,"Push0");
+            if(pop<0||push<0)return ("unsupported_block",Unknown);
+            Take(s,pop);for(int k=0;k<push;k++)s.Add(Unknown);
+            if(s.Count>128)return ("unsupported_block",Unknown);
+        }
+        var result=Take(s,3)[2];
+        return (result.Type=="vector4"&&result.Origin!="unknown"?"observed_block_operand":"unresolved_block_operand",result);
+    }
+    private static RelationRow Rel(MethodDefinition m,int setter,(MethodDefinition Method,int Index,string Pass) p){
+        if(m!=p.Method)return new(p.Pass,"different_method",false);
+        var il=m.Body.Instructions;
+        if(m.Body.ExceptionHandlers.Count!=0||il.Count>4096||setter<0||setter>=il.Count||p.Index<0||p.Index>=il.Count)
+            return new(p.Pass,"cfg_unsupported",false);
+        var ix=il.Select((x,i)=>(x,i)).ToDictionary(x=>x.x,x=>x.i);var succ=new int[il.Count][];
+        for(int i=0;i<il.Count;i++){
+            var x=il[i];var list=new List<int>();
+            if(x.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch){
+                if(x.Operand is Instruction t&&ix.TryGetValue(t,out int k))list.Add(k);
+                else if(x.Operand is Instruction[] ts&&ts.All(ix.ContainsKey))list.AddRange(ts.Select(t=>ix[t]));
+                else return new(p.Pass,"cfg_unsupported",false);
+            }
+            if(x.OpCode.FlowControl is not(FlowControl.Branch or FlowControl.Return or FlowControl.Throw)&&i+1<il.Count)list.Add(i+1);
+            succ[i]=list.Distinct().ToArray();
+        }
+        bool Reach(int from,int to,int excluded=-1){
+            if(from==excluded||to==excluded)return false;
+            var q=new Queue<int>();var seen=new HashSet<int>{from};q.Enqueue(from);
+            while(q.Count>0){int k=q.Dequeue();if(k==to)return true;
+                foreach(int x in succ[k])if(x!=excluded&&seen.Add(x))q.Enqueue(x);}
+            return false;
+        }
+        if(!Reach(0,setter)||!Reach(0,p.Index))return new(p.Pass,"unreachable",false);
+        bool back=Reach(p.Index,setter);
+        if(!Reach(setter,p.Index))return new(p.Pass,"no_setter_to_blit_path",back);
+        return new(p.Pass,Reach(0,p.Index,setter)?"setter_can_reach_blit_not_dominate":"setter_dominates_blit",back);
+    }
+    internal static Report Inspect(MethodDefinition m,int setter,int block,AssemblyDefinition core,
+        (MethodDefinition Method,int Index,string Pass)[] passes){
+        var (status,v)=Operand(m,setter,block,core);
+        var deps=new[]{(Literal,"literal"),(Argument,"argument"),(Field,"field"),(Call,"call"),(Arithmetic,"arithmetic"),(UnknownBit,"unknown")}
+            .Where(x=>(x.Item1&v.Dependencies)!=0).Select(x=>x.Item2).ToArray();
+        return new(status,v.Origin,v.Type,v.Inputs,deps,passes.OrderBy(p=>p.Pass,StringComparer.Ordinal).Select(p=>Rel(m,setter,p)).ToArray(),false,false);
+    }
+    internal static void SelfTest(){
+        using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"SyntheticCore",ModuleKind.Dll);
+        var cm=core.MainModule;
+        TypeDefinition Def(string n){var t=new TypeDefinition("UnityEngine",n,TypeAttributes.Public,cm.TypeSystem.Object);cm.Types.Add(t);return t;}
+        var mat=Def("Material");var vec=Def("Vector4");
+        var ctor=new MethodDefinition(".ctor",MethodAttributes.Public|MethodAttributes.SpecialName|MethodAttributes.RTSpecialName,cm.TypeSystem.Void);
+        for(int i=0;i<4;i++)ctor.Parameters.Add(new ParameterDefinition(cm.TypeSystem.Single));vec.Methods.Add(ctor);
+        var set=new MethodDefinition("SetVector",MethodAttributes.Public,cm.TypeSystem.Void);
+        set.Parameters.Add(new ParameterDefinition(cm.TypeSystem.String));set.Parameters.Add(new ParameterDefinition(vec));mat.Methods.Add(set);
+        using var game=ModuleDefinition.CreateModule("SyntheticValueFlow",ModuleKind.Dll);
+        var t=new TypeDefinition("Synthetic","Owner",TypeAttributes.Public,game.TypeSystem.Object);game.Types.Add(t);
+        MethodDefinition Make(string n,params Instruction[] il){var m=new MethodDefinition(n,MethodAttributes.Public|MethodAttributes.Static,game.TypeSystem.Void);
+            t.Methods.Add(m);foreach(var i in il)m.Body.Instructions.Add(i);return m;}
+        Instruction N()=>Instruction.Create(OpCodes.Nop);
+        Instruction R()=>Instruction.Create(OpCodes.Ret);
+        Instruction S()=>Instruction.Create(OpCodes.Callvirt,game.ImportReference(set));
+        Instruction F(float n)=>Instruction.Create(OpCodes.Ldc_R4,n);
+        void Need(bool b){if(!b)throw new InvalidOperationException("member_value_flow_control");}
+        var setter=S();var end=N();
+        var m=Make("Vector",Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Ldstr,"authored"),F(1),F(-1),F(0),F(2),
+            Instruction.Create(OpCodes.Newobj,game.ImportReference(ctor)),setter,end,R());
+        var a=Inspect(m,7,0,core,new[]{(m,8,"pass_2")});
+        Need(a.ValueStatus=="observed_block_operand"&&a.ValueOrigin=="vector_constructor"&&a.ConstructorInputOrigins.SequenceEqual(
+            new[]{"literal_positive","literal_negative","literal_zero","literal_positive"})&&a.BlitRelations[0].Relation=="setter_dominates_blit");
+        Need(Inspect(m,7,7,core,Array.Empty<(MethodDefinition,int,string)>()).ValueStatus=="unsupported_block");
+        end=N();var skipped=N();var branch=Make("Branch",Instruction.Create(OpCodes.Ldc_I4_0),Instruction.Create(OpCodes.Brtrue,end),skipped,end,R());
+        Need(Rel(branch,2,(branch,3,"pass_2")).Relation=="setter_can_reach_blit_not_dominate");
+        Need(Rel(branch,3,(branch,2,"pass_2")).Relation=="no_setter_to_blit_path");
+        Need(Rel(branch,2,(m,8,"pass_2")).Relation=="different_method");
+        Console.WriteLine("GT_MEMBER_VALUE_FLOW_STATIC_CONTROLS_PASS");
+    }
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": 46347815129,
+  "execution_head": "cfb8a937c12a57876bb20def21b8a7ce90e347f8",
+  "job": 141614163621,
+  "conclusion": "success_source_member_producer_static_census",
+  "artifact_id": 15344896942,
+  "artifact_zip_sha256": "48bb7de349955ea41e998718d3e23afafa27547b8f5901626c8b293cf8e8e693",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "methods_scanned": 19118,
+  "exact_blit_sites": 7,
+  "selected_member_byte_offset": 40,
+  "selected_member_lanes": 2,
+  "shared_pass_member_identity": true,
+  "matching_string_literal_sites": 1,
+  "exact_property_id_calls": 0,
+  "exact_id_static_fields": 0,
+  "exact_member_setter_sites": 1,
+  "owned_material_setter_sites": 1,
+  "global_setter_sites": 0,
+  "other_or_unknown_receiver_sites": 0,
+  "setter_api_counts": {
+    "SetVector": 1
+  },
+  "setter_sites_same_method_as_exact_blit": 1,
+  "setter_sites_preceding_blit_same_block": 0,
+  "unsupported_blocks": 0,
+  "source_receiver_field_declaration_not_instance_identity": true,
+  "cross_block_and_dynamic_id_flow_not_proven": true,
+  "runtime_value_verified": false,
+  "original_identifiers_exported": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false,
+  "plan_guard": {
+    "run": 46347815208,
+    "job": 141614163417,
+    "conclusion": "failure",
+    "reason": "unsafe_or_oversized_plan_document"
+  },
+  "runner_guard": {
+    "run": 46347815122,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46347815187,
+    "conclusion": "success"
+  }
+}
