@@ -122,13 +122,15 @@ def join_uniform(defs,rows,names,ref,out,metadata=None):
     need(op=="OpTypeStruct" and idx<len(members) and members[idx]==typ and dyn.decoration(rows,st,"Offset",idx)==offset,"compiler_uniform_layout")
     member_names=[v[2] for _,op,v in rows if op=="OpMemberName" and len(v)==3 and v[0]==st and v[1]==str(idx)]
     out["compiler_uniform_named_member_rows"]=len(member_names)
-    need(dyn.decoration(rows,root,"DescriptorSet")==0,"uniform_descriptor_set")
+    set_id=dyn.decoration(rows,root,"DescriptorSet");binding=dyn.decoration(rows,root,"Binding")
+    need(type(set_id) is int and set_id>=0,"uniform_descriptor_set")
+    if metadata is None:need(set_id==0,"uniform_descriptor_set")
     if member_names:
         need(member_names==[ref["uniform"]],"compiler_uniform_identity")
         out["compiler_uniform_debug_member_joined"]=True
     else:
         need(metadata is not None,"compiler_uniform_identity")
-        parameter_join.uniform_identity(metadata(),dyn.decoration(rows,root,"Binding"),offset,ref["uniform"],out)
+        parameter_join.uniform_identity(metadata(),(set_id,binding),offset,ref["uniform"],out)
     return offset
 
 def join_sample(defs,rows,names,ref,out,metadata=None):
@@ -147,8 +149,7 @@ def join_sample(defs,rows,names,ref,out,metadata=None):
         roots.append(root)
     if missing:
         need(metadata is not None,"compiler_sample_identity")
-        need(all(dyn.decoration(rows,x,"DescriptorSet")==0 for x in roots),"compiler_metadata_descriptor_set")
-        bindings=[dyn.decoration(rows,x,"Binding") for x in roots]
+        bindings=[(dyn.decoration(rows,x,"DescriptorSet"),dyn.decoration(rows,x,"Binding")) for x in roots]
         need(len(set(bindings))==2,"compiler_sample_identity")
         parameter_join.sample_identity(metadata(),*bindings,ref["texture"],ref["sampler"],out)
         out["compiler_sample_identity_rows"]=2
@@ -173,27 +174,31 @@ def normalize_names(asm,rows,names,renames):
     need(added==set(renames),"compiler_input_identity")
     return "\n".join(lines)+"\n"
 
-def join_actual(asm,ref,out,private_metadata=None):
+def join_actual(asm,ref,out,private_metadata=None,views=()):
     defs,rows,names,renames=join_inputs(asm,ref,out)
     cache=[]
     def metadata():
         need(private_metadata is not None,"compiler_metadata_route")
-        if not cache:cache.append(parameter_join.layout(private_metadata,out))
+        if not cache:
+            data=parameter_join.layout(private_metadata,out);data["coordinate_views"]=views;cache.append(data)
         return cache[0]
     offset=join_uniform(defs,rows,names,ref,out,metadata)
     join_sample(defs,rows,names,ref,out,metadata)
+    uniform_roots={n.ptr_root(defs,a[1])[0] for _,op,a in rows if op=="OpLoad" and n.ptr_root(defs,a[1])[1]=="Uniform"}
+    need(len(uniform_roots)==1,"compiler_uniform_layout")
+    uniform_set=dyn.decoration(rows,next(iter(uniform_roots)),"DescriptorSet")
     normalized=normalize_names(asm,rows,names,renames)
-    _,_,_,counts,actual,_=dyn.external_rows(normalized,expected_inputs(ref),offset)
+    _,_,_,counts,actual,_=dyn.external_rows(normalized,expected_inputs(ref),offset,uniform_set=uniform_set)
     need(actual==offset and counts["uniform"]==counts["sample"]==1,"compiler_numeric_reference")
-    return normalized,offset
+    return normalized,offset,uniform_set
 
-def compare_numeric(a,ref,results,census,out):
+def compare_numeric(a,ref,results,census,out,*,views=()):
     need(census["canonical_aba_all_routes_and_stages"] and census["vertex_canonical_parity_all_arms"]
          and census["alternate_fragment_canonical_parity"] and census["saved_reemit_fragment_canonical_equal"],"compiler_census_drift")
     need(ref["runId"]==a.run_id and type(ref["active"]) is bool and len(ref["color"])==4
          and all(math.isfinite(x) for x in ref["color"]),"compiler_numeric_reference")
     key=(ref["active"],4);selected=results["fixed_corrected"][key]
-    unity,offset=join_actual(selected["asm"],ref,out,selected.get("private_metadata"))
+    unity,offset,uniform_set=join_actual(selected["asm"],ref,out,selected.get("private_metadata"),views)
     out.update(compiler_source_binding_joined=True,phase="controlled_serialized_program_numeric")
     expected=expected_inputs(ref);rows=[]
     with TemporaryDirectory(prefix="gt-fire34-private-bundle-numeric-",dir=a.private) as folder:
@@ -205,8 +210,8 @@ def compare_numeric(a,ref,results,census,out):
                     p=Path(temp);data=dyn.data_file(p/"uniform.bin",values)
                     dr,_,rd=dyn.binary(ref["asm"],expected,ref["offset"],values,True,p,"direct-runtime")
                     dl,_,_=dyn.binary(ref["asm"],expected,ref["offset"],values,False,p,"direct-literal")
-                    ur,_,ru=dyn.binary(unity,expected,offset,values,True,p,"unity-runtime")
-                    ul,_,_=dyn.binary(unity,expected,offset,values,False,p,"unity-literal")
+                    ur,_,ru=dyn.binary(unity,expected,offset,values,True,p,"unity-runtime",uniform_set=uniform_set)
+                    ul,_,_=dyn.binary(unity,expected,offset,values,False,p,"unity-literal",uniform_set=uniform_set)
                     q=dict(direct_runtime_vs_literal=dyn.raster(a.runner,vs,dr,dl,data),
                            direct_vs_unity_runtime=dyn.raster(a.runner,vs,dr,ur,data),
                            unity_runtime_vs_literal=dyn.raster(a.runner,vs,ur,ul,data))

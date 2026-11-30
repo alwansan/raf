@@ -10,7 +10,7 @@ from tools.gt_fire34_same_export import audit as same
 from tools.gt_fire34_reemit_unity import audit as reemit
 from tools.gt_fire34_alpha_numeric import audit as numeric
 from tools.gt_fire34_compiled_bundle import numeric_compare as compiled_numeric
-from tools.gt_fire34_compiled_bundle import parameter_join
+from tools.gt_fire34_compiled_bundle import parameter_join,calibration
 from scripts.gt_runtime_keyword_contract import strict_bundle_route_key
 from scripts.w1_recover_depth_passes import stage_variants
 from scripts.w1_recover_graphics_programs import decoded_platforms,records
@@ -45,14 +45,17 @@ def stage(a):
         write(a.private/(name+".shader"),raw);arms.append(dict(name=name,sha=hashes[name]))
     need(hashes["fixed_corrected"]==hashes["fixed_restored"] and hashes["fixed_reemit"]!=hashes["fixed_corrected"]
          and hashes["fixed_source"]!=hashes["fixed_corrected"],"source_aba")
-    write(a.private/"bundle-packet.json",json.dumps(dict(runId=a.run_id,shaderName=parsed["m_Name"],keyword=keyword,active=m["active"],arms=arms,referenceSha=digest(reference_bytes))).encode())
+    controls=[]
+    for name in calibration.CASES:
+        raw=calibration.shader(name).encode();write(a.private/(name+".shader"),raw);controls.append(dict(name=name,sha=digest(raw)))
+    write(a.private/"bundle-packet.json",json.dumps(dict(runId=a.run_id,shaderName=parsed["m_Name"],keyword=keyword,active=m["active"],arms=arms,calibrations=controls,referenceSha=digest(reference_bytes))).encode())
     (a.project/"Assets/Editor").mkdir(parents=True)
     (a.project/"Packages").mkdir();(a.project/"ProjectSettings").mkdir()
     (a.project/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (a.project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
     (a.project/"ProjectSettings/ProjectSettings.asset").write_text("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 26\n  companyName: GTValidation\n  productName: Fire34Compiler\n  m_ActiveColorSpace: 1\n")
     shutil.copyfile(a.editor,a.project/"Assets/Editor/Fire34CompiledBundle.cs")
-    return dict(status="FIRE34_PRIVATE_BUNDLE_STAGED",private_arms=4,exact_source_aba=True,private_numeric_reference_authenticated=True,**FALSE)
+    return dict(status="FIRE34_PRIVATE_BUNDLE_STAGED",private_arms=4,exact_source_aba=True,private_numeric_reference_authenticated=True,authored_calibration_cases=2,**FALSE)
 def route_modules(parsed,entries,keyword,decode):
     names=parsed["m_KeywordNames"];keys={frozenset(),frozenset((keyword,))}
     subs=parsed["m_SubShaders"];need(len(subs)==1 and len(subs[0]["m_Passes"])==1,"pass_population")
@@ -144,13 +147,16 @@ def verify(a):
     q=dict(status=STATUS,phase="compiled_source_binding_join",standalone_vulkan_bundle_only=True,all_modules_vulkan11_validated=True,
            decoded_blob_counts=blobs,combined_stage_tables=combined,**compare(results,m["active"]),**FALSE)
     try:
+        q["phase"]="authored_descriptor_coordinate_calibration"
+        views=calibration.verify(p,m,r,a.decoder,q)
+        q["phase"]="compiled_source_binding_join"
         ref_bytes=same.bounded(p/"numeric-reference.json",LIMIT)
         need(digest(ref_bytes)==m["referenceSha"],"compiler_numeric_reference")
         ref=json.loads(ref_bytes);need(ref["active"]==m["active"] and ref["keyword"]==m["keyword"],"compiler_numeric_reference")
-        compiled_numeric.compare_numeric(a,ref,results,q,q)
+        compiled_numeric.compare_numeric(a,ref,results,q,q,views=views)
         q.update(phase="complete")
     except Exception as e:
-        q.update(status="INCONCLUSIVE",numeric_status="INCONCLUSIVE",numeric_failure_reason=str(e) if str(e) in compiled_numeric.SAFE|parameter_join.SAFE else "private_failure_"+type(e).__name__)
+        q.update(status="INCONCLUSIVE",numeric_status="INCONCLUSIVE",numeric_failure_reason=str(e) if str(e) in compiled_numeric.SAFE|parameter_join.SAFE|calibration.SAFE else "private_failure_"+type(e).__name__)
     return q
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
@@ -164,7 +170,7 @@ def main():
               "missing_or_ambiguous_stage","ambiguous_route","route_coverage","shader_identity","vulkan_only","module_bounds","module_stage",
               "empty_blob","private_tool_failed","case_population","editor_exit","editor_receipt","bundle_receipt",
               "original_runtime_bundle_unmapped_exact_keyword_set","original_runtime_bundle_keyword_indices_invalid","original_runtime_keyword_scope_unproved"}
-        q=dict(status="INCONCLUSIVE",phase=a.mode,failure_reason=str(e) if str(e) in safe|parameter_join.SAFE else "private_failure_"+type(e).__name__,**FALSE)
+        q=dict(status="INCONCLUSIVE",phase=a.mode,failure_reason=str(e) if str(e) in safe|parameter_join.SAFE|calibration.SAFE else "private_failure_"+type(e).__name__,**FALSE)
     a.out.write_text(json.dumps(q,sort_keys=True,indent=2)+"\n");print(json.dumps(q,sort_keys=True))
     return 0 if q["status"] in (STATUS,"FIRE34_PRIVATE_BUNDLE_STAGED") else 2
 if __name__=="__main__":raise SystemExit(main())

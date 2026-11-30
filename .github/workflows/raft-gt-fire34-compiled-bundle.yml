@@ -53,6 +53,8 @@ jobs:
             tools/gt_fire34_uniform_lanes
             tools/gt_fire34_reemit_unity
             tools/gt_fire34_compiled_bundle
+            tools/gt_skybox_binding_calibration
+            tools/gt_skybox_actual_abi
             tools/gt_fire34_uniform_read
             tools/gt_fire34_dynamic_numeric
             tools/gt_fire34_reemit_numeric
@@ -69,7 +71,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0
           bash -n tools/gt_fire34_compiled_bundle/private-editor.sh
-          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/numeric_compare.py tools/gt_fire34_compiled_bundle/parameter_join.py tools/gt_fire34_compiled_bundle/test_audit.py
+          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/numeric_compare.py tools/gt_fire34_compiled_bundle/parameter_join.py tools/gt_fire34_compiled_bundle/calibration.py tools/gt_fire34_compiled_bundle/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_compiled_bundle -p 'test_*.py' -v
           python3 -m py_compile tools/gt_fire34_reemit_unity/audit.py tools/gt_fire34_reemit_unity/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_reemit_unity -p 'test_*.py' -v

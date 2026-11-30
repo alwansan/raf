@@ -1,14 +1,15 @@
 """Private Unity serialized parameter identity join for a stripped compiled module.
 
-Use the actual selected keyword row and its own parameter blob index. Only
-unambiguous direct set-0 descriptor indices are admitted here. Never infer
-packed-index encodings, member names from position, or a missing resource.
+Use the selected keyword row and own parameter blob index. Full descriptor
+coordinates must match all surviving independently calibrated views; an
+unobserved or ambiguous projection is rejected, never guessed.
 """
 from tools.gt_fire34_program_routes.audit import need
 from scripts.gt_runtime_keyword_contract import strict_bundle_route_key
 from scripts.w1_recover_depth_passes import stage_variants
 from scripts.a12_shader_parameter_decode import parse_parameter_blob
 from scripts.b25_foam_cb_namebridge import original_name_registry
+from tools.gt_fire34_compiled_bundle import calibration
 
 SAFE={"compiler_metadata_route","compiler_metadata_parameter_index","compiler_metadata_parameter_schema",
       "compiler_metadata_name_registry","compiler_metadata_uniform_binding","compiler_metadata_uniform_member",
@@ -60,11 +61,18 @@ def named_row(names,row):
     need(type(idx) is int and idx in names,"compiler_metadata_name_registry")
     return names[idx]
 
+def coordinate_matches(data,index,actual):
+    if type(index) is not int or not 0<=index<1<<32:return False
+    if type(actual) is int:return index==actual # explicit direct fixture interface
+    views=data.get("coordinate_views",())
+    if not views:return actual==(0,index) # direct source-free fixture only
+    return calibration.exact_coordinate(index,actual,views)
+
 def uniform_identity(data,binding,offset,expected,out):
     common,names,variant=(data[k] for k in ("common","names","variant"))
-    # No slot-number projection: exact descriptor binding index only.
-    shared=[named_row(names,r) for r in common["m_ConstantBufferBindings"] if r.get("m_Index")==binding]
-    private=[r["name"] for r in variant["resources"] if r["kind"]==1 and r["index"]==binding]
+    # Require agreement on the actual set AND binding, not a low-byte match.
+    shared=[named_row(names,r) for r in common["m_ConstantBufferBindings"] if coordinate_matches(data,r.get("m_Index"),binding)]
+    private=[r["name"] for r in variant["resources"] if r["kind"]==1 and coordinate_matches(data,r["index"],binding)]
     out.update(compiler_metadata_uniform_shared_binding_matches=len(shared),compiler_metadata_uniform_variant_binding_matches=len(private))
     need(len(shared)<=1 and len(private)<=1 and len(set(shared+private))==1,"compiler_metadata_uniform_binding")
     buffer=(shared+private)[0]
@@ -92,14 +100,14 @@ def uniform_identity(data,binding,offset,expected,out):
 
 def sample_identity(data,texture_binding,sampler_binding,texture,sampler,out):
     common,names,variant=(data[k] for k in ("common","names","variant"))
-    shared=[(named_row(names,r),r.get("m_SamplerIndex")) for r in common["m_TextureParams"] if r.get("m_Index")==texture_binding]
-    private=[(r["name"],r["extra_value"]) for r in variant["resources"] if r["kind"]==0 and r["index"]==texture_binding]
+    shared=[(named_row(names,r),r.get("m_SamplerIndex")) for r in common["m_TextureParams"] if coordinate_matches(data,r.get("m_Index"),texture_binding)]
+    private=[(r["name"],r["extra_value"]) for r in variant["resources"] if r["kind"]==0 and coordinate_matches(data,r["index"],texture_binding)]
     out.update(compiler_metadata_texture_shared_matches=len(shared),compiler_metadata_texture_variant_matches=len(private))
     need(len(shared)<=1 and len(private)<=1 and bool(shared or private) and all(n==texture for n,_ in shared+private),
          "compiler_metadata_texture_binding")
     # The source sampler association is already authenticated by the original DXBC.
     # Require the actual compiled pair's descriptor bindings to match Unity's exact association.
-    need(sampler=="sampler"+texture and all(s==sampler_binding for _,s in shared+private),"compiler_metadata_sampler_binding")
-    explicit=[r["name"] for r in variant["resources"] if r["kind"]==4 and r["index"]==sampler_binding]
+    need(sampler=="sampler"+texture and all(coordinate_matches(data,s,sampler_binding) for _,s in shared+private),"compiler_metadata_sampler_binding")
+    explicit=[r["name"] for r in variant["resources"] if r["kind"]==4 and coordinate_matches(data,r["index"],sampler_binding)]
     need(len(explicit)<=1 and all(n==sampler for n in explicit),"compiler_metadata_sampler_binding")
     out["compiler_sample_serialized_pair_joined"]=True

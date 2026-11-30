@@ -4,6 +4,8 @@ from tools.gt_fire34_dynamic_numeric.test_audit import FIXTURE
 from tools.gt_fire34_compiled_bundle.numeric_compare import join_inputs,join_uniform,normalize_names,join_sample
 from tools.gt_fire34_alpha_numeric.audit import parse
 from tools.gt_fire34_compiled_bundle.parameter_join import selected_metadata,layout,uniform_identity,sample_identity
+from tools.gt_fire34_compiled_bundle import calibration
+from tools.gt_fire34_dynamic_numeric.audit import external_rows
 def module(model,id):return dict(model=model,raw=id,canonical=id,counts={})
 def tree():
     rows=[dict(m_KeywordIndices=[],m_BlobIndex=0),dict(m_KeywordIndices=[0],m_BlobIndex=1)]
@@ -77,4 +79,25 @@ class Bundle(unittest.TestCase):
         out={};sample_identity(data,7,8,"Tex","samplerTex",out);self.assertTrue(out["compiler_sample_serialized_pair_joined"])
         for t,s in ((6,8),(7,9)):
             with self.assertRaisesRegex(ValueError,"compiler_metadata_(texture|sampler)_binding"):sample_identity(data,t,s,"Tex","samplerTex",{})
+    def test_full_coordinate_not_binding_only(self):
+        views=((8,16,4),(16,16,4))
+        self.assertTrue(calibration.exact_coordinate(0x30007,(3,7),views))
+        self.assertFalse(calibration.exact_coordinate(0x30007,(0,7),views))
+        self.assertFalse(calibration.exact_coordinate(0x30107,(3,7),views))
+    def test_nonzero_set_only_after_explicit_diagnostic_admission(self):
+        expected={0:dict(category="COLOR",width=4),1:dict(category="TEXCOORD",width=2)}
+        asm=FIXTURE.replace("DescriptorSet 0","DescriptorSet 3")
+        with self.assertRaisesRegex(ValueError,"uniform_descriptor_set"):external_rows(asm,expected)
+        self.assertEqual(external_rows(asm,expected,uniform_set=3)[4],16)
+    def test_calibration_negative_sample_pair(self):
+        v=(8,16,4);meta=dict(groups={"F":dict(members={"_GTCalF2":0,"_GTCalF4":16})},buffers={"F":0x30007},textures={})
+        slots=[dict(kind="ubos",set=3,binding=7,members=[dict(type="vec2",offset=0),dict(type="vec4",offset=16)])]
+        pairs=set()
+        for i,(name,typ) in enumerate(calibration.TEXTURES.items()):
+            b=2*i+8;s=b+1;meta["textures"][name]=(0x30000+b,0x30000+s)
+            slots.extend([dict(kind="separate_images",set=3,binding=b,type=typ,array=()),dict(kind="separate_samplers",set=3,binding=s,type="sampler",array=())])
+            pairs.add(((3,b),(3,s)))
+        self.assertTrue(calibration.match((meta,slots,pairs,"fs"),v))
+        self.assertFalse(calibration.match((meta,slots,set(),"fs"),v))
+        self.assertFalse(calibration.match((meta,slots,pairs,"fs"),(8,8,4)))
 if __name__=="__main__":unittest.main()

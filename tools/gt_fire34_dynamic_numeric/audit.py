@@ -64,7 +64,7 @@ def access(defs,rows,ptr,root):
         else:raise ValueError("static_access_type")
     return current,offset
 
-def external_rows(text,expected,register_offset=None):
+def external_rows(text,expected,register_offset=None,*,uniform_set=0):
     defs,rows,names,locations,components,builtins=n.parse(text)
     roots=n.input_roots(defs,names,locations,components,builtins,expected)
     entries=[a for _,op,a in rows if op=="OpEntryPoint"]
@@ -88,7 +88,7 @@ def external_rows(text,expected,register_offset=None):
             current,offset=access(defs,rows,a[1],root)
             need(current==typ and kind=="float" and offset%4==0,"static_access_type")
             if storage=="Uniform":
-                need(decoration(rows,root,"DescriptorSet")==0,"uniform_descriptor_set")
+                need(type(uniform_set) is int and uniform_set>=0 and decoration(rows,root,"DescriptorSet")==uniform_set,"uniform_descriptor_set")
                 uniforms.add(root)
                 if register_offset is None:
                     need(width==4 and offset%16==0,"uniform_register_shape")
@@ -107,8 +107,8 @@ def external_rows(text,expected,register_offset=None):
     binding=decoration(rows,next(iter(uniforms)),"Binding")
     return defs,rows,result,dict(counts),register_offset,binding
 
-def specialize(text,expected,offset,values,dynamic):
-    defs,rows,loads,counts,actual_offset,_=external_rows(text,expected,offset)
+def specialize(text,expected,offset,values,dynamic,*,uniform_set=0):
+    defs,rows,loads,counts,actual_offset,_=external_rows(text,expected,offset,uniform_set=uniform_set)
     need(actual_offset==offset and len(values)==4 and all(len(v)==4 and all(math.isfinite(x) for x in v) for v in values),"profile_shape")
     sample,=[v for v in loads.values() if v[3]==1]
     vec,scalar,width,_,_=sample
@@ -193,8 +193,8 @@ def residual(spv,dynamic):
         return len(roles)
     return 0
 
-def binary(text,expected,offset,values,dynamic,root,tag):
-    patched,counts=specialize(text,expected,offset,values,dynamic)
+def binary(text,expected,offset,values,dynamic,root,tag,*,uniform_set=0):
+    patched,counts=specialize(text,expected,offset,values,dynamic,uniform_set=uniform_set)
     asm=root/(tag+".spvasm");first=root/(tag+"-raw.spv");final=root/(tag+".spv")
     asm.write_text(patched)
     n.command(["spirv-as","--target-env","vulkan1.1",asm,"-o",first],"specialization_assemble")
