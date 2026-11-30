@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run": 46481792272,
+  "job": 142070791802,
+  "head": "d0d0af3bc8784e3d049b161634c5c8a232646084",
+  "conclusion": "success",
+  "artifact": 15408287433,
+  "plan_run": 46481791577,
+  "plan_conclusion": "success",
+  "runner_run": 46481792291,
+  "runner_conclusion": "success",
+  "source_stage": {
+    "status": "FIRE34_VERTEX_SEMANTIC_ONLY_CORRECTION_STAGED",
+    "corrected_vertex_semantic_rows": 6,
+    "fragment_stage_binaries_exact": 2,
+    "vertex_stage_binaries_exact": 2,
+    "validated_compiles": 8,
+    "only_input_semantic_tokens_changed": true,
+    "original_fixed_function_state_preserved": true
+  },
+  "actual_report": {
+    "status": "OBSERVED_FIRE34_VERTEX_SEMANTIC_COUNTERFACTUAL",
+    "arms": {
+      "baseline": {
+        "control_rgb_changed": 484,
+        "rgb_changed_black": 0,
+        "rgb_changed_gray": 0
+      },
+      "corrected": {
+        "control_rgb_changed": 484,
+        "rgb_changed_black": 0,
+        "rgb_changed_gray": 0
+      },
+      "rollback": {
+        "control_rgb_changed": 484,
+        "rgb_changed_black": 0,
+        "rgb_changed_gray": 0
+      }
+    },
+    "baseline_import_status": "OBSERVED_FIRE34_EXACT_EXPORTED_MATERIAL_UNITY_BINDING",
+    "corrected_vs_baseline_rgb_changed": 0,
+    "exact_shader_rollback_verified": true,
+    "fragment_stage_binaries_exact": 2,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "limited_zero_rgb_recovery_observed": false,
+    "original_pass_and_material_files_unchanged": true,
+    "original_material_binding_verified": true,
+    "rollback_pixel_parity": true,
+    "vertex_semantics_runtime_cause_proven": false,
+    "original_shader_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "black_fire_restored": false,
+    "production": false,
+    "android_device": false,
+    "XAPK": false
+  },
+  "evidence_note": "Final aggregate recovered from verified job logs; previous artifact upload path omitted final counterfactual JSON. New workflow includes exact final aggregate path."
+}
