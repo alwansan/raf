@@ -102,7 +102,7 @@ def specialize(text,expected,sample_alpha,uniform,*,color=1.,uv=.25):
     need(not any(op in ("OpImageFetch","OpImageRead","OpImageGather","OpImageDrefGather",
                         "OpImageSparseFetch","OpImageSparseRead","OpImageSparseGather","OpImageWrite")
                  for _,op,_ in rows),"unsupported_image_operation")
-    declarations=[];cache={};replacements={};counts=Counter()
+    declarations=[];cache={};replacements={};counts=Counter();seen_input_roots=set()
     def constant(typ,values):
         scalar,width,kind=type_info(defs,typ)
         need(len(values)==width,"constant_width")
@@ -134,13 +134,20 @@ def specialize(text,expected,sample_alpha,uniform,*,color=1.,uv=.25):
                 need(root in roots and kind=="float" and roots[root] in ("COLOR","TEXCOORD"),"fragment_input_type")
                 value=color if roots[root]=="COLOR" else uv
                 counts["input_load_replacements"]+=1
+                counts["input_"+roots[root].lower()+"_load_replacements"]+=1
+                seen_input_roots.add(root)
             else:
                 value=uniform;counts["uniform_load_replacements"]+=1
             v=constant(typ,(value,)*width)
             replacements[dst]=dst+" = OpCopyObject "+typ+" "+v
         elif op=="OpCopyMemory" or op=="OpCopyMemorySized":
             raise ValueError("unsupported_external_memory_copy")
-    need(counts["sample_replacements"]==1 and counts["input_load_replacements"]>=2,"specialization_population")
+    # One declared input may be loaded multiple times, including component
+    # accesses. Count actual instructions, but require every authenticated
+    # input root to have been specialized (not merely two arbitrary loads).
+    need(counts["sample_replacements"]==1 and seen_input_roots==set(roots)
+         and counts["input_load_replacements"]==counts["input_color_load_replacements"]+counts["input_texcoord_load_replacements"],
+         "specialization_population")
     out=[];inserted=False;used=set()
     for line in text.splitlines():
         m=re.match(r"\s*(%[0-9]+)\s*=\s*(Op[A-Za-z0-9]+)\b",line)

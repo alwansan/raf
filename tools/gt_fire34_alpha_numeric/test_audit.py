@@ -31,11 +31,22 @@ EXPECTED={0:dict(category="COLOR",width=4),1:dict(category="TEXCOORD",width=2)}
 class Numeric(unittest.TestCase):
     def test_controlled_replacements(self):
         s,q=specialize(FIXTURE,EXPECTED,.5,1.)
-        self.assertEqual(q,dict(sample_replacements=1,input_load_replacements=2,uniform_load_replacements=1))
+        self.assertEqual(q,dict(sample_replacements=1,input_load_replacements=2,input_color_load_replacements=1,input_texcoord_load_replacements=1,uniform_load_replacements=1))
         self.assertIn("OpConstant %7 1065353216",s)
         self.assertIn("%34 = OpCopyObject %2",s)
         self.assertIn("OpStore %12 %34",s)
         self.assertLess(s.index("OpConstant"),s.index("OpFunction"))
+    def test_repeated_color_and_component_read(self):
+        text=FIXTURE.replace("%10 = OpVariable", "%14 = OpTypePointer Input %1\n%15 = OpConstant %7 3\n%10 = OpVariable")
+        text=text.replace("%33 = OpLoad", "%36 = OpAccessChain %14 %10 %15\n%37 = OpLoad %1 %36\n%33 = OpLoad")
+        s,q=specialize(text,EXPECTED,.5,1.)
+        self.assertEqual(q["input_color_load_replacements"],2)
+        self.assertEqual(q["input_texcoord_load_replacements"],1)
+        self.assertEqual(q["input_load_replacements"],3)
+        self.assertIn("%37 = OpCopyObject %1",s)
+    def test_two_loads_of_one_root_are_not_enough(self):
+        text=FIXTURE.replace("%32 = OpLoad %3 %11","%32 = OpLoad %2 %10")
+        with self.assertRaisesRegex(ValueError,"specialization_population"):specialize(text,EXPECTED,.5,1.)
     def test_zero_and_one_distinct(self):
         a,_=specialize(FIXTURE,EXPECTED,0.,0.)
         b,_=specialize(FIXTURE,EXPECTED,1.,0.)
