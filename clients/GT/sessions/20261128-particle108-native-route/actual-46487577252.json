@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "run": 46487577252,
+  "job": 142091171888,
+  "head": "7339d08eb0a9c10b3a5518857281c8fc18398dba",
+  "conclusion": "success",
+  "artifact": 15409649081,
+  "plan_run": 46487577331,
+  "plan_conclusion": "success",
+  "runner_run": 46487577032,
+  "runner_conclusion": "success",
+  "actual_report": {
+    "status": "OBSERVED_FIRE34_SOURCE_INTERSTAGE_AND_PROBE_PREFLIGHT",
+    "completed_routes": 2,
+    "counts": {
+      "baseline_stage_compiles": 4,
+      "direct_register_drift_rows": 0,
+      "direct_register_match_rows": 5,
+      "float_probe_candidates": 5,
+      "fragment_input_exact_join_rows": 5,
+      "fragment_used_rows": 5,
+      "generated_semantic_drift_rows": 0,
+      "generated_semantic_match_rows": 5,
+      "generated_width_match_rows": 5,
+      "interstage_reflection_joined_rows": 5,
+      "probe_compiles": 10,
+      "probe_vertex_binary_matches": 5,
+      "source_color_rows": 2,
+      "source_semantic_link_rows": 5,
+      "source_texcoord_rows": 3,
+      "source_type_mask_covered_rows": 5
+    },
+    "route_observations": [
+      {
+        "saved_material_route": true,
+        "source_color_rows": 1,
+        "source_texcoord_rows": 1,
+        "joined_rows": 2,
+        "probe_compiles": 4
+      },
+      {
+        "saved_material_route": false,
+        "source_color_rows": 1,
+        "source_texcoord_rows": 2,
+        "joined_rows": 3,
+        "probe_compiles": 6
+      }
+    ],
+    "source_only": true,
+    "large_texture_provider_acquired": false,
+    "probe_gpu_execution_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "black_fire_restored": false,
+    "production": false,
+    "android_device": false,
+    "XAPK": false
+  }
+}
