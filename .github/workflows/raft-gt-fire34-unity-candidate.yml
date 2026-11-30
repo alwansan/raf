@@ -1,4 +1,4 @@
-name: GT G5 Fire34 guarded Unity Vulkan shader warmup (NO PLAYER)
+name: GT G5 Fire34 guarded Unity Vulkan import checkpoint (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -238,7 +238,7 @@ jobs:
             --editor tools/gt_fire34_unity_candidate/Fire34UnityValidation.cs \
             --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-stage-safe.json"
           rm -rf "$RUNNER_TEMP/t3-original-emitter" zip2-source
-      - name: Import original-derived shader and warm both registered variants in private Vulkan Editor
+      - name: Import original-derived shader and register both variants; defer WarmUp, retain crash checkpoints
         id: fire_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -262,7 +262,7 @@ jobs:
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtFireRunId ${{ env.GT_FIRE_RUN_ID }}
-      - name: Verify exact guarded import, original property defaults and variant warmup independently
+      - name: Verify exact guarded import and registration; report last private checkpoint on failure
         if: always() && steps.fire_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.fire_unity.outcome }}

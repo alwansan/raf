@@ -10,13 +10,26 @@ from types import SimpleNamespace
 from tools.gt_fire34_keyword_candidate.audit import run,STATUS as SOURCE_STATUS
 from tools.gt_fire34_program_routes.audit import need
 
-STATUS="OBSERVED_FIRE34_PRIVATE_UNITY_VULKAN_IMPORT_WARMUP"
+STATUS="OBSERVED_FIRE34_PRIVATE_UNITY_VULKAN_IMPORT_REGISTRATION"
 FALSE={"original_material_binding_verified":False,"original_runtime_keyword_selection_verified":False,
        "original_fragment_alpha_dependency_verified":False,"same_export_verified":False,
        "original_game_runtime_verified":False,"black_fire_restored":False,"production":False,
        "android_device":False,"XAPK":False,"original_identifiers_exported":False,
        "original_payload_exported":False}
-PHASES={"guard","candidate","import","properties","keyword","warmup","cleanup","complete"}
+CHECKPOINTS=("entry","vulkan_ready","source_verified","candidate_copied","before_import",
+             "imported","material_ready","properties_checked","before_keyword",
+             "keywords_registered","before_cleanup","cleanup_done","complete")
+PHASES=set(CHECKPOINTS)|{"guard","candidate","import","properties","keyword","cleanup"}
+BOOL_FIELDS=("unityVersionMatched","vulkan","shaderImported","shaderSupported","onePass","keywordValid",
+             "keywordOverridable","warmupObserved","warmupDeferred","shaderHasError","privateAssetRemoved")
+COUNT_FIELDS=("propertiesMatched","numericDefaultsMatched","textureDefaultsMatched",
+              "keywordVariantsRegistered","keywordReadbackCases","shaderErrorCount")
+def observations(raw,out):
+    for k in BOOL_FIELDS:
+        if type(raw.get(k)) is bool:out[k]=raw[k]
+    for k in COUNT_FIELDS:
+        v=raw.get(k)
+        if type(v) is int and 0<=v<=100000:out[k]=v
 
 def safe_path(p):
     p=p.absolute()
@@ -63,38 +76,68 @@ def prepare(original,manifest,project,private,out,run_id,editor,*,recover=run):
             "private_candidate_outside_assets":True,**FALSE}
 
 def verify(private,run_id,exit_code):
-    out={"status":"INCONCLUSIVE","phase":"guard",**FALSE}
+    out={"status":"INCONCLUSIVE","phase":"guard","warmup_deferred":True,**FALSE}
     try:
         need(safe_path(private) and private.is_dir(),"private_missing")
-        def read(name,max_bytes):
+        def present(name):
             p=private/name
-            need(safe_path(p) and p.is_file() and 0<p.stat().st_size<=max_bytes,"private_evidence_missing")
+            return safe_path(p) and p.is_file()
+        def read(name,max_bytes,reason):
+            p=private/name
+            need(present(name) and 0<p.stat().st_size<=max_bytes,reason)
             return p.read_bytes()
-        marker=read("editor-output-private",512).decode().strip()
+        out.update(guard_marker_present=present("editor-output-private"),
+                   wrapper_exit_present=present("editor-exit-code"),
+                   editor_final_receipt_present=present("editor-result.json"))
+        marker=read("editor-output-private",512,"guard_marker_missing").decode().strip()
         need(marker==run_id,"guard_run_mismatch")
-        raw=json.loads(read("editor-result.json",32768));packet=json.loads(read("packet.json",32768))
-        digest=sha256(read("candidate.shader",8*1024*1024)).hexdigest()
-        need(packet.get("runId")==raw.get("runId")==run_id,"editor_run_mismatch")
-        out.update(phase=raw.get("phase") if raw.get("phase") in PHASES else "guard",
-                   guard_run_verified=True,
-                   exact_candidate_sha_match=(raw.get("importedSha")==packet.get("sha")==digest))
-        for k in ("unityVersionMatched","vulkan","shaderImported","shaderSupported","onePass","keywordValid",
-                  "keywordOverridable","warmupObserved","shaderHasError","privateAssetRemoved"):
-            if type(raw.get(k)) is bool:out[k]=raw[k]
-        for k in ("propertiesMatched","numericDefaultsMatched","textureDefaultsMatched",
-                  "keywordVariantsRegistered","keywordReadbackCases","shaderErrorCount"):
-            v=raw.get(k)
-            if type(v) is int and 0<=v<=100000:out[k]=v
+        out["guard_run_verified"]=True
+        packet=json.loads(read("packet.json",32768,"source_packet_missing"))
+        digest=sha256(read("candidate.shader",8*1024*1024,"candidate_missing")).hexdigest()
+        need(packet.get("runId")==run_id and packet.get("sha")==digest,"source_packet_mismatch")
+        out["private_source_packet_verified"]=True
+        if out["wrapper_exit_present"]:
+            code=read("editor-exit-code",32,"wrapper_exit_invalid").decode().strip()
+            need(code.isascii() and code.isdecimal() and 0<=int(code)<=255,"wrapper_exit_invalid")
+            out["editor_process_exit_code"]=int(code)
+        count=0;last=None;gap=False
+        for i,phase in enumerate(CHECKPOINTS):
+            name=f"checkpoint-{i:02}.json"
+            if not present(name):
+                gap=True
+                continue
+            need(not gap,"checkpoint_gap")
+            row=json.loads(read(name,32768,"checkpoint_invalid"))
+            need(row.get("runId")==run_id and row.get("phase")==phase,"checkpoint_identity")
+            if i>=3:need(row.get("importedSha")==digest,"checkpoint_candidate_mismatch")
+            count+=1;last=row
+            out.update(checkpoint_count=count,last_checkpoint=phase,phase=phase)
+            observations(row,out)
+        if not out["editor_final_receipt_present"]:
+            out.update(status="INCONCLUSIVE",failure_reason="editor_final_receipt_missing")
+            return out
+        raw=json.loads(read("editor-result.json",32768,"editor_final_receipt_missing"))
+        need(raw.get("runId")==run_id,"editor_run_mismatch")
+        out.update(phase=raw.get("phase") if raw.get("phase") in PHASES else out["phase"],
+                   exact_candidate_sha_match=(raw.get("importedSha")==digest))
+        observations(raw,out)
         required={"unityVersionMatched":True,"vulkan":True,"shaderImported":True,"shaderSupported":True,
-                  "onePass":True,"keywordValid":True,"warmupObserved":True,"shaderHasError":False,
-                  "privateAssetRemoved":True,"propertiesMatched":3,"numericDefaultsMatched":2,
-                  "textureDefaultsMatched":1,"keywordVariantsRegistered":2,"keywordReadbackCases":2,"shaderErrorCount":0}
-        need(exit_code==0 and raw.get("phase")=="complete" and out["exact_candidate_sha_match"] and
-             all(type(out.get(k)) is type(v) and out.get(k)==v for k,v in required.items()),"editor_contract")
+                  "onePass":True,"keywordValid":True,"warmupDeferred":True,"warmupObserved":False,
+                  "shaderHasError":False,"privateAssetRemoved":True,"propertiesMatched":3,
+                  "numericDefaultsMatched":2,"textureDefaultsMatched":1,
+                  "keywordVariantsRegistered":2,"keywordReadbackCases":2,"shaderErrorCount":0}
+        need(exit_code==0 and out.get("editor_process_exit_code")==0 and
+             count==len(CHECKPOINTS) and last is not None and last.get("phase")=="complete" and
+             raw.get("phase")=="complete" and out["exact_candidate_sha_match"] and
+             all(type(out.get(k)) is type(v) and out.get(k)==v and
+                 type(last.get(k)) is type(v) and last.get(k)==v for k,v in required.items()),"editor_contract")
         out.update(status=STATUS,phase="complete")
     except (OSError,ValueError,TypeError,KeyError) as exc:
-        out["failure_reason"]=str(exc) if str(exc) in {"private_missing","private_evidence_missing",
-            "guard_run_mismatch","editor_run_mismatch","editor_contract"} else "private_evidence_invalid"
+        safe={"private_missing","guard_marker_missing","guard_run_mismatch","source_packet_missing",
+              "candidate_missing","source_packet_mismatch","wrapper_exit_invalid","checkpoint_gap",
+              "checkpoint_invalid","checkpoint_identity","checkpoint_candidate_mismatch",
+              "editor_final_receipt_missing","editor_run_mismatch","editor_contract"}
+        out["failure_reason"]=str(exc) if str(exc) in safe else "private_evidence_invalid"
     return out
 
 def main():

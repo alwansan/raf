@@ -22,4 +22,13 @@ test "${args[log_index]}" = /dev/stdout
 umask 077
 args[log_index]="$private/editor.log"
 printf '%s\n' "$run_id" > "$private/editor-output-private"
-exec "$real" "${args[@]}" > "$private/editor-stdout.log" 2>&1
+# Record actual subprocess exit even when a native crash prevents the C# receipt.
+# Keep shell crash messages and Unity output inside the disposable private dir.
+ulimit -c 0
+set +e
+{ "$real" "${args[@]}"; } > "$private/editor-stdout.log" 2>&1
+rc=$?
+set -e
+printf '%s\n' "$rc" > "$private/editor-exit-code.tmp"
+mv -- "$private/editor-exit-code.tmp" "$private/editor-exit-code"
+exit "$rc"

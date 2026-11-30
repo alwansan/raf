@@ -20,7 +20,7 @@ public static class Fire34UnityValidation
     [Serializable] private sealed class Result {
         public string runId, importedSha, phase = "guard";
         public bool unityVersionMatched, vulkan, shaderImported, shaderSupported, onePass,
-            keywordValid, keywordOverridable, warmupObserved, shaderHasError, privateAssetRemoved;
+            keywordValid, keywordOverridable, warmupObserved, warmupDeferred = true, shaderHasError, privateAssetRemoved;
         public int propertiesMatched, numericDefaultsMatched, textureDefaultsMatched,
             keywordVariantsRegistered, keywordReadbackCases, shaderErrorCount;
     }
@@ -28,6 +28,17 @@ public static class Fire34UnityValidation
     private static string Sha(string path) {
         using(var sha=SHA256.Create()) using(var s=File.OpenRead(path))
             return BitConverter.ToString(sha.ComputeHash(s)).Replace("-","").ToLowerInvariant();
+    }
+    private static void Checkpoint(string priv, Result result, int number, string phase) {
+        result.phase=phase;
+        string path=Path.Combine(priv,"checkpoint-"+number.ToString("D2")+".json");
+        string tmp=path+".tmp";
+        Need(!File.Exists(path) && !File.Exists(tmp));
+        byte[] bytes=System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(result,true));
+        using(var stream=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+            stream.Write(bytes,0,bytes.Length);stream.Flush(true);
+        }
+        File.Move(tmp,path);
     }
     public static void Run() {
         string root=Directory.GetParent(Application.dataPath).FullName;
@@ -43,24 +54,30 @@ public static class Fire34UnityValidation
             Need(i>=0 && i+1<args.Length && Directory.Exists(priv));
             result.runId=args[i+1];
             Need(File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==result.runId);
+            Checkpoint(priv,result,0,"entry");
             result.unityVersionMatched=Application.unityVersion=="2021.3.45f2";
             result.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;
             Need(result.unityVersionMatched && result.vulkan);
+            Checkpoint(priv,result,1,"vulkan_ready");
             result.phase="candidate";
             var packet=JsonUtility.FromJson<Packet>(File.ReadAllText(Path.Combine(priv,"packet.json")));
             string source=Path.Combine(priv,"candidate.shader");
             Need(packet!=null && packet.runId==result.runId && packet.sha==Sha(source)
                  && packet.properties!=null && packet.properties.Length==3
                  && !File.Exists(assetPath) && !File.Exists(assetPath+".meta"));
+            Checkpoint(priv,result,2,"source_verified");
             File.Copy(source,assetPath,false);ownAsset=true;
             result.importedSha=Sha(assetPath);Need(result.importedSha==packet.sha);
-            result.phase="import";
+            Checkpoint(priv,result,3,"candidate_copied");
+            Checkpoint(priv,result,4,"before_import");
             AssetDatabase.ImportAsset(asset,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
             var shader=AssetDatabase.LoadAssetAtPath<Shader>(asset);
             result.shaderImported=shader!=null;Need(result.shaderImported);
             result.shaderSupported=shader.isSupported;Need(result.shaderSupported);
+            Checkpoint(priv,result,5,"imported");
             mat=new Material(shader);
             result.onePass=mat.passCount==1;Need(result.onePass);
+            Checkpoint(priv,result,6,"material_ready");
             result.phase="properties";
             Need(shader.GetPropertyCount()==3 && packet.properties.Select(p=>p.name).Distinct().Count()==3);
             foreach(var p in packet.properties) {
@@ -82,7 +99,8 @@ public static class Fire34UnityValidation
                 }
             }
             Need(result.propertiesMatched==3 && result.numericDefaultsMatched==2 && result.textureDefaultsMatched==1);
-            result.phase="keyword";
+            Checkpoint(priv,result,7,"properties_checked");
+            Checkpoint(priv,result,8,"before_keyword");
             var keyword=shader.keywordSpace.FindKeyword(packet.keyword);
             result.keywordValid=keyword.isValid;Need(result.keywordValid);
             result.keywordOverridable=keyword.isOverridable;
@@ -95,13 +113,14 @@ public static class Fire34UnityValidation
                 Need(mat.IsKeywordEnabled(keyword)==(bit==1));result.keywordReadbackCases++;
             }
             Need(variants.variantCount==2);
-            result.phase="warmup";
-            variants.WarmUp();
-            result.warmupObserved=variants.isWarmedUp;
+            Checkpoint(priv,result,9,"keywords_registered");
+            // Import/registration is isolated from WarmUp after prior native exit 139.
+            // Do not call WarmUp or infer shader execution in this gate.
             result.shaderErrorCount=ShaderUtil.GetShaderMessages(shader).Count(m=>m.severity.ToString()=="Error");
             result.shaderHasError=ShaderUtil.ShaderHasError(shader);
-            Need(result.warmupObserved && !result.shaderHasError && result.shaderErrorCount==0);
+            Need(result.warmupDeferred && !result.warmupObserved && !result.shaderHasError && result.shaderErrorCount==0);
             Need(Sha(assetPath)==packet.sha);
+            Checkpoint(priv,result,10,"before_cleanup");
             exit=0;
         } catch(Exception) { exit=2; }
         finally {
@@ -114,7 +133,12 @@ public static class Fire34UnityValidation
                     if(!result.privateAssetRemoved) { result.phase="cleanup";exit=2; }
                 }
             } catch(Exception) { result.phase="cleanup";exit=2; }
-            if(exit==0) result.phase="complete";
+            try {
+                if(exit==0) {
+                    Checkpoint(priv,result,11,"cleanup_done");
+                    Checkpoint(priv,result,12,"complete");
+                }
+            } catch(Exception) { result.phase="cleanup";exit=2; }
             File.WriteAllText(Path.Combine(priv,"editor-result.json"),JsonUtility.ToJson(result,true));
             EditorApplication.Exit(exit);
         }
