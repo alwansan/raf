@@ -1,0 +1,190 @@
+// Private isolated consumer gate; no original assets included.
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+public static partial class MipImportValidation {
+ [Serializable] public class ConsumerInput {
+   public string run_id,vertex_sha,index_sha;public Blob candidate,mesh;
+   public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride;
+ }
+ [Serializable] public class ConsumerReceipt {
+   public string run_id,phase="start",failure_category;
+   public bool shader_identity,shader_supported,mesh_identity,mesh_bytes_exact,material_identity,
+      material_unchanged,keywords_unchanged,exact_clone_slots;
+   public int shader_passes,shader_errors,mutations,captures,forward_views;
+ }
+ static bool ConsumerId(UnityEngine.Object o,Blob b) {
+   return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out string g,out long id)
+     &&g==b.guid&&id==b.file_id&&AssetDatabase.GetAssetPath(o)==b.asset_path;
+ }
+ static string ConsumerKeys(Material m){return String.Join(" ",m.shaderKeywords.OrderBy(x=>x,StringComparer.Ordinal));}
+ static bool ConsumerUV(Material a,Material b,string key){
+   var x=a.GetTextureScale(key);var y=b.GetTextureScale(key);var u=a.GetTextureOffset(key);var v=b.GetTextureOffset(key);
+   return Bits(x.x)==Bits(y.x)&&Bits(x.y)==Bits(y.y)&&Bits(u.x)==Bits(v.x)&&Bits(u.y)==Bits(v.y);
+ }
+ static byte[] ConsumerBlocks(int length,int format,bool high){
+   int block=format==10?8:16;Need((format==10||format==12)&&length>0&&length%block==0);
+   byte[] result=new byte[length];ushort color=high?(ushort)0x07e0:(ushort)0xf800;
+   for(int p=0;p<length;p+=block){
+     int c=p;if(format==12){result[p]=result[p+1]=high?(byte)224:(byte)32;c+=8;}
+     result[c]=result[c+2]=(byte)(color&255);result[c+1]=result[c+3]=(byte)(color>>8);
+   }return result;
+ }
+ static Texture ConsumerAlternative(CohortInput cfg,CohortSlot slot,Texture original,string priv,bool high){
+   if(slot.cls==28){
+     var i=cfg.items.Single(x=>x.guid==slot.guid&&x.file_id==slot.file_id);
+     var t=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
+     try{
+       int length=File.ReadAllBytes(Path.Combine(priv,i.raw_file)).Length;
+       t.LoadRawTextureData(ConsumerBlocks(length,i.format,high));ApplySampler(t,i.source_sampler);t.Apply(false,true);
+       var orig=(Texture2D)original;
+       Need(!t.isReadable&&t.width==orig.width&&t.height==orig.height&&t.mipmapCount==orig.mipmapCount
+            &&t.graphicsFormat==orig.graphicsFormat&&SamplerEqual(t,i.source_sampler));return t;
+     }catch{UnityEngine.Object.DestroyImmediate(t);throw;}
+   }
+   Need(slot.cls==187&&cfg.array.guid==slot.guid&&cfg.array.file_id==slot.file_id);
+   var a=cfg.array;var arr=new Texture2DArray(a.width,a.height,a.depth,TextureFormat.DXT5,true,false);
+   try{
+     byte[] raw=ConsumerBlocks(File.ReadAllBytes(Path.Combine(priv,a.raw_file)).Length,12,high);int cursor=0;
+     for(int l=0;l<a.depth;l++)for(int m=0;m<a.mips;m++){
+       int n=ArrayMipBytes(a.width,a.height,m);Need(cursor+n<=raw.Length);arr.SetPixelData(raw,m,l,cursor);cursor+=n;
+     }
+     Need(cursor==raw.Length);var s=a.source_sampler;
+     arr.filterMode=(FilterMode)s.filter_mode;arr.anisoLevel=s.aniso;arr.mipMapBias=FloatBits(s.mip_bias_bits);
+     arr.wrapModeU=(TextureWrapMode)s.wrap_u;arr.wrapModeV=(TextureWrapMode)s.wrap_v;arr.wrapModeW=(TextureWrapMode)s.wrap_w;
+     arr.Apply(false,false);var orig=(Texture2DArray)original;
+     Need(arr.width==orig.width&&arr.height==orig.height&&arr.mipmapCount==orig.mipmapCount
+       &&arr.graphicsFormat==orig.graphicsFormat&&arr.depth==orig.depth&&arr.filterMode==orig.filterMode
+       &&arr.anisoLevel==orig.anisoLevel&&Bits(arr.mipMapBias)==Bits(orig.mipMapBias)&&arr.wrapModeU==orig.wrapModeU
+       &&arr.wrapModeV==orig.wrapModeV&&arr.wrapModeW==orig.wrapModeW);
+     return arr;
+   }catch{UnityEngine.Object.DestroyImmediate(arr);throw;}
+ }
+ static void ConsumerCapture(Camera cam,MeshRenderer rend,Material mat,RenderTexture rt,string file){
+   rend.enabled=mat!=null;if(mat!=null)rend.sharedMaterial=mat;
+   cam.Render();var old=RenderTexture.active;RenderTexture.active=rt;
+   var read=new Texture2D(rt.width,rt.height,TextureFormat.RGBAFloat,false,true);
+   try{
+     read.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0,false);
+     using(var writer=new BinaryWriter(new FileStream(file,FileMode.CreateNew,FileAccess.Write)))
+       foreach(var c in read.GetPixels()){writer.Write(c.r);writer.Write(c.g);writer.Write(c.b);writer.Write(c.a);}
+   }finally{RenderTexture.active=old;UnityEngine.Object.DestroyImmediate(read);}
+ }
+ static void ConsumerDraw(CohortInput cfg,ConsumerReceipt r,Mesh mesh,Material mat,string priv,string root){
+   var slots=cfg.materials[0].slots.Where(s=>s.cls==28||s.cls==187).ToArray();Need(slots.Length==4);
+   var clones=new List<Material>();var textures=new List<Texture>();Material control=null;RenderTexture rt=null;
+   string keys=ConsumerKeys(mat),mp=Path.Combine(root,cfg.materials[0].asset_path);
+   string mh=Sha(File.ReadAllBytes(mp)),meta=Sha(File.ReadAllBytes(mp+".meta"));
+   Need(mh==cfg.materials[0].sha256&&meta==cfg.materials[0].meta_sha256);
+   var oldMaps=LightmapSettings.lightmaps;var oldMode=LightmapSettings.lightmapsMode;
+   bool oldFog=RenderSettings.fog;int oldLights=QualitySettings.pixelLightCount;
+   try{
+     foreach(var s in slots){
+       Need(mat.HasProperty(s.name));int n=mat.shader.FindPropertyIndex(s.name);
+       Need(n>=0&&mat.shader.GetPropertyType(n)==ShaderPropertyType.Texture);
+       Texture original=mat.GetTexture(s.name);Need(CohortPointer(original,s)=="expected");
+       var scale=mat.GetTextureScale(s.name);var offset=mat.GetTextureOffset(s.name);
+       Need(Bits(scale.x)==s.uv_bits[0]&&Bits(scale.y)==s.uv_bits[1]&&Bits(offset.x)==s.uv_bits[2]&&Bits(offset.y)==s.uv_bits[3]);
+       for(int i=0;i<2;i++){
+         var alt=ConsumerAlternative(cfg,s,original,priv,i==1);textures.Add(alt);
+         var clone=new Material(mat);clones.Add(clone);clone.SetTexture(s.name,alt);
+         Need(clone.shader==mat.shader&&clone.renderQueue==mat.renderQueue&&clone.enableInstancing==mat.enableInstancing
+              &&ConsumerKeys(clone)==keys&&clone.GetTexture(s.name)==alt);
+         foreach(var k in cfg.materials[0].slots){
+           Need(mat.HasProperty(k.name)&&ConsumerUV(mat,clone,k.name));
+           if(k.name!=s.name)Need(clone.GetTexture(k.name)==mat.GetTexture(k.name));
+         }r.mutations++;
+       }
+     }r.exact_clone_slots=true;
+     var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTDrawControl.shader");Need(sh!=null&&sh.isSupported);
+     control=new Material(sh);
+     EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     QualitySettings.pixelLightCount=1;RenderSettings.fog=false;
+     LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
+     var go=new GameObject("GT native consumer mesh");go.layer=30;go.transform.position=-mesh.bounds.center;
+     go.AddComponent<MeshFilter>().sharedMesh=mesh;var rend=go.AddComponent<MeshRenderer>();
+     rend.shadowCastingMode=ShadowCastingMode.Off;rend.receiveShadows=false;rend.lightmapIndex=-1;
+     var cam=new GameObject("GT native consumer camera").AddComponent<Camera>();cam.enabled=false;
+     rt=new RenderTexture(128,128,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());
+     cam.targetTexture=rt;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.173f,.217f,.389f,.67f);
+     cam.orthographic=true;cam.aspect=1;cam.cullingMask=1<<30;cam.allowHDR=true;cam.allowMSAA=false;cam.renderingPath=RenderingPath.Forward;
+     float radius=mesh.bounds.extents.magnitude;Need(radius>0&&!float.IsInfinity(radius)&&!float.IsNaN(radius));
+     cam.orthographicSize=radius*1.25f;cam.nearClipPlane=Mathf.Max(.001f,radius*.01f);cam.farClipPlane=radius*10+1;
+     var sun=new GameObject("GT native consumer light").AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=2;
+     sun.renderMode=LightRenderMode.ForcePixel;sun.color=Color.white;sun.cullingMask=1<<30;sun.shadows=LightShadows.None;
+     sun.transform.rotation=Quaternion.Euler(40,25,0);RenderSettings.sun=sun;
+     Vector3[] views={new Vector3(1,1,-2),new Vector3(-2,.7f,-1),new Vector3(0,2,1)};
+     for(int v=0;v<views.Length;v++){
+       cam.transform.position=views[v].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
+       string p=Path.Combine(priv,"view-"+v+"-");
+       ConsumerCapture(cam,rend,null,rt,p+"clear.f32");ConsumerCapture(cam,rend,control,rt,p+"control.f32");
+       ConsumerCapture(cam,rend,mat,rt,p+"source.f32");
+       for(int j=0;j<slots.Length;j++){
+         ConsumerCapture(cam,rend,clones[2*j],rt,p+"slot-"+j+"-low.f32");ConsumerCapture(cam,rend,clones[2*j+1],rt,p+"slot-"+j+"-high.f32");
+       }
+       ConsumerCapture(cam,rend,mat,rt,p+"repeat.f32");r.captures+=12;
+       Need(cam.actualRenderingPath==RenderingPath.Forward);r.forward_views++;
+     }
+     r.keywords_unchanged=ConsumerKeys(mat)==keys&&clones.All(x=>ConsumerKeys(x)==keys);
+     r.material_unchanged=Sha(File.ReadAllBytes(mp))==mh&&Sha(File.ReadAllBytes(mp+".meta"))==meta;
+     r.shader_errors=ShaderUtil.GetShaderMessages(mat.shader).Count(x=>x.severity.ToString()=="Error");
+     Need(r.keywords_unchanged&&r.material_unchanged&&r.shader_errors==0&&r.captures==36);
+   }finally{
+     LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;RenderSettings.fog=oldFog;
+     QualitySettings.pixelLightCount=oldLights;
+     foreach(var x in clones)UnityEngine.Object.DestroyImmediate(x);
+     foreach(var x in textures)UnityEngine.Object.DestroyImmediate(x);
+     if(control!=null)UnityEngine.Object.DestroyImmediate(control);
+     if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}
+   }
+ }
+ public static void RunConsumer(){
+   string priv=Arg("-gtMipPrivate"),run=Arg("-gtMipRunId");int code=2;
+   var r=new CohortReceipt{run_id=run,backend=SystemInfo.graphicsDeviceType.ToString(),unity_version=Application.unityVersion,color_space=QualitySettings.activeColorSpace.ToString()};
+   var c=new ConsumerReceipt{run_id=run};
+   try{
+     c.phase="environment";Need(Application.isBatchMode&&r.unity_version=="2021.3.45f2"&&SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan&&QualitySettings.activeColorSpace==ColorSpace.Linear&&SystemInfo.supportsComputeShaders);
+     c.phase="guard";Need(!String.IsNullOrEmpty(priv)&&File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==run);r.private_guard=true;
+     var cfg=JsonUtility.FromJson<CohortInput>(File.ReadAllText(Path.Combine(priv,"input.json")));
+     var spec=JsonUtility.FromJson<ConsumerInput>(File.ReadAllText(Path.Combine(priv,"consumer.json")));
+     Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&cfg.items.Length==3&&cfg.materials.Length==1);
+     var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");var ac=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipArrayRead.compute");
+     Need(compute!=null&&ac!=null);string root=Directory.GetParent(Application.dataPath).FullName;
+     c.phase="selected_dependencies";
+     foreach(var item in cfg.items){var t=new CohortTextureReceipt{label=item.label};r.textures.Add(t);InstallCohortTexture(item,priv,root,compute,t);}
+     r.array=new ArrayReceipt{label="array"};InstallCohortArray(cfg.array,priv,root,ac,r.array);
+     c.phase="stage_original_consumer";StageBlob(spec.candidate,root,priv);StageBlob(spec.mesh,root,priv);
+     StageBlob(cfg.materials[0],root,priv);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+     var sh=AssetDatabase.LoadAssetAtPath<Shader>(spec.candidate.asset_path);
+     c.shader_identity=ConsumerId(sh,spec.candidate);Need(c.shader_identity);c.shader_supported=sh.isSupported;
+     c.shader_passes=sh.passCount;c.shader_errors=ShaderUtil.GetShaderMessages(sh).Count(x=>x.severity.ToString()=="Error");
+     Need(c.shader_supported&&c.shader_passes==4&&c.shader_errors==0);
+     c.phase="mesh_identity";var mesh=AssetDatabase.LoadAllAssetsAtPath(spec.mesh.asset_path).OfType<Mesh>().Single(x=>ConsumerId(x,spec.mesh));
+     c.mesh_identity=ConsumerId(mesh,spec.mesh);
+     Need(c.mesh_identity&&mesh.vertexCount==spec.vertex_count&&mesh.subMeshCount==1&&mesh.vertexBufferCount==1
+          &&mesh.GetVertexBufferStride(0)==spec.mesh_stride&&(int)mesh.indexFormat==spec.index_format);
+     using(var data=Mesh.AcquireReadOnlyMeshData(mesh)){
+       var d=data[0];byte[] v=d.GetVertexData<byte>(0).ToArray();byte[] idx;
+       if(mesh.indexFormat==IndexFormat.UInt16){var a=d.GetIndexData<ushort>().ToArray();idx=new byte[a.Length*2];Buffer.BlockCopy(a,0,idx,0,idx.Length);}
+       else{var a=d.GetIndexData<uint>().ToArray();idx=new byte[a.Length*4];Buffer.BlockCopy(a,0,idx,0,idx.Length);}
+       c.mesh_bytes_exact=v.Length==spec.vertex_bytes&&Sha(v)==spec.vertex_sha&&idx.Length==spec.index_bytes&&Sha(idx)==spec.index_sha;
+     }Need(c.mesh_bytes_exact);
+     c.phase="material_identity";var m=cfg.materials[0];var receipt=new CohortMatReceipt{label=m.label};r.materials.Add(receipt);
+     ObserveCohortMaterial(m,root,receipt);var mat=AssetDatabase.LoadAssetAtPath<Material>(m.asset_path);
+     c.material_identity=ConsumerId(mat,m)&&mat.shader==sh;Need(c.material_identity);
+     c.phase="render";ConsumerDraw(cfg,c,mesh,mat,priv,root);
+     r.status="OBSERVED";r.phase="complete";c.phase="complete";code=0;
+   }catch(Exception e){c.failure_category=e.GetType().Name;}
+   try{
+     File.WriteAllText(Path.Combine(priv,"receipt.json"),JsonUtility.ToJson(r,true)+"\n");
+     File.WriteAllText(Path.Combine(priv,"consumer-receipt.json"),JsonUtility.ToJson(c,true)+"\n");
+   }catch{code=2;}EditorApplication.Exit(code);
+ }
+}
+#endif

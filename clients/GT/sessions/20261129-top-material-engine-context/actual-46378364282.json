@@ -1,0 +1,103 @@
+{
+  "run": 46378364282,
+  "job": 141711214984,
+  "head": "0fe932f8c269a5c85871746a0f712b855c4870f7",
+  "conclusion": "success",
+  "plan_run": 46378364395,
+  "plan_conclusion": "success",
+  "runner_run": 46378364541,
+  "runner_conclusion": "success",
+  "evidence_source": "official job aggregate log and artifact metadata",
+  "artifact_id": 15357283517,
+  "artifact_digest": "sha256:c890b72b78eecede95fb479265696e15f1b6765828d5a6202793866555946584",
+  "artifact_digest_independently_verified": false,
+  "XAPK": false,
+  "all_124_final_nonreadable_raw_chains_independently_verified": true,
+  "all_124_original_native_chains_verified": true,
+  "all_124_saved_material_edges_verified": true,
+  "all_125_native_assets_verified": true,
+  "all_138_saved_material_edges_verified": true,
+  "all_41_materials_verified": true,
+  "android_device": false,
+  "array_assets_verified": 1,
+  "array_calibration_samples": 170,
+  "array_layer_mips": 22,
+  "array_samples": 1066,
+  "array_source_bytes": 2796256,
+  "array_source_readability_known": true,
+  "array_source_readable": true,
+  "authored_readability_controls_verified": 2,
+  "authored_readability_disk_encodings": {
+    "text": 2
+  },
+  "authored_readability_receipts": 2,
+  "authored_readability_samples": 170,
+  "calibration_samples": 170,
+  "editor_guard_present": true,
+  "editor_guard_run_matches": true,
+  "editor_material_receipts": 41,
+  "editor_phase": "complete",
+  "editor_receipt_present": true,
+  "editor_texture_receipts": 124,
+  "failed_gates": {},
+  "final_disk_encodings": {
+    "text": 124
+  },
+  "input_present": true,
+  "material_link_context": "same_export_dummy_only",
+  "normal_vector_equivalence_verified": false,
+  "original_array_slots_excluded": 0,
+  "original_array_slots_verified": 14,
+  "original_array_verified": true,
+  "original_game_runtime_verified": false,
+  "original_identifiers_exported": false,
+  "original_pixels_or_payloads_exported": false,
+  "original_readability_policy_restored": true,
+  "original_shader_verified": false,
+  "phase": "complete",
+  "production": false,
+  "receipt_readiness": "ready_for_receipt_validation",
+  "source_nonreadable_texture_count": 124,
+  "source_readable_array_count": 1,
+  "status": "OBSERVED_FULL_NATIVE_COHORT_SOURCE_READABILITY_AND_GPU_PARITY",
+  "unity_step_exit": 0,
+  "verified_counts": {
+    "array": 14,
+    "array_runtime_expected": 14,
+    "materials_verified": 41,
+    "native": 124,
+    "native_verified": 124,
+    "null": 108,
+    "runtime_expected": 124,
+    "source_nonreadable_verified": 124
+  },
+  "verified_metrics": {
+    "final_nonreadable_gpu_samples": 66988,
+    "mips": 1378,
+    "renderer_graphs_verified": 855,
+    "samples": 66988,
+    "source_bytes": 232262504,
+    "source_readable": 0
+  },
+  "verified_routes": {
+    "bc1_color": {
+      "mips": 325,
+      "samples": 15841,
+      "source_bytes": 40720088,
+      "textures": 29
+    },
+    "bc3_color": {
+      "mips": 595,
+      "samples": 28846,
+      "source_bytes": 92276128,
+      "textures": 54
+    },
+    "bc3_normal": {
+      "mips": 458,
+      "samples": 22301,
+      "source_bytes": 99266288,
+      "textures": 41
+    }
+  },
+  "white_mesh_repair_verified": false
+}
