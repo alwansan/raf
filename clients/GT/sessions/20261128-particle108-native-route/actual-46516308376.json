@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "run": 46516308376,
+  "job": 142192735830,
+  "head": "11582956858291d5356e36c920c0328d67a0ffc4",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15425556782,
+      "name": "gt-fire34-compiled-bundle-safe",
+      "digest": "sha256:43637a69276b794464231681be22e3317ff8a956ba3cab91ac92a8b76a2b662e"
+    }
+  ],
+  "plan_run": 46516308374,
+  "plan_conclusion": "success",
+  "runner_run": 46516308436,
+  "runner_conclusion": "success",
+  "dynamic_numeric_run": 46516308656,
+  "dynamic_numeric_conclusion": "success",
+  "sourcefree_controls_passed": 13,
+  "source_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "direct_uniform_loads": 1,
+    "exact_named_register_calls": 1,
+    "exact_raw_register_reads": 1,
+    "exact_saved_route_fragment_only": true,
+    "exact_source_color_vector_joined": true,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "numeric_comparisons": 16,
+    "numeric_coverage": 185,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_state_dynamic_variants": 1,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "private_aba_source_parity": true,
+    "private_bit_probes": 4,
+    "production": false,
+    "same_dynamic_case_expression_verified": true,
+    "same_export_verified": false,
+    "same_process_numeric_admission": true,
+    "source_lane_categories": {
+      "saved_color": 4
+    },
+    "source_register_joined": true,
+    "source_register_lanes": 4,
+    "source_routes": 2,
+    "status": "FIRE34_PRIVATE_REEMIT_UNITY_STAGED",
+    "validated_compiles": 52,
+    "vertex_semantics_runtime_cause_proven": false,
+    "vertex_stage_binary_matches": 24
+  },
+  "bundle_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "authored_calibration_cases": 2,
+    "black_fire_restored": false,
+    "exact_source_aba": true,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "private_arms": 4,
+    "private_numeric_reference_authenticated": true,
+    "production": false,
+    "same_export_verified": false,
+    "status": "FIRE34_PRIVATE_BUNDLE_STAGED",
+    "unity_compiler_cause_verified": false,
+    "vertex_semantics_runtime_cause_proven": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_editor_pipeline_not_verified": true,
+    "all_modules_vulkan11_validated": true,
+    "alternate_fragment_canonical_parity": true,
+    "android_device": false,
+    "black_fire_restored": false,
+    "calibration_actual_pair_negative_rejected": true,
+    "calibration_case_count": 2,
+    "calibration_complete_coordinate_views": 6,
+    "calibration_full_coordinates_observed": true,
+    "calibration_numeric_members": 8,
+    "calibration_sample_pairs": 6,
+    "calibration_stage_rows": 4,
+    "canonical_aba_all_routes_and_stages": true,
+    "combined_stage_tables": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "compiler_input_identity_rows": 2,
+    "compiler_input_variables": 2,
+    "compiler_metadata_name_count": 4,
+    "compiler_metadata_parameter_blob_present": true,
+    "compiler_metadata_route_bound": true,
+    "compiler_metadata_shared_buffer_bindings": 0,
+    "compiler_metadata_shared_buffers": 2,
+    "compiler_metadata_shared_textures": 0,
+    "compiler_metadata_texture_shared_matches": 0,
+    "compiler_metadata_texture_variant_matches": 1,
+    "compiler_metadata_uniform_member_matches": 1,
+    "compiler_metadata_uniform_shared_binding_matches": 0,
+    "compiler_metadata_uniform_variant_binding_matches": 1,
+    "compiler_metadata_variant_groups": 4,
+    "compiler_metadata_variant_resources": 4,
+    "compiler_named_input_variables": 2,
+    "compiler_sample_identity_rows": 2,
+    "compiler_sample_operations": 1,
+    "compiler_sample_serialized_pair_joined": true,
+    "compiler_source_binding_joined": true,
+    "compiler_uniform_loads": 1,
+    "compiler_uniform_named_member_rows": 0,
+    "compiler_uniform_serialized_member_joined": true,
+    "completed_numeric_comparisons": 24,
+    "completed_numeric_scenarios": 8,
+    "decoded_blob_counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "direct_vs_unity_mismatch_scenarios": 0,
+    "exact_route_stage_population": 16,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "global_index_packing_rule_proven": false,
+    "numeric_coverage": 185,
+    "numeric_scenarios": [
+      {
+        "alpha_index": 0,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 1,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 2,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 3,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 0,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 0,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 0,
+            "coverage": 185,
+            "dynamic_positive_alpha": 0,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 1,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 2,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      },
+      {
+        "alpha_index": 3,
+        "comparisons": {
+          "direct_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "direct_vs_unity_runtime": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          },
+          "unity_runtime_vs_literal": {
+            "alpha_different_pixels": 0,
+            "comparison_positive_alpha": 185,
+            "coverage": 185,
+            "dynamic_positive_alpha": 185,
+            "rgba_within_tolerance": true
+          }
+        },
+        "profile": 1,
+        "residual_runtime_roles": {
+          "direct": 3,
+          "unity": 3
+        }
+      }
+    ],
+    "numeric_status": "OBSERVED_FIRE34_UNITY_SERIALIZED_VULKAN_NUMERIC",
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "production": false,
+    "raw_aba_all_routes_and_stages": true,
+    "same_export_verified": false,
+    "saved_fragment_instruction_census": {
+      "fixed_corrected": {
+        "conditional_operations": 1,
+        "conversion_operations": 0,
+        "extended_operations": 1,
+        "float_arithmetic": 3,
+        "input_loads": 3,
+        "sample_operations": 1,
+        "uniform_loads": 1,
+        "unresolved_loads": 0
+      },
+      "fixed_reemit": {
+        "conditional_operations": 1,
+        "conversion_operations": 0,
+        "extended_operations": 1,
+        "float_arithmetic": 3,
+        "input_loads": 3,
+        "sample_operations": 1,
+        "uniform_loads": 1,
+        "unresolved_loads": 0
+      },
+      "fixed_restored": {
+        "conditional_operations": 1,
+        "conversion_operations": 0,
+        "extended_operations": 1,
+        "float_arithmetic": 3,
+        "input_loads": 3,
+        "sample_operations": 1,
+        "uniform_loads": 1,
+        "unresolved_loads": 0
+      },
+      "fixed_source": {
+        "conditional_operations": 1,
+        "conversion_operations": 0,
+        "extended_operations": 1,
+        "float_arithmetic": 2,
+        "input_loads": 3,
+        "sample_operations": 1,
+        "uniform_loads": 0,
+        "unresolved_loads": 0
+      }
+    },
+    "saved_literal_fragment_canonical_equal": false,
+    "saved_reemit_fragment_canonical_equal": true,
+    "standalone_vulkan_bundle_only": true,
+    "status": "OBSERVED_FIRE34_UNITY_SERIALIZED_VULKAN_PROGRAMS",
+    "synthetic_sample_and_interpolants": true,
+    "unity_compiler_cause_verified": false,
+    "unity_runtime_vs_literal_mismatch_scenarios": 0,
+    "vertex_canonical_parity_all_arms": true,
+    "vertex_semantics_runtime_cause_proven": false
+  }
+}
