@@ -10,6 +10,7 @@ from tools.gt_fire34_same_export import audit as same
 from tools.gt_fire34_reemit_unity import audit as reemit
 from tools.gt_fire34_alpha_numeric import audit as numeric
 from tools.gt_fire34_compiled_bundle import numeric_compare as compiled_numeric
+from tools.gt_fire34_compiled_bundle import parameter_join
 from scripts.gt_runtime_keyword_contract import strict_bundle_route_key
 from scripts.w1_recover_depth_passes import stage_variants
 from scripts.w1_recover_graphics_programs import decoded_platforms,records
@@ -66,7 +67,7 @@ def route_modules(parsed,entries,keyword,decode):
             need(type(idx) is int and 0<=idx<len(entries),"blob_index")
             if idx not in cache:cache[idx]=decode(entries[idx][1])
             ms=[x for x in cache[idx] if x["model"]==stage];need(len(ms)==1,"missing_or_ambiguous_stage")
-            k=(bool(key),stage);x=ms[0]
+            k=(bool(key),stage);x=dict(ms[0],blob_index=idx)
             need(k not in out or out[k]["canonical"]==x["canonical"],"ambiguous_route");out[k]=x
     need(set(out)=={(k,s) for k in (False,True) for s in (0,4)},"route_coverage")
     return out,len(cache),not bool(fragment)
@@ -87,7 +88,7 @@ def census(asm):
 def command(args,data=None):
     p=subprocess.run([str(x) for x in args],input=data,capture_output=True,timeout=40)
     need(p.returncode==0,"private_tool_failed");return p.stdout
-def inspect_bundle(path,packet,decoder):
+def inspect_bundle(path,packet,decoder,*,capture_metadata=False):
     import UnityPy
     raw=same.bounded(path,LIMIT)
     shaders=[o.read_typetree() for o in UnityPy.load(raw).objects if o.type.name=="Shader"]
@@ -110,7 +111,12 @@ def inspect_bundle(path,packet,decoder):
                 command(["spirv-val","--target-env","vulkan1.1",dst])
                 out.append(dict(model=model,canonical=digest(dst.read_bytes()),raw=digest(data),counts=census(asm) if model==4 else {},asm=asm if model==4 else None))
             need(out,"empty_blob");return out
-        return route_modules(shader["m_ParsedForm"],records(segments),packet["keyword"],decode)
+        parsed=shader["m_ParsedForm"];entries=records(segments)
+        results,count,combined=route_modules(parsed,entries,packet["keyword"],decode)
+        if capture_metadata:
+            key=(packet["active"],4)
+            results[key]["private_metadata"]=parameter_join.selected_metadata(parsed,entries,packet["keyword"],packet["active"],results[key]["blob_index"])
+        return results,count,combined
 def compare(results,active):
     need(set(results)==set(NAMES) and type(active) is bool,"case_population")
     a,b,c,l=(results[k] for k in NAMES);key=(active,4)
@@ -134,7 +140,7 @@ def verify(a):
         need(digest(same.bounded(p/(name+".shader"),LIMIT))==src["sha"]==row["sourceSha"]
              and row["errors"]==0 and row["registered"]==2 and row["built"] is True
              and digest(same.bounded(path,LIMIT))==row["bundleSha"],"bundle_receipt")
-        results[name],count,co=inspect_bundle(path,m,a.decoder);blobs.append(count);combined.append(co)
+        results[name],count,co=inspect_bundle(path,m,a.decoder,capture_metadata=name=="fixed_corrected");blobs.append(count);combined.append(co)
     q=dict(status=STATUS,phase="compiled_source_binding_join",standalone_vulkan_bundle_only=True,all_modules_vulkan11_validated=True,
            decoded_blob_counts=blobs,combined_stage_tables=combined,**compare(results,m["active"]),**FALSE)
     try:
@@ -144,7 +150,7 @@ def verify(a):
         compiled_numeric.compare_numeric(a,ref,results,q,q)
         q.update(phase="complete")
     except Exception as e:
-        q.update(status="INCONCLUSIVE",numeric_status="INCONCLUSIVE",numeric_failure_reason=str(e) if str(e) in compiled_numeric.SAFE else "private_failure_"+type(e).__name__)
+        q.update(status="INCONCLUSIVE",numeric_status="INCONCLUSIVE",numeric_failure_reason=str(e) if str(e) in compiled_numeric.SAFE|parameter_join.SAFE else "private_failure_"+type(e).__name__)
     return q
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
@@ -158,7 +164,7 @@ def main():
               "missing_or_ambiguous_stage","ambiguous_route","route_coverage","shader_identity","vulkan_only","module_bounds","module_stage",
               "empty_blob","private_tool_failed","case_population","editor_exit","editor_receipt","bundle_receipt",
               "original_runtime_bundle_unmapped_exact_keyword_set","original_runtime_bundle_keyword_indices_invalid","original_runtime_keyword_scope_unproved"}
-        q=dict(status="INCONCLUSIVE",phase=a.mode,failure_reason=str(e) if str(e) in safe else "private_failure_"+type(e).__name__,**FALSE)
+        q=dict(status="INCONCLUSIVE",phase=a.mode,failure_reason=str(e) if str(e) in safe|parameter_join.SAFE else "private_failure_"+type(e).__name__,**FALSE)
     a.out.write_text(json.dumps(q,sort_keys=True,indent=2)+"\n");print(json.dumps(q,sort_keys=True))
     return 0 if q["status"] in (STATUS,"FIRE34_PRIVATE_BUNDLE_STAGED") else 2
 if __name__=="__main__":raise SystemExit(main())

@@ -3,6 +3,7 @@ from tools.gt_fire34_compiled_bundle.audit import route_modules,compare,census,N
 from tools.gt_fire34_dynamic_numeric.test_audit import FIXTURE
 from tools.gt_fire34_compiled_bundle.numeric_compare import join_inputs,join_uniform,normalize_names,join_sample
 from tools.gt_fire34_alpha_numeric.audit import parse
+from tools.gt_fire34_compiled_bundle.parameter_join import selected_metadata,layout,uniform_identity,sample_identity
 def module(model,id):return dict(model=model,raw=id,canonical=id,counts={})
 def tree():
     rows=[dict(m_KeywordIndices=[],m_BlobIndex=0),dict(m_KeywordIndices=[0],m_BlobIndex=1)]
@@ -50,4 +51,30 @@ class Bundle(unittest.TestCase):
         names={"%7":"Tex","%8":"samplerTex"}
         join_sample(defs,rows,names,dict(texture="Tex",sampler="samplerTex"),{})
         with self.assertRaisesRegex(ValueError,"compiler_sample_identity"):join_sample(defs,rows,names,dict(texture="Tex",sampler="Other"),{})
+    def test_metadata_exact_route_and_blob(self):
+        parsed=tree();p=parsed["m_SubShaders"][0]["m_Passes"][0]
+        p["m_NameIndices"]=[["Color",0],["Block",1],["Tex",2]]
+        p["progVertex"]["m_CommonParameters"]=dict(m_ConstantBufferBindings=[],m_ConstantBuffers=[],m_TextureParams=[])
+        packet=selected_metadata(parsed,data(),"FEATURE",True,1)
+        self.assertEqual(packet["ordinal"],1)
+        self.assertEqual(layout(packet,{})["names"][0],"Color")
+        with self.assertRaisesRegex(ValueError,"compiler_metadata_route"):selected_metadata(parsed,data(),"FEATURE",True,0)
+    def test_stripped_uniform_exact_metadata_no_offset_guess(self):
+        data=dict(names={0:"Color",1:"Block",2:"Wrong"},
+                  common=dict(m_ConstantBufferBindings=[dict(m_Index=2,m_NameIndex=1)],
+                              m_ConstantBuffers=[dict(m_NameIndex=1,m_Size=16,m_VectorParams=[dict(m_Index=0,m_NameIndex=0,m_Type=0,m_Dim=4,m_ArraySize=0)],m_MatrixParams=[],m_StructParams=[])],
+                              m_TextureParams=[]),variant=dict(groups=[],resources=[]))
+        asm=FIXTURE.replace("%18 = OpTypeStruct %17","%18 = OpTypeStruct %2").replace("%13 %14 %15","%13 %14")
+        defs,rows,names,_,_,_=parse(asm);out={}
+        self.assertEqual(join_uniform(defs,rows,names,dict(uniform="Color"),out,lambda:data),0)
+        self.assertTrue(out["compiler_uniform_serialized_member_joined"])
+        for binding,offset,name in ((3,0,"Color"),(2,16,"Color"),(2,0,"Wrong")):
+            with self.assertRaisesRegex(ValueError,"compiler_metadata_uniform_"):uniform_identity(data,binding,offset,name,{})
+        data["variant"]["resources"]=[dict(name="Wrong",kind=1,index=2)]
+        with self.assertRaisesRegex(ValueError,"compiler_metadata_uniform_binding"):uniform_identity(data,2,0,"Color",{})
+    def test_serialized_sample_exact_association(self):
+        data=dict(names={0:"Tex"},common=dict(m_TextureParams=[dict(m_Index=7,m_NameIndex=0,m_SamplerIndex=8)]),variant=dict(resources=[]))
+        out={};sample_identity(data,7,8,"Tex","samplerTex",out);self.assertTrue(out["compiler_sample_serialized_pair_joined"])
+        for t,s in ((6,8),(7,9)):
+            with self.assertRaisesRegex(ValueError,"compiler_metadata_(texture|sampler)_binding"):sample_identity(data,t,s,"Tex","samplerTex",{})
 if __name__=="__main__":unittest.main()

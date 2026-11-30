@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from tools.gt_fire34_alpha_numeric import audit as n
 from tools.gt_fire34_dynamic_numeric import audit as dyn
 from scripts.gt_original_921_cb_layout import bind_constant_buffers
+from tools.gt_fire34_compiled_bundle import parameter_join
 need=n.need
 STATUS="OBSERVED_FIRE34_UNITY_SERIALIZED_VULKAN_NUMERIC"
 SAFE={"compiler_census_drift","compiler_input_identity","compiler_input_population","compiler_input_type",
@@ -102,7 +103,7 @@ def join_inputs(asm,ref,out):
     need(set(found)==set(expected) and len(variables)==len(expected),"compiler_input_population")
     return defs,rows,names,renames
 
-def join_uniform(defs,rows,names,ref,out):
+def join_uniform(defs,rows,names,ref,out,metadata=None):
     loads=[]
     for _,op,a in rows:
         if op!="OpLoad":continue
@@ -121,21 +122,36 @@ def join_uniform(defs,rows,names,ref,out):
     need(op=="OpTypeStruct" and idx<len(members) and members[idx]==typ and dyn.decoration(rows,st,"Offset",idx)==offset,"compiler_uniform_layout")
     member_names=[v[2] for _,op,v in rows if op=="OpMemberName" and len(v)==3 and v[0]==st and v[1]==str(idx)]
     out["compiler_uniform_named_member_rows"]=len(member_names)
-    need(member_names==[ref["uniform"]],"compiler_uniform_identity")
     need(dyn.decoration(rows,root,"DescriptorSet")==0,"uniform_descriptor_set")
+    if member_names:
+        need(member_names==[ref["uniform"]],"compiler_uniform_identity")
+        out["compiler_uniform_debug_member_joined"]=True
+    else:
+        need(metadata is not None,"compiler_uniform_identity")
+        parameter_join.uniform_identity(metadata(),dyn.decoration(rows,root,"Binding"),offset,ref["uniform"],out)
     return offset
 
-def join_sample(defs,rows,names,ref,out):
+def join_sample(defs,rows,names,ref,out,metadata=None):
     samples=[(op,a) for _,op,a in rows if op.startswith("OpImageSample") or op.startswith("OpImageSparseSample")]
     out.update(compiler_sample_operations=len(samples),compiler_sample_identity_rows=0)
     need(len(samples)==1 and samples[0][0] in n.SAMPLES,"compiler_sample_identity")
     op,args=defs[samples[0][1][1]]
     need(op=="OpSampledImage" and len(args)==3,"compiler_sample_identity")
+    roots=[];missing=False
     for ident,want in zip(args[1:],(ref["texture"],ref["sampler"])):
         op,load=defs[ident];need(op=="OpLoad","compiler_sample_identity")
-        root,storage=n.ptr_root(defs,load[1])
-        need(storage=="UniformConstant" and names.get(root)==want,"compiler_sample_identity")
-        out["compiler_sample_identity_rows"]+=1
+        root,storage=n.ptr_root(defs,load[1]);need(storage=="UniformConstant","compiler_sample_identity")
+        symbol=names.get(root)
+        if symbol is None:missing=True
+        else:need(symbol==want,"compiler_sample_identity");out["compiler_sample_identity_rows"]+=1
+        roots.append(root)
+    if missing:
+        need(metadata is not None,"compiler_sample_identity")
+        need(all(dyn.decoration(rows,x,"DescriptorSet")==0 for x in roots),"compiler_metadata_descriptor_set")
+        bindings=[dyn.decoration(rows,x,"Binding") for x in roots]
+        need(len(set(bindings))==2,"compiler_sample_identity")
+        parameter_join.sample_identity(metadata(),*bindings,ref["texture"],ref["sampler"],out)
+        out["compiler_sample_identity_rows"]=2
 
 def normalize_names(asm,rows,names,renames):
     # Diagnostic debug-name aliases are emitted only after an exact private source join.
@@ -157,10 +173,15 @@ def normalize_names(asm,rows,names,renames):
     need(added==set(renames),"compiler_input_identity")
     return "\n".join(lines)+"\n"
 
-def join_actual(asm,ref,out):
+def join_actual(asm,ref,out,private_metadata=None):
     defs,rows,names,renames=join_inputs(asm,ref,out)
-    offset=join_uniform(defs,rows,names,ref,out)
-    join_sample(defs,rows,names,ref,out)
+    cache=[]
+    def metadata():
+        need(private_metadata is not None,"compiler_metadata_route")
+        if not cache:cache.append(parameter_join.layout(private_metadata,out))
+        return cache[0]
+    offset=join_uniform(defs,rows,names,ref,out,metadata)
+    join_sample(defs,rows,names,ref,out,metadata)
     normalized=normalize_names(asm,rows,names,renames)
     _,_,_,counts,actual,_=dyn.external_rows(normalized,expected_inputs(ref),offset)
     need(actual==offset and counts["uniform"]==counts["sample"]==1,"compiler_numeric_reference")
@@ -171,7 +192,8 @@ def compare_numeric(a,ref,results,census,out):
          and census["alternate_fragment_canonical_parity"] and census["saved_reemit_fragment_canonical_equal"],"compiler_census_drift")
     need(ref["runId"]==a.run_id and type(ref["active"]) is bool and len(ref["color"])==4
          and all(math.isfinite(x) for x in ref["color"]),"compiler_numeric_reference")
-    key=(ref["active"],4);unity,offset=join_actual(results["fixed_corrected"][key]["asm"],ref,out)
+    key=(ref["active"],4);selected=results["fixed_corrected"][key]
+    unity,offset=join_actual(selected["asm"],ref,out,selected.get("private_metadata"))
     out.update(compiler_source_binding_joined=True,phase="controlled_serialized_program_numeric")
     expected=expected_inputs(ref);rows=[]
     with TemporaryDirectory(prefix="gt-fire34-private-bundle-numeric-",dir=a.private) as folder:
