@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from tools.gt_fire34_same_export.audit import trace_pointer,trace_observation,trace_material_edge,nonexportable_pointer,compare_values,selected_document,shader_quality,keywords
-from scripts.probe_a13_exported_material_shader_guids import BUILTIN
+from scripts.w1_audit_export_material_shaders import ENGINE
 GUID="1"*32
 def row(cls,key,guid=GUID):
     return dict(class_id=cls,source=dict(owner=key[0],path_id=key[1]),
@@ -45,7 +45,7 @@ class AliasClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"selected_trace_alias"):
             trace_pointer(dict(objects=[r,other]),48,key)
     def test_builtin_alias_is_separate(self):
-        key=("authored.assets",1);g=sorted(BUILTIN)[0]
+        key=("authored.assets",1);g=sorted(ENGINE)[0]
         a=row(48,key,g);b=row(48,(key[0],2),g)
         for r in (a,b):r["export"]["type"]=0
         ptr,_,info=trace_observation(dict(objects=[a,b]),48,key)
@@ -71,3 +71,35 @@ class AliasClassificationTests(unittest.TestCase):
         self.assertEqual(nonexportable_pointer(dict(container_export_pointer_captured=True,container_export=p)),(2800000,GUID,3))
         with self.assertRaisesRegex(ValueError,"nonexportable_pointer_schema"):
             nonexportable_pointer(dict(container_export_pointer_captured=True,container_export=None))
+
+    def test_zero_guid_nonnull_does_not_form_global_alias(self):
+        key=("authored.assets",1);a=row(48,key,"0"*32);b=row(48,(key[0],2),"0"*32)
+        for r in (a,b):r["export"]["type"]=0
+        ptr,_,info=trace_observation(dict(objects=[a,b]),48,key)
+        self.assertEqual(info["destination_category"],"UNRESOLVED_ZERO_GUID")
+        self.assertEqual(info["pointer_source_count"],0)
+        self.assertFalse(info["unique_destination"])
+        self.assertEqual(shader_quality([],ptr),("UNRESOLVED_ZERO_GUID",False))
+        with self.assertRaisesRegex(ValueError,"selected_trace_alias"):
+            trace_pointer(dict(objects=[a]),48,key)
+        m=row(21,("authored.assets",7));m["shader_source"]=a["source"];m["shader_export"]=a["export"]
+        self.assertEqual(trace_material_edge(m,key,ptr),(True,False))
+    def test_null_pointer_is_observation_not_admission(self):
+        key=("authored.assets",1);a=row(28,key,"0"*32)
+        a["export"].update(file_id=0,type=0)
+        ptr,_,info=trace_observation(dict(objects=[a]),28,key)
+        self.assertEqual(info["destination_category"],"NULL_REFERENCE")
+        self.assertEqual(info["trace_count"],1)
+        self.assertFalse(info["unique_destination"])
+        with self.assertRaisesRegex(ValueError,"selected_trace_alias"):
+            trace_pointer(dict(objects=[a]),28,key)
+    def test_unique_builtin_not_custom_admission(self):
+        key=("authored.assets",1);a=row(48,key,sorted(ENGINE)[0]);a["export"]["type"]=0
+        _,_,info=trace_observation(dict(objects=[a]),48,key)
+        self.assertEqual(info["destination_category"],"UNIQUE_BUILTIN")
+        with self.assertRaisesRegex(ValueError,"selected_trace_not_unique_custom"):
+            trace_pointer(dict(objects=[a]),48,key)
+    def test_unresolved_zero_guid_bad_kind_rejected(self):
+        key=("authored.assets",1);a=row(48,key,"0"*32)
+        with self.assertRaisesRegex(ValueError,"zero_guid_pointer_kind"):
+            trace_observation(dict(objects=[a]),48,key)

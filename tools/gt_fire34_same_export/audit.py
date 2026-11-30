@@ -12,7 +12,7 @@ from scripts import b22_verify_material_scalars as scalars
 from scripts.t3_particle108_sameexport_values import normalize_selected_exported_scalar_fields
 from scripts.t3_same_export_material_texenv import combine_same_export
 from scripts.b49_shaderlab_pass_contract import pass_coverage
-from scripts.probe_a13_exported_material_shader_guids import BUILTIN
+from scripts.w1_audit_export_material_shaders import ENGINE
 
 STATUS="OBSERVED_FIRE34_BOUNDED_SAME_EXPORT_GRAPH"
 MAX_FILES=150000
@@ -37,12 +37,21 @@ def trace_observation(trace,cls,key):
               unique_destination=False,destination_category="ABSENT")
     if not hits:return None,None,info
     selected=hits[0];ptr=b05._trace_export(selected)
-    need(ptr[0]>0 and ptr[1]!=ZERO,"selected_trace_pointer")
+    # A13's BUILTIN set contains all-zero GUID as a structural category;
+    # that is NOT proof of a globally resolvable engine resource. A positive
+    # fileID with zero GUID can be local to a containing document. The trace
+    # has no such destination context here. Do not count global aliases or
+    # admit uniqueness, and do not mistake a null pointer for a real target.
+    if ptr[1]==ZERO:
+        need(ptr[2]==0,"zero_guid_pointer_kind")
+        info["destination_category"]="NULL_REFERENCE" if ptr[0]==0 else "UNRESOLVED_ZERO_GUID"
+        return ptr,selected,info
+    need(ptr[0]>0,"selected_trace_pointer")
     same=[r for r in rows if b05._trace_export(r)[:2]==ptr[:2]]
     keys=[b05._trace_source(r) for r in same]
     need(len(keys)==len(set(keys)),"duplicate_alias_source_trace")
     exact=sum(b05._trace_export(r)==ptr for r in same)
-    engine=ptr[1] in BUILTIN
+    engine=ptr[1] in ENGINE
     if engine:
         need(ptr[2]==0,"builtin_pointer_kind")
         category="SHARED_BUILTIN" if len(same)>1 else "UNIQUE_BUILTIN"
@@ -55,8 +64,13 @@ def trace_observation(trace,cls,key):
 
 def trace_pointer(trace,cls,key):
     ptr,_,info=trace_observation(trace,cls,key)
-    if ptr is not None:need(info["unique_destination"],"selected_trace_alias")
+    if ptr is not None:
+        need(info["unique_destination"],"selected_trace_alias")
+        need(info["destination_category"]=="UNIQUE_CUSTOM","selected_trace_not_unique_custom")
     return ptr
+
+def comparable_pointer(ptr):
+    return ptr is not None and ptr[0]>0 and ptr[1]!=ZERO
 
 def trace_material_edge(row,shader_key,shader_ptr):
     if row is None:return False,False
@@ -64,7 +78,7 @@ def trace_material_edge(row,shader_key,shader_ptr):
     if source is None:return False,False
     source_match=b05._trace_source({"source":source})==shader_key
     target=row.get("shader_export")
-    ptr_match=target is not None and shader_ptr is not None and b05._trace_export({"export":target})==shader_ptr
+    ptr_match=target is not None and comparable_pointer(shader_ptr) and b05._trace_export({"export":target})==shader_ptr
     return source_match,ptr_match
 def nonexportable_pointer(row):
     recorded=row.get("container_export_pointer_captured")
@@ -135,7 +149,10 @@ def keywords(mat):
     return set(words)
 def shader_quality(entries,ptr):
     if ptr is None:return "TRACE_ABSENT",False
-    if ptr[1] in BUILTIN:
+    if ptr[1]==ZERO:
+        need(ptr[2]==0,"zero_guid_pointer_kind")
+        return ("NULL_REFERENCE" if ptr[0]==0 else "UNRESOLVED_ZERO_GUID"),False
+    if ptr[1] in ENGINE:
         need(ptr[2]==0,"builtin_pointer_kind");return "BUILTIN_REFERENCE",False
     meta=selected_meta(entries,ptr[1])
     if meta is None:return "CUSTOM_META_ABSENT",False
@@ -164,9 +181,9 @@ def classify(keys,src,slot,uv,project,w1,b02,out):
         out["selected_"+label+"_trace_count"]=info["trace_count"]
         out["selected_"+label+"_destination"]=info
     shader,shader_row=private["shader"];material,material_row=private["material"];texture,texture_row=private["texture"]
-    shader_unique=observations["shader"]["unique_destination"]
-    material_unique=observations["material"]["unique_destination"]
-    texture_unique=observations["texture"]["unique_destination"]
+    shader_unique=observations["shader"]["destination_category"]=="UNIQUE_CUSTOM"
+    material_unique=observations["material"]["destination_category"]=="UNIQUE_CUSTOM"
+    texture_unique=observations["texture"]["destination_category"]=="UNIQUE_CUSTOM"
     source_edge,target_edge=trace_material_edge(material_row,keys[0],shader)
     out.update(phase="shader",trace_material_shader_source_identity_matches=source_edge,
                trace_material_shader_export_pointer_equals_selected_shader=target_edge,
@@ -174,7 +191,7 @@ def classify(keys,src,slot,uv,project,w1,b02,out):
     status,text_present=shader_quality(entries,shader)
     out.update(export_shader_status=status,selected_shader_text_present=text_present,
                shader_text_exclusively_attributed_to_source=shader_unique and text_present,
-               selected_shader_shared_destination=shader is not None and not shader_unique)
+               selected_shader_shared_destination=observations["shader"]["destination_category"] in ("SHARED_CUSTOM","SHARED_BUILTIN"))
     # Nonexportable records are optional; absence means unknown, not loss.
     skipped=b02.get("nonexportable_texture_sources",[])
     need(type(skipped) is list and all(type(row) is dict for row in skipped),"nonexportable_schema")
@@ -195,7 +212,7 @@ def classify(keys,src,slot,uv,project,w1,b02,out):
     shader_ptr=b05._export_pointer(doc["m_Shader"])
     slots=b05.normalize_texenvs(doc["m_SavedProperties"]["m_TexEnvs"],exported=True)
     out.update(selected_material_document_observed=True,material_document_identity_unresolved=False,
-               observed_material_shader_pointer_equals_selected_trace=shader is not None and shader_ptr==shader,
+               observed_material_shader_pointer_equals_selected_trace=comparable_pointer(shader) and shader_ptr==shader,
                source_shader_pptr_matches_same_export_trace=shader_unique and shader is not None and shader_ptr==shader and source_edge and target_edge,
                exported_texture_slot_count=len(slots),exact_source_texture_slot_present=slot in slots,
                source_saved_keyword_set_matches=keywords(src)==keywords(doc))
@@ -205,9 +222,9 @@ def classify(keys,src,slot,uv,project,w1,b02,out):
         ptr,actual_uv=slots[slot]
         out.update(source_texture_uv_matches=actual_uv is not None and tuple(floatbits(x) for x in uv)==tuple(floatbits(x) for x in actual_uv),
                    exported_selected_texture_slot_nonnull=ptr[0]>0,
-                   observed_material_texture_pointer_equals_selected_trace=texture is not None and ptr==texture,
+                   observed_material_texture_pointer_equals_selected_trace=comparable_pointer(texture) and ptr==texture,
                    source_texture_pptr_matches_same_export_trace=texture_unique and texture is not None and ptr==texture,
-                   observed_material_texture_pointer_equals_nonexportable_container=skipped_ptr is not None and ptr==skipped_ptr)
+                   observed_material_texture_pointer_equals_nonexportable_container=comparable_pointer(skipped_ptr) and ptr==skipped_ptr)
     out.update(status=STATUS,phase="complete")
 def run(a,out):
     data={}
@@ -234,7 +251,8 @@ def main():
               "material_document","selected_material_document","keyword_schema","builtin_pointer_kind","shader_meta_kind",
               "unsafe_export_assets","nonexportable_schema","duplicate_nonexportable_trace","material_pointer_kind",
               "prior_saved_property_count_drift","duplicate_source_admission","source_admission",
-              "duplicate_alias_source_trace","custom_pointer_kind","nonexportable_pointer_schema","texture_trace_exportability_conflict"}
+              "duplicate_alias_source_trace","custom_pointer_kind","nonexportable_pointer_schema","texture_trace_exportability_conflict",
+              "zero_guid_pointer_kind","selected_trace_not_unique_custom"}
         out.update(status="INCONCLUSIVE",failure_reason=str(exc) if str(exc) in safe else "unclassified_"+type(exc).__name__)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print(json.dumps(out,sort_keys=True))
     return 0 if out["status"]==STATUS else 2
