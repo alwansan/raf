@@ -34,7 +34,7 @@ def numeric_gate(comparisons,coverage):
     need(any(q["direct_vs_reemit_runtime"]["dynamic_positive_alpha"]>0 for q in comparisons)
          and any(q["direct_vs_reemit_runtime"]["dynamic_positive_alpha"]==0 for q in comparisons),"reemit_numeric_discrimination")
 
-def run(a,out):
+def run(a,out,*,admit=None):
     saved={}
     def identity(s,m,t,material,slot,uv):saved.update(keywords=n.link.saved_keywords(material),material=material)
     shader,slot=n.select_shader(a.original,a.manifest,admit_identity=identity)
@@ -118,6 +118,8 @@ def run(a,out):
                     out.update(completed_scenarios=len(rows),scenarios=rows)
         coverage=rows[0]["comparisons"]["direct_vs_reemit_runtime"]["coverage"]
         numeric_gate([q["comparisons"] for q in rows],coverage)
+        # In-process private handoff only after actual numeric admission.
+        if admit is not None:admit(active,named,reemit)
         out.update(status=STATUS,phase="complete",completed_raster_comparisons=16,completed_scenarios=8,
                    source_derived_reemit=True,source_color_register_joined=True,retains_runtime_uniform_loads=True,
                    numeric_coverage=coverage,numeric_rgba_mismatches=0,numeric_alpha_mismatches=0,
