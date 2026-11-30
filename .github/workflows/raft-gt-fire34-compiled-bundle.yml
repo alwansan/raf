@@ -69,7 +69,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0
           bash -n tools/gt_fire34_compiled_bundle/private-editor.sh
-          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/test_audit.py
+          python3 -m py_compile tools/gt_fire34_compiled_bundle/audit.py tools/gt_fire34_compiled_bundle/numeric_compare.py tools/gt_fire34_compiled_bundle/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_compiled_bundle -p 'test_*.py' -v
           python3 -m py_compile tools/gt_fire34_reemit_unity/audit.py tools/gt_fire34_reemit_unity/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_reemit_unity -p 'test_*.py' -v
@@ -361,7 +361,7 @@ jobs:
           if [ "$UNITY_OUTCOME" = success ]; then code=0; fi
           python3 -B -m tools.gt_fire34_compiled_bundle.audit verify \
             --private gt-fire34-unity-private --run-id "$GT_FIRE_RUN_ID" --exit-code "$code" \
-            --decoder "$RUNNER_TEMP/gt-fire34-bundle-smolv/decode" \
+            --decoder "$RUNNER_TEMP/gt-fire34-bundle-smolv/decode" --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" \
             --out "$RUNNER_TEMP/gt-fire34-compiled-bundle-safe.json"
       - name: Upload only anonymous aggregate classification
         if: always()
