@@ -1,0 +1,99 @@
+{
+  "XAPK": false,
+  "android_device": false,
+  "authenticated_payload_bytes": 1392,
+  "black_fire_restored": false,
+  "complete_image_size_matches": true,
+  "declared_mips": 6,
+  "full_mip_chain_verified": true,
+  "independent_top_alpha_counts_match": true,
+  "mip_alpha": [
+    {
+      "alpha_opaque": 117,
+      "alpha_partial": 542,
+      "alpha_zero": 365,
+      "level": 0,
+      "payload_bytes": 1024,
+      "texels": 1024,
+      "transparent_nonblack_rgb": 365
+    },
+    {
+      "alpha_opaque": 32,
+      "alpha_partial": 122,
+      "alpha_zero": 102,
+      "level": 1,
+      "payload_bytes": 256,
+      "texels": 256,
+      "transparent_nonblack_rgb": 102
+    },
+    {
+      "alpha_opaque": 11,
+      "alpha_partial": 23,
+      "alpha_zero": 30,
+      "level": 2,
+      "payload_bytes": 64,
+      "texels": 64,
+      "transparent_nonblack_rgb": 30
+    },
+    {
+      "alpha_opaque": 0,
+      "alpha_partial": 12,
+      "alpha_zero": 4,
+      "level": 3,
+      "payload_bytes": 16,
+      "texels": 16,
+      "transparent_nonblack_rgb": 4
+    },
+    {
+      "alpha_opaque": 0,
+      "alpha_partial": 4,
+      "alpha_zero": 0,
+      "level": 4,
+      "payload_bytes": 16,
+      "texels": 4,
+      "transparent_nonblack_rgb": 0
+    },
+    {
+      "alpha_opaque": 0,
+      "alpha_partial": 1,
+      "alpha_zero": 0,
+      "level": 5,
+      "payload_bytes": 16,
+      "texels": 1,
+      "transparent_nonblack_rgb": 0
+    }
+  ],
+  "mip_layout_status": "complete",
+  "original_game_runtime_verified": false,
+  "original_identifiers_exported": false,
+  "original_payload_exported": false,
+  "phase": "complete",
+  "production": false,
+  "provider_acquisition_mode": "ordered_split_same_read_sha_range",
+  "provider_bytes": 1779131136,
+  "provider_exceeds_full_stage_budget": true,
+  "provider_range_within_manifest": true,
+  "requested_texture_bytes": 1392,
+  "same_export_verified": false,
+  "source_material_links": 1,
+  "source_stream_provider_sha_verified": true,
+  "source_texture_links": 1,
+  "source_top_alpha_observed": true,
+  "status": "OBSERVED_FIRE34_ORIGINAL_STREAM_AND_ALPHA",
+  "texture_format": 12,
+  "top_alpha": {
+    "alpha_opaque": 117,
+    "alpha_partial": 542,
+    "alpha_zero": 365,
+    "texels": 1024,
+    "transparent_nonblack_rgb": 365
+  },
+  "unity_gpu_verified": false,
+  "run": 46447867108,
+  "job": 141950025142,
+  "head": "692488bcf08cc497db0c4ea5da51d4718e92d4e0",
+  "plan_run": 46447867158,
+  "plan_conclusion": "success",
+  "synthetic_controls_passed": 8,
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps"
+}
