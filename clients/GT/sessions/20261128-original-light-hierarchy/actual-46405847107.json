@@ -1,0 +1,382 @@
+{
+  "run": 46405847107,
+  "job": 141803854678,
+  "head": "dadf36ee6d8773e8b6f4c29331c25d2ea4802e41",
+  "conclusion": "success",
+  "plan_run": 46405846948,
+  "plan_conclusion": "success",
+  "runner_run": 46405846966,
+  "runner_conclusion": "success",
+  "artifact_id": 15372550682,
+  "artifact_digest": "sha256:bb3de7b2a8cb8b9c0cb430ec58a627b18fe4cf822f3a0ef56d938a90f4a6f8dd",
+  "artifact_digest_independently_verified": false,
+  "synthetic_controls_passed": 8,
+  "prior_controls_passed": 62,
+  "evidence_source": "official aggregate log, job steps and artifact metadata",
+  "stage": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "authored_receiver_only": true,
+    "current_meta_sha256": "50a66224d5067d89db3a3f1b0d76e3c65c70b8ed943c8e562e34fd862907b027",
+    "current_same_instance_commitment_sha256": "e2546f2bfeb451070a2026b50dd0a57eb61a4e2597ab701836f0a5f861b45779",
+    "current_scene_sha256": "b704b9343e23bc52e1ef1cc0b062286806174e1ea91dff3777d510d7b247cddd",
+    "draw_stage_status": "PASS_LEVEL30_SOURCE_LIGHT_DRAW_STAGED",
+    "expected_activation_categories": {
+      "disabled_active_hierarchy": 1,
+      "enabled_active_hierarchy": 106
+    },
+    "expected_editor_checks": 17585,
+    "expected_nonuniform_light_chains": 10,
+    "expected_world_rows": 291,
+    "extended_field_contract_count": 16,
+    "extended_required_field_count": 10,
+    "extended_source_export_observations": {
+      "active_source_shadow_type_population": {
+        "0": 105,
+        "2": 1
+      },
+      "all_source_export_drift": 0,
+      "cookie_pointer_observations": {
+        "equal_null": 107
+      },
+      "fields": {
+        "bounce_intensity": {
+          "equal": 107
+        },
+        "color_temperature": {
+          "equal": 107
+        },
+        "cookie_size": {
+          "equal": 107
+        },
+        "culling_mask": {
+          "equal": 107
+        },
+        "inner_spot_angle": {
+          "equal": 107
+        },
+        "lightmap_bake_type": {
+          "equal": 107
+        },
+        "render_mode": {
+          "equal": 107
+        },
+        "shadow_bias": {
+          "equal": 107
+        },
+        "shadow_custom_resolution": {
+          "equal": 107
+        },
+        "shadow_near_plane": {
+          "equal": 107
+        },
+        "shadow_normal_bias": {
+          "equal": 107
+        },
+        "shadow_resolution": {
+          "equal": 107
+        },
+        "shadow_strength": {
+          "equal": 107
+        },
+        "shadow_type": {
+          "equal": 107
+        },
+        "spot_angle": {
+          "equal": 107
+        },
+        "use_color_temperature": {
+          "equal": 107
+        }
+      },
+      "optional_source_export_equal": 642,
+      "optional_source_export_unknown": 0,
+      "required_source_export_equal": 1070,
+      "required_source_export_expected": 1070,
+      "source_shadow_type_population": {
+        "0": 106,
+        "2": 1
+      }
+    },
+    "full_scene_provider_closure_proven": false,
+    "original_game_runtime_verified": false,
+    "original_scene_dependencies_complete": false,
+    "phase": "complete",
+    "planned_captures": 20,
+    "planned_views": 2,
+    "player_built": false,
+    "private_scene_withheld_before_guard": true,
+    "production": false,
+    "same_export_checks": 12254,
+    "same_imported_light_component_required": true,
+    "selected_light_count": 107,
+    "selected_objects": 4933,
+    "selected_original_shadow_lights": 1,
+    "source_scene_sha256": "53eb88c75c3a7d63333536e26b199dbfdcfd5ba8fb656ce843f24e45c3d9c94f",
+    "status": "PASS_LEVEL30_LIGHT_STAGED"
+  },
+  "extended": {
+    "Unity_import_verified": true,
+    "XAPK": false,
+    "actual_editor_drift": 0,
+    "actual_extended_field_observations": 1712,
+    "actual_original_shadow_pixels_verified": false,
+    "actual_required_editor_equal": 1070,
+    "actual_required_editor_expected": 1070,
+    "actual_shadow_pixels_verified": false,
+    "actual_source_backed_light_components": 107,
+    "device_pixels_proven": false,
+    "editor_cookie_pointer_observations": {
+      "source_export_editor_null_equal": 107
+    },
+    "editor_fields": {
+      "bounce_intensity": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "color_temperature": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "cookie_size": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "culling_mask": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "inner_spot_angle": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "lightmap_bake_type": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "render_mode": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_bias": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_custom_resolution": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_near_plane": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_normal_bias": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_resolution": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_strength": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "shadow_type": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "spot_angle": {
+        "export_equal": 107,
+        "source_equal": 107
+      },
+      "use_color_temperature": {
+        "export_equal": 107,
+        "source_equal": 107
+      }
+    },
+    "extended_required_light_settings_verified": true,
+    "hierarchy_status": "PASS_LEVEL30_LIGHT_SAME_INSTANCE_EDITOR",
+    "nonnull_cookie_identity_verified": false,
+    "optional_editor_unknown": 0,
+    "optional_missing_fields_not_admitted": true,
+    "original_game_runtime_verified": false,
+    "original_identifiers_or_values_exported": false,
+    "phase": "complete",
+    "player_built": false,
+    "production": false,
+    "rendered_shadow_effect_verified": false,
+    "same_scene_meta_unchanged": true,
+    "source_export": {
+      "active_source_shadow_type_population": {
+        "0": 105,
+        "2": 1
+      },
+      "all_source_export_drift": 0,
+      "cookie_pointer_observations": {
+        "equal_null": 107
+      },
+      "fields": {
+        "bounce_intensity": {
+          "equal": 107
+        },
+        "color_temperature": {
+          "equal": 107
+        },
+        "cookie_size": {
+          "equal": 107
+        },
+        "culling_mask": {
+          "equal": 107
+        },
+        "inner_spot_angle": {
+          "equal": 107
+        },
+        "lightmap_bake_type": {
+          "equal": 107
+        },
+        "render_mode": {
+          "equal": 107
+        },
+        "shadow_bias": {
+          "equal": 107
+        },
+        "shadow_custom_resolution": {
+          "equal": 107
+        },
+        "shadow_near_plane": {
+          "equal": 107
+        },
+        "shadow_normal_bias": {
+          "equal": 107
+        },
+        "shadow_resolution": {
+          "equal": 107
+        },
+        "shadow_strength": {
+          "equal": 107
+        },
+        "shadow_type": {
+          "equal": 107
+        },
+        "spot_angle": {
+          "equal": 107
+        },
+        "use_color_temperature": {
+          "equal": 107
+        }
+      },
+      "optional_source_export_equal": 642,
+      "optional_source_export_unknown": 0,
+      "required_source_export_equal": 1070,
+      "required_source_export_expected": 1070,
+      "source_shadow_type_population": {
+        "0": 106,
+        "2": 1
+      }
+    },
+    "source_shadow_population_is_serialized_only": true,
+    "status": "PASS_LEVEL30_EXTENDED_LIGHT_SETTINGS"
+  },
+  "Unity_import_verified": true,
+  "XAPK": false,
+  "actual_source_light_shadow_effect_verified": true,
+  "authored_fixture_only": true,
+  "backend": "Vulkan",
+  "calibrated_views": 2,
+  "captures": 20,
+  "color_space": "Gamma",
+  "device_pixels_proven": false,
+  "editor_phase": "complete",
+  "extended_status": "PASS_LEVEL30_EXTENDED_LIGHT_SETTINGS",
+  "isolated_lights": 105,
+  "isolated_other_components": 6,
+  "isolated_renderers": 19314,
+  "original_game_runtime_verified": false,
+  "original_identifiers_or_values_exported": false,
+  "original_pixels_exported": false,
+  "original_scene_meta_unchanged": true,
+  "phase": "complete",
+  "production": false,
+  "rendered_original_scene_shadow_verified": false,
+  "restored_global_settings": true,
+  "restored_isolation": true,
+  "restored_source_component": true,
+  "restored_source_transform": true,
+  "source_component_identity": true,
+  "source_direct_views": 2,
+  "source_geometry_original": false,
+  "source_light_component_used_not_clone": true,
+  "source_material_original": false,
+  "source_shadow_effect_views": 2,
+  "source_shadow_type_preserved": true,
+  "source_transform_preserved": true,
+  "source_zero_exact_views": 0,
+  "status": "OBSERVED_SOURCE_LIGHT_SHADOW_RECEIVER_EFFECT",
+  "views": [
+    {
+      "background_exact": true,
+      "calibration_pass": true,
+      "control_direct": {
+        "decreased": 0,
+        "exact_changed": 8464,
+        "increased": 8464
+      },
+      "control_repeat_exact": true,
+      "control_shadow": {
+        "decreased": 648,
+        "exact_changed": 648,
+        "increased": 0
+      },
+      "dark_repeat_exact": true,
+      "receiver_pixels": 8464,
+      "source_direct": {
+        "decreased": 0,
+        "exact_changed": 8464,
+        "increased": 8464
+      },
+      "source_restored_exact": true,
+      "source_shadow": {
+        "decreased": 1596,
+        "exact_changed": 1600,
+        "increased": 0
+      },
+      "source_shadow_effect": true,
+      "source_shadow_zero_exact": false,
+      "source_unoccluded_equals_no_shadow": true,
+      "view": 0
+    },
+    {
+      "background_exact": true,
+      "calibration_pass": true,
+      "control_direct": {
+        "decreased": 0,
+        "exact_changed": 8278,
+        "increased": 8278
+      },
+      "control_repeat_exact": true,
+      "control_shadow": {
+        "decreased": 648,
+        "exact_changed": 648,
+        "increased": 0
+      },
+      "dark_repeat_exact": true,
+      "receiver_pixels": 8278,
+      "source_direct": {
+        "decreased": 0,
+        "exact_changed": 8278,
+        "increased": 8278
+      },
+      "source_restored_exact": true,
+      "source_shadow": {
+        "decreased": 1593,
+        "exact_changed": 1600,
+        "increased": 0
+      },
+      "source_shadow_effect": true,
+      "source_shadow_zero_exact": false,
+      "source_unoccluded_equals_no_shadow": true,
+      "view": 1
+    }
+  ]
+}
