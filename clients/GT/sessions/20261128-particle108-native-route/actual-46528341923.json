@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "run": 46528341923,
+  "job": 142235301788,
+  "head": "770715c03af51c1cae71121362f1075e4811b87b",
+  "conclusion": "success",
+  "artifact": {
+    "id": 15431830194,
+    "name": "gt-fire34-sample-inputs-safe",
+    "digest": "sha256:876cf5da3c1413e24eee10cd08b9a12dfa7543ab676e5e0cf4e971d52effd3eb",
+    "size_in_bytes": 6699
+  },
+  "plan_run": 46528341829,
+  "plan_conclusion": "failure",
+  "plan_failure_reason": "unsafe_or_oversized_plan_document",
+  "runner_run": 46528341819,
+  "runner_conclusion": "success",
+  "sourcefree_controls_passed": 9,
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps",
+  "source_stage": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "coordinate_or_lod_cause_verified": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "prepare",
+    "private_passthroughs": 2,
+    "private_taps": 12,
+    "private_variants": 18,
+    "production": false,
+    "same_export_verified": false,
+    "sample_method": "Sample",
+    "source_numeric_admission": true,
+    "source_numeric_comparisons": 16,
+    "status": "FIRE34_PRIVATE_SAMPLE_INPUTS_STAGED",
+    "validated_compiles": 72,
+    "vertex_semantics_runtime_cause_proven": false,
+    "vertex_stage_binary_matches": 34
+  },
+  "transfer_stage": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "coordinate_or_lod_cause_verified": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "transfer",
+    "private_variants": 18,
+    "production": false,
+    "same_export_verified": false,
+    "status": "FIRE34_PRIVATE_SAMPLE_INPUTS_TRANSFERRED",
+    "vertex_semantics_runtime_cause_proven": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "all_taps_preserved_observed_output_alpha": true,
+    "android_device": false,
+    "black_fire_restored": false,
+    "both_pass_through_arms_match": true,
+    "coordinate_difference_observed": true,
+    "coordinate_or_lod_cause_verified": false,
+    "exact_same_export_material_retained": true,
+    "explicit_lod_or_bias_not_measured": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "gradient_difference_observed": true,
+    "gradient_measurement_kind": "coordinate_derivative_diagnostic",
+    "material_getter_readback_stable": true,
+    "measured_inputs_are_instrumented_diagnostic_observations": true,
+    "measured_sample_arguments": true,
+    "measured_stimuli": 3,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": true,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "production": false,
+    "restored_neutral_pixel_parity": true,
+    "rollback_pixel_parity": true,
+    "same_export_verified": false,
+    "sample_alpha_difference_observed": true,
+    "sample_method": "Sample",
+    "saved_keyword_diagnostic_route_matches": true,
+    "status": "OBSERVED_FIRE34_EXACT_SAMPLE_ARGUMENTS",
+    "stimuli": {
+      "alpha": {
+        "dynamic_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "dynamic_output_positive_pixels": 0,
+        "dynamic_sample_positive_pixels": 0,
+        "dynamic_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "literal_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "literal_output_positive_pixels": 372,
+        "literal_sample_positive_pixels": 378,
+        "literal_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "paired_argument_census": {
+          "coord": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "dx": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "dy": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "input0": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "input1": {
+            "bit_changed_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 385,
+            "tolerance_changed_pixels": 378
+          }
+        }
+      },
+      "uv": {
+        "dynamic_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "dynamic_output_positive_pixels": 0,
+        "dynamic_sample_positive_pixels": 0,
+        "dynamic_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "literal_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "literal_output_positive_pixels": 484,
+        "literal_sample_positive_pixels": 484,
+        "literal_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "paired_argument_census": {
+          "coord": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "dx": {
+            "bit_changed_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "dy": {
+            "bit_changed_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "input0": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "input1": {
+            "bit_changed_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "white": {
+        "dynamic_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "dynamic_output_positive_pixels": 0,
+        "dynamic_sample_positive_pixels": 0,
+        "dynamic_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "literal_coordinate_vs_input_xy": {
+          "bit_changed_pixels": 0,
+          "tolerance_changed_pixels": 0
+        },
+        "literal_output_positive_pixels": 382,
+        "literal_sample_positive_pixels": 378,
+        "literal_tap_stats": {
+          "all_sample_argument_taps_agree_with_independent_sample_alpha": true,
+          "all_taps_preserved_observed_output_alpha": true,
+          "coverage": 484,
+          "sample_alpha_bit_disagreements": 0
+        },
+        "paired_argument_census": {
+          "coord": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "dx": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "dy": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "input0": {
+            "bit_changed_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "input1": {
+            "bit_changed_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 385,
+            "tolerance_changed_pixels": 378
+          }
+        }
+      }
+    },
+    "vertex_semantics_runtime_cause_proven": false
+  }
+}
