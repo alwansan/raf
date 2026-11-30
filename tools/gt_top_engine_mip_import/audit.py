@@ -29,8 +29,12 @@ def decode(raw,w,h,fmt):
     need(len(raw)==mip.layout(w,h,1,fmt)[0][3],"decode_extent")
     code=mip.FORMATS[fmt][1]
     header=(b"DDS "+struct.pack("<7I",124,0x00081007,h,w,len(raw),0,1)+bytes(44)
-        +struct.pack("<8I",32,4,int.from_bytes(code,"little"),0,0,0,0)+struct.pack("<5I",0x1000,0,0,0,0))
-    with Image.open(BytesIO(header+raw)) as im:return im.convert("RGBA").copy()
+        +struct.pack("<8I",32,4,int.from_bytes(code,"little"),0,0,0,0,0)+struct.pack("<5I",0x1000,0,0,0,0))
+    need(len(header)==128,"dds_header_extent")
+    with Image.open(BytesIO(header+raw)) as im:
+        rgba=im.convert("RGBA")
+        need(rgba.size==(w,h),"decoded_mip_geometry")
+        return rgba.copy()
 def reference(raw,w,h,n,fmt):
     rows=mip.layout(w,h,n,fmt);need(len(raw)==sum(r[3] for r in rows),"source_chain_extent")
     out=[]

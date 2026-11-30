@@ -1,0 +1,50 @@
+{
+  "run": 46362646620,
+  "job": 141661116072,
+  "head": "451f8666e69a3f32965c78d994094e55716340b4",
+  "conclusion": "failure",
+  "phase": "source_free_controls",
+  "focused_controls": 8,
+  "passed_controls": 6,
+  "error_controls": 2,
+  "failed_tests": [
+    "test_calibration_asymmetric_and_mip_specific",
+    "test_native_raw_identity"
+  ],
+  "verified_log_error": "struct.error: pack expected 8 items for packing (got 7)",
+  "cause": "DDS_PIXELFORMAT_missing_one_mask_field",
+  "prior_same_failure": {
+    "run": 46362617598,
+    "job": 141660970754,
+    "head": "d20a96bb3b705959340e73eeca0281abc83bccaa",
+    "conclusion": "failure",
+    "same_error_verified": true
+  },
+  "plan_guard": {
+    "run": 46362617594,
+    "head": "d20a96bb3b705959340e73eeca0281abc83bccaa",
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46362617495,
+    "head": "d20a96bb3b705959340e73eeca0281abc83bccaa",
+    "conclusion": "success"
+  },
+  "source_stage_executed": false,
+  "export_executed": false,
+  "editor_executed": false,
+  "artifact_count": 0,
+  "original_source_prior_proof_preserved": true,
+  "original_lower_mip_import_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false,
+  "corrective_action": "complete_DDS_PIXELFORMAT_128_byte_header_check_and_known_block_geometry_regressions",
+  "local_isolated_source_free_function_harness": {
+    "pillow": "12.3.0",
+    "tests": 10,
+    "passed": 10,
+    "complete_checkout_verified": false
+  }
+}

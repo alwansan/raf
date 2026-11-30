@@ -26,4 +26,17 @@ class Controls(unittest.TestCase):
         with self.assertRaises(a.Failure):a.raw_match([float("nan"),0,0,0],[0,0,0,0],False)
     def test_missing_readback(self):
         with self.assertRaises(a.Failure):a.diff([],[])
+    def test_known_dds_bc1_bc3_block(self):
+        import struct
+        color=struct.pack("<HHI",0xf800,0,0)
+        self.assertEqual(a.decode(color,4,4,10).getpixel((3,3)),(255,0,0,255))
+        self.assertEqual(a.decode(bytes([47,0])+bytes(6)+color,4,4,12).getpixel((3,3)),(255,0,0,47))
+    def test_rectangular_and_truncated_dds(self):
+        import struct
+        r=struct.pack("<HHI",0xf800,0,0);g=struct.pack("<HHI",0x07e0,0,0)
+        img=a.decode(r+g,7,3,10)
+        self.assertEqual(img.size,(7,3))
+        self.assertEqual(img.getpixel((0,2)),(255,0,0,255))
+        self.assertEqual(img.getpixel((6,2)),(0,255,0,255))
+        with self.assertRaisesRegex(a.Failure,"decode_extent"):a.decode(r+g[:-1],7,3,10)
 if __name__=="__main__":unittest.main()
