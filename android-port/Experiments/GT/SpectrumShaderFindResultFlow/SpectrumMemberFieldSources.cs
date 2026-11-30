@@ -7,7 +7,8 @@ internal static class SpectrumMemberFieldSources
     internal sealed record FieldRow(int Group,string TypeKind,bool Static,bool Readonly,bool MetadataConstant,
         int Reads,int Stores,int ConstructorStores,int StaticConstructorStores,int MethodStores,int AddressSites,
         int ObservedInt32Stores,int FiniteInt32Stores,int AllocationMethodStores,int AllocationDimensionTraces,
-        int AllocationGetterDimensionTraces,Dictionary<string,int> Int32StoreOrigins);
+        int AllocationGetterDimensionTraces,Dictionary<string,int> Int32StoreOrigins,
+        SpectrumMemberArgumentSources.Report[] ArgumentWriterTraces);
     internal sealed record Report(string Status,PathRow[] ElementPaths,int? DestinationGroup,FieldRow[] Fields,
         int AllocationSites,int DimensionOperands,int ObservedDimensionTraces,int PartialDimensionTraces,
         int DimensionTracesWithOwnCalls,int DimensionTracesWithUnresolvedDispatch,int DimensionTracesWithOtherOwnBodies,
@@ -76,6 +77,8 @@ internal static class SpectrumMemberFieldSources
         var reads=new int[n];var stores=new int[n];var ctor=new int[n];var cctor=new int[n];
         var addresses=new int[n];var observed=new int[n];var finite=new int[n];var allocWrites=new int[n];var refs=new int[n];
         var getters=new int[n];var storeOrigins=Enumerable.Range(0,n).Select(_=>new Dictionary<string,int>()).ToArray();
+        var writerTraces=Enumerable.Range(0,n).Select(_=>new List<SpectrumMemberArgumentSources.Report>()).ToArray();
+        var callerIndex=new SpectrumMemberArgumentSources.Index(methods);
         foreach(var m in methods)foreach(var ins in m.Body.Instructions){
             if(ins.OpCode.Code is not(Code.Ldfld or Code.Ldsfld or Code.Stfld or Code.Stsfld or Code.Ldflda or Code.Ldsflda)||
                 ins.Operand is not FieldReference fr||Own(fr,m.Module) is not FieldDefinition f||!lookup.TryGetValue(f,out int g))continue;
@@ -91,6 +94,8 @@ internal static class SpectrumMemberFieldSources
             if(Observed(q.Status)&&q.Operands.Length==1){
                 observed[g]++;if(q.Operands[0].Values.Length>0)finite[g]++;
                 string origin=q.Operands[0].Origin;storeOrigins[g][origin]=storeOrigins[g].GetValueOrDefault(origin)+1;
+                if(origin=="numeric_argument"&&writerTraces[g].Count<16)
+                    writerTraces[g].Add(callerIndex.Inspect(m,q.Operands[0].ArgumentIndex,core));
             }
         }
         int dimensions=0,done=0,partial=0,ownCalls=0,unresolvedDispatch=0,otherBodies=0;
@@ -139,7 +144,7 @@ internal static class SpectrumMemberFieldSources
             }
         }
         var rows=groups.Select((f,j)=>new FieldRow(j+1,SpectrumMemberNumericCallFlow.Kind(f.FieldType),f.IsStatic,f.IsInitOnly,f.HasConstant,
-            reads[j],stores[j],ctor[j],cctor[j],stores[j]-ctor[j]-cctor[j],addresses[j],observed[j],finite[j],allocWrites[j],refs[j],getters[j],storeOrigins[j])).ToArray();
+            reads[j],stores[j],ctor[j],cctor[j],stores[j]-ctor[j]-cctor[j],addresses[j],observed[j],finite[j],allocWrites[j],refs[j],getters[j],storeOrigins[j],writerTraces[j].ToArray())).ToArray();
         return new(allocations.Length>32?"allocation_budget":"observed_declaration_census",paths.ToArray(),dest,rows,
             Math.Min(allocations.Length,32),dimensions,done,partial,ownCalls,unresolvedDispatch,otherBodies,false,false,false,false);
     }
@@ -183,6 +188,7 @@ internal static class SpectrumMemberFieldSources
             linked.Fields[0].Int32StoreOrigins.Values.Sum()!=1||linked.Fields[1].AllocationGetterDimensionTraces!=0||
             linked.DimensionTracesWithUnresolvedDispatch!=0||linked.DimensionTracesWithOtherOwnBodies!=0)
             throw new InvalidOperationException("member_field_getter_join_control");
+        SpectrumMemberArgumentSources.SelfTest();
         Console.WriteLine("GT_MEMBER_FIELD_SOURCES_CONTROLS_PASS");
     }
 }

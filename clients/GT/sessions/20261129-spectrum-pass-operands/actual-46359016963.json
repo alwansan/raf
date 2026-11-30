@@ -1,0 +1,96 @@
+{
+  "run_id": 46359016963,
+  "execution_head": "ec153c8b7e01bb5eb1e14af7dbd2767bcd80207e",
+  "job": 141649678254,
+  "conclusion": "success_diagnostic_exact_getter_declaration_link",
+  "artifact_id": 15349133470,
+  "artifact_zip_sha256": "c5f2ff3ea5d0ba74b56afe9f682132440380e758bdfa4a50cb10a5974794b78d",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46359016997,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46359017050,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46359016985,
+    "conclusion": "success"
+  },
+  "field_census": {
+    "element_paths": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      []
+    ],
+    "destination_group": 4,
+    "groups": [
+      {
+        "group": 1,
+        "kind": "int32",
+        "stores": 2,
+        "constructor_stores": 1,
+        "method_stores": 1,
+        "store_origins": {
+          "constant": 1,
+          "numeric_argument": 1
+        },
+        "allocation_getter_dimension_traces": 0
+      },
+      {
+        "group": 2,
+        "kind": "other",
+        "stores": 1,
+        "readonly": true,
+        "allocation_getter_dimension_traces": 0
+      },
+      {
+        "group": 3,
+        "kind": "int32",
+        "stores": 2,
+        "constructor_stores": 0,
+        "method_stores": 2,
+        "store_origins": {
+          "constant": 1,
+          "numeric_argument": 1
+        },
+        "allocation_getter_dimension_traces": 0
+      },
+      {
+        "group": 4,
+        "kind": "int32",
+        "stores": 1,
+        "store_origins": {
+          "numeric_call": 1
+        },
+        "allocation_getter_dimension_traces": 6
+      }
+    ],
+    "allocation_sites": 4,
+    "dimension_operands": 11,
+    "observed_dimension_traces": 11,
+    "partial_dimension_traces": 0,
+    "own_call_dimension_traces": 6,
+    "unresolved_dispatch_dimension_traces": 0,
+    "other_own_body_dimension_traces": 0,
+    "direct_field_dimension_links": 0,
+    "destination_getter_dimension_links": 6,
+    "minimum_candidate_count": 0
+  },
+  "original_identifiers_exported": false,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}

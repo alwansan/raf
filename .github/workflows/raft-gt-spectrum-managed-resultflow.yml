@@ -480,7 +480,7 @@ jobs:
                           assert len(path['Groups'])<=6 and all(type(g) is int and 1<=g<=len(fs['Fields']) for g in path['Groups'])
                           assert bool(path['Groups'])==(path['Status'] in {'resolved_declaration_chain','partial_declaration_chain'})
                       for j,f in enumerate(fs['Fields'],1):
-                          assert set(f)=={'Group','TypeKind','Static','Readonly','MetadataConstant','Reads','Stores','ConstructorStores','StaticConstructorStores','MethodStores','AddressSites','ObservedInt32Stores','FiniteInt32Stores','AllocationMethodStores','AllocationDimensionTraces','AllocationGetterDimensionTraces','Int32StoreOrigins'}
+                          assert set(f)=={'Group','TypeKind','Static','Readonly','MetadataConstant','Reads','Stores','ConstructorStores','StaticConstructorStores','MethodStores','AddressSites','ObservedInt32Stores','FiniteInt32Stores','AllocationMethodStores','AllocationDimensionTraces','AllocationGetterDimensionTraces','Int32StoreOrigins','ArgumentWriterTraces'}
                           assert f['Group']==j and f['TypeKind'] in type_kinds
                           assert all(type(f[k]) is bool for k in ('Static','Readonly','MetadataConstant'))
                           assert all(type(f[k]) is int and 0<=f[k]<=1000000 for k in ('Reads','Stores','ConstructorStores','StaticConstructorStores','MethodStores','AddressSites','ObservedInt32Stores','FiniteInt32Stores','AllocationMethodStores','AllocationDimensionTraces'))
@@ -491,6 +491,21 @@ jobs:
                           assert type(f['AllocationGetterDimensionTraces']) is int and 0<=f['AllocationGetterDimensionTraces']<=fs['DimensionTracesWithOwnCalls']
                           assert isinstance(f['Int32StoreOrigins'],dict) and set(f['Int32StoreOrigins'])<=origins
                           assert all(type(n) is int and n>0 for n in f['Int32StoreOrigins'].values()) and sum(f['Int32StoreOrigins'].values())==f['ObservedInt32Stores']
+                          assert len(f['ArgumentWriterTraces'])==min(16,f['Int32StoreOrigins'].get('numeric_argument',0))
+                          for t in f['ArgumentWriterTraces']:
+                              assert set(t)=={'Status','WriterIsConstructor','WriterParameters','DepthLimit','ExactCallSites','UnresolvedDispatchSites','NonCallReferences','ObservedOperandSites','ForwardedSites','FiniteTerminalPaths','UnresolvedTerminalPaths','CandidateCount','AllObservedTerminalPathsFinite','TerminalOrigins','OriginalIdentifiersExported','OriginalValuesExported','RuntimeValueVerified','CompleteRuntimeCallerSetVerified'}
+                              assert t['Status'] in {'argument_ordinal_unresolved','index_budget','observed_bounded_same_module_paths'}
+                              assert type(t['WriterIsConstructor']) is bool and t['DepthLimit']==3
+                              assert all(t[k] is False for k in ('OriginalIdentifiersExported','OriginalValuesExported','RuntimeValueVerified','CompleteRuntimeCallerSetVerified'))
+                              assert all(type(t[k]) is int and 0<=t[k]<=4096 for k in ('WriterParameters','ExactCallSites','UnresolvedDispatchSites','NonCallReferences','ObservedOperandSites','ForwardedSites','FiniteTerminalPaths','UnresolvedTerminalPaths','CandidateCount'))
+                              assert t['ExactCallSites']+t['UnresolvedDispatchSites']+t['NonCallReferences']<=256
+                              assert t['ForwardedSites']<=t['ObservedOperandSites']<=t['ExactCallSites']
+                              assert isinstance(t['TerminalOrigins'],dict) and set(t['TerminalOrigins'])<=origins|{'argument_ordinal_unresolved','index_budget','work_budget','no_direct_caller','site_budget','noncall_reference','unresolved_dispatch','operand_unresolved','bounded_numeric','cycle','depth_limit'}
+                              assert all(type(n) is int and n>0 for n in t['TerminalOrigins'].values())
+                              assert sum(t['TerminalOrigins'].values())==t['FiniteTerminalPaths']+t['UnresolvedTerminalPaths']
+                              assert t['TerminalOrigins'].get('bounded_numeric',0)==t['FiniteTerminalPaths']
+                              assert type(t['AllObservedTerminalPathsFinite']) is bool and t['AllObservedTerminalPathsFinite']==(t['FiniteTerminalPaths']>0 and t['UnresolvedTerminalPaths']==0)
+                              assert (t['CandidateCount']>0)==(t['FiniteTerminalPaths']>0)
                   else: assert fs is None
                   for e in ma['Elements']:
                       assert set(e)=={'IndexResolved','WithinLength','ValueOrigin','FiniteCandidates','ValueTrace'}
