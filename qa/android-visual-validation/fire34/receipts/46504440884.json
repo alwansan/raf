@@ -1,0 +1,39 @@
+{
+  "classification": "AUTHORED_GLES_VISUAL_MEASUREMENT_PASS",
+  "run_id": 46504440884,
+  "job_id": 142150797491,
+  "head": "cabcf6a39767de36e004cb310d6bc126bd2a4d0c",
+  "artifact_id": 15419008804,
+  "artifact_sha256": "8cf2bb5f99c114a76f083361414a566806406fc05facdb8fca83ee4c5ebcf799",
+  "apk_sha256": "281aa0945e5eaecdd650e10ab5647827b4baefeec0a6351e905efbba250f40ad",
+  "workflow_conclusion": "success",
+  "phase": "passed",
+  "guest_abi": "x86_64",
+  "process_arch": "x86_64",
+  "process_64bit": true,
+  "apk_native_abi": null,
+  "host_arch": "x86_64",
+  "api": 35,
+  "image_revision": 9,
+  "emulator": "37.3.10.0 build 16970787",
+  "kvm": "usable",
+  "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+  "gl_version": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "vendor": "Google (Google Inc.)",
+  "viewport": [
+    320,
+    640
+  ],
+  "relaunches": 2,
+  "ui_preparation": [
+    "accessibility: tap Got it (260,206)",
+    "no known dialog"
+  ],
+  "gl_exact_rgba_samples": 48,
+  "gl_expected_samples": 48,
+  "screenshot_exact_roi_samples": 2352,
+  "screenshot_roi_total": 2352,
+  "max_channel_error": 0,
+  "errors": 0,
+  "scope": "authored synthetic GLES visual measurement only; not original Fire34, Vulkan, ARM64 native/translated, phone or game restoration"
+}

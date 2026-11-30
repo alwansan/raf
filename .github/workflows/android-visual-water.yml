@@ -1,0 +1,30 @@
+name: RAFT Android authored FFT to water and foam visual bridge
+on:
+  push:
+    branches: ['qa/android-visual-validation']
+    paths:
+      - 'qa/android-visual-validation/water/**'
+      - '.github/workflows/android-visual-water.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  water:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-visual-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: qa
+      - name: Verify Vulkan FFT output and consume actual readback in GLES water fixture
+        run: bash qa/android-visual-validation/water/run.sh
+      - name: Upload authored evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: water-authored-vulkan-to-gles-x86
+          path: evidence-water/
+          retention-days: 7
+          if-no-files-found: error

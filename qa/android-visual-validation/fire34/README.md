@@ -14,3 +14,6 @@ Rows (top to bottom): target, invariant positive control, invariant negative con
 Workflow: [android-visual-fire34.yml](../../../.github/workflows/android-visual-fire34.yml), isolated push trigger and workflow_dispatch. Artifacts include synthetic screenshots, pixel checks, filtered fixture logs, ADB and build provenance, APK hash and safe fixture APK; never a signing key. A failure/queued run is not a PASS. Evidence retention 7 days; record run and exact source head after observing conclusion.
 
 Next if measured: synthetic FFT/Foam with known small reference transform, separate compute/readback vs visible water/foam compositing, and explicit actual backend; then mesh/UV/texture/tint/ground controls. These measure the harness, not restore game assets or close GT gates.
+
+## Verified follow-up
+[Run 46504440884 receipt](receipts/46504440884.json): all 48 GL samples and all 2352 screenshot ROI pixels exact; ordinary accessibility acknowledgment worked. Authored GLES measurement PASS only.
