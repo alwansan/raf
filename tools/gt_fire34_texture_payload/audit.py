@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from io import BytesIO
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,10 @@ from scripts import gt_zip2_payloads as zip2
 from tools.gt_top_resource_closure import sparse_checkout
 STATUS="OBSERVED_FIRE34_ORIGINAL_STREAM_AND_ALPHA"
 CAP=1024**3
+# CAP still bounds full-provider staging. Only the sole larger provider in the
+# immutable ZIP2 manifest is eligible for a separate sequential digest pass.
+# No full reconstructed provider is written by that path.
+MAX_SEQUENTIAL_HASH_BYTES=1779131136
 MAX_TEXTURE_BYTES=64*1024**2
 FORMATS={4:(0,None),10:(8,b"DXT1"),12:(16,b"DXT5")}
 
@@ -82,10 +87,45 @@ def stream_request(tree,tex,records):
     rel="Raft_Data/"+name
     need(rel in records,"stream_provider_not_pinned")
     kind,n,digest=records[rel]
-    need(kind in ("plain","split") and 0<n<=CAP and off+size<=n,"provider_budget_or_extent")
+    need(kind in ("plain","split") and type(n) is int and n>0 and
+         type(digest) is str and re.fullmatch(r"[0-9a-f]{64}",digest) is not None,"provider_manifest_record")
+    need(off+size<=n,"provider_extent")
     raw=tex.m_StreamData
-    need((raw.path,raw.offset,raw.size)==(path,off,size) and not tex.image_data,"stream_reader_identity")
+    need((raw.path,raw.offset,raw.size)==(path,off,size) and
+         type(tex.image_data) in (bytes,bytearray,memoryview) and not tex.image_data,"stream_reader_identity")
+    need(n<=CAP or (kind=="split" and n==MAX_SEQUENTIAL_HASH_BYTES),"provider_hash_budget")
     return rel,(kind,n,digest),off,size
+
+def verified_split_range(source_path,n,digest,off,size):
+    """Read ordered original parts once; retain only the exact texture range.
+    The range never leaves this function unless the WHOLE provider SHA matches.
+    This is not a partial-provider authentication or a new source identity.
+    """
+    need(type(n) is int and 0<n<=MAX_SEQUENTIAL_HASH_BYTES and
+         type(digest) is str and re.fullmatch(r"[0-9a-f]{64}",digest) is not None,
+         "split_hash_budget_or_pin")
+    need(type(off) is int and type(size) is int and off>=0 and
+         0<size<=MAX_TEXTURE_BYTES and off+size<=n,"provider_extent")
+    parts=zip2.source_parts(source_path,"split",n)
+    h=sha256();out=bytearray();pos=0
+    for i,path in enumerate(parts):
+        expected=min(zip2.PART_SIZE,n-i*zip2.PART_SIZE)
+        stream,actual=pixels.regular_open(path)
+        with stream:
+            need(actual==expected,"split_part_size_changed")
+            remaining=expected
+            while remaining:
+                block=stream.read(min(zip2.READ_SIZE,remaining))
+                need(bool(block),"split_part_truncated")
+                h.update(block)
+                end=pos+len(block)
+                lo,hi=max(pos,off),min(end,off+size)
+                if lo<hi:out.extend(block[lo-pos:hi-pos])
+                pos=end;remaining-=len(block)
+            need(not stream.read(1),"split_part_size_changed")
+    need(pos==n and h.hexdigest()==digest,"split_provider_SHA_mismatch")
+    need(len(out)==size,"payload_range_identity")
+    return bytes(out)
 
 def layout(w,h,mips,fmt):
     need(type(w) is int and type(h) is int and 0<w<=16384 and 0<h<=16384 and
@@ -121,13 +161,27 @@ def run(a,out):
     records=zip2.manifest(a.manifest.parent);pins=pixels.authenticated_provider_pins(a.manifest)
     rel,(kind,n,digest),off,size=stream_request(tree,tex,records)
     need(pins.get(rel.split("/")[-1])==(n,digest),"manifest_pin_identity")
-    need(shutil.disk_usage(a.original).free>=2*n+1024**3,"provider_disk_budget")
-    out.update(phase="stage_exact_provider",source_material_links=1,source_texture_links=1,provider_bytes=n)
+    oversize=n>CAP
+    out.update(phase="provider_acquisition",source_material_links=1,source_texture_links=1,
+               provider_bytes=n,provider_range_within_manifest=True,requested_texture_bytes=size,
+               provider_exceeds_full_stage_budget=oversize,
+               provider_acquisition_mode="ordered_split_same_read_sha_range" if oversize else "bounded_full_stage")
+    if oversize:
+        # One manifest-pinned split provider only. The sparse checkout holds
+        # original parts, never an additional reconstructed copy.
+        need(shutil.disk_usage(a.manifest.parent).free>=n+1024**3,"provider_disk_budget")
+    else:
+        need(shutil.disk_usage(a.original).free>=2*n+1024**3,"provider_disk_budget")
     sparse_checkout.select_provider(a.manifest.parent,rel,kind)
-    dest=a.original.parent/"gt-fire34-private-stream"
-    zip2.stage(a.manifest.parent,dest,[rel],byte_budget=CAP)
-    raw,mode=pixels.exact_payload(tex,dest/"Raft"/"Raft_Data",a.manifest)
-    need(mode=="stream" and len(raw)==size,"payload_range_identity")
+    if oversize:
+        need(zip2.manifest(a.manifest.parent).get(rel)==(kind,n,digest),"manifest_pin_identity")
+        raw=verified_split_range(a.manifest.parent/"Raft"/rel,n,digest,off,size)
+    else:
+        dest=a.original.parent/"gt-fire34-private-stream"
+        zip2.stage(a.manifest.parent,dest,[rel],byte_budget=CAP)
+        raw,mode=pixels.exact_payload(tex,dest/"Raft"/"Raft_Data",a.manifest)
+        need(mode=="stream","payload_range_identity")
+    need(len(raw)==size,"payload_range_identity")
     out.update(phase="decode_source",source_stream_provider_sha_verified=True,authenticated_payload_bytes=len(raw))
     fmt,w,h,mips=(tree[k] for k in ("m_TextureFormat","m_Width","m_Height","m_MipCount"))
     need(tree.get("m_TextureDimension")==2 and tree.get("m_ImageCount")==1 and
@@ -157,7 +211,14 @@ def main():
     try:run(a,out)
     except Exception as e:
         safe={"stream_descriptor","stream_extent","stream_path_shape","stream_basename","stream_provider_not_pinned",
-              "provider_budget_or_extent","stream_reader_identity","provider_disk_budget","manifest_pin_identity",
+              "provider_manifest_record","provider_extent","provider_hash_budget","stream_reader_identity",
+              "provider_disk_budget","manifest_pin_identity","split_hash_budget_or_pin","split_part_size_changed",
+              "split_part_truncated","split_provider_SHA_mismatch","zip2_split_directory_missing",
+              "zip2_split_parts_missing_duplicate_or_extra","zip2_split_part_size_mismatch",
+              "symlinked_original_or_stage","hardlinked_original_or_stage","pixel_input_symlink",
+              "pixel_input_not_single_regular_file","selected_dependency_sparse_checkout_cli_error",
+              "selected_dependency_sparse_checkout_auth_error","selected_dependency_sparse_checkout_disk_error",
+              "selected_dependency_sparse_checkout_fetch_error","selected_dependency_sparse_checkout_other_error",
               "texture_shape","source_pass_identity","material_population","texture_slot_population","source_texture_link",
               "texture_owner","payload_range_identity","unsupported_mip_layout","mip_budget","mip_extent"}
         out.update(status="INCONCLUSIVE",failure_reason=str(e) if str(e) in safe else "unclassified_"+type(e).__name__)
