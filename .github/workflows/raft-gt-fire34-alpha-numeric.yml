@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check Pillow==12.3.0
-          python3 -m py_compile tools/gt_fire34_alpha_numeric/audit.py tools/gt_fire34_alpha_numeric/test_audit.py
+          python3 -m py_compile tools/gt_fire34_alpha_numeric/audit.py tools/gt_fire34_alpha_numeric/test_audit.py tools/gt_fire34_alpha_numeric/preflight.py
           python3 -B -m unittest discover -s tools/gt_fire34_alpha_numeric -p 'test_*.py' -v
           python3 -m py_compile tools/gt_fire34_interstage/audit.py tools/gt_fire34_interstage/test_audit.py
           python3 -B -m unittest discover -s tools/gt_fire34_interstage -p 'test_*.py' -v
@@ -59,6 +59,33 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_t3_original_particle_emitter_semantics.py' -v
           python3 -m unittest discover -s tests -p 'test_t3_original_renderer_shader_impact.py' -v
 
+      - name: Install bounded source-only shader toolchain
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Build bounded software Vulkan raster runner with anonymous alpha counts
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O2 tools/gt_fire34_alpha_numeric/raster.cpp -o "$RUNNER_TEMP/gt-fire34-alpha-raster" -lvulkan
+          test -x "$RUNNER_TEMP/gt-fire34-alpha-raster"
+          echo "FIRE34_RASTER_EXECUTABLE_READY true"
+          mapfile -t icds < <(find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name 'lvp_icd*.json' -print | sort)
+          test "${#icds[@]}" -eq 1
+          test -r "${icds[0]}"
+          printf 'VK_DRIVER_FILES=%s\n' "${icds[0]}" >> "$GITHUB_ENV"
+          echo "FIRE34_UNIQUE_LAVAPIPE_ICD_SELECTED true"
+      - name: Run source-free specialization and software Vulkan positive and negative controls
+        run: |
+          set -euo pipefail
+          test -f "$VK_DRIVER_FILES"
+          timeout 180s python3 -B -m tools.gt_fire34_alpha_numeric.preflight \
+            --runner "$RUNNER_TEMP/gt-fire34-alpha-raster" \
+            --out "$RUNNER_TEMP/gt-fire34-alpha-numeric-preflight-safe.json"
       - name: Checkout immutable original ZIP2 6 scenes
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -122,26 +149,10 @@ jobs:
           print("SHA_ORIGINAL_SIX_SCENES_FOUR_OWNERS_VERIFIED true")
           PY
 
-      - name: Install bounded source-only shader toolchain
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          set -euo pipefail
-          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
-          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
-      - name: Build bounded software Vulkan raster runner with anonymous alpha counts
-        run: |
-          set -euo pipefail
-          g++ -std=c++17 -O2 tools/gt_fire34_alpha_numeric/raster.cpp -o "$RUNNER_TEMP/gt-fire34-alpha-raster" -lvulkan
-          test -x "$RUNNER_TEMP/gt-fire34-alpha-raster"
-          test -f /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
       - name: Compare controlled direct, raw and named fragment arithmetic on CPU Vulkan
-        env:
-          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
         run: |
           set -euo pipefail
+          test -f "$VK_DRIVER_FILES"
           timeout 900s python3 -B -m tools.gt_fire34_alpha_numeric.audit \
             --original "$RUNNER_TEMP/t3-original-emitter" \
             --manifest zip2-source/RAFT_FILE_MANIFEST.tsv \
@@ -152,7 +163,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gt-fire34-alpha-numeric-safe
-          path: ${{ runner.temp }}/gt-fire34-alpha-numeric-safe.json
+          path: |
+            ${{ runner.temp }}/gt-fire34-alpha-numeric-preflight-safe.json
+            ${{ runner.temp }}/gt-fire34-alpha-numeric-safe.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Remove staged private source
