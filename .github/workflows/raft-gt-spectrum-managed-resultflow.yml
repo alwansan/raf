@@ -305,9 +305,9 @@ jobs:
           assert [s['Lane'] for s in shapes]==list(range(4))
           kinds={'unknown','receiver','argument','field','literal_zero','literal_positive','literal_negative','literal_nonfinite','null','local_address',
                  'call','arithmetic','vector_constructor','vector_conversion'}
-          ops={'none','this','positive_unit','negative_unit','component_x','component_y','component_z','component_w',
+          ops={'none','this','positive_unit','negative_unit','component_x','component_y','component_z','component_w','field_address',
                'sin','cos','tan','asin','acos','atan','atan2','sqrt','pow','exp','log','abs','min','max','clamp','clamp01','lerp','floor','ceil','round',
-               'Add','Sub','Mul','Div','Div_Un','Rem','Rem_Un','Neg','Conv_R4','Conv_R8','Conv_R_Un','Conv_I4','Conv_U4'}
+               'Add','Sub','Mul','Div','Div_Un','Rem','Rem_Un','Neg','Conv_R4','Conv_R8','Conv_R_Un','Conv_I4','Conv_U4','Ldlen'}
           for s in shapes:
               assert set(s)=={'Lane','Status','Nodes'} and s['Status'] in {'observed_shape','partial_unknown','bounded_truncated'}
               nodes=s['Nodes']
@@ -334,6 +334,44 @@ jobs:
               assert all(type(n) is int and n>0 for n in x['SetterCallToConsumerCallRelations'].values())
               assert sum(x['SetterCallToConsumerCallRelations'].values())==x['SharedDirectCallerSitePairs']
               assert x['ConsumerCallCanReachSetterCallPairs']<=x['SharedDirectCallerSitePairs']
+          assert all([n['Operation'] for n in s['Nodes']]==['Conv_R4','none','none','this'] for s in shapes[:2])
+          assert shapes[0]['Nodes']==shapes[1]['Nodes']
+          h=r['selected_member_helper']
+          assert h['Status'] in {'vector_unresolved','conversion_shape_unresolved','helper_unresolved','input_field_unresolved',
+              'shared_identity_unresolved','helper_body_unresolved','helper_return_budget','observed_helper_body'}
+          assert h['OriginalValueNumericVerified'] is False
+          assert all(type(h[k]) is bool for k in ('SameMethodDeclaration','SameInputFieldDeclaration','ExactDispatchAtBothSites','InstanceMethod'))
+          types={'unknown','integer','floating','boolean','string','array','texture','reference','value_type'}
+          assert h['ReturnTypeKind'] in types
+          assert all(type(h[k]) is int and 0<=h[k]<=65536 for k in ('ParameterCount','BodyInstructions','ReturnSites','Branches','NestedExactOwnCalls','NestedUnresolvedOwnCalls'))
+          assert len(h['ReturnShapes'])<=16 and len(h['ReturnedFieldCensuses'])<=16
+          if h['Status']=='observed_helper_body':
+              assert h['SameMethodDeclaration'] and h['SameInputFieldDeclaration'] and h['ExactDispatchAtBothSites']
+              assert h['ReturnSites']==len(h['ReturnShapes'])
+          for s in h['ReturnShapes']:
+              assert s['Status'] in {'observed_shape','partial_unknown','bounded_truncated'}
+              pending=[0]
+              for n in s['Nodes']:
+                  assert set(n)=={'Depth','Kind','Operation','DeclarationGroup','Arity'}
+                  assert pending and n['Depth']==pending.pop() and 0<=n['Depth']<=12
+                  assert n['Kind'] in kinds and n['Operation'] in ops
+                  assert 0<=n['DeclarationGroup']<=1024 and 0<=n['Arity']<=8
+                  pending.extend([n['Depth']+1]*n['Arity'])
+              assert not s['Nodes'] or not pending
+          for x in ([h['InputField']] if h['InputField'] is not None else [])+h['ReturnedFieldCensuses']:
+              assert set(x)=={'TypeKind','StoreSites','StoreMethods','ConstructorStoreSites','AddressSites'}
+              assert x['TypeKind'] in types and all(type(x[k]) is int and 0<=x[k]<=1000000 for k in ('StoreSites','StoreMethods','ConstructorStoreSites','AddressSites'))
+              assert x['StoreMethods']<=x['StoreSites'] and x['ConstructorStoreSites']<=x['StoreSites']
+          ancestor=r['selected_member_ancestor_order']
+          assert ancestor['MaxDepth']==4 and ancestor['DirectEdgesOnly'] is True and ancestor['OriginalRuntimeExecutionOrderVerified'] is False
+          assert [x['Pass'] for x in ancestor['Rows']]==['pass_2','pass_5']
+          for x in ancestor['Rows']:
+              keys={'WriterAncestorMethods','ConsumerAncestorMethods','CommonAncestorMethods','ClosestCommonAncestors','DistinctTopCallPairs','SameTopCallPairs','ReverseReachablePairs'}
+              assert all(type(x[k]) is int and 0<=x[k]<=4096 for k in keys)
+              assert x['ClosestCommonAncestors']<=x['CommonAncestorMethods']<=min(x['WriterAncestorMethods'],x['ConsumerAncestorMethods'])
+              assert x['MinimumCombinedDepth'] is None if not x['CommonAncestorMethods'] else type(x['MinimumCombinedDepth']) is int and 2<=x['MinimumCombinedDepth']<=8
+              assert set(x['TopCallRelations'])<=relation and sum(x['TopCallRelations'].values())==x['DistinctTopCallPairs']
+              assert x['ReverseReachablePairs']<=x['DistinctTopCallPairs']
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY
       - name: Upload only safe counts

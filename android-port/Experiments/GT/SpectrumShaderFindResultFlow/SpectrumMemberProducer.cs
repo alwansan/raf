@@ -163,6 +163,8 @@ internal static class SpectrumMemberProducer
         var exact=sites.Where(s=>s.Api=="SetVector"&&s.Receiver=="owned_material").ToArray();
         var valueFlow=exact.Length==1?SpectrumMemberValueFlow.Inspect(exact[0].Method,exact[0].Index,exact[0].Block,core,exactPasses):null;
         var callOrder=exact.Length==1?SpectrumMemberCallOrder.Inspect(methods,exact[0].Method,exactPasses):null;
+        var helper=exact.Length==1?SpectrumMemberValueFlow.InspectHelper(methods,exact[0].Method,exact[0].Index,exact[0].Block,core):null;
+        var ancestry=exact.Length==1?SpectrumMemberCallOrder.Ancestors(methods,exact[0].Method,exactPasses):null;
         return new {
             status="SOURCE_MEMBER_PRODUCER_STATIC_CENSUS",source_material_field_resolved=true,
             selected_member_byte_offset=40,selected_member_lanes=2,exact_blit_sites=exactPasses.Length,
@@ -175,6 +177,7 @@ internal static class SpectrumMemberProducer
                 second.Blocks.GetValueOrDefault((p.Method,p.Index),-1)==s.Block)),
             setter_api_counts=apis,unsupported_blocks=second.UnsupportedBlocks,methods_scanned=methods.Length,
             selected_setter_value_flow=valueFlow,selected_setter_direct_call_order=callOrder,
+            selected_member_helper=helper,selected_member_ancestor_order=ancestry,
             exact_id_static_field_requires_readonly_single_store_no_address=true,
             source_receiver_field_declaration_not_instance_identity=true,
             cross_block_and_dynamic_id_flow_not_proven=true,original_identifiers_exported=false,runtime_value_verified=false,

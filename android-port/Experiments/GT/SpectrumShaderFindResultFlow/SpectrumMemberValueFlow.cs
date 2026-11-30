@@ -5,15 +5,15 @@ using System.Text.Json.Serialization;
 
 internal static class SpectrumMemberValueFlow
 {
-    private sealed record Node(string Kind,string Operation,object? Identity,Node[] Children);
+    private sealed record Node(string Kind,string Operation,object? Identity,Node[] Children,bool ExactDispatch=false);
     private sealed record V(string Origin,string Type,int Dependencies,string[] Inputs,Node? Trace=null,Node[]? Lanes=null);
     internal sealed record ShapeNode(int Depth,string Kind,string Operation,int DeclarationGroup,int Arity);
     internal sealed record LaneShape(int Lane,string Status,ShapeNode[] Nodes);
     private static Node Leaf(string kind,string operation="none",object? identity=null)=>new(kind,operation,identity,Array.Empty<Node>());
     private static Node Tree(V v)=>v.Trace??Leaf("unknown");
-    private static Node Branch(string kind,string operation,object? id,IEnumerable<V> children){
+    private static Node Branch(string kind,string operation,object? id,IEnumerable<V> children,bool exact=false){
         var a=children.Take(9).Select(Tree).ToArray();
-        return a.Length>8?Leaf("unknown"):new(kind,operation,id,a);
+        return a.Length>8?Leaf("unknown"):new(kind,operation,id,a,exact);
     }
     private static FieldDefinition? OwnField(FieldReference f,ModuleDefinition m){
         if(f.DeclaringType.Scope is not ModuleDefinition mod||mod!=m)return null;
@@ -41,11 +41,11 @@ internal static class SpectrumMemberValueFlow
             "Sqrt"=>"sqrt","Pow"=>"pow","Exp"=>"exp","Log"=>"log","Abs"=>"abs","Min"=>"min","Max"=>"max",
             "Clamp"=>"clamp","Clamp01"=>"clamp01","Lerp"=>"lerp","Floor"=>"floor","Ceil"=>"ceil","Round"=>"round",_=>"none"};
     }
-    private static LaneShape[] Shapes(V v){
-        if(v.Lanes==null||v.Lanes.Length!=4)return Array.Empty<LaneShape>();
+    private static LaneShape[] Shapes(V v)=>v.Lanes!=null&&v.Lanes.Length==4?ShapeRows(v.Lanes):Array.Empty<LaneShape>();
+    private static LaneShape[] ShapeRows(Node[] lanes){
         var groups=new Dictionary<object,int>();
         var result=new List<LaneShape>();
-        for(int lane=0;lane<4;lane++){
+        for(int lane=0;lane<lanes.Length;lane++){
             var nodes=new List<ShapeNode>();bool truncated=false;
             void Visit(Node n,int depth){
                 if(depth>12||nodes.Count>=64){truncated=true;return;}
@@ -54,7 +54,7 @@ internal static class SpectrumMemberValueFlow
                 nodes.Add(new(depth,n.Kind,n.Operation,group,n.Children.Length));
                 foreach(var child in n.Children)Visit(child,depth+1);
             }
-            Visit(v.Lanes[lane],0);
+            Visit(lanes[lane],0);
             result.Add(new(lane,truncated?"bounded_truncated":nodes.Any(n=>n.Kind=="unknown")?"partial_unknown":"observed_shape",
                 truncated?Array.Empty<ShapeNode>():nodes.ToArray()));
         }
@@ -106,10 +106,12 @@ internal static class SpectrumMemberValueFlow
         Code.Ldc_I4 when i.Operand is int n=>n,Code.Ldc_I4_S when i.Operand is sbyte n=>n,
         Code.Ldc_I8 when i.Operand is long n=>n,Code.Ldc_R4 when i.Operand is float n=>n,Code.Ldc_R8 when i.Operand is double n=>n,_=>null};
     private static int Dependencies(IEnumerable<V> a)=>a.Aggregate(0,(bits,v)=>bits|v.Dependencies);
-    private static (string Status,V Value) Operand(MethodDefinition m,int index,int block,AssemblyDefinition core){
+    private static (string Status,V Value) Operand(MethodDefinition m,int index,int block,AssemblyDefinition core,bool isReturn=false){
         var il=m.Body.Instructions;
-        if(block<0||index<=block||index>=il.Count||index-block>1024||
-           il[index].Operand is not MethodReference setter||setter.Name!="SetVector"||!setter.HasThis||
+        if(block<0||index<=block||index>=il.Count||index-block>1024)return ("unsupported_block",Unknown);
+        if(isReturn){
+            if(il[index].OpCode.Code!=Code.Ret||Type(m.ReturnType,core)!="scalar")return ("unsupported_block",Unknown);
+        }else if(il[index].Operand is not MethodReference setter||setter.Name!="SetVector"||!setter.HasThis||
            setter.Parameters.Count!=2||Type(setter.Parameters[1].ParameterType,core)!="vector4"||
            !SpectrumMemberProducer.ExactApi(setter,core))return ("unsupported_block",Unknown);
         var s=new List<V>();var locals=new Dictionary<int,V>();
@@ -134,10 +136,11 @@ internal static class SpectrumMemberValueFlow
             if(Store(i)){int k=Local(i);var v=Take(s,1)[0];locals[k]=addressed.Contains(k)?Unknown:v;continue;}
             if(op is Code.Ldloca or Code.Ldloca_S){locals.Remove(Local(i));s.Add(Val("local_address","other",UnknownBit,Leaf("local_address")));continue;}
             if(op==Code.Dup){var v=Take(s,1)[0];s.Add(v);s.Add(v);continue;}
-            if(op is Code.Ldfld or Code.Ldsfld){
-                var receiver=op==Code.Ldfld?Take(s,1):Array.Empty<V>();
-                s.Add(i.Operand is FieldReference f?Val("field",Type(f.FieldType,core),Field,
-                    Branch("field",FieldOperation(f,core),OwnField(f,m.Module),receiver)):Unknown);continue;}
+            if(op is Code.Ldfld or Code.Ldsfld or Code.Ldflda or Code.Ldsflda){
+                var receiver=op is Code.Ldfld or Code.Ldflda?Take(s,1):Array.Empty<V>();
+                bool address=op is Code.Ldflda or Code.Ldsflda;
+                s.Add(i.Operand is FieldReference f?Val("field",address?"other":Type(f.FieldType,core),Field,
+                    Branch("field",address?"field_address":FieldOperation(f,core),OwnField(f,m.Module),receiver)):Unknown);continue;}
             if(op is Code.Call or Code.Callvirt or Code.Newobj){
                 if(i.Operand is not MethodReference call||call.Parameters.Count>60)return ("unsupported_block",Unknown);
                 bool ctor=op==Code.Newobj;var args=Take(s,call.Parameters.Count+(call.HasThis&&!ctor?1:0));
@@ -151,12 +154,15 @@ internal static class SpectrumMemberValueFlow
                    SpectrumMemberProducer.ExactApi(call,core)&&args.Length==1){
                     // Input origin only: no implicit-conversion lane mapping assumed.
                     s.Add(new("vector_conversion",t,Call|Dependencies(args),new[]{args[0].Origin},Branch("vector_conversion","none",null,args)));continue;}
+                var definition=OwnMethod(call,m.Module);
+                bool exact=definition!=null&&call is not GenericInstanceMethod&&!call.HasGenericParameters&&
+                    (op==Code.Call||!definition.IsVirtual||definition.IsFinal||definition.DeclaringType.IsSealed);
                 s.Add(Val(Vector(t)?"vector_method_return":"method_return",t,Call|Dependencies(args),
-                    Branch("call",CallOperation(call,core),OwnMethod(call,m.Module),args)));continue;
+                    Branch("call",CallOperation(call,core),definition,args,exact)));continue;
             }
             if(op is Code.Add or Code.Sub or Code.Mul or Code.Div or Code.Div_Un or Code.Rem or Code.Rem_Un or Code.Neg or
-                Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4){
-                int k=op is Code.Neg or Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4?1:2;
+                Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4 or Code.Ldlen){
+                int k=op is Code.Neg or Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I4 or Code.Conv_U4 or Code.Ldlen?1:2;
                 var a=Take(s,k);s.Add(Val("numeric_operation","scalar",Arithmetic|Dependencies(a),Branch("arithmetic",op.ToString(),null,a)));continue;
             }
             int pop=Count(i.OpCode.StackBehaviourPop,"Pop0"),push=Count(i.OpCode.StackBehaviourPush,"Push0");
@@ -164,8 +170,86 @@ internal static class SpectrumMemberValueFlow
             Take(s,pop);for(int k=0;k<push;k++)s.Add(Unknown);
             if(s.Count>128)return ("unsupported_block",Unknown);
         }
-        var result=Take(s,3)[2];
-        return (result.Type=="vector4"&&result.Origin!="unknown"?"observed_block_operand":"unresolved_block_operand",result);
+        var result=isReturn?(s.Count==1?s[0]:Unknown):Take(s,3)[2];
+        return (result.Type==(isReturn?"scalar":"vector4")&&result.Origin!="unknown"?"observed_block_operand":"unresolved_block_operand",result);
+    }
+    internal sealed record FieldCensus(string TypeKind,int StoreSites,int StoreMethods,int ConstructorStoreSites,int AddressSites);
+    internal sealed record HelperReport(string Status,bool SameMethodDeclaration,bool SameInputFieldDeclaration,
+        bool ExactDispatchAtBothSites,string ReturnTypeKind,int ParameterCount,bool InstanceMethod,
+        int BodyInstructions,int ReturnSites,int Branches,LaneShape[] ReturnShapes,
+        FieldCensus? InputField,FieldCensus[] ReturnedFieldCensuses,
+        int NestedExactOwnCalls,int NestedUnresolvedOwnCalls,bool OriginalValueNumericVerified);
+    private static string Kind(TypeReference t,AssemblyDefinition core){
+        if(t is ArrayType)return "array";
+        if(t.MetadataType is MetadataType.Int32 or MetadataType.UInt32 or MetadataType.Int64 or MetadataType.UInt64
+            or MetadataType.Int16 or MetadataType.UInt16 or MetadataType.Byte or MetadataType.SByte)return "integer";
+        if(t.MetadataType is MetadataType.Single or MetadataType.Double)return "floating";
+        if(t.MetadataType==MetadataType.Boolean)return "boolean";
+        if(t.MetadataType==MetadataType.String)return "string";
+        if(Core(t,core)&&t.FullName is "UnityEngine.Texture" or "UnityEngine.RenderTexture" or "UnityEngine.Texture2D")return "texture";
+        if(t.IsValueType)return "value_type";
+        return "reference";
+    }
+    private static IEnumerable<Node> Descendants(Node root){
+        var q=new Queue<Node>();q.Enqueue(root);int n=0;
+        while(q.Count!=0&&n++<256){var node=q.Dequeue();yield return node;foreach(var child in node.Children)q.Enqueue(child);}
+    }
+    private static FieldCensus Census(FieldDefinition f,MethodDefinition[] methods,AssemblyDefinition core){
+        int stores=0,ctor=0,address=0;var writers=new HashSet<MethodDefinition>();
+        foreach(var m in methods)foreach(var i in m.Body.Instructions){
+            if(i.OpCode.Code is not(Code.Stfld or Code.Stsfld or Code.Ldflda or Code.Ldsflda)||i.Operand is not FieldReference fr)continue;
+            if(OwnField(fr,m.Module)!=f)continue;
+            if(i.OpCode.Code is Code.Ldflda or Code.Ldsflda)address++;
+            else{stores++;writers.Add(m);if(m.IsConstructor)ctor++;}
+        }
+        return new(Kind(f.FieldType,core),stores,writers.Count,ctor,address);
+    }
+    internal static HelperReport InspectHelper(MethodDefinition[] methods,MethodDefinition m,int index,int block,AssemblyDefinition core){
+        HelperReport Fail(string status)=>new(status,false,false,false,"unknown",0,false,0,0,0,
+            Array.Empty<LaneShape>(),null,Array.Empty<FieldCensus>(),0,0,false);
+        var (status,v)=Operand(m,index,block,core);
+        if(status!="observed_block_operand"||v.Lanes==null||v.Lanes.Length!=4)return Fail("vector_unresolved");
+        Node[] roots=v.Lanes.Take(2).ToArray();
+        if(roots.Any(n=>n.Kind!="arithmetic"||n.Operation!="Conv_R4"||n.Children.Length!=1))return Fail("conversion_shape_unresolved");
+        var call=roots.Select(n=>n.Children[0]).ToArray();
+        if(call.Any(n=>n.Kind!="call"||n.Identity is not MethodDefinition||n.Children.Length!=1))return Fail("helper_unresolved");
+        var field=call.Select(n=>n.Children[0]).ToArray();
+        if(field.Any(n=>n.Kind!="field"||n.Operation!="none"||n.Identity is not FieldDefinition||n.Children.Length!=1||
+            n.Children[0].Kind!="receiver"||n.Children[0].Operation!="this"))return Fail("input_field_unresolved");
+        if(!Equals(call[0].Identity,call[1].Identity)||!Equals(field[0].Identity,field[1].Identity))return Fail("shared_identity_unresolved");
+        var d=(MethodDefinition)call[0].Identity!;var input=(FieldDefinition)field[0].Identity!;
+        bool exact=call.All(n=>n.ExactDispatch);
+        var ic=Census(input,methods,core);
+        if(!exact||!d.HasBody||d.Body.ExceptionHandlers.Count>0||d.Body.Instructions.Count>1024||
+            Type(d.ReturnType,core)!="scalar")
+            return new("helper_body_unresolved",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
+                0,0,0,Array.Empty<LaneShape>(),ic,Array.Empty<FieldCensus>(),0,0,false);
+        var il=d.Body.Instructions;var entries=new HashSet<Instruction>();
+        foreach(var i in il){
+            if(i.Operand is Instruction t)entries.Add(t);
+            else if(i.Operand is Instruction[] ts)foreach(var t2 in ts)entries.Add(t2);
+        }
+        var returns=new List<Node>();int start=0,branches=0;
+        for(int i=0;i<il.Count;i++){
+            var op=il[i];if(entries.Contains(op))start=i;
+            if(op.OpCode.Code==Code.Ret){
+                var rr=Operand(d,i,start,core,true);returns.Add(rr.Status=="observed_block_operand"?Tree(rr.Value):Leaf("unknown"));
+            }
+            if(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw){
+                if(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch)branches++;
+                start=i+1;
+            }
+        }
+        if(returns.Count>16)return new("helper_return_budget",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
+            il.Count,returns.Count,branches,Array.Empty<LaneShape>(),ic,Array.Empty<FieldCensus>(),0,0,false);
+        var nodes=returns.SelectMany(Descendants).ToArray();
+        var fields=nodes.Where(n=>n.Identity is FieldDefinition).Select(n=>(FieldDefinition)n.Identity!).Distinct().Take(17).ToArray();
+        if(fields.Length>16)return new("helper_return_budget",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
+            il.Count,returns.Count,branches,Array.Empty<LaneShape>(),ic,Array.Empty<FieldCensus>(),0,0,false);
+        return new("observed_helper_body",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
+            il.Count,returns.Count,branches,ShapeRows(returns.ToArray()),ic,fields.Select(f=>Census(f,methods,core)).ToArray(),
+            nodes.Count(n=>n.Kind=="call"&&n.Identity is MethodDefinition&&n.ExactDispatch),
+            nodes.Count(n=>n.Kind=="call"&&n.Identity is MethodDefinition&&!n.ExactDispatch),false);
     }
     internal static RelationRow Rel(MethodDefinition m,int setter,(MethodDefinition Method,int Index,string Pass) p){
         if(m!=p.Method)return new(p.Pass,"different_method",false);
@@ -239,6 +323,21 @@ internal static class SpectrumMemberValueFlow
         var ar=Inspect(arithmetic,9,0,core,Array.Empty<(MethodDefinition,int,string)>());
         Need(ar.ConstructorLaneShapes[0].Nodes.Select(x=>x.Operation).SequenceEqual(new[]{"Mul","positive_unit","none"}));
         Need(ar.ConstructorLaneShapes[0].Nodes[0].Arity==2&&ar.ConstructorLaneShapes[0].Nodes[1].Depth==1);
+        var holder=new TypeDefinition("Synthetic","Holder",TypeAttributes.Public,game.TypeSystem.Object);game.Types.Add(holder);
+        var number=new FieldDefinition("AuthoredNumber",FieldAttributes.Public,game.TypeSystem.Int32);holder.Fields.Add(number);
+        var input=new FieldDefinition("AuthoredInput",FieldAttributes.Public,holder);t.Fields.Add(input);
+        var getter=new MethodDefinition("ReadAuthored",MethodAttributes.Public,game.TypeSystem.Int32);holder.Methods.Add(getter);
+        getter.Body.Instructions.Add(Instruction.Create(OpCodes.Ldarg_0));getter.Body.Instructions.Add(Instruction.Create(OpCodes.Ldfld,number));getter.Body.Instructions.Add(R());
+        setter=S();
+        var source=new MethodDefinition("WriteAuthored",MethodAttributes.Public,game.TypeSystem.Void);t.Methods.Add(source);
+        foreach(var i in new[]{Instruction.Create(OpCodes.Ldnull),Instruction.Create(OpCodes.Ldstr,"authored"),
+            Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldfld,input),Instruction.Create(OpCodes.Call,getter),Instruction.Create(OpCodes.Conv_R4),
+            Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldfld,input),Instruction.Create(OpCodes.Call,getter),Instruction.Create(OpCodes.Conv_R4),
+            F(0),F(0),Instruction.Create(OpCodes.Newobj,game.ImportReference(ctor)),setter,R()})source.Body.Instructions.Add(i);
+        var help=InspectHelper(new[]{source,getter},source,13,0,core);
+        Need(help.Status=="observed_helper_body"&&help.ExactDispatchAtBothSites&&help.SameInputFieldDeclaration&&help.ReturnTypeKind=="integer"&&
+            help.ReturnSites==1&&help.ReturnShapes[0].Nodes[0].Kind=="field"&&help.ReturnedFieldCensuses.Length==1);
+        Console.WriteLine("GT_MEMBER_HELPER_RETURN_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_LANE_SHAPE_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_VALUE_FLOW_STATIC_CONTROLS_PASS");
     }

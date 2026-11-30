@@ -1,0 +1,149 @@
+{
+  "run_id": 46349713140,
+  "execution_head": "51b8dc7b9ec6145ec974f6cd08a5d9e666501c22",
+  "job": 141620182809,
+  "conclusion": "success_static_member_lane_shapes_direct_call_order",
+  "artifact_id": 15345547945,
+  "artifact_zip_sha256": "fd3669cc761b7ef4d1536e1b1ed51bfa1e76f25e84e7adcee2e23df39f381128",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46349713041,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46349713022,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46349713027,
+    "conclusion": "success"
+  },
+  "methods_scanned": 19118,
+  "selected_member_byte_offsets": [
+    40,
+    44
+  ],
+  "selected_member_lanes": 2,
+  "constructor_lane_shapes": [
+    {
+      "lane": 0,
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "arithmetic",
+          "operation": "Conv_R4",
+          "group": 0,
+          "arity": 1
+        },
+        {
+          "depth": 1,
+          "kind": "call",
+          "operation": "none",
+          "group": 1,
+          "arity": 1
+        },
+        {
+          "depth": 2,
+          "kind": "field",
+          "operation": "none",
+          "group": 2,
+          "arity": 1
+        },
+        {
+          "depth": 3,
+          "kind": "receiver",
+          "operation": "this",
+          "group": 0,
+          "arity": 0
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "arithmetic",
+          "operation": "Conv_R4",
+          "group": 0,
+          "arity": 1
+        },
+        {
+          "depth": 1,
+          "kind": "call",
+          "operation": "none",
+          "group": 1,
+          "arity": 1
+        },
+        {
+          "depth": 2,
+          "kind": "field",
+          "operation": "none",
+          "group": 2,
+          "arity": 1
+        },
+        {
+          "depth": 3,
+          "kind": "receiver",
+          "operation": "this",
+          "group": 0,
+          "arity": 0
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "literal_zero",
+          "operation": "none",
+          "group": 0,
+          "arity": 0
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "literal_zero",
+          "operation": "none",
+          "group": 0,
+          "arity": 0
+        }
+      ]
+    }
+  ],
+  "same_helper_declaration": true,
+  "same_field_declaration": true,
+  "same_runtime_instance_verified": false,
+  "direct_call_order": [
+    {
+      "pass": 2,
+      "writer_method_calls": 2,
+      "consumer_method_calls": 1,
+      "virtual_candidates": 0,
+      "shared_direct_caller_methods": 0,
+      "shared_direct_caller_pairs": 0
+    },
+    {
+      "pass": 5,
+      "writer_method_calls": 2,
+      "consumer_method_calls": 1,
+      "virtual_candidates": 0,
+      "shared_direct_caller_methods": 0,
+      "shared_direct_caller_pairs": 0
+    }
+  ],
+  "original_runtime_execution_order_verified": false,
+  "original_value_numeric_verified": false,
+  "original_identifiers_exported": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
