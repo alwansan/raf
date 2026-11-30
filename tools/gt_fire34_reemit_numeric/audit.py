@@ -17,6 +17,13 @@ def interface_gate(raw,optimized,named,reemit):
          and n.link.output_fields(raw)==n.link.output_fields(optimized)
          and n.link.output_fields(named)==n.link.output_fields(reemit),"reemit_interface_drift")
 
+def join_source_register_modules(modules,expected,offset):
+    counts={"direct":1,"raw_hlsl":1,"named_hlsl":4}
+    need(set(modules)==set(counts),"uniform_register_shape")
+    for key,code in modules.items():
+        _,_,_,q,actual,_=dyn.external_rows(code,expected,offset)
+        need(actual==offset and q["uniform"]==counts[key],"uniform_register_shape")
+
 def numeric_gate(comparisons,coverage):
     need(len(comparisons)==8 and coverage>0,"reemit_numeric_population")
     need(all(set(q)=={"direct_vs_reemit_runtime","reemit_runtime_vs_literal"} for q in comparisons),"reemit_numeric_population")
@@ -70,9 +77,7 @@ def run(a,out):
         need(counts["uniform"]==1,"uniform_register_shape")
         buffers=bind_constant_buffers(raw,p["progFragment"]["m_CommonParameters"],names,layout)
         color=dyn.saved_color(raw,buffers,descriptor,offset,saved["material"],parsed)
-        for key,code in modules.items():
-            _,_,_,q,actual,_=external_rows(code,expected,offset)
-            need(actual==offset and q["uniform"]==({"direct":1,"raw_hlsl":1,"named_hlsl":4}[key]),"uniform_register_shape")
+        join_source_register_modules(modules,expected,offset)
         out.update(phase="optimized_direct_reemit",source_color_register_joined=True,source_uniform_lane_count=4)
         direct=source/"original.spv";opt=source/"optimized.spv";recovered=source/"optimized.hlsl"
         n.command(["spirv-opt","--target-env=vulkan1.1","-O",direct,"-o",opt],"reemit_optimize")
