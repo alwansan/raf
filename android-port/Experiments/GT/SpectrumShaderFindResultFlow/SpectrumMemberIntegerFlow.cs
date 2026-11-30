@@ -12,11 +12,15 @@ internal static class SpectrumMemberIntegerFlow
         int WriterParameters,bool WriterIsConstructor,string StoreAnalysisStatus,string StoreOrigin,int? StoreArgumentOrdinal,
         int WriterBodyInstructions,int WriterBodyVariables,int WriterExceptionHandlers,string WriterFullCfgStatus,string WriterLocalBlockStatus,
         int LocalBlockFallbacks,int WriterDirectCallerSites,int WriterUnresolvedDispatchSites,
+        string WriterEhConservativeStatus,int EhConservativeFallbacks,DirectParameterCensus? WriterParameterCensus,
         int MaxCallerDepth,int ExactCallSites,int UnresolvedDispatchSites,int FiniteTerminalPaths,int UnresolvedTerminalPaths,
         int NoCallerPaths,int CyclePaths,int DepthLimitedPaths,int CandidateCount,
         bool AllCandidatesPositive,bool AllCandidatesPowerOfTwo,bool AllCandidatesWithin65536,bool AllObservedDirectPathsFinite,
         bool AllObservedOperandsFinite,bool SiteLocalEvidenceNotFullCfg,
         Dictionary<string,int> TerminalOriginCounts,bool OriginalNumericValuesExported,bool OriginalRuntimeValueVerified);
+    internal sealed record DirectParameterCensus(string ParameterKind,int DirectSites,int ObservedSites,int FiniteSites,int UnknownSites,
+        int CandidateCount,bool AllCandidatesPositive,bool AllCandidatesPowerOfTwo,
+        Dictionary<string,int> Origins,Dictionary<string,int> AnalysisModes,bool LinkedToWrittenValue);
     private static FieldDefinition? OwnField(FieldReference f,ModuleDefinition m){
         if(f.DeclaringType.Scope is not ModuleDefinition mod||mod!=m)return null;
         try{var d=f.Resolve();return d?.Module==m?d:null;}
@@ -60,7 +64,9 @@ internal static class SpectrumMemberIntegerFlow
         int callSites=0,unresolvedDispatch=0,finite=0,unknown=0,noCaller=0,cycle=0,depthLimited=0,work=0;
         int writerParams=0;bool constructor=false;int? argOrdinal=null;string analysis="not_attempted",origin="unknown";
         int writerInstructions=0,writerVariables=0,writerHandlers=0,localFallbacks=0,writerCalls=0,writerVirtual=0;
-        string fullCfg="not_attempted",localStatus="not_attempted";
+        string fullCfg="not_attempted",localStatus="not_attempted",ehStatus="not_attempted";
+        int ehFallbacks=0;
+        DirectParameterCensus? parameterCensus=null;
         string status="unique_store_unresolved";
         var queue=new Queue<Pending>();
         var cache=new Dictionary<MethodDefinition,CallSite[]>();
@@ -78,6 +84,10 @@ internal static class SpectrumMemberIntegerFlow
             }
             Terminal(op.Origin,Array.Empty<int>());
         }
+        bool Observed(SpectrumAllocationFinite.PrivateResult a,int count)=>a.Operands.Length==count&&
+            a.Status is "bounded_alternatives" or "local_block_observed" or "eh_conservative_observed";
+        bool Useful(SpectrumAllocationFinite.PrivateResult a,int index)=>index<a.Operands.Length&&
+            (a.Operands[index].Origin!="unknown"||a.Operands[index].Values.Length!=0||a.Operands[index].ArgumentIndex!=null);
         if(stores.Length==1&&address==0&&inputStores.Length==1&&inputAddress==0){
             var s=stores[0];writerParams=s.Method.Parameters.Count;constructor=s.Method.IsConstructor;
             writerInstructions=s.Method.Body.Instructions.Count;writerVariables=s.Method.Body.Variables.Count;
@@ -92,8 +102,40 @@ internal static class SpectrumMemberIntegerFlow
                 localStatus=a.Status;
                 if(a.Status=="local_block_observed")localFallbacks++;
             }
+            if(!Observed(a,1)||!Useful(a,0)){
+                var e=SpectrumAllocationFinite.InspectStore(s.Method,s.Index,s.Reference,core,false,true);
+                ehStatus=e.Status;
+                if(Observed(e,1)&&Useful(e,0)){a=e;ehFallbacks++;}
+            }
             analysis=a.Status;
-            if((a.Status=="bounded_alternatives"||a.Status=="local_block_observed")&&a.Operands.Length==1){
+            // Independently classify every exact direct argument at the
+            // single-parameter writer, even if the store's source is unknown.
+            if(writerParams==1&&allWriterCalls.Length<=128){
+                var types=s.Method.Parameters[0].ParameterType.MetadataType;
+                string kind=types switch {MetadataType.Int32=>"int32",MetadataType.UInt32=>"uint32",MetadataType.Boolean=>"boolean",_=>"other"};
+                var pv=new HashSet<int>();var po=new Dictionary<string,int>();var pm=new Dictionary<string,int>();
+                int observed=0,known=0,exactCount=0;
+                foreach(var hit in allWriterCalls.Where(x=>x.Exact)){
+                    exactCount++;
+                    var q=SpectrumAllocationFinite.InspectCall(hit.Caller,hit.Index,hit.Reference,core);
+                    if(!Observed(q,1)||!Useful(q,0)){
+                        var l=SpectrumAllocationFinite.InspectCall(hit.Caller,hit.Index,hit.Reference,core,true);
+                        if(Observed(l,1)&&Useful(l,0))q=l;
+                        else {
+                            var e=SpectrumAllocationFinite.InspectCall(hit.Caller,hit.Index,hit.Reference,core,false,true);
+                            if(Observed(e,1)&&Useful(e,0))q=e;
+                        }
+                    }
+                    pm[q.Status]=pm.GetValueOrDefault(q.Status)+1;
+                    string origin2=Observed(q,1)?q.Operands[0].Origin:"unresolved";
+                    po[origin2]=po.GetValueOrDefault(origin2)+1;
+                    if(Observed(q,1)){observed++;if(q.Operands[0].Values.Length>0){known++;pv.UnionWith(q.Operands[0].Values);}}
+                }
+                parameterCensus=new(kind,exactCount,observed,known,exactCount-known,pv.Count,pv.Count>0&&pv.All(n=>n>0),
+                    pv.Count>0&&pv.All(n=>n>0&&(n&(n-1))==0),po,pm,
+                    Observed(a,1)&&a.Operands[0].ArgumentIndex==0);
+            }
+            if(Observed(a,1)){
                 var op=a.Operands[0];origin=op.Origin;argOrdinal=op.ArgumentIndex;status="observed_unique_integer_store";
                 Follow(s.Method,op,0,Array.Empty<(MethodDefinition,int)>());
                 while(queue.Count!=0){
@@ -112,7 +154,14 @@ internal static class SpectrumMemberIntegerFlow
                             a2=SpectrumAllocationFinite.InspectCall(hit.Caller,hit.Index,hit.Reference,core,true);
                             if(a2.Status=="local_block_observed")localFallbacks++;
                         }
-                        if((a2.Status!="bounded_alternatives"&&a2.Status!="local_block_observed")||item.Parameter>=a2.Operands.Length){
+                        if(!Useful(a2,item.Parameter)){
+                            var e=SpectrumAllocationFinite.InspectCall(hit.Caller,hit.Index,hit.Reference,core,false,true);
+                            if(item.Parameter<e.Operands.Length&&e.Status=="eh_conservative_observed"&&Useful(e,item.Parameter)){
+                                a2=e;ehFallbacks++;
+                            }
+                        }
+                        if((a2.Status!="bounded_alternatives"&&a2.Status!="local_block_observed"&&a2.Status!="eh_conservative_observed")||
+                            item.Parameter>=a2.Operands.Length){
                             Terminal("call_operand_unresolved",Array.Empty<int>());continue;
                         }
                         Follow(hit.Caller,a2.Operands[item.Parameter],item.Depth+1,item.Chain);
@@ -122,9 +171,9 @@ internal static class SpectrumMemberIntegerFlow
         }
         return new(status,stores.Length,address,inputStores.Length,inputAddress,writerParams,constructor,analysis,origin,argOrdinal,
             writerInstructions,writerVariables,writerHandlers,fullCfg,localStatus,localFallbacks,writerCalls,writerVirtual,
-            depthLimit,callSites,unresolvedDispatch,finite,unknown,noCaller,cycle,depthLimited,values.Count,
+            ehStatus,ehFallbacks,parameterCensus,depthLimit,callSites,unresolvedDispatch,finite,unknown,noCaller,cycle,depthLimited,values.Count,
             values.Count>0&&values.All(v=>v>0),values.Count>0&&values.All(v=>v>0&&(v&(v-1))==0),
-            values.Count>0&&values.All(v=>v>0&&v<=65536),finite>0&&unknown==0&&localFallbacks==0,
+            values.Count>0&&values.All(v=>v>0&&v<=65536),finite>0&&unknown==0&&localFallbacks==0&&ehFallbacks==0,
             finite>0&&unknown==0,localFallbacks>0,origins,false,false);
     }
     internal static void SelfTest(){
@@ -170,6 +219,9 @@ internal static class SpectrumMemberIntegerFlow
         Need(local.WriterFullCfgStatus=="body_unsupported"&&local.WriterLocalBlockStatus=="local_block_observed"&&
             local.LocalBlockFallbacks==1&&local.WriterExceptionHandlers==1&&local.WriterDirectCallerSites==1&&local.StoreArgumentOrdinal==0&&
             local.CandidateCount==2&&local.AllObservedOperandsFinite&&!local.AllObservedDirectPathsFinite&&local.SiteLocalEvidenceNotFullCfg);
+        Need(a.WriterParameterCensus!=null&&a.WriterParameterCensus.DirectSites==1&&a.WriterParameterCensus.LinkedToWrittenValue&&
+            a.WriterParameterCensus.FiniteSites==0&&a.WriterParameterCensus.Origins.GetValueOrDefault("numeric_argument")==1);
+        Console.WriteLine("GT_MEMBER_INTEGER_PARAMETER_CENSUS_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_INTEGER_LOCAL_WRITER_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_INTEGER_WRITER_CONTROLS_PASS");
     }
