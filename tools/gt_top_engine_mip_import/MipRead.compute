@@ -1,0 +1,11 @@
+// Authored isolated explicit texture Load; no game shader.
+#pragma kernel ReadMip
+Texture2D<float4> _Input;
+StructuredBuffer<int2> _Points;
+RWStructuredBuffer<float4> _Output;
+int _Level, _Count;
+[numthreads(64,1,1)]
+void ReadMip(uint3 tid:SV_DispatchThreadID) {
+  if(tid.x >= (uint)_Count) return;
+  _Output[tid.x]=_Input.Load(int3(_Points[tid.x],_Level));
+}

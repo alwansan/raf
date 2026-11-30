@@ -1,0 +1,70 @@
+{
+  "run": 46361422211,
+  "job": 141657210339,
+  "head": "8b659308fb2bd1daff3aa7d0b78cae224ac13721",
+  "conclusion": "success",
+  "artifact_id": 15349944887,
+  "artifact_zip_sha256": "8768ab58784401885f14d8df4d6d43d8395b84921267f84863ef81de853c5ba8",
+  "artifact_digest_independently_verified": true,
+  "plan_guard": {
+    "run": 46361422754,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46361422029,
+    "conclusion": "success"
+  },
+  "synthetic_controls": 10,
+  "status": "OBSERVED_SOURCE_COHORT_BC1_BC3_MIP_CHAINS",
+  "source_texture2d": 124,
+  "source_materials": 41,
+  "source_graphs": 855,
+  "stream_providers_authenticated": 1,
+  "classification": {
+    "complete_chain_with_lower_mips": 124
+  },
+  "complete_image_size_observation": {
+    "exact": 124
+  },
+  "format_population": {
+    "10": 29,
+    "12": 95
+  },
+  "format_metrics": {
+    "10": {
+      "textures": 29,
+      "mips": 325,
+      "lower_mips": 296,
+      "decoded_lower_mips": 296,
+      "nonconstant_lower_mips": 267,
+      "lower_bytes": 10180312
+    },
+    "12": {
+      "textures": 95,
+      "mips": 1053,
+      "lower_mips": 958,
+      "decoded_lower_mips": 958,
+      "nonconstant_lower_mips": 862,
+      "lower_bytes": 47887504
+    }
+  },
+  "metrics": {
+    "mips": 1378,
+    "lower_mips": 1254,
+    "decoded_lower_mips": 1254,
+    "nonconstant_lower_mips": 1129,
+    "source_bytes": 232262504,
+    "lower_bytes": 58067816
+  },
+  "all_source_chain_byte_extents_verified": true,
+  "source_mip_order_runtime_verified": false,
+  "export_lower_mip_equivalence_verified": false,
+  "unity_gpu_verified": false,
+  "original_identifiers_exported": false,
+  "original_pixels_or_payloads_exported": false,
+  "original_game_runtime_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

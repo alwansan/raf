@@ -1,0 +1,39 @@
+{
+  "run": 46361422074,
+  "job": 141657208977,
+  "head": "8b659308fb2bd1daff3aa7d0b78cae224ac13721",
+  "conclusion": "success",
+  "artifact_id": 15350957167,
+  "artifact_zip_sha256": "384fd768db6077b19771c684652950ec16d7717fd41bf7daf22b8bb8bce977f7",
+  "artifact_digest_independently_verified": true,
+  "triggered_by_broad_existing_path_filter": true,
+  "repeat_of": 46239251601,
+  "status": "OBSERVED_COHORT_TEXTURE_TOP_MIP_AND_ARRAY_GRID",
+  "exact_graphs": 855,
+  "exact_materials": 41,
+  "texture2d_top_mip_classifications": {
+    "raw_rgba_exact": 83,
+    "declared_dxt5nm_exact": 41
+  },
+  "texture2d_pixel_counts": {
+    "pixel_coordinates_compared": 204734464,
+    "rgb_mismatch_pixels": 74448896,
+    "alpha_mismatch_pixels": 74397093
+  },
+  "shared_array": {
+    "top_mip_layers_exact": 2,
+    "mip_byte_extents_verified": 22,
+    "original_meta_restored": true,
+    "raw_lower_mip_pixel_equivalence_verified": false,
+    "shared_materials": 14,
+    "renderer_graphs_using_array": 631,
+    "unity_import_verified": false
+  },
+  "all_resource_files_and_metas_unchanged": 250,
+  "all_cohort_files_and_metas_unchanged": 416,
+  "all_lower_mip_pixels_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

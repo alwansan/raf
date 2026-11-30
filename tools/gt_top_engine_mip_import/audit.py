@@ -1,0 +1,225 @@
+"""Same-export three-route mip diagnostic. Raw source compressed chain versus
+actual PNG/TextureImporter in isolated Unity/Vulkan. All original identities,
+bytes, expected values and readbacks stay runner-private. No game or player.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+import json,math,struct
+from pathlib import Path
+from tools.gt_top_engine_cohort_payload import mip_census as mip
+
+STATUS="OBSERVED_SELECTED_NATIVE_PNG_MIP_READBACK"
+CLASSES=("bc1_color","bc3_color","bc3_normal")
+LIMIT=4096
+class Failure(ValueError):pass
+def need(ok,reason):
+    if not ok:raise Failure(reason)
+def digest(b):return sha256(b).hexdigest()
+def dump(p,v):p.write_text(json.dumps(v,sort_keys=True,indent=2)+"\n")
+def route(fmt,usage,color):
+    if type(fmt) is not int or type(usage) is not int or type(color) is not int or color not in (0,1):return None
+    return {(10,0):"bc1_color",(12,0):"bc3_color",(12,3):"bc3_normal"}.get((fmt,usage)) if usage!=3 or color==0 else None
+def coords(w,h):
+    def lane(n):return list(range(n)) if n<=8 else sorted({i*(n-1)//7 for i in range(8)})
+    return [(x,y) for y in lane(h) for x in lane(w)]
+def decode(raw,w,h,fmt):
+    from PIL import Image
+    need(len(raw)==mip.layout(w,h,1,fmt)[0][3],"decode_extent")
+    code=mip.FORMATS[fmt][1]
+    header=(b"DDS "+struct.pack("<7I",124,0x00081007,h,w,len(raw),0,1)+bytes(44)
+        +struct.pack("<8I",32,4,int.from_bytes(code,"little"),0,0,0,0)+struct.pack("<5I",0x1000,0,0,0,0))
+    with Image.open(BytesIO(header+raw)) as im:return im.convert("RGBA").copy()
+def reference(raw,w,h,n,fmt):
+    rows=mip.layout(w,h,n,fmt);need(len(raw)==sum(r[3] for r in rows),"source_chain_extent")
+    out=[]
+    for i,(mw,mh,off,size) in enumerate(rows):
+        image=decode(raw[off:off+size],mw,mh,fmt);points=coords(mw,mh)
+        out.append(dict(level=i,width=mw,height=mh,points=[dict(x=x,y=y) for x,y in points],
+                        expected=[v for p in points for v in image.getpixel(p)]))
+    return out
+def calibration(fmt,srgb):
+    # Each raw block has a distinct color/alpha and the lower mips differ.
+    # The expected values come from the independent single-level DDS reader.
+    raw=bytearray()
+    for level,(w,h,_,size) in enumerate(mip.layout(8,8,4,fmt)):
+        for i in range(((w+3)//4)*((h+3)//4)):
+            c=(0xf800,0x07e0,0x001f,0x8410,0xffe0,0x7bef,0xf81f)[(i+3*level)%7]
+            if fmt==12:raw.extend(bytes([31+17*i+29*level,0])+bytes(6))
+            raw.extend(struct.pack("<HHI",c,0,0))
+    return bytes(raw),dict(label="calibration",format=fmt,srgb=srgb,width=8,height=8,mips=4,
+                            levels=reference(bytes(raw),8,8,4,fmt))
+def raw_match(values,expected,srgb,tolerance=3/255):
+    need(len(values)==len(expected)>0 and len(values)%4==0,"readback_population")
+    bad=[0]*4
+    for j,(v,x) in enumerate(zip(values,expected)):
+        need(type(v) in (float,int) and math.isfinite(v) and -1e-5<=v<=1.00001,"nonfinite_or_out_of_range_read")
+        if srgb and j%4!=3:v=12.92*v if v<=.0031308 else 1.055*max(v,0)**(1/2.4)-.055
+        if abs(v-x/255)>tolerance:bad[j%4]+=1
+    return bad
+def diff(a,b,tolerance=3/255):
+    need(len(a)==len(b)>0 and len(a)%4==0,"comparison_population")
+    need(all(type(x) in (int,float) and math.isfinite(x) for x in [*a,*b]),"nonfinite_comparison")
+    channels=[0]*4;pixels=0
+    for i in range(0,len(a),4):
+        d=[abs(a[i+c]-b[i+c])>tolerance for c in range(4)]
+        pixels+=any(d)
+        for c in range(4):channels[c]+=d[c]
+    return pixels,channels
+def prior():
+    p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46361422211.json").read_text())
+    need(p["run"]==46361422211 and p["head"]=="8b659308fb2bd1daff3aa7d0b78cae224ac13721" and p["artifact_digest_independently_verified"] is True
+        and p["all_source_chain_byte_extents_verified"] is True and p["source_texture2d"]==124
+        and p["metrics"]["decoded_lower_mips"]==1254 and p["export_lower_mip_equivalence_verified"] is False,"prior_mip_receipt")
+def stage(a,out):
+    from tools.gt_top_engine_cohort_payload import audit as payload
+    from tools.gt_top_engine_projected_cohort import audit as cohort
+    from tools.gt_top_engine_export_transaction import audit as tx
+    from tools.gt_top_original_renderer import probe as graph
+    from tools.gt_top_resource_closure import probe as resources,prestage
+    from scripts import gt_particle108_source_pixel_parity as pixels
+    prior();payload.history()
+    need(not a.unity_project.exists() and not a.private.exists(),"fresh_private_stage")
+    plan=json.loads(a.plan.read_text());rp=json.loads(a.resource_plan.read_text());shader=tuple(plan["shader"])
+    source,objects,weights,freq=payload.source_population(a,shader)
+    need(rp["schema"]==1 and tuple(rp["shader"])==shader and len(rp["items"])==125
+        and {(tuple(x["key"]),x["cls"]) for x in rp["items"]}==set(objects.items()),"prepared_population")
+    w,b,r=[json.loads(p.read_text()) for p in (a.w1,a.b02,a.renderer_trace)]
+    need(w["schema_version"]==b["schema_version"]==r["schema_version"]==1 and graph.GUID.fullmatch(w["export_instance"])
+        and w["export_instance"]==b["export_instance"]==r["export_instance"],"same_export_instance")
+    mt=graph.trace_map(w,{21,48});rr=graph.trace_map(r,{23,33,43});trace=graph.trace_map(b,set(prestage.TYPES.values()))
+    sg=graph.native_key(mt[(48,*shader)])
+    need(sg[1]==4800000 and mt[(48,*shader)][2]=="3","shader_trace")
+    candidates,_=graph.source_candidates(a.original,shader,mt,rr)
+    graphs,mats,_=tx.exact_graphs(a.project,candidates,sg[0])
+    safe,resource_hashes=cohort.census(a,candidates,graphs,mats,b)
+    need(safe["all_cohort_material_values_exact"] and safe["all_cohort_saved_texenv_edges_exact"]
+        and safe["unique_typed_texture_edge_identities"]==125 and safe["source_texture_target_alias_conflicts"]==0
+        and safe["physical_target_classifications"]=={"array_grid_incomplete":1,"texture2d_importer_identity":124},"cohort_join")
+    mat_hashes=tx.file_snapshot(a.project,graphs)
+    choices={};counts=Counter()
+    for key,cls in sorted(objects.items()):
+        if cls!=28:continue
+        t=source.obj(key,"Texture2D").read_typetree(check_read=False)
+        label=route(t.get("m_TextureFormat"),t.get("m_LightmapFormat"),t.get("m_ColorSpace"))
+        if label is None:continue
+        width,height,n=t["m_Width"],t["m_Height"],t["m_MipCount"]
+        if n<2 or max(width,height)>LIMIT:continue
+        counts[label]+=1
+        rank=(width*height,key)
+        if label not in choices or rank<choices[label][0]:choices[label]=(rank,key,t)
+    need(set(choices)==set(CLASSES),"three_route_population")
+    out.update(phase="stage_selected_exact_resources",eligible_route_population=dict(counts),exact_graphs=855,exact_materials=41)
+    selected={}
+    for label,(_,key,t) in choices.items():
+        ptr=trace[(28,*key)];exp=graph.native_key(ptr)
+        need(exp[1]==2800000 and ptr[2]=="3","source_export_texture_anchor")
+        selected[label]=(key,t,exp)
+    targets=resources.file_index(a.project,{x[2][0] for x in selected.values()})
+    need(len(targets)==3,"unique_selected_targets")
+    a.private.mkdir(mode=0o700);assets=a.unity_project/"Assets";assets.mkdir(parents=True)
+    here=Path(__file__).parent
+    (assets/"Editor").mkdir();(assets/"Editor/MipImportValidation.cs").write_bytes((here/"MipImportValidation.cs").read_bytes())
+    (assets/"MipRead.compute").write_bytes((here/"MipRead.compute").read_bytes())
+    for rel,data in {"Packages/manifest.json":b'{"dependencies":{}}\n',
+        "ProjectSettings/ProjectVersion.txt":b"m_EditorVersion: 2021.3.45f2\n",
+        "ProjectSettings/ProjectSettings.asset":b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 26\n  companyName: GTValidation\n  productName: GTMipImport\n  m_ActiveColorSpace: 1\n"}.items():
+        f=a.unity_project/rel;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(data)
+    cfg=dict(run_id=a.run_id,items=[],calibration=[])
+    for i,(fmt,srgb) in enumerate(((10,False),(12,True))):
+        raw,row=calibration(fmt,srgb);name="cal%d.raw"%i
+        row.update(raw_file=name,raw_sha256=digest(raw));(a.private/name).write_bytes(raw);cfg["calibration"].append(row)
+    for i,label in enumerate(CLASSES):
+        key,t,(guid,anchor)=selected[label];path,meta=targets[guid]
+        need(path.suffix.lower()==".png" and not path.is_symlink() and path.name not in (".","..") and "/" not in path.name and "\\" not in path.name,"png_target")
+        metapath=path.with_name(path.name+".meta")
+        need(not metapath.is_symlink(),"png_meta_target")
+        res=resources.texture_check(source,key,path,meta,anchor,3,semantic_observation=True)
+        expected_class="declared_dxt5nm_exact" if label=="bc3_normal" else "raw_rgba_exact"
+        need(payload.classify_texture(res)==expected_class,"top_mip_source_export_parity")
+        tex=source.obj(key,"Texture2D").read();stream=prestage.stream_extent(t)
+        need(stream is not None,"source_stream")
+        raw,_=pixels.exact_payload(tex,source.stream(stream),a.manifest)
+        w,h,n,fmt=t["m_Width"],t["m_Height"],t["m_MipCount"],t["m_TextureFormat"]
+        need(t.get("m_CompleteImageSize")==len(raw)==sum(x[3] for x in mip.layout(w,h,n,fmt)),"source_full_chain")
+        png=path.read_bytes();metabytes=metapath.read_bytes()
+        raw_name="source%d.raw"%i;png_name="source%d.png.bytes"%i;meta_name="source%d.meta.bytes"%i
+        for name,data in ((raw_name,raw),(png_name,png),(meta_name,metabytes)):(a.private/name).write_bytes(data)
+        cfg["items"].append(dict(label=label,format=fmt,srgb=t["m_ColorSpace"]==1,width=w,height=h,mips=n,
+            raw_file=raw_name,raw_sha256=digest(raw),png_file=png_name,meta_file=meta_name,
+            png_sha256=digest(png),meta_sha256=digest(metabytes),asset_path="Assets/GTSource/%d/"%i+path.name,
+            guid=guid,file_id=anchor,levels=reference(raw,w,h,n,fmt),
+            weighted_graphs=sum(freq[m] for m in weights[(key,28)])))
+    need(all(tx.sha_file(p)==s for p,s in resource_hashes.items()) and tx.file_snapshot(a.project,graphs)==mat_hashes,"original_export_unchanged")
+    dump(a.private/"input.json",cfg)
+    out.update(status="PREPARED_ONLY",phase="complete",selected_routes=list(CLASSES),
+        selected_top_mip_exact=3,selected_full_source_chains=3,source_assets_outside_unity_until_private_guard=True,
+        original_export_files_unchanged=True)
+def check_native(expected,actual):
+    need(actual["raw_sha256"]==expected["raw_sha256"] and actual["native_width"]==expected["width"]
+        and actual["native_height"]==expected["height"] and actual["native_mips"]==expected["mips"]
+        and actual["native_format"]==expected["format"] and actual["native_srgb"]==expected["srgb"],"native_identity")
+    need(len(actual["levels"])==len(expected["levels"]),"level_population")
+    count=0;bad=0
+    for er,ar in zip(expected["levels"],actual["levels"],strict=True):
+        need(er["level"]==ar["level"] and er["width"]==ar["width"] and er["height"]==ar["height"],"level_identity")
+        b=raw_match(ar["native"],er["expected"],expected["srgb"]);count+=len(er["expected"])//4;bad+=sum(b)
+    return count,bad
+def evaluate(cfg,r,unchanged,code):
+    need(code==0 and r["status"]=="OBSERVED" and r["run_id"]==cfg["run_id"] and r["backend"]=="Vulkan"
+        and r["unity_version"]=="2021.3.45f2" and r["color_space"]=="Linear" and r["private_guard"] is True,"editor_receipt")
+    need(len(cfg["calibration"])==len(r["calibration"])==2,"calibration_population")
+    cal=0
+    for x,y in zip(cfg["calibration"],r["calibration"],strict=True):
+        n,b=check_native(x,y);need(b==0,"calibration_oracle");cal+=n
+    need([x["label"] for x in cfg["items"]]==[x["label"] for x in r["items"]]==list(CLASSES),"route_population")
+    rows=[]
+    for x,y,same in zip(cfg["items"],r["items"],unchanged,strict=True):
+        n,b=check_native(x,y)
+        need(y["guid"]==x["guid"] and y["file_id"]==x["file_id"] and y["texture_importer"] is True,"imported_identity")
+        row=dict(route=x["label"],native_sample_pixels=n,native_oracle_mismatch_channels=b,
+            source_mips=x["mips"],imported_mips=y["imported_mips"],imported_dimensions_match=(y["imported_width"],y["imported_height"])==(x["width"],x["height"]),
+            imported_srgb_matches=y["imported_srgb"]==x["srgb"],imported_format_matches=y["imported_format"]==x["format"],
+            imported_mipmap_enabled=y["mipmap_enabled"],exact_imported_png_meta_after=same,weighted_graphs=x["weighted_graphs"],
+            top_sample_pixels=0,top_different_pixels=0,lower_sample_pixels=0,lower_different_pixels=0,
+            lower_compared_levels=0,lower_levels_with_differences=0,raw_channel_differences=[0]*4)
+        # Native oracle must be validated for this source before comparison.
+        # For normals raw channel equality is not normal vector equivalence.
+        if b==0 and row["imported_dimensions_match"]:
+            for m in y["levels"]:
+                if not m.get("imported"):continue
+                k="top" if m["level"]==0 else "lower"
+                d,channels=diff(m["native"],m["imported"])
+                row[k+"_sample_pixels"]+=len(m["native"])//4
+                row[k+"_different_pixels"]+=d
+                row["raw_channel_differences"]=[a+b for a,b in zip(row["raw_channel_differences"],channels)]
+                if k=="lower":row["lower_compared_levels"]+=1;row["lower_levels_with_differences"]+=int(d>0)
+        rows.append(row)
+    need(any(x["lower_compared_levels"]>0 for x in rows),"no_accepted_lower_comparison")
+    return dict(status=STATUS,phase="complete",calibration_pixels=cal,routes=rows,
+        exact_source_native_raw_and_oracle_routes=sum(x["native_oracle_mismatch_channels"]==0 for x in rows),
+        all_imported_asset_meta_unchanged=all(unchanged),normal_vector_equivalence_verified=False,
+        original_shader_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,
+        original_identifiers_exported=False,original_pixels_or_payloads_exported=False,android_device=False,production=False,XAPK=False)
+def verify(a,out):
+    cfg=json.loads((a.private/"input.json").read_text())
+    r=json.loads((a.private/"receipt.json").read_text())
+    need(cfg["run_id"]==a.run_id,"run_identity")
+    unchanged=[]
+    for x in cfg["items"]:
+        p=a.unity_project/x["asset_path"]
+        unchanged.append(p.is_file() and p.with_name(p.name+".meta").is_file()
+            and digest(p.read_bytes())==x["png_sha256"] and digest(p.with_name(p.name+".meta").read_bytes())==x["meta_sha256"])
+    out.update(evaluate(cfg,r,unchanged,a.exit_code))
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
+    for name in ("original","manifest","project","w1","b02","renderer-trace","plan","resource-plan","unity-project","private","out"):
+        p.add_argument("--"+name,type=Path,required=name in ("unity-project","private","out"))
+    p.add_argument("--run-id",required=True);p.add_argument("--exit-code",type=int,default=0)
+    a=p.parse_args();out=dict(status="INCONCLUSIVE",phase="start",production=False,android_device=False,XAPK=False,white_mesh_repair_verified=False)
+    try:(stage if a.mode=="stage" else verify)(a,out)
+    except Exception as exc:out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__)
+    dump(a.out,out);print("GT_TOP_MIP_IMPORT "+json.dumps(out,sort_keys=True))
+    return 0 if out["status"] in ("PREPARED_ONLY",STATUS) else 2
+if __name__=="__main__":raise SystemExit(main())
