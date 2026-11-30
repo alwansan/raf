@@ -1,0 +1,1191 @@
+{
+  "schema_version": 1,
+  "run": 46531411880,
+  "job": 142246004825,
+  "head": "880a6575ceb9f85269d0d1d303edfb0064df8036",
+  "conclusion": "success",
+  "artifact": {
+    "id": 15431397613,
+    "name": "gt-fire34-stream-response-safe",
+    "digest": "sha256:bf97688411b7de910467c1536c1aafd7575ee7f806abfd17d3efe156a2366306",
+    "size_in_bytes": 7665
+  },
+  "plan_run": 46531411732,
+  "plan_conclusion": "success",
+  "sourcefree_controls_passed": 7,
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps",
+  "source_stage": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "android_device": false,
+    "authored_mesh_stream_causal_observation_only": true,
+    "black_fire_restored": false,
+    "coordinate_or_lod_cause_verified": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "prepare",
+    "planned_mesh_stimuli": 8,
+    "private_taps": 8,
+    "private_variants": 12,
+    "production": false,
+    "same_export_verified": false,
+    "sample_method": "Sample",
+    "source_numeric_admission": true,
+    "source_numeric_comparisons": 16,
+    "status": "FIRE34_PRIVATE_STREAM_RESPONSE_STAGED",
+    "validated_compiles": 48,
+    "vertex_semantics_runtime_cause_proven": false,
+    "vertex_stage_binary_matches": 22
+  },
+  "transfer_stage": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "android_device": false,
+    "authored_mesh_stream_causal_observation_only": true,
+    "black_fire_restored": false,
+    "coordinate_or_lod_cause_verified": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "transfer",
+    "private_variants": 12,
+    "production": false,
+    "same_export_verified": false,
+    "status": "FIRE34_PRIVATE_STREAM_RESPONSE_TRANSFERRED",
+    "vertex_semantics_runtime_cause_proven": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_descriptor_binding_verified": false,
+    "actual_editor_pipeline_not_verified": true,
+    "actual_sampler_selected_lod_verified": false,
+    "all_taps_preserved_observed_output_alpha": true,
+    "android_device": false,
+    "authored_mesh_stream_causal_observation_only": true,
+    "authored_mesh_stream_gpu_readback_verified": true,
+    "black_fire_restored": false,
+    "coordinate_or_lod_cause_verified": false,
+    "exact_same_export_material_retained": true,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "independent_mesh_channel_mutations": 6,
+    "independent_sample_alpha_bit_parity": true,
+    "material_getter_readback_stable": true,
+    "measured_inputs_are_instrumented_diagnostic_observations": true,
+    "measured_stimuli": 8,
+    "mesh_stimulus_aba_bit_parity": true,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": true,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "production": false,
+    "response_by_source_arm": {
+      "dynamic": {
+        "color_a": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_b": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              484,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              484,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_g": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              484,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              484,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_r": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "uv_x": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "uv_y": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        }
+      },
+      "literal": {
+        "color_a": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_b": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              484,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              484,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_g": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              484,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              484,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "color_r": {
+          "color": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "coord": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "uv_x": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              0
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        },
+        "uv_y": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              0,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      }
+    },
+    "restored_neutral_pixel_parity": true,
+    "rollback_pixel_parity": true,
+    "same_export_verified": false,
+    "sample_method": "Sample",
+    "saved_keyword_diagnostic_route_matches": true,
+    "status": "OBSERVED_FIRE34_MESH_STREAM_RESPONSE",
+    "stimuli": {
+      "base": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "color_a": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "color_b": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "color_g": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "color_r": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "restore": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "uv_x": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      },
+      "uv_y": {
+        "coverage": 484,
+        "dynamic_sample_positive_pixels": 0,
+        "literal_sample_positive_pixels": 484,
+        "paired_arm_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "lane_bit_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "lane_tolerance_changed_pixels": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tolerance_changed_pixels": 0
+          },
+          "coord": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484,
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484,
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "output_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          },
+          "sample_alpha": {
+            "bit_changed_pixels": 484,
+            "lane_bit_changed_pixels": [
+              484
+            ],
+            "lane_tolerance_changed_pixels": [
+              484
+            ],
+            "tolerance_changed_pixels": 484
+          }
+        }
+      }
+    },
+    "vertex_semantics_runtime_cause_proven": false
+  }
+}

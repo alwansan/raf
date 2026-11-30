@@ -1,0 +1,527 @@
+name: GT G5 Fire34 live Vulkan direct draw pipeline (NO PLAYER)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-fire34-live-pipeline.yml
+      - tools/gt_fire34_live_pipeline/**
+permissions:
+  contents: read
+concurrency:
+  group: gt-fire34-live-pipeline
+  cancel-in-progress: false
+
+jobs:
+  same-instance-fire34-live-input-replay:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 105
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      queue: max
+    env:
+      GT_FIRE_IMAGE: raft-gt-fire34-unity:local
+      GT_FIRE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      GIT_LFS_SKIP_SMUDGE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - name: Checkout T3 source and verified shared exporter helpers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            android-port/Experiments/ExportLineage
+            tools/gt_fire34_same_export
+            tools/gt_fire34_source_export
+            tools/gt_fire34_native_same_export
+            tools/gt_fire34_native_binding
+            tools/gt_fire34_unity_candidate
+            tools/gt_fire34_import_draw
+            tools/gt_fire34_vertex_abi
+            tools/gt_fire34_vertex_repair
+            tools/gt_fire34_raster_split
+            tools/gt_fire34_interstage
+            tools/gt_fire34_fragment_inputs
+            tools/gt_fire34_sample_cause
+            tools/gt_fire34_fragment_alpha_flow
+            tools/gt_fire34_alpha_numeric
+            tools/gt_fire34_uniform_lanes
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_stream_response
+            tools/gt_fire34_interstage_repair
+            tools/gt_fire34_sample_inputs
+            tools/gt_fire34_live_input_replay
+            tools/gt_fire34_reemit_unity
+            tools/gt_fire34_compiled_bundle
+            tools/gt_skybox_binding_calibration
+            tools/gt_skybox_actual_abi
+            tools/gt_fire34_uniform_read
+            tools/gt_fire34_dynamic_numeric
+            tools/gt_fire34_reemit_numeric
+            tools/gt_fire34_keyword_candidate
+            tools/gt_fire34_program_routes
+            tools/gt_fire34_source_contract
+            tools/gt_fire34_texture_payload
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+
+      - name: Source-free privacy, W1 B02 and original smoke34 negative controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0
+          bash -n tools/gt_fire34_live_pipeline/private-editor.sh
+          python3 -m py_compile tools/gt_fire34_live_pipeline/audit.py tools/gt_fire34_live_pipeline/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_live_pipeline -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_uniform_read -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_reemit_numeric -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_dynamic_numeric -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_uniform_lanes/audit.py tools/gt_fire34_uniform_lanes/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_uniform_lanes -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_sample_cause/audit.py tools/gt_fire34_sample_cause/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_sample_cause -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_fragment_inputs/audit.py tools/gt_fire34_fragment_inputs/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_fragment_inputs -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_raster_split/audit.py tools/gt_fire34_raster_split/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_raster_split -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_vertex_repair/audit.py tools/gt_fire34_vertex_repair/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_vertex_repair -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_import_draw/audit.py tools/gt_fire34_import_draw/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_import_draw -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_same_export/audit.py tools/gt_fire34_same_export/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_same_export -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_source_export -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_native_same_export -p 'test_*.py' -v
+          python3 -m py_compile scripts/t3_smoke34_sameexport_shaderlab.py
+          python3 -m unittest discover -s tests -p 'test_t3_smoke34_sameexport_shaderlab.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_original_smoke34_pass_probe.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_particle108_shaderlab_export_quality.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_stage_particle_nonexportable_trace.py' -v
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
+
+      - name: Build CPU Vulkan numeric runner and source-free mutation controls before source staging
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools g++ libvulkan-dev mesa-vulkan-drivers vulkan-validationlayers
+          g++ -std=c++17 -O2 tools/gt_fire34_dynamic_numeric/raster.cpp -o "$RUNNER_TEMP/gt-fire34-reemit-raster" -lvulkan
+          test -x "$RUNNER_TEMP/gt-fire34-reemit-raster"
+          mapfile -t icds < <(find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name 'lvp_icd*.json' -print | sort)
+          test "${#icds[@]}" -eq 1 && test -r "${icds[0]}"
+          export VK_DRIVER_FILES="${icds[0]}"
+          printf 'VK_DRIVER_FILES=%s\n' "$VK_DRIVER_FILES" >> "$GITHUB_ENV"
+          timeout 180s python3 -B -m tools.gt_fire34_dynamic_numeric.audit preflight \
+            --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" \
+            --out "$RUNNER_TEMP/gt-fire34-live-pipeline-numeric-preflight-safe.json"
+
+      - name: Prove explicit Vulkan observer on two known authored direct draws before original acquisition
+        run: |
+          set -euo pipefail
+          bash -n tools/gt_fire34_live_pipeline/build-layer.sh
+          bash tools/gt_fire34_live_pipeline/build-layer.sh "$RUNNER_TEMP/gt-fire34-live-layer"
+          export VK_LAYER_PATH="$RUNNER_TEMP/gt-fire34-live-layer:/usr/share/vulkan/explicit_layer.d:/etc/vulkan/explicit_layer.d"
+          export VK_INSTANCE_LAYERS=VK_LAYER_GT_fire34_draw_observer
+          timeout 120s python3 -B -m tools.gt_fire34_live_pipeline.audit preflight \
+            --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" --run-id "$GT_FIRE_RUN_ID" \
+            --out "$RUNNER_TEMP/gt-fire34-live-pipeline-observer-preflight-safe.json"
+
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_FIRE34_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_FIRE34_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: fire_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-fire34-unity-docker"
+          cp tools/gt_fire34_live_pipeline/private-editor.sh tools/gt_fire34_live_pipeline/layer.cpp tools/gt_fire34_live_pipeline/VkLayer_GT_fire34_draw.json "$RUNNER_TEMP/gt-fire34-unity-docker/"
+          bash -n "$RUNNER_TEMP/gt-fire34-unity-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-fire34-unity-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-fire34-unity-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-fire34-unity-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY layer.cpp VkLayer_GT_fire34_draw.json /tmp/gt-layer/
+          RUN mkdir -p /opt/gt-fire34-layer && g++ -std=c++17 -O2 -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread /tmp/gt-layer/layer.cpp -o /opt/gt-fire34-layer/libgt_fire34_draw.so && cp /tmp/gt-layer/VkLayer_GT_fire34_draw.json /opt/gt-fire34-layer/ && rm -rf /tmp/gt-layer
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-fire34-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-fire34-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_FIRE_IMAGE" "$RUNNER_TEMP/gt-fire34-unity-docker" > "$RUNNER_TEMP/gt-fire34-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-fire34-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_FIRE_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            VK_LAYER_PATH=/opt/gt-fire34-layer:/usr/share/vulkan/explicit_layer.d:/etc/vulkan/explicit_layer.d VK_INSTANCE_LAYERS=VK_LAYER_GT_fire34_draw_observer xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Checkout immutable public AssetRipperCLI helper source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+
+      - name: Compile bounded W1 and B02 same-instance lineage exporter
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gt-fire34-native-same-export-helper"
+          python3 -m scripts.b21_stage_light_lineage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/gt-fire34-native-same-export-helper/RaftExportLineage.cs"
+          # The instrumenter authenticates the untouched W1 base, then edits
+          # the already-existing exact B21 composition in runner temp only.
+          python3 -m scripts.t3_stage_particle_nonexportable_trace \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --staged-helper "$RUNNER_TEMP/gt-fire34-native-same-export-helper/RaftExportLineage.cs" \
+            --capture-collection-implementation
+          git diff --exit-code -- android-port/Experiments/ExportLineage
+          python3 -m scripts.patch_export_lineage \
+            --tool-source ar-host \
+            --helper "$RUNNER_TEMP/gt-fire34-native-same-export-helper/RaftExportLineage.cs"
+          python3 -B -m tools.gt_fire34_source_export.audit patch \
+            --tool ar-host --source tools/gt_fire34_source_export/RaftGTFire34SourceExporter.cs
+          python3 -B -m tools.gt_fire34_native_same_export.audit patch \
+            --tool ar-host --source tools/gt_fire34_native_same_export/RaftGTFire34NativeTextureExporter.cs
+          if ! timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/gt-fire34-native-same-export-tool" \
+            > "$RUNNER_TEMP/gt-fire34-native-same-export-private-tool-build.log" 2>&1; then
+            echo "::error::Bounded public exporter helper compile failed; private log suppressed"
+            # Only public compiler error codes; no arbitrary log lines.
+            grep -oE "error (CS|NETSDK|NU|MSB)[0-9]{3,5}" "$RUNNER_TEMP/gt-fire34-native-same-export-private-tool-build.log" | sort | uniq -c || true
+            exit 2
+          fi
+          dotnet "$RUNNER_TEMP/gt-fire34-native-same-export-tool/ExportLineage.dll" --probe-tool >/dev/null
+
+      - name: Checkout immutable ZIP2 six scenes and authenticated small owner providers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+            Raft/Raft_Data/globalgamemanagers
+            Raft/Raft_Data/globalgamemanagers.assets
+            Raft/Raft_Data/resources.assets
+            Raft/Raft_Data/sharedassets0.assets
+            Raft/Raft_Data/sharedassets1.assets
+            Raft/Raft_Data/sharedassets6.assets
+
+      - name: Select exact plain/multipart source paths and verify immutable provider
+        run: |
+          set -euo pipefail
+          git -C zip2-original sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/globalgamemanagers' \
+            '/Raft/Raft_Data/globalgamemanagers.assets' \
+            '/Raft/Raft_Data/resources.assets/*' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets'
+          test "$(git -C zip2-original rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+
+      - name: Reconstruct and SHA-verify original six scenes plus six runtime owners
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import ZIP2_SHA, stage
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b21_scene_lightmap_links import PIN
+          from scripts.b04_restore_original_color_settings import ORIGINAL_SIZE, ORIGINAL_SHA256
+          dest=Path(os.environ["RUNNER_TEMP"])/"gt-fire34-native-same-export-original"
+          pins={"Raft_Data/"+name:value for name,value in PIN.items()}
+          pins.update({"Raft_Data/"+name: SHADER_OWNERS[name] for name in (
+              "resources.assets","sharedassets0.assets","sharedassets1.assets",
+              "sharedassets6.assets","globalgamemanagers.assets")})
+          pins["Raft_Data/globalgamemanagers"]=(ORIGINAL_SIZE,ORIGINAL_SHA256)
+          report=stage(Path("zip2-original"),dest,pins)
+          assert len(report["owners"])==12 and report["lfs_used"] is False
+          print("GT_SHA_ORIGINAL_FIRE34_SIX_SCENE_FOUR_SHADER_OWNERS_AND_GLOBALS_VERIFIED=true")
+          PY
+
+      - name: Privately recover exact Fire34 shader candidate before acquiring large texture provider
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -B -m tools.gt_fire34_source_export.audit prepare \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --out "$RUNNER_TEMP/gt-fire34-raster-split-shader-source-safe.json"
+          test "$(stat -c '%a' "$RUNNER_TEMP/gt-fire34-native-same-export-private/approval.json")" = 600
+          test ! -e "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw"
+      - name: Authenticate exact baseline and correct only six vertex input semantic tokens
+        run: |
+          set -euo pipefail
+          timeout 600s python3 -B -m tools.gt_fire34_vertex_repair.audit prepare \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-vertex-repair-source-safe.json"
+      - name: Prepare private corrected vertex constant fragment and neutral-state variants
+        run: |
+          set -euo pipefail
+          timeout 600s python3 -B -m tools.gt_fire34_raster_split.audit prepare \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-raster-split-source-safe.json"
+      - name: Admit exact source arms and private source interface identities
+        run: |
+          set -euo pipefail
+          timeout 600s python3 -B -m tools.gt_fire34_live_pipeline.audit prepare \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-live-pipeline-source-safe.json"
+      - name: Acquire exact native texture range only after successful shader variant preflight
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m tools.gt_fire34_raster_split.audit acquire \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-native-same-export-safe-prepare.json"
+          test "$(stat -c '%a' "$RUNNER_TEMP/gt-fire34-native-same-export-private/texture-approval.json")" = 600
+          test "$(stat -c '%s' "$RUNNER_TEMP/gt-fire34-native-same-export-private/native.raw")" = 1392
+      - name: Export exact SHA-pinned original graph with scoped Fire34 candidate and private W1 B02 trace
+        env:
+          RAFT_GT_FIRE34_SOURCE_APPROVAL: ${{ runner.temp }}/gt-fire34-native-same-export-private/approval.json
+          RAFT_GT_FIRE34_TEXTURE_APPROVAL: ${{ runner.temp }}/gt-fire34-native-same-export-private/texture-approval.json
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-fire34-native-same-export-w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/gt-fire34-native-same-export-b02-private.json
+          RAFT_PRIVATE_EXPORT_LIGHT_LINEAGE: ${{ runner.temp }}/gt-fire34-native-same-export-light-private.json
+        run: |
+          set -euo pipefail
+          if ! timeout 720s dotnet "$RUNNER_TEMP/gt-fire34-native-same-export-tool/ExportLineage.dll" \
+            "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            "$RUNNER_TEMP/gt-fire34-native-same-export-export" \
+            > "$RUNNER_TEMP/gt-fire34-native-same-export-private-export.log" 2>&1; then
+            python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          safe={"schema_version":1,"status":"INCONCLUSIVE",
+                "phase":"actual_bounded_export",
+                "w1_trace_created":(root/"gt-fire34-native-same-export-w1-private.json").is_file(),
+                "b02_trace_created":(root/"gt-fire34-native-same-export-b02-private.json").is_file(),
+                "android_game_device_smoke_pixels_verified":False}
+          (root/"gt-fire34-native-same-export-safe-quality.json").write_text(
+            json.dumps(safe,sort_keys=True)+"\n")
+          print("GT_FIRE34_EXPORT_INCONCLUSIVE "+json.dumps(safe,sort_keys=True))
+          PY
+            exit 2
+          fi
+          grep -Fxq "GT_FIRE34_EXACT_SOURCE_REDIRECT_ADMITTED=true" "$RUNNER_TEMP/gt-fire34-native-same-export-private-export.log"
+          echo "GT_FIRE34_EXACT_SOURCE_REDIRECT_ADMITTED=true"
+          grep -Fxq "GT_FIRE34_NATIVE_EXACT_SOURCE_RANGE_ADMITTED=true" "$RUNNER_TEMP/gt-fire34-native-same-export-private-export.log"
+          test "$(grep -Fxc "GT_FIRE34_NATIVE_EXACT_RANGE_SERIALIZED_AND_SOURCE_RESTORED=true" "$RUNNER_TEMP/gt-fire34-native-same-export-private-export.log")" = 1
+          echo "GT_FIRE34_NATIVE_EXACT_SOURCE_RANGE_ADMITTED=true"
+          echo "GT_FIRE34_NATIVE_EXACT_RANGE_SERIALIZED_AND_SOURCE_RESTORED=true"
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE"
+          test -d "$RUNNER_TEMP/gt-fire34-native-same-export-export/ExportedProject/Assets"
+
+      - name: Verify actual distinct exporter-owned shader, unchanged alias peer, exact candidate bytes and Material links
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          timeout 600s python3 -B -m tools.gt_fire34_native_same_export.audit verify \
+            --private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/gt-fire34-native-same-export-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/gt-fire34-native-same-export-w1-private.json" \
+            --b02 "$RUNNER_TEMP/gt-fire34-native-same-export-b02-private.json" \
+            --out "$RUNNER_TEMP/gt-fire34-native-same-export-safe-quality.json"
+      - name: Stage only exact selected same-export files and metadata outside Unity Assets
+        id: import_stage
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_fire34_import_draw.audit stage \
+            --quality "$RUNNER_TEMP/gt-fire34-native-same-export-safe-quality.json" \
+            --original "$RUNNER_TEMP/gt-fire34-native-same-export-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --export "$RUNNER_TEMP/gt-fire34-native-same-export-export/ExportedProject" \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --w1 "$RUNNER_TEMP/gt-fire34-native-same-export-w1-private.json" \
+            --b02 "$RUNNER_TEMP/gt-fire34-native-same-export-b02-private.json" \
+            --project gt-fire34-unity-project --private gt-fire34-unity-private \
+            --editor tools/gt_fire34_live_pipeline/Fire34LivePipeline.cs \
+            --compute tools/gt_fire34_native_binding/ReadFireAlpha.compute \
+            --control tools/gt_fire34_live_pipeline/Control.shader \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-import-stage-safe.json"
+          python3 -B -m tools.gt_fire34_live_pipeline.audit transfer \
+            --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
+            --private gt-fire34-unity-private --run-id "$GT_FIRE_RUN_ID" \
+            --out "$RUNNER_TEMP/gt-fire34-live-pipeline-transfer-safe.json"
+          # The selected files are copied, not regenerated. Free source/export disk before Unity.
+          rm -rf -- zip2-original ar-host "$RUNNER_TEMP/gt-fire34-native-same-export-original" "$RUNNER_TEMP/gt-fire34-native-same-export-export" "$RUNNER_TEMP/gt-fire34-native-same-export-tool" "$RUNNER_TEMP/gt-fire34-native-same-export-helper" "$RUNNER_TEMP/gt-fire34-native-same-export-private"
+      - name: Record actual Vulkan direct draw pipelines for same-export UV controls
+        id: fire_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-fire34-unity:local
+          projectPath: gt-fire34-unity-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: Fire34LivePipeline.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtFireRunId ${{ env.GT_FIRE_RUN_ID }}
+      - name: Validate guarded recorded shader modules, static layout and source joins
+        if: always() && steps.import_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.fire_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-fire34-unity-project gt-fire34-unity-private
+          code=1
+          if [ "$UNITY_OUTCOME" = success ]; then code=0; fi
+          python3 -B -m tools.gt_fire34_live_pipeline.audit verify \
+            --private gt-fire34-unity-private --run-id "$GT_FIRE_RUN_ID" --exit-code "$code" \
+            --runner "$RUNNER_TEMP/gt-fire34-reemit-raster" \
+            --out "$RUNNER_TEMP/gt-fire34-live-pipeline-safe.json"
+      - name: Upload only anonymous aggregate classification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fire34-live-pipeline-safe
+          path: |
+            ${{ runner.temp }}/gt-fire34-raster-split-shader-source-safe.json
+            ${{ runner.temp }}/gt-fire34-native-same-export-safe-prepare.json
+            ${{ runner.temp }}/gt-fire34-native-same-export-safe-quality.json
+            ${{ runner.temp }}/gt-fire34-import-stage-safe.json
+            ${{ runner.temp }}/gt-fire34-vertex-repair-source-safe.json
+            ${{ runner.temp }}/gt-fire34-vertex-repair-transfer-safe.json
+            ${{ runner.temp }}/gt-fire34-raster-split-source-safe.json
+            ${{ runner.temp }}/gt-fire34-live-pipeline-observer-preflight-safe.json
+            ${{ runner.temp }}/gt-fire34-live-pipeline-numeric-preflight-safe.json
+            ${{ runner.temp }}/gt-fire34-live-pipeline-source-safe.json
+            ${{ runner.temp }}/gt-fire34-live-pipeline-transfer-safe.json
+            ${{ runner.temp }}/gt-fire34-live-pipeline-safe.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Remove all private original, export, trace and log paths
+        if: always()
+        run: |
+          rm -rf -- zip2-original ar-host "$RUNNER_TEMP/gt-fire34-native-same-export-private" "$RUNNER_TEMP/gt-fire34-native-same-export-original" "$RUNNER_TEMP/gt-fire34-native-same-export-export" "$RUNNER_TEMP/gt-fire34-native-same-export-helper" "$RUNNER_TEMP/gt-fire34-native-same-export-tool"
+          rm -f -- "$RUNNER_TEMP/gt-fire34-native-same-export-w1-private.json" "$RUNNER_TEMP/gt-fire34-native-same-export-b02-private.json" "$RUNNER_TEMP/gt-fire34-native-same-export-light-private.json" "$RUNNER_TEMP/gt-fire34-native-same-export-private-tool-build.log" "$RUNNER_TEMP/gt-fire34-native-same-export-private-export.log"
+      - name: Remove entire disposable Unity project and all private editor logs
+        if: always()
+        run: |
+          sudo rm -rf -- gt-fire34-unity-project gt-fire34-unity-private
+          rm -rf -- "$RUNNER_TEMP/gt-fire34-live-layer" "$RUNNER_TEMP/gt-fire34-unity-docker" "$RUNNER_TEMP"/gt-fire34-private-reemit-numeric-* "$RUNNER_TEMP"/gt-fire34-private-dynamic-numeric-*
+          rm -f -- "$RUNNER_TEMP/gt-fire34-reemit-raster"
+          rm -f -- "$RUNNER_TEMP/gt-fire34-base-pull.log" "$RUNNER_TEMP/gt-fire34-image-build.log"
+          docker image rm "$GT_FIRE_IMAGE" >/dev/null 2>&1 || true

@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.1.2",
+  "layer": {
+    "name": "VK_LAYER_GT_fire34_draw_observer",
+    "type": "GLOBAL",
+    "library_path": "./libgt_fire34_draw.so",
+    "api_version": "1.1.0",
+    "implementation_version": "1",
+    "description": "Runner-private Fire34 diagnostic draw observer"
+  }
+}
