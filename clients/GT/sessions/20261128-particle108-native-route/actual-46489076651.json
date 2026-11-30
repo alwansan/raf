@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run": 46489076651,
+  "job": 142096437077,
+  "head": "26b62266bfce5d9dd956aebd4cfec221b5363a79",
+  "conclusion": "success",
+  "artifact": 15412475865,
+  "plan_run": 46489076622,
+  "plan_conclusion": "success",
+  "runner_run": 46489076671,
+  "runner_conclusion": "success",
+  "source_stage": {
+    "status": "FIRE34_PRIVATE_FRAGMENT_INPUT_PROBES_STAGED",
+    "original_fragment_routes": 2,
+    "saved_route_probes": 2,
+    "validated_compiles": 16,
+    "vertex_stage_binary_matches": 6
+  },
+  "actual_report": {
+    "status": "OBSERVED_FIRE34_FRAGMENT_INPUT_STIMULUS",
+    "probe_coverage": 484,
+    "input_observations": {
+      "color": {
+        "alpha_stimulus_changed_used_pixels": 484,
+        "coverage": 484,
+        "used_lanes": 4,
+        "uv_stimulus_changed_used_pixels": 0,
+        "white_nonzero_used_pixels": 484,
+        "white_used_lane_nonzero_pixels": [
+          484,
+          484,
+          484,
+          484
+        ]
+      },
+      "texcoord": {
+        "alpha_stimulus_changed_used_pixels": 0,
+        "coverage": 484,
+        "used_lanes": 2,
+        "uv_stimulus_changed_used_pixels": 484,
+        "white_nonzero_used_pixels": 484,
+        "white_used_lane_nonzero_pixels": [
+          484,
+          484
+        ]
+      }
+    },
+    "original_neutral_alpha": {
+      "alpha": {
+        "coverage": 484,
+        "near_zero_alpha": 484,
+        "negative_alpha": 0,
+        "positive_alpha": 0
+      },
+      "uv": {
+        "coverage": 484,
+        "near_zero_alpha": 484,
+        "negative_alpha": 0,
+        "positive_alpha": 0
+      },
+      "white": {
+        "coverage": 484,
+        "near_zero_alpha": 484,
+        "negative_alpha": 0,
+        "positive_alpha": 0
+      }
+    },
+    "original_neutral_alpha_stimulus_changed": 0,
+    "original_neutral_uv_stimulus_alpha_changed": 0,
+    "saved_keyword_diagnostic_route_matches": true,
+    "rollback_pixel_parity": true,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "original_material_binding_verified": true,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_shader_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "black_fire_restored": false,
+    "production": false,
+    "android_device": false,
+    "XAPK": false
+  }
+}
