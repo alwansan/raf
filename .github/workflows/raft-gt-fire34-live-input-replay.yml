@@ -1,4 +1,4 @@
-name: GT G5 Fire34 measured same-invocation Unity inputs and direct arithmetic replay (NO PLAYER)
+name: GT G5 Fire34 paired measured inputs and per-role arithmetic counterfactual (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -346,7 +346,7 @@ jobs:
             --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
             --source-private "$RUNNER_TEMP/gt-fire34-native-same-export-private" \
             --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-raster-split-source-safe.json"
-      - name: Reproduce source numeric admission and prepare measured input taps
+      - name: Reproduce source numeric admission and prepare paired dynamic literal taps
         run: |
           set -euo pipefail
           timeout 600s python3 -B -m tools.gt_fire34_live_input_replay.audit prepare \
@@ -462,7 +462,7 @@ jobs:
           customParameters: >-
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtFireRunId ${{ env.GT_FIRE_RUN_ID }}
-      - name: Verify same invocation input taps and replay measured values in direct arithmetic
+      - name: Verify paired measured inputs and per-role bidirectional arithmetic counterfactuals
         if: always() && steps.import_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.fire_unity.outcome }}

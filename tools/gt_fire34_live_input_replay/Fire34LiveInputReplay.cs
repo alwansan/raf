@@ -175,7 +175,7 @@ public static class Fire34LiveInputReplay
     }
     static void Experiment(string priv,Packet p,FrameSet baseline){
         var proof=JsonUtility.FromJson<Proof>(File.ReadAllText(Path.Combine(priv,"probe.json")));
-        string[] names={"neutral_original","route","uniform0","uniform1","sample0","sample1","color0","color1","texcoord0","texcoord1","neutral_source","neutral_restored"};
+        string[] names={"neutral_original","route","uniform0","uniform1","sample0","sample1","color0","color1","texcoord0","texcoord1","neutral_source","literal_uniform0","literal_uniform1","literal_sample0","literal_sample1","literal_color0","literal_color1","literal_texcoord0","literal_texcoord1","neutral_restored"};
         Need(proof!=null&&proof.runId==p.runId&&proof.baselineSha==p.items[0].sha
              &&proof.arms!=null&&proof.arms.Select(x=>x.name).SequenceEqual(names));
         string asset="Assets/Selected/"+p.items[0].rel;
@@ -209,7 +209,7 @@ public static class Fire34LiveInputReplay
             ReadProperties(priv,p,proof,"rollback",proof.baselineSha,mat);
             rollback=true;
         }
-        Need(done==12&&rollback);
+        Need(done==20&&rollback);
         Write(Path.Combine(priv,"probe-complete.json"),new Completed{runId=p.runId,baselineRestored=true,allArmsVerified=true});
     }
     public static void Run(){

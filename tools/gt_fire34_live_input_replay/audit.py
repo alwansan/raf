@@ -18,14 +18,15 @@ from tools.gt_fire34_same_export import audit as same
 from tools.gt_fire34_uniform_lanes import audit as lanes
 from scripts.gt_resource_register_contract import mask_noncode
 need=n.need
-STATUS="OBSERVED_FIRE34_SAME_EXPORT_MEASURED_INPUT_REPLAY"
+STATUS="OBSERVED_FIRE34_PAIRED_MEASURED_INPUT_COUNTERFACTUAL"
 STAGED="FIRE34_PRIVATE_LIVE_INPUT_REPLAY_STAGED"
 TRANSFERRED="FIRE34_PRIVATE_LIVE_INPUT_REPLAY_TRANSFERRED"
 FALSE=dict(prior.FALSE,original_editor_bound_pipeline_binary_verified=False,
            original_measured_inputs_runtime_equivalence_verified=False)
 ROLES=("uniform","sample","color","texcoord")
 TAPS=tuple(r+str(i) for r in ROLES for i in (0,1))
-NAMES=("neutral_original","route",*TAPS,"neutral_source","neutral_restored")
+LITERAL_TAPS=tuple("literal_"+name for name in TAPS)
+NAMES=("neutral_original","route",*TAPS,"neutral_source",*LITERAL_TAPS,"neutral_restored")
 PROPS=("baseline","uniform0","neutral_source","neutral_restored","rollback")
 PREFIX="GT_Fire34_LiveReplay_"
 LIMIT=16*1024*1024
@@ -54,12 +55,18 @@ def wrap(text,span):
     need(patch.replace(wrapper+"("+call+")",call,1)==text,"live_tap_call_drift")
     return ("static float4 "+value+";\nstatic uint "+counter+";\nfloat4 "+wrapper+
             "(float4 x){"+value+"=x;"+counter+"++;return x;}\n")+patch
-def instrument(text,role,pair,ref,register):
+def instrument(text,role,pair,ref,register,*,literal=False):
     need(PREFIX not in text and role in ROLES and pair in (0,1),"live_tap_shape")
     initialization="";marker="1.0"
     if role in ("uniform","sample"):
         if role=="uniform":
             spans=lanes.call_spans(text,*register);need(len(spans)==1,"uniform_named_access");span=spans[0]
+            if literal:
+                # Measure the effective returned literal vector, not the original
+                # inner register value that the diagnostic overwrites.
+                begin,end=span;outer=cause.PREFIX+"Uniform("
+                need(begin>=len(outer) and text[begin-len(outer):begin]==outer and text[end:end+1]==")","literal_effective_register")
+                span=(begin-len(outer),end+1)
         else:span=cause.call_span(text,ref["texture"],ref["sampler"])
         text=wrap(text,span);value=PREFIX+"Value";counter=PREFIX+"Count"
         initialization=value+"=float4(0,0,0,0);"+counter+"=0u;"
@@ -104,7 +111,17 @@ def prepare(a):
         for pair in (0,1):
             replacement=instrument(original[active],role,pair,ref,register)
             variants[role+str(pair)]=inputs.patch_fragments(neutral,original,{k:replacement if k==active else original[k] for k in (False,True)})
-    variants["neutral_source"]=arm("neutral_source");variants["neutral_restored"]=arm("neutral_restored")
+    variants["neutral_source"]=arm("neutral_source")
+    literal_body=lanes.instrument(original[active],*register,"source_values",m["lanes"])
+    need(bodies(variants["neutral_source"])[active]==literal_body
+         and bodies(variants["neutral_source"])[not active]==original[not active],"literal_source_identity")
+    literal_original=bodies(variants["neutral_source"])
+    for role in ROLES:
+        for pair in (0,1):
+            replacement=instrument(literal_body,role,pair,ref,register,literal=True)
+            variants["literal_"+role+str(pair)]=inputs.patch_fragments(variants["neutral_source"],literal_original,
+               {k:replacement if k==active else literal_original[k] for k in (False,True)})
+    variants["neutral_restored"]=arm("neutral_restored")
     need(list(variants)==list(NAMES) and variants["neutral_restored"]==neutral,"live_aba_source")
     with TemporaryDirectory(prefix="gt-fire34-live-compile-",dir=p) as tmp:
         compiles=matches=0
@@ -116,7 +133,7 @@ def prepare(a):
                 compiles+=2
                 if baseline is None:baseline=vs
                 else:matches+=int(vs==baseline)
-        need(compiles==48 and matches==22,"probe_vertex_binary_drift")
+        need(compiles==80 and matches==38,"probe_vertex_binary_drift")
     reference=json.dumps(ref,sort_keys=True).encode();write(p/"live-reference.json",reference)
     packet=dict(runId=a.run_id,baselineSha=m["baselineSha"],active=active,lanes=m["lanes"],referenceSha=digest(reference),arms=[])
     for name,text in variants.items():
@@ -124,7 +141,7 @@ def prepare(a):
         write(p/("live-"+name+".shader"),raw);packet["arms"].append(dict(name=name,sha=digest(raw)))
     write(p/"live-probe.json",json.dumps(packet,sort_keys=True).encode())
     return dict(status=STAGED,source_numeric_admission=True,source_numeric_comparisons=16,
-                private_taps=len(TAPS),private_variants=len(NAMES),validated_compiles=compiles,vertex_stage_binary_matches=matches,**FALSE)
+                private_taps=len(TAPS)+len(LITERAL_TAPS),private_variants=len(NAMES),validated_compiles=compiles,vertex_stage_binary_matches=matches,**FALSE)
 def validate(m,run_id,baseline):
     need(m["runId"]==run_id and m["baselineSha"]==baseline and type(m["active"]) is bool
          and [x["name"] for x in m["arms"]]==list(NAMES),"probe_identity")
@@ -168,6 +185,25 @@ def choose(values):
 def const_shader(rgba):
     need(len(rgba)==4 and all(math.isfinite(x) for x in rgba),"live_tap_shape")
     return "#version 450\nlayout(location=0) out vec4 color;\nvoid main(){color=vec4("+",".join(repr(float(x)) for x in rgba)+");}\n"
+def role_census(dynamic,literal):
+    need(dynamic.keys()==literal.keys() and bool(dynamic),"stimulus_coverage_drift")
+    result={}
+    for i,role in enumerate(ROLES):
+        pairs=[(dynamic[k][i],literal[k][i]) for k in dynamic]
+        result[role]=dict(bit_changed_pixels=sum(any(prior.bits(a)!=prior.bits(b) for a,b in zip(x,y)) for x,y in pairs),
+                          tolerance_changed_pixels=sum(any(not split.close(a,b) for a,b in zip(x,y)) for x,y in pairs),
+                          fourth_lane_bit_changed_pixels=sum(prior.bits(x[3])!=prior.bits(y[3]) for x,y in pairs),
+                          dynamic_positive_fourth_lane_pixels=sum(x[3]>split.TOL for x,y in pairs),
+                          literal_positive_fourth_lane_pixels=sum(y[3]>split.TOL for x,y in pairs))
+    return result
+
+def swap_role(base,donor,i):
+    need(len(base)==len(donor)==4 and type(i) is int and 0<=i<4,"live_tap_shape")
+    return tuple(donor[j] if j==i else base[j] for j in range(4))
+
+def equal(q):
+    return q["alpha_different_pixels"]==0 and q["rgba_within_tolerance"] is True
+
 def evaluate(a,m,ref,arms,out):
     expected={"baseline","rollback","route-white"}|{name+"-"+s for name in NAMES if name!="route" for s in inputs.STIM}
     need(set(arms)==expected,"probe_population")
@@ -178,39 +214,66 @@ def evaluate(a,m,ref,arms,out):
         need(all(split.close(x,y) for x,y in zip(arms["baseline"]["control"],f["control"])),"canary_drift")
     route=inputs.pixels(arms["route-white"])
     need(all(cause.same_color(v,inputs.MARKERS[m["active"]]) for v in route.values()),"saved_route_marker_mismatch")
-    out.update(phase="measured_same_invocation",rollback_pixel_parity=True,saved_keyword_diagnostic_route_matches=True,stimuli={})
-    with TemporaryDirectory(prefix="gt-fire34-live-replay-",dir=a.private) as td:
+    out.update(phase="paired_measured_same_invocation",rollback_pixel_parity=True,saved_keyword_diagnostic_route_matches=True,stimuli={})
+    with TemporaryDirectory(prefix="gt-fire34-paired-replay-",dir=a.private) as td:
         root=Path(td);vs=n.compile_glsl(n.VS,"vert",root,"live-replay-vs");expected_input=compiled.expected_inputs(ref)
         for stim in inputs.STIM:
             raw=inputs.pixels(arms["neutral_original-"+stim]);restored=inputs.pixels(arms["neutral_restored-"+stim])
             literal=inputs.pixels(arms["neutral_source-"+stim])
             need(raw.keys()==restored.keys()==literal.keys()==route.keys(),"stimulus_coverage_drift")
             need(inputs.delta(raw,restored,15)==0,"live_aba_pixel")
-            taps={name:inputs.pixels(arms[name+"-"+stim]) for name in TAPS}
-            values,stats=measured(raw,taps,m["lanes"])
-            result=dict(**stats,original_positive_alpha_pixels=inputs.alpha_stats(raw)["positive_alpha"],
+            result=dict(original_positive_alpha_pixels=inputs.alpha_stats(raw)["positive_alpha"],
                         literal_positive_alpha_pixels=inputs.alpha_stats(literal)["positive_alpha"],replay=[])
-            out["stimuli"][stim]=result;out["phase"]="measured_numeric_replay"
-            for ordinal,i in enumerate(choose(values)):
+            out["stimuli"][stim]=result
+            values,stats=measured(raw,{name:inputs.pixels(arms[name+"-"+stim]) for name in TAPS},m["lanes"])
+            result["dynamic_tap_stats"]=stats
+            fixed,stats2=measured(literal,{name:inputs.pixels(arms["literal_"+name+"-"+stim]) for name in TAPS},m["lanes"])
+            result["literal_tap_stats"]=stats2
+            result["paired_role_census"]=role_census(values,fixed)
+            out["phase"]="paired_measured_numeric_replay"
+            # Choose three pixels by the literal arm's measured sample alpha,
+            # not by the output alpha or the expected counterfactual result.
+            for ordinal,i in enumerate(choose(fixed)):
                 with TemporaryDirectory(prefix="case-",dir=root) as folder:
-                    d=Path(folder);v=values[i];data=dyn.data_file(d/"uniform.bin",v)
-                    dr,_,roles=dyn.binary(ref["asm"],expected_input,ref["offset"],v,True,d,"direct-runtime")
-                    dl,_,_=dyn.binary(ref["asm"],expected_input,ref["offset"],v,False,d,"direct-literal")
-                    actual=n.compile_glsl(const_shader(raw[i]),"frag",d,"actual-dynamic")
-                    fixed=n.compile_glsl(const_shader(literal[i]),"frag",d,"actual-literal")
-                    control=dyn.raster(a.runner,vs,dr,dl,data)
-                    need(control["alpha_different_pixels"]==0 and control["rgba_within_tolerance"] is True,"live_replay_control")
-                    q=dict(direct_runtime_vs_literal=control,direct_vs_observed_dynamic=dyn.raster(a.runner,vs,dr,actual,data),
-                           direct_vs_observed_literal=dyn.raster(a.runner,vs,dr,fixed,data),residual_runtime_roles=roles,ordinal=ordinal)
+                    d=Path(folder);v=values[i];w=fixed[i]
+                    dd=dyn.data_file(d/"dynamic.bin",v);ld=dyn.data_file(d/"literal.bin",w)
+                    dr,_,rd=dyn.binary(ref["asm"],expected_input,ref["offset"],v,True,d,"direct-dynamic-runtime")
+                    dl,_,_=dyn.binary(ref["asm"],expected_input,ref["offset"],v,False,d,"direct-dynamic-literal")
+                    lr,_,rl=dyn.binary(ref["asm"],expected_input,ref["offset"],w,True,d,"direct-literal-runtime")
+                    ll,_,_=dyn.binary(ref["asm"],expected_input,ref["offset"],w,False,d,"direct-literal-literal")
+                    observed=n.compile_glsl(const_shader(raw[i]),"frag",d,"observed-dynamic")
+                    observed_literal=n.compile_glsl(const_shader(literal[i]),"frag",d,"observed-literal")
+                    dc=dyn.raster(a.runner,vs,dr,dl,dd);lc=dyn.raster(a.runner,vs,lr,ll,ld)
+                    need(equal(dc) and equal(lc),"live_replay_control")
+                    q=dict(ordinal=ordinal,dynamic_runtime_vs_literal=dc,literal_runtime_vs_literal=lc,
+                           direct_vs_observed_dynamic=dyn.raster(a.runner,vs,dr,observed,dd),
+                           direct_vs_observed_literal=dyn.raster(a.runner,vs,lr,observed_literal,ld),
+                           residual_runtime_roles=dict(dynamic=rd,literal=rl),role_counterfactuals={})
+                    for j,role in enumerate(ROLES):
+                        # Replace exactly one measured external role in each
+                        # direction. No mutation to the production ShaderLab.
+                        forward=swap_role(v,w,j);reverse=swap_role(w,v,j)
+                        f,_,_=dyn.binary(ref["asm"],expected_input,ref["offset"],forward,False,d,"forward-"+role)
+                        r,_,_=dyn.binary(ref["asm"],expected_input,ref["offset"],reverse,False,d,"reverse-"+role)
+                        q["role_counterfactuals"][role]=dict(
+                            forward_vs_observed_literal=dyn.raster(a.runner,vs,f,observed_literal,dd),
+                            reverse_vs_observed_dynamic=dyn.raster(a.runner,vs,r,observed,ld))
                     result["replay"].append(q)
     rows=[q for s in out["stimuli"].values() for q in s["replay"]]
-    need(len(rows)==9 and all(q["direct_runtime_vs_literal"]["coverage"]>0 for q in rows),"live_replay_population")
-    out.update(status=STATUS,phase="complete",completed_replay_scenarios=9,completed_replay_comparisons=27,
+    need(len(rows)==9 and all(q["dynamic_runtime_vs_literal"]["coverage"]>0 and len(q["role_counterfactuals"])==4 for q in rows),"live_replay_population")
+    out.update(status=STATUS,phase="complete",completed_replay_scenarios=9,completed_replay_comparisons=108,
                direct_vs_observed_dynamic_alpha_mismatch_scenarios=sum(q["direct_vs_observed_dynamic"]["alpha_different_pixels"]>0 for q in rows),
                direct_vs_observed_literal_alpha_mismatch_scenarios=sum(q["direct_vs_observed_literal"]["alpha_different_pixels"]>0 for q in rows),
+               direct_vs_observed_dynamic_rgba_mismatch_scenarios=sum(not equal(q["direct_vs_observed_dynamic"]) for q in rows),
+               direct_vs_observed_literal_rgba_mismatch_scenarios=sum(not equal(q["direct_vs_observed_literal"]) for q in rows),
+               role_counterfactual_rgba_matches={role:dict(
+                   forward=sum(equal(q["role_counterfactuals"][role]["forward_vs_observed_literal"]) for q in rows),
+                   reverse=sum(equal(q["role_counterfactuals"][role]["reverse_vs_observed_dynamic"]) for q in rows)) for role in ROLES},
                measured_sample_and_interpolants=True,all_taps_preserve_observed_alpha=True,
                exact_same_export_material_retained=True,restored_neutral_pixel_parity=True,
-               measured_inputs_are_instrumented_diagnostic_observations=True)
+               measured_inputs_are_instrumented_diagnostic_observations=True,
+               actual_editor_pipeline_not_verified=True)
+
 def verify(a,out):
     q=imported.checked_receipt(a.private,a.run_id,a.exit_code);need(q["status"]==imported.STATUS,"baseline_import")
     p=a.private;packet=imported.read(p/"packet.json",65536);m=imported.read(p/"probe.json",65536)
@@ -250,7 +313,7 @@ def main():
         else:out.update({"prepare":prepare,"transfer":transfer}[a.mode](a))
     except Exception as e:
         safe={"fragment_arms","fragment_entry_shape","fragment_return_shape","fragment_color_output_shape",
-              "live_tap_call_drift","live_tap_shape","live_tap_input_join","uniform_named_access","uniform_register_shape",
+              "live_tap_call_drift","live_tap_shape","live_tap_input_join","uniform_named_access","uniform_register_shape","literal_source_identity","literal_effective_register",
               "live_prior_admission","probe_digest","live_aba_source","probe_vertex_binary_drift","variant_size","probe_identity",
               "uniform_source_lanes","stimulus_coverage_drift","live_tap_execution","live_tap_alpha_perturbed","live_uniform_bit_drift",
               "live_replay_population","probe_population","rollback_drift","canary_drift","saved_route_marker_mismatch","live_aba_pixel",

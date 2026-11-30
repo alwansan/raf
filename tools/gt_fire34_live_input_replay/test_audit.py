@@ -1,5 +1,6 @@
 import unittest
-from tools.gt_fire34_live_input_replay.audit import measured,choose,instrument,ROLES,const_shader
+from tools.gt_fire34_live_input_replay.audit import measured,choose,instrument,ROLES,const_shader,role_census,swap_role
+from tools.gt_fire34_uniform_lanes.audit import instrument as literal_source
 from tools.gt_fire34_uniform_read.test_audit import SRC
 class Live(unittest.TestCase):
     def trial(self):
@@ -30,4 +31,21 @@ class Live(unittest.TestCase):
         self.assertIn(".a,(GT_Fire34_LiveReplay_Value).xy",s)
     def test_const_control(self):
         self.assertIn("vec4(0.0,0.25,0.5,1.0)",const_shader((0,.25,.5,1)))
+    def test_literal_tap_captures_effective_outer_vector(self):
+        l=[dict(index=i,kind="saved_color",expected=.25) for i in range(4)]
+        src=literal_source(SRC,0,1,"source_values",l)
+        patched=instrument(src,"uniform",0,{},(0,1),literal=True)
+        self.assertIn("GT_Fire34_LiveReplay_Tap(GT_Fire34_Diag_Uniform(raft921_cb0_read(1u)))",patched)
+        with self.assertRaisesRegex(ValueError,"literal_effective_register"):instrument(SRC,"uniform",0,{},(0,1),literal=True)
+    def test_exact_role_counterfactual_no_other_change(self):
+        a=tuple((float(i),)*4 for i in range(4));b=tuple((float(i+5),)*4 for i in range(4))
+        for i in range(4):
+            v=swap_role(a,b,i)
+            self.assertEqual(v[i],b[i]);self.assertTrue(all(v[j]==a[j] for j in range(4) if i!=j))
+    def test_role_census_counts_only_changed_role(self):
+        a=((.125,.25,.375,.5),)*4;b=swap_role(a,((1.,1.,1.,1.),)*4,1)
+        q=role_census({0:a},{0:b})
+        self.assertEqual(q["sample"]["bit_changed_pixels"],1)
+        self.assertEqual(q["uniform"]["bit_changed_pixels"],0)
+        self.assertEqual(q["sample"]["fourth_lane_bit_changed_pixels"],1)
 if __name__=="__main__":unittest.main()
