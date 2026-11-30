@@ -1,4 +1,4 @@
-name: GT multi-material native original-derived consumer (NO PLAYER)
+name: GT multi-material native consumer final identity diagnosis (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -57,6 +57,7 @@ jobs:
             tools/gt_top_engine_native_cohort
             tools/gt_top_engine_native_batch
             tools/gt_top_engine_native_consumer
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46390060873.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46388391480.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46385497142.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46383967542.json
@@ -410,7 +411,7 @@ jobs:
             }
           cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" zip2-original
-      - name: Draw multiple original material/mesh pairs in one isolated native project
+      - name: Observe per-draw keyword and material identity on the twelve representative pairs
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -435,7 +436,7 @@ jobs:
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
             -gtMipPrivate /github/workspace/gt-mip-import-private
-      - name: Verify each original geometry, runtime binding and private baseline draw
+      - name: Verify strict identity separately from completed private pixel observations
         if: always() && steps.mip_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}

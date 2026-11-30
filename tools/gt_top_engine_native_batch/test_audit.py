@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 import numpy as np
-from tools.gt_top_engine_native_batch.audit import groups,pixels
+from tools.gt_top_engine_native_batch.audit import groups,pixels,case_progress,EXPECTED_STEPS
 class BatchTest(unittest.TestCase):
     def mat(self,key,n,arr=False):
         slots=[28,28,28,187 if arr else 0,0,0]
@@ -42,3 +42,27 @@ class BatchTest(unittest.TestCase):
         self.assertIn("DestroyImmediate(go)",c)
         self.assertIn("DestroyImmediate(co)",c)
         self.assertIn("DestroyImmediate(lo)",c)
+
+    def test_keyword_checkpoint_trace(self):
+        steps=[dict(step=s,view=v,added=1 if i==4 else 0,removed=0,initial_added=1 if i>=4 else 0,
+                    initial_removed=0,count=2 if i>=4 else 1,disk_exact=True,material_identity=True,shader_identity=True)
+               for i,(s,v) in enumerate(EXPECTED_STEPS)]
+        q=case_progress(dict(checkpoint="keyword_final",failure_category="InvalidOperationException",captures=12,forward_views=3,
+                             keywords_unchanged=False,keyword_final_observed=True,key_steps=steps))
+        self.assertTrue(q["keyword_checkpoint_complete"])
+        self.assertFalse(q["keywords_unchanged"])
+        self.assertEqual(q["keyword_transitions"],[dict(step="after_source",view=0,added=1,removed=0,initial_added=1,initial_removed=0)])
+        self.assertTrue(q["all_checkpoint_disk_identity"])
+    def test_keyword_trace_rejects_unrecognized_and_private_values(self):
+        q=case_progress(dict(checkpoint="private/name",failure_category="private details",key_steps=[dict(step="private/name",view=-1)]))
+        self.assertEqual(q,dict(keyword_trace_schema_valid=False))
+    def test_incomplete_trace_not_full_identity(self):
+        step=dict(step="initial",view=-1,added=0,removed=0,initial_added=0,initial_removed=0,count=3,
+                  disk_exact=True,material_identity=True,shader_identity=True)
+        q=case_progress(dict(checkpoint="capture_source",key_steps=[step]))
+        self.assertTrue(q["keyword_trace_schema_valid"]);self.assertFalse(q["keyword_checkpoint_complete"])
+    def test_no_keyword_setter_and_strict_final_gate(self):
+        c=Path(__file__).with_name("BatchConsumerValidation.cs").read_text()
+        self.assertNotIn("shaderKeywords=",c.replace(" ",""))
+        self.assertIn('r.checkpoint="keyword_final";Need(r.keywords_unchanged)',c)
+        self.assertIn("keys.SequenceEqual(prior)",c)
