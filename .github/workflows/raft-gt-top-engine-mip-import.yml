@@ -13,7 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   original-cohort-mip-import:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
     runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
     timeout-minutes: 110
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
@@ -111,12 +113,26 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_b21_stage_light_lineage.py' -v
           python3 -m unittest discover -s tests -p 'test_b21_compare_export_lights.py' -v
           python3 -m unittest discover -s tests -p 'test_b21_compare_light_owners.py' -v
-      - name: Check ten focused mip import controls and private guard
+      - name: Check fourteen focused mip import controls and private guard
         run: |
           set -euo pipefail
           python3 -m py_compile tools/gt_top_engine_mip_import/audit.py tools/gt_top_engine_mip_import/test_audit.py
           python3 -B -m unittest discover -s tools/gt_top_engine_mip_import -p test_audit.py -v
           bash -n tools/gt_top_engine_mip_import/private-editor.sh
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
       - name: Prepare licensed editor software Vulkan image with private log guard
         id: mip_image
         timeout-minutes: 22

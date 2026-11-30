@@ -206,10 +206,37 @@ def evaluate(cfg,r,unchanged,code):
         all_imported_asset_meta_unchanged=all(unchanged),normal_vector_equivalence_verified=False,
         original_shader_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,
         original_identifiers_exported=False,original_pixels_or_payloads_exported=False,android_device=False,production=False,XAPK=False)
+def private_receipt_state(private,run_id):
+    # Publish only run-bound presence facts, never marker/log/input contents.
+    input_present=(private/"input.json").is_file()
+    marker=private/"editor-output-private"
+    marker_present=marker.is_file()
+    marker_matches=False
+    if marker_present:
+        try:marker_matches=marker.stat().st_size<=256 and marker.read_text().strip()==run_id
+        except (OSError,UnicodeError):pass
+    receipt_present=(private/"receipt.json").is_file()
+    reason=("private_input_missing" if not input_present else
+        "editor_guard_missing" if not marker_present else
+        "editor_guard_run_mismatch" if not marker_matches else
+        "editor_receipt_missing" if not receipt_present else "ready_for_receipt_validation")
+    return dict(input_present=input_present,editor_guard_present=marker_present,
+        editor_guard_run_matches=marker_matches,editor_receipt_present=receipt_present,
+        receipt_readiness=reason)
+
 def verify(a,out):
+    out.update(phase="verify_receipt",unity_step_exit=a.exit_code)
+    state=private_receipt_state(a.private,a.run_id);out.update(state)
+    need(state["receipt_readiness"]=="ready_for_receipt_validation",state["receipt_readiness"])
     cfg=json.loads((a.private/"input.json").read_text())
     r=json.loads((a.private/"receipt.json").read_text())
-    need(cfg["run_id"]==a.run_id,"run_identity")
+    need(cfg["run_id"]==a.run_id and r.get("run_id")==a.run_id,"run_identity")
+    if r.get("phase") in ("start","environment","guard","calibration","stage","compare","complete"):
+        out["editor_phase"]=r["phase"]
+    if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException",
+            "FileNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException"):
+        out["editor_failure_category"]=r["failure_category"]
+    need(r.get("private_guard") is True,"editor_receipt_guard_unproved")
     unchanged=[]
     for x in cfg["items"]:
         p=a.unity_project/x["asset_path"]

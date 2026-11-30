@@ -39,4 +39,35 @@ class Controls(unittest.TestCase):
         self.assertEqual(img.getpixel((0,2)),(255,0,0,255))
         self.assertEqual(img.getpixel((6,2)),(0,255,0,255))
         with self.assertRaisesRegex(a.Failure,"decode_extent"):a.decode(r+g[:-1],7,3,10)
+    def test_private_receipt_missing_input(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            s=a.private_receipt_state(Path(d),"123-1")
+            self.assertEqual(s["receipt_readiness"],"private_input_missing")
+            self.assertFalse(s["editor_receipt_present"])
+    def test_private_receipt_missing_guard(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            p=Path(d);(p/"input.json").write_text("{}");(p/"receipt.json").write_text("{}")
+            s=a.private_receipt_state(p,"123-1")
+            self.assertEqual(s["receipt_readiness"],"editor_guard_missing")
+            self.assertTrue(s["editor_receipt_present"])
+    def test_private_receipt_wrong_run_guard(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            p=Path(d);(p/"input.json").write_text("{}");(p/"editor-output-private").write_text("other")
+            s=a.private_receipt_state(p,"123-1")
+            self.assertEqual(s["receipt_readiness"],"editor_guard_run_mismatch")
+            self.assertFalse(s["editor_guard_run_matches"])
+    def test_private_receipt_after_guard(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            p=Path(d);(p/"input.json").write_text("{}");(p/"editor-output-private").write_text("123-1\n")
+            self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"editor_receipt_missing")
+            (p/"receipt.json").write_text("{}")
+            self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"ready_for_receipt_validation")
 if __name__=="__main__":unittest.main()
