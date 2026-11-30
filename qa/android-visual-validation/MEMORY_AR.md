@@ -16,3 +16,9 @@
 
 ### الماء/FFT/Foam — المرحلة التالية
 [water/README.md](water/README.md): استعمل البنية الموروثة لاختبار Vulkan FFT 4x4 الفعلي على الضيف نفسه، واستخرج القراءة الفعلية normal/sentinel من نسخة instrumentation مؤقتة فقط؛ تحقق من المرجع العددي ثم انقل RGBA8 عبر CPU/ADB إلى APK GLES مرئي. A/B/A مرتين، صفحتا ماء دون/مع Foam، تأثير sentinel محصور في خانتين وعودة الضوابط. هذا ليس Vulkan presentation أو GPU interop أو محاكاة ماء RAFT، ولا توجد نتيجة قبل اكتمال CI. لا تعديل للفرعين المرجعيين.
+
+### الماء 46506345324 — PASS للقياس الاصطناعي
+[إيصال](water/receipts/46506345324.json)، [أثر](https://github.com/alwansan/raf/actions/runs/46506345324/artifacts/15419324590). تدقيق ZIP وAPK وPNG فعلي؛ Vulkan SwiftShader Subzero 1.3، RG32F/RG16F كل صيغة 16/16 first و16/16 second و16/16 sentinel، وفرق سلبي واحد مقصود. RG32F normal/sentinel من القراءة الفعلية، نقل CPU إلى RGBA8 ثم GLES. 6 إطارات/192 GL/9408 ROI ضمن التسامح، أقصى فرق قناة 1، 6860/9408 ROI حرفياً، تغير فقط الخانتان 6 و22، rollback مطابق. x86_64 native compute ELF، تطبيق DEX x86_64، لا interop أو Vulkan presentation أو استعادة ماء اللعبة.
+
+### المجسمات/UV/الخامات/الأرض — المرحلة التالية
+[mesh/README.md](mesh/README.md): ثمانية ألواح indexed VBO/EBO مؤلفة، A أبيض من ربط texture أبيض، B texture ملون، A رجوع، ثابتة هندسة/UV/shader/tint. ضوابط reference وU/V flip وtint وwhite tint وground repeat/single. فحص بصمات مدخلات upload مستقلة، 768 GL و37632 ROI عبر ست لقطات. اختبار GLES x86_64 فقط، النتيجة غير مثبتة إلى أن ينتهي CI. لا ادعاء سبب أو إصلاح RAFT الأصلي ولا تعديل للفرعين المرجعيين.

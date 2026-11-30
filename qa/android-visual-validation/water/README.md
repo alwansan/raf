@@ -7,3 +7,6 @@ Same x86_64 Android API35 AVD/SwiftShader for two separate executables: native V
 Top half: 4x4 water-only color cells. Bottom: same texels plus straight alpha foam overlay. A=normal, B=one skipped FFT write at (2,1), A=rollback, repeated after app relaunch. Sentinel affects exactly cell 6 and 22; all other regions invariant; foam positive in normal, disappears for sentinel. 32 GL samples and 32x49 ADB ROI samples per frame, independent expected RGB, same-APK PID within each repeat. Same tolerances as Fire34. This is a diagnostic visualization, not actual ocean simulation, IFFT, foam physics, or an RAFT fix.
 
 After outcome: record actual backend/provider, native executable and APK hashes, input hashes, raw screenshots and pixel receipt. Do not proceed to claim a game repair without authorized source-consistent candidate.
+
+## Verified result
+[46506345324 receipt](receipts/46506345324.json): Vulkan RG32F/RG16F numerical PASS, RG32F bridge to GLES visual PASS, all 192 GL and 9408 screenshot ROI samples within tolerance (max channel error 1), exact rollback, only cells 6 and 22 changed. Authored-only; no game restoration.
