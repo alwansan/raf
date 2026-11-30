@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "run": 46523230295,
+  "job": 142217318754,
+  "head": "9a5185a0afe581587b87224b273afee2ff91a608",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15429285466,
+      "name": "gt-fire34-interstage-repair-safe",
+      "digest": "sha256:ea2c736b3f7282bfc48fc58d7d943e675acca5cc52d55f33070e1389a5a2adfe"
+    }
+  ],
+  "plan_run": 46523229861,
+  "plan_conclusion": "success",
+  "runner_run": 46523230064,
+  "runner_conclusion": "success",
+  "sourcefree_controls_passed": 15,
+  "source_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "exact_semantic_token_edits": 10,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "prepare",
+    "private_taps": 16,
+    "private_variants": 24,
+    "production": false,
+    "same_export_verified": false,
+    "source_interstage_join_rows": 5,
+    "source_numeric_admission": true,
+    "source_numeric_comparisons": 16,
+    "status": "FIRE34_PRIVATE_LIVE_INPUT_REPLAY_STAGED",
+    "validated_compiles": 96,
+    "vertex_semantics_runtime_cause_proven": false,
+    "vertex_stage_binary_matches": 44
+  },
+  "transfer_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "transfer",
+    "private_variants": 24,
+    "production": false,
+    "same_export_verified": false,
+    "status": "FIRE34_PRIVATE_LIVE_INPUT_REPLAY_TRANSFERRED",
+    "vertex_semantics_runtime_cause_proven": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_editor_pipeline_not_verified": true,
+    "all_taps_preserve_observed_alpha": true,
+    "android_device": false,
+    "black_fire_restored": false,
+    "candidate_positive_alpha_and_fixed_rgb_all_stimuli": false,
+    "completed_replay_comparisons": 36,
+    "completed_replay_scenarios": 9,
+    "direct_vs_observed_baseline_mismatch": 0,
+    "direct_vs_observed_candidate_mismatch": 0,
+    "dynamic_original_uniform_retained": true,
+    "exact_same_export_material_retained": true,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "material_getter_readback_stable": true,
+    "measured_inputs_are_instrumented_diagnostic_observations": true,
+    "measured_sample_and_interpolants": true,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": true,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "production": false,
+    "restored_fixed_pixel_parity": true,
+    "restored_neutral_pixel_parity": true,
+    "rollback_pixel_parity": true,
+    "same_export_verified": false,
+    "saved_keyword_diagnostic_route_matches": true,
+    "status": "OBSERVED_FIRE34_SOURCE_INTERSTAGE_SEMANTIC_COUNTERFACTUAL",
+    "stimuli": {
+      "alpha": {
+        "baseline_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "candidate_fixed_rgb_changed_pixels": 0,
+        "candidate_positive_alpha_pixels": 0,
+        "candidate_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 372,
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "texcoord": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 2
+          }
+        ]
+      },
+      "uv": {
+        "baseline_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "candidate_fixed_rgb_changed_pixels": 0,
+        "candidate_positive_alpha_pixels": 0,
+        "candidate_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 484,
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "texcoord": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 2
+          }
+        ]
+      },
+      "white": {
+        "baseline_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "candidate_fixed_rgb_changed_pixels": 0,
+        "candidate_positive_alpha_pixels": 0,
+        "candidate_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 382,
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "texcoord": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 0
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 0
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 1
+          },
+          {
+            "baseline": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "candidate": {
+              "direct_vs_observed": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              },
+              "residual_runtime_roles": 3,
+              "runtime_vs_literal": {
+                "alpha_different_pixels": 0,
+                "comparison_positive_alpha": 0,
+                "coverage": 185,
+                "dynamic_positive_alpha": 0,
+                "rgba_within_tolerance": true
+              }
+            },
+            "ordinal": 2
+          }
+        ]
+      }
+    },
+    "vertex_semantics_runtime_cause_proven": false
+  }
+}
