@@ -15,11 +15,11 @@ public static class SpectrumFragmentMemberRaster {
     [Serializable] public class Pass {public int pass;public Bank[] banks;}
     [Serializable] public class Spec {public string[] properties;public Pass[] passes;}
     [Serializable] public class Row {
-        public int pass,bank,offset,mask,property;
+        public int pass,bank,offset,mask,property,target_index;
         public string kind,mode,pre,post;public bool supported;
     }
     [Serializable] public class Report {
-        public string run_id,unity,backend,renderer;public int variant;
+        public string run_id,unity,backend,renderer;public int variant,color_attachment_count;
         public bool completed;public Row[] rows;
     }
     static void Need(bool ok,string why){if(!ok)throw new InvalidOperationException(why);}
@@ -45,6 +45,7 @@ public static class SpectrumFragmentMemberRaster {
     }
     static bool Supported(Shader s){return s.isSupported&&!ShaderUtil.ShaderHasError(s);}
     static void Draw(List<Row> rows,RenderTexture rt,Texture src,Material mat,Row row,int pass){
+        row.target_index=0; // This explicit Blit has exactly one color attachment.
         row.supported=Supported(mat.shader);
         if(row.supported){
             RenderTexture.active=rt;GL.sRGBWrite=false;GL.Clear(false,true,Seed);
@@ -71,7 +72,7 @@ public static class SpectrumFragmentMemberRaster {
     }
     public static void Run(){
         var report=new Report{run_id=Arg("-gtSpectrumRunId"),variant=int.Parse(Arg("-gtSpectrumVariant")),
-            unity=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),renderer=SystemInfo.graphicsDeviceName};
+            unity=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),renderer=SystemInfo.graphicsDeviceName,color_attachment_count=1};
         var rows=new List<Row>();int code=1;RenderTexture rt=null;var tex=new Texture2D[2];var previous=RenderTexture.active;bool srgb=GL.sRGBWrite;
         try{
             Need(report.unity=="2021.3.45f2"&&report.backend=="Vulkan"&&QualitySettings.activeColorSpace==ColorSpace.Linear,"context");

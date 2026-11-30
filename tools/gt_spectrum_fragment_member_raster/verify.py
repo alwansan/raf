@@ -12,12 +12,20 @@ def decode(v):
 def pattern(k):
     v=.25+k*.015625;return (v,v+.03125,v+.0625,v+.09375)
 def diff(a,b):return sum(not eq(x,y) for x,y in zip(a,b))
+def validate_target_scope(raw,spec):
+    req(raw.get("color_attachment_count")==1 and spec.get("color_attachment_count")==1
+        and spec.get("readback_target_index")==0 and spec.get("full_mrt_binding_proven") is False
+        and spec.get("other_fragment_outputs_preserved") is True,"target_scope")
+    req([(p["pass"],p.get("authenticated_output_targets")) for p in spec["passes"]]
+        ==[(2,[0,1,2]),(5,[0,1])],"authenticated_mrt_targets")
+    req(all(type(row.get("target_index")) is int and row["target_index"]==0 for row in raw["rows"]),"measured_target")
 def verify(raw,stage,run,variant,ok):
     req(ok and raw["completed"] is True and raw["run_id"]==run and raw["variant"]==variant==stage["variant"],"binding")
     req(raw["unity"]=="2021.3.45f2" and raw["backend"]=="Vulkan" and raw["renderer"],"backend")
     req(stage["status"]=="PRIVATE_FRAGMENT_MEMBER_RASTER_STAGED" and stage["candidate_matches_prior_verified_SHA"] is True,"stage")
     spec=stage["fragment_member_raster"];req([p["pass"] for p in spec["passes"]]==[2,5],"pass")
     req(spec["same_vertex_and_render_state"] and spec["original_numeric_output_candidate_unchanged"],"scope")
+    validate_target_scope(raw,spec)
     expected=set()
     for p in spec["passes"]:
         n=p["member_count"];count=p["declared_used_vectors"]
@@ -53,6 +61,8 @@ def verify(raw,stage,run,variant,ok):
     accepted=all(r.get("expected_pixels")==64 for r in witness) and all(r.get("changed_pixels")==64 and r.get("nonfinite_pixels")==0 for r in source)
     return {"status":"PRIVATE_FRAGMENT_MEMBER_RASTER_OBSERVATION" if accepted else "INCONCLUSIVE_FRAGMENT_MEMBER_RASTER",
         "accepted_observation":accepted,"run_id":run,"variant":variant,"pixel_reads":pixels,"source_rows":source,
+        "readback_target_index":0,"color_attachment_count":1,"full_mrt_binding_proven":False,
+        "other_fragment_outputs_preserved":True,
         "context_witnesses":witness,"verified_context_witnesses":sum(r.get("expected_pixels")==64 for r in witness),
         "texture_sensitivity":sensitivity,"mode_deltas":mode_deltas,
         "mode_0_unbound_1_zero_2_source_declared_defaults_3_all_pattern_4_plus_single_member":True,
@@ -67,6 +77,19 @@ def selftest():
     except ValueError:pass
     else:raise ValueError("size")
     print("GT_MEMBER_4_AUTHORED_CONTROLS_PASS")
+    raw={"color_attachment_count":1,"rows":[{"target_index":0}]}
+    spec={"color_attachment_count":1,"readback_target_index":0,"full_mrt_binding_proven":False,
+          "other_fragment_outputs_preserved":True,
+          "passes":[{"pass":2,"authenticated_output_targets":[0,1,2]},{"pass":5,"authenticated_output_targets":[0,1]}]}
+    validate_target_scope(raw,spec)
+    for badraw,badspec in ((dict(raw,color_attachment_count=2),spec),
+        (dict(raw,rows=[{"target_index":1}]),spec),(raw,dict(spec,full_mrt_binding_proven=True)),
+        (raw,dict(spec,other_fragment_outputs_preserved=False)),
+        (raw,dict(spec,passes=[{"pass":2,"authenticated_output_targets":[0]},{"pass":5,"authenticated_output_targets":[0,1]}]))):
+        try:validate_target_scope(badraw,badspec)
+        except ValueError:pass
+        else:raise ValueError("target_scope_negative")
+    print("GT_MEMBER_TARGET_SCOPE_6_CONTROLS_PASS")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--raw",type=Path)
     p.add_argument("--stage",type=Path);p.add_argument("--out",type=Path);p.add_argument("--run-id");p.add_argument("--variant",type=int);p.add_argument("--outcome")

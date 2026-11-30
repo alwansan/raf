@@ -1,0 +1,185 @@
+{
+  "run_id": 46343693518,
+  "execution_head": "e80f9629550a44fe188a5be0633c29a24c758d89",
+  "conclusion": "failure_before_unity_with_verified_output_shape",
+  "plan_guard": 46343693538,
+  "plan_guard_conclusion": "success",
+  "failure": "fragment_output_contract",
+  "unity_started": false,
+  "accepted_raster_rows": 0,
+  "output_shape_matches": 4,
+  "output_shape_expected": 4,
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "observations": [
+    {
+      "variant": 0,
+      "job": 141600985160,
+      "artifact_id": 15342603782,
+      "zip_sha256": "7952be2bb827398c822f7cee2403eb2b06d05059045bf18ffb65a8ec5ed68642",
+      "passes": [
+        {
+          "pass": 2,
+          "original_count": 3,
+          "translated_count": 3,
+          "original": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 2,
+              "width": 4
+            }
+          ],
+          "translated": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 2,
+              "width": 4
+            }
+          ],
+          "shape_match": true,
+          "strict_witness_shape_eligible": false
+        },
+        {
+          "pass": 5,
+          "original_count": 2,
+          "translated_count": 2,
+          "original": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            }
+          ],
+          "translated": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            }
+          ],
+          "shape_match": true,
+          "strict_witness_shape_eligible": false
+        }
+      ]
+    },
+    {
+      "variant": 1,
+      "job": 141601207630,
+      "artifact_id": 15343780353,
+      "zip_sha256": "8571d5f93080201e47b98760a04bb5fcc5683747de3c5025f74c4ad84988c017",
+      "passes": [
+        {
+          "pass": 2,
+          "original_count": 3,
+          "translated_count": 3,
+          "original": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 2,
+              "width": 4
+            }
+          ],
+          "translated": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 2,
+              "width": 4
+            }
+          ],
+          "shape_match": true,
+          "strict_witness_shape_eligible": false
+        },
+        {
+          "pass": 5,
+          "original_count": 2,
+          "translated_count": 2,
+          "original": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            }
+          ],
+          "translated": [
+            {
+              "semantic_class": "target",
+              "target_index": 0,
+              "width": 4
+            },
+            {
+              "semantic_class": "target",
+              "target_index": 1,
+              "width": 4
+            }
+          ],
+          "shape_match": true,
+          "strict_witness_shape_eligible": false
+        }
+      ]
+    }
+  ],
+  "shape_controls_per_job": 14,
+  "strict_witness_negative_controls_per_job": 3,
+  "original_lane_identity_proven": false,
+  "full_mrt_binding_proven": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}

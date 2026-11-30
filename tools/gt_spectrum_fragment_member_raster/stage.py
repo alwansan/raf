@@ -338,10 +338,20 @@ def member_plan(common,registry,bank,dxbc_layout,reflection,props):
         "unsupported_members":unsupported,"outside_used_span":outside,"allocation_bytes":size,
         "declared_used_vectors":count,"source_and_reflected_slot_equal":slot==rb[0]["binding"]}
 
-def context_witness(fs,expr):
+def context_witness(fs,expr,expected_targets):
+    # Match the independently authenticated source MRT geometry exactly.
+    # Only target0 is instrumented and measured by the single-attachment
+    # Graphics.Blit diagnostic. Other outputs and the original body stay intact.
     output=fields(fs,"SPIRV_Cross_Output")
-    targets=[name for typ,name,sem in output if typ=="float4" and sem.lower() in ("sv_target","sv_target0")]
-    req(len(targets)==1 and len(output)==1,"fragment_output_contract")
+    req(expected_targets in ((0,),(0,1),(0,1,2)),"fragment_output_contract")
+    targets={}
+    for typ,name,sem in output:
+        m=re.fullmatch(r"sv_target([0-7]?)",sem.lower())
+        req(typ=="float4" and m is not None,"fragment_output_contract")
+        index=int(m[1] or "0")
+        req(index not in targets,"fragment_output_contract")
+        targets[index]=name
+    req(tuple(sorted(targets))==expected_targets,"fragment_output_contract")
     renamed,n=ENTRY.subn(r"SPIRV_Cross_Output GTOriginalFragment(SPIRV_Cross_Input \1)",fs)
     req(n==1,"fragment_entry")
     return renamed+"\nSPIRV_Cross_Output main(SPIRV_Cross_Input gt_input) {\n"+(
@@ -362,6 +372,14 @@ def prepare_member_probe(project,parsed,candidate,variant,proofs,output_report):
     output_rows=collect_output_contract({p:(branches[p].group(4),proofs[p][2]) for p in PASSES},
         variant,fields,output_report)
     req(all(r["shape_match"] is True for r in output_rows),"fragment_output_signature_shape")
+    # Actual 46343693518 observed 3/2 float4 targets in both variants.
+    # Verify the exact original and translated shapes again, not by pass count alone.
+    expected_targets={2:(0,1,2),5:(0,1)}
+    for row in output_rows:
+        expected=[{"width":4,"semantic_class":"target","target_index":i} for i in expected_targets[row["pass"]]]
+        for key in ("original","translated"):
+            req(sorted(row[key],key=lambda r:r["target_index"] if r["target_index"] is not None else -1)==expected,
+                "fragment_mrt_signature_contract")
     private=[];safe=[]
     for p in PASSES:
         fs=branches[p].group(4);vs=branches[p].group(2)
@@ -373,7 +391,7 @@ def prepare_member_probe(project,parsed,candidate,variant,proofs,output_report):
         witnesses=[]
         for slot in b["slots"]:
             k=slot["offset"];name=f"{p}-{k}"
-            replacement=context_witness(fs,slot["expression"])
+            replacement=context_witness(fs,slot["expression"],expected_targets[p])
             m=branches[p]
             changed=candidate[:m.start(4)]+replacement+candidate[m.end(4):]
             verify=list(STAGE_BRANCH.finditer(changed))
@@ -385,26 +403,47 @@ def prepare_member_probe(project,parsed,candidate,variant,proofs,output_report):
             path=f"Assets/ContextCB-{name}.shader";(project/path).write_text(changed)
             witnesses.append({"offset":k,"shader":path})
         private.append({"pass":p,"banks":[{"name":b["name"],"count":b["count"],"witnesses":witnesses,"members":members}]})
-        safe.append({"pass":p,"witness_count":len(witnesses),**summary})
+        safe.append({"pass":p,"witness_count":len(witnesses),"authenticated_output_targets":list(expected_targets[p]),**summary})
     (project/"GTFragmentPrivate.json").write_text(json.dumps({"properties":textures,"passes":private}))
     return {"passes":safe,"same_vertex_and_render_state":True,"witness_fragment_output_replaced":True,
+        "readback_target_index":0,"color_attachment_count":1,"full_mrt_binding_proven":False,
+        "other_fragment_outputs_preserved":True,
         "original_numeric_output_candidate_unchanged":True,"original_live_material_values_used":False}
 
 def member_selftest():
     isolation_selftest()
     output_contract_selftest()
     fs="struct SPIRV_Cross_Output {\n float4 c:SV_Target0;\n};\nSPIRV_Cross_Output main(SPIRV_Cross_Input i) { SPIRV_Cross_Output o; return o; }\n"
-    out=context_witness(fs,"x[0]")
+    out=context_witness(fs,"x[0]",(0,))
     req("GTOriginalFragment" in out and "gt_out.c = x[0]" in out,"context_positive")
-    try:context_witness(fs.replace("SV_Target0","TEXCOORD0"),"x[0]")
-    except ValueError:pass
-    else:raise ValueError("context_negative")
-    for bad in (fs.replace("float4 c","float2 c"),fs.replace("SV_Target0","SV_Target1"),
+    for bad in (fs.replace("SV_Target0","TEXCOORD0"),fs.replace("float4 c","float2 c"),
+                fs.replace("SV_Target0","SV_Target1"),
                 fs.replace("float4 c:SV_Target0;","float4 c:SV_Target0;\n float4 d:SV_Target1;")):
-        try:context_witness(bad,"x[0]")
+        try:context_witness(bad,"x[0]",(0,))
         except ValueError as exc:req(str(exc)=="fragment_output_contract","context_strict_reason")
         else:raise ValueError("context_strict_negative")
-    print("GT_FRAGMENT_CONTEXT_3_STRICT_NEGATIVES_PASS")
+    def mrt(n):
+        declarations="\n".join(" float4 c%d:SV_Target%d;"%(i,i) for i in reversed(range(n)))
+        return "struct SPIRV_Cross_Output {\n"+declarations+"\n};\n"+(
+            "SPIRV_Cross_Output main(SPIRV_Cross_Input i) { SPIRV_Cross_Output o; return o; }\n")
+    for n in (2,3):
+        original=mrt(n)
+        transformed=context_witness(original,"x[0]",tuple(range(n)))
+        original_renamed=ENTRY.sub(r"SPIRV_Cross_Output GTOriginalFragment(SPIRV_Cross_Input \1)",original)
+        req(transformed.startswith(original_renamed) and fields(transformed,"SPIRV_Cross_Output")==fields(original,"SPIRV_Cross_Output")
+            and transformed[len(original_renamed):].count("gt_out.c0 = x[0]")==1
+            and all("gt_out.c%d ="%i not in transformed[len(original_renamed):] for i in range(1,n)),
+            "mrt_target0_positive")
+    for bad,targets in (
+        (mrt(2),(0,1,2)),(mrt(3),(0,1)),
+        (mrt(3).replace("SV_Target2","SV_Target1"),(0,1,2)),
+        (mrt(3).replace("SV_Target2","SV_Target3"),(0,1,2)),
+        (mrt(3).replace("float4 c2","float2 c2"),(0,1,2)),
+        (mrt(3).replace("SV_Target2","SV_Depth"),(0,1,2))):
+        try:context_witness(bad,"x[0]",targets)
+        except ValueError as exc:req(str(exc)=="fragment_output_contract","mrt_negative_reason")
+        else:raise ValueError("mrt_negative_control")
+    print("GT_FRAGMENT_CONTEXT_MRT_8_CONTROLS_PASS")
     bank=fragment_banks("cbuffer A : register(b3) { float4 x[2] : packoffset(c0); };")[0]
     common={"m_ConstantBufferBindings":[{"m_Index":2,"m_NameIndex":7}],"m_ConstantBuffers":[{
         "m_NameIndex":7,"m_Size":32,"m_VectorParams":[{"m_NameIndex":8,"m_Index":16,"m_Dim":1,"m_Type":0,"m_ArraySize":0}],"m_MatrixParams":[]}]}
