@@ -57,4 +57,28 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(a.base.Failure,"array_level_identity"):a.verify_array_samples(x,t)
         t["levels"][0]["layer"]=0;t["levels"][0]["values"][3]=0
         with self.assertRaisesRegex(a.base.Failure,"array_gpu_oracle"):a.verify_array_samples(x,t)
+    def authored_yaml(self,raw,readable=0):
+        return ("%YAML 1.1\n--- !u!28 &2800000\nTexture2D:\n  m_Width: 4\n  m_Height: 4\n  m_MipCount: 1\n  m_TextureFormat: 10\n  m_CompleteImageSize: "+str(len(raw))+"\n  m_IsReadable: "+str(readable)+"\n  image data: "+str(len(raw))+"\n  _typelessdata: "+raw.hex()+"\n  m_StreamData:\n    offset: 0\n    size: 0\n    path: \n").encode()
+    def test_disk_yaml_exact_raw_and_nonreadable_flag(self):
+        raw=b"\x01\x02\x03\x04\x05\x06\x07\x08"
+        x=dict(file_id=2800000,width=4,height=4,mips=1,format=10,source_bytes=8,raw_sha256=a.digest(raw))
+        with TemporaryDirectory() as d:
+            p=Path(d)/"authored.asset";p.write_bytes(self.authored_yaml(raw))
+            self.assertEqual(a.disk_texture_payload(p,x),"text")
+            p.write_bytes(self.authored_yaml(raw,1))
+            with self.assertRaisesRegex(a.base.Failure,"readability_disk_flag"):a.disk_texture_payload(p,x)
+            p.write_bytes(self.authored_yaml(b"\x00"*8))
+            with self.assertRaisesRegex(a.base.Failure,"readability_disk_raw_sha"):a.disk_texture_payload(p,x)
+    def test_disk_yaml_rejects_external_and_ambiguous_fields(self):
+        x=dict(file_id=2800000,width=4,height=4,mips=1,format=10,source_bytes=8)
+        b=self.authored_yaml(b"\x00"*8)
+        for raw in (b.replace(b"size: 0",b"size: 8"),b.replace(b"path: ",b"path: unknown"),b.replace(b"m_IsReadable: 0",b"m_IsReadable: 0\n  m_IsReadable: 0")):
+            with self.assertRaises(a.base.Failure):a.yaml_texture_payload(raw,x)
+    def test_final_readability_requires_explicit_false(self):
+        with self.assertRaisesRegex(a.base.Failure,"readability_final_identity"):
+            a.verify_final_readability(Path("."),Path("."),dict(source_readable=False),dict(final_readability=dict(phase="complete",readable=True)),{})
+    def test_disk_yaml_rejects_wrong_document(self):
+        x=dict(file_id=2800000,width=4,height=4,mips=1,format=10,source_bytes=8)
+        with self.assertRaisesRegex(a.base.Failure,"readability_yaml_document"):
+            a.yaml_texture_payload(self.authored_yaml(b"\x00"*8).replace(b"&2800000",b"&2800001"),x)
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,95 @@
+{
+  "run": 46375952318,
+  "job": 141703387079,
+  "head": "5b23a587ec8206a2e570de7231d953c6043a34db",
+  "conclusion": "success",
+  "artifact_id": 15356393685,
+  "artifact_zip_sha256": "53c6a724ea7f1d3afb1cda05ffba851030a6ac4f5aed030925474746bba9464d",
+  "artifact_digest_independently_verified": true,
+  "artifact_members": [
+    "gt-top-prestage-safe.json",
+    "gt-mip-import-stage-safe.json",
+    "gt-cohort-prestage-safe.json",
+    "gt-mip-import-safe.json"
+  ],
+  "plan_guard": {
+    "run": 46375952408,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46375952371,
+    "conclusion": "success"
+  },
+  "rank_one_controls_passed": 41,
+  "focused_cohort_controls_passed": 10,
+  "status": "OBSERVED_FULL_NATIVE_TEXTURE2D_AND_ARRAY_COHORT_INSTALL",
+  "unity_step_exit": 0,
+  "calibration_samples": 170,
+  "array_calibration_samples": 170,
+  "authenticated_providers": 1,
+  "exact_graphs": 855,
+  "exact_materials": 41,
+  "original_export_files_unchanged": true,
+  "all_124_original_native_chains_verified": true,
+  "all_124_saved_material_edges_verified": true,
+  "all_125_native_assets_verified": true,
+  "all_138_saved_material_edges_verified": true,
+  "all_41_materials_verified": true,
+  "verified_counts": {
+    "array": 14,
+    "array_runtime_expected": 14,
+    "materials_verified": 41,
+    "native": 124,
+    "native_verified": 124,
+    "null": 108,
+    "runtime_expected": 124
+  },
+  "verified_metrics": {
+    "mips": 1378,
+    "renderer_graphs_verified": 855,
+    "samples": 66988,
+    "source_bytes": 232262504,
+    "source_readable": 0
+  },
+  "verified_routes": {
+    "bc1_color": {
+      "mips": 325,
+      "samples": 15841,
+      "source_bytes": 40720088,
+      "textures": 29
+    },
+    "bc3_color": {
+      "mips": 595,
+      "samples": 28846,
+      "source_bytes": 92276128,
+      "textures": 54
+    },
+    "bc3_normal": {
+      "mips": 458,
+      "samples": 22301,
+      "source_bytes": 99266288,
+      "textures": 41
+    }
+  },
+  "array_assets_verified": 1,
+  "array_layer_mips": 22,
+  "array_samples": 1066,
+  "array_source_bytes": 2796256,
+  "array_source_readability_known": true,
+  "array_source_readable": true,
+  "original_array_slots_excluded": 0,
+  "original_array_slots_verified": 14,
+  "original_array_verified": true,
+  "failed_gates": {},
+  "original_readability_policy_restored": false,
+  "material_link_context": "same_export_dummy_only",
+  "normal_vector_equivalence_verified": false,
+  "original_shader_verified": false,
+  "original_game_runtime_verified": false,
+  "white_mesh_repair_verified": false,
+  "original_identifiers_exported": false,
+  "original_pixels_or_payloads_exported": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

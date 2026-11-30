@@ -37,6 +37,13 @@ public static partial class MipImportValidation {
    public string label,phase="start",asset_sha256,meta_sha256,importer_kind;
    public bool persistent,main_asset,main_type,main_object,path_exact,name_exact,readable,sampler_exact;
    public Sampler saved_sampler;public Row row;
+   public string guid;public FinalReadability final_readability;
+ }
+ [Serializable] public class FinalReadability {
+   public string phase="start",asset_sha256,meta_sha256;
+   public bool serialized_flag_changed,serialized_flag_false_reloaded,asset_identity,descriptor_exact,sampler_exact,name_exact,meta_unchanged,readable;
+   public Sampler saved_sampler;
+   public List<Samples> levels=new List<Samples>();
  }
  [Serializable] public class CohortSlotReceipt {
    public int cls,entries;public bool uv_exact;public string pointer="unobserved",runtime="unobserved";
@@ -50,11 +57,78 @@ public static partial class MipImportValidation {
    public bool private_guard;
    public List<Row> calibration=new List<Row>();
    public List<CohortTextureReceipt> textures=new List<CohortTextureReceipt>();
+   public List<CohortTextureReceipt> authored_readability=new List<CohortTextureReceipt>();
    public List<CohortMatReceipt> materials=new List<CohortMatReceipt>();
    public ArrayReceipt array,array_calibration;
  }
+ static void FinalizeReadability(Item i,string sourceName,string root,ComputeShader compute,CohortTextureReceipt tr){
+   var f=new FinalReadability();tr.final_readability=f;
+   string p=Path.Combine(root,i.asset_path);
+   f.phase="serialized_flag";
+   var t=LoadIdentity(i.asset_path,i);
+   try{
+     Need(t.isReadable&&Sha(File.ReadAllBytes(p))==tr.asset_sha256&&Sha(File.ReadAllBytes(p+".meta"))==tr.meta_sha256);
+     // Edit the actual saved serialized flag, not Apply(false,true), which
+     // may discard the only CPU buffer before serialization.
+     var so=new SerializedObject(t);var prop=so.FindProperty("m_IsReadable");
+     Need(prop!=null&&prop.propertyType==SerializedPropertyType.Boolean&&prop.boolValue);
+     prop.boolValue=false;
+     f.serialized_flag_changed=so.ApplyModifiedPropertiesWithoutUndo();
+     Need(f.serialized_flag_changed);
+     EditorUtility.SetDirty(t);AssetDatabase.SaveAssets();
+   }finally{Resources.UnloadAsset(t);}
+   f.phase="reload";
+   AssetDatabase.ImportAsset(i.asset_path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+   var reloaded=LoadIdentity(i.asset_path,i);
+   try{
+     var so=new SerializedObject(reloaded);var prop=so.FindProperty("m_IsReadable");
+     f.serialized_flag_false_reloaded=prop!=null&&prop.propertyType==SerializedPropertyType.Boolean&&!prop.boolValue;
+     f.readable=reloaded.isReadable;
+     f.asset_identity=EditorUtility.IsPersistent(reloaded)&&AssetDatabase.IsMainAsset(reloaded)&&AssetDatabase.GetMainAssetTypeAtPath(i.asset_path)==typeof(Texture2D)&&
+       AssetDatabase.LoadMainAssetAtPath(i.asset_path)==reloaded&&AssetDatabase.GetAssetPath(reloaded)==i.asset_path&&AssetDatabase.AssetPathToGUID(i.asset_path,AssetPathToGUIDOptions.OnlyExistingAssets)==i.guid;
+     f.descriptor_exact=reloaded.width==i.width&&reloaded.height==i.height&&reloaded.mipmapCount==i.mips&&(int)reloaded.format==i.format&&GraphicsFormatUtility.IsSRGBFormat(reloaded.graphicsFormat)==i.srgb;
+     f.sampler_exact=SamplerEqual(reloaded,i.source_sampler);f.name_exact=reloaded.name==sourceName;
+     f.saved_sampler=new Sampler{filter_mode=(int)reloaded.filterMode,aniso=reloaded.anisoLevel,mip_bias_bits=Bits(reloaded.mipMapBias),wrap_u=(int)reloaded.wrapModeU,wrap_v=(int)reloaded.wrapModeV,wrap_w=(int)reloaded.wrapModeW};
+     f.asset_sha256=Sha(File.ReadAllBytes(p));f.meta_sha256=Sha(File.ReadAllBytes(p+".meta"));f.meta_unchanged=f.meta_sha256==tr.meta_sha256;
+     Need(f.serialized_flag_false_reloaded&&!f.readable&&f.asset_identity&&f.descriptor_exact&&f.sampler_exact&&f.name_exact&&f.meta_unchanged&&f.asset_sha256!=tr.asset_sha256);
+     f.phase="gpu";
+     // GPU explicit mip loads remain available after CPU readability is off.
+     foreach(var l in i.levels)f.levels.Add(new Samples{level=l.level,width=l.width,height=l.height,native=Read(compute,reloaded,l)});
+   }finally{Resources.UnloadAsset(reloaded);}
+   f.phase="complete";
+ }
+ static void AuthoredReadability(Item i,int index,string priv,string root,ComputeShader compute,CohortTextureReceipt tr){
+   tr.phase="authored_create";
+   i.asset_path="Assets/GTReadability/Authored"+index+".asset";string p=Path.Combine(root,i.asset_path);
+   Need(i.label=="calibration"&&!File.Exists(p)&&!File.Exists(p+".meta"));
+   i.source_sampler=new Sampler{filter_mode=0,aniso=1,mip_bias_bits=0,wrap_u=1,wrap_v=1,wrap_w=1};
+   var raw=File.ReadAllBytes(Path.Combine(priv,i.raw_file));Need(Sha(raw)==i.raw_sha256);
+   Directory.CreateDirectory(Path.GetDirectoryName(p));
+   var made=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
+   string name="GTAuthoredReadability"+index;
+   try{
+     made.name=name;made.LoadRawTextureData(raw);ApplySampler(made,i.source_sampler);made.Apply(false,false);
+     Need(Sha(made.GetRawTextureData<byte>().ToArray())==i.raw_sha256);
+     AssetDatabase.CreateAsset(made,i.asset_path);made.name=name;EditorUtility.SetDirty(made);AssetDatabase.SaveAssets();
+     Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(made,out string g,out long id)&&id==2800000);
+     i.guid=g;i.file_id=id;tr.guid=g;
+     Resources.UnloadAsset(made);made=null;
+     AssetDatabase.ImportAsset(i.asset_path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+     var saved=LoadIdentity(i.asset_path,i);
+     try{
+       Need(saved.isReadable&&saved.name==name&&SamplerEqual(saved,i.source_sampler));
+       var row=new Row{label=tr.label,guid=i.guid,file_id=i.file_id,raw_sha256=Sha(saved.GetRawTextureData<byte>().ToArray()),
+          native_width=saved.width,native_height=saved.height,native_mips=saved.mipmapCount,native_format=(int)saved.format,native_srgb=GraphicsFormatUtility.IsSRGBFormat(saved.graphicsFormat)};
+       tr.row=row;
+       foreach(var l in i.levels)row.levels.Add(new Samples{level=l.level,width=l.width,height=l.height,native=Read(compute,saved,l)});
+       tr.asset_sha256=Sha(File.ReadAllBytes(p));tr.meta_sha256=Sha(File.ReadAllBytes(p+".meta"));
+     }finally{Resources.UnloadAsset(saved);}
+     tr.phase="readability_finalize";FinalizeReadability(i,name,root,compute,tr);
+   }finally{if(made!=null&&!EditorUtility.IsPersistent(made))UnityEngine.Object.DestroyImmediate(made);}
+   tr.phase="complete";
+ }
  static void InstallCohortTexture(CohortItem i,string priv,string root,ComputeShader compute,CohortTextureReceipt tr){
-   tr.phase="source";Need(i.asset_path.StartsWith("Assets/GTNative/"+i.label+"/",StringComparison.Ordinal)&&i.asset_path.EndsWith(".asset",StringComparison.Ordinal));
+   tr.phase="source";Need(!i.source_readable&&i.asset_path.StartsWith("Assets/GTNative/"+i.label+"/",StringComparison.Ordinal)&&i.asset_path.EndsWith(".asset",StringComparison.Ordinal));
    string target=Path.GetFullPath(Path.Combine(root,i.asset_path));
    Need(target.StartsWith(Path.Combine(root,"Assets","GTNative")+Path.DirectorySeparatorChar,StringComparison.Ordinal));
    Need(!File.Exists(target)&&!File.Exists(target+".meta")&&String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(i.guid)));
@@ -98,6 +172,7 @@ public static partial class MipImportValidation {
        tr.asset_sha256=Sha(File.ReadAllBytes(target));tr.meta_sha256=Sha(File.ReadAllBytes(target+".meta"));
      }finally{Resources.UnloadAsset(saved);}
    }finally{if(created!=null&&!EditorUtility.IsPersistent(created))UnityEngine.Object.DestroyImmediate(created);}
+   tr.phase="readability_finalize";FinalizeReadability(i,i.source_name,root,compute,tr);
    tr.phase="complete";
  }
  static int ArrayMipBytes(int w,int h,int level){
@@ -149,7 +224,7 @@ public static partial class MipImportValidation {
    foreach(var l in i.array_levels)tr.levels.Add(new ArraySamples{layer=l.layer,level=l.level,width=l.width,height=l.height,values=ReadArraySamples(cs,t,l)});
  }
  static void InstallCohortArray(CohortArray i,string priv,string root,ComputeShader cs,ArrayReceipt tr){
-   tr.phase="source";Need(i.label=="array"&&i.file_id==18700000&&i.width==1024&&i.height==1024&&i.depth==2&&i.mips==11&&i.asset_path.StartsWith("Assets/GTNative/Array/",StringComparison.Ordinal)&&i.asset_path.EndsWith(".asset",StringComparison.Ordinal));
+   tr.phase="source";Need(i.source_readable_known&&i.source_readable&&i.label=="array"&&i.file_id==18700000&&i.width==1024&&i.height==1024&&i.depth==2&&i.mips==11&&i.asset_path.StartsWith("Assets/GTNative/Array/",StringComparison.Ordinal)&&i.asset_path.EndsWith(".asset",StringComparison.Ordinal));
    string path=Path.GetFullPath(Path.Combine(root,i.asset_path));
    Need(path.StartsWith(Path.Combine(root,"Assets","GTNative","Array")+Path.DirectorySeparatorChar,StringComparison.Ordinal)&&!File.Exists(path)&&!File.Exists(path+".meta")&&String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(i.guid)));
    var created=MakeCohortArray(i,priv);
@@ -242,6 +317,11 @@ public static partial class MipImportValidation {
      var cal=MakeCohortArray(cfg.array_calibration,priv);
      try{ObserveArray(cfg.array_calibration,cal,ac,r.array_calibration);r.array_calibration.phase="complete";}finally{UnityEngine.Object.DestroyImmediate(cal);}
      string root=Directory.GetParent(Application.dataPath).FullName;
+     r.phase="readability_calibration";
+     for(int j=0;j<cfg.calibration.Length;j++){
+       var tr=new CohortTextureReceipt{label="authored_readability_"+j};r.authored_readability.Add(tr);
+       AuthoredReadability(cfg.calibration[j],j,priv,root,compute,tr);
+     }
      r.phase="native_install";
      foreach(var item in cfg.items){
        var tr=new CohortTextureReceipt{label=item.label};r.textures.Add(tr);

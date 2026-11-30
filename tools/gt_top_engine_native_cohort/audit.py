@@ -9,7 +9,7 @@ from pathlib import Path
 from tools.gt_top_engine_mip_import import audit as base
 from tools.gt_top_engine_cohort_payload import mip_census as mip
 
-STATUS="OBSERVED_FULL_NATIVE_TEXTURE2D_AND_ARRAY_COHORT_INSTALL"
+STATUS="OBSERVED_FULL_NATIVE_COHORT_SOURCE_READABILITY_AND_GPU_PARITY"
 ARRAY_BYTES=2796256
 ARRAY_LEVELS=22
 ARRAY_CALIBRATION_LEVELS=8
@@ -30,6 +30,12 @@ def history():
         and p["runtime_pointer_expected_counts"]==[3,0,3,3],"prior_exact_material_link")
     q=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46374726116.json").read_text())
     need(q["run"]==46374726116 and q["head"]=="4772dffded3ed1d32f453fd1c44505b41bc2a289" and q["artifact_digest_independently_verified"] is True and q["status"]=="OBSERVED_FULL_NATIVE_TEXTURE2D_COHORT_INSTALL" and q["verified_counts"]==dict(array_excluded=14,materials_verified=41,native=124,native_verified=124,null=108,runtime_expected=124) and q["verified_metrics"]==dict(mips=1378,renderer_graphs_verified=855,samples=66988,source_bytes=232262504,source_readable=0) and q["original_array_verified"] is False,"prior_full_texture_cohort")
+    z=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46375952318.json").read_text())
+    need(z["run"]==46375952318 and z["head"]=="5b23a587ec8206a2e570de7231d953c6043a34db" and z["artifact_digest_independently_verified"] is True and
+        z["status"]=="OBSERVED_FULL_NATIVE_TEXTURE2D_AND_ARRAY_COHORT_INSTALL" and z["all_125_native_assets_verified"] is True and
+        z["all_138_saved_material_edges_verified"] is True and z["verified_counts"]==dict(array=14,array_runtime_expected=14,materials_verified=41,native=124,native_verified=124,null=108,runtime_expected=124) and
+        z["verified_metrics"]==dict(mips=1378,renderer_graphs_verified=855,samples=66988,source_bytes=232262504,source_readable=0) and
+        z["array_source_readability_known"] is True and z["array_source_readable"] is True and z["array_samples"]==1066 and z["original_readability_policy_restored"] is False,"prior_full_array_cohort")
     base.prior();base.transaction_prior();base.saved_native_prior()
 
 def patch_many(raw,guids):
@@ -85,8 +91,10 @@ def validate_plan(cfg):
     need(len({x["guid"] for x in items})==len({x["asset_path"] for x in items})==N,"texture_target_alias")
     need(Counter(x["route_class"] for x in items)==dict(bc1_color=29,bc3_color=54,bc3_normal=41),"route_population")
     need(sum(x["source_bytes"] for x in items)==SOURCE_BYTES and sum(x["mips"] for x in items)==SOURCE_MIPS,"source_extent_population")
+    need(all(x.get("source_readable") is False for x in items),"source_texture_readability_population")
     by_guid={x["guid"]:x for x in items}
     ar=cfg["array"];need(ar["label"]=="array" and ar["guid"] not in by_guid and ar["file_id"]==18700000 and ar["source_bytes"]==ARRAY_BYTES and (ar["width"],ar["height"],ar["depth"],ar["mips"],ar["graphics_format"],ar["srgb"])==(1024,1024,2,11,100,True) and len(ar["array_levels"])==ARRAY_LEVELS,"array_plan_identity")
+    need(ar["source_readable_known"] is True and ar["source_readable"] is True,"source_array_readability")
     need(len(cfg["array_calibration"]["array_levels"])==ARRAY_CALIBRATION_LEVELS,"array_calibration_population")
     need(len(materials)==M and [x["label"] for x in materials]==["m%03d"%i for i in range(M)]
          and len({x["guid"] for x in materials})==M and sum(x["graph_count"] for x in materials)==855,"material_population")
@@ -258,7 +266,7 @@ def stage(a,out):
     validate_plan(cfg)
     need(all(tx.sha_file(p)==s for p,s in resource_hashes.items()) and tx.file_snapshot(a.project,graphs)==mat_hashes,"original_export_unchanged")
     dump(a.private/"input.json",cfg)
-    out.update(status="PREPARED_ONLY",phase="complete",planned_native_assets=N+1,planned_texture2d=N,planned_array_assets=1,planned_materials=M,planned_pointer_edits=N+14,
+    out.update(status="PREPARED_ONLY",phase="complete",planned_source_nonreadable_textures=N,planned_source_readable_arrays=1,planned_authored_readability_controls=2,planned_native_assets=N+1,planned_texture2d=N,planned_array_assets=1,planned_materials=M,planned_pointer_edits=N+14,
                exact_null_slots=108,planned_array_slots=14,planned_array_layer_mips=ARRAY_LEVELS,array_source_bytes=ARRAY_BYTES,original_export_files_unchanged=True,
                source_assets_outside_unity_until_private_guard=True,original_source_readability_policy_recorded=True)
 
@@ -275,6 +283,80 @@ def verify_file(project,priv,x,t):
          re.search(r"(?m)^TextureImporter:",text) is None,"native_file_meta")
     need(digest((priv/x["raw_file"]).read_bytes())==x["raw_sha256"],"source_private_raw_digest")
 
+def yaml_texture_payload(data,x):
+    # Bounded generated single native asset only. Never infer payload from
+    # a matching file hash: inspect the serialized flag and exact inline
+    # byte region. Reject ambiguous roots, duplicate fields or streams.
+    text=data.decode("utf-8-sig")
+    heads=re.findall(r"(?m)^---[^\r\n]*",text)
+    need(heads==["--- !u!28 &"+str(x["file_id"])] and re.search(r"(?m)^Texture2D:[ \t]*\r?$",text) is not None,"readability_yaml_document")
+    def scalar(key):
+        values=re.findall(r"(?m)^  "+re.escape(key)+r":[ \t]*([^\r\n]*)\r?$",text)
+        need(len(values)==1,"readability_yaml_field")
+        return values[0].strip()
+    need(scalar("m_IsReadable")=="0","readability_disk_flag")
+    need(all(scalar(k)==str(x[v]) for k,v in (("m_Width","width"),("m_Height","height"),("m_MipCount","mips"),("m_TextureFormat","format"),("m_CompleteImageSize","source_bytes"))),"readability_disk_descriptor")
+    need(scalar("image data")==str(x["source_bytes"]),"readability_disk_extent")
+    encoded=scalar("_typelessdata")
+    need(len(encoded)==2*x["source_bytes"] and re.fullmatch("[0-9a-fA-F]+",encoded) is not None,"readability_disk_extent")
+    # A present stream record must explicitly be empty; no guessing external payload.
+    streams=re.findall(r"(?m)^  m_StreamData:[ \t]*\r?\n((?:    [^\r\n]*\r?\n?)+)",text)
+    need(len(streams)==1,"readability_disk_stream")
+    stream=streams[0]
+    for key in ("offset","size"):
+        need(re.findall(r"(?m)^    "+key+r":[ \t]*([^\r\n]*)\r?$",stream)==["0"],"readability_disk_stream")
+    need(re.findall(r"(?m)^    path:[ \t]*([^\r\n]*)\r?$",stream) in ([""],['""'],["''"]),"readability_disk_stream")
+    return bytes.fromhex(encoded)
+
+def binary_texture_payload(path,x):
+    # UnityPy is already version-pinned in the actual workflow. The native
+    # serialized file must independently expose one original-ID Texture2D,
+    # its stored flag, descriptor and the complete inline BC bytes.
+    from importlib.metadata import version
+    import UnityPy
+    need(version("UnityPy")=="1.23.0","readability_reader_version")
+    env=UnityPy.load(str(path))
+    objs=list(env.objects)
+    need(len(objs)==1 and objs[0].type.name=="Texture2D" and objs[0].path_id==x["file_id"],"readability_binary_document")
+    obj=objs[0].read()
+    need(type(obj.m_IsReadable) in (bool,int) and not obj.m_IsReadable,"readability_disk_flag")
+    need(all(getattr(obj,k,None)==x[v] for k,v in (("m_Width","width"),("m_Height","height"),("m_MipCount","mips"),("m_TextureFormat","format"),("m_CompleteImageSize","source_bytes"))),"readability_disk_descriptor")
+    sd=getattr(obj,"m_StreamData",None)
+    need(sd is not None and sd.path in ("",None) and sd.offset==sd.size==0,"readability_disk_stream")
+    raw=obj.image_data
+    need(type(raw) in (bytes,bytearray,memoryview) and len(raw)==x["source_bytes"],"readability_disk_extent")
+    return bytes(raw)
+
+def disk_texture_payload(path,x):
+    with path.open("rb") as f:header=f.read(8)
+    if header.startswith(b"%YAML") or header.startswith(b"\xef\xbb\xbf%YAML"):
+        raw=yaml_texture_payload(path.read_bytes(),x)
+        encoding="text"
+    else:
+        raw=binary_texture_payload(path,x)
+        encoding="binary"
+    need(len(raw)==x["source_bytes"] and digest(raw)==x["raw_sha256"],"readability_disk_raw_sha")
+    return encoding
+
+def verify_final_readability(project,priv,x,t,row):
+    f=t.get("final_readability") or {}
+    need(x.get("source_readable") is False and f.get("phase")=="complete" and
+         all(f.get(k) is True for k in ("serialized_flag_changed","serialized_flag_false_reloaded","asset_identity","descriptor_exact","sampler_exact","name_exact","meta_unchanged")) and
+         f.get("readable") is False,"readability_final_identity")
+    need(all(base.sampler_fields(x,{"saved_sampler":f["saved_sampler"]}).values()),"readability_final_sampler")
+    need(len(f["levels"])==len(row["levels"])==len(x["levels"]),"readability_final_levels")
+    n=0
+    for er,br,ar in zip(x["levels"],row["levels"],f["levels"],strict=True):
+        need(all(er[k]==br[k]==ar[k] for k in ("level","width","height")),"readability_final_level_identity")
+        need(sum(base.raw_match(ar["native"],er["expected"],x["srgb"]))==0 and
+             base.exact_samples(br["native"],ar["native"]),"readability_final_gpu")
+        n+=len(er["points"])
+    p=project/x["asset_path"];mp=p.with_name(p.name+".meta")
+    need(digest(p.read_bytes())==f["asset_sha256"] and digest(mp.read_bytes())==t["meta_sha256"]==f["meta_sha256"],"readability_final_file")
+    need(t["asset_sha256"]!=f["asset_sha256"],"readability_nonvacuous_change")
+    encoding=disk_texture_payload(p,x)
+    return dict(samples=n,encoding=encoding)
+
 def verify_texture(project,priv,x,t):
     need(t["label"]==x["label"] and t["phase"]=="complete","native_receipt_identity")
     row=t["row"]
@@ -284,8 +366,10 @@ def verify_texture(project,priv,x,t):
     need(all(base.sampler_fields(x,{"saved_sampler":t["saved_sampler"]}).values()),"native_sampler_bits")
     n,b=base.check_native(x,row)
     need(n==sum(len(l["points"]) for l in x["levels"]) and b==0,"native_gpu_oracle")
-    verify_file(project,priv,x,t)
-    return dict(route=x["route_class"],mips=x["mips"],samples=n,source_bytes=x["source_bytes"],source_readable=x["source_readable"])
+    f=t["final_readability"]
+    verify_file(project,priv,x,dict(asset_sha256=f["asset_sha256"],meta_sha256=f["meta_sha256"]))
+    final=verify_final_readability(project,priv,x,t,row)
+    return dict(route=x["route_class"],mips=x["mips"],samples=n,source_bytes=x["source_bytes"],source_readable=x["source_readable"],final_samples=final["samples"],disk_encoding=final["encoding"])
 
 def verify_material(project,priv,m,t):
     need(t["label"]==m["label"] and t["phase"]=="complete" and all(t.get(k) is True for k in ("material_identity","shader_identity","file_exact","meta_exact")),"material_identity")
@@ -322,10 +406,25 @@ def verify_array(project,priv,x,t):
          t["importer_kind"] in ("native_format","generic_asset") and all(t.get(k) is True for k in
          ("persistent","main_asset","main_type","main_object","path_exact","name_exact","readable","sampler_exact")),"array_saved_identity")
     need(all(base.sampler_fields(x,{"saved_sampler":t["saved_sampler"]}).values()),"array_sampler")
+    need(x["source_readable_known"] is True and x["source_readable"] is True and t["readable"] is True,"source_array_readability")
     n=verify_array_samples(x,t)
     verify_file(project,priv,x,t)
     return dict(array_assets_verified=1,array_layer_mips=ARRAY_LEVELS,array_samples=n,array_source_bytes=ARRAY_BYTES,
                 array_source_readability_known=x["source_readable_known"],array_source_readable=x["source_readable"] if x["source_readable_known"] else None)
+
+def verify_authored_readability(project,priv,cfg,r):
+    need(len(r)==len(cfg)==2,"readability_authored_population")
+    enc=Counter();n=0
+    for i,(x,t) in enumerate(zip(cfg,r,strict=True)):
+        row=t["row"];f=t["final_readability"]
+        need(t["label"]=="authored_readability_"+str(i) and t["phase"]=="complete" and row["guid"]==t["guid"] and row["file_id"]==2800000,"readability_authored_identity")
+        spec=dict(x,label=t["label"],asset_path="Assets/GTReadability/Authored"+str(i)+".asset",guid=t["guid"],file_id=2800000,
+                  source_bytes=(priv/x["raw_file"]).stat().st_size,source_readable=False,source_sampler=base.AUTHORED_SAMPLER)
+        k,b=base.check_native(spec,row);need(k==85 and b==0,"readability_authored_oracle")
+        verify_file(project,priv,spec,dict(asset_sha256=f["asset_sha256"],meta_sha256=f["meta_sha256"]))
+        result=verify_final_readability(project,priv,spec,t,row)
+        enc[result["encoding"]]+=1;n+=result["samples"]
+    return dict(authored_readability_controls_verified=2,authored_readability_samples=n,authored_readability_disk_encodings=dict(enc))
 
 def verify(a,out):
     out.update(phase="verify_receipt",unity_step_exit=a.exit_code)
@@ -334,7 +433,7 @@ def verify(a,out):
     cfg=json.loads((a.private/"input.json").read_text());r=json.loads((a.private/"receipt.json").read_text())
     validate_plan(cfg)
     need(cfg["run_id"]==r["run_id"]==a.run_id and r.get("private_guard") is True,"run_identity")
-    out["editor_phase"]=r.get("phase") if r.get("phase") in ("start","environment","guard","calibration","array_calibration","native_install","array_install","stage_materials","material_readback","complete") else "unobserved"
+    out["editor_phase"]=r.get("phase") if r.get("phase") in ("start","environment","guard","calibration","array_calibration","readability_calibration","native_install","array_install","stage_materials","material_readback","complete") else "unobserved"
     out["editor_texture_receipts"]=len(r.get("textures",[]));out["editor_material_receipts"]=len(r.get("materials",[]))
     if r.get("failure_category") in ("InvalidOperationException","ArgumentException","ArgumentNullException","IOException","FileNotFoundException","UnityException","NullReferenceException","MissingReferenceException"):
         out["editor_failure_category"]=r["failure_category"]
@@ -345,7 +444,9 @@ def verify(a,out):
         k,b=base.check_native(x,y);need(b==0,"calibration_oracle");n+=k
     out["calibration_samples"]=n
     out["array_calibration_samples"]=verify_array_samples(cfg["array_calibration"],r["array_calibration"])
-    counts=Counter();failures=Counter();metrics=Counter();routes=defaultdict(Counter)
+    out["authored_readability_receipts"]=len(r.get("authored_readability",[]))
+    out.update(verify_authored_readability(a.unity_project,a.private,cfg["calibration"],r.get("authored_readability",[])))
+    counts=Counter();failures=Counter();metrics=Counter();routes=defaultdict(Counter);encodings=Counter()
     textures=r["textures"];materials=r["materials"]
     need(len(textures)<=N and len(materials)<=M,"receipt_population")
     for x,t in zip(cfg["items"],textures):
@@ -354,6 +455,8 @@ def verify(a,out):
             for k in ("mips","samples","source_bytes"):metrics[k]+=z[k];routes[z["route"]][k]+=z[k]
             routes[z["route"]]["textures"]+=1
             metrics["source_readable"]+=int(z["source_readable"])
+            metrics["final_nonreadable_gpu_samples"]+=z["final_samples"]
+            counts["source_nonreadable_verified"]+=1;encodings[z["disk_encoding"]]+=1
         except (base.Failure,ValueError,KeyError,TypeError,OSError) as exc:
             failures[reason(exc)]+=1
     for x,t in zip(cfg["materials"],materials):
@@ -366,20 +469,20 @@ def verify(a,out):
     try:
         out.update(verify_array(a.unity_project,a.private,cfg["array"],r["array"]));array_ok=True
     except (base.Failure,ValueError,KeyError,TypeError,OSError) as exc:failures[reason(exc)]+=1
-    out.update(verified_counts=dict(counts),verified_metrics=dict(metrics),verified_routes={k:dict(v) for k,v in routes.items()},failed_gates=dict(failures))
+    out.update(verified_counts=dict(counts),verified_metrics=dict(metrics),verified_routes={k:dict(v) for k,v in routes.items()},failed_gates=dict(failures),final_disk_encodings=dict(encodings))
     need(a.exit_code==0 and r["status"]=="OBSERVED" and r["phase"]=="complete","editor_receipt")
     need(len(textures)==N and len(materials)==M and counts["native_verified"]==N and counts["materials_verified"]==M and array_ok and not failures,"all_native_material_gates")
     need(counts["native"]==N and counts["null"]==108 and counts["array"]==14 and metrics["renderer_graphs_verified"]==855
-         and metrics["mips"]==SOURCE_MIPS and metrics["source_bytes"]==SOURCE_BYTES,"verified_population")
+         and metrics["mips"]==SOURCE_MIPS and metrics["source_bytes"]==SOURCE_BYTES and counts["source_nonreadable_verified"]==N and metrics["final_nonreadable_gpu_samples"]==metrics["samples"]==66988,"verified_population")
     sh=cfg["shader"];p=a.unity_project/sh["asset_path"];mp=p.with_name(p.name+".meta")
     need(digest(p.read_bytes())==sh["sha256"] and digest(mp.read_bytes())==sh["meta_sha256"],"dummy_shader_file_exact")
     out.update(status=STATUS,phase="complete",all_124_original_native_chains_verified=True,all_124_saved_material_edges_verified=True,
                all_41_materials_verified=True,original_array_slots_verified=14,original_array_slots_excluded=0,original_array_verified=True,all_125_native_assets_verified=True,all_138_saved_material_edges_verified=True,
-               original_readability_policy_restored=False,original_shader_verified=False,material_link_context="same_export_dummy_only",
+               original_readability_policy_restored=True,all_124_final_nonreadable_raw_chains_independently_verified=True,source_nonreadable_texture_count=N,source_readable_array_count=1,original_shader_verified=False,material_link_context="same_export_dummy_only",
                original_game_runtime_verified=False,normal_vector_equivalence_verified=False,white_mesh_repair_verified=False,
                original_identifiers_exported=False,original_pixels_or_payloads_exported=False)
 
-SAFE_REASONS=set("""prior_full_texture_cohort array_pointer_input array_pointer_byte array_slot_population array_extent array_plan_identity array_calibration_population array_material_join array_source_population array_source_identity array_export_anchor array_source_name material_array_pointer array_raw_descriptor array_level_population array_level_identity array_gpu_oracle array_saved_identity array_sampler prior_exact_material_link fresh_private_stage private_stage_disk prepared_population same_export_instance shader_trace_identity cohort_join source_texture_descriptor source_stream_descriptor original_texture_export_anchor source_extent_population source_uv raw_chain_or_readability original_png_identity source_texture_name shared_editor_anchor asset_blob_extent dummy_shader_context original_material_anchor source_material_edge source_pointer_type array_outside_scope original_export_unchanged material_target_uniqueness material_pointer_byte material_exact_byte_count texture_population texture_target_alias route_population material_population material_slot_shape material_patch_count uv_population material_target_join null_slot_shape material_edge_population native_files_present native_file_digest native_file_meta source_private_raw_digest native_receipt_identity native_saved_identity native_sampler_bits native_gpu_oracle native_identity level_population level_identity readback_population nonfinite_or_out_of_range_read material_identity material_file_exact material_slot_population material_slot_identity material_native_pointer material_null_pointer editor_environment calibration_population calibration_oracle receipt_population editor_receipt all_native_material_gates verified_population dummy_shader_file_exact run_identity editor_guard_missing editor_receipt_missing private_input_missing editor_guard_run_mismatch""".split())
+SAFE_REASONS=set("""prior_full_array_cohort source_texture_readability_population source_array_readability readability_yaml_document readability_yaml_field readability_disk_flag readability_disk_descriptor readability_disk_extent readability_disk_stream readability_reader_version readability_binary_document readability_disk_raw_sha readability_final_identity readability_final_sampler readability_final_levels readability_final_level_identity readability_final_gpu readability_final_file readability_nonvacuous_change readability_authored_population readability_authored_identity readability_authored_oracle prior_full_texture_cohort array_pointer_input array_pointer_byte array_slot_population array_extent array_plan_identity array_calibration_population array_material_join array_source_population array_source_identity array_export_anchor array_source_name material_array_pointer array_raw_descriptor array_level_population array_level_identity array_gpu_oracle array_saved_identity array_sampler prior_exact_material_link fresh_private_stage private_stage_disk prepared_population same_export_instance shader_trace_identity cohort_join source_texture_descriptor source_stream_descriptor original_texture_export_anchor source_extent_population source_uv raw_chain_or_readability original_png_identity source_texture_name shared_editor_anchor asset_blob_extent dummy_shader_context original_material_anchor source_material_edge source_pointer_type array_outside_scope original_export_unchanged material_target_uniqueness material_pointer_byte material_exact_byte_count texture_population texture_target_alias route_population material_population material_slot_shape material_patch_count uv_population material_target_join null_slot_shape material_edge_population native_files_present native_file_digest native_file_meta source_private_raw_digest native_receipt_identity native_saved_identity native_sampler_bits native_gpu_oracle native_identity level_population level_identity readback_population nonfinite_or_out_of_range_read material_identity material_file_exact material_slot_population material_slot_identity material_native_pointer material_null_pointer editor_environment calibration_population calibration_oracle receipt_population editor_receipt all_native_material_gates verified_population dummy_shader_file_exact run_identity editor_guard_missing editor_receipt_missing private_input_missing editor_guard_run_mismatch""".split())
 def reason(exc):
     return str(exc) if isinstance(exc,base.Failure) and str(exc) in SAFE_REASONS else "other_or_schema_failure"
 
