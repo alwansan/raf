@@ -13,6 +13,7 @@ internal static class SpectrumMemberIntegerFlow
         int WriterBodyInstructions,int WriterBodyVariables,int WriterExceptionHandlers,string WriterFullCfgStatus,string WriterLocalBlockStatus,
         int LocalBlockFallbacks,int WriterDirectCallerSites,int WriterUnresolvedDispatchSites,
         string WriterEhConservativeStatus,int EhConservativeFallbacks,DirectParameterCensus? WriterParameterCensus,
+        SpectrumMemberNumericCallFlow.Report? WrittenNumericCall,
         int MaxCallerDepth,int ExactCallSites,int UnresolvedDispatchSites,int FiniteTerminalPaths,int UnresolvedTerminalPaths,
         int NoCallerPaths,int CyclePaths,int DepthLimitedPaths,int CandidateCount,
         bool AllCandidatesPositive,bool AllCandidatesPowerOfTwo,bool AllCandidatesWithin65536,bool AllObservedDirectPathsFinite,
@@ -67,6 +68,7 @@ internal static class SpectrumMemberIntegerFlow
         string fullCfg="not_attempted",localStatus="not_attempted",ehStatus="not_attempted";
         int ehFallbacks=0;
         DirectParameterCensus? parameterCensus=null;
+        SpectrumMemberNumericCallFlow.Report? numericCall=null;
         string status="unique_store_unresolved";
         var queue=new Queue<Pending>();
         var cache=new Dictionary<MethodDefinition,CallSite[]>();
@@ -137,6 +139,7 @@ internal static class SpectrumMemberIntegerFlow
             }
             if(Observed(a,1)){
                 var op=a.Operands[0];origin=op.Origin;argOrdinal=op.ArgumentIndex;status="observed_unique_integer_store";
+                if(op.Origin=="numeric_call")numericCall=SpectrumMemberNumericCallFlow.Inspect(s.Method,op,core);
                 Follow(s.Method,op,0,Array.Empty<(MethodDefinition,int)>());
                 while(queue.Count!=0){
                     if(++work>128){while(queue.Count!=0){queue.Dequeue();depthLimited++;Terminal("work_budget",Array.Empty<int>());}break;}
@@ -171,7 +174,7 @@ internal static class SpectrumMemberIntegerFlow
         }
         return new(status,stores.Length,address,inputStores.Length,inputAddress,writerParams,constructor,analysis,origin,argOrdinal,
             writerInstructions,writerVariables,writerHandlers,fullCfg,localStatus,localFallbacks,writerCalls,writerVirtual,
-            ehStatus,ehFallbacks,parameterCensus,depthLimit,callSites,unresolvedDispatch,finite,unknown,noCaller,cycle,depthLimited,values.Count,
+            ehStatus,ehFallbacks,parameterCensus,numericCall,depthLimit,callSites,unresolvedDispatch,finite,unknown,noCaller,cycle,depthLimited,values.Count,
             values.Count>0&&values.All(v=>v>0),values.Count>0&&values.All(v=>v>0&&(v&(v-1))==0),
             values.Count>0&&values.All(v=>v>0&&v<=65536),finite>0&&unknown==0&&localFallbacks==0&&ehFallbacks==0,
             finite>0&&unknown==0,localFallbacks>0,origins,false,false);
@@ -221,6 +224,7 @@ internal static class SpectrumMemberIntegerFlow
             local.CandidateCount==2&&local.AllObservedOperandsFinite&&!local.AllObservedDirectPathsFinite&&local.SiteLocalEvidenceNotFullCfg);
         Need(a.WriterParameterCensus!=null&&a.WriterParameterCensus.DirectSites==1&&a.WriterParameterCensus.LinkedToWrittenValue&&
             a.WriterParameterCensus.FiniteSites==0&&a.WriterParameterCensus.Origins.GetValueOrDefault("numeric_argument")==1);
+        SpectrumMemberNumericCallFlow.SelfTest();
         Console.WriteLine("GT_MEMBER_INTEGER_PARAMETER_CENSUS_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_INTEGER_LOCAL_WRITER_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_INTEGER_WRITER_CONTROLS_PASS");

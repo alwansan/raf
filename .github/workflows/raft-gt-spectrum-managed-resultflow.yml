@@ -420,6 +420,32 @@ jobs:
           assert all(type(i[k]) is bool for k in ('WriterIsConstructor','AllCandidatesPositive','AllCandidatesPowerOfTwo','AllCandidatesWithin65536',
               'AllObservedDirectPathsFinite','AllObservedOperandsFinite','SiteLocalEvidenceNotFullCfg'))
           assert not i['AllCandidatesPowerOfTwo'] or i['AllCandidatesPositive']
+          q=i['WrittenNumericCall']
+          assert i['StoreOrigin']=='numeric_call' and isinstance(q,dict)
+          assert q['Status'] in {'call_identity_unresolved','source_site_budget','source_site_unresolved','observed_exact_source_call_sites'}
+          assert q['OriginalIdentifiersExported'] is False and q['OriginalNumericValuesExported'] is False and q['OriginalRuntimeValueVerified'] is False
+          assert type(q['SourceSiteCount']) is int and 0<=q['SourceSiteCount']<=8
+          assert len(q['Calls'])==(q['SourceSiteCount'] if q['Status']=='observed_exact_source_call_sites' else 0)
+          def operand(x):
+              assert set(x)=={'Origin','ReferenceOrigin','SameWriterParameter','SourceSites','FiniteCandidates'}
+              assert x['Origin'] in origins and x['ReferenceOrigin'] in {'none','this','argument','field','newobj','call','null'}
+              assert type(x['SameWriterParameter']) is bool
+              assert all(type(x[k]) is int and 0<=x[k]<=8 for k in ('SourceSites','FiniteCandidates'))
+          for x in q['Calls']:
+              assert x['DeclarationScope'] in {'own_module','authenticated_public_core','external_or_unresolved'}
+              assert x['PublicApiClass'] in {'none','other_public_core','texture_width','texture_height','texture_depth','texture_mip_count',
+                  'render_texture_volume_depth','compute_buffer_count'}
+              assert x['ReturnKind'] in {'int32','uint32','boolean','other'} and x['ContextStatus'] in eh_status
+              assert all(type(x[k]) is bool for k in ('InstanceMethod','ExactOwnDispatch'))
+              assert all(type(x[k]) is int and 0<=x[k]<=1000000 for k in ('Parameters','BodyInstructions','ExceptionHandlers','ReturnSites'))
+              assert len(x['Arguments'])<=x['Parameters'] and len(x['Returns'])<=min(16,x['ReturnSites'])
+              if x['Receiver'] is not None:
+                  assert x['InstanceMethod']
+                  operand(x['Receiver'])
+              for y in x['Arguments']: operand(y)
+              for y in x['Returns']:
+                  assert y['AnalysisStatus'] in eh_status and y['Operand']['SameWriterParameter'] is False
+                  operand(y['Operand'])
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY
       - name: Upload only safe counts
