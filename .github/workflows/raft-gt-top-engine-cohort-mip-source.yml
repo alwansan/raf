@@ -1,0 +1,179 @@
+name: GT rank-one source Texture2D full mip chains (NO EXPORT OR PLAYER)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-top-engine-cohort-mip-source.yml
+      - tools/gt_top_engine_cohort_payload/mip_census.py
+      - tools/gt_top_engine_cohort_payload/test_mip_census.py
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-top-engine-cohort-mip-source-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-cohort-mip-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout bounded source census tools and historical receipts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_top_engine_context
+            tools/gt_top_engine_route_draw
+            tools/gt_top_engine_route_witness
+            tools/gt_top_engine_route_transport
+            tools/gt_top_engine_route_selfmask
+            tools/gt_top_engine_macro_origin
+            tools/gt_top_engine_route_instance
+            tools/gt_top_engine_full_candidate
+            tools/gt_top_engine_vertexlight
+            tools/gt_top_engine_orphan_routes
+            tools/gt_top_engine_full_vertexlight
+            tools/gt_top_engine_full_vertexlight_context
+            tools/gt_top_engine_full_vertexlight_causal
+            tools/gt_top_engine_forwardadd
+            tools/gt_top_engine_full_vertexlight_add_gate
+            tools/gt_top_engine_export_transaction
+            tools/gt_top_engine_projected_cohort
+            tools/gt_top_engine_cohort_payload
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46239251601.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46238495173.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46235506238.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46236972825.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46234668472.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46233912615.json
+            tools/gt_top_engine_vertexlight_slots
+            tools/gt_top_engine_vertexlight_source_uniform
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46233164958.json
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46231653265.json
+            tools/gt_top_material_pass_routes
+            clients/GT/evidence/20261113_original_921_routes_layout_parameters.json
+      - name: Validate source-free mip extent, range and codec controls
+        run: |
+          set -euo pipefail
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==12.3.0 numpy==2.2.6
+          python3 -m py_compile tools/gt_top_engine_cohort_payload/mip_census.py tools/gt_top_engine_cohort_payload/test_mip_census.py
+          python3 -B -m unittest discover -s tools/gt_top_engine_cohort_payload -p test_mip_census.py -v
+      - name: Checkout immutable ZIP2 NINE SMALL original serialized providers (no LFS)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+            Raft/Raft_Data/globalgamemanagers
+            Raft/Raft_Data/globalgamemanagers.assets
+            Raft/Raft_Data/sharedassets6.assets
+            Raft/Raft_Data/sharedassets0.assets
+            Raft/Raft_Data/resources.assets
+      - name: Include exact plain original sharedassets1 provider with safe non-cone patterns
+        run: |
+          set -euo pipefail
+          # sharedassets0 is a ZIP2 multipart directory; sharedassets1 is a
+          # real plain asset. Cone sparse selectors cannot select a plain file.
+          git -C zip2-original sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/globalgamemanagers' \
+            '/Raft/Raft_Data/globalgamemanagers.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/resources.assets/*'
+          test -d zip2-original/Raft/Raft_Data/resources.assets
+          test -f zip2-original/Raft/Raft_Data/sharedassets1.assets
+          test -d zip2-original/Raft/Raft_Data/sharedassets0.assets
+      - name: Reconstruct in temporary staging with exact per-file size and SHA256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess,os,json
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import ZIP2_SHA,stage
+          from scripts.b21_scene_lightmap_links import PIN
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b04_restore_original_color_settings import ORIGINAL_SIZE,ORIGINAL_SHA256
+          zip2=Path('zip2-original')
+          assert subprocess.check_output(['git','-C',str(zip2),'rev-parse','HEAD'],text=True).strip()==ZIP2_SHA
+          pins={'Raft_Data/'+name:v for name,v in PIN.items()}
+          pins.update({
+            'Raft_Data/globalgamemanagers':(ORIGINAL_SIZE,ORIGINAL_SHA256),
+            'Raft_Data/globalgamemanagers.assets': SHADER_OWNERS['globalgamemanagers.assets'],
+            'Raft_Data/sharedassets6.assets':SHADER_OWNERS['sharedassets6.assets'],
+            'Raft_Data/sharedassets0.assets':SHADER_OWNERS['sharedassets0.assets'],
+            'Raft_Data/sharedassets1.assets':SHADER_OWNERS['sharedassets1.assets'],
+            'Raft_Data/resources.assets':SHADER_OWNERS['resources.assets']
+          })
+          result=stage(zip2,Path(os.environ['RUNNER_TEMP'])/'b21-original',pins)
+          assert len(result['owners'])==12 and not result['lfs_used']
+          print('RAFT_T3_TWELVE_ORIGINAL_PROVIDERS_AUTHENTICATED=12')
+          PY
+      - name: Install pinned original serialized reader and verify source Light population
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import UnityPy
+          from scripts.b21_compare_export_lights import original_lights
+          root=Path(os.environ['RUNNER_TEMP'])/'b21-original/Raft_Data'
+          assert len(original_lights(root))==2
+          objs=[o for f in ('globalgamemanagers.assets','sharedassets6.assets') for o in UnityPy.load(str(root/f)).objects]
+          materials=sum(o.type.name=='Material' for o in objs)
+          shaders=sum(o.type.name=='Shader' for o in objs)
+          print(f'RAFT_B21_SMALL_EXPORT_GRAPH materials={materials} shaders={shaders} sourceLights=2')
+          assert materials>0 and shaders>0, 'Bounded source lacks exporter required graph; do not attempt empty export'
+          PY
+      - name: Authenticate and partition complete BC1 and BC3 source mip chains
+        run: |
+          set -euo pipefail
+          timeout 1500s python3 -B -m tools.gt_top_engine_cohort_payload.mip_census \
+            --original "$RUNNER_TEMP/b21-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --out "$RUNNER_TEMP/gt-cohort-mip-source-safe.json" \
+            > "$RUNNER_TEMP/gt-cohort-mip-private.log" 2>&1 || {
+              test ! -f "$RUNNER_TEMP/gt-cohort-mip-source-safe.json" || cat "$RUNNER_TEMP/gt-cohort-mip-source-safe.json"
+              exit 2
+            }
+          cat "$RUNNER_TEMP/gt-cohort-mip-source-safe.json"
+      - name: Publish aggregate observations only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-top-engine-cohort-mip-source-safe
+          path: ${{ runner.temp }}/gt-cohort-mip-source-safe.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove private original source and logs
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21-original" zip2-original
+          rm -f "$RUNNER_TEMP/gt-cohort-mip-private.log"

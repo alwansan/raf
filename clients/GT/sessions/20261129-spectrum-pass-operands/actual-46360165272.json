@@ -1,0 +1,86 @@
+{
+  "run_id": 46360165272,
+  "execution_head": "bab9c4e7f6ecf0f0208d31c70e5e9a07e29aab4b",
+  "job": 141653282990,
+  "conclusion": "success_diagnostic_two_writer_parameters_without_direct_same_module_callers",
+  "artifact_id": 15350330254,
+  "artifact_zip_sha256": "712c016a992defa1b21f39fbf3b2493360535859de3a604e6543543f7095f0bd",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46360165310,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46360165275,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46360165285,
+    "conclusion": "success"
+  },
+  "field_census": {
+    "element_paths": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      []
+    ],
+    "destination_group": 4,
+    "groups": [
+      {
+        "group": 1,
+        "store_origins": {
+          "constant": 1,
+          "numeric_argument": 1
+        },
+        "argument_writer_traces": 1,
+        "exact_call_sites": 0,
+        "unresolved_dispatch_sites": 0,
+        "noncall_references": 0,
+        "finite_terminal_paths": 0,
+        "unresolved_terminal_paths": 1,
+        "terminal_origins": {
+          "no_direct_caller": 1
+        },
+        "candidate_count": 0
+      },
+      {
+        "group": 3,
+        "store_origins": {
+          "constant": 1,
+          "numeric_argument": 1
+        },
+        "argument_writer_traces": 1,
+        "exact_call_sites": 0,
+        "unresolved_dispatch_sites": 0,
+        "noncall_references": 0,
+        "finite_terminal_paths": 0,
+        "unresolved_terminal_paths": 1,
+        "terminal_origins": {
+          "no_direct_caller": 1
+        },
+        "candidate_count": 0
+      }
+    ],
+    "allocation_sites": 4,
+    "dimension_operands": 11,
+    "destination_getter_dimension_links": 6,
+    "minimum_candidate_count": 0,
+    "complete_runtime_caller_set_verified": false
+  },
+  "original_identifiers_exported": false,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false,
+  "next_action": "pivot_G1_G3_source_complete_texture2d_mip_census_no_new_export"
+}
