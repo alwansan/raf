@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "run": 46498633960,
+  "job": 142130241959,
+  "head": "cb90fe4970d82fbfd03c6649ac5ceccad9976a60",
+  "conclusion": "success",
+  "artifact": 15417185755,
+  "plan_run": 46498633782,
+  "plan_conclusion": "success",
+  "runner_run": 46498633766,
+  "runner_conclusion": "success",
+  "source_stage": {
+    "status": "FIRE34_PRIVATE_UNIFORM_LANES_STAGED",
+    "source_routes": 2,
+    "direct_uniform_loads": 1,
+    "exact_raw_register_reads": 1,
+    "exact_named_register_calls": 1,
+    "source_register_lanes": 4,
+    "source_lane_categories": {
+      "saved_color": 4
+    },
+    "validated_compiles": 48,
+    "vertex_stage_binary_matches": 22
+  },
+  "actual_report": {
+    "status": "OBSERVED_FIRE34_EXACT_UNIFORM_REGISTER_LANES",
+    "probe_coverage": 484,
+    "lane_comparison_counts": {
+      "gpu_linear_getter_matching_lanes": 4,
+      "gpu_near_zero_lanes": 0,
+      "gpu_neither_getter_matching_lanes": 0,
+      "gpu_raw_getter_matching_lanes": 4,
+      "known_source_lanes": 4,
+      "lane_population": 4,
+      "material_getter_available_lanes": 4,
+      "source_raw_getter_matching_lanes": 4,
+      "source_raw_gpu_different_lanes": 0,
+      "source_raw_gpu_matching_lanes": 4
+    },
+    "stimuli": {
+      "white": {
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 106,
+          "positive_sample_alpha": 378,
+          "positive_sample_but_no_positive_output_alpha": 378,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "counterfactuals": {
+          "all_one": {
+            "coverage": 484,
+            "near_zero_alpha": 102,
+            "negative_alpha": 0,
+            "positive_alpha": 382,
+            "alpha_changed_pixels": 382,
+            "rgb_changed_pixels": 0
+          },
+          "all_zero": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 484
+          },
+          "lane0_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane1_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane2_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane3_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "source_values": {
+            "coverage": 484,
+            "near_zero_alpha": 102,
+            "negative_alpha": 0,
+            "positive_alpha": 382,
+            "alpha_changed_pixels": 382,
+            "rgb_changed_pixels": 0
+          }
+        }
+      },
+      "alpha": {
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 106,
+          "positive_sample_alpha": 378,
+          "positive_sample_but_no_positive_output_alpha": 378,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "counterfactuals": {
+          "all_one": {
+            "coverage": 484,
+            "near_zero_alpha": 112,
+            "negative_alpha": 0,
+            "positive_alpha": 372,
+            "alpha_changed_pixels": 372,
+            "rgb_changed_pixels": 0
+          },
+          "all_zero": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 484
+          },
+          "lane0_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane1_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane2_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane3_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "source_values": {
+            "coverage": 484,
+            "near_zero_alpha": 112,
+            "negative_alpha": 0,
+            "positive_alpha": 372,
+            "alpha_changed_pixels": 372,
+            "rgb_changed_pixels": 0
+          }
+        }
+      },
+      "uv": {
+        "original_alpha": {
+          "coverage": 484,
+          "near_zero_alpha": 484,
+          "negative_alpha": 0,
+          "positive_alpha": 0
+        },
+        "sample": {
+          "coverage": 484,
+          "near_zero_sample_alpha": 0,
+          "positive_sample_alpha": 484,
+          "positive_sample_but_no_positive_output_alpha": 484,
+          "sample_executed_pixels": 484,
+          "sample_not_observed_pixels": 0
+        },
+        "counterfactuals": {
+          "all_one": {
+            "coverage": 484,
+            "near_zero_alpha": 0,
+            "negative_alpha": 0,
+            "positive_alpha": 484,
+            "alpha_changed_pixels": 484,
+            "rgb_changed_pixels": 0
+          },
+          "all_zero": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 484
+          },
+          "lane0_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane1_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane2_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "lane3_one": {
+            "coverage": 484,
+            "near_zero_alpha": 484,
+            "negative_alpha": 0,
+            "positive_alpha": 0,
+            "alpha_changed_pixels": 0,
+            "rgb_changed_pixels": 0
+          },
+          "source_values": {
+            "coverage": 484,
+            "near_zero_alpha": 0,
+            "negative_alpha": 0,
+            "positive_alpha": 484,
+            "alpha_changed_pixels": 484,
+            "rgb_changed_pixels": 0
+          }
+        }
+      }
+    },
+    "register_constant_across_covered_pixels_and_stimuli": true,
+    "material_getter_readback_stable": true,
+    "passthrough_pixel_parity": true,
+    "rollback_pixel_parity": true,
+    "saved_keyword_diagnostic_route_matches": true,
+    "gpu_alpha_texels": 1365,
+    "gpu_alpha_mismatches": 0,
+    "original_material_binding_verified": true,
+    "original_material_uniform_upload_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_shader_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "black_fire_restored": false,
+    "production": false,
+    "android_device": false,
+    "XAPK": false
+  }
+}
