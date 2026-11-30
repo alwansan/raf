@@ -9,7 +9,8 @@ using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 public static class MipImportValidation {
- [Serializable] public class Level { public int level,width,height; public Vector2Int[] points; }
+ [Serializable] public struct Point { public int x,y; }
+ [Serializable] public class Level { public int level,width,height; public Point[] points; }
  [Serializable] public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;
    public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; }
  [Serializable] public class Input {public string run_id;public Item[] items,calibration;}
@@ -33,7 +34,9 @@ public static class MipImportValidation {
    foreach(var p in l.points)Need(p.x>=0&&p.x<l.width&&p.y>=0&&p.y<l.height);
    var points=new ComputeBuffer(l.points.Length,8);var output=new ComputeBuffer(l.points.Length,16);
    try{
-     points.SetData(l.points);var sentinel=new Vector4[l.points.Length];
+     var gpuPoints=new Vector2Int[l.points.Length];
+     for(int i=0;i<gpuPoints.Length;i++)gpuPoints[i]=new Vector2Int(l.points[i].x,l.points[i].y);
+     points.SetData(gpuPoints);var sentinel=new Vector4[l.points.Length];
      for(int i=0;i<sentinel.Length;i++)sentinel[i]=new Vector4(-10,-10,-10,-10);
      output.SetData(sentinel);
      int k=s.FindKernel("ReadMip");
