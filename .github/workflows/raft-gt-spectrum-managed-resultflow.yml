@@ -299,6 +299,41 @@ jobs:
           assert all(x['Relation'] in {'different_method','cfg_unsupported','unreachable','setter_dominates_blit','setter_can_reach_blit_not_dominate','no_setter_to_blit_path'}
                      and type(x['BlitCanReachSetter']) is bool for x in v['blit_relations'])
           assert v['original_runtime_execution_order_verified'] is False and v['original_value_numeric_verified'] is False
+          assert v['constructor_input_origins']==['numeric_operation','numeric_operation','literal_zero','literal_zero']
+          assert [x['Relation'] for x in sorted(v['blit_relations'],key=lambda x:x['Pass'])]==['different_method']*4+['setter_dominates_blit']+['different_method']*2
+          shapes=v['constructor_lane_shapes']
+          assert [s['Lane'] for s in shapes]==list(range(4))
+          kinds={'unknown','receiver','argument','field','literal_zero','literal_positive','literal_negative','literal_nonfinite','null','local_address',
+                 'call','arithmetic','vector_constructor','vector_conversion'}
+          ops={'none','this','positive_unit','negative_unit','component_x','component_y','component_z','component_w',
+               'sin','cos','tan','asin','acos','atan','atan2','sqrt','pow','exp','log','abs','min','max','clamp','clamp01','lerp','floor','ceil','round',
+               'Add','Sub','Mul','Div','Div_Un','Rem','Rem_Un','Neg','Conv_R4','Conv_R8','Conv_R_Un','Conv_I4','Conv_U4'}
+          for s in shapes:
+              assert set(s)=={'Lane','Status','Nodes'} and s['Status'] in {'observed_shape','partial_unknown','bounded_truncated'}
+              nodes=s['Nodes']
+              assert len(nodes)<=64 and (not nodes)==(s['Status']=='bounded_truncated')
+              pending=[0]
+              for n in nodes:
+                  assert set(n)=={'Depth','Kind','Operation','DeclarationGroup','Arity'}
+                  assert pending and n['Depth']==pending.pop() and 0<=n['Depth']<=12
+                  assert n['Kind'] in kinds and n['Operation'] in ops
+                  assert type(n['DeclarationGroup']) is int and 0<=n['DeclarationGroup']<=256
+                  assert type(n['Arity']) is int and 0<=n['Arity']<=8
+                  pending.extend([n['Depth']+1]*n['Arity'])
+              assert not nodes or not pending
+          assert all(s['Nodes'][0]['Kind']=='literal_zero' and len(s['Nodes'])==1 for s in shapes[2:])
+          schedule=r['selected_setter_direct_call_order']
+          assert schedule['DirectCallSitesOnly'] is True and schedule['OriginalRuntimeExecutionOrderVerified'] is False
+          assert [x['Pass'] for x in schedule['Rows']]==['pass_2','pass_5']
+          relation={'cfg_unsupported','unreachable','setter_dominates_blit','setter_can_reach_blit_not_dominate','no_setter_to_blit_path'}
+          for x in schedule['Rows']:
+              keys={'SetterMethodDirectCalls','ConsumerMethodDirectCalls','SetterMethodVirtualCandidates','ConsumerMethodVirtualCandidates',
+                    'SharedDirectCallerMethods','SharedDirectCallerSitePairs','ConsumerCallCanReachSetterCallPairs'}
+              assert all(type(x[k]) is int and 0<=x[k]<=4096 for k in keys)
+              assert set(x['SetterCallToConsumerCallRelations'])<=relation
+              assert all(type(n) is int and n>0 for n in x['SetterCallToConsumerCallRelations'].values())
+              assert sum(x['SetterCallToConsumerCallRelations'].values())==x['SharedDirectCallerSitePairs']
+              assert x['ConsumerCallCanReachSetterCallPairs']<=x['SharedDirectCallerSitePairs']
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY
       - name: Upload only safe counts

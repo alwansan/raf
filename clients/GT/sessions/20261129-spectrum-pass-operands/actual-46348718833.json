@@ -1,0 +1,86 @@
+{
+  "run_id": 46348718833,
+  "execution_head": "95cd69cc3bf3c32ccb01f00055771735f462eaad",
+  "job": 141617036684,
+  "conclusion": "success_original_member_vector_origin_static",
+  "artifact_id": 15344749679,
+  "artifact_zip_sha256": "100890d06c0117b23c9be6d71ca36f5aca76268684a0174da0153e6f2618ae46",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46348718905,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46348718842,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46348718874,
+    "conclusion": "success"
+  },
+  "methods_scanned": 19118,
+  "exact_owned_set_vector_sites": 1,
+  "selected_member_byte_offset": 40,
+  "selected_member_lanes": 2,
+  "original_vector_type": "vector4",
+  "value_status": "observed_block_operand",
+  "constructor_input_origins": [
+    "numeric_operation",
+    "numeric_operation",
+    "literal_zero",
+    "literal_zero"
+  ],
+  "dependency_kinds": [
+    "literal",
+    "field",
+    "call",
+    "arithmetic"
+  ],
+  "blit_relations": [
+    {
+      "pass": 0,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 1,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 2,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 3,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 4,
+      "relation": "setter_dominates_blit",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 5,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    },
+    {
+      "pass": 6,
+      "relation": "different_method",
+      "blit_can_reach_setter": false
+    }
+  ],
+  "same_method_precedence_is_syntactic_cfg": true,
+  "original_runtime_execution_order_verified": false,
+  "original_value_numeric_verified": false,
+  "original_identifiers_exported": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
