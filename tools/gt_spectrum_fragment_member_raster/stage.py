@@ -16,6 +16,7 @@ from scripts.b25_foam_cb_namebridge import original_name_registry
 from tools.gt_spectrum_vertex_clip_probe.stage import parse, BUFFER, BANK, fields, ENTRY
 from scripts.w1_rebind_depth_resources import signature_inputs
 from tools.gt_spectrum_raster_isolation.stage import generate
+from tools.gt_spectrum_fragment_member_raster.output_contract import collect as collect_output_contract, selftest as output_contract_selftest
 PASSES=(2,5)
 BUILTIN_MATRICES={"unity_ObjectToWorld","unity_WorldToObject","unity_MatrixVP","unity_MatrixV",
     "unity_MatrixP","unity_MatrixInvV","unity_MatrixInvP","unity_MatrixInvVP",
@@ -347,7 +348,7 @@ def context_witness(fs,expr):
         "    SPIRV_Cross_Output gt_out=GTOriginalFragment(gt_input);\n    gt_out."+targets[0]+" = "+expr+
         ";\n    return gt_out;\n}\n")
 
-def prepare_member_probe(project,parsed,candidate,variant,proofs):
+def prepare_member_probe(project,parsed,candidate,variant,proofs,output_report):
     from scripts.gt_spectrum_private_stage_buffer_isolation import STAGE_BRANCH
     from scripts.b49_shaderlab_pass_contract import pass_coverage
     props={x["m_Name"]:x for x in parsed["m_PropInfo"]["m_Props"]}
@@ -357,6 +358,10 @@ def prepare_member_probe(project,parsed,candidate,variant,proofs):
         "ba799db4f131ab0b9fdc790f85e8671a44768be58a9e34a65ac04fdc1640adbb" if variant==0 else
         "a55a291cd8d860e2f72e852f9c09b2195c864058b9bebb960dc44743f31acdc5"),"prior_candidate_sha")
     branches=list(STAGE_BRANCH.finditer(candidate));req(len(branches)==7,"candidate_branches")
+    # Collect both authenticated passes before any context_witness can fail.
+    output_rows=collect_output_contract({p:(branches[p].group(4),proofs[p][2]) for p in PASSES},
+        variant,fields,output_report)
+    req(all(r["shape_match"] is True for r in output_rows),"fragment_output_signature_shape")
     private=[];safe=[]
     for p in PASSES:
         fs=branches[p].group(4);vs=branches[p].group(2)
@@ -387,12 +392,19 @@ def prepare_member_probe(project,parsed,candidate,variant,proofs):
 
 def member_selftest():
     isolation_selftest()
+    output_contract_selftest()
     fs="struct SPIRV_Cross_Output {\n float4 c:SV_Target0;\n};\nSPIRV_Cross_Output main(SPIRV_Cross_Input i) { SPIRV_Cross_Output o; return o; }\n"
     out=context_witness(fs,"x[0]")
     req("GTOriginalFragment" in out and "gt_out.c = x[0]" in out,"context_positive")
     try:context_witness(fs.replace("SV_Target0","TEXCOORD0"),"x[0]")
     except ValueError:pass
     else:raise ValueError("context_negative")
+    for bad in (fs.replace("float4 c","float2 c"),fs.replace("SV_Target0","SV_Target1"),
+                fs.replace("float4 c:SV_Target0;","float4 c:SV_Target0;\n float4 d:SV_Target1;")):
+        try:context_witness(bad,"x[0]")
+        except ValueError as exc:req(str(exc)=="fragment_output_contract","context_strict_reason")
+        else:raise ValueError("context_strict_negative")
+    print("GT_FRAGMENT_CONTEXT_3_STRICT_NEGATIVES_PASS")
     bank=fragment_banks("cbuffer A : register(b3) { float4 x[2] : packoffset(c0); };")[0]
     common={"m_ConstantBufferBindings":[{"m_Index":2,"m_NameIndex":7}],"m_ConstantBuffers":[{
         "m_NameIndex":7,"m_Size":32,"m_VectorParams":[{"m_NameIndex":8,"m_Index":16,"m_Dim":1,"m_Type":0,"m_ArraySize":0}],"m_MatrixParams":[]}]}
@@ -457,7 +469,7 @@ def main():
                 ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid")),"fresh_fragment_translation")
             fsource,_=source_bind_stage((tmp/"private.hlsl").read_text(),fprog,fcode,0,passes[p]["m_NameIndices"])
             req(RESTORE.sub(lambda m:m.group(1),fs).strip()==fsource.strip(),"fragment_source_drift")
-            proofs[p]=(_private_stage_layout(fcode,0),reflect(tmp/"original.spv"))
+            proofs[p]=(_private_stage_layout(fcode,0),reflect(tmp/"original.spv"),fcode)
         # Preserve the original fragment byte-for-byte, including reversible
         # stage-local aliases and authenticated original texture/sampler names.
         patched[p]=vertex+"\n"
@@ -493,7 +505,8 @@ def main():
         "original_render_states_retained":True,"original_fragment_bodies_retained":7,
         "only_vertex_passes_changed":[2,5],"candidate_sha256":hashlib.sha256(candidate.encode()).hexdigest(),
         "original_runtime_cb_binding_proven":False,"original_game_runtime_verified":False}
-    isolation=prepare_member_probe(a.project,parsed,candidate,a.variant,proofs)
+    isolation=prepare_member_probe(a.project,parsed,candidate,a.variant,proofs,
+        a.out.with_name("fragment-output-contract.json"))
     data["status"]="PRIVATE_FRAGMENT_MEMBER_RASTER_STAGED"
     data["fragment_member_raster"]=isolation
     data["candidate_matches_prior_verified_SHA"]=True

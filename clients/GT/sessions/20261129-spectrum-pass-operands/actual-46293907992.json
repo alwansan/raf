@@ -1,0 +1,34 @@
+{
+  "run_id": 46293907992,
+  "execution_head": "c9194be5b9a7eabb2805f5b2b6322c4d9d9b0f55",
+  "conclusion": "failure_before_unity",
+  "runner_guard": 46293907947,
+  "runner_guard_conclusion": "success",
+  "plan_guard": 46293907945,
+  "plan_guard_conclusion": "success",
+  "failure": "fragment_output_contract",
+  "jobs": [
+    {
+      "variant": 0,
+      "job": 141443442974,
+      "conclusion": "failure",
+      "artifact_id": 15322279456
+    },
+    {
+      "variant": 1,
+      "job": 141443725378,
+      "conclusion": "failure",
+      "artifact_id": 15323227526
+    }
+  ],
+  "original_stage_and_envelope_preparation_succeeded": true,
+  "unity_started": false,
+  "accepted_raster_rows": 0,
+  "output_shape_observed": false,
+  "artifact_bytes_independently_downloaded": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
