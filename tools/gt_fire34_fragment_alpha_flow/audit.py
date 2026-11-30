@@ -33,7 +33,9 @@ def ssa_text(path,folder,stem):
 def compare_flows(direct,named):
     fields=("target_alpha_reaches_output_alpha","target_alpha_reaches_output_rgb_channels",
             "target_rgb_reaches_output_alpha","target_rgb_reaches_output_rgb_channels",
-            "target_alpha_reaches_control_condition","target_rgb_reaches_control_condition")
+            "target_alpha_reaches_control_condition","target_rgb_reaches_control_condition",
+            "target_alpha_reaches_auxiliary_output","target_rgb_reaches_auxiliary_output",
+            "syntactic_rgba_store_coverage")
     return all(direct[k]==named[k] for k in fields)
 
 def run(a,out):
@@ -71,11 +73,15 @@ def run(a,out):
             need(command(["glslangValidator","-V","-D","-S","frag","-e","main","-o",str(named),str(src)])
                  and command(["spirv-val","--target-env","vulkan1.1",str(named)]),"named_validation")
             out.update(phase="direct_source_flow")
+            direct_shape={};named_shape={};dm=[];nm=[]
+            out["current_direct_output_shape"]=direct_shape
             d=analyze(ssa_text(folder/"original.spv",folder,"direct"),direct_pairs,
-                      ("t"+str(target[0]),"s"+str(target[1])))
+                      ("t"+str(target[0]),"s"+str(target[1])),private_masks=dm,shape=direct_shape)
             out.update(phase="named_roundtrip_flow",direct_routes_classified=ordinal+1)
-            n=analyze(ssa_text(named,folder,"named"),named_pairs,(tx[target[0]],sm[target[1]]))
-            agree=compare_flows(d,n)
+            out["current_named_output_shape"]=named_shape
+            n=analyze(ssa_text(named,folder,"named"),named_pairs,(tx[target[0]],sm[target[1]]),
+                      private_masks=nm,shape=named_shape)
+            agree=compare_flows(d,n) and len(dm)==len(nm)==4 and dm==nm
             observations.append(dict(direct=d,named=n,component_flow_agrees=agree))
             out.update(anonymous_route_observations=observations,named_routes_classified=ordinal+1)
     need(len(observations)==2 and all(o["component_flow_agrees"] for o in observations),"component_flow_drift")
@@ -106,6 +112,10 @@ def main():
               "load_shape","unresolved_mutable_load","composite_index_depth","composite_insert_shape","unary_shape",
               "binary_shape","select_shape","phi_shape","extension_set","unsupported_extended_producer",
               "unsupported_value_producer","value_width","color_store_shape","unsupported_memory_write","color_store_missing"}
+        safe.update({"component_shape","output_index_shape","output_pointer_type","color_store_dynamic_component",
+            "color_store_index_type","color_store_index_range","color_output_component_overlap","color_output_rgba_not_declared",
+            "color_store_vector_width","color_store_component_depth","color_store_component_width",
+            "color_store_component_type","color_store_rgba_incomplete","private_mask_output"})
         out.update(status="INCONCLUSIVE",failure_reason=str(exc) if str(exc) in safe else "unclassified_"+type(exc).__name__)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print(json.dumps(out,sort_keys=True))
     return 0 if out["status"]==STATUS else 2

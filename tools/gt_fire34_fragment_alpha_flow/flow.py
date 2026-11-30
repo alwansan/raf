@@ -52,7 +52,7 @@ def literal(s):
 
 def parse(text):
     need(type(text) is str and 0<len(text.encode())<=MAX_TEXT,"module_budget")
-    defs={};rows=[];names={};loc={};builtins=set()
+    defs={};rows=[];names={};loc={};components={};builtins=set()
     for line in text.splitlines():
         s=line.strip()
         if not s or s.startswith(";"):continue
@@ -69,14 +69,19 @@ def parse(text):
         if op=="OpDecorate" and len(args)>=2:
             if args[1]=="Location":
                 need(len(args)==3 and args[0] not in loc,"location_shape");loc[args[0]]=literal(args[2])
+            elif args[1]=="Component":
+                need(len(args)==3 and args[0] not in components,"component_shape");components[args[0]]=literal(args[2])
             elif args[1]=="BuiltIn":builtins.add(args[0])
-    return defs,rows,names,loc,builtins
+            elif args[1]=="Index":
+                need(len(args)==3 and literal(args[2])==0,"output_index_shape")
+    return defs,rows,names,loc,components,builtins
 
-def analyze(text,expected_pairs,target_pair):
+def analyze(text,expected_pairs,target_pair,*,private_masks=None,shape=None):
     """Return public-safe category counts/masks only. Resource pair identities
     are privately passed from exact original DXBC sample operands and named
     binding tables; debug names alone do not establish source identity."""
-    defs,rows,names,loc,builtins=parse(text)
+    defs,rows,names,loc,components,builtins=parse(text)
+    if shape is None:shape={}
     need(type(expected_pairs) is Counter and sum(expected_pairs.values())>0 and
          expected_pairs[target_pair]>0,"source_pair_population")
     def get(x):
@@ -116,13 +121,35 @@ def analyze(text,expected_pairs,target_pair):
     need(len(entries)==1 and len(entries[0])>=3 and entries[0][0]=="Fragment" and
          len(funcs)==1 and funcs[0]==entries[0][1],"fragment_entry_shape")
     need(not any(op=="OpFunctionCall" for _,op,_ in rows),"unresolved_function_call")
-    outputs=[]
+    def pointed_type(x):
+        _,a=get(x);need(bool(a),"output_pointer_type")
+        op,p=get(a[0])
+        need(op=="OpTypePointer" and len(p)==2 and p[0]=="Output","output_pointer_type")
+        return p[1]
+    def static_component(x):
+        op,a=get(x)
+        need(op=="OpConstant" and len(a)==2,"color_store_dynamic_component")
+        typ,t=get(a[0])
+        need(typ=="OpTypeInt" and len(t)==2 and t[0]=="32","color_store_index_type")
+        i=literal(a[1]);need(0<=i<4,"color_store_index_range")
+        return i
+    # Location 0 may be one vector or explicitly component-decorated scalar /
+    # vector variables. Never infer output channels from names or store order.
+    outputs={};declared=set()
     for x,op,a in rows:
-        if op=="OpVariable" and len(a)>=2 and a[1]=="Output" and x not in builtins:
-            need(x in loc,"output_location_unknown")
-            if loc[x]==0:outputs.append(x)
-    need(len(outputs)==1,"color_output_population")
-    output=outputs[0]
+        if op!="OpVariable" or len(a)<2 or a[1]!="Output":continue
+        if x in builtins:continue
+        need(x in loc,"output_location_unknown")
+        if loc[x]!=0:continue
+        count=width_type(pointed_type(x));first=components.get(x,0)
+        lanes=tuple(range(first,first+count))
+        need(first>=0 and lanes[-1]<4 and not (declared&set(lanes)),"color_output_component_overlap")
+        outputs[x]=lanes;declared.update(lanes)
+    shape.update(location_zero_variables=len(outputs),declared_color_channels=len(declared),
+                 whole_color_stores=0,component_color_stores=0,auxiliary_output_stores=0,
+                 covered_color_channels=0)
+    need(bool(outputs),"color_output_population")
+    need(declared==set(range(4)),"color_output_rgba_not_declared")
     samples={}
     for x,op,a in rows:
         if op.startswith("OpImageSample") or op.startswith("OpImageSparseSample"):
@@ -189,23 +216,57 @@ def analyze(text,expected_pairs,target_pair):
             need(len(result)==n and all(type(m) is int and 0<=m<=15 for m in result),"value_width")
             memo[x]=result;return result
         finally:active.remove(x)
-    stores=[]
+    color=[0]*4;written=set();auxiliary=[]
     for _,op,a in rows:
         if op=="OpStore":
+            need(len(a)>=2,"color_store_shape")
             root,storage,indices=pointer(a[0])
-            if storage=="Output":
-                need(root==output and not indices and len(a)>=2 and width(a[1])==4,"color_store_shape")
-                stores.append(value(a[1]))
+            if storage!="Output":continue
+            if root not in outputs:
+                # Do not silently discard additional output or depth writes.
+                # Their structural dependencies are a separate observation.
+                shape["auxiliary_output_stores"]+=1
+                need(root in builtins or root in loc,"output_location_unknown")
+                auxiliary.append(combine(value(a[1])))
+                continue
+            lanes=outputs[root]
+            if not indices:
+                shape["whole_color_stores"]+=1
+                need(width(a[1])==len(lanes) and get(a[1])[1][0]==pointed_type(root),
+                     "color_store_vector_width")
+            else:
+                shape["component_color_stores"]+=1
+                need(len(indices)==1 and len(lanes)>1,"color_store_component_depth")
+                at=static_component(indices[0])
+                need(at<len(lanes) and width(a[1])==1,"color_store_component_width")
+                kind,t=get(pointed_type(root))
+                need(kind=="OpTypeVector" and get(a[1])[1][0]==t[0] and pointed_type(a[0])==t[0],
+                     "color_store_component_type")
+                lanes=(lanes[at],)
+            for lane_index,mask in zip(lanes,value(a[1])):
+                written.add(lane_index);color[lane_index]|=mask
+            shape["covered_color_channels"]=len(written)
         if op in ("OpCopyMemory","OpCopyMemorySized","OpAtomicStore"):
             raise FlowError("unsupported_memory_write")
-    need(bool(stores),"color_store_missing")
-    color=tuple(combine(s[i] for s in stores) for i in range(4))
+    need(bool(written),"color_store_missing")
+    need(written==declared,"color_store_rgba_incomplete")
+    color=tuple(color)
+    # Union of *all syntactic stores*, including overwritten stores or different
+    # branches: no last-writer, path-completeness or guaranteed execution claim.
+    if private_masks is not None:
+        need(type(private_masks) is list and not private_masks,"private_mask_output")
+        private_masks.extend(color)
     controls=[]
     for _,op,a in rows:
         if op in ("OpBranchConditional","OpSwitch"):
             controls.extend(value(a[0]))
     cm=combine(controls)
-    return dict(output_color_stores=len(stores),sample_instructions=len(samples),
+    am=combine(auxiliary)
+    return dict(output_color_stores=shape["whole_color_stores"]+shape["component_color_stores"],
+                output_store_shape=dict(shape),syntactic_rgba_store_coverage=True,
+                target_alpha_reaches_auxiliary_output=bool(am&8),
+                target_rgb_reaches_auxiliary_output=bool(am&7),
+                sample_instructions=len(samples),
                 exact_target_sample_instructions=expected_pairs[target_pair],
                 target_alpha_reaches_output_alpha=bool(color[3]&8),
                 target_alpha_reaches_output_rgb_channels=sum(bool(x&8) for x in color[:3]),
