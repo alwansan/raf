@@ -79,6 +79,8 @@ grep -Fx classes.dex "$out/apk-members.txt"
 if grep -E '^lib/|^assets/' "$out/apk-members.txt"; then echo 'unexpected native code or assets'; exit 2; fi
 python3 -m venv "$tmp/venv"
 "$tmp/venv/bin/python" -m pip -q install 'Pillow==11.3.0'
+phase=ui-control-self-test
+"$tmp/venv/bin/python" "$d/prepare_ui.py" --self-test | tee "$out/ui-self-test.txt"
 phase=boot
 emulator -avd raft-fire34 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -accel on > "$out/emulator.log" 2>&1 &
 emu_pid=$!
@@ -133,6 +135,14 @@ for rep in 1 2; do
   pid=$(adb shell pidof "$pkg" | tr -d '\r')
   [[ "$pid" =~ ^[0-9]+$ ]]
   printf 'pid=%s\n' "$pid" > "$out/r$rep-adb.txt"
+  phase="repeat-$rep-ui-preparation"
+  sleep 1
+  "$tmp/venv/bin/python" "$d/prepare_ui.py" --out "$out" --repeat "$rep"
+  adb logcat -d -s RaftFireQA:I > "$tmp/frame.log"
+  if grep -Eq 'TOUCH stage=|FRAME stage=[12] ' "$tmp/frame.log"; then
+    echo 'UI preparation unexpectedly advanced fixture stage'; exit 2
+  fi
+  [[ "$(adb shell pidof "$pkg" | tr -d '\r')" == "$pid" ]]
   for stage in 0 1 2; do
     phase="repeat-$rep-stage-$stage"
     if (( stage > 0 )); then

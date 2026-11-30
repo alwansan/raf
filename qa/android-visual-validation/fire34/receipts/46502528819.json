@@ -1,0 +1,61 @@
+{
+  "classification": "AUTHORED_GLES_READBACK_PASS_SCREENSHOT_FAIL",
+  "run_id": 46502528819,
+  "job_id": 142144057303,
+  "head": "c51b711d033f15da68c66e9d579df99b61fddf55",
+  "artifact_id": 15417289111,
+  "artifact_sha256": "cc51c0a11bf552aa864f31238ec9a70c3e8f82c1ddc28185c2cdbcdd1b6b0745",
+  "apk_sha256": "20675d19347505a64d08c0d641f127381a5b6b2b91f2720664b2f692329e8b22",
+  "workflow_conclusion": "failure",
+  "failed_phase": "verify",
+  "apk_members_checked": "DEX_ONLY_NO_NATIVE_LIBRARIES_OR_GAME_ASSETS",
+  "guest_abi": "x86_64",
+  "process_arch": "x86_64",
+  "process_64bit": true,
+  "primary_cpu_abi": null,
+  "secondary_cpu_abi": null,
+  "host_arch": "x86_64",
+  "api": 35,
+  "image_revision": 9,
+  "emulator": "37.3.10.0 build 16970787",
+  "kvm": "usable",
+  "renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+  "gl_version": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "vendor": "Google (Google Inc.)",
+  "viewport": [
+    320,
+    640
+  ],
+  "relaunches": 2,
+  "gl_exact_rgba_samples": 48,
+  "gl_expected_samples": 48,
+  "screenshot_roi_mismatch": 2352,
+  "screenshot_roi_total": 2352,
+  "screenshot_target_change_failures": 196,
+  "diagnosis": "All six original PNGs visually inspected or pixel compared: system immersive education overlay covers both target ROIs; invariant visible regions dimmed exactly to 50%. GL A/B/A is exact, screenshots fail and are not evidence of the visual gate.",
+  "target_gl_dark_A": [
+    32,
+    64,
+    96,
+    255
+  ],
+  "target_gl_dark_B": [
+    128,
+    80,
+    64,
+    255
+  ],
+  "target_gl_light_A": [
+    160,
+    192,
+    224,
+    255
+  ],
+  "target_gl_light_B": [
+    192,
+    144,
+    128,
+    255
+  ],
+  "scope": "authored synthetic GLES only; no Vulkan, native ARM64, translated ARM64 or original RAFT fix"
+}
