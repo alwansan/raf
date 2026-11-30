@@ -10,6 +10,7 @@ import numpy as np
 from tools.gt_top_engine_native_cohort import audit as native
 
 STATUS="OBSERVED_SELECTED_NATIVE_ORIGINAL_DERIVED_CONSUMER"
+FACTOR_STATUS="OBSERVED_DISTINCT_NATIVE_SLOT_COLOR_ALPHA_FACTOR"
 need=native.need
 digest=native.digest
 dump=native.dump
@@ -31,6 +32,13 @@ def history():
          and prior["array_consumer_effect_slots"]==0 and prior["editor_captures"]==36
          and prior["editor_old_order_alive"]==0 and prior["editor_new_order_alive"]==4
          and prior["original_game_runtime_verified"] is False,"prior_selected_consumer_actual")
+    distinct=json.loads((SESSION/"actual-46385497142.json").read_text())
+    need(distinct["run"]==46385497142 and distinct["head"]=="0ce03dfa9e9e1f79a165c738933ef8f82a11e988"
+         and distinct["status"]==STATUS and distinct["selected_material_graph_exposure"]==24
+         and distinct["texture2d_consumer_effect_slots"]==2 and distinct["editor_captures"]==30
+         and distinct["observations"][0]["coverage_difference"]==9610
+         and distinct["observations"][0]["source_color_influence"]==0
+         and distinct["original_game_runtime_verified"] is False,"prior_distinct_consumer_actual")
     source=json.loads((SESSION/"actual-46217695954.json").read_text())
     need(source["run"]==46217695954 and source["head"]=="b3f26ccd91ffcaf6b647abc06ed64778a990dcab"
          and source["conclusion"]=="success" and source["report"]["status"]=="OBSERVED_ISOLATED_FULL_FOUR_PASS_CANDIDATE"
@@ -152,6 +160,14 @@ def stage(a,out):
     select(cfg,material_key)
     out["phase"]="select_distinct_same_export_graph"
     material,items,mesh,info=choose_distinct(a,cfg,tuple(plan["shader"]),mt,rt,material_key,mesh_key,out)
+    # Reapply the exact previous selection rule and aggregate constraints. Do
+    # not claim a cross-export identity hash: none was published previously.
+    need(material["graph_count"]==24 and len(items)==3 and out["distinct_eligible_materials"]==27
+         and out["distinct_eligible_renderer_graphs"]==224 and out["distinct_mesh_checks"]==1,
+         "prior_distinct_selection_shape")
+    target=[s for s in material["slots"] if s["cls"]==28][0]
+    item=next(i for i in items if (i["guid"],i["file_id"])==(target["guid"],target["file_id"]))
+    need(item["format"] in (10,12),"factor_native_format")
     out["phase"]="assemble_paired_source_candidate"
     b=copy.copy(a);b.draw_private=a.private/"paired-source-private";b.unity_project=a.private/"paired-source-project"
     derived={};shader.stage(b,derived)
@@ -172,9 +188,9 @@ def stage(a,out):
     (a.private/candidate["blob"]).write_bytes(raw)
     shutil.copyfile(b.unity_project/"Assets/GTDrawControl.shader",a.unity_project/"Assets/GTDrawControl.shader")
     shutil.copyfile(HERE/"NativeConsumerValidation.cs",a.unity_project/"Assets/Editor/NativeConsumerValidation.cs")
-    slot_count=len(items);capture_count=3*(4+2*slot_count)
+    slot_count=len(items);capture_count=48
     spec=dict(run_id=a.run_id,candidate=candidate,mesh=mesh,texture2d_count=slot_count,array_count=0,
-              capture_count=capture_count,distinct_source_geometry_exact=True,**info)
+              capture_count=capture_count,distinct_source_geometry_exact=True,factor_slot=0,factor_format=item["format"],**info)
     # Install only four selected dependencies. Remove unused private source inputs.
     keep={x["label"] for x in items}
     for x in cfg["items"]:
@@ -191,7 +207,9 @@ def stage(a,out):
                source_vertex_only_routes_unresolved=8,selected_materials=1,selected_meshes=1,
                selected_material_graph_exposure=material["graph_count"],selected_texture2d=slot_count,selected_array=0,
                selected_nonnull_links=slot_count,planned_camera_views=3,planned_captures=capture_count,
-               same_export_source_join=True,private_selector_free=True,previous_rank_one_replayed=False)
+               same_export_source_join=True,private_selector_free=True,previous_rank_one_replayed=False,
+               selected_coverage_slot_index=0,factor_native_format=item["format"],planned_factor_cells=4,
+               planned_backgrounds=2,prior_selection_rule_shape_matched=True,cross_export_identity_hash_verified=False)
 
 def read(path):
     need(path.is_file() and path.stat().st_size==SIZE*SIZE*16,"capture_extent")
@@ -213,10 +231,59 @@ def measure(clear,control,source,repeat,low,high):
                 common_visible=int(shared.sum()),contrast_color=int(contrast.sum()),
                 source_color_influence=int(influence.sum()),coverage_difference=int(((vis!=a)|(vis!=b)).sum()))
 
+def factor_calibration(item,rows):
+    fmt=item["format"]
+    need(fmt in (10,12) and len(rows)==4,"factor_calibration_population")
+    expected=([(1,0,0,32/255),(1,0,0,224/255),(0,1,0,32/255),(0,1,0,224/255)]
+              if fmt==12 else [(1,0,0,1),(0,1,0,1),(0,0,0,1),(0,0,0,0)])
+    count=0;bc1_last=[]
+    for j,(row,ref) in enumerate(zip(rows,expected,strict=True)):
+        need(row["cell"]==j and len(row["levels"])==len(item["levels"]),"factor_calibration_population")
+        for l,obs in zip(item["levels"],row["levels"],strict=True):
+            need(all(obs[k]==l[k] for k in ("level","width","height")),"factor_calibration_level")
+            x=np.asarray(obs["native"],dtype=np.float64)
+            need(x.shape==(4*len(l["points"]),) and np.isfinite(x).all(),"factor_calibration_sample")
+            x=x.reshape(-1,4)
+            need(np.max(np.abs(x[:,:3]-np.asarray(ref[:3])))<=1e-5,"factor_calibration_rgb")
+            if fmt==10 and j==3:bc1_last.extend(x[:,3].tolist())
+            else:need(np.max(np.abs(x[:,3]-ref[3]))<=1/255+1e-5,"factor_calibration_alpha")
+            count+=len(x)
+    alpha=True
+    if fmt==10:
+        a=np.asarray(bc1_last)
+        need(a.size>0 and (np.max(np.abs(a))<=1e-5 or np.max(np.abs(a-1))<=1e-5),"factor_bc1_alpha_not_uniform")
+        alpha=bool(np.max(np.abs(a))<=1e-5)
+    return dict(factor_gpu_samples=count,factor_calibrated_cells=4,
+                factor_independent_alpha_available=alpha,factor_full_rgb_alpha_factorial=fmt==12)
+
+def factor_view(backgrounds,fmt,alpha_available):
+    need(len(backgrounds)==2 and fmt in (10,12),"factor_background_population")
+    for bg in backgrounds:
+        need(set(bg)=={"clear","control","source","repeat","cells"} and len(bg["cells"])==4,"factor_background_population")
+        measure(bg["clear"],bg["control"],bg["source"],bg["repeat"],bg["cells"][0],bg["cells"][3 if fmt==12 else 1])
+        need(changed(bg["control"],bg["clear"]).any() and changed(bg["source"],bg["clear"]).any(),"source_draw_not_visible")
+    need(changed(backgrounds[0]["clear"],backgrounds[1]["clear"]).all(),"factor_backgrounds_not_distinct")
+    primary=backgrounds[0]
+    diag=measure(primary["clear"],primary["control"],primary["source"],primary["repeat"],
+                 primary["cells"][0],primary["cells"][3 if fmt==12 else 1])
+    def presence(j):
+        return changed(backgrounds[0]["cells"][j],backgrounds[0]["clear"]) | changed(backgrounds[1]["cells"][j],backgrounds[1]["clear"])
+    src=changed(backgrounds[0]["source"],backgrounds[0]["clear"]) | changed(backgrounds[1]["source"],backgrounds[1]["clear"])
+    ctrl=changed(backgrounds[0]["control"],backgrounds[0]["clear"]) | changed(backgrounds[1]["control"],backgrounds[1]["clear"])
+    mask=[presence(j) for j in range(4)]
+    def edge(i,j):
+        shared=mask[i]&mask[j]&src
+        rgb=changed(backgrounds[0]["cells"][i],backgrounds[0]["cells"][j],slice(0,3)) | changed(backgrounds[1]["cells"][i],backgrounds[1]["cells"][j],slice(0,3))
+        return dict(contribution_difference=int((mask[i]^mask[j]).sum()),common_visible_rgb_difference=int((shared&rgb).sum()))
+    edges={"rgb_at_low_alpha":edge(0,2),"rgb_at_high_alpha":edge(1,3),"alpha_at_red":edge(0,1),"alpha_at_green":edge(2,3)} if fmt==12 else {"rgb_opaque":edge(0,1)}
+    if fmt==10 and alpha_available:edges["alpha_at_black"]=edge(2,3)
+    return dict(diagonal=diag,edges=edges,cell_contribution=[int(x.sum()) for x in mask],
+                source_contribution=int(src.sum()),control_contribution=int(ctrl.sum()))
+
 PHASES=set("start environment guard scene_lifecycle selected_dependencies stage_original_consumer mesh_identity material_identity render complete".split())
 CHECKPOINTS=set("""none lifecycle_old_create lifecycle_scene_switch lifecycle_new_create render_entry clone_source_reference
 clone_alternative clone_material clone_verify render_control render_scene_setup render_mesh_camera render_light render_view_setup
-capture_clear capture_control capture_source capture_low capture_high capture_repeat render_forward_path render_final_identity complete""".split())
+capture_clear capture_control capture_source capture_low capture_high capture_factor capture_repeat factor_calibration render_forward_path render_final_identity complete""".split())
 FAILURE_TYPES=set("InvalidOperationException ArgumentException IOException UnityException NullReferenceException MissingReferenceException FileNotFoundException".split())
 
 def editor_progress(c):
@@ -285,7 +352,8 @@ def verify(a,out):
     passed,failed=inspect_prerequisites(a,cfg,spec,r,c,out)
     # Do not weaken the original completion or color-causality acceptance.
     need(a.exit_code==0 and c["phase"]=="complete" and r["phase"]=="complete" and r["status"]=="OBSERVED","editor_receipt")
-    n=spec["texture2d_count"];capture_count=3*(4+2*n)
+    n=spec["texture2d_count"];capture_count=48
+    need(n==3 and spec["factor_slot"]==0 and spec["factor_format"] in (10,12),"factor_native_format")
     need(passed=={"native_texture2d":n,"material_links":1,"candidate_disk":1,"mesh_disk":1}
          and not failed,"consumer_prerequisites")
     need(c.get("scene_before_source_load") is True and type(c.get("old_order_alive")) is int
@@ -293,34 +361,46 @@ def verify(a,out):
     material=cfg["materials"][0]
     need(all(c.get(k) is True for k in ("shader_identity","shader_supported","mesh_identity","mesh_bytes_exact",
          "material_identity","material_unchanged","keywords_unchanged","exact_clone_slots"))
-         and c["shader_passes"]==4 and c["shader_errors"]==0 and c["mutations"]==2*n
+         and c["shader_passes"]==4 and c["shader_errors"]==0 and c["mutations"]==4
          and c["captures"]==capture_count==spec["capture_count"] and c["forward_views"]==3,"consumer_editor_gates")
-    out["phase"]="private_pixel_causality";results=[]
-    for i,slot in enumerate(s for s in material["slots"] if s["cls"] in (28,187)):
-        views=[]
-        for v in range(3):
-            stem="view-%d-"%v
-            views.append(measure(*(read(a.private/(stem+k+".f32")) for k in ("clear","control","source","repeat",
-                          "slot-%d-low"%i,"slot-%d-high"%i))))
-        row={k:sum(z[k] for z in views) for k in views[0]}
-        row.update(texture_class=slot["cls"],visible_views=sum(z["source_visible"]>0 for z in views),
-                   control_visible_views=sum(z["control_visible"]>0 for z in views),
-                   affected_views=sum(z["source_color_influence"]>0 for z in views))
-        results.append(row)
-    out["observations"]=results
-    out.update(distinct_material_from_prior=True,distinct_mesh_from_prior=True,distinct_original_mesh_source_geometry_exact=True,
-               selected_material_graph_exposure=material["graph_count"],selected_texture2d_count=spec["texture2d_count"],previous_rank_one_replayed=False)
-    need(len(results)==spec["texture2d_count"] and all(x["visible_views"]==x["control_visible_views"]==3 for x in results),"source_draw_not_visible")
-    n=sum(x["texture_class"]==28 and x["source_color_influence"]>0 for x in results)
-    arr=sum(x["texture_class"]==187 and x["source_color_influence"]>0 for x in results)
-    out.update(texture2d_consumer_effect_slots=n,array_consumer_effect_slots=arr,source_repeat_exact_views=3,
-               selected_original_mesh_drawn=True,original_shader_full_equivalence_verified=False)
-    need(n>0,"no_native_texture2d_color_influence")
-    out.update(status=STATUS,phase="complete",selected_native_texture_shader_consumption_observed=True,
-               source_paired_routes=33,source_vertex_only_routes_unresolved=8,
-               engine_runtime_route_identity_verified=False,normal_vector_equivalence_verified=False)
+    out["phase"]="factor_gpu_calibration"
+    target=[s for s in material["slots"] if s["cls"]==28][spec["factor_slot"]]
+    item=next(x for x in cfg["items"] if (x["guid"],x["file_id"])==(target["guid"],target["file_id"]))
+    fmt=item["format"];need(fmt==spec["factor_format"]==c["factor_format"],"factor_native_format")
+    cal=factor_calibration(item,c["factor_samples"]);out.update(cal,factor_native_format=fmt)
+    out["phase"]="private_color_alpha_factor";views=[]
+    for v in range(3):
+        bgs=[]
+        for bg in range(2):
+            stem="view-%d-bg-%d-"%(v,bg)
+            x={k:read(a.private/(stem+k+".f32")) for k in ("clear","control","source","repeat")}
+            x["cells"]=[read(a.private/(stem+"factor-%d.f32"%j)) for j in range(4)]
+            bgs.append(x)
+        views.append(factor_view(bgs,fmt,cal["factor_independent_alpha_available"]))
+    diagonal={k:sum(v["diagonal"][k] for v in views) for k in views[0]["diagonal"]}
+    edges={k:{metric:sum(v["edges"][k][metric] for v in views) for metric in vals}
+           for k,vals in views[0]["edges"].items()}
+    alpha=sum(v["contribution_difference"] for k,v in edges.items() if k.startswith("alpha_"))
+    rgb=sum(v["contribution_difference"] for k,v in edges.items() if k.startswith("rgb_"))
+    classification=("both_rgb_and_alpha" if rgb and alpha else "alpha_only" if alpha else "rgb_only" if rgb else "neither")
+    if not cal["factor_independent_alpha_available"]:classification="rgb_observed_alpha_unavailable" if rgb else "alpha_unavailable_no_rgb_contribution_difference"
+    reproduced=(diagonal["coverage_difference"]==diagonal["source_visible"]==diagonal["control_visible"]==9610
+                and diagonal["common_visible"]==diagonal["source_color_influence"]==0)
+    out.update(prior_diagonal_observation=diagonal,prior_aggregate_shape_reproduced=reproduced,
+               factor_edges=edges,factor_contribution_classification=classification,
+               factor_cell_contribution=[sum(v["cell_contribution"][i] for v in views) for i in range(4)],
+               factor_alpha_edge_contribution_differences=alpha,factor_rgb_edge_contribution_differences=rgb,
+               factor_source_repeat_exact_views=6,factor_backgrounds=2,selected_material_graph_exposure=material["graph_count"],
+               prior_selection_rule_shape_matched=True,cross_export_identity_hash_verified=False,
+               distinct_original_mesh_source_geometry_exact=True,selected_original_mesh_drawn=True,
+               color_target_contribution_only=True,fragment_discard_verified=False,depth_write_verified=False,
+               original_shader_full_equivalence_verified=False,engine_runtime_route_identity_verified=False,
+               normal_vector_equivalence_verified=False,source_paired_routes=33,source_vertex_only_routes_unresolved=8)
+    need(reproduced,"prior_coverage_observation_not_reproduced")
+    need(alpha+rgb>0,"factor_no_contribution_difference")
+    out.update(status=FACTOR_STATUS,phase="complete",selected_native_slot_factor_observed=True)
 
-SAFE=set("""previous_native_actual previous_paired_shader_actual prior_selected_consumer_actual distinct_graph_unavailable distinct_mesh_parity_unavailable distinct_identity distinct_native_dependencies distinct_mesh_trace_alias disposable_scope selected_material_identity
+SAFE=set("""previous_native_actual previous_paired_shader_actual prior_selected_consumer_actual prior_distinct_consumer_actual prior_distinct_selection_shape factor_native_format factor_calibration_population factor_calibration_level factor_calibration_sample factor_calibration_rgb factor_calibration_alpha factor_bc1_alpha_not_uniform factor_background_population factor_backgrounds_not_distinct prior_coverage_observation_not_reproduced factor_no_contribution_difference distinct_graph_unavailable distinct_mesh_parity_unavailable distinct_identity distinct_native_dependencies distinct_mesh_trace_alias disposable_scope selected_material_identity
 selected_texenv_population selected_native_dependencies selected_array_dependency paired_candidate_stage
 same_export_consumer_identity same_export_slot_identity shader_byte_identity selected_mesh_blob
 selected_mesh_byte_identity capture_extent capture_nonfinite capture_shape_or_finite source_repeat_mismatch
@@ -339,5 +419,5 @@ def main():
     except Exception as exc:
         reason=str(exc);out.update(status="INCONCLUSIVE",failure_reason=reason if reason in SAFE else native.reason(exc))
     dump(a.out,out);print("GT_NATIVE_CONSUMER "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",FACTOR_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

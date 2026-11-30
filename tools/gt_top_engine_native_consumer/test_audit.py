@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 from pathlib import Path
-from tools.gt_top_engine_native_consumer.audit import measure,select,editor_progress,eligible_materials,ranked_graphs
+from tools.gt_top_engine_native_consumer.audit import measure,select,editor_progress,eligible_materials,ranked_graphs,factor_view,factor_calibration
 class ConsumerTest(unittest.TestCase):
     def setUp(self):
         self.clear=np.zeros((3,3,4),dtype=np.float32)
@@ -63,3 +63,44 @@ class ConsumerTest(unittest.TestCase):
         def g(m,x):return ("source",1),(("r",23),("f",33),(m,21),(x,43))
         graphs={("scene",1):g("a","oldmesh"),("scene",2):g("old","newmesh"),("scene",3):g("a","newmesh")}
         self.assertEqual([x[1] for x in ranked_graphs(cfg,graphs,("old",21),("oldmesh",43))],[("scene",3)])
+
+    def factor_bgs(self,mode):
+        bgs=[]
+        for value in (0,.2):
+            clear=np.full((3,3,4),value,dtype=np.float32)
+            source=clear.copy();source[1,1]=[.5,.5,.5,1]
+            def cell(visible,color):
+                x=clear.copy()
+                if visible:x[1,1]=color
+                return x
+            if mode=="alpha":cells=[cell(False,[1,0,0,1]),cell(True,[1,0,0,1]),cell(False,[0,1,0,1]),cell(True,[0,1,0,1])]
+            elif mode=="rgb":cells=[cell(False,[1,0,0,1]),cell(False,[1,0,0,1]),cell(True,[0,1,0,1]),cell(True,[0,1,0,1])]
+            else:cells=[cell(True,[1,0,0,1]),cell(True,[0,1,0,1]),cell(True,[0,0,0,1]),cell(False,[0,0,0,0])]
+            bgs.append(dict(clear=clear,control=source,source=source,repeat=source.copy(),cells=cells))
+        return bgs
+    def test_factor_alpha_independent(self):
+        x=factor_view(self.factor_bgs("alpha"),12,True)
+        self.assertEqual(x["edges"]["alpha_at_red"]["contribution_difference"],1)
+        self.assertEqual(x["edges"]["alpha_at_green"]["contribution_difference"],1)
+        self.assertEqual(x["edges"]["rgb_at_low_alpha"]["contribution_difference"],0)
+    def test_factor_rgb_independent(self):
+        x=factor_view(self.factor_bgs("rgb"),12,True)
+        self.assertEqual(x["edges"]["rgb_at_low_alpha"]["contribution_difference"],1)
+        self.assertEqual(x["edges"]["alpha_at_green"]["contribution_difference"],0)
+    def test_factor_bc1_alpha_capability(self):
+        x=factor_view(self.factor_bgs("bc1"),10,False)
+        self.assertNotIn("alpha_at_black",x["edges"])
+        x=factor_view(self.factor_bgs("bc1"),10,True)
+        self.assertEqual(x["edges"]["alpha_at_black"]["contribution_difference"],1)
+    def test_factor_backgrounds_distinct(self):
+        bg=self.factor_bgs("alpha")[0]
+        with self.assertRaises(Exception):factor_view([bg,bg],12,True)
+    def test_factor_calibration_capability_and_reject(self):
+        l=dict(level=0,width=1,height=1,points=[dict(x=0,y=0)])
+        item=dict(format=10,levels=[l])
+        rows=[dict(cell=j,levels=[dict(level=0,width=1,height=1,native=v)]) for j,v in enumerate(([1,0,0,1],[0,1,0,1],[0,0,0,1],[0,0,0,0]))]
+        self.assertTrue(factor_calibration(item,rows)["factor_independent_alpha_available"])
+        rows[3]["levels"][0]["native"][-1]=1
+        self.assertFalse(factor_calibration(item,rows)["factor_independent_alpha_available"])
+        rows[3]["levels"][0]["native"][0]=1
+        with self.assertRaises(Exception):factor_calibration(item,rows)

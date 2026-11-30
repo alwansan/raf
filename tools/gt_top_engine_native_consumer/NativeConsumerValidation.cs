@@ -12,9 +12,10 @@ using UnityEngine.SceneManagement;
 public static partial class MipImportValidation {
  [Serializable] public class ConsumerInput {
    public string run_id,vertex_sha,index_sha;public Blob candidate,mesh;
-   public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride,texture2d_count,array_count,capture_count;
+   public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride,texture2d_count,array_count,capture_count,factor_slot,factor_format;
    public bool distinct_source_geometry_exact;
  }
+ [Serializable] public class FactorSamples {public int cell;public List<Samples> levels=new List<Samples>();}
  [Serializable] public class ConsumerReceipt {
    public string run_id,phase="start",checkpoint="none",failure_category;
    public bool shader_identity,shader_supported,mesh_identity,mesh_bytes_exact,material_identity,
@@ -22,6 +23,8 @@ public static partial class MipImportValidation {
    public int shader_passes,shader_errors,mutations,captures,forward_views;
    public int old_order_alive=-1,new_order_alive=-1;
    public bool scene_before_source_load;
+   public int factor_format;
+   public List<FactorSamples> factor_samples=new List<FactorSamples>();
  }
  static bool ConsumerId(UnityEngine.Object o,Blob b) {
    return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out string g,out long id)
@@ -32,43 +35,30 @@ public static partial class MipImportValidation {
    var x=a.GetTextureScale(key);var y=b.GetTextureScale(key);var u=a.GetTextureOffset(key);var v=b.GetTextureOffset(key);
    return Bits(x.x)==Bits(y.x)&&Bits(x.y)==Bits(y.y)&&Bits(u.x)==Bits(v.x)&&Bits(u.y)==Bits(v.y);
  }
- static byte[] ConsumerBlocks(int length,int format,bool high){
-   int block=format==10?8:16;Need((format==10||format==12)&&length>0&&length%block==0);
-   byte[] result=new byte[length];ushort color=high?(ushort)0x07e0:(ushort)0xf800;
+ static byte[] FactorBlocks(int length,int format,int cell){
+   int block=format==10?8:16;Need((format==10||format==12)&&length>0&&length%block==0&&cell>=0&&cell<4);
+   byte[] result=new byte[length];
+   ushort color=format==12?(cell<2?(ushort)0xf800:(ushort)0x07e0):
+     (cell==0?(ushort)0xf800:cell==1?(ushort)0x07e0:(ushort)0);
    for(int p=0;p<length;p+=block){
-     int c=p;if(format==12){result[p]=result[p+1]=high?(byte)224:(byte)32;c+=8;}
+     int c=p;if(format==12){result[p]=result[p+1]=(cell%2==1?(byte)224:(byte)32);c+=8;}
      result[c]=result[c+2]=(byte)(color&255);result[c+1]=result[c+3]=(byte)(color>>8);
+     // BC1 alpha-only black pair: selector 3 in three-color mode versus
+     // selector 0. GPU calibration determines whether this format exposes alpha.
+     if(format==10&&cell==3)for(int j=4;j<8;j++)result[c+j]=255;
    }return result;
  }
- static Texture ConsumerAlternative(CohortInput cfg,CohortSlot slot,Texture original,string priv,bool high){
-   if(slot.cls==28){
-     var i=cfg.items.Single(x=>x.guid==slot.guid&&x.file_id==slot.file_id);
-     var t=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
-     try{
-       int length=File.ReadAllBytes(Path.Combine(priv,i.raw_file)).Length;
-       t.LoadRawTextureData(ConsumerBlocks(length,i.format,high));ApplySampler(t,i.source_sampler);t.Apply(false,true);
-       var orig=(Texture2D)original;
-       Need(!t.isReadable&&t.width==orig.width&&t.height==orig.height&&t.mipmapCount==orig.mipmapCount
-            &&t.graphicsFormat==orig.graphicsFormat&&SamplerEqual(t,i.source_sampler));return t;
-     }catch{UnityEngine.Object.DestroyImmediate(t);throw;}
-   }
-   Need(slot.cls==187&&cfg.array.guid==slot.guid&&cfg.array.file_id==slot.file_id);
-   var a=cfg.array;var arr=new Texture2DArray(a.width,a.height,a.depth,TextureFormat.DXT5,true,false);
+ static Texture2D FactorAlternative(CohortInput cfg,CohortSlot slot,Texture original,string priv,int cell,int fmt){
+   Need(slot.cls==28);
+   var i=cfg.items.Single(x=>x.guid==slot.guid&&x.file_id==slot.file_id);Need(i.format==fmt);
+   var t=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
    try{
-     byte[] raw=ConsumerBlocks(File.ReadAllBytes(Path.Combine(priv,a.raw_file)).Length,12,high);int cursor=0;
-     for(int l=0;l<a.depth;l++)for(int m=0;m<a.mips;m++){
-       int n=ArrayMipBytes(a.width,a.height,m);Need(cursor+n<=raw.Length);arr.SetPixelData(raw,m,l,cursor);cursor+=n;
-     }
-     Need(cursor==raw.Length);var s=a.source_sampler;
-     arr.filterMode=(FilterMode)s.filter_mode;arr.anisoLevel=s.aniso;arr.mipMapBias=FloatBits(s.mip_bias_bits);
-     arr.wrapModeU=(TextureWrapMode)s.wrap_u;arr.wrapModeV=(TextureWrapMode)s.wrap_v;arr.wrapModeW=(TextureWrapMode)s.wrap_w;
-     arr.Apply(false,false);var orig=(Texture2DArray)original;
-     Need(arr.width==orig.width&&arr.height==orig.height&&arr.mipmapCount==orig.mipmapCount
-       &&arr.graphicsFormat==orig.graphicsFormat&&arr.depth==orig.depth&&arr.filterMode==orig.filterMode
-       &&arr.anisoLevel==orig.anisoLevel&&Bits(arr.mipMapBias)==Bits(orig.mipMapBias)&&arr.wrapModeU==orig.wrapModeU
-       &&arr.wrapModeV==orig.wrapModeV&&arr.wrapModeW==orig.wrapModeW);
-     return arr;
-   }catch{UnityEngine.Object.DestroyImmediate(arr);throw;}
+     int length=File.ReadAllBytes(Path.Combine(priv,i.raw_file)).Length;
+     t.LoadRawTextureData(FactorBlocks(length,i.format,cell));ApplySampler(t,i.source_sampler);t.Apply(false,true);
+     var orig=(Texture2D)original;
+     Need(!t.isReadable&&t.width==orig.width&&t.height==orig.height&&t.mipmapCount==orig.mipmapCount
+          &&t.graphicsFormat==orig.graphicsFormat&&SamplerEqual(t,i.source_sampler));return t;
+   }catch{UnityEngine.Object.DestroyImmediate(t);throw;}
  }
  // One authored lifecycle discriminator before any original assets enter Assets.
  // Old-order liveness is observational only: it is not assumed to fail.
@@ -118,7 +108,10 @@ public static partial class MipImportValidation {
  }
  static void ConsumerDraw(CohortInput cfg,ConsumerInput spec,ConsumerReceipt r,Mesh mesh,Material mat,string priv,string root){
    r.checkpoint="render_entry";Need(r.scene_before_source_load&&mesh!=null&&mat!=null&&mat.shader!=null);
-   var slots=cfg.materials[0].slots.Where(s=>s.cls==28).ToArray();Need(slots.Length==spec.texture2d_count&&spec.array_count==0);
+   var slots=cfg.materials[0].slots.Where(s=>s.cls==28).ToArray();Need(slots.Length==spec.texture2d_count&&spec.array_count==0&&spec.factor_slot==0);
+   var target=slots[spec.factor_slot];var item=cfg.items.Single(x=>x.guid==target.guid&&x.file_id==target.file_id);
+   Need(item.format==spec.factor_format&&(item.format==10||item.format==12));r.factor_format=item.format;
+   var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");Need(compute!=null);
    var clones=new List<Material>();var textures=new List<Texture>();Material control=null;RenderTexture rt=null;
    string keys=ConsumerKeys(mat),mp=Path.Combine(root,cfg.materials[0].asset_path);
    string mh=Sha(File.ReadAllBytes(mp)),meta=Sha(File.ReadAllBytes(mp+".meta"));
@@ -126,17 +119,20 @@ public static partial class MipImportValidation {
    var oldMaps=LightmapSettings.lightmaps;var oldMode=LightmapSettings.lightmapsMode;
    bool oldFog=RenderSettings.fog;int oldLights=QualitySettings.pixelLightCount;
    try{
-     foreach(var s in slots){
+     foreach(var s in new[]{target}){
        r.checkpoint="clone_source_reference";
        Need(mat!=null&&mat.shader!=null&&mesh!=null&&mat.HasProperty(s.name));int n=mat.shader.FindPropertyIndex(s.name);
        Need(n>=0&&mat.shader.GetPropertyType(n)==ShaderPropertyType.Texture);
        Texture original=mat.GetTexture(s.name);Need(CohortPointer(original,s)=="expected");
        var scale=mat.GetTextureScale(s.name);var offset=mat.GetTextureOffset(s.name);
        Need(Bits(scale.x)==s.uv_bits[0]&&Bits(scale.y)==s.uv_bits[1]&&Bits(offset.x)==s.uv_bits[2]&&Bits(offset.y)==s.uv_bits[3]);
-       for(int i=0;i<2;i++){
+       for(int i=0;i<4;i++){
          r.checkpoint="clone_alternative";
          Need(original!=null&&mat!=null&&mat.shader!=null);
-         var alt=ConsumerAlternative(cfg,s,original,priv,i==1);textures.Add(alt);
+         var alt=FactorAlternative(cfg,s,original,priv,i,spec.factor_format);textures.Add(alt);
+         r.checkpoint="factor_calibration";var row=new FactorSamples{cell=i};
+         foreach(var l in item.levels)row.levels.Add(new Samples{level=l.level,width=l.width,height=l.height,native=Read(compute,alt,l)});
+         r.factor_samples.Add(row);
          r.checkpoint="clone_material";
          Need(alt!=null&&mat!=null&&mat.shader!=null);
          var clone=new Material(mat);clones.Add(clone);clone.SetTexture(s.name,alt);
@@ -154,7 +150,7 @@ public static partial class MipImportValidation {
      control=new Material(sh);
      // Scene creation occurred BEFORE loading any original or transient draw asset.
      r.checkpoint="render_scene_setup";
-     Need(mesh!=null&&mat!=null&&mat.shader!=null&&control!=null&&clones.Count==2*slots.Length&&textures.Count==2*slots.Length
+     Need(mesh!=null&&mat!=null&&mat.shader!=null&&control!=null&&clones.Count==4&&textures.Count==4&&r.factor_samples.Count==4
           &&clones.All(x=>x!=null&&x.shader==mat.shader)&&textures.All(x=>x!=null));
      QualitySettings.pixelLightCount=1;RenderSettings.fog=false;
      LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
@@ -176,15 +172,16 @@ public static partial class MipImportValidation {
      for(int v=0;v<views.Length;v++){
        r.checkpoint="render_view_setup";
        cam.transform.position=views[v].normalized*(radius*3+1);cam.transform.LookAt(Vector3.zero,Vector3.up);
-       string p=Path.Combine(priv,"view-"+v+"-");
-       ConsumerRecordCapture(r,cam,rend,null,rt,p+"clear.f32",false,"capture_clear");
-       ConsumerRecordCapture(r,cam,rend,control,rt,p+"control.f32",true,"capture_control");
-       ConsumerRecordCapture(r,cam,rend,mat,rt,p+"source.f32",true,"capture_source");
-       for(int j=0;j<slots.Length;j++){
-         ConsumerRecordCapture(r,cam,rend,clones[2*j],rt,p+"slot-"+j+"-low.f32",true,"capture_low");
-         ConsumerRecordCapture(r,cam,rend,clones[2*j+1],rt,p+"slot-"+j+"-high.f32",true,"capture_high");
+       Color[] backgrounds={new Color(.173f,.217f,.389f,.67f),new Color(.761f,.109f,.293f,.29f)};
+       for(int b=0;b<backgrounds.Length;b++){
+         cam.backgroundColor=backgrounds[b];
+         string p=Path.Combine(priv,"view-"+v+"-bg-"+b+"-");
+         ConsumerRecordCapture(r,cam,rend,null,rt,p+"clear.f32",false,"capture_clear");
+         ConsumerRecordCapture(r,cam,rend,control,rt,p+"control.f32",true,"capture_control");
+         ConsumerRecordCapture(r,cam,rend,mat,rt,p+"source.f32",true,"capture_source");
+         for(int j=0;j<4;j++)ConsumerRecordCapture(r,cam,rend,clones[j],rt,p+"factor-"+j+".f32",true,"capture_factor");
+         ConsumerRecordCapture(r,cam,rend,mat,rt,p+"repeat.f32",true,"capture_repeat");
        }
-       ConsumerRecordCapture(r,cam,rend,mat,rt,p+"repeat.f32",true,"capture_repeat");
        r.checkpoint="render_forward_path";Need(cam.actualRenderingPath==RenderingPath.Forward);r.forward_views++;
      }
      r.checkpoint="render_final_identity";
@@ -213,7 +210,7 @@ public static partial class MipImportValidation {
      var spec=JsonUtility.FromJson<ConsumerInput>(File.ReadAllText(Path.Combine(priv,"consumer.json")));
      Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&spec.distinct_source_geometry_exact
           &&spec.texture2d_count>=2&&spec.texture2d_count<=6&&cfg.items.Length==spec.texture2d_count&&cfg.materials.Length==1
-          &&spec.array_count==0&&spec.capture_count==3*(4+2*spec.texture2d_count));
+          &&spec.array_count==0&&spec.factor_slot==0&&(spec.factor_format==10||spec.factor_format==12)&&spec.capture_count==48);
      c.phase="scene_lifecycle";ConsumerLifecycle(c);Need(c.scene_before_source_load);
      c.checkpoint="none";
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");var ac=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipArrayRead.compute");
