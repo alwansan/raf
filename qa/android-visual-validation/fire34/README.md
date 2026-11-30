@@ -1,0 +1,12 @@
+# Fire34 authored GLES measurement (not a RAFT fix)
+
+Candidate gate: GT [46500140577](https://github.com/alwansan/raf/actions/runs/46500140577), head 114ec729e640c70335832d2f2a6db4e1977c29cd, proved exact uniform lanes but dynamic candidates retained zero alpha in isolated Unity. Literal substitution is diagnostic only. No admitted runnable candidate or authorized game input is established by that evidence. This fixture is independently authored and does not consume any game source, shader, material, texture or scene.
+
+One DEX-only APK, one x86_64 API 35 AVD, KVM, requested SwiftShader. Actual GLES renderer/vendor/version, draw and readback required. No Vulkan execution claim, no native ARM64 APK/guest or translated process claim, no device claim. App process architecture/bitness and package native ABI metadata are recorded separately. Ephemeral signing key is not uploaded. No production APK or XAPK.
+
+## Measurement
+Rows (top to bottom): target, invariant positive control, invariant negative control, bare background. Each has dark and light backgrounds. Target A has alpha 0 (invisible), B alpha 0.5, rollback A alpha 0. Source RGB (224,96,32); backgrounds (32,64,96) and (160,192,224). Straight-alpha blend expected RGB at B is (128,80,64) and (192,144,128). Positive and negative controls do not change. No animation, game effects or actual Fire34 shader. Only the synthetic target uniform changes, via ADB taps; same process within each A/B/A. Repeat after force-stop/relaunch, same emulator and APK. Eight GL RGBA samples and 8 x 49 screenshot ROI RGB samples each frame. Tolerances: GL 4, screenshot 8, rollback and invariant controls 2 channel levels. GL surface alpha maintained opaque. No full-frame equality claim.
+
+Workflow: [android-visual-fire34.yml](../../../.github/workflows/android-visual-fire34.yml), isolated push trigger and workflow_dispatch. Artifacts include synthetic screenshots, pixel checks, filtered fixture logs, ADB and build provenance, APK hash and safe fixture APK; never a signing key. A failure/queued run is not a PASS. Evidence retention 7 days; record run and exact source head after observing conclusion.
+
+Next if measured: synthetic FFT/Foam with known small reference transform, separate compute/readback vs visible water/foam compositing, and explicit actual backend; then mesh/UV/texture/tint/ground controls. These measure the harness, not restore game assets or close GT gates.

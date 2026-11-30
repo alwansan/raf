@@ -1,0 +1,30 @@
+name: RAFT Android synthetic Fire34 visual measurement
+on:
+  push:
+    branches: ['qa/android-visual-validation']
+    paths:
+      - 'qa/android-visual-validation/fire34/**'
+      - '.github/workflows/android-visual-fire34.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gles-x86:
+    if: github.ref == 'refs/heads/qa/android-visual-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: qa/android-visual-validation
+      - name: Build and execute authored Fire34 alpha A-B-A
+        run: bash qa/android-visual-validation/fire34/run.sh
+      - name: Upload synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fire34-authored-gles-x86
+          path: evidence-fire34/
+          retention-days: 7
+          if-no-files-found: error
