@@ -1,0 +1,186 @@
+"""Classify exact original Fire34 identities in one bounded, unmodified export.
+
+Large stream provider is intentionally absent. Never infer lost texture from
+this bounded export, never patch source or export, and never publish identities.
+"""
+import argparse,json,struct
+from pathlib import Path
+from tools.gt_fire34_program_routes.audit import select_shader,need
+from scripts import b05_verify_material_texenv_bindings as b05
+from scripts import b44_verify_material_colors as colors
+from scripts import b22_verify_material_scalars as scalars
+from scripts.t3_particle108_sameexport_values import normalize_selected_exported_scalar_fields
+from scripts.t3_same_export_material_texenv import combine_same_export
+from scripts.b49_shaderlab_pass_contract import pass_coverage
+from scripts.probe_a13_exported_material_shader_guids import BUILTIN
+
+STATUS="OBSERVED_FIRE34_BOUNDED_SAME_EXPORT_GRAPH"
+MAX_FILES=150000
+MAX_TRACE=48*1024*1024
+ZERO="0"*32
+FALSE=dict(original_shader_program_same_export_equivalence_proven=False,
+    original_material_binding_verified=False,original_fragment_alpha_dependency_verified=False,
+    original_runtime_keyword_selection_verified=False,original_game_runtime_verified=False,
+    original_shader_draw_verified=False,same_export_verified=False,full_provider_present_in_export=False,
+    full_source_texture_export_verified=False,original_identifiers_exported=False,
+    original_payload_exported=False,black_fire_restored=False,production=False,android_device=False,XAPK=False)
+def bounded(p,size):
+    need(p.is_file() and not any(x.is_symlink() for x in (p,*p.parents)) and
+         0<p.stat().st_size<=size,"unsafe_private_input")
+    return p.read_bytes()
+def trace_pointer(trace,cls,key):
+    rows=[r for r in trace["objects"] if r.get("class_id")==cls and b05._trace_source(r)==key]
+    need(len(rows)<=1,"duplicate_selected_trace")
+    if not rows:return None
+    ptr=b05._trace_export(rows[0]);need(ptr[0]>0 and ptr[1]!=ZERO,"selected_trace_pointer")
+    # Count aliases rather than silently selecting a filename by source name.
+    need(sum(b05._trace_export(r)==ptr for r in trace["objects"] if r.get("class_id")==cls)==1,
+         "selected_trace_alias")
+    return ptr
+def selected_meta(entries,guid):
+    found=[]
+    for p in entries:
+        if not p.is_file() or p.suffix!=".meta":continue
+        if p.stat().st_size>256000:continue
+        ids=b05.GUID.findall(bounded(p,256000).decode("utf-8-sig"))
+        if len(ids)==1 and ids[0].lower()==guid:found.append(p)
+        elif any(x.lower()==guid for x in ids):raise ValueError("selected_meta_ambiguous")
+    need(len(found)<=1,"selected_meta_alias")
+    return found[0] if found else None
+def selected_document(meta,ptr):
+    import yaml
+    class Strict(yaml.SafeLoader):
+        def construct_mapping(self,node,deep=False):
+            result={}
+            for k,v in node.value:
+                key=self.construct_object(k,deep=deep)
+                need(key not in result,"duplicate_selected_yaml_key")
+                result[key]=self.construct_object(v,deep=deep)
+            return result
+    p=meta.with_suffix("")
+    need(p.suffix in (".mat",".asset",".unity",".prefab"),"material_container")
+    text=bounded(p,256*1024*1024).decode("utf-8-sig")
+    headers=list(b05.ALL_HEADER.finditer(text));matches=[]
+    for i,h in enumerate(headers):
+        m=b05.MATERIAL_HEADER.fullmatch(h.group())
+        if m and int(m.group(1))==ptr[0]:
+            doc=yaml.load(text[h.end():headers[i+1].start() if i+1<len(headers) else len(text)],Loader=Strict)
+            need(type(doc) is dict and set(doc)=={"Material"} and type(doc["Material"]) is dict,
+                 "material_document")
+            matches.append(doc["Material"])
+    need(len(matches)==1,"selected_material_document")
+    return matches[0]
+def floatbits(v):
+    return struct.pack("<f",v)
+def scalar_map(saved,exported):
+    # Legacy originals can omit an empty int table. Do not synthesize values.
+    copy=dict(saved)
+    if "m_Ints" not in copy:copy["m_Ints"]=[]
+    if exported:s,_=normalize_selected_exported_scalar_fields(copy)
+    else:s=scalars.normalize(copy)
+    c=colors.normalize_colors(saved["m_Colors"],exported=exported)
+    out={("color",k):tuple(floatbits(x) for x in v) for k,v in c.items()}
+    out.update({(f,k):v for f,values in s.items() for k,v in values.items()})
+    return out
+def compare_values(src,dst):
+    a,b=scalar_map(src,False),scalar_map(dst,True)
+    common=set(a)&set(b)
+    return dict(source_saved_value_count=len(a),export_saved_value_count=len(b),
+                saved_values_matched=sum(a[k]==b[k] for k in common),
+                saved_values_changed=sum(a[k]!=b[k] for k in common),
+                saved_values_missing=len(set(a)-set(b)),saved_values_extra=len(set(b)-set(a)))
+def keywords(mat):
+    if "m_ShaderKeywords" in mat:
+        need(type(mat["m_ShaderKeywords"]) is str,"keyword_schema")
+        words=mat["m_ShaderKeywords"].split()
+    else:
+        a=mat.get("m_ValidKeywords");b=mat.get("m_InvalidKeywords",[])
+        need(type(a) is list and type(b) is list,"keyword_schema");words=a+b
+    need(all(type(x) is str and bool(x) for x in words) and len(set(words))==len(words),"keyword_schema")
+    return set(words)
+def shader_quality(entries,ptr):
+    if ptr is None:return "TRACE_ABSENT",False
+    if ptr[1] in BUILTIN:
+        need(ptr[2]==0,"builtin_pointer_kind");return "BUILTIN_REFERENCE",False
+    meta=selected_meta(entries,ptr[1])
+    if meta is None:return "CUSTOM_META_ABSENT",False
+    need(meta.name.endswith(".shader.meta") and ptr[2] in (2,3),"shader_meta_kind")
+    path=meta.with_suffix("")
+    if not path.is_file():return "CUSTOM_TEXT_ABSENT",False
+    text=bounded(path,8_000_000).decode("utf-8-sig")
+    if "//DummyShaderTextExporter" in text:return "DUMMY_EXPORTER",True
+    if "// No subprograms found" in text:return "NO_SUBPROGRAMS",True
+    q=pass_coverage(text)
+    if not q["pass_braces_balanced"] or q["pass_count"]<1 or q["passes_with_complete_program"]<1:
+        return "INCOMPLETE_PROGRAM",True
+    return "PROGRAMMED_STRUCTURAL_ONLY",True
+def classify(keys,src,slot,uv,project,w1,b02,out):
+    combine_same_export(w1,b02)
+    out.update(phase="trace",same_instance_w1_b02_verified=True)
+    assets=project/"Assets"
+    need(assets.is_dir() and not any(p.is_symlink() for p in (assets,*assets.parents)),"unsafe_export_assets")
+    entries=list(assets.rglob("*"))
+    need(len(entries)<=MAX_FILES and not any(p.is_symlink() for p in entries),"unsafe_export_assets")
+    shader,material,texture=(trace_pointer(t,c,k) for t,c,k in
+            ((w1,48,keys[0]),(w1,21,keys[1]),(b02,28,keys[2])))
+    out.update(phase="shader",selected_shader_trace_count=int(shader is not None),
+               selected_material_trace_count=int(material is not None),
+               selected_texture_trace_count=int(texture is not None))
+    status,text_present=shader_quality(entries,shader)
+    out.update(export_shader_status=status,selected_shader_text_present=text_present)
+    # Nonexportable records are optional; absence means unknown, not loss.
+    skipped=b02.get("nonexportable_texture_sources",[])
+    need(type(skipped) is list and all(type(row) is dict for row in skipped),"nonexportable_schema")
+    hits=[row for row in skipped if b05._trace_source(row)==keys[2]]
+    need(len(hits)<=1,"duplicate_nonexportable_trace")
+    out["selected_texture_nonexportable_trace_count"]=len(hits)
+    if material is None:
+        out.update(status=STATUS,phase="complete",selected_material_document_observed=False);return
+    meta=selected_meta(entries,material[1])
+    if meta is None:
+        out.update(status=STATUS,phase="complete",selected_material_document_observed=False);return
+    need(material[2] in (2,3),"material_pointer_kind")
+    out["phase"]="material_document";doc=selected_document(meta,material)
+    shader_ptr=b05._export_pointer(doc["m_Shader"])
+    slots=b05.normalize_texenvs(doc["m_SavedProperties"]["m_TexEnvs"],exported=True)
+    out.update(selected_material_document_observed=True,
+               source_shader_pptr_matches_same_export_trace=shader is not None and shader_ptr==shader,
+               exported_texture_slot_count=len(slots),exact_source_texture_slot_present=slot in slots,
+               source_saved_keyword_set_matches=keywords(src)==keywords(doc))
+    out.update(compare_values(src["m_SavedProperties"],doc["m_SavedProperties"]))
+    need(out["source_saved_value_count"]==20,"prior_saved_property_count_drift")
+    if slot in slots:
+        ptr,actual_uv=slots[slot]
+        out.update(source_texture_uv_matches=actual_uv is not None and tuple(floatbits(x) for x in uv)==tuple(floatbits(x) for x in actual_uv),
+                   exported_selected_texture_slot_nonnull=ptr[0]>0,
+                   source_texture_pptr_matches_same_export_trace=texture is not None and ptr==texture)
+    out.update(status=STATUS,phase="complete")
+def run(a,out):
+    data={}
+    def admit(s,m,t,doc,slot,uv):
+        need(not data,"duplicate_source_admission")
+        data.update(keys=(s,m,t),src=doc,slot=slot,uv=uv)
+    select_shader(a.original,a.manifest,admit_identity=admit)
+    need(bool(data),"source_admission")
+    out.update(phase="same_export",original_source_shader_links=1,original_source_material_links=1,
+               original_source_texture_links=1,original_fire_renderers=17,original_fire_slots=34)
+    w1=json.loads(bounded(a.w1,MAX_TRACE));b02=json.loads(bounded(a.b02,MAX_TRACE))
+    classify(data["keys"],data["src"],data["slot"],data["uv"],a.project,w1,b02,out)
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("original","manifest","project","w1","b02","out"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args()
+    need(not a.out.exists() and not any(p.is_symlink() for p in (a.out,*a.out.parents)) and
+         not any(a.out.resolve().is_relative_to(p.resolve()) for p in (a.project,a.original)),"unsafe_report")
+    out=dict(status="INCONCLUSIVE",phase="source_join",bounded_export_without_large_stream=True,**FALSE)
+    try:run(a,out)
+    except Exception as exc:
+        safe={"unsafe_private_input","duplicate_selected_trace","selected_trace_pointer","selected_trace_alias",
+              "selected_meta_ambiguous","selected_meta_alias","duplicate_selected_yaml_key","material_container",
+              "material_document","selected_material_document","keyword_schema","builtin_pointer_kind","shader_meta_kind",
+              "unsafe_export_assets","nonexportable_schema","duplicate_nonexportable_trace","material_pointer_kind",
+              "prior_saved_property_count_drift","duplicate_source_admission","source_admission"}
+        out.update(status="INCONCLUSIVE",failure_reason=str(exc) if str(exc) in safe else "unclassified_"+type(exc).__name__)
+    a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print(json.dumps(out,sort_keys=True))
+    return 0 if out["status"]==STATUS else 2
+if __name__=="__main__":raise SystemExit(main())
