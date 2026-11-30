@@ -1,7 +1,8 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from tools.gt_fire34_same_export.audit import trace_pointer,compare_values,selected_document,shader_quality,keywords
+from tools.gt_fire34_same_export.audit import trace_pointer,trace_observation,trace_material_edge,nonexportable_pointer,compare_values,selected_document,shader_quality,keywords
+from scripts.probe_a13_exported_material_shader_guids import BUILTIN
 GUID="1"*32
 def row(cls,key,guid=GUID):
     return dict(class_id=cls,source=dict(owner=key[0],path_id=key[1]),
@@ -33,3 +34,40 @@ class SameExportTests(unittest.TestCase):
     def test_keyword_list_and_legacy_set(self):
         self.assertEqual(keywords(dict(m_ShaderKeywords="A B")),keywords(dict(m_ValidKeywords=["B"],m_InvalidKeywords=["A"])))
         with self.assertRaises(ValueError):keywords(dict(m_ShaderKeywords="A A"))
+
+class AliasClassificationTests(unittest.TestCase):
+    def test_shared_custom_is_observed_not_admitted(self):
+        key=("authored.assets",1);r=row(48,key);other=row(48,(key[0],2))
+        ptr,_,info=trace_observation(dict(objects=[r,other]),48,key)
+        self.assertEqual(info["destination_category"],"SHARED_CUSTOM")
+        self.assertEqual(info["pointer_source_count"],2)
+        self.assertFalse(info["unique_destination"])
+        with self.assertRaisesRegex(ValueError,"selected_trace_alias"):
+            trace_pointer(dict(objects=[r,other]),48,key)
+    def test_builtin_alias_is_separate(self):
+        key=("authored.assets",1);g=sorted(BUILTIN)[0]
+        a=row(48,key,g);b=row(48,(key[0],2),g)
+        for r in (a,b):r["export"]["type"]=0
+        ptr,_,info=trace_observation(dict(objects=[a,b]),48,key)
+        self.assertEqual(info["destination_category"],"SHARED_BUILTIN")
+        self.assertFalse(info["unique_destination"])
+        self.assertEqual(shader_quality([],ptr),("BUILTIN_REFERENCE",False))
+    def test_same_document_different_pointer_kind_still_alias(self):
+        k=("authored.assets",1);a=row(28,k);b=row(28,(k[0],2));b["export"]["type"]=3
+        _,_,info=trace_observation(dict(objects=[a,b]),28,k)
+        self.assertEqual(info["pointer_source_count"],2)
+        self.assertEqual(info["exact_pointer_row_count"],1)
+        self.assertFalse(info["unique_destination"])
+    def test_material_source_edge_not_inferred_from_shared_pointer(self):
+        k=("authored.assets",1);a=row(21,("authored.assets",7))
+        a["shader_source"]=dict(owner=k[0],path_id=2)
+        a["shader_export"]=dict(file_id=4800000,guid=GUID,type=3)
+        self.assertEqual(trace_material_edge(a,k,(4800000,GUID,3)),(False,True))
+        a["shader_source"]["path_id"]=1
+        self.assertEqual(trace_material_edge(a,k,(4800000,GUID,3)),(True,True))
+    def test_nonexportable_pointer_is_read_only_observation(self):
+        self.assertIsNone(nonexportable_pointer(dict(container_export_pointer_captured=False,container_export=None)))
+        p=dict(file_id=2800000,guid=GUID,type=3)
+        self.assertEqual(nonexportable_pointer(dict(container_export_pointer_captured=True,container_export=p)),(2800000,GUID,3))
+        with self.assertRaisesRegex(ValueError,"nonexportable_pointer_schema"):
+            nonexportable_pointer(dict(container_export_pointer_captured=True,container_export=None))
