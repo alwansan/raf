@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "run": 46537584461,
+  "job": 142267515068,
+  "head": "1db0abd5f48420ec979d0cf15b2dc5565594b18a",
+  "conclusion": "success",
+  "plan_run": 46537584356,
+  "plan_conclusion": "success",
+  "runner_run": 46537584463,
+  "runner_conclusion": "success",
+  "artifact": {
+    "id": 15435680892,
+    "name": "gt-distinct-active-rank-recovery-safe",
+    "digest": "sha256:246f4f9c11ef7d86b7e3d051431ef2bf011e11bda338e0f3252f99e511de9258",
+    "size_in_bytes": 3191
+  },
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps",
+  "sourcefree_controls_passed": 6,
+  "trace_contract": {
+    "XAPK": false,
+    "filter_trace_rows": 3424,
+    "mesh_trace_rows": 1397,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "production": false,
+    "renderer_trace_rows": 3429,
+    "same_export_instance": true,
+    "status": "OBSERVED_EXACT_B02_AND_RENDERER_TRACE_CONTRACT",
+    "texture2d_trace_rows": 2034,
+    "trace_rows_discarded": 0,
+    "white_mesh_repair_verified": false
+  },
+  "material_shader_gate": {
+    "actual_exported_material_shader_fields_exact": 41,
+    "authenticated_original_materials": 41,
+    "experiment": "T3-41-original-Material-to-Shader-same-export",
+    "full_game_scope_verified": false,
+    "original_Material_Shader_pptr_target_preserved": true,
+    "original_Shader_program_variants_or_GPU_pixels_verified": false,
+    "original_typed_distinct_shader_targets": 10,
+    "real_same_instance_original_material_shaders_verified": 41,
+    "real_same_instance_shader_trace_objects": 10,
+    "schema_version": 1,
+    "selected_custom_ShaderLab_meta_targets": 9,
+    "selected_engine_shader_transport_targets": 1,
+    "shaderlab_structural_aggregate": {
+      "all_export_shader_files": 126,
+      "selected_shader_files": 9,
+      "shaderlab_braces_balanced": 9,
+      "shaderlab_passes_with_program_blocks": 9,
+      "shaderlab_sources_with_no_passes": 0,
+      "shaderlab_sources_with_programs": 9,
+      "shaderlab_total_parsed_passes": 9
+    },
+    "status": "SCOPED_ORIGINAL_SHADER_POINTER_AND_SHADERLAB_META_MATCH"
+  },
+  "vendor_baseline": {
+    "Unity_import_or_Android_Adreno_pixels_verified": false,
+    "full_native_post_restorer_executed": false,
+    "game_assets_modified": false,
+    "material_dummy_link_reduction": 16,
+    "material_reference_counts_unchanged": true,
+    "original_Shader48_programs_authenticated_by_vendor_restore": false,
+    "original_export_source_SHA_pinned": true,
+    "post_vendor_material_linked_dummy": 495,
+    "post_vendor_partial_subshader_linked_materials": 0,
+    "post_vendor_remaining_distinct_dummy_targets": 50,
+    "post_vendor_shader_files_with_dummy_marker": 98,
+    "pre_vendor_material_linked_dummy": 511,
+    "preexisting_material_and_shader_meta_byte_identical": true,
+    "schema_version": 1,
+    "scope": "authentic_12_zip2_owner_bounded_export_then_TMP_PostFX_volumetric_only",
+    "status": "SOURCE_BOUNDED_VENDOR_RESTORE_DIAGNOSTIC_ONLY",
+    "vendor_restorers_all_success": true
+  },
+  "actual_report": {
+    "XAPK": false,
+    "active_source_mesh_slots": 92,
+    "actual_export_rank": 3,
+    "actual_export_renderer_slots": 254,
+    "actual_original_editor_draw_verified": false,
+    "android_device": false,
+    "distinct_materials": 1,
+    "distinct_meshes": 1,
+    "exact_active_graphs": 2,
+    "exact_mesh_geometry_graphs": 2,
+    "original_game_runtime_verified": false,
+    "original_material_texture_payload_verified": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_scene_slots": 121,
+    "original_shader_full_equivalence_verified": false,
+    "original_shader_program_installed": false,
+    "original_source_or_identifiers_exported": false,
+    "payload_observations": [
+      {
+        "material": {
+          "status": "material_property_schema_unresolved"
+        },
+        "mesh": {
+          "geometry_fields_compared": 10,
+          "mismatched_fields": [],
+          "negative_zero_equivalences": 0,
+          "status": "MATCH"
+        }
+      },
+      {
+        "material": {
+          "status": "material_property_schema_unresolved"
+        },
+        "mesh": {
+          "geometry_fields_compared": 10,
+          "mismatched_fields": [],
+          "negative_zero_equivalences": 0,
+          "status": "MATCH"
+        }
+      }
+    ],
+    "phase": "complete",
+    "prior_selected_rank_reauthenticated": true,
+    "production": false,
+    "remaining_active_source_graph_rejections": {
+      "mesh_owner_not_in_authenticated_stage": 90
+    },
+    "same_export_instance_verified": true,
+    "saved_material_explicit_pass0_route_graphs": 2,
+    "selected_graphs": 2,
+    "source_activation_is_not_runtime_visibility": true,
+    "source_keyword_route_coverage": {
+      "source_exact_keyword_routes_by_pass": [
+        8,
+        13,
+        8,
+        4
+      ],
+      "source_keyword_universe_size_by_pass": [
+        5,
+        9,
+        3,
+        4
+      ],
+      "source_unmatched_vertex_keyword_sets_by_pass": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "source_used_flag_byte_population_across_passes": {
+        "0": 21
+      },
+      "validated_exact_routed_stage_compilations": 66
+    },
+    "source_layout_census": {
+      "original_authored_color_property_count": 1,
+      "original_authored_float_property_count": 3,
+      "original_authored_property_count": 16,
+      "original_authored_range_property_count": 8,
+      "original_authored_texture_property_count": 4,
+      "original_authored_vector_property_count": 0,
+      "original_property_hide_in_inspector_count": 2,
+      "original_property_toggle_count": 1,
+      "original_render_states_serialized": 4
+    },
+    "source_mesh_geometry_bytes_verified": true,
+    "source_program_recovery_verified": true,
+    "source_rank": 2,
+    "source_route_byte_match_is_not_unity_compiler_match": true,
+    "source_shader_typed_raw_identity_verified": true,
+    "source_stage_translation_counts": {
+      "hlsl_recovered": 58,
+      "roundtrip_vulkan11_valid": 58,
+      "vulkan11_valid": 58
+    },
+    "source_topology": {
+      "distinct_programs": 58,
+      "paired_routes": 33,
+      "passes": 4,
+      "unmatched_vertex": 8
+    },
+    "source_variant_parameter_records": {
+      "constant_buffer_bindings_from_variant": 205,
+      "constant_buffer_layouts_with_shared_members_table": 271,
+      "constant_buffer_named_32bit_lanes": 7616,
+      "constant_buffer_named_member_occurrences": 1156,
+      "constant_buffer_named_struct_occurrences": 46,
+      "distinct_original_parameter_blobs": 46,
+      "named_constant_buffer_candidate_stages_vulkan11_valid": 74,
+      "named_constant_buffer_reflected_offsets_verified": 1366,
+      "named_original_numeric_members_in_distinct_parameter_blobs": 374,
+      "named_original_resource_entries_in_distinct_parameter_blobs": 275,
+      "original_variant_stages_with_cb_bindings": 57,
+      "original_variant_stages_with_parameter_records": 74,
+      "original_variant_stages_with_textures": 29,
+      "original_vertex_fragment_varying_records_matched": 260,
+      "original_vertex_input_semantics_restored": 205,
+      "resource_rebound_stages_verified_spirv_identical_excluding_debug": 74,
+      "translated_constant_buffer_declarations_mapped": 425,
+      "translated_sampler_declarations_mapped_to_source_texture": 153,
+      "translated_texture_declarations_mapped_to_source_name": 161,
+      "vertex_variants_with_verified_mesh_inputs": 41,
+      "vulkan_vertex_fragment_locations_matched": 171
+    },
+    "status": "OBSERVED_DISTINCT_ACTIVE_RANK_SOURCE_RECOVERY_AND_PAYLOAD_CONTRACT",
+    "texture_payload_bytes_checked": false,
+    "white_mesh_repair_verified": false
+  }
+}
