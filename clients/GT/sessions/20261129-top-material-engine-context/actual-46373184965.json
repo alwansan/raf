@@ -1,0 +1,77 @@
+{
+  "run": 46373184965,
+  "job": 141694544545,
+  "head": "5c36fb1345525a719bf3fde6c68c152f7fe1cf13",
+  "conclusion": "success",
+  "status": "OBSERVED_SAVED_NATIVE_TEXTURE2D_AND_EXACT_MATERIAL_PPTR_TRANSACTION",
+  "artifact_id": 15355985415,
+  "artifact_zip_sha256": "567bd51b734e6e3416ab6493ced2ac53f4c336427e4f2c5f9f3339bb604b6d2a",
+  "artifact_digest_independently_verified": true,
+  "artifact_members": [
+    "gt-top-prestage-safe.json",
+    "gt-cohort-prestage-safe.json",
+    "gt-mip-import-stage-safe.json",
+    "gt-mip-import-safe.json"
+  ],
+  "plan_guard": {
+    "run": 46373184921,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46373184920,
+    "conclusion": "success"
+  },
+  "focused_controls_passed": 41,
+  "source_graphs": 855,
+  "source_materials": 41,
+  "source_texture2d": 124,
+  "selected_material_documents": 2,
+  "original_material_edges": 3,
+  "native_exact_routes": 3,
+  "native_mips": 30,
+  "native_gpu_exact_samples": 1407,
+  "lower_before_different_samples": 647,
+  "lower_after_different_samples": 0,
+  "all_source_sampler_fields_exact": true,
+  "all_native_storage_identity_exact": true,
+  "all_native_transactions_verified": true,
+  "authored_lifecycle_verified": true,
+  "original_material_pointer_conversion_verified": true,
+  "material_link_context": "same_export_dummy_only",
+  "phases": [
+    "before",
+    "uncorrected",
+    "corrected",
+    "restored"
+  ],
+  "saved_pointer_expected_counts": [
+    3,
+    0,
+    3,
+    3
+  ],
+  "runtime_pointer_expected_counts": [
+    3,
+    0,
+    3,
+    3
+  ],
+  "uncorrected_missing_counts": [
+    3,
+    3
+  ],
+  "material_and_shader_identity_observations": 12,
+  "saved_uv_exact_observations": 12,
+  "one_byte_only_per_edge": true,
+  "material_and_dummy_files_exact_after": 3,
+  "original_png_meta_exact_after": 3,
+  "all_material_and_texture_rollback_exact": true,
+  "normal_vector_equivalence_verified": false,
+  "original_readability_policy_restored": false,
+  "original_shader_verified": false,
+  "original_game_runtime_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
