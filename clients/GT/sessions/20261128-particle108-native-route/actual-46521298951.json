@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "run": 46521298951,
+  "job": 142210477387,
+  "head": "4346b065ad3b405d5d2d3280d383c4b594caee5f",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 15427687674,
+      "name": "gt-fire34-live-input-replay-safe",
+      "digest": "sha256:569cad51ef81795c46c86faea5bd66473bf3fece5999aa61454c725372a9dd8d"
+    }
+  ],
+  "plan_run": 46521299035,
+  "plan_conclusion": "success",
+  "runner_run": 46521299032,
+  "runner_conclusion": "success",
+  "sourcefree_controls_passed": 10,
+  "source_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "prepare",
+    "private_taps": 16,
+    "private_variants": 20,
+    "production": false,
+    "same_export_verified": false,
+    "source_numeric_admission": true,
+    "source_numeric_comparisons": 16,
+    "status": "FIRE34_PRIVATE_LIVE_INPUT_REPLAY_STAGED",
+    "validated_compiles": 80,
+    "vertex_semantics_runtime_cause_proven": false,
+    "vertex_stage_binary_matches": 38
+  },
+  "transfer_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "black_fire_restored": false,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": false,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "transfer",
+    "private_variants": 20,
+    "production": false,
+    "same_export_verified": false,
+    "status": "FIRE34_PRIVATE_LIVE_INPUT_REPLAY_TRANSFERRED",
+    "vertex_semantics_runtime_cause_proven": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_editor_pipeline_not_verified": true,
+    "all_taps_preserve_observed_alpha": true,
+    "android_device": false,
+    "black_fire_restored": false,
+    "completed_replay_comparisons": 108,
+    "completed_replay_scenarios": 9,
+    "direct_vs_observed_dynamic_alpha_mismatch_scenarios": 0,
+    "direct_vs_observed_dynamic_rgba_mismatch_scenarios": 0,
+    "direct_vs_observed_literal_alpha_mismatch_scenarios": 0,
+    "direct_vs_observed_literal_rgba_mismatch_scenarios": 0,
+    "exact_same_export_material_retained": true,
+    "full_provider_present_in_export": false,
+    "full_source_texture_export_verified": false,
+    "gpu_alpha_mismatches": 0,
+    "gpu_alpha_texels": 1365,
+    "material_getter_readback_stable": true,
+    "measured_inputs_are_instrumented_diagnostic_observations": true,
+    "measured_sample_and_interpolants": true,
+    "original_constant_buffer_numeric_equivalence_verified": false,
+    "original_editor_bound_pipeline_binary_verified": false,
+    "original_fragment_alpha_dependency_verified": false,
+    "original_fragment_input_runtime_equivalence_verified": false,
+    "original_fragment_numeric_equivalence_verified": false,
+    "original_fragment_preblend_runtime_equivalence_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_binding_verified": true,
+    "original_material_uniform_upload_verified": false,
+    "original_measured_inputs_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_sample_runtime_equivalence_verified": false,
+    "original_shader_draw_verified": false,
+    "original_shader_program_same_export_equivalence_proven": false,
+    "original_vertex_runtime_binding_verified": false,
+    "phase": "complete",
+    "production": false,
+    "restored_neutral_pixel_parity": true,
+    "role_counterfactual_rgba_matches": {
+      "color": {
+        "forward": 2,
+        "reverse": 2
+      },
+      "sample": {
+        "forward": 9,
+        "reverse": 9
+      },
+      "texcoord": {
+        "forward": 2,
+        "reverse": 2
+      },
+      "uniform": {
+        "forward": 2,
+        "reverse": 2
+      }
+    },
+    "rollback_pixel_parity": true,
+    "same_export_verified": false,
+    "saved_keyword_diagnostic_route_matches": true,
+    "status": "OBSERVED_FIRE34_PAIRED_MEASURED_INPUT_COUNTERFACTUAL",
+    "stimuli": {
+      "alpha": {
+        "dynamic_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 372,
+        "literal_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 385,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 385,
+            "literal_positive_fourth_lane_pixels": 378,
+            "tolerance_changed_pixels": 378
+          },
+          "texcoord": {
+            "bit_changed_pixels": 484,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 484
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 0,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 1,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 2,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "uv": {
+        "dynamic_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 484,
+        "literal_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 484,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 484,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 484
+          },
+          "texcoord": {
+            "bit_changed_pixels": 484,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 484
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 0,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 1,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 2,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "white": {
+        "dynamic_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "literal_positive_alpha_pixels": 382,
+        "literal_tap_stats": {
+          "coverage": 484,
+          "tap_alpha_mismatches": 0,
+          "tap_marker_mismatches": 0,
+          "uniform_bit_mismatches": 0
+        },
+        "original_positive_alpha_pixels": 0,
+        "paired_role_census": {
+          "color": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          },
+          "sample": {
+            "bit_changed_pixels": 385,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 385,
+            "literal_positive_fourth_lane_pixels": 378,
+            "tolerance_changed_pixels": 378
+          },
+          "texcoord": {
+            "bit_changed_pixels": 484,
+            "dynamic_positive_fourth_lane_pixels": 0,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 0,
+            "tolerance_changed_pixels": 484
+          },
+          "uniform": {
+            "bit_changed_pixels": 0,
+            "dynamic_positive_fourth_lane_pixels": 484,
+            "fourth_lane_bit_changed_pixels": 0,
+            "literal_positive_fourth_lane_pixels": 484,
+            "tolerance_changed_pixels": 0
+          }
+        },
+        "replay": [
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 0,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 1,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          },
+          {
+            "direct_vs_observed_dynamic": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "direct_vs_observed_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "dynamic_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 0,
+              "coverage": 185,
+              "dynamic_positive_alpha": 0,
+              "rgba_within_tolerance": true
+            },
+            "literal_runtime_vs_literal": {
+              "alpha_different_pixels": 0,
+              "comparison_positive_alpha": 185,
+              "coverage": 185,
+              "dynamic_positive_alpha": 185,
+              "rgba_within_tolerance": true
+            },
+            "ordinal": 2,
+            "residual_runtime_roles": {
+              "dynamic": 3,
+              "literal": 3
+            },
+            "role_counterfactuals": {
+              "color": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "sample": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": true
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 0,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": true
+                }
+              },
+              "texcoord": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              },
+              "uniform": {
+                "forward_vs_observed_literal": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 185,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 0,
+                  "rgba_within_tolerance": false
+                },
+                "reverse_vs_observed_dynamic": {
+                  "alpha_different_pixels": 185,
+                  "comparison_positive_alpha": 0,
+                  "coverage": 185,
+                  "dynamic_positive_alpha": 185,
+                  "rgba_within_tolerance": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "vertex_semantics_runtime_cause_proven": false
+  }
+}
