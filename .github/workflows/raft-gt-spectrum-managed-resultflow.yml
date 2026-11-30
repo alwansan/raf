@@ -384,15 +384,27 @@ jobs:
                 'NoCallerPaths','CyclePaths','DepthLimitedPaths','CandidateCount')
           assert all(type(i[k]) is int and 0<=i[k]<=4096 for k in keys)
           assert i['StoreArgumentOrdinal'] is None or type(i['StoreArgumentOrdinal']) is int and 0<=i['StoreArgumentOrdinal']<i['WriterParameters']
-          assert i['StoreAnalysisStatus'] in {'not_attempted','body_unsupported','site_unresolved','cfg_unresolved','entry_unreachable','analysis_budget',
+          cfg_status={'not_attempted','body_unsupported','site_unresolved','cfg_unresolved','entry_unreachable','analysis_budget',
               'instruction_unsupported','stack_unresolved','stack_merge_mismatch','site_unreachable','bounded_alternatives'}
+          local_status=cfg_status|{'local_body_budget','local_block_budget','local_block_observed'}
+          assert i['StoreAnalysisStatus'] in local_status
+          assert i['WriterFullCfgStatus'] in cfg_status and i['WriterLocalBlockStatus'] in local_status
+          for k in ('WriterBodyInstructions','WriterBodyVariables','WriterExceptionHandlers','LocalBlockFallbacks',
+                    'WriterDirectCallerSites','WriterUnresolvedDispatchSites'):
+              assert type(i[k]) is int and 0<=i[k]<=1000000
+          assert i['WriterBodyInstructions']>0 and i['WriterParameters']==1
+          assert i['SiteLocalEvidenceNotFullCfg']==(i['LocalBlockFallbacks']>0)
+          if i['WriterLocalBlockStatus']=='local_block_observed':
+              assert i['WriterFullCfgStatus']!='bounded_alternatives' and i['StoreAnalysisStatus']=='local_block_observed'
           origins={'unknown','constant','finite','numeric_argument','numeric_field','numeric_call','numeric_expression','null'}
           assert i['StoreOrigin'] in origins
           assert set(i['TerminalOriginCounts'])<=origins|{'bounded_numeric','depth_limit','cycle','work_budget','no_direct_caller','call_budget','unresolved_dispatch','call_operand_unresolved'}
           assert sum(i['TerminalOriginCounts'].values())==i['FiniteTerminalPaths']+i['UnresolvedTerminalPaths']
           assert i['TerminalOriginCounts'].get('bounded_numeric',0)==i['FiniteTerminalPaths']
-          assert i['AllObservedDirectPathsFinite']==(i['FiniteTerminalPaths']>0 and i['UnresolvedTerminalPaths']==0)
-          assert all(type(i[k]) is bool for k in ('WriterIsConstructor','AllCandidatesPositive','AllCandidatesPowerOfTwo','AllCandidatesWithin65536','AllObservedDirectPathsFinite'))
+          assert i['AllObservedOperandsFinite']==(i['FiniteTerminalPaths']>0 and i['UnresolvedTerminalPaths']==0)
+          assert i['AllObservedDirectPathsFinite']==(i['AllObservedOperandsFinite'] and i['LocalBlockFallbacks']==0)
+          assert all(type(i[k]) is bool for k in ('WriterIsConstructor','AllCandidatesPositive','AllCandidatesPowerOfTwo','AllCandidatesWithin65536',
+              'AllObservedDirectPathsFinite','AllObservedOperandsFinite','SiteLocalEvidenceNotFullCfg'))
           assert not i['AllCandidatesPowerOfTwo'] or i['AllCandidatesPositive']
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY

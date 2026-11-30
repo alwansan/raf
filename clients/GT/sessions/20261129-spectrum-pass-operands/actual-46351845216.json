@@ -1,0 +1,48 @@
+{
+  "run_id": 46351845216,
+  "execution_head": "00ef204785e88d5f1199eef93f7193b4a4ae97c2",
+  "job": 141626951524,
+  "conclusion": "success_diagnostic_unique_store_body_unsupported",
+  "artifact_id": 15346528260,
+  "artifact_zip_sha256": "189dcc182f57fda98a36bb1c414d78853085f1606a906414c77b43f602803b50",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46351845278,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46351845184,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46351845182,
+    "conclusion": "success"
+  },
+  "writer": {
+    "status": "unique_store_unresolved",
+    "store_analysis_status": "body_unsupported",
+    "field_store_sites": 1,
+    "field_address_sites": 0,
+    "input_field_store_sites": 1,
+    "input_field_address_sites": 0,
+    "writer_parameters": 1,
+    "writer_is_constructor": false,
+    "store_argument_ordinal": null,
+    "max_caller_depth": 4,
+    "exact_call_sites_traced": 0,
+    "candidate_count": 0,
+    "finite_terminal_paths": 0,
+    "unresolved_terminal_paths": 0,
+    "all_observed_direct_paths_finite": false
+  },
+  "body_unsupported_reason_subtype_not_yet_observed": true,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}

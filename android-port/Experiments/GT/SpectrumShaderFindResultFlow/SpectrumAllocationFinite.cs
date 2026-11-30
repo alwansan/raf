@@ -83,21 +83,27 @@ internal static class SpectrumAllocationFinite
     }
     internal sealed record PrivateOperand(string Origin,int[] Values,int? ArgumentIndex);
     internal sealed record PrivateResult(string Status,PrivateOperand[] Operands);
-    internal static PrivateResult InspectStore(MethodDefinition m,int index,FieldReference store,AssemblyDefinition core){
+    internal static PrivateResult InspectStore(MethodDefinition m,int index,FieldReference store,AssemblyDefinition core,bool localOnly=false){
         PrivateOperand[] operands=Array.Empty<PrivateOperand>();
-        var row=Inspect(Array.Empty<string>(),m,index,null,core,store,x=>operands=x);
+        var row=Inspect(Array.Empty<string>(),m,index,null,core,store,x=>operands=x,localOnly);
         return new(row.Status,operands);
     }
-    internal static PrivateResult InspectCall(MethodDefinition m,int index,MethodReference call,AssemblyDefinition core){
+    internal static PrivateResult InspectCall(MethodDefinition m,int index,MethodReference call,AssemblyDefinition core,bool localOnly=false){
         PrivateOperand[] operands=Array.Empty<PrivateOperand>();
-        var row=Inspect(Array.Empty<string>(),m,index,call,core,null,x=>operands=x);
+        var row=Inspect(Array.Empty<string>(),m,index,call,core,null,x=>operands=x,localOnly);
         return new(row.Status,operands);
     }
     internal static Row Inspect(string[] slots,MethodDefinition m,int target,MethodReference? expected,AssemblyDefinition core,
-        FieldReference? expectedStore=null,Action<PrivateOperand[]>? capture=null) {
+        FieldReference? expectedStore=null,Action<PrivateOperand[]>? capture=null,bool localOnly=false) {
         Row Fail(string reason,int n=0,int j=0)=>new(slots,reason,n,j,Array.Empty<Operand>());
-        if(!m.HasBody||m.Body.ExceptionHandlers.Count!=0||m.Body.Instructions.Count>4096||m.Body.Variables.Count>256)
+        // The existing whole-body analysis remains unchanged. The optional
+        // site-local mode never treats exception handlers as ordinary edges.
+        // It starts with unknown incoming stack/locals at an actual block
+        // boundary and proves only operands constructed within that block.
+        if(!m.HasBody||(!localOnly&&(m.Body.ExceptionHandlers.Count!=0||m.Body.Instructions.Count>4096||m.Body.Variables.Count>256)))
             return Fail("body_unsupported");
+        if(localOnly&&(capture==null||m.Body.Instructions.Count>65536||m.Body.Variables.Count>2048||m.Body.ExceptionHandlers.Count>1024))
+            return Fail("local_body_budget");
         var il=m.Body.Instructions;
         if(target<0||target>=il.Count)return Fail("site_unresolved");
         TypeReference[] types;
@@ -114,8 +120,30 @@ internal static class SpectrumAllocationFinite
             receiverSlots=capture!=null&&expected.HasThis&&il[target].OpCode.Code!=Code.Newobj?1:0;
         }
         var indices=il.Select((x,i)=>(x,i)).ToDictionary(x=>x.x,x=>x.i);
+        int start=0;
+        if(localOnly){
+            var entries=new HashSet<Instruction>();
+            foreach(var op in il){
+                if(op.Operand is Instruction branch)entries.Add(branch);
+                else if(op.Operand is Instruction[] branches)foreach(var t in branches)entries.Add(t);
+            }
+            foreach(var eh in m.Body.ExceptionHandlers)
+                foreach(var t in new[]{eh.TryStart,eh.TryEnd,eh.HandlerStart,eh.HandlerEnd,eh.FilterStart})
+                    if(t!=null)entries.Add(t);
+            for(int k=0;k<=target;k++){
+                if(entries.Contains(il[k]))start=k;
+                if(k<target&&(il[k].OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw||
+                    il[k].OpCode.Code is Code.Leave or Code.Leave_S or Code.Endfinally or Code.Endfilter or Code.Jmp))start=k+1;
+            }
+            if(target-start>1024)return Fail("local_block_budget");
+        }
         var succ=new int[il.Count][];var pred=Enumerable.Range(0,il.Count).Select(_=>new List<int>()).ToArray();
         for(int i=0;i<il.Count;i++) {
+            if(localOnly){
+                succ[i]=i>=start&&i<target?new[]{i+1}:Array.Empty<int>();
+                foreach(int k in succ[i])pred[k].Add(i);
+                continue;
+            }
             var op=il[i];var s=new List<int>();
             if(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch) {
                 if(op.Operand is Instruction x&&indices.TryGetValue(x,out int k))s.Add(k);
@@ -128,21 +156,29 @@ internal static class SpectrumAllocationFinite
         var relevant=new HashSet<int>{target};var backward=new Queue<int>();backward.Enqueue(target);
         while(backward.Count>0)foreach(int p in pred[backward.Dequeue()])if(relevant.Add(p))backward.Enqueue(p);
         int joins=relevant.Count(i=>pred[i].Count(relevant.Contains)>1);
-        if(!relevant.Contains(0))return Fail("entry_unreachable",relevant.Count,joins);
+        if(!relevant.Contains(start))return Fail("entry_unreachable",relevant.Count,joins);
         var addressed=il.Where(i=>i.OpCode.Code is Code.Ldloca or Code.Ldloca_S).Select(Local).ToHashSet();
         bool argsMutable=il.Any(i=>i.OpCode.Code is Code.Starg or Code.Starg_S or Code.Ldarga or Code.Ldarga_S);
-        var frames=new Dictionary<int,Frame>{{0,new(Array.Empty<V>(),Enumerable.Repeat(Unknown,m.Body.Variables.Count).ToArray())}};
-        var pending=new Queue<int>();pending.Enqueue(0);
+        var frames=new Dictionary<int,Frame>{{start,new(Array.Empty<V>(),Enumerable.Repeat(Unknown,m.Body.Variables.Count).ToArray())}};
+        var pending=new Queue<int>();pending.Enqueue(start);
         int steps=0;
         while(pending.Count>0) {
             if(++steps>200000)return Fail("analysis_budget",relevant.Count,joins);
             int i=pending.Dequeue();var frame=frames[i];
             var s=frame.Stack.ToList();var locals=(V[])frame.Locals.Clone();var op=il[i];
             bool Pop(int n,out V[] a) {
-                a=Array.Empty<V>();if(n<0||n>s.Count)return false;
+                a=Array.Empty<V>();if(n<0||n>256)return false;
+                if(n>s.Count){
+                    if(!localOnly)return false;
+                    // Missing lower slots are unknown, never invented literals.
+                    // Top operands with local provenance are still sound.
+                    s.InsertRange(0,Enumerable.Repeat(Unknown,n-s.Count));
+                }
                 a=s.GetRange(s.Count-n,n).ToArray();s.RemoveRange(s.Count-n,n);return true;
             }
-            if(op.OpCode.Code is Code.Leave or Code.Leave_S or Code.Endfinally or Code.Calli or Code.Jmp)
+            if(op.OpCode.Code is Code.Leave or Code.Leave_S or Code.Endfinally or Code.Calli or Code.Jmp||
+                localOnly&&(op.OpCode.FlowControl is FlowControl.Branch or FlowControl.Cond_Branch or FlowControl.Return or FlowControl.Throw||
+                    op.OpCode.Code is Code.Endfilter or Code.Tail or Code.Constrained or Code.Readonly or Code.Volatile or Code.Unaligned))
                 return Fail("instruction_unsupported",relevant.Count,joins);
             if(Lit(op) is int n)s.Add(new("constant",n));
             else if(op.OpCode.Code==Code.Nop){}
@@ -196,7 +232,7 @@ internal static class SpectrumAllocationFinite
             if(a==null||a.Any(n=>n< -1||n>65536))return new Operand(a==null?v.Kind:"unknown",Array.Empty<int>(),Array.Empty<string>());
             return new Operand(v.Kind,a,a.Select(n=>EnumName(types[i],n,core)).ToArray());
         }).ToArray();
-        return new(slots,"bounded_alternatives",relevant.Count,joins,ops);
+        return new(slots,localOnly?"local_block_observed":"bounded_alternatives",relevant.Count,joins,ops);
     }
     internal static void SelfTest(){
         using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"UnityEngine.CoreModule",ModuleKind.Dll);
@@ -240,6 +276,24 @@ internal static class SpectrumAllocationFinite
         var direct=Instruction.Create(OpCodes.Call,sm);var caller=M(N(512),direct,R());
         Need(InspectCall(caller,1,sm,core).Operands.Single().Values.SequenceEqual(new[]{512}));
         Need(InspectStore(caller,1,field,core).Status=="site_unresolved");
+        // Same-block proof with real EH boundaries and a separate whole-body
+        // refusal. This fixture is authored and never executes the IL.
+        var ehStore=Instruction.Create(OpCodes.Stsfld,field);
+        var tryStart=Instruction.Create(OpCodes.Ldarg_0);
+        var ehEnd=R();var handlerStart=P();var leave=Instruction.Create(OpCodes.Leave,ehEnd);
+        var ehMethod=M(tryStart,ehStore,Instruction.Create(OpCodes.Leave,ehEnd),handlerStart,leave,ehEnd);
+        ehMethod.Body.ExceptionHandlers.Add(new ExceptionHandler(ExceptionHandlerType.Catch){
+            TryStart=tryStart,TryEnd=handlerStart,HandlerStart=handlerStart,HandlerEnd=ehEnd,CatchType=game.TypeSystem.Object});
+        Need(InspectStore(ehMethod,1,field,core).Status=="body_unsupported");
+        var ehLocal=InspectStore(ehMethod,1,field,core,true);
+        Need(ehLocal.Status=="local_block_observed"&&ehLocal.Operands.Single().ArgumentIndex==0);
+        var jump=Instruction.Create(OpCodes.Nop);var bs=Instruction.Create(OpCodes.Stsfld,field);
+        var split=M(N(256),Instruction.Create(OpCodes.Br,jump),jump,bs,R());
+        Need(InspectStore(split,3,field,core,true).Status=="site_unreachable");
+        var target=Instruction.Create(OpCodes.Stsfld,field);
+        var directBlock=M(N(256),target,R());
+        Need(InspectStore(directBlock,1,field,core,true).Operands.Single().Values.SequenceEqual(new[]{256}));
+        Console.WriteLine("GT_MEMBER_SITE_LOCAL_EH_CONTROLS_PASS");
         Console.WriteLine("GT_MEMBER_FINITE_STORE_CALL_CONTROLS_PASS");
         Console.WriteLine("GT_SPECTRUM_ALLOCATION_FINITE_12_CONTROLS_PASS");
     }
