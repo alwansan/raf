@@ -37,7 +37,7 @@ public static class MipImportValidation {
    public bool one_byte_verified,material_file_rollback;
  }
  [Serializable] public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;
-   public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; public Sampler source_sampler; public Link material_link; }
+   public int format,width,height,mips; public bool srgb,material_link_enabled; public long file_id; public Level[] levels; public Sampler source_sampler; public Link material_link; }
  [Serializable] public class Input {public string run_id;public Item[] items,calibration;public Blob link_shader;}
  [Serializable] public class Samples {public int level,width,height;public float[] native,imported;}
  [Serializable] public class Row {
@@ -53,6 +53,7 @@ public static class MipImportValidation {
    public string label,raw_sha256,guid,phase="start",deleted_guid_lookup="unobserved",importer_kind="unobserved",saved_asset_sha256,saved_meta_sha256;
    public Sampler saved_sampler;
    public LinkReceipt material_link;
+   public bool material_link_requested;
    public bool saved_persistent,saved_main_asset,saved_main_type_texture2d,saved_main_object_exact,saved_path_exact;
    public long file_id;
    public int width,height,mips,format;
@@ -223,7 +224,21 @@ public static class MipImportValidation {
    }
    r.phase="await_png_restore";
  }
+ static bool OriginalLinkMode(Item i){
+   // Inline serializable reference fields can materialize default objects
+   // in Unity. Never use a non-null nested object as a mode discriminator.
+   bool original=i.label=="bc1_color"||i.label=="bc3_color"||i.label=="bc3_normal";
+   Need((original||i.label=="calibration")&&i.material_link_enabled==original);
+   if(original){
+     var l=i.material_link;
+     Need(l!=null&&!String.IsNullOrEmpty(l.asset_path)&&l.asset_path.StartsWith("Assets/GTLink/Materials/",StringComparison.Ordinal)&&
+       !String.IsNullOrEmpty(l.property_name)&&l.uv_bits!=null&&l.uv_bits.Length==4);
+   }
+   return original;
+ }
  static void NativeTransaction(Item i,string priv,string root,ComputeShader compute,Transaction tr){
+   bool withLink=OriginalLinkMode(i);
+   tr.material_link_requested=withLink;
    string png=Path.Combine(root,i.asset_path),nativePath=Path.ChangeExtension(i.asset_path,".asset").Replace('\\','/');
    string native=Path.Combine(root,nativePath);
    Need(File.Exists(png)&&File.Exists(png+".meta")&&!File.Exists(native)&&!File.Exists(native+".meta"));
@@ -234,7 +249,11 @@ public static class MipImportValidation {
    Texture2D created=null;
    try{
      tr.phase="verify_png_identity";Need(LoadIdentity(i.asset_path,i)!=null);
-     if(i.material_link!=null){tr.material_link=new LinkReceipt{phase="baseline_png"};tr.material_link.before=ObserveLink(i,root,i.asset_path,false);}
+     if(withLink){
+       tr.phase="material_before_png";
+       tr.material_link=new LinkReceipt{phase="baseline_png"};
+       tr.material_link.before=ObserveLink(i,root,i.asset_path,false);
+     }
      started=true;
      tr.phase="delete_png";
      tr.delete_returned_true=AssetDatabase.DeleteAsset(i.asset_path);
@@ -306,7 +325,7 @@ public static class MipImportValidation {
      Need(tr.readable);
      tr.raw_sha256=Sha(saved.GetRawTextureData<byte>().ToArray());
      foreach(var l in i.levels)tr.levels.Add(new SavedLevel{level=l.level,width=l.width,height=l.height,saved=Read(compute,saved,l)});
-     if(i.material_link!=null)ObserveNativeLink(i,root,priv,nativePath,tr.material_link);
+     if(withLink){tr.phase="material_native";ObserveNativeLink(i,root,priv,nativePath,tr.material_link);}
      Resources.UnloadAsset(saved);
    }finally{
      if(started){
@@ -332,7 +351,7 @@ public static class MipImportValidation {
          var spec=i.levels[l.level];
          l.restored=Read(compute,restored,spec);
        }
-       if(i.material_link!=null&&tr.material_link!=null){
+       if(withLink&&tr.material_link!=null){
          tr.material_link.restored=ObserveLink(i,root,i.asset_path,false);
          if(tr.material_link.phase=="await_png_restore")tr.material_link.phase="complete";
        }
@@ -344,7 +363,7 @@ public static class MipImportValidation {
  static void AuthoredLifecycle(Item i,string priv,string root,ComputeShader compute,Receipt receipt){
    // Authored calibration only, before any original PNG or meta enters Assets.
    // Reuse the exact lifecycle implementation used for original assets.
-   Need(i.label=="calibration"&&i.width==8&&i.height==8&&i.format==10&&i.mips==4&&!i.srgb);
+   Need(i.label=="calibration"&&i.width==8&&i.height==8&&i.format==10&&i.mips==4&&!i.srgb&&!i.material_link_enabled);
    i.asset_path="Assets/GTSource/Authored/GTAuthored.png";
    i.png_file="authored-lifecycle.png.bytes";i.meta_file="authored-lifecycle.meta.bytes";
    i.source_sampler=new Sampler{filter_mode=0,aniso=1,mip_bias_bits=0,wrap_u=1,wrap_v=1,wrap_w=1};
@@ -379,6 +398,8 @@ public static class MipImportValidation {
      r.private_guard=true;
      var cfg=JsonUtility.FromJson<Input>(File.ReadAllText(Path.Combine(priv,"input.json")));
      Need(cfg!=null&&cfg.run_id==run&&cfg.items.Length==3&&cfg.calibration.Length==2);
+     foreach(var item in cfg.items)Need(OriginalLinkMode(item));
+     foreach(var item in cfg.calibration)Need(!OriginalLinkMode(item));
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");Need(compute!=null);
      r.phase="calibration";foreach(var item in cfg.calibration)r.calibration.Add(Observe(item,priv,compute,false));
      string root=Directory.GetParent(Application.dataPath).FullName;

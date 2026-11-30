@@ -164,6 +164,7 @@ def stage_material_links(a,cfg,source,selected,weights,mats,trace,sg):
         n=linked_materials.setdefault(dest,len(linked_materials))
         m=blob(path,"link-mat"+str(n),"Assets/GTLink/Materials/"+str(n)+".mat",dest[0],dest[1])
         fixed_name="link-fixed-"+label+".bytes";put(fixed_name,fixed)
+        item["material_link_enabled"]=True
         item["material_link"]=dict(m,property_name=name,uv_bits=[signed_binary32_transport(struct.unpack("<I",struct.pack("<f",x))[0]) for x in before[name][1]],
             fixed_blob=fixed_name,fixed_sha256=digest(fixed),shader_guid=sg[0],shader_file_id=sg[1])
     need(len(linked_materials) in (1,2,3),"material_link_population")
@@ -226,7 +227,7 @@ def stage(a,out):
     cfg=dict(run_id=a.run_id,items=[],calibration=[])
     for i,(fmt,srgb) in enumerate(((10,False),(12,True))):
         raw,row=calibration(fmt,srgb);name="cal%d.raw"%i
-        row.update(raw_file=name,raw_sha256=digest(raw));(a.private/name).write_bytes(raw);cfg["calibration"].append(row)
+        row.update(raw_file=name,raw_sha256=digest(raw),material_link_enabled=False);(a.private/name).write_bytes(raw);cfg["calibration"].append(row)
     for i,label in enumerate(CLASSES):
         key,t,(guid,anchor)=selected[label];path,meta=targets[guid]
         need(path.suffix.lower()==".png" and not path.is_symlink() and path.name not in (".","..") and "/" not in path.name and "\\" not in path.name,"png_target")
@@ -251,6 +252,7 @@ def stage(a,out):
             weighted_graphs=sum(freq[m] for m in weights[(key,28)])))
     linked_count=stage_material_links(a,cfg,source,selected,weights,mats,trace,sg)
     need(all(tx.sha_file(p)==s for p,s in resource_hashes.items()) and tx.file_snapshot(a.project,graphs)==mat_hashes,"original_export_unchanged")
+    validate_link_modes(cfg)
     dump(a.private/"input.json",cfg)
     out.update(status="PREPARED_ONLY",phase="complete",selected_routes=list(CLASSES),
         selected_top_mip_exact=3,selected_full_source_chains=3,source_assets_outside_unity_until_private_guard=True,
@@ -360,7 +362,7 @@ def sampler_fields(x,t):
     return {k:type(a.get(k)) is int and type(b.get(k)) is int and a[k]==b[k] for k in SAMPLER_FIELDS}
 
 def reason(exc):
-    allow=FAILURE_REASONS|{"material_link_transaction","material_link_phase_population","material_link_identity","material_link_saved_pointer","material_link_final_file_parity","material_pointer_input","material_pointer_byte","material_blob_alias","material_blob_extent","exported_dummy_shader_identity","selected_unique_material_owner","selected_material_native_id","selected_material_source_edge","selected_material_pointer","selected_material_slot_population","material_link_population","prior_saved_native_receipt"}
+    allow=FAILURE_REASONS|{"material_link_mode_population","material_link_calibration_mode","material_link_original_mode","material_link_blob_conflict","material_link_transaction","material_link_phase_population","material_link_identity","material_link_saved_pointer","material_link_final_file_parity","material_pointer_input","material_pointer_byte","material_blob_alias","material_blob_extent","exported_dummy_shader_identity","selected_unique_material_owner","selected_material_native_id","selected_material_source_edge","selected_material_pointer","selected_material_slot_population","material_link_population","prior_saved_native_receipt"}
     return str(exc) if isinstance(exc,Failure) and str(exc) in allow else "other_or_schema_failure"
 
 def transaction_diagnosis(x,base,t):
@@ -427,6 +429,7 @@ def verify_authored_lifecycle(cfg,r):
     x=cfg["calibration"][0]
     base=r["authored_transaction_base"];t=r["authored_transaction"]
     import re
+    need(x.get("material_link_enabled") is False and t.get("material_link_requested") is False,"material_link_calibration_mode")
     need(x["label"]==base["label"]==t["label"]=="calibration" and x["format"]==10 and
          x["width"]==x["height"]==8 and x["mips"]==4 and x["srgb"] is False,"authored_lifecycle_fixture")
     need(base["texture_importer"] is True and base["file_id"]==2800000 and
@@ -438,19 +441,48 @@ def verify_authored_lifecycle(cfg,r):
 
 def safe_checkpoint(t,labels):
     allowed=("start","verify_png_identity","delete_png","verify_png_files_absent","verify_png_existing_guid_absent",
-        "verify_png_object_absent","verify_deleted_guid_lookup","create_native","save_native","unload_generated_native",
+        "verify_png_object_absent","verify_deleted_guid_lookup","material_before_png","material_native","create_native","save_native","unload_generated_native",
         "rebind_native_guid","refresh_rebound_native","read_saved_native","complete")
     if type(t) is not dict or t.get("label") not in labels or t.get("phase") not in allowed or type(t.get("levels")) is not list or len(t["levels"])>15:
         return None
-    return dict(route=t["label"],phase=t["phase"],levels_observed=len(t["levels"]),
+    return dict(route=t["label"],phase=t["phase"],levels_observed=len(t["levels"]),material_link_requested=t.get("material_link_requested") is True,
         deleted_guid_lookup=t["deleted_guid_lookup"] if t.get("deleted_guid_lookup") in ("empty","cached_deleted_path","unexpected_path","unobserved") else "unobserved",
         **{k:t.get(k) is True for k in ("delete_returned_true","png_files_absent","existing_png_guid_absent","png_object_absent",
             "rollback_attempted","png_restored","meta_restored","restored_identity","existing_native_guid_absent_after_rollback")})
 
+def validate_link_modes(cfg):
+    need([x.get("label") for x in cfg["items"]]==list(CLASSES) and
+         [x.get("label") for x in cfg["calibration"]]==["calibration","calibration"],"material_link_mode_population")
+    for x in cfg["calibration"]:
+        need(x.get("material_link_enabled") is False and "material_link" not in x,"material_link_calibration_mode")
+    for x in cfg["items"]:
+        need(x.get("material_link_enabled") is True and type(x.get("material_link")) is dict and
+             type(x["material_link"].get("property_name")) is str and bool(x["material_link"]["property_name"]) and
+             len(x["material_link"].get("uv_bits",[]))==4,"material_link_original_mode")
+
+def link_file_diagnosis(project,mats):
+    expected={}
+    for m in mats:
+        p=m["asset_path"]
+        pair=(m["sha256"],m["meta_sha256"])
+        need(p not in expected or expected[p]==pair,"material_link_blob_conflict")
+        expected[p]=pair
+    present=exact=0
+    for name,(sha,meta_sha) in expected.items():
+        p=project/name;mp=p.with_name(p.name+".meta")
+        if p.is_file() and mp.is_file():
+            present+=1
+            exact+=int(digest(p.read_bytes())==sha and digest(mp.read_bytes())==meta_sha)
+    return dict(original_material_and_dummy_files_expected=len(expected),
+                original_material_and_dummy_files_present=present,
+                original_material_and_dummy_files_exact_after=exact,
+                material_link_final_file_parity=present==exact==len(expected))
+
 def link_diagnosis(x,t):
-    r=t.get("material_link",{})
+    r=t.get("material_link") or {}
+    if type(r) is not dict:r={}
     phases=("before","uncorrected","corrected","restored")
-    result=dict(route=x["label"],phase_complete=r.get("phase")=="complete",one_byte_verified=r.get("one_byte_verified") is True,
+    result=dict(route=x["label"],link_requested=t.get("material_link_requested") is True,phase=r.get("phase") if r.get("phase") in ("start","baseline_png","uncorrected_native","corrected_native","await_png_restore","complete") else "unobserved",phase_complete=r.get("phase")=="complete",one_byte_verified=r.get("one_byte_verified") is True,
                 material_file_rollback=r.get("material_file_rollback") is True,observations={})
     for phase in phases:
         q=r.get(phase)
@@ -463,7 +495,7 @@ def link_diagnosis(x,t):
 
 def verify_material_link(x,t):
     q=link_diagnosis(x,t)
-    need(q["phase_complete"] and q["one_byte_verified"] and q["material_file_rollback"],"material_link_transaction")
+    need(x.get("material_link_enabled") is True and q["link_requested"] and q["phase_complete"] and q["one_byte_verified"] and q["material_file_rollback"],"material_link_transaction")
     obs=q["observations"];need(set(obs)=={"before","uncorrected","corrected","restored"},"material_link_phase_population")
     for k,v in obs.items():
         need(v["entries"]==1 and all(v[z] for z in ("material_identity","shader_identity","material_file_exact","meta_exact","saved_uv_exact")),"material_link_identity")
@@ -494,12 +526,13 @@ def verify(a,out):
     state=private_receipt_state(a.private,a.run_id);out.update(state)
     need(state["receipt_readiness"]=="ready_for_receipt_validation",state["receipt_readiness"])
     cfg=json.loads((a.private/"input.json").read_text())
+    validate_link_modes(cfg)
     r=json.loads((a.private/"receipt.json").read_text())
     need(cfg["run_id"]==a.run_id and r.get("run_id")==a.run_id,"run_identity")
     if r.get("phase") in ("start","environment","guard","calibration","authored_lifecycle","stage","compare","native_transaction","complete"):
         out["editor_phase"]=r["phase"]
-    if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException",
-            "FileNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException"):
+    if r.get("failure_category") in ("InvalidOperationException","ArgumentException","ArgumentNullException","ArgumentOutOfRangeException","IOException",
+            "FileNotFoundException","DirectoryNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException","MissingReferenceException","IndexOutOfRangeException"):
         out["editor_failure_category"]=r["failure_category"]
     authored=safe_checkpoint(r.get("authored_transaction"),("calibration",))
     if authored is not None:out["authored_lifecycle_checkpoint"]=authored
@@ -514,12 +547,7 @@ def verify(a,out):
             and digest(p.read_bytes())==x["png_sha256"] and digest(p.with_name(p.name+".meta").read_bytes())==x["meta_sha256"])
     out["original_png_meta_file_parity_after_rollback"]=sum(unchanged)
     mats=[x["material_link"] for x in cfg["items"]]+[cfg["link_shader"]]
-    link_files=set()
-    for m in mats:
-        p=a.unity_project/m["asset_path"];mp=p.with_name(p.name+".meta")
-        need(p.is_file() and mp.is_file() and digest(p.read_bytes())==m["sha256"] and digest(mp.read_bytes())==m["meta_sha256"],"material_link_final_file_parity")
-        link_files.add(m["asset_path"])
-    out["original_material_and_dummy_files_exact_after"]=len(link_files)
+    out.update(link_file_diagnosis(a.unity_project,mats))
     out["material_link_diagnoses"]=[link_diagnosis(x,t) for x,t in zip(cfg["items"],r.get("transactions",[])) if t.get("label")==x["label"]]
     if r.get("status")=="OBSERVED" and a.exit_code==0:
         base=r.get("authored_transaction_base");t=r.get("authored_transaction")
@@ -534,7 +562,9 @@ def verify(a,out):
                 t["snapshot_proof"]=snapshot_proof(a.private,t)
                 diagnostics.append(transaction_diagnosis(x,base,t))
         out["native_transaction_diagnoses"]=diagnostics
-    out.update(evaluate(cfg,r,unchanged,a.exit_code))
+    result=evaluate(cfg,r,unchanged,a.exit_code)
+    need(out["material_link_final_file_parity"],"material_link_final_file_parity")
+    out.update(result)
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
     for name in ("original","manifest","project","w1","b02","renderer-trace","plan","resource-plan","unity-project","private","out"):

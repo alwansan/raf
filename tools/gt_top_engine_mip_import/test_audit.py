@@ -179,9 +179,9 @@ class Controls(unittest.TestCase):
     def material_link_fixture(self):
         obs=dict(pointer="expected",runtime_pointer="expected",entries=1,material_identity=True,shader_identity=True,
                  material_file_exact=True,meta_exact=True,saved_uv_exact=True,property_declared=True)
-        t=dict(material_link=dict(phase="complete",one_byte_verified=True,material_file_rollback=True,
+        t=dict(material_link_requested=True,material_link=dict(phase="complete",one_byte_verified=True,material_file_rollback=True,
              before=dict(obs),uncorrected=dict(obs,pointer="missing",runtime_pointer="missing"),corrected=dict(obs),restored=dict(obs)))
-        return dict(label="bc1_color",weighted_graphs=11),t
+        return dict(label="bc1_color",weighted_graphs=11,material_link_enabled=True),t
     def test_material_link_expected_and_missing_negative(self):
         x,t=self.material_link_fixture()
         self.assertTrue(a.verify_material_link(x,t)["accepted"])
@@ -199,4 +199,29 @@ class Controls(unittest.TestCase):
         x,t=self.material_link_fixture();t["material_link"]["corrected"]["guid"]="private"
         q=a.link_diagnosis(x,t)
         self.assertNotIn("guid",q["observations"]["corrected"])
+    def test_explicit_link_modes(self):
+        cfg=dict(items=[dict(label=k,material_link_enabled=True,material_link=dict(property_name="_Authored",uv_bits=[0]*4)) for k in a.CLASSES],
+                 calibration=[dict(label="calibration",material_link_enabled=False) for _ in range(2)])
+        a.validate_link_modes(cfg)
+        cfg["calibration"][0]["material_link"]={}
+        with self.assertRaisesRegex(a.Failure,"material_link_calibration_mode"):a.validate_link_modes(cfg)
+        del cfg["calibration"][0]["material_link"];cfg["items"][0]["material_link_enabled"]=False
+        with self.assertRaisesRegex(a.Failure,"material_link_original_mode"):a.validate_link_modes(cfg)
+    def test_material_link_requires_explicit_request(self):
+        x,t=self.material_link_fixture();t["material_link_requested"]=False
+        with self.assertRaisesRegex(a.Failure,"material_link_transaction"):a.verify_material_link(x,t)
+    def test_missing_material_files_diagnostic_not_early_exception(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            p=Path(d);m=dict(asset_path="synthetic.mat",sha256=a.digest(b"m"),meta_sha256=a.digest(b"meta"))
+            q=a.link_file_diagnosis(p,[m,m])
+            self.assertEqual(q["original_material_and_dummy_files_expected"],1)
+            self.assertEqual(q["original_material_and_dummy_files_present"],0)
+            self.assertFalse(q["material_link_final_file_parity"])
+            (p/"synthetic.mat").write_bytes(b"m");(p/"synthetic.mat.meta").write_bytes(b"meta")
+            self.assertTrue(a.link_file_diagnosis(p,[m,m])["material_link_final_file_parity"])
+    def test_missing_link_observation_safe(self):
+        q=a.link_diagnosis(dict(label="bc1_color"),dict(material_link=None))
+        self.assertFalse(q["link_requested"]);self.assertEqual(q["observations"],{})
 if __name__=="__main__":unittest.main()
