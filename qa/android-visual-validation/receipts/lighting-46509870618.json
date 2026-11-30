@@ -1,0 +1,79 @@
+{
+  "classification": "AUTHORED_GLES_LIGHT_NORMAL_EXPLICIT_SRGB_DEPTH_PASS",
+  "run_id": 46509870618,
+  "job_id": 142169970803,
+  "head": "16faa2074158078487b9bc4e0365d1dcdd752d19",
+  "artifact_id": 15423361062,
+  "artifact_sha256": "db220cc18145afa1066e9d3aaa9e39acf797912fc49f3dca95fdb7b3e936b541",
+  "apk_sha256": "a3709546583467a76182ec114b82e53537dbea6d89904b43f69fdbed9a4032ea",
+  "workflow_conclusion": "success",
+  "phase": "passed",
+  "host_arch": "x86_64",
+  "guest_abi": "x86_64",
+  "app_process_arch": "x86_64",
+  "app_process_64bit": true,
+  "apk_native_abi": null,
+  "api": 35,
+  "image_revision": 9,
+  "emulator": "37.3.10.0 build 16970787",
+  "kvm": "usable",
+  "gles_renderer": "Android Emulator OpenGL ES Translator (Google SwiftShader)",
+  "gles_version": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "viewport": [
+    320,
+    640
+  ],
+  "depth_bits": 24,
+  "frames": 6,
+  "relaunches": 2,
+  "gl_exact_rgba": 192,
+  "screenshot_roi_exact": 9408,
+  "max_channel_error": 0,
+  "changed_target_regions": [
+    0,
+    1
+  ],
+  "full_screenshot_changed_pixels_per_repeat": 12800,
+  "full_screenshot_rollback_exact": true,
+  "full_screenshot_relaunch_exact": true,
+  "independent_raw_png_roi_verified": true,
+  "errors": 0,
+  "example_rgb": {
+    "ambient": [
+      40,
+      28,
+      16
+    ],
+    "lit_forward": [
+      160,
+      112,
+      64
+    ],
+    "lit_tilted": [
+      136,
+      95,
+      54
+    ],
+    "code_space_half": [
+      80,
+      56,
+      32
+    ],
+    "explicit_srgb_linear_half": [
+      116,
+      80,
+      44
+    ],
+    "depth_enabled_near": [
+      32,
+      192,
+      80
+    ],
+    "depth_disabled_far": [
+      224,
+      80,
+      32
+    ]
+  },
+  "scope": "authored GLES normal texture, explicit shader transfer function and actual depth test only; not actual cast shadows, tangent space/DXT5nm, sRGB import or native surface color management, Vulkan, ARM64 or original RAFT restoration"
+}
