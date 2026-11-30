@@ -4,6 +4,8 @@ using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -11,8 +13,11 @@ using UnityEngine.Rendering;
 public static class MipImportValidation {
  [Serializable] public struct Point { public int x,y; }
  [Serializable] public class Level { public int level,width,height; public Point[] points; }
+ [Serializable] public class Sampler {
+   public int filter_mode,aniso,mip_bias_bits,wrap_u,wrap_v,wrap_w;
+ }
  [Serializable] public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;
-   public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; }
+   public int format,width,height,mips; public bool srgb; public long file_id; public Level[] levels; public Sampler source_sampler; }
  [Serializable] public class Input {public string run_id;public Item[] items,calibration;}
  [Serializable] public class Samples {public int level,width,height;public float[] native,imported;}
  [Serializable] public class Row {
@@ -21,10 +26,21 @@ public static class MipImportValidation {
    public bool native_srgb,imported_srgb,texture_importer,mipmap_enabled;
    public List<Samples> levels=new List<Samples>();
  }
+ [Serializable] public class SavedLevel {
+   public int level,width,height; public float[] saved,restored;
+ }
+ [Serializable] public class Transaction {
+   public string label,raw_sha256,guid,phase="start";
+   public long file_id;
+   public int width,height,mips,format;
+   public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path;
+   public List<SavedLevel> levels=new List<SavedLevel>();
+ }
  [Serializable] public class Receipt {
    public string status="INCONCLUSIVE",phase="start",run_id,backend,unity_version,color_space,failure_category;
    public bool private_guard;
    public List<Row> items=new List<Row>(),calibration=new List<Row>();
+   public List<Transaction> transactions=new List<Transaction>();
  }
  static void Need(bool x){if(!x)throw new InvalidOperationException("GT Mip Import");}
  static string Arg(string name){var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,name);return i>=0&&i+1<args.Length?args[i+1]:"";}
@@ -85,6 +101,107 @@ public static class MipImportValidation {
      return r;
    }finally{UnityEngine.Object.DestroyImmediate(t);}
  }
+ static int Bits(float x){return BitConverter.ToInt32(BitConverter.GetBytes(x),0);}
+ static float FloatBits(int x){return BitConverter.ToSingle(BitConverter.GetBytes(x),0);}
+ static void ApplySampler(Texture2D t,Sampler s){
+   Need(s!=null&&s.filter_mode>=0&&s.filter_mode<=2&&s.aniso>=0&&s.aniso<=16&&
+        s.wrap_u>=0&&s.wrap_u<=3&&s.wrap_v>=0&&s.wrap_v<=3&&s.wrap_w>=0&&s.wrap_w<=3);
+   float bias=FloatBits(s.mip_bias_bits);Need(!float.IsNaN(bias)&&!float.IsInfinity(bias));
+   t.filterMode=(FilterMode)s.filter_mode;t.anisoLevel=s.aniso;t.mipMapBias=bias;
+   t.wrapModeU=(TextureWrapMode)s.wrap_u;t.wrapModeV=(TextureWrapMode)s.wrap_v;t.wrapModeW=(TextureWrapMode)s.wrap_w;
+ }
+ static bool SamplerEqual(Texture2D t,Sampler s){
+   return (int)t.filterMode==s.filter_mode&&t.anisoLevel==s.aniso&&Bits(t.mipMapBias)==s.mip_bias_bits&&
+     (int)t.wrapModeU==s.wrap_u&&(int)t.wrapModeV==s.wrap_v&&(int)t.wrapModeW==s.wrap_w;
+ }
+ static Texture2D LoadIdentity(string path,Item i){
+   var t=AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+   Need(t!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t,out string g,out long id)&&g==i.guid&&id==i.file_id);
+   Need(AssetDatabase.GUIDToAssetPath(i.guid)==path);
+   return t;
+ }
+ static void SwapGeneratedMetaGuid(string path,string oldGuid,string wanted){
+   // Only generated NativeFormatImporter meta may be edited. Source PNG
+   // and meta are copied byte-for-byte back during rollback.
+   Need(Regex.IsMatch(oldGuid,"^[0-9a-f]{32}$")&&Regex.IsMatch(wanted,"^[0-9a-f]{32}$")&&oldGuid!=wanted);
+   string text=File.ReadAllText(path);
+   Need(Regex.Matches(text,@"(?m)^guid: [0-9a-f]{32}\r?$").Count==1&&
+        Regex.Matches(text,@"(?m)^NativeFormatImporter:\s*$").Count==1);
+   string tag="guid: "+oldGuid;Need(text.Contains(tag));
+   string next=text.Replace(tag,"guid: "+wanted);Need(next!=text&&next.Length==text.Length);
+   File.WriteAllText(path,next,new UTF8Encoding(false));
+ }
+ static void NativeTransaction(Item i,string priv,string root,ComputeShader compute,Transaction tr){
+   string png=Path.Combine(root,i.asset_path),nativePath=Path.ChangeExtension(i.asset_path,".asset").Replace('\\','/');
+   string native=Path.Combine(root,nativePath);
+   Need(File.Exists(png)&&File.Exists(png+".meta")&&!File.Exists(native)&&!File.Exists(native+".meta"));
+   var pngBytes=File.ReadAllBytes(Path.Combine(priv,i.png_file));var metaBytes=File.ReadAllBytes(Path.Combine(priv,i.meta_file));
+   Need(Sha(File.ReadAllBytes(png))==Sha(pngBytes)&&Sha(File.ReadAllBytes(png+".meta"))==Sha(metaBytes));
+   var raw=File.ReadAllBytes(Path.Combine(priv,i.raw_file));Need(Sha(raw)==i.raw_sha256);
+   bool started=false;
+   Texture2D created=null;
+   try{
+     tr.phase="remove_png";Need(LoadIdentity(i.asset_path,i)!=null);
+     started=true;
+     Need(AssetDatabase.DeleteAsset(i.asset_path));
+     AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+     Need(String.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(i.guid))&&!File.Exists(png)&&!File.Exists(png+".meta"));
+     tr.phase="create_native";
+     created=new Texture2D(i.width,i.height,(TextureFormat)i.format,i.mips,!i.srgb);
+     created.name=Path.GetFileNameWithoutExtension(i.asset_path);
+     created.LoadRawTextureData(raw);ApplySampler(created,i.source_sampler);created.Apply(false,false);
+     Need(Sha(created.GetRawTextureData<byte>().ToArray())==i.raw_sha256);
+     AssetDatabase.CreateAsset(created,nativePath);AssetDatabase.SaveAssets();
+     string generated=AssetDatabase.AssetPathToGUID(nativePath);
+     Need(File.Exists(native)&&File.Exists(native+".meta")&&generated!=i.guid);
+     // Explicit unload and import after meta identity change. No two live
+     // files with the source GUID; verify the observed imported local ID.
+     Resources.UnloadAsset(created);created=null;
+     tr.phase="rebind_native_guid";
+     SwapGeneratedMetaGuid(native+".meta",generated,i.guid);
+     AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+     AssetDatabase.ImportAsset(nativePath,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+     tr.phase="read_saved_native";
+     var saved=LoadIdentity(nativePath,i);
+     Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(saved,out string g,out long id));
+     tr.guid=g;tr.file_id=id;tr.source_guid_only_one_path=AssetDatabase.GUIDToAssetPath(i.guid)==nativePath&&!File.Exists(png)&&!File.Exists(png+".meta");
+     var imp=AssetImporter.GetAtPath(nativePath);
+     tr.native_importer=imp!=null&&imp.GetType().FullName=="UnityEditor.NativeFormatImporter";
+     tr.width=saved.width;tr.height=saved.height;tr.mips=saved.mipmapCount;tr.format=(int)saved.format;
+     tr.srgb=GraphicsFormatUtility.IsSRGBFormat(saved.graphicsFormat);tr.readable=saved.isReadable;
+     tr.source_sampler_exact=SamplerEqual(saved,i.source_sampler);
+     Need(tr.readable);
+     tr.raw_sha256=Sha(saved.GetRawTextureData<byte>().ToArray());
+     foreach(var l in i.levels)tr.levels.Add(new SavedLevel{level=l.level,width=l.width,height=l.height,saved=Read(compute,saved,l)});
+     Resources.UnloadAsset(saved);
+   }finally{
+     if(started){
+       tr.phase="rollback";
+       if(File.Exists(native)||File.Exists(native+".meta")){
+         // AssetDatabase may still know a previous generated GUID after a
+         // failure, so remove only the two known disposable native files.
+         if(File.Exists(native))File.Delete(native);
+         if(File.Exists(native+".meta"))File.Delete(native+".meta");
+       }
+       if(!File.Exists(png))File.WriteAllBytes(png,pngBytes);
+       if(!File.Exists(png+".meta"))File.WriteAllBytes(png+".meta",metaBytes);
+       AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+       AssetDatabase.ImportAsset(i.asset_path,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+       tr.png_restored=Sha(File.ReadAllBytes(png))==Sha(pngBytes);
+       tr.meta_restored=Sha(File.ReadAllBytes(png+".meta"))==Sha(metaBytes);
+       tr.native_removed=!File.Exists(native)&&!File.Exists(native+".meta");
+       var restored=LoadIdentity(i.asset_path,i);
+       tr.restored_identity=AssetImporter.GetAtPath(i.asset_path) is TextureImporter;
+       Need(tr.png_restored&&tr.meta_restored&&tr.native_removed&&tr.restored_identity);
+       foreach(var l in tr.levels){
+         var spec=i.levels[l.level];
+         l.restored=Read(compute,restored,spec);
+       }
+     }
+     if(created!=null&&!EditorUtility.IsPersistent(created))UnityEngine.Object.DestroyImmediate(created);
+   }
+   tr.phase="complete";
+ }
  public static void Run(){
    string priv=Arg("-gtMipPrivate"),run=Arg("-gtMipRunId");int code=2;
    var r=new Receipt{run_id=run,backend=SystemInfo.graphicsDeviceType.ToString(),unity_version=Application.unityVersion,color_space=QualitySettings.activeColorSpace.ToString()};
@@ -100,6 +217,11 @@ public static class MipImportValidation {
      foreach(var item in cfg.items)Stage(item,root,priv);
      AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      r.phase="compare";foreach(var item in cfg.items)r.items.Add(Observe(item,priv,compute,true));
+     r.phase="native_transaction";
+     foreach(var item in cfg.items){
+       var tr=new Transaction{label=item.label};r.transactions.Add(tr);
+       NativeTransaction(item,priv,root,compute,tr);
+     }
      r.status="OBSERVED";r.phase="complete";code=0;
    }catch(Exception e){r.failure_category=e.GetType().Name;}
    try{File.WriteAllText(Path.Combine(priv,"receipt.json"),JsonUtility.ToJson(r,true)+"\n");}catch{code=2;}

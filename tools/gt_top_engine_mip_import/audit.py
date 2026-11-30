@@ -11,6 +11,7 @@ from pathlib import Path
 from tools.gt_top_engine_cohort_payload import mip_census as mip
 
 STATUS="OBSERVED_SELECTED_NATIVE_PNG_MIP_READBACK"
+TRANSACTION_STATUS="OBSERVED_SAVED_NATIVE_TEXTURE2D_REVERSIBLE_TRANSACTION"
 CLASSES=("bc1_color","bc3_color","bc3_normal")
 LIMIT=4096
 class Failure(ValueError):pass
@@ -76,6 +77,20 @@ def prior():
     need(p["run"]==46361422211 and p["head"]=="8b659308fb2bd1daff3aa7d0b78cae224ac13721" and p["artifact_digest_independently_verified"] is True
         and p["all_source_chain_byte_extents_verified"] is True and p["source_texture2d"]==124
         and p["metrics"]["decoded_lower_mips"]==1254 and p["export_lower_mip_equivalence_verified"] is False,"prior_mip_receipt")
+def transaction_prior():
+    p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46364675109.json").read_text())
+    need(p["run"]==46364675109 and p["head"]=="8402f9a5311655d81da213c2b553fad639be1277"
+         and p["artifact_digest_independently_verified"] is True and p["exact_source_native_raw_and_oracle_routes"]==3
+         and p["lower_sample_pixels"]==1215 and p["lower_different_pixels"]==647
+         and p["top_different_pixels"]==0 and p["white_mesh_repair_verified"] is False,"prior_import_difference_receipt")
+
+def source_sampler(tree):
+    from scripts.gt_native_texture_route_sampler import proof
+    values=proof(tree).values
+    # The existing typed sampler proof uses binary32 bits for mip bias.
+    return dict(filter_mode=values[0],aniso=values[1],mip_bias_bits=values[2],
+                wrap_u=values[3],wrap_v=values[4],wrap_w=values[5])
+
 def stage(a,out):
     from tools.gt_top_engine_cohort_payload import audit as payload
     from tools.gt_top_engine_projected_cohort import audit as cohort
@@ -83,7 +98,7 @@ def stage(a,out):
     from tools.gt_top_original_renderer import probe as graph
     from tools.gt_top_resource_closure import probe as resources,prestage
     from scripts import gt_particle108_source_pixel_parity as pixels
-    prior();payload.history()
+    prior();transaction_prior();payload.history()
     need(not a.unity_project.exists() and not a.private.exists(),"fresh_private_stage")
     plan=json.loads(a.plan.read_text());rp=json.loads(a.resource_plan.read_text());shader=tuple(plan["shader"])
     source,objects,weights,freq=payload.source_population(a,shader)
@@ -154,12 +169,13 @@ def stage(a,out):
             raw_file=raw_name,raw_sha256=digest(raw),png_file=png_name,meta_file=meta_name,
             png_sha256=digest(png),meta_sha256=digest(metabytes),asset_path="Assets/GTSource/%d/"%i+path.name,
             guid=guid,file_id=anchor,levels=reference(raw,w,h,n,fmt),
+            source_sampler=source_sampler(t),
             weighted_graphs=sum(freq[m] for m in weights[(key,28)])))
     need(all(tx.sha_file(p)==s for p,s in resource_hashes.items()) and tx.file_snapshot(a.project,graphs)==mat_hashes,"original_export_unchanged")
     dump(a.private/"input.json",cfg)
     out.update(status="PREPARED_ONLY",phase="complete",selected_routes=list(CLASSES),
         selected_top_mip_exact=3,selected_full_source_chains=3,source_assets_outside_unity_until_private_guard=True,
-        original_export_files_unchanged=True)
+        original_export_files_unchanged=True,planned_reversible_native_transactions=3)
 def check_native(expected,actual):
     need(actual["raw_sha256"]==expected["raw_sha256"] and actual["native_width"]==expected["width"]
         and actual["native_height"]==expected["height"] and actual["native_mips"]==expected["mips"]
@@ -201,11 +217,51 @@ def evaluate(cfg,r,unchanged,code):
                 if k=="lower":row["lower_compared_levels"]+=1;row["lower_levels_with_differences"]+=int(d>0)
         rows.append(row)
     need(any(x["lower_compared_levels"]>0 for x in rows),"no_accepted_lower_comparison")
-    return dict(status=STATUS,phase="complete",calibration_pixels=cal,routes=rows,
+    txrows=verify_transactions(cfg,r,unchanged)
+    return dict(status=TRANSACTION_STATUS,phase="complete",calibration_pixels=cal,routes=rows,
+        native_transactions=txrows,all_saved_native_transactions_verified=True,
+        all_three_exact_raw_chains_restored_in_disposable_native_assets=True,
+        original_png_rollback_verified=True,original_material_pointer_conversion_verified=False,
+        original_readability_policy_restored=False,
         exact_source_native_raw_and_oracle_routes=sum(x["native_oracle_mismatch_channels"]==0 for x in rows),
         all_imported_asset_meta_unchanged=all(unchanged),normal_vector_equivalence_verified=False,
         original_shader_verified=False,original_game_runtime_verified=False,white_mesh_repair_verified=False,
         original_identifiers_exported=False,original_pixels_or_payloads_exported=False,android_device=False,production=False,XAPK=False)
+def exact_samples(a,b):
+    need(type(a) is list and type(b) is list and len(a)==len(b)>0 and len(a)%4==0,"transaction_sample_population")
+    need(all(type(x) in (int,float) and math.isfinite(x) for x in [*a,*b]),"transaction_nonfinite_sample")
+    return all(x==y for x,y in zip(a,b,strict=True))
+
+def verify_transactions(cfg,r,unchanged):
+    need(len(unchanged)==3 and all(x is True for x in unchanged),"original_png_meta_not_restored")
+    txs=r.get("transactions",[])
+    need([x.get("label") for x in txs]==list(CLASSES),"native_transaction_population")
+    rows=[]
+    for x,base,t in zip(cfg["items"],r["items"],txs,strict=True):
+        need(t["phase"]=="complete" and t["guid"]==x["guid"] and t["file_id"]==x["file_id"]
+             and t["raw_sha256"]==x["raw_sha256"],"native_transaction_identity")
+        need((t["width"],t["height"],t["mips"],t["format"],t["srgb"])==
+             (x["width"],x["height"],x["mips"],x["format"],x["srgb"]),"native_transaction_descriptor")
+        need(all(t.get(k) is True for k in ("native_importer","readable","source_sampler_exact","png_restored",
+              "meta_restored","native_removed","restored_identity","source_guid_only_one_path")),"native_transaction_gate")
+        need(len(t["levels"])==len(base["levels"])==len(x["levels"]),"native_transaction_level_population")
+        count=0;lower=0;fixed=0
+        for er,br,tr in zip(x["levels"],base["levels"],t["levels"],strict=True):
+            need((er["level"],er["width"],er["height"])==(br["level"],br["width"],br["height"])==
+                 (tr["level"],tr["width"],tr["height"]),"native_transaction_level_identity")
+            need(raw_match(tr["saved"],er["expected"],x["srgb"])==[0,0,0,0],"saved_native_source_oracle")
+            need(exact_samples(br["native"],tr["saved"]),"saved_native_gpu_drift")
+            need(exact_samples(br["imported"],tr["restored"]),"rollback_imported_gpu_drift")
+            n=len(tr["saved"])//4;count+=n
+            if er["level"]:
+                lower+=n;fixed+=diff(br["native"],br["imported"])[0]
+        need(lower>0 and fixed>0,"native_transaction_nonvacuous")
+        rows.append(dict(route=x["label"],source_mips=x["mips"],native_exact_raw_payload=True,
+            native_guid_file_id_exact=True,source_sampler_exact=True,source_native_gpu_exact_samples=count,
+            lower_samples=lower,lower_preexisting_different_samples=fixed,lower_after_native_different_samples=0,
+            original_png_meta_and_gpu_restored=True,native_asset_removed_after_test=True,temporary_readable=True))
+    return rows
+
 def private_receipt_state(private,run_id):
     # Publish only run-bound presence facts, never marker/log/input contents.
     input_present=(private/"input.json").is_file()
@@ -231,7 +287,7 @@ def verify(a,out):
     cfg=json.loads((a.private/"input.json").read_text())
     r=json.loads((a.private/"receipt.json").read_text())
     need(cfg["run_id"]==a.run_id and r.get("run_id")==a.run_id,"run_identity")
-    if r.get("phase") in ("start","environment","guard","calibration","stage","compare","complete"):
+    if r.get("phase") in ("start","environment","guard","calibration","stage","compare","native_transaction","complete"):
         out["editor_phase"]=r["phase"]
     if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException",
             "FileNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException"):
@@ -252,5 +308,5 @@ def main():
     try:(stage if a.mode=="stage" else verify)(a,out)
     except Exception as exc:out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__)
     dump(a.out,out);print("GT_TOP_MIP_IMPORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"] in ("PREPARED_ONLY",STATUS) else 2
+    return 0 if out["status"] in ("PREPARED_ONLY",TRANSACTION_STATUS) else 2
 if __name__=="__main__":raise SystemExit(main())

@@ -70,4 +70,41 @@ class Controls(unittest.TestCase):
             self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"editor_receipt_missing")
             (p/"receipt.json").write_text("{}")
             self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"ready_for_receipt_validation")
+    def test_exact_transaction_sample_controls(self):
+        self.assertTrue(a.exact_samples([0,0,0,1],[0,0,0,1]))
+        self.assertFalse(a.exact_samples([0,0,0,1],[0,0,0,.999]))
+        with self.assertRaises(a.Failure):a.exact_samples([float("nan"),0,0,1],[0,0,0,1])
+        with self.assertRaises(a.Failure):a.exact_samples([],[])
+    def fixture_transactions(self):
+        x=[];rows=[];trs=[]
+        for label in a.CLASSES:
+            base=[0,0,0,1];changed=[1,0,0,1]
+            levels=[dict(level=0,width=2,height=2,expected=[0,0,0,255]),dict(level=1,width=1,height=1,expected=[0,0,0,255])]
+            x.append(dict(label=label,guid="1"*32,file_id=2800000,raw_sha256="raw",width=2,height=2,mips=2,format=10,srgb=False,levels=levels))
+            rows.append(dict(label=label,levels=[dict(level=k,width=2-k,height=2-k,native=base,imported=changed if k else base) for k in range(2)]))
+            t=dict(label=label,phase="complete",guid="1"*32,file_id=2800000,raw_sha256="raw",width=2,height=2,mips=2,format=10,srgb=False,
+              levels=[dict(level=k,width=2-k,height=2-k,saved=base,restored=changed if k else base) for k in range(2)])
+            t.update({k:True for k in ("native_importer","readable","source_sampler_exact","png_restored","meta_restored","native_removed","restored_identity","source_guid_only_one_path")})
+            trs.append(t)
+        return dict(items=x),dict(items=rows,transactions=trs)
+    def test_complete_native_transaction(self):
+        x,r=self.fixture_transactions()
+        q=a.verify_transactions(x,r,[True]*3)
+        self.assertEqual(len(q),3)
+        self.assertTrue(all(z["lower_preexisting_different_samples"]==1 and z["lower_after_native_different_samples"]==0 for z in q))
+    def test_transaction_rejects_wrong_fileid(self):
+        x,r=self.fixture_transactions();r["transactions"][0]["file_id"]=2800001
+        with self.assertRaisesRegex(a.Failure,"native_transaction_identity"):a.verify_transactions(x,r,[True]*3)
+    def test_transaction_rejects_raw_and_sampler_drift(self):
+        for key,val,reason in (("raw_sha256","other","native_transaction_identity"),("source_sampler_exact",False,"native_transaction_gate")):
+            x,r=self.fixture_transactions();r["transactions"][1][key]=val
+            with self.assertRaisesRegex(a.Failure,reason):a.verify_transactions(x,r,[True]*3)
+    def test_transaction_rejects_rollback_sample_and_file_drift(self):
+        x,r=self.fixture_transactions()
+        r["transactions"][0]["levels"][1]["restored"]=[0,0,0,1]
+        with self.assertRaisesRegex(a.Failure,"rollback_imported_gpu_drift"):a.verify_transactions(x,r,[True]*3)
+        with self.assertRaisesRegex(a.Failure,"original_png_meta_not_restored"):a.verify_transactions(x,r,[True,False,True])
+    def test_transaction_rejects_native_gpu_drift(self):
+        x,r=self.fixture_transactions();r["transactions"][2]["levels"][1]["saved"]=[.001,0,0,1]
+        with self.assertRaisesRegex(a.Failure,"saved_native_gpu_drift"):a.verify_transactions(x,r,[True]*3)
 if __name__=="__main__":unittest.main()
