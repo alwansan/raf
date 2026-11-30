@@ -33,7 +33,7 @@ public static class MipImportValidation {
    public string label,raw_sha256,guid,phase="start";
    public long file_id;
    public int width,height,mips,format;
-   public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path;
+   public bool srgb,native_importer,readable,source_sampler_exact,png_restored,meta_restored,native_removed,restored_identity,source_guid_only_one_path,rollback_attempted;
    public List<SavedLevel> levels=new List<SavedLevel>();
  }
  [Serializable] public class Receipt {
@@ -176,7 +176,7 @@ public static class MipImportValidation {
      Resources.UnloadAsset(saved);
    }finally{
      if(started){
-       tr.phase="rollback";
+       tr.rollback_attempted=true;
        if(File.Exists(native)||File.Exists(native+".meta")){
          // AssetDatabase may still know a previous generated GUID after a
          // failure, so remove only the two known disposable native files.

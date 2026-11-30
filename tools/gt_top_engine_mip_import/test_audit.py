@@ -70,6 +70,12 @@ class Controls(unittest.TestCase):
             self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"editor_receipt_missing")
             (p/"receipt.json").write_text("{}")
             self.assertEqual(a.private_receipt_state(p,"123-1")["receipt_readiness"],"ready_for_receipt_validation")
+    def test_signed_binary32_bias_transport(self):
+        self.assertEqual(a.signed_binary32_transport(0),0)
+        self.assertEqual(a.signed_binary32_transport(0x3f800000),1065353216)
+        self.assertEqual(a.signed_binary32_transport(0xbf800000),-1082130432)
+        self.assertEqual(a.signed_binary32_transport(0x80000000),-2147483648)
+        with self.assertRaises(a.Failure):a.signed_binary32_transport(2**32)
     def test_exact_transaction_sample_controls(self):
         self.assertTrue(a.exact_samples([0,0,0,1],[0,0,0,1]))
         self.assertFalse(a.exact_samples([0,0,0,1],[0,0,0,.999]))

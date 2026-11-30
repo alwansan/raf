@@ -84,11 +84,15 @@ def transaction_prior():
          and p["lower_sample_pixels"]==1215 and p["lower_different_pixels"]==647
          and p["top_different_pixels"]==0 and p["white_mesh_repair_verified"] is False,"prior_import_difference_receipt")
 
+def signed_binary32_transport(bits):
+    need(type(bits) is int and 0<=bits<2**32,"source_sampler_bias_bits")
+    return bits if bits<2**31 else bits-2**32
+
 def source_sampler(tree):
     from scripts.gt_native_texture_route_sampler import proof
     values=proof(tree).values
     # The existing typed sampler proof uses binary32 bits for mip bias.
-    return dict(filter_mode=values[0],aniso=values[1],mip_bias_bits=values[2],
+    return dict(filter_mode=values[0],aniso=values[1],mip_bias_bits=signed_binary32_transport(values[2]),
                 wrap_u=values[3],wrap_v=values[4],wrap_w=values[5])
 
 def stage(a,out):
@@ -292,6 +296,14 @@ def verify(a,out):
     if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException",
             "FileNotFoundException","UnauthorizedAccessException","UnityException","NullReferenceException"):
         out["editor_failure_category"]=r["failure_category"]
+    if type(r.get("transactions")) is list:
+        allowed=("start","remove_png","create_native","rebind_native_guid","read_saved_native","complete")
+        out["native_transaction_checkpoints"]=[dict(route=t["label"],phase=t["phase"],
+            rollback_attempted=t.get("rollback_attempted") is True,
+            rollback_png_meta_observed=t.get("png_restored") is True and t.get("meta_restored") is True,
+            levels_observed=len(t.get("levels",[])))
+            for t in r["transactions"][:3] if type(t) is dict and t.get("label") in CLASSES and t.get("phase") in allowed
+            and type(t.get("levels")) is list and len(t["levels"])<=15]
     need(r.get("private_guard") is True,"editor_receipt_guard_unproved")
     unchanged=[]
     for x in cfg["items"]:
