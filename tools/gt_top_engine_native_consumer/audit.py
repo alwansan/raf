@@ -25,6 +25,12 @@ def history():
          and old["all_125_native_assets_verified"] is True and old["verified_metrics"]["final_nonreadable_gpu_samples"]==66988
          and old["material_link_context"]=="same_export_dummy_only" and old["original_shader_verified"] is False,
          "previous_native_actual")
+    prior=json.loads((SESSION/"actual-46383967542.json").read_text())
+    need(prior["run"]==46383967542 and prior["head"]=="9705adc718e1b21086b3e29556be354c8a6584ce"
+         and prior["status"]==STATUS and prior["texture2d_consumer_effect_slots"]==3
+         and prior["array_consumer_effect_slots"]==0 and prior["editor_captures"]==36
+         and prior["editor_old_order_alive"]==0 and prior["editor_new_order_alive"]==4
+         and prior["original_game_runtime_verified"] is False,"prior_selected_consumer_actual")
     source=json.loads((SESSION/"actual-46217695954.json").read_text())
     need(source["run"]==46217695954 and source["head"]=="b3f26ccd91ffcaf6b647abc06ed64778a990dcab"
          and source["conclusion"]=="success" and source["report"]["status"]=="OBSERVED_ISOLATED_FULL_FOUR_PASS_CANDIDATE"
@@ -44,6 +50,88 @@ def select(cfg,key):
          and arr["source_readable"] is True,"selected_array_dependency")
     return m,items
 
+def eligible_materials(cfg,previous_material):
+    # Choose a new non-array material; no replay of the zero-array color observation.
+    rows=[]
+    for m in cfg["materials"]:
+        key=(m["guid"],m["file_id"])
+        kinds=Counter(s["cls"] for s in m["slots"])
+        if key!=previous_material and len(m["slots"])==6 and set(kinds)<={0,28} and 2<=kinds[28]<=6:
+            rows.append(m)
+    return sorted(rows,key=lambda m:(-m["graph_count"],m["guid"],m["file_id"]))
+
+def ranked_graphs(cfg,graphs,previous_material,previous_mesh):
+    order={(m["guid"],m["file_id"]):i for i,m in enumerate(eligible_materials(cfg,previous_material))}
+    rows=[]
+    for rk,(source_material,keys) in graphs.items():
+        _,_,mk,xk=keys
+        if mk in order and xk!=previous_mesh:rows.append((order[mk],rk,source_material,mk,xk))
+    return sorted(rows)
+
+def choose_distinct(a,cfg,shader,mt,rt,previous_material,previous_mesh,out):
+    from tools.gt_top_original_renderer import probe as graph
+    from tools.gt_top_engine_export_transaction import audit as tx
+    from tools.gt_top_engine_cohort_payload.audit import FrozenSource
+    from tools.gt_top_resource_closure import probe as resources
+    from scripts import gt_verify_original_mesh_export as geo
+    candidates,_=graph.source_candidates(a.original,shader,mt,rt)
+    graphs,materials,_=tx.exact_graphs(a.project,candidates,cfg["shader"]["guid"])
+    ranks=ranked_graphs(cfg,graphs,previous_material,previous_mesh)
+    need(ranks,"distinct_graph_unavailable")
+    ms={(m["guid"],m["file_id"]):m for m in cfg["materials"]}
+    rev={};wanted={x[4] for x in ranks}
+    for key,ptr in rt.items():
+        if key[0]!=43 or (ptr[1],ptr[0]) not in wanted:continue
+        dest=graph.native_key(ptr)
+        need(dest not in rev,"distinct_mesh_trace_alias")
+        rev[dest]=key[1:]
+    need(set(rev)==wanted,"distinct_mesh_trace_alias")
+    idx=resources.file_index(a.project,{x[0] for x in wanted})
+    source=FrozenSource(a);seen=set();reject=Counter()
+    out.update(distinct_eligible_materials=len(eligible_materials(cfg,previous_material)),distinct_eligible_renderer_graphs=len(ranks))
+    # A maximum of 32 distinct physical mesh checks; only providers already staged.
+    # Rejections are aggregate and never silently treated as source parity.
+    for _,rk,matkey,mk,xk in ranks:
+        if xk in seen:continue
+        if len(seen)>=32:break
+        seen.add(xk)
+        try:
+            path=idx[xk[0]][0]
+            need(path.suffix==".asset" and 0<path.stat().st_size<=64*1024*1024,"distinct_mesh_file_extent")
+            tree=source.obj(rev[xk],"Mesh").read_typetree()
+            name,_,size=geo.source_stream_descriptor(tree["m_StreamData"])
+            if size and not (a.original/"Raft_Data"/name).is_file():
+                reject["stream_not_prepared"]+=1;continue
+            src=geo.source_geometry(tree,a.original/"Raft_Data",source.records,set())
+            exp=geo.export_geometry(path,xk[1]);diff,_=geo.compare_geometry(src,exp)
+            if diff:reject["geometry_drift"]+=1;continue
+            n=src["vertex_count"];vb,vs=src["vertex_buffer"];ib,ix=src["index_buffer"]
+            active_streams={c[0] for c in src["vertex_channels"] if c[3]}
+            if not (n>0 and vb>0 and vb%n==0 and ib>0 and len(src["submesh_ranges"])==1
+                    and src["submesh_ranges"][0][2]==0 and active_streams=={0} and src["index_format"] in (0,1)):
+                reject["draw_descriptor_unsupported"]+=1;continue
+            m=ms[mk];need(materials[matkey]==mk and mk!=previous_material and xk!=previous_mesh,"distinct_identity")
+            keys={(s["guid"],s["file_id"],s["target_path"]) for s in m["slots"] if s["cls"]==28}
+            items=[x for x in cfg["items"] if (x["guid"],x["file_id"],x["asset_path"]) in keys]
+            need(len(items)==len(keys)==sum(s["cls"]==28 for s in m["slots"])
+                 and all(x["source_readable"] is False for x in items),"distinct_native_dependencies")
+            meta=path.with_name(path.name+".meta").read_bytes();raw=path.read_bytes()
+            need(0<len(meta)<=256*1024,"distinct_mesh_file_extent")
+            blob=dict(asset_path="Assets/GTLink/Mesh/Distinct.asset",blob="consumer-mesh.bytes",
+                      meta_blob="consumer-mesh.meta.bytes",sha256=digest(raw),meta_sha256=digest(meta),
+                      guid=xk[0],file_id=xk[1])
+            info=dict(vertex_count=n,vertex_bytes=vb,vertex_sha=vs,index_bytes=ib,index_sha=ix,
+                      index_format=src["index_format"],mesh_stride=vb//n)
+            (a.private/blob["blob"]).write_bytes(raw);(a.private/blob["meta_blob"]).write_bytes(meta)
+            out.update(distinct_mesh_checks=len(seen),distinct_mesh_rejections=dict(reject),
+                       distinct_material_from_prior=True,distinct_mesh_from_prior=True,
+                       distinct_original_mesh_source_geometry_exact=True)
+            return m,items,blob,info
+        except Exception:
+            reject["source_or_export_mesh_unavailable"]+=1
+    out.update(distinct_mesh_checks=len(seen),distinct_mesh_rejections=dict(reject))
+    need(False,"distinct_mesh_parity_unavailable")
+
 def stage(a,out):
     from tools.gt_top_engine_full_candidate import audit as shader
     from tools.gt_top_engine_export_transaction import audit as tx
@@ -60,7 +148,10 @@ def stage(a,out):
     mt=graph.trace_map(w,{21,48});rt=graph.trace_map(r,{23,33,43})
     material_key=graph.native_key(mt[(21,*plan["material"])])
     mesh_key=graph.native_key(rt[(43,*plan["mesh"])])
-    material,items=select(cfg,material_key)
+    # Authenticate the previous rank-one identities without drawing them again.
+    select(cfg,material_key)
+    out["phase"]="select_distinct_same_export_graph"
+    material,items,mesh,info=choose_distinct(a,cfg,tuple(plan["shader"]),mt,rt,material_key,mesh_key,out)
     out["phase"]="assemble_paired_source_candidate"
     b=copy.copy(a);b.draw_private=a.private/"paired-source-private";b.unity_project=a.private/"paired-source-project"
     derived={};shader.stage(b,derived)
@@ -71,26 +162,19 @@ def stage(a,out):
     need(fc["run_id"]==ex["run_id"]==cfg["run_id"]==a.run_id and fc["route_counts"]==[8,13,8,4]
          and ex["shader_guid"]==cfg["shader"]["guid"]==material["shader_guid"]
          and (ex["mesh_guid"],ex["mesh_id"])==mesh_key,"same_export_consumer_identity")
-    need(sorted((x["name"],x["cls"],x["guid"],x["file_id"]) for x in ex["slots"])==
-         sorted((x["name"],x["cls"],x["guid"],x["file_id"]) for x in material["slots"]),"same_export_slot_identity")
+    need((material["guid"],material["file_id"])!=material_key and (mesh["guid"],mesh["file_id"])!=mesh_key
+         and all(x["cls"] in (0,28) for x in material["slots"]),"distinct_identity")
     raw=(b.draw_private/fc["shader_blob"]).read_bytes()
     old=(a.private/cfg["shader"]["blob"]).read_bytes()
     need(digest(raw)==fc["sha"] and digest(old)==cfg["shader"]["sha256"],"shader_byte_identity")
     tx.checked_candidate(old,raw)
     candidate=dict(cfg["shader"],blob="consumer-shader.bytes",sha256=digest(raw))
     (a.private/candidate["blob"]).write_bytes(raw)
-    rows=[x for x in ex["assets"] if x["path"]==ex["mesh_path"]]
-    need(len(rows)==1,"selected_mesh_blob")
-    row=rows[0];mb=(b.draw_private/row["blob"]).read_bytes();meta=(b.draw_private/row["meta_blob"]).read_bytes()
-    need((row["guid"],row["file_id"])==mesh_key and digest(mb)==row["sha256"]
-         and digest(meta)==row["meta_sha256"],"selected_mesh_byte_identity")
-    mesh=dict(asset_path="Assets/GTLink/Mesh/Selected.asset",blob="consumer-mesh.bytes",meta_blob="consumer-mesh.meta.bytes",
-              sha256=row["sha256"],meta_sha256=row["meta_sha256"],guid=row["guid"],file_id=row["file_id"])
-    (a.private/mesh["blob"]).write_bytes(mb);(a.private/mesh["meta_blob"]).write_bytes(meta)
     shutil.copyfile(b.unity_project/"Assets/GTDrawControl.shader",a.unity_project/"Assets/GTDrawControl.shader")
     shutil.copyfile(HERE/"NativeConsumerValidation.cs",a.unity_project/"Assets/Editor/NativeConsumerValidation.cs")
-    spec=dict(run_id=a.run_id,candidate=candidate,mesh=mesh,
-              **{k:ex[k] for k in ("vertex_count","vertex_bytes","vertex_sha","index_bytes","index_sha","index_format","mesh_stride")})
+    slot_count=len(items);capture_count=3*(4+2*slot_count)
+    spec=dict(run_id=a.run_id,candidate=candidate,mesh=mesh,texture2d_count=slot_count,array_count=0,
+              capture_count=capture_count,distinct_source_geometry_exact=True,**info)
     # Install only four selected dependencies. Remove unused private source inputs.
     keep={x["label"] for x in items}
     for x in cfg["items"]:
@@ -99,13 +183,15 @@ def stage(a,out):
         if x["label"]!=material["label"]:
             for k in ("blob","meta_blob","original_blob"):(a.private/x[k]).unlink()
     cfg["items"]=items;cfg["materials"]=[material]
+    (a.private/cfg["array"]["raw_file"]).unlink()
+    cfg.pop("array")
     dump(a.private/"input.json",cfg);dump(a.private/"consumer.json",spec)
     shutil.rmtree(b.draw_private);shutil.rmtree(b.unity_project)
     out.update(status="PREPARED_ONLY",phase="complete",source_paired_routes=33,source_stage_entries=66,
                source_vertex_only_routes_unresolved=8,selected_materials=1,selected_meshes=1,
-               selected_material_graph_exposure=118,selected_texture2d=3,selected_array=1,
-               selected_nonnull_links=4,planned_camera_views=3,planned_captures=36,
-               same_export_source_join=True,private_selector_free=True)
+               selected_material_graph_exposure=material["graph_count"],selected_texture2d=slot_count,selected_array=0,
+               selected_nonnull_links=slot_count,planned_camera_views=3,planned_captures=capture_count,
+               same_export_source_join=True,private_selector_free=True,previous_rank_one_replayed=False)
 
 def read(path):
     need(path.is_file() and path.stat().st_size==SIZE*SIZE*16,"capture_extent")
@@ -137,7 +223,7 @@ def editor_progress(c):
     result=dict(editor_phase=c.get("phase") if c.get("phase") in PHASES else "unobserved",
                 editor_checkpoint=c.get("checkpoint") if c.get("checkpoint") in CHECKPOINTS else "unobserved")
     if c.get("failure_category") in FAILURE_TYPES:result["editor_failure_category"]=c["failure_category"]
-    for key,lo,hi in (("mutations",0,8),("captures",0,36),("forward_views",0,3),
+    for key,lo,hi in (("mutations",0,12),("captures",0,48),("forward_views",0,3),
                       ("shader_passes",0,4),("shader_errors",0,1000),
                       ("old_order_alive",-1,4),("new_order_alive",-1,4)):
         val=c.get(key)
@@ -155,16 +241,18 @@ def inspect_prerequisites(a,cfg,spec,r,c,out):
         try:fn();passed[label]+=1
         except Exception:failed[label]+=1
     items=cfg["items"];textures=r.get("textures",[])
-    need(len(items)==3 and len(cfg["materials"])==1 and len(textures)<=3 and len(r.get("materials",[]))<=1,
-         "selected_prerequisite_population")
+    n=spec["texture2d_count"]
+    need(type(n) is int and 2<=n<=6 and len(items)==n and spec["array_count"]==0 and "array" not in cfg
+         and spec["distinct_source_geometry_exact"] is True and len(cfg["materials"])==1
+         and len(textures)<=n and len(r.get("materials",[]))<=1,"selected_prerequisite_population")
     for item,t in zip(items,textures):
         check("native_texture2d",lambda: native.verify_texture(a.unity_project,a.private,item,t))
-    if isinstance(r.get("array"),dict) and r["array"].get("phase")=="complete":
-        check("native_array",lambda: native.verify_array(a.unity_project,a.private,cfg["array"],r["array"]))
     material=cfg["materials"][0]
     def matcheck():
         counts=native.verify_material(a.unity_project,a.private,material,r["materials"][0])
-        need(counts=={"native":3,"runtime_expected":3,"array":1,"array_runtime_expected":1,"null":2},
+        expected=Counter(native=n,runtime_expected=n)
+        if n<6:expected["null"]=6-n
+        need(counts==expected,
              "actual_shader_material_links")
     if r.get("materials"):check("material_links",matcheck)
     def diskcheck(row):
@@ -176,7 +264,7 @@ def inspect_prerequisites(a,cfg,spec,r,c,out):
     if c.get("mesh_identity") is True:check("mesh_disk",lambda: diskcheck(spec["mesh"]))
     out.update(prerequisite_checks_passed=dict(passed),prerequisite_checks_failed=dict(failed),
                selected_native_prerequisites_verified=passed["native_texture2d"]+passed["native_array"],
-               actual_shader_native_links_verified=4 if passed["material_links"]==1 else 0,
+               actual_shader_native_links_verified=n if passed["material_links"]==1 else 0,
                selected_original_mesh_bytes_verified=passed["mesh_disk"]==1 and c.get("mesh_bytes_exact") is True,
                actual_candidate_passes=4 if passed["candidate_disk"]==1 and c.get("shader_passes")==4
                and c.get("shader_supported") is True and c.get("shader_errors")==0 else 0)
@@ -197,15 +285,16 @@ def verify(a,out):
     passed,failed=inspect_prerequisites(a,cfg,spec,r,c,out)
     # Do not weaken the original completion or color-causality acceptance.
     need(a.exit_code==0 and c["phase"]=="complete" and r["phase"]=="complete" and r["status"]=="OBSERVED","editor_receipt")
-    need(passed=={"native_texture2d":3,"native_array":1,"material_links":1,"candidate_disk":1,"mesh_disk":1}
+    n=spec["texture2d_count"];capture_count=3*(4+2*n)
+    need(passed=={"native_texture2d":n,"material_links":1,"candidate_disk":1,"mesh_disk":1}
          and not failed,"consumer_prerequisites")
     need(c.get("scene_before_source_load") is True and type(c.get("old_order_alive")) is int
          and 0<=c["old_order_alive"]<=4 and c.get("new_order_alive")==4 and c.get("checkpoint")=="complete","scene_lifecycle")
     material=cfg["materials"][0]
     need(all(c.get(k) is True for k in ("shader_identity","shader_supported","mesh_identity","mesh_bytes_exact",
          "material_identity","material_unchanged","keywords_unchanged","exact_clone_slots"))
-         and c["shader_passes"]==4 and c["shader_errors"]==0 and c["mutations"]==8
-         and c["captures"]==36 and c["forward_views"]==3,"consumer_editor_gates")
+         and c["shader_passes"]==4 and c["shader_errors"]==0 and c["mutations"]==2*n
+         and c["captures"]==capture_count==spec["capture_count"] and c["forward_views"]==3,"consumer_editor_gates")
     out["phase"]="private_pixel_causality";results=[]
     for i,slot in enumerate(s for s in material["slots"] if s["cls"] in (28,187)):
         views=[]
@@ -219,7 +308,9 @@ def verify(a,out):
                    affected_views=sum(z["source_color_influence"]>0 for z in views))
         results.append(row)
     out["observations"]=results
-    need(all(x["visible_views"]==x["control_visible_views"]==3 for x in results),"source_draw_not_visible")
+    out.update(distinct_material_from_prior=True,distinct_mesh_from_prior=True,distinct_original_mesh_source_geometry_exact=True,
+               selected_material_graph_exposure=material["graph_count"],selected_texture2d_count=spec["texture2d_count"],previous_rank_one_replayed=False)
+    need(len(results)==spec["texture2d_count"] and all(x["visible_views"]==x["control_visible_views"]==3 for x in results),"source_draw_not_visible")
     n=sum(x["texture_class"]==28 and x["source_color_influence"]>0 for x in results)
     arr=sum(x["texture_class"]==187 and x["source_color_influence"]>0 for x in results)
     out.update(texture2d_consumer_effect_slots=n,array_consumer_effect_slots=arr,source_repeat_exact_views=3,
@@ -229,7 +320,7 @@ def verify(a,out):
                source_paired_routes=33,source_vertex_only_routes_unresolved=8,
                engine_runtime_route_identity_verified=False,normal_vector_equivalence_verified=False)
 
-SAFE=set("""previous_native_actual previous_paired_shader_actual disposable_scope selected_material_identity
+SAFE=set("""previous_native_actual previous_paired_shader_actual prior_selected_consumer_actual distinct_graph_unavailable distinct_mesh_parity_unavailable distinct_identity distinct_native_dependencies distinct_mesh_trace_alias disposable_scope selected_material_identity
 selected_texenv_population selected_native_dependencies selected_array_dependency paired_candidate_stage
 same_export_consumer_identity same_export_slot_identity shader_byte_identity selected_mesh_blob
 selected_mesh_byte_identity capture_extent capture_nonfinite capture_shape_or_finite source_repeat_mismatch

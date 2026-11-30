@@ -1,4 +1,4 @@
-name: GT selected native texture original-derived shader consumer (NO PLAYER)
+name: GT distinct original Mesh and native Material shader consumer (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -56,6 +56,7 @@ jobs:
             tools/gt_top_engine_mip_import
             tools/gt_top_engine_native_cohort
             tools/gt_top_engine_native_consumer
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46383967542.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46378364282.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46217695954.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46375952318.json
@@ -389,7 +390,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
-      - name: Stage selected exact native dependencies and 33 paired source shader routes privately
+      - name: Select different original Mesh and Material with source parity and stage paired shader privately
         id: mip_stage
         run: |
           set -euo pipefail
@@ -406,7 +407,7 @@ jobs:
             }
           cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" zip2-original
-      - name: Draw exact selected original mesh and Material using four native dependencies
+      - name: Draw distinct exact original mesh and Material using its non-array native dependencies
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00

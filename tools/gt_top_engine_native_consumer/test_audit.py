@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 from pathlib import Path
-from tools.gt_top_engine_native_consumer.audit import measure,select,editor_progress
+from tools.gt_top_engine_native_consumer.audit import measure,select,editor_progress,eligible_materials,ranked_graphs
 class ConsumerTest(unittest.TestCase):
     def setUp(self):
         self.clear=np.zeros((3,3,4),dtype=np.float32)
@@ -36,7 +36,7 @@ class ConsumerTest(unittest.TestCase):
         result=editor_progress(dict(phase="render",checkpoint="capture_source",failure_category="MissingReferenceException",mutations=8,captures=2,forward_views=0,scene_before_source_load=True))
         self.assertEqual(result,dict(editor_phase="render",editor_checkpoint="capture_source",editor_failure_category="MissingReferenceException",editor_mutations=8,editor_captures=2,editor_forward_views=0,editor_scene_before_source_load=True))
     def test_safe_editor_progress_drops_private_or_invalid_fields(self):
-        result=editor_progress(dict(phase="private/path",checkpoint="private asset",failure_category="private text",mutations=9,captures=-1,forward_views=True,old_order_alive=5,mesh_identity="true"))
+        result=editor_progress(dict(phase="private/path",checkpoint="private asset",failure_category="private text",mutations=13,captures=-1,forward_views=True,old_order_alive=5,mesh_identity="true"))
         self.assertEqual(result,dict(editor_phase="unobserved",editor_checkpoint="unobserved"))
     def test_scene_precedes_source_load_and_explicit_draw_guard(self):
         cs=Path(__file__).with_name("NativeConsumerValidation.cs").read_text()
@@ -48,3 +48,18 @@ class ConsumerTest(unittest.TestCase):
         self.assertNotIn("NewScene(",draw)
         self.assertIn("mat!=null&&mat.shader!=null",cs)
         self.assertIn("r.captures++",cs)
+
+    def test_distinct_material_rank(self):
+        def mat(key,weight,kinds):return dict(guid=key,file_id=21,graph_count=weight,slots=[dict(cls=k) for k in kinds])
+        prior=mat("old",118,[28,28,28,187,0,0])
+        mixed=mat("mixed",110,[28,28,28,187,0,0])
+        a=mat("a",20,[28,28,0,0,0,0]);b=mat("b",50,[28,28,28,0,0,0])
+        cfg=dict(materials=[prior,mixed,a,b])
+        self.assertEqual(eligible_materials(cfg,("old",21)),[b,a])
+        self.assertEqual(eligible_materials(cfg,("b",21)),[a])
+    def test_distinct_graph_excludes_previous_mesh_and_material(self):
+        a=dict(guid="a",file_id=21,graph_count=2,slots=[dict(cls=k) for k in [28,28,0,0,0,0]])
+        cfg=dict(materials=[a])
+        def g(m,x):return ("source",1),(("r",23),("f",33),(m,21),(x,43))
+        graphs={("scene",1):g("a","oldmesh"),("scene",2):g("old","newmesh"),("scene",3):g("a","newmesh")}
+        self.assertEqual([x[1] for x in ranked_graphs(cfg,graphs,("old",21),("oldmesh",43))],[("scene",3)])

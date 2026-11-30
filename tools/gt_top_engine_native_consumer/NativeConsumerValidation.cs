@@ -12,7 +12,8 @@ using UnityEngine.SceneManagement;
 public static partial class MipImportValidation {
  [Serializable] public class ConsumerInput {
    public string run_id,vertex_sha,index_sha;public Blob candidate,mesh;
-   public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride;
+   public int vertex_count,vertex_bytes,index_bytes,index_format,mesh_stride,texture2d_count,array_count,capture_count;
+   public bool distinct_source_geometry_exact;
  }
  [Serializable] public class ConsumerReceipt {
    public string run_id,phase="start",checkpoint="none",failure_category;
@@ -115,9 +116,9 @@ public static partial class MipImportValidation {
    ConsumerCapture(cam,rend,mat,rt,file,draw);
    r.captures++;
  }
- static void ConsumerDraw(CohortInput cfg,ConsumerReceipt r,Mesh mesh,Material mat,string priv,string root){
+ static void ConsumerDraw(CohortInput cfg,ConsumerInput spec,ConsumerReceipt r,Mesh mesh,Material mat,string priv,string root){
    r.checkpoint="render_entry";Need(r.scene_before_source_load&&mesh!=null&&mat!=null&&mat.shader!=null);
-   var slots=cfg.materials[0].slots.Where(s=>s.cls==28||s.cls==187).ToArray();Need(slots.Length==4);
+   var slots=cfg.materials[0].slots.Where(s=>s.cls==28).ToArray();Need(slots.Length==spec.texture2d_count&&spec.array_count==0);
    var clones=new List<Material>();var textures=new List<Texture>();Material control=null;RenderTexture rt=null;
    string keys=ConsumerKeys(mat),mp=Path.Combine(root,cfg.materials[0].asset_path);
    string mh=Sha(File.ReadAllBytes(mp)),meta=Sha(File.ReadAllBytes(mp+".meta"));
@@ -153,7 +154,7 @@ public static partial class MipImportValidation {
      control=new Material(sh);
      // Scene creation occurred BEFORE loading any original or transient draw asset.
      r.checkpoint="render_scene_setup";
-     Need(mesh!=null&&mat!=null&&mat.shader!=null&&control!=null&&clones.Count==8&&textures.Count==8
+     Need(mesh!=null&&mat!=null&&mat.shader!=null&&control!=null&&clones.Count==2*slots.Length&&textures.Count==2*slots.Length
           &&clones.All(x=>x!=null&&x.shader==mat.shader)&&textures.All(x=>x!=null));
      QualitySettings.pixelLightCount=1;RenderSettings.fog=false;
      LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
@@ -191,7 +192,7 @@ public static partial class MipImportValidation {
      r.keywords_unchanged=ConsumerKeys(mat)==keys&&clones.All(x=>ConsumerKeys(x)==keys);
      r.material_unchanged=Sha(File.ReadAllBytes(mp))==mh&&Sha(File.ReadAllBytes(mp+".meta"))==meta;
      r.shader_errors=ShaderUtil.GetShaderMessages(mat.shader).Count(x=>x.severity.ToString()=="Error");
-     Need(r.keywords_unchanged&&r.material_unchanged&&r.shader_errors==0&&r.captures==36);
+     Need(r.keywords_unchanged&&r.material_unchanged&&r.shader_errors==0&&r.captures==spec.capture_count);
    }finally{
      LightmapSettings.lightmaps=oldMaps;LightmapSettings.lightmapsMode=oldMode;RenderSettings.fog=oldFog;
      QualitySettings.pixelLightCount=oldLights;
@@ -210,14 +211,16 @@ public static partial class MipImportValidation {
      c.phase="guard";Need(!String.IsNullOrEmpty(priv)&&File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==run);r.private_guard=true;
      var cfg=JsonUtility.FromJson<CohortInput>(File.ReadAllText(Path.Combine(priv,"input.json")));
      var spec=JsonUtility.FromJson<ConsumerInput>(File.ReadAllText(Path.Combine(priv,"consumer.json")));
-     Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&cfg.items.Length==3&&cfg.materials.Length==1);
+     Need(cfg!=null&&spec!=null&&cfg.run_id==run&&spec.run_id==run&&spec.distinct_source_geometry_exact
+          &&spec.texture2d_count>=2&&spec.texture2d_count<=6&&cfg.items.Length==spec.texture2d_count&&cfg.materials.Length==1
+          &&spec.array_count==0&&spec.capture_count==3*(4+2*spec.texture2d_count));
      c.phase="scene_lifecycle";ConsumerLifecycle(c);Need(c.scene_before_source_load);
      c.checkpoint="none";
      var compute=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipRead.compute");var ac=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/MipArrayRead.compute");
      Need(compute!=null&&ac!=null);string root=Directory.GetParent(Application.dataPath).FullName;
      c.phase="selected_dependencies";
      foreach(var item in cfg.items){var t=new CohortTextureReceipt{label=item.label};r.textures.Add(t);InstallCohortTexture(item,priv,root,compute,t);}
-     r.array=new ArrayReceipt{label="array"};InstallCohortArray(cfg.array,priv,root,ac,r.array);
+     // Distinct non-array cohort: do not install/replay the prior shared array.
      c.phase="stage_original_consumer";StageBlob(spec.candidate,root,priv);StageBlob(spec.mesh,root,priv);
      StageBlob(cfg.materials[0],root,priv);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
      var sh=AssetDatabase.LoadAssetAtPath<Shader>(spec.candidate.asset_path);
@@ -237,7 +240,7 @@ public static partial class MipImportValidation {
      c.phase="material_identity";var m=cfg.materials[0];var receipt=new CohortMatReceipt{label=m.label};r.materials.Add(receipt);
      ObserveCohortMaterial(m,root,receipt);var mat=AssetDatabase.LoadAssetAtPath<Material>(m.asset_path);
      c.material_identity=ConsumerId(mat,m)&&mat.shader==sh;Need(c.material_identity);
-     c.phase="render";ConsumerDraw(cfg,c,mesh,mat,priv,root);
+     c.phase="render";ConsumerDraw(cfg,spec,c,mesh,mat,priv,root);
      r.status="OBSERVED";r.phase="complete";c.phase="complete";c.checkpoint="complete";code=0;
    }catch(Exception e){c.failure_category=e.GetType().Name;}
    try{
