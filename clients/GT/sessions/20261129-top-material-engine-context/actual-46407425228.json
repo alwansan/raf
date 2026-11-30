@@ -1,0 +1,29 @@
+{
+  "run": 46407425228,
+  "job": 141809279776,
+  "head": "e8ca41823c6a311aa9b82a38673e9acf8e816bca",
+  "status": "INCONCLUSIVE",
+  "phase": "select_original_active_renderer",
+  "failure_reason": "active_original_renderer_unavailable",
+  "selection_attempts": 20,
+  "selection_rejections": {
+    "source_hierarchy_inactive": 20
+  },
+  "source_export_step": "success",
+  "unity_draw_step": "skipped",
+  "pixel_verification_step": "skipped",
+  "previous_synthetic_controls_passed": 7,
+  "plan_run": 46407424833,
+  "plan_conclusion": "success",
+  "runner_run": 46407425022,
+  "runner_conclusion": "success",
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps",
+  "actual_original_renderer_draws": 0,
+  "original_identifiers_exported": false,
+  "original_pixels_or_payloads_exported": false,
+  "white_mesh_repair_verified": false,
+  "original_game_runtime_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

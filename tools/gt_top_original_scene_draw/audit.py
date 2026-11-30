@@ -63,42 +63,106 @@ def source_context(g,rid):
     need(type(layer) is int and 0<=layer<=31,"source_layer_schema")
     return dict(layer=layer,world=world(chain),chain_depth=len(chain),source_active=True)
 
-def pick(a,cfg,spec,prior):
+SOURCE_REJECTIONS={"scene_identity_split","source_renderer_disabled","renderer_owner_reciprocity",
+                   "source_layer_schema","source_hierarchy_inactive","source_world_degenerate"}
+CANDIDATE_REJECTIONS={"scene_extent","scene_owner_identity","mesh_extent","stream_not_prepared",
+                      "mesh_descriptor","geometry_drift","mesh_trace_alias"}
+ACTIVE_CHECK_BUDGET=64
+
+def active_population(good,scope,context):
+    """Census exact joined graphs for stable materials BEFORE the expensive mesh budget.
+    scope maps material key to (prior ordinal, expected graph count, prior mesh key).
+    All keys and contexts remain private. Only bounded aggregate counts leave stage.
+    """
+    need(0<len(good)<=855 and 0<len(scope)<=len(STABLE_ORDINALS),"active_population_budget")
+    counts=Counter();rejected=Counter();rows=[];prior_pairs=0
+    for rkey,(_,keys) in sorted(good.items()):
+        rk,fk,mk,xk=keys
+        if mk not in scope:continue
+        ordinal,_,old_mesh=scope[mk]
+        counts[mk]+=1
+        prior_pairs+=int(xk==old_mesh)
+        try:
+            need(rk[0]==fk[0],"scene_identity_split")
+            ctx=context(rkey)
+            need(ctx["source_active"] is True,"source_hierarchy_inactive")
+        except Exception as e:
+            code=str(e)
+            rejected[code if code in SOURCE_REJECTIONS else "source_or_scene_unavailable"]+=1
+            continue
+        rows.append((ordinal,rkey,keys,ctx))
+    expected={mk:row[1] for mk,row in scope.items()}
+    need(counts==expected and sum(counts.values())==len(rows)+sum(rejected.values()),
+         "active_population_coverage")
+    rows.sort(key=lambda row:(row[0],row[1]))
+    return rows,dict(selection_exact_graph_population=len(good),
+                     selection_stable_materials=len(scope),
+                     selection_stable_material_graphs=sum(counts.values()),
+                     selection_prior_mesh_pair_graphs=prior_pairs,
+                     selection_hierarchy_scanned=sum(counts.values()),
+                     selection_source_active=len(rows),
+                     selection_source_rejections=dict(rejected),
+                     selection_coverage_complete=True)
+
+def pick(a,cfg,spec,prior,out):
     import UnityPy
+    from tools.gt_top_engine_cohort_payload.audit import FrozenSource
     plan=json.loads(a.plan.read_text());sk=tuple(plan["shader"])
     w,r=[json.loads(p.read_text()) for p in (a.w1,a.renderer_trace)]
     mt=graph.trace_map(w,{21,48});rt=graph.trace_map(r,{23,33,43})
     candidates,_=graph.source_candidates(a.original,sk,mt,rt)
     good,_,_=tx.exact_graphs(a.project,candidates,cfg["shader"]["guid"])
-    rejects=Counter();cache={};attempts=0
+    scope={};cache={}
     for ordinal in STABLE_ORDINALS:
         c=spec["cases"][ordinal];m=cfg["materials"][ordinal];p=prior["cases"][ordinal]
-        need(c["case_index"]==ordinal and c["graph_count"]==p["graph_exposure"] and not c["array_linked"],"prior_case_shape")
-        mk=batch.key(m);xk=batch.key(c["mesh"])
-        for rkey,(_,keys) in sorted(good.items()):
-            rk,fk,matk,meshk=keys
-            if matk!=mk or meshk!=xk:continue
-            attempts+=1
-            if attempts>64:return None,rejects,64
-            try:
-                need(rk[0]==fk[0],"scene_identity_split")
-                scene_name,rid=rkey
-                if scene_name not in cache:
-                    f=UnityPy.load(str(a.original/"Raft_Data"/scene_name)).file
-                    cache[scene_name]=Graph(list(f.objects.values()))
-                ctx=source_context(cache[scene_name],rid)
-                idx=resources.file_index(a.project,{rk[0]});path=idx[rk[0]][0]
-                meta=path.with_name(path.name+".meta")
-                need(path.suffix==".unity" and 0<path.stat().st_size<=128*1024*1024
-                     and 0<meta.stat().st_size<=256*1024,"scene_extent")
-                actual=graph.actual_docs(a.project,{rk[0]:{rk[1],fk[1]}})
-                rd=actual[rk][1];fd=actual[fk][1]
-                owner=graph.actual_key(rd["m_GameObject"],rk[0])
-                need(owner==graph.actual_key(fd["m_GameObject"],fk[0]) and owner[0]==rk[0],"scene_owner_identity")
-                return (ordinal,c,m,path,meta,rk,fk,owner,ctx),rejects,attempts
-            except Exception as e:
-                code=str(e);rejects[code if code in {"scene_identity_split","source_renderer_disabled","renderer_owner_reciprocity","source_layer_schema","source_hierarchy_inactive","source_world_degenerate","scene_extent","scene_owner_identity"} else "source_or_scene_unavailable"]+=1
-    return None,rejects,attempts
+        need(c["case_index"]==ordinal and c["graph_count"]==p["graph_exposure"]
+             and m["graph_count"]==c["graph_count"] and not c["array_linked"],"prior_case_shape")
+        mk=batch.key(m);need(mk not in scope,"prior_case_shape")
+        scope[mk]=(ordinal,p["graph_exposure"],batch.key(c["mesh"]))
+    need(sum(x[1] for x in scope.values())==72,"active_population_coverage")
+    def context(rkey):
+        scene_name,rid=rkey
+        if scene_name not in cache:
+            f=UnityPy.load(str(a.original/"Raft_Data"/scene_name)).file
+            cache[scene_name]=Graph(list(f.objects.values()))
+        return source_context(cache[scene_name],rid)
+    out.update(selection_coverage_complete=False,selection_active_check_budget=ACTIVE_CHECK_BUDGET,
+               selection_attempts=0,selection_rejections={},selection_budget_exhausted=False)
+    active,counts=active_population(good,scope,context);out.update(counts)
+    cache.clear()
+    if not active:return None
+    wanted={row[2][3] for row in active[:ACTIVE_CHECK_BUDGET]}
+    rev={}
+    for k,p in rt.items():
+        if k[0]!=43 or (p[1],p[0]) not in wanted:continue
+        dest=graph.native_key(p);need(dest not in rev,"mesh_trace_alias");rev[dest]=k[1:]
+    need(set(rev)==wanted,"mesh_trace_alias")
+    source=FrozenSource(a)
+    rejects=Counter()
+    for ordinal,_,keys,ctx in active[:ACTIVE_CHECK_BUDGET]:
+        rk,fk,mk,xk=keys
+        c=spec["cases"][ordinal];m=cfg["materials"][ordinal]
+        out["selection_attempts"]+=1
+        try:
+            idx=resources.file_index(a.project,{rk[0],xk[0]});path=idx[rk[0]][0]
+            meta=path.with_name(path.name+".meta")
+            need(path.suffix==".unity" and 0<path.stat().st_size<=128*1024*1024
+                 and 0<meta.stat().st_size<=256*1024,"scene_extent")
+            actual=graph.actual_docs(a.project,{rk[0]:{rk[1],fk[1]}})
+            rd=actual[rk][1];fd=actual[fk][1]
+            owner=graph.actual_key(rd["m_GameObject"],rk[0])
+            need(owner==graph.actual_key(fd["m_GameObject"],fk[0]) and owner[0]==rk[0],"scene_owner_identity")
+            # Fresh geometry proof even when the earlier representative mesh matches.
+            # Use a new private blob name, never overwrite any of the 12 old cases.
+            row=batch.mesh_blob(a,source,idx,rev,xk,len(spec["cases"]))
+            out["selection_previous_mesh_reused"]=xk==batch.key(c["mesh"])
+            out["selection_rejections"]=dict(rejects)
+            return (ordinal,dict(c,**row),m,path,meta,rk,fk,owner,ctx)
+        except Exception as e:
+            code=str(e);rejects[code if code in CANDIDATE_REJECTIONS else "source_or_export_mesh_unavailable"]+=1
+    out.update(selection_rejections=dict(rejects),
+               selection_budget_exhausted=len(active)>ACTIVE_CHECK_BUDGET)
+    return None
 
 def stage(a,out):
     prior=history()
@@ -108,9 +172,9 @@ def stage(a,out):
          and st["mapped_graph_exposure"]==535,"prior_batch_shape")
     cfg=json.loads((a.private/"input.json").read_text());spec=json.loads((a.private/"batch.json").read_text())
     out["phase"]="select_original_active_renderer"
-    selected,rejects,attempts=pick(a,cfg,spec,prior)
-    out.update(selection_attempts=attempts,selection_rejections=dict(rejects))
-    need(selected is not None,"active_original_renderer_unavailable")
+    selected=pick(a,cfg,spec,prior,out)
+    need(selected is not None,"active_candidate_budget_exhausted" if out["selection_budget_exhausted"]
+         else "active_original_renderer_unavailable")
     ordinal,c,m,path,meta,rk,fk,owner,ctx=selected
     raw=path.read_bytes();mr=meta.read_bytes()
     scene=dict(asset_path="Assets/GTOriginalScene.unity",blob="original-scene.bytes",meta_blob="original-scene.meta.bytes",
@@ -125,9 +189,8 @@ def stage(a,out):
     for x in cfg["materials"]:
         if x["label"]!=m["label"]:
             for k in ("blob","meta_blob","original_blob"):(a.private/x[k]).unlink()
-    for i,x in enumerate(spec["cases"]):
-        if i!=ordinal:
-            for k in ("blob","meta_blob"):(a.private/x["mesh"][k]).unlink()
+    for x in spec["cases"]:
+        for k in ("blob","meta_blob"):(a.private/x["mesh"][k]).unlink()
     (a.private/cfg["array"]["raw_file"]).unlink()
     cfg["items"]=items;cfg["materials"]=[m];cfg["array"]=None
     c=dict(c,case_index=0)
@@ -209,7 +272,7 @@ def main():
     out=dict(status="INCONCLUSIVE",phase="start",production=False,android_device=False,XAPK=False,
              original_game_runtime_verified=False,white_mesh_repair_verified=False,production_admission_blocked=True,
              original_identifiers_exported=False,original_pixels_or_payloads_exported=False)
-    safe={"prior_original_light_draw","prior_stable_batch","prior_batch_shape","prior_case_shape","active_original_renderer_unavailable","native_dependencies","editor_source","receipt_readiness","run_identity","receipt_count","editor_completion","native_prerequisite_gate","original_renderer_color_observation"}
+    safe={"prior_original_light_draw","prior_stable_batch","prior_batch_shape","prior_case_shape","active_population_budget","active_population_coverage","mesh_trace_alias","active_candidate_budget_exhausted","active_original_renderer_unavailable","native_dependencies","editor_source","receipt_readiness","run_identity","receipt_count","editor_completion","native_prerequisite_gate","original_renderer_color_observation"}
     try:(stage if a.mode=="stage" else verify)(a,out)
     except Exception as e:out.update(status="INCONCLUSIVE",failure_reason=str(e) if str(e) in safe else native.reason(e))
     dump(a.out,out);print("GT_ORIGINAL_SCENE_DRAW "+json.dumps(out,sort_keys=True))
