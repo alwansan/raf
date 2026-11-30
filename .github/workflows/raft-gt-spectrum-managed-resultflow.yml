@@ -428,29 +428,49 @@ jobs:
           assert len(q['Calls'])==(q['SourceSiteCount'] if q['Status']=='observed_exact_source_call_sites' else 0)
           def operand(x):
               assert set(x)=={'Origin','ReferenceOrigin','SameWriterParameter','SourceSites','FiniteCandidates'}
-              assert x['Origin'] in origins and x['ReferenceOrigin'] in {'none','this','argument','field','newobj','call','null'}
+              assert x['Origin'] in origins and x['ReferenceOrigin'] in {'none','this','argument','field','newobj','call','null','array_allocation'}
               assert type(x['SameWriterParameter']) is bool
               assert all(type(x[k]) is int and 0<=x[k]<=8 for k in ('SourceSites','FiniteCandidates'))
           for x in q['Calls']:
               assert x['DeclarationScope'] in {'own_module','authenticated_public_core','external_or_unresolved'}
               assert x['PublicApiClass'] in {'none','other_public_core','texture_width','texture_height','texture_depth','texture_mip_count',
                   'render_texture_volume_depth','compute_buffer_count','mathf_round_to_int','mathf_floor_to_int','mathf_ceil_to_int',
-                  'mathf_closest_power_of_two','mathf_next_power_of_two','mathf_abs_int'}
+                  'mathf_closest_power_of_two','mathf_next_power_of_two','mathf_abs_int','mathf_min_int32_array'}
               import re
               def public_identity(s):
                   return s=='none' or (isinstance(s,str) and len(s)<=160 and re.fullmatch(r'UnityEngine\.(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-Za-z0-9_]*',s) is not None)
               assert public_identity(x['PublicApiIdentity'])
               assert x['PublicApiIdentity']=='none' or x['DeclarationScope']=='authenticated_public_core'
-              type_kinds={'int32','uint32','boolean','single','double','int64','uint64','string','void','other'}
+              type_kinds={'int32','uint32','boolean','single','double','int64','uint64','string','void','other','int32_array'}
               assert x['ReturnKind'] in type_kinds and x['ContextStatus'] in eh_status
               assert len(x['ParameterKinds'])==x['Parameters'] and set(x['ParameterKinds'])<=type_kinds
               assert len(x['ArgumentTraces'])==len(x['Arguments'])
               trace_ops={'none','literal_int32','literal_int64','literal_single','literal_double','literal_string','literal_null',
-                  'argument_load','argument_address','local_load','local_address','Ldfld','Ldsfld','Ldflda','Ldsflda','Call','Callvirt','Newobj',
+                  'argument_load','argument_address','local_load','local_address','Ldfld','Ldsfld','Ldflda','Ldsflda','Call','Callvirt','Newobj','Newarr',
                   'Conv_I4','Conv_U4','Conv_I8','Conv_U8','Conv_R4','Conv_R8','Conv_R_Un','Conv_I','Conv_U','Add','Sub','Mul','Div','Div_Un','Rem','Rem_Un',
                   'Neg','Not','And','Or','Xor','Shl','Shr','Shr_Un','Ceq','Clt','Clt_Un','Cgt','Cgt_Un','Ldlen','Ldelem_Any','Ldelem_I4','Ldelem_U4','Ldelem_R4',
                   'Ldelem_R8','Ldelem_Ref','Ldind_I4','Ldind_U4','Ldind_R4','Ldind_R8','Ldind_Ref','Ldobj','Box','Unbox','Unbox_Any','Castclass','Isinst'}
-              for t in x['ArgumentTraces']:
+              ma=x['MinArray']
+              if x['PublicApiClass']=='mathf_min_int32_array':
+                  assert x['PublicApiIdentity']=='UnityEngine.Mathf.Min' and x['ParameterKinds']==['int32_array']
+                  assert isinstance(ma,dict)
+                  assert ma['Status'] in {'signature_unresolved','site_unresolved','allocation_unresolved','store_budget','observed_array_builder'}
+                  assert ma['OriginalNumericValuesExported'] is False and ma['OriginalRuntimeValueVerified'] is False
+                  assert all(type(ma[k]) is int and 0<=ma[k]<=1024 for k in ('AllocationSites','LengthCandidates','ObservedElementStores',
+                      'UnknownIndexStores','DistinctCoveredIndices','UnmatchedElementStores','MinimumCandidateCount'))
+                  assert ma['ElementCount'] is None or type(ma['ElementCount']) is int and 1<=ma['ElementCount']<=64
+                  assert len(ma['Elements'])==ma['ObservedElementStores']<=128
+                  assert all(type(ma[k]) is bool for k in ('ClosedLocalBuilder','AllIndicesCovered','AllElementsFinite',
+                      'AllMinimumCandidatesPositive','AllMinimumCandidatesPowerOfTwo'))
+                  assert not ma['AllElementsFinite'] or ma['ClosedLocalBuilder'] and ma['AllIndicesCovered'] and ma['MinimumCandidateCount']>0
+                  assert ma['AllElementsFinite'] or ma['MinimumCandidateCount']==0
+                  for e in ma['Elements']:
+                      assert set(e)=={'IndexResolved','WithinLength','ValueOrigin','FiniteCandidates','ValueTrace'}
+                      assert type(e['IndexResolved']) is bool and type(e['WithinLength']) is bool
+                      assert not e['WithinLength'] or e['IndexResolved']
+                      assert e['ValueOrigin'] in origins and type(e['FiniteCandidates']) is int and 0<=e['FiniteCandidates']<=8
+              else: assert ma is None
+              for t in x['ArgumentTraces']+([] if ma is None else [e['ValueTrace'] for e in ma['Elements']]):
                   assert set(t)=={'Status','Nodes','OriginalIdentifiersExported','OriginalNumericValuesExported'}
                   assert t['Status'] in {'observed_trace','partial_trace','bounded_truncated'}
                   assert t['OriginalIdentifiersExported'] is False and t['OriginalNumericValuesExported'] is False

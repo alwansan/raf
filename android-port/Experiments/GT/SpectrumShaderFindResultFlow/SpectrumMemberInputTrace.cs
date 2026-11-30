@@ -17,7 +17,7 @@ internal static class SpectrumMemberInputTrace
         if(c is Code.Ldfld or Code.Ldsfld or Code.Ldflda or Code.Ldsflda)return "field";
         if(c is Code.Call or Code.Callvirt or Code.Newobj)return "call";
         if(c.ToString().StartsWith("Conv_",StringComparison.Ordinal))return "conversion";
-        if(c.ToString().StartsWith("Ldelem",StringComparison.Ordinal)||c==Code.Ldlen)return "array";
+        if(c.ToString().StartsWith("Ldelem",StringComparison.Ordinal)||c is Code.Ldlen or Code.Newarr)return "array";
         if(c.ToString().StartsWith("Ldind",StringComparison.Ordinal)||c==Code.Ldobj)return "indirect";
         if(c is Code.Box or Code.Unbox or Code.Unbox_Any or Code.Castclass or Code.Isinst)return "type_operation";
         return "arithmetic";

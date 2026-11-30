@@ -121,7 +121,7 @@ internal static class SpectrumAllocationFinite
         Code.Ldc_I8 or Code.Ldc_R4 or Code.Ldc_R8 or Code.Ldnull or Code.Ldstr or
         Code.Ldarg_0 or Code.Ldarg_1 or Code.Ldarg_2 or Code.Ldarg_3 or Code.Ldarg or Code.Ldarg_S or Code.Ldarga or Code.Ldarga_S or
         Code.Ldloc_0 or Code.Ldloc_1 or Code.Ldloc_2 or Code.Ldloc_3 or Code.Ldloc or Code.Ldloc_S or Code.Ldloca or Code.Ldloca_S or
-        Code.Ldfld or Code.Ldsfld or Code.Ldflda or Code.Ldsflda or Code.Call or Code.Callvirt or Code.Newobj or
+        Code.Ldfld or Code.Ldsfld or Code.Ldflda or Code.Ldsflda or Code.Call or Code.Callvirt or Code.Newobj or Code.Newarr or
         Code.Conv_I4 or Code.Conv_U4 or Code.Conv_I8 or Code.Conv_U8 or Code.Conv_R4 or Code.Conv_R8 or Code.Conv_R_Un or Code.Conv_I or Code.Conv_U or
         Code.Add or Code.Sub or Code.Mul or Code.Div or Code.Div_Un or Code.Rem or Code.Rem_Un or Code.Neg or Code.Not or
         Code.And or Code.Or or Code.Xor or Code.Shl or Code.Shr or Code.Shr_Un or Code.Ceq or Code.Clt or Code.Clt_Un or Code.Cgt or Code.Cgt_Un or
@@ -169,7 +169,8 @@ internal static class SpectrumAllocationFinite
         int receiverSlots;
         if(expectedInput!=null){
             if(expectedStore!=null||expected!=null||returnSite||capture==null||il[target]!=expectedInput||
-                !TraceInstruction(expectedInput.OpCode.Code)||expectedInput.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj||
+                (!TraceInstruction(expectedInput.OpCode.Code)&&expectedInput.OpCode.Code is not(Code.Stelem_I4 or Code.Stelem_Any))||
+                expectedInput.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj||
                 !Count(expectedInput.OpCode.StackBehaviourPop.ToString(),"Pop0",out int n))
                 return Fail("site_unresolved");
             types=Enumerable.Repeat<TypeReference>(m.Module.TypeSystem.Object,n).ToArray();receiverSlots=0;
@@ -303,6 +304,10 @@ internal static class SpectrumAllocationFinite
                     s.Add(NumberType(f.FieldType,core)?new("numeric_field",SourceSites:capture!=null?Site(i):null):
                         capture!=null?new("unknown",SourceSites:Site(i),ReferenceOrigin:"field"):Unknown);
                 }else s.Add(Unknown);
+            }
+            else if(op.OpCode.Code==Code.Newarr){
+                if(!Pop(1,out _))return Fail("stack_unresolved",relevant.Count,joins);
+                s.Add(capture!=null?new("unknown",SourceSites:Site(i),ReferenceOrigin:"array_allocation"):Unknown);
             }
             else if(op.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj){
                 if(op.Operand is not MethodReference call)return Fail("instruction_unsupported",relevant.Count,joins);

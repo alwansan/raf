@@ -1,0 +1,46 @@
+{
+  "run_id": 46356073681,
+  "execution_head": "f312b7f73ffda819279fd91a54dfe7f09f4a766a",
+  "job": 141640346312,
+  "conclusion": "success_diagnostic_public_mathf_min_unknown_argument",
+  "artifact_id": 15347698488,
+  "artifact_zip_sha256": "43f428f842d25bb9d1530f4f0d839703c4fcda169ff85829937a27fda83e034d",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46356073680,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46356073668,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46356073725,
+    "conclusion": "success"
+  },
+  "store_origin": "numeric_call",
+  "numeric_call": {
+    "status": "observed_exact_source_call_sites",
+    "source_site_count": 1,
+    "declaration_scope": "authenticated_public_core",
+    "public_api_identity": "UnityEngine.Mathf.Min",
+    "return_kind": "int32",
+    "parameters": 1,
+    "parameter_kind": "other",
+    "instance_method": false,
+    "context_status": "eh_conservative_observed",
+    "argument_trace": "partial_trace",
+    "argument_source_unresolved": true,
+    "argument_finite_candidates": 0
+  },
+  "original_identifiers_exported": false,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
