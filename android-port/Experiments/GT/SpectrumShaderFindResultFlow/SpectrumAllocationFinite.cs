@@ -8,7 +8,7 @@ internal static class SpectrumAllocationFinite
 {
     internal sealed record Operand(string Origin,int[] Values,string[] EnumNames);
     internal sealed record Row(string[] Slots,string Status,int RelevantInstructions,int JoinInstructions,Operand[] Operands);
-    private readonly record struct V(string Kind,int? Number=null,string? Alternatives=null);
+    private readonly record struct V(string Kind,int? Number=null,string? Alternatives=null,int? ArgumentIndex=null);
     private const int Limit=8;
     private static int[]? Values(V v)=>v.Number is int n?new[]{n}:v.Alternatives!=null?
         v.Alternatives.Split(',').Select(x=>int.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray():null;
@@ -81,13 +81,38 @@ internal static class SpectrumAllocationFinite
             _=>"other_public_enum"
         };
     }
-    internal static Row Inspect(string[] slots,MethodDefinition m,int target,MethodReference expected,AssemblyDefinition core) {
+    internal sealed record PrivateOperand(string Origin,int[] Values,int? ArgumentIndex);
+    internal sealed record PrivateResult(string Status,PrivateOperand[] Operands);
+    internal static PrivateResult InspectStore(MethodDefinition m,int index,FieldReference store,AssemblyDefinition core){
+        PrivateOperand[] operands=Array.Empty<PrivateOperand>();
+        var row=Inspect(Array.Empty<string>(),m,index,null,core,store,x=>operands=x);
+        return new(row.Status,operands);
+    }
+    internal static PrivateResult InspectCall(MethodDefinition m,int index,MethodReference call,AssemblyDefinition core){
+        PrivateOperand[] operands=Array.Empty<PrivateOperand>();
+        var row=Inspect(Array.Empty<string>(),m,index,call,core,null,x=>operands=x);
+        return new(row.Status,operands);
+    }
+    internal static Row Inspect(string[] slots,MethodDefinition m,int target,MethodReference? expected,AssemblyDefinition core,
+        FieldReference? expectedStore=null,Action<PrivateOperand[]>? capture=null) {
         Row Fail(string reason,int n=0,int j=0)=>new(slots,reason,n,j,Array.Empty<Operand>());
         if(!m.HasBody||m.Body.ExceptionHandlers.Count!=0||m.Body.Instructions.Count>4096||m.Body.Variables.Count>256)
             return Fail("body_unsupported");
         var il=m.Body.Instructions;
-        if(target<0||target>=il.Count||il[target].OpCode.Code is not(Code.Newobj or Code.Call or Code.Callvirt)||il[target].Operand!=expected)
-            return Fail("site_unresolved");
+        if(target<0||target>=il.Count)return Fail("site_unresolved");
+        TypeReference[] types;
+        int receiverSlots;
+        if(expectedStore!=null){
+            if(expected!=null||capture==null||il[target].OpCode.Code is not(Code.Stfld or Code.Stsfld)||
+                il[target].Operand!=expectedStore||expectedStore.FieldType.MetadataType!=MetadataType.Int32)
+                return Fail("site_unresolved");
+            types=new[]{expectedStore.FieldType};receiverSlots=il[target].OpCode.Code==Code.Stfld?1:0;
+        }else{
+            if(expected==null||il[target].OpCode.Code is not(Code.Newobj or Code.Call or Code.Callvirt)||il[target].Operand!=expected)
+                return Fail("site_unresolved");
+            types=expected.Parameters.Select(x=>x.ParameterType).ToArray();
+            receiverSlots=capture!=null&&expected.HasThis&&il[target].OpCode.Code!=Code.Newobj?1:0;
+        }
         var indices=il.Select((x,i)=>(x,i)).ToDictionary(x=>x.x,x=>x.i);
         var succ=new int[il.Count][];var pred=Enumerable.Range(0,il.Count).Select(_=>new List<int>()).ToArray();
         for(int i=0;i<il.Count;i++) {
@@ -124,7 +149,8 @@ internal static class SpectrumAllocationFinite
             else if(op.OpCode.Code==Code.Ldnull)s.Add(new("null"));
             else if(Arg(m,op) is int arg&&arg>=0){
                 int k=arg-(m.HasThis?1:0);
-                s.Add(!argsMutable&&k>=0&&k<m.Parameters.Count&&NumberType(m.Parameters[k].ParameterType,core)?new("numeric_argument"):Unknown);
+                s.Add(!argsMutable&&k>=0&&k<m.Parameters.Count&&NumberType(m.Parameters[k].ParameterType,core)?
+                    new("numeric_argument",ArgumentIndex:capture!=null&&m.Parameters[k].ParameterType.MetadataType==MetadataType.Int32?k:null):Unknown);
             }
             else if(Load(op)) {int k=Local(op);if(k<0||k>=locals.Length)return Fail("instruction_unsupported",relevant.Count,joins);s.Add(locals[k]);}
             else if(Save(op)) {int k=Local(op);if(k<0||k>=locals.Length||!Pop(1,out var a))return Fail("stack_unresolved",relevant.Count,joins);locals[k]=addressed.Contains(k)?Unknown:a[0];}
@@ -161,13 +187,14 @@ internal static class SpectrumAllocationFinite
                 if(!prior.Stack.SequenceEqual(merged.Stack)||!prior.Locals.SequenceEqual(merged.Locals)){frames[k]=merged;pending.Enqueue(k);}
             }
         }
-        if(!frames.TryGetValue(target,out var at)||at.Stack.Length<expected.Parameters.Count)
+        if(!frames.TryGetValue(target,out var at)||at.Stack.Length<types.Length+receiverSlots)
             return Fail("site_unreachable",relevant.Count,joins);
-        var vals=at.Stack.Skip(at.Stack.Length-expected.Parameters.Count).ToArray();
+        var vals=at.Stack.Skip(at.Stack.Length-types.Length).ToArray();
+        capture?.Invoke(vals.Select(v=>new PrivateOperand(v.Kind,Values(v)??Array.Empty<int>(),v.ArgumentIndex)).ToArray());
         var ops=vals.Select((v,i)=>{
             var a=Values(v);
             if(a==null||a.Any(n=>n< -1||n>65536))return new Operand(a==null?v.Kind:"unknown",Array.Empty<int>(),Array.Empty<string>());
-            return new Operand(v.Kind,a,a.Select(n=>EnumName(expected.Parameters[i].ParameterType,n,core)).ToArray());
+            return new Operand(v.Kind,a,a.Select(n=>EnumName(types[i],n,core)).ToArray());
         }).ToArray();
         return new(slots,"bounded_alternatives",relevant.Count,joins,ops);
     }
@@ -203,6 +230,17 @@ internal static class SpectrumAllocationFinite
         Need(Values(Merge(Set(Enumerable.Range(0,8)),new V("constant",8)))==null);
         Need(Values(Calc(Code.Mul,Set(new[]{2,4}),new V("constant",8)))!.SequenceEqual(new[]{16,32}));
         Need(Values(Calc(Code.Div,new V("constant",64),Set(new[]{0,2})))==null);
+        var field=new FieldDefinition("AuthoredInt",FieldAttributes.Public|FieldAttributes.Static,game.TypeSystem.Int32);t.Fields.Add(field);
+        var st=Instruction.Create(OpCodes.Stsfld,field);
+        var sm=M(Instruction.Create(OpCodes.Ldarg_0),st,R());
+        var sa=InspectStore(sm,1,field,core);
+        Need(sa.Status=="bounded_alternatives"&&sa.Operands.Single().ArgumentIndex==0&&sa.Operands.Single().Values.Length==0);
+        st=Instruction.Create(OpCodes.Stsfld,field);sm=M(N(256),st,R());
+        Need(InspectStore(sm,1,field,core).Operands.Single().Values.SequenceEqual(new[]{256}));
+        var direct=Instruction.Create(OpCodes.Call,sm);var caller=M(N(512),direct,R());
+        Need(InspectCall(caller,1,sm,core).Operands.Single().Values.SequenceEqual(new[]{512}));
+        Need(InspectStore(caller,1,field,core).Status=="site_unresolved");
+        Console.WriteLine("GT_MEMBER_FINITE_STORE_CALL_CONTROLS_PASS");
         Console.WriteLine("GT_SPECTRUM_ALLOCATION_FINITE_12_CONTROLS_PASS");
     }
 }

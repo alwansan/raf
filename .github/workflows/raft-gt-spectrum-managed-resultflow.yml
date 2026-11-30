@@ -372,6 +372,28 @@ jobs:
               assert x['MinimumCombinedDepth'] is None if not x['CommonAncestorMethods'] else type(x['MinimumCombinedDepth']) is int and 2<=x['MinimumCombinedDepth']<=8
               assert set(x['TopCallRelations'])<=relation and sum(x['TopCallRelations'].values())==x['DistinctTopCallPairs']
               assert x['ReverseReachablePairs']<=x['DistinctTopCallPairs']
+          assert h['Status']=='observed_helper_body' and h['BodyInstructions']==3 and h['ReturnTypeKind']=='integer'
+          assert h['ReturnSites']==1 and h['Branches']==0 and h['InputField']['StoreSites']==1
+          assert len(h['ReturnedFieldCensuses'])==1 and h['ReturnedFieldCensuses'][0]['StoreSites']==1
+          i=r['selected_member_integer_writer']
+          assert isinstance(i,dict) and i['Status'] in {'observed_unique_integer_store','unique_store_unresolved'}
+          assert i['OriginalNumericValuesExported'] is False and i['OriginalRuntimeValueVerified'] is False
+          assert i['FieldStoreSites']==1 and i['FieldAddressSites']==0 and i['InputFieldStoreSites']==1 and i['InputFieldAddressSites']==0
+          assert i['MaxCallerDepth']==4
+          keys=('WriterParameters','ExactCallSites','UnresolvedDispatchSites','FiniteTerminalPaths','UnresolvedTerminalPaths',
+                'NoCallerPaths','CyclePaths','DepthLimitedPaths','CandidateCount')
+          assert all(type(i[k]) is int and 0<=i[k]<=4096 for k in keys)
+          assert i['StoreArgumentOrdinal'] is None or type(i['StoreArgumentOrdinal']) is int and 0<=i['StoreArgumentOrdinal']<i['WriterParameters']
+          assert i['StoreAnalysisStatus'] in {'not_attempted','body_unsupported','site_unresolved','cfg_unresolved','entry_unreachable','analysis_budget',
+              'instruction_unsupported','stack_unresolved','stack_merge_mismatch','site_unreachable','bounded_alternatives'}
+          origins={'unknown','constant','finite','numeric_argument','numeric_field','numeric_call','numeric_expression','null'}
+          assert i['StoreOrigin'] in origins
+          assert set(i['TerminalOriginCounts'])<=origins|{'bounded_numeric','depth_limit','cycle','work_budget','no_direct_caller','call_budget','unresolved_dispatch','call_operand_unresolved'}
+          assert sum(i['TerminalOriginCounts'].values())==i['FiniteTerminalPaths']+i['UnresolvedTerminalPaths']
+          assert i['TerminalOriginCounts'].get('bounded_numeric',0)==i['FiniteTerminalPaths']
+          assert i['AllObservedDirectPathsFinite']==(i['FiniteTerminalPaths']>0 and i['UnresolvedTerminalPaths']==0)
+          assert all(type(i[k]) is bool for k in ('WriterIsConstructor','AllCandidatesPositive','AllCandidatesPowerOfTwo','AllCandidatesWithin65536','AllObservedDirectPathsFinite'))
+          assert not i['AllCandidatesPowerOfTwo'] or i['AllCandidatesPositive']
           print('GT_SPECTRUM_MEMBER_PRODUCER_SAFE',json.dumps(r,sort_keys=True))
           PY
       - name: Upload only safe counts

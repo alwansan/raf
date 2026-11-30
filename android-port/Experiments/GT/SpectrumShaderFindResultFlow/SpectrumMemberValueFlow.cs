@@ -204,7 +204,8 @@ internal static class SpectrumMemberValueFlow
         }
         return new(Kind(f.FieldType,core),stores,writers.Count,ctor,address);
     }
-    internal static HelperReport InspectHelper(MethodDefinition[] methods,MethodDefinition m,int index,int block,AssemblyDefinition core){
+    internal static HelperReport InspectHelper(MethodDefinition[] methods,MethodDefinition m,int index,int block,AssemblyDefinition core,
+        Action<FieldDefinition,FieldDefinition,MethodDefinition>? capture=null){
         HelperReport Fail(string status)=>new(status,false,false,false,"unknown",0,false,0,0,0,
             Array.Empty<LaneShape>(),null,Array.Empty<FieldCensus>(),0,0,false);
         var (status,v)=Operand(m,index,block,core);
@@ -246,6 +247,11 @@ internal static class SpectrumMemberValueFlow
         var fields=nodes.Where(n=>n.Identity is FieldDefinition).Select(n=>(FieldDefinition)n.Identity!).Distinct().Take(17).ToArray();
         if(fields.Length>16)return new("helper_return_budget",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
             il.Count,returns.Count,branches,Array.Empty<LaneShape>(),ic,Array.Empty<FieldCensus>(),0,0,false);
+        // Only expose the exact three-instruction scalar field getter privately.
+        if(d.HasThis&&d.Parameters.Count==0&&d.ReturnType.MetadataType==MetadataType.Int32&&il.Count==3&&
+            il[0].OpCode.Code==Code.Ldarg_0&&il[1].OpCode.Code==Code.Ldfld&&il[2].OpCode.Code==Code.Ret&&
+            il[1].Operand is FieldReference getterField&&fields.Length==1&&OwnField(getterField,d.Module)==fields[0])
+            capture?.Invoke(input,fields[0],d);
         return new("observed_helper_body",true,true,exact,Kind(d.ReturnType,core),d.Parameters.Count,d.HasThis,
             il.Count,returns.Count,branches,ShapeRows(returns.ToArray()),ic,fields.Select(f=>Census(f,methods,core)).ToArray(),
             nodes.Count(n=>n.Kind=="call"&&n.Identity is MethodDefinition&&n.ExactDispatch),
