@@ -6,15 +6,31 @@ internal static class SpectrumMemberFieldSources
     internal sealed record PathRow(string Status,int[] Groups);
     internal sealed record FieldRow(int Group,string TypeKind,bool Static,bool Readonly,bool MetadataConstant,
         int Reads,int Stores,int ConstructorStores,int StaticConstructorStores,int MethodStores,int AddressSites,
-        int ObservedInt32Stores,int FiniteInt32Stores,int AllocationMethodStores,int AllocationDimensionTraces);
+        int ObservedInt32Stores,int FiniteInt32Stores,int AllocationMethodStores,int AllocationDimensionTraces,
+        int AllocationGetterDimensionTraces,Dictionary<string,int> Int32StoreOrigins);
     internal sealed record Report(string Status,PathRow[] ElementPaths,int? DestinationGroup,FieldRow[] Fields,
         int AllocationSites,int DimensionOperands,int ObservedDimensionTraces,int PartialDimensionTraces,
+        int DimensionTracesWithOwnCalls,int DimensionTracesWithUnresolvedDispatch,int DimensionTracesWithOtherOwnBodies,
         bool OriginalIdentifiersExported,bool OriginalNumericValuesExported,bool RuntimeIdentityVerified,bool RuntimeOrderVerified);
     private static bool Observed(string s)=>s is "bounded_alternatives" or "eh_conservative_observed";
     private static FieldDefinition? Own(FieldReference f,ModuleDefinition m){
         if(f.DeclaringType.Scope is not ModuleDefinition mod||mod!=m)return null;
         try{return f.Resolve() is FieldDefinition d&&d.Module==m?d:null;}
         catch(AssemblyResolutionException){return null;}catch(ResolutionException){return null;}
+    }
+    // Accept only the exact original declaration and the simplest receiver/static
+    // field getter. No method name, IL, receiver instance or value is exported.
+    private static FieldDefinition? ExactGetter(MethodDefinition d){
+        if(d.HasGenericParameters||d.DeclaringType.HasGenericParameters||!d.HasBody||d.Body.ExceptionHandlers.Count!=0||
+            d.Parameters.Count!=0||d.ReturnType.MetadataType!=MetadataType.Int32)return null;
+        var il=d.Body.Instructions;
+        if(d.HasThis&&il.Count==3&&il[0].OpCode.Code==Code.Ldarg_0&&il[1].OpCode.Code==Code.Ldfld&&il[2].OpCode.Code==Code.Ret&&
+            il[1].Operand is FieldReference fr&&Own(fr,d.Module) is FieldDefinition f&&
+            !f.IsStatic&&f.DeclaringType==d.DeclaringType&&f.FieldType.MetadataType==MetadataType.Int32)return f;
+        if(!d.HasThis&&il.Count==2&&il[0].OpCode.Code==Code.Ldsfld&&il[1].OpCode.Code==Code.Ret&&
+            il[0].Operand is FieldReference sf&&Own(sf,d.Module) is FieldDefinition fd&&fd.IsStatic&&
+            fd.FieldType.MetadataType==MetadataType.Int32)return fd;
+        return null;
     }
     private static IEnumerable<TypeDefinition> Types(TypeDefinition t){
         yield return t;foreach(var n in t.NestedTypes)foreach(var d in Types(n))yield return d;
@@ -59,6 +75,7 @@ internal static class SpectrumMemberFieldSources
         int n=groups.Count;
         var reads=new int[n];var stores=new int[n];var ctor=new int[n];var cctor=new int[n];
         var addresses=new int[n];var observed=new int[n];var finite=new int[n];var allocWrites=new int[n];var refs=new int[n];
+        var getters=new int[n];var storeOrigins=Enumerable.Range(0,n).Select(_=>new Dictionary<string,int>()).ToArray();
         foreach(var m in methods)foreach(var ins in m.Body.Instructions){
             if(ins.OpCode.Code is not(Code.Ldfld or Code.Ldsfld or Code.Stfld or Code.Stsfld or Code.Ldflda or Code.Ldsflda)||
                 ins.Operand is not FieldReference fr||Own(fr,m.Module) is not FieldDefinition f||!lookup.TryGetValue(f,out int g))continue;
@@ -71,9 +88,12 @@ internal static class SpectrumMemberFieldSources
             int index=m.Body.Instructions.IndexOf(ins);
             var q=SpectrumAllocationFinite.InspectStore(m,index,fr,core);
             if(!Observed(q.Status))q=SpectrumAllocationFinite.InspectStore(m,index,fr,core,false,true);
-            if(Observed(q.Status)&&q.Operands.Length==1){observed[g]++;if(q.Operands[0].Values.Length>0)finite[g]++;}
+            if(Observed(q.Status)&&q.Operands.Length==1){
+                observed[g]++;if(q.Operands[0].Values.Length>0)finite[g]++;
+                string origin=q.Operands[0].Origin;storeOrigins[g][origin]=storeOrigins[g].GetValueOrDefault(origin)+1;
+            }
         }
-        int dimensions=0,done=0,partial=0;
+        int dimensions=0,done=0,partial=0,ownCalls=0,unresolvedDispatch=0,otherBodies=0;
         foreach(var a in allocations.Take(32)){
             if(a.Method.Module!=writer.Module||!a.Method.HasBody||a.Index<0||a.Index>=a.Method.Body.Instructions.Count||
                 a.Method.Body.Instructions[a.Index].Operand!=a.Call||a.Roles.Length!=a.Call.Parameters.Count)continue;
@@ -82,7 +102,8 @@ internal static class SpectrumMemberFieldSources
             for(int k=0;k<a.Roles.Length;k++){
                 if(a.Roles[k] is not("width" or "height" or "depth" or "depth_buffer" or "size"))continue;
                 dimensions++;if(!Observed(q.Status)||q.Operands.Length!=a.Roles.Length){partial++;continue;}
-                var hit=new HashSet<int>();var visited=new HashSet<int>();int budget=48;bool incomplete=false;
+                var hit=new HashSet<int>();var getterHit=new HashSet<int>();var visited=new HashSet<int>();int budget=48;
+                bool incomplete=false,hasOwnCall=false,unresolved=false,otherBody=false;
                 void Walk(SpectrumAllocationFinite.PrivateOperand v,int depth){
                     if(depth>5||v.TraceSites.Length==0){incomplete=true;return;}
                     foreach(int site in v.TraceSites){
@@ -94,6 +115,16 @@ internal static class SpectrumMemberFieldSources
                                 if(lookup.TryGetValue(f,out int j))hit.Add(j);
                             }else incomplete=true;
                         }
+                        if((ins.OpCode.Code is Code.Call or Code.Callvirt)&&ins.Operand is MethodReference call&&
+                            SpectrumMemberValueFlow.OwnMethod(call,a.Method.Module) is MethodDefinition method){
+                            hasOwnCall=true;
+                            bool exact=call is not GenericInstanceMethod&&!call.HasGenericParameters&&
+                                (ins.OpCode.Code==Code.Call||!method.IsVirtual||method.IsFinal||method.DeclaringType.IsSealed);
+                            if(!exact)unresolved=true;
+                            else if(ExactGetter(method) is FieldDefinition gf){
+                                if(lookup.TryGetValue(gf,out int gg))getterHit.Add(gg);
+                            }else otherBody=true;
+                        }
                         var r=Input(a.Method,site,core);
                         if(!Observed(r.Status)){incomplete=true;continue;}
                         if(r.Receiver!=null)Walk(r.Receiver,depth+1);
@@ -102,13 +133,15 @@ internal static class SpectrumMemberFieldSources
                 }
                 Walk(q.Operands[k],0);
                 foreach(int j in hit)refs[j]++;
+                foreach(int j in getterHit)getters[j]++;
+                if(hasOwnCall)ownCalls++;if(unresolved)unresolvedDispatch++;if(otherBody)otherBodies++;
                 if(incomplete)partial++;else done++;
             }
         }
         var rows=groups.Select((f,j)=>new FieldRow(j+1,SpectrumMemberNumericCallFlow.Kind(f.FieldType),f.IsStatic,f.IsInitOnly,f.HasConstant,
-            reads[j],stores[j],ctor[j],cctor[j],stores[j]-ctor[j]-cctor[j],addresses[j],observed[j],finite[j],allocWrites[j],refs[j])).ToArray();
+            reads[j],stores[j],ctor[j],cctor[j],stores[j]-ctor[j]-cctor[j],addresses[j],observed[j],finite[j],allocWrites[j],refs[j],getters[j],storeOrigins[j])).ToArray();
         return new(allocations.Length>32?"allocation_budget":"observed_declaration_census",paths.ToArray(),dest,rows,
-            Math.Min(allocations.Length,32),dimensions,done,partial,false,false,false,false);
+            Math.Min(allocations.Length,32),dimensions,done,partial,ownCalls,unresolvedDispatch,otherBodies,false,false,false,false);
     }
     internal static void SelfTest(){
         using var core=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("UnityEngine.CoreModule",new Version(1,0,0,0)),"AuthoredCore",ModuleKind.Dll);
@@ -132,6 +165,24 @@ internal static class SpectrumMemberFieldSources
             r.Fields[0].Reads!=1||r.Fields[1].Reads!=1)throw new InvalidOperationException("member_field_sources_control");
         var bad=Inspect(m,new[]{q with {TraceSites=Array.Empty<int>()}},null,Array.Empty<SpectrumFieldStoreFlow.AllocationSite>(),core);
         if(bad.ElementPaths.Single().Status!="unresolved_field"||bad.Fields.Length!=0)throw new InvalidOperationException("member_field_sources_unknown_control");
+        var getter=new MethodDefinition("ReadGetter",MethodAttributes.Public,game.TypeSystem.Int32);holder.Methods.Add(getter);
+        foreach(var i in new[]{Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldfld,inner),Instruction.Create(OpCodes.Ret)})getter.Body.Instructions.Add(i);
+        var fakeGetter=new MethodDefinition("ReadGetter",MethodAttributes.Public,game.TypeSystem.Int32);owner.Methods.Add(fakeGetter);
+        foreach(var i in new[]{Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Ldfld,decoy),Instruction.Create(OpCodes.Ret)})fakeGetter.Body.Instructions.Add(i);
+        var sink=new MethodDefinition("AuthoredAllocation",MethodAttributes.Public|MethodAttributes.Static,game.TypeSystem.Void);owner.Methods.Add(sink);
+        sink.Parameters.Add(new ParameterDefinition(game.TypeSystem.Int32));sink.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+        var a=new MethodDefinition("Allocate",MethodAttributes.Public|MethodAttributes.Static,game.TypeSystem.Void);owner.Methods.Add(a);
+        a.Parameters.Add(new ParameterDefinition(holder));a.Parameters.Add(new ParameterDefinition(owner));
+        foreach(var i in new[]{Instruction.Create(OpCodes.Ldarg_0),Instruction.Create(OpCodes.Call,getter),Instruction.Create(OpCodes.Call,sink),
+            Instruction.Create(OpCodes.Ldarg_1),Instruction.Create(OpCodes.Call,fakeGetter),Instruction.Create(OpCodes.Call,sink),Instruction.Create(OpCodes.Ret)})a.Body.Instructions.Add(i);
+        var linked=Inspect(m,new[]{q},null,new[]{
+            new SpectrumFieldStoreFlow.AllocationSite(a,2,sink,new[]{"width"}),
+            new SpectrumFieldStoreFlow.AllocationSite(a,5,sink,new[]{"width"})},core);
+        if(linked.DimensionOperands!=2||linked.DimensionTracesWithOwnCalls!=2||
+            linked.Fields[0].AllocationGetterDimensionTraces!=1||linked.Fields[0].AllocationDimensionTraces!=0||
+            linked.Fields[0].Int32StoreOrigins.Values.Sum()!=1||linked.Fields[1].AllocationGetterDimensionTraces!=0||
+            linked.DimensionTracesWithUnresolvedDispatch!=0||linked.DimensionTracesWithOtherOwnBodies!=0)
+            throw new InvalidOperationException("member_field_getter_join_control");
         Console.WriteLine("GT_MEMBER_FIELD_SOURCES_CONTROLS_PASS");
     }
 }

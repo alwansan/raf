@@ -1,0 +1,94 @@
+{
+  "run_id": 46358156217,
+  "execution_head": "da46b934964adef80601dd57f77280d7752cf99c",
+  "job": 141646992306,
+  "conclusion": "success_diagnostic_exact_field_declaration_census_no_direct_dimension_join",
+  "artifact_id": 15349027314,
+  "artifact_zip_sha256": "42367a6d8cf3222a7d622fd7f1f427d78b5cd5a27f360f3320105d3fc1340af0",
+  "independent_artifact_zip_download": true,
+  "artifact_sha256_matches_github_digest": true,
+  "plan_guard": {
+    "run": 46358156301,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46358156193,
+    "conclusion": "success"
+  },
+  "adapter": {
+    "run": 46358156208,
+    "conclusion": "success"
+  },
+  "field_census": {
+    "element_paths": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      []
+    ],
+    "resolved_field_element_paths": 2,
+    "destination_group": 4,
+    "groups": [
+      {
+        "group": 1,
+        "kind": "int32",
+        "reads": 3,
+        "stores": 2,
+        "constructor_stores": 1,
+        "method_stores": 1,
+        "finite_store_sites": 1,
+        "address_sites": 0
+      },
+      {
+        "group": 2,
+        "kind": "other",
+        "readonly": true,
+        "reads": 28,
+        "stores": 1,
+        "constructor_stores": 1,
+        "method_stores": 0,
+        "address_sites": 0
+      },
+      {
+        "group": 3,
+        "kind": "int32",
+        "reads": 4,
+        "stores": 2,
+        "constructor_stores": 0,
+        "method_stores": 2,
+        "finite_store_sites": 1,
+        "address_sites": 0
+      },
+      {
+        "group": 4,
+        "kind": "int32",
+        "reads": 2,
+        "stores": 1,
+        "constructor_stores": 0,
+        "method_stores": 1,
+        "finite_store_sites": 0,
+        "address_sites": 0
+      }
+    ],
+    "allocation_sites": 4,
+    "dimension_operands": 11,
+    "observed_dimension_traces": 11,
+    "partial_dimension_traces": 0,
+    "direct_field_dimension_links": 0,
+    "allocation_method_stores": 0,
+    "transitive_method_body_link_verified": false
+  },
+  "original_identifiers_exported": false,
+  "original_numeric_values_exported": false,
+  "original_runtime_value_verified": false,
+  "original_runtime_execution_order_verified": false,
+  "original_game_runtime_verified": false,
+  "water_rendering_verified": false,
+  "android_device": false,
+  "production": false,
+  "XAPK": false
+}
