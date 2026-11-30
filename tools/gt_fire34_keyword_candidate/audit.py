@@ -112,7 +112,7 @@ def compare_routes(bodies,body,keyword,root,*,compiler=compile_stage):
             equal+=baseline==selected
     return equal
 
-def run(a,out):
+def run(a,out,*,admit_candidate=None):
     shader,material_slot=select_shader(a.original,a.manifest)
     parsed=shader["m_ParsedForm"];sub,=parsed["m_SubShaders"];p,=sub["m_Passes"]
     tables=[records(s) for platform,s in decoded_platforms(shader) if platform==4]
@@ -163,6 +163,8 @@ def run(a,out):
         equal=compare_routes(bodies,body,keyword,root)
         out.update(independent_vs_routed_spirv_exact_stages=equal,validated_compiles=8)
         need(equal==4,"route_stage_binary_drift")
+        if admit_candidate is not None:
+            admit_candidate(text,parsed,material_slot,keyword)
     out.update(status=STATUS,phase="complete",private_provisional_single_keyword_candidate=True)
 
 def main():

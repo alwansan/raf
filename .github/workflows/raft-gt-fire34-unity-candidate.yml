@@ -1,0 +1,293 @@
+name: GT G5 Fire34 guarded Unity Vulkan shader warmup (NO PLAYER)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-fire34-unity-candidate.yml
+      - tools/gt_fire34_unity_candidate/**
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-fire34-unity-candidate
+  cancel-in-progress: false
+
+jobs:
+  original-fire34-unity-candidate:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 75
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_FIRE_IMAGE: raft-gt-fire34-unity:local
+      GT_FIRE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only T3 scripts and source-free tests
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            tools/gt_fire34_source_contract
+            tools/gt_fire34_texture_payload
+            tools/gt_fire34_program_routes
+            tools/gt_fire34_keyword_candidate
+            tools/gt_fire34_unity_candidate
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+
+      - name: Negative and semantic privacy fixture regression
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check Pillow==12.3.0
+          bash -n tools/gt_fire34_unity_candidate/private-editor.sh
+          python3 -m py_compile tools/gt_fire34_unity_candidate/audit.py tools/gt_fire34_unity_candidate/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_unity_candidate -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_fire34_keyword_candidate/audit.py tools/gt_fire34_keyword_candidate/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_keyword_candidate -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_fire34_program_routes -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tests -p 'test_gt_particle108_source_sampling_pairs.py' -v
+          python3 -B -m unittest discover -s tests -p 'test_gt_particle108_unity_bindings.py' -v
+          python3 -m py_compile tools/gt_fire34_source_contract/audit.py tools/gt_fire34_source_contract/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_fire34_source_contract -p 'test_*.py' -v
+          python3 -m py_compile scripts/t3_original_particle_emitter_semantics.py
+          python3 -m unittest discover -s tests -p 'test_t3_original_particle_emitter_semantics.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_original_renderer_shader_impact.py' -v
+
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_FIRE34_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_FIRE34_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: fire_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-fire34-unity-docker"
+          cp tools/gt_fire34_unity_candidate/private-editor.sh "$RUNNER_TEMP/gt-fire34-unity-docker/"
+          bash -n "$RUNNER_TEMP/gt-fire34-unity-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-fire34-unity-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-fire34-unity-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-fire34-unity-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-fire34-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-fire34-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_FIRE_IMAGE" "$RUNNER_TEMP/gt-fire34-unity-docker" > "$RUNNER_TEMP/gt-fire34-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-fire34-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_FIRE_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Checkout immutable original ZIP2 6 scenes
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-source
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+
+      - name: Sparse restore only four pinned original shader-material owners
+        run: |
+          set -euo pipefail
+          git -C zip2-source sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' \
+            '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' \
+            '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' \
+            '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/resources.assets/*' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets'
+          test "$(git -C zip2-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+
+      - name: Verify six original scene hashes and four original owner hashes
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import stage
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b21_scene_lightmap_links import PIN, verify_source
+          from scripts.t3_original_renderer_shader_impact import SHADER_OWNERS_SELECTED
+
+          zip2 = Path("zip2-source")
+          dest = Path(os.environ["RUNNER_TEMP"]) / "t3-original-emitter"
+          selected = {"Raft_Data/" + n: SHADER_OWNERS[n] for n in SHADER_OWNERS_SELECTED}
+          report = stage(zip2, dest, selected)
+          assert len(report["owners"]) == 4
+          assert report["verified_bytes"] == 269007288
+          assert report["lfs_used"] is False
+          for name, pin in PIN.items():
+              src = zip2 / "Raft" / "Raft_Data" / name
+              verify_source(src, pin)
+              target = dest / "Raft_Data" / name
+              with src.open("rb") as infile, target.open("xb") as outfile:
+                  while chunk := infile.read(1024 * 1024):
+                      outfile.write(chunk)
+              verify_source(target, pin)
+          assert len(PIN) == 6
+          print("SHA_ORIGINAL_SIX_SCENES_FOUR_OWNERS_VERIFIED true")
+          PY
+
+      - name: Install bounded source-only shader toolchain
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Rejoin exact candidate and stage outside Assets until guard
+        id: fire_stage
+        run: |
+          set -euo pipefail
+          timeout 900s python3 -B -m tools.gt_fire34_unity_candidate.audit stage \
+            --original "$RUNNER_TEMP/t3-original-emitter" \
+            --manifest zip2-source/RAFT_FILE_MANIFEST.tsv \
+            --project gt-fire34-unity-project --private gt-fire34-unity-private \
+            --editor tools/gt_fire34_unity_candidate/Fire34UnityValidation.cs \
+            --run-id "$GT_FIRE_RUN_ID" --out "$RUNNER_TEMP/gt-fire34-stage-safe.json"
+          rm -rf "$RUNNER_TEMP/t3-original-emitter" zip2-source
+      - name: Import original-derived shader and warm both registered variants in private Vulkan Editor
+        id: fire_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-fire34-unity:local
+          projectPath: gt-fire34-unity-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: Fire34UnityValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtFireRunId ${{ env.GT_FIRE_RUN_ID }}
+      - name: Verify exact guarded import, original property defaults and variant warmup independently
+        if: always() && steps.fire_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.fire_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-fire34-unity-project gt-fire34-unity-private
+          code=1
+          if [ "$UNITY_OUTCOME" = success ]; then code=0; fi
+          python3 -B -m tools.gt_fire34_unity_candidate.audit verify \
+            --private gt-fire34-unity-private --run-id "$GT_FIRE_RUN_ID" --exit-code "$code" \
+            --out "$RUNNER_TEMP/gt-fire34-unity-safe.json"
+      - name: Publish only aggregate receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-fire34-unity-candidate-safe
+          path: |
+            ${{ runner.temp }}/gt-fire34-stage-safe.json
+            ${{ runner.temp }}/gt-fire34-unity-safe.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Remove private project, source and logs
+        if: always()
+        run: |
+          sudo rm -rf gt-fire34-unity-project gt-fire34-unity-private
+          rm -rf "$RUNNER_TEMP/t3-original-emitter" "$RUNNER_TEMP"/gt-fire34-private-keyword-* zip2-source "$RUNNER_TEMP/gt-fire34-unity-docker"
+          rm -f "$RUNNER_TEMP/gt-fire34-base-pull.log" "$RUNNER_TEMP/gt-fire34-image-build.log"
+          docker image rm "$GT_FIRE_IMAGE" >/dev/null 2>&1 || true
