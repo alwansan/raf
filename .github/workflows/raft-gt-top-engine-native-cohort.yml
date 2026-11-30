@@ -1,4 +1,4 @@
-name: GT full 124 native Texture2D and 41 Material cohort install (NO PLAYER)
+name: GT full 125 native textures and 41 Material cohort install (NO PLAYER)
 on:
   workflow_dispatch:
   push:
@@ -55,6 +55,7 @@ jobs:
             tools/gt_top_engine_cohort_payload
             tools/gt_top_engine_mip_import
             tools/gt_top_engine_native_cohort
+            clients/GT/sessions/20261129-top-material-engine-context/actual-46374726116.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46373184965.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46370838625.json
             clients/GT/sessions/20261129-top-material-engine-context/actual-46364675109.json
@@ -377,7 +378,7 @@ jobs:
           PY
             exit 2
           fi
-      - name: Stage 124 authenticated chains and 41 exact material pointer plans privately
+      - name: Stage 124 authenticated chains, shared array and 41 exact material plans privately
         id: mip_stage
         run: |
           set -euo pipefail
@@ -394,7 +395,7 @@ jobs:
             }
           cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" zip2-original
-      - name: Install 124 native Texture2D assets and observe 41 original Materials
+      - name: Install 125 native texture assets and observe 41 original Materials
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00

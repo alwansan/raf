@@ -1,0 +1,82 @@
+{
+  "run": 46374726116,
+  "job": 141699468413,
+  "head": "4772dffded3ed1d32f453fd1c44505b41bc2a289",
+  "conclusion": "success",
+  "artifact_id": 15355509344,
+  "artifact_zip_sha256": "fb082a79a716a7ad70fb1472fcb257cd24421ab8933dea253236c3dc801b760e",
+  "artifact_digest_independently_verified": true,
+  "artifact_members": [
+    "gt-top-prestage-safe.json",
+    "gt-cohort-prestage-safe.json",
+    "gt-mip-import-stage-safe.json",
+    "gt-mip-import-safe.json"
+  ],
+  "plan_guard": {
+    "run": 46374725942,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46374725998,
+    "conclusion": "success"
+  },
+  "rank_one_controls_passed": 41,
+  "focused_cohort_controls_passed": 6,
+  "status": "OBSERVED_FULL_NATIVE_TEXTURE2D_COHORT_INSTALL",
+  "unity_step_exit": 0,
+  "calibration_samples": 170,
+  "authenticated_providers": 1,
+  "exact_graphs": 855,
+  "exact_materials": 41,
+  "original_export_files_unchanged": true,
+  "all_124_original_native_chains_verified": true,
+  "all_124_saved_material_edges_verified": true,
+  "all_41_materials_verified": true,
+  "verified_counts": {
+    "array_excluded": 14,
+    "materials_verified": 41,
+    "native": 124,
+    "native_verified": 124,
+    "null": 108,
+    "runtime_expected": 124
+  },
+  "verified_metrics": {
+    "mips": 1378,
+    "renderer_graphs_verified": 855,
+    "samples": 66988,
+    "source_bytes": 232262504,
+    "source_readable": 0
+  },
+  "verified_routes": {
+    "bc1_color": {
+      "mips": 325,
+      "samples": 15841,
+      "source_bytes": 40720088,
+      "textures": 29
+    },
+    "bc3_color": {
+      "mips": 595,
+      "samples": 28846,
+      "source_bytes": 92276128,
+      "textures": 54
+    },
+    "bc3_normal": {
+      "mips": 458,
+      "samples": 22301,
+      "source_bytes": 99266288,
+      "textures": 41
+    }
+  },
+  "failed_gates": {},
+  "original_array_slots_excluded": 14,
+  "original_array_verified": false,
+  "original_readability_policy_restored": false,
+  "material_link_context": "same_export_dummy_only",
+  "normal_vector_equivalence_verified": false,
+  "original_shader_verified": false,
+  "original_game_runtime_verified": false,
+  "white_mesh_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

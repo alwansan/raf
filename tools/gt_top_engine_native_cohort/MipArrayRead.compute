@@ -1,0 +1,11 @@
+// Authored explicit layer/mip Load, no game shader.
+#pragma kernel ReadArraySamples
+Texture2DArray<float4> _Array;
+StructuredBuffer<int2> _Points;
+RWStructuredBuffer<float4> _Output;
+int _Layer,_Level,_Count;
+[numthreads(64,1,1)]
+void ReadArraySamples(uint3 tid:SV_DispatchThreadID){
+  if(tid.x >= (uint)_Count) return;
+  _Output[tid.x]=_Array.Load(int4(_Points[tid.x],_Layer,_Level));
+}
