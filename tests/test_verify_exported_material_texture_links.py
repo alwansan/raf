@@ -210,4 +210,78 @@ class ExportedTextureLinks(unittest.TestCase):
         with contextlib.redirect_stdout(out): self.assertEqual(mod.main(["--project",str(self.root)]),2)
         self.assertNotIn(C,out.getvalue()); self.assertNotIn("m.mat",out.getvalue())
 
+
+    def large_native(self,header="--- !u!28 &2800000",root="Texture2D:",tail="",size=None):
+        target=self.assets/"tex.asset"
+        (self.assets/"t.png").rename(target)
+        (self.assets/"t.png.meta").rename(self.assets/"tex.asset.meta")
+        (self.assets/"tex.asset.meta").write_text("fileFormatVersion: 2\nguid: "+B+
+            "\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 2800000\n")
+        self.ptr("{fileID: 2800000, guid: "+B+", type: 2}")
+        prefix="%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"+header+"\n"+root+"\n  _typelessdata: "
+        n=mod.TEXT_LIMIT+4096 if size is None else size
+        target.write_bytes(prefix.encode()+b"a"*(n-len(prefix)-1)+b"\n"+tail.encode())
+        return target
+
+    def test_large_native_texture_accepts_observed_extent_without_generic_limit_change(self):
+        target=self.large_native(size=11185926)
+        self.assertEqual(target.stat().st_size,11185926)
+        self.assertEqual(mod.audit(self.root,1)["resolved_local_texture_refs"],1)
+        with self.assertRaisesRegex(mod.GuardError,"oversized_asset"):mod.read(target)
+        self.assertEqual(mod.TEXT_LIMIT,4*1024*1024)
+        self.assertEqual(mod.NATIVE_TEXTURE2D_LIMIT,16*1024*1024)
+
+    def test_large_native_wrong_main_object_fileid_rejected(self):
+        self.large_native()
+        meta=self.assets/"tex.asset.meta"
+        meta.write_text(meta.read_text().replace("2800000","2800001"))
+        self.reject("oversized_asset")
+
+    def test_large_native_wrong_importer_rejected(self):
+        self.large_native()
+        meta=self.assets/"tex.asset.meta"
+        meta.write_text(meta.read_text().replace("NativeFormatImporter","TextureImporter"))
+        self.reject("oversized_asset")
+
+    def test_large_native_wrong_target_fileid_rejected(self):
+        self.large_native()
+        self.ptr("{fileID: 2800001, guid: "+B+", type: 2}")
+        self.reject("oversized_asset")
+
+    def test_large_native_nontexture_class_rejected(self):
+        self.large_native(header="--- !u!205 &2800000",root="LODGroup:")
+        self.reject("large_native_texture2d_document")
+
+    def test_large_native_stripped_document_rejected(self):
+        self.large_native(header="--- !u!28 &2800000 stripped")
+        self.reject("large_native_texture2d_document")
+
+    def test_large_native_trailing_document_rejected(self):
+        self.large_native(tail="--- !u!28 &2800000\nTexture2D:\n")
+        self.reject("large_native_texture2d_document")
+
+    def test_large_native_trailing_root_rejected(self):
+        self.large_native(tail="Other:\n")
+        self.reject("large_native_texture2d_document")
+
+    def test_large_native_above_special_bound_rejected(self):
+        self.large_native(size=mod.NATIVE_TEXTURE2D_LIMIT+1)
+        self.reject("oversized_asset")
+
+    def test_large_material_still_rejected(self):
+        p=self.assets/"m.mat"
+        with p.open("ab") as fp:fp.write(b"#"+b"x"*mod.TEXT_LIMIT)
+        self.reject("oversized_asset")
+
+    def test_large_meta_still_rejected(self):
+        p=self.assets/"t.png.meta"
+        with p.open("ab") as fp:fp.write(b"#"+b"x"*mod.TEXT_LIMIT)
+        self.reject("oversized_asset")
+
+    def test_large_native_other_extension_still_rejected(self):
+        target=self.large_native()
+        target.rename(self.assets/"tex.cubemap")
+        (self.assets/"tex.asset.meta").rename(self.assets/"tex.cubemap.meta")
+        self.reject("oversized_asset")
+
 if __name__=="__main__": unittest.main()

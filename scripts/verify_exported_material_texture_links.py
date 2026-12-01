@@ -28,6 +28,11 @@ ZERO="0"*32
 PLACEHOLDER="0000000deadbeef15deadf00d0000000"
 RESERVED_META_GUIDS=BUILTIN | {ZERO,PLACEHOLDER}
 MAX_EXPORT_ENTRIES=250000
+TEXT_LIMIT=4*1024*1024
+# Actual 46637860037: four Unity-saved native Texture2D YAML assets
+# exceeded 4 MiB; largest 11185926 bytes. Only the explicit single-document
+# native Texture2D target path may use this separate hard bound.
+NATIVE_TEXTURE2D_LIMIT=16*1024*1024
 
 class GuardError(ValueError):
     pass
@@ -36,9 +41,11 @@ def fail(code):
     raise GuardError(code)
 
 def read(path):
+    return _read_text(path,TEXT_LIMIT)
+
+def _read_text(path,limit):
     if not path.is_file() or path.is_symlink(): fail("unsafe_or_missing_asset")
     # Bound the actual read as well as the initial file size.
-    limit=4*1024*1024
     if path.stat().st_size>limit: fail("oversized_asset")
     with path.open("rb") as stream:
         raw=stream.read(limit+1)
@@ -142,6 +149,35 @@ def serialized_texture_document(source,fid):
             +r":[ \t]*(?:\{\}[ \t]*)?",roots[0]) is not None)
 
 
+def large_native_texture2d(path,meta,fid):
+    """Narrow oversized-target admission, not a payload or device proof.
+
+    Keep the generic 4 MiB bound for all other readers and target kinds.
+    A larger target must be an actual single unstripped native Texture2D
+    main object with matching importer metadata and the canonical fileID.
+    Read the ENTIRE bounded document; do not trust just a prefix/header.
+    """
+    if path.suffix.lower()!=".asset" or fid!=2800000:
+        fail("oversized_asset")
+    guid,folder=meta_identity(meta)
+    importers=re.findall(r"(?m)^([A-Za-z][A-Za-z0-9]*Importer):[ \t]*$",meta)
+    main_ids=re.findall(r"(?m)^[ \t]*mainObjectFileID[ \t]*:[^\n]*$",meta)
+    if (folder or guid in RESERVED_META_GUIDS or importers!=["NativeFormatImporter"]
+            or len(main_ids)!=1 or re.fullmatch(r"  mainObjectFileID:[ \t]*2800000[ \t]*",main_ids[0]) is None):
+        fail("oversized_asset")
+    source=_read_text(path,NATIVE_TEXTURE2D_LIMIT)
+    markers=list(SERIALIZED_MARKER.finditer(source))
+    if len(markers)!=1:
+        fail("large_native_texture2d_document")
+    h=SERIALIZED_HEADER.fullmatch(markers[0].group())
+    if (h is None or h[1]!="28" or h[2]!="2800000" or h[3]
+            or source[:markers[0].start()]!="%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"):
+        fail("large_native_texture2d_document")
+    if not serialized_texture_document(source,fid):
+        fail("large_native_texture2d_document")
+    return True
+
+
 def is_texture(path,meta,fid):
     # Real Unity importer subobjects have distinct native fileIDs.
     # Original Texture2DArray (ClassID 187) can be an imported PNG flipbook,
@@ -187,7 +223,12 @@ def is_texture(path,meta,fid):
                     and width//cols>0 and height//rows>0)
         return False
     if path.suffix.lower() in {".asset",".cubemap",".rendertexture"}:
-        return serialized_texture_document(read(path),fid)
+        try:
+            source=read(path)
+        except GuardError as exc:
+            if str(exc)!="oversized_asset": raise
+            return large_native_texture2d(path,meta,fid)
+        return serialized_texture_document(source,fid)
     return False
 
 def physical_entries(assets):
