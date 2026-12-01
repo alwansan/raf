@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "audit": {
+      "path": "tools/gt_rank2_b46_provenance/audit.py",
+      "git_blob": "e5123e3b215498fa7acd07b5d87445bafdd15620"
+    },
+    "source": {
+      "path": "tools/gt_top_resource_closure/probe.py",
+      "git_blob": "7c6930b6cfd6560f89def401652edd1d6a33ae33"
+    },
+    "adapter": {
+      "path": "tools/gt_distinct_rank_texture_closure/audit.py",
+      "git_blob": "7e9489d723ebf12966ee22f0a4580551498efb90"
+    },
+    "stream": {
+      "path": "tools/gt_top_resource_closure/prestage.py",
+      "git_blob": "56961dbb6cc07a02e012ec5f4e05c6a169f674b1"
+    },
+    "mip": {
+      "path": "tools/gt_top_engine_cohort_payload/mip_census.py",
+      "git_blob": "3f7294e303457685a84050ffffcd7b2a2a9d64bc"
+    },
+    "inline": {
+      "path": "scripts/gt_particle108_source_pixel_parity.py",
+      "git_blob": "7cc1c8069cb76038ea40c7222719fcb2f8bc9537"
+    },
+    "actual": {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/actual-46669567547.json",
+      "git_blob": "eeadd698a451d3d56072647e600ee5b1ef209f87"
+    },
+    "scope": {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/b46-provider-scope-46669567547.json",
+      "git_blob": "025544f953ff12d2f951cd576970373d5e869501"
+    }
+  },
+  "method": "Executed the derive function on exact GitHub connector blobs and safe receipts. CLI wrapper reproduces with local Git blob SHA-1 checks. No per-target metadata retained; no new source acquisition or export.",
+  "reproduce": "clients/GT/sessions/20261129-top-material-engine-context/reproduce_b46_rejection_bounds.mjs",
+  "analysis": {
+    "status": "BOUNDED_FIRST_FAILURE_PARTITION_NOT_MEASURED",
+    "total_missing_targets": 287,
+    "all_exact_source_linked_slots": 563,
+    "texture2d_targets": 283,
+    "other_texture_class_targets": 4,
+    "other_class_slots": 4,
+    "other_classes_not_admitted_by_design": true,
+    "eligible_candidates": 0,
+    "pre_admission_rejections": 283,
+    "exact_first_failure_counts_available": false,
+    "first_failure_categories": [
+      {
+        "category": "source_owner_or_object_lookup",
+        "condition": "Serialized owner present and pinned SHA; correct typed object at PathID. Exact Material pointer join alone does not prove texture-object read.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "texture_typetree_read",
+        "condition": "Read serialized Texture2D typetree.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "inline_or_stream_descriptor",
+        "condition": "Inline byte type/extent; stream descriptor shape, path grammar, offsets, integer fields. Adapter may inspect inline bytes.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "candidate_shape",
+        "condition": "Complete image size 1..32 MiB, 2D, one image, no stripped mips.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "codec_or_mip_descriptor",
+        "condition": "DXT1/DXT5 only; width/height 1..16384, valid mip count, bounded BC layout.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "declared_layout_length",
+        "condition": "Calculated BC chain length equals declared complete size.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "stream_manifest_record",
+        "condition": "Exact provider manifest entry exists.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "stream_local_availability",
+        "condition": "Staged provider is a regular file and not symlink.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "stream_provider_cap",
+        "condition": "Whole staged provider at most 256 MiB.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "stream_storage_or_extent",
+        "condition": "No conflicting inline bytes, stream size equals complete size, byte range within pinned file.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "inline_length",
+        "condition": "Inline bytes exactly match declared size when no stream.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      },
+      {
+        "category": "other_pre_admission_exception",
+        "condition": "Any other exception before choices.append; original catch suppresses detailed exceptions.",
+        "minimum": 0,
+        "maximum": 283,
+        "observed_count": null
+      }
+    ],
+    "joint_constraint": "Each rejected Texture2D contributes one first-failure category; sum=283. Bounds are not measured counts.",
+    "post_admission_closure_payload_calls": 0,
+    "post_admission_bc_decoder_calls": 0,
+    "post_admission_payload_failure_count": 0,
+    "missing_target_to_provider_mapping_observed": false,
+    "staged_provider_size_eligible": 1,
+    "staged_provider_size_ineligible": 2,
+    "provider_size_excluded_target_bounds": [
+      0,
+      283
+    ],
+    "source_payload_acquired_by_this_analysis": false,
+    "original_export_replayed": false,
+    "guard_relaxed": false,
+    "production": false,
+    "unity_executed": false,
+    "android_device": false,
+    "XAPK": false
+  }
+}

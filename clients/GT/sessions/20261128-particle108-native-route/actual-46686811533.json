@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run": 46686811533,
+  "job": 142782930449,
+  "head": "693712ff5110060261009721b8330e0bedb367a9",
+  "conclusion": "success",
+  "evidence_kind": "official decoded Actions job log and completed job steps",
+  "historical_observer_blob": "ea86901fcca896fcf8bd35e1fa74164672e9b440",
+  "candidate_blob": "fc6c3badb5a094b0b8eccb72a1dc6e86d34957d2",
+  "signed_inrelease": 4,
+  "tools_ready": true,
+  "arms": [
+    {
+      "arm": "baseline",
+      "command": "minimal",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "complete",
+      "layer_inserted": false
+    },
+    {
+      "arm": "baseline",
+      "command": "summary",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "none",
+      "layer_inserted": false
+    },
+    {
+      "arm": "historical",
+      "command": "minimal",
+      "exit": 139,
+      "healthy": false,
+      "last_authored_phase": "destroy_instance",
+      "layer_inserted": true
+    },
+    {
+      "arm": "historical",
+      "command": "summary",
+      "exit": 139,
+      "healthy": false,
+      "last_authored_phase": "none",
+      "layer_inserted": true
+    },
+    {
+      "arm": "candidate",
+      "command": "minimal",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "complete",
+      "layer_inserted": true
+    },
+    {
+      "arm": "candidate",
+      "command": "summary",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "none",
+      "layer_inserted": true
+    }
+  ],
+  "verified_markers": [
+    "GT_FIRE34_LIFECYCLE_STAGE=PASS historical_and_candidate_git_blobs_verified=true",
+    "GT_FIRE34_LIFECYCLE_CONTRACT=PASS arm=historical_negative late_queries=3 downstream_destroys=1 owned_during_destroy=0",
+    "GT_FIRE34_LIFECYCLE_CONTRACT=PASS arm=candidate cached_queries=3 downstream_destroys=3 owned_during_destroy=3",
+    "GT_FIRE34_LIFECYCLE_RASTER arm=baseline exit=0 layer_inserted=false aggregate_rows=1",
+    "GT_FIRE34_LIFECYCLE_RASTER arm=candidate exit=0 layer_inserted=true aggregate_rows=1",
+    "GT_FIRE34_LIFECYCLE_CAPTURE=PASS authored_draws=2 exact_vertex_modules=2 exact_fragment_modules=2 layout_and_offsets=true extra_files=0",
+    "GT_FIRE34_PUBLIC_LIFECYCLE_STATUS=OBSERVED_PUBLIC_TEARDOWN_AND_CAPTURE_PARITY cause_in_original_unity_proven=false black_fire_restored=false unity_executed=false original_source_acquired=false production=false android_device=false XAPK=false"
+  ],
+  "status": "OBSERVED_PUBLIC_TEARDOWN_AND_CAPTURE_PARITY",
+  "public_observer_lifecycle_repair_verified": true,
+  "original_unity_cause_proven": false,
+  "black_fire_restored": false,
+  "unity_executed": false,
+  "original_source_acquired": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false,
+  "live_diagnostic_readiness": {
+    "path": ".github/workflows/raft-gt-fire34-live-pipeline.yml",
+    "git_blob": "a71422cb7b59fc5666ce2fde26df3c92509d9123",
+    "owner_directive": "clients/GT/OWNER_DIRECTIVE_RESTORE_FIRST_AR.md",
+    "owner_directive_blob": "55daf4a24a5a727dbcebc53d00bcdcee08bc7df4",
+    "pinned_source": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "prior_run": 46533404960,
+    "prior_job": 142252959853,
+    "prior_job_conclusion": "failure",
+    "prior_activation_step": "success",
+    "prior_original_source_step": "skipped",
+    "prior_live_draw_step": "skipped",
+    "compatible_handoff": "Same manifest, .so name, compile flags, capture hooks/limits, and runner-only corrected blob are suitable for the existing diagnostic route. If later admitted, stage the verified candidate from exact historical blob for host preflight AND editor image, retain existing activation, source/hash, export and anonymous-only capture checks. No original project edits.",
+    "active_run_state": "UNKNOWN: available connector lists only PR-triggered runs; public workflow and REST listing inaccessible. Known prior job completed, not proof of no newer active job.",
+    "decision": "Do not modify or trigger existing live workflow. Owner explicitly conditioned live preparation on no active run; use metadata-only B46 fallback."
+  }
+}
