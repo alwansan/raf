@@ -127,4 +127,40 @@ class Controls(unittest.TestCase):
         d=(a.HERE/"Rank2BundleShaderValidation.cs").read_text()
         self.assertIn("Rank2BundleCompilerFilter.Begin",d)
         self.assertIn("Rank2BundleCompilerFilter.End()",d)
+    def test_serialized_history(self):
+        self.assertEqual(a.serialized_history()["compiler_filter_rejected_count"],24)
+    def test_serialized_full_engine_and_unknown_are_distinct(self):
+        c=a.serialized_census;names=["A","DIRECTIONAL","B"]
+        full={frozenset(("A","DIRECTIONAL")):0};engine={frozenset(("A",)):0}
+        self.assertEqual(c.row_keys(names,{"m_KeywordIndices":[0,1]},full,engine,set())[:2],("source_full_only",0))
+        self.assertEqual(c.row_keys(names,{"m_KeywordIndices":[0]},full,engine,set())[:2],("engine_only",0))
+        self.assertEqual(c.row_keys(names,{"m_KeywordIndices":[0,2]},full,engine,set())[:2],("neither",None))
+    def test_serialized_scope_and_indices_rejected(self):
+        c=a.serialized_census
+        self.assertEqual(c.row_keys(["A"],{"m_KeywordIndices":[0],"m_LocalKeywordIndices":[0]}, {},{},set())[0],"unproved_scope")
+        self.assertEqual(c.row_keys(["A"],{"m_KeywordIndices":[0,0]}, {},{},set())[0],"invalid_indices")
+    def test_serialized_census_observes_real_and_stripped_rows_without_admission(self):
+        c=a.serialized_census;rs=rows()
+        source={"routes":[{"routes":[{"enabled":v["keywords"]} for v in row["variants"]]} for row in rs]}
+        pairs=a.compiler_filter.pairs(source["routes"],rs)
+        names=[v["keywords"][0] for row in rs for v in row["variants"]]+["PRIVATE_EXTRA"]
+        source.update(keyword_names=names[:-1],keyword_flags=[0]*33)
+        items=[];off=0
+        for i,n in enumerate(a.COUNTS):
+            vs=[{"m_KeywordIndices":[off+j],"m_BlobIndex":0} for j in range(n)]
+            if i==0:vs+=[{"m_KeywordIndices":[33],"m_BlobIndex":4294967295},{"m_KeywordIndices":[33],"m_BlobIndex":0}]
+            items.append({"progVertex":{"m_SubPrograms":vs},"progFragment":{"m_SubPrograms":[]}})
+            off+=n
+        parsed={"m_KeywordNames":names,"m_KeywordFlags":[0]*34,"m_SubShaders":[{"m_Passes":items}]}
+        proof=c.observe(parsed,[(0,b"fixture")],source,pairs,None,decode=lambda blob,decoder:{0:{b"v"},4:{b"f"}})
+        first=proof["serialized_census_rows"][0]
+        self.assertEqual(first["key_relation_program_status"]["neither:sentinel_no_blob"],1)
+        self.assertEqual(first["key_relation_program_status"]["neither:decoded_stage_present"],1)
+        self.assertEqual(first["exact_engine_routes_with_stage"],8)
+        self.assertFalse(proof["serialized_census_is_admission"])
+        self.assertNotIn("PRIVATE_EXTRA",json.dumps(proof))
+    def test_serialized_census_before_unchanged_strict_gate(self):
+        src=(a.HERE/"audit.py").read_text()
+        self.assertLess(src.index("out.update(serialized_census.observe"),src.index("proof=bundlecheck.verify_routes"))
+        self.assertIn("keys,a.decoder,COUNTS,strict_engine=True",src)
 if __name__=="__main__":unittest.main()

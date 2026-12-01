@@ -15,12 +15,13 @@ from scripts.restore_builtin_shaders import exported_shader_identity
 from scripts.w1_recover_graphics_programs import decoded_platforms,records
 from scripts.w1_recover_depth_passes import linked_program,stage_variants,variant_key
 from scripts.gt_original_921_keyword_routes import keyword_routes
-from tools.gt_distinct_rank_android_bundle import diagnostics,compiler_filter
+from tools.gt_distinct_rank_android_bundle import diagnostics,compiler_filter,serialized_census
 
 HERE=Path(__file__).parent
 HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46604997464.json")
 DIAGNOSTIC_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46609852578.json")
 FILTER_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46611072186.json")
+SERIALIZED_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46612795565.json")
 DIAGNOSTIC_SHA="4a4484da1000a79a220e40d0f851b5f8a05c9af7a3fa678eb57a1b489bcdca2b"
 COUNTS=(8,13,8,4)
 MODES=("ForwardBase","ForwardAdd","Deferred","ShadowCaster")
@@ -58,6 +59,17 @@ def filter_history():
          "prior_unmapped_guard")
     return r
 
+def serialized_history():
+    h=strict_json(read_snapshot(SERIALIZED_HISTORY,MAX_RECEIPT_BYTES));r=h["actual_report"]
+    need(h["run"]==46612795565 and h["head"]=="1ba4edc729b7c445277a899307049009668f3848"
+         and h["conclusion"]=="failure" and h["controls_passed"]==21
+         and r["candidate_sha256"]==DIAGNOSTIC_SHA and r["editor_child_exit"]==r["editor_error_count"]==0
+         and r["editor_byte_commitments_verified"] is True and r["compiler_filter_route_coverage_exact"] is True
+         and r["compiler_filter_input_count"]==123 and r["compiler_filter_kept_count"]==99
+         and r["compiler_filter_rejected_count"]==24 and r["failure_reason"]=="original_runtime_bundle_unmapped_exact_keyword_set",
+         "prior_serialized_route_boundary")
+    return r
+
 def route_rows(packet):
     need(type(packet) is list and len(packet)==4,"route_population")
     return [dict(passType=MODES[i],variants=[dict(keywords=list(k)) for k in shaderlab.engine_route_keys(row,i,MODES)])
@@ -88,7 +100,7 @@ def check_receipt(r,shader,engine,source,bundle,run_id):
     need(type(r.get("bundleBytes")) is int and r["bundleBytes"]==len(bundle),"editor_byte_commitment")
 
 def stage(a,out):
-    history();diagnostic_history();filter_history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
+    history();diagnostic_history();filter_history();serialized_history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
     out["phase"]="source_shader_identity"
     counts={};report=original.load_original(a.original,a.manifest,private_slot_counts=counts)
     get_tree=variants.authenticated_shader_reader(a.original)
@@ -173,7 +185,10 @@ def verify(a,out):
     tree=matches[0];[(platform,segments)]=list(decoded_platforms(tree))
     need(platform==18,"bundle_shader_platform")
     parsed=tree["m_ParsedForm"];keys=route_sets(packet["passes"])
-    proof=bundlecheck.verify_routes(parsed,records(segments),keys,a.decoder,COUNTS,strict_engine=True)
+    entries=records(segments)
+    out["repeated_bundle_bytes_equal_prior"]=digest(b)==serialized_history()["bundle_sha256"]
+    out.update(serialized_census.observe(parsed,entries,src,packet["filter_passes"],a.decoder))
+    proof=bundlecheck.verify_routes(parsed,entries,keys,a.decoder,COUNTS,strict_engine=True)
     out.update(proof,vertex_and_fragment_entrypoints_verified=True,exact_compiled_engine_route_sets_verified=True)
     out["phase"]="serialized_source_metadata"
     need([mode(p) for p in parsed["m_SubShaders"][0]["m_Passes"]]==[m.casefold() for m in MODES],"bundle_pass_mode")
@@ -191,7 +206,7 @@ def verify(a,out):
 SAFE={"prior_native_clone_receipt","fresh_stage","source_program_table","source_route_population","source_shader_identity",
       "source_owner_identity","route_population","source_engine_route_mismatch","editor_guard","editor_child_exit",
       "editor_final_receipt","editor_byte_commitment","editor_candidate_changed","bundle_shader_platform","bundle_pass_mode",
-      "bundle_keyword_flags","prior_compiler_boundary","prior_unmapped_guard","compiler_filter_coverage","diagnostic_candidate_SHA_changed","diagnostic_receipt_identity","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
+      "bundle_keyword_flags","prior_compiler_boundary","prior_unmapped_guard","prior_serialized_route_boundary","compiler_filter_coverage","diagnostic_candidate_SHA_changed","diagnostic_receipt_identity","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
       "original_runtime_bundle_ambiguous_keyword_program","original_runtime_bundle_keyword_indices_invalid"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
