@@ -7,6 +7,18 @@ class ExpandedTests(unittest.TestCase):
     def test_canonical(self):
         self.assertEqual(a.canonical({"b":2,"a":1}),a.canonical({"a":1,"b":2}))
         self.assertNotEqual(a.canonical([1,2]),a.canonical([2,1]))
+    def test_geometry_exact_binary32_commitment(self):
+        x={"packed":{"bits":struct.pack("<f",-0.0)}}
+        y={"packed":{"bits":struct.pack("<f",0.0)}}
+        self.assertNotEqual(a.canonical(x),a.canonical(y))
+        self.assertEqual(a.canonical(x),a.canonical({"packed":{"bits":bytes.fromhex("00000080")}}))
+    def test_input_marker_commitment(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);(p/"binding.json").write_text("{}");(p/"cohort.json").write_text("{}")
+            a.write_input_marker(p,"r");a.check_input_marker(p,"r")
+            self.assertTrue(base.private_receipt_state(p,"r")["input_present"])
+            (p/"cohort.json").write_text('{"changed":true}')
+            with self.assertRaises(base.Failure):a.check_input_marker(p,"r")
     def test_representatives_exclude_old(self):
         rows=[(0,0,0,("mesh",i)) for i in range(12)]*2
         self.assertEqual(a.choose_reps(rows,("mesh",0)),list(range(1,12)))

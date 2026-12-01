@@ -44,7 +44,24 @@ def history():
         and r["original_renderer_draw_verified"] is False,"owner_receipt")
     owners.history();draw.history();adm.history();adm.observer_history()
 
-def canonical(x):return base.digest(json.dumps(x,sort_keys=True,separators=(",",":")).encode())
+def geometry_bytes(v):
+    # Original packed binary32 metadata and bind poses are bytes, not JSON
+    # numbers: retain exact bits, including negative zero, in the commitment.
+    if type(v) is bytes:return {"__private_exact_bytes__":v.hex()}
+    raise TypeError("unexpected_geometry_commitment_type")
+
+def canonical(x):return base.digest(json.dumps(x,sort_keys=True,separators=(",",":"),default=geometry_bytes,allow_nan=False).encode())
+
+def write_input_marker(private,run):
+    base.dump(private/"input.json",dict(run_id=run,scope="expanded_rank2_native_scene_cohort",
+        binding_sha256=base.digest((private/"binding.json").read_bytes()),
+        cohort_sha256=base.digest((private/"cohort.json").read_bytes())))
+
+def check_input_marker(private,run):
+    m=json.loads((private/"input.json").read_text())
+    need(m==dict(run_id=run,scope="expanded_rank2_native_scene_cohort",
+        binding_sha256=base.digest((private/"binding.json").read_bytes()),
+        cohort_sha256=base.digest((private/"cohort.json").read_bytes())),"input_commitment")
 
 def census(a):
     p={};counts={}
@@ -280,6 +297,7 @@ def stage(a,out):
         spc["mesh_indices"].append(mesh_indices[k[3]])
     need(1<=len(spc["scenes"])<=6 and len(spc["graphs"])==92 and len(spc["representatives"])==11,"scene_population")
     base.dump(a.private/"cohort.json",spc)
+    write_input_marker(a.private,a.run_id);check_input_marker(a.private,a.run_id)
     need(mip.protection_matches(a.project,snapshot),"protected_export_changed")
     out.update(status="PREPARED_ONLY",phase="complete",same_export_exact_active_slots=92,source_to_export_geometry_meshes_exact=12,
         source_to_export_geometry_slots_exact=92,source_scenes=len(spc["scenes"]),planned_new_mesh_representative_draws=11,
@@ -321,6 +339,7 @@ def verify(a,out):
         v=f.read_text().strip();need(re.fullmatch(r"\d{1,3}",v) is not None and 0<=int(v)<=255,"child_exit");child=int(v)
     cp=checkpoints(a.private,a.run_id);out.update(child_exit=child,unity_step_exit=a.exit_code,checkpoints=cp,method_entered="entry" in cp)
     state=base.private_receipt_state(a.private,a.run_id);out.update(state)
+    check_input_marker(a.private,a.run_id)
     cfg=json.loads((a.private/"binding.json").read_text());sp=json.loads((a.private/"cohort.json").read_text())
     need(cfg["run_id"]==sp["run_id"]==a.run_id,"receipt_run")
     out["protected_export_bytes_unchanged"]=mip.protection_matches(a.project,cfg["protected"])
@@ -363,7 +382,7 @@ def verify(a,out):
         original_geometry_runtime_bytes_verified=True,new_distinct_mesh_draws_verified=11,original_scene_dependency_closure_verified=False,
         original_game_runtime_verified=False,white_mesh_repair_verified=False,production=False)
 
-SAFE={"owner_receipt","source_population","old_mesh_population","owner_plan_drift","mesh_stream_extent","mesh_stream_drift","source_mesh_geometry","texture_source_chain","fresh_private_plan","shader_trace","same_export_graphs","export_population","mesh_descriptor","representative_population","fresh_private_project","source_prestage","source_commitment","material_values","texture_links","mesh_alias","mesh_storage","mesh_export_geometry","editor_anchor","texture_storage","shader_name","mesh_asset_alias","scene_graph","scene_population","protected_export_changed","checkpoint_run","checkpoint_order","child_exit","receipt_run","editor_receipt","pixel_repeat","editor_completion","native_cohort","disk_rollback","representative_draw"}
+SAFE={"input_commitment","owner_receipt","source_population","old_mesh_population","owner_plan_drift","mesh_stream_extent","mesh_stream_drift","source_mesh_geometry","texture_source_chain","fresh_private_plan","shader_trace","same_export_graphs","export_population","mesh_descriptor","representative_population","fresh_private_project","source_prestage","source_commitment","material_values","texture_links","mesh_alias","mesh_storage","mesh_export_geometry","editor_anchor","texture_storage","shader_name","mesh_asset_alias","scene_graph","scene_population","protected_export_changed","checkpoint_run","checkpoint_order","child_exit","receipt_run","editor_receipt","pixel_repeat","editor_completion","native_cohort","disk_rollback","representative_draw"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("prepare","stage","verify"))
     for k in ("original","manifest","project","w1","b02","renderer-trace","plan","pre-receipt","unity-project","private","out"):

@@ -94,7 +94,7 @@ jobs:
           set -euo pipefail
           python3 -m py_compile tools/gt_distinct_rank_scene_draw/audit.py tools/gt_distinct_rank_scene_draw/test_audit.py
           python3 -B -m unittest discover -s tools/gt_distinct_rank_scene_draw -p 'test_*.py' -v
-      - name: Verify eight expanded cohort source, coverage and frame controls
+      - name: Verify ten expanded cohort source, commitment and frame controls
         run: |
           set -euo pipefail
           python3 -m py_compile tools/gt_distinct_rank_expanded_cohort/audit.py tools/gt_distinct_rank_expanded_cohort/test_audit.py
