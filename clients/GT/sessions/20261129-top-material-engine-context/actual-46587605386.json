@@ -1,0 +1,1026 @@
+{
+  "run": 46587605386,
+  "job": 142437216501,
+  "head": "c30e4e92b68e7d70a4ec5f0834e7500f3d7a196b",
+  "conclusion": "success",
+  "plan_run": 46587605003,
+  "plan_conclusion": "success",
+  "documentation_plan_run": 46587669190,
+  "documentation_plan_conclusion": "success",
+  "runner_guard_note": "not present on corrected tools-only head; first workflow head runner 46587549383 success",
+  "initial_run": 46587549529,
+  "initial_job": 142437028055,
+  "initial_conclusion": "failure",
+  "initial_failure": "authored test_source_instrumentation before source checkout",
+  "verification": "official aggregate log and Actions metadata; ZIP not independently downloaded",
+  "artifacts": [
+    {
+      "id": 15458925093,
+      "name": "gt-distinct-rank-natural-lod-safe",
+      "digest": "sha256:1bfc50c672ed1cd87b2806d76e9cb8d3dc07a6bc38c16a9fd05c59ecbab388b1",
+      "size": 4258,
+      "expired": false
+    }
+  ],
+  "seven_controls_success": true,
+  "source_prestage_report": {
+    "XAPK": false,
+    "additional_mesh_owner_bytes": 467520,
+    "additional_mesh_owners": 2,
+    "additional_mesh_stream_bytes": 96576,
+    "additional_mesh_stream_providers": 1,
+    "all_active_mesh_source_bytes_verified": true,
+    "android_device": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "complete",
+    "production": false,
+    "source_active_geometry_slots": 92,
+    "source_active_slots": 92,
+    "source_meshes_geometry_authenticated": 12,
+    "source_texture_chains": 3,
+    "source_unique_meshes": 12,
+    "status": "OBSERVED_RANK2_ALL_ACTIVE_SOURCE_GEOMETRY",
+    "texture_top_or_gpu_experiment_replayed": false,
+    "white_mesh_repair_verified": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "actual_captures": 72,
+    "actual_views": 8,
+    "all_prior_strict_views_accepted": false,
+    "android_device": false,
+    "authored_csharp_locations": [],
+    "camera_rollback_exact": true,
+    "checkpoints": [
+      "entry",
+      "environment",
+      "guard",
+      "stage",
+      "draw_A",
+      "native_B",
+      "draw_B",
+      "rollback_A",
+      "draw_restored",
+      "complete"
+    ],
+    "child_exit": 0,
+    "csharp_error_codes": [],
+    "editor_guard_present": true,
+    "editor_guard_run_matches": true,
+    "editor_phase": "complete",
+    "editor_receipt_present": true,
+    "exact_A": true,
+    "exact_A_restored": true,
+    "exact_B": true,
+    "forced_lod_selection": false,
+    "input_present": true,
+    "lod_observer_compiler_locations": [],
+    "log_categories": [],
+    "material_a": {
+      "keywords_exact": true,
+      "material_file_exact": true,
+      "material_identity": true,
+      "meta_exact": true,
+      "runtime_pointer_exact": 3,
+      "saved_pointer_exact": 4,
+      "saved_uv_exact": 4,
+      "shader_identity": true,
+      "slots": 4
+    },
+    "material_b": {
+      "keywords_exact": true,
+      "material_file_exact": true,
+      "material_identity": true,
+      "meta_exact": true,
+      "runtime_pointer_exact": 3,
+      "saved_pointer_exact": 4,
+      "saved_uv_exact": 4,
+      "shader_identity": true,
+      "slots": 4
+    },
+    "material_restored": {
+      "keywords_exact": true,
+      "material_file_exact": true,
+      "material_identity": true,
+      "meta_exact": true,
+      "runtime_pointer_exact": 3,
+      "saved_pointer_exact": 4,
+      "saved_uv_exact": 4,
+      "shader_identity": true,
+      "slots": 4
+    },
+    "method_entered": true,
+    "native_exact": 3,
+    "native_target_band_chromatic_directions": 2,
+    "natural_camera_band_observations": [
+      {
+        "direction": 0,
+        "states": {
+          "A": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 19,
+            "target_contribution": 22
+          },
+          "B": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 19,
+            "target_contribution": 22
+          },
+          "restored": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 19,
+            "target_contribution": 22
+          }
+        }
+      },
+      {
+        "direction": 1,
+        "states": {
+          "A": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 17,
+            "target_contribution": 28
+          },
+          "B": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 17,
+            "target_contribution": 28
+          },
+          "restored": {
+            "all_three_contexts_have_projected_candidates": true,
+            "natural_size_switch_observed": true,
+            "near_contribution": 0,
+            "near_restored_contribution": 0,
+            "target_chromatic": 17,
+            "target_contribution": 28
+          }
+        }
+      }
+    ],
+    "natural_size_switch_directions": 2,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "complete",
+    "prior_invisible_baseline_reproduced_views": 2,
+    "production": false,
+    "protected_export_bytes_unchanged": true,
+    "receipt_readiness": "ready_for_receipt_validation",
+    "rollback_files_exact": true,
+    "scene_rows": [
+      {
+        "captures": 24,
+        "component_restored": true,
+        "disk_scene_exact": true,
+        "filter_identity": true,
+        "forward_path": true,
+        "graph": 0,
+        "isolation_restored": true,
+        "keywords_exact": true,
+        "layer_exact": true,
+        "links_unassigned": true,
+        "lod_source_exact": true,
+        "lod_unchanged": true,
+        "lod_views": [
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 0
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 1
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 2
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 3
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 4
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 5
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 6
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 7
+          }
+        ],
+        "material_identity": true,
+        "mesh_bytes_exact": true,
+        "mesh_identity": true,
+        "natural_active": true,
+        "owner_identity": true,
+        "quality_unchanged": true,
+        "renderer_identity": true,
+        "scene_identity": true,
+        "state": "A",
+        "visibility": [
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 0
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 1
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 2
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 3
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 4
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 5
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 6
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 7
+          }
+        ],
+        "world_exact": true
+      },
+      {
+        "captures": 24,
+        "component_restored": true,
+        "disk_scene_exact": true,
+        "filter_identity": true,
+        "forward_path": true,
+        "graph": 0,
+        "isolation_restored": true,
+        "keywords_exact": true,
+        "layer_exact": true,
+        "links_unassigned": true,
+        "lod_source_exact": true,
+        "lod_unchanged": true,
+        "lod_views": [
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 0
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 1
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 2
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 3
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 4
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 5
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 6
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 7
+          }
+        ],
+        "material_identity": true,
+        "mesh_bytes_exact": true,
+        "mesh_identity": true,
+        "natural_active": true,
+        "owner_identity": true,
+        "quality_unchanged": true,
+        "renderer_identity": true,
+        "scene_identity": true,
+        "state": "B",
+        "visibility": [
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 0
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 1
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 2
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 3
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 4
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 5
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 6
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 7
+          }
+        ],
+        "world_exact": true
+      },
+      {
+        "captures": 24,
+        "component_restored": true,
+        "disk_scene_exact": true,
+        "filter_identity": true,
+        "forward_path": true,
+        "graph": 0,
+        "isolation_restored": true,
+        "keywords_exact": true,
+        "layer_exact": true,
+        "links_unassigned": true,
+        "lod_source_exact": true,
+        "lod_unchanged": true,
+        "lod_views": [
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 0
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 1
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 2
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 3
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 4
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 5
+          },
+          {
+            "estimated_level": 1,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 6
+          },
+          {
+            "estimated_level": 0,
+            "frustum_contains_candidates": true,
+            "natural_group_enabled": true,
+            "target_level_allowed_by_quality": true,
+            "view": 7
+          }
+        ],
+        "material_identity": true,
+        "mesh_bytes_exact": true,
+        "mesh_identity": true,
+        "natural_active": true,
+        "owner_identity": true,
+        "quality_unchanged": true,
+        "renderer_identity": true,
+        "scene_identity": true,
+        "state": "restored",
+        "visibility": [
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 0
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 1
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 2
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 84,
+            "positive_winding": 58,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 3
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 4
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 5
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 6
+          },
+          {
+            "bounds_intersects": true,
+            "camera_occlusion": true,
+            "degenerate_projection": 0,
+            "force_off": false,
+            "lod_enabled_memberships": 1,
+            "lod_level0_memberships": 0,
+            "lod_memberships": 1,
+            "negative_winding": 62,
+            "positive_winding": 80,
+            "projected_candidates": 142,
+            "property_block": false,
+            "shadow_only": false,
+            "triangles": 142,
+            "view": 7
+          }
+        ],
+        "world_exact": true
+      }
+    ],
+    "shader_errors": 0,
+    "shader_identity": true,
+    "shader_supported": true,
+    "source_lod_or_quality_mutated": false,
+    "source_lod_runtime_contract_exact": true,
+    "status": "OBSERVED_RANK2_NATURAL_LOD_CAMERA_DIAGNOSTIC",
+    "target_lod_level": 1,
+    "unity_step_exit": 0,
+    "views": [
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 0
+      },
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 1
+      },
+      {
+        "A": {
+          "chromatic": 19,
+          "contribution": 22,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 19,
+          "contribution": 22,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 20,
+        "restored": {
+          "chromatic": 19,
+          "contribution": 22,
+          "error_magenta_like": 0
+        },
+        "view": 2
+      },
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 3
+      },
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 4
+      },
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 5
+      },
+      {
+        "A": {
+          "chromatic": 17,
+          "contribution": 28,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 17,
+          "contribution": 28,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 26,
+        "restored": {
+          "chromatic": 17,
+          "contribution": 28,
+          "error_magenta_like": 0
+        },
+        "view": 6
+      },
+      {
+        "A": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "B": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "clear_exact": true,
+        "exact_pixel_rollback": true,
+        "exact_repeat": true,
+        "graph": 0,
+        "png_native_different_pixels": 0,
+        "restored": {
+          "chromatic": 0,
+          "contribution": 0,
+          "error_magenta_like": 0
+        },
+        "view": 7
+      }
+    ],
+    "white_mesh_repair_verified": false
+  },
+  "strict_all_views_gate_passed": false,
+  "production": false,
+  "XAPK": false
+}
