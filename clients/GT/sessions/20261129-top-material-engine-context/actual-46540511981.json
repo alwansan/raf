@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "run": 46540511981,
+  "job": 142277645115,
+  "head": "c11837d934d790ff46adf7ba02e18aee77453688",
+  "conclusion": "success",
+  "plan_run": 46540511957,
+  "plan_conclusion": "success",
+  "runner_run": 46540511950,
+  "runner_conclusion": "success",
+  "artifact": {
+    "id": 15437340374,
+    "name": "gt-distinct-rank-candidate-safe",
+    "digest": "sha256:f0d58128defcf3653d5ea71a5a880a6a2b80629b0aa610ec930fd744c2ecdbc2",
+    "size_in_bytes": 2996
+  },
+  "evidence_kind": "aggregate_from_actions_job_logs_and_steps",
+  "sourcefree_controls_passed": 5,
+  "trace_contract": {
+    "XAPK": false,
+    "filter_trace_rows": 3424,
+    "mesh_trace_rows": 1397,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "production": false,
+    "renderer_trace_rows": 3429,
+    "same_export_instance": true,
+    "status": "OBSERVED_EXACT_B02_AND_RENDERER_TRACE_CONTRACT",
+    "texture2d_trace_rows": 2034,
+    "trace_rows_discarded": 0,
+    "white_mesh_repair_verified": false
+  },
+  "material_shader_gate": {
+    "actual_exported_material_shader_fields_exact": 41,
+    "authenticated_original_materials": 41,
+    "experiment": "T3-41-original-Material-to-Shader-same-export",
+    "full_game_scope_verified": false,
+    "original_Material_Shader_pptr_target_preserved": true,
+    "original_Shader_program_variants_or_GPU_pixels_verified": false,
+    "original_typed_distinct_shader_targets": 10,
+    "real_same_instance_original_material_shaders_verified": 41,
+    "real_same_instance_shader_trace_objects": 10,
+    "schema_version": 1,
+    "selected_custom_ShaderLab_meta_targets": 9,
+    "selected_engine_shader_transport_targets": 1,
+    "shaderlab_structural_aggregate": {
+      "all_export_shader_files": 126,
+      "selected_shader_files": 9,
+      "shaderlab_braces_balanced": 9,
+      "shaderlab_passes_with_program_blocks": 9,
+      "shaderlab_sources_with_no_passes": 0,
+      "shaderlab_sources_with_programs": 9,
+      "shaderlab_total_parsed_passes": 9
+    },
+    "status": "SCOPED_ORIGINAL_SHADER_POINTER_AND_SHADERLAB_META_MATCH"
+  },
+  "vendor_baseline": {
+    "Unity_import_or_Android_Adreno_pixels_verified": false,
+    "full_native_post_restorer_executed": false,
+    "game_assets_modified": false,
+    "material_dummy_link_reduction": 16,
+    "material_reference_counts_unchanged": true,
+    "original_Shader48_programs_authenticated_by_vendor_restore": false,
+    "original_export_source_SHA_pinned": true,
+    "post_vendor_material_linked_dummy": 495,
+    "post_vendor_partial_subshader_linked_materials": 0,
+    "post_vendor_remaining_distinct_dummy_targets": 50,
+    "post_vendor_shader_files_with_dummy_marker": 98,
+    "pre_vendor_material_linked_dummy": 511,
+    "preexisting_material_and_shader_meta_byte_identical": true,
+    "schema_version": 1,
+    "scope": "authentic_12_zip2_owner_bounded_export_then_TMP_PostFX_volumetric_only",
+    "status": "SOURCE_BOUNDED_VENDOR_RESTORE_DIAGNOSTIC_ONLY",
+    "vendor_restorers_all_success": true
+  },
+  "actual_report": {
+    "XAPK": false,
+    "active_source_mesh_slots": 92,
+    "actual_export_rank": 3,
+    "actual_export_renderer_slots": 254,
+    "actual_original_editor_draw_verified": false,
+    "android_device": false,
+    "exact_active_graphs": 2,
+    "marker_delta_is_not_shader_or_gpu_equivalence": true,
+    "material_value_observations": {
+      "color": {
+        "changed": 0,
+        "exported": 3,
+        "matched": 3,
+        "missing": 0,
+        "source": 3,
+        "status": "MATCH",
+        "unexpected": 0
+      },
+      "float": {
+        "changed": 0,
+        "exported": 27,
+        "matched": 27,
+        "missing": 0,
+        "source": 27,
+        "status": "MATCH",
+        "unexpected": 0
+      },
+      "int": {
+        "changed": 0,
+        "exported": 0,
+        "matched": 0,
+        "missing": 0,
+        "source": 0,
+        "status": "MATCH",
+        "unexpected": 0
+      }
+    },
+    "material_values_exact": true,
+    "offline_candidate_temporary_exact_guid_replace": true,
+    "offline_candidate_transaction_is_not_production": true,
+    "offline_exact_source_keyword_entries_compiled": 66,
+    "offline_source_keyword_routes": 33,
+    "original_game_runtime_verified": false,
+    "original_layout_counts": {
+      "original_authored_color_property_count": 1,
+      "original_authored_float_property_count": 3,
+      "original_authored_property_count": 16,
+      "original_authored_range_property_count": 8,
+      "original_authored_texture_property_count": 4,
+      "original_authored_vector_property_count": 0,
+      "original_property_hide_in_inspector_count": 2,
+      "original_property_toggle_count": 1,
+      "original_render_states_serialized": 4
+    },
+    "original_material_texture_payload_verified": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_scene_slots": 121,
+    "original_shader_full_equivalence_verified": false,
+    "original_shader_program_installed": false,
+    "original_source_or_identifiers_exported": false,
+    "other_dummy_group_slot_and_document_counts_exact": true,
+    "phase": "complete",
+    "prior_selected_rank_reauthenticated": true,
+    "private_export_rollback_exact": true,
+    "private_selectors_in_candidate": false,
+    "production": false,
+    "production_install_allowed": false,
+    "protected_files_and_metas": 866,
+    "protected_material_and_renderer_bytes_exact": true,
+    "recovered_candidate_parameter_records": 74,
+    "recovered_candidate_programs": 58,
+    "remaining_active_source_graph_rejections": {
+      "mesh_owner_not_in_authenticated_stage": 90
+    },
+    "same_export_instance_verified": true,
+    "source_activation_is_not_runtime_visibility": true,
+    "source_mesh_geometry_bytes_verified": false,
+    "source_rank": 2,
+    "status": "OBSERVED_DISTINCT_RANK_OFFLINE_CANDIDATE_AND_REVERSIBLE_GUID_TRANSACTION",
+    "temporary_dummy_material_documents_after": 481,
+    "temporary_dummy_material_documents_before": 495,
+    "temporary_dummy_renderer_slots_after": 3009,
+    "temporary_dummy_renderer_slots_before": 3263,
+    "temporary_dummy_targets_removed": 1,
+    "texture_observations": {
+      "all_linked_top_mips_observed": false,
+      "all_saved_texture_edges_and_uv_exact": true,
+      "export_slots": 4,
+      "extra_provider_bytes": 0,
+      "slot_observations": {
+        "missing_slot": 0,
+        "null_exact": 1,
+        "texture2d_pointer_and_uv_exact": 3,
+        "unexpected_slot": 0
+      },
+      "source_slots": 4,
+      "top_mip_observations": [
+        {
+          "reason": "ValueError",
+          "status": "UNPROVEN"
+        },
+        {
+          "reason": "ValueError",
+          "status": "UNPROVEN"
+        },
+        {
+          "reason": "ValueError",
+          "status": "UNPROVEN"
+        }
+      ],
+      "unique_linked_texture2d": 3
+    },
+    "typed_material_document_verified": true,
+    "unity_engine_keyword_semantics_verified": false,
+    "unity_keyword_declaration_contract_verified": false,
+    "unity_shader_import_verified": false,
+    "unmapped_routes_fail_closed": true,
+    "white_mesh_repair_verified": false
+  }
+}
