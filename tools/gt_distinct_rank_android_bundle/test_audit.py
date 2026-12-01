@@ -162,5 +162,43 @@ class Controls(unittest.TestCase):
     def test_serialized_census_before_unchanged_strict_gate(self):
         src=(a.HERE/"audit.py").read_text()
         self.assertLess(src.index("out.update(serialized_census.observe"),src.index("proof=bundlecheck.verify_routes"))
-        self.assertIn("keys,a.decoder,COUNTS,strict_engine=True",src)
+        self.assertIn("serialized_keys,a.decoder,COUNTS,strict_engine=True",src)
+        self.assertLess(src.index("serialized_admission.check_census(out)"),src.index("proof=bundlecheck.verify_routes"))
+    def test_fixed_census_history(self):
+        self.assertEqual(a.census_history()["serialized_census_distinct_blobs"],33)
+    def fixed_fixture(self):
+        rs=rows();source={"routes":[{"routes":[{"enabled":v["keywords"]+sorted(a.serialized_admission.FIXED[i])} for v in row["variants"]]} for i,row in enumerate(rs)]}
+        return source,a.route_sets(rs),a.compiler_filter.pairs(source["routes"],rs)
+    def test_fixed_expected_sets_exact_not_projection(self):
+        source,engine,pairs=self.fixed_fixture()
+        expected=a.serialized_admission.exact_serialized_keys(source,engine,pairs)
+        self.assertEqual(expected[0],{frozenset(set(x)|{"DIRECTIONAL"}) for x in engine[0]})
+        self.assertEqual(expected[1:],engine[1:])
+        with self.assertRaisesRegex(ValueError,"unmapped_exact_keyword_set"):
+            strict_bundle_route_key(["K0_0","DIRECTIONAL","PRIVATE_EXTRA"],{"m_KeywordIndices":[0,1,2]},expected[0])
+    def test_fixed_key_missing_or_extra_rejected(self):
+        source,engine,pairs=self.fixed_fixture()
+        source["routes"][0]["routes"][0]["enabled"].remove("DIRECTIONAL")
+        with self.assertRaisesRegex(ValueError,"serialized_fixed_route_contract"):
+            a.serialized_admission.exact_serialized_keys(source,engine,pairs)
+        source,engine,pairs=self.fixed_fixture()
+        source["routes"][1]["routes"][0]["enabled"].append("PRIVATE_EXTRA")
+        with self.assertRaisesRegex(ValueError,"serialized_fixed_route_contract"):
+            a.serialized_admission.exact_serialized_keys(source,engine,pairs)
+    def test_fixed_cross_route_alias_rejected(self):
+        source,engine,pairs=self.fixed_fixture()
+        pairs[0]["variants"][0]["engineKeywords"]=pairs[0]["variants"][1]["engineKeywords"]
+        with self.assertRaisesRegex(ValueError,"serialized_fixed_route_contract"):
+            a.serialized_admission.exact_serialized_keys(source,engine,pairs)
+    def test_census_rejects_missing_fragment_extra_and_ambiguous_blob(self):
+        import copy
+        baseline=a.census_history()
+        for field,value in (("exact_source_or_engine_routes_with_stage",7),
+                            ("key_relations",{"source_full_only":23,"neither":1}),
+                            ("exact_routes_with_multiple_blob_indices",1),
+                            ("active_source_flag_mismatches",1),
+                            ("key_relation_program_status",{"source_full_only:decoded_stage_present":23,"source_full_only:required_stage_absent":1})):
+            r=copy.deepcopy(baseline);r["serialized_census_rows"][1][field]=value
+            with self.assertRaisesRegex(ValueError,"serialized_fixed_route_census"):
+                a.serialized_admission.check_census(r)
 if __name__=="__main__":unittest.main()
