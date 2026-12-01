@@ -96,4 +96,35 @@ class Controls(unittest.TestCase):
         self.assertIn('need(digest(raw)==DIAGNOSTIC_SHA,"diagnostic_candidate_SHA_changed")',src)
         self.assertLess(src.index("out.update(diagnostics.observe"),src.index('need(child=="0","editor_child_exit")'))
         self.assertIn('"unmapped_original_keyword_set"',(a.HERE/"Rank2BundleShaderValidation.cs").read_text())
+    def test_filter_history(self):
+        self.assertEqual(a.filter_history()["compiler_groups"][0]["categories"],["unmapped_original_keyword_set"])
+    def test_filter_pairs_exact_and_collision_rejected(self):
+        r=rows()
+        source=[{"routes":[{"enabled":v["keywords"]} for v in row["variants"]]} for row in r]
+        p=a.compiler_filter.pairs(source,r)
+        self.assertEqual(p[0]["variants"][0]["sourceKeywords"],p[0]["variants"][0]["engineKeywords"])
+        source[0]["routes"][1]["enabled"]=source[0]["routes"][0]["enabled"]+source[0]["routes"][1]["enabled"]
+        with self.assertRaisesRegex(ValueError,"filter_alias_collision|filter_source_engine_mapping"):
+            # A separate engine key is the full key of a different source route.
+            r[0]["variants"][0]["keywords"]=source[0]["routes"][1]["enabled"]
+            a.compiler_filter.pairs(source,r)
+    def test_filter_summary_requires_full_vertex_population(self):
+        r={"compilerFilterConfigured":True,"compilerFilterRows":[dict(passIndex=i,stage="Vertex",inputCount=n+1,keptCount=n,rejectedCount=1,distinctRoutes=n) for i,n in enumerate(a.COUNTS)]}
+        self.assertTrue(a.compiler_filter.summary(r)["compiler_filter_route_coverage_exact"])
+        r["compilerFilterRows"][0]["distinctRoutes"]-=1
+        self.assertFalse(a.compiler_filter.summary(r)["compiler_filter_route_coverage_exact"])
+    def test_filter_summary_rejects_untrusted_fields(self):
+        r={"compilerFilterConfigured":True,"compilerFilterRows":[dict(passIndex=0,stage="PRIVATE",inputCount=1,keptCount=0,rejectedCount=1,distinctRoutes=0)]}
+        out=a.compiler_filter.summary(r)
+        self.assertFalse(out["compiler_filter_rows_valid"])
+        self.assertNotIn("PRIVATE",json.dumps(out))
+    def test_filter_wiring_isolated(self):
+        c=(a.HERE/"Rank2BundleCompilerFilter.cs").read_text()
+        self.assertIn("shader!=target",c)
+        self.assertIn("allowed[p].TryGetValue(key,out index)",c)
+        self.assertIn("data.RemoveAt(j)",c)
+        self.assertNotIn("SetShaderKeywords",c)
+        d=(a.HERE/"Rank2BundleShaderValidation.cs").read_text()
+        self.assertIn("Rank2BundleCompilerFilter.Begin",d)
+        self.assertIn("Rank2BundleCompilerFilter.End()",d)
 if __name__=="__main__":unittest.main()

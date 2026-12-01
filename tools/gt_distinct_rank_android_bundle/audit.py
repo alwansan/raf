@@ -15,11 +15,12 @@ from scripts.restore_builtin_shaders import exported_shader_identity
 from scripts.w1_recover_graphics_programs import decoded_platforms,records
 from scripts.w1_recover_depth_passes import linked_program,stage_variants,variant_key
 from scripts.gt_original_921_keyword_routes import keyword_routes
-from tools.gt_distinct_rank_android_bundle import diagnostics
+from tools.gt_distinct_rank_android_bundle import diagnostics,compiler_filter
 
 HERE=Path(__file__).parent
 HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46604997464.json")
 DIAGNOSTIC_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46609852578.json")
+FILTER_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46611072186.json")
 DIAGNOSTIC_SHA="4a4484da1000a79a220e40d0f851b5f8a05c9af7a3fa678eb57a1b489bcdca2b"
 COUNTS=(8,13,8,4)
 MODES=("ForwardBase","ForwardAdd","Deferred","ShadowCaster")
@@ -47,6 +48,16 @@ def diagnostic_history():
          "prior_compiler_boundary")
     return s
 
+def filter_history():
+    h=strict_json(read_snapshot(FILTER_HISTORY,MAX_RECEIPT_BYTES));r=h["actual_report"]
+    need(h["run"]==46611072186 and h["head"]=="cc9ed02ebd32c9b03b5f910b8ee8d27631f5fb85"
+         and h["conclusion"]=="failure" and h["controls_passed"]==16
+         and r["candidate_sha256"]==DIAGNOSTIC_SHA and r["diagnostic_candidate_byte_identity_exact"] is True
+         and r["editor_child_exit"]==r["editor_error_count"]==1 and r["compiler_group_count_matches_editor"] is True
+         and r["compiler_groups"][0]["categories"]==["unmapped_original_keyword_set"],
+         "prior_unmapped_guard")
+    return r
+
 def route_rows(packet):
     need(type(packet) is list and len(packet)==4,"route_population")
     return [dict(passType=MODES[i],variants=[dict(keywords=list(k)) for k in shaderlab.engine_route_keys(row,i,MODES)])
@@ -65,7 +76,8 @@ def route_sets(rows):
 def bind(source,shader,actual):
     expected=route_rows(source["routes"])
     need(route_sets(expected)==route_sets(actual),"source_engine_route_mismatch")
-    return dict(schema_version=2,candidate_sha256=digest(shader),source_manifest_sha256=digest(packed(source)),passes=actual)
+    return dict(schema_version=2,candidate_sha256=digest(shader),source_manifest_sha256=digest(packed(source)),passes=actual,
+                filter_passes=compiler_filter.pairs(source["routes"],expected))
 
 def check_receipt(r,shader,engine,source,bundle,run_id):
     expected=dict(receiptSchemaVersion=2,unityVersion="2021.3.45f2",checkpoint="verified",failureType="",
@@ -76,7 +88,7 @@ def check_receipt(r,shader,engine,source,bundle,run_id):
     need(type(r.get("bundleBytes")) is int and r["bundleBytes"]==len(bundle),"editor_byte_commitment")
 
 def stage(a,out):
-    history();diagnostic_history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
+    history();diagnostic_history();filter_history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
     out["phase"]="source_shader_identity"
     counts={};report=original.load_original(a.original,a.manifest,private_slot_counts=counts)
     get_tree=variants.authenticated_shader_reader(a.original)
@@ -108,7 +120,8 @@ def stage(a,out):
     for name,data in (("candidate.shader",raw),("source.json",packed(source)),("engine.json",packed(engine))):
         (a.private/name).write_bytes(data)
     ed=a.project/"Assets/Editor";ed.mkdir(parents=True)
-    (ed/"Rank2BundleShaderValidation.cs").write_bytes((HERE/"Rank2BundleShaderValidation.cs").read_bytes())
+    for script in ("Rank2BundleShaderValidation.cs","Rank2BundleCompilerFilter.cs"):
+        (ed/script).write_bytes((HERE/script).read_bytes())
     (a.project/"Packages").mkdir();(a.project/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (a.project/"ProjectSettings").mkdir();(a.project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
     out.update(status="PREPARED_RANK2_ANDROID_BUNDLE",phase="complete",source_scene_slots=121,source_programs=58,
@@ -143,7 +156,9 @@ def verify(a,out):
     need(read_snapshot(a.project/"Assets/GTRank2Bundle.shader",MAX_SOURCE_BYTES)==shader,"editor_candidate_changed")
     out.update(candidate_sha256=digest(shader),diagnostic_candidate_byte_identity_exact=True)
     out.update(diagnostics.observe(r,shader,src,route_sets(packet["passes"]),a.private))
+    out.update(compiler_filter.summary(r))
     need(child=="0","editor_child_exit")
+    need(out["compiler_filter_route_coverage_exact"] is True,"compiler_filter_coverage")
     b=read_snapshot(probe/"Private/gt-rank2-bundle",MAX_BUNDLE_BYTES)
     need(read_snapshot(a.project/"Assets/GTRank2Bundle.shader",MAX_SOURCE_BYTES)==shader,"editor_candidate_changed")
     check_receipt(r,shader,engine,source,b,a.run_id)
@@ -176,7 +191,7 @@ def verify(a,out):
 SAFE={"prior_native_clone_receipt","fresh_stage","source_program_table","source_route_population","source_shader_identity",
       "source_owner_identity","route_population","source_engine_route_mismatch","editor_guard","editor_child_exit",
       "editor_final_receipt","editor_byte_commitment","editor_candidate_changed","bundle_shader_platform","bundle_pass_mode",
-      "bundle_keyword_flags","prior_compiler_boundary","diagnostic_candidate_SHA_changed","diagnostic_receipt_identity","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
+      "bundle_keyword_flags","prior_compiler_boundary","prior_unmapped_guard","compiler_filter_coverage","diagnostic_candidate_SHA_changed","diagnostic_receipt_identity","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
       "original_runtime_bundle_ambiguous_keyword_program","original_runtime_bundle_keyword_indices_invalid"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))

@@ -1,0 +1,125 @@
+{
+  "run": 46611072186,
+  "job": 142516156202,
+  "head": "cc9ed02ebd32c9b03b5f910b8ee8d27631f5fb85",
+  "conclusion": "failure",
+  "source": "official aggregate log and artifact metadata; ZIP not independently downloaded",
+  "artifact": {
+    "id": 15469480675,
+    "name": "gt-rank2-android-bundle-safe",
+    "digest": "sha256:a73dbeadefc8d17cebcd558694b43efb401793f0438c31f89bf4b709c3c94774",
+    "size_in_bytes": 1633
+  },
+  "controls_passed": 16,
+  "runner_guard_run": 46611072121,
+  "runner_guard_conclusion": "success",
+  "documentation_plan_guard_run": 46611224533,
+  "documentation_plan_guard_conclusion": "success",
+  "actual_report": {
+    "XAPK": false,
+    "android_device": false,
+    "binary_or_runtime_reference_closure_verified": false,
+    "candidate_sha256": "4a4484da1000a79a220e40d0f851b5f8a05c9af7a3fa678eb57a1b489bcdca2b",
+    "compiler_context_proves_effective_macro_set": false,
+    "compiler_context_records": [
+      {
+        "error_category": "unmapped_guard",
+        "logged_keyword_set_relation": "unresolved",
+        "records": 1,
+        "reported_pass_index": null,
+        "stage": "vertex"
+      }
+    ],
+    "compiler_group_count_matches_editor": true,
+    "compiler_group_error_count": 1,
+    "compiler_group_schema_valid": true,
+    "compiler_groups": [
+      {
+        "candidate_file_line_is_unmapped_guard": false,
+        "candidate_file_line_pass": 0,
+        "categories": [
+          "unmapped_original_keyword_set"
+        ],
+        "count": 1,
+        "reported_line": 10279
+      }
+    ],
+    "diagnostic_candidate_byte_identity_exact": true,
+    "editor_checkpoint": "compiler_results",
+    "editor_child_exit": 1,
+    "editor_error_count": 1,
+    "failure_reason": "editor_child_exit",
+    "failure_type": "Failure",
+    "geometry_payloads_replayed": false,
+    "integration_install_performed": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_full_equivalence_verified": false,
+    "original_shader_program_installed": false,
+    "oversized_compiler_logs_skipped": 0,
+    "phase": "editor_receipt",
+    "private_compiler_log_files_observed": 2,
+    "production": false,
+    "registered_routes": 33,
+    "shader_error_log_records": {
+      "unmapped_guard": 1
+    },
+    "status": "INCONCLUSIVE",
+    "texture_payloads_replayed": false,
+    "white_mesh_repair_verified": false
+  },
+  "stage_report": {
+    "XAPK": false,
+    "android_device": false,
+    "binary_or_runtime_reference_closure_verified": false,
+    "candidate_bound_to_source_manifest": true,
+    "diagnostic_candidate_byte_identity_exact": true,
+    "geometry_payloads_replayed": false,
+    "integration_install_performed": false,
+    "offline_entrypoint_regression_replayed": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_layout_counts": {
+      "original_authored_color_property_count": 1,
+      "original_authored_float_property_count": 3,
+      "original_authored_property_count": 16,
+      "original_authored_range_property_count": 8,
+      "original_authored_texture_property_count": 4,
+      "original_authored_vector_property_count": 0,
+      "original_property_hide_in_inspector_count": 2,
+      "original_property_toggle_count": 1,
+      "original_render_states_serialized": 4
+    },
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_full_equivalence_verified": false,
+    "original_shader_program_installed": false,
+    "phase": "complete",
+    "production": false,
+    "recovered_candidate_parameter_records": 74,
+    "recovered_candidate_programs": 58,
+    "rehydrated_source_programs": 58,
+    "source_candidate_sha256": "4a4484da1000a79a220e40d0f851b5f8a05c9af7a3fa678eb57a1b489bcdca2b",
+    "source_engine_route_sets_exact": true,
+    "source_orphan_vertex_routes": 8,
+    "source_owner_SHA_verified": true,
+    "source_paired_routes": 33,
+    "source_paired_routes_by_pass": [
+      8,
+      13,
+      8,
+      4
+    ],
+    "source_programs": 58,
+    "source_scene_slots": 121,
+    "status": "PREPARED_RANK2_ANDROID_BUNDLE",
+    "texture_payloads_replayed": false,
+    "white_mesh_repair_verified": false
+  },
+  "compiler_cause": "unmapped_original_keyword_set",
+  "effective_macro_set_proved": false
+}

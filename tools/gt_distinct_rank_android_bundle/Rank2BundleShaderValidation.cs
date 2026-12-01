@@ -23,6 +23,7 @@ namespace RaftGT
             public string candidate_sha256;
             public string source_manifest_sha256;
             public PassRoutes[] passes;
+            public Rank2BundleCompilerFilter.FilterPass[] filter_passes;
         }
 
         [Serializable]
@@ -36,6 +37,10 @@ namespace RaftGT
             public int registeredRoutes;
             public int errors;
             public string[] compilerErrorGroups;
+            public bool compilerFilterConfigured;
+            public int preBuildErrorCount = -1;
+            public int preBuildUnmappedGuardCount = -1;
+            public Rank2BundleCompilerFilter.SafeRow[] compilerFilterRows;
             public bool androidVulkanOnly;
             public bool privateBundleCompiled;
             public int receiptSchemaVersion;
@@ -155,9 +160,24 @@ namespace RaftGT
                     assetBundleName = bundleName, assetNames = new[] { shaderPath, collectionPath, materialPath }
                 };
                 result.checkpoint = "compile";
-                var manifest = BuildPipeline.BuildAssetBundles(bundleDirectory, new[] { bundle },
-                    BuildAssetBundleOptions.ForceRebuildAssetBundle | BuildAssetBundleOptions.StrictMode,
-                    BuildTarget.Android);
+                var preErrors = ShaderUtil.GetShaderMessages(shader)
+                    .Where(message => message.severity.ToString() == "Error").ToArray();
+                result.preBuildErrorCount = preErrors.Length;
+                result.preBuildUnmappedGuardCount = preErrors.Count(message =>
+                    message.message.IndexOf("Unmapped_original_keyword_set", StringComparison.OrdinalIgnoreCase) >= 0);
+                Rank2BundleCompilerFilter.Begin(shader, routeManifest.filter_passes);
+                result.compilerFilterConfigured = true;
+                AssetBundleManifest manifest;
+                try
+                {
+                    manifest = BuildPipeline.BuildAssetBundles(bundleDirectory, new[] { bundle },
+                        BuildAssetBundleOptions.ForceRebuildAssetBundle | BuildAssetBundleOptions.StrictMode,
+                        BuildTarget.Android);
+                }
+                finally
+                {
+                    result.compilerFilterRows = Rank2BundleCompilerFilter.End();
+                }
                 result.checkpoint = "compiler_results";
                 var errors = ShaderUtil.GetShaderMessages(shader)
                     .Where(message => message.severity.ToString() == "Error").ToArray();
