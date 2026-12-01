@@ -3,13 +3,19 @@ from pathlib import Path
 from tools.gt_distinct_rank_admission_probe import audit as a
 from tools.gt_top_engine_mip_import import audit as base
 class ProbeTests(unittest.TestCase):
-    def test_history(self):a.history()
+    def test_history(self):a.history();a.compile_failure_history()
     def test_observer_anchors(self):
         b,c=a.observer_sources()
         self.assertIn("public static partial class MipImportValidation",b)
         self.assertIn("public static void UnusedTextureOnlyRun(){",b)
         self.assertIn('RankProbeCheckpoint(priv,run,"entry");',c)
         self.assertEqual(c.count("RankProbeCheckpoint(priv,run,r.phase);"),9)
+    def test_compiler_dto_fields(self):
+        b,c=a.observer_sources()
+        item=next(l for l in b.splitlines() if "public class Item {" in l)
+        self.assertIn("guid,png_sha256,meta_sha256;",item)
+        self.assertEqual(c.count("i.png_sha256"),1)
+        self.assertEqual(c.count("i.meta_sha256"),1)
     def test_authored_bc3(self):
         self.assertEqual(len(a.bc3(0)),1398128)
         self.assertNotEqual(a.bc3(0),a.bc3(1))

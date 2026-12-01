@@ -12,6 +12,7 @@ from tools.gt_top_engine_mip_import import audit as base
 HERE=Path(__file__).parent
 ROOT=HERE.parent
 HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46548927657.json")
+PROBE_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46575365378.json")
 PHASES=("entry","environment","guard","shader_import","variant_registration","material_A","native_B","material_B","rollback_A","complete")
 MODES=("ForwardBase","ForwardAdd","Deferred","ShadowCaster")
 COUNTS=(8,13,8,4)
@@ -25,6 +26,15 @@ def history():
          and r["status"]=="INCONCLUSIVE" and r["editor_guard_run_matches"] is True
          and r["editor_receipt_present"] is False and r["unity_step_exit"]==1,"historical_missing_receipt")
 
+def compile_failure_history():
+    h=json.loads(PROBE_HISTORY.read_text());r=h["actual_report"]
+    need(h["run"]==46575365378 and h["head"]=="5f586da1adfdb3ebcc7ca24dc33529106ac5f0aa" and h["conclusion"]=="failure"
+         and r["status"]=="OBSERVED_AUTHORED_PRE_RECEIPT_FAILURE" and r["child_exit"]==1
+         and r["method_entered"] is False and r["checkpoints"]==[]
+         and r["csharp_error_codes"]==["CS1061"] and r["log_categories"]==["script_compilation_failed"]
+         and [(x["file"],x["line"],x["column"]) for x in r["authored_csharp_locations"]]==[("Rank2MaterialAdmission.cs",103,65),("Rank2MaterialAdmission.cs",103,144)]
+         and h["source_review"]["missing_item_fields"]==["png_sha256","meta_sha256"],"historical_compile_failure")
+
 def once(text,old,new):
     need(text.count(old)==1,"observer_instrumentation_anchor")
     return text.replace(old,new,1)
@@ -34,6 +44,12 @@ def observer_sources():
     b=once(b,"public static class MipImportValidation","public static partial class MipImportValidation")
     b=once(b,"public static void Run(){","public static void UnusedTextureOnlyRun(){")
     c=(ROOT/"gt_distinct_rank_material_admission/Rank2MaterialAdmission.cs").read_text()
+    # CS1061 was reproduced before method entry at the two rollback accesses.
+    # Add the two already staged JSON commitments to the disposable Item DTO.
+    # Do not alter the shared historical base or retry the original-source workflow.
+    need("i.png_sha256" in c.splitlines()[102] and "i.meta_sha256" in c.splitlines()[102],"compile_failure_source_line")
+    b=once(b,"public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;",
+           "public class Item { public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid,png_sha256,meta_sha256;")
     marker=""" static void RankProbeCheckpoint(string priv,string run,string phase){
    Need(File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==run);
    string p=Path.Combine(priv,"checkpoint-"+phase);
@@ -106,7 +122,7 @@ def write_blob(private,label,path,g,fid,raw,meta):
     return dict(asset_path=path,blob=b,meta_blob=m,sha256=base.digest(raw),meta_sha256=base.digest(meta),guid=g,file_id=fid)
 
 def stage(a,out):
-    history();need(not a.private.exists() and not a.project.exists(),"fresh_probe")
+    history();compile_failure_history();need(not a.private.exists() and not a.project.exists(),"fresh_probe")
     a.private.mkdir(mode=0o700);ed=a.project/"Assets/Editor";ed.mkdir(parents=True)
     b,c=observer_sources()
     (ed/FILES[0]).write_text(b);(ed/FILES[1]).write_text(c)
@@ -174,7 +190,7 @@ def row_ok(row):
     return type(row) is dict and all(row.get(k) is True for k in ("material_identity","shader_identity","material_file_exact","meta_exact","keywords_exact")) and row.get("slots")==4 and row.get("saved_uv_exact")==4 and row.get("saved_pointer_exact")==4 and row.get("runtime_pointer_exact")==3
 
 def verify(a,out):
-    history();out.update(log_categories(a.private));out.update(base.private_receipt_state(a.private,a.run_id))
+    history();compile_failure_history();out.update(log_categories(a.private));out.update(base.private_receipt_state(a.private,a.run_id))
     exitfile=a.private/"editor-exit-code";child=None
     if exitfile.is_file():
         v=exitfile.read_text().strip()
@@ -195,6 +211,15 @@ def verify(a,out):
                exact_A=row_ok(r.get("a")),exact_B=row_ok(r.get("b")),exact_A_restored=row_ok(r.get("restored")),
                native_exact=r.get("native_exact") if r.get("native_exact") in range(4) else None,
                native_removed=r.get("native_removed") is True,rollback_files_exact=r.get("rollback_files_exact") is True)
+    # Safe per-row counts make a later Material gate failure distinguishable.
+    # Never emit names, original IDs, or raw JSON values.
+    fields=("material_identity","shader_identity","material_file_exact","meta_exact","keywords_exact")
+    for key in ("a","b","restored"):
+        row=r.get(key)
+        if type(row) is dict:
+            out["authored_material_"+key]={**{k:row.get(k) is True for k in fields},
+                **{k:row.get(k) if type(row.get(k)) is int and 0<=row[k]<=4 else None
+                   for k in ("slots","saved_uv_exact","saved_pointer_exact","runtime_pointer_exact")}}
     # Report variant registration independently of linkage.
     vr=r.get("passes",[]);safe=[]
     for i,x in enumerate(vr[:4]):
@@ -217,7 +242,7 @@ def verify(a,out):
              and not n.exists() and not Path(str(n)+".meta").exists(),"authored_rollback_bytes")
     out.update(status="OBSERVED_AUTHORED_OBSERVER_ABA",authored_harness_verified=True,authored_independent_rollback_exact=True)
 
-SAFE={"historical_missing_receipt","observer_instrumentation_anchor","authored_bc3_extent","fresh_probe","authored_pointer_bytes","checkpoint_run","checkpoint_order","checkpoint_rollback","child_exit","private_guard","editor_receipt","authored_rollback_bytes"}
+SAFE={"historical_compile_failure","compile_failure_source_line","historical_missing_receipt","observer_instrumentation_anchor","authored_bc3_extent","fresh_probe","authored_pointer_bytes","checkpoint_run","checkpoint_order","checkpoint_rollback","child_exit","private_guard","editor_receipt","authored_rollback_bytes"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
     for k in ("project","private","out"):p.add_argument("--"+k,type=Path,required=True)

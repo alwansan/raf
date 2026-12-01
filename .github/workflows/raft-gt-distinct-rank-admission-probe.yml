@@ -36,7 +36,7 @@ jobs:
             tools/gt_distinct_rank_material_admission
             tools/gt_distinct_rank_admission_probe
             clients/GT/sessions/20261129-top-material-engine-context
-      - name: Verify eight authored observer and redaction controls
+      - name: Verify nine authored observer DTO and redaction controls
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s tools/gt_distinct_rank_admission_probe -p 'test_*.py' -v

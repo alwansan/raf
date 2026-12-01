@@ -1,0 +1,103 @@
+{
+  "run": 46575365378,
+  "job": 142396384559,
+  "head": "5f586da1adfdb3ebcc7ca24dc33529106ac5f0aa",
+  "conclusion": "failure",
+  "plan_run": 46575365309,
+  "plan_conclusion": "success",
+  "runner_run": 46575365348,
+  "runner_conclusion": "success",
+  "documentation_plan_run": 46575406070,
+  "documentation_plan_conclusion": "success",
+  "verification": "official aggregate log/metadata; artifact ZIP not independently downloaded",
+  "artifacts": [
+    {
+      "id": 15451374258,
+      "name": "gt-distinct-rank-admission-probe-safe",
+      "digest": "sha256:25632f04ab705d436fb9b19598c2d27a57ed27fb36944838494014597562f1b2",
+      "size": 1018,
+      "expired": false
+    }
+  ],
+  "eight_authored_controls_success": true,
+  "prestage_report": {
+    "XAPK": false,
+    "android_device": false,
+    "authored_materials": 1,
+    "authored_only": true,
+    "authored_shader_passes": 4,
+    "authored_textures": 3,
+    "original_material_runtime_pointer_verified": false,
+    "original_renderer_draw_verified": false,
+    "original_shader_full_equivalence_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "status": "PREPARED_AUTHORED_ONLY",
+    "white_mesh_repair_verified": false
+  },
+  "actual_report": {
+    "XAPK": false,
+    "android_device": false,
+    "authored_csharp_locations": [
+      {
+        "code": "CS1061",
+        "column": 65,
+        "file": "Rank2MaterialAdmission.cs",
+        "line": 103
+      },
+      {
+        "code": "CS1061",
+        "column": 144,
+        "file": "Rank2MaterialAdmission.cs",
+        "line": 103
+      }
+    ],
+    "authored_only": true,
+    "checkpoints": [],
+    "child_exit": 1,
+    "csharp_error_codes": [
+      "CS1061"
+    ],
+    "editor_guard_present": true,
+    "editor_guard_run_matches": true,
+    "editor_receipt_present": false,
+    "input_present": true,
+    "last_checkpoint": null,
+    "log_categories": [
+      "script_compilation_failed"
+    ],
+    "method_entered": false,
+    "original_material_runtime_pointer_verified": false,
+    "original_renderer_draw_verified": false,
+    "original_shader_full_equivalence_verified": false,
+    "original_source_acquired": false,
+    "production": false,
+    "receipt_readiness": "editor_receipt_missing",
+    "status": "OBSERVED_AUTHORED_PRE_RECEIPT_FAILURE",
+    "unity_step_exit": 1,
+    "white_mesh_repair_verified": false
+  },
+  "source_review": {
+    "observer_file": "tools/gt_distinct_rank_material_admission/Rank2MaterialAdmission.cs",
+    "line": 103,
+    "compiler_reported_columns": [
+      {
+        "column": 65,
+        "token": "png_sha256"
+      },
+      {
+        "column": 144,
+        "token": "meta_sha256"
+      }
+    ],
+    "missing_item_fields": [
+      "png_sha256",
+      "meta_sha256"
+    ],
+    "source_review_matches_compile_locations": true,
+    "original_run_cause_inferred_from_same_observer_not_original_private_log": true
+  },
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
