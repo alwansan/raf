@@ -1,0 +1,41 @@
+{
+  "run": 46583820091,
+  "job": 142424680909,
+  "head": "ff52d621813afed8affc2b27a2a85ad76add66e9",
+  "conclusion": "failure",
+  "verification": "official aggregate log and artifact metadata; ZIP not independently downloaded",
+  "artifacts": [
+    {
+      "id": 15456033028,
+      "name": "gt-distinct-rank-expanded-cohort-safe",
+      "digest": "sha256:69e8d1ecad7c858eb4c8af3658ebb42a8a9fddd71017c7faf86e86bca3fd88dc",
+      "size": 516,
+      "expired": false
+    }
+  ],
+  "actual_report": {
+    "XAPK": false,
+    "additional_mesh_owner_bytes": 467520,
+    "additional_mesh_owners": 2,
+    "additional_mesh_stream_bytes": 96576,
+    "additional_mesh_stream_providers": 1,
+    "android_device": false,
+    "failure_reason": "private_failure",
+    "failure_type": "TypeError",
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "reauthenticate_previous_texture_chains",
+    "production": false,
+    "source_active_geometry_slots": 92,
+    "source_active_slots": 92,
+    "source_meshes_geometry_authenticated": 12,
+    "source_unique_meshes": 12,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "source_review_reason": "plain JSON cannot encode exact binary32 bytes; initial private exception text unavailable",
+  "production": false,
+  "XAPK": false
+}
