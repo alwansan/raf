@@ -110,7 +110,6 @@ def sources(scene,cohort):
     # Use the exact preceding proven projection observer; replace only its
     # view/light loop with the natural camera size protocol.
     scene,cohort=vis.sources(scene,cohort)
-    scene=once(scene," public class RankSceneInput {"," public class RankSceneInput {") if False else scene
     scene=once(scene,"   public Blob mesh;public Blob[] scenes;public RankSceneGraph[] graphs;",
                 "   public Blob mesh;public Blob[] scenes;public RankSceneGraph[] graphs;public RankLodContract lod_contract;")
     scene=once(scene,"   public List<RankVisibilityView> visibility=new List<RankVisibilityView>();",
@@ -184,7 +183,9 @@ def classify(views,rows,level):
             near=by[k+1][s];target=by[k+2][s];back=by[k+3][s]
             states[s]=dict(near_contribution=near["contribution"],target_contribution=target["contribution"],
                 target_chromatic=target["chromatic"],near_restored_contribution=back["contribution"],
-                natural_size_switch_observed=near["contribution"]==back["contribution"]==0 and target["contribution"]>0)
+                all_three_contexts_have_projected_candidates=all(rows[s]["lod_views"][i]["frustum_contains_candidates"] for i in (k+1,k+2,k+3)),
+                natural_size_switch_observed=all(rows[s]["lod_views"][i]["frustum_contains_candidates"] for i in (k+1,k+2,k+3))
+                    and near["contribution"]==back["contribution"]==0 and target["contribution"]>0)
         result.append(dict(direction=d,states=states))
     return result
 

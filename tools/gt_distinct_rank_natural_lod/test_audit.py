@@ -21,8 +21,9 @@ class LodTests(unittest.TestCase):
         self.assertIn("RankCheckLod(lod,rend,sb.guid,lc)",s)
         self.assertIn("new int[]{0}",c)
         self.assertNotIn("sun.transform.rotation=cam.transform.rotation",s)
-        for x in (".ForceLOD(",".SetLODs(",".RecalculateBounds(",".SetActive(","QualitySettings.lodBias=","QualitySettings.maximumLODLevel="):
+        for x in (".ForceLOD(",".SetLODs(",".RecalculateBounds(",".SetActive("):
             self.assertNotIn(x,s)
+        self.assertNotRegex(s,r"QualitySettings\.(?:lodBias|maximumLODLevel)\s*=(?!=)")
     def test_camera_rollback(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)
@@ -37,7 +38,7 @@ class LodTests(unittest.TestCase):
         for v in range(8):
             m=dict(contribution=10 if v%4==2 else 0,chromatic=5 if v%4==2 else 0)
             views.append(dict(view=v,**{s:m for s in a.draw.STATES}))
-            row["lod_views"].append(dict(view=v,estimated_level=1 if v%4==2 else 0,target_level_allowed_by_quality=True,natural_group_enabled=True))
+            row["lod_views"].append(dict(view=v,estimated_level=1 if v%4==2 else 0,target_level_allowed_by_quality=True,natural_group_enabled=True,frustum_contains_candidates=True))
         q=a.classify(views,{s:row for s in a.draw.STATES},1)
         self.assertTrue(all(x["states"]["B"]["natural_size_switch_observed"] for x in q))
         views[2]["B"]=dict(contribution=0,chromatic=0)
