@@ -1,0 +1,416 @@
+{
+  "run": 46599327485,
+  "job": 142476270156,
+  "head": "f9c434a0ddd2ab0cec3a9adccb71ce8de802ab0a",
+  "conclusion": "success",
+  "source_free_controls_step_success": true,
+  "runner_guard_run": 46599327348,
+  "runner_guard_conclusion": "success",
+  "plan_guard_run": 46599327505,
+  "plan_guard_conclusion": "success",
+  "documentation_head": "2c51755a2ad5e264c377bc4462001a08a9b55c18",
+  "documentation_plan_guard_run": 46599439193,
+  "documentation_plan_guard_conclusion": "success",
+  "evidence": "official aggregate job log and artifact metadata; ZIP not independently downloaded",
+  "artifact": {
+    "id": 15464290348,
+    "size_bytes": 1930,
+    "digest": "sha256:a71617a34169509f14e523fef09edd3a83c1a39dd84bdf916be0e7ad9870e174"
+  },
+  "actual_report": {
+    "XAPK": false,
+    "additional_consumer_classes": {
+      "21": 15
+    },
+    "additional_consumer_field_categories": {
+      "Material.TexEnv": 15
+    },
+    "additional_consumer_observations": [
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      },
+      {
+        "consumer_class": 21,
+        "field_category": "Material.TexEnv",
+        "metadata_consumer": false,
+        "source_status": "source_texenv_exact"
+      }
+    ],
+    "additional_consumer_source_status": {
+      "source_texenv_exact": 15
+    },
+    "additional_distinct_targets": 12,
+    "additional_target_file_pairs": 15,
+    "additional_typed_occurrences": 15,
+    "all_additional_source_texenv_proved": true,
+    "android_device": false,
+    "ascii_reference_occurrences": 57,
+    "binary_or_runtime_reference_closure_verified": false,
+    "binary_reference_observations": {},
+    "distinct_joined_targets": 42,
+    "exact_texenv_slots": 56,
+    "export_assets_unchanged_during_reference_audit": true,
+    "geometry_payload_comparison_replayed": false,
+    "importer_srgb_exact": 42,
+    "importer_srgb_locations": {
+      "mipmaps": 42
+    },
+    "importer_srgb_observations": [
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 1,
+        "location": "mipmaps",
+        "source_color_space": 1
+      },
+      {
+        "exact": true,
+        "explicit_value": 0,
+        "location": "mipmaps",
+        "source_color_space": 0
+      }
+    ],
+    "importer_srgb_unresolved": 0,
+    "integration_install_performed": false,
+    "material_documents": 14,
+    "mip_decode_replayed": false,
+    "native_reference_plan_admitted": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "own_meta_declarations": 42,
+    "phase": "complete",
+    "physical_bytes_scanned": 2640666951,
+    "physical_files_scanned": 25390,
+    "png_pixel_comparison_replayed": false,
+    "prior_extra_population_reproduced": true,
+    "production": false,
+    "shared_source_texenv_occurrences": 42,
+    "shared_source_texenv_plan_exact": true,
+    "source_export_membership_exact": true,
+    "status": "OBSERVED_SHARED_TEXTURE_EXTRA_TYPED_REFERENCE_AUDIT",
+    "typed_importer_pptrs": 57,
+    "unclassified_ascii_occurrences": 0,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  }
+}
