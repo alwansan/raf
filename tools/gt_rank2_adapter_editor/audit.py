@@ -47,6 +47,21 @@ def history():
         and h["corrected_adapter_head"]=="83c78b54bf59f8c20bf4d0cc1aea6e7698e18872"
         and h["corrected_adapter_guards"]["conclusion"]=="success","history")
     stage_gate(h["actual_report"])
+def shader_input(source,guid):
+    # file_index returns (physical target Path, normalized meta TEXT),
+    # not (target Path, meta Path). Keep the original adjacent bytes intact.
+    idx=stage.p.resources.file_index(source,{guid})
+    need(set(idx)=={guid},"shader_identity")
+    shader,indexed_meta=idx[guid]
+    need(isinstance(shader,Path) and shader.suffix==".shader" and isinstance(indexed_meta,str)
+        and shader.is_relative_to(source/"Assets"),"shader_storage")
+    meta=shader.with_name(shader.name+".meta")
+    raw,metaraw=read(shader),read(meta,4*1024**2)
+    normalized=metaraw.decode("utf-8-sig").replace("\r\n","\n")
+    need(normalized==indexed_meta,"shader_meta_index_drift")
+    actual_guid,folder=stage.p.fanout.registry.meta_identity(normalized)
+    need(actual_guid==guid and not folder,"shader_commitment")
+    return raw,metaraw
 def prepare(a,out):
     history();stage_gate(load(a.stage_receipt))
     source=stage.check_safe_ancestors(a.source)
@@ -56,12 +71,8 @@ def prepare(a,out):
     cfg=stage.strict_json(config)
     need(cfg["schema"]==1 and cfg["admission_run"]==46615723314 and cfg["candidate_sha256"]==CANDIDATE
         and cfg["engine_manifest_sha256"]==digest(engine) and re.fullmatch("[0-9a-f]{32}",cfg["shader_guid"]),"contract")
-    idx=stage.p.resources.file_index(source,{cfg["shader_guid"]})
-    need(set(idx)=={cfg["shader_guid"]},"shader_identity")
-    shader,meta=idx[cfg["shader_guid"]]
-    need(shader.suffix==".shader" and meta==Path(str(shader)+".meta"),"shader_storage")
-    raw,metaraw=read(shader),read(meta)
-    need(digest(raw)==CANDIDATE and re.findall(rb"(?m)^guid: ([0-9a-f]{32})\s*$",metaraw)==[cfg["shader_guid"].encode()],"shader_commitment")
+    raw,metaraw=shader_input(source,cfg["shader_guid"])
+    need(digest(raw)==CANDIDATE,"shader_commitment")
     os.umask(0o077)
     a.project.mkdir();a.private.mkdir()
     write(a.private/"original.shader",raw);write(a.private/"original.shader.meta",metaraw)
@@ -141,7 +152,7 @@ def main():
     except Exception as ex:
         out["failure_type"]=type(ex).__name__
         allowed={"stage_status","stage_identity","stage_population","stage_scope","history","fresh_slice","contract",
-          "shader_identity","shader_storage","shader_commitment","adapter_staged_source_changed","input_size","input_changed",
+          "shader_identity","shader_storage","shader_meta_index_drift","shader_commitment","adapter_staged_source_changed","input_size","input_changed",
           "unsafe_input","bound_run","private_guard","child_receipt","editor_run","editor_lifecycle","compiler_population",
           "bundle_commitment","input_bytes_changed","candidate_changed","adapter_code_changed","generated_asset_retained","bundle_size","bundle_hash"}
         out["failure_reason"]=str(ex) if str(ex) in allowed else "private_failure"
