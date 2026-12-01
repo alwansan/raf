@@ -1,0 +1,122 @@
+{
+  "run": 46582394632,
+  "job": 142419915171,
+  "head": "f14c84707fc96a9d7cd8090edce2a3003cca96c8",
+  "conclusion": "success",
+  "plan_run": 46582394593,
+  "plan_conclusion": "success",
+  "runner_run": 46582394610,
+  "runner_conclusion": "success",
+  "documentation_plan_run": 46582441361,
+  "documentation_plan_conclusion": "success",
+  "verification": "official aggregate job log and Actions metadata; artifact digest reported by GitHub, ZIP not independently downloaded",
+  "artifacts": [
+    {
+      "id": 15456080134,
+      "name": "gt-distinct-rank-owner-closure-safe",
+      "digest": "sha256:8d536fc2f7f3dbab9020254523b4124f06e76293a5f549806c458e1ac85b88ad",
+      "size": 1061,
+      "expired": false
+    }
+  ],
+  "eight_source_controls_success": true,
+  "actual_report": {
+    "XAPK": false,
+    "active_source_slots": 92,
+    "additional_manifest_owner_bytes": 467520,
+    "additional_owner_bytes_authenticated": 467520,
+    "additional_owner_count": 2,
+    "additional_owners_authenticated": 2,
+    "all_active_mesh_owners_and_types_verified": true,
+    "all_active_mesh_source_bytes_verified": false,
+    "android_device": false,
+    "anonymous_stream_dependencies": [
+      {
+        "active_slots": 41,
+        "distinct_meshes": 5,
+        "provider_bytes": 96576,
+        "stream_index": 0
+      }
+    ],
+    "distinct_active_materials": 1,
+    "distinct_meshes_with_authenticated_source_bytes": 7,
+    "distinct_referenced_mesh_owners": 3,
+    "distinct_typed_mesh_materials": 1,
+    "distinct_typed_meshes": 12,
+    "distinct_unstaged_mesh_stream_providers": 1,
+    "geometry_slot_counts": {
+      "source_bytes_authenticated": 51,
+      "stream_not_staged": 41
+    },
+    "inactive_source_slots": 29,
+    "material_inventory": {
+      "distinct_nonnull_targets": 3,
+      "materials_with_saved_texture_schema": 1,
+      "materials_with_texture_pointer_census": 1,
+      "nonnull_slots": 3,
+      "null_slots": 1,
+      "targets_outside_manifest": 0,
+      "texture_slots": 4
+    },
+    "new_typed_active_mesh_slots": 90,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "owner_acquisition_byte_budget": 268435456,
+    "owner_observations": [
+      {
+        "active_slots": 83,
+        "distinct_meshes": 10,
+        "geometry_authenticated_slots": 42,
+        "manifest_bytes": 260488,
+        "owner_index": 0,
+        "planned_state": "selected",
+        "result": "owner_authenticated",
+        "stream_unstaged_slots": 41,
+        "typed_mesh_slots": 83
+      },
+      {
+        "active_slots": 7,
+        "distinct_meshes": 1,
+        "geometry_authenticated_slots": 7,
+        "manifest_bytes": 207032,
+        "owner_index": 1,
+        "planned_state": "selected",
+        "result": "owner_authenticated",
+        "stream_unstaged_slots": 0,
+        "typed_mesh_slots": 7
+      },
+      {
+        "active_slots": 2,
+        "distinct_meshes": 1,
+        "geometry_authenticated_slots": 2,
+        "manifest_bytes": 115978112,
+        "owner_index": 2,
+        "planned_state": "base",
+        "result": "owner_authenticated",
+        "stream_unstaged_slots": 0,
+        "typed_mesh_slots": 2
+      }
+    ],
+    "owner_single_byte_cap": 134217728,
+    "phase": "complete",
+    "planned_additional_owner_bytes": 467520,
+    "previous_base_active_slots": 2,
+    "previous_blocked_active_slots": 90,
+    "production": false,
+    "remaining_active_slots_untyped": 0,
+    "same_export_graphs_verified": false,
+    "source_only": true,
+    "source_scene_slots": 121,
+    "source_to_export_geometry_verified": false,
+    "status": "OBSERVED_DISTINCT_RANK2_SOURCE_OWNER_CLOSURE",
+    "stream_acquisition_attempted": false,
+    "typed_active_mesh_slots": 92,
+    "unstaged_mesh_stream_provider_bytes": 96576,
+    "white_mesh_repair_verified": false
+  },
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
