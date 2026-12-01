@@ -1,0 +1,39 @@
+{
+  "run": 46602414255,
+  "job": 142486688777,
+  "head": "ffdaa8dac30fd2b7d56842afb9a420f3a7e4f3ff",
+  "conclusion": "failure",
+  "source": "official aggregate job log and job-step metadata; artifact ZIP not independently downloaded",
+  "eight_authored_controls_success": true,
+  "scoped_activation_check_success": true,
+  "stage_step_conclusion": "failure",
+  "unity_step_conclusion": "skipped",
+  "verify_step_conclusion": "skipped",
+  "private_cleanup_step_conclusion": "success",
+  "actual_report": {
+    "XAPK": false,
+    "android_device": false,
+    "binary_or_runtime_reference_closure_verified": false,
+    "failure_reason": "private_failure",
+    "failure_type": "AttributeError",
+    "geometry_payload_comparison_replayed": false,
+    "integration_install_performed": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "start",
+    "production": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "source_review": {
+    "missing_call": "probe.observer_history()",
+    "correct_call": "adm.observer_history()",
+    "authored_success_receipt": 46576268312,
+    "corrective_head": "757dd574b22030908e1b3d690325fca88e06d8e9",
+    "corrective_run": 46604997464,
+    "corrective_job": 142495418585,
+    "corrective_controls_planned": 13,
+    "corrective_result_not_yet_observed": true
+  }
+}
