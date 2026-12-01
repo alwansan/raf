@@ -10,7 +10,8 @@
     "name": "gt-b46-provenance-safe",
     "size_in_bytes": 1198,
     "digest": "sha256:d935ba161da7a0b9bee0404633b981e3e62c14a6aa9763cf70566dd2997aa813",
-    "zip_independently_inspected": false
+    "zip_independently_inspected": true,
+    "zip_digest_verified": true
   },
   "authored_controls_passed": 7,
   "actual_report": {
@@ -56,5 +57,6 @@
     "unity_executed": false,
     "white_mesh_repair_verified": false
   },
-  "next": "Do not repeat classification. Separate candidate rejection reasons from already existing source/manifest scope before any narrowly justified provider acquisition; current report does not distinguish unavailable from unsupported."
+  "next": "Do not repeat classification. Separate candidate rejection reasons from already existing source/manifest scope before any narrowly justified provider acquisition; current report does not distinguish unavailable from unsupported.",
+  "provider_scope_receipt": "clients/GT/sessions/20261129-top-material-engine-context/b46-provider-scope-46669567547.json"
 }

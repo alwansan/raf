@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run": 46669567547,
+  "job": 142720755518,
+  "artifact": {
+    "id": 15500957080,
+    "zip_bytes": 1198,
+    "zip_sha256": "d935ba161da7a0b9bee0404633b981e3e62c14a6aa9763cf70566dd2997aa813",
+    "zip_digest_matched_actions": true,
+    "entries": [
+      {
+        "name": "gt-b46-provenance-safe.json",
+        "bytes": 1308,
+        "sha256": "0d08583cd67a9ca5f28ad0310539006ec9bdd085526dbf0babdfba9b723afbe5"
+      },
+      {
+        "name": "gt-shared-texture-prestage-safe.json",
+        "bytes": 632,
+        "sha256": "59d5d8d9996b62ee45956b4fdfa60fcc85250c1727f71c0581147e9b18672f7d"
+      }
+    ],
+    "independently_opened": true
+  },
+  "actual_prestage": {
+    "XAPK": false,
+    "additional_source_bytes": 2413553920,
+    "android_device": false,
+    "binary_or_runtime_reference_closure_verified": false,
+    "geometry_payload_comparison_replayed": false,
+    "integration_install_performed": false,
+    "mesh_streams_staged_for_export": 1,
+    "native_reference_plan_admitted": false,
+    "new_targets": 39,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "source_materials": 14,
+    "source_targets": 42,
+    "status": "OBSERVED_SHARED_TEXTURE_EXPORT_INPUT_SCOPE",
+    "texture_stream_providers": 3,
+    "unity_executed": false
+  },
+  "source_manifest": {
+    "commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "git_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "full_blob_sha1_verified": true
+  },
+  "scope_rule_sources": [
+    {
+      "path": "tools/gt_distinct_rank_shared_texture_export/audit.py",
+      "git_blob": "51e9702d4cc08b0a3d84a4fcdc639479d0ca6cf6",
+      "rule": "population: 467520 extra owners + union of three texture stream providers and one 96576-byte mesh provider"
+    },
+    {
+      "path": "tools/gt_rank2_b46_provenance/audit.py",
+      "git_blob": "e5123e3b215498fa7acd07b5d87445bafdd15620",
+      "rule": "candidate_probe: whole staged provider <= 256 MiB, complete payload <= 32 MiB, supported BC layout and matching extent"
+    },
+    {
+      "path": "tools/gt_top_engine_cohort_payload/mip_census.py",
+      "git_blob": "3f7294e303457685a84050ffffcd7b2a2a9d64bc",
+      "rule": "admitted source formats DXT1 and DXT5 only"
+    }
+  ],
+  "analysis": {
+    "status": "OBSERVED_MANIFEST_SIZE_CONSTRAINT",
+    "manifest_rows": 366,
+    "stream_records": 48,
+    "manifest_streams_within_cap": 39,
+    "manifest_streams_over_cap": 9,
+    "additional_source_bytes": 2413553920,
+    "extra_serialized_owner_bytes": 467520,
+    "mesh_provider_bytes": 96576,
+    "texture_provider_count": 3,
+    "provider_cap_bytes": 268435456,
+    "consistent_provider_triples": 1,
+    "consistent_mesh_overlap_triples": 0,
+    "texture_provider_sizes_bytes": [
+      95361248,
+      538497440,
+      1779131136
+    ],
+    "staged_texture_providers_within_cap": 1,
+    "staged_texture_providers_over_cap": 2,
+    "missing_target_to_provider_mapping_observed": false,
+    "exact_rejection_reasons_observed": false,
+    "source_payload_acquired": false,
+    "export_replayed": false,
+    "unity_executed": false,
+    "production": false,
+    "XAPK": false
+  },
+  "method": "Exact executed JavaScript enumeration of the pinned manifest, using independently inspected Actions safe prestage aggregate. Unique size-consistent triple; private provider identifiers excluded. CLI wrapper for reproduction added; CLI itself not executed.",
+  "reproduce": "clients/GT/sessions/20261129-top-material-engine-context/reproduce_b46_provider_scope.mjs",
+  "actual_missing_candidates": 283,
+  "actual_eligible_candidates": 0,
+  "limit": "One of the three staged texture providers is size-eligible; two exceed cap. Cannot determine which of the missing 283 map to any of these providers or whether descriptor/codec/size/absence is their specific reason. No relaxation, no re-export and no new original payload.",
+  "next": "Do not repeat B46. If new work is justified, use source-only descriptor inventory and anonymous bounds within the exact authenticated serialized owner scope; exact missing-set attribution needs previously retained private mapping or new separately authorized evidence. No provider selection based on size alone.",
+  "fire34_https_retry_run_observed": false
+}
