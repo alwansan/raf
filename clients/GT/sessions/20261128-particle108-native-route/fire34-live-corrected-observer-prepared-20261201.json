@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NOT_APPLIED_NO_LIVE_RUN",
+  "base_head": "56b945480870d5fe99c67b27b9cbf1d46081270b",
+  "branch": "feature/android-native-port",
+  "workflow": ".github/workflows/raft-gt-fire34-live-pipeline.yml",
+  "base_workflow_blob": "a71422cb7b59fc5666ce2fde26df3c92509d9123",
+  "proposed_workflow_blob": "b76ba33d3ee1bea184b4607ed13f1f4954cc6995",
+  "patch": "clients/GT/sessions/20261128-particle108-native-route/fire34-live-corrected-observer.patch",
+  "verified_public_observer": {
+    "run": 46686811533,
+    "job": 142782930449,
+    "candidate_blob": "fc6c3badb5a094b0b8eccb72a1dc6e86d34957d2",
+    "status": "OBSERVED_PUBLIC_TEARDOWN_AND_CAPTURE_PARITY"
+  },
+  "prior_live": {
+    "run": 46533404960,
+    "job": 142252959853,
+    "conclusion": "failure",
+    "activation": "success",
+    "editor_validation_exit": 139,
+    "original_acquisition": "skipped",
+    "live_draw": "skipped"
+  },
+  "inputs": {
+    "owner_authorized": true,
+    "zip2_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "owner_pin_code_blobs": [
+      "5d8ae71825a16e41962e23dfc3e98b122a2cf001",
+      "62a850c1f71e5aba12461ad64ec8027dd9987c1a",
+      "147048619cf26ada095521c4d1606f13a6b6f02c"
+    ],
+    "owner_size_and_sha256_metadata_matches": 12,
+    "owner_expected": 12,
+    "declared_bytes": 277701752,
+    "actual_current_runner_availability": "not independently revalidated",
+    "current_activation": "existing guard unchanged; not inspected"
+  },
+  "active_runs": {
+    "owner_reported_zero": [
+      "queued",
+      "in_progress",
+      "waiting",
+      "pending",
+      "requested"
+    ],
+    "fresh_independent_check": "Known live job completed; head unchanged; PR-only run lookup and combined status empty; all five branch-wide REST queries inaccessible",
+    "independent_all_status_zero_proven": false
+  },
+  "verification": {
+    "unique_anchors": 5,
+    "forward_reverse_exact": true,
+    "hunk_reconstruction_exact": true,
+    "candidate_blob_created_not_attached_to_branch": true,
+    "unchanged_activation_source_draw_upload_trigger_permissions_concurrency": true,
+    "git_apply_check_executed": false
+  },
+  "next": "Require fresh authoritative all-status zero and current authorized input availability. Verify exact base and proposed blob and git apply --check, then single non-forced push-trigger of existing workflow, no manual dispatch or duplicate. Host preflight, activation guard, editor CPU Vulkan layer insertion, then existing exact private source/draw verification and aggregate-only output.",
+  "live_workflow_changed": false,
+  "live_run_started": false,
+  "public_loader_repeated": false,
+  "b46_repeated": false,
+  "unity_executed": false,
+  "original_asset_acquired": false,
+  "black_fire_restored": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

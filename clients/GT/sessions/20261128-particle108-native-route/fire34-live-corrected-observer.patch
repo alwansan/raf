@@ -1,0 +1,66 @@
+diff --git a/.github/workflows/raft-gt-fire34-live-pipeline.yml b/.github/workflows/raft-gt-fire34-live-pipeline.yml
+index a71422cb7b59fc5666ce2fde26df3c92509d9123..b76ba33d3ee1bea184b4607ed13f1f4954cc6995 100644
+--- a/.github/workflows/raft-gt-fire34-live-pipeline.yml
++++ b/.github/workflows/raft-gt-fire34-live-pipeline.yml
+@@ -51,7 +51,8 @@
+             tools/gt_fire34_fragment_alpha_flow
+             tools/gt_fire34_alpha_numeric
+             tools/gt_fire34_uniform_lanes
+-            tools/gt_fire34_live_pipeline
++            tools/gt_fire34_live_pipeline
++            tools/gt_fire34_loader_compat/stage-lifecycle.py
+             tools/gt_fire34_stream_response
+             tools/gt_fire34_interstage_repair
+             tools/gt_fire34_sample_inputs
+@@ -123,7 +124,16 @@
+         run: |
+           set -euo pipefail
+           bash -n tools/gt_fire34_live_pipeline/build-layer.sh
+-          bash tools/gt_fire34_live_pipeline/build-layer.sh "$RUNNER_TEMP/gt-fire34-live-layer"
++          # Stage the exact public A/B-proven observer; keep historical source unchanged.
++          fixed="$RUNNER_TEMP/gt-fire34-live-corrected-source"
++          mkdir -m 700 "$fixed"
++          test "$(git hash-object tools/gt_fire34_loader_compat/stage-lifecycle.py)" = 38004d832be24f356b6cfd4c553170bea9d5a9a1
++          test "$(git hash-object tools/gt_fire34_live_pipeline/build-layer.sh)" = f07751d40854f018302c9456f08c70117f894867
++          test "$(git hash-object tools/gt_fire34_live_pipeline/VkLayer_GT_fire34_draw.json)" = ca06ffc7ebf111f8d41f8301860572543970164d
++          cp tools/gt_fire34_live_pipeline/{build-layer.sh,VkLayer_GT_fire34_draw.json} "$fixed/"
++          python3 -B tools/gt_fire34_loader_compat/stage-lifecycle.py --source tools/gt_fire34_live_pipeline/layer.cpp --out "$fixed/layer.cpp"
++          test "$(git hash-object "$fixed/layer.cpp")" = fc6c3badb5a094b0b8eccb72a1dc6e86d34957d2
++          bash "$fixed/build-layer.sh" "$RUNNER_TEMP/gt-fire34-live-layer"
+           export VK_LAYER_PATH="$RUNNER_TEMP/gt-fire34-live-layer:/usr/share/vulkan/explicit_layer.d:/etc/vulkan/explicit_layer.d"
+           export VK_INSTANCE_LAYERS=VK_LAYER_GT_fire34_draw_observer
+           timeout 120s python3 -B -m tools.gt_fire34_live_pipeline.audit preflight \
+@@ -151,7 +161,10 @@
+           set -euo pipefail
+           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+           mkdir "$RUNNER_TEMP/gt-fire34-unity-docker"
+-          cp tools/gt_fire34_live_pipeline/private-editor.sh tools/gt_fire34_live_pipeline/layer.cpp tools/gt_fire34_live_pipeline/VkLayer_GT_fire34_draw.json "$RUNNER_TEMP/gt-fire34-unity-docker/"
++          cp tools/gt_fire34_live_pipeline/private-editor.sh "$RUNNER_TEMP/gt-fire34-unity-docker/"
++          cp "$RUNNER_TEMP/gt-fire34-live-corrected-source/"{layer.cpp,VkLayer_GT_fire34_draw.json} "$RUNNER_TEMP/gt-fire34-unity-docker/"
++          test "$(git hash-object "$RUNNER_TEMP/gt-fire34-unity-docker/layer.cpp")" = fc6c3badb5a094b0b8eccb72a1dc6e86d34957d2
++          test "$(git hash-object "$RUNNER_TEMP/gt-fire34-unity-docker/VkLayer_GT_fire34_draw.json")" = ca06ffc7ebf111f8d41f8301860572543970164d
+           bash -n "$RUNNER_TEMP/gt-fire34-unity-docker/private-editor.sh"
+           cat > "$RUNNER_TEMP/gt-fire34-unity-docker/signed-setup.sh" <<'SETUP'
+           #!/bin/bash
+@@ -221,8 +234,10 @@
+             test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+             test -x "$(cat /opt/gt-real-unity-editor)"
+             export XDG_RUNTIME_DIR="$(mktemp -d)"
+-            VK_LAYER_PATH=/opt/gt-fire34-layer:/usr/share/vulkan/explicit_layer.d:/etc/vulkan/explicit_layer.d VK_INSTANCE_LAYERS=VK_LAYER_GT_fire34_draw_observer xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+-            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
++            VK_LOADER_DEBUG=layer VK_LAYER_PATH=/opt/gt-fire34-layer:/usr/share/vulkan/explicit_layer.d:/etc/vulkan/explicit_layer.d VK_INSTANCE_LAYERS=VK_LAYER_GT_fire34_draw_observer xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
++            grep -Eiq "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
++            grep -Fq "Insert instance layer VK_LAYER_GT_fire34_draw_observer (" /tmp/gt-vulkan.txt
++            echo GT_FIRE34_EDITOR_OBSERVER_READY=true
+           '
+           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+@@ -521,7 +536,7 @@
+         if: always()
+         run: |
+           sudo rm -rf -- gt-fire34-unity-project gt-fire34-unity-private
+-          rm -rf -- "$RUNNER_TEMP/gt-fire34-live-layer" "$RUNNER_TEMP/gt-fire34-unity-docker" "$RUNNER_TEMP"/gt-fire34-private-reemit-numeric-* "$RUNNER_TEMP"/gt-fire34-private-dynamic-numeric-*
++          rm -rf -- "$RUNNER_TEMP/gt-fire34-live-layer" "$RUNNER_TEMP/gt-fire34-live-corrected-source" "$RUNNER_TEMP/gt-fire34-unity-docker" "$RUNNER_TEMP"/gt-fire34-private-reemit-numeric-* "$RUNNER_TEMP"/gt-fire34-private-dynamic-numeric-*
+           rm -f -- "$RUNNER_TEMP/gt-fire34-reemit-raster"
+           rm -f -- "$RUNNER_TEMP/gt-fire34-base-pull.log" "$RUNNER_TEMP/gt-fire34-image-build.log"
+           docker image rm "$GT_FIRE_IMAGE" >/dev/null 2>&1 || true
