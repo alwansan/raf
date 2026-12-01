@@ -1,0 +1,50 @@
+name: GT Fire34 public loader compatibility (NO UNITY)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-fire34-loader-compat.yml
+      - tools/gt_fire34_loader_compat/**
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-fire34-loader-compat-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-loader:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_fire34_live_pipeline
+            tools/gt_fire34_loader_compat
+      - name: Verify unchanged historical observer and authored harness
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_fire34_live_pipeline/layer.cpp)" = ea86901fcca896fcf8bd35e1fa74164672e9b440
+          test "$(git hash-object tools/gt_fire34_live_pipeline/VkLayer_GT_fire34_draw.json)" = ca06ffc7ebf111f8d41f8301860572543970164d
+          bash -n tools/gt_fire34_loader_compat/run.sh
+          mkdir "$RUNNER_TEMP/gt-fire34-public-loader"
+          cp tools/gt_fire34_loader_compat/{Dockerfile,probe.cpp,run.sh} "$RUNNER_TEMP/gt-fire34-public-loader/"
+          cp tools/gt_fire34_live_pipeline/{layer.cpp,VkLayer_GT_fire34_draw.json} "$RUNNER_TEMP/gt-fire34-public-loader/"
+      - name: Build only public Jammy tools, no game or Unity image
+        run: |
+          set -euo pipefail
+          timeout 180s docker pull --platform linux/amd64 ubuntu:22.04
+          docker image inspect ubuntu:22.04 --format '{{index .RepoDigests 0}}'
+          timeout 360s docker build --pull=false --platform linux/amd64 -t gt-fire34-public-loader:local "$RUNNER_TEMP/gt-fire34-public-loader"
+      - name: Compare plain and historical layer in one environment
+        run: |
+          set -euo pipefail
+          timeout 300s docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges gt-fire34-public-loader:local
+      - name: Remove public test image and staged files
+        if: always()
+        run: |
+          docker image rm gt-fire34-public-loader:local >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-fire34-public-loader"
