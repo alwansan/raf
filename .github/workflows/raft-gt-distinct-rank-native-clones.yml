@@ -60,7 +60,7 @@ jobs:
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
             tools/gt_remaining_scene_lighting
-      - name: Verify eight non-destructive clone and exact pointer controls
+      - name: Verify thirteen clone, stage-entry and fail-closed receipt controls
         run: |
           set -euo pipefail
           python3 -c "import shutil; assert shutil.disk_usage('.').free > 12 * 1024**3"

@@ -15,7 +15,6 @@ from tools.gt_distinct_rank_integration_scope import audit as scope
 from tools.gt_distinct_rank_expanded_cohort import audit as exp
 from tools.gt_distinct_rank_texture_closure import audit as closure
 from tools.gt_distinct_rank_material_admission import audit as adm
-from tools.gt_distinct_rank_admission_probe import audit as probe
 from tools.gt_distinct_rank_mip_import import audit as protected
 from tools.gt_top_engine_mip_import import audit as base
 from tools.gt_top_engine_cohort_payload import mip_census as mip
@@ -83,7 +82,12 @@ def patch_clones(raw,mapping):
     return fixed
 
 def stage(a,out):
-    history();probe.observer_history()
+    out["phase"]="prior_reference_and_observer_history"
+    history()
+    # Reuse the admission module's full receipt chain, including the successful
+    # authored observer A/B/A, not just the probe's historical failures.
+    observer=adm.observer_history()
+    out["phase"]="source_stage_identity"
     need(not a.private.exists() and not a.unity_project.exists(),"fresh_private_stage")
     pre=json.loads(a.pre_receipt.read_text());packet=json.loads(a.plan.read_text())
     need(pre["status"]==shared.PRE and pre["source_targets"]==42,"prestage_receipt")
@@ -112,7 +116,8 @@ def stage(a,out):
         if p.suffix==".meta":occupied.add(fanout.registry.meta_identity(fanout.snapshot(p,4*1024**2).decode("utf-8-sig"))[0])
     keys=sorted(linked);new_guids=fresh_guids(occupied,len(keys));i_by_key={k:i for i,k in enumerate(keys)}
     a.private.mkdir(mode=0o700);assets=a.unity_project/"Assets";ed=assets/"Editor";ed.mkdir(parents=True)
-    bc,rc=probe.observer_sources()
+    out["phase"]="observer_source_construction"
+    bc,rc=observer.observer_sources()
     need(rc.count("public static void Run(){")==1,"editor_anchor")
     (ed/"MipImportValidation.cs").write_text(bc)
     (ed/"Rank2MaterialAdmission.cs").write_text(rc.replace("public static void Run(){","public static void UnusedRankAdmissionRun(){"))
@@ -202,10 +207,12 @@ def levels(item,row):
     return points,bad
 
 def verify(a,out):
+    out["phase"]="verify_original_export"
     cfg=json.loads((a.private/"input.json").read_text());need(cfg["run_id"]==a.run_id,"run_identity")
     actual_files,_=fanout.registry.physical_entries(a.project/"Assets")
     unchanged={p.relative_to(a.project).as_posix() for p in actual_files}==set(cfg["protected"]) and protected.protection_matches(a.project,cfg["protected"])
     out["original_export_bytes_unchanged"]=unchanged;need(unchanged,"original_export_changed")
+    out["phase"]="verify_editor_receipt"
     state=base.private_receipt_state(a.private,a.run_id);out.update(state,unity_step_exit=a.exit_code)
     checkpoints=[]
     for p in PHASES:
