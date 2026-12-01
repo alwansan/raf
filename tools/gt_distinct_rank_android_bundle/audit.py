@@ -108,6 +108,8 @@ def mode(p):
     return found[0]
 
 def verify(a,out):
+    out["phase"]="decoder_admission"
+    need(a.decoder is not None and a.decoder.is_file() and not a.decoder.is_symlink(),"decoded_entrypoints_required")
     out["phase"]="editor_receipt"
     shader=read_snapshot(a.private/"candidate.shader",MAX_SOURCE_BYTES)
     source=read_snapshot(a.private/"source.json",MAX_SOURCE_BYTES)
@@ -155,7 +157,7 @@ def verify(a,out):
 SAFE={"prior_native_clone_receipt","fresh_stage","source_program_table","source_route_population","source_shader_identity",
       "source_owner_identity","route_population","source_engine_route_mismatch","editor_guard","editor_child_exit",
       "editor_final_receipt","editor_byte_commitment","editor_candidate_changed","bundle_shader_platform","bundle_pass_mode",
-      "bundle_keyword_flags","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
+      "bundle_keyword_flags","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
       "original_runtime_bundle_ambiguous_keyword_program","original_runtime_bundle_keyword_indices_invalid"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
