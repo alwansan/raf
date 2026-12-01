@@ -1,0 +1,92 @@
+diff --git a/tools/gt_rank2_b46_provenance/audit.py b/tools/gt_rank2_b46_provenance/audit.py
+index e5123e3..9c07905 100644
+--- a/tools/gt_rank2_b46_provenance/audit.py
++++ b/tools/gt_rank2_b46_provenance/audit.py
+@@ -157,33 +157,64 @@ def classify(missing,by_ptr,by_guid,materials,project,src):
+                 source_slot_exact_by_class=dict(source_exact),
+                 exact_source_linked_texture2d_candidates=len(candidates)),candidates
+ 
+-def candidate_probe(a,src,candidates):
++CANDIDATE_REJECTION_CATEGORIES=(
++    "source_owner_or_object_lookup","texture_typetree_read","inline_or_stream_descriptor",
++    "candidate_shape","codec_or_mip_descriptor","declared_layout_length",
++    "stream_manifest_record","stream_local_availability","stream_provider_cap",
++    "stream_storage_or_extent","inline_length","other_pre_admission_exception",
++)
++
++def candidate_probe(a,src,candidates,*,observe_rejections=False):
+     # Bounded, deterministic: only already staged source owners/stream files.
+     # A descriptor without authenticated bytes never counts as recovery.
+     choices=[];unavailable=0
++    rejections=dict.fromkeys(CANDIDATE_REJECTION_CATEGORIES,0) if observe_rejections else None
+     for label,key,count in candidates:
+         try:
++            failure="source_owner_or_object_lookup"
+             obj=src.obj(key,"Texture2D")
++            failure="texture_typetree_read"
+             tree=obj.read_typetree(check_read=False)
++            failure="inline_or_stream_descriptor"
+             tex,stream=closure.source_adapter(tree,obj)
++            failure="candidate_shape"
+             n=tree.get("m_CompleteImageSize")
+             need(type(n) is int and 0<n<=MAX_PAYLOAD and tex.m_TextureDimension==2 and tex.m_ImageCount==1
+                  and tree.get("m_MipsStripped",0) in (0,None),"candidate_shape")
++            failure="codec_or_mip_descriptor"
+             layout=mip.layout(tex.m_Width,tex.m_Height,tex.m_MipCount,tex.m_TextureFormat)
++            failure="declared_layout_length"
+             need(sum(x[3] for x in layout)==n,"candidate_layout")
+             provider_bytes=0
++            failure="other_pre_admission_exception"
+             if stream:
++                failure="stream_manifest_record"
+                 rec=src.records.get(prestage.exact_rel(stream))
++                failure="other_pre_admission_exception"
+                 p=a.original/"Raft_Data"/stream
+-                need(rec is not None and p.is_file() and not p.is_symlink() and rec[1]<=MAX_PROVIDER
+-                     and not tex.image_data and tex.m_StreamData.size==n
++                failure="stream_manifest_record"
++                # Constant, truthy phase markers preserve the original predicate
++                # order and short-circuiting. Never inspect exception contents.
++                need(rec is not None
++                     and (failure:="stream_local_availability") and p.is_file() and not p.is_symlink()
++                     and (failure:="stream_provider_cap") and rec[1]<=MAX_PROVIDER
++                     and (failure:="stream_storage_or_extent") and not tex.image_data and tex.m_StreamData.size==n
+                      and tex.m_StreamData.offset+n<=rec[1],"candidate_provider")
++                failure="other_pre_admission_exception"
+                 provider_bytes=rec[1]
+-            else:need(len(tex.image_data)==n,"candidate_inline")
++            else:
++                failure="inline_length"
++                need(len(tex.image_data)==n,"candidate_inline")
++            failure="other_pre_admission_exception"
+             choices.append((provider_bytes,n,key,label,count,layout))
+-        except Exception:unavailable+=1
++        except Exception:
++            unavailable+=1
++            if rejections is not None:rejections[failure]+=1
+     result=dict(eligible_bounded_source_payload_candidates=len(choices),unavailable_or_unsupported_candidates=unavailable,
+                 first_recoverable_source_class=None,authenticated_candidate_payloads=0,candidate_consumer_slots=0)
++    if rejections is not None:
++        need(sum(rejections.values())==unavailable,"candidate_rejection_count_drift")
++        result["candidate_rejection_first_failure_counts"]=rejections
+     if not choices:return result
+     provider_bytes,n,key,label,count,layout=min(choices)
+     try:
+@@ -223,7 +254,7 @@ def run(a,out):
+     result,candidates=classify(missing,by_ptr,by_guid,mats,a.project,src)
+     out.update(result)
+     out["phase"]="one_source_candidate"
+-    out.update(candidate_probe(a,src,candidates))
++    out.update(candidate_probe(a,src,candidates,observe_rejections=getattr(a,"observe_candidate_rejections",False)))
+     need(census.census(a.project,set())==missing,"private_export_changed")
+     out.update(status=STATUS,phase="complete",missing_multiset_unchanged=True)
+ 
+@@ -233,6 +264,8 @@ SAFE={"trace_extent","prior_baseline_receipt","trace_source_shape","trace_pointe
+ def main():
+     p=argparse.ArgumentParser()
+     for name in ("original","manifest","project","w1","b02","out"):p.add_argument("--"+name,type=Path,required=True)
++    p.add_argument("--observe-candidate-rejections",action="store_true",
++                   help="Emit only aggregate pre-admission first-failure counts (default off).")
+     a=p.parse_args()
+     out=dict(status="INCONCLUSIVE",phase="start",production=False,unity_executed=False,XAPK=False,
+              android_device=False,original_payload_exported=False,original_identifiers_exported=False,

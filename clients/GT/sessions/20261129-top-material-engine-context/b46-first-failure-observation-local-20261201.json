@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_OPTIONAL_B46_FIRST_FAILURE_OBSERVATION_LOCAL_PASS_NOT_APPLIED",
+  "base_head": "5de702be2e9908f7662091ddbecc6242706baeb0",
+  "branch": "feature/android-native-port",
+  "audit_path": "tools/gt_rank2_b46_provenance/audit.py",
+  "original_git_blob": "e5123e3b215498fa7acd07b5d87445bafdd15620",
+  "locally_patched_git_blob": "9c07905e3de6b8bbbe12fb72a09ee13c569166df",
+  "source_bounds_receipt": {
+    "path": "clients/GT/sessions/20261129-top-material-engine-context/b46-rejection-bounds-46669567547.json",
+    "git_blob": "cb6125bac8ad562ff411e1916399ed7d575637fc",
+    "head": "56b945480870d5fe99c67b27b9cbf1d46081270b"
+  },
+  "patch": {
+    "path": "clients/GT/sessions/20261129-top-material-engine-context/b46-first-failure-observation.patch",
+    "git_blob": "cda0cc76bcaa3e156a36fe86470170543d56fac5",
+    "bytes": 5493
+  },
+  "harness": {
+    "path": "clients/GT/sessions/20261129-top-material-engine-context/test_b46_first_failure_observation.py",
+    "git_blob": "fe2b4900a0f77c5fcdb7f088ee702b7977ee87be",
+    "bytes": 18295,
+    "command": "python clients/GT/sessions/20261129-top-material-engine-context/test_b46_first_failure_observation.py --repo ."
+  },
+  "observation": {
+    "default_off": true,
+    "cli_opt_in": "--observe-candidate-rejections",
+    "result_field": "candidate_rejection_first_failure_counts",
+    "fixed_categories": [
+      "source_owner_or_object_lookup",
+      "texture_typetree_read",
+      "inline_or_stream_descriptor",
+      "candidate_shape",
+      "codec_or_mip_descriptor",
+      "declared_layout_length",
+      "stream_manifest_record",
+      "stream_local_availability",
+      "stream_provider_cap",
+      "stream_storage_or_extent",
+      "inline_length",
+      "other_pre_admission_exception"
+    ],
+    "unknown_safe": "other_pre_admission_exception",
+    "count_only_first_pre_admission_failure": true,
+    "count_unit": "candidate, not consumer slots",
+    "exception_contents_or_type_used": false,
+    "post_admission_failures_excluded": true,
+    "invariant": "sum(fixed counts) equals unavailable_or_unsupported_candidates"
+  },
+  "local_execution": {
+    "status": "PASS",
+    "tests": 8,
+    "differential_cases": 35,
+    "failures": 0,
+    "errors": 0,
+    "original_and_candidate_full_git_blobs_verified": true,
+    "git_apply_check_and_reverse_exact": true,
+    "full_source_syntax_compiled": true,
+    "original_module_imported": false,
+    "execution": "Pinned candidate_probe, original need and limit ASTs with authored mock downstream boundaries. Each case compares original, default and explicit disabled candidate, and enabled candidate with observation field removed, including identical returned preexisting fields and external call/access order. No real decoder or source reader invoked.",
+    "original_predicates_ast_identical_after_removing_truthy_phase_markers": true,
+    "selection_post_admission_tail_byte_identical": true,
+    "all_other_code_byte_identical_except_default_off_cli_and_call_wiring": true,
+    "checks": [
+      "12 categories and mixed population",
+      "multiple simultaneous failures counted once with short circuit",
+      "unknown category and private exception text/class/path/identifier never formatted or emitted",
+      "same 32MiB payload and 256MiB provider bounds",
+      "same min choice and one mocked post-admission attempt",
+      "post-admission failure not counted",
+      "empty and all-eligible controls",
+      "original default output and access sequence unchanged"
+    ]
+  },
+  "limits": "Local authored controls only. These are not observations of the original 283 targets; all individual actual counts remain unknown. Mock payload and observation do not authenticate or decode original payload. Full file syntax checked, not full dependency/integration execution.",
+  "publication": "Only patch, harness, receipt and restoration documents outside B46 and Fire34 workflow push path filters; original audit and workflows not changed or triggered.",
+  "patch_applied_to_branch": false,
+  "actual_b46_replayed": false,
+  "original_source_acquired": false,
+  "real_payload_acquisition": false,
+  "real_bc_decode": false,
+  "measured_original_283": false,
+  "guard_relaxed": false,
+  "white_mesh_repair_verified": false,
+  "fire34_live_patch_applied": false,
+  "fire34_live_started": false,
+  "public_loader_repeated": false,
+  "unity_executed": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
