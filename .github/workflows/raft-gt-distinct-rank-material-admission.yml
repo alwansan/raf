@@ -1,0 +1,536 @@
+name: GT distinct rank2 original shader admission and native Material A-B-A (NO PLAYER)
+# Source-authenticated candidate and material link only; no draw, no Dummy import.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-distinct-rank-material-admission.yml
+      - tools/gt_distinct_rank_material_admission/**
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-distinct-rank-material-admission-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bounded-original-export-postvendor:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 110
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout only B21 scripts/W1/B02 SHA-locked staging source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Check disk budget and synthetic original/export parity tests
+        run: |
+          set -euo pipefail
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 8 * 1024**3"
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0
+          python3 -m py_compile tools/gt_active_dummy_graphs/audit.py tools/gt_active_dummy_graphs/test_audit.py tools/gt_active_dummy_graphs/trace_contract.py
+          python3 -B -m unittest discover -s tools/gt_active_dummy_graphs -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_distinct_active_rank_recovery/audit.py tools/gt_distinct_active_rank_recovery/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_distinct_active_rank_recovery -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_distinct_rank_candidate/audit.py tools/gt_distinct_rank_candidate/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_distinct_rank_candidate -p 'test_*.py' -v
+          python3 -m py_compile tools/gt_distinct_rank_texture_closure/audit.py tools/gt_distinct_rank_texture_closure/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_distinct_rank_texture_closure -p 'test_*.py' -v
+          python3 -B -m unittest discover -s tools/gt_shader_fanout -p 'test_*.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_external_texture_lineage.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_external_texture_export.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_material_shader_same_export.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_original_renderer_shader_impact.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_source_renderer_shader_to_postvendor_export.py' -v
+          python3 -m unittest discover -s tests -p 'test_gt_restore_first_shader_priority.py' -v
+          python3 -m unittest discover -s tests -p 'test_b02_stage_texture_lineage.py' -v
+          python3 -m unittest discover -s tests -p 'test_b21_stage_light_lineage.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_audit_exported_material_programs.py' -v
+          python3 -m unittest discover -s tests -p 'test_restore_tmp_shaders.py' -v
+          python3 -m unittest discover -s tests -p 'test_restore_postfx_shaders.py' -v
+          python3 -m unittest discover -s tests -p 'test_restore_volumetric_shaders.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_particle108_postvendor_delta.py' -v
+          python3 -m unittest discover -s tests -p 'test_t3_original_material_shader_target.py' -v
+          python3 -m unittest discover -s tests -p 'test_a13_exported_material_shader_guids.py' -v
+          python3 -m unittest discover -s tests -p 'test_b21_stage_light_lineage.py' -v
+          python3 -m unittest discover -s tests -p 'test_b21_compare_export_lights.py' -v
+          python3 -m unittest discover -s tests -p 'test_b21_compare_light_owners.py' -v
+      - name: Verify seven original candidate and Material admission controls
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/gt_distinct_rank_material_admission/audit.py tools/gt_distinct_rank_material_admission/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_distinct_rank_material_admission -p 'test_*.py' -v
+          bash -n tools/gt_top_engine_mip_import/private-editor.sh
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 and native renderer trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_top_original_renderer.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Checkout immutable ZIP2 NINE SMALL original serialized providers (no LFS)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            RAFT_FILE_MANIFEST.tsv
+            Raft/Raft_Data/level0
+            Raft/Raft_Data/level1
+            Raft/Raft_Data/level2
+            Raft/Raft_Data/level3
+            Raft/Raft_Data/level4
+            Raft/Raft_Data/level5
+            Raft/Raft_Data/globalgamemanagers
+            Raft/Raft_Data/globalgamemanagers.assets
+            Raft/Raft_Data/sharedassets6.assets
+            Raft/Raft_Data/sharedassets0.assets
+            Raft/Raft_Data/resources.assets
+      - name: Include exact plain original sharedassets1 provider with safe non-cone patterns
+        run: |
+          set -euo pipefail
+          # sharedassets0 is a ZIP2 multipart directory; sharedassets1 is a
+          # real plain asset. Cone sparse selectors cannot select a plain file.
+          git -C zip2-original sparse-checkout set --no-cone -- \
+            '/RAFT_FILE_MANIFEST.tsv' \
+            '/Raft/Raft_Data/level0' '/Raft/Raft_Data/level1' \
+            '/Raft/Raft_Data/level2' '/Raft/Raft_Data/level3' \
+            '/Raft/Raft_Data/level4' '/Raft/Raft_Data/level5' \
+            '/Raft/Raft_Data/globalgamemanagers' \
+            '/Raft/Raft_Data/globalgamemanagers.assets' \
+            '/Raft/Raft_Data/sharedassets6.assets' \
+            '/Raft/Raft_Data/sharedassets0.assets/*' \
+            '/Raft/Raft_Data/sharedassets1.assets' \
+            '/Raft/Raft_Data/resources.assets/*'
+          test -d zip2-original/Raft/Raft_Data/resources.assets
+          test -f zip2-original/Raft/Raft_Data/sharedassets1.assets
+          test -d zip2-original/Raft/Raft_Data/sharedassets0.assets
+      - name: Reconstruct in temporary staging with exact per-file size and SHA256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess,os,json
+          from pathlib import Path
+          from scripts.w1_stage_zip2_owners import ZIP2_SHA,stage
+          from scripts.b21_scene_lightmap_links import PIN
+          from scripts.a12_probe_original_blur_passes import SHADER_OWNERS
+          from scripts.b04_restore_original_color_settings import ORIGINAL_SIZE,ORIGINAL_SHA256
+          zip2=Path('zip2-original')
+          assert subprocess.check_output(['git','-C',str(zip2),'rev-parse','HEAD'],text=True).strip()==ZIP2_SHA
+          pins={'Raft_Data/'+name:v for name,v in PIN.items()}
+          pins.update({
+            'Raft_Data/globalgamemanagers':(ORIGINAL_SIZE,ORIGINAL_SHA256),
+            'Raft_Data/globalgamemanagers.assets': SHADER_OWNERS['globalgamemanagers.assets'],
+            'Raft_Data/sharedassets6.assets':SHADER_OWNERS['sharedassets6.assets'],
+            'Raft_Data/sharedassets0.assets':SHADER_OWNERS['sharedassets0.assets'],
+            'Raft_Data/sharedassets1.assets':SHADER_OWNERS['sharedassets1.assets'],
+            'Raft_Data/resources.assets':SHADER_OWNERS['resources.assets']
+          })
+          result=stage(zip2,Path(os.environ['RUNNER_TEMP'])/'b21-original',pins)
+          assert len(result['owners'])==12 and not result['lfs_used']
+          print('RAFT_T3_TWELVE_ORIGINAL_PROVIDERS_AUTHENTICATED=12')
+          PY
+      - name: Install pinned original serialized reader and verify source Light population
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import UnityPy
+          from scripts.b21_compare_export_lights import original_lights
+          root=Path(os.environ['RUNNER_TEMP'])/'b21-original/Raft_Data'
+          assert len(original_lights(root))==2
+          objs=[o for f in ('globalgamemanagers.assets','sharedassets6.assets') for o in UnityPy.load(str(root/f)).objects]
+          materials=sum(o.type.name=='Material' for o in objs)
+          shaders=sum(o.type.name=='Shader' for o in objs)
+          print(f'RAFT_B21_SMALL_EXPORT_GRAPH materials={materials} shaders={shaders} sourceLights=2')
+          assert materials>0 and shaders>0, 'Bounded source lacks exporter required graph; do not attempt empty export'
+          PY
+      - name: Authenticate exact selected three original texture dependencies BEFORE export
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_distinct_rank_texture_closure.audit prepare \
+            --original "$RUNNER_TEMP/b21-original" \
+            --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --plan "$RUNNER_TEMP/gt-distinct-rank-texture-plan-private.json" \
+            --out "$RUNNER_TEMP/gt-distinct-rank-texture-prestage-safe.json"
+      - name: Run one bounded genuine source export with THREE same-instance private traces
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/b21-w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/b21-b02-private.json
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/gt-renderer-private.json
+        run: |
+          set -euo pipefail
+          if timeout 540s dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" \
+               "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" \
+               > "$RUNNER_TEMP/b21-original-export-private.log" 2>&1; then
+            test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE"
+            echo 'RAFT_B21_BOUNDED_GAME_EXPORT_COMPLETED=true'
+          else
+            python3 - <<'PY'
+          import os,json,re
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          raw=(root/'b21-original-export-private.log').read_text(errors='replace')
+          report={'actual_export_completed':False,'tool_exception_categories':sorted(set(re.findall(r'\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b',raw))),
+                  'trace_w1_created':(root/'b21-w1-private.json').is_file(),
+                  'trace_renderer_created':(root/'gt-renderer-private.json').is_file(),
+                  'private_log_bytes':len(raw.encode()),'android_render_executed':False}
+          (root/'t3-shader-parity-safe.json').write_text(json.dumps(report,sort_keys=True))
+          print('RAFT_B21_BOUNDED_EXPORT_INCONCLUSIVE '+json.dumps(report,sort_keys=True))
+          PY
+            exit 2
+          fi
+      - name: Admit exact Texture2D-only B02 and native renderer traces from one export
+        run: |
+          set -euo pipefail
+          python3 -B -m tools.gt_active_dummy_graphs.trace_contract \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" \
+            --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --renderer "$RUNNER_TEMP/gt-renderer-private.json" \
+            --out "$RUNNER_TEMP/gt-active-dummy-trace-contract-safe.json"
+      - name: Prove all selected 41 Material shader source PPtrs, Shader48 trace and real Unity YAML/ShaderLab metadata
+        run: |
+          set -euo pipefail
+          python3 -m scripts.t3_material_shader_same_export \
+            --original "$RUNNER_TEMP/b21-original" \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1-trace "$RUNNER_TEMP/b21-w1-private.json" \
+            --b02-trace "$RUNNER_TEMP/b21-b02-private.json" \
+            --out "$RUNNER_TEMP/t3-shader-parity-safe.json"
+      - name: Audit actual authenticated bounded export BEFORE any vendor Shader restorers
+        run: |
+          set -euo pipefail
+          python3 -m scripts.t3_audit_exported_material_programs \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --out "$RUNNER_TEMP/t3-bounded-before-safe.json"
+      - name: Privately snapshot original serialized Material and ShaderImporter metadata bytes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'b21-private-export/ExportedProject/Assets'
+          snapshot={}
+          for p in root.rglob('*'):
+              if p.is_symlink():
+                  raise RuntimeError('unsafe_original_export_symlink')
+              if p.is_file() and (p.suffix=='.mat' or p.name.endswith('.shader.meta')):
+                  rel=p.relative_to(root).as_posix()
+                  if rel in snapshot:raise RuntimeError('duplicate_export_asset')
+                  snapshot[rel]=hashlib.sha256(p.read_bytes()).hexdigest()
+          if not snapshot or not any(p.endswith('.mat') for p in snapshot) or not any(p.endswith('.shader.meta') for p in snapshot):
+              raise RuntimeError('insufficient_original_export_snapshot')
+          (Path(os.environ['RUNNER_TEMP'])/'t3-original-export-private-snapshot.json').write_text(json.dumps(snapshot))
+          print('T3_ORIGINAL_METADATA_SNAPSHOT_CREATED=true; values_private=true')
+          PY
+      - name: Restore authentic TMP 3.0.6 Shader sources in disposable bounded export
+        run: |
+          set -euo pipefail
+          if timeout 240s python3 -m scripts.restore_tmp_shaders \
+             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+             --backup "$RUNNER_TEMP/t3-private-tmp-backup" \
+             > "$RUNNER_TEMP/t3-tmp-private.log" 2>&1; then
+            echo 'T3_TMP_VENDOR_RESTORER=success'
+          else
+            echo 'T3_TMP_VENDOR_RESTORER=failed_safe; actual_export_postvendor_inconclusive=true'
+            exit 2
+          fi
+      - name: Restore authentic PostFX v1 Shader sources in disposable bounded export
+        run: |
+          set -euo pipefail
+          if timeout 240s python3 -m scripts.restore_postfx_shaders \
+             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+             --backup "$RUNNER_TEMP/t3-private-postfx-backup" \
+             > "$RUNNER_TEMP/t3-postfx-private.log" 2>&1; then
+            echo 'T3_POSTFX_VENDOR_RESTORER=success'
+          else
+            echo 'T3_POSTFX_VENDOR_RESTORER=failed_safe; actual_export_postvendor_inconclusive=true'
+            exit 2
+          fi
+      - name: Restore authentic volumetric Shader sources in disposable bounded export
+        run: |
+          set -euo pipefail
+          if timeout 240s python3 -m scripts.restore_volumetric_shaders \
+             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+             --backup "$RUNNER_TEMP/t3-private-volumetric-backup" \
+             > "$RUNNER_TEMP/t3-volumetric-private.log" 2>&1; then
+            echo 'T3_VOLUMETRIC_VENDOR_RESTORER=success'
+          else
+            echo 'T3_VOLUMETRIC_VENDOR_RESTORER=failed_safe; actual_export_postvendor_inconclusive=true'
+            exit 2
+          fi
+      - name: Audit post-vendor Material-linked ShaderLab quality and exact original metadata preservation
+        run: |
+          set -euo pipefail
+          python3 -m scripts.t3_audit_exported_material_programs \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --out "$RUNNER_TEMP/t3-bounded-after-safe.json"
+          python3 - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])
+          root=base/'b21-private-export/ExportedProject/Assets'
+          before=json.loads((base/'t3-bounded-before-safe.json').read_text())
+          after=json.loads((base/'t3-bounded-after-safe.json').read_text())
+          original=json.loads((base/'t3-original-export-private-snapshot.json').read_text())
+          all_preserved=all((root/rel).is_file() and not (root/rel).is_symlink() and
+                             hashlib.sha256((root/rel).read_bytes()).hexdigest()==digest
+                             for rel,digest in original.items())
+          a,b=before['counts'],after['counts']
+          same_material_contract=all(a[k]==b[k] for k in (
+              'material_documents','material_docs_using_local_custom_Shader',
+              'material_docs_using_Unity_builtin_Shader','material_docs_with_null_Shader',
+              'material_docs_with_unknown_or_broken_Shader'))
+          dummy_delta=a['material_docs_using_dummy_Shader']-b['material_docs_using_dummy_Shader']
+          summary={
+              'schema_version':1,'scope':'authentic_12_zip2_owner_bounded_export_then_TMP_PostFX_volumetric_only',
+              'original_export_source_SHA_pinned':True,
+              'vendor_restorers_all_success':True,
+              'preexisting_material_and_shader_meta_byte_identical':bool(all_preserved),
+              'material_reference_counts_unchanged':bool(same_material_contract),
+              'pre_vendor_material_linked_dummy':a['material_docs_using_dummy_Shader'],
+              'post_vendor_material_linked_dummy':b['material_docs_using_dummy_Shader'],
+              'material_dummy_link_reduction':dummy_delta,
+              'post_vendor_remaining_distinct_dummy_targets':b['distinct_dummy_Shader_targets_referenced'],
+              'post_vendor_partial_subshader_linked_materials':b['material_docs_using_Shader_with_partial_subshader_program_coverage'],
+              'post_vendor_shader_files_with_dummy_marker':b['shader_files_with_dummy_exporter_marker'],
+              'full_native_post_restorer_executed':False,
+              'original_Shader48_programs_authenticated_by_vendor_restore':False,
+              'Unity_import_or_Android_Adreno_pixels_verified':False,
+              'game_assets_modified':False,
+              'status':'SOURCE_BOUNDED_VENDOR_RESTORE_DIAGNOSTIC_ONLY'
+          }
+          (base/'t3-bounded-delta-safe.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+          print('RAFT_T3_BOUNDED_POSTVENDOR_SHADER_COUNTS '+json.dumps(summary,sort_keys=True))
+          if not all_preserved or not same_material_contract or dummy_delta<0:
+              raise AssertionError('original_export_shader_restorer_contract_changed')
+          PY
+      - name: Install public original DXBC and Vulkan translation validators
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Stage original shader candidate and exact three chains plus real Material privately
+        id: mip_stage
+        run: |
+          set -euo pipefail
+          timeout 1500s python3 -B -m tools.gt_distinct_rank_material_admission.audit stage \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" --w1 "$RUNNER_TEMP/b21-w1-private.json" \
+            --b02 "$RUNNER_TEMP/b21-b02-private.json" --renderer-trace "$RUNNER_TEMP/gt-renderer-private.json" \
+            --plan "$RUNNER_TEMP/gt-distinct-rank-texture-plan-private.json" \
+            --pre-receipt "$RUNNER_TEMP/gt-distinct-rank-texture-prestage-safe.json" \
+            --unity-project gt-mip-import-project --private gt-mip-import-private \
+            --out "$RUNNER_TEMP/gt-mip-import-stage-safe.json" --run-id "$GT_MIP_RUN_ID" \
+            > "$RUNNER_TEMP/gt-mip-stage-private.log" 2>&1 || {
+              test ! -f "$RUNNER_TEMP/gt-mip-import-stage-safe.json" || cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
+              exit 2
+            }
+          cat "$RUNNER_TEMP/gt-mip-import-stage-safe.json"
+          rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" zip2-original ar-host
+      - name: Observe original Shader and Material PNG/native/PNG links in Unity Vulkan
+        id: mip_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-mip-import-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify candidate admission, original saved and runtime Material links and exact rollback
+        if: always() && steps.mip_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-mip-import-project gt-mip-import-private
+          code=1
+          if [ "$UNITY_OUTCOME" = success ]; then code=0; fi
+          python3 -B -m tools.gt_distinct_rank_material_admission.audit verify \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --unity-project gt-mip-import-project --private gt-mip-import-private \
+            --out "$RUNNER_TEMP/gt-mip-import-safe.json" --run-id "$GT_MIP_RUN_ID" --exit-code "$code"
+      - name: Publish only aggregate observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-distinct-rank-material-admission-safe
+          path: |
+            ${{ runner.temp }}/t3-shader-parity-safe.json
+            ${{ runner.temp }}/t3-bounded-delta-safe.json
+            ${{ runner.temp }}/gt-distinct-rank-texture-prestage-safe.json
+            ${{ runner.temp }}/gt-mip-import-stage-safe.json
+            ${{ runner.temp }}/gt-mip-import-safe.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove private source, isolated Unity project and traces
+        if: always()
+        run: |
+          sudo rm -rf gt-mip-import-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/t3-private-tmp-backup" "$RUNNER_TEMP/t3-private-postfx-backup" "$RUNNER_TEMP/t3-private-volumetric-backup" ar-host zip2-original
+          rm -f "$RUNNER_TEMP/gt-mip-stage-private.log" "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-distinct-rank-texture-plan-private.json" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b02-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/t3-original-export-private-snapshot.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/t3-tmp-private.log" "$RUNNER_TEMP/t3-postfx-private.log" "$RUNNER_TEMP/t3-volumetric-private.log"
