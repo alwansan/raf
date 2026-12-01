@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PUBLIC_JAMMY_LOADER_ISOLATION",
+  "prior_failure": {
+    "run": 46533404960,
+    "job": 142252959853,
+    "phase": "validate",
+    "exit": 139,
+    "source_acquired": false,
+    "link": "https://github.com/alwansan/raf/actions/runs/46533404960/job/142252959853"
+  },
+  "plain_editor_comparison": {
+    "run": 46650896033,
+    "job": 142654475452,
+    "same_base_editor_digest": true,
+    "plain_vulkaninfo_llvmpipe_ready": true,
+    "link": "https://github.com/alwansan/raf/actions/runs/46650896033/job/142654475452",
+    "environment_exact_equivalence_proven": false
+  },
+  "observer_unchanged_git_blobs": {
+    "layer_cpp": "ea86901fcca896fcf8bd35e1fa74164672e9b440",
+    "manifest": "ca06ffc7ebf111f8d41f8301860572543970164d"
+  },
+  "prepared_workflow": ".github/workflows/raft-gt-fire34-loader-compat.yml",
+  "prepared_head": "09b4e07b1e766f57a9f6eaab26a28c32e9e254ad",
+  "local_source_free_mock_checks": {
+    "script_git_blob": "cc34bc8d851825b4b8ba35b2d2d01832ca596f1c",
+    "exact_script_blob_verified": true,
+    "bash_syntax_pass": true,
+    "method": "Temporary path substitution for authored stub ICD/layer files, ldd, probe and xvfb-run; no real Vulkan execution. Four arms per fixture, explicit exit/status assertion and last-phase check for 139.",
+    "cases": [
+      {
+        "case": "allpass",
+        "status": "OBSERVED_NO_LAYER_FAILURE",
+        "exit": 0,
+        "pass": true
+      },
+      {
+        "case": "layer139",
+        "status": "OBSERVED_LAYER_ONLY_EXIT139",
+        "exit": 0,
+        "expected_last_phase": "properties2",
+        "pass": true
+      },
+      {
+        "case": "layerother",
+        "status": "OBSERVED_LAYER_ONLY_FAILURE",
+        "exit": 0,
+        "pass": true
+      },
+      {
+        "case": "basefail",
+        "status": "INCONCLUSIVE_BASELINE",
+        "exit": 1,
+        "pass": true
+      }
+    ]
+  },
+  "public_jammy_actual_run_observed": false,
+  "pinned_public_jammy_base_digest_observed": false,
+  "actual_vulkan_layer_cause_proven": false,
+  "unity_executed": false,
+  "original_source_acquired": false,
+  "black_fire_restored": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false,
+  "next": "Observe push-run ID/results; compare baseline and unchanged layer minimal calls and xvfb vulkaninfo in same public image. Record image/package versions. No inference of exact Unity environment or loader root cause from a cross-environment pass/failure; if inconclusive, do not retry old Unity lane without new evidence."
+}
