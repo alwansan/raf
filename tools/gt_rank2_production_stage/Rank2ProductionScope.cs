@@ -19,7 +19,8 @@ namespace RaftAndroid.Editor
         static readonly int[] Counts={8,13,8,4};
         static readonly PassType[] Modes={PassType.ForwardBase,PassType.ForwardAdd,PassType.Deferred,PassType.ShadowCaster};
         [Serializable] sealed class Config {
-            public int schema,admission_run;
+            public int schema;
+            public long admission_run;
             public string shader_guid,candidate_sha256,engine_manifest_sha256,source_manifest_sha256;
         }
         [Serializable] sealed class Variant { public string[] keywords; }
@@ -61,19 +62,22 @@ namespace RaftAndroid.Editor
             Need(File.Exists(configPath)&&File.Exists(enginePath),"Rank2ProductionContractMissing");
             configSha=Hash(configPath);
             var c=JsonUtility.FromJson<Config>(File.ReadAllText(configPath));
-            Need(c!=null&&c.schema==1&&c.admission_run==46615723314&&c.candidate_sha256==CandidateSha&&
+            Need(c!=null&&c.schema==1&&c.admission_run==46615723314L&&c.candidate_sha256==CandidateSha&&
                 Hex(c.shader_guid,32)&&Hex(c.source_manifest_sha256,64)&&Hex(c.engine_manifest_sha256,64),"Rank2ProductionConfig");
             engineSha=Hash(enginePath);
             Need(engineSha==c.engine_manifest_sha256,"Rank2ProductionEngineHash");
             var e=JsonUtility.FromJson<Contract>(File.ReadAllText(enginePath));
             Need(e!=null&&e.schema_version==2&&e.candidate_sha256==CandidateSha&&e.source_manifest_sha256==c.source_manifest_sha256&&
                 e.passes!=null&&e.passes.Length==4&&e.filter_passes!=null&&e.filter_passes.Length==4,"Rank2ProductionRouteContract");
-            shaderPath=AssetDatabase.GUIDToAssetPath(c.shader_guid);
-            Need(!String.IsNullOrEmpty(shaderPath)&&shaderPath.StartsWith("Assets/")&&shaderPath.EndsWith(".shader")&&
-                AssetDatabase.AssetPathToGUID(shaderPath)==c.shader_guid&&Hash(shaderPath)==CandidateSha,"Rank2ProductionShaderIdentity");
-            target=AssetDatabase.LoadAssetAtPath<Shader>(shaderPath);
+            string assetPath=AssetDatabase.GUIDToAssetPath(c.shader_guid);
+            Need(!String.IsNullOrEmpty(assetPath)&&assetPath.StartsWith("Assets/")&&assetPath.EndsWith(".shader")&&
+                AssetDatabase.AssetPathToGUID(assetPath)==c.shader_guid,"Rank2ProductionShaderIdentity");
+            shaderPath=Path.Combine(root,assetPath);
+            Need(Hash(shaderPath)==CandidateSha,"Rank2ProductionShaderIdentity");
+            target=AssetDatabase.LoadAssetAtPath<Shader>(assetPath);
             Need(target!=null&&target.passCount==4&&!ShaderUtil.ShaderHasError(target),"Rank2ProductionShaderImport");
-            Need(!File.Exists(VariantPath)&&!File.Exists(VariantPath+".meta")&&AssetDatabase.LoadMainAssetAtPath(VariantPath)==null,
+            string variantFile=Path.Combine(root,VariantPath);
+            Need(!File.Exists(variantFile)&&!File.Exists(variantFile+".meta")&&AssetDatabase.LoadMainAssetAtPath(VariantPath)==null,
                 "Rank2ProductionVariantCollision");
             collection=new ShaderVariantCollection();
             for(int i=0;i<4;i++) {

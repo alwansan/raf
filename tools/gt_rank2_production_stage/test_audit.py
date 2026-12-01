@@ -48,11 +48,13 @@ class Controls(unittest.TestCase):
             self.assertEqual(f.read_bytes(),b"keep")
             self.assertFalse((root/"GTPrivateRank2").exists())
     def test_production_scope_is_sha_guid_and_vulkan_bound(self):
-        s=(a.ROOT/"android-port/Editor/Rank2ProductionScope.cs").read_text()
+        s=(Path(a.__file__).parent/"Rank2ProductionScope.cs").read_text()
         for text in (a.bundle.DIAGNOSTIC_SHA,"GUIDToAssetPath","Hash(shaderPath)==CandidateSha",
                      "GraphicsDeviceType.Vulkan","collection.variantCount==33","Rank2BundleCompilerFilter.Begin",
                      "Rank2BundleCompilerFilter.End","SetPreloadedAssets(prior)","DeleteAsset(VariantPath)"):
             self.assertIn(text,s)
+        self.assertIn("public long admission_run",s)
+        self.assertIn("Path.Combine(root,assetPath)",s)
         self.assertNotIn("BuildPipeline.BuildPlayer",s)
     def test_full_transaction_requires_fresh_consumer_scope(self):
         s=Path(a.__file__).read_text()

@@ -2,12 +2,8 @@ name: GT rank2 production source staging (NO EDITOR OR PLAYER)
 # Rejoin original source and fresh private export; only an exact shader transaction with rollback.
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/android-native-port]
-    paths:
-      - .github/workflows/raft-gt-rank2-production-stage.yml
-      - tools/gt_rank2_production_stage/**
-      - android-port/Editor/Rank2ProductionScope.cs
+  # The already-started source stage is the retained run; do not repeat a
+  # full export automatically for an Editor adapter-only correction.
 permissions:
   contents: read
 concurrency:
@@ -56,7 +52,6 @@ jobs:
             tools/gt_distinct_rank_android_bundle
             tools/gt_rank2_postvendor_admission
             tools/gt_rank2_production_stage
-            android-port/Editor/Rank2ProductionScope.cs
             tools/gt_distinct_rank_admission_probe
             clients/GT/sessions/20261129-top-material-engine-context
             tools/gt_top_original_renderer

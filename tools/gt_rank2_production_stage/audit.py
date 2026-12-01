@@ -73,7 +73,7 @@ def stage_files(project,config,engine):
     root=project/"GTPrivateRank2"
     editor=project/"Assets/Editor/RaftAndroid"
     names={root/"config.json":config,root/"engine.json":engine,
-           editor/"Rank2ProductionScope.cs":(ROOT/"android-port/Editor/Rank2ProductionScope.cs").read_bytes(),
+           editor/"Rank2ProductionScope.cs":(Path(__file__).parent/"Rank2ProductionScope.cs").read_bytes(),
            editor/"Rank2BundleCompilerFilter.cs":(ROOT/"tools/gt_distinct_rank_android_bundle/Rank2BundleCompilerFilter.cs").read_bytes()}
     need(not root.exists() and not root.is_symlink(),"private_contract_exists")
     for path in names:
