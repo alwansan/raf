@@ -1,4 +1,4 @@
-import unittest,tempfile
+import unittest,tempfile,json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -64,4 +64,36 @@ class Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"decoded_entrypoints_required"):
             a.verify(SimpleNamespace(decoder=None),out)
         self.assertEqual(out["phase"],"decoder_admission")
+    def test_diagnostic_history(self):
+        self.assertEqual(a.diagnostic_history()["source_candidate_sha256"],a.DIAGNOSTIC_SHA)
+    def test_compiler_group_safe_and_exact_guard_line(self):
+        shader=b"HLSLPROGRAM\n#error Unmapped_original_keyword_set\nENDHLSL\n"*4
+        r={"compilerErrorGroups":["unmapped_original_keyword_set firstLine=5 count=1","PRIVATE_SECRET firstLine=1 count=2"]}
+        proof=a.diagnostics.groups(r,shader)
+        self.assertFalse(proof["compiler_group_schema_valid"])
+        self.assertEqual(proof["compiler_groups"][0]["candidate_file_line_pass"],1)
+        self.assertTrue(proof["compiler_groups"][0]["candidate_file_line_is_unmapped_guard"])
+        self.assertNotIn("PRIVATE_SECRET",json.dumps(proof))
+    def test_compiler_context_private_keywords_never_emitted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/"editor.log").write_text("Shader error in 'PRIVATE_NAME': #error Unmapped_original_keyword_set\n"
+                "Compiling Subshader: 0, Pass: <Unnamed Pass 1>, Vertex program with PRIVATE_KEY\n")
+            src={"routes":[{"routes":[{"enabled":["PRIVATE_KEY"]}]} for _ in range(4)]}
+            engine=[{frozenset(["PRIVATE_KEY"])} for _ in range(4)]
+            proof=a.diagnostics.log_observations(root,src,engine)
+            self.assertEqual(proof["shader_error_log_records"],{"unmapped_guard":1})
+            self.assertEqual(proof["compiler_context_records"][0]["reported_pass_index"],1)
+            self.assertEqual(proof["compiler_context_records"][0]["logged_keyword_set_relation"],"both")
+            self.assertFalse(proof["compiler_context_proves_effective_macro_set"])
+            self.assertNotIn("PRIVATE",json.dumps(proof))
+    def test_unknown_pass_context_not_guessed(self):
+        src={"routes":[{"routes":[]} for _ in range(4)]}
+        result=a.diagnostics.context("Compiling Subshader: 0, Pass: PRIVATE_PASS, Fragment program with <no keywords>",src,[set()]*4)
+        self.assertEqual(result,(-1,"fragment","unresolved"))
+    def test_diagnostic_preserves_candidate_guard(self):
+        src=(a.HERE/"audit.py").read_text()
+        self.assertIn('need(digest(raw)==DIAGNOSTIC_SHA,"diagnostic_candidate_SHA_changed")',src)
+        self.assertLess(src.index("out.update(diagnostics.observe"),src.index('need(child=="0","editor_child_exit")'))
+        self.assertIn('"unmapped_original_keyword_set"',(a.HERE/"Rank2BundleShaderValidation.cs").read_text())
 if __name__=="__main__":unittest.main()

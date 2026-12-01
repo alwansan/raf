@@ -58,7 +58,7 @@ jobs:
             tools/gt_top_resource_closure
             tools/gt_original_light_hierarchy
             tools/gt_remaining_scene_lighting
-      - name: Run eleven source-free admission and privacy controls
+      - name: Run sixteen source-free admission, compiler diagnostic and privacy controls
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
@@ -83,10 +83,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
-          base=unityci/editor:ubuntu-2021.3.45f2-android-3
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
           timeout 900s docker pull "$base" > "$RUNNER_TEMP/rank2-bundle-image-pull.log" 2>&1
           pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
-          case "$pinned" in unityci/editor@sha256:*) ;; *) exit 2;; esac
+          test "$pinned" = "$base"
           echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
           mkdir "$RUNNER_TEMP/rank2-bundle-docker"
           cp tools/gt_distinct_rank_android_bundle/private-editor.sh "$RUNNER_TEMP/rank2-bundle-docker/"

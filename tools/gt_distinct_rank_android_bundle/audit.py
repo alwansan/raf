@@ -15,9 +15,12 @@ from scripts.restore_builtin_shaders import exported_shader_identity
 from scripts.w1_recover_graphics_programs import decoded_platforms,records
 from scripts.w1_recover_depth_passes import linked_program,stage_variants,variant_key
 from scripts.gt_original_921_keyword_routes import keyword_routes
+from tools.gt_distinct_rank_android_bundle import diagnostics
 
 HERE=Path(__file__).parent
 HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46604997464.json")
+DIAGNOSTIC_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46609852578.json")
+DIAGNOSTIC_SHA="4a4484da1000a79a220e40d0f851b5f8a05c9af7a3fa678eb57a1b489bcdca2b"
 COUNTS=(8,13,8,4)
 MODES=("ForwardBase","ForwardAdd","Deferred","ShadowCaster")
 need=adm.need
@@ -34,6 +37,15 @@ def history():
          and r["additional_original_consumer_edges_preserved"]==15 and r["integration_install_performed"] is False,
          "prior_native_clone_receipt")
     return r
+
+def diagnostic_history():
+    h=strict_json(read_snapshot(DIAGNOSTIC_HISTORY,MAX_RECEIPT_BYTES));s=h["stage_report"];r=h["actual_report"]
+    need(h["run"]==46609852578 and h["head"]=="b8605c0a2f9dcb345dcac3d4016a0a663d94444c"
+         and h["conclusion"]=="failure" and h["controls_passed"]==11 and s["source_candidate_sha256"]==DIAGNOSTIC_SHA
+         and s["source_programs"]==58 and s["source_paired_routes"]==33 and s["source_engine_route_sets_exact"] is True
+         and r["editor_checkpoint"]=="compiler_results" and r["registered_routes"]==33 and r["editor_error_count"]==r["editor_child_exit"]==1,
+         "prior_compiler_boundary")
+    return s
 
 def route_rows(packet):
     need(type(packet) is list and len(packet)==4,"route_population")
@@ -64,7 +76,7 @@ def check_receipt(r,shader,engine,source,bundle,run_id):
     need(type(r.get("bundleBytes")) is int and r["bundleBytes"]==len(bundle),"editor_byte_commitment")
 
 def stage(a,out):
-    history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
+    history();diagnostic_history();need(not a.private.exists() and not a.project.exists(),"fresh_stage")
     out["phase"]="source_shader_identity"
     counts={};report=original.load_original(a.original,a.manifest,private_slot_counts=counts)
     get_tree=variants.authenticated_shader_reader(a.original)
@@ -88,6 +100,8 @@ def stage(a,out):
     with tempfile.TemporaryDirectory(prefix="rank2-bundle-recover-",dir=a.out.parent) as tmp:
         raw,spec=adm.recover(a,sh,load,Path(tmp),out)
     need(exported_shader_identity(raw.decode())==parsed["m_Name"],"source_shader_identity")
+    need(digest(raw)==DIAGNOSTIC_SHA,"diagnostic_candidate_SHA_changed")
+    out["diagnostic_candidate_byte_identity_exact"]=True
     actual=[dict(passType=x["mode"],variants=x["variants"]) for x in spec]
     engine=bind(source,raw,actual)
     a.private.mkdir(mode=0o700)
@@ -124,6 +138,11 @@ def verify(a,out):
         out["editor_checkpoint"]=r["checkpoint"]
     if type(r.get("registeredRoutes")) is int:out["registered_routes"]=r["registeredRoutes"]
     if type(r.get("errors")) is int:out["editor_error_count"]=r["errors"]
+    # Failure receipts are useful only after binding them to this run and the unchanged candidate.
+    need(r.get("runId")==a.run_id and r.get("candidateSha256")==digest(shader)==DIAGNOSTIC_SHA,"diagnostic_receipt_identity")
+    need(read_snapshot(a.project/"Assets/GTRank2Bundle.shader",MAX_SOURCE_BYTES)==shader,"editor_candidate_changed")
+    out.update(candidate_sha256=digest(shader),diagnostic_candidate_byte_identity_exact=True)
+    out.update(diagnostics.observe(r,shader,src,route_sets(packet["passes"]),a.private))
     need(child=="0","editor_child_exit")
     b=read_snapshot(probe/"Private/gt-rank2-bundle",MAX_BUNDLE_BYTES)
     need(read_snapshot(a.project/"Assets/GTRank2Bundle.shader",MAX_SOURCE_BYTES)==shader,"editor_candidate_changed")
@@ -157,7 +176,7 @@ def verify(a,out):
 SAFE={"prior_native_clone_receipt","fresh_stage","source_program_table","source_route_population","source_shader_identity",
       "source_owner_identity","route_population","source_engine_route_mismatch","editor_guard","editor_child_exit",
       "editor_final_receipt","editor_byte_commitment","editor_candidate_changed","bundle_shader_platform","bundle_pass_mode",
-      "bundle_keyword_flags","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
+      "bundle_keyword_flags","prior_compiler_boundary","diagnostic_candidate_SHA_changed","diagnostic_receipt_identity","decoded_entrypoints_required","original_runtime_keyword_set_invalid","original_runtime_keyword_scope_unproved","original_runtime_bundle_unmapped_exact_keyword_set",
       "original_runtime_bundle_ambiguous_keyword_program","original_runtime_bundle_keyword_indices_invalid"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))

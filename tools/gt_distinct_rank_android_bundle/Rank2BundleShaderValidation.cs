@@ -232,6 +232,7 @@ namespace RaftGT
         private static string ErrorCategory(string message)
         {
             string[] categories = {
+                "unmapped_original_keyword_set",
                 "entry point", "undeclared identifier", "redefinition", "already defined",
                 "no matching", "cannot convert", "cannot map", "invalid semantic", "duplicate",
                 "unsupported", "unexpected token", "syntax error", "unrecognized",
