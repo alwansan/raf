@@ -39,6 +39,57 @@ def history():
         and r["all_three_source_native_lower_mips_sampled_and_exact"] is True and r["all_three_png_meta_and_gpu_rollback_exact"] is True
         and r["protected_export_bytes_unchanged"] is True and r["original_renderer_draw_verified"] is False,"prior_mip_receipt")
 
+AUTHORED_OBSERVER_HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/actual-46576268312.json")
+
+def observer_history():
+    from tools.gt_distinct_rank_admission_probe import audit as probe
+    probe.history();probe.compile_failure_history()
+    h=json.loads(AUTHORED_OBSERVER_HISTORY.read_text());r=h["actual_report"]
+    need(h["run"]==46576268312 and h["head"]=="6cefee6fd364921eec9e5684ee11d77440605d42"
+         and h["conclusion"]==h["plan_conclusion"]==h["runner_conclusion"]==h["documentation_plan_conclusion"]=="success"
+         and h["nine_authored_controls_success"] is True and r["status"]=="OBSERVED_AUTHORED_OBSERVER_ABA"
+         and r["authored_only"] is True and r["original_source_acquired"] is False
+         and r["child_exit"]==r["unity_step_exit"]==0 and r["checkpoints"]==list(probe.PHASES)
+         and r["csharp_error_codes"]==[] and r["authored_harness_verified"] is True
+         and r["authored_independent_rollback_exact"] is True and r["shader_passes"]==4 and r["shader_properties"]==16
+         and r["shader_errors"]==0 and r["native_exact"]==3 and r["native_removed"] is True
+         and all(accepted_row(r["authored_material_"+k]) for k in ("a","b","restored"))
+         and all(r[k] is True for k in ("exact_A","exact_B","exact_A_restored","rollback_files_exact"))
+         and len(r["authored_variant_registration"])==4
+         and all(x["mode"]==MODES[i] and x["requested"]==x["admitted"]==x["contained"]==COUNTS[i]
+                 and x["duplicate"]==x["rejected"]==0 for i,x in enumerate(r["authored_variant_registration"])),"authored_observer_receipt")
+    return probe
+
+def observer_diagnostics(private,run,out):
+    from tools.gt_distinct_rank_admission_probe import audit as probe
+    out.update(probe.log_categories(private))
+    child=None;p=private/"editor-exit-code"
+    if p.is_file():
+        v=p.read_text().strip()
+        need(p.stat().st_size<=16 and re.fullmatch(r"\d{1,3}",v) is not None and 0<=int(v)<=255,"child_exit")
+        child=int(v)
+    cp=probe.checkpoints(private,run)
+    out.update(child_exit=child,checkpoints=cp,method_entered="entry" in cp,last_checkpoint=cp[-1] if cp else None)
+    # Emit only a boolean for the deliberate fail-closed missing-route
+    # diagnostic. Raw source, paths, identifiers and log lines stay private.
+    flag=False
+    for name in ("editor.log","editor-stdout.log"):
+        p=private/name
+        if p.is_file():
+            with p.open(encoding="utf8",errors="replace") as log:
+                for line in log:
+                    if "unmapped_original_keyword_set" in line.lower():flag=True
+    out["unmapped_route_diagnostic_present"]=flag
+    return cp
+
+def safe_material_rows(r,out):
+    for k in ("a","b","restored"):
+        row=r.get(k)
+        if type(row) is dict:
+            out["material_"+k]={**{x:row.get(x) is True for x in ("material_identity","shader_identity","material_file_exact","meta_exact","keywords_exact")},
+              **{x:row.get(x) if type(row.get(x)) is int and 0<=row[x]<=4 else None
+                 for x in ("slots","saved_uv_exact","saved_pointer_exact","runtime_pointer_exact")}}
+
 def engine_declarations(raw,packet,passes):
     matches=list(re.finditer(r"(?ms)^HLSLPROGRAM\n(.*?)^ENDHLSL$",raw))
     need(len(matches)==len(packet)==len(passes)==4,"pass_population")
@@ -127,7 +178,7 @@ def patch_three(raw,guids):
     return fixed
 
 def stage(a,out):
-    history();candidate.history()
+    history();candidate.history();probe=observer_history()
     # The preceding gate's stage reauthenticates the same three exact source
     # chains and PNG/meta files, but no previous Unity sampling is repeated.
     prep={};mip.stage(a,prep);need(prep["status"]=="PREPARED_ONLY","mip_private_stage")
@@ -169,26 +220,37 @@ def stage(a,out):
     (a.private/"native-material.bytes").write_bytes(fixed)
     spec["fixed_sha256"]=base.digest(fixed)
     # A/B/A operates on private COPIES only. No original exported file is changed.
-    cs=a.unity_project/"Assets/Editor/MipImportValidation.cs";text=cs.read_text()
-    need(text.count("public static class MipImportValidation")==1 and text.count("public static void Run(){")==1,"editor_anchor")
-    cs.write_text(text.replace("public static class MipImportValidation","public static partial class MipImportValidation").replace("public static void Run(){","public static void UnusedTextureOnlyRun(){"))
-    (cs.parent/"Rank2MaterialAdmission.cs").write_bytes((Path(__file__).parent/"Rank2MaterialAdmission.cs").read_bytes())
+    # Reuse the EXACT observer sources exercised by successful source-free
+    # Actual 46576268312, including the two DTO fields and all ten checkpoints.
+    cs=a.unity_project/"Assets/Editor/MipImportValidation.cs"
+    b,c=probe.observer_sources()
+    need("guid,png_sha256,meta_sha256;" in b and c.count("RankProbeCheckpoint(priv,run,r.phase);")==9,"authored_observer_schema")
+    cs.write_text(b);(cs.parent/"Rank2MaterialAdmission.cs").write_text(c)
     base.dump(a.private/"binding.json",spec)
     need(mip.protection_matches(a.project,cfg["protected"]),"protected_export_changed")
     out.update(status="PREPARED_ONLY",phase="complete",source_passes=4,source_paired_routes=33,source_properties=16,
         selected_saved_texture_slots=4,planned_type_byte_changes=3,original_material_and_keywords_unchanged=True,
         original_export_protected=True,private_selector_free=True,unmapped_keyword_routes_fail_closed=True,
-        original_source_programs_rehydrated=True,previous_gpu_mip_experiment_replayed=False)
+        original_source_programs_rehydrated=True,previous_gpu_mip_experiment_replayed=False,
+        verified_authored_observer_reused=True,authored_observer_run=46576268312)
 
 def accepted_row(row):
     return (type(row) is dict and all(row.get(k) is True for k in ("material_identity","shader_identity","material_file_exact","meta_exact","keywords_exact"))
             and row.get("slots")==4 and row.get("saved_uv_exact")==4 and row.get("saved_pointer_exact")==4 and row.get("runtime_pointer_exact")==3)
 
 def verify(a,out):
+    probe=observer_history()
     out.update(phase="receipt",unity_step_exit=a.exit_code)
     state=base.private_receipt_state(a.private,a.run_id);out.update(state)
+    # Even pre-entry/receipt failure must retain safe evidence and rehash the
+    # protected same-export files. This does not admit a missing receipt.
+    cfg=json.loads((a.private/"binding.json").read_text())
+    need(cfg["run_id"]==a.run_id,"editor_receipt")
+    out["protected_export_bytes_unchanged"]=mip.protection_matches(a.project,cfg["protected"])
+    need(out["protected_export_bytes_unchanged"],"protected_export_changed")
+    cp=observer_diagnostics(a.private,a.run_id,out)
     need(state["receipt_readiness"]=="ready_for_receipt_validation","editor_receipt")
-    cfg=json.loads((a.private/"binding.json").read_text());r=json.loads((a.private/"receipt.json").read_text())
+    r=json.loads((a.private/"receipt.json").read_text())
     phases=("start","environment","guard","shader_import","variant_registration","material_A","native_B","material_B","rollback_A","complete")
     if r.get("phase") in phases:out["editor_phase"]=r["phase"]
     if r.get("failure_category") in ("InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException"):out["editor_failure_category"]=r["failure_category"]
@@ -200,6 +262,7 @@ def verify(a,out):
         exact_A=accepted_row(r.get("a")),exact_B=accepted_row(r.get("b")),exact_A_restored=accepted_row(r.get("restored")),
         native_raw_guid_sampler_exact=r.get("native_exact") if r.get("native_exact") in range(4) else None,
         native_removed=r.get("native_removed") is True,rollback_files_exact=r.get("rollback_files_exact") is True)
+    safe_material_rows(r,out)
     prs=r.get("passes",[]);variant_rows=[]
     for i,x in enumerate(prs[:4]):
         if x.get("mode")!=MODES[i]:break
@@ -209,8 +272,10 @@ def verify(a,out):
     out["variant_registration"]=variant_rows
     all_variants=len(variant_rows)==4 and all(x["requested"]==x["admitted"]==x["contained"]==COUNTS[i] and x["rejected"]==x["duplicate"]==0 for i,x in enumerate(variant_rows))
     out["all_source_variants_registered"]=all_variants
-    out["protected_export_bytes_unchanged"]=mip.protection_matches(a.project,cfg["protected"])
-    need(out["protected_export_bytes_unchanged"],"protected_export_changed")
+    # Shader import and variant-registration observations remain independent
+    # of the real Material A/B/A. Do not label route registration execution.
+    out["observed_shader_import_gate"]=bool("variant_registration" in cp and out["shader_guid_identity"] and out["shader_supported"]
+        and out["shader_passes"]==4 and out["shader_properties"]==16 and out["shader_errors"]==0)
     # Independently verify copied shader/material/meta and original PNG files.
     for x in (cfg["shader"],cfg["material"]):
         p=a.unity_project/x["asset_path"];m=p.with_name(p.name+".meta")
@@ -219,7 +284,7 @@ def verify(a,out):
         p=a.unity_project/x["asset_path"];m=p.with_name(p.name+".meta")
         need(p.is_file() and m.is_file() and base.digest(p.read_bytes())==x["png_sha256"] and base.digest(m.read_bytes())==x["meta_sha256"]
             and not p.with_suffix(".asset").exists() and not p.with_suffix(".asset.meta").exists(),"rollback_files")
-    need(a.exit_code==0 and r["status"]=="OBSERVED" and out["shader_guid_identity"] and out["shader_supported"] and out["shader_passes"]==4
+    need(out["child_exit"]==0 and tuple(cp)==probe.PHASES and a.exit_code==0 and r["status"]=="OBSERVED" and out["shader_guid_identity"] and out["shader_supported"] and out["shader_passes"]==4
         and out["shader_properties"]==16 and out["shader_errors"]==0,"shader_import")
     need(out["exact_A"] and out["exact_B"] and out["exact_A_restored"] and out["native_raw_guid_sampler_exact"]==3
         and out["native_removed"] and out["rollback_files_exact"],"material_aba")
@@ -229,7 +294,7 @@ def verify(a,out):
         original_saved_uv_slots_exact=4,source_shader_variant_registration_only=True,source_native_raw_texture_identity_verified=True,
         original_scene_draw_verified=False,original_readability_policy_restored=False,all_source_variants_registered=all_variants)
 
-SAFE={"prior_mip_receipt","pass_population","pass_identity","pass_lightmode","engine_declaration_anchor","engine_route_population","engine_no_fallback_route","pass_lightmode_text","blob_extent","uv_population","material_patch_population","material_patch_bytes","mip_private_stage","graph_rejoin","shader_identity","export_identity","export_storage","saved_keywords","material_values","null_pointer","saved_texture_pointer","material_slots","shader_name_identity","editor_anchor","protected_export_changed","editor_receipt","rollback_files","shader_import","material_aba"}
+SAFE={"authored_observer_receipt","authored_observer_schema","child_exit","checkpoint_run","checkpoint_order","checkpoint_rollback","prior_mip_receipt","pass_population","pass_identity","pass_lightmode","engine_declaration_anchor","engine_route_population","engine_no_fallback_route","pass_lightmode_text","blob_extent","uv_population","material_patch_population","material_patch_bytes","mip_private_stage","graph_rejoin","shader_identity","export_identity","export_storage","saved_keywords","material_values","null_pointer","saved_texture_pointer","material_slots","shader_name_identity","editor_anchor","protected_export_changed","editor_receipt","rollback_files","shader_import","material_aba"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
     for name in ("original","manifest","project","w1","b02","renderer-trace","plan","pre-receipt","unity-project","private","out"):
