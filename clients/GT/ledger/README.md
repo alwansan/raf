@@ -5,3 +5,5 @@ Live RESTORATION_PLAN.json and state.json retain active checkpoints and source/d
 2026-12-01: 22 completed Fire34 historical checkpoint rows moved without value changes to `ledger/20261201-common-01.json` (shared by plan/state). Exact key/value roundtrip checked against 770715c03af51c1cae71121362f1075e4811b87b; bounded reader, SHA/key checks, 256 KiB limit and acceptance rules unchanged. Actual 46528341923 receipt retained; Plan Guard on previous head failed at document size, revalidation pending.
 
 2026-12-01: seven completed rank2 historical checkpoint rows moved without value changes to `ledger/20261201-common-02.json` (shared plan/state). Exact per-key value roundtrip against f5320a129026f02cd83731a8698496a6e00815c3; blob 558ad825d834fef1251a61cdf202f2d9fa4b6d20. Initial Plan46595107081 failed document size; 256 KiB bound and source/device rules unchanged. Current provider checkpoints and all receipts stay live.
+
+Plan Guard 46595241147 on 8a2335a0 completed successfully after the seven-row migration; original limits unchanged.
