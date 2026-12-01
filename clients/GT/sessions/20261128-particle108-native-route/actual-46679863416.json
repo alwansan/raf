@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "run": 46679863416,
+  "job": 142757896736,
+  "head": "14d6ebdb3d88598a8ea0d2bc354a3539a1f058b9",
+  "conclusion": "success",
+  "evidence_kind": "official_actions_job_steps_and_aggregate_log",
+  "public_ca_roots": 119,
+  "signed_inrelease": 4,
+  "apt_packages": "PASS",
+  "tools_ready": true,
+  "layer_arms": [
+    {
+      "arm": "baseline",
+      "command": "minimal",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "complete"
+    },
+    {
+      "arm": "baseline",
+      "command": "summary",
+      "exit": 0,
+      "healthy": true,
+      "last_authored_phase": "none"
+    },
+    {
+      "arm": "observed_layer",
+      "command": "minimal",
+      "exit": 139,
+      "healthy": false,
+      "last_authored_phase": "destroy_instance"
+    },
+    {
+      "arm": "observed_layer",
+      "command": "summary",
+      "exit": 139,
+      "healthy": false,
+      "last_authored_phase": "none"
+    }
+  ],
+  "status": "OBSERVED_LAYER_ONLY_EXIT139",
+  "public_loader_compatible": false,
+  "actual_vulkan_layer_test_executed": true,
+  "cause_proven": false,
+  "unity_executed": false,
+  "original_source_acquired": false,
+  "black_fire_restored": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}

@@ -30,13 +30,29 @@ RUN set -euo pipefail; \
     test -s /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_jammy-security_InRelease; \
     echo 'GT_FIRE34_PUBLIC_APT_INDEX=PASS signed_inrelease=4'; \
     echo 'GT_FIRE34_PUBLIC_APT_PHASE=install'; \
-    DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev; \
-    dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev; \
+    DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev python3 glslang-tools spirv-tools vulkan-validationlayers; \
+    dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth g++ libvulkan-dev python3 glslang-tools spirv-tools vulkan-validationlayers; \
     echo 'GT_FIRE34_PUBLIC_APT_PACKAGES=PASS'; \
     rm -rf /var/lib/apt/lists/*; \
     rm -f "$list" /tmp/gt-public-ca.pem
-COPY layer.cpp VkLayer_GT_fire34_draw.json /opt/gt-layer/
-COPY probe.cpp run.sh /tmp/gt-loader/
-RUN g++ -std=c++17 -O2 -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread /opt/gt-layer/layer.cpp -o /opt/gt-layer/libgt_fire34_draw.so && g++ -std=c++17 -O2 /tmp/gt-loader/probe.cpp -lvulkan -o /opt/gt-loader-probe && cp /tmp/gt-loader/run.sh /opt/gt-loader-run && chmod 0755 /opt/gt-loader-run && bash -n /opt/gt-loader-run && rm -rf /tmp/gt-loader /opt/gt-layer/layer.cpp
-RUN dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools libvulkan-dev
-ENTRYPOINT ["/bin/bash","/opt/gt-loader-run"]
+# Historical and lifecycle-only staged candidate: identical manifest/name, separate directories.
+COPY layer.cpp layer_fixed.cpp VkLayer_GT_fire34_draw.json probe.cpp lifecycle_contract.cpp raster.cpp run_lifecycle.py authored.vert authored-a.frag authored-b.frag /tmp/gt-loader/
+RUN set -euo pipefail; \
+    cd /tmp/gt-loader; \
+    mkdir -p /opt/gt-layer /opt/gt-layer-fixed /opt/gt-authored; \
+    cp VkLayer_GT_fire34_draw.json /opt/gt-layer/; \
+    cp VkLayer_GT_fire34_draw.json /opt/gt-layer-fixed/; \
+    g++ -std=c++17 -O2 -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread layer.cpp -o /opt/gt-layer/libgt_fire34_draw.so; \
+    g++ -std=c++17 -O2 -fPIC -fvisibility=hidden -shared -Wl,-Bsymbolic -pthread layer_fixed.cpp -o /opt/gt-layer-fixed/libgt_fire34_draw.so; \
+    g++ -std=c++17 -O2 -pthread -DGT_LAYER_SOURCE='"layer.cpp"' lifecycle_contract.cpp -o /opt/gt-contract-historical; \
+    g++ -std=c++17 -O2 -pthread -DGT_LAYER_SOURCE='"layer_fixed.cpp"' -DGT_FIXED lifecycle_contract.cpp -o /opt/gt-contract-candidate; \
+    g++ -std=c++17 -O2 probe.cpp -lvulkan -o /opt/gt-loader-probe; \
+    g++ -std=c++17 -O2 raster.cpp -lvulkan -o /opt/gt-loader-raster; \
+    glslangValidator -V --target-env vulkan1.1 -S vert authored.vert -o /opt/gt-authored/v.spv; \
+    glslangValidator -V --target-env vulkan1.1 -S frag authored-a.frag -o /opt/gt-authored/a.spv; \
+    glslangValidator -V --target-env vulkan1.1 -S frag authored-b.frag -o /opt/gt-authored/b.spv; \
+    for f in /opt/gt-authored/*.spv; do spirv-val --target-env vulkan1.1 "$f"; done; \
+    cp run_lifecycle.py /opt/gt-loader-run.py; \
+    python3 -m py_compile /opt/gt-loader-run.py; \
+    rm -rf /tmp/gt-loader
+ENTRYPOINT ["python3","-B","/opt/gt-loader-run.py"]

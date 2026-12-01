@@ -1,4 +1,4 @@
-name: GT Fire34 public loader compatibility (NO UNITY)
+name: GT Fire34 public loader lifecycle A/B (NO UNITY)
 on:
   workflow_dispatch:
   push:
@@ -15,7 +15,7 @@ jobs:
   public-loader:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,15 +24,22 @@ jobs:
           sparse-checkout: |
             tools/gt_fire34_live_pipeline
             tools/gt_fire34_loader_compat
-      - name: Verify unchanged historical observer and authored harness
+            tools/gt_fire34_dynamic_numeric/raster.cpp
+      - name: Verify historical observer and stage exact lifecycle-only candidate
         run: |
           set -euo pipefail
           test "$(git hash-object tools/gt_fire34_live_pipeline/layer.cpp)" = ea86901fcca896fcf8bd35e1fa74164672e9b440
           test "$(git hash-object tools/gt_fire34_live_pipeline/VkLayer_GT_fire34_draw.json)" = ca06ffc7ebf111f8d41f8301860572543970164d
           bash -n tools/gt_fire34_loader_compat/run.sh
           mkdir "$RUNNER_TEMP/gt-fire34-public-loader"
-          cp tools/gt_fire34_loader_compat/{Dockerfile,probe.cpp,run.sh} "$RUNNER_TEMP/gt-fire34-public-loader/"
-          cp tools/gt_fire34_live_pipeline/{layer.cpp,VkLayer_GT_fire34_draw.json} "$RUNNER_TEMP/gt-fire34-public-loader/"
+          ctx="$RUNNER_TEMP/gt-fire34-public-loader"
+          test "$(git hash-object tools/gt_fire34_loader_compat/probe.cpp)" = 1845c7f8b6d5f0f44b60ec245ece5cab51294a3b
+          test "$(git hash-object tools/gt_fire34_dynamic_numeric/raster.cpp)" = 65c04fd67151183a9551a589a88db2cfb0f3bd6a
+          cp tools/gt_fire34_loader_compat/{Dockerfile,probe.cpp,lifecycle_contract.cpp,run_lifecycle.py,authored.vert,authored-a.frag,authored-b.frag} "$ctx/"
+          cp tools/gt_fire34_live_pipeline/{layer.cpp,VkLayer_GT_fire34_draw.json} "$ctx/"
+          cp tools/gt_fire34_dynamic_numeric/raster.cpp "$ctx/"
+          python3 -B tools/gt_fire34_loader_compat/stage-lifecycle.py --source "$ctx/layer.cpp" --out "$ctx/layer_fixed.cpp"
+          test "$(git hash-object "$ctx/layer_fixed.cpp")" = fc6c3badb5a094b0b8eccb72a1dc6e86d34957d2
       - name: Build only public Jammy tools, no game or Unity image
         run: |
           set -euo pipefail
@@ -62,12 +69,12 @@ jobs:
           timeout 180s docker pull --platform linux/amd64 "$base"
           docker image inspect "$base" --format '{{index .RepoDigests 0}}'
           echo 'GT_FIRE34_PUBLIC_IMAGE_PHASE=build'
-          timeout 360s docker build --pull=false --progress=plain --platform linux/amd64 -t gt-fire34-public-loader:local "$ctx"
+          timeout 480s docker build --pull=false --progress=plain --platform linux/amd64 -t gt-fire34-public-loader:local "$ctx"
           echo 'GT_FIRE34_PUBLIC_IMAGE_PHASE=tools_ready'
-      - name: Compare plain and historical layer in one environment
+      - name: Compare plain historical and corrected lifecycle plus authored capture
         run: |
           set -euo pipefail
-          timeout 300s docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges gt-fire34-public-loader:local
+          timeout 420s docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges gt-fire34-public-loader:local
       - name: Remove public test image and staged files
         if: always()
         run: |
