@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "run": 46669567547,
+  "job": 142720755518,
+  "head": "e38ef423a63d29af269f714d9ef1cdf8e88fc70c",
+  "conclusion": "success",
+  "evidence_kind": "official_actions_job_steps_and_aggregate_log_artifact_metadata",
+  "artifact": {
+    "id": 15500957080,
+    "name": "gt-b46-provenance-safe",
+    "size_in_bytes": 1198,
+    "digest": "sha256:d935ba161da7a0b9bee0404633b981e3e62c14a6aa9763cf70566dd2997aa813",
+    "zip_independently_inspected": false
+  },
+  "authored_controls_passed": 7,
+  "actual_report": {
+    "XAPK": false,
+    "android_device": false,
+    "asset_install_performed": false,
+    "authenticated_candidate_payloads": 0,
+    "baseline": {
+      "missing_distinct_guids": 287,
+      "missing_distinct_typed_targets": 287,
+      "missing_material_files": 172,
+      "missing_outside_selected_slots": 563,
+      "missing_selected_slots": 0,
+      "missing_slots": 563
+    },
+    "candidate_consumer_slots": 0,
+    "eligible_bounded_source_payload_candidates": 0,
+    "exact_source_linked_texture2d_candidates": 283,
+    "first_recoverable_source_class": null,
+    "full_export_b46_error": "missing_texture_guid",
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "missing_multiset_unchanged": true,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "same_export_trace_verified": true,
+    "slot_classes": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 559
+    },
+    "source_slot_exact_by_class": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 559
+    },
+    "status": "OBSERVED_B46_MISSING_SOURCE_PROVENANCE",
+    "target_classes": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 283
+    },
+    "unavailable_or_unsupported_candidates": 283,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  },
+  "next": "Do not repeat classification. Separate candidate rejection reasons from already existing source/manifest scope before any narrowly justified provider acquisition; current report does not distinguish unavailable from unsupported."
+}

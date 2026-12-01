@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run": 46672625971,
+  "job": 142731719726,
+  "head": "09b4e07b1e766f57a9f6eaab26a28c32e9e254ad",
+  "conclusion": "failure",
+  "evidence_kind": "official_actions_job_steps_and_public_build_log",
+  "historical_observer_verification": "success",
+  "base_digest": "sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb",
+  "phase": "docker_apt_update_http_timeout_then_package_lookup",
+  "affected_hosts": [
+    "archive.ubuntu.com:80",
+    "security.ubuntu.com:80"
+  ],
+  "apt_update_warnings": true,
+  "package_lookup_exit": 100,
+  "docker_build_exit": 1,
+  "compare_step": "skipped",
+  "actual_vulkan_layer_test_executed": false,
+  "actual_vulkan_layer_cause_proven": false,
+  "unity_executed": false,
+  "original_source_acquired": false,
+  "black_fire_restored": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false,
+  "next": "Single modified push: same base digest, official signed HTTPS only, public packaged CA roots, strict APT update and four InRelease checks, no insecure fallback; observe CA/update/install/build/actual compare phases independently."
+}

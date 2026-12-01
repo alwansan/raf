@@ -36,9 +36,34 @@ jobs:
       - name: Build only public Jammy tools, no game or Unity image
         run: |
           set -euo pipefail
-          timeout 180s docker pull --platform linux/amd64 ubuntu:22.04
-          docker image inspect ubuntu:22.04 --format '{{index .RepoDigests 0}}'
-          timeout 360s docker build --pull=false --platform linux/amd64 -t gt-fire34-public-loader:local "$RUNNER_TEMP/gt-fire34-public-loader"
+          ctx="$RUNNER_TEMP/gt-fire34-public-loader"
+          # Use only packaged public Mozilla roots from the hosted runner.
+          # No custom trust roots, credentials or verification exceptions.
+          dpkg-query -W ca-certificates
+          dpkg -V ca-certificates > "$RUNNER_TEMP/gt-fire34-ca-verify.txt"
+          if grep -q '/usr/share/ca-certificates/mozilla/' "$RUNNER_TEMP/gt-fire34-ca-verify.txt"; then
+            echo 'GT_FIRE34_PUBLIC_CA=REJECTED modified_packaged_root'
+            exit 2
+          fi
+          dpkg-query -L ca-certificates | grep -E '^/usr/share/ca-certificates/mozilla/[A-Za-z0-9_.-]+\.crt$' | LC_ALL=C sort -u > "$RUNNER_TEMP/gt-fire34-ca-paths.txt"
+          test -s "$RUNNER_TEMP/gt-fire34-ca-paths.txt"
+          : > "$ctx/runner-mozilla-ca.pem"
+          while IFS= read -r cert; do
+            test -f "$cert" && test ! -L "$cert" && test -s "$cert"
+            grep -qx -- '-----BEGIN CERTIFICATE-----' "$cert"
+            cat "$cert" >> "$ctx/runner-mozilla-ca.pem"
+            printf '\n' >> "$ctx/runner-mozilla-ca.pem"
+          done < "$RUNNER_TEMP/gt-fire34-ca-paths.txt"
+          test -s "$ctx/runner-mozilla-ca.pem"
+          printf 'GT_FIRE34_PUBLIC_CA=READY roots=%s\n' "$(wc -l < "$RUNNER_TEMP/gt-fire34-ca-paths.txt")"
+          sha256sum "$ctx/runner-mozilla-ca.pem" | awk '{print "GT_FIRE34_PUBLIC_CA_SHA256=" $1}'
+          base=ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+          echo 'GT_FIRE34_PUBLIC_IMAGE_PHASE=pull'
+          timeout 180s docker pull --platform linux/amd64 "$base"
+          docker image inspect "$base" --format '{{index .RepoDigests 0}}'
+          echo 'GT_FIRE34_PUBLIC_IMAGE_PHASE=build'
+          timeout 360s docker build --pull=false --progress=plain --platform linux/amd64 -t gt-fire34-public-loader:local "$ctx"
+          echo 'GT_FIRE34_PUBLIC_IMAGE_PHASE=tools_ready'
       - name: Compare plain and historical layer in one environment
         run: |
           set -euo pipefail
@@ -48,3 +73,4 @@ jobs:
         run: |
           docker image rm gt-fire34-public-loader:local >/dev/null 2>&1 || true
           rm -rf "$RUNNER_TEMP/gt-fire34-public-loader"
+          rm -f "$RUNNER_TEMP/gt-fire34-ca-verify.txt" "$RUNNER_TEMP/gt-fire34-ca-paths.txt"
