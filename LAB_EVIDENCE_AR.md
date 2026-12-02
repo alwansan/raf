@@ -185,3 +185,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46830573438/job143286327662](https://github.com/alwansan/raf/actions/runs/46830573438/job/143286327662) SUCCESS: Android Lavapipe، 14/14 حالات رسم و224/224 بكسل max_error0، no-blend/opaque black4 لكل format، normal/restored black0. Smoke6/7 والفيديو جارٍ عند الفحص. لا Fire34 أصلية.
 - [تسليم BC](BC_BACKEND_HANDOFF_AR.md) للعملاء؛ اختبار fractional LOD0.25/1.25 وbilinear/trilinear جديد، raw528B،40 cases/640 pixels، الحساب مرجعي ناجح، GPU pending. لا تغيير GT أو الهاتف.
+
+
+## BC3 fractional LOD PASS وsRGB
+
+- [46831901891/job143290785706](https://github.com/alwansan/raf/actions/runs/46831901891/job/143290785706) SUCCESS: Android Lavapipe، 40/40 cases و640/640 pixels max_error1، raw528/528، guards سليمة. Smoke46831901529 و46830573350 7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
+- sRGB/UNORM في BC3 وRGBA8 بنفس البايتات، 10×16 observations مع late-decode control وalpha parity، الحساب ناجح، التنفيذ معلق؛ لا دليل أصل أو هاتف.
