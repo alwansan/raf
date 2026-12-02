@@ -1,0 +1,83 @@
+{
+  "status": "FIXTURE_CI_PASS_BOUNDED_ORDINARY_DETAIL_EXPORT_PREPARED",
+  "starting_head": "8ab084e3951eeb40374d0eddbca0792522871f40",
+  "fixture_actual": {
+    "run": 46978634977,
+    "job": 143813139189,
+    "conclusion": "success",
+    "observed_pins": 12,
+    "ordered_tests": 23,
+    "trace_identity_tests": 22,
+    "real_yaml_tests": 18,
+    "total_tests": 63,
+    "marker": "GT_DETAIL_YAML_FIXTURE_PASS NO_GAME_INPUT NO_ACTUAL_EXPORT",
+    "original_checkout": false
+  },
+  "plan_guard": {
+    "run": 46978634992,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46978634876,
+    "conclusion": "success"
+  },
+  "prepared": {
+    "adapter": {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py",
+      "blob": "9305ef429b83b145bf0e7c4b47231d776e606d9d"
+    },
+    "tests": {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py",
+      "blob": "c31a622d16eb515d2c419c627626570bd0d53fb0",
+      "planned": 8
+    },
+    "workflow": {
+      "path": ".github/workflows/raft-gt-terrain-detail-ordinary-export.yml",
+      "blob": "98a5eef4e61b9f53be690b40cb27411a8bc155e6",
+      "authored_and_receipt_pins": 128,
+      "public_pins": 20,
+      "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+      "source_paths": 35,
+      "serialized_owners": 33,
+      "serialized_bytes": 344782252,
+      "split_chunks": 3,
+      "stream_providers_admitted": 0,
+      "exporter_commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+      "exporter_mode": "ordinary unchanged settings; disposable same-instance trace and settings logging only",
+      "source_free_controls_before_original_checkout": true,
+      "game_build": false
+    }
+  },
+  "comparison_scope": {
+    "terrain_documents": 33,
+    "empty_documents": 6,
+    "detail_entries": 196,
+    "texture_candidates": 13,
+    "float32_leaves": 2744,
+    "integer_leaves": 784,
+    "prior_mip_layout_receipt": "terrain-detail-texture-mip-layout-actual-46969779416.json",
+    "prior_candidate_routes": {
+      "bc3_color_srgb": 6,
+      "unproven": 7
+    },
+    "native_representation": "strict native direct hex byte/digest and six source integer descriptor observations where comparable; other representations remain unresolved",
+    "image_representation": "actual PNG importer identity and output type, no pixel parity claim",
+    "safe_artifacts_only": true
+  },
+  "limitations": [
+    "The new adapter and ordinary-export CI are prepared, not yet executed or verified.",
+    "The exact external reference provider GUID identity is not independently proven: prior typed basename candidate joins are retained as candidates.",
+    "PNG signature/metadata is not pixel parity; native counted representation remains unresolved. Seven original conversion routes remain unresolved until actual evidence and pinned enum semantics support further classification.",
+    "Same-instance trace and per-document ordered value equality do not establish Unity import or device correctness."
+  ],
+  "actual_export": false,
+  "detail_payload_verified": false,
+  "texture_payload_verified": false,
+  "all_mip_export_parity_verified": false,
+  "external_provider_identity_independently_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Observe new source-free controls, public compile, original/staged fingerprints and one ordinary export. Inspect aggregate partial/mismatch results; do not weaken acceptance, force native/alpha, replay unrelated scopes or claim PNG pixel/Unity/device parity."
+}
