@@ -1,0 +1,55 @@
+{
+  "status": "LOCAL_SYNTHETIC_DETAIL_EXPORT_IDENTITY_DRAFT_PASS",
+  "starting_head": "f4784ab702a14feb5a53d9e32e3fea26fc246388",
+  "prior_comparator_blob": "a392b9fd3a8902288f2937c072f8204e61c4e3b4",
+  "prior_plan_guard": {
+    "run": 46973554503,
+    "conclusion": "success"
+  },
+  "source_scope": "clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json",
+  "files": [
+    {
+      "name": "detail_export_identity.py",
+      "blob": "3047251721758a5df2be0e34ac4365a864984814",
+      "sha256": "224d73adbd5f4bea3f2df063523d693acb44da4499c0bd9dd47deda32bc49f41"
+    },
+    {
+      "name": "test_detail_export_identity.py",
+      "blob": "2bc519da042afa3bd9e242cad18cb0b6277d55e5",
+      "sha256": "e0ebefb5ceaa7d0dadc4b4ee092c93dc01710df5d7190198cbede419c3c5e4f1"
+    }
+  ],
+  "reference_blobs": {
+    "terrain_alpha_export_audit": "0754f428b31548f0e20322f3d70f71e03f1210f1",
+    "terrain_layer_same_export_audit": "bf1097bbf0e72457a246dd647878b2c8d73502d4",
+    "b02_stage_texture_lineage": "a9d678ba03f44b86b6f18149b787e06c8dd1535f",
+    "b21_stage_light_lineage": "ce27df170592e5dac292c9de74c28f2eccd96d3a"
+  },
+  "local_tests": {
+    "command": "python -m unittest -v test_detail_export_identity",
+    "passed": 22,
+    "failed": 0,
+    "py_compile_passed": true,
+    "synthetic_population": {
+      "targets": 13,
+      "weighted_links": 196,
+      "recognized_route_candidates": 6,
+      "unproven_route_candidates": 7
+    }
+  },
+  "limitations": [
+    "Tests use a synthetic helper, not real same-instance traces or actual Unity YAML/PNG.",
+    "The production adapter still needs strict bounded duplicate-rejecting meta parsing, authenticated source identity and output file probes, verified exporter settings and the exact 33-owner stage. PNG signature is not pixel validation.",
+    "Seven unresolved original conversion candidates remain unresolved. Missing trace is not evidence of nonexportability. No private original data accessed or emitted."
+  ],
+  "next": "Wire source-free adapter into a bounded dry fixture using actual reviewed trace/YAML helpers and strict metadata reader, then combine with exact per-document ordered comparison and admitted exporter; no extent-only replay or forced alpha route.",
+  "actual_export": false,
+  "actual_detail_route_observed": false,
+  "exporter_settings_verified": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
