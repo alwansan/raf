@@ -167,3 +167,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46826475679/job143272679628](https://github.com/alwansan/raf/actions/runs/46826475679/job/143272679628) SUCCESS: نفس C/GLSL وSPIR-V وheader، native llvmpipe 12/12 routes، raw224/224، RGBA8 96/96، BC1 64/64، BC3 32/32. Android SwiftShader raw224/224 لكن BC 8/96. Smoke46826475575 و46825318985 7/7. فرق بيئة مؤكد لا علة جذرية نهائية.
 - Android `-gpu lavapipe` comparator جديد، نفس source/SPIR-V pins وoracle، actual backend gate؛ التنفيذ معلق. لا تغيير المحاكي الافتراضي أو دليل هاتف/أصل اللعبة. تفاصيل README.
+
+
+## Android Lavapipe PASS ومصفوفة BC3 متعددة Mip
+
+- [46827847902/job143277260454](https://github.com/alwansan/raf/actions/runs/46827847902/job/143277260454) SUCCESS: Android llvmpipe LLVM21.1.8، نفس executable/SPIR-V تماماً،12/12 routes، raw224/224، RGBA8 96/96 وBC96/96؛ Smoke7/7. بديل مختبري مثبت لهذه الـfixtures، لا هاتف أو أصل اللعبة.
+- BC3 array مؤلف layer2/mip3، 7×5/3×2/1×1، RGBA8 مرجعي، raw528B و84 normal+84 wrong layer+12 wrong mip+84 restored لكل صيغة. الحساب تحقق، التنفيذ معلق. تفاصيل README.
