@@ -257,3 +257,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46848706948/job143347517400](https://github.com/alwansan/raf/actions/runs/46848706948/job/143347517400) SUCCESS:20/20 cases،5242880 pixels،26214400 tap requests،1048576 exact restored،max_error half0.009515/full0.000003،all stable negatives detected. لا شيدر ماء أصلي أو هاتف.
 - Smoke46848706817/job143347517771 failed translated Vulkan at missing green frame marker after red and backend printed; no proven log loss/race. Add same-snapshot completeness gate within existing75 polls, explicit failure and original criteria unchanged; JS controls13/13، actual Bash selftest and CI pending (local shell transport failure). Other five jobs passed،video still running last check. لا تغيير في native ARM64 policy.
+
+
+## Smoke snapshot gate PASS وVulkan ambient/fog
+
+- [46850189918](https://github.com/alwansan/raf/actions/runs/46850189918) SUCCESS7/7،3×13 actual Bash controls،translated Vulkan32 readbacks وshader32+16 control؛ historical failure retained،cause missing log not established.
+- New Vulkan RGBA8 UNORM/SRGB cube consumer،6 faces×3 mips،36 uploads/1008 raw bytes،ambient/reflection/fog controls،16×48 paired output observations،JS stable separation counts validated،runtime pending؛ no original scene/Unity/device.
