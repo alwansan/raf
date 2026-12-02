@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_PUBLIC_EDITOR_RELEASE_SCHEMA_MATRIX_CI_PENDING",
+  "base_head": "cf2896c5888ff2328f038adc67cd98ce9cf1d81c",
+  "prior_actual": "clients/GT/sessions/20261202-reflection-probe-source/actual-46892518692.json",
+  "public_exporter_ref": "nowl-it/AssetRipperCLI@036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "public_generated_package_version": "1.3.2",
+  "authored_pins": 2,
+  "public_api_pins": 5,
+  "planned_versions": [
+    "2017.4.0",
+    "2018.4.0",
+    "2019.4.0",
+    "2020.3.0",
+    "2021.3.0",
+    "2022.3.0"
+  ],
+  "actual_source_version_bound": false,
+  "planned_controls": "Positive exact default m_GameObject pointer and negative absent synthetic field in each available class215 traversal, separately editor/release. Both controls required before publishing observed row; unavailable class explicitly distinguished.",
+  "scope": "Public package class215 instances created from empty collection; separately observe top-level editor and release field visits and default PPtr shape for baked/custom/realtime texture. No game source input, actual export, real asset decoding, field values or normalization, no change to strict contract. Matrix samples are not original version binding or exhaustive schema coverage.",
+  "code_blobs": {
+    "tools/gt_reflection_probe_public_schema/ProbeSchema.csproj": "81b84c74c6ca74ecb2e3eb190f944101d534716b",
+    "tools/gt_reflection_probe_public_schema/Program.cs": "a205cbddc69e70dcd1063a2d10cfed7e38d05bee"
+  },
+  "workflow": ".github/workflows/raft-gt-reflection-probe-public-schema.yml",
+  "workflow_blob": "4a7410ecee2f0a8f11197951374ab5081912b44a",
+  "local_compile_or_tests_run": false,
+  "public_schema_observed": false,
+  "strict_acceptance_unchanged": true,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
