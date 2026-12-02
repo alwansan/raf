@@ -1,0 +1,43 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform usampler2DArray layerTex;
+layout(set=0,binding=1) uniform usampler2D alphaFirst;
+layout(set=0,binding=2) uniform usampler2D alphaSecond;
+layout(std430,set=0,binding=3) buffer Result {uvec4 values[768];uint guards[4];} o;
+layout(push_constant) uniform Params {uint mode;} p;
+const uint scales[8]=uint[8](1,2,3,1,2,1,3,2);
+const uvec2 offsets[8]=uvec2[8](uvec2(0,1),uvec2(1,3),uvec2(2,0),uvec2(3,2),uvec2(1,2),uvec2(3,0),uvec2(0,3),uvec2(2,1));
+void main(){
+    uint i=gl_GlobalInvocationID.x;uvec2 q=uvec2(i%8u,i/8u);
+    uvec4 a=texelFetch(alphaFirst,ivec2(q/2u),0);
+    uvec4 b=texelFetch(alphaSecond,ivec2(q/2u),0);
+    if(p.mode==1u){uvec4 tmp=a;a=b;b=tmp;}
+    if(p.mode==2u)b=b.wzyx;
+    if(p.mode==3u)b=uvec4(0);
+    if(p.mode==4u)b=a;
+    uvec3 accum[2]=uvec3[2](uvec3(0),uvec3(0));
+    uvec3 fallback=uvec3(0);
+    for(uint j=0u;j<8u;j++){
+        uvec2 uv=(q*scales[j]+offsets[j])%4u;
+        uvec4 sampleValue=texelFetch(layerTex,ivec3(uv,p.mode==6u?(j+4u)%8u:j),0);
+        o.values[12u*i+j]=sampleValue;
+        accum[j/4u]+=(j<4u?a[j]:b[j-4u])*sampleValue.rgb;
+        if(j==(p.mode==7u?7u:0u))fallback=sampleValue.rgb;
+    }
+    uint sa=a.x+a.y+a.z+a.w,sb=b.x+b.y+b.z+b.w,total=sa+sb;
+    uint groups=uint(sa!=0u)+uint(sb!=0u);
+    uvec3 rgb=fallback;
+    if(total!=0u){
+        if(p.mode==5u){
+            uvec3 ca=sa==0u?uvec3(0):(accum[0]+sa/2u)/max(sa,1u);
+            uvec3 cb=sb==0u?uvec3(0):(accum[1]+sb/2u)/max(sb,1u);
+            rgb=(ca+cb+groups/2u)/groups;
+        }else{
+            uint den=p.mode==8u?255u:total;
+            rgb=(accum[0]+accum[1]+den/2u)/den;
+        }
+    }
+    o.values[12u*i+8u]=a;o.values[12u*i+9u]=b;
+    o.values[12u*i+10u]=uvec4(sa,sb,total,groups);
+    o.values[12u*i+11u]=uvec4(rgb,255u);
+}
