@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED_ACTUAL_SCOPED_DETAIL_LINK_PLAN_AND_BOUNDED_EXPORT_CONSUMER_INVENTORY",
+  "starting_head": "f186a30d84fbae5fce90ad8c66ad97878723134b",
+  "fixture": {
+    "run": 46992315146,
+    "job": 143862323670,
+    "conclusion": "success",
+    "controls_passed": 30,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-fixture-actual-46992315146.json",
+    "blob": "26defe2da886ed92708160fa3c6cf064d00474db"
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-native-link-inventory.yml",
+    "blob": "e02120b94591d37410e28177ba79039bc2c5fc90",
+    "authored_pins": 146,
+    "public_pins": 29,
+    "planned_controls": 82,
+    "new_inventory_controls": 12,
+    "source_paths": 35,
+    "CPU_only": true
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_consumer_inventory.py",
+      "blob": "b7113466856b07d6ac6247367d275f6dc7bb7371"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_consumer_inventory.py",
+      "blob": "8a614b00925f70df96bf45741b19c4a21e15032b"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_link_actual.py",
+      "blob": "f8411b68a7a265ace690c6fe875fbb44d50c3aae"
+    }
+  ],
+  "scope": {
+    "source_owners": 33,
+    "source_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers": 0,
+    "terrain_documents": 33,
+    "ordered_entries": 196,
+    "texture_targets": 13,
+    "selected_multimip_targets": 6,
+    "selected_lower_levels": 45,
+    "inventory_max_bytes": 8589934592,
+    "inventory_max_files": 100000,
+    "inventory_max_semantic_candidate_file_bytes": 134217728
+  },
+  "decision": "Run a bounded CPU-only actual export to calculate exact selected detail link multiplicity and in-memory reversible type token plan; inventory all bounded exported Assets bytes for six selected GUIDs. Distinguish structurally verified detail offsets, owning meta definitions, lexical other PPtr candidates, unknown/oversized occurrences. Do not edit export files or infer complete source/runtime closure. Fresh export required because prior aggregate artifacts intentionally contain no raw bytes.",
+  "limitations": "New controls and actual source inventory not yet observed. No original TerrainData loaded into Unity, no native substitution applied, no proof of other consumers outside bounded exported Assets, and no production integration. If byte budget or structure admission fails, report partial/inconclusive without changing original assets.",
+  "next": "Observe new actual inventory and fix source-free defects if needed. Use exact selected link counts and other candidate/unresolved consumer findings to scope a private Unity TerrainData reference transaction, with uncorrected type observation, exact selected type correction only if necessary and full rollback. Inventory additional source consumers before production conversion; no general GUID or type replacement.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "full_dependency_closure_proven": false,
+  "original_terrain_texture_links_loaded": false,
+  "XAPK": false
+}

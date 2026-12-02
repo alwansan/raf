@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_TERRAINDATA_NATIVE_LINK_FIXTURE_NO_GAME_INPUT",
+  "head": "f186a30d84fbae5fce90ad8c66ad97878723134b",
+  "run": 46992315146,
+  "job": 143862323670,
+  "conclusion": "success",
+  "authored_pins": 15,
+  "controls_passed": 30,
+  "retained_scope_passed": true,
+  "runner_guard": {
+    "run": 46992315075,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46992315111,
+    "conclusion": "success"
+  },
+  "observed_marker": "GT_DETAIL_NATIVE_LINK_FIXTURE_PASS NO_GAME_INPUT NO_UNITY",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
