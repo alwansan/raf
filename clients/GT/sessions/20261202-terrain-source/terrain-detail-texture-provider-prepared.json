@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_TEXTURE_CANDIDATE_HEADERS_CI_PENDING",
+  "starting_head": "42a921506bc804be58333daa92db1c05dc175d75",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-texture-provider.yml",
+  "prior_workflow_template_blob": "12c4ed55b49d4c590e660bb45b42af9f64fc6d29",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "retained_plan_guard": {
+    "head": "42a921506bc804be58333daa92db1c05dc175d75",
+    "run": 46954717251,
+    "job": 143725627160,
+    "conclusion": "success",
+    "tests_passed": 11
+  },
+  "new_pins": [
+    {
+      "path": "tools/gt_terrain_detail_texture_provider/audit.py",
+      "sha": "4b423634bd1f0038a4b7ba587002b1d93e36c6fc"
+    },
+    {
+      "path": "tools/gt_terrain_detail_texture_provider/test_audit.py",
+      "sha": "dde4516a69f6024ac9dfba785dc8aed2a620dd45"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-source-scope-actual-46953079273.json",
+      "sha": "e0f50156ac2f94fea2f14a1771d52019d45f04c0"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-next-scope.json",
+      "sha": "c21c8add3012986c0dfac4fc83b5d7d0fb6afa5d"
+    }
+  ],
+  "planned_authored_and_receipt_pins": 56,
+  "planned_public_pins": 3,
+  "local_tests": {
+    "command": "python -B -m unittest -v",
+    "passed": 5,
+    "failed": 0,
+    "tested_blobs_match": true,
+    "scope": "Synthetic pending target population and class/path identity partition, 6 invalid reference mutations and 4 invalid count cases; no original reader executed locally."
+  },
+  "planned_source": {
+    "prior_plain_owners": 32,
+    "additional_split_owner": "resources.assets",
+    "additional_chunks": 3,
+    "additional_bytes": 111533516,
+    "total_serialized_owners": 33,
+    "total_serialized_bytes": 344782252,
+    "stream_providers_admitted": 0,
+    "prior_texture_links": 196,
+    "remaining_candidate_links": 15,
+    "remaining_distinct_candidate_targets": 3
+  },
+  "limitations": "Original execution not observed. Rehydrate private reference identity using the previously accepted reader and require exact aggregate equality before inspecting only three candidate headers. Exact split provider hash and original input fingerprints checked by retained helpers. Basename external provider identity remains unproven independently; no texture byte, descriptor, stream, export, Unity/device or production claim.",
+  "actual_additional_provider_read": false,
+  "actual_export": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
