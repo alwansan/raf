@@ -1,0 +1,29 @@
+name: RAFT isolated CPU BC decode to GLES3 RGBA8
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-bc-decode.yml'
+      - 'qa/bc_decode_probe.c'
+      - 'qa/bc_decode_probe.sh'
+permissions:
+  contents: read
+jobs:
+  bc-decode:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Decode authored BC bytes and render decoded RGBA8
+        run: bash qa/bc_decode_probe.sh
+      - name: Upload synthetic diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-bc-decode-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
