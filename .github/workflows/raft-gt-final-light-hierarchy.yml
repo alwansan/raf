@@ -1,0 +1,97 @@
+name: GT G6 final 31 original Light hierarchies within levels 6-39 (READ ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-final-light-hierarchy.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-final-light-hierarchy
+  cancel-in-progress: false
+jobs:
+  source-hierarchy:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only exact audit and synthetic test files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_final_light_hierarchy/audit.py
+            /tools/gt_final_light_hierarchy/test_audit.py
+            /tools/gt_remaining_light_hierarchy/audit.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /tools/gt_original_light_hierarchy/test_audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_remaining_scene_lighting/pins.json
+      - name: Verify seven code and metadata pins before source checkout
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_remaining_light_hierarchy/audit.py)" = 0ac65827c2d0c7afda95293a3f80dcc4734cc7b2
+          test "$(git hash-object tools/gt_final_light_hierarchy/audit.py)" = 67c1079f5ca4527f541fa8dea2d491c11632ed99
+          test "$(git hash-object tools/gt_final_light_hierarchy/test_audit.py)" = 3e22ed416d072b42236be08e951b53f5baa2f832
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object tools/gt_original_light_hierarchy/test_audit.py)" = 0f293d259af54c55d725b68d6babe3170a719dd6
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_remaining_scene_lighting/pins.json)" = 5113b42905333c70e7ba2c1aa2cdfc4b0f7f39c1
+          python3 -B -m unittest discover -s tools/gt_final_light_hierarchy -p test_audit.py -v
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 2097152
+          python3 -m venv "$RUNNER_TEMP/gt-final-light-cohort-python"
+          "$RUNNER_TEMP/gt-final-light-cohort-python/bin/python" -m pip install --disable-pip-version-check UnityPy==1.23.0
+      - name: Read only fifteen remaining selected original scenes at fixed ZIP2 pin
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-final-light-cohort-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level6
+            /Raft/Raft_Data/level8
+            /Raft/Raft_Data/level9
+            /Raft/Raft_Data/level10
+            /Raft/Raft_Data/level12
+            /Raft/Raft_Data/level25
+            /Raft/Raft_Data/level26
+            /Raft/Raft_Data/level27
+            /Raft/Raft_Data/level28
+            /Raft/Raft_Data/level31
+            /Raft/Raft_Data/level32
+            /Raft/Raft_Data/level33
+            /Raft/Raft_Data/level34/part-00000
+            /Raft/Raft_Data/level34/part-00001
+            /Raft/Raft_Data/level37
+            /Raft/Raft_Data/level39
+      - name: Authenticate exact original bytes and classify only the 31 remaining Light hierarchies
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-final-light-cohort-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C .gt-final-light-cohort-source hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          mkdir -p "$RUNNER_TEMP/gt-final-light-cohort-results"
+          "$RUNNER_TEMP/gt-final-light-cohort-python/bin/python" -B -m tools.gt_final_light_hierarchy.audit --source .gt-final-light-cohort-source --pins tools/gt_remaining_scene_lighting/pins.json --output "$RUNNER_TEMP/gt-final-light-cohort-results/aggregate.json"
+      - name: Upload aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-final-light-hierarchy-aggregate
+          path: ${{ runner.temp }}/gt-final-light-cohort-results/aggregate.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean disposable source checkout
+        if: always()
+        run: |
+          if test -d .gt-final-light-cohort-source/.git; then rm -rf .gt-final-light-cohort-source; fi
