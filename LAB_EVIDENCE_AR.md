@@ -209,3 +209,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46836072120/job143304718618](https://github.com/alwansan/raf/actions/runs/46836072120/job/143304718618) SUCCESS: 12/12 graphics cases،192/192 pixels،96/96 BC/RGBA pairs max_error0، Smoke7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
 - model scale(-1,0.5,2) وinverse-transpose/handedness/tangent، indexed BC3/RGBA8،12×16 cases و6×16 pairs، JS separation ناجح، Vulkan pending؛ لا original hierarchy أو هاتف.
+
+
+## Reflected nonuniform BC3 PASS وVulkan shadow
+
+- [46837530945/job143309567102](https://github.com/alwansan/raf/actions/runs/46837530945/job/143309567102) SUCCESS:12/12 cases،192/192 pixels،96/96 BC/RGBA pairs max_error0،Smoke7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة؛ الدفعة المؤلفة مكتملة ضمن حدودها.
+- Vulkan shadow depth writer D16/D32، actual compare sampler و4 taps مقابل manual PCF، 6 depth images و14×16 cases؛ الحساب المستقل ناجح، التنفيذ معلق. لا ظل أصلي أو هاتف، لا تعديل GT.

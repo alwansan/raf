@@ -21,10 +21,11 @@
 | [46833268046](https://github.com/alwansan/raf/actions/runs/46833268046/job/143295350097) | Android Vulkan Lavapipe | BC3/RGBA8 UNORM/SRGB، 10/10 cases و160/160 samples، 80/80 BC/RGBA parity max_error0، 64/64 alpha pairs، raw160/160 |
 | [46834648328](https://github.com/alwansan/raf/actions/runs/46834648328/job/143299977217) | Android Vulkan Lavapipe | direct BC3 AG normal/light، 12/12 cases و192/192 observations، 96/96 BC/RGBA pairs max_error0، raw160/160 |
 | [46836072120](https://github.com/alwansan/raf/actions/runs/46836072120/job/143304718618) | Android Vulkan Lavapipe | indexed BC3 tangent mesh، 12/12 cases و192/192 pixels،96/96 BC/RGBA pairs، max_error0 |
+| [46837530945](https://github.com/alwansan/raf/actions/runs/46837530945/job/143309567102) | Android Vulkan Lavapipe | reflected nonuniform BC3 mesh،12/12 cases،192/192 pixels،96/96 BC/RGBA pairs،max_error0 |
 
 المقارنة الحاسمة بين 46825319114 و46827847902: emulator37.3.10.0 build16970787، host/guest executable SHA256 `6d6753a0be1c777348d56d391f7e1a3119b0a1405e27877109df1c84f8109708`، SPIR-V `df3d1034aa5b744f4a193a4642cd30260aa5173389658d2fd40b64255167bb55`، raw224 مطابق. فقط اختلاف البيئة/backend مثبت عملياً، لا تحديد وظيفة driver المعيبة.
 
 اختبار الجسيمات: texture BC3 alpha0/85/170/255 على خلفية30,60,90,255. Normal/restored black_rgb=0، no-blend وforced opaque ينتجان4 black/16 لكل صيغة، مع 12/16 اختلافاً عن baseline. Wrong layer/mip16/16. لا استنتاج أن Fire34 الأصلي يملك الحالة نفسها.
 
-## الخطوة المفتوحة
-Reflected nonuniform scale: indexed mesh BC3/RGBA8، model diagonal(-1,0.5,2) يغير مواضع المجسم والـTangent والـNormal inverse-transpose وإشارة determinant. 6 حالات لكل format، ضوابط wrong normal matrix/ignored reflection/untransformed tangent/no draw/restored. الحساب المستقل تحقق؛ التنفيذ معلق. لا سلسلة hierarchy كاملة أو Unity أو أصول اللعبة أو هاتف. راجع README وLAB_EVIDENCE_AR.md؛ artifact digests من metadata وليس ZIP مفكوكاً.
+## نهاية الدفعة BC الحالية
+Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC3، array/mip/filter/sRGB/alpha/normal/tangent/reflected nonuniform transform في fixtures المؤلفة فقط. لا إعادة ناجح بلا سؤال سببي، لا إثبات Unity أو أصول أو native ARM64. انتقل المختبر إلى depth/shadow Vulkan، وهو مسار مستقل لا شرط لإكمال GT. راجع README وLAB_EVIDENCE_AR.md؛ artifact digests من metadata وليس ZIP مفكوكاً.

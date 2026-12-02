@@ -1,0 +1,21 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2D rawDepth;
+layout(set=0,binding=1) uniform sampler2DShadow compareDepth;
+layout(std430,set=0,binding=2) buffer Result {uvec4 pixels[16];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    float refDepth=p.mode==2u?0.125:0.5;
+    float nearestValue=0.0,pcf=0.0,manual=0.0;
+    for(int dy=0;dy<2;dy++)for(int dx=0;dx<2;dx++){
+        ivec2 t=min(xy+ivec2(dx,dy),ivec2(3));
+        float d=texelFetch(rawDepth,t,0).r;
+        float s=textureLod(compareDepth,vec3((vec2(t)+0.5)/4.0,refDepth),0.0);
+        if(dx==0&&dy==0)nearestValue=s;
+        pcf+=s*0.25;manual+=(refDepth<=d?0.25:0.0);
+    }
+    if(p.mode==4u)pcf=nearestValue;
+    vec4 v=vec4(texelFetch(rawDepth,xy,0).r,nearestValue,pcf,manual);
+    result.pixels[xy.y*4+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
