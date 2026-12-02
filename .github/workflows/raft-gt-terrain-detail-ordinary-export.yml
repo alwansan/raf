@@ -147,6 +147,9 @@ jobs:
             /scripts/w1_stage_zip2_owners.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_rejection_diagnosis.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46980748493.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json
       - name: Verify exact pins and run new source-free controls before original checkout
@@ -277,17 +280,21 @@ jobs:
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_export_identity.py')" = '2bc519da042afa3bd9e242cad18cb0b6277d55e5' || { echo 'GT_DETAIL_ORDINARY_PIN_122_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '39dbd0a079385d9c4d94acb28a1459472264eda9' || { echo 'GT_DETAIL_ORDINARY_PIN_123_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py')" = '2eb7f56f9377ff1a46f258edf36a0d8fb7ea86c2' || { echo 'GT_DETAIL_ORDINARY_PIN_124_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = '9305ef429b83b145bf0e7c4b47231d776e606d9d' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = '85be9d566769a1b312cec63da87c50df39300e7a' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py')" = 'c31a622d16eb515d2c419c627626570bd0d53fb0' || { echo 'GT_DETAIL_ORDINARY_PIN_126_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json')" = '14924c958e2f9a5e12f21a2b86d55f06657900bb' || { echo 'GT_DETAIL_ORDINARY_PIN_127_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json')" = '8b76f0f0def5c1a3d90f19489a16b97272ae51b4' || { echo 'GT_DETAIL_ORDINARY_PIN_128_FAILED'; exit 1; }
-          echo "GT_DETAIL_ORDINARY_PINS_PASS=128"
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py')" = 'a74971d04d30fb2adb236ce6ec677ab2b1ff475a' || { echo 'GT_DETAIL_ORDINARY_PIN_129_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_rejection_diagnosis.py')" = 'dcb07054895772490d0ad6a3df07f267679117cd' || { echo 'GT_DETAIL_ORDINARY_PIN_130_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46980748493.json')" = '3c3b28e24ff65398231ad2a3dc57e6f73a80dc9b' || { echo 'GT_DETAIL_ORDINARY_PIN_131_FAILED'; exit 1; }
+          echo "GT_DETAIL_ORDINARY_PINS_PASS=131"
           mkdir "$RUNNER_TEMP/gt-detail-ordinary-private" "$RUNNER_TEMP/gt-detail-ordinary-safe"
           python3 -m venv "$RUNNER_TEMP/gt-detail-ordinary-python"
           py="$RUNNER_TEMP/gt-detail-ordinary-python/bin/python"
           "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
           export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_actual_adapter.py' -v
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_rejection_diagnosis.py' -k test_diagnostic -v
           "$py" -B - <<'PY'
           from detail_actual_adapter import plan
           p=plan()

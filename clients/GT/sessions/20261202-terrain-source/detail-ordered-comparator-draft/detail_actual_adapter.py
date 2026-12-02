@@ -233,6 +233,8 @@ def compare(args):
         native=dict(native_or_image_comparison_states={'trace_mapping_unproven':13},
                     weighted_comparison_states={'trace_mapping_unproven':196},native_descriptor_field_states={},
                     native_mip_order_independently_proven=False)
+    from detail_rejection_diagnosis import diagnose
+    diagnostics=diagnose(docs,targets,tr,w1,b02,args.project)
     verify_original(args.source,p[5]);verify_staged(args.destination,p[5])
     ok=q['status']=='SCOPED_NORMALIZED_FIXTURE_EQUAL'
     # Even a complete normalized join is not complete texture payload recovery.
@@ -241,6 +243,7 @@ def compare(args):
                 source_documents=33,source_empty_documents=6,source_entries=196,source_targets=13,
                 stream_providers_admitted=0,retained_layout_reproduced=True,
                 ordered_detail_candidate_values_equal=ok,comparison=q,native_comparison=native,
+                rejection_diagnostics=diagnostics,
                 **FLAGS)
 
 
