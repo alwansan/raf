@@ -113,3 +113,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46815135654/job 143234773255](https://github.com/alwansan/raf/actions/runs/46815135654/job/143234773255) SUCCESS: 7×16 raw و7×16 shadow مطابقان، max_raw_error=0؛ ضوابط ترتيب/overwrite/missing/clear/compare ثبتت. Smoke46815135570 كان6/7 والفيديو جارياً.
 - اختبار Depth Copy مؤلف: نسخ depth blit بين أهداف مستقلة واختبار تغير المصدر/نسخ جزئي ومصدر خاطئ/استعادة؛9×16 بكسلاً، مرجع الحساب ناجح، التنفيذ معلق. ليس شيدر Unity الأصلي. تفاصيل README.
+
+
+## Depth Copy ومرحلة Cubemap
+
+- [46816513674/job 143239373958](https://github.com/alwansan/raf/actions/runs/46816513674/job/143239373958) SUCCESS: ثلاث تكستشرات عمق منفصلة،9×16 raw pixel checks، max_error=0، استقلال الوجهة بعد تغيير المصدر. Smoke46815135570 و46816513647 نجحا7/7. لا تنفيذ شيدر RAFT الأصلي.
+- Cubemap مؤلف 6 أوجه ×3 Mip و54 عينة صحيحة مخططة، ضوابط swap/mirror/mip=8/24/24، استعادة24. الحساب تحقق، التنفيذ الفعلي معلق. لا أصل السماء أو اختبار الهاتف. تفاصيل README.
