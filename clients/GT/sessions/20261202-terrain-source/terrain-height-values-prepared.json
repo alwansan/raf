@@ -1,0 +1,45 @@
+{
+  "status": "PREPARED_SCOPED_TERRAINDATA_HEIGHT_VALUES_CI_PENDING",
+  "starting_head": "316a2559511b8b21701924f27ca93155cbc95bf9",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "alpha_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json",
+  "alpha_actual_receipt_blob": "7120030ff06e8155d6c004029d7b5c941b5ba3bd",
+  "selected_serialized_owners": 32,
+  "selected_serialized_bytes": 233248736,
+  "terrain_data_objects": 33,
+  "stream_providers_admitted": 0,
+  "planned_height_array_comparisons": 33,
+  "planned_resolution_values": 33,
+  "planned_scale_float32_values": 99,
+  "planned_code_and_receipt_pins": 91,
+  "planned_public_reference_pins": 13,
+  "planned_retained_controls": 43,
+  "planned_new_controls": 7,
+  "workflow": ".github/workflows/raft-gt-terrain-height-values.yml",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json": "7120030ff06e8155d6c004029d7b5c941b5ba3bd",
+    "tools/gt_terrain_height_values/audit.py": "153a4958d24044834835f4cfb9057df871ca8320",
+    "tools/gt_terrain_height_values/test_audit.py": "0c2ce454f86ec403b5415cb5d5e6052a01d53c15",
+    ".github/workflows/raft-gt-terrain-height-values.yml": "6ee531142ba38f45af59c5b2b7b0cf689a43264a"
+  },
+  "additional_public_reference": {
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "files": {
+      "Source/AssetRipper.Export.Modules.Models/GlbTerrainBuilder.cs": "004d1dd1031aa6d86c04794c3454436ed23d9bc3",
+      "Source/AssetRipper.Export.Modules.Textures/TerrainHeatmap.cs": "0e048a6e4d76511df24b19c080432e7286d7921e",
+      "Source/AssetRipper.SourceGenerated.Extensions/HeightmapExtensions.cs": "3f3afffd6046eff6b323d68b5306a5cce8f2cdfe"
+    },
+    "scope": "Public readers explicitly use AssetList<short> and resolution dimensions; existing pinned YAML walker and reverse hex writer encode short as two little-endian bytes. Require actual signed source values, exact resolution-square cardinality, native mapped class156 documents, byte length and SHA256 of original sample order, exact resolution, finite IEEE float32 axis scale; unfamiliar actual representation fails closed."
+  },
+  "structural_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "scope": "New geometry comparison, not replay of successful alpha payload. Same exact32 serialized owners and exporter, zero streams; no alpha payload comparison in new actual run. Compare 33 native TerrainData arrays, 33 resolution values and99 scale components. Private per-object hashes and data only, fixed aggregate states and counts published. No holes, detail, layer list, full TerrainData or Unity/device parity.",
+  "original_read": false,
+  "actual_export": false,
+  "scoped_height_samples_resolution_scale_equal": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

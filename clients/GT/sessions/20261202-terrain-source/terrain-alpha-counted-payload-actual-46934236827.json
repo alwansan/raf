@@ -1,0 +1,106 @@
+{
+  "status": "PASS_SCOPED_ALPHA_SERIALIZED_PAYLOAD_AND_METADATA",
+  "head": "316a2559511b8b21701924f27ca93155cbc95bf9",
+  "run": 46934236827,
+  "job": 143651354338,
+  "plan_run": 46934236825,
+  "runner_run": 46934236828,
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 88,
+  "public_reference_pins_verified": 10,
+  "retained_controls_passed": 35,
+  "new_controls_passed": 8,
+  "disk_precheck_passed": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978947,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "device": false,
+    "full_dependency_closure_proven": false,
+    "full_texture_metadata_verified": false,
+    "height_payload_verified": false,
+    "integer_field_states": {
+      "m_CompleteImageSize": {
+        "integer_equal": 66
+      },
+      "m_Height": {
+        "integer_equal": 66
+      },
+      "m_ImageCount": {
+        "integer_equal": 66
+      },
+      "m_MipCount": {
+        "integer_equal": 66
+      },
+      "m_TextureFormat": {
+        "integer_equal": 66
+      },
+      "m_Width": {
+        "integer_equal": 66
+      }
+    },
+    "integer_observations_equal": 396,
+    "native_alpha_documents_compared": 66,
+    "payload_states": {
+      "serialized_bytes_sha256_equal": 66
+    },
+    "prior_binding_recheck": {
+      "alpha_link_states": {
+        "same_file_local_equal": 66
+      },
+      "distinct_alpha_targets_mapped": 66,
+      "native_alpha_texture_documents_verified": 66,
+      "ordered_alpha_links_equal": 66,
+      "ordered_alpha_links_observed": 66,
+      "terrain_documents_compared": 33
+    },
+    "production_integration": false,
+    "representation_states": {
+      "counted_hex_length_verified": 66
+    },
+    "scoped_serialized_alpha_payload_and_metadata_equal": true,
+    "serialized_alpha_payloads_equal": 66,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "PASS_SCOPED_ALPHA_SERIALIZED_PAYLOAD_AND_METADATA",
+    "stream_providers_admitted": 0,
+    "strict_prior_payload_acceptance_unchanged": true,
+    "terrain_data_payload_verified": false,
+    "texture_pixel_decode_verified": false,
+    "verified_export_input_bytes": 233248736
+  },
+  "artifact": {
+    "id": 15635397256,
+    "provider_digest": "sha256:462930adf2a41afc055138bf484346b9dda7f4dda221fcb427647d898d6e040c",
+    "size_in_bytes": 1300,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 14,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
