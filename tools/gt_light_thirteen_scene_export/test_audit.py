@@ -1,4 +1,6 @@
 """Authored scene-cohort and cross-scene identity controls."""
+import hashlib
+import tempfile
 import unittest
 from pathlib import Path
 from tools.gt_light_thirteen_scene_export import audit as a, stage_trace
@@ -70,6 +72,36 @@ class Controls(unittest.TestCase):
             ):
                 with self.subTest(key=key, counts=counts, expected=expected):
                     self.assertIs(a.sparse_counter_matches(counts, key, expected), accepted)
+    def test_stage_tuple_contract(self):
+        # Use the actual shared stage implementation with synthetic bytes only.
+        data=b"authored fixture only"
+        digest=hashlib.sha256(data).hexdigest()
+        pins={"fixture":[len(data),digest,"unused-synthetic-blob"]}
+        expected=(len(data),digest)
+        self.assertTrue(all(type(v) is tuple and v==tuple(a.PINS[k.removeprefix("Raft_Data/")][:2])
+                            for k,v in a.stage_pins(a.PINS).items()))
+        self.assertEqual(len(a.stage_pins(a.PINS)),34)
+        self.assertEqual(sum(v[0] for v in a.stage_pins(a.PINS).values()),159292836)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"source"
+            src=root/"Raft"/"Raft_Data"/"fixture"
+            src.parent.mkdir(parents=True)
+            src.write_bytes(data)
+            (root/"RAFT_FILE_MANIFEST.tsv").write_text(
+                "kind\tbytes\tsha256\tmode\trelative_path_under_Raft\n"
+                f"plain\t{len(data)}\t{digest}\t100644\tRaft_Data/fixture\n",
+                encoding="utf8")
+            dest=Path(d)/"output"
+            mapped=a.stage_pins(pins)
+            self.assertEqual(mapped,{"Raft_Data/fixture":expected})
+            self.assertEqual(a.stage(root,dest,mapped)["verified_bytes"],len(data))
+            self.assertEqual((dest/"Raft_Data/fixture").read_bytes(),data)
+            self.assertTrue(a.stage(root,dest,mapped)["owners"][0]["cache_hit"])
+            src.write_bytes(b"authored fixture onlY")
+            bad=Path(d)/"bad"
+            with self.assertRaisesRegex(ValueError,"Reconstructed original SHA256 mismatch"):
+                a.stage(root,bad,mapped)
+            self.assertFalse((bad/"Raft_Data/fixture").exists())
     def test_history_and_capture_scope(self):
         a.history()
         self.assertEqual(len(a.SPECS),13)

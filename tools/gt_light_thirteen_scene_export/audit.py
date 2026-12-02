@@ -369,6 +369,9 @@ def verify_staged(destination):
         else:
             require(hash_file(path,size,blob)==digest,"staged_provider_pin")
 
+def stage_pins(pins):
+    return {"Raft_Data/"+k:(v[0],v[1]) for k,v in pins.items()}
+
 def authenticate(source,destination):
     history()
     require(check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip()==ZIP2_SHA,"source_commit")
@@ -378,7 +381,7 @@ def authenticate(source,destination):
     require({p.name for p in root.iterdir()}==set(PINS),"source_provider_population")
     for name,(size,digest,blob) in PINS.items():
         require(hash_file(root/name,size,blob)==digest,"source_file_hash")
-    result=stage(source,destination,{"Raft_Data/"+k:v[:2] for k,v in PINS.items()})
+    result=stage(source,destination,stage_pins(PINS))
     require(not result["lfs_used"] and len(result["owners"])==len(PINS)
             and result["verified_bytes"]==159292836,"source_stage")
     verify_staged(destination)
