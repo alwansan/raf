@@ -1,0 +1,63 @@
+{
+  "status": "PASS_AUTHENTICATED_OWNER_VERSION_AND_EXACT_PUBLIC_SCHEMA",
+  "head": "5758e0fa53d13548352209f9e4814c24876dae65",
+  "run": 46897991021,
+  "job": 143519498591,
+  "plan_run": 46897990588,
+  "runner_run": 46897990508,
+  "authored_pins_verified": 3,
+  "public_pins_verified": 7,
+  "source_free_controls_passed": 4,
+  "owner_headers": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "object_decode": false,
+    "owner_count": 3,
+    "owner_versions": {
+      "level0": "2021.3.45f2",
+      "level1": "2021.3.45f2",
+      "sharedassets0.assets": "2021.3.45f2"
+    },
+    "production_integration": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "AUTHENTICATED_OWNER_VERSION_HEADERS",
+    "verified_bytes": 121907052,
+    "verified_split_parts": 3
+  },
+  "public_schema": {
+    "status": "EXACT_PUBLIC_SCHEMA_MATRIX_OBSERVED",
+    "public_synthetic_only": true,
+    "exact_version_arguments": true,
+    "sampled_versions": 1,
+    "results": [
+      {
+        "version": "2021.3.45f2",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      }
+    ],
+    "original_source_read_by_schema_program": false,
+    "actual_export": false,
+    "same_export_mapping_proven": false,
+    "Unity_import_verified": false,
+    "production_integration": false,
+    "XAPK": false
+  },
+  "original_input_removed_before_schema_build": true,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

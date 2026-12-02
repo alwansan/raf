@@ -1,0 +1,41 @@
+{
+  "status": "SCOPED_REFLECTION_PROBE_EVIDENCE_ACCOUNTED_NOT_INTEGRATED",
+  "base_head": "5758e0fa53d13548352209f9e4814c24876dae65",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "owner_version": "2021.3.45f2",
+  "probes": 4,
+  "source_owners_censused": 82,
+  "owner_version_headers_authenticated": 3,
+  "inputs": [
+    {
+      "path": "clients/GT/sessions/20261202-reflection-probe-source/actual-46882002925.json",
+      "git_blob": "e54142b818b828c74633f335d6584fbf1e455f44"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-reflection-probe-source/actual-46892518692.json",
+      "git_blob": "b0964fda9ae75a1b3dd6aa348ebf5cf6675e2a0b"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-reflection-probe-source/exact-schema-actual-46897991021.json",
+      "git_blob": "03b77baec2a6cb98c4e91a23cd27a9e2b2567752"
+    }
+  ],
+  "partition": {
+    "strict_equal_or_absent_or_null": 92,
+    "independent_versioned_mask_bits_equal": 4,
+    "release_only_null_source_and_editor_field_absence_explained": 4,
+    "total_accounted_observations": 100,
+    "unexplained_field_observations_in_this_scope": 0,
+    "strict_original_contract_matched": false,
+    "release_baked_reference_roundtrip_proven": false,
+    "unity_import_verified": false,
+    "production_integration": false,
+    "device_pixels_proven": false,
+    "full_scene_provider_closure_proven": false,
+    "XAPK": false
+  },
+  "join_validation": "Direct in-session aggregate receipt validation; eight independent mutated receipt controls rejected; not a new CI run or new original read.",
+  "in_session_negative_controls_passed": 8,
+  "strict_contract_unchanged": true,
+  "next": "Retain distinct evidence partitions, no export replay. Unity isolated import and baked-reference release roundtrip remain unproven. Return to independent original resource recovery while no new admitted integration input exists."
+}
