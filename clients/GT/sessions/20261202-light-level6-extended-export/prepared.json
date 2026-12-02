@@ -1,0 +1,49 @@
+{
+  "status": "PREPARED_LEVEL6_EXTENDED_LIGHT_SOURCE_EXPORT_CI_PENDING",
+  "base_head": "883c1037d23470224b1a0300a734a2ca85b464d2",
+  "expected_levels": [
+    6
+  ],
+  "expected_lights": 7,
+  "expected_serialized_active": 5,
+  "expected_serialized_inactive": 2,
+  "fields_per_light": 16,
+  "required_fields_per_light": 10,
+  "optional_fields_per_light": 6,
+  "planned_field_observations": 112,
+  "planned_required_observations": 70,
+  "planned_optional_observations": 42,
+  "expected_cookie_observations": 7,
+  "prior_source_export": {
+    "run": 46824222659,
+    "job": 143265178575,
+    "blob": "4a82fb6dac2dc774249718197de9d1d2b2f63da2",
+    "mapped_objects": 116,
+    "checks": 424,
+    "source_files": 5,
+    "source_bytes": 11953117,
+    "split_parts": 0
+  },
+  "contract_blob": "eb441d381ba4e2c94463e3d8e6551232a828864d",
+  "contract_origin_blob": "51a8ebced89109039d92693bce4508677deb1be9",
+  "audit_blob": "b82921fd4ded953a0eaf43aab8bd1ec9022fa874",
+  "test_blob": "5c52bbf64c7115fade435403845f512a2072fc7a",
+  "workflow_blob": "a8a3266550cc802ffcd42168fa5d2da7bf3cfaef",
+  "planned_controls": 12,
+  "code_evidence_pins": 22,
+  "active_branch_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_extended_field_observations": 0,
+  "combined_same_export_hierarchies": 199,
+  "combined_extended_source_export_lights": 182,
+  "remaining_extended_before_new_result": 17,
+  "scope": "One bounded private CPU export of level6 with exact existing five-source pins, fresh same-instance identity and distinct extended scalar properties/cookie state. Adapt to level6 existing single-argument source_model and no-argument scope, require fresh base compare keys equal to pinned prior receipt; rehash every staged provider before and after. Exact scalar/cookie comparator retained. New tests/source bytes/export/fields not observed at preparation. Non-null cookie identity unresolved; no inferred defaults; no Unity/device/production/XAPK; all gates open."
+}
