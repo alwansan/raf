@@ -125,3 +125,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46817580526/job 143242978383](https://github.com/alwansan/raf/actions/runs/46817580526/job/143242978383) SUCCESS: 18 رفعاً،54/54 عينات صحيحة، swap/mirror/mip=8/24/24، restored24. Smoke46817580447 7/7. لا Skybox أصلي.
 - تجربة light hierarchy/UBO مؤلفة: 144B std140 و6 offsets، parent local-to-world، أعلام التمكين، range/type؛9×16، سبع حالات اختلاف مخططة16/16. CPU تحقق، GPU معلق. لا إضاءة RAFT الأصلية. تفاصيل README.
+
+
+## Light hierarchy/UBO ومرحلة Pass state
+
+- [46818828941/job 143247130298](https://github.com/alwansan/raf/actions/runs/46818828941/job/143247130298) SUCCESS: ستة offsets std140 و9×16 readbacks max_error=0؛ 7 حالات اختلاف16/16. Smoke46818828750 7/7. لا إثبات إضاءة RAFT الأصلية.
+- تجربة authored stencil/ColorMask مع نفس linked program في مرحلتين،7×16 لكل مرحلة؛ ضوابط المرجع16/8/8/8/8 في consumer وwriter leak8؛ مرجع CPU ناجح، التنفيذ معلق. لا إثبات TMP/Unity أو الهاتف. تفاصيل README.
