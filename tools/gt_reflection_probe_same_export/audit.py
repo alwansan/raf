@@ -282,6 +282,47 @@ def compare_pair(source, actual_probe, actual_go, probe_pointer, go_pointer):
     return result
 
 
+def export_rejection_shape(k, raw):
+    """Fixed schema categories only, never serialized field contents or unknown keys."""
+    if k in contract.NULL:
+        if not isinstance(raw, dict):
+            return "pointer_not_mapping"
+        keys = set(raw)
+        if keys == {"fileID"}:
+            return "local_pointer_nonzero" if type(raw["fileID"]) is int and raw["fileID"] != 0 else "local_pointer_type"
+        if keys == {"fileID", "guid", "type"}:
+            if type(raw["fileID"]) is not int or type(raw["guid"]) is not str or type(raw["type"]) is not int:
+                return "full_pointer_type"
+            return "full_pointer_zero_file_id" if raw["fileID"] == 0 else "full_pointer_nonzero_file_id"
+        return "pointer_other_members"
+    if k == "m_CullingMask":
+        if type(raw) is int:
+            return "mask_scalar_uint32" if 0 <= raw < (1 << 32) else "mask_scalar_out_of_range"
+        if isinstance(raw, dict):
+            return "mask_bits_rejected" if set(raw) == {"m_Bits"} else "mask_other_members"
+        return "mask_other_type"
+    if k in contract.VECTORS:
+        if not isinstance(raw, dict):
+            return "vector_not_mapping"
+        return "vector_components_rejected" if set(raw) == set(contract.VECTORS[k]) else "vector_other_members"
+    if k in contract.FLAGS:
+        return "flag_value_rejected" if type(raw) in (int, bool) else "flag_type_rejected"
+    if k in contract.INTS:
+        return "integer_range_rejected" if type(raw) is int else "integer_type_rejected"
+    if k in contract.FLOATS:
+        return "numeric_value_rejected" if type(raw) in (int, float) else "numeric_type_rejected"
+    return "unclassified_schema"
+
+
+def export_diagnostics(result, actual):
+    states = result["states"]
+    require(set(states) == set(contract.SCOPE), "diagnostic_field_scope")
+    require(dict(Counter(states.values())) == result["counts"], "diagnostic_field_partition")
+    shapes = {k: export_rejection_shape(k, actual.get(k)) for k in contract.SCOPE
+              if states[k] in ("export_schema_unknown", "export_null_unproven")}
+    return states, shapes
+
+
 def compare(x):
     report = {"status": "INCONCLUSIVE", "source_commit": b.ZIP2_SHA,
               "same_export_mapping_proven": False, "source_unchanged": False, "fields_unobserved": 100,
@@ -299,6 +340,8 @@ def compare(x):
         files = {}
         counts = Counter()
         by_owner = {k: Counter() for k in OWNERS}
+        by_field = {k: Counter() for k in contract.SCOPE}
+        by_shape = {k: Counter() for k in contract.SCOPE}
         admitted = failures = 0
         for (owner, ident), (gid, d) in rows.items():
             subphase = "document_lookup"
@@ -313,7 +356,12 @@ def compare(x):
                 go = a.doc_body(files[guid], 1, gp[1], "GameObject")
                 subphase = "reciprocity_and_fields"
                 item = compare_pair(d, probe, go, pp, gp)
+                field_states, rejected_shapes = export_diagnostics(item, probe)
                 counts.update(item["counts"])
+                for k, state in field_states.items():
+                    by_field[k][state] += 1
+                for k, shape in rejected_shapes.items():
+                    by_shape[k][shape] += 1
                 by_owner[owner].update(item["counts"])
                 admitted += 1
             except Exception:
@@ -323,12 +371,17 @@ def compare(x):
         b.verify_staged(x.destination, pins)
         check_original(x.source, pins)
         require(admitted + failures == 4 and sum(counts.values()) + 25 * failures == 100, "result_partition")
+        require(all(sum(v.values()) == admitted for v in by_field.values()), "diagnostic_population")
+        require(all(sum(by_shape[k].values()) == by_field[k]["export_schema_unknown"] + by_field[k]["export_null_unproven"]
+                    for k in contract.SCOPE), "diagnostic_shape_partition")
         ok = admitted == 4 and counts == {"equal": 84, "absence_equal": 8, "null_equal": 8}
         report.update(status=PASS if ok else "PARTIAL_REFLECTION_PROBE_SAME_EXPORT",
                       source_unchanged=True, same_export_mapping_proven=admitted == 4,
                       typed_reciprocal_probes=admitted, unresolved_probes=failures,
                       field_states=dict(counts), fields_unobserved=25 * failures,
-                      owner_aggregates={k: dict(v) for k, v in by_owner.items()})
+                      owner_aggregates={k: dict(v) for k, v in by_owner.items()},
+                      field_aggregates={k: dict(v) for k, v in by_field.items()},
+                      rejected_export_shapes={k: dict(v) for k, v in by_shape.items() if v})
     except Exception:
         report.update(phase=phase, reason="unclassified_error")
     return report

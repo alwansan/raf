@@ -112,8 +112,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/actual-46882002925.json)" = e54142b818b828c74633f335d6584fbf1e455f44
           test "$(git hash-object tools/gt_reflection_probe_export_contract/contract.py)" = 57c831fbbdb0f35a8593dea944c8e17b6fc566c0
           test "$(git hash-object tools/gt_reflection_probe_export_contract/test_contract.py)" = d2bd7d86c065fec4b8014495de6199fcf0d3ec5c
-          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = b0be828a05fe4870f1477ef74314b4cd3fb0da71
-          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = a9ff23ad44cced806ab20a6aafe9e53516290706
+          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = 88cbac84aa913bfc988d00995b50bccdd0916d64
+          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = e4e952906f99606e720c74dff9b419fabd6eac9e
           echo "GT_CODE_PINS_VERIFIED=42"
           mkdir "$RUNNER_TEMP/gt-reflection-probe-same-export-safe" "$RUNNER_TEMP/gt-reflection-probe-same-export-private"
           python3 -m venv "$RUNNER_TEMP/gt-reflection-probe-same-export-py"

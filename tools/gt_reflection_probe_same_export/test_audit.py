@@ -205,6 +205,52 @@ class TestProbeExport(unittest.TestCase):
         self.assertEqual(r["phase"], "original_authentication")
         self.assertFalse(r["source_unchanged"])
 
+    def test_export_pointer_shape_diagnostics(self):
+        cases = [
+            ({"fileID": 3}, "local_pointer_nonzero"),
+            ({"fileID": False}, "local_pointer_type"),
+            ({"fileID": 0, "guid": "private-sentinel", "type": 2}, "full_pointer_zero_file_id"),
+            ({"fileID": 3, "guid": "private-sentinel", "type": 2}, "full_pointer_nonzero_file_id"),
+            ({"fileID": 0, "guid": 3, "type": 2}, "full_pointer_type"),
+            ({"private-sentinel": 3}, "pointer_other_members"),
+            (None, "pointer_not_mapping"),
+        ]
+        for raw, expected in cases:
+            self.assertEqual(a.export_rejection_shape("m_BakedTexture", raw), expected)
+
+    def test_export_value_shape_diagnostics(self):
+        cases = [
+            ("m_CullingMask", 4294967295, "mask_scalar_uint32"),
+            ("m_CullingMask", -1, "mask_scalar_out_of_range"),
+            ("m_CullingMask", {"m_Bits": "private-sentinel"}, "mask_bits_rejected"),
+            ("m_BoxSize", {"private-sentinel": 5}, "vector_other_members"),
+            ("m_HDR", 3, "flag_value_rejected"),
+            ("m_Mode", "private-sentinel", "integer_type_rejected"),
+            ("m_NearClip", float("nan"), "numeric_value_rejected"),
+        ]
+        for key, raw, expected in cases:
+            self.assertEqual(a.export_rejection_shape(key, raw), expected)
+
+    def test_export_diagnostics_partition_does_not_admit_rejected_shapes(self):
+        d = sources()[("level0", 1)][1]
+        actual = copy.deepcopy(d)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        actual["m_CustomBakedTexture"] = {"fileID": 0, "guid": "private-sentinel", "type": 2}
+        actual["m_CullingMask"] = 4294967295
+        result = c.compare(d, actual)
+        states, shapes = a.export_diagnostics(result, actual)
+        self.assertEqual(len(states), 25)
+        self.assertEqual(result["counts"], {"equal": 20, "absence_equal": 2, "null_equal": 1,
+                                             "export_schema_unknown": 1, "export_null_unproven": 1})
+        self.assertEqual(shapes, {"m_CullingMask": "mask_scalar_uint32",
+                                  "m_CustomBakedTexture": "full_pointer_zero_file_id"})
+        self.assertFalse(result["field_contract_matched"])
+        self.assertNotIn("private-sentinel", str((states, shapes)))
+        wrong = copy.deepcopy(result)
+        wrong["counts"]["equal"] += 1
+        with self.assertRaisesRegex(a.a.Rejected, "diagnostic_field_partition"):
+            a.export_diagnostics(wrong, actual)
+
     def test_trace(self):
         text = a.render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()).decode()
         self.assertIn("asset.ClassID is not (1 or 215)", text)

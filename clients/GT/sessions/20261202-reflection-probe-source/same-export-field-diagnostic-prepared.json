@@ -1,0 +1,25 @@
+{
+  "status": "PREPARED_EXPORT_FIELD_SHAPE_DIAGNOSTIC_CI_PENDING",
+  "prior_actual": "clients/GT/sessions/20261202-reflection-probe-source/actual-46888719291.json",
+  "base_head": "878922182f001a98e2f126f7568b41ba49ad3f44",
+  "diagnostic": "Add exact contract-field aggregate states and fixed allowlisted shape categories only for export_schema_unknown/export_null_unproven, with per-field and shape population partitions. No field normalization, alias, raw value, GUID, ID or path report. Same strict contract, prior evidence, selected source and exporter.",
+  "planned_code_pins": 42,
+  "planned_controls": 29,
+  "local_isolated_shape_tests_passed": 3,
+  "local_full_suite_run": false,
+  "synthetic_categories_not_actual_evidence": true,
+  "planned_source_providers": 15,
+  "planned_source_bytes": 167041702,
+  "planned_probe_fields": 100,
+  "code_blobs": {
+    "tools/gt_reflection_probe_same_export/audit.py": "88cbac84aa913bfc988d00995b50bccdd0916d64",
+    "tools/gt_reflection_probe_same_export/test_audit.py": "e4e952906f99606e720c74dff9b419fabd6eac9e"
+  },
+  "workflow_blob": "7e8304bd34af5e162d59b023d8480d5028c36c3c",
+  "strict_acceptance_unchanged": true,
+  "actual_new_diagnostic_observed": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
