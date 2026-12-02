@@ -1,0 +1,54 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_NATIVE_MIP_UNITY_ABA_AFTER_FIXTURE_PASS",
+  "starting_head": "363545b969d7a639b6ae08a3a656b835247160bf",
+  "fixture": {
+    "run": 46989266400,
+    "job": 143851438337,
+    "controls_passed": 12,
+    "conclusion": "success",
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-fixture-actual-46989266400.json",
+    "blob": "dd28b97a8054da90ea49a3703bb85cd770680750"
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-lower-mip-unity.yml",
+    "blob": "6a0b2069dc0a6a24e1862f7a6591e9fca56ce281",
+    "authored_pins": 157,
+    "public_pins": 29,
+    "source_free_controls_planned": 60,
+    "new_admission_controls": 8,
+    "existing_license_environment": "UNITY_LICENSE",
+    "existing_private_editor_wrapper": true,
+    "licensed_preflight_before_original_checkout": true,
+    "source_paths": 35
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/detail_mip_actual.py",
+      "blob": "94f69e1846ef20f9bcc7c8e038a67fbb4a130a91"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/test_detail_mip_actual.py",
+      "blob": "fcd831e5666607e2d44b5d54b8c298eb87289f27"
+    }
+  ],
+  "scope": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers": 0,
+    "source_chains": 6,
+    "lower_levels": 45,
+    "lower_bytes": 82080,
+    "calibration_texels_planned": 277,
+    "all_lower_coordinates_planned": true,
+    "protected_export_files": 12
+  },
+  "decision": "Recreate ordinary same-instance export only because prior safe receipts deliberately omit actual bytes. Admit exact six whole BC3 chains and their source sampler, compare PNG imports and temporarily persisted native assets using explicit Load; restore PNG/meta bytes and GPU observations. No original TerrainData, material or shader import. Keep existing approved license/environment and signed editor-image checks; stop on missing license or failed preflight, no alternative path around policy.",
+  "limitations": "New source-free admission tests and actual Unity job not observed yet. GPU comparison tolerance 3/255; raw compressed byte SHA equality distinct. No actual lower-mip parity, no proof of original runtime mip order, original TerrainData texture link consumption or production integration.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "all_mip_export_parity_verified": false,
+  "XAPK": false
+}

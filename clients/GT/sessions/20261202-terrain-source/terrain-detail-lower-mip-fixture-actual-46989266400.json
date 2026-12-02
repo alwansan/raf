@@ -1,0 +1,26 @@
+{
+  "status": "PASS_DETAIL_LOWER_MIP_ORACLE_FIXTURE_NO_GAME_INPUT",
+  "head": "363545b969d7a639b6ae08a3a656b835247160bf",
+  "run": 46989266400,
+  "job": 143851438337,
+  "conclusion": "success",
+  "authored_pins": 10,
+  "controls_passed": 12,
+  "retained_scope_passed": true,
+  "runner_guard": {
+    "run": 46989266154,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46989266264,
+    "conclusion": "success"
+  },
+  "observed_marker": "GT_DETAIL_MIP_ORACLE_FIXTURE_PASS NO_GAME_INPUT NO_UNITY",
+  "original_source_read": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "all_mip_export_parity_verified": false,
+  "XAPK": false,
+  "limitations": "Python oracle, exact C# text adaptation and authored fixture only; no compiled editor execution, actual source mip comparison, or native transaction."
+}
