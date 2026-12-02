@@ -71,3 +71,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [Smoke 46806423462](https://github.com/alwansan/raf/actions/runs/46806423462) و[46807362475](https://github.com/alwansan/raf/actions/runs/46807362475) نجحا 7/7 دون ARM64 أصلي. [Mip 46807362529/job 143208638562](https://github.com/alwansan/raf/actions/runs/46807362529/job/143208638562) نجح فعلياً: GLES3 SwiftShader، RGB8/RGBA8 بأبعاد 7×5 و3×2 و1×1، 42 بكسلاً مطابقة، 3 ضوابط رفض 6/6 لكل منها، استعادة 6/6. لا يدعي توافق هاتف أو أصل لعبة. تفاصيل البصمات في README.
 - تجربة UV للمجسم المفهرس: 16 بكسلاً، offset/normalization/index count وضوابط رفض 16/15/8؛ التنفيذ الفعلي معلق. اختبار مستقل لبيانات مؤلفة، لا يدعي إصلاح المجسمات البيضاء.
+
+
+## تحقق UV ومرحلة Alpha
+
+- [Mesh UV 46807951916/job 143210605401](https://github.com/alwansan/raf/actions/runs/46807951916/job/143210605401) SUCCESS: GLES3، 16/16 normal/restored، ضوابط offset=16، normalization=15، index count=8 مخالفة للناتج الصحيح، كل نتيجة ضابط تطابق المرجع. بيانات اصطناعية فقط.
+- اختبار GLES3 array/mip/alpha الجديد: طبقتان ومستويان، ست حالات × أربعة بكسلات، مرجع CPU مؤلف ناجح؛ GPU معلق. لا ادعاء لإصلاح Fire34 أو الهاتف. تفاصيل في README.
