@@ -1,0 +1,42 @@
+{
+  "status": "PREPARED_LEVEL24_EXTENDED_LIGHT_SOURCE_EXPORT_CI_PENDING",
+  "base_head": "5b900af0f8a267edcb5c1d9778e778b5b4309731",
+  "expected_levels": [
+    24
+  ],
+  "expected_lights": 9,
+  "expected_serialized_active": 0,
+  "expected_serialized_inactive": 9,
+  "expected_disabled_active_hierarchy": 6,
+  "expected_enabled_inactive_self": 3,
+  "fields_per_light": 16,
+  "required_fields_per_light": 10,
+  "optional_fields_per_light": 6,
+  "planned_field_observations": 144,
+  "planned_required_observations": 90,
+  "planned_optional_observations": 54,
+  "expected_cookie_observations": 9,
+  "prior_source_export": {
+    "run": 46401186808,
+    "job": 141787783612,
+    "blob": "5c9f94d82d8d344e68aea09bf8868c078d6cfb68",
+    "mapped_objects": 268,
+    "checks": 710,
+    "source_files": 6,
+    "source_bytes": 37682084
+  },
+  "cohort_blob": "7ef1518e215753eb1e446d91c254edfd8f356080",
+  "audit_blob": "26ed5b549c010dd46b68394579383b43052dd41b",
+  "test_blob": "f8d23e1741f1f9cc943975c094dbdc36c32f2853",
+  "workflow_blob": "a892ded5c38c5e95f19b0503a8470616c01093df",
+  "planned_controls": 13,
+  "code_evidence_pins": 24,
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_extended_field_observations": 0,
+  "combined_same_export_hierarchies": 199,
+  "combined_extended_source_export_lights": 189,
+  "remaining_extended_before_new_result": 10,
+  "scope": "Distinct CPU-only level24 bounded source/export comparison; exact historical source model and capture filter; preserve inactive categories; same comparator, no protected Editor path, no changed original source, no device/XAPK. Tests and actual new observations pending."
+}
