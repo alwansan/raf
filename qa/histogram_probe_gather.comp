@@ -1,0 +1,11 @@
+#version 450
+layout(local_size_x=16,local_size_y=16,local_size_z=1) in;
+layout(std430,set=0,binding=0) buffer Histogram {uint bins[64];uint tail[4];} h;
+layout(std430,set=0,binding=1) readonly buffer Input {uint values[];} src;
+layout(push_constant) uniform Params {uint width;uint height;uint shift;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    if(xy.x>=p.width || xy.y>=p.height)return;
+    uint bin=(src.values[xy.y*p.width+xy.x]+p.shift)&63u;
+    atomicAdd(h.bins[bin],1u);
+}

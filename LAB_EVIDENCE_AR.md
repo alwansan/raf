@@ -95,3 +95,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46811545570/job 143222736214](https://github.com/alwansan/raf/actions/runs/46811545570/job/143222736214) SUCCESS: فك BC1/BC3 المؤلف داخل Android CPU، 12 رفع RGBA8،36 رفض طول،32 بكسل literal،42/42 لكل صيغة GPU؛ compressed native=0. Smoke 46810400918 و46811545458 نجحا 7/7.
 - AG normal مؤلف من BC3 ثم RGBA8 مع light readback، 3 ضوابط لكل منها 16 مخالفة للمرجع الطبيعي. الحساب تحقق، التنفيذ الفعلي معلق. لا دليل على إصلاح DXT5nm الأصلي أو G6. تفاصيل README.
+
+
+## AG normal ومرحلة histogram
+
+- [46812805721/job 143226992937](https://github.com/alwansan/raf/actions/runs/46812805721/job/143226992937) SUCCESS: 16 decode، 5×16 GPU max_error=0، 3 ضوابط normal/light ترفض16/16 لكل منها. Smoke 46812805642 7/7. ليس DXT5nm أو إضاءة RAFT الأصلية.
+- تجربة Vulkan histogram مؤلفة (64 bins،16×16 groups،19×17 مدخل، خمسة حالات) لدعم PostFX اختيارياً؛ الحساب مستقل ناجح، التنفيذ معلق. لا شيدر Unity أو تغيير الفرع العامل. تفاصيل README.
