@@ -1,0 +1,112 @@
+name: GT G1-G2 public synthetic detail prototype element schema (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-detail-public-schema.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gt-terrain-detail-public-schema-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-detail-schema:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout only authored public synthetic schema draft and aggregate receipts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs
+            /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj
+            /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/validate.mjs
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-draft.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json
+      - name: Verify exact authored blobs, retained scope and synthetic matrix controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test ! -e ar-host
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs)" = b67f96d53bc2a6fe8f4b949f7510b8fd84d061bd
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj)" = 99388258c0fdd86d60fa8a19de604d4a7bdff791
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/validate.mjs)" = 917f20a9ad989f6d4e379542a4c072f377a3b704
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-draft.json)" = 5ea67c163b645588c8481f0aecb5a6a9341be142
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json)" = 238cf0ba25aa840e36b75fb8619b2221b6773c3c
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json)" = eebf7be6f38fcff0a71f61cd555215e267c19b8d
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          base=Path("clients/GT/sessions/20261202-terrain-source/")
+          r=json.loads((base/"terrain-detail-scope-retained-partition.json").read_text())
+          p=json.loads((base/"terrain-data-public-schema-actual-46913669557.json").read_text())
+          x=r["observed"]
+          y=p["observed"]
+          assert r["source_commit"]=="15964ea8f246b6e076ce26b60931ee2e1a9a2385"
+          assert x["terrain_data_objects"]==33 and x["detail_prototype_nonempty_objects"]==27 and x["detail_prototype_empty_objects"]==6
+          assert r["detail_payload_verified"] is False and r["original_reads"] is False
+          assert y["version"]=="2021.3.45f2" and y["native_class"]==156 and y["public_synthetic_only"] is True
+          assert y["public_editor_fields"]["m_DetailDatabase.m_DetailPrototypes"]=="list"
+          assert y["public_release_fields"]["m_DetailDatabase.m_DetailPrototypes"]=="list"
+          print("GT_PUBLIC_DETAIL_RETAINED_SCOPE=27_NONEMPTY_6_EMPTY")
+          PY
+          node --input-type=module - <<'JS'
+          import { controls } from './clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/validate.mjs';
+          const q=controls();
+          if(q.positive_controls!==2 || q.negative_controls_rejected!==20) throw Error("control_count");
+          console.log("GT_PUBLIC_DETAIL_MATRIX_SYNTHETIC_CONTROLS "+JSON.stringify(q));
+          JS
+          echo "GT_PUBLIC_DETAIL_AUTHORED_PINS=6"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Checkout only pinned public generated-schema dependencies
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Authenticate public API references and compile synthetic program
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetCreator.cs)" = b666093317bac89942c35f3cebe8abeb12e450a0
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj)" = 6a628b59dd8f2b9445a882cb47726b1e098f2d3f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/IUnityAssetBase.cs)" = 76a0ddfce1b0b3f4510400936cdf572054af6d51
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Traversal/AssetWalker.cs)" = 1cd5e4a9d58df0d23f283cab23ae5cf04c506e76
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs)" = fa095c8dbd4cddc59f2deac798db4ebd167bd3b7
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AssetList.cs)" = b34eab6eededc99fb25676e15b3743c06a1c0712
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AccessListBase.cs)" = bcbd2007f5503a1483228b636bc06631d472133f
+          echo "GT_PUBLIC_DETAIL_API_PINS=7"
+          timeout 600s dotnet publish clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-public-detail-schema"
+      - name: Walk one synthetic element per mode and validate complete schema partition
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          timeout 60s dotnet "$RUNNER_TEMP/gt-public-detail-schema/DetailSchema.dll" 2021.3.45f2 > "$RUNNER_TEMP/gt-public-detail-schema-output.txt"
+          node --input-type=module - "$RUNNER_TEMP/gt-public-detail-schema-output.txt" <<'JS'
+          import { readFileSync, statSync } from 'node:fs';
+          import { validate } from './clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/validate.mjs';
+          const file=process.argv[2];
+          if(statSync(file).size>128*1024) throw Error("bounded_output");
+          const lines=readFileSync(file,'utf8').trim().split(/\r?\n/);
+          const prefix="GT_PUBLIC_DETAIL_SCHEMA ";
+          if(lines.length!==1||!lines[0].startsWith(prefix)) throw Error("exact_output");
+          const r=JSON.parse(lines[0].slice(prefix.length));
+          const q=validate(r);
+          console.log(prefix+JSON.stringify(r));
+          console.log("GT_PUBLIC_DETAIL_SCHEMA_PARTITION "+JSON.stringify(q));
+          JS
+          test ! -e Raft

@@ -1,0 +1,42 @@
+{
+  "status": "PREPARED_PUBLIC_ONLY_DETAIL_SCHEMA_CI_PENDING",
+  "starting_head": "93461a03d86f7623b045733972530094e432126f",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-public-schema.yml",
+  "source_version": "2021.3.45f2",
+  "public_dependency_commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "authored_pins": {
+    "clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs": "b67f96d53bc2a6fe8f4b949f7510b8fd84d061bd",
+    "clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj": "99388258c0fdd86d60fa8a19de604d4a7bdff791",
+    "clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/validate.mjs": "917f20a9ad989f6d4e379542a4c072f377a3b704",
+    "clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-draft.json": "5ea67c163b645588c8481f0aecb5a6a9341be142",
+    "clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json": "238cf0ba25aa840e36b75fb8619b2221b6773c3c",
+    "clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json": "eebf7be6f38fcff0a71f61cd555215e267c19b8d"
+  },
+  "public_api_pins": {
+    "Source/AssetRipper.SourceGenerated.Extensions/AssetCreator.cs": "b666093317bac89942c35f3cebe8abeb12e450a0",
+    "Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj": "6a628b59dd8f2b9445a882cb47726b1e098f2d3f",
+    "Source/AssetRipper.Assets/IUnityAssetBase.cs": "76a0ddfce1b0b3f4510400936cdf572054af6d51",
+    "Source/AssetRipper.Assets/Traversal/AssetWalker.cs": "1cd5e4a9d58df0d23f283cab23ae5cf04c506e76",
+    "Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs": "fa095c8dbd4cddc59f2deac798db4ebd167bd3b7",
+    "Source/AssetRipper.Assets/Generics/AssetList.cs": "b34eab6eededc99fb25676e15b3743c06a1c0712",
+    "Source/AssetRipper.Assets/Generics/AccessListBase.cs": "bcbd2007f5503a1483228b636bc06631d472133f"
+  },
+  "verified_authored_pins": 6,
+  "verified_public_api_pins": 7,
+  "expected_synthetic_controls": {
+    "positive": 2,
+    "negative": 20
+  },
+  "expected_output": "One separate synthetic DetailPrototype per editor/release mode; strict matrix partition; no source parity claim.",
+  "local_dotnet_available": false,
+  "local_compilation_observed": false,
+  "actual_CI_observed": false,
+  "original_source_checkout": false,
+  "game_input": false,
+  "existing_workflow_modified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "scope": "New path-specific public-only workflow. No original branch checkout, no original files, no credentials persisted or secrets, no Unity or build of the game. Existing ordered-layer run remains unobserved. Any refusal or missing run remains a blocker, not grounds for alternate execution of protected jobs."
+}
