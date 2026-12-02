@@ -1,0 +1,43 @@
+{
+  "status": "PREPARED_BOUNDED_TERRAINLAYER_TEXTURE_POINTER_STATES_CI_PENDING",
+  "starting_head": "5a4a60470f4121658b5858e11eec4115469512bd",
+  "prior_actual_run": 46916059412,
+  "prior_actual_job": 143584231688,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json",
+  "prior_actual_receipt_blob": "954b36cf265d599fe1ef0b36ae03514ca6e9241d",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "source_version": "2021.3.45f2",
+  "selected_provider_layer_headers": {
+    "sharedassets1.assets": 14,
+    "sharedassets29.assets": 5,
+    "sharedassets35.assets": 6
+  },
+  "selected_providers": 3,
+  "provider_bytes": 70931880,
+  "split_parts": 0,
+  "planned_terrain_layer_headers": 25,
+  "planned_code_and_receipt_pins": 51,
+  "planned_public_api_pins": 5,
+  "planned_python_controls": 6,
+  "scope": "New narrow original TerrainLayer1953259897 texture reference experiment. Before original checkout, public synthetic exact-version editor/release field traversal, known-pointer and manual controls; admit only exact release fields m_DiffuseTexture, m_NormalMapTexture, m_MaskMapTexture typed as Texture2D pointers. Remove public source and compiled executable before original checkout. Three plain provider files pinned from observed 25 layer header distribution, strict read and private selected-owner Texture2D28 index; unobserved providers remain unresolved, catalog candidate counts only. No original payload output, export, Unity, or dependency closure claim. PASS means all scoped headers observed, not all pointers matched. Source version and header class/identity checks, before/after digest checks. No original terrain data replay.",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json": "954b36cf265d599fe1ef0b36ae03514ca6e9241d",
+    "tools/gt_terrain_layer_source/Program.cs": "33345a0fb655bc7100639a2d4c7313f69cecbaeb",
+    "tools/gt_terrain_layer_source/LayerSchema.csproj": "81b84c74c6ca74ecb2e3eb190f944101d534716b",
+    "tools/gt_terrain_layer_source/audit.py": "20ffe1ce32e11dc62aae1bba72ea493b3b3213ef",
+    "tools/gt_terrain_layer_source/test_audit.py": "5795291fbd161e4958a5ffe5dbc3377ec81ee085",
+    ".github/workflows/raft-gt-terrain-layer-source.yml": "480856dacb34966c391962a0910151a1b87bb065"
+  },
+  "workflow": ".github/workflows/raft-gt-terrain-layer-source.yml",
+  "structural_workflow_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "public_schema_actual_observed": false,
+  "actual_source_observed": false,
+  "full_dependency_closure_proven": false,
+  "terrain_layer_payload_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

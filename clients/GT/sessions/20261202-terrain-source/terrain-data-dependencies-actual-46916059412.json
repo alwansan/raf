@@ -1,0 +1,1595 @@
+{
+  "status": "OBSERVED_BOUNDED_TERRAINDATA_GEOMETRY_AND_DEPENDENCY_STATES",
+  "head": "5a4a60470f4121658b5858e11eec4115469512bd",
+  "run": 46916059412,
+  "job": 143584231688,
+  "plan_run": 46916059010,
+  "runner_run": 46916059086,
+  "authored_and_receipt_pins_verified": 46,
+  "public_reference_pins_verified": 3,
+  "source_free_controls_passed": 10,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_height_cardinalities_match": true,
+    "counts": {
+      "headers": 33,
+      "strict_decoded": 33,
+      "typed_headers": 33
+    },
+    "dependency_list_states": {
+      "m_AlphaTextures": {
+        "array_nonempty": 33
+      },
+      "m_TerrainLayers": {
+        "array_nonempty": 33
+      }
+    },
+    "dependency_pointer_states": {
+      "m_AlphaTextures": {
+        "local_typed_header": 66
+      },
+      "m_TerrainLayers": {
+        "external_typed_header": 181,
+        "local_typed_header": 25
+      }
+    },
+    "detail_list_states": {
+      "m_DetailPrototypes": {
+        "array_empty": 6,
+        "array_nonempty": 27
+      },
+      "m_TreeInstances": {
+        "array_empty": 33
+      },
+      "m_TreePrototypes": {
+        "array_empty": 33
+      }
+    },
+    "device_pixels_proven": false,
+    "full_dependency_closure_proven": false,
+    "height_cardinality": {
+      "resolution_square_matches": 33
+    },
+    "holes_lod_states": {
+      "reader_array_empty": 33
+    },
+    "independent_original_reader_schema_equivalence_proven": false,
+    "individual_scene_to_target_bijection_proven": false,
+    "observed_providers": 32,
+    "production_integration": false,
+    "provider_distribution_matches": true,
+    "same_export_mapping_proven": false,
+    "selected_providers": 32,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_BOUNDED_TERRAINDATA_GEOMETRY_AND_DEPENDENCY_STATES",
+    "target_class_headers": {
+      "TerrainLayer": 25,
+      "Texture2D": 1973
+    },
+    "terrain_data_payload_verified": false,
+    "unchanged_providers": 32,
+    "verified_providers": 32
+  },
+  "providers": {
+    "sharedassets1.assets": {
+      "counts": {
+        "headers": 2,
+        "strict_decoded": 2,
+        "typed_headers": 2
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 2
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 2
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 4
+        },
+        "m_TerrainLayers": {
+          "local_typed_header": 14
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_empty": 2
+        },
+        "m_TreeInstances": {
+          "array_empty": 2
+        },
+        "m_TreePrototypes": {
+          "array_empty": 2
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 2
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 2
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 14,
+        "Texture2D": 416
+      }
+    },
+    "sharedassets10.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets11.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 8
+      }
+    },
+    "sharedassets12.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets13.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 14
+      }
+    },
+    "sharedassets14.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets15.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets16.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets17.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets18.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets19.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets20.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets21.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets22.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets23.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets24.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 227
+      }
+    },
+    "sharedassets25.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 8
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 192
+      }
+    },
+    "sharedassets26.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 8
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets27.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 8
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets28.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 8
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets29.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "local_typed_header": 5
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 5,
+        "Texture2D": 199
+      }
+    },
+    "sharedassets30.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 8
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 356
+      }
+    },
+    "sharedassets31.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 5
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets32.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 5
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets33.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 5
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets35.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "local_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_empty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 6,
+        "Texture2D": 383
+      }
+    },
+    "sharedassets37.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_empty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 5
+      }
+    },
+    "sharedassets38.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_empty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets39.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_empty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 2
+      }
+    },
+    "sharedassets6.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 87
+      }
+    },
+    "sharedassets8.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 38
+      }
+    },
+    "sharedassets9.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "dependency_list_states": {
+        "m_AlphaTextures": {
+          "array_nonempty": 1
+        },
+        "m_TerrainLayers": {
+          "array_nonempty": 1
+        }
+      },
+      "dependency_pointer_states": {
+        "m_AlphaTextures": {
+          "local_typed_header": 2
+        },
+        "m_TerrainLayers": {
+          "external_typed_header": 6
+        }
+      },
+      "detail_list_states": {
+        "m_DetailPrototypes": {
+          "array_nonempty": 1
+        },
+        "m_TreeInstances": {
+          "array_empty": 1
+        },
+        "m_TreePrototypes": {
+          "array_empty": 1
+        }
+      },
+      "height_cardinality": {
+        "resolution_square_matches": 1
+      },
+      "holes_lod_states": {
+        "reader_array_empty": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_class_headers": {
+        "TerrainLayer": 0,
+        "Texture2D": 8
+      }
+    }
+  },
+  "artifact": {
+    "id": 15622374539,
+    "provider_digest": "sha256:e1d6278c1c1c85470163561b7863107367123592b6de993e2116e25b503cc7ff",
+    "size_in_bytes": 1500,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
