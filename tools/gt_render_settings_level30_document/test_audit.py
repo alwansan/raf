@@ -24,9 +24,11 @@ class TestLevel30(unittest.TestCase):
             self.assertEqual(a.document_predicate(p),"document_over_128mib")
     def test_mapping(self):
         e,d,p=model_fixture("level30");m=a.b.model(e,p,"level30");s=tr([row("level30",1,104,52)],nonexportable_render_settings_skipped=0)
-        self.assertEqual(a.mapping(m,s,tr([]),tr([]))[1],52)
+        w=tr([row("sharedassets0.assets",-9,21,2100000)])
+        self.assertEqual(a.mapping(m,s,w,tr([]))[1],52)
+        with self.assertRaisesRegex(a.a.Rejected,"missing_w1_material_shader_graph"):a.mapping(m,s,tr([]),tr([]))
         s["objects"][0]["source"]["owner"]="level29"
-        with self.assertRaisesRegex(a.a.Rejected,"settings_trace_identity"):a.mapping(m,s,tr([]),tr([]))
+        with self.assertRaisesRegex(a.a.Rejected,"settings_trace_identity"):a.mapping(m,s,w,tr([]))
     def test_trace(self):
         s=a.render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()).decode()
         self.assertIn('asset.Collection.Name != "level30"',s);self.assertNotIn('asset.Collection.Name != "level38"',s)

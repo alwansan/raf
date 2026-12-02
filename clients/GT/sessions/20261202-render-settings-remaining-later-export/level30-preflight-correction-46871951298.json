@@ -1,0 +1,52 @@
+{
+  "status": "PREFLIGHT_FAILURE_CORRECTED_PREPARED",
+  "base_head": "f51bd7bee54b673baa90e6b9dd74c4d1b1906ef8",
+  "failed_actual_run": 46871951298,
+  "failed_actual_job": 143428132378,
+  "plan_run": 46871951243,
+  "runner_run": 46871951294,
+  "observed": {
+    "code_pins_verified": 33,
+    "tests_run": 7,
+    "tests_passed": 6,
+    "failed_test": "test_mapping",
+    "reason": "missing_w1_material_shader_graph",
+    "source_checkout": false,
+    "actual_export": false
+  },
+  "correction": {
+    "test_blob_before": "116d4dda0d58e72481269775f5c7414129fb97c9",
+    "test_blob_after": "100f4a4db29390c887627e1fd97a4ed9fc5f48fd",
+    "added_authored_material_trace": true,
+    "negative_missing_graph_control_retained": true,
+    "production_reader_unchanged": true
+  },
+  "plan_guard": {
+    "failed_run": 46872011905,
+    "job": 143428343707,
+    "reason": "unsafe_or_oversized_plan_document",
+    "limit_bytes": 262144,
+    "plan_bytes_before": 262336,
+    "state_bytes_before": 252072,
+    "plan_bytes_after": 220124,
+    "state_bytes_after": 209860,
+    "part_bytes": 42846,
+    "part_path": "clients/GT/ledger/20261202-common-02.json",
+    "part_blob": "912939195adbb342740f62bfeb0c99fbfb227146",
+    "keys": [
+      "latest_fft_native_api_boundary",
+      "latest_g1_g3_distinct_rank_native_clones"
+    ],
+    "identical_values_moved_from_both_roots": true,
+    "guard_unchanged": true,
+    "part_count": 20
+  },
+  "actual_export": false,
+  "source_verified_files": 0,
+  "actual_fields_equal": 0,
+  "distinct_scoped_scenes_unchanged": 33,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

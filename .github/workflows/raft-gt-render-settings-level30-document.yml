@@ -94,7 +94,7 @@ jobs:
           test "$(git hash-object tools/gt_render_settings_remaining_later_export/stage_trace.py)" = 06d9bcf1b1079e2a619fb6d9c9db389487dfb728 || { echo "GT_CODE_PIN_MISMATCH_29"; exit 1; }
           test "$(git hash-object tools/gt_render_settings_remaining_later_export/test_audit.py)" = 3b23c3c9bc65e179bc93b61e804e218d77d2d56d || { echo "GT_CODE_PIN_MISMATCH_30"; exit 1; }
           test "$(git hash-object tools/gt_render_settings_level30_document/audit.py)" = 759fd9770f6f7d22c3fa84c0b2cf565e1a3cee58
-          test "$(git hash-object tools/gt_render_settings_level30_document/test_audit.py)" = 116d4dda0d58e72481269775f5c7414129fb97c9
+          test "$(git hash-object tools/gt_render_settings_level30_document/test_audit.py)" = 100f4a4db29390c887627e1fd97a4ed9fc5f48fd
           test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46870724368.json)" = e79c8d406ae6cb0ab800f143e282d2f41ef18457
           echo "GT_CODE_PINS_VERIFIED=33"
           mkdir "$RUNNER_TEMP/gt-render-settings-level30-safe" "$RUNNER_TEMP/gt-render-settings-level30-private"
