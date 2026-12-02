@@ -1,0 +1,121 @@
+name: GT actual bounded original color export restoration (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-actual-export-color.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-actual-export-color
+  cancel-in-progress: false
+jobs:
+  original-export-color:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_PROCESSOR_COUNT: '2'
+    steps:
+      - name: Checkout only exact production adapters and bounded audit host
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/b04_restore_original_color_settings.py
+            /scripts/b11_restore_original_color_gamuts.py
+            /scripts/probe_w2_color_space_settings.py
+            /tools/gt_actual_export_color/audit.py
+            /tools/gt_actual_export_color/test_audit.py
+            /android-port/Experiments/ExportLineage/Program.cs
+            /android-port/Experiments/ExportLineage/ExportLineage.csproj
+      - name: Authenticate seven exact tool blobs and test independent oracle
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
+          test "$(git hash-object scripts/b11_restore_original_color_gamuts.py)" = bc3169ff3aeb6d9b148e84ee849182fe859654b8
+          test "$(git hash-object scripts/probe_w2_color_space_settings.py)" = 417193c4ca05c33331ceeb81009c328777e3b783
+          test "$(git hash-object tools/gt_actual_export_color/audit.py)" = e6c7a78c9d219d3b079e1a4af68e70c546fd2012
+          test "$(git hash-object tools/gt_actual_export_color/test_audit.py)" = 1665914685fcfea96345a2953cfd4b60b712f9fb
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 10485760
+          mkdir "$RUNNER_TEMP/gt-color-safe" "$RUNNER_TEMP/gt-color-private"
+          python3 -m venv "$RUNNER_TEMP/gt-color-py"
+          py="$RUNNER_TEMP/gt-color-py/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.25.4 PyYAML==6.0.3
+          "$py" -B -m unittest discover -s tools/gt_actual_export_color -p test_audit.py -v
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Checkout exact public AssetRipperCLI exporter source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile unmodified bounded exporter before original source checkout
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          p="$RUNNER_TEMP/gt-color-private"
+          timeout 900s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool
+      - name: Read only six pinned original serialized providers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-actual-color-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/level38
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets38.assets
+            /Raft/Raft_Data/sharedassets39.assets
+      - name: Authenticate exact original bytes
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-actual-color-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          "$RUNNER_TEMP/gt-color-py/bin/python" -B -m tools.gt_actual_export_color.audit source --source .gt-actual-color-source --output "$RUNNER_TEMP/gt-color-safe/source.json"
+      - name: Perform one actual private bounded export
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-color-private"
+          rc=0
+          timeout 540s dotnet "$p/compiled/ExportLineage.dll" "$GITHUB_WORKSPACE/.gt-actual-color-source/Raft" "$p/export" > "$p/export.log" 2>&1 || rc=$?
+          printf '{"exit_code":%d,"actual_export_completed":%s}\n' "$rc" "$(test "$rc" = 0 && echo true || echo false)" > "$RUNNER_TEMP/gt-color-safe/export.json"
+          test "$rc" = 0
+          test -f "$p/export/ExportedProject/ProjectSettings/ProjectSettings.asset"
+      - name: Restore original Linear and sRGB on actual exported settings and verify exact edits
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-color-py/bin/python" -B -m tools.gt_actual_export_color.audit restore --source .gt-actual-color-source --project "$RUNNER_TEMP/gt-color-private/export/ExportedProject" --output "$RUNNER_TEMP/gt-color-safe/restoration.json"
+      - name: Upload aggregate receipts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-actual-export-color-aggregate
+          path: ${{ runner.temp }}/gt-color-safe/*.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean disposable private source and export
+        if: always()
+        run: |
+          if test -d .gt-actual-color-source/.git; then rm -rf .gt-actual-color-source; fi
+          rm -rf "$RUNNER_TEMP/gt-color-private"

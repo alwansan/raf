@@ -1,0 +1,46 @@
+{
+  "status": "PREPARED_ACTUAL_BOUNDED_EXPORT_CI_PENDING",
+  "base_head": "c4ab211674ea896c07b0d8a54be7dbeba2606088",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "source_provider_count": 6,
+  "source_bytes": 18213244,
+  "source_metadata_matches": 6,
+  "source_payload_verified_now": 0,
+  "prior_same_provider_scope": "level38 original Light same-export isolated editor workflow; distinct color settings consumer",
+  "source_names": [
+    "globalgamemanagers",
+    "globalgamemanagers.assets",
+    "level38",
+    "sharedassets38.assets",
+    "sharedassets39.assets",
+    "sharedassets6.assets"
+  ],
+  "exporter_public_pin": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "host_program_blob": "aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d",
+  "host_project_blob": "7e3fd92ce4f1b093780266c619c46b7871513f66",
+  "adapters": {
+    "B04": "ada921dc53b667f531e6787f38ae6bc97ea4171f",
+    "B11": "bc3169ff3aeb6d9b148e84ee849182fe859654b8"
+  },
+  "audit_blob": "e6c7a78c9d219d3b079e1a4af68e70c546fd2012",
+  "test_blob": "1665914685fcfea96345a2953cfd4b60b712f9fb",
+  "workflow_blob": "76af2bee47da3bd3a139e1135c859eb60fd89fea",
+  "planned_new_test_methods": 3,
+  "local_pyyaml_6_0_3_typed_crlf_mark_smoke": true,
+  "actual_new_tests_executed": 0,
+  "actual_export_executed": false,
+  "actual_restore_executed": false,
+  "protected_workflow_changed": false,
+  "active_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Private disposable actual CPU export of six immutable providers; require independently parsed exact field spans, both production adapters, unrelated file hash and mode equality and idempotence; no Unity, full provider closure or rendering claim. No original payload publication.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

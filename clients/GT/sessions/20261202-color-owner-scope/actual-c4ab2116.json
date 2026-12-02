@@ -1,0 +1,34 @@
+{
+  "status": "PASS_OFFICIAL_COLOR_OWNER_CI",
+  "head": "c4ab211674ea896c07b0d8a54be7dbeba2606088",
+  "runs": [
+    {
+      "run": 46821879395,
+      "job": 143257353733,
+      "tests": 11,
+      "conclusion": "success",
+      "original_metadata_authenticated": true,
+      "authored_project_gamma_to_linear": true,
+      "other_bytes_preserved": true,
+      "idempotent_dry_run": true
+    },
+    {
+      "run": 46821879325,
+      "job": 143257352888,
+      "tests_b11": 18,
+      "tests_b04": 11,
+      "conclusion": "success"
+    },
+    {
+      "run": 46821879427,
+      "job": 143257352575,
+      "tests": 11,
+      "conclusion": "success"
+    }
+  ],
+  "all_four_new_test_methods_passed": true,
+  "full_original_export_verified": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
