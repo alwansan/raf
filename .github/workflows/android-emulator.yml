@@ -65,11 +65,31 @@ jobs:
           ARM_SHADER_PROBE: ${{ matrix.probe == 'arm64-shader' }}
           ARM_SPLIT_PROBE: ${{ matrix.probe == 'arm64-split' }}
         run: bash qa/smoke.sh
+      # Keep the emulator test step strict. Only the first evidence upload
+      # may recover, and only via a successful bounded second upload.
       - name: Upload diagnostic results only
+        id: evidence_primary
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: raft-emulator-${{ matrix.artifact }}
           path: evidence/
           retention-days: 7
           if-no-files-found: error
+      - name: Retry diagnostic upload once
+        id: evidence_retry
+        if: ${{ always() && steps.evidence_primary.outcome == 'failure' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          # Avoid a collision if the first FinalizeArtifact request reached
+          # the service but its response was lost. Do not overwrite evidence.
+          name: raft-emulator-${{ matrix.artifact }}-retry
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Require a successful diagnostic upload
+        if: ${{ always() && steps.evidence_primary.outcome != 'success' && steps.evidence_retry.outcome != 'success' }}
+        run: |
+          echo 'Neither diagnostic upload completed successfully'
+          exit 1
