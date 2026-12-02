@@ -173,3 +173,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46827847902/job143277260454](https://github.com/alwansan/raf/actions/runs/46827847902/job/143277260454) SUCCESS: Android llvmpipe LLVM21.1.8، نفس executable/SPIR-V تماماً،12/12 routes، raw224/224، RGBA8 96/96 وBC96/96؛ Smoke7/7. بديل مختبري مثبت لهذه الـfixtures، لا هاتف أو أصل اللعبة.
 - BC3 array مؤلف layer2/mip3، 7×5/3×2/1×1، RGBA8 مرجعي، raw528B و84 normal+84 wrong layer+12 wrong mip+84 restored لكل صيغة. الحساب تحقق، التنفيذ معلق. تفاصيل README.
+
+
+## BC3 array PASS ومرحلة fragment alpha
+
+- [46829177501/job143281677161](https://github.com/alwansan/raf/actions/runs/46829177501/job/143281677161) SUCCESS: Android Lavapipe، 12 uploads/528 raw bytes،40 cases، لكل صيغة 84 normal/84 layer/12 mip/84 restored، guards سليمة. Smoke7/7.
+- BC3 array fragment/straight alpha raster مؤلف مع RGBA8 مقابل، 7×16 لكل صيغة، ضوابط no-blend/opaque/wrong-layer/mip/no-draw، حساب CPU ناجح والتنفيذ معلق. لا Fire34 أصلي أو هاتف. تفاصيل README.
