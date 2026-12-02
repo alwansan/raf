@@ -1,0 +1,26 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform usampler2D heightTex;
+layout(set=0,binding=1) uniform usampler2D weightTex;
+layout(std430,set=0,binding=2) buffer Result {uvec4 values[256];uint guards[4];} o;
+layout(push_constant) uniform Params {uint mode;} p;
+const uvec3 colors[4]=uvec3[4](uvec3(32,160,64),uvec3(192,80,40),uvec3(96,40,208),uvec3(224,192,16));
+ivec2 edge(ivec2 q){return p.mode==4u?q%4:clamp(q,ivec2(0),ivec2(3));}
+uint heightAt(ivec2 q){q=edge(q);uint v=texelFetch(heightTex,p.mode==1u?q.yx:q,0).r;return p.mode==2u?v&255u:v;}
+uvec4 weightAt(ivec2 q){uvec4 v=texelFetch(weightTex,edge(q),0);return p.mode==5u?v.wzyx:v;}
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    uvec2 q=uvec2(i%8u,i/8u)*2u;ivec2 c=ivec2(q/4u);uint a=q.x%4u,b=q.y%4u;
+    ivec2 r=c+ivec2(1,0),d=c+ivec2(0,1),e=c+ivec2(1,1);
+    uvec4 h=uvec4(heightAt(c),heightAt(r),heightAt(d),heightAt(e));
+    uint n=(4u-b)*((4u-a)*h.x+a*h.y)+b*((4u-a)*h.z+a*h.w);
+    if(p.mode==3u)n=16u*h[(b>=2u?2u:0u)+(a>=2u?1u:0u)];
+    ivec4 sh=ivec4(h);
+    int sx=(sh.y-sh.x)*int(4u-b)+(sh.w-sh.z)*int(b),sy=(sh.z-sh.x)*int(4u-a)+(sh.w-sh.y)*int(a);
+    uvec4 w=(4u-b)*((4u-a)*weightAt(c)+a*weightAt(r))+b*((4u-a)*weightAt(d)+a*weightAt(e));
+    uint sum=w.x+w.y+w.z+w.w,den=p.mode==6u?4080u:sum;
+    uvec3 rgb=colors[p.mode==7u?3u:0u];
+    if(sum!=0u){uvec3 acc=uvec3(0);for(uint k=0u;k<4u;k++)acc+=w[k]*colors[k];rgb=(acc+den/2u)/den;}
+    o.values[4u*i]=h;o.values[4u*i+1u]=uvec4(n,uint(262144+sx),uint(262144+sy),sum);
+    o.values[4u*i+2u]=w;o.values[4u*i+3u]=uvec4(rgb,255u);
+}
