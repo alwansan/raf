@@ -251,3 +251,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46846932497/job143341493849](https://github.com/alwansan/raf/actions/runs/46846932497/job/143341493849) SUCCESS: four formats،20/20 cases،5242880 pixels/10485760 complex image samples،max error half≤0.010204/full≤0.000004،stale262130/wrong direction261752 stable detects لكل format،Smoke7/7.
 - exact phase producer reused،frame1 height field،repeat/clamp/nearest/axis controls،normal and authored curvature foam signal،5 samples per pixel،JS full-grid oracle stable populations2459/261672/180576،planned20 cases/5242880 pixels/1048576 exact restoration،runtime pending؛ لا RAFT water shader/Unity/هاتف.
+
+
+## FFT512 periodic surface PASS وSmoke snapshot gate
+
+- [46848706948/job143347517400](https://github.com/alwansan/raf/actions/runs/46848706948/job/143347517400) SUCCESS:20/20 cases،5242880 pixels،26214400 tap requests،1048576 exact restored،max_error half0.009515/full0.000003،all stable negatives detected. لا شيدر ماء أصلي أو هاتف.
+- Smoke46848706817/job143347517771 failed translated Vulkan at missing green frame marker after red and backend printed; no proven log loss/race. Add same-snapshot completeness gate within existing75 polls, explicit failure and original criteria unchanged; JS controls13/13، actual Bash selftest and CI pending (local shell transport failure). Other five jobs passed،video still running last check. لا تغيير في native ARM64 policy.

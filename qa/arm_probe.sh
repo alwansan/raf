@@ -3,6 +3,8 @@ set -euo pipefail
 root="$1"
 tmp="$2/arm-translation"
 mkdir -p "$tmp/classes" "$tmp/dex" "$tmp/apk/lib/arm64-v8a"
+bash qa/arm_runtime_gate.sh --self-test | tee evidence/arm-runtime-gate-selftest.txt
+source qa/arm_runtime_gate.sh
 [[ $(uname -m) == x86_64 ]]
 [[ $(adb shell getprop ro.product.cpu.abi | tr -d '\r') == x86_64 ]]
 {
@@ -73,8 +75,14 @@ timeout -k 5s 45s adb shell am start -W -n org.raft.qa.armfixture/.ArmProbe "${a
 grep -qi '^Status: ok' evidence/arm-launch.txt
 for i in {1..75}; do
   timeout -k 2s 10s adb logcat -d -s RaftQaArm:I RaftQaArmVk:I AndroidRuntime:E > evidence/arm-runtime.log
-  if grep -Fq ARM64_VULKAN_FAIL evidence/arm-runtime.log; then
-    cat evidence/arm-runtime.log
+  gate_rc=0
+  arm_runtime_gate evidence/arm-runtime.log "${ARM_VULKAN_PROBE:-false}" "${ARM_SHADER_PROBE:-false}" > "$tmp/gate.txt" || gate_rc=$?
+  { printf 'poll=%s status=%s\n' "$i" "$gate_rc"; cat "$tmp/gate.txt"; } >> evidence/arm-runtime-gate.txt
+  if [[ "$gate_rc" == 1 ]]; then
+    sleep 1
+    continue
+  elif [[ "$gate_rc" != 0 ]]; then
+    cat "$tmp/gate.txt" evidence/arm-runtime.log
     exit 2
   fi
   if grep -Fq 'ARM64_JNI_PASS results=17,18' evidence/arm-runtime.log; then
@@ -102,5 +110,6 @@ for i in {1..75}; do
   fi
   sleep 1
 done
-cat evidence/arm-runtime.log
+cat evidence/arm-runtime-gate.txt evidence/arm-runtime.log
+printf 'ARM_GATE_TIMEOUT complete_snapshot_missing\n'
 exit 2
