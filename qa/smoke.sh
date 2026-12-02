@@ -133,15 +133,14 @@ wait_frame() {
 }
 phase=screenshot
 wait_frame FRAME_BASELINE
-sleep 1
-adb exec-out screencap -p > evidence/baseline.png
 python3 -m venv "$tmp/venv"
 "$tmp/venv/bin/python" -m pip -q install 'Pillow==11.3.0'
+"$tmp/venv/bin/python" qa/test_capture_frame.py
+"$tmp/venv/bin/python" qa/capture_frame.py baseline
 read -r x y < <("$tmp/venv/bin/python" -c 'from PIL import Image; i=Image.open("evidence/baseline.png"); print(i.width//2, i.height//2)')
 adb shell input tap "$x" "$y"
 wait_frame FRAME_FLIPPED
-sleep 1
-adb exec-out screencap -p > evidence/tapped.png
+"$tmp/venv/bin/python" qa/capture_frame.py tapped
 "$tmp/venv/bin/python" qa/check_pixels.py
 grep -F 'GL_RENDERER=' "$tmp/frame.log" > evidence/gles-renderer.txt
 grep -Fq TOUCH_ACCEPTED "$tmp/frame.log"
