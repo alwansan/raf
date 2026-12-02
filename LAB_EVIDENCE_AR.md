@@ -275,3 +275,8 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46853656362/job143364508820](https://github.com/alwansan/raf/actions/runs/46853656362/job/143364508820) SUCCESS على `12b98a5b5a37dc8166a49cbc47fa600814967d4f`: emulator37.3.10.0 build16970787/KVM usable، llvmpipe LLVM21.1.8 Vulkan1.3.0، host=guest SHA256 `33d1f229da3362aa8a90532d79b9e63cebb0ad7cbd466e3471f13c2659f8d7e9`. RGBA16F/RGBA32F admissions2/2،36 uploads،3024 raw bytes+616 guard bytes exact،14×48=672 samples all raw/composed/guard/restoration_bad0،HDR>1 in672/672،96 restored bit-exact،max_micro1. Per format stable controls40/46/6/48/48 all detected،raw changed48/48/48/0/0. Artifact15590570930 metadata SHA256 `458d0b95b3fbc4e9bd7ab8c0de9ecc4756d285e4f8626c4eb1bde13a8dec8b24` ZIP not verified. Smoke46853656224 7/7. لا original sky/Unity/phone.
 - [GRAPHICS_HANDOFF_AR.md](GRAPHICS_HANDOFF_AR.md) يجمع ثمانية actual run receipts بعد إعادة قراءة metadata/logs/artifact metadata ونتائج Smoke،134 حالة و14,682,272 ملاحظة عبر scopes مختلفة،22 format admissions،JSON مضمّن مع حدود كل نتيجة. Smoke46848706817 historical FAILURE6/7،recovery46850189918 7/7. لا تشغيل جديد أو تغيير مسارات workflow؛ توثيق فقط، لا إغلاق G4/G6 ولا ادعاء استعادة اللعبة. GT ومختبر المرئيات يستطيعان قراءة هذا المرجع اختياريًا؛ لا رسائل مباشرة أو تعديل فروعهما.
+
+
+## View-relative mip/layer and one-subresource update
+
+- New authored RGBA8/BC3 view-relative addressing, full and restricted views, textureSize/textureQueryLevels, one absolute layer1/mip1 mutation then restoration. JS oracle validates baseline wrong views6/6, changed raw bytes18/16, payload/guards; 52 cases/570 samples/1584 raw bytes planned, 488 unchanged update bytes. Actual runtime pending. No original texture or phone proof.

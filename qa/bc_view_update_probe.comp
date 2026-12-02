@@ -1,0 +1,12 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2DArray src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[35];uvec4 metadata;uint guards[4];} result;
+layout(push_constant) uniform Params {uint width;uint height;uint layer;uint mip;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    if(xy.x>=p.width||xy.y>=p.height)return;
+    if(all(equal(xy,uvec2(0))))result.metadata=uvec4(uvec3(textureSize(src,int(p.mip))),uint(textureQueryLevels(src)));
+    vec4 v=texelFetch(src,ivec3(ivec2(xy),int(p.layer)),int(p.mip));
+    result.pixels[xy.y*p.width+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
