@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SOURCE_TRANSACTION_CHANGE_CI_PENDING",
+  "base_head": "9297d750809ae9eeecfbe934dc4cd98542a0c07b",
+  "ledger_rebalance_guard": {
+    "run": 46811650504,
+    "job": 143223091411,
+    "conclusion": "success"
+  },
+  "base_compute_blob": "a27c191f6b89da7623d4a6613608d235e14863c7",
+  "candidate_compute_blob": "c1736a6810389c783e9cfc5adb8027c968a032d1",
+  "base_test_blob": "78244d5cc16a9dc3edf39059927f015e5be50e20",
+  "candidate_test_blob": "cd648f64436f827f1d3fd18d59bcfb5b3cae9762",
+  "unchanged_shared_helper_blob": "cf6e83b9f5344f95a08cba9c749f0fb0dcbe5d23",
+  "upstream": {
+    "repository": "Unity-Technologies/PostProcessing",
+    "commit": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+    "compute_blob": "6ae7e4dde5a2c01ea982d6b780dd4951c9cd22b6",
+    "compute_bytes": 2516,
+    "component_blob": "c5e319791c6be5061669b43ababd26155349f2e0",
+    "resource": "Shaders/EyeHistogram",
+    "kernels": [
+      "KEyeHistogram",
+      "KEyeHistogramClear"
+    ],
+    "groups": [
+      16,
+      16
+    ],
+    "bins": 64
+  },
+  "observed_code_gap": "old compute migration does not validate redirected output/include/backup ancestors and unconditionally removes both output paths on failure",
+  "changes": [
+    "validate lexical and Assets containment before mutation",
+    "exclusive backup/output writes",
+    "verify backup and output bytes before deleting original",
+    "rollback only transaction-created files and transaction-removed originals",
+    "preserve CRLF matching and exact original backup bytes"
+  ],
+  "tests": {
+    "existing_methods": 5,
+    "added_methods": 4,
+    "redirected_path_cases": 8,
+    "other_added_cases": [
+      "second backup file creation failure",
+      "late output meta collision",
+      "CRLF exact backup"
+    ]
+  },
+  "original_game_input": false,
+  "original_compute_payload_read": false,
+  "verified_source_and_cli_exact": true,
+  "original_guid_main_fileid_and_resource_contract_unchanged": true,
+  "workflow_changed": false,
+  "actual_tests_executed": false,
+  "unity": false,
+  "production_installation": false,
+  "device": false,
+  "XAPK": false
+}
