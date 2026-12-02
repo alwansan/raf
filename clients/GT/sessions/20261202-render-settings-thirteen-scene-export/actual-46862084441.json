@@ -1,0 +1,92 @@
+{
+  "status": "PARTIAL_LEVEL9_ACTUAL_POINTER_SCHEMA_REJECTED_REDUCED_SCOPE",
+  "head": "019142ab82f46fcbdc8cc55664aa346ec2cbf96b",
+  "run": 46862084441,
+  "job": 143393711727,
+  "plan_run": 46862084366,
+  "runner_run": 46862084198,
+  "actual_job_conclusion": "failure",
+  "controls_passed": 11,
+  "code_pins_verified": 29,
+  "source": {
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "status": "PASS_LEVEL9_SOURCE_AUTHENTICATED",
+    "typed_source_material": true,
+    "verified_bytes": 138982540,
+    "verified_files": 7,
+    "verified_split_parts": 3
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 743494,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "fields": {
+      "field_mismatches": [],
+      "field_unknown": {},
+      "fields_checked": [
+        "m_AmbientSkyColor",
+        "m_AmbientEquatorColor",
+        "m_AmbientGroundColor",
+        "m_SubtractiveShadowColor",
+        "m_FogColor",
+        "m_AmbientIntensity",
+        "m_FogDensity",
+        "m_LinearFogStart",
+        "m_LinearFogEnd",
+        "m_ReflectionIntensity",
+        "m_HaloStrength",
+        "m_FlareStrength",
+        "m_FlareFadeSpeed",
+        "m_AmbientMode",
+        "m_FogMode",
+        "m_DefaultReflectionMode",
+        "m_DefaultReflectionResolution",
+        "m_ReflectionBounces",
+        "m_Fog"
+      ],
+      "fields_equal": 19,
+      "fields_in_scope": 19
+    },
+    "full_scene_provider_closure_proven": false,
+    "original_assets_published": false,
+    "prior_failure_cause_proven": false,
+    "prior_fields_and_sun_match": true,
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "same_export_mapping_proven": true,
+    "scene": "level9",
+    "skybox": {
+      "phase": "actual_pointer",
+      "reason": "export_pointer_schema",
+      "status": "UNKNOWN"
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PARTIAL_LEVEL9_REDUCED_SCOPE",
+    "sun": {
+      "status": "MATCH_NULL"
+    }
+  },
+  "independent": {
+    "prior_19_fields_and_sun_exact_receipt_match": true,
+    "actual_pointer_phase": "actual_pointer",
+    "actual_pointer_reason": "export_pointer_schema",
+    "specific_schema_predicate_unknown": true,
+    "material_trace_and_document_check_not_reached": true,
+    "prior_35_provider_failure_cause_proven": false
+  },
+  "artifact": {
+    "id": 15593877791,
+    "provider_reported_digest": "sha256:be9114a78d79e31aed52f98fa334a59f4f4f1a7eabf92d23988c7510397699b1",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Reduced seven-provider experiment only. Prior 35-provider run remains partial. No shape values, object IDs, actual material mapping, Unity/device/production/XAPK. No relaxation of acceptance."
+}

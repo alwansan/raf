@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_LEVEL9_FIRST_POINTER_PREDICATE_AND_INDEPENDENT_MATERIAL_CI_PENDING",
+  "base_head": "019142ab82f46fcbdc8cc55664aa346ec2cbf96b",
+  "prior_actual_run": 46862084441,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-render-settings-thirteen-scene-export/actual-46862084441.json",
+  "prior_actual_receipt_blob": "1a96480b7a14b86c13b62503f1a374c64bb78736",
+  "owner": "level9",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_provider_count": 7,
+  "planned_bytes": 138982540,
+  "planned_split_parts": 3,
+  "planned_controls": 10,
+  "code_evidence_pins": 32,
+  "code_blobs": {
+    ".github/workflows/raft-gt-render-settings-level9-pointer-shape.yml": "41f71fe0f293e65478607baa37eb4906bd797fd0",
+    "tools/gt_render_settings_level9_pointer_shape/audit.py": "36b3d8ea72b4f50a28c0e948a77304c4e1d871c8",
+    "tools/gt_render_settings_level9_pointer_shape/test_audit.py": "f2e0bc41921eabd5b66607d5d02b37a9926e9f57"
+  },
+  "reduced_provider_context": true,
+  "same_35_provider_context": false,
+  "first_predicate_category_observed": false,
+  "actual_export": false,
+  "independent_typed_material_trace_observed": false,
+  "independent_actual_material_document_observed": false,
+  "actual_typed_material_identity_verified": false,
+  "prior_35_provider_failure_cause_proven": false,
+  "full_scene_provider_closure_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false,
+  "scope": "Changed diagnostic, not unchanged retry: classify first strict pointer predicate with fixed vocabulary and cross-check unchanged parser; independently verify typed source Material trace and actual document even if pointer parsing rejects, publish only statuses and boolean equality of components. No normalization, substitution, acceptance relaxation, other scene replay or raw values. 10 authored controls include 15 shape cases, first-predicate order and privacy. Actual pending."
+}
