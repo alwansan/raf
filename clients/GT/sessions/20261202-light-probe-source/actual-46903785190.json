@@ -1,0 +1,693 @@
+{
+  "status": "OBSERVED_ALL_82_SCOPED_LIGHT_PROBE_OWNERS",
+  "head": "57082939637ce3d261a2b52354a078385e549420",
+  "run": 46903785190,
+  "job": 143540241904,
+  "plan_run": 46903785239,
+  "runner_run": 46903784997,
+  "code_pins_verified": 33,
+  "source_free_controls_passed": 8,
+  "prior_scene_receipt": "clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json",
+  "prior_scene_receipt_blob": "8f5bcf95a114a14066e030624d5b217852b220f9",
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_82_scoped_owner_population_proven": true,
+    "asset_owner_catalog_provider_counts": {
+      "m_LightProbes": {},
+      "m_LightingDataAsset": {}
+    },
+    "asset_owner_counts": {},
+    "asset_owner_field_states": {
+      "m_LightProbes": {},
+      "m_LightingDataAsset": {}
+    },
+    "asset_owners_observed": 42,
+    "asset_owners_selected": 42,
+    "asset_owners_unchanged": 42,
+    "asset_owners_verified": 42,
+    "baked_coefficients_verified": false,
+    "combined_distinct_owner_observations": 82,
+    "combined_field_states": {
+      "m_LightProbes": {
+        "exact_null": 40
+      },
+      "m_LightingDataAsset": {
+        "absent": 40
+      }
+    },
+    "combined_typed_probe_class_headers": {},
+    "device_pixels_proven": false,
+    "external_target_class_verified": false,
+    "full_scene_provider_closure_proven": false,
+    "no_headers_for_four_classes_observed": true,
+    "prior_scene_owners_verified": 40,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "scope": "four class header pairs and two LightmapSettings links; scene receipt retained separately",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_ALL_82_SCOPED_LIGHT_PROBE_OWNERS"
+  },
+  "asset_owners": {
+    "globalgamemanagers.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "resources.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets0.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets1.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets10.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets11.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets12.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets13.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets14.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets15.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets16.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets17.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets18.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets19.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets2.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets20.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets21.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets22.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets23.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets24.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets25.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets26.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets27.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets28.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets29.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets3.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets30.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets31.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets32.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets33.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets34.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets35.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets36.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets37.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets38.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets39.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets4.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets5.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets6.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets7.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets8.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    },
+    "sharedassets9.assets": {
+      "catalog_provider_counts": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "counts": {},
+      "field_states": {
+        "m_LightProbes": {},
+        "m_LightingDataAsset": {}
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "typed_probe_class_headers": {}
+    }
+  },
+  "artifact": {
+    "id": 15616063830,
+    "provider_digest": "sha256:b827865e0c0d44d70c1b9e945a6156898d4a78290c8233519bb860d27341ef07",
+    "size_in_bytes": 975,
+    "independently_downloaded": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
