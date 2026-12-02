@@ -1,0 +1,104 @@
+{
+  "status": "PARTIAL_SCOPED_ALPHA_SERIALIZED_PAYLOAD_AND_METADATA",
+  "head": "b62443e7cf29244aeb21dd33e52a91ef89b302df",
+  "run": 46933657697,
+  "job": 143649238916,
+  "plan_run": 46933657649,
+  "runner_run": 46933657653,
+  "conclusion": "failure",
+  "failed_phase": "compare",
+  "code_and_receipt_pins_verified": 85,
+  "public_reference_pins_verified": 9,
+  "retained_controls_passed": 28,
+  "new_controls_passed": 7,
+  "disk_precheck_passed": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978939,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "device": false,
+    "full_dependency_closure_proven": false,
+    "full_texture_metadata_verified": false,
+    "height_payload_verified": false,
+    "integer_field_states": {
+      "m_CompleteImageSize": {
+        "integer_equal": 66
+      },
+      "m_Height": {
+        "integer_equal": 66
+      },
+      "m_ImageCount": {
+        "integer_equal": 66
+      },
+      "m_MipCount": {
+        "integer_equal": 66
+      },
+      "m_TextureFormat": {
+        "integer_equal": 66
+      },
+      "m_Width": {
+        "integer_equal": 66
+      }
+    },
+    "integer_observations_equal": 396,
+    "native_alpha_documents_compared": 66,
+    "payload_states": {
+      "counted_representation_unproven": 66
+    },
+    "prior_binding_recheck": {
+      "alpha_link_states": {
+        "same_file_local_equal": 66
+      },
+      "distinct_alpha_targets_mapped": 66,
+      "native_alpha_texture_documents_verified": 66,
+      "ordered_alpha_links_equal": 66,
+      "ordered_alpha_links_observed": 66,
+      "terrain_documents_compared": 33
+    },
+    "production_integration": false,
+    "scoped_serialized_alpha_payload_and_metadata_equal": false,
+    "serialized_alpha_payloads_equal": 0,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "PARTIAL_SCOPED_ALPHA_SERIALIZED_PAYLOAD_AND_METADATA",
+    "stream_providers_admitted": 0,
+    "terrain_data_payload_verified": false,
+    "texture_pixel_decode_verified": false,
+    "verified_export_input_bytes": 233248736
+  },
+  "artifact": {
+    "id": 15634771869,
+    "provider_digest": "sha256:d1a7e8811c495073c1643c314b909c2152978a422b11c01423f822e9e129442c",
+    "size_in_bytes": 1268,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 13,
+    "new_original_reads": false
+  },
+  "interpretation": "All 66 native alpha documents contain a _typelessdata field, but its scalar shape/count relationship was not observed by the prior comparator; the original conservative rejection was retained. All six integer fields matched in 66/66 and ordered bindings rechecked. No actual payload difference established; no claim of byte parity.",
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
