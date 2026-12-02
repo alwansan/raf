@@ -1,0 +1,28 @@
+name: RAFT isolated Android lavapipe BC comparator
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-bc-lavapipe.yml'
+      - 'qa/vulkan_bc_lavapipe.sh'
+permissions:
+  contents: read
+jobs:
+  android-lavapipe-comparator:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run identical authored BC transfer fixture on Android lavapipe
+        run: bash qa/vulkan_bc_lavapipe.sh
+      - name: Upload synthetic diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-bc-android-lavapipe-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
