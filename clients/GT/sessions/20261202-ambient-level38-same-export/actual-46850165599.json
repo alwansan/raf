@@ -1,0 +1,91 @@
+{
+  "status": "PARTIAL_LEVEL38_RENDER_SETTINGS_FIELDS_MATCH_SKYBOX_PROVIDER_UNRESOLVED",
+  "head": "ff2717fe3c0bd41c5bf81dde65835641bf1b521c",
+  "run": 46850165599,
+  "job": 143352516526,
+  "run_conclusion": "failure",
+  "plan_run": 46850165383,
+  "runner_run": 46850165385,
+  "controls_passed": 16,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "selected_fields_present": 19,
+    "selected_fields_total": 19,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_render_settings_documents": 1,
+    "verified_bytes": 18213244,
+    "verified_files": 6
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 48630,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "fields": {
+      "field_mismatches": [],
+      "field_unknown": {},
+      "fields_checked": [
+        "m_AmbientSkyColor",
+        "m_AmbientEquatorColor",
+        "m_AmbientGroundColor",
+        "m_SubtractiveShadowColor",
+        "m_FogColor",
+        "m_AmbientIntensity",
+        "m_FogDensity",
+        "m_LinearFogStart",
+        "m_LinearFogEnd",
+        "m_ReflectionIntensity",
+        "m_HaloStrength",
+        "m_FlareStrength",
+        "m_FlareFadeSpeed",
+        "m_AmbientMode",
+        "m_FogMode",
+        "m_DefaultReflectionMode",
+        "m_DefaultReflectionResolution",
+        "m_ReflectionBounces",
+        "m_Fog"
+      ],
+      "fields_equal": 19,
+      "fields_in_scope": 19
+    },
+    "full_scene_provider_closure_proven": false,
+    "original_assets_mutated": false,
+    "original_assets_published": false,
+    "same_export_settings_identity_proven": true,
+    "scene_sha256": "205515429d83c0e502987f6c917fadd56bf3e8d5af18f6b38e95059db54a2932",
+    "skybox": {
+      "reason": "source_skybox_provider_not_staged",
+      "status": "UNKNOWN"
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PARTIAL_UNRESOLVED",
+    "sun": {
+      "status": "MATCH_NULL"
+    }
+  },
+  "independent": {
+    "fields_equal": 19,
+    "unique_fields": 19,
+    "field_drift": 0,
+    "field_unknown": 0,
+    "null_sun_equal": true,
+    "skybox_pointer_identity_verified": false,
+    "precise_blocker": "source_skybox_provider_not_staged",
+    "source_unchanged": true
+  },
+  "artifact": {
+    "id": 15589450338,
+    "name": "gt-ambient-level38-safe-aggregate",
+    "provider_reported_digest": "sha256:6d377b085ed416b4fae1a66857d42efea71ad68f74b191e1e2e4d7f4070a35b3",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Partial actual source/export settings evidence. Job correctly failed closed on unresolved external Skybox provider. No changed source, Unity/device/production/XAPK."
+}
