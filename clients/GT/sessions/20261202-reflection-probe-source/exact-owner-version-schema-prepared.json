@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_EXACT_OWNER_VERSION_SCHEMA_CI_PENDING",
+  "base_head": "5f0275871bb5637b31bd5f31c0ae854a41b13a9b",
+  "public_matrix_receipt": "clients/GT/sessions/20261202-reflection-probe-source/public-schema-actual-46895981871.json",
+  "prior_same_export": "clients/GT/sessions/20261202-reflection-probe-source/actual-46892518692.json",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_owner_count": 3,
+  "planned_bytes": 121907052,
+  "planned_split_parts": 3,
+  "planned_authored_pins": 3,
+  "planned_public_pins": 7,
+  "planned_source_free_controls": 4,
+  "scope": "Read only three authenticated prior owners, verify full byte SHA256 and exact Git blobs/manifest, parse only serialized header version using bounded public layouts. No object decode. Delete source before public schema compilation; pass only strict observed version strings to synthetic class215 walks. Keep 92 strict matches and four separately observed mask equalities; no absent=null normalization or actual export replay.",
+  "workflow": ".github/workflows/raft-gt-reflection-probe-exact-schema.yml",
+  "code_blobs": {
+    "tools/gt_reflection_probe_exact_schema/ProbeSchema.csproj": "81b84c74c6ca74ecb2e3eb190f944101d534716b",
+    "tools/gt_reflection_probe_exact_schema/Program.cs": "e934c03b4835ccc2d900319e4b863afdfa6c6f64",
+    "tools/gt_reflection_probe_exact_schema/headers.py": "03fca103245fe38bb41b9e1bb059da3d3e593d81"
+  },
+  "workflow_blob": "fa2ce99fda526f9a48d5f775a4a8f6abfc577d43",
+  "local_tests_run": false,
+  "actual_source_version_bound": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

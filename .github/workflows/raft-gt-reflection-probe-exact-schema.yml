@@ -1,0 +1,107 @@
+name: GT G6 exact ReflectionProbe owner version and public schema (HEADER ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-reflection-probe-exact-schema.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gt-reflection-exact-schema-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-schema:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout authored bounded header and public schema tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_reflection_probe_exact_schema/ProbeSchema.csproj
+            /tools/gt_reflection_probe_exact_schema/Program.cs
+            /tools/gt_reflection_probe_exact_schema/headers.py
+      - name: Authenticate authored tools and run source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_reflection_probe_exact_schema/ProbeSchema.csproj)" = 81b84c74c6ca74ecb2e3eb190f944101d534716b
+          test "$(git hash-object tools/gt_reflection_probe_exact_schema/Program.cs)" = e934c03b4835ccc2d900319e4b863afdfa6c6f64
+          test "$(git hash-object tools/gt_reflection_probe_exact_schema/headers.py)" = 03fca103245fe38bb41b9e1bb059da3d3e593d81
+          python3 -B tools/gt_reflection_probe_exact_schema/headers.py --test
+          echo "GT_EXACT_SCHEMA_AUTHORED_PINS=3"
+      - name: Checkout only three previously authenticated owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-exact-probe-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level0
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+      - name: Authenticate original bytes and observe only version headers
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-exact-probe-source rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          python3 -B tools/gt_reflection_probe_exact_schema/headers.py .gt-exact-probe-source "$RUNNER_TEMP/gt-exact-probe-versions.json"
+          test -z "$(git -C .gt-exact-probe-source status --porcelain --untracked-files=no)"
+      - name: Remove original input before public schema build
+        if: always()
+        run: |
+          set -euo pipefail
+          if test -d .gt-exact-probe-source; then rm -rf .gt-exact-probe-source; fi
+          test ! -e .gt-exact-probe-source
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Checkout pinned public generated-schema dependencies
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Authenticate public schema and serialized header APIs
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetCreator.cs)" = b666093317bac89942c35f3cebe8abeb12e450a0
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj)" = 6a628b59dd8f2b9445a882cb47726b1e098f2d3f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/IUnityAssetBase.cs)" = 76a0ddfce1b0b3f4510400936cdf572054af6d51
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Traversal/AssetWalker.cs)" = 1cd5e4a9d58df0d23f283cab23ae5cf04c506e76
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs)" = fa095c8dbd4cddc59f2deac798db4ebd167bd3b7
+          test "$(git -C ar-host hash-object Source/AssetRipper.IO.Files/SerializedFiles/Parser/SerializedFileHeader.cs)" = 8a25066b793cba8279d8c43f74eb503e0215c21e
+          test "$(git -C ar-host hash-object Source/AssetRipper.IO.Files/SerializedFiles/Parser/SerializedFileMetadata.cs)" = 3e71f9d54be3a3320ebbdf6cb8811910f70fc432
+          echo "GT_EXACT_SCHEMA_PUBLIC_PINS=7"
+      - name: Compile and run only exact observed version arguments
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-exact-probe-source
+          timeout 600s dotnet publish tools/gt_reflection_probe_exact_schema/ProbeSchema.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-exact-probe-schema"
+          python3 - <<'PY'
+          import json,os,re,subprocess
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          row=json.loads((root/"gt-exact-probe-versions.json").read_text())
+          assert row["status"]=="AUTHENTICATED_OWNER_VERSION_HEADERS" and row["owner_count"]==3
+          versions=sorted(set(row["owner_versions"].values()))
+          assert 1<=len(versions)<=3 and all(re.fullmatch(r"20[0-9]{2}\.[0-9]{1,2}\.[0-9]{1,3}[abfp][0-9]{1,4}",v) for v in versions)
+          subprocess.run(["dotnet",str(root/"gt-exact-probe-schema/ProbeSchema.dll"),*versions],check=True,timeout=60)
+          PY

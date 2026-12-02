@@ -1,0 +1,125 @@
+{
+  "status": "PASS_PUBLIC_SCHEMA_MATRIX_OBSERVED",
+  "head": "5f0275871bb5637b31bd5f31c0ae854a41b13a9b",
+  "run": 46895981871,
+  "job": 143512360648,
+  "plan_run": 46895981452,
+  "runner_run": 46895981594,
+  "authored_pins_verified": 2,
+  "public_api_pins_verified": 5,
+  "observed": {
+    "status": "PUBLIC_SCHEMA_MATRIX_OBSERVED",
+    "public_synthetic_only": true,
+    "sampled_versions": 6,
+    "results": [
+      {
+        "version": "2017.4.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      },
+      {
+        "version": "2018.4.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      },
+      {
+        "version": "2019.4.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      },
+      {
+        "version": "2020.3.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      },
+      {
+        "version": "2021.3.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      },
+      {
+        "version": "2022.3.0",
+        "status": "observed",
+        "editor": {
+          "m_BakedTexture": "absent",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        },
+        "release": {
+          "m_BakedTexture": "exact_default_null_pointer",
+          "m_CustomBakedTexture": "exact_default_null_pointer",
+          "m_RealtimeTexture": "absent",
+          "m_GameObject": "exact_default_null_pointer"
+        }
+      }
+    ],
+    "original_source_read": false,
+    "actual_export": false,
+    "same_export_mapping_proven": false,
+    "Unity_import_verified": false,
+    "production_integration": false,
+    "XAPK": false
+  },
+  "original_version_bound": false,
+  "strict_actual_matches_retained": 92,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
