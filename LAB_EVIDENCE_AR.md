@@ -77,3 +77,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [Mesh UV 46807951916/job 143210605401](https://github.com/alwansan/raf/actions/runs/46807951916/job/143210605401) SUCCESS: GLES3، 16/16 normal/restored، ضوابط offset=16، normalization=15، index count=8 مخالفة للناتج الصحيح، كل نتيجة ضابط تطابق المرجع. بيانات اصطناعية فقط.
 - اختبار GLES3 array/mip/alpha الجديد: طبقتان ومستويان، ست حالات × أربعة بكسلات، مرجع CPU مؤلف ناجح؛ GPU معلق. لا ادعاء لإصلاح Fire34 أو الهاتف. تفاصيل في README.
+
+
+## تحقق Alpha وتجربة ضغط التكستشرات
+
+- [Alpha 46809177140/job 143214755696](https://github.com/alwansan/raf/actions/runs/46809177140/job/143214755696) SUCCESS: ست حالات × أربعة بكسلات تطابق مرجعها؛ الأسود غير المرغوب ظهر في ضوابط wrong layer وblend off وforced opaque فقط. لا Fire34 حقيقي. Smoke 46807951815 نجح 7/7.
+- تجربة DXT1/DXT5 مؤلفة بأبعاد فردية ومقارنة RGBA8 إلزامية، مع فصل إعلان دعم الضغط عن التنفيذ الفعلي؛ CI معلق. تفاصيل في README.
