@@ -335,6 +335,10 @@ PINS={
 HISTORY=Path("clients/GT/sessions/20261202-final-light-hierarchy/actual-46819000207.json")
 HISTORY_BLOB="94ce95dfbae8951d128ca3cd6d93db15b854a3e6"
 
+def sparse_counter_matches(counts, key, expected):
+    value = counts.get(key, 0)
+    return type(value) is int and value == expected
+
 def history():
     raw=HISTORY.read_bytes()
     require(hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==HISTORY_BLOB,"history_pin")
@@ -346,11 +350,11 @@ def history():
                 l["sha256"]==PINS[scene][1] and l["bytes"]==PINS[scene][0] and
                 c["light_headers"]==c["light_enabled_yes"]==spec["lights"] and
                 c["serialized_light_and_hierarchy_active"]==spec["activation"]["enabled_active_hierarchy"] and
-                c["serialized_light_and_hierarchy_inactive"]==spec["lights"]-spec["activation"]["enabled_active_hierarchy"] and
+                sparse_counter_matches(c,"serialized_light_and_hierarchy_inactive",spec["lights"]-spec["activation"]["enabled_active_hierarchy"]) and
                 c.get("owner_self_active_no",0)==spec["activation"].get("enabled_inactive_self",0) and
                 c.get("self_active_but_ancestor_inactive",0)==spec["activation"].get("enabled_inactive_ancestor",0) and
                 c["hierarchy_node_active_schema_bool"]==spec["visits"] and
-                c["nonuniform_scale_on_chain"]==spec["nonuniform"] and l["root_depth_histogram"]==spec["depths"],
+                sparse_counter_matches(c,"nonuniform_scale_on_chain",spec["nonuniform"]) and l["root_depth_histogram"]==spec["depths"],
                 "history_population")
 
 def verify_staged(destination):

@@ -59,6 +59,17 @@ class Controls(unittest.TestCase):
         data[-1]["export"]=data[0]["export"]
         with self.assertRaisesRegex(same.Rejected,"cross_scene_collapsed"):
             a.partition(trace(data))
+    def test_history_sparse_counts(self):
+        for key in ('serialized_light_and_hierarchy_inactive', 'nonuniform_scale_on_chain'):
+            for counts, expected, accepted in (
+                ({}, 0, True), ({key: 0}, 0, True), ({key: 1}, 1, True),
+                ({}, 1, False), ({key: 0}, 1, False), ({key: 1}, 0, False),
+                ({key: -1}, 0, False), ({key: False}, 0, False),
+                ({key: True}, 1, False), ({key: '0'}, 0, False),
+                ({key: None}, 0, False), ({key: 0.0}, 0, False),
+            ):
+                with self.subTest(key=key, counts=counts, expected=expected):
+                    self.assertIs(a.sparse_counter_matches(counts, key, expected), accepted)
     def test_history_and_capture_scope(self):
         a.history()
         self.assertEqual(len(a.SPECS),13)
