@@ -298,3 +298,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46860167340/job143387036698](https://github.com/alwansan/raf/actions/runs/46860167340/job/143387036698) SUCCESS:14/14 cases،224 pixels،56 draws،8 pipelines،max_error0،rebind/reverse/restoration exact،Smoke7/7.
 - New RGBA16F/RGBA32F authored compute-only bloom: 8×8/4×4/2×2 actual images،threshold before downsample،bilinear two-level composite،alpha preserved؛ order/clamp/wrong-coarse/disabled/restored controls،JS stable counts0/64/64/60/64/0،planned12 cases/768 positions/3072 vec4 observations،runtime pending. No original Unity Bloom or device proof.
+
+
+## Bloom pyramid PASS وHDR raster output
+
+- [46862090322/job143393732428](https://github.com/alwansan/raf/actions/runs/46862090322/job/143393732428) SUCCESS:12/12 cases،768 positions،3072 vec4 observations،30 producer dispatches،128 restored،max_micro0،Smoke7/7.
+- New actual color attachment consumer using pinned Bloom producer and vertex shader; RGBA16F/RGBA32F -> UNORM/SRGB manual vs hardware encode; transfer/clamp/bloom/alpha/exposure controls،JS stable counts verified،28 cases/1792 pixels/28 draws planned. Runtime pending،not original PostFX or native phone.
