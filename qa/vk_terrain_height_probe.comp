@@ -1,0 +1,32 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform isampler2D signedHeight;
+layout(set=0,binding=1) uniform usampler2D rawHeight;
+layout(std430,set=0,binding=2) buffer Result {uvec4 values[256];uint guards[4];} o;
+layout(push_constant) uniform Params {uint mode;float sx;float sy;float sz;} p;
+int sign16(uint v){return v>=32768u?int(v)-65536:int(v);}
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    uvec2 q=uvec2(i%8u,i/8u)*2u;
+    ivec2 cell=ivec2(q/4u);int a=int(q.x%4u),b=int(q.y%4u);
+    ivec4 h=ivec4(0);uvec4 raw=uvec4(0);
+    for(uint j=0u;j<4u;j++){
+        ivec2 pos=clamp(cell+ivec2(int(j%2u),int(j/2u)),ivec2(0),ivec2(3));
+        if(p.mode==4u)pos=pos.yx;
+        raw[j]=texelFetch(rawHeight,pos,0).r;
+        h[j]=texelFetch(signedHeight,pos,0).r;
+        if(p.mode==1u)h[j]=int(raw[j]);
+        if(p.mode==2u)h[j]=sign16(((raw[j]&255u)<<8u)|(raw[j]>>8u));
+        if(p.mode==3u)h[j]=int(raw[j]&255u);
+    }
+    int n=(4-b)*((4-a)*h.x+a*h.y)+b*((4-a)*h.z+a*h.w);
+    if(p.mode==5u)n=16*h[(b>=2?2:0)+(a>=2?1:0)];
+    int dx=(h.y-h.x)*(4-b)+(h.w-h.z)*b,dy=(h.z-h.x)*(4-a)+(h.w-h.y)*a;
+    ivec3 s=ivec3(round(vec3(p.sx,p.sy,p.sz)*4.0));
+    if(p.mode==6u)s=s.zyx;
+    if(p.mode==7u)s.y=4;
+    o.values[4u*i]=uvec4(h);
+    o.values[4u*i+1u]=raw;
+    o.values[4u*i+2u]=uvec4(ivec4(n,dx,dy,0));
+    o.values[4u*i+3u]=uvec4(ivec4(4*int(q.x)*s.x,n*s.y,4*int(q.y)*s.z,255));
+}
