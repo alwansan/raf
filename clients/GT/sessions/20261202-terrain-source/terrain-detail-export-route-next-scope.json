@@ -1,0 +1,71 @@
+{
+  "status": "PREPARED_BOUNDED_DETAIL_EXPORT_ROUTE_AND_ORDERED_BINDING_SCOPE_ONLY",
+  "starting_head": "46439fa0fd6d20fed29a205c498759a3e54fee06",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_layout_actual": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json",
+    "run": 46969779416,
+    "job": 143780825580,
+    "targets": 13,
+    "links": 196,
+    "levels": 58,
+    "lower_levels": 45,
+    "lower_bytes": 82080,
+    "inline_bytes": 1179808,
+    "zero_stripped": 13,
+    "conversion_candidates": {
+      "bc3_color_srgb": 6,
+      "unproven": 7
+    }
+  },
+  "scope": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_parts": 3,
+    "terrain_documents": 33,
+    "detail_entries": 196,
+    "detail_field_shapes": 4312,
+    "texture_candidates": 13,
+    "weighted_links": 196,
+    "streams_admitted": 0
+  },
+  "references": [
+    {
+      "path": "tools/gt_terrain_detail_scope/audit.py",
+      "blob": "621340596559d85d6c6ab8efe44ea888eae5bf02",
+      "note": "inspect flattens per-owner entries; do not treat that flattened list as ordered per-TerrainData identity."
+    },
+    {
+      "path": "tools/gt_terrain_detail_mip_layout/audit.py",
+      "blob": "943a543a53500ee7703e732481273ac5927ca7b7"
+    },
+    {
+      "path": "tools/gt_terrain_detail_mip_layout/layout.py",
+      "blob": "a551b4158442c1e194bee63fd86fa846db5bfe4e"
+    },
+    {
+      "path": "tools/gt_terrain_layer_links/audit.py",
+      "blob": "bf1097bbf0e72457a246dd647878b2c8d73502d4"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-layer-links.yml",
+      "blob": "f3059a3ba2a55d55ef18eaf769ddf698a8b6d857"
+    }
+  ],
+  "next": {
+    "source_model": "Build private per-TerrainData identity and ordered entry model from exact staged native class156 objects, not flattened owner rows. Retain 14 finite float leaves as binary32, four exact integer leaves, two mapping shapes and two typed pointers for each of196 entries. Reproduce prior 22-field census and candidate/inline/snapshot/layout aggregates; validate original/staged fingerprints. Do not disclose raw IDs/values/hashes.",
+    "routes": "During the same bounded source/export run classify seven unresolved conversion candidates with fixed field presence/type/usage/color/eligibility buckets and exact pinned enum/convert contract; no guessed color-space or normal-map semantics. Do not add an independent read-only run merely to repeat known extents. Observe actual exporter settings and output kind for all13 targets, including nonexportable/absent cases; distinguish six candidate routes from actual exported routes.",
+    "export": "Extend the prior accepted isolated export using exact source input budget33 owners/three split chunks. Trace same instance for native TerrainData and texture lineage; validate 33 terrain document identities and ordered 196 entries (including six empty terrains). Require exact identity and scope, no path/name-only acceptance or fabricated pointers. Keep actual PNG/TextureImporter vs native YAML distinction; verify output and same-instance link resolution, compare native payload or validated decoded pixels only where representation and semantics are proven. Report partial outcomes; no forced native/alpha override, no rechecking unrelated accepted height/alpha/layer values, no protected game-build path.",
+    "controls": "Prepare and run source-free tests first for per-document order, count, duplicate identities, missing/extra mappings, signed float32, exact integer representation, null pointer semantics, image/native output identity, seven unknown routes and no identifier leakage. Coalesce holes only after its draft integration is verified and exact scope matches. All private artifacts remain local to isolated runner and aggregate receipts only."
+  },
+  "actual_export": false,
+  "actual_detail_route_observed": false,
+  "all_mip_export_parity_verified": false,
+  "detail_payload_verified": false,
+  "texture_payload_verified": false,
+  "external_provider_identity_independently_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
