@@ -1,0 +1,122 @@
+{
+  "status": "PASS_TWO_SCENE_LIGHT_SAME_EXPORT",
+  "head": "a7b22b81761f0d530a2652ce61638b421764b634",
+  "run": 46825465399,
+  "job": 143269313385,
+  "plan_run": 46825465397,
+  "runner_run": 46825465306,
+  "controls_passed": 8,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "split_parts_verified": 3,
+    "split_tree_verified": true,
+    "verified_bytes": 165652924,
+    "verified_files": 8
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 414077,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "checks": 2750,
+    "distinct_scene_guids": true,
+    "full_scene_provider_closure_proven": false,
+    "levels": {
+      "level35": {
+        "adjacent_child_transforms": 357,
+        "checks": {
+          "component_owner": 100,
+          "gameobject_activeSelf": 72,
+          "gameobject_component_membership": 100,
+          "light_m_Color": 28,
+          "light_m_Enabled": 28,
+          "light_m_Intensity": 28,
+          "light_m_Range": 28,
+          "light_m_Type": 28,
+          "m_LocalPosition": 72,
+          "m_LocalRotation": 72,
+          "m_LocalScale": 72,
+          "native_class": 529,
+          "ordered_transform_children": 72,
+          "transform_parent": 429
+        },
+        "mapped_objects": 529,
+        "mismatches": {},
+        "same_export_hierarchy_parity": true,
+        "selected_chain_transforms": 72,
+        "selected_source_gameobjects": 72,
+        "selected_source_lights": 28,
+        "selected_source_objects": 529
+      },
+      "level36": {
+        "adjacent_child_transforms": 177,
+        "checks": {
+          "component_owner": 78,
+          "gameobject_activeSelf": 57,
+          "gameobject_component_membership": 78,
+          "light_m_Color": 21,
+          "light_m_Enabled": 21,
+          "light_m_Intensity": 21,
+          "light_m_Range": 21,
+          "light_m_Type": 21,
+          "m_LocalPosition": 57,
+          "m_LocalRotation": 57,
+          "m_LocalScale": 57,
+          "native_class": 312,
+          "ordered_transform_children": 57,
+          "transform_parent": 234
+        },
+        "mapped_objects": 312,
+        "mismatches": {},
+        "same_export_hierarchy_parity": true,
+        "selected_chain_transforms": 57,
+        "selected_source_gameobjects": 57,
+        "selected_source_lights": 21,
+        "selected_source_objects": 312
+      }
+    },
+    "lights": 49,
+    "mapped_objects": 841,
+    "raw_assets_published": false,
+    "same_export_hierarchy_parity": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": true,
+    "source_unchanged": true,
+    "status": "PASS_TWO_SCENE_LIGHT_SAME_EXPORT"
+  },
+  "independent": {
+    "source_pins_population_join": true,
+    "object_partition_match": true,
+    "check_sums_match": true,
+    "per_scene_checks": {
+      "level35": 1658,
+      "level36": 1092
+    },
+    "prior_source_active": 41,
+    "prior_source_inactive": 8
+  },
+  "combined": {
+    "source_hierarchy_lights": 199,
+    "same_export_hierarchies": 173,
+    "isolated_editor_hierarchies": 117,
+    "remaining_same_export": 26
+  },
+  "artifact": {
+    "id": 15576938636,
+    "size_bytes": 1317,
+    "digest": "sha256:4b7b62088d90855de74f357aed92706c5890d8363699a80320299bdf71370b1f",
+    "independently_downloaded": false
+  },
+  "scope_limit": "Actual bounded export source identity and serialized field parity; not original gameplay or actual runtime activation, full dependency closure, Unity or device.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
