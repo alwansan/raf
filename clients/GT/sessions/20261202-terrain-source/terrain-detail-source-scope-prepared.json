@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_BOUNDED_DETAIL_PROTOTYPE_SOURCE_SCOPE_CI_PENDING",
+  "starting_head": "1a505501ed341a53ebe9757711e3e851cfb7310c",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "unity_version": "2021.3.45f2",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-scope.yml",
+  "prior_workflow_template_blob": "6acff2dd8464b8c285fb84ffce4623844d875821",
+  "retained_plan_guard": {
+    "run": 46950757228,
+    "job": 143710965412,
+    "conclusion": "success",
+    "head": "1a505501ed341a53ebe9757711e3e851cfb7310c",
+    "tests_passed": 11,
+    "workstreams": 12,
+    "milestones": 6,
+    "device_proof_workstreams": 0
+  },
+  "new_pins": [
+    {
+      "path": "tools/gt_terrain_detail_scope/audit.py",
+      "sha": "621340596559d85d6c6ab8efe44ea888eae5bf02"
+    },
+    {
+      "path": "tools/gt_terrain_detail_scope/test_audit.py",
+      "sha": "92970dcfa1dc2708a8307976ad5d3f7e849a9c65"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-actual-46946342496.json",
+      "sha": "d1f40ae2aa3bf1a692d0bbcd78aef35510fe6746"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json",
+      "sha": "238cf0ba25aa840e36b75fb8619b2221b6773c3c"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-layer-links-actual-46937112841.json",
+      "sha": "e258bf3081ba298a18b79ad2c49fa1260cb77391"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json",
+      "sha": "954b36cf265d599fe1ef0b36ae03514ca6e9241d"
+    }
+  ],
+  "planned_authored_and_receipt_pin_checks": 52,
+  "planned_public_pins": 3,
+  "local_tests_passed": 6,
+  "local_test_scope": "Python unittest synthetic entries, pointer boundaries, field differences, aggregate partition and fake typed owner inspection. Published code blob identities match local tested files. Original reader integration and source-free retained plan verification still CI pending.",
+  "scope": {
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "terrain_objects": 33,
+    "nonempty_lists": 27,
+    "empty_lists": 6,
+    "public_field_paths": 22,
+    "pointer_fields_per_entry": 2,
+    "max_entries_per_terrain": 4096,
+    "max_entries_total": 65536,
+    "stream_providers_admitted": 0
+  },
+  "output_policy": "Fixed shape and pointer states and counts only, including catalog-approved owner names for out-of-scope basename candidates. No identifiers, raw external paths, asset values, exception text or new providers. Header matches are observations, not full dependency closure.",
+  "actual_source_observed": false,
+  "actual_export": false,
+  "detail_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "existing_workflow_modified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
