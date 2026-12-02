@@ -316,3 +316,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46865205439/job143404637094](https://github.com/alwansan/raf/actions/runs/46865205439/job/143404637094) SUCCESS:28/28 cases،1792 pixels،28 draws،128 target parity/256 restored،max_error0 UNORM/1 SRGB،Smoke7/7،5 shader pins. Prior compile failure preserved.
 - New authored GPU temporal exposure: exact pinned clear/gather producer،partial-bucket trimmed ranks،three-frame persistent state،no-trim/reset/rate/stale/restored controls،JS independent reference verified،6 sequences/18 frames/1152 bin observations/5491 gathered samples planned. C/GLSL/Android pending؛ not original EyeAdaptation or phone proof.
+
+
+## Temporal exposure PASS وexact-binary backend comparator
+
+- [46867351190/job143412109292](https://github.com/alwansan/raf/actions/runs/46867351190/job/143412109292) SUCCESS SwiftShader:6/6 cases،18 frames،1152 bins،5491 samples،224 restored words،max_micro1،Smoke7/7.
+- Lavapipe comparator prepared: exact same source/SPIR-V/header/executable (9 SHA pins), unchanged strict oracle and controls, 18 rounded exposures within2 micro of observed SwiftShader reference; no full float bit parity claim. Actual backend comparator pending. No original game/phone evidence.
