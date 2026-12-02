@@ -157,6 +157,59 @@ def summarize(reports):
             "fields_equal":equal,"fields_drift":drift,"fields_unknown":unknown,"sun_states":dict(sun),"skybox_states":dict(sky),
             "typed_material_identity_verified_all_external_scenes":ok}
 
+# A scene document failure must never mask the remaining scene observations.
+_SCENE_REASONS=frozenset({
+    "unsafe_export_meta","ambiguous_export_guid","missing_or_duplicate_actual_guid",
+    "unexpected_export_document","duplicate_yaml_field","not_yaml","bad_yaml_anchors",
+    "actual_native_document_missing_or_wrong_class","actual_native_document_schema",
+})
+
+def scene_failure(exc):
+    if isinstance(exc,a.Rejected):
+        reason=str(exc)
+        return reason if reason in _SCENE_REASONS else "unclassified_rejection"
+    if isinstance(exc,UnicodeError):return "document_encoding"
+    if isinstance(exc,OSError):return "document_io"
+    import yaml
+    if isinstance(exc,yaml.YAMLError):return "document_yaml_parse"
+    return "unclassified_error"
+
+def collect_scene_reports(rows,mapping,w1,project,material_doc):
+    require(set(rows)==set(mapping)==set(OWNERS),"diagnostic_population")
+    results={};failures={}
+    for owner in OWNERS:
+        phase="scene_guid_lookup"
+        try:
+            guid,fid,_=mapping[owner]
+            path=a.file_for_guid(project,guid,{".unity"})
+            phase="scene_yaml"
+            actual=a.doc_body(path,104,fid,"RenderSettings")
+            phase="scene_comparison"
+            results[owner]=old.compare_one(rows[owner],actual,w1,material_doc)
+        except Exception as exc:
+            failures[owner]={"phase":phase,"reason":scene_failure(exc)}
+    return results,failures
+
+def diagnostic_summary(results,failures):
+    require(not(set(results)&set(failures)) and (set(results)|set(failures))==set(OWNERS),"diagnostic_partition")
+    if not failures:
+        return {**summarize(results),"scene_documents_compared":15,"scene_documents_unresolved":0,
+                "fields_unobserved":0,"scene_failure_categories":{}}
+    equal=sum(x["fields"]["fields_equal"] for x in results.values())
+    drift=sum(len(x["fields"]["field_mismatches"]) for x in results.values())
+    unknown=sum(len(x["fields"]["field_unknown"]) for x in results.values())
+    unobserved=19*len(failures)
+    require(equal+drift+unknown+unobserved==285,"diagnostic_field_population")
+    return {"status":"PARTIAL_SCENE_DOCUMENTS_UNRESOLVED","scene_count":15,
+            "scene_documents_compared":len(results),"scene_documents_unresolved":len(failures),
+            "fields_equal":equal,"fields_drift":drift,"fields_unknown":unknown,
+            "fields_unobserved":unobserved,
+            "sun_states":dict(Counter(x["sun"]["status"] for x in results.values())),
+            "skybox_states":dict(Counter(x["skybox"]["status"] for x in results.values())),
+            "scene_failure_categories":dict(Counter(v["phase"]+"/"+v["reason"] for v in failures.values())),
+            "typed_material_identity_verified_all_external_scenes":False}
+
+
 def compare(x):
     report={"status":"INCONCLUSIVE","source_commit":ZIP2_SHA,"same_export_mapping_proven":False,
             "full_scene_provider_closure_proven":False,"Unity_import_verified":False,"device_pixels_proven":False,
@@ -171,14 +224,11 @@ def compare(x):
             if p not in docs:
                 a.doc_body(a.file_for_guid(x.project,p[0],{".mat",".asset"}),21,p[1],"Material")
                 docs[p]=True
-        results={}
-        for owner in OWNERS:
-            guid,fid,_=mapping[owner]
-            actual=a.doc_body(a.file_for_guid(x.project,guid,{".unity"}),104,fid,"RenderSettings")
-            results[owner]=old.compare_one(rows[owner],actual,w1,material_doc)
+        results,failures=collect_scene_reports(rows,mapping,w1,x.project,material_doc)
         phase="source_recheck";verify_staged(x.destination,pins)
-        report.update(summarize(results),scenes=results,source_unchanged=True,
-                      same_export_mapping_proven=True,distinct_scene_guids=True)
+        report.update(diagnostic_summary(results,failures),scenes=results,scene_failures=failures,
+                      source_unchanged=True,same_instance_trace_mapping_proven=True,
+                      same_export_mapping_proven=not failures,distinct_scene_guids=True)
     except Exception:
         report.update(phase=phase,reason="unclassified_error")
     return report

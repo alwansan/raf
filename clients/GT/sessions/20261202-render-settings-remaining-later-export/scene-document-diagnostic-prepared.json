@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_SCENE_DOCUMENT_DIAGNOSTIC_CI_PENDING",
+  "base_head": "06a5e3f68f23aab38c9d4a21c6829af531c646bd",
+  "prior_actual_receipt": "clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46868751442.json",
+  "prior_actual_run": 46868751442,
+  "workflow": ".github/workflows/raft-gt-render-settings-remaining-later-export.yml",
+  "code_blobs": {
+    "tools/gt_render_settings_remaining_later_export/audit.py": "dd534c53a9bfb078185b594fc23338d14943ca65",
+    "tools/gt_render_settings_remaining_later_export/test_audit.py": "3b23c3c9bc65e179bc93b61e804e218d77d2d56d"
+  },
+  "planned_controls": 19,
+  "code_pins": 30,
+  "source_scope_unchanged": true,
+  "planned_scene_count": 15,
+  "planned_fields": 285,
+  "planned_providers": 38,
+  "planned_bytes": 345220901,
+  "change": "Independent scene GUID lookup, strict YAML and comparison failure categorization; fixed reasons only; exact result/failure partition; fields_unobserved distinct from observed unknown; source rehash before partial report. Existing all-scene acceptance unchanged. No size-limit change, cache edit or guessed pointer.",
+  "actual_controls_observed": 0,
+  "actual_export": false,
+  "actual_fields_equal": 0,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "INCONCLUSIVE_ACTUAL_YAML_AFTER_AUTHENTICATED_EXPORT",
+  "run": 46868751442,
+  "job": 143416993203,
+  "head": "06a5e3f68f23aab38c9d4a21c6829af531c646bd",
+  "plan_run": 46868751404,
+  "runner_run": 46868751361,
+  "code_pins_verified": 30,
+  "controls_passed": 14,
+  "source": {
+    "status": "PASS_REMAINING_LATER_SOURCE_AUTHENTICATED",
+    "verified_files": 38,
+    "verified_bytes": 345220901,
+    "verified_split_parts": 5,
+    "typed_material_targets_by_scene": 9,
+    "null_sun_scenes": 15,
+    "null_skybox_scenes": 6
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "comparison": {
+    "status": "INCONCLUSIVE",
+    "phase": "actual_yaml",
+    "reason": "unclassified_error",
+    "exit_code": 2,
+    "per_scene_comparisons_observed": false,
+    "post_comparison_rehash_observed": false
+  },
+  "artifact": {
+    "id": 15598150006,
+    "provider_digest": "sha256:0e6da7240652a3d3ce96271aa4fccb68b24f050656e110102643c98cd053985e",
+    "independently_downloaded": false
+  },
+  "scope": "Official job log and metadata; no new scenes admitted. Error class and affected scenes unknown.",
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

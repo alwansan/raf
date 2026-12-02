@@ -1,6 +1,8 @@
 import copy
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+import json
 from tools.gt_render_settings_thirteen_scene_export.test_audit import fixture,actual,ptr,obj,tr,row,GUID
 from tools.gt_render_settings_remaining_later_export import audit as a,stage_trace
 
@@ -68,4 +70,42 @@ class TestRemaining(unittest.TestCase):
         self.assertNotIn('asset.Collection.Name != "level9"',s)
         self.assertNotIn('asset.Collection.Name != "level38"',s)
         self.assertEqual(s.count('json.WriteString("export_instance", exportInstance);'),3)
+
+    def test_diagnostic_full_pass_unchanged(self):
+        r=a.diagnostic_summary(reports(),{})
+        self.assertEqual(r["status"],a.PASS)
+        self.assertEqual(r["fields_equal"],285)
+        self.assertEqual(r["fields_unobserved"],0)
+    def test_diagnostic_partial_is_not_pass(self):
+        x=reports();del x["level7"]
+        r=a.diagnostic_summary(x,{"level7":{"phase":"scene_guid_lookup","reason":"unexpected_export_document"}})
+        self.assertEqual(r["status"],"PARTIAL_SCENE_DOCUMENTS_UNRESOLVED")
+        self.assertEqual(r["fields_equal"],266);self.assertEqual(r["fields_unobserved"],19)
+        self.assertFalse(r["typed_material_identity_verified_all_external_scenes"])
+    def test_diagnostic_partition_rejects_overlap_and_omission(self):
+        x=reports()
+        with self.assertRaisesRegex(a.a.Rejected,"diagnostic_partition"):
+            a.diagnostic_summary(x,{"level7":{"phase":"scene_yaml","reason":"not_yaml"}})
+        del x["level7"]
+        with self.assertRaisesRegex(a.a.Rejected,"diagnostic_partition"):
+            a.diagnostic_summary(x,{})
+    def test_scene_failures_are_independent_and_safe(self):
+        m,s,w,b=mapped();mapping=a.mappings(m,s,w,b);expected=reports()
+        lookup_failed=mapping["level7"][0];yaml_failed=mapping["level11"][0]
+        def lookup(project,guid,extensions):
+            if guid==lookup_failed:raise a.a.Rejected("unexpected_export_document")
+            return guid
+        def doc(path,cid,fid,kind):
+            if path==yaml_failed:raise OSError("PRIVATE_SENTINEL /path/12345")
+            return next(k for k,v in mapping.items() if v[0]==path)
+        with patch.object(a.a,"file_for_guid",side_effect=lookup),patch.object(a.a,"doc_body",side_effect=doc),patch.object(a.old,"compare_one",side_effect=lambda src,actual,w1,material_doc:expected[actual]):
+            found,failures=a.collect_scene_reports(m,mapping,w,Path("."),lambda p:None)
+        self.assertEqual(set(found),set(a.OWNERS)-{"level7","level11"})
+        self.assertEqual(failures,{"level7":{"phase":"scene_guid_lookup","reason":"unexpected_export_document"},"level11":{"phase":"scene_yaml","reason":"document_io"}})
+        self.assertNotIn("PRIVATE_SENTINEL",json.dumps(failures))
+        self.assertEqual(a.diagnostic_summary(found,failures)["fields_unobserved"],38)
+    def test_scene_reason_allowlist(self):
+        self.assertEqual(a.scene_failure(a.a.Rejected("duplicate_yaml_field")),"duplicate_yaml_field")
+        self.assertEqual(a.scene_failure(a.a.Rejected("PRIVATE_SENTINEL")),"unclassified_rejection")
+        self.assertEqual(a.scene_failure(RuntimeError("PRIVATE_SENTINEL")),"unclassified_error")
 if __name__=="__main__":unittest.main()
