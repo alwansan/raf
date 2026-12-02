@@ -1,0 +1,125 @@
+import copy
+import unittest
+from pathlib import Path
+from types import SimpleNamespace as S
+from tools.gt_reflection_probe_same_export import audit as a
+from tools.gt_reflection_probe_export_contract import contract as c
+
+
+def ptr(f=0, i=0):
+    return {"m_FileID": f, "m_PathID": i}
+
+
+def obj(name, cid, ident, data):
+    return S(type=S(name=name, value=cid), path_id=ident, read_typetree=lambda **kw: data)
+
+
+def fixture(owner):
+    table = {}
+    for n in range(a.OWNERS[owner]):
+        ident, gid = n * 2 + 1, n * 2 + 2
+        d = {k: 1.25 for k in c.FLOATS}
+        d.update({k: 3 for k in c.INTS})
+        d.update({k: 1 for k in c.FLAGS})
+        d.update({k: {v: 0.5 for v in keys} for k, keys in c.VECTORS.items()})
+        d.update({k: ptr() for k in c.NULL})
+        d.update(m_CullingMask={"m_Bits": 4294967295}, m_GameObject=ptr(0, gid))
+        table[ident] = obj("ReflectionProbe", 215, ident, d)
+        table[gid] = obj("GameObject", 1, gid, {"m_Component": [{"component": ptr(0, ident)}]})
+    return S(file=S(objects=table))
+
+
+def sources():
+    rows = {}
+    for owner in a.OWNERS:
+        rows.update(a.source_model(fixture(owner), owner))
+    return rows
+
+
+def traces():
+    rows = sources()
+    tr = []
+    for n, owner in enumerate(a.OWNERS, 1):
+        guid = format(n, "032x")
+        for (k, ident), (gid, _) in rows.items():
+            if k != owner:
+                continue
+            for cid, i in ((215, ident), (1, gid)):
+                tr.append({"class_id": cid, "source": {"owner": k, "path_id": i},
+                           "export": {"guid": guid, "file_id": i + 100, "type": 2}})
+    def wrap(objects, **kw):
+        return {"schema_version": 1, "export_instance": "a" * 32, "objects": objects, **kw}
+    return rows, wrap(tr, nonexportable_probe_objects_skipped=0), wrap([{"class_id": 21}]), wrap([])
+
+
+class TestProbeExport(unittest.TestCase):
+    def test_plan(self):
+        pins = a.plan()
+        self.assertEqual(len(pins), 15)
+        self.assertEqual(sum(p["bytes"] for p in pins.values()), 167041702)
+
+    def test_source_population(self):
+        self.assertEqual(len(sources()), 4)
+
+    def test_source_reciprocity(self):
+        e = fixture("level1")
+        e.file.objects[2].read_typetree = lambda **kw: {"m_Component": []}
+        with self.assertRaisesRegex(a.a.Rejected, "source_reciprocity"):
+            a.source_model(e, "level1")
+
+    def test_source_absence(self):
+        e = fixture("level1")
+        e.file.objects[1].read_typetree()["m_Intensity"] = 1
+        with self.assertRaisesRegex(a.a.Rejected, "source_presence_or_pointer_drift"):
+            a.source_model(e, "level1")
+
+    def test_mapping(self):
+        rows, t, w, b = traces()
+        self.assertEqual(len(a.mappings(rows, t, w, b)), 8)
+
+    def test_wrong_instance(self):
+        rows, t, w, b = traces()
+        b["export_instance"] = "b" * 32
+        with self.assertRaisesRegex(a.a.Rejected, "different_export_instance"):
+            a.mappings(rows, t, w, b)
+
+    def test_collapsed_mapping(self):
+        rows, t, w, b = traces()
+        t["objects"][1]["export"] = t["objects"][0]["export"].copy()
+        with self.assertRaisesRegex(a.a.Rejected, "collapsed_selected_trace"):
+            a.mappings(rows, t, w, b)
+
+    def test_unexportable_probe(self):
+        rows, t, w, b = traces()
+        t["nonexportable_probe_objects_skipped"] = 1
+        with self.assertRaisesRegex(a.a.Rejected, "nonexportable_probe"):
+            a.mappings(rows, t, w, b)
+
+    def test_pair(self):
+        rows, t, w, b = traces()
+        mapping = a.mappings(rows, t, w, b)
+        key = ("level0", 1)
+        gid, d = rows[key]
+        p, g = mapping[key], mapping[("level0", gid)]
+        actual = copy.deepcopy(d)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        actual["m_GameObject"] = {"fileID": g[1]}
+        go = {"m_Component": [{"component": {"fileID": p[1]}}]}
+        self.assertTrue(a.compare_pair(d, actual, go, p, g)["field_contract_matched"])
+        actual["m_IntensityMultiplier"] = 2.5
+        self.assertEqual(a.compare_pair(d, actual, go, p, g)["counts"]["drift"], 1)
+        go["m_Component"] = []
+        with self.assertRaisesRegex(a.a.Rejected, "export_reciprocity"):
+            a.compare_pair(d, actual, go, p, g)
+
+    def test_trace(self):
+        text = a.render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()).decode()
+        self.assertIn("asset.ClassID is not (1 or 215)", text)
+        for owner in a.OWNERS:
+            self.assertIn('asset.Collection.Name != "' + owner + '"', text)
+        self.assertIn("RAFT_PRIVATE_EXPORT_REFLECTION_LINEAGE", text)
+        self.assertEqual(text.count('json.WriteString("export_instance", exportInstance);'), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
