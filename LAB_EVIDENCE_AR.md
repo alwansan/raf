@@ -155,3 +155,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46823929949/job143264199305](https://github.com/alwansan/raf/actions/runs/46823929949/job/143264199305) FAIL: RGBA8 192/192، admitted BC1/BC3 جميع 192 قراءة صفرية (176 مخالفة و16 شفافة صحيحة)، كل guards سليمة. Smoke46823929963 7/7. لا علة جذرية مثبتة.
 - تشخيص split submission وraw roundtrip مستقل، يقرأ البايتات الفعلية والـguards ثم pixel readback. التنفيذ معلق، لا خفض شروط المطابقة ولا دعم ضغط مباشر مُثبت. تفاصيل README.
+
+
+## Vulkan BC: raw roundtrip مطابق ومقارن Linux
+
+- [46825319114/job143268826171](https://github.com/alwansan/raf/actions/runs/46825319114/job/143268826171) FAIL: raw224/224 bytes (192 RGBA8+32 BC)، RGBA8 pixels96/96؛ BC96/96 صفرية،88 مخالفة. split upload لم يصلح القراءة، guards سليمة. لا فقد raw bytes مثبت أو علة driver نهائية. Smoke46825318985 6/7 والفيديو جارياً.
+- مقارن Linux x86_64 lavapipe مستقل بنفس مصدر C/GLSL المثبت، نفس parser، تسجيل SPIR-V parity، لا Android أو ARM64؛ التنفيذ معلق. لا تغيير اختبارات Android أو أصل اللعبة. تفاصيل README.
