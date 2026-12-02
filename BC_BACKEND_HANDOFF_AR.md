@@ -29,3 +29,6 @@
 
 ## نهاية الدفعة BC الحالية
 Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC3، array/mip/filter/sRGB/alpha/normal/tangent/reflected nonuniform transform في fixtures المؤلفة فقط. لا إعادة ناجح بلا سؤال سببي، لا إثبات Unity أو أصول أو native ARM64. انتقل المختبر إلى depth/shadow Vulkan، وهو مسار مستقل لا شرط لإكمال GT. راجع README وLAB_EVIDENCE_AR.md؛ artifact digests من metadata وليس ZIP مفكوكاً.
+
+## تنبيه دقة العينات وحدود الشفافية — 3 ديسمبر 2026
+[46975112184/job143800256362](https://github.com/alwansan/raf/actions/runs/46975112184/job/143800256362): تشخيص BC3 مؤلف على Android Lavapipe، نقل144B لكل ترميز مطابق،189 عينة،63/63 Alpha متساوية بين sRGB/UNORM،فرق أقصى RGB2 وAlpha1، إعادة بناء64/64 بكسلاً من العينات المقاسة مع بقاء10/64 مخالفة للمرجع المثالي. جميع30 قيم Alpha المستوفاة بين الطرفين أقل بدرجة من المثالي في هذا الـfixture فقط؛33 قيمة طرفية مطابقة. لا تعميم على BC3 الأصلي أو تعديل قيم الشيدر/الـcutoff، ولا قبول صارم. اختبار مصفوفة وحدود cutoff مستقل مجهز؛ راجع README. لا إعادة مسار BC على SwiftShader دون سؤال سببي جديد.
