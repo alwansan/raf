@@ -1,0 +1,17 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D heightMap;
+layout(std430,set=0,binding=1) buffer Result {uvec4 samples[262144];uint guards[4];} result;
+layout(push_constant) uniform Flags {uint swap_axes;} p;
+float heightAt(vec2 xy){return textureLod(heightMap,(xy+vec2(0.75,0.875))/512.0,0.0).r;}
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    vec2 v=vec2(xy);
+    float h=heightAt(v),l=heightAt(v-vec2(1,0)),r=heightAt(v+vec2(1,0)),
+          b=heightAt(v-vec2(0,1)),t=heightAt(v+vec2(0,1));
+    vec2 d=vec2(r-l,t-b)*0.5;
+    if(p.swap_axes!=0u)d=d.yx;
+    vec3 normal=normalize(vec3(-d.x,1.0,-d.y));
+    float foam=clamp(abs(l+r+b+t-4.0*h)*0.25,0.0,1.0);
+    result.samples[xy.y*512+xy.x]=floatBitsToUint(vec4(h,normal.x,normal.z,foam));
+}

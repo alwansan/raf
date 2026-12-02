@@ -245,3 +245,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46845337232/job143336057579](https://github.com/alwansan/raf/actions/runs/46845337232/job/143336057579) SUCCESS: four formats،16/16 cases،4194304 pixel pairs/8388608 complex image samples،max_milli0،wrong consumer262144/partial column512 rejected لكل format،Smoke6/7 والفيديو جارٍ.
 - FFT512 six non-quarter impulses/two spectral frames/reused images،stale no-dispatch/wrong direction/restored،direct DFT oracle و26624 JS radix2 comparisons،stable negative sets262130/261752،half tolerance0.025/full0.0002،20 cases/5242880 pixels planned؛ runtime pending. لا أصل/Unity/هاتف.
+
+
+## FFT512 phase PASS وperiodic surface consumer
+
+- [46846932497/job143341493849](https://github.com/alwansan/raf/actions/runs/46846932497/job/143341493849) SUCCESS: four formats،20/20 cases،5242880 pixels/10485760 complex image samples،max error half≤0.010204/full≤0.000004،stale262130/wrong direction261752 stable detects لكل format،Smoke7/7.
+- exact phase producer reused،frame1 height field،repeat/clamp/nearest/axis controls،normal and authored curvature foam signal،5 samples per pixel،JS full-grid oracle stable populations2459/261672/180576،planned20 cases/5242880 pixels/1048576 exact restoration،runtime pending؛ لا RAFT water shader/Unity/هاتف.
