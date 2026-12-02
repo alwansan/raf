@@ -1,0 +1,126 @@
+{
+  "status": "PASS_EARLY_SCENE_LIGHT_SAME_EXPORT",
+  "head": "bf7fcd7fae3b9a09d423762bfe1deb78311f2dc6",
+  "run": 46831912700,
+  "job": 143290822533,
+  "plan_run": 46831912576,
+  "runner_run": 46831912737,
+  "controls_passed": 10,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "split_parts_verified": 3,
+    "split_tree_verified": true,
+    "verified_bytes": 166335968,
+    "verified_files": 8
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 938074,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "checks": 120,
+    "distinct_scene_guids": true,
+    "full_scene_provider_closure_proven": false,
+    "levels": {
+      "level0": {
+        "adjacent_child_transforms": 4,
+        "checks": {
+          "component_owner": 3,
+          "gameobject_activeSelf": 2,
+          "gameobject_component_membership": 3,
+          "light_m_Color": 1,
+          "light_m_Enabled": 1,
+          "light_m_Intensity": 1,
+          "light_m_Range": 1,
+          "light_m_Type": 1,
+          "m_LocalPosition": 2,
+          "m_LocalRotation": 2,
+          "m_LocalScale": 2,
+          "native_class": 9,
+          "ordered_transform_children": 2,
+          "transform_parent": 6
+        },
+        "mapped_objects": 9,
+        "mismatches": {},
+        "same_export_hierarchy_parity": true,
+        "selected_chain_transforms": 2,
+        "selected_source_gameobjects": 2,
+        "selected_source_lights": 1,
+        "selected_source_objects": 9
+      },
+      "level1": {
+        "adjacent_child_transforms": 23,
+        "checks": {
+          "component_owner": 4,
+          "gameobject_activeSelf": 3,
+          "gameobject_component_membership": 4,
+          "light_m_Color": 1,
+          "light_m_Enabled": 1,
+          "light_m_Intensity": 1,
+          "light_m_Range": 1,
+          "light_m_Type": 1,
+          "m_LocalPosition": 3,
+          "m_LocalRotation": 3,
+          "m_LocalScale": 3,
+          "native_class": 30,
+          "ordered_transform_children": 3,
+          "transform_parent": 26
+        },
+        "mapped_objects": 30,
+        "mismatches": {},
+        "same_export_hierarchy_parity": true,
+        "selected_chain_transforms": 3,
+        "selected_source_gameobjects": 3,
+        "selected_source_lights": 1,
+        "selected_source_objects": 30
+      }
+    },
+    "lights": 2,
+    "mapped_objects": 39,
+    "raw_assets_published": false,
+    "same_export_hierarchy_parity": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": true,
+    "source_unchanged": true,
+    "status": "PASS_EARLY_SCENE_LIGHT_SAME_EXPORT"
+  },
+  "independent": {
+    "source_history_blob": "cfd7b7d15d9709361bd0f1e6c1bb6aae371b2cdb",
+    "source_history_run": 46820114597,
+    "source_history_population_join": true,
+    "object_partition_match": true,
+    "check_sums_match": true,
+    "per_scene_checks": {
+      "level0": 36,
+      "level1": 84
+    },
+    "prior_same_export_count": 197,
+    "new_distinct_cohort": 2,
+    "combined_same_export_hierarchies": 199,
+    "remaining_same_export_hierarchies": 0,
+    "cohort_count_arithmetic": [
+      117,
+      7,
+      49,
+      13,
+      11,
+      2
+    ],
+    "source_historical_census": 199
+  },
+  "artifact": {
+    "id": 15580024097,
+    "name": "gt-light-early-scene-safe-aggregate",
+    "provider_reported_digest": "sha256:fbd9f7a283e1a9a7acf1d95488d31fb8d875a44c8608b27c783177aaf30c0aeb",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "All199 historical Light hierarchies covered by bounded source/export cohorts, not full dependency closure, extended shadow settings, Unity import for all (historical117), runtime, Android rendering, production integration or complete G6. All G0-G6 remain open."
+}
