@@ -1,0 +1,113 @@
+{
+  "status": "PASS_LEVEL9_EXACT_ORIGINAL_MATERIAL_EXPORT_EXPERIMENT",
+  "head": "e1a2c9fb5a70b2c96c6025a315629c5585edab5b",
+  "run": 46865454610,
+  "job": 143405512494,
+  "plan_run": 46865454446,
+  "runner_run": 46865454540,
+  "actual_job_conclusion": "success",
+  "controls_passed": 10,
+  "code_pins_verified": 36,
+  "public_source_pins_verified": 3,
+  "temporary_engine_exporter_sha256": "618804ccb02e70e07c4330db0cf627fb79794509bcc7757dc5059c746c908186",
+  "source": {
+    "exact_native_target_staged_privately": true,
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "status": "PASS_LEVEL9_SOURCE_AUTHENTICATED",
+    "typed_source_material": true,
+    "verified_bytes": 138982540,
+    "verified_files": 7,
+    "verified_split_parts": 3
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 743600,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "engine_cache_globally_disabled": false,
+    "exact_native_target_cache_match_observed": true,
+    "fields": {
+      "field_mismatches": [],
+      "field_unknown": {},
+      "fields_checked": [
+        "m_AmbientSkyColor",
+        "m_AmbientEquatorColor",
+        "m_AmbientGroundColor",
+        "m_SubtractiveShadowColor",
+        "m_FogColor",
+        "m_AmbientIntensity",
+        "m_FogDensity",
+        "m_LinearFogStart",
+        "m_LinearFogEnd",
+        "m_ReflectionIntensity",
+        "m_HaloStrength",
+        "m_FlareStrength",
+        "m_FlareFadeSpeed",
+        "m_AmbientMode",
+        "m_FogMode",
+        "m_DefaultReflectionMode",
+        "m_DefaultReflectionResolution",
+        "m_ReflectionBounces",
+        "m_Fog"
+      ],
+      "fields_equal": 19,
+      "fields_in_scope": 19
+    },
+    "full_scene_provider_closure_proven": false,
+    "native_target_reverified": true,
+    "original_assets_published": false,
+    "prior_35_provider_failure_cause_proven": false,
+    "prior_failure_cause_proven": false,
+    "prior_fields_and_sun_match": true,
+    "production_integration": false,
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "same_export_mapping_proven": true,
+    "scene": "level9",
+    "skybox": {
+      "actual_material_document_verified": true,
+      "same_export_trace_matched": true,
+      "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+      "typed_source_material": true
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_material_properties_fully_verified": false,
+    "source_shader_program_equivalence_proven": false,
+    "source_unchanged": true,
+    "status": "PASS_LEVEL9_EXACT_ORIGINAL_MATERIAL_EXPORT_EXPERIMENT",
+    "strict_comparator_status": "PASS_LEVEL9_TYPED_SKYBOX_REDUCED_SCOPE",
+    "strict_typed_material_binding_verified": true,
+    "sun": {
+      "status": "MATCH_NULL"
+    },
+    "target_cache_match_call_count": 1
+  },
+  "independent": {
+    "prior_fields_and_sun_exact_receipt_match": true,
+    "exact_target_cache_match_observed": 1,
+    "strict_material_binding": true,
+    "unique_scene_coverage": {
+      "original_unmodified_context": 12,
+      "repaired_reduced_context": 1,
+      "distinct_thirteen_scene_union": 13,
+      "prior_separate_level24_and38": 2,
+      "distinct_completed_scoped_render_settings": 15,
+      "remaining_later": 19,
+      "remaining_early": 6
+    },
+    "prior_35_provider_failure_cause_proven": false
+  },
+  "artifact": {
+    "id": 15594079620,
+    "provider_reported_digest": "sha256:e8ee83d6699ac8f2d2d6f69d67ff023d4cd6d76d6e12aca8be2bf2effdd16b1b",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Actual reduced seven-provider causal experiment: original native Material21 exported rather than redirected, strict typed scene/material document mapping and source rehash. No material-property or shader program parity, no actual 35-provider context retest, no Unity/device/production/XAPK."
+}

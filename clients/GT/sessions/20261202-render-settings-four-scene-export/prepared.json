@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_FOUR_DISTINCT_SCENE_RENDER_SETTINGS_SAME_EXPORT_CI_PENDING",
+  "base_head": "e1a2c9fb5a70b2c96c6025a315629c5585edab5b",
+  "prior_level9_actual_run": 46865454610,
+  "prior_level9_actual_receipt": "clients/GT/sessions/20261202-render-settings-thirteen-scene-export/actual-46865454610.json",
+  "prior_level9_actual_receipt_blob": "cd885d4f68717dff24090518a7eca00ae2b836ec",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "levels": [
+    6,
+    34,
+    35,
+    36
+  ],
+  "historical_light_source_runs": [
+    46842073351,
+    46837545696,
+    46836066982
+  ],
+  "source_census_run": 46853716157,
+  "planned_provider_count": 13,
+  "planned_bytes": 350268421,
+  "planned_plain_files": 10,
+  "planned_split_files": 3,
+  "planned_split_parts": 8,
+  "planned_fields": 76,
+  "planned_null_sun": 4,
+  "planned_typed_external_material": 4,
+  "planned_controls": 12,
+  "code_evidence_pins": 36,
+  "code_blobs": {
+    ".github/workflows/raft-gt-render-settings-four-scene-export.yml": "dedba9600f15cd5c330c44942e1092de16887d14",
+    "tools/gt_render_settings_four_scene_export/audit.py": "502a90614e1354b807c8a963bf2327b2dd6da47c",
+    "tools/gt_render_settings_four_scene_export/stage_trace.py": "5804bd769708c615c11f394773e253a13d8c113a",
+    "tools/gt_render_settings_four_scene_export/test_audit.py": "2433c47292452364af16f7c040b0cb26e3493adc"
+  },
+  "prior_distinct_scoped_render_settings": 15,
+  "if_pass_distinct_scoped_render_settings": 19,
+  "actual_export": false,
+  "actual_fields_equal": 0,
+  "actual_typed_materials_equal": 0,
+  "engine_cache_changed": false,
+  "full_scene_provider_closure_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false,
+  "scope": "New four-scene cohort only; authenticated union of previous exact light-provider scopes, plus census-identified sharedassets0.assets; source target identity and actual scene/material trace and YAML strictly checked; no level9 replay or engine-cache changes. Actual pending."
+}
