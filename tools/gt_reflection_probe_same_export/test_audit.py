@@ -251,6 +251,64 @@ class TestProbeExport(unittest.TestCase):
         with self.assertRaisesRegex(a.a.Rejected, "diagnostic_field_partition"):
             a.export_diagnostics(wrong, actual)
 
+    def test_versioned_mask_candidate_equal_and_drift(self):
+        source = sources()[("level0", 1)][1]
+        actual = copy.deepcopy(source)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        for bits, expected in ((4294967295, "version_two_bits_equal"), (3, "version_two_bits_drift")):
+            actual["m_CullingMask"] = {"serializedVersion": 2, "m_Bits": bits}
+            result = c.compare(source, actual)
+            self.assertEqual(result["states"]["m_CullingMask"], "export_schema_unknown")
+            self.assertFalse(result["field_contract_matched"])
+            self.assertEqual(a.targeted_candidate_states(source, actual, result["states"])["m_CullingMask"], expected)
+
+    def test_versioned_mask_candidate_rejects_other_shapes(self):
+        source = sources()[("level0", 1)][1]
+        actual = copy.deepcopy(source)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        cases = [
+            ({"serializedVersion": 1, "m_Bits": 3}, "version_not_two"),
+            ({"serializedVersion": True, "m_Bits": 3}, "version_type_rejected"),
+            ({"serializedVersion": 2, "m_Bits": True}, "version_two_bits_unproven"),
+            ({"serializedVersion": 2, "m_Bits": -1}, "version_two_bits_unproven"),
+            ({"serializedVersion": 2, "m_Bits": 1 << 32}, "version_two_bits_unproven"),
+            ({"serializedVersion": 2, "m_Bits": 3, "private-sentinel": 9}, "different_shape"),
+        ]
+        for raw, expected in cases:
+            actual["m_CullingMask"] = raw
+            result = c.compare(source, actual)
+            diag = a.targeted_candidate_states(source, actual, result["states"])
+            self.assertEqual(diag["m_CullingMask"], expected)
+            self.assertFalse(result["field_contract_matched"])
+            self.assertNotIn("private-sentinel", str(diag))
+
+    def test_baked_absence_not_null_pointer(self):
+        source = sources()[("level0", 1)][1]
+        actual = copy.deepcopy(source)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        del actual["m_BakedTexture"]
+        result = c.compare(source, actual)
+        self.assertEqual(a.targeted_candidate_states(source, actual, result["states"])["m_BakedTexture"], "field_absent")
+        self.assertFalse(result["field_contract_matched"])
+        for raw, expected in ((None, "yaml_null_scalar"), (0, "integer_scalar"),
+                              ("private-sentinel", "string_scalar"), ({"fileID": 1}, "mapping_rejected"),
+                              (False, "other_shape")):
+            actual["m_BakedTexture"] = raw
+            result = c.compare(source, actual)
+            diag = a.targeted_candidate_states(source, actual, result["states"])
+            self.assertEqual(diag["m_BakedTexture"], expected)
+            self.assertFalse(result["field_contract_matched"])
+            self.assertNotIn("private-sentinel", str(diag))
+
+    def test_targeted_strict_controls(self):
+        source = sources()[("level0", 1)][1]
+        actual = copy.deepcopy(source)
+        actual.update({k: {"fileID": 0} for k in c.NULL})
+        result = c.compare(source, actual)
+        self.assertTrue(result["field_contract_matched"])
+        self.assertEqual(a.targeted_candidate_states(source, actual, result["states"]),
+                         {"m_CullingMask": "strict_equal", "m_BakedTexture": "strict_null_equal"})
+
     def test_trace(self):
         text = a.render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()).decode()
         self.assertIn("asset.ClassID is not (1 or 215)", text)

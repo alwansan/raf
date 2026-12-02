@@ -1,0 +1,422 @@
+{
+  "status": "PARTIAL_REFLECTION_PROBE_SAME_EXPORT_EXACT_REJECTED_FIELDS_OBSERVED",
+  "base_head": "878267d5489867a9e2c76d5570230a2624e60877",
+  "run": 46890968516,
+  "job": 143494660354,
+  "plan_run": 46890967918,
+  "runner_run": 46890968070,
+  "code_pins_verified": 42,
+  "controls_passed": 29,
+  "source_stage": {
+    "actual_export": false,
+    "original_authenticated": true,
+    "owner_diagnostics": {
+      "level0": {
+        "schema_observation": {
+          "decoded_probes": 2,
+          "field_schema_states": {
+            "m_BackGroundColor": {
+              "schema_known": 2
+            },
+            "m_BakedTexture": {
+              "exact_null": 2
+            },
+            "m_BlendDistance": {
+              "schema_known": 2
+            },
+            "m_BoxOffset": {
+              "schema_known": 2
+            },
+            "m_BoxProjection": {
+              "schema_known": 2
+            },
+            "m_BoxSize": {
+              "schema_known": 2
+            },
+            "m_ClearFlags": {
+              "schema_known": 2
+            },
+            "m_CullingMask": {
+              "schema_known": 2
+            },
+            "m_CustomBakedTexture": {
+              "exact_null": 2
+            },
+            "m_Enabled": {
+              "schema_known": 2
+            },
+            "m_FarClip": {
+              "schema_known": 2
+            },
+            "m_HDR": {
+              "schema_known": 2
+            },
+            "m_Importance": {
+              "schema_known": 2
+            },
+            "m_Intensity": {
+              "known_absence": 2
+            },
+            "m_IntensityMultiplier": {
+              "schema_known": 2
+            },
+            "m_Mode": {
+              "schema_known": 2
+            },
+            "m_NearClip": {
+              "schema_known": 2
+            },
+            "m_RealtimeTexture": {
+              "known_absence": 2
+            },
+            "m_RefreshMode": {
+              "schema_known": 2
+            },
+            "m_RenderDynamicObjects": {
+              "schema_known": 2
+            },
+            "m_Resolution": {
+              "schema_known": 2
+            },
+            "m_ShadowDistance": {
+              "schema_known": 2
+            },
+            "m_TimeSlicingMode": {
+              "schema_known": 2
+            },
+            "m_Type": {
+              "schema_known": 2
+            },
+            "m_UseOcclusionCulling": {
+              "schema_known": 2
+            }
+          },
+          "probe_headers": 2
+        },
+        "strict_model_accepted": true
+      },
+      "level1": {
+        "schema_observation": {
+          "decoded_probes": 1,
+          "field_schema_states": {
+            "m_BackGroundColor": {
+              "schema_known": 1
+            },
+            "m_BakedTexture": {
+              "exact_null": 1
+            },
+            "m_BlendDistance": {
+              "schema_known": 1
+            },
+            "m_BoxOffset": {
+              "schema_known": 1
+            },
+            "m_BoxProjection": {
+              "schema_known": 1
+            },
+            "m_BoxSize": {
+              "schema_known": 1
+            },
+            "m_ClearFlags": {
+              "schema_known": 1
+            },
+            "m_CullingMask": {
+              "schema_known": 1
+            },
+            "m_CustomBakedTexture": {
+              "exact_null": 1
+            },
+            "m_Enabled": {
+              "schema_known": 1
+            },
+            "m_FarClip": {
+              "schema_known": 1
+            },
+            "m_HDR": {
+              "schema_known": 1
+            },
+            "m_Importance": {
+              "schema_known": 1
+            },
+            "m_Intensity": {
+              "known_absence": 1
+            },
+            "m_IntensityMultiplier": {
+              "schema_known": 1
+            },
+            "m_Mode": {
+              "schema_known": 1
+            },
+            "m_NearClip": {
+              "schema_known": 1
+            },
+            "m_RealtimeTexture": {
+              "known_absence": 1
+            },
+            "m_RefreshMode": {
+              "schema_known": 1
+            },
+            "m_RenderDynamicObjects": {
+              "schema_known": 1
+            },
+            "m_Resolution": {
+              "schema_known": 1
+            },
+            "m_ShadowDistance": {
+              "schema_known": 1
+            },
+            "m_TimeSlicingMode": {
+              "schema_known": 1
+            },
+            "m_Type": {
+              "schema_known": 1
+            },
+            "m_UseOcclusionCulling": {
+              "schema_known": 1
+            }
+          },
+          "probe_headers": 1
+        },
+        "strict_model_accepted": true
+      },
+      "sharedassets0.assets": {
+        "schema_observation": {
+          "decoded_probes": 1,
+          "field_schema_states": {
+            "m_BackGroundColor": {
+              "schema_known": 1
+            },
+            "m_BakedTexture": {
+              "exact_null": 1
+            },
+            "m_BlendDistance": {
+              "schema_known": 1
+            },
+            "m_BoxOffset": {
+              "schema_known": 1
+            },
+            "m_BoxProjection": {
+              "schema_known": 1
+            },
+            "m_BoxSize": {
+              "schema_known": 1
+            },
+            "m_ClearFlags": {
+              "schema_known": 1
+            },
+            "m_CullingMask": {
+              "schema_known": 1
+            },
+            "m_CustomBakedTexture": {
+              "exact_null": 1
+            },
+            "m_Enabled": {
+              "schema_known": 1
+            },
+            "m_FarClip": {
+              "schema_known": 1
+            },
+            "m_HDR": {
+              "schema_known": 1
+            },
+            "m_Importance": {
+              "schema_known": 1
+            },
+            "m_Intensity": {
+              "known_absence": 1
+            },
+            "m_IntensityMultiplier": {
+              "schema_known": 1
+            },
+            "m_Mode": {
+              "schema_known": 1
+            },
+            "m_NearClip": {
+              "schema_known": 1
+            },
+            "m_RealtimeTexture": {
+              "known_absence": 1
+            },
+            "m_RefreshMode": {
+              "schema_known": 1
+            },
+            "m_RenderDynamicObjects": {
+              "schema_known": 1
+            },
+            "m_Resolution": {
+              "schema_known": 1
+            },
+            "m_ShadowDistance": {
+              "schema_known": 1
+            },
+            "m_TimeSlicingMode": {
+              "schema_known": 1
+            },
+            "m_Type": {
+              "schema_known": 1
+            },
+            "m_UseOcclusionCulling": {
+              "schema_known": 1
+            }
+          },
+          "probe_headers": 1
+        },
+        "strict_model_accepted": true
+      }
+    },
+    "source_probes": 4,
+    "source_reciprocal_owners": 4,
+    "source_unchanged": true,
+    "status": "PASS_REFLECTION_PROBE_SOURCE_STAGE",
+    "strict_source_model_accepted": true,
+    "verified_bytes": 167041702,
+    "verified_files": 15,
+    "verified_split_parts": 3
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 939870,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "comparison": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "field_aggregates": {
+      "m_BackGroundColor": {
+        "equal": 4
+      },
+      "m_BakedTexture": {
+        "export_null_unproven": 4
+      },
+      "m_BlendDistance": {
+        "equal": 4
+      },
+      "m_BoxOffset": {
+        "equal": 4
+      },
+      "m_BoxProjection": {
+        "equal": 4
+      },
+      "m_BoxSize": {
+        "equal": 4
+      },
+      "m_ClearFlags": {
+        "equal": 4
+      },
+      "m_CullingMask": {
+        "export_schema_unknown": 4
+      },
+      "m_CustomBakedTexture": {
+        "null_equal": 4
+      },
+      "m_Enabled": {
+        "equal": 4
+      },
+      "m_FarClip": {
+        "equal": 4
+      },
+      "m_HDR": {
+        "equal": 4
+      },
+      "m_Importance": {
+        "equal": 4
+      },
+      "m_Intensity": {
+        "absence_equal": 4
+      },
+      "m_IntensityMultiplier": {
+        "equal": 4
+      },
+      "m_Mode": {
+        "equal": 4
+      },
+      "m_NearClip": {
+        "equal": 4
+      },
+      "m_RealtimeTexture": {
+        "absence_equal": 4
+      },
+      "m_RefreshMode": {
+        "equal": 4
+      },
+      "m_RenderDynamicObjects": {
+        "equal": 4
+      },
+      "m_Resolution": {
+        "equal": 4
+      },
+      "m_ShadowDistance": {
+        "equal": 4
+      },
+      "m_TimeSlicingMode": {
+        "equal": 4
+      },
+      "m_Type": {
+        "equal": 4
+      },
+      "m_UseOcclusionCulling": {
+        "equal": 4
+      }
+    },
+    "field_states": {
+      "absence_equal": 8,
+      "equal": 80,
+      "export_null_unproven": 4,
+      "export_schema_unknown": 4,
+      "null_equal": 4
+    },
+    "fields_unobserved": 0,
+    "full_scene_provider_closure_proven": false,
+    "owner_aggregates": {
+      "level0": {
+        "absence_equal": 4,
+        "equal": 40,
+        "export_null_unproven": 2,
+        "export_schema_unknown": 2,
+        "null_equal": 2
+      },
+      "level1": {
+        "absence_equal": 2,
+        "equal": 20,
+        "export_null_unproven": 1,
+        "export_schema_unknown": 1,
+        "null_equal": 1
+      },
+      "sharedassets0.assets": {
+        "absence_equal": 2,
+        "equal": 20,
+        "export_null_unproven": 1,
+        "export_schema_unknown": 1,
+        "null_equal": 1
+      }
+    },
+    "production_integration": false,
+    "rejected_export_shapes": {
+      "m_BakedTexture": {
+        "pointer_not_mapping": 4
+      },
+      "m_CullingMask": {
+        "mask_other_members": 4
+      }
+    },
+    "same_export_mapping_proven": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PARTIAL_REFLECTION_PROBE_SAME_EXPORT",
+    "typed_reciprocal_probes": 4,
+    "unresolved_probes": 0
+  },
+  "comparison_exit_code": 2,
+  "artifact": {
+    "id": 15606764873,
+    "provider_digest": "sha256:86dc834a2f5135dcee9d8e1b90185e3a8a4d0d35f38ea468d7cece016bd2b580",
+    "independently_downloaded": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

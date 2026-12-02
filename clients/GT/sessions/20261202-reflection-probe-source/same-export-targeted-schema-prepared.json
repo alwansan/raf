@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_TARGETED_VERSIONED_MASK_AND_BAKED_PRESENCE_DIAGNOSTIC_CI_PENDING",
+  "base_head": "878267d5489867a9e2c76d5570230a2624e60877",
+  "prior_actual": "clients/GT/sessions/20261202-reflection-probe-source/actual-46890968516.json",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_source_providers": 15,
+  "planned_source_bytes": 167041702,
+  "planned_probe_fields": 100,
+  "planned_controls": 33,
+  "local_full_suite_run": false,
+  "new_controls_observed": false,
+  "code_evidence_pins": 42,
+  "code_blobs": {
+    "tools/gt_reflection_probe_same_export/audit.py": "94cb904d0229de2e2be3e447dccaf65b58b70b46",
+    "tools/gt_reflection_probe_same_export/test_audit.py": "9b5fa970be9bf09cff7e4613507314a384f4e243"
+  },
+  "workflow_blob": "231560b7da00f35d7f1ea77319538d944379cfc4",
+  "public_exporter_ref": "nowl-it/AssetRipperCLI@036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "public_source_pins": {
+    "Source/AssetRipper.Export.UnityProjects/YamlWalker.cs": "1c77c66b8d46eac6b19453b2355bca2ad443fe02",
+    "Source/AssetRipper.Export.UnityProjects/Project/ProjectYamlWalker.cs": "ea59f5680b3498f8b7c9b3c15dc87d2f0d4e7b39",
+    "Source/AssetRipper.Export.UnityProjects/MetaPtr.cs": "4e5bf10743b3d7cb484dcfb45d31d0560bd2706f"
+  },
+  "public_static_observation": "YamlWalker.EnterAsset calls AddSerializedVersion(asset.SerializedVersion); ProjectYamlWalker returns MetaPtr.NullPtr for PathID zero; MetaPtr null emits mapping with fileID zero. This does not prove class215 editor-walk field population or layer-mask version.",
+  "diagnostic": "For four admitted probe pairs, classify exact two-key versioned mask and independently compare uint32 bits only for version 2; no normalization or admission. Distinguish missing m_BakedTexture from explicit YAML null and other types without accepting any as a pointer. Version 2 is a synthetic candidate, not a measured class215 schema. Preserve strict counts and per-target population; aggregate fixed states only.",
+  "strict_acceptance_unchanged": true,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

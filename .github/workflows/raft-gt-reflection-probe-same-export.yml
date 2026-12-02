@@ -112,8 +112,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/actual-46882002925.json)" = e54142b818b828c74633f335d6584fbf1e455f44
           test "$(git hash-object tools/gt_reflection_probe_export_contract/contract.py)" = 57c831fbbdb0f35a8593dea944c8e17b6fc566c0
           test "$(git hash-object tools/gt_reflection_probe_export_contract/test_contract.py)" = d2bd7d86c065fec4b8014495de6199fcf0d3ec5c
-          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = 88cbac84aa913bfc988d00995b50bccdd0916d64
-          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = e4e952906f99606e720c74dff9b419fabd6eac9e
+          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = 94cb904d0229de2e2be3e447dccaf65b58b70b46
+          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = 9b5fa970be9bf09cff7e4613507314a384f4e243
           echo "GT_CODE_PINS_VERIFIED=42"
           mkdir "$RUNNER_TEMP/gt-reflection-probe-same-export-safe" "$RUNNER_TEMP/gt-reflection-probe-same-export-private"
           python3 -m venv "$RUNNER_TEMP/gt-reflection-probe-same-export-py"
@@ -174,6 +174,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/YamlWalker.cs)" = 1c77c66b8d46eac6b19453b2355bca2ad443fe02
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Project/ProjectYamlWalker.cs)" = ea59f5680b3498f8b7c9b3c15dc87d2f0d4e7b39
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/MetaPtr.cs)" = 4e5bf10743b3d7cb484dcfb45d31d0560bd2706f
+          echo "GT_PUBLIC_YAML_PINS_VERIFIED=3"
           p="$RUNNER_TEMP/gt-reflection-probe-same-export-private"
           python3 -m tools.gt_reflection_probe_same_export.audit trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
           python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$p/RaftExportLineage.cs"

@@ -323,6 +323,51 @@ def export_diagnostics(result, actual):
     return states, shapes
 
 
+def targeted_candidate_states(source, actual, states):
+    """Independent bounded observations, never an alternative acceptance rule."""
+    mask = "m_CullingMask"
+    baked = "m_BakedTexture"
+    if states[mask] == "export_schema_unknown":
+        raw = actual.get(mask)
+        if isinstance(raw, dict) and set(raw) == {"serializedVersion", "m_Bits"}:
+            version = raw["serializedVersion"]
+            if type(version) is not int:
+                mask_state = "version_type_rejected"
+            elif version != 2:
+                mask_state = "version_not_two"
+            else:
+                try:
+                    lhs = contract.value(mask, source[mask])
+                    rhs = contract.value(mask, {"m_Bits": raw["m_Bits"]})
+                    mask_state = "version_two_bits_equal" if contract.equal(lhs, rhs) else "version_two_bits_drift"
+                except (ValueError, OverflowError, KeyError):
+                    mask_state = "version_two_bits_unproven"
+        else:
+            mask_state = "different_shape"
+    elif states[mask] == "equal":
+        mask_state = "strict_equal"
+    else:
+        mask_state = "other_strict_state"
+    if states[baked] == "export_null_unproven":
+        if baked not in actual:
+            baked_state = "field_absent"
+        elif actual[baked] is None:
+            baked_state = "yaml_null_scalar"
+        elif type(actual[baked]) is int:
+            baked_state = "integer_scalar"
+        elif type(actual[baked]) is str:
+            baked_state = "string_scalar"
+        elif isinstance(actual[baked], dict):
+            baked_state = "mapping_rejected"
+        else:
+            baked_state = "other_shape"
+    elif states[baked] == "null_equal":
+        baked_state = "strict_null_equal"
+    else:
+        baked_state = "other_strict_state"
+    return {mask: mask_state, baked: baked_state}
+
+
 def compare(x):
     report = {"status": "INCONCLUSIVE", "source_commit": b.ZIP2_SHA,
               "same_export_mapping_proven": False, "source_unchanged": False, "fields_unobserved": 100,
@@ -342,6 +387,7 @@ def compare(x):
         by_owner = {k: Counter() for k in OWNERS}
         by_field = {k: Counter() for k in contract.SCOPE}
         by_shape = {k: Counter() for k in contract.SCOPE}
+        candidate = {k: Counter() for k in ("m_CullingMask", "m_BakedTexture")}
         admitted = failures = 0
         for (owner, ident), (gid, d) in rows.items():
             subphase = "document_lookup"
@@ -357,11 +403,14 @@ def compare(x):
                 subphase = "reciprocity_and_fields"
                 item = compare_pair(d, probe, go, pp, gp)
                 field_states, rejected_shapes = export_diagnostics(item, probe)
+                targeted = targeted_candidate_states(d, probe, field_states)
                 counts.update(item["counts"])
                 for k, state in field_states.items():
                     by_field[k][state] += 1
                 for k, shape in rejected_shapes.items():
                     by_shape[k][shape] += 1
+                for k, state in targeted.items():
+                    candidate[k][state] += 1
                 by_owner[owner].update(item["counts"])
                 admitted += 1
             except Exception:
@@ -374,6 +423,7 @@ def compare(x):
         require(all(sum(v.values()) == admitted for v in by_field.values()), "diagnostic_population")
         require(all(sum(by_shape[k].values()) == by_field[k]["export_schema_unknown"] + by_field[k]["export_null_unproven"]
                     for k in contract.SCOPE), "diagnostic_shape_partition")
+        require(all(sum(v.values()) == admitted for v in candidate.values()), "candidate_partition")
         ok = admitted == 4 and counts == {"equal": 84, "absence_equal": 8, "null_equal": 8}
         report.update(status=PASS if ok else "PARTIAL_REFLECTION_PROBE_SAME_EXPORT",
                       source_unchanged=True, same_export_mapping_proven=admitted == 4,
@@ -381,7 +431,9 @@ def compare(x):
                       field_states=dict(counts), fields_unobserved=25 * failures,
                       owner_aggregates={k: dict(v) for k, v in by_owner.items()},
                       field_aggregates={k: dict(v) for k, v in by_field.items()},
-                      rejected_export_shapes={k: dict(v) for k, v in by_shape.items() if v})
+                      rejected_export_shapes={k: dict(v) for k, v in by_shape.items() if v},
+                      targeted_candidate_states={k: dict(v) for k, v in candidate.items()},
+                      targeted_candidates_are_not_admission=True)
     except Exception:
         report.update(phase=phase, reason="unclassified_error")
     return report
