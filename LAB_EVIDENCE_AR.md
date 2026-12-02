@@ -197,3 +197,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46833268046/job143295350097](https://github.com/alwansan/raf/actions/runs/46833268046/job/143295350097) SUCCESS: 160/160 samples، 80/80 BC/RGBA pairs max_error0،64/64 alpha pairs، raw160B مطابق، late decode12/16 rejected لكل storage. Smoke6/7 والفيديو جارٍ عند الفحص. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
 - direct BC3 AG normal/light على Vulkan بدل CPU decode، 4 formats و12 cases/192 samples، ضوابط R/G/Z/sRGB، الحساب مستقل ناجح، التنفيذ معلق؛ لا أصل اللعبة أو هاتف.
+
+
+## Direct BC3 AG PASS وindexed tangent frame
+
+- [46834648328/job143299977217](https://github.com/alwansan/raf/actions/runs/46834648328/job/143299977217) SUCCESS: 192/192 samples،96/96 BC/RGBA pairs max_error0،128 negative normal/light rejects، raw160B مطابق. Smoke6/7 والفيديو جارٍ عند الفحص، السابق7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
+- indexed mesh tangent graphics مؤلف مع BC3/RGBA8، 8 vertices/12 indices/stride44، 6×16 cases لكل صيغة، CPU separation ناجح، التنفيذ معلق. لا أصل اللعبة أو nonuniform hierarchy أو هاتف.
