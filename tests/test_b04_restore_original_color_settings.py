@@ -106,5 +106,29 @@ class ColorParityTests(unittest.TestCase):
                         mod.original_color_space(original)
 
 
+    def test_reject_foreign_document_or_wrong_typed_owner(self):
+        field = b"  m_ActiveColorSpace: 0\n"
+        without = YAML.replace(field, b"")
+        other = b"--- !u!114 &2\nMonoBehaviour:\n"
+        cases = (without + other + field,
+                 other + field + without,
+                 YAML.replace(b"!u!129", b"!u!114"),
+                 without + b"OtherRoot:\n" + field,
+                 YAML + b"OtherRoot:\n  m_Unrelated: 1\n")
+        for case in cases:
+            with self.subTest(case=cases.index(case)):
+                self.path.write_bytes(case)
+                with self.assertRaises(ValueError):
+                    mod.restore_color_space(self.project, 1, apply=True)
+                self.assertEqual(self.path.read_bytes(), case)
+
+    def test_owned_field_with_unrelated_document_and_crlf(self):
+        other = b"--- !u!114 &2\nMonoBehaviour:\n  m_Unrelated: 1\n"
+        before = (YAML + other).replace(b"\n", b"\r\n")
+        self.path.write_bytes(before)
+        self.assertTrue(mod.restore_color_space(self.project, 1, apply=True)["parity_after"])
+        self.assertEqual(self.path.read_bytes(), before.replace(b"m_ActiveColorSpace: 0", b"m_ActiveColorSpace: 1"))
+
+
 if __name__ == "__main__":
     unittest.main()

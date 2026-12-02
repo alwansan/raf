@@ -18,9 +18,33 @@ ORIGINAL_SIZE = 1_914_356
 ORIGINAL_SHA256 = "6d1288cd08b91d8c321ed2526503404b64b978819985b9b7fa5a9a146c29a8f5"
 EXPECTED_UNITY_VERSION = "2021.3.45f2"
 MAX_PROJECT_SETTINGS_BYTES = 4 * 1024 * 1024
-PLAYER_HEADER = re.compile(r"(?m)^PlayerSettings:\s*\r?$")
+PLAYER_HEADER = re.compile(r"(?m)^PlayerSettings:[ \t]*\r?$")
 COLOR_FIELD = re.compile(r"(?m)^[ \t]*m_ActiveColorSpace[ \t]*:")
 COLOR_VALUE = re.compile(r"(?m)^  m_ActiveColorSpace:([ \t]*)([01])([ \t]*)(?=\r?$)")
+
+
+DOCUMENT_MARKER = re.compile(r"(?m)^(?:---|\.\.\.)(?=[ \t\r\n]|$)[^\r\n]*")
+PLAYER_DOCUMENT = re.compile(r"---(?:[ \t]+!u!129[ \t]+&-?[0-9]+)?[ \t]*")
+TOP_LEVEL_CONTENT = re.compile(r"(?m)^[^ \t\r\n#]")
+
+
+def require_player_field_owner(source: str, owner: re.Match[str], field: re.Match[str]) -> None:
+    """Require a direct field of the unique PlayerSettings document, not another root."""
+    markers = list(DOCUMENT_MARKER.finditer(source))
+    previous = [m for m in markers if m.start() < owner.start()]
+    following = [m for m in markers if m.start() > owner.start()]
+    start = previous[-1].end() if previous else 0
+    end = following[0].start() if following else len(source)
+    if previous and not PLAYER_DOCUMENT.fullmatch(previous[-1].group()):
+        raise ValueError("PlayerSettings document class mismatch")
+    if not owner.end() <= field.start() < field.end() <= end:
+        raise ValueError("field outside PlayerSettings document")
+    prefix = source[start:owner.start()].removeprefix("\ufeff")
+    for line in prefix.splitlines():
+        if line.strip() and not line.lstrip().startswith("#") and not (not previous and line.startswith("%")):
+            raise ValueError("ambiguous PlayerSettings document root")
+    if TOP_LEVEL_CONTENT.search(source[owner.end():end]):
+        raise ValueError("ambiguous PlayerSettings document root")
 
 
 def original_color_space(original: Path) -> int:
@@ -57,7 +81,8 @@ def patch_settings_bytes(before: bytes, expected: int) -> tuple[bytes, int]:
         source = before.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise ValueError("ProjectSettings is not UTF-8 text") from exc
-    if len(PLAYER_HEADER.findall(source)) != 1:
+    owners = list(PLAYER_HEADER.finditer(source))
+    if len(owners) != 1:
         raise ValueError("expected a single serialized PlayerSettings document")
     if len(COLOR_FIELD.findall(source)) != 1:
         raise ValueError("missing or duplicate m_ActiveColorSpace")
@@ -65,6 +90,7 @@ def patch_settings_bytes(before: bytes, expected: int) -> tuple[bytes, int]:
     if len(matches) != 1:
         raise ValueError("unexpected m_ActiveColorSpace formatting or enum")
     match = matches[0]
+    require_player_field_owner(source, owners[0], match)
     present = int(match[2])
     result = (source[:match.start(2)] + str(expected) + source[match.end(2):]).encode("utf-8")
     if len(result) != len(before) or sum(a != b for a, b in zip(before, result)) != int(present != expected):

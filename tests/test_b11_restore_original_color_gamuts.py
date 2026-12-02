@@ -159,5 +159,31 @@ class ExportGamutTests(unittest.TestCase):
                     main(['--original', str(original), '--project', str(project), '--apply'])
             self.assertEqual(target.read_bytes(), fixture('01000000'))
 
+    def test_reject_foreign_document_or_wrong_typed_owner(self):
+        original = fixture("01000000")
+        field = b"  m_ColorGamuts: 01000000\n"
+        without = original.replace(field, b"")
+        other = b"--- !u!114 &2\nMonoBehaviour:\n"
+        cases = (without + other + field,
+                 other + field + without,
+                 original.replace(b"!u!129", b"!u!114"),
+                 without + b"OtherRoot:\n" + field,
+                 original + b"OtherRoot:\n  m_Unrelated: 1\n")
+        for case in cases:
+            with self.subTest(case=cases.index(case)), tempfile.TemporaryDirectory() as d:
+                project, target = self._project(Path(d), case)
+                with self.assertRaises(ValueError):
+                    restore_gamut(project, apply=True)
+                self.assertEqual(target.read_bytes(), case)
+
+    def test_owned_gamut_with_unrelated_document_and_crlf(self):
+        other = b"--- !u!114 &2\nMonoBehaviour:\n  m_Unrelated: 1\n"
+        before = (fixture("01000000") + other).replace(b"\n", b"\r\n")
+        with tempfile.TemporaryDirectory() as d:
+            project, target = self._project(Path(d), before)
+            self.assertTrue(restore_gamut(project, apply=True)["parity_after"])
+            self.assertEqual(target.read_bytes(), before.replace(b"m_ColorGamuts: 01000000", b"m_ColorGamuts: 00000000"))
+
+
 if __name__ == '__main__':
     unittest.main()

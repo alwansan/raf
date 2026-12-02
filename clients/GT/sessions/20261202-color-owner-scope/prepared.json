@@ -1,0 +1,54 @@
+{
+  "status": "SOURCE_CORRECTION_CORE_LOCAL_PASS_FULL_CI_PENDING",
+  "base_head": "0a705444ed924e6374c4bc3ae75bc194c3fbb919",
+  "scope": "B04 Linear color space and B11 gamut migration, exact exported PlayerSettings field ownership",
+  "issue": "Current field regex requires one PlayerSettings root and one matching scalar anywhere in the text, not same document; accepts foreign document, mismatched explicit class or sibling root in authored cases. No observed actual export corruption.",
+  "changes": [
+    {
+      "path": "scripts/b04_restore_original_color_settings.py",
+      "before": "147048619cf26ada095521c4d1606f13a6b6f02c",
+      "after": "ada921dc53b667f531e6787f38ae6bc97ea4171f"
+    },
+    {
+      "path": "scripts/b11_restore_original_color_gamuts.py",
+      "before": "b7564b405e6c72a7766e1192df164c99aa29b77f",
+      "after": "bc3169ff3aeb6d9b148e84ee849182fe859654b8"
+    },
+    {
+      "path": "tests/test_b04_restore_original_color_settings.py",
+      "before": "0c10019030fbac5df7e418fb5f8eccfa5a2f5eda",
+      "after": "683b144f163a2cf4424504652812a02198f6944c"
+    },
+    {
+      "path": "tests/test_b11_restore_original_color_gamuts.py",
+      "before": "564b608d52b9ce458271d1f5a1189b624ffe3745",
+      "after": "2861167946098bf7b72eb0df83ba1f6c32baad5b"
+    }
+  ],
+  "local": {
+    "python": "3.13.5",
+    "test_scope": "manually reconstructed exact added helper and field regex excerpts only; not entire source/test suites",
+    "cases_passed": 24,
+    "foreign_or_ambiguous_cases_rejected": 10,
+    "owned_cases_accepted": 14,
+    "full_suite_executed": false
+  },
+  "new_test_methods": 4,
+  "ci_expected": [
+    "raft-b04-original-color-settings.yml (existing synthetic and SHA-pinned source metadata -> authored ProjectSettings)",
+    "raft-b11-gamut-parity.yml (existing synthetic)",
+    "Plan Guard"
+  ],
+  "workflow_files_changed": false,
+  "protected_workflows_dispatched": false,
+  "original_assets_downloaded_in_preparation": false,
+  "full_native_build_requested": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "limitations": [
+    "Bounded lexical ownership guard, not general YAML parser.",
+    "Existing bare PlayerSettings documents remain supported; explicit Unity header must be class129.",
+    "No actual original export mismatch established. No changes to source value, permitted enums, byte-span edit, authentication or publication transaction."
+  ]
+}

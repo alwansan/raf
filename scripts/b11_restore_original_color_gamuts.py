@@ -17,6 +17,7 @@ import tempfile
 from scripts.b04_restore_original_color_settings import (
     MAX_PROJECT_SETTINGS_BYTES,
     original_color_space,
+    require_player_field_owner,
 )
 
 GAMUT_FIELD = re.compile(r"(?m)^[ \t]*m_ColorGamuts[ \t]*:")
@@ -33,7 +34,8 @@ def patch_gamut_bytes(before: bytes) -> tuple[bytes, str]:
         source = before.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise ValueError("ProjectSettings must be UTF-8") from exc
-    if len(PLAYER_HEADER.findall(source)) != 1:
+    owners = list(PLAYER_HEADER.finditer(source))
+    if len(owners) != 1:
         raise ValueError("Require exactly one PlayerSettings document")
     if len(GAMUT_FIELD.findall(source)) != 1:
         raise ValueError("Require exactly one m_ColorGamuts field")
@@ -41,6 +43,7 @@ def patch_gamut_bytes(before: bytes) -> tuple[bytes, str]:
     if len(matches) != 1:
         raise ValueError("Unknown m_ColorGamuts layout; do not guess serialized array")
     m = matches[0]
+    require_player_field_owner(source, owners[0], m)
     current = m.group(2)
     # Only bounded, independently recognizable one-element enum values are
     # eligible for a patch; unknown byte arrangements require investigation.

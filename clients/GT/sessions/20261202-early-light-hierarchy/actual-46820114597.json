@@ -1,0 +1,127 @@
+{
+  "status": "PASS_OFFICIAL_SOURCE_HIERARCHY",
+  "head": "0a705444ed924e6374c4bc3ae75bc194c3fbb919",
+  "run": 46820114597,
+  "job": 143251439642,
+  "plan_run": 46820114303,
+  "runner_run": 46820114601,
+  "controls_passed": 4,
+  "official_aggregate": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "admitted_source_lights": 2,
+    "aggregate_observed_counts": {
+      "complete_hierarchy": 2,
+      "composed_forward_differs_from_positive_z": 2,
+      "finite_local_trs_and_composed_forward": 2,
+      "hierarchy_active_yes": 2,
+      "hierarchy_node_active_schema_bool": 5,
+      "light_decoded": 2,
+      "light_enabled_schema_int01": 2,
+      "light_enabled_yes": 2,
+      "light_headers": 2,
+      "owner_active_schema_bool": 2,
+      "owner_self_active_yes": 2,
+      "owner_unique_transform": 2,
+      "prior_int_only_would_be_unknown": 2,
+      "reciprocal_light_owner_membership": 2,
+      "serialized_light_and_hierarchy_active": 2,
+      "typed_local_light_owner": 2
+    },
+    "complete_scenes": 2,
+    "device_pixels_proven": false,
+    "levels": {
+      "0": {
+        "bytes": 3927436,
+        "counts": {
+          "complete_hierarchy": 1,
+          "composed_forward_differs_from_positive_z": 1,
+          "finite_local_trs_and_composed_forward": 1,
+          "hierarchy_active_yes": 1,
+          "hierarchy_node_active_schema_bool": 2,
+          "light_decoded": 1,
+          "light_enabled_schema_int01": 1,
+          "light_enabled_yes": 1,
+          "light_headers": 1,
+          "owner_active_schema_bool": 1,
+          "owner_self_active_yes": 1,
+          "owner_unique_transform": 1,
+          "prior_int_only_would_be_unknown": 1,
+          "reciprocal_light_owner_membership": 1,
+          "serialized_light_and_hierarchy_active": 1,
+          "typed_local_light_owner": 1
+        },
+        "expected_lights": 1,
+        "root_depth_histogram": {
+          "1": 1
+        },
+        "sha256": "33e7855a700ae0d90d04f50d8ea75ab6f14e9d5aa0314a32e91b96fb1f6a3a62",
+        "source_verified": true,
+        "status": "PASS_COMPLETE_SOURCE_HIERARCHY"
+      },
+      "1": {
+        "bytes": 2001504,
+        "counts": {
+          "complete_hierarchy": 1,
+          "composed_forward_differs_from_positive_z": 1,
+          "finite_local_trs_and_composed_forward": 1,
+          "hierarchy_active_yes": 1,
+          "hierarchy_node_active_schema_bool": 3,
+          "light_decoded": 1,
+          "light_enabled_schema_int01": 1,
+          "light_enabled_yes": 1,
+          "light_headers": 1,
+          "owner_active_schema_bool": 1,
+          "owner_self_active_yes": 1,
+          "owner_unique_transform": 1,
+          "prior_int_only_would_be_unknown": 1,
+          "reciprocal_light_owner_membership": 1,
+          "serialized_light_and_hierarchy_active": 1,
+          "typed_local_light_owner": 1
+        },
+        "expected_lights": 1,
+        "root_depth_histogram": {
+          "2": 1
+        },
+        "sha256": "9ca3a83f4d8841d4052a4899d0855a2bb0fcc87d5378b8c50fb17902cd2418a0",
+        "source_verified": true,
+        "status": "PASS_COMPLETE_SOURCE_HIERARCHY"
+      }
+    },
+    "original_assets_modified": false,
+    "original_assets_published": false,
+    "runtime_active_hierarchy_observed": false,
+    "runtime_world_transform_observed": false,
+    "scope": "level0 and level1 only",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": false,
+    "source_verified_scenes": 2,
+    "status": "PASS_SELECTED_SOURCE_HIERARCHIES",
+    "unitypy_version": "1.23.0"
+  },
+  "independent": {
+    "historical_census_pin_population_match": 2,
+    "aggregate_counts_match": true,
+    "depth_node_counts_match": true,
+    "historical_levels2_to5_no_lights": true
+  },
+  "artifact": {
+    "id": 15574682699,
+    "size_bytes": 964,
+    "digest": "sha256:5c867040a98ac7ed29f16de6265a2a8faf93f8cc891c90536527b4a4cdc2b7d9",
+    "independently_downloaded": false
+  },
+  "combined_source_only": {
+    "scope": "all 40 original scene-file census; hierarchy checks on all 199 historical Light components",
+    "census_lights": 199,
+    "admitted_hierarchies": 199,
+    "serialized_active": 178,
+    "serialized_inactive": 21,
+    "prior_same_instance_editor_hierarchies": 117,
+    "remaining_selected_hierarchy_census": 0
+  },
+  "original_export": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
