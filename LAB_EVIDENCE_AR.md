@@ -119,3 +119,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46816513674/job 143239373958](https://github.com/alwansan/raf/actions/runs/46816513674/job/143239373958) SUCCESS: ثلاث تكستشرات عمق منفصلة،9×16 raw pixel checks، max_error=0، استقلال الوجهة بعد تغيير المصدر. Smoke46815135570 و46816513647 نجحا7/7. لا تنفيذ شيدر RAFT الأصلي.
 - Cubemap مؤلف 6 أوجه ×3 Mip و54 عينة صحيحة مخططة، ضوابط swap/mirror/mip=8/24/24، استعادة24. الحساب تحقق، التنفيذ الفعلي معلق. لا أصل السماء أو اختبار الهاتف. تفاصيل README.
+
+
+## Cubemap ومرحلة Light hierarchy/UBO
+
+- [46817580526/job 143242978383](https://github.com/alwansan/raf/actions/runs/46817580526/job/143242978383) SUCCESS: 18 رفعاً،54/54 عينات صحيحة، swap/mirror/mip=8/24/24، restored24. Smoke46817580447 7/7. لا Skybox أصلي.
+- تجربة light hierarchy/UBO مؤلفة: 144B std140 و6 offsets، parent local-to-world، أعلام التمكين، range/type؛9×16، سبع حالات اختلاف مخططة16/16. CPU تحقق، GPU معلق. لا إضاءة RAFT الأصلية. تفاصيل README.
