@@ -1,0 +1,140 @@
+{
+  "status": "PASS_LEVEL30_RENDER_SETTINGS_SAME_EXPORT",
+  "run": 46875178217,
+  "job": 143439356680,
+  "head": "77aebba6e5324233ed8a6deca93735986ad54796",
+  "plan_run": 46875178782,
+  "runner_run": 46875178286,
+  "synchronization_plan_run": 46875233348,
+  "code_pins_verified": 34,
+  "controls_passed": 19,
+  "source": {
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "PASS_LEVEL30_SOURCE_AUTHENTICATED",
+    "typed_native_material": true,
+    "verified_bytes": 219386868,
+    "verified_files": 7,
+    "verified_split_parts": 5
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 957754,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "first_failed_predicate": "document_over_128mib",
+    "full_scene_provider_closure_proven": false,
+    "production_integration": false,
+    "result": {
+      "fields": {
+        "field_mismatches": [],
+        "field_unknown": {},
+        "fields_checked": [
+          "m_AmbientSkyColor",
+          "m_AmbientEquatorColor",
+          "m_AmbientGroundColor",
+          "m_SubtractiveShadowColor",
+          "m_FogColor",
+          "m_AmbientIntensity",
+          "m_FogDensity",
+          "m_LinearFogStart",
+          "m_LinearFogEnd",
+          "m_ReflectionIntensity",
+          "m_HaloStrength",
+          "m_FlareStrength",
+          "m_FlareFadeSpeed",
+          "m_AmbientMode",
+          "m_FogMode",
+          "m_DefaultReflectionMode",
+          "m_DefaultReflectionResolution",
+          "m_ReflectionBounces",
+          "m_Fog"
+        ],
+        "fields_equal": 19,
+        "fields_in_scope": 19
+      },
+      "skybox": {
+        "actual_material_document_verified": true,
+        "same_export_trace_matched": true,
+        "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+        "typed_source_material": true
+      },
+      "sun": {
+        "status": "MATCH_NULL"
+      }
+    },
+    "same_export_mapping_proven": true,
+    "same_instance_trace_mapping_proven": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PASS_LEVEL30_RENDER_SETTINGS_SAME_EXPORT",
+    "streamed_document": true,
+    "strict_reader_accepted": false
+  },
+  "independent": {
+    "newly_accepted_levels": [
+      30
+    ],
+    "distinct_completed_levels": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "distinct_completed_scoped_render_settings": 34,
+    "remaining_later": [],
+    "remaining_early": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "artifact": {
+    "id": 15599744654,
+    "provider_digest": "sha256:659b704f70a8d4ba4fa7f41a18f9883ea3df36f714b469acea90155576785066",
+    "independently_downloaded": false
+  },
+  "full_scene_provider_closure_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

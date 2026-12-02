@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_EARLY_SIX_SCENE_SOURCE_CENSUS_CI_PENDING",
+  "base_head": "710c97b93eafb55905317ec6e9ec4209797c2cf8",
+  "prior_receipt": "clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json",
+  "prior_receipt_blob": "86c5fa34ff5ae33c20e56ab1e48986fa789b4f20",
+  "workflow": ".github/workflows/raft-gt-render-settings-early-source.yml",
+  "code_blobs": {
+    "tools/gt_render_settings_early_source/audit.py": "2a10aacbe2c4d7c90474a0580d9613bb9674bed6",
+    "tools/gt_render_settings_early_source/test_audit.py": "7a36a651c2f3a99a8428abce2c1a3aa498dfdb17"
+  },
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "selected_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "planned_source_files": 6,
+  "planned_bytes": 6021696,
+  "planned_fields": 114,
+  "planned_new_controls": 7,
+  "code_evidence_pins": 25,
+  "source_only": true,
+  "sun_binding_not_assumed_null": true,
+  "external_provider_identity_not_assumed": true,
+  "actual_source_verified": 0,
+  "actual_export": false,
+  "actual_fields_equal": 0,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
