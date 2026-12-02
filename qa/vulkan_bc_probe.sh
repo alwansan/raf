@@ -127,11 +127,18 @@ expected=$(sha256sum "$tmp/vkbc" | cut -d ' ' -f1)
 actual=$(adb shell sha256sum "$remote" | tr -d '\r' | cut -d ' ' -f1)
 printf 'host=%s\nguest=%s\n' "$expected" "$actual" | tee evidence/vkbc-executable-sha256.txt
 [[ "$actual" == "$expected" ]]
+set +e
 timeout -k 5s 120s adb shell "$remote" 2>&1 | tr -d '\r' | tee evidence/vkbc-runtime.txt
+statuses=("${PIPESTATUS[@]}")
+set -e
 adb shell rm -f "$remote"
+[[ "${statuses[1]}" == 0 && "${statuses[2]}" == 0 ]]
+guest_rc="${statuses[0]}"
+export VKBC_GUEST_RC="$guest_rc"
+phase=diagnostic-validation
 python3 - <<'PY'
 from pathlib import Path
-import re
+import re,os
 lines=Path("evidence/vkbc-runtime.txt").read_text().splitlines()
 def exact(s):
     assert lines.count(s)==1,s
@@ -147,19 +154,53 @@ def cap(name,feature):
     return a
 assert cap("RGBA8",1)==1
 a,b=cap("BC1_RGBA",bc),cap("BC3",bc)
-def cases(fmt,kind,mode,size):
-    for n,rej in [("normal",0),("mirrored_x",16),("restored",0)]:
-        exact(f"VKBC_CASE format={fmt} kind=BC{kind} mode={mode} name={n} bytes={size} pixels=16 expected_bad=0 baseline_bad={rej} guard_bad=0")
-cases("RGBA8",1,"rgba8",64);cases("RGBA8",3,"rgba8",64)
-for fmt,kind,size,admitted in [("BC1_RGBA",1,8,a),("BC3",3,16,b)]:
-    if admitted:
-        cases(fmt,kind,"compressed",size)
-        assert not any(x.startswith(f"VKBC_UNSUPPORTED format={fmt} ") for x in lines)
-    else:
-        exact(f"VKBC_UNSUPPORTED format={fmt} no_compressed_execution=true")
-        assert not any(x.startswith(f"VKBC_CASE format={fmt} ") for x in lines)
-assert sum(x.startswith("VKBC_CASE ") for x in lines)==6+3*(a+b)
-exact(f"VKBC_COMPLETE rgba8_passed=2 compressed_passed={a+b} compressed_unsupported={2-a-b}")
-print(f"VKBC_JOB_PASS host=x86_64 guest=x86_64 rgba8=2 compressed={a+b} unsupported={2-a-b} game=false phone=false")
+routes=[("RGBA8",f,"rgba8",64) for f in ("BC1_ALPHA","BC1_OPAQUE","BC3_ALPHA")]
+if a: routes += [("BC1_RGBA",f,"compressed",8) for f in ("BC1_ALPHA","BC1_OPAQUE")]
+else: exact("VKBC_UNSUPPORTED format=BC1_RGBA no_compressed_execution=true")
+if b: routes += [("BC3","BC3_ALPHA","compressed",16)]
+else: exact("VKBC_UNSUPPORTED format=BC3 no_compressed_execution=true")
+def expected(f,index):
+    x,y=index%4,index//4
+    if f=="BC1_ALPHA": return [(0,0,0,255),(255,0,0,255),(0,0,0,0),(255,0,0,255)][x]
+    return (0 if x%2 else 255,255 if x%2 else 0,0,255 if f=="BC1_OPAQUE" else (64 if y%2 else 192))
+rgba_pass=compressed_pass=failed=pixel_rows=0
+for fmt,fixture,mode,size in routes:
+    mismatch=False
+    for n,rej in [("normal",0),("mirrored_x",16),("normalized_lod",0),("restored",0)]:
+        m=unique(rf"VKBC_CASE format={fmt} fixture={fixture} mode={mode} name={n} bytes={size} pixels=16 expected_bad=(\d+) baseline_bad=(\d+) guard_bad=(\d+)")
+        bad,baseline,guards=map(int,m.groups())
+        assert 0<=bad<=16 and 0<=baseline<=16 and 0<=guards<=4
+        mismatches={}
+        pat=rf"VKBC_PIXEL format={fmt} fixture={fixture} name={n} index=(\d+) want=(\d+),(\d+),(\d+),(\d+) got=(\d+),(\d+),(\d+),(\d+)"
+        for line in lines:
+            m=re.fullmatch(pat,line)
+            if not m: continue
+            idx,*values=map(int,m.groups())
+            assert 0<=idx<16 and idx not in mismatches
+            want=tuple(values[:4]);got=tuple(values[4:])
+            assert want==expected(fixture,idx//4*4+3-idx%4 if n=="mirrored_x" else idx) and got!=want
+            mismatches[idx]=got
+        assert len(mismatches)==bad
+        pixel_rows+=bad
+        actual_baseline_bad=0
+        for idx in range(16):
+            source=idx//4*4+3-idx%4 if n=="mirrored_x" else idx
+            got=mismatches.get(idx,expected(fixture,source))
+            actual_baseline_bad+=got!=expected(fixture,idx)
+        assert actual_baseline_bad==baseline
+        mismatch |= bad!=0 or baseline!=rej or guards!=0
+    exact(f"VKBC_ROUTE format={fmt} fixture={fixture} result={'MISMATCH' if mismatch else 'PASS'}")
+    failed+=int(mismatch)
+    if not mismatch:
+        if mode=="rgba8": rgba_pass+=1
+        else: compressed_pass+=1
+assert sum(x.startswith("VKBC_CASE ") for x in lines)==4*len(routes)
+assert sum(x.startswith("VKBC_ROUTE ") for x in lines)==len(routes)
+assert sum(x.startswith("VKBC_PIXEL ") for x in lines)==pixel_rows
+exact(f"VKBC_COMPLETE rgba8_passed={rgba_pass} compressed_fixture_passed={compressed_pass} compressed_format_unsupported={2-a-b} mismatched_routes={failed}")
+assert int(os.environ["VKBC_GUEST_RC"])==int(failed!=0)
+print(f"VKBC_DIAGNOSTIC_COMPLETE rgba8={rgba_pass} compressed_fixtures={compressed_pass} unsupported_formats={2-a-b} mismatched_routes={failed}")
+assert rgba_pass==3 and failed==0,"At least one admitted route mismatched; direct compressed support not accepted"
+print(f"VKBC_JOB_PASS host=x86_64 guest=x86_64 rgba8=3 compressed_fixtures={compressed_pass} unsupported_formats={2-a-b} game=false phone=false")
 PY
 phase=passed
