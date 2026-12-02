@@ -1,0 +1,39 @@
+{
+  "status": "LOCAL_SYNTHETIC_ORDERED_DETAIL_COMPARATOR_DRAFT_PASS",
+  "starting_head": "19dd6f51c62824a2fb43965e5a2ff4178ceb91d6",
+  "prior_scope": "clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json",
+  "draft": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py",
+  "blob": "a392b9fd3a8902288f2937c072f8204e61c4e3b4",
+  "sha256": "243ecd9193c843d62ed355855296d4c9e8f4185de43f5497d576bcdf2d0ed338",
+  "local_tests": {
+    "command": "python detail_ordered_comparator.py",
+    "passed": 23,
+    "failed": 0,
+    "py_compile_passed": true,
+    "synthetic_full_population": {
+      "terrain_documents": 33,
+      "empty_documents": 6,
+      "ordered_entries": 196,
+      "distinct_targets": 13,
+      "float32_equal": 2744,
+      "integer_equal": 784,
+      "typed_target_equal": 196
+    },
+    "source_reads": false
+  },
+  "limitations": [
+    "Normalized identity equality only. A private adapter must authenticate per-TerrainData identity, typed target headers, original pointer state and same-instance export mapping before comparing actual entries.",
+    "Float input normalization from exact typed YAML field representation remains an adapter obligation; no guessing integer widths or aliases.",
+    "Seven unproven conversion routes, image/native output identity and mip/export parity not addressed; no actual export or protected build.",
+    "Synthetic tests are not proof of production, Unity, device or original payload equality."
+  ],
+  "next": "Develop source-free controls for independent same-instance trace and native versus image-importer output identity, and fixed route categories. Then attach an authenticated adapter in the admitted environment with exact 33-owner, zero-stream scope; compare ordered entries and actual routes, not extent-only replay.",
+  "actual_export": false,
+  "actual_detail_route_observed": false,
+  "detail_payload_verified": false,
+  "texture_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
