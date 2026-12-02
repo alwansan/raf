@@ -18,10 +18,11 @@
 | [46829177501](https://github.com/alwansan/raf/actions/runs/46829177501/job/143281677161) | Android Vulkan Lavapipe | BC3/RGBA8 2 layers ×3 mips، 528/528 bytes، 40/40 cases، 528/528 pixel observations |
 | [46830573438](https://github.com/alwansan/raf/actions/runs/46830573438/job/143286327662) | Android Vulkan Lavapipe | BC3/RGBA8 Fragment + actual blend؛ 14/14 cases و224/224 pixels، max_error=0 |
 | [46831901891](https://github.com/alwansan/raf/actions/runs/46831901891/job/143290785706) | Android Vulkan Lavapipe | BC3/RGBA8 fractional LOD0.25/1.25، 40/40 cases و640/640 pixels، max_error1، raw528/528 |
+| [46833268046](https://github.com/alwansan/raf/actions/runs/46833268046/job/143295350097) | Android Vulkan Lavapipe | BC3/RGBA8 UNORM/SRGB، 10/10 cases و160/160 samples، 80/80 BC/RGBA parity max_error0، 64/64 alpha pairs، raw160/160 |
 
 المقارنة الحاسمة بين 46825319114 و46827847902: emulator37.3.10.0 build16970787، host/guest executable SHA256 `6d6753a0be1c777348d56d391f7e1a3119b0a1405e27877109df1c84f8109708`، SPIR-V `df3d1034aa5b744f4a193a4642cd30260aa5173389658d2fd40b64255167bb55`، raw224 مطابق. فقط اختلاف البيئة/backend مثبت عملياً، لا تحديد وظيفة driver المعيبة.
 
 اختبار الجسيمات: texture BC3 alpha0/85/170/255 على خلفية30,60,90,255. Normal/restored black_rgb=0، no-blend وforced opaque ينتجان4 black/16 لكل صيغة، مع 12/16 اختلافاً عن baseline. Wrong layer/mip16/16. لا استنتاج أن Fire34 الأصلي يملك الحالة نفسها.
 
 ## الخطوة المفتوحة
-اختبار BC3_SRGB مقابل BC3_UNORM ونظيريهما RGBA8 بنفس البايتات، direct fetch وbilinear، وضابط decode-after-filter الخاطئ، ومقارنة Alpha. المصدر مؤلف، التنفيذ معلق. لا implicit LOD أو anisotropy أو أصول اللعبة. راجع README وLAB_EVIDENCE_AR.md للتفاصيل؛ artifact digests من metadata وليس ZIP مفكوكاً.
+Direct BC3 AG normal map: نفس 16 بايت مؤلفة من normal_ag_probe.c (الاختبار السابق CPU decode→GLES3)، Vulkan compute يقرأ BC3 مباشرة مقابل RGBA8 ويعيد XY/Z والضوء، مع R بدلاً من A، قلب G، حذف Z، وsRGB كتنسيق خاطئ. تحقق الحساب المستقل؛ التنفيذ معلق. لا أصل أو Unity أو tangent basis أو هاتف. راجع README وLAB_EVIDENCE_AR.md؛ artifact digests من metadata وليس ZIP مفكوكاً.

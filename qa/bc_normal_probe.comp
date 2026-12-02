@@ -1,0 +1,14 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2D src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[16];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    vec4 q=texelFetch(src,ivec2(xy),0);
+    vec2 n=vec2(p.mode==1u?q.r:q.a,q.g)*2.0-1.0;
+    if(p.mode==2u)n.y=-n.y;
+    float z=p.mode==3u?0.0:sqrt(max(0.0,1.0-dot(n,n)));
+    float light=clamp(dot(vec3(n,z),vec3(0.36,0.48,0.8)),0.0,1.0);
+    result.pixels[xy.y*4+xy.x]=uvec4(round(clamp(vec4(n*0.5+0.5,z,light),0.0,1.0)*255.0));
+}

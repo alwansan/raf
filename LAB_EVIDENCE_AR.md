@@ -191,3 +191,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46831901891/job143290785706](https://github.com/alwansan/raf/actions/runs/46831901891/job/143290785706) SUCCESS: Android Lavapipe، 40/40 cases و640/640 pixels max_error1، raw528/528، guards سليمة. Smoke46831901529 و46830573350 7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
 - sRGB/UNORM في BC3 وRGBA8 بنفس البايتات، 10×16 observations مع late-decode control وalpha parity، الحساب ناجح، التنفيذ معلق؛ لا دليل أصل أو هاتف.
+
+
+## BC3 sRGB PASS وNormal AG مباشر
+
+- [46833268046/job143295350097](https://github.com/alwansan/raf/actions/runs/46833268046/job/143295350097) SUCCESS: 160/160 samples، 80/80 BC/RGBA pairs max_error0،64/64 alpha pairs، raw160B مطابق، late decode12/16 rejected لكل storage. Smoke6/7 والفيديو جارٍ عند الفحص. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
+- direct BC3 AG normal/light على Vulkan بدل CPU decode، 4 formats و12 cases/192 samples، ضوابط R/G/Z/sRGB، الحساب مستقل ناجح، التنفيذ معلق؛ لا أصل اللعبة أو هاتف.
