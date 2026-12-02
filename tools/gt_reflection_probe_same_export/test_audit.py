@@ -1,5 +1,6 @@
 import copy
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from types import SimpleNamespace as S
 from unittest.mock import patch
@@ -166,6 +167,37 @@ class TestProbeExport(unittest.TestCase):
         self.assertTrue(r["source_unchanged"])
         self.assertFalse(r["strict_source_model_accepted"])
         self.assertNotIn("private-sentinel", str(r))
+
+    def test_original_checkout_layout(self):
+        pins = {"level0": {"kind": "plain"}, "sharedassets0.assets": {"kind": "split"}}
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            root = source / "Raft" / "Raft_Data"
+            root.mkdir(parents=True)
+            (root / "level0").write_bytes(b"fixture")
+            (root / "sharedassets0.assets").mkdir()
+            with patch.object(a.b.r, "authenticate_manifest") as manifest, \
+                 patch.object(a.b.r, "verify_payload") as payload:
+                a.check_original(source, pins)
+                manifest.assert_called_once_with(source)
+                self.assertEqual(payload.call_count, 2)
+                for name, pin in pins.items():
+                    payload.assert_any_call(source, {"provider": name, "pin": pin})
+                (root / "unexpected").touch()
+                with self.assertRaisesRegex(a.a.Rejected, "source_provider_population"):
+                    a.check_original(source, pins)
+                self.assertEqual(payload.call_count, 2)
+
+    def test_staged_layout_is_not_original_checkout(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            root = source / "Raft_Data"
+            root.mkdir()
+            (root / "level0").touch()
+            with patch.object(a.b.r, "authenticate_manifest"), patch.object(a.b.r, "verify_payload") as payload:
+                with self.assertRaisesRegex(a.a.Rejected, "source_provider_population"):
+                    a.check_original(source, {"level0": {}})
+                payload.assert_not_called()
 
     def test_stage_phase_isolated(self):
         with patch.object(a, "plan", return_value={}), patch.object(a, "check_original", side_effect=ValueError("private-sentinel")):

@@ -1,0 +1,51 @@
+{
+  "status": "PREPARED_ORIGINAL_CHECKOUT_ROOT_CORRECTION_CI_PENDING",
+  "base_head": "d8d91be4c8d405664db52751f6c9a284e35bf516",
+  "failed_run": 46887192967,
+  "failed_job": 143481336958,
+  "plan_run": 46887192410,
+  "runner_run": 46887192413,
+  "observed_stage_report": {
+    "actual_export": false,
+    "owner_diagnostics": {},
+    "phase": "original_authentication",
+    "reason": "source_provider_population",
+    "source_unchanged": false,
+    "status": "INCONCLUSIVE",
+    "strict_source_model_accepted": false
+  },
+  "code_pins_verified": 42,
+  "controls_passed": 24,
+  "original_source_checkout_step": "PASS",
+  "compile_step": "SKIPPED",
+  "actual_export_step": "SKIPPED",
+  "actual_compare_step": "SKIPPED",
+  "artifact": {
+    "id": 15607920877,
+    "provider_digest": "sha256:7d2481d7166366e4788e38745fd8a9c87fac473f09fd8f0abe48b13653cbaeb1",
+    "independently_downloaded": false
+  },
+  "prior_diagnostic": "clients/GT/sessions/20261202-reflection-probe-source/same-export-stage-diagnostic-46885388510.json",
+  "prior_diagnostic_blob": "351b45c71bc2d2163f60daadb25ff365f9a5b7df",
+  "root_cause": "check_original used source/Raft_Data instead of source/Raft/Raft_Data; prior early export authenticator and sparse checkout use correct nesting, staged destination remains destination/Raft_Data",
+  "correction": "One path correction; two source-free real directory layout controls confirm exact selected root, no unexpected provider and reject staged layout as original. No changes to original hashes, acceptance, model, trace or comparison.",
+  "code_blobs": {
+    "tools/gt_reflection_probe_same_export/audit.py": "b0be828a05fe4870f1477ef74314b4cd3fb0da71",
+    "tools/gt_reflection_probe_same_export/test_audit.py": "a9ff23ad44cced806ab20a6aafe9e53516290706"
+  },
+  "workflow_blob": "da6135e81ba7357f5bd9f5d53ea7eb3b5ddba3b1",
+  "planned_controls": 26,
+  "planned_code_pins": 42,
+  "source_scope_unchanged": true,
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_source_providers": 15,
+  "planned_source_bytes": 167041702,
+  "planned_probe_fields": 100,
+  "strict_acceptance_unchanged": true,
+  "new_actual_observed": false,
+  "same_export_mapping_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

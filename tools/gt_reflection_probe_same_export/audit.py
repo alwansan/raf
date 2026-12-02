@@ -194,7 +194,7 @@ def models(destination, diagnostics=None):
 
 def check_original(source, pins):
     b.r.authenticate_manifest(source)
-    root = source / "Raft_Data"
+    root = source / "Raft" / "Raft_Data"
     b.safe(root)
     require(root.is_dir() and {p.name for p in root.iterdir()} == set(pins), "source_provider_population")
     for name, pin in pins.items():
