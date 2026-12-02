@@ -1,0 +1,171 @@
+name: GT G6 remaining 42 ReflectionProbe asset owners and early schema (READ ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-reflection-probe-remaining.yml
+permissions:
+  contents: read
+jobs:
+  remaining-scene-lighting:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only bounded audit tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_render_settings_source_census/audit.py
+            /tools/gt_render_settings_source_census/test_audit.py
+            /tools/gt_render_settings_early_source/audit.py
+            /clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json
+            /clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json
+            /tools/gt_reflection_probe_source/audit.py
+            /tools/gt_reflection_probe_source/test_audit.py
+            /clients/GT/sessions/20261202-reflection-probe-source/actual-46878637354.json
+            /tools/gt_reflection_probe_remaining/audit.py
+            /tools/gt_reflection_probe_remaining/test_audit.py
+            /tools/gt_remaining_scene_lighting/pins.json
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_remaining_scene_lighting/test_audit.py
+            /tools/gt_ambient_level38_same_export/audit.py
+            /tools/gt_ambient_level38_same_export/test_audit.py
+            /tools/gt_ambient_level38_same_export/stage_trace.py
+            /tools/gt_skybox_level38_exact_provider/resolve.py
+            /tools/gt_skybox_exact_provider/provider-catalog.json
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_light_same_export/stage_trace.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json
+            /clients/GT/sessions/20261128-skybox-exact-provider/evidence.json
+            /clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json
+            /scripts/
+      - name: Verify tool blobs and source-free controls before any source checkout
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_render_settings_source_census/audit.py)" = ef45265eb8a067cdc236fe8a4be34f39bb639ceb
+          test "$(git hash-object tools/gt_render_settings_source_census/test_audit.py)" = 70f38dd877803ff7152b865b32f2cbe296aa09bb
+          test "$(git hash-object tools/gt_remaining_scene_lighting/pins.json)" = 5113b42905333c70e7ba2c1aa2cdfc4b0f7f39c1
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_remaining_scene_lighting/test_audit.py)" = 4ce5be299141e746aa75de26c21bd51c90f7ec31
+          test "$(git hash-object tools/gt_ambient_level38_same_export/audit.py)" = df9a3aeb5ad380d8442644d2a94e7026113e18c6
+          test "$(git hash-object tools/gt_ambient_level38_same_export/test_audit.py)" = 0a682c0b8c0655b0085a6283d772f34c773b9538
+          test "$(git hash-object tools/gt_ambient_level38_same_export/stage_trace.py)" = 0ecad7e2e7c889f1e9ffd0efdabc6afe18ec1692
+          test "$(git hash-object tools/gt_skybox_level38_exact_provider/resolve.py)" = c00d571a1e78d69e7f602383a6bf4bd32868cdf7
+          test "$(git hash-object tools/gt_skybox_exact_provider/provider-catalog.json)" = 41bc2f997dc5c90ddfa43053c82915c5ad7cde7e
+          test "$(git hash-object tools/gt_light_same_export/audit.py)" = d119a5bd0763afb80259c5da9a98df9c3a63194d
+          test "$(git hash-object tools/gt_light_same_export/stage_trace.py)" = 3d5f70e092879090f7e9ac9a3491783d1849518c
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object scripts/w1_stage_zip2_owners.py)" = 9ae972de1b478ceda51f56cce33d6111a8c72229
+          test "$(git hash-object scripts/b21_compare_export_lights.py)" = 1246ca47b7cd4dd8a3a933c843de973a2d95fc34
+          test "$(git hash-object scripts/b21_stage_light_lineage.py)" = ce27df170592e5dac292c9de74c28f2eccd96d3a
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json)" = 80fef1b1eca80a7436aee268e2e8435c83e4b380
+          test "$(git hash-object clients/GT/sessions/20261128-skybox-exact-provider/evidence.json)" = cb153589df24b866a11b04cc579501344a0239fa
+          test "$(git hash-object clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json)" = cb31cf3a47607dd44c4966a621c272fe97ffc33b
+          test "$(git hash-object tools/gt_render_settings_early_source/audit.py)" = 2a10aacbe2c4d7c90474a0580d9613bb9674bed6
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json)" = 86c5fa34ff5ae33c20e56ab1e48986fa789b4f20
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json)" = 49ba1a48bd221cc25844539c0cfd4d9c49a21b80
+          test "$(git hash-object tools/gt_reflection_probe_source/audit.py)" = 04ff0c693f434d8266808867f3122ad4a1b4ae09
+          test "$(git hash-object tools/gt_reflection_probe_source/test_audit.py)" = db84f7d01583decc49c901e0efc4b64e21463695
+          test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/actual-46878637354.json)" = 662e517f4dfc3a6211a25d3164b8989518fd5628
+          test "$(git hash-object tools/gt_reflection_probe_remaining/audit.py)" = c48440640849c14f63f17e6ad313b252feaeffbb
+          test "$(git hash-object tools/gt_reflection_probe_remaining/test_audit.py)" = b6a18c51b8cda44e11a4adbb58171c5574821599
+          echo "GT_REFLECTION_REMAINING_CODE_PINS_VERIFIED=30"
+          python3 -B -m unittest discover -s tools/gt_reflection_probe_remaining -p test_audit.py -v
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 4194304
+      - name: Read only 42 exact asset owners and two early scene owners at immutable original source commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-reflection-probe-remaining
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level0
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets10.assets
+            /Raft/Raft_Data/sharedassets11.assets
+            /Raft/Raft_Data/sharedassets12.assets
+            /Raft/Raft_Data/sharedassets13.assets
+            /Raft/Raft_Data/sharedassets14.assets
+            /Raft/Raft_Data/sharedassets15.assets
+            /Raft/Raft_Data/sharedassets16.assets
+            /Raft/Raft_Data/sharedassets17.assets
+            /Raft/Raft_Data/sharedassets18.assets
+            /Raft/Raft_Data/sharedassets19.assets
+            /Raft/Raft_Data/sharedassets2.assets
+            /Raft/Raft_Data/sharedassets20.assets
+            /Raft/Raft_Data/sharedassets21.assets
+            /Raft/Raft_Data/sharedassets22.assets
+            /Raft/Raft_Data/sharedassets23.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets26.assets
+            /Raft/Raft_Data/sharedassets27.assets
+            /Raft/Raft_Data/sharedassets28.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets3.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets31.assets
+            /Raft/Raft_Data/sharedassets32.assets
+            /Raft/Raft_Data/sharedassets33.assets
+            /Raft/Raft_Data/sharedassets34.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets36.assets/part-00000
+            /Raft/Raft_Data/sharedassets36.assets/part-00001
+            /Raft/Raft_Data/sharedassets36.assets/part-00002
+            /Raft/Raft_Data/sharedassets37.assets
+            /Raft/Raft_Data/sharedassets38.assets
+            /Raft/Raft_Data/sharedassets39.assets
+            /Raft/Raft_Data/sharedassets4.assets
+            /Raft/Raft_Data/sharedassets5.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets7.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+      - name: Authenticate remaining asset owners and inspect exact early probe schema
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-reflection-probe-remaining rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C .gt-reflection-probe-remaining hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          python3 -m venv "$RUNNER_TEMP/gt-reflection-remaining-python"
+          py="$RUNNER_TEMP/gt-reflection-remaining-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0
+          mkdir -p "$RUNNER_TEMP/gt-reflection-remaining-results"
+          "$py" -B -m tools.gt_reflection_probe_remaining.audit --source .gt-reflection-probe-remaining --output "$RUNNER_TEMP/gt-reflection-remaining-results/aggregate.json"
+      - name: Upload only numeric scene aggregate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-reflection-probe-remaining-aggregate
+          path: ${{ runner.temp }}/gt-reflection-remaining-results/aggregate.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean only disposable read-only source checkout
+        if: always()
+        run: |
+          if test -d .gt-reflection-probe-remaining/.git; then rm -rf .gt-reflection-probe-remaining; fi

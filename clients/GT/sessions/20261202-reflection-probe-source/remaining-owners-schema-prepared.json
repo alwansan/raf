@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_REMAINING_REFLECTION_PROBE_SOURCE_AND_SCHEMA_CI_PENDING",
+  "base_head": "9601da94f41980fa4663a6ac2b8a1d6788269ef7",
+  "prior_receipt": "clients/GT/sessions/20261202-reflection-probe-source/actual-46878637354.json",
+  "prior_receipt_blob": "662e517f4dfc3a6211a25d3164b8989518fd5628",
+  "workflow": ".github/workflows/raft-gt-reflection-probe-remaining.yml",
+  "code_blobs": {
+    "tools/gt_reflection_probe_remaining/audit.py": "c48440640849c14f63f17e6ad313b252feaeffbb",
+    "tools/gt_reflection_probe_remaining/test_audit.py": "b6a18c51b8cda44e11a4adbb58171c5574821599"
+  },
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_asset_owners": 42,
+  "planned_asset_bytes": 586357383,
+  "planned_early_schema_scenes": [
+    0,
+    1
+  ],
+  "planned_early_bytes": 5928940,
+  "planned_source_owners": 44,
+  "planned_total_bytes": 592286323,
+  "planned_split_parts": 9,
+  "planned_controls": 7,
+  "code_evidence_pins": 30,
+  "source_only": true,
+  "original_mask_and_intensity_values_not_published": true,
+  "historical_probe_count_not_forced": true,
+  "all_82_owner_probe_population_proven": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

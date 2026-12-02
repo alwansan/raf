@@ -1,0 +1,299 @@
+{
+  "status": "PASS_SCENE_REFLECTION_PROBE_SOURCE_OBSERVATION",
+  "run": 46878637354,
+  "job": 143451437413,
+  "head": "38472e58a4aef747aedba2134339c5e1135cb056",
+  "plan_run": 46878637116,
+  "runner_run": 46878637164,
+  "synchronization_plan_run": 46878705137,
+  "code_pins_verified": 27,
+  "controls_passed": 8,
+  "source_bytes": 233237972,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_82_owner_probe_population_proven": false,
+    "decoded_probes": 3,
+    "device_pixels_proven": false,
+    "external_provider_reference_counts": {},
+    "external_texture_identity_verified": false,
+    "field_schema_states": {
+      "m_BackGroundColor": {
+        "schema_known": 3
+      },
+      "m_BlendDistance": {
+        "schema_known": 3
+      },
+      "m_BoxOffset": {
+        "schema_known": 3
+      },
+      "m_BoxProjection": {
+        "schema_known": 3
+      },
+      "m_BoxSize": {
+        "schema_known": 3
+      },
+      "m_ClearFlags": {
+        "schema_known": 3
+      },
+      "m_CullingMask": {
+        "schema_unknown": 3
+      },
+      "m_Enabled": {
+        "schema_known": 3
+      },
+      "m_FarClip": {
+        "schema_known": 3
+      },
+      "m_HDR": {
+        "schema_known": 3
+      },
+      "m_Importance": {
+        "schema_known": 3
+      },
+      "m_Intensity": {
+        "absent": 3
+      },
+      "m_Mode": {
+        "schema_known": 3
+      },
+      "m_NearClip": {
+        "schema_known": 3
+      },
+      "m_RefreshMode": {
+        "schema_known": 3
+      },
+      "m_RenderDynamicObjects": {
+        "schema_known": 3
+      },
+      "m_Resolution": {
+        "schema_known": 3
+      },
+      "m_ShadowDistance": {
+        "schema_known": 3
+      },
+      "m_TimeSlicingMode": {
+        "schema_known": 3
+      },
+      "m_Type": {
+        "schema_known": 3
+      },
+      "m_UseOcclusionCulling": {
+        "schema_known": 3
+      }
+    },
+    "full_scene_provider_closure_proven": false,
+    "observed_scenes": 40,
+    "owner_bindings": {
+      "reciprocal_local_gameobject": 3
+    },
+    "probe_headers": 3,
+    "probe_scenes": 2,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "scope": "40 scene-owned serialized owners only; other 42 asset owners excluded",
+    "selected_scenes": 40,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged_scenes": 40,
+    "status": "PASS_SCENE_REFLECTION_PROBE_SOURCE_OBSERVATION",
+    "texture_binding_states": {
+      "m_BakedTexture": {
+        "null": 3
+      },
+      "m_CustomBakedTexture": {
+        "null": 3
+      },
+      "m_RealtimeTexture": {
+        "absent": 3
+      }
+    },
+    "verified_scenes": 40
+  },
+  "nonempty_or_failed_scenes": {
+    "level0": {
+      "decoded_probes": 2,
+      "external_provider_reference_counts": {},
+      "field_schema_states": {
+        "m_BackGroundColor": {
+          "schema_known": 2
+        },
+        "m_BlendDistance": {
+          "schema_known": 2
+        },
+        "m_BoxOffset": {
+          "schema_known": 2
+        },
+        "m_BoxProjection": {
+          "schema_known": 2
+        },
+        "m_BoxSize": {
+          "schema_known": 2
+        },
+        "m_ClearFlags": {
+          "schema_known": 2
+        },
+        "m_CullingMask": {
+          "schema_unknown": 2
+        },
+        "m_Enabled": {
+          "schema_known": 2
+        },
+        "m_FarClip": {
+          "schema_known": 2
+        },
+        "m_HDR": {
+          "schema_known": 2
+        },
+        "m_Importance": {
+          "schema_known": 2
+        },
+        "m_Intensity": {
+          "absent": 2
+        },
+        "m_Mode": {
+          "schema_known": 2
+        },
+        "m_NearClip": {
+          "schema_known": 2
+        },
+        "m_RefreshMode": {
+          "schema_known": 2
+        },
+        "m_RenderDynamicObjects": {
+          "schema_known": 2
+        },
+        "m_Resolution": {
+          "schema_known": 2
+        },
+        "m_ShadowDistance": {
+          "schema_known": 2
+        },
+        "m_TimeSlicingMode": {
+          "schema_known": 2
+        },
+        "m_Type": {
+          "schema_known": 2
+        },
+        "m_UseOcclusionCulling": {
+          "schema_known": 2
+        }
+      },
+      "owner_bindings": {
+        "reciprocal_local_gameobject": 2
+      },
+      "probe_headers": 2,
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_binding_states": {
+        "m_BakedTexture": {
+          "null": 2
+        },
+        "m_CustomBakedTexture": {
+          "null": 2
+        },
+        "m_RealtimeTexture": {
+          "absent": 2
+        }
+      }
+    },
+    "level1": {
+      "decoded_probes": 1,
+      "external_provider_reference_counts": {},
+      "field_schema_states": {
+        "m_BackGroundColor": {
+          "schema_known": 1
+        },
+        "m_BlendDistance": {
+          "schema_known": 1
+        },
+        "m_BoxOffset": {
+          "schema_known": 1
+        },
+        "m_BoxProjection": {
+          "schema_known": 1
+        },
+        "m_BoxSize": {
+          "schema_known": 1
+        },
+        "m_ClearFlags": {
+          "schema_known": 1
+        },
+        "m_CullingMask": {
+          "schema_unknown": 1
+        },
+        "m_Enabled": {
+          "schema_known": 1
+        },
+        "m_FarClip": {
+          "schema_known": 1
+        },
+        "m_HDR": {
+          "schema_known": 1
+        },
+        "m_Importance": {
+          "schema_known": 1
+        },
+        "m_Intensity": {
+          "absent": 1
+        },
+        "m_Mode": {
+          "schema_known": 1
+        },
+        "m_NearClip": {
+          "schema_known": 1
+        },
+        "m_RefreshMode": {
+          "schema_known": 1
+        },
+        "m_RenderDynamicObjects": {
+          "schema_known": 1
+        },
+        "m_Resolution": {
+          "schema_known": 1
+        },
+        "m_ShadowDistance": {
+          "schema_known": 1
+        },
+        "m_TimeSlicingMode": {
+          "schema_known": 1
+        },
+        "m_Type": {
+          "schema_known": 1
+        },
+        "m_UseOcclusionCulling": {
+          "schema_known": 1
+        }
+      },
+      "owner_bindings": {
+        "reciprocal_local_gameobject": 1
+      },
+      "probe_headers": 1,
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_binding_states": {
+        "m_BakedTexture": {
+          "null": 1
+        },
+        "m_CustomBakedTexture": {
+          "null": 1
+        },
+        "m_RealtimeTexture": {
+          "absent": 1
+        }
+      }
+    }
+  },
+  "remaining_asset_owners": 42,
+  "artifact": {
+    "id": 15599799697,
+    "provider_digest": "sha256:b1bb4203f9058796d41ddf132f56b89c506f83bee29d102853b027d3af23fd01",
+    "independently_downloaded": false
+  },
+  "same_export_mapping_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
