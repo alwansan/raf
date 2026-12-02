@@ -1,0 +1,82 @@
+name: GT G1-G2 exact-version public TerrainData editor-release schema (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-data-public-schema.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gt-terraindata-public-schema-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-schema:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - name: Checkout authored public-only experiment
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_terrain_data_public_schema/TerrainSchema.csproj
+            /tools/gt_terrain_data_public_schema/Program.cs
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json
+      - name: Authenticate authored schema tools, prior aggregate and absence of game input
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_terrain_data_public_schema/TerrainSchema.csproj)" = 81b84c74c6ca74ecb2e3eb190f944101d534716b
+          test "$(git hash-object tools/gt_terrain_data_public_schema/Program.cs)" = a65e35426b9511dafd69acfad85c9881a1d32a31
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json)" = 6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json").read_text())
+          x=r["observed"]
+          assert r["run"]==46911827183 and r["head"]=="90b3a58be8b32858779a7437d976cf040e905d59"
+          assert x["source_commit"]=="15964ea8f246b6e076ce26b60931ee2e1a9a2385"
+          assert x["status"]=="OBSERVED_BOUNDED_TERRAINDATA_PROVIDER_SHAPES"
+          assert x["version_states"]=={"exact_expected_version":32}
+          assert x["counts"]=={"headers":33,"strict_decoded":33,"typed_headers":33}
+          assert x["verified_providers"]==x["observed_providers"]==x["unchanged_providers"]==32
+          assert x["schema_origin"]=={"reader_schema_provenance_unconfirmed":33}
+          assert x["independent_exact_version_schema_equivalence_proven"] is False
+          assert x["terrain_data_payload_verified"] is False and x["production_integration"] is False
+          print("GT_TERRAINDATA_PUBLIC_VERSION_BOUND=2021.3.45f2")
+          PY
+          echo "GT_TERRAINDATA_PUBLIC_AUTHORED_PINS=3"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Checkout pinned public generated-schema dependencies
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Authenticate public schema APIs
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetCreator.cs)" = b666093317bac89942c35f3cebe8abeb12e450a0
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj)" = 6a628b59dd8f2b9445a882cb47726b1e098f2d3f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/IUnityAssetBase.cs)" = 76a0ddfce1b0b3f4510400936cdf572054af6d51
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Traversal/AssetWalker.cs)" = 1cd5e4a9d58df0d23f283cab23ae5cf04c506e76
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs)" = fa095c8dbd4cddc59f2deac798db4ebd167bd3b7
+          echo "GT_TERRAINDATA_PUBLIC_API_PINS=5"
+      - name: Compile and walk exact-version public synthetic TerrainData without game files
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          timeout 600s dotnet publish tools/gt_terrain_data_public_schema/TerrainSchema.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$RUNNER_TEMP/gt-terraindata-public-schema"
+          timeout 60s dotnet "$RUNNER_TEMP/gt-terraindata-public-schema/TerrainSchema.dll" 2021.3.45f2

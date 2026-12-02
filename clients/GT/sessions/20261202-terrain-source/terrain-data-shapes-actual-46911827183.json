@@ -1,0 +1,1660 @@
+{
+  "status": "OBSERVED_BOUNDED_TERRAINDATA_PROVIDER_SHAPES",
+  "head": "90b3a58be8b32858779a7437d976cf040e905d59",
+  "run": 46911827183,
+  "job": 143569036821,
+  "plan_run": 46911827005,
+  "runner_run": 46911827063,
+  "code_pins_verified": 41,
+  "source_free_controls_passed": 11,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "counts": {
+      "headers": 33,
+      "strict_decoded": 33,
+      "typed_headers": 33
+    },
+    "device_pixels_proven": false,
+    "field_shapes": {
+      "m_DetailDatabase": {
+        "mapping_nonempty": 33
+      },
+      "m_Heightmap": {
+        "mapping_nonempty": 33
+      },
+      "m_Heightmap.m_Heights": {
+        "array_nonempty": 33
+      },
+      "m_Heightmap.m_Holes": {
+        "array_empty": 33
+      },
+      "m_Heightmap.m_HolesTexture": {
+        "absent": 33
+      },
+      "m_Heightmap.m_Resolution": {
+        "integer": 33
+      },
+      "m_Heightmap.m_Scale": {
+        "mapping_nonempty": 33
+      },
+      "m_SplatDatabase": {
+        "mapping_nonempty": 33
+      },
+      "m_SplatDatabase.m_AlphamapTextures": {
+        "absent": 33
+      },
+      "m_SplatDatabase.m_TerrainLayers": {
+        "array_nonempty": 33
+      },
+      "m_TreeDatabase": {
+        "absent": 33
+      }
+    },
+    "independent_exact_version_schema_equivalence_proven": false,
+    "individual_scene_to_target_bijection_proven": false,
+    "material_shader_mapping_verified": false,
+    "observed_providers": 32,
+    "production_integration": false,
+    "provider_header_count_matches_prior_link_distribution": true,
+    "same_export_mapping_proven": false,
+    "schema_origin": {
+      "reader_schema_provenance_unconfirmed": 33
+    },
+    "selected_providers": 32,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_BOUNDED_TERRAINDATA_PROVIDER_SHAPES",
+    "terrain_data_payload_verified": false,
+    "unchanged_providers": 32,
+    "verified_providers": 32,
+    "version_states": {
+      "exact_expected_version": 32
+    }
+  },
+  "providers": {
+    "sharedassets1.assets": {
+      "counts": {
+        "headers": 2,
+        "strict_decoded": 2,
+        "typed_headers": 2
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 2
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 2
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 2
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 2
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 2
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 2
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 2
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 2
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 2
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 2
+        },
+        "m_TreeDatabase": {
+          "absent": 2
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 2
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets10.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets11.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets12.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets13.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets14.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets15.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets16.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets17.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets18.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets19.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets20.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets21.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets22.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets23.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets24.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets25.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets26.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets27.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets28.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets29.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets30.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets31.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets32.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets33.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets35.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets37.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets38.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets39.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets6.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets8.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    },
+    "sharedassets9.assets": {
+      "counts": {
+        "headers": 1,
+        "strict_decoded": 1,
+        "typed_headers": 1
+      },
+      "field_shapes": {
+        "m_DetailDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap": {
+          "mapping_nonempty": 1
+        },
+        "m_Heightmap.m_Heights": {
+          "array_nonempty": 1
+        },
+        "m_Heightmap.m_Holes": {
+          "array_empty": 1
+        },
+        "m_Heightmap.m_HolesTexture": {
+          "absent": 1
+        },
+        "m_Heightmap.m_Resolution": {
+          "integer": 1
+        },
+        "m_Heightmap.m_Scale": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase": {
+          "mapping_nonempty": 1
+        },
+        "m_SplatDatabase.m_AlphamapTextures": {
+          "absent": 1
+        },
+        "m_SplatDatabase.m_TerrainLayers": {
+          "array_nonempty": 1
+        },
+        "m_TreeDatabase": {
+          "absent": 1
+        }
+      },
+      "schema_origin": {
+        "reader_schema_provenance_unconfirmed": 1
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "version_state": "exact_expected_version"
+    }
+  },
+  "artifact": {
+    "id": 15620128982,
+    "provider_digest": "sha256:4d523b3af97e164ee6f12033432087bff414c7e6ed1b903c8c35f6bd62bc3e79",
+    "size_in_bytes": 1380,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "source_free": true,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

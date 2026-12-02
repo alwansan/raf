@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_EXACT_VERSION_PUBLIC_TERRAINDATA_SCHEMA_CI_PENDING",
+  "starting_head": "90b3a58be8b32858779a7437d976cf040e905d59",
+  "prior_actual_run": 46911827183,
+  "prior_actual_job": 143569036821,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json",
+  "prior_actual_receipt_blob": "6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd",
+  "source_version_observed_for_32_providers": "2021.3.45f2",
+  "native_class": 156,
+  "public_source_commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "public_source_repository": "nowl-it/AssetRipperCLI",
+  "planned_authored_pins": 3,
+  "planned_public_api_pins": 5,
+  "planned_fixed_paths": 11,
+  "scope": "Only synthetic public editor and release field traversal of TerrainData156 for the retained exact source version; bounded two-level public field discovery under heightmap, splat, detail and tree roots. Distinguish primitive, list, mapping, pointer and unobserved shapes. Manual nested-path/list/absence/duplicate controls plus known synthetic ReflectionProbe pointer and absence controls; no original game checkout, read, export or payload. Compare original-reader observations with public schema only after results, not an independent full schema or value parity claim.",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json": "6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd",
+    "tools/gt_terrain_data_public_schema/TerrainSchema.csproj": "81b84c74c6ca74ecb2e3eb190f944101d534716b",
+    "tools/gt_terrain_data_public_schema/Program.cs": "a65e35426b9511dafd69acfad85c9881a1d32a31",
+    ".github/workflows/raft-gt-terrain-data-public-schema.yml": "f6e6ce0a3bc9864fb2972895eb9d31b02e47a12c"
+  },
+  "workflow": ".github/workflows/raft-gt-terrain-data-public-schema.yml",
+  "local_compile_run": false,
+  "public_schema_actual_observed": false,
+  "original_source_read_by_schema_program": false,
+  "independent_original_reader_schema_equivalence_proven": false,
+  "terrain_data_payload_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
