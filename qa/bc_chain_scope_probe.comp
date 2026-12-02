@@ -1,0 +1,19 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2DArray src[4];
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[35];uint guards[4];} result;
+layout(push_constant) uniform Params {uint width;uint height;uint layer;uint mip;uint slot;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    if(xy.x>=p.width||xy.y>=p.height)return;
+    ivec3 q=ivec3(ivec2(xy),int(p.layer));
+    vec4 v;
+    switch(p.slot){
+        case 0u: v=texelFetch(src[0],q,int(p.mip));break;
+        case 1u: v=texelFetch(src[1],q,int(p.mip));break;
+        case 2u: v=texelFetch(src[2],q,int(p.mip));break;
+        case 3u: v=texelFetch(src[3],q,int(p.mip));break;
+        default:return;
+    }
+    result.pixels[xy.y*p.width+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
