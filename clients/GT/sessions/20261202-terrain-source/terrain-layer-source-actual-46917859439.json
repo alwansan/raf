@@ -1,0 +1,197 @@
+{
+  "status": "OBSERVED_ALL_25_SCOPED_TERRAINLAYER_TEXTURE_POINTER_STATES",
+  "head": "a6aac63207a3787ee744070f6b6fe0038f711dd3",
+  "run": 46917859439,
+  "job": 143590757076,
+  "plan_run": 46917859158,
+  "runner_run": 46917859216,
+  "code_and_receipt_pins_verified": 51,
+  "public_api_pins_verified": 5,
+  "source_free_controls_passed": 6,
+  "public_schema": {
+    "status": "EXACT_VERSION_PUBLIC_TERRAINLAYER_SCHEMA_OBSERVED",
+    "version": "2021.3.45f2",
+    "native_class": 1953259897,
+    "public_synthetic_only": true,
+    "manual_controls_passed": true,
+    "known_pointer_and_absence_controls_passed": true,
+    "editor": {
+      "m_DiffuseTexture": "texture2d_default_null_pointer",
+      "m_NormalMapTexture": "texture2d_default_null_pointer",
+      "m_MaskMapTexture": "texture2d_default_null_pointer"
+    },
+    "release": {
+      "m_DiffuseTexture": "texture2d_default_null_pointer",
+      "m_NormalMapTexture": "texture2d_default_null_pointer",
+      "m_MaskMapTexture": "texture2d_default_null_pointer"
+    },
+    "public_editor_fields": {
+      "m_CorrespondingSourceObject": "default_null_pointer",
+      "m_DiffuseRemapMax": "mapping",
+      "m_DiffuseRemapMin": "mapping",
+      "m_DiffuseTexture": "texture2d_default_null_pointer",
+      "m_MaskMapRemapMax": "mapping",
+      "m_MaskMapRemapMin": "mapping",
+      "m_MaskMapTexture": "texture2d_default_null_pointer",
+      "m_Metallic": "primitive",
+      "m_Name": "primitive",
+      "m_NormalMapTexture": "texture2d_default_null_pointer",
+      "m_NormalScale": "primitive",
+      "m_ObjectHideFlags": "primitive",
+      "m_PrefabAsset": "default_null_pointer",
+      "m_PrefabInstance": "default_null_pointer",
+      "m_Smoothness": "primitive",
+      "m_Specular": "mapping",
+      "m_TileOffset": "mapping",
+      "m_TileSize": "mapping"
+    },
+    "public_release_fields": {
+      "m_DiffuseRemapMax": "mapping",
+      "m_DiffuseRemapMin": "mapping",
+      "m_DiffuseTexture": "texture2d_default_null_pointer",
+      "m_MaskMapRemapMax": "mapping",
+      "m_MaskMapRemapMin": "mapping",
+      "m_MaskMapTexture": "texture2d_default_null_pointer",
+      "m_Metallic": "primitive",
+      "m_Name": "primitive",
+      "m_NormalMapTexture": "texture2d_default_null_pointer",
+      "m_NormalScale": "primitive",
+      "m_Smoothness": "primitive",
+      "m_Specular": "mapping",
+      "m_TileOffset": "mapping",
+      "m_TileSize": "mapping"
+    },
+    "original_source_read_by_schema_program": false,
+    "independent_original_reader_schema_equivalence_proven": false,
+    "terrain_data_payload_verified": false,
+    "actual_export": false,
+    "Unity_import_verified": false,
+    "production_integration": false,
+    "XAPK": false
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "counts": {
+      "headers": 25,
+      "strict_decoded": 25,
+      "typed_headers": 25
+    },
+    "device": false,
+    "field_states": {
+      "m_DiffuseTexture": {
+        "local_typed_header": 22,
+        "provider_not_observed": 3
+      },
+      "m_MaskMapTexture": {
+        "exact_null": 25
+      },
+      "m_NormalMapTexture": {
+        "exact_null": 3,
+        "local_typed_header": 20,
+        "provider_not_observed": 2
+      }
+    },
+    "full_dependency_closure_proven": false,
+    "observed_providers": 3,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "selected_providers": 3,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_ALL_25_SCOPED_TERRAINLAYER_TEXTURE_POINTER_STATES",
+    "terrain_layer_payload_verified": false,
+    "texture_headers": 998,
+    "unchanged_providers": 3,
+    "unobserved_catalog_provider_candidate_counts": {
+      "sharedassets0.assets": 5
+    },
+    "verified_providers": 3
+  },
+  "providers": {
+    "sharedassets1.assets": {
+      "counts": {
+        "headers": 14,
+        "strict_decoded": 14,
+        "typed_headers": 14
+      },
+      "field_states": {
+        "m_DiffuseTexture": {
+          "local_typed_header": 11,
+          "provider_not_observed": 3
+        },
+        "m_MaskMapTexture": {
+          "exact_null": 14
+        },
+        "m_NormalMapTexture": {
+          "exact_null": 2,
+          "local_typed_header": 10,
+          "provider_not_observed": 2
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_headers": 416
+    },
+    "sharedassets29.assets": {
+      "counts": {
+        "headers": 5,
+        "strict_decoded": 5,
+        "typed_headers": 5
+      },
+      "field_states": {
+        "m_DiffuseTexture": {
+          "local_typed_header": 5
+        },
+        "m_MaskMapTexture": {
+          "exact_null": 5
+        },
+        "m_NormalMapTexture": {
+          "local_typed_header": 5
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_headers": 199
+    },
+    "sharedassets35.assets": {
+      "counts": {
+        "headers": 6,
+        "strict_decoded": 6,
+        "typed_headers": 6
+      },
+      "field_states": {
+        "m_DiffuseTexture": {
+          "local_typed_header": 6
+        },
+        "m_MaskMapTexture": {
+          "exact_null": 6
+        },
+        "m_NormalMapTexture": {
+          "exact_null": 1,
+          "local_typed_header": 5
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_headers": 383
+    }
+  },
+  "artifact": {
+    "id": 15626296544,
+    "provider_digest": "sha256:5c7a9a9a1cf3a08cd12c70306c91d6fd4f041b0f0f92a09c6f449d99cd9e0bf9",
+    "size_in_bytes": 783,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
