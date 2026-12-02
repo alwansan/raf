@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_OUTSIDE_CLASS156_CENSUS_DRAFT_LOCAL_SYNTHETIC_PASS",
+  "prior_actual": "clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46995355565.json",
+  "source_head": "f1af2a2bd9072b14c5d39a6cbe127fcd0c087c12",
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census.py",
+      "blob": "c516c70a169146f88b5ef1692c614c5eec765ba7"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census.py",
+      "blob": "3a35fbc975bc9b65bc009aae65ee8ee347bda4c6"
+    }
+  ],
+  "local_tests": {
+    "command": "python -B -m unittest -v",
+    "pyyaml": "6.0.3",
+    "passed": 9,
+    "failed": 0,
+    "synthetic_only": true
+  },
+  "scope": {
+    "terrain_documents": 33,
+    "selected_links": 145,
+    "outside_candidates": 145,
+    "selected_textures": 6
+  },
+  "next": "Integrate the read-only draft with authenticated per-file plans and lexical census; rejoin outside canonical offsets with the independent inventory, test real helpers and fixed error wrapper before actual use. Classify by structural family and per-document exact target multiplicities, retain fixed categories and do not publish field names/identifiers. Do not infer equivalent consumers from equal counts or change additional fields without source/schema and Unity evidence. Then scope isolated TerrainData A/B/A and rollback with original PNG/native texture representation and all consumers accounted for. No repeat texture-only Unity experiment.",
+  "limitations": "Only nine synthetic unit tests; no authentic source, real helper integration, actual census run, new workflow, production or Unity tests in this turn. YAML exceptions need sanitized integration wrapper; per-file aggregate expected outside count must be rejoined to lexical offsets. No additional reference conversion admitted.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
