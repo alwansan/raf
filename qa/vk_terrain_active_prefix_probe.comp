@@ -1,0 +1,46 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform usampler2DArray layerTex;
+layout(set=0,binding=1) uniform usampler2DArray alphaFirst;
+layout(set=0,binding=2) uniform usampler2DArray alphaSecond;
+layout(std430,set=0,binding=3) buffer Result {uvec4 values[1536];uint guards[4];} o;
+layout(std140,set=0,binding=4) uniform Routing {uvec4 refs[6];uvec4 countsVec;} route;
+layout(push_constant) uniform Params {uint mode;} p;
+const uint PAD=0xffffffffu;
+void main(){
+    uint i=gl_GlobalInvocationID.x,t=i/64u;
+    uvec2 q=uvec2(i%8u,(i/8u)%8u);
+    uint original=route.countsVec[t],err=uint(original<1u||original>8u||route.countsVec.w!=0u);
+    uint orig=clamp(original,1u,8u),n=orig,nonzero=0u;
+    uvec4 a=texelFetch(alphaFirst,ivec3(q/2u,t),0),b=texelFetch(alphaSecond,ivec3(q/2u,t),0);
+    uint ids[8],used[8],raw[8];
+    for(uint j=0u;j<8u;j++){
+        raw[j]=j<4u?a[j]:b[j-4u];nonzero+=uint(raw[j]!=0u);
+        uint refId=route.refs[2u*t+j/4u][j%4u];
+        if(j<orig?refId>=12u:refId!=PAD)err++;
+    }
+    if(p.mode==1u)n=8u;
+    if(p.mode==2u)n=max(1u,(orig/4u)*4u);
+    if(p.mode==3u)n=clamp(route.countsVec[(t+1u)%3u],1u,8u);
+    if(p.mode==4u)n=max(1u,nonzero);
+    if(p.mode==5u)n=max(1u,orig-1u);
+    uvec3 acc=uvec3(0),fallback=uvec3(0);uint den=0u;
+    for(uint j=0u;j<8u;j++){
+        ids[j]=PAD;used[j]=0u;
+        if(j<n){
+            uint id=j<orig?route.refs[2u*t+j/4u][j%4u]:11u;
+            if(id>=12u){id=11u;err++;}
+            ids[j]=id;used[j]=raw[j];
+            uvec3 sv=texelFetch(layerTex,ivec3(q%4u,id),0).rgb;
+            acc+=used[j]*sv;den+=used[j];
+            if(j==(p.mode==6u?n-1u:0u))fallback=sv;
+        }
+    }
+    o.values[8u*i]=uvec4(ids[0],ids[1],ids[2],ids[3]);
+    o.values[8u*i+1u]=uvec4(ids[4],ids[5],ids[6],ids[7]);
+    o.values[8u*i+2u]=uvec4(used[0],used[1],used[2],used[3]);
+    o.values[8u*i+3u]=uvec4(used[4],used[5],used[6],used[7]);
+    o.values[8u*i+4u]=a;o.values[8u*i+5u]=b;
+    o.values[8u*i+6u]=uvec4(n,den,t,err);
+    o.values[8u*i+7u]=uvec4(den==0u?fallback:(acc+den/2u)/max(den,1u),255u);
+}
