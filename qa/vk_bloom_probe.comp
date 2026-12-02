@@ -1,0 +1,27 @@
+#version 450
+#ifndef FMT
+#define FMT rgba16f
+#endif
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0,FMT) uniform readonly image2D inputImage;
+layout(set=0,binding=1,FMT) uniform writeonly image2D outputImage;
+layout(push_constant) uniform Params {uint stage;uint mode;} p;
+vec4 source(ivec2 xy){
+    int x=xy.x,y=xy.y;
+    return vec4(float((3*x+5*y)%8)*0.5,float((x+2*y)%8)*0.375,float((5*x+y)%8)*0.25,float((x+y)%4)*0.25);
+}
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(xy,imageSize(outputImage))))return;
+    if(p.stage==0u){imageStore(outputImage,xy,source(xy));return;}
+    vec3 sum=vec3(0);
+    for(int y=0;y<2;y++)for(int x=0;x<2;x++){
+        vec3 v=imageLoad(inputImage,xy*2+ivec2(x,y)).rgb;
+        if(p.stage==1u&&p.mode==2u)v=min(v,vec3(1));
+        if(p.stage==1u&&p.mode!=1u)v=max(v-vec3(1),vec3(0));
+        sum+=v;
+    }
+    sum*=0.25;
+    if(p.stage==1u&&p.mode==1u)sum=max(sum-vec3(1),vec3(0));
+    imageStore(outputImage,xy,vec4(sum,0));
+}

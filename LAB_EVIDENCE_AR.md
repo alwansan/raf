@@ -292,3 +292,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46858575494/job143381486584](https://github.com/alwansan/raf/actions/runs/46858575494/job/143381486584) SUCCESS:14/14 cases،224 pixels،28 draws،2 vertex pins،UBO align16/stride32、reverse/restored exact،Smoke7/7.
 - New same-module Vulkan specialization fixture: four pipeline tuples per format،same layout،descriptor retention vs explicit rebind،four draws per case،JS oracle rejects0/8/16/16/0/0/0؛ 14 cases/224 pixels/56 draws planned. Runtime pending. No original Unity keywords or device proof.
+
+
+## Specialization variants PASS وHDR bloom pyramid
+
+- [46860167340/job143387036698](https://github.com/alwansan/raf/actions/runs/46860167340/job/143387036698) SUCCESS:14/14 cases،224 pixels،56 draws،8 pipelines،max_error0،rebind/reverse/restoration exact،Smoke7/7.
+- New RGBA16F/RGBA32F authored compute-only bloom: 8×8/4×4/2×2 actual images،threshold before downsample،bilinear two-level composite،alpha preserved؛ order/clamp/wrong-coarse/disabled/restored controls،JS stable counts0/64/64/60/64/0،planned12 cases/768 positions/3072 vec4 observations،runtime pending. No original Unity Bloom or device proof.
