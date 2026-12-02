@@ -1,0 +1,39 @@
+{
+  "status": "PREPARED_LEVEL38_EXTENDED_LIGHT_SOURCE_EXPORT_CI_PENDING",
+  "base_head": "1d0c553f5dd85023067b9fb183607e251b0f4c0f",
+  "expected_levels": [
+    38
+  ],
+  "expected_lights": 1,
+  "expected_serialized_active": 1,
+  "expected_serialized_inactive": 0,
+  "fields_per_light": 16,
+  "required_fields_per_light": 10,
+  "optional_fields_per_light": 6,
+  "planned_field_observations": 16,
+  "planned_required_observations": 10,
+  "planned_optional_observations": 6,
+  "expected_cookie_observations": 1,
+  "prior_source_export": {
+    "run": 46159467275,
+    "job": 141023309193,
+    "blob": "90d4536ff990b4f17dff347f26365327187ea695",
+    "mapped_objects": 42,
+    "checks": 108,
+    "source_files": 6,
+    "source_bytes": 18213244
+  },
+  "audit_blob": "1b86f228fe3aa98923b76f06de376459e5c3f9ac",
+  "test_blob": "ea6bd7321f24b9922216d241dddfdda58327eb23",
+  "workflow_blob": "568f976286ed41dd45ffd5afb26102b2a2d1a7b7",
+  "planned_controls": 13,
+  "code_evidence_pins": 19,
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_extended_field_observations": 0,
+  "combined_same_export_hierarchies": 199,
+  "combined_extended_source_export_lights": 198,
+  "remaining_extended_before_new_result": 1,
+  "scope": "Final distinct level38 bounded CPU source/export extended Light comparison with exact historical source reader, fixed active population and same scalar/cookie contract. No activation changes, no repeated historical editor observation, no device/XAPK. Actual result pending."
+}
