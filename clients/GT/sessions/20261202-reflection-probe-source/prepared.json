@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_SCENE_REFLECTION_PROBE_SOURCE_OBSERVATION_CI_PENDING",
+  "base_head": "624ff00fd4fc7e7c66bf908eff4f5e64fa2bdf3d",
+  "prior_settings_receipt": "clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json",
+  "prior_settings_receipt_blob": "49ba1a48bd221cc25844539c0cfd4d9c49a21b80",
+  "workflow": ".github/workflows/raft-gt-reflection-probe-source.yml",
+  "code_blobs": {
+    "tools/gt_reflection_probe_source/audit.py": "04ff0c693f434d8266808867f3122ad4a1b4ae09",
+    "tools/gt_reflection_probe_source/test_audit.py": "db84f7d01583decc49c901e0efc4b64e21463695"
+  },
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "selected_scene_owners": 40,
+  "planned_bytes": 233237972,
+  "planned_split_parts": 4,
+  "planned_controls": 8,
+  "code_evidence_pins": 27,
+  "source_only": true,
+  "expected_probe_population_not_assumed": true,
+  "all_82_owner_probe_population_proven": false,
+  "actual_source_verified": 0,
+  "actual_probe_headers": 0,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
