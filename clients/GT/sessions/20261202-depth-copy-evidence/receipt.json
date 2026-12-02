@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "input_head": "e7d9ab99003b916b6ad3efd6e5d3477acc029d5b",
+  "script_blob": "dd3bc42d494b378f7280d272280e45201a3c8d4a",
+  "inputs": {
+    "recovery": [
+      "docs/W1_DEPTH_COPY_PASS_RECOVERY_2026-11-03.json",
+      "8d38b4e0b08ce26fe3e690024b17aa110189d7c7"
+    ],
+    "wrapper": [
+      "docs/W1_DEPTH_SHADERLAB_RECONSTRUCTION_2026-11-03.json",
+      "a5fd5d34598be3ed973706a3ec063974fefde643"
+    ],
+    "fragment": [
+      "docs/W1_DEPTH_FRAGMENT_NUMERICS_2026-11-03.json",
+      "c93c875a60ff81707d886700c343d21a5b4197ed"
+    ],
+    "raster": [
+      "docs/W1_DEPTH_RASTER_EQUIVALENCE_2026-11-03.json",
+      "3c30d3722c64f609eab5472825dea295a9e6feaa"
+    ],
+    "unity": [
+      "docs/W1_DEPTH_UNITY_COMPILATION_2026-11-03.json",
+      "48ea42e80b31e70b15fc17dd9889473a0160b88a"
+    ],
+    "installer": [
+      "scripts/w1_install_depth_copy.py",
+      "1f7209b7eaa0ef0512a1a372776702d78a0849d7"
+    ],
+    "productionProbe": [
+      "android-port/Editor/GTOriginalWaterPassImportProbe.cs",
+      "39aa8ee2e1a053c5111ef978ad9ff2cdd997aba5"
+    ]
+  },
+  "report": {
+    "status": "PASS_PINNED_HISTORICAL_DEPTH_RECEIPT_JOIN",
+    "source_pass_occurrences": 9,
+    "stage_identity_joins": 18,
+    "unique_source_vertex_programs": 1,
+    "unique_source_fragment_programs": 6,
+    "distinct_states": 9,
+    "shared_pairs_with_distinct_states": 3,
+    "fragment_dxbc_joins": 9,
+    "fragment_comparisons": 27,
+    "fragment_negative_controls": 27,
+    "raster_state_joins": 9,
+    "raster_comparisons": 27,
+    "raster_negative_controls": 36,
+    "raster_per_stage_digest_join_proven": false,
+    "unity_wrapper_pin_matches_current_installer": true,
+    "unity_observed_selected_pass_count": 6,
+    "unity_all_passes_executed": false,
+    "current_same_instance_trace_required_in_source": true,
+    "current_import_gate_serialized_subshaders": [
+      6,
+      3
+    ],
+    "current_import_gate_executed_by_this_audit": false,
+    "game_runtime": false,
+    "Android": false,
+    "XAPK": false,
+    "rows": [
+      {
+        "subshader": 0,
+        "pass": 0,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "077c727e4bd5493ca828aedf81b3ff41795d9e2acdd3a3a776702c7b080555ed",
+        "state": "cdd2ff0760dfb718f3ff573d70e6ab1362cc7162f3555e0c6ff5a45c5de04de2",
+        "texture_count": 1
+      },
+      {
+        "subshader": 0,
+        "pass": 1,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "0d0b125058f2296f9fa0885c230cccf5a54912a7e20ffea0d3af8e74868c2867",
+        "state": "5dbbc012a4644719af57bfcddb0d0507ced9360d867e741e5589a62cb492bd57",
+        "texture_count": 2
+      },
+      {
+        "subshader": 0,
+        "pass": 2,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "d5b6a9be8d9dffff0f3d53458d0865bf801e3bdf9f3470408599ef35b14d69e5",
+        "state": "defaac3ec700f998b89c39a260845f0b0f15fb2b6dc34ba3a541cc22b689e568",
+        "texture_count": 2
+      },
+      {
+        "subshader": 0,
+        "pass": 3,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "121f19fed36df3e06a390d3dc3ab5148be4d1a6ca309f5ef2b7f4fe3b7fde78b",
+        "state": "1cbb0257ed528b05bcc8f669335646b6e5f94ac83587226e7d738553b3f55068",
+        "texture_count": 1
+      },
+      {
+        "subshader": 0,
+        "pass": 4,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "27269754cddd8805739a436ebb7624b3154c802fc91d37a0d5e435812683b7f5",
+        "state": "16e8bba294ea90846c138155db2541be06fac2828af608bbea9cbd925411773d",
+        "texture_count": 2
+      },
+      {
+        "subshader": 0,
+        "pass": 5,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "1ebe1163be711492e0c1d397ec0c6fa0d0c70a69d2a4372b98653fbda61f3307",
+        "state": "73222cf78f75cf376c75755d4f3602134a070c4ae69f2333c094400c3c6f665b",
+        "texture_count": 2
+      },
+      {
+        "subshader": 1,
+        "pass": 0,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "077c727e4bd5493ca828aedf81b3ff41795d9e2acdd3a3a776702c7b080555ed",
+        "state": "460f7a9b4a5472897a6da67a76bb1a4cafb6eac1ff045877bf80d056b984b9cf",
+        "texture_count": 1
+      },
+      {
+        "subshader": 1,
+        "pass": 1,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "0d0b125058f2296f9fa0885c230cccf5a54912a7e20ffea0d3af8e74868c2867",
+        "state": "337c5e1d3bc33341757ec1ba529a6f7ab5a3bcb3d001d6536b2b9f432f247e4d",
+        "texture_count": 2
+      },
+      {
+        "subshader": 1,
+        "pass": 2,
+        "source_vs": "2ac5f4ec13bad7e84d66423b10e465afc9c1c92da3ebad0650f40d8cce704b2a",
+        "source_fs": "d5b6a9be8d9dffff0f3d53458d0865bf801e3bdf9f3470408599ef35b14d69e5",
+        "state": "45e22330adee498c94790c28eb3c125bfab2babd2c76492e7117f174539cdc3b",
+        "texture_count": 2
+      }
+    ]
+  },
+  "negative_controls": [
+    "missing_pass",
+    "duplicate_stage",
+    "stage_hash",
+    "state_hash",
+    "wrong_fragment",
+    "empty_fragment_controls",
+    "missing_fragment_control",
+    "empty_raster_controls",
+    "missing_raster_scenario",
+    "invalid_raster",
+    "wrong_unity_pin",
+    "false_unity_full_execution"
+  ],
+  "execution": "Exact audit on seven Git-blob-rehashed connector source texts; standalone local checkout CLI not executed.",
+  "historical_install_observations": [
+    {
+      "run": 41687765928,
+      "job": 126098234576,
+      "stage": "success",
+      "installed_targets": 1,
+      "exported_meta_unchanged": true,
+      "original_export_provenance_verified": false,
+      "conclusion": "failure"
+    },
+    {
+      "run": 43205543533,
+      "job": 131139869574,
+      "stage": "success",
+      "installed_targets": 1,
+      "exported_meta_unchanged": true,
+      "original_export_provenance_verified": false,
+      "unity_import_compile_step": "success",
+      "conclusion": "failure"
+    },
+    {
+      "run": 43247161671,
+      "job": 131283072431,
+      "stage": "success",
+      "installed_targets": 1,
+      "exported_meta_unchanged": true,
+      "original_export_provenance_verified": false,
+      "unity_import_compile_step": "success",
+      "conclusion": "success"
+    }
+  ],
+  "historical_reconstruction_sha256": "0a7e11f750cac17ecc25cb7179c0a29850d6fb91fa983618f12e6bd8782ed1ea",
+  "historical_native_guid_provenance_promoted": false,
+  "current_gate_run": false
+}
