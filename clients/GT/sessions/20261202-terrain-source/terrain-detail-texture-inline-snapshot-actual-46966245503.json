@@ -1,0 +1,85 @@
+{
+  "status": "OBSERVED_SCOPED_DETAIL_TEXTURE_SOURCE_SNAPSHOTS",
+  "head": "8f6f514a2b83888084108b479c776124d074712e",
+  "run": 46966245503,
+  "job": 143767865471,
+  "conclusion": "success",
+  "runner_run": 46966245362,
+  "runner_conclusion": "success",
+  "authored_and_receipt_pins_verified": 66,
+  "public_reference_pins_verified": 8,
+  "retained_controls_passed": 26,
+  "new_controls_passed": 5,
+  "retained_plan_passed": true,
+  "artifact": {
+    "id": 15652496393,
+    "name": "gt-terrain-detail-inline-snapshot-aggregate",
+    "provider_digest": "sha256:48d6cad70654696c05ce65208e17eb461394aed10af902381e6cddc76c604c37",
+    "size_in_bytes": 782,
+    "independently_downloaded": false
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "all_mip_payload_layout_verified": false,
+    "complete_image_size_relation": {
+      "equal_length": 13
+    },
+    "detail_payload_verified": false,
+    "device": false,
+    "dimension_states": {
+      "positive": 13
+    },
+    "distinct_format_count": 1,
+    "distinct_payload_digest_count": 13,
+    "distinct_texture_candidates": 13,
+    "external_provider_identity_independently_proven": false,
+    "format_layout_verified": false,
+    "full_dependency_closure_proven": false,
+    "image_count_states": {
+      "single": 13
+    },
+    "integer_fields_observed": 78,
+    "mip_count_states": {
+      "multiple": 6,
+      "single": 7
+    },
+    "payload_length_states": {
+      "nonempty_bounded": 13
+    },
+    "prior_candidate_header_report_reproduced": true,
+    "prior_census_reproduced": true,
+    "prior_descriptor_report_reproduced": true,
+    "private_payload_digests_computed": 13,
+    "private_snapshots_observed": 13,
+    "production_integration": false,
+    "raw_values_or_digests_published": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_inline_payload_bytes_total": 1179808,
+    "source_unchanged": true,
+    "status": "OBSERVED_SCOPED_DETAIL_TEXTURE_SOURCE_SNAPSHOTS",
+    "stream_payload_read": false,
+    "stream_providers_admitted": 0,
+    "texture_payload_verified": false,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33,
+    "weighted_snapshot_states": {
+      "snapshot_observed": 196
+    },
+    "weighted_texture_links": 196
+  },
+  "independent_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 37,
+    "original_reads": false
+  },
+  "limitations": "Thirteen distinct private source payload SHA256 digests computed, 1,179,808 aggregate bytes and 78 integer observations. One observed format population, numeric format identity intentionally not published; six multiple-mip, seven single-mip, 13 single-image, 13 positive dimensions and declared complete-image-size equal length. No inferred per-level offsets, per-mip bytes, export equality, independent external identity, Unity/device or production proof.",
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

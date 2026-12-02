@@ -1,0 +1,67 @@
+{
+  "status": "PREPARED_COMBINED_DETAIL_SAME_INSTANCE_COMPARISON_SCOPE_ONLY",
+  "starting_head": "8f6f514a2b83888084108b479c776124d074712e",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_actual": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-inline-snapshot-actual-46966245503.json",
+    "run": 46966245503,
+    "job": 143767865471,
+    "inline_bytes": 1179808,
+    "targets": 13,
+    "links": 196,
+    "integer_observations": 78,
+    "format_population": 1,
+    "single_mip_targets": 7,
+    "multi_mip_targets": 6
+  },
+  "scope": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_parts": 3,
+    "terrain_documents": 33,
+    "detail_entries": 196,
+    "detail_field_shapes": 4312,
+    "texture_candidates": 13,
+    "weighted_links": 196,
+    "stream_providers_admitted": 0
+  },
+  "retained_references": [
+    {
+      "path": "tools/gt_terrain_layer_links/audit.py",
+      "blob": "bf1097bbf0e72457a246dd647878b2c8d73502d4",
+      "purpose": "same-instance native document and ordered reference comparator"
+    },
+    {
+      "path": "tools/gt_terrain_detail_inline_snapshot/snapshot.py",
+      "blob": "43a3ca8842cd6c7b0488d14ecee6169cdbd9b99b",
+      "purpose": "private source payload digest and exact integer fields"
+    },
+    {
+      "path": "tools/gt_particle108_verified_texture_preservation/VerifiedTexturePreservationExporter.cs",
+      "blob": "43455805d931eeba18a093b3b67091e315c60ee0",
+      "purpose": "negative scope reference; existing override requires RGBA32 single mip and independently admitted processed instance, not applicable to six multi-mip targets and no approval inferred for remaining seven"
+    },
+    {
+      "path": "tools/gt_distinct_rank_mip_import/audit.py",
+      "blob": "50b525d5787bfd21211abd655f4be1afcf296e4c",
+      "purpose": "reference for prior separately scoped BC3 mip geometry/native transaction, not proof of current format or target identity"
+    }
+  ],
+  "next_steps": {
+    "source_layout": "Before any per-level slicing, authenticate exact-version format/layout references and read the one observed format privately from these 13 targets; use only supported explicit format contract, exact dimensions, mip count, image count, stripped-mip state where present and complete byte consumption. Unknown format/shape remains unproven; do not infer format from aggregate length. Compute per-level lengths/digests privately with synthetic boundary tests.",
+    "same_instance_export": "Prepare one bounded read-only authentic exporter execution using existing verified settings, trace mappings and exact 33 serialized owners, including the three split parts; preserve prior alpha/layer/height acceptance without replaying their comparisons. Authenticate actual ordinary texture route and output kind, collection membership and native class28 vs image/importer identity, exact 33 terrain docs and ordered 196 detail entries. Compare pointer targets only through same-instance trace mapping; classify missing routes explicitly. Coalesce independent holes comparison only if its existing draft has passed integration controls and exact source/trace scope matches. Do not force special alpha/native overrides or publish original assets.",
+    "comparison": "For native class28 export, compare like serialized bytes and explicit fields. For PNG route, validate actual conversion orientation, normal-map usage and format, then compare equivalent decoded top-level pixels only. Lower mip equivalence and importer settings require independent preserved source chain proof; do not label PNG or top-level parity as full Mip parity. No game build or XAPK."
+  },
+  "actual_format_layout_verified": false,
+  "actual_export": false,
+  "actual_detail_route_observed": false,
+  "holes_comparison_executed": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "external_provider_identity_independently_proven": false,
+  "full_dependency_closure_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
