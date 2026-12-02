@@ -1,0 +1,55 @@
+{
+  "status": "PASS_ACTUAL_BOUNDED_EXPORT_COLOR_RESTORATION",
+  "head": "08297aa2426619ffa87014078df19fa0420b2229",
+  "run": 46822903842,
+  "job": 143260756630,
+  "plan_run": 46822903843,
+  "runner_run": 46822903770,
+  "controls_passed": 3,
+  "actual_source": {
+    "XAPK": false,
+    "device": false,
+    "full_game_export": false,
+    "source_bytes_verified": 18213244,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_files_verified": 6,
+    "status": "PASS_BOUNDED_SOURCE",
+    "unity": false
+  },
+  "actual_export_restore": {
+    "XAPK": false,
+    "actual_export_settings_verified": true,
+    "changed_file_count": 0,
+    "device": false,
+    "exact_edit_verified": true,
+    "export_bytes": 43618902,
+    "export_files": 8088,
+    "exported_linear_before": true,
+    "exported_srgb_before": true,
+    "full_game_export": false,
+    "gamut_changed": false,
+    "idempotence_verified": true,
+    "linear_changed": false,
+    "source_bytes_verified": 18213244,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_files_verified": 6,
+    "source_unchanged": true,
+    "status": "PASS_ACTUAL_BOUNDED_EXPORT_COLOR_RESTORATION",
+    "unity": false,
+    "unrelated_export_files_unchanged": true
+  },
+  "independent": {
+    "source_bytes_and_population_join_prepared": true,
+    "source_only_color_configuration_already_matching": true
+  },
+  "artifact": {
+    "id": 15575289298,
+    "size_bytes": 908,
+    "digest": "sha256:1835a6047fa2ad811f1c7ad0c16e5fa09599aed0591a6ce9a523a7d212ee116e",
+    "independently_downloaded": false
+  },
+  "scope_limit": "Actual bounded export, settings already match; zero changes. No actual mismatch repaired, full export, material/shader equivalence, Unity or device proof.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

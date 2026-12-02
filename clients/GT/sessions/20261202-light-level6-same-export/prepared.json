@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_LEVEL6_SAME_EXPORT_CI_PENDING",
+  "base_head": "08297aa2426619ffa87014078df19fa0420b2229",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "source_provider_count": 5,
+  "source_bytes": 11953117,
+  "source_metadata_matches": 5,
+  "source_payload_verified_now": 0,
+  "source_names": [
+    "level6",
+    "globalgamemanagers",
+    "globalgamemanagers.assets",
+    "sharedassets6.assets",
+    "sharedassets7.assets"
+  ],
+  "provider_selection": "Small bounded five-provider scope following the established local-chain export pattern; no claim of complete scene provider closure.",
+  "prior_source_census": {
+    "run": 46819000207,
+    "job": 143247711470,
+    "receipt_blob": "94ce95dfbae8951d128ca3cd6d93db15b854a3e6",
+    "selected_lights": 7,
+    "serialized_hierarchy_active": 5,
+    "serialized_inactive_self": 2,
+    "chain_visits": 47,
+    "depths": {
+      "4": 1,
+      "6": 6
+    },
+    "nonuniform_scale_chains": 1
+  },
+  "exporter_public_pin": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "prior_model_blob": "cd26d277352fddf41825415c5704de5602d38752",
+  "prior_comparator_blob": "d119a5bd0763afb80259c5da9a98df9c3a63194d",
+  "audit_blob": "1566c3b50a759e09f2fba4843300edcc2775302f",
+  "trace_blob": "a15a003aafc10d2f02107965446c8f6bbbada746",
+  "test_blob": "c89cd84043323c401124ff88be8f49563deea3e7",
+  "workflow_blob": "c8d0de1c416b5ade23f565d6cb126b60fecbd925",
+  "exact_code_and_receipt_pins": 17,
+  "planned_new_test_methods": 6,
+  "actual_new_tests_executed": 0,
+  "actual_export_executed": false,
+  "actual_same_export_verified": false,
+  "protected_workflow_changed": false,
+  "active_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "Only the seven previously source-only Light hierarchies, exact same-instance GUID/fileID and native YAML; existing numerical tolerance preserved; never force activation. No original IDs, source payload, private trace or logs published; aggregate only. No Unity/editor/Player, no full scene closure.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
