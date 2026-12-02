@@ -233,3 +233,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46841829913/job143324141185](https://github.com/alwansan/raf/actions/runs/46841829913/job/143324141185) SUCCESS:7/7 shader pins،18/18 copies،20/20 cases و320/320 readbacks max_error0،960 raw bytes و672 byte-exact copy parity،استقلال الوجهة بعد تغيير المصدر،Smoke7/7.
 - forward/reversed Z depth attachment D16/D32 وauthored perspective depth/gap/foam consumer؛ 14 cases/224 observations و4 paired comparisons،JS oracle ناجح،التنفيذ معلق. لا أصل/Unity/هاتف.
+
+
+## Perspective depth/foam PASS وFFT512
+
+- [46843536523/job143329934706](https://github.com/alwansan/raf/actions/runs/46843536523/job/143329934706) SUCCESS:4 depth images،14/14 cases،224/224 readbacks،64/64 derived pairs exact،max_error1،Smoke7/7.
+- FFT512 authored inverse unnormalized،4 formats،2 storage passes وsampled consumer،4 sparse impulses،wrong-binding/partial column/restored،JS radix2 reference5632 max_error0،planned4194304 pixels و8388608 paired complex image samples. التنفيذ معلق، لا original FFT أو Unity/هاتف.

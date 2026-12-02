@@ -1,0 +1,10 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D rows;
+layout(set=0,binding=1) uniform sampler2D finalImage;
+layout(std430,set=0,binding=2) buffer Result {uvec4 samples[262144];uint guards[4];} result;
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    vec2 a=texelFetch(rows,xy,0).rg,b=texelFetch(finalImage,xy,0).rg;
+    result.samples[xy.y*512+xy.x]=floatBitsToUint(vec4(a,b));
+}
