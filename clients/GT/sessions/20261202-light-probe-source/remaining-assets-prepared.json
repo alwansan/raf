@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_REMAINING_42_LIGHT_PROBE_ASSET_OWNERS_CI_PENDING",
+  "base_head": "0c011d5a01e34bc9b7d180f4fa7036c6be3344c3",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_scene_receipt": "clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json",
+  "prior_scene_receipt_blob": "8f5bcf95a114a14066e030624d5b217852b220f9",
+  "prior_scene_owners_verified": 40,
+  "prior_scene_light_probes_exact_null": 40,
+  "prior_scene_lighting_data_asset_absent": 40,
+  "prior_scene_four_class_headers": 0,
+  "planned_remaining_owners": 42,
+  "planned_bytes": 586357383,
+  "planned_split_parts": 9,
+  "planned_code_pins": 33,
+  "planned_source_free_controls": 8,
+  "scope": "Remaining 42 authenticated serialized asset owners only; retain prior 40 scenes from immutable receipt without replay. Four native class header pairs and two LightmapSettings link states. Exact owner pins/full SHA256, temporary stage/recheck, no raw source values/IDs, no coefficient decoding, no export or production change. Distinguish no headers observed from partial coverage.",
+  "code_blobs": {
+    "tools/gt_light_probe_remaining/audit.py": "c2ebab8e634fc84a169c8ab1ed0cc32023a4bee7",
+    "tools/gt_light_probe_remaining/test_audit.py": "9c8602b10b93e7461a120feaba1958cf7c5cb417"
+  },
+  "workflow": ".github/workflows/raft-gt-light-probe-remaining.yml",
+  "workflow_blob": "060b37baca62e1a2a56e131548d92b28064c539c",
+  "local_tests_run": false,
+  "actual_remaining_owners_observed": false,
+  "all_82_scoped_owner_population_proven": false,
+  "baked_coefficients_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
