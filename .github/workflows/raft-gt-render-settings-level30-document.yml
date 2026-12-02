@@ -59,6 +59,7 @@ jobs:
             /tools/gt_render_settings_level30_document/audit.py
             /tools/gt_render_settings_level30_document/test_audit.py
             /clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46870724368.json
+            /clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46873518338.json
       - name: Authenticate code and run source-free controls before any source checkout
         run: |
           set -euo pipefail
@@ -93,10 +94,11 @@ jobs:
           test "$(git hash-object tools/gt_render_settings_remaining_later_export/audit.py)" = dd534c53a9bfb078185b594fc23338d14943ca65 || { echo "GT_CODE_PIN_MISMATCH_28"; exit 1; }
           test "$(git hash-object tools/gt_render_settings_remaining_later_export/stage_trace.py)" = 06d9bcf1b1079e2a619fb6d9c9db389487dfb728 || { echo "GT_CODE_PIN_MISMATCH_29"; exit 1; }
           test "$(git hash-object tools/gt_render_settings_remaining_later_export/test_audit.py)" = 3b23c3c9bc65e179bc93b61e804e218d77d2d56d || { echo "GT_CODE_PIN_MISMATCH_30"; exit 1; }
-          test "$(git hash-object tools/gt_render_settings_level30_document/audit.py)" = 759fd9770f6f7d22c3fa84c0b2cf565e1a3cee58
-          test "$(git hash-object tools/gt_render_settings_level30_document/test_audit.py)" = 100f4a4db29390c887627e1fd97a4ed9fc5f48fd
+          test "$(git hash-object tools/gt_render_settings_level30_document/audit.py)" = f6b906059efef1cc5db00f3a140013e89e05be41
+          test "$(git hash-object tools/gt_render_settings_level30_document/test_audit.py)" = a6e3605faae46a8db58c90eb8558bce16a9dd898
           test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46870724368.json)" = e79c8d406ae6cb0ab800f143e282d2f41ef18457
-          echo "GT_CODE_PINS_VERIFIED=33"
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46873518338.json)" = 92461c3fc1eb5fce02cc05d41cef78857135bff7
+          echo "GT_CODE_PINS_VERIFIED=34"
           mkdir "$RUNNER_TEMP/gt-render-settings-level30-safe" "$RUNNER_TEMP/gt-render-settings-level30-private"
           python3 -m venv "$RUNNER_TEMP/gt-render-settings-level30-py"
           py="$RUNNER_TEMP/gt-render-settings-level30-py/bin/python"
@@ -181,7 +183,7 @@ jobs:
           PY
           test "$rc" = 0
           test -s "$RAFT_PRIVATE_EXPORT_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_AMBIENT_LINEAGE"
-      - name: Compare level30 with strict reader and first failed document predicate
+      - name: Compare level30 with strict original or separately bounded streamed document reader
         run: |
           set -euo pipefail
           p="$RUNNER_TEMP/gt-render-settings-level30-private"

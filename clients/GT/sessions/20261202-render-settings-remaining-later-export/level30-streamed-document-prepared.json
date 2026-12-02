@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_LEVEL30_STREAMED_DOCUMENT_CI_PENDING",
+  "base_head": "91dae44e802216edff99dff1b0f51937509bb963",
+  "prior_receipt": "clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46873518338.json",
+  "prior_receipt_blob": "92461c3fc1eb5fce02cc05d41cef78857135bff7",
+  "workflow": ".github/workflows/raft-gt-render-settings-level30-document.yml",
+  "code_blobs": {
+    "tools/gt_render_settings_level30_document/audit.py": "f6b906059efef1cc5db00f3a140013e89e05be41",
+    "tools/gt_render_settings_level30_document/test_audit.py": "a6e3605faae46a8db58c90eb8558bce16a9dd898"
+  },
+  "same_seven_provider_context": true,
+  "planned_providers": 7,
+  "planned_bytes": 219386868,
+  "planned_split_parts": 5,
+  "planned_controls": 19,
+  "code_evidence_pins": 34,
+  "original_reader_budget_unchanged": 134217728,
+  "stream_budget": {
+    "file_bytes": 1073741824,
+    "line_chars": 8388608,
+    "target_chars": 1048576,
+    "anchors": 2000000
+  },
+  "global_anchor_uniqueness_and_exact_class_retained": true,
+  "strict_yaml_duplicate_keys_retained": true,
+  "source_unchanged_required": true,
+  "actual_export": false,
+  "actual_fields_equal": 0,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

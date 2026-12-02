@@ -1,5 +1,5 @@
 """Only unresolved level30, exact source and strict original document reader."""
-import argparse,contextlib,hashlib,json,os
+import argparse,contextlib,hashlib,io,json,os,stat
 from pathlib import Path
 from tools.gt_render_settings_remaining_later_export import audit as b
 from tools.gt_ambient_level38_same_export import stage_trace as trace
@@ -12,8 +12,17 @@ RECEIPT=Path("clients/GT/sessions/20261202-render-settings-remaining-later-expor
 RECEIPT_BLOB="e79c8d406ae6cb0ab800f143e282d2f41ef18457"
 PASS="PASS_LEVEL30_RENDER_SETTINGS_SAME_EXPORT"
 STAGE="PASS_LEVEL30_SOURCE_AUTHENTICATED"
+PREDICATE_RECEIPT=Path("clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46873518338.json")
+PREDICATE_BLOB="92461c3fc1eb5fce02cc05d41cef78857135bff7"
+MAX_STREAM_BYTES=1024*1024*1024
+MAX_LINE_CHARS=8*1024*1024
+MAX_TARGET_CHARS=1024*1024
+MAX_ANCHORS=2000000
 
 def plan():
+    evidence=b.old.pinned(PREDICATE_RECEIPT,PREDICATE_BLOB)
+    c=evidence["same_export"];s=evidence["source"]
+    require(evidence["run"]==46873518338 and evidence["job"]==143433621983 and evidence["actual_export"]["actual_export_completed"] is True and c["status"]=="PARTIAL_LEVEL30_DOCUMENT_PREDICATE" and c["first_failed_predicate"]=="document_over_128mib" and c["strict_reader_accepted"] is False and c["same_instance_trace_mapping_proven"] is True and c["source_unchanged"] is True and s["verified_files"]==7 and s["verified_bytes"]==TOTAL and s["typed_native_material"] is True,"large_scene_evidence")
     p=b.plan()
     prior=b.old.pinned(RECEIPT,RECEIPT_BLOB)
     c=prior["same_export"];i=prior["independent"]
@@ -58,7 +67,7 @@ def document_predicate(path):
     if path.stat().st_size>128*1024*1024:return "document_over_128mib"
     return "all_predicates_pass"
 
-def diagnose(project,guid):
+def locate_document(project,guid):
     # Independent exact GUID lookup only for a rejected original document.
     hits=[]
     for meta in a.safe_root(project/"Assets").rglob("*.meta"):
@@ -68,7 +77,67 @@ def diagnose(project,guid):
             require(len(gids)==1,"ambiguous_export_guid")
             hits.append(Path(str(meta)[:-5]))
     require(len(hits)==1,"missing_or_duplicate_actual_guid")
-    return document_predicate(hits[0])
+    return hits[0]
+
+def diagnose(project,guid):
+    return document_predicate(locate_document(project,guid))
+
+def stream_document(path,fid):
+    """Scan every anchor; retain only the complete selected class104 body.
+    Separate bounded reader for an observed large level30 export, not a
+    relaxation of the shared material/scene reader or the original asset gate.
+    """
+    import yaml
+    class StrictLoader(yaml.SafeLoader):pass
+    def mapping(loader,node):
+        d={}
+        for k,v in node.value:
+            key=loader.construct_object(k,deep=True)
+            require(key not in d,"duplicate_yaml_field")
+            d[key]=loader.construct_object(v,deep=True)
+        return d
+    StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,mapping)
+    require(path.suffix==".unity" and path.is_file() and not any(p.is_symlink() for p in (path,*path.parents)),"unsafe_stream_document")
+    def stamp(s):
+        return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+    before=path.stat()
+    require(0<before.st_size<=MAX_STREAM_BYTES,"stream_document_budget")
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    ids=set();body=[];body_chars=0;active=False;found=False;total_chars=0
+    with os.fdopen(fd,"rb") as raw:
+        opened=os.fstat(raw.fileno())
+        require(stat.S_ISREG(opened.st_mode) and stamp(opened)==stamp(before),"stream_document_changed")
+        with io.TextIOWrapper(raw,encoding="utf-8-sig",errors="strict",newline=None) as reader:
+            first=True
+            while True:
+                line=reader.readline(MAX_LINE_CHARS+1)
+                if not line:break
+                require(len(line)<=MAX_LINE_CHARS,"stream_line_budget")
+                total_chars+=len(line)
+                require(total_chars<=MAX_STREAM_BYTES,"stream_document_budget")
+                if first:
+                    require(line.startswith("%YAML"),"not_yaml")
+                    first=False
+                h=a.DOC.fullmatch(line.removesuffix("\n"))
+                if h:
+                    ident=int(h[2])
+                    require(a.pid(ident) and ident not in ids and len(ids)<MAX_ANCHORS,"bad_yaml_anchors")
+                    ids.add(ident)
+                    active=ident==fid
+                    if active:
+                        require(int(h[1])==104 and "stripped" not in h.group(0),"actual_native_document_missing_or_wrong_class")
+                        found=True
+                    continue
+                require(not line.startswith("--- !u!"),"malformed_unity_anchor")
+                if active:
+                    body_chars+=len(line)
+                    require(body_chars<=MAX_TARGET_CHARS,"stream_target_budget")
+                    body.append(line)
+            require(not first and stamp(os.fstat(raw.fileno()))==stamp(before) and stamp(path.stat())==stamp(before) and not path.is_symlink(),"stream_document_changed")
+    require(found,"actual_native_document_missing_or_wrong_class")
+    d=yaml.load("\n"+"".join(body),Loader=StrictLoader)
+    require(isinstance(d,dict) and set(d)=={"RenderSettings"} and isinstance(d["RenderSettings"],dict),"actual_native_document_schema")
+    return d["RenderSettings"]
 
 def compare(x):
     report={"status":"INCONCLUSIVE","source_commit":b.ZIP2_SHA,"same_export_mapping_proven":False,"full_scene_provider_closure_proven":False,"Unity_import_verified":False,"device_pixels_proven":False,"production_integration":False,"XAPK":False}
@@ -78,23 +147,31 @@ def compare(x):
         phase="trace";st,w1,b02=[a.read_trace(p) for p in (x.trace,x.w1,x.b02)]
         guid,fid,_=mapping(row,st,w1,b02)
         phase="scene_guid_lookup"
+        streamed=False
         try:path=a.file_for_guid(x.project,guid,{".unity"})
         except a.Rejected as exc:
             if str(exc)!="unexpected_export_document":raise
-            predicate=diagnose(x.project,guid)
+            path=locate_document(x.project,guid)
+            predicate=document_predicate(path)
             require(predicate!="all_predicates_pass","predicate_disagreement")
-            b.verify_staged(x.destination,pins)
-            report.update(status="PARTIAL_LEVEL30_DOCUMENT_PREDICATE",phase=phase,first_failed_predicate=predicate,source_unchanged=True,strict_reader_accepted=False,same_instance_trace_mapping_proven=True)
-            return report
-        phase="scene_yaml";actual=a.doc_body(path,104,fid,"RenderSettings")
+            report.update(first_failed_predicate=predicate,strict_reader_accepted=False,same_instance_trace_mapping_proven=True)
+            if predicate!="document_over_128mib":
+                b.verify_staged(x.destination,pins)
+                report.update(status="PARTIAL_LEVEL30_DOCUMENT_PREDICATE",phase=phase,source_unchanged=True)
+                return report
+            streamed=True
+        phase="scene_stream" if streamed else "scene_yaml"
+        actual=stream_document(path,fid) if streamed else a.doc_body(path,104,fid,"RenderSettings")
         def material_doc(p):
             a.doc_body(a.file_for_guid(x.project,p[0],{".mat",".asset"}),21,p[1],"Material")
         result=b.old.compare_one(row,actual,w1,material_doc)
         phase="source_recheck";b.verify_staged(x.destination,pins)
         f=result["fields"]
         ok=f["fields_equal"]==19 and not f["field_mismatches"] and not f["field_unknown"] and result["sun"]["status"]=="MATCH_NULL" and result["skybox"]["status"]=="MATCH_TYPED_ACTUAL_MATERIAL"
-        report.update(status=PASS if ok else "PARTIAL_LEVEL30_FIELDS_OR_BINDINGS",strict_reader_accepted=True,source_unchanged=True,same_export_mapping_proven=True,result=result)
-    except Exception as exc:report.update(phase=phase,reason=b.scene_failure(exc))
+        report.update(status=PASS if ok else "PARTIAL_LEVEL30_FIELDS_OR_BINDINGS",strict_reader_accepted=not streamed,streamed_document=streamed,source_unchanged=True,same_instance_trace_mapping_proven=True,same_export_mapping_proven=True,result=result)
+    except Exception as exc:
+        reason=str(exc) if isinstance(exc,a.Rejected) and str(exc) in {"unsafe_stream_document","stream_document_budget","stream_document_changed","stream_line_budget","stream_target_budget","malformed_unity_anchor"} else b.scene_failure(exc)
+        report.update(phase=phase,reason=reason)
     return report
 
 def render(raw):
