@@ -1,0 +1,42 @@
+{
+  "status": "PREPARED_SOURCE_FREE_DETAIL_YAML_FIXTURE_CI",
+  "starting_head": "34ee0b6635c9f193693bb131cb69033838e5d008",
+  "prior_plan_guard": {
+    "run": 46975269964,
+    "conclusion": "success"
+  },
+  "scope": "clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json",
+  "adapter": {
+    "path": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py",
+    "blob": "39dbd0a079385d9c4d94acb28a1459472264eda9"
+  },
+  "tests": {
+    "path": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py",
+    "blob": "2eb7f56f9377ff1a46f258edf36a0d8fb7ea86c2",
+    "planned": 18,
+    "retained_planned": 45
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-yaml-fixture.yml",
+    "blob": "a9dcbb6c463cea0bab3ca22d029145e7d4275d37",
+    "pinned_source_free_code_files": 12,
+    "original_checkout": false,
+    "game_build": false
+  },
+  "observations": "Pending actual CI. Real reviewed YAML/trace helper integration for native class156/class28, strict meta and PNG importer identity, same-file versus external PPtr, exact ordered entries and lexical binary32 conversion including -0. Negative controls for missing/duplicate/aliased/wrong-class/other-instance/quoted float and unproven routes. No original game data admitted.",
+  "limitations": [
+    "No original identity or export authenticated, no decoder or actual exporter settings, no native mip or pixel parity. The prepared code compares authored source-normalized input only.",
+    "The seven unknown original conversion candidates are unchanged. A PNG signature is only an output-type observation; no Unity import claim.",
+    "The source-free CI tests are planned, not yet observed. No game build or XAPK."
+  ],
+  "next": "Observe fixture CI; fix any exact failing control without weakening acceptance, then implement the private per-document source adapter and exact 33-owner combined export with source/stage pins and no unrelated replay.",
+  "actual_export": false,
+  "source_authentication_verified": false,
+  "exporter_settings_verified": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

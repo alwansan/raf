@@ -1,0 +1,62 @@
+name: GT G1-G2 ordered terrain detail YAML fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-detail-yaml-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  detail-yaml-fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact authored controls and reviewed helpers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_export_identity.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_export_identity.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py
+            /tools/gt_ambient_level38_same_export/audit.py
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /scripts/b21_scene_lightmap_links.py
+            /scripts/b21_compare_export_lights.py
+            /scripts/w1_stage_zip2_owners.py
+      - name: Verify pins and run source-free Python tests
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test ! -e ar-host
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py')" = 'a392b9fd3a8902288f2937c072f8204e61c4e3b4'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_export_identity.py')" = '3047251721758a5df2be0e34ac4365a864984814'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_export_identity.py')" = '2bc519da042afa3bd9e242cad18cb0b6277d55e5'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '39dbd0a079385d9c94acb28a1459472264eda9'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py')" = '2eb7f56f9377ff1a46f258edf36a0d8fb7ea86c2'
+          test "$(git hash-object 'tools/gt_ambient_level38_same_export/audit.py')" = 'df9a3aeb5ad380d8442644d2a94e7026113e18c6'
+          test "$(git hash-object 'tools/gt_light_same_export/audit.py')" = 'd119a5bd0763afb80259c5da9a98df9c3a63194d'
+          test "$(git hash-object 'tools/gt_remaining_scene_lighting/audit.py')" = '84133c4b34c1d3b1cda8a2b534676d38c062f1ee'
+          test "$(git hash-object 'tools/gt_original_light_hierarchy/audit.py')" = 'b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa'
+          test "$(git hash-object 'scripts/b21_scene_lightmap_links.py')" = '5d8ae71825a16e41962e23dfc3e98b122a2cf001'
+          test "$(git hash-object 'scripts/b21_compare_export_lights.py')" = '1246ca47b7cd4dd8a3a933c843de973a2d95fc34'
+          test "$(git hash-object 'scripts/w1_stage_zip2_owners.py')" = '9ae972de1b478ceda51f56cce33d6111a8c72229'
+          python3 -m venv "$RUNNER_TEMP/gt-detail-yaml"
+          py="$RUNNER_TEMP/gt-detail-yaml/bin/python"
+          "$py" -m pip install --disable-pip-version-check PyYAML==6.0.3
+          export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
+          "$py" "$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py"
+          "$py" -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_export_identity.py' -v
+          "$py" -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_yaml_adapter.py' -v
+          printf '%s\n' 'GT_DETAIL_YAML_FIXTURE_PASS NO_GAME_INPUT NO_ACTUAL_EXPORT'
