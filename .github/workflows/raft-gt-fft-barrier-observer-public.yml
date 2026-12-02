@@ -1,0 +1,67 @@
+name: GT G4 public FFT barrier observer recording (NO UNITY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-fft-barrier-observer-public.yml
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-fft-barrier-observer-public-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-barrier:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only the pinned authored fixture and observer code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d2ccbe03a80863f820a7eb1f6defc9ad22bb58bf
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_fft_live_module/layer.cpp
+            /tools/gt_fft_live_module/VkLayer_GT_fft_capture.json
+            /tools/gt_fft_unity_native_half/audit.py
+            /clients/GT/sessions/20261129-fft-original-dispatch/barrier-observer-public/run.py
+            /clients/GT/sessions/20261129-fft-original-dispatch/barrier-observer-public/probe.cpp
+      - name: Verify exact inputs and no original asset checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d2ccbe03a80863f820a7eb1f6defc9ad22bb58bf
+          test ! -e Raft && test ! -e android-port
+          d=clients/GT/sessions/20261129-fft-original-dispatch/barrier-observer-public
+          test "$(git hash-object "$d/run.py")" = 6e2705f30a9b0d93ee020a47fb6cd5931a6fba47
+          test "$(git hash-object "$d/probe.cpp")" = 41c08f0f9a15b54941e89ac4f8182a259620035d
+          test "$(git hash-object tools/gt_fft_live_module/layer.cpp)" = 5b32b111a265a976a7e63488382a64681f2cd92e
+          test "$(git hash-object tools/gt_fft_live_module/VkLayer_GT_fft_capture.json)" = 54417b2570c217b7c4eb873f7411f36dc2f37f05
+          test "$(git hash-object tools/gt_fft_unity_native_half/audit.py)" = 3b81acea0295b1d70699e54f0f7f77e8d0f50518
+          echo GT_FFT_PUBLIC_PINNED_INPUTS=5
+      - name: Use existing public packages or install official Ubuntu Vulkan dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v g++ >/dev/null || ! test -f /usr/include/vulkan/vulkan.h || ! test -f /usr/include/vulkan/vk_layer.h || ! dpkg-query -W -f='${Status}\n' libvulkan-dev mesa-vulkan-drivers 2>/dev/null | grep -q 'install ok installed' || ! compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json' >/dev/null; then
+            timeout 150s sudo apt-get update -o APT::Update::Error-Mode=any -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+            timeout 180s sudo apt-get install -y --no-install-recommends g++ libvulkan-dev mesa-vulkan-drivers
+          fi
+          dpkg-query -W -f='${Package} ${Version}\n' g++ libvulkan-dev mesa-vulkan-drivers
+          command -v g++
+          test -f /usr/include/vulkan/vulkan.h
+          test -f /usr/include/vulkan/vk_layer.h
+          echo GT_FFT_PUBLIC_TOOLS_READY=true
+      - name: Record authored barriers using the unchanged historical observer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t icds < <(find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name 'lvp_icd*.json' -print | LC_ALL=C sort)
+          test "${#icds[@]}" = 1
+          d=clients/GT/sessions/20261129-fft-original-dispatch/barrier-observer-public
+          timeout 300s python3 -B "$d/run.py" --repo . --icd "${icds[0]}"
