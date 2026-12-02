@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_TWO_SCENE_SAME_EXPORT_CI_PENDING",
+  "base_head": "3a2d6171a9657ffc582510192256ae5eda6073d6",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "expected_lights": 49,
+  "levels": [
+    35,
+    36
+  ],
+  "source_provider_count": 8,
+  "source_bytes": 165652924,
+  "source_metadata_matches": 8,
+  "source_payload_verified_now": 0,
+  "split_provider": {
+    "name": "sharedassets36.assets",
+    "bytes": 110149324,
+    "sha256": "b32fcd9d327c8926b2309ffc1b5645a0c23d64ed95be37ed94e96f34736530c8",
+    "tree": "f93fb5b8ca291943ee97ff4f3d477c341a92136d",
+    "parts": [
+      {
+        "name": "part-00000",
+        "bytes": 47185920,
+        "blob": "fe1483fd7b19b52b69f8d768ec75ed8c3561c9da"
+      },
+      {
+        "name": "part-00001",
+        "bytes": 47185920,
+        "blob": "dfe0451a13a3f37ccdf65ca379c9e53fa301fc38"
+      },
+      {
+        "name": "part-00002",
+        "bytes": 15777484,
+        "blob": "a11068a891e3174fdbe5b613890cb2649ccfedf8"
+      }
+    ]
+  },
+  "prior_source_census": {
+    "run": 46817824183,
+    "job": 143243780139,
+    "receipt_blob": "503eefb09c049bd11cdf382e24063deefa9da25c",
+    "lights": 49,
+    "active": 41,
+    "inactive_self": 2,
+    "inactive_ancestor": 6,
+    "visits": 286,
+    "nonuniform": 6
+  },
+  "prior_model_blob": "1566c3b50a759e09f2fba4843300edcc2775302f",
+  "prior_comparator_blob": "d119a5bd0763afb80259c5da9a98df9c3a63194d",
+  "audit_blob": "97f8c1b8252ae75b951a71aca418a887de88b6c9",
+  "trace_blob": "0ed9f345cdad0e22ea452f334a15277b59a58381",
+  "test_blob": "cb3e8b1608b197657079d731b0a07d3bd1d169bd",
+  "workflow_blob": "59516f23fb881183053745830a71bf2c90fda1f6",
+  "planned_controls": 8,
+  "actual_controls_passed": 0,
+  "actual_export": false,
+  "actual_same_export": false,
+  "active_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "scope": "One private bounded CPU export with exact split provider tree and part hashes, independent scene trace partitions and distinct scene GUIDs; prior comparison tolerances unchanged. No full scene provider closure, original payload publication, Unity, device or XAPK. No repeated 124 accepted hierarchies.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

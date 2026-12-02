@@ -1,0 +1,88 @@
+{
+  "status": "PASS_LEVEL6_SAME_EXPORT",
+  "head": "3a2d6171a9657ffc582510192256ae5eda6073d6",
+  "run": 46824222659,
+  "job": 143265178575,
+  "plan_run": 46824222370,
+  "runner_run": 46824222366,
+  "controls_passed": 6,
+  "official_source": {
+    "external_name_unknown": 0,
+    "external_names_in_staged_set": 2,
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "material_headers": 42,
+    "scene_external_reference_headers": 8,
+    "scene_sha256": "fcafc8d31a023b539076bd64c08089a4d1b4d475fdf46b7aa20c76141c7b76c9",
+    "selected_native_objects": 116,
+    "shader_headers": 18,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "verified_bytes": 11953117,
+    "verified_files": 5
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 46825,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "adjacent_child_transforms": 59,
+    "checks": {
+      "component_owner": 32,
+      "gameobject_activeSelf": 25,
+      "gameobject_component_membership": 32,
+      "light_m_Color": 7,
+      "light_m_Enabled": 7,
+      "light_m_Intensity": 7,
+      "light_m_Range": 7,
+      "light_m_Type": 7,
+      "m_LocalPosition": 25,
+      "m_LocalRotation": 25,
+      "m_LocalScale": 25,
+      "native_class": 116,
+      "ordered_transform_children": 25,
+      "transform_parent": 84
+    },
+    "mapped_objects": 116,
+    "mismatches": {},
+    "private_trace_mapping_matched": true,
+    "raw_assets_published": false,
+    "same_export_hierarchy_parity": true,
+    "scene_sha256": "fcafc8d31a023b539076bd64c08089a4d1b4d475fdf46b7aa20c76141c7b76c9",
+    "selected_chain_transforms": 25,
+    "selected_source_gameobjects": 25,
+    "selected_source_lights": 7,
+    "selected_source_objects": 116,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": true,
+    "status": "PASS_SAME_EXPORT"
+  },
+  "independent": {
+    "source_pins_population_join": true,
+    "object_partition_match": true,
+    "checks": 424,
+    "prior_source_active": 5,
+    "prior_source_inactive": 2
+  },
+  "combined": {
+    "source_hierarchy_lights": 199,
+    "same_export_hierarchies": 124,
+    "isolated_editor_hierarchies": 117,
+    "remaining_same_export": 75
+  },
+  "artifact": {
+    "id": 15577072061,
+    "size_bytes": 1300,
+    "digest": "sha256:a3b0b7c338b665d6ba2a7b862873c8d5ccd0eaefa42a6130dd6bb124a4cfce35",
+    "independently_downloaded": false
+  },
+  "scope_limit": "Actual bounded export source identity and serialized field parity; not original gameplay or actual runtime activation, full dependency closure, Unity or device.",
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
