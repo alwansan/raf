@@ -1,0 +1,30 @@
+name: RAFT isolated Android Vulkan terrain dual alpha hardware linear filtering
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-terrain-alpha-filter.yml'
+      - 'qa/vk_terrain_alpha_filter_probe.c'
+      - 'qa/vk_terrain_alpha_filter_probe.comp'
+      - 'qa/vk_terrain_alpha_filter_probe.sh'
+permissions:
+  contents: read
+jobs:
+  vk-terrain-alpha-filter:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare hardware linear alpha filtering and sampler controls
+        run: bash qa/vk_terrain_alpha_filter_probe.sh
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-terrain-alpha-filter-lavapipe-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
