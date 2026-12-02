@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_LEVEL30_DOCUMENT_PREDICATE_CI_PENDING",
+  "base_head": "1c53406faaf95623ad1c32603b84ec8297d283e0",
+  "prior_receipt": "clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46870724368.json",
+  "prior_receipt_blob": "e79c8d406ae6cb0ab800f143e282d2f41ef18457",
+  "workflow": ".github/workflows/raft-gt-render-settings-level30-document.yml",
+  "code_blobs": {
+    "tools/gt_render_settings_level30_document/audit.py": "759fd9770f6f7d22c3fa84c0b2cf565e1a3cee58",
+    "tools/gt_render_settings_level30_document/test_audit.py": "116d4dda0d58e72481269775f5c7414129fb97c9"
+  },
+  "selected_scene": 30,
+  "planned_providers": 7,
+  "planned_bytes": 219386868,
+  "planned_split_parts": 5,
+  "planned_controls": 7,
+  "code_evidence_pins": 33,
+  "planned_fields": 19,
+  "previous_context_providers": 38,
+  "context_changed": true,
+  "prior_failure_cause_proven": false,
+  "strict_reader_unchanged": true,
+  "full_scene_provider_closure_proven": false,
+  "actual_export": false,
+  "actual_fields_equal": 0,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
