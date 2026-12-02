@@ -1,0 +1,51 @@
+{
+  "status": "PASS_RETAINED_TERRAINDATA_DETAIL_SCOPE_PARTITION_ONLY",
+  "starting_head": "769dd4d8bd59aba98193aaf95cc8654be46f5fd1",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "dependency_receipt": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json",
+    "blob": "954b36cf265d599fe1ef0b36ae03514ca6e9241d",
+    "run": 46916059412
+  },
+  "ordered_layer_preparation": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-layer-links-prepared.json",
+    "blob": "4eebc7d928c05fdcb7c71c5888df4d9dee048e8b",
+    "workflow_blob": "f3059a3ba2a55d55ef18eaf769ddf698a8b6d857",
+    "actual_result_observed": false
+  },
+  "observed": {
+    "serialized_owners": 32,
+    "terrain_data_objects": 33,
+    "detail_prototype_empty_objects": 6,
+    "detail_prototype_nonempty_objects": 27,
+    "detail_empty_only_owners": 5,
+    "detail_nonempty_only_owners": 27,
+    "detail_mixed_owners": 0,
+    "holes_reader_empty_objects": 33,
+    "tree_prototype_empty_objects": 33,
+    "tree_instance_empty_objects": 33,
+    "local_layer_links": 25,
+    "external_layer_links": 181,
+    "typed_layer_headers": 25,
+    "local_alpha_links": 66
+  },
+  "independent_check": {
+    "positive_retained_receipt_passed": true,
+    "negative_mutations_rejected": 15,
+    "synthetic_mutations": 15,
+    "exact_checkout_owner_set_matches": true,
+    "implementation": "Independent JavaScript partition of retained provider aggregates; no original objects or export files accessed."
+  },
+  "next_scope": "After the ordered layer link actual result, use the 27 nonempty detail-prototype objects as the next bounded candidate; determine exact per-entry cardinality, type/pointer/value fields and candidate dependency owners before payload or export admission. Six empty detail lists and all 33 holes/trees list states are reader observations only. Do not equate empty reader arrays with exported payload parity or claim full schema equivalence. No new source checkout, workflow modification or repeat of height/alpha exports.",
+  "limitations": "Retained aggregate re-accounting only; no independent original-data verification, same-instance ordered layer parity, detail prototype payload, holes payload, tree payload, full dependency closure, Unity/device/production integration.",
+  "original_reads": false,
+  "actual_export": false,
+  "workflow_modified": false,
+  "terrain_layer_list_verified": false,
+  "detail_payload_verified": false,
+  "holes_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
