@@ -1,0 +1,75 @@
+{
+  "status": "PASS_TERRAINDATA_ALPHA_SAME_EXPORT_BINDINGS",
+  "head": "d6c9a5a8bd1731e30440a00aef1b3c04d42b4c28",
+  "run": 46933049631,
+  "job": 143647056917,
+  "plan_run": 46933049600,
+  "runner_run": 46933049569,
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 82,
+  "public_reference_pins_verified": 6,
+  "retained_controls_passed": 21,
+  "new_controls_passed": 7,
+  "disk_precheck_passed": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_TERRAINDATA_ALPHA_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978938,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "alpha_link_states": {
+      "same_file_local_equal": 66
+    },
+    "alpha_texture_payload_verified": false,
+    "device": false,
+    "distinct_alpha_targets_mapped": 66,
+    "full_dependency_closure_proven": false,
+    "height_payload_verified": false,
+    "native_alpha_texture_documents_verified": 66,
+    "ordered_alpha_links_equal": 66,
+    "ordered_alpha_links_observed": 66,
+    "production_integration": false,
+    "same_instance_trace_mapping_proven": true,
+    "scoped_alpha_same_export_bindings_verified": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "PASS_TERRAINDATA_ALPHA_SAME_EXPORT_BINDINGS",
+    "stream_providers_admitted": 0,
+    "terrain_data_payload_verified": false,
+    "terrain_documents_compared": 33,
+    "terrain_layer_list_verified": false,
+    "verified_export_input_bytes": 233248736
+  },
+  "artifact": {
+    "id": 15635060822,
+    "provider_digest": "sha256:008c84fbf8fc0853e90f2daa2f630b601c0bfb13aa3174d4a65f409f06dfdc46",
+    "size_in_bytes": 1137,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 13,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

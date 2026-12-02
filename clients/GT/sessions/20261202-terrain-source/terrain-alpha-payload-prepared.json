@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_SCOPED_ALPHA_SERIALIZED_PAYLOAD_CI_PENDING",
+  "starting_head": "d6c9a5a8bd1731e30440a00aef1b3c04d42b4c28",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "binding_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-export-actual-46933049631.json",
+  "binding_receipt_blob": "f54f3f0ec1e57087a8a1c13a1cad7e14398a86e1",
+  "selected_serialized_owners": 32,
+  "selected_serialized_bytes": 233248736,
+  "terrain_data_objects": 33,
+  "ordered_alpha_links": 66,
+  "distinct_inline_alpha_targets": 66,
+  "stream_providers_admitted": 0,
+  "planned_serialized_payload_hash_and_length_comparisons": 66,
+  "planned_integer_fields": [
+    "m_Width",
+    "m_Height",
+    "m_TextureFormat",
+    "m_MipCount",
+    "m_CompleteImageSize",
+    "m_ImageCount"
+  ],
+  "planned_integer_observations": 396,
+  "planned_code_and_receipt_pins": 85,
+  "planned_public_reference_pins": 9,
+  "planned_retained_controls": 28,
+  "planned_new_controls": 7,
+  "workflow": ".github/workflows/raft-gt-terrain-alpha-payload.yml",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-export-actual-46933049631.json": "f54f3f0ec1e57087a8a1c13a1cad7e14398a86e1",
+    "tools/gt_terrain_alpha_payload/audit.py": "efa4e578e042e2ca4a3c0b890b997480a8162a35",
+    "tools/gt_terrain_alpha_payload/test_audit.py": "de084f639672cf585c7994955393929099e6c9f9",
+    ".github/workflows/raft-gt-terrain-alpha-payload.yml": "5aaff99e7fe02e2c350cf2f808f1ee0fc7d20d44"
+  },
+  "public_hex_reference": {
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "files": {
+      "Source/AssetRipper.Export.UnityProjects/YamlWalker.cs": "1c77c66b8d46eac6b19453b2355bca2ad443fe02",
+      "Source/AssetRipper.Yaml/YamlScalarNode.NumericListNode.cs": "1c6184d26991bbcefc5eea664266beb3d3330f67",
+      "Source/AssetRipper.Yaml/YamlScalarNode.Creation.cs": "17c2d6e216dcc9fb92cea5d9af105e11b2139113",
+      "Source/AssetRipper.SourceGenerated.Extensions/Texture2DExtensions.cs": "7f38e5d9f53f27117053d0f12aff389cd1dcdd44"
+    },
+    "scope": "Public walker emits byte lists as hex; exact direct hex field representation of actual exporter is not yet observed. Reject unknown or counted representation pending specific evidence; use scalar nodes to preserve all-digit hex and leading zeroes."
+  },
+  "structural_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "scope": "New serialized payload and metadata evidence, not repeated binding-only test. Private temporary export using exact 32 owners without streams; preserve and recheck prior same-file ordered pointer acceptance; compare native class28 source bytes length and SHA256 and six exact integer fields; strict YAML anchor/class/key/scalar checks, no aliases, no implicit scalar coercion. Only aggregate counts emitted. Source and staging unchanged checks. No pixel decoding, height payload, full metadata or Unity/device claim.",
+  "original_read": false,
+  "actual_export": false,
+  "scoped_serialized_alpha_payload_and_metadata_equal": false,
+  "texture_pixel_decode_verified": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
