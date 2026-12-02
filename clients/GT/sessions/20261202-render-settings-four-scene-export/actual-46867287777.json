@@ -1,0 +1,265 @@
+{
+  "status": "PASS_FOUR_DISTINCT_SCENE_RENDER_SETTINGS_SAME_EXPORT",
+  "head": "71b1a86889653184444da7f3f637077d607af9d3",
+  "run": 46867287777,
+  "job": 143411890736,
+  "plan_run": 46867287896,
+  "runner_run": 46867287604,
+  "actual_job_conclusion": "success",
+  "controls_passed": 12,
+  "code_pins_verified": 36,
+  "source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "null_sun_scenes": 4,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "PASS_FOUR_SCENE_SOURCE_AUTHENTICATED",
+    "typed_material_targets_by_scene": 4,
+    "verified_bytes": 350268421,
+    "verified_files": 13,
+    "verified_split_parts": 8
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 1268843,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "distinct_scene_guids": true,
+    "fields_drift": 0,
+    "fields_equal": 76,
+    "fields_unknown": 0,
+    "full_scene_provider_closure_proven": false,
+    "original_assets_published": false,
+    "production_integration": false,
+    "same_export_mapping_proven": true,
+    "scene_count": 4,
+    "scenes": {
+      "level34": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level35": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level36": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level6": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      }
+    },
+    "skybox_states": {
+      "MATCH_TYPED_ACTUAL_MATERIAL": 4
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PASS_FOUR_DISTINCT_SCENE_RENDER_SETTINGS_SAME_EXPORT",
+    "sun_states": {
+      "MATCH_NULL": 4
+    },
+    "typed_material_identity_verified_all_external_scenes": true
+  },
+  "independent": {
+    "per_scene_counts_verified": 4,
+    "distinct_completed_scoped_render_settings": 19,
+    "completed_levels": [
+      6,
+      8,
+      9,
+      10,
+      12,
+      24,
+      25,
+      26,
+      27,
+      28,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "remaining_later": [
+      7,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      29,
+      30
+    ],
+    "remaining_early": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "original_35_provider_cohort_still_partial": true,
+    "level9_reduced_context_only": true
+  },
+  "artifact": {
+    "id": 15597525580,
+    "provider_reported_digest": "sha256:6338aa0dbf49c01791a5e11e63bb40c4fde9a5998e059948c18f7d8b9784a49e",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Four distinct original scene RenderSettings records; 76 scoped fields, 4 null Sun and 4 typed Material21 skybox bindings in actual same-instance CPU export. No full source property, dependency, Unity, device, production or XAPK proof."
+}
