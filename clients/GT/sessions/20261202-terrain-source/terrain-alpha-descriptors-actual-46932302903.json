@@ -1,0 +1,507 @@
+{
+  "status": "OBSERVED_TERRAINDATA_ALPHA_TEXTURE_DESCRIPTORS",
+  "head": "86de702e7e5f527bc2d35cb8b444058209185226",
+  "run": 46932302903,
+  "job": 143644103093,
+  "plan_run": 46932302886,
+  "runner_run": 46932302874,
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 69,
+  "source_free_controls_passed": 6,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_texture_payload_verified": false,
+    "device": false,
+    "distinct_alpha_targets": 66,
+    "full_dependency_closure_proven": false,
+    "link_weighted_states": {
+      "inline_nonempty": 66
+    },
+    "local_alpha_links": 66,
+    "manifest_extent_is_not_payload_integrity": true,
+    "manifest_stream_provider_candidate_counts": {},
+    "manifest_stream_provider_link_counts": {},
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_TERRAINDATA_ALPHA_TEXTURE_DESCRIPTORS",
+    "stream_payload_read": false,
+    "strict_decoded": 66,
+    "terrain_data_objects": 33,
+    "terrain_data_payload_verified": false,
+    "texture_payload_decoded": false,
+    "unchanged_owners": 32,
+    "unique_target_states": {
+      "inline_nonempty": 66
+    },
+    "verified_bytes": 233248736,
+    "verified_owners": 32,
+    "owners": {
+      "sharedassets1.assets": {
+        "alpha_links": 4,
+        "distinct_alpha_targets": 4,
+        "link_weighted_states": {
+          "inline_nonempty": 4
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 4,
+        "terrain_data_objects": 2,
+        "unique_target_states": {
+          "inline_nonempty": 4
+        }
+      },
+      "sharedassets10.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets11.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets12.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets13.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets14.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets15.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets16.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets17.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets18.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets19.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets20.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets21.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets22.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets23.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets24.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets25.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets26.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets27.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets28.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets29.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets30.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets31.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets32.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets33.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets35.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets37.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets38.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets39.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets6.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets8.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      },
+      "sharedassets9.assets": {
+        "alpha_links": 2,
+        "distinct_alpha_targets": 2,
+        "link_weighted_states": {
+          "inline_nonempty": 2
+        },
+        "manifest_stream_provider_candidate_counts": {},
+        "manifest_stream_provider_link_counts": {},
+        "strict_decoded": 2,
+        "terrain_data_objects": 1,
+        "unique_target_states": {
+          "inline_nonempty": 2
+        }
+      }
+    }
+  },
+  "artifact": {
+    "id": 15633364412,
+    "provider_digest": "sha256:b49f137d846df7b5ec897ee6a6128cd85c02e5507395074f9c447ea62789827c",
+    "size_in_bytes": 858,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 13,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PREPARED_TERRAINDATA_ALPHA_SAME_EXPORT_CI_PENDING",
+  "starting_head": "86de702e7e5f527bc2d35cb8b444058209185226",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "descriptor_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-descriptors-actual-46932302903.json",
+  "descriptor_receipt_blob": "d62f798f1a2f7403efee8ce2a6c993408d2bc3e2",
+  "selected_serialized_owners": 32,
+  "selected_serialized_bytes": 233248736,
+  "terrain_data_objects": 33,
+  "ordered_alpha_links": 66,
+  "distinct_inline_alpha_targets": 66,
+  "stream_providers_admitted": 0,
+  "planned_code_and_receipt_pins": 82,
+  "planned_public_reference_pins": 6,
+  "planned_retained_controls": 21,
+  "planned_new_controls": 7,
+  "workflow": ".github/workflows/raft-gt-terrain-alpha-export.yml",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-descriptors-actual-46932302903.json": "d62f798f1a2f7403efee8ce2a6c993408d2bc3e2",
+    "tools/gt_terrain_alpha_export/audit.py": "0754f428b31548f0e20322f3d70f71e03f1210f1",
+    "tools/gt_terrain_alpha_export/test_audit.py": "1fcf105790cf15797508c058e88f01a8500d2417",
+    ".github/workflows/raft-gt-terrain-alpha-export.yml": "75073395328631ea111c80d09299934972bf7d9f"
+  },
+  "public_terrain_export_reference": {
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "files": {
+      "Source/AssetRipper.Export.UnityProjects/Terrains/TerrainYamlExportCollection.cs": "b653c0ab1dba8ebb84d2d1e75c785880bac462af",
+      "Source/AssetRipper.Export.UnityProjects/Terrains/TerrainYamlExporter.cs": "b2d82d49643861a7b9c2761937d17100d37a4335",
+      "Source/AssetRipper.SourceGenerated.Extensions/TerrainDataExtensions.cs": "b5272336648e32f24be5d911edd1f9772b109744"
+    },
+    "conclusion": "TerrainYamlExportCollection adds alpha Texture2D assets when MainAsset is that TerrainData. Distinct same-instance GUID/fileID mapping and native YAML class 28 docs must be verified, not inferred from filenames."
+  },
+  "structural_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "scope": "Single bounded CPU-only serialized-only export. Preserve exact ordered source alpha lists, use class156/class28 same-instance traces, require 33 native TerrainData docs and 66 ordered matching links with 66 mapped native Texture2D docs; distinguish local fileID from external GUID/fileID/type; reject alias, order and wrong-class drift. Original source and 32 staged files checked before/after. No resource streams admitted, no texture byte/height/terrain-layer-list parity or Unity/device claim.",
+  "original_read": false,
+  "actual_export": false,
+  "alpha_texture_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
