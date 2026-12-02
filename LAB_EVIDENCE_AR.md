@@ -131,3 +131,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46818828941/job 143247130298](https://github.com/alwansan/raf/actions/runs/46818828941/job/143247130298) SUCCESS: ستة offsets std140 و9×16 readbacks max_error=0؛ 7 حالات اختلاف16/16. Smoke46818828750 7/7. لا إثبات إضاءة RAFT الأصلية.
 - تجربة authored stencil/ColorMask مع نفس linked program في مرحلتين،7×16 لكل مرحلة؛ ضوابط المرجع16/8/8/8/8 في consumer وwriter leak8؛ مرجع CPU ناجح، التنفيذ معلق. لا إثبات TMP/Unity أو الهاتف. تفاصيل README.
+
+
+## Pass state ومرحلة Material color space
+
+- [46820040532/job 143251201693](https://github.com/alwansan/raf/actions/runs/46820040532/job/143251201693) SUCCESS: 112 writer +112 consumer checks، شيدر واحد، ضوابط stencil/color masks تطابق المرجع. Smoke46820038536 كان6/7 والفيديو جارياً. لا TMP أصلي.
+- Material color space مؤلف: sRGB albedo/linear data وtint، target linear، 7×16 checks؛ ضوابط تغيير format/sampler/white/tint، الحساب تحقق والتنفيذ معلق. لا أصل اللعبة ولا إصلاح المجسمات البيضاء. تفاصيل README.
