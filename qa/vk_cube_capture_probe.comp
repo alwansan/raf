@@ -1,0 +1,20 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform usamplerCube captured;
+layout(std430,set=0,binding=1) buffer Output {uint pixels[96];uint guards[4];} outData;
+layout(push_constant) uniform Params {uint mirrorS;} p;
+vec3 direction(uint f,float s,float t){
+    if(f==0u)return vec3(1,-t,-s);
+    if(f==1u)return vec3(-1,-t,s);
+    if(f==2u)return vec3(s,1,t);
+    if(f==3u)return vec3(s,-1,-t);
+    if(f==4u)return vec3(s,-t,1);
+    return vec3(-s,-t,-1);
+}
+void main(){
+    uint i=gl_GlobalInvocationID.x,f=i/16u,j=i%16u;
+    float s=(float(j%4u)+0.5)*0.5-1.0,t=(float(j/4u)+0.5)*0.5-1.0;
+    if(p.mirrorS!=0u)s=-s;
+    uvec4 v=textureLod(captured,direction(f,s,t),0.0);
+    outData.pixels[i]=v.r|(v.g<<8)|(v.b<<16)|(v.a<<24);
+}
