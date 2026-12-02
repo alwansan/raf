@@ -286,3 +286,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46856844931/job143375494477](https://github.com/alwansan/raf/actions/runs/46856844931/job/143375494477) SUCCESS:52/52 cases،570 pixels،1584 raw bytes،42 alias observations،488 untouched bytes،all meta/guard checks pass،Smoke7/7.
 - New authored two-draw Vulkan material diagnostic: RGBA8/BC3 distinct views/sets + three aligned dynamic UBO records،wrong set/offset/swap/decoy/reverse order/restoration،JS oracle rejects0/8/8/16/8/0/0؛ planned14 cases/224 pixels/28 draws،runtime pending. No original material/Unity/phone proof.
+
+
+## Dynamic material PASS وsame-module specialization variants
+
+- [46858575494/job143381486584](https://github.com/alwansan/raf/actions/runs/46858575494/job/143381486584) SUCCESS:14/14 cases،224 pixels،28 draws،2 vertex pins،UBO align16/stride32、reverse/restored exact،Smoke7/7.
+- New same-module Vulkan specialization fixture: four pipeline tuples per format،same layout،descriptor retention vs explicit rebind،four draws per case،JS oracle rejects0/8/16/16/0/0/0؛ 14 cases/224 pixels/56 draws planned. Runtime pending. No original Unity keywords or device proof.
