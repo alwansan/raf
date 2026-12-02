@@ -1,0 +1,78 @@
+{
+  "status": "PASS_OFFICIAL_SOURCE_CI",
+  "head": "706362c043692145189adc212f592e46fd531d9a",
+  "run_jobs": [
+    {
+      "run": 46816876080,
+      "job": 143240600808,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876092,
+      "job": 143240600554,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876040,
+      "job": 143240600345,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876206,
+      "job": 143240601051,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876014,
+      "job": 143240600494,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816875972,
+      "job": 143240600770,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876112,
+      "job": 143240600038,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816876101,
+      "job": 143240600617,
+      "conclusion": "success"
+    },
+    {
+      "run": 46816875998,
+      "job": 143240600360,
+      "conclusion": "success"
+    }
+  ],
+  "official_log_verified": {
+    "tmp_tests": 10,
+    "tmp_new_tests": 6,
+    "tmp_official_shader_programs": 13,
+    "tmp_official_includes": 4,
+    "tmp_package_sha_verified": true,
+    "postfx_tests": 3,
+    "histogram_tests": 9,
+    "postfx_official_shader_programs": 14,
+    "postfx_official_includes": 14,
+    "bloom_passes": 4,
+    "volumetric_tests": 6,
+    "volumetric_vendor_shaders": 3,
+    "volumetric_original_passes": [
+      12,
+      1,
+      5
+    ],
+    "volumetric_temporary_fixture_restored": true,
+    "a3_tests": 9,
+    "plan_tests": 11
+  },
+  "scope": "official public vendor authentication and authored transaction tests only",
+  "original_raft_export_verified": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

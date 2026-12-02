@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED_SOURCE_ONLY_CI_PENDING",
+  "base_head": "706362c043692145189adc212f592e46fd531d9a",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "prior_census_run": 46090251018,
+  "prior_hierarchy_run": 46091060299,
+  "prior_census_scene_scope": [
+    6,
+    39
+  ],
+  "prior_census_lights": 197,
+  "previous_hierarchy_lights": 117,
+  "remaining_in_scope": 80,
+  "remaining_including_historical_level0_to5": 82,
+  "selected": [
+    {
+      "level": 35,
+      "bytes": 5678944,
+      "lights": 28,
+      "blob": "c0a7e5a72d7d4e37729ddf8289e770ab0f526155",
+      "sha256": "b4a5e83f4b80a0be23603f4e38640364c801b567fc072b5a42aa234a3fe77a0e"
+    },
+    {
+      "level": 36,
+      "bytes": 8235320,
+      "lights": 21,
+      "blob": "a02aa2d9033ee3e36e22e39a55a992fefd57bfbe",
+      "sha256": "8d312d883a44d0bde6ee68470c007b9a93a413c4d9babdd2b88b3449e0ae4041"
+    }
+  ],
+  "selected_bytes": 13914264,
+  "selected_lights": 49,
+  "metadata_matches_git_tree": 2,
+  "manifest_metadata_matches": true,
+  "source_payload_hashes_verified_now": 0,
+  "selection_rationale": "49 of 80 missing selected source hierarchies, both small plain files; not based on actual game activation or scene importance",
+  "prior_census_blob": "a8fbfb903e2654c417abdf2d821b59f61ea10a99",
+  "historical_classifier_blob": "b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa",
+  "audit_blob": "0ac65827c2d0c7afda95293a3f80dcc4734cc7b2",
+  "test_blob": "ba8ba3bb5a051be757abcec47f42a4e9bbd71f4e",
+  "workflow_blob": "b8e99efe2b7776f745d5706dc8d9a55632aea36f",
+  "prior_controls_planned": 14,
+  "new_controls_planned": 8,
+  "actual_controls_observed": 0,
+  "actual_lights_admitted": 0,
+  "active_branch_status_counts": {
+    "in_progress": 0,
+    "queued": 0,
+    "waiting": 0,
+    "requested": 0,
+    "pending": 0
+  },
+  "source_only": true,
+  "original_assets_published": false,
+  "original_export": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
