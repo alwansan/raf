@@ -1,0 +1,37 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform usampler2DArray normalTex;
+layout(set=0,binding=1) uniform usampler2D weightTex;
+layout(std430,set=0,binding=2) buffer Result {uvec4 values[704];uint guards[4];} o;
+layout(std140,set=0,binding=3) uniform Scalars {vec4 records[4];} u;
+layout(push_constant) uniform Params {uint mode;} p;
+const uint scale[4]=uint[4](1,2,3,1);
+const uvec2 offsets[4]=uvec2[4](uvec2(0,1),uvec2(1,3),uvec2(2,0),uvec2(3,2));
+void main(){
+    uint i=gl_GlobalInvocationID.x;uvec2 q=uvec2(i%8u,i/8u);
+    uvec4 w=texelFetch(weightTex,ivec2(q/2u),0);
+    uint sum=w.x+w.y+w.z+w.w,den=max(sum,1u);
+    uvec4 ew=sum==0u?(p.mode==7u?uvec4(0,0,0,1):uvec4(1,0,0,0)):w;
+    uint met=0u,smooth=0u,avail=0u;ivec2 ns=ivec2(0);
+    for(uint j=0u;j<4u;j++){
+        vec4 f=u.records[p.mode==2u?(j+1u)%4u:j];
+        uvec4 s=uvec4(uvec3(round(f.xyz*256.0)),uint(f.w));
+        if(p.mode==1u)s.xy=s.yx;
+        if(p.mode==3u)s.w=1u;
+        if(p.mode==4u)s.w=0u;
+        if(p.mode==5u)s.z=256u;
+        uvec4 n=uvec4(0);
+        if(s.w!=0u){
+            uvec2 uv=(q*scale[j]+offsets[j])%4u;
+            n=texelFetch(normalTex,ivec3(uv,j),0);
+            ns+=int(ew[j])*int(s.z)*(ivec2(n.rg)-ivec2(128));
+            avail|=1u<<j;
+        }
+        o.values[11u*i+j]=n;o.values[11u*i+4u+j]=s;
+        met+=ew[j]*s.x;smooth+=ew[j]*s.y;
+    }
+    uint dd=p.mode==6u?255u:den;
+    o.values[11u*i+8u]=w;
+    o.values[11u*i+9u]=uvec4((met+dd/2u)/dd,(smooth+dd/2u)/dd,den,255u);
+    o.values[11u*i+10u]=uvec4(uvec2(ns+ivec2(268435456)),den,avail);
+}
