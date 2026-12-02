@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_REMAINING_TERRAINLAYER_DESCRIPTOR_CI_PENDING",
+  "starting_head": "38b8b525656c82584d04d1f2a24de24b8d658733",
+  "scope_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-scope.json",
+  "scope_receipt_blob": "1f928e285d1a14a551cfc8670935273cc6e00940",
+  "completed_cohort_receipt_blob": "2fc9ef710f62f490b4467bcd91eedafbdb3b59c3",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "selected_owners": [
+    "sharedassets29.assets",
+    "sharedassets35.assets"
+  ],
+  "selected_bytes": 36043492,
+  "planned_remaining_layers": 11,
+  "retained_completed_layers": 14,
+  "planned_local_texture_links": 21,
+  "planned_exact_null_links": 12,
+  "planned_code_and_receipt_pins": 65,
+  "planned_source_free_controls": 8,
+  "code_blobs": {
+    "tools/gt_terrain_layer_remaining/audit.py": "f39f258e7f98c71eab2deef06b7c4fb23c482a63",
+    "tools/gt_terrain_layer_remaining/test_audit.py": "65c023a54fba6b273b9453cfee9cf18fba6e0970",
+    ".github/workflows/raft-gt-terrain-layer-remaining.yml": "d7e5dae50d3189686ea3788e7fe3859b82afe4a6"
+  },
+  "workflow": ".github/workflows/raft-gt-terrain-layer-remaining.yml",
+  "structural_scope_check": "PASS_IN_SESSION",
+  "scope": "Reuse exact pinned typed and descriptor readers. Authenticate only two disjoint plain serialized owners; strict local Texture2D header join and distinct identity counts, exact field partition per owner, bounded descriptors or inline lengths, safe aggregate states only. No additional stream providers, export, decode, Unity or production. Unknown descriptor states cannot pass. Prior cohort is not replayed.",
+  "local_tests_run": false,
+  "actual_source_read": false,
+  "actual_export": false,
+  "texture_payload_or_importer_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
