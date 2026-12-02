@@ -1,0 +1,93 @@
+{
+  "status": "PARTIAL_TERRAINLAYER_SAME_EXPORT_FIELDS",
+  "head": "d7d843f9c49acb7edddd7a20be4d09a92150f6f8",
+  "run": 46921898552,
+  "job": 143605498450,
+  "plan_run": 46921898472,
+  "runner_run": 46921898451,
+  "actual_conclusion": "failure",
+  "failed_step": "compare",
+  "code_and_receipt_pins_verified": 60,
+  "public_yaml_api_pins_verified": 3,
+  "source_free_controls_passed": 7,
+  "staged_helper_sha256": "5fb39811966a7965452da1a7937a6f2fe44dca79d8a1c2c6e0752c9d0317bc27",
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "full_dependency_closure_proven": false,
+    "selected_owners": 2,
+    "source_layer_objects": 14,
+    "source_nonnull_texture_links": 26,
+    "source_null_texture_links": 16,
+    "source_pointer_observations": 42,
+    "split_parts": 3,
+    "status": "PASS_BOUNDED_TERRAINLAYER_EXPORT_SOURCE_STAGE",
+    "verified_bytes": 150866500
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 884066,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "device": false,
+    "distinct_texture_targets_mapped": 19,
+    "field_states": {
+      "m_DiffuseTexture": {
+        "export_texture_file_unproven": 14
+      },
+      "m_MaskMapTexture": {
+        "null_equal": 14
+      },
+      "m_Metallic": {
+        "float32_equal": 14
+      },
+      "m_NormalMapTexture": {
+        "export_texture_file_unproven": 12,
+        "null_equal": 2
+      },
+      "m_NormalScale": {
+        "float32_equal": 14
+      },
+      "m_Smoothness": {
+        "float32_equal": 14
+      }
+    },
+    "float32_observations_equal": 42,
+    "full_dependency_closure_proven": false,
+    "layer_documents_compared": 14,
+    "pointer_observations_equal": 16,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "same_instance_trace_mapping_proven": true,
+    "scoped_layer_fields_match": false,
+    "source_unchanged": true,
+    "status": "PARTIAL_TERRAINLAYER_SAME_EXPORT_FIELDS",
+    "terrain_layer_payload_verified": false,
+    "texture_export_files_verified": 0,
+    "texture_payload_or_importer_verified": false
+  },
+  "strict_acceptance_unchanged": true,
+  "derived_nonnull_pointer_tuples_equal_before_file_check": 26,
+  "derived_pointer_tuple_equality_not_file_verification": true,
+  "artifact": {
+    "id": 15629335931,
+    "provider_digest": "sha256:b4ff9c8e8e1b178cee4ada710872421d8680ec85668c4117b2e9dc077f5cdd70",
+    "size_in_bytes": 1162,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

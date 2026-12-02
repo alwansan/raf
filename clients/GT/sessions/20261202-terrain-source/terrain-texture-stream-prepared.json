@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_NINETEEN_TERRAIN_TEXTURE_STREAM_DESCRIPTORS_CI_PENDING",
+  "starting_head": "d7d843f9c49acb7edddd7a20be4d09a92150f6f8",
+  "prior_actual_run": 46921898552,
+  "prior_actual_job": 143605498450,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-same-export-actual-46921898552.json",
+  "prior_actual_receipt_blob": "368c4485cf811807b7f94bca39f7e358fd8aeb17",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "selected_owners": [
+    "sharedassets0.assets",
+    "sharedassets1.assets"
+  ],
+  "selected_bytes": 150866500,
+  "split_parts": 3,
+  "planned_distinct_texture_targets": 19,
+  "planned_nonnull_links": 26,
+  "planned_code_and_receipt_pins": 61,
+  "planned_public_reference_pins": 4,
+  "planned_source_free_controls": 7,
+  "scope": "New descriptor-only observation after completed actual export with missing file verification. Reconstruct exact 19 private typed Texture2D targets of 26 nonnull layer links from same two authenticated source owners, strict typetree reads, observe inline/stream shape and bounds against authenticated original manifest; fixed standard Unity provider basenames only, no arbitrary paths, identifiers, offsets, payload output or additional resource checkout. Compare counts of distinct targets and link-weighted states. Public exact exporter integrity and metadata-on-success code authenticated without execution. Do not infer cause of prior failure from public logic or descriptor alone; strict original comparison retained. If streamed ranges are manifest-backed, use observed scope to plan exact provider admission and then controlled re-export; otherwise diagnose GUID/meta/file verifier. No full dependency or payload parity claim.",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-layer-same-export-actual-46921898552.json": "368c4485cf811807b7f94bca39f7e358fd8aeb17",
+    "tools/gt_terrain_texture_stream/audit.py": "a08fc8b6765e27a66f907192487153072f878047",
+    "tools/gt_terrain_texture_stream/test_audit.py": "fe31e2fd479263d73ba55a9971ff8ec5aee604a0",
+    ".github/workflows/raft-gt-terrain-texture-stream.yml": "2829895998848ba2e66882eea4d7c2eb27a0e2d0"
+  },
+  "workflow": ".github/workflows/raft-gt-terrain-texture-stream.yml",
+  "structural_workflow_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "actual_source_observed": false,
+  "stream_payload_read": false,
+  "missing_export_cause_proven": false,
+  "actual_export": false,
+  "same_export_mapping_proven": false,
+  "texture_payload_or_importer_verified": false,
+  "terrain_layer_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
