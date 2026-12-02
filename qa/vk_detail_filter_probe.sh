@@ -61,7 +61,7 @@ export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
 export ANDROID_SDK_HOME="$avd_root"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
-printf 'no\n' | avdfanager create avd -n raft-qa -k "$image" -p "$ANDROID_AVD_HOME/raft-qa.avd" --force 2>&1 | tee evidence/avd-create.txt
+printf 'no\n' | avdmanager create avd -n raft-qa -k "$image" -p "$ANDROID_AVD_HOME/raft-qa.avd" --force 2>&1 | tee evidence/avd-create.txt
 ls -la "$ANDROID_AVD_HOME" | tee evidence/avd-directory.txt
 test -s "$ANDROID_AVD_HOME/raft-qa.ini"
 test -s "$ANDROID_AVD_HOME/raft-qa.avd/config.ini"
