@@ -1,0 +1,65 @@
+{
+  "status": "PREPARED_REMAINING_11_TERRAINLAYER_DESCRIPTOR_SCOPE_ONLY",
+  "starting_head": "7165dcefc2ba6d04faaff3bf7ad2c1833f96033a",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "source_census_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-source-actual-46917859439.json",
+  "source_census_receipt_blob": "55a96837b872527990f85b05b4c1e20e72fde29f",
+  "completed_cohort_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-stream-export-actual-46925104029.json",
+  "completed_cohort_receipt_blob": "2fc9ef710f62f490b4467bcd91eedafbdb3b59c3",
+  "provider_catalog_blob": "41bc2f997dc5c90ddfa43053c82915c5ad7cde7e",
+  "completed_scoped_layer_documents": 14,
+  "remaining": {
+    "sharedassets29.assets": {
+      "kind": "plain",
+      "bytes": 9198256,
+      "sha256": "1d1e3e9047e5d67df2dade7f85e32ff2873f1d07dc75611ade3e7d4be2bd8e8e",
+      "git_object": "f4a5eed14c659e03475adf9b7cd0b56a16062a7f",
+      "layer_count": 5,
+      "field_states": {
+        "m_DiffuseTexture": {
+          "local_typed_header": 5
+        },
+        "m_MaskMapTexture": {
+          "exact_null": 5
+        },
+        "m_NormalMapTexture": {
+          "local_typed_header": 5
+        }
+      }
+    },
+    "sharedassets35.assets": {
+      "kind": "plain",
+      "bytes": 26845236,
+      "sha256": "6e52bc4588605289c00b95dd3d4b2ad15a427c40c7f857ea52fb36a5d73a00e5",
+      "git_object": "a2dd46423042725742351343b451e9ceaba8304b",
+      "layer_count": 6,
+      "field_states": {
+        "m_DiffuseTexture": {
+          "local_typed_header": 6
+        },
+        "m_MaskMapTexture": {
+          "exact_null": 6
+        },
+        "m_NormalMapTexture": {
+          "exact_null": 1,
+          "local_typed_header": 5
+        }
+      }
+    }
+  },
+  "totals": {
+    "layers": 11,
+    "bytes": 36043492,
+    "local_texture_links": 21,
+    "exact_null": 12,
+    "external_links": 0
+  },
+  "scope": "Next: only two disjoint plain serialized owners. Strict typed source read for 11 TerrainLayer objects, privately resolve 21 non-null local links to unique typed Texture2D targets, verify strict streaming descriptors and manifest extents or inline states, before admitting any further resource stream provider or export. Keep 12 exact-null references and the prior 14 completed comparisons separate. No assumption about distinct target count, resS candidates or disk needs. No original payload reads, actual workflow, Unity import, production integration or XAPK in this planning step.",
+  "original_read": false,
+  "actual_export": false,
+  "texture_payload_or_importer_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
