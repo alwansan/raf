@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED_LEVEL34_LIGHT_SAME_EXPORT_CI_PENDING",
+  "base_head": "ee3d742a8423f9e6774deb060e39d9c2c590000b",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "expected_levels": [
+    34
+  ],
+  "expected_lights": 11,
+  "expected_serialized_active": 10,
+  "expected_serialized_inactive_ancestor": 1,
+  "expected_chain_visits": 57,
+  "expected_nonuniform_chains": 6,
+  "expected_depth_histogram": {
+    "2": 1,
+    "3": 2,
+    "4": 5,
+    "6": 3
+  },
+  "prior_source_receipt": {
+    "run": 46819000207,
+    "job": 143247711470,
+    "blob": "94ce95dfbae8951d128ca3cd6d93db15b854a3e6"
+  },
+  "source_metadata_matched": 6,
+  "source_bytes": 102089584,
+  "split_tree": "61d83f7e1e438b12f840bfd9d9761ab406d51d23",
+  "split_parts": [
+    {
+      "size": 47185920,
+      "blob": "17daf947bdbafee3a7154c9f03762bfd58bd1c1d"
+    },
+    {
+      "size": 5165616,
+      "blob": "5c19a82c92982621c2c59f5bc202f5175d5c65b5"
+    }
+  ],
+  "split_whole_bytes": 52351536,
+  "split_whole_sha256": "6ebcf37fe3d2c07305d1b8091b0284c213537e860e0ff068d9d8ea0692c749d4",
+  "audit_blob": "13ddf9d3b9973c1b1272c92967de9e0316d3a09e",
+  "trace_blob": "ce7fdcb4777d30a6bb32121c2e155736be30455f",
+  "test_blob": "837effc8c0b67c93cc19a616e54da66217743a40",
+  "workflow_blob": "f0316dda66660b50261f72cbc59fac34eb42d5c8",
+  "planned_controls": 8,
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_same_export": false,
+  "active_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "combined_same_export_hierarchies": 186,
+  "combined_source_hierarchy_lights": 199,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "scope": "One bounded private CPU export of level34; selected neighboring supports only, five plain and one split provider. Prior accepted comparator with exact pins, two-part whole SHA verification, exact scene scope, eight authored controls before source checkout. New controls and original payload not run/observed in this preparation; no Unity/protected workflow/device/XAPK, no replay of accepted186. If accepted197/199; levels0/1 remain. All G0-G6 open."
+}
