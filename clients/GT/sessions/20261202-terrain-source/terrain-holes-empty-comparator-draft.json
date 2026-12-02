@@ -1,0 +1,67 @@
+{
+  "status": "PREPARED_SCOPED_EMPTY_TERRAIN_HOLES_COMPARATOR_LOCAL_SYNTHETIC_PASS",
+  "starting_head": "ce10c7a31e6a6365bcd5c46a650ef9283979931a",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "unity_version": "2021.3.45f2",
+  "prior_source_receipts": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json",
+      "blob": "6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd",
+      "reader_empty_m_Holes": 33
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json",
+      "blob": "954b36cf265d599fe1ef0b36ae03514ca6e9241d",
+      "reader_empty_m_HolesLOD": 33
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-schema-partition.json",
+      "blob": "2e1a0333c2cd2423b16fdc1bf1114ca4d2d37f35",
+      "representation_difference_observations": 33
+    }
+  ],
+  "public_dependency": {
+    "repo": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "pins": {
+      "Source/AssetRipper.Export.UnityProjects/YamlWalker.cs": "1c77c66b8d46eac6b19453b2355bca2ad443fe02",
+      "Source/AssetRipper.Yaml/YamlScalarNode.Creation.cs": "17c2d6e216dcc9fb92cea5d9af105e11b2139113",
+      "Source/AssetRipper.Yaml/YamlScalarNode.NumericListNode.cs": "1c6184d26991bbcefc5eea664266beb3d3330f67"
+    }
+  },
+  "public_writer_observation": "VisitPrimitive byte[] selects CreateHex; NumericListNode emits per-element hexadecimal bytes and zero characters for an empty list. Actual empty exported YAML field syntax is not yet observed.",
+  "authored_files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/holes.py",
+      "blob": "20c2e673d96b9c048de59dbf708fe5348b91c318"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/test_holes.py",
+      "blob": "306d0b8d36762df3a78aaa6ab59ab5416ce318c1"
+    }
+  ],
+  "local_test": {
+    "command": "python -m unittest -v",
+    "framework": "Python unittest / PyYAML BaseLoader",
+    "test_methods_passed": 5,
+    "synthetic_positive_subcases": 3,
+    "source_invalid_value_subcases": 8,
+    "source_missing_or_parent_checks": 2,
+    "export_invalid_value_subcases": 11,
+    "export_missing_checks": 1,
+    "invalid_mapping_subcases": 4,
+    "alias_and_budget_checks": 2,
+    "exact_local_test_blob_identity_verified": true
+  },
+  "scope": "Prepare comparison only for the two original reader-empty arrays. Require explicit fields with empty plain scalar nodes; fail closed for quoted, sequence, null token, nonempty or unknown forms. Synthetic loader is not an actual native export parser. Actual caller must authenticate original serialized owners, strict typed decode, native class156 identity and same-instance traces, reject aliases/duplicate fields, enforce 33 per-field results, and preserve original before/after fingerprints.",
+  "next": "Admit separate bounded holes comparison only after verifying no equivalent active work. Observe actual empty encoding in same-instance original export; reject unknown representations without weakening guard. Do not infer full holes geometry, compression flags, tree/detail/height/alpha or production parity.",
+  "new_original_reads": false,
+  "actual_export": false,
+  "holes_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "existing_workflow_modified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
