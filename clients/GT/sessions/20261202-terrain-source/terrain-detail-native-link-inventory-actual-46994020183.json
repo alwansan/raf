@@ -1,0 +1,70 @@
+{
+  "status": "INCONCLUSIVE_SCOPED_DETAIL_NATIVE_LINK_PLAN",
+  "head": "0b9caf72317a845e1956896b3b3e181e6ccdb966",
+  "run": 46994020183,
+  "job": 143868400371,
+  "conclusion": "failure",
+  "preflight": {
+    "authored_pins": 146,
+    "public_pins": 29,
+    "source_free_tests": 82,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46994020065,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46994020047,
+    "conclusion": "success"
+  },
+  "source_stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_mip_export_parity_verified": false,
+    "detail_payload_verified": false,
+    "device": false,
+    "external_provider_identity_independently_proven": false,
+    "full_dependency_closure_proven": false,
+    "production_integration": false,
+    "status": "PASS_BOUNDED_DETAIL_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "texture_payload_verified": false,
+    "unity": false,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33
+  },
+  "export_observed": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "ordinary_png_image_setting_observed": true,
+    "ordinary_yaml_lightmap_setting_observed": true,
+    "private_trace_files_present": 3,
+    "settings_line_count": 1
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_mip_export_parity_verified": false,
+    "device": false,
+    "external_provider_identity_independently_proven": false,
+    "failure_category": "Rejected",
+    "full_dependency_closure_proven": false,
+    "original_identifiers_published": false,
+    "original_terrain_texture_links_loaded": false,
+    "phase": "exact_type_token_plan",
+    "production_integration": false,
+    "status": "INCONCLUSIVE_SCOPED_DETAIL_NATIVE_LINK_PLAN",
+    "unity": false
+  },
+  "artifact": {
+    "id": 15666361567,
+    "sha256": "ec74f0e20989a432fa64b171926d418245b1906b939adbe103ac4857136ecf54",
+    "bytes": 1083,
+    "source": "job log",
+    "independently_downloaded": false
+  },
+  "limits": "Ordinary export and exact member admission completed. Rejected at exact_type_token_plan, before inventory; no actual link count, no patch, no Unity. The generic Rejected class does not identify the precise assertion. Static inspection identifies overbroad strict parsing of unrelated PPtrs in class156 as a plausible cause, not a proven actual field or type. Retain accepted native Mip proof unchanged."
+}

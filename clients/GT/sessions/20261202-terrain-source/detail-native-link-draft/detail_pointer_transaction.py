@@ -26,8 +26,35 @@ def texture_maps(textures,selected):
     require(all(textures[k][1:]==(2800000,3) for k in selected))
     return {k:(p[0],p[1],2) if k in selected else p for k,p in textures.items()}
 
-def inspect(raw,members,expected,textures,version,selected=frozenset()):
+def checkpoint(diagnostic,phase):
+    if diagnostic is not None:
+        diagnostic['planner_phase']=phase
+
+def outside_candidates(root,selected_nodes,selected_guids):
+    # Only the selected DetailPrototype nodes are parsed as semantic PPtrs.
+    # Other fields may legitimately contain a built-in type0/type1, unusual
+    # null encoding, or an unrelated representation outside that contract.
+    # Count selected GUID-shaped triples without declaring them valid PPtrs.
+    # The separate byte inventory includes noncanonical and unknown forms.
+    count=0
+    stack=[root]
+    while stack:
+        node=stack.pop()
+        if isinstance(node,yaml.MappingNode):
+            fields=mapping(node)
+            if id(node) in selected_nodes:continue
+            if set(fields)=={'fileID','guid','type'}:
+                g=fields['guid']
+                if isinstance(g,yaml.ScalarNode) and g.value.lower() in selected_guids:
+                    count+=1
+            stack.extend(fields.values())
+        elif isinstance(node,yaml.SequenceNode):
+            stack.extend(node.value)
+    return count
+
+def inspect(raw,members,expected,textures,version,selected=frozenset(),diagnostic=None):
     """Observe exact members of one physical export file, return private offsets."""
+    checkpoint(diagnostic,'document_envelope')
     require(type(raw) is bytes and 0<len(raw)<=MAX_BYTES and type(members) is dict
             and bool(members) and set(members)==set(expected))
     bom=raw.startswith(b'\xef\xbb\xbf')
@@ -49,6 +76,7 @@ def inspect(raw,members,expected,textures,version,selected=frozenset()):
         require('stripped' not in h.group(0))
         key=by_anchor[int(h[2])];terrain=members[key]
         start=h.end();end=headers[i+1].start() if i+1<len(headers) else len(text)
+        checkpoint(diagnostic,'document_schema')
         root=mapping(strict_node(text[start:end]))
         require(set(root)=={'TerrainData'})
         body=mapping(root['TerrainData'])
@@ -58,13 +86,16 @@ def inspect(raw,members,expected,textures,version,selected=frozenset()):
                 and len(values.value)==len(expected[key])<=4096)
         selected_nodes=set()
         for node,source in zip(values.value,expected[key],strict=True):
+            checkpoint(diagnostic,'ordered_detail_row')
             before=entry(normalize_row(node,terrain,textures,version))
             require(before==source)
             target=source[2];counts[target]+=1
             if target not in selected:continue
+            checkpoint(diagnostic,'selected_pointer_identity')
             ptrnode=mapping(node)['prototypeTexture'];fields=mapping(ptrnode)
             require(terrain[0]!=textures[target][0] and pointer(ptrnode)==textures[target]
                     and set(fields)=={'fileID','guid','type'})
+            checkpoint(diagnostic,'selected_type_token')
             tok=fields['type']
             require(isinstance(tok,yaml.ScalarNode) and tok.style is None
                     and tok.tag=='tag:yaml.org,2002:int' and tok.value=='3'
@@ -74,32 +105,25 @@ def inspect(raw,members,expected,textures,version,selected=frozenset()):
             off=(3 if bom else 0)+len(text[:a].encode('utf-8'))
             require(raw[off:off+1]==b'3')
             positions.append(off);selected_nodes.add(id(ptrnode))
-        # Count selected external references elsewhere in these class156 docs.
-        # Nothing outside the exact ordered detail fields is authorized to edit.
-        stack=[root['TerrainData']]
-        while stack:
-            node=stack.pop()
-            if isinstance(node,yaml.MappingNode):
-                fields=mapping(node)
-                if id(node) in selected_nodes:continue
-                if set(fields)=={'fileID','guid','type'}:
-                    p=pointer(node)
-                    if p is not None and p[0] in selected_guids:outside+=1
-                stack.extend(fields.values())
-            elif isinstance(node,yaml.SequenceNode):
-                stack.extend(node.value)
+        checkpoint(diagnostic,'outside_reference_candidates')
+        outside+=outside_candidates(root['TerrainData'],selected_nodes,selected_guids)
+    checkpoint(diagnostic,'selected_offset_population')
     require(len(positions)==len(set(positions))==sum(counts[k] for k in selected))
     return sorted(positions),counts,outside
 
-def plan_file(raw,members,expected,textures,selected,version=2):
+def plan_file(raw,members,expected,textures,selected,version=2,diagnostic=None):
+    checkpoint(diagnostic,'texture_map')
     new_map=texture_maps(textures,selected)
-    positions,counts,outside=inspect(raw,members,expected,textures,version,selected)
+    positions,counts,outside=inspect(raw,members,expected,textures,version,selected,diagnostic)
+    checkpoint(diagnostic,'type_byte_replacement')
     result=bytearray(raw)
     for off in positions:
         require(result[off]==51)
         result[off]=50
     changed=bytes(result)
+    checkpoint(diagnostic,'converted_detail_validation')
     _,after,_=inspect(changed,members,expected,new_map,version)
+    checkpoint(diagnostic,'byte_inverse')
     require(after==counts and len(changed)==len(raw))
     require(all(changed[i]==50 and raw[i]==51 for i in positions))
     # Reconstruct A from B exactly; no YAML serialization or broad replacement.
@@ -109,11 +133,12 @@ def plan_file(raw,members,expected,textures,selected,version=2):
     return dict(before=raw,after=changed,offsets=tuple(positions),counts=counts,
                 outside_selected_reference_count=outside)
 
-def plan_cohort(files,source,terrain,textures,selected,version=2):
+def plan_cohort(files,source,terrain,textures,selected,version=2,diagnostic=None):
     """files: private opaque file IDs -> (raw bytes, exact source-key membership).
     Only return private plans after the complete cohort and all selected links
     are accounted for. No changes are applied by this function.
     """
+    checkpoint(diagnostic,'cohort_admission')
     original,n=documents(source);new_map=texture_maps(textures,selected)
     require(set(original)==set(terrain) and set(textures)=={r[2] for v in original.values() for r in v})
     require(type(files) is dict and bool(files) and len(files)<=len(original))
@@ -121,10 +146,13 @@ def plan_cohort(files,source,terrain,textures,selected,version=2):
     for name,(raw,keys) in files.items():
         require(type(keys) is set and bool(keys) and not membership&keys and keys<=set(original))
         membership.update(keys)
-        plan=plan_file(raw,{k:terrain[k] for k in keys},{k:original[k] for k in keys},textures,selected,version)
+        plan=plan_file(raw,{k:terrain[k] for k in keys},{k:original[k] for k in keys},textures,selected,version,diagnostic)
+        if diagnostic is not None:
+            diagnostic['physical_files_planned']=diagnostic.get('physical_files_planned',0)+1
         plans[name]=plan;weights.update(plan['counts'])
         changed+=len(plan['offsets']);outside+=plan['outside_selected_reference_count']
         changed_docs+=sum(any(r[2] in selected for r in original[k]) for k in keys)
+    checkpoint(diagnostic,'cohort_population')
     require(membership==set(original) and sum(weights.values())==n
             and weights==Counter(r[2] for v in original.values() for r in v)
             and changed==sum(weights[k] for k in selected) and all(weights[k]>0 for k in selected))
@@ -135,9 +163,11 @@ def plan_cohort(files,source,terrain,textures,selected,version=2):
                    unchanged_detail_links=n-changed,affected_terrain_documents=changed_docs,
                    affected_files=sum(bool(p['offsets']) for p in plans.values()),
                    outside_selected_reference_count_in_class156=outside,
+                   outside_selected_reference_candidates_semantically_verified=False,
                    exact_type_token_changes=changed,other_bytes_unchanged=True,byte_exact_inverse=True,
                    source_identity_rejoined=True,actual_export=False,unity=False,device=False,
                    original_terrain_texture_links_loaded=False,production_integration=False,XAPK=False)
+    checkpoint(diagnostic,'cohort_complete')
     return plans,new_map,aggregate
 
 def apply_checked(raw,plan,reverse=False):

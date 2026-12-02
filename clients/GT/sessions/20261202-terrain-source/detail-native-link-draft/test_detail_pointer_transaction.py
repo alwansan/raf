@@ -32,6 +32,38 @@ class Controls(fixture.RealHelperFixture):
         p,_,q=self.prepared(raw)
         self.assertEqual(q['outside_selected_reference_count_in_class156'],1)
         self.assertIn(('m_OtherRef: {fileID: 2800000, guid: '+H+', type: 3}').encode(),p['fixture']['after'])
+    def test_unrelated_builtin_and_null_triples_not_strict_target_schema(self):
+        extra=('  m_Builtin: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}\n'
+               '  m_OtherType: {fileID: 7, guid: '+G+', type: 1}\n'
+               '  m_NullTriple: {fileID: 0, guid: 00000000000000000000000000000000, type: 0}\n').encode()
+        raw=self.terrain.read_bytes().replace(b'  m_DetailDatabase:',extra+b'  m_DetailDatabase:',1)
+        p,_,q=self.prepared(raw)
+        self.assertEqual(q['outside_selected_reference_count_in_class156'],0)
+        self.assertEqual(q['exact_type_token_changes'],1)
+        self.assertIn(extra,p['fixture']['after'])
+        self.assertEqual(apply_checked(p['fixture']['after'],p['fixture'],True),raw)
+    def test_outside_selected_noncanonical_is_candidate_not_semantic(self):
+        extra=('  m_OtherRef: {fileID: 7, guid: '+H+', type: 1}\n'
+               '  m_NullOther: {fileID: 0, guid: '+H+', type: 0}\n').encode()
+        raw=self.terrain.read_bytes().replace(b'  m_DetailDatabase:',extra+b'  m_DetailDatabase:',1)
+        p,_,q=self.prepared(raw)
+        self.assertEqual(q['outside_selected_reference_count_in_class156'],2)
+        self.assertFalse(q['outside_selected_reference_candidates_semantically_verified'])
+        self.assertEqual(q['exact_type_token_changes'],1)
+        self.assertIn(extra,p['fixture']['after'])
+    def test_selected_reference_type_still_strict(self):
+        raw=self.terrain.read_bytes().replace(b'type: 3}',b'type: 0}',1)
+        with self.assertRaises(ValueError):self.prepared(raw)
+    def test_diagnostic_no_private_values(self):
+        raw=self.terrain.read_bytes().replace(b'type: 3}',b'type: 0}',1)
+        q={}
+        with self.assertRaises(ValueError):
+            plan_cohort({'fixture':(raw,{A,E})},self.source,{A:P,E:Q},{T:X,U:Y},{U},version=None,diagnostic=q)
+        self.assertEqual(q,{'planner_phase':'ordered_detail_row'})
+        raw=self.terrain.read_bytes()
+        q={}
+        plan_cohort({'fixture':(raw,{A,E})},self.source,{A:P,E:Q},{T:X,U:Y},{U},version=None,diagnostic=q)
+        self.assertEqual(q,{'planner_phase':'cohort_complete','physical_files_planned':1})
     def test_preserve_utf8_bom_crlf(self):
         raw=b'\xef\xbb\xbf'+self.terrain.read_bytes().replace(b'  m_DetailDatabase:', '  m_UnrelatedName: é\n  m_DetailDatabase:'.encode(),1).replace(b'\n',b'\r\n')
         p,_,_=self.prepared(raw)

@@ -69,8 +69,9 @@ def run(a,out):
         if m not in meta_before:meta_before[m]=safe_bytes(m,1024**2)
     for f,keys in members.items():
         files[f.relative_to(a.project).as_posix()]=(safe_bytes(f,128*1024**2),keys)
-    out['phase']='exact_type_token_plan'
-    plans,converted,q=plan_cohort(files,docs,terrain,textures,selected,version=2)
+    out.update(actual_export=True,source_and_member_admission_completed=True,phase='exact_type_token_plan')
+    out['planner_diagnostics']={}
+    plans,converted,q=plan_cohort(files,docs,terrain,textures,selected,version=2,diagnostic=out['planner_diagnostics'])
     require(q['terrain_documents']==33 and q['ordered_entries']==196 and q['selected_native_targets']==6)
     require(q['selected_detail_links']==sum(targets[k][0] for k in selected))
     require(all(converted[k]==(textures[k][0],textures[k][1],2) for k in selected))

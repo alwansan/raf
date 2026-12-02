@@ -159,6 +159,7 @@ jobs:
             /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_link_actual.py
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-unity-actual-46990989958.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-fixture-actual-46992315146.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46994020183.json
             /scripts/t3_normalmap_dxt5_semantic.py
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46983981547.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-diagnostics-actual-46982253869.json
@@ -310,14 +311,15 @@ jobs:
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_pixel_parity.py')" = '42ae207f28bad97c769a11b8db1f54a383720aab' || { echo 'GT_DETAIL_ORDINARY_PIN_137_FAILED'; exit 1; }
           test "$(git hash-object 'scripts/t3_normalmap_dxt5_semantic.py')" = 'ada9e63cf75c989f72ffe847ac993973e9cdd0fc' || { echo 'GT_DETAIL_ORDINARY_PIN_138_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46983981547.json')" = '874fc707e94dc9025a01524277d970ece9fbb5dc' || { echo 'GT_DETAIL_ORDINARY_PIN_139_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_pointer_transaction.py')" = '7bf8b52ac0f00a1c2c33121f416f5e7ce94193ba' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_140_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_pointer_transaction.py')" = '9d46e3adc9d9160501a9350a38220561d2d6aed9' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_141_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_pointer_transaction.py')" = '78e94208c0492cdb28e45029bda7715546cd01e5' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_140_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_pointer_transaction.py')" = '1c8eb22a0f8828e765f676810a67594d4d78c0b2' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_141_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_consumer_inventory.py')" = 'b7113466856b07d6ac6247367d275f6dc7bb7371' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_142_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_consumer_inventory.py')" = '8a614b00925f70df96bf45741b19c4a21e15032b' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_143_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_link_actual.py')" = 'f8411b68a7a265ace690c6fe875fbb44d50c3aae' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_144_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_link_actual.py')" = '675874dbe173b9059be89d8e3ca2eba13bddf315' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_144_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-unity-actual-46990989958.json')" = '13ffd817527131551895aacd2ca380bb2a4750c4' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_145_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-fixture-actual-46992315146.json')" = '26defe2da886ed92708160fa3c6cf064d00474db' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_146_FAILED'; exit 1; }
-          echo "GT_DETAIL_NATIVE_LINK_PINS_PASS=146"
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46994020183.json')" = '0995425eb1a3340c96e4c819629321948f389989' || { echo 'GT_DETAIL_NATIVE_LINK_PIN_147_FAILED'; exit 1; }
+          echo "GT_DETAIL_NATIVE_LINK_PINS_PASS=147"
           mkdir "$RUNNER_TEMP/gt-detail-ordinary-private" "$RUNNER_TEMP/gt-detail-ordinary-safe"
           python3 -m venv "$RUNNER_TEMP/gt-detail-ordinary-python"
           py="$RUNNER_TEMP/gt-detail-ordinary-python/bin/python"
@@ -331,6 +333,15 @@ jobs:
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/' -p 'test_detail_pointer_transaction.py' -v
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/' -p 'test_detail_consumer_inventory.py' -v
           "$py" -B -c 'from detail_link_actual import history; history(); print("GT_DETAIL_NATIVE_LINK_HISTORY_PASS")'
+          "$py" -B - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46994020183.json').read_text())
+          assert q['run']==46994020183 and q['conclusion']=='failure'
+          assert q['export_observed']['actual_export_completed'] is True
+          assert q['observed']['phase']=='exact_type_token_plan' and q['observed']['failure_category']=='Rejected'
+          print('GT_DETAIL_NATIVE_LINK_PRIOR_REJECTION_PIN_PASS')
+          PY
           "$py" -B - <<'PY'
           from detail_actual_adapter import plan
           p=plan()

@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_PLAN_OUTSIDE_REFERENCE_CLASSIFICATION_FIX",
+  "starting_head": "0b9caf72317a845e1956896b3b3e181e6ccdb966",
+  "prior_failure": {
+    "run": 46994020183,
+    "job": 143868400371,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46994020183.json",
+    "blob": "0995425eb1a3340c96e4c819629321948f389989",
+    "conclusion": "failure",
+    "source_free_controls_passed": 82,
+    "ordinary_export_completed": true,
+    "phase": "exact_type_token_plan",
+    "failure_category": "Rejected",
+    "precise_original_rejection_unproved": true
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_pointer_transaction.py",
+      "blob": "78e94208c0492cdb28e45029bda7715546cd01e5"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_pointer_transaction.py",
+      "blob": "1c8eb22a0f8828e765f676810a67594d4d78c0b2"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_link_actual.py",
+      "blob": "675874dbe173b9059be89d8e3ca2eba13bddf315"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-detail-native-link-inventory.yml",
+      "blob": "f49dfe16abe9f5fb68697ff1fa97af355fde9668"
+    }
+  ],
+  "scope": {
+    "authored_pins": 147,
+    "public_pins": 29,
+    "planned_source_free_controls": 86,
+    "new_controls": 4,
+    "source_owners": 33,
+    "source_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers": 0,
+    "terrain_documents": 33,
+    "ordered_entries": 196,
+    "texture_targets": 13,
+    "selected_multimip_targets": 6
+  },
+  "decision": "Static review found broad calls to strict helper.export_pointer for unrelated class156 triples. A built-in type0/type1 or noncanonical null outside the selected ordered detail fields can raise Rejected. Restrict semantic validation to the exact ordered prototypeTexture contract; outside fields are selected GUID-shape candidates only, preserved byte-for-byte and separately inventoried. Add fixed planner subphase and completed file count; distinguish completed actual export from failed plan. Four new controls cover unrelated built-in/null triples, noncanonical selected outside references, unchanged strict selected type, and safe fixed diagnostic. No relaxation of selected target, identity, value, token, source authentication, or inverse gates.",
+  "limitations": "Actual specific outside field/type not observed; fix is a testable hypothesis, not established original diagnosis. New controls and actual retry not yet observed. No original export edits, actual selected multiplicity, complete inventory, Unity or production integration.",
+  "next": "Observe 86 source-free controls and revised bounded plan. If rejection remains, use fixed planner subphase rather than replay unchanged. If plan succeeds, verify complete lexical inventory and scope next isolated original TerrainData reference transaction. No general pointer conversion; no repeat of accepted texture-only Unity tests.",
+  "actual_export": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
