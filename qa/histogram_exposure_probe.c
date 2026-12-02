@@ -1,0 +1,216 @@
+/* Authored trimmed histogram exposure and temporal adaptation. No game assets. */
+#include <vulkan/vulkan.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include "histogram_exposure_spirv.h"
+#define VK(call) do {VkResult vk_call_status_=(call);if(vk_call_status_!=VK_SUCCESS){fprintf(stderr,"%s failed: %d\n",#call,(int)vk_call_status_);return 1;}}while(0)
+#define REQUIRE(t) do{if(!(t)){fprintf(stderr,"Failed: %s\n",#t);return 1;}}while(0)
+enum {W=19,H=17,BINS=64,GUARDS=4,WORDS=68,N=W*H,FRAMES=3,CASES=6,RECORD=72,STATE_WORDS=224};
+typedef struct {VkBuffer buffer;VkDeviceMemory memory;void *mapped;int coherent;} Buffer;
+static int make_buffer(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkDeviceSize size, VkBufferUsageFlags usage,Buffer *b){
+    VkBufferCreateInfo bi={.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=size,.usage=usage,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+    VK(vkCreateBuffer(d,&bi,NULL,&b->buffer));
+    VkMemoryRequirements mr;vkGetBufferMemoryRequirements(d,b->buffer,&mr);
+    uint32_t type=UINT32_MAX;
+    for(uint32_t i=0;i<mp->memoryTypeCount;i++){
+        VkMemoryPropertyFlags f=mp->memoryTypes[i].propertyFlags;
+        if((mr.memoryTypeBits&(1u<<i))&&(f&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){
+            if(type==UINT32_MAX)type=i;
+            if(f&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT){type=i;break;}
+        }
+    }
+    REQUIRE(type!=UINT32_MAX);
+    b->coherent=!!(mp->memoryTypes[type].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    VkMemoryAllocateInfo ai={.sType=VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,.allocationSize=mr.size,.memoryTypeIndex=type};
+    VK(vkAllocateMemory(d,&ai,NULL,&b->memory));VK(vkBindBufferMemory(d,b->buffer,b->memory,0));
+    VK(vkMapMemory(d,b->memory,0,VK_WHOLE_SIZE,0,&b->mapped));return 0;
+}
+static int sync_host(VkDevice d,Buffer *b,int invalidate){
+    if(!b->coherent){
+        VkMappedMemoryRange range={.sType=VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,.memory=b->memory,.offset=0,.size=VK_WHOLE_SIZE};
+        if(invalidate){VK(vkInvalidateMappedMemoryRanges(d,1,&range));}
+        else{VK(vkFlushMappedMemoryRanges(d,1,&range));}
+    }
+    return 0;
+}
+static void free_buffer(VkDevice d,Buffer *b){vkUnmapMemory(d,b->memory);vkDestroyBuffer(d,b->buffer,NULL);vkFreeMemory(d,b->memory,NULL);}
+static void barrier(VkCommandBuffer cb,VkBuffer b,VkAccessFlags src,VkAccessFlags dst,VkPipelineStageFlags from,VkPipelineStageFlags to){
+    VkBufferMemoryBarrier mb={.sType=VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER,.srcAccessMask=src,.dstAccessMask=dst,.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.buffer=b,.offset=0,.size=VK_WHOLE_SIZE};
+    vkCmdPipelineBarrier(cb,from,to,0,0,NULL,1,&mb,0,NULL);
+}
+static int pipeline(VkDevice d,VkPipelineLayout layout,const uint32_t *code,size_t size,
+                    VkShaderModule *module,VkPipeline *out) {
+    VkShaderModuleCreateInfo mi={.sType=VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,.codeSize=size,.pCode=code};
+    VK(vkCreateShaderModule(d,&mi,NULL,module));
+    VkComputePipelineCreateInfo ci={.sType=VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO,
+        .stage={.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,.stage=VK_SHADER_STAGE_COMPUTE_BIT,.module=*module,.pName="main"},
+        .layout=layout};
+    VK(vkCreateComputePipelines(d,VK_NULL_HANDLE,1,&ci,NULL,out)); return 0;
+}
+static uint32_t authored(uint32_t x,uint32_t y){
+    uint32_t i=y*W+x;
+    return i<27u?40u:i<41u?0u:4u+((x*3u+y*5u+(x*y)%7u)%41u)%16u;
+}
+static uint32_t bits(float v){uint32_t u;memcpy(&u,&v,4);return u;}
+static float unpack(uint32_t u){float v;memcpy(&v,&u,4);return v;}
+static int compare_u32(const void *a,const void *b){
+    uint32_t x=*(const uint32_t*)a,y=*(const uint32_t*)b;return (x>y)-(x<y);
+}
+typedef struct {uint32_t bins[BINS],retained,weighted,first,last;double previous,target,next;} Ref;
+/* Reference sorts individual authored samples and slices rank intervals;
+ * GPU instead intersects each histogram bucket with the accepted interval. */
+static void reference(int mode,Ref out[FRAMES]){
+    double last=1.0;
+    for(int frame=0;frame<FRAMES;frame++){
+        Ref *v=&out[frame];memset(v,0,sizeof(*v));
+        uint32_t values[N],shift=frame==1&&mode!=4?20u:0u;
+        for(uint32_t y=0;y<H;y++)for(uint32_t x=0;x<W;x++){
+            uint32_t bin=(authored(x,y)+shift)&63u;values[y*W+x]=bin;v->bins[bin]++;
+        }
+        qsort(values,N,sizeof(values[0]),compare_u32);
+        uint32_t trim=mode==1?0u:N/10u;
+        v->retained=N-2u*trim;v->first=values[trim];v->last=values[N-1u-trim];
+        for(uint32_t i=trim;i<N-trim;i++)v->weighted+=values[i]+1u;
+        v->previous=mode==2?1.0:last;
+        v->target=fmax(0.25,fmin(4.0,16.0*v->retained/v->weighted));
+        double rate=v->target>v->previous?0.25:0.5;
+        if(mode==3)rate=0.75-rate;
+        v->next=v->previous+(v->target-v->previous)*rate;last=v->next;
+    }
+}
+static int execute(VkDevice d,VkQueue q,VkCommandPool cp,VkPipelineLayout layout,VkDescriptorSet set,
+                   VkPipeline clearp,VkPipeline gatherp,VkPipeline reducep,Buffer *hist,Buffer *input,Buffer *state,
+                   const char *name,int mode,uint32_t baseline[STATE_WORDS]){
+    uint32_t *h=hist->mapped,*s=state->mapped;
+    for(uint32_t i=0;i<BINS;i++)h[i]=3;
+    for(uint32_t i=BINS;i<WORDS;i++)h[i]=0x1234abcdu+i-BINS;
+    for(uint32_t i=0;i<STATE_WORDS;i++)s[i]=0xdead0000u+i;
+    s[0]=bits(1.f);
+    REQUIRE(sync_host(d,hist,0)==0&&sync_host(d,state,0)==0);
+    VkCommandBufferAllocateInfo ca={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,.commandPool=cp,.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY,.commandBufferCount=1};
+    VkCommandBuffer cb;VK(vkAllocateCommandBuffers(d,&ca,&cb));
+    VkCommandBufferBeginInfo begin={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT};
+    VK(vkBeginCommandBuffer(cb,&begin));
+    barrier(cb,hist->buffer,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+    barrier(cb,input->buffer,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+    barrier(cb,state->buffer,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+    vkCmdBindDescriptorSets(cb,VK_PIPELINE_BIND_POINT_COMPUTE,layout,0,1,&set,0,NULL);
+    for(uint32_t frame=0;frame<FRAMES;frame++){
+        if(frame){
+            barrier(cb,hist->buffer,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+            barrier(cb,state->buffer,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+        }
+        uint32_t push[]={W,H,frame==1u?20u:0u,(uint32_t)mode,frame};
+        vkCmdPushConstants(cb,layout,VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof(push),push);
+        if(!(mode==4&&frame==1u)){
+            vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_COMPUTE,clearp);vkCmdDispatch(cb,1,1,1);
+            barrier(cb,hist->buffer,VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+            vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_COMPUTE,gatherp);vkCmdDispatch(cb,2,2,1);
+            barrier(cb,hist->buffer,VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_SHADER_READ_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT);
+        }
+        vkCmdBindPipeline(cb,VK_PIPELINE_BIND_POINT_COMPUTE,reducep);vkCmdDispatch(cb,1,1,1);
+    }
+    barrier(cb,hist->buffer,VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT);
+    barrier(cb,state->buffer,VK_ACCESS_SHADER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT);
+    VK(vkEndCommandBuffer(cb));
+    VkFence fence;VkFenceCreateInfo fi={.sType=VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};VK(vkCreateFence(d,&fi,NULL,&fence));
+    VkSubmitInfo si={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cb};
+    VK(vkQueueSubmit(q,1,&si,fence));VK(vkWaitForFences(d,1,&fence,VK_TRUE,UINT64_C(20000000000)));
+    REQUIRE(sync_host(d,hist,1)==0&&sync_host(d,state,1)==0);
+    Ref want[FRAMES],base[FRAMES];reference(mode,want);reference(0,base);
+    uint32_t separated=0,detected=0,history_bad=0,guards=0,restoration_bad=0;
+    for(uint32_t frame=0;frame<FRAMES;frame++){
+        uint32_t *rec=s+4+RECORD*frame;
+        const Ref *v=&want[frame],*normal=&base[frame];
+        uint32_t bad=0;for(uint32_t k=0;k<BINS;k++)bad+=rec[k]!=v->bins[k];
+        uint32_t meta_bad=(rec[64]!=N)+(rec[65]!=v->retained)+(rec[66]!=v->weighted)+(rec[67]!=v->first)+(rec[68]!=v->last);
+        const uint32_t expected_previous=frame==0u||mode==2?bits(1.f):s[4+RECORD*(frame-1u)+71u];
+        uint32_t history=rec[69]!=expected_previous;history_bad+=history;
+        double prev=unpack(rec[69]),target=unpack(rec[70]),next=unpack(rec[71]);
+        REQUIRE(isfinite(prev)&&isfinite(target)&&isfinite(next));
+        double error=fmax(fabs(prev-v->previous),fmax(fabs(target-v->target),fabs(next-v->next)));
+        uint32_t sep=fabs(v->next-normal->next)>0.001,hit=sep&&fabs(next-normal->next)>0.0005;
+        separated+=sep;detected+=hit;
+        printf("HEX_FRAME name=%s frame=%u gathered=%d bins_bad=%u total=%u retained=%u weighted=%u first=%u last=%u meta_bad=%u history_bad=%u separated=%u detected=%u max_micro=%u next_micro=%u\n",
+            name,frame,!(mode==4&&frame==1u),bad,rec[64],rec[65],rec[66],rec[67],rec[68],meta_bad,history,sep,hit,(unsigned)ceil(error*1000000.0),(unsigned)floor(next*1000000.0+0.5));
+        REQUIRE(bad==0&&meta_bad==0&&history==0&&error<=0.000002&&hit==sep);
+    }
+    for(uint32_t k=0;k<BINS;k++)REQUIRE(h[k]==want[FRAMES-1].bins[k]);
+    for(uint32_t k=BINS;k<WORDS;k++)guards+=h[k]!=0x1234abcdu+k-BINS;
+    for(uint32_t k=1;k<4;k++)guards+=s[k]!=0xdead0000u+k;
+    for(uint32_t k=4+RECORD*FRAMES;k<STATE_WORDS;k++)guards+=s[k]!=0xdead0000u+k;
+    REQUIRE(s[0]==s[4+RECORD*(FRAMES-1)+71]);
+    if(mode==0)memcpy(baseline,s,STATE_WORDS*sizeof(uint32_t));
+    if(mode==5)for(uint32_t k=0;k<STATE_WORDS;k++)restoration_bad+=s[k]!=baseline[k];
+    const uint32_t rejects[]={0,3,2,3,2,0};
+    printf("HEX_CASE name=%s frames=3 bins=192 separated=%u detected=%u history_bad=%u guard_bad=%u restoration_bad=%u gather_dispatches=%d reduce_dispatches=3\n",
+        name,separated,detected,history_bad,guards,restoration_bad,mode==4?2:3);
+    REQUIRE(separated==rejects[mode]&&detected==separated&&history_bad==0&&guards==0&&restoration_bad==0);
+    vkDestroyFence(d,fence,NULL);vkFreeCommandBuffers(d,cp,1,&cb);return 0;
+}
+int main(void){
+    setvbuf(stdout,NULL,_IOLBF,0);
+    VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="RAFT authored temporal histogram exposure",.apiVersion=VK_API_VERSION_1_0};
+    VkInstanceCreateInfo ic={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
+    VkInstance inst;VK(vkCreateInstance(&ic,NULL,&inst));
+    uint32_t n=0;VK(vkEnumeratePhysicalDevices(inst,&n,NULL));REQUIRE(n>0&&n<=32);
+    VkPhysicalDevice devices[32];VK(vkEnumeratePhysicalDevices(inst,&n,devices));
+    VkPhysicalDevice physical=VK_NULL_HANDLE;uint32_t family=UINT32_MAX;
+    for(uint32_t i=0;i<n&&family==UINT32_MAX;i++){
+        uint32_t count=0;vkGetPhysicalDeviceQueueFamilyProperties(devices[i],&count,NULL);REQUIRE(count<=128);
+        VkQueueFamilyProperties props[128];vkGetPhysicalDeviceQueueFamilyProperties(devices[i],&count,props);
+        for(uint32_t j=0;j<count;j++)if(props[j].queueCount&&(props[j].queueFlags&VK_QUEUE_COMPUTE_BIT)){physical=devices[i];family=j;break;}
+    }
+    REQUIRE(physical!=VK_NULL_HANDLE&&family!=UINT32_MAX);
+    VkPhysicalDeviceProperties props;vkGetPhysicalDeviceProperties(physical,&props);
+    printf("HEX_BACKEND device=%s api=%u.%u.%u max_invocations=%u\n",props.deviceName,VK_VERSION_MAJOR(props.apiVersion),VK_VERSION_MINOR(props.apiVersion),VK_VERSION_PATCH(props.apiVersion),props.limits.maxComputeWorkGroupInvocations);
+    REQUIRE(props.limits.maxComputeWorkGroupInvocations>=256&&props.limits.maxComputeWorkGroupSize[0]>=64&&props.limits.maxComputeWorkGroupSize[1]>=16);
+    float priority=1.f;
+    VkDeviceQueueCreateInfo qc={.sType=VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,.queueFamilyIndex=family,.queueCount=1,.pQueuePriorities=&priority};
+    VkDeviceCreateInfo dc={.sType=VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,.queueCreateInfoCount=1,.pQueueCreateInfos=&qc};
+    VkDevice d;VK(vkCreateDevice(physical,&dc,NULL,&d));VkQueue q;vkGetDeviceQueue(d,family,0,&q);
+    VkPhysicalDeviceMemoryProperties mp;vkGetPhysicalDeviceMemoryProperties(physical,&mp);
+    Buffer hist={0},input={0},state={0};
+    REQUIRE(make_buffer(d,&mp,WORDS*4,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,&hist)==0);
+    REQUIRE(make_buffer(d,&mp,N*4,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,&input)==0);
+    REQUIRE(make_buffer(d,&mp,STATE_WORDS*4,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,&state)==0);
+    uint32_t *values=input.mapped;
+    for(uint32_t y=0;y<H;y++)for(uint32_t x=0;x<W;x++)values[y*W+x]=authored(x,y);
+    REQUIRE(sync_host(d,&input,0)==0);
+    VkDescriptorSetLayoutBinding bindings[3]={
+        {.binding=0,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.descriptorCount=1,.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT},
+        {.binding=1,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.descriptorCount=1,.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT},
+        {.binding=2,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.descriptorCount=1,.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT}};
+    VkDescriptorSetLayoutCreateInfo di={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,.bindingCount=3,.pBindings=bindings};
+    VkDescriptorSetLayout ds;VK(vkCreateDescriptorSetLayout(d,&di,NULL,&ds));
+    VkDescriptorPoolSize ps={.type=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.descriptorCount=3};
+    VkDescriptorPoolCreateInfo pi={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO,.maxSets=1,.poolSizeCount=1,.pPoolSizes=&ps};
+    VkDescriptorPool pool;VK(vkCreateDescriptorPool(d,&pi,NULL,&pool));
+    VkDescriptorSetAllocateInfo da={.sType=VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO,.descriptorPool=pool,.descriptorSetCount=1,.pSetLayouts=&ds};
+    VkDescriptorSet set;VK(vkAllocateDescriptorSets(d,&da,&set));
+    VkDescriptorBufferInfo infos[3]={{.buffer=hist.buffer,.range=WORDS*4},{.buffer=input.buffer,.range=N*4},{.buffer=state.buffer,.range=STATE_WORDS*4}};
+    VkWriteDescriptorSet writes[3]={0};
+    for(uint32_t i=0;i<3;i++)writes[i]=(VkWriteDescriptorSet){.sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET,.dstSet=set,.dstBinding=i,.descriptorCount=1,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.pBufferInfo=&infos[i]};
+    vkUpdateDescriptorSets(d,3,writes,0,NULL);
+    VkPushConstantRange pr={.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT,.offset=0,.size=20};
+    VkPipelineLayoutCreateInfo li={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,.setLayoutCount=1,.pSetLayouts=&ds,.pushConstantRangeCount=1,.pPushConstantRanges=&pr};
+    VkPipelineLayout layout;VK(vkCreatePipelineLayout(d,&li,NULL,&layout));
+    VkShaderModule m1,m2,m3;VkPipeline p1,p2,p3;
+    REQUIRE(pipeline(d,layout,hist_clear,sizeof(hist_clear),&m1,&p1)==0);
+    REQUIRE(pipeline(d,layout,hist_gather,sizeof(hist_gather),&m2,&p2)==0);
+    REQUIRE(pipeline(d,layout,hist_reduce,sizeof(hist_reduce),&m3,&p3)==0);
+    VkCommandPoolCreateInfo ci={.sType=VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,.queueFamilyIndex=family};
+    VkCommandPool cp;VK(vkCreateCommandPool(d,&ci,NULL,&cp));
+    const char *cases[]={"normal","no_trim","reset_history","swapped_rates","stale_histogram","restored"};
+    uint32_t baseline[STATE_WORDS]={0};
+    for(int k=0;k<CASES;k++)REQUIRE(execute(d,q,cp,layout,set,p1,p2,p3,&hist,&input,&state,cases[k],k,baseline)==0);
+    vkDestroyCommandPool(d,cp,NULL);vkDestroyPipeline(d,p3,NULL);vkDestroyPipeline(d,p2,NULL);vkDestroyPipeline(d,p1,NULL);
+    vkDestroyShaderModule(d,m3,NULL);vkDestroyShaderModule(d,m2,NULL);vkDestroyShaderModule(d,m1,NULL);vkDestroyPipelineLayout(d,layout,NULL);
+    vkDestroyDescriptorPool(d,pool,NULL);vkDestroyDescriptorSetLayout(d,ds,NULL);
+    free_buffer(d,&state);free_buffer(d,&input);free_buffer(d,&hist);vkDestroyDevice(d,NULL);vkDestroyInstance(inst,NULL);
+    puts("HEX_PASS cases=6 frames=18 bins=1152 gathered_samples=5491 clear_dispatches=17 gather_dispatches=17 reduce_dispatches=18 restored_words=224 gpu_history=true");
+    return 0;
+}

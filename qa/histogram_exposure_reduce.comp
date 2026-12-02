@@ -1,0 +1,26 @@
+#version 450
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=0) readonly buffer Histogram {uint bins[64];uint tail[4];} h;
+layout(std430,set=0,binding=2) buffer State {uint words[224];} s;
+layout(push_constant) uniform Params {uint width;uint height;uint shift;uint mode;uint frame;} p;
+void main(){
+    uint base=4u+72u*p.frame,total=0u;
+    for(uint k=0u;k<64u;k++){uint n=h.bins[k];s.words[base+k]=n;total+=n;}
+    uint trim=p.mode==1u?0u:total/10u,upper=total-trim;
+    uint prefix=0u,retained=0u,weighted=0u,first=64u,last=0u;
+    for(uint k=0u;k<64u;k++){
+        uint next=prefix+h.bins[k],lo=max(prefix,trim),hi=min(next,upper);
+        uint count=hi>lo?hi-lo:0u;
+        if(count!=0u){first=min(first,k);last=k;retained+=count;weighted+=count*(k+1u);}
+        prefix=next;
+    }
+    float previous=p.mode==2u?1.0:uintBitsToFloat(s.words[0]);
+    float target=weighted==0u?4.0:clamp(16.0*float(retained)/float(weighted),0.25,4.0);
+    float rate=target>previous?0.25:0.5;
+    if(p.mode==3u)rate=0.75-rate;
+    float adapted=mix(previous,target,rate);
+    s.words[base+64u]=total;s.words[base+65u]=retained;s.words[base+66u]=weighted;
+    s.words[base+67u]=first;s.words[base+68u]=last;
+    s.words[base+69u]=floatBitsToUint(previous);s.words[base+70u]=floatBitsToUint(target);s.words[base+71u]=floatBitsToUint(adapted);
+    s.words[0]=floatBitsToUint(adapted);
+}

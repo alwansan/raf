@@ -310,3 +310,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46863781512/job143399644276](https://github.com/alwansan/raf/actions/runs/46863781512/job/143399644276) FAILURE before guest،5 shader identity pins passed،5 C compile errors due to `VK` macro shadowing `Raster *r`،Smoke7/7. Not Vulkan rendering failure.
 - Rename macro-local status only; exact reverse substitution verified. Local C11 mock old rejected5/5, corrected compiled/executed both success and failure (5 calls each, single evaluation), full Android compilation/raster pending. No acceptance/shader/workflow changes or original game claim.
+
+
+## HDR raster output PASS وtemporal histogram exposure
+
+- [46865205439/job143404637094](https://github.com/alwansan/raf/actions/runs/46865205439/job/143404637094) SUCCESS:28/28 cases،1792 pixels،28 draws،128 target parity/256 restored،max_error0 UNORM/1 SRGB،Smoke7/7،5 shader pins. Prior compile failure preserved.
+- New authored GPU temporal exposure: exact pinned clear/gather producer،partial-bucket trimmed ranks،three-frame persistent state،no-trim/reset/rate/stale/restored controls،JS independent reference verified،6 sequences/18 frames/1152 bin observations/5491 gathered samples planned. C/GLSL/Android pending؛ not original EyeAdaptation or phone proof.
