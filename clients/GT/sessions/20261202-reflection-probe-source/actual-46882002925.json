@@ -1,0 +1,357 @@
+{
+  "status": "PASS_REMAINING_REFLECTION_PROBE_SOURCE_OBSERVATION",
+  "run": 46882002925,
+  "job": 143463220666,
+  "head": "96f8193a3ec210933296287bc4c11f8c4a39be8e",
+  "plan_run": 46882002895,
+  "runner_run": 46882002964,
+  "code_pins_verified": 30,
+  "controls_passed": 8,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_82_owner_probe_population_proven": true,
+    "asset_decoded_probes": 1,
+    "asset_owners_observed": 42,
+    "asset_owners_selected": 42,
+    "asset_owners_unchanged": 42,
+    "asset_owners_verified": 42,
+    "asset_owners_with_probes": 1,
+    "asset_probe_headers": 1,
+    "combined_distinct_owner_observations": 82,
+    "combined_probe_headers_observed": 4,
+    "device_pixels_proven": false,
+    "early_schema_recheck_passed": true,
+    "external_texture_identity_verified": false,
+    "full_scene_provider_closure_proven": false,
+    "historical_four_probe_count_matched": true,
+    "prior_scene_owners_verified": 40,
+    "prior_scene_probe_headers": 3,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "PASS_REMAINING_REFLECTION_PROBE_SOURCE_OBSERVATION"
+  },
+  "nonempty_or_failed_owners": {
+    "level0": {
+      "decoded_probes": 2,
+      "external_provider_reference_counts": {},
+      "field_schema_states": {
+        "m_BackGroundColor": {
+          "schema_known": 2
+        },
+        "m_BlendDistance": {
+          "schema_known": 2
+        },
+        "m_BoxOffset": {
+          "schema_known": 2
+        },
+        "m_BoxProjection": {
+          "schema_known": 2
+        },
+        "m_BoxSize": {
+          "schema_known": 2
+        },
+        "m_ClearFlags": {
+          "schema_known": 2
+        },
+        "m_CullingMask": {
+          "schema_unknown": 2
+        },
+        "m_Enabled": {
+          "schema_known": 2
+        },
+        "m_FarClip": {
+          "schema_known": 2
+        },
+        "m_HDR": {
+          "schema_known": 2
+        },
+        "m_Importance": {
+          "schema_known": 2
+        },
+        "m_Intensity": {
+          "absent": 2
+        },
+        "m_Mode": {
+          "schema_known": 2
+        },
+        "m_NearClip": {
+          "schema_known": 2
+        },
+        "m_RefreshMode": {
+          "schema_known": 2
+        },
+        "m_RenderDynamicObjects": {
+          "schema_known": 2
+        },
+        "m_Resolution": {
+          "schema_known": 2
+        },
+        "m_ShadowDistance": {
+          "schema_known": 2
+        },
+        "m_TimeSlicingMode": {
+          "schema_known": 2
+        },
+        "m_Type": {
+          "schema_known": 2
+        },
+        "m_UseOcclusionCulling": {
+          "schema_known": 2
+        }
+      },
+      "owner_bindings": {
+        "reciprocal_local_gameobject": 2
+      },
+      "prior_scene_observation_retained": true,
+      "probe_headers": 2,
+      "schema_extension": {
+        "culling_mask_shapes": {
+          "layer_mask_bits_uint32": 2
+        },
+        "decoded_probes": 2,
+        "intensity_field_cooccurrence": {
+          "absent__schema_known": 2
+        },
+        "intensity_field_states": {
+          "absent": 2
+        },
+        "intensity_multiplier_field_states": {
+          "schema_known": 2
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_binding_states": {
+        "m_BakedTexture": {
+          "null": 2
+        },
+        "m_CustomBakedTexture": {
+          "null": 2
+        },
+        "m_RealtimeTexture": {
+          "absent": 2
+        }
+      }
+    },
+    "level1": {
+      "decoded_probes": 1,
+      "external_provider_reference_counts": {},
+      "field_schema_states": {
+        "m_BackGroundColor": {
+          "schema_known": 1
+        },
+        "m_BlendDistance": {
+          "schema_known": 1
+        },
+        "m_BoxOffset": {
+          "schema_known": 1
+        },
+        "m_BoxProjection": {
+          "schema_known": 1
+        },
+        "m_BoxSize": {
+          "schema_known": 1
+        },
+        "m_ClearFlags": {
+          "schema_known": 1
+        },
+        "m_CullingMask": {
+          "schema_unknown": 1
+        },
+        "m_Enabled": {
+          "schema_known": 1
+        },
+        "m_FarClip": {
+          "schema_known": 1
+        },
+        "m_HDR": {
+          "schema_known": 1
+        },
+        "m_Importance": {
+          "schema_known": 1
+        },
+        "m_Intensity": {
+          "absent": 1
+        },
+        "m_Mode": {
+          "schema_known": 1
+        },
+        "m_NearClip": {
+          "schema_known": 1
+        },
+        "m_RefreshMode": {
+          "schema_known": 1
+        },
+        "m_RenderDynamicObjects": {
+          "schema_known": 1
+        },
+        "m_Resolution": {
+          "schema_known": 1
+        },
+        "m_ShadowDistance": {
+          "schema_known": 1
+        },
+        "m_TimeSlicingMode": {
+          "schema_known": 1
+        },
+        "m_Type": {
+          "schema_known": 1
+        },
+        "m_UseOcclusionCulling": {
+          "schema_known": 1
+        }
+      },
+      "owner_bindings": {
+        "reciprocal_local_gameobject": 1
+      },
+      "prior_scene_observation_retained": true,
+      "probe_headers": 1,
+      "schema_extension": {
+        "culling_mask_shapes": {
+          "layer_mask_bits_uint32": 1
+        },
+        "decoded_probes": 1,
+        "intensity_field_cooccurrence": {
+          "absent__schema_known": 1
+        },
+        "intensity_field_states": {
+          "absent": 1
+        },
+        "intensity_multiplier_field_states": {
+          "schema_known": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_binding_states": {
+        "m_BakedTexture": {
+          "null": 1
+        },
+        "m_CustomBakedTexture": {
+          "null": 1
+        },
+        "m_RealtimeTexture": {
+          "absent": 1
+        }
+      }
+    },
+    "sharedassets0.assets": {
+      "decoded_probes": 1,
+      "external_provider_reference_counts": {},
+      "field_schema_states": {
+        "m_BackGroundColor": {
+          "schema_known": 1
+        },
+        "m_BlendDistance": {
+          "schema_known": 1
+        },
+        "m_BoxOffset": {
+          "schema_known": 1
+        },
+        "m_BoxProjection": {
+          "schema_known": 1
+        },
+        "m_BoxSize": {
+          "schema_known": 1
+        },
+        "m_ClearFlags": {
+          "schema_known": 1
+        },
+        "m_CullingMask": {
+          "schema_unknown": 1
+        },
+        "m_Enabled": {
+          "schema_known": 1
+        },
+        "m_FarClip": {
+          "schema_known": 1
+        },
+        "m_HDR": {
+          "schema_known": 1
+        },
+        "m_Importance": {
+          "schema_known": 1
+        },
+        "m_Intensity": {
+          "absent": 1
+        },
+        "m_Mode": {
+          "schema_known": 1
+        },
+        "m_NearClip": {
+          "schema_known": 1
+        },
+        "m_RefreshMode": {
+          "schema_known": 1
+        },
+        "m_RenderDynamicObjects": {
+          "schema_known": 1
+        },
+        "m_Resolution": {
+          "schema_known": 1
+        },
+        "m_ShadowDistance": {
+          "schema_known": 1
+        },
+        "m_TimeSlicingMode": {
+          "schema_known": 1
+        },
+        "m_Type": {
+          "schema_known": 1
+        },
+        "m_UseOcclusionCulling": {
+          "schema_known": 1
+        }
+      },
+      "owner_bindings": {
+        "reciprocal_local_gameobject": 1
+      },
+      "probe_headers": 1,
+      "schema_extension": {
+        "culling_mask_shapes": {
+          "layer_mask_bits_uint32": 1
+        },
+        "decoded_probes": 1,
+        "intensity_field_cooccurrence": {
+          "absent__schema_known": 1
+        },
+        "intensity_field_states": {
+          "absent": 1
+        },
+        "intensity_multiplier_field_states": {
+          "schema_known": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "texture_binding_states": {
+        "m_BakedTexture": {
+          "null": 1
+        },
+        "m_CustomBakedTexture": {
+          "null": 1
+        },
+        "m_RealtimeTexture": {
+          "absent": 1
+        }
+      }
+    }
+  },
+  "prior_receipt": "clients/GT/sessions/20261202-reflection-probe-source/actual-46878637354.json",
+  "correction_receipt": "clients/GT/sessions/20261202-reflection-probe-source/remaining-cli-correction-46880253241.json",
+  "artifact": {
+    "id": 15601369258,
+    "provider_digest": "sha256:d0506f92b5ed6669d7da93766645b2079478469cd28d0bf68a1704f3fad1a6cb",
+    "independently_downloaded": false
+  },
+  "same_export_mapping_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

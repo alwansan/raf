@@ -1,0 +1,37 @@
+{
+  "status": "PREPARED_REFLECTION_PROBE_FIELD_CONTRACT_SOURCE_FREE_TESTS_PASS",
+  "base_head": "96f8193a3ec210933296287bc4c11f8c4a39be8e",
+  "prior_receipt": "clients/GT/sessions/20261202-reflection-probe-source/actual-46882002925.json",
+  "prior_receipt_blob": "e54142b818b828c74633f335d6584fbf1e455f44",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "distinct_source_owners": 82,
+  "probe_population": {
+    "level0": 2,
+    "level1": 1,
+    "sharedassets0.assets": 1
+  },
+  "planned_probe_fields_per_object": 25,
+  "planned_field_observations": 100,
+  "per_probe_contract": {
+    "value_fields": 21,
+    "absent_fields": 2,
+    "null_pointer_fields": 2
+  },
+  "local_source_free_controls_passed": 8,
+  "local_tests_command": "python3 -B -m unittest discover -s tools/gt_reflection_probe_export_contract -p test_contract.py -v",
+  "code_blobs": {
+    "tools/gt_reflection_probe_export_contract/contract.py": "57c831fbbdb0f35a8593dea944c8e17b6fc566c0",
+    "tools/gt_reflection_probe_export_contract/test_contract.py": "d2bd7d86c065fec4b8014495de6199fcf0d3ec5c"
+  },
+  "strict_mask_shape": "m_Bits uint32 only; alternative schemas unknown until observed",
+  "intensity_fields_not_aliased": true,
+  "absence_not_null": true,
+  "report_no_values": true,
+  "selected_next_context": "Consider previously verified early export 15-provider context containing all three observed probe owners; no dependency closure claim. Before any actual export, require a separate bounded class215 and reciprocal class1 same-instance trace, unique typed YAML documents, immutable source rehash and exact admitted export schemas.",
+  "actual_export": false,
+  "same_export_mapping_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
