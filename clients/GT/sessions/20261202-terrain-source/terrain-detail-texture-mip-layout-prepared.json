@@ -1,0 +1,76 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_TEXTURE_MIP_LAYOUT_CI_PENDING",
+  "starting_head": "971e75c354d0253e29485f271af2b5788fb1e508",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-mip-layout.yml",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_workflow_template_blob": "e8e9d49c956051484479c0794099a952d4c4f5ab",
+  "retained_plan_guard": {
+    "head": "971e75c354d0253e29485f271af2b5788fb1e508",
+    "run": 46967933348,
+    "job": 143774086887,
+    "conclusion": "success",
+    "tests_passed": 11
+  },
+  "new_pins": [
+    {
+      "path": "tools/gt_terrain_detail_mip_layout/layout.py",
+      "sha": "a551b4158442c1e194bee63fd86fa846db5bfe4e"
+    },
+    {
+      "path": "tools/gt_terrain_detail_mip_layout/test_layout.py",
+      "sha": "e8aef3e395d39936997361ba35af16957453b497"
+    },
+    {
+      "path": "tools/gt_terrain_detail_mip_layout/audit.py",
+      "sha": "943a543a53500ee7703e732481273ac5927ca7b7"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-inline-snapshot-actual-46966245503.json",
+      "sha": "871e50d081e89c6054c641cf2df74ed32a2df22a"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-same-instance-comparison-next-scope.json",
+      "sha": "1c8dc628c496112db3782fdf9025e43d1fd33b5d"
+    },
+    {
+      "path": "tools/gt_top_engine_cohort_payload/mip_census.py",
+      "sha": "3f7294e303457685a84050ffffcd7b2a2a9d64bc"
+    }
+  ],
+  "planned_authored_and_receipt_pins": 72,
+  "planned_public_pins": 10,
+  "additional_public_pins": [
+    {
+      "path": "Source/AssetRipper.SourceGenerated.Extensions/TextureFormatExtensions.cs",
+      "sha": "6ec5e12240e0b6bfd70798e6fc190b8de4e46caf"
+    },
+    {
+      "path": "Source/AssetRipper.SourceGenerated.Extensions/Texture2DExtensions.cs",
+      "sha": "7f38e5d9f53f27117053d0f12aff389cd1dcdd44"
+    }
+  ],
+  "local_tests": {
+    "command": "python -B -m unittest -v",
+    "passed": 5,
+    "failed": 0,
+    "tested_layout_and_tests_blobs_match": true,
+    "scope": "Synthetic odd dimensions, BC1/BC3 minimum blocks, unknown/stripped descriptors, wrong extent, private digest consistency and aggregate partition. Original reader/orchestration not locally executed."
+  },
+  "planned_source": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "additional_split_parts": 3,
+    "distinct_texture_candidates": 13,
+    "weighted_links": 196,
+    "streams_admitted": 0
+  },
+  "limitations": "Uses pinned retained BC1/BC3 layout function and independently verifies contiguous minimum-block extent, dimensions, image count, complete byte consumption and private per-level SHA256. Unsupported formats remain partial; absent stripped-mip field counted separately. Candidate color/normal routes are not actual exporter route proof. No decoded pixels, independent native mip order proof, export or production parity. No original execution observed.",
+  "actual_format_layout_verified": false,
+  "actual_export": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
