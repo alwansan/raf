@@ -1,0 +1,63 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_TEXTURE_STORAGE_DESCRIPTORS_CI_PENDING",
+  "starting_head": "38ac637eabcfd6d17350cb993454f88b2b443b3c",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-texture-descriptors.yml",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_workflow_template_blob": "e90aaef6696e069f0d336bb1b1654f72bd525488",
+  "retained_plan_guard": {
+    "head": "38ac637eabcfd6d17350cb993454f88b2b443b3c",
+    "run": 46960343197,
+    "job": 143746255958,
+    "conclusion": "success",
+    "tests_passed": 11
+  },
+  "new_pins": [
+    {
+      "path": "tools/gt_terrain_detail_texture_descriptors/audit.py",
+      "sha": "64550db98ee087edccffe80337477182b3f3a4ce"
+    },
+    {
+      "path": "tools/gt_terrain_detail_texture_descriptors/test_audit.py",
+      "sha": "24bb58eef25aa1f6e97d47117573ebecf9f0e381"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-actual-46956801616.json",
+      "sha": "d583e74cd06c2a3260192f5d62c5f9df4c3a6909"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptor-next-scope.json",
+      "sha": "a8f4896b3f1491125def75283f5f2453cc4c974c"
+    },
+    {
+      "path": "tools/gt_terrain_texture_stream/audit.py",
+      "sha": "a08fc8b6765e27a66f907192487153072f878047"
+    }
+  ],
+  "planned_authored_and_receipt_pins": 61,
+  "planned_public_pins": 3,
+  "local_tests": {
+    "command": "python -B -m unittest -v",
+    "passed": 5,
+    "failed": 0,
+    "tested_blobs_match": true,
+    "scope": "Synthetic storage classification, mixed inline/stream, invalid extent/path, weighted partition, private target identity and no leakage. No original source or reader integration run locally."
+  },
+  "planned_source": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "additional_split_parts": 3,
+    "distinct_texture_candidates": 13,
+    "weighted_links": 196,
+    "streams_admitted": 0
+  },
+  "limitations": "New code classifies storage from strictly read Texture2D typetrees; inline bytes can be observed by reader, no image decoding or payload equivalence. All candidate paths constrained to authenticated manifest basenames. No stream files staged or read. Descriptor state success means strict reader coverage, not proof that descriptors are valid or independently resolved external identity. No original execution yet.",
+  "actual_descriptor_read": false,
+  "stream_payload_read": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
