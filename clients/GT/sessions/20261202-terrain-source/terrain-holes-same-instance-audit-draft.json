@@ -1,0 +1,49 @@
+{
+  "status": "PREPARED_SAME_INSTANCE_HOLES_AUDIT_SYNTHETIC_AGGREGATE_PASS",
+  "starting_head": "a29503e7102353e67d78acd8d43ad2c986334406",
+  "prior_layer_receipt": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-layer-links-actual-46937112841.json",
+    "blob": "e258bf3081ba298a18b79ad2c49fa1260cb77391",
+    "run": 46937112841
+  },
+  "retained_comparator": {
+    "path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/holes.py",
+    "blob": "20c2e673d96b9c048de59dbf708fe5348b91c318"
+  },
+  "tested_files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/audit.py",
+      "blob": "3b70e8d20ccf47c24fc971e5dc8965a870caf9db"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/test_audit.py",
+      "blob": "4e41d43d4ed857d75e81fc577762ac1745d83a20"
+    }
+  ],
+  "expected_scope": {
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "terrain_documents": 33,
+    "field_observations": 66,
+    "stream_providers_admitted": 0
+  },
+  "local_test": {
+    "command": "python -m unittest -v test_audit",
+    "test_methods_passed": 5,
+    "partition_mutations_rejected": 12,
+    "missing_document_count_rejection": 1,
+    "synthetic_native_field_cases": 7,
+    "exact_tested_blob_identity_verified": true
+  },
+  "limitations": "Only compare_native and summarize executed using synthetic documents. Source model, actual export trace, prior plan loader and original/source fingerprint calls are not runtime-tested in this session. No actual source input admitted. Reader representations must match prior 33 empty reader arrays for each field; unknown representations are rejected.",
+  "next": "Integrate only into an admitted disposable same-instance native class156 comparison with exact 32 owners, unchanged pre/post checks, and no repeated height/alpha/layer payload comparator. Existing pending CI runs have not been observed; no duplicate workflow or new source checkout in this commit.",
+  "workflow_modified": false,
+  "actual_export": false,
+  "original_source_read": false,
+  "holes_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
