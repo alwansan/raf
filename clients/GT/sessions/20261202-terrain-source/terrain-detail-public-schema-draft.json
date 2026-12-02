@@ -1,0 +1,45 @@
+{
+  "status": "PREPARED_PUBLIC_DETAIL_PROTOTYPE_SCHEMA_DRAFT_SYNTHETIC_MATRIX_CONTROLS_PASS",
+  "starting_head": "56e8a612eeaa99263d144969cac89d9adff7218e",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "unity_version": "2021.3.45f2",
+  "native_class": 156,
+  "prior_scope_receipt": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json",
+    "blob": "238cf0ba25aa840e36b75fb8619b2221b6773c3c",
+    "nonempty_terrain_objects": 27,
+    "empty_terrain_objects": 6
+  },
+  "prior_public_schema_receipt": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json",
+    "blob": "eebf7be6f38fcff0a71f61cd555215e267c19b8d"
+  },
+  "public_reference": {
+    "repo": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "verified_blobs": {
+      "Source/AssetRipper.Assets/Traversal/AssetWalker.cs": "1cd5e4a9d58df0d23f283cab23ae5cf04c506e76",
+      "Source/AssetRipper.Assets/Generics/AssetList.cs": "b34eab6eededc99fb25676e15b3743c06a1c0712",
+      "Source/AssetRipper.Assets/Generics/AccessListBase.cs": "bcbd2007f5503a1483228b636bc06631d472133f",
+      "Source/AssetRipper.Assets/IUnityAssetBase.cs": "76a0ddfce1b0b3f4510400936cdf572054af6d51"
+    }
+  },
+  "matrix_validator_controls": {
+    "positive_controls": 2,
+    "negative_controls_rejected": 20
+  },
+  "control_scope": "Independent JavaScript synthetic schema-matrix validator executed in this session; no real generated schema output available. Field names in controls are deliberately fictional.",
+  "csharp_compile_observed": false,
+  "csharp_traversal_observed": false,
+  "limitations": "Local environment has no dotnet compiler. Generic list runtime type and element walker behavior are not verified. This is a draft, not an actual schema result; no claim of original field identities or payload parity. Fail closed on unfamiliar list runtime type, duplicate/unknown traversal shapes, noncanonical synthetic pointer, or missing required coverage.",
+  "next": "Run the public-only draft in an admitted .NET 9 environment against pinned public dependency commit, require both one-element editor and release walks and the independent matrix validator. Only after this result and ordered-layer actual evidence, scope original detail entries and exact dependency owners; no payload export before scope is established.",
+  "workflow_modified": false,
+  "original_source_read": false,
+  "actual_export": false,
+  "detail_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "Unity_import_verified": false,
+  "device": false,
+  "XAPK": false
+}
