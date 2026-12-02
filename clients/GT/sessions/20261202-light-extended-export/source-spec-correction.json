@@ -1,0 +1,80 @@
+{
+  "status": "SOURCE_SPEC_ARGUMENT_CORRECTION_PREPARED_CI_PENDING",
+  "head": "531096d7f7d12e62a9832b1e9a558338ffe54638",
+  "failed_run": 46834610931,
+  "failed_job": 143299850528,
+  "plan_run": 46834611419,
+  "runner_run": 46834610859,
+  "controls_passed": 10,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "split_parts_verified": 3,
+    "split_tree_verified": true,
+    "verified_bytes": 165652924,
+    "verified_files": 8
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 414076,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_extended": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_shadow_pixels_verified": false,
+    "full_scene_provider_closure_proven": false,
+    "nonnull_cookie_identity_verified": false,
+    "original_identifiers_or_values_exported": false,
+    "phase": "source",
+    "reason": "Other",
+    "scope": "levels35/36; 16 extended scalar fields and cookie null-state; no original values or IDs published",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_shadow_population_is_serialized_only": true,
+    "status": "INCONCLUSIVE"
+  },
+  "artifact": {
+    "id": 15580569370,
+    "name": "gt-light-extended-safe-aggregate",
+    "provider_reported_digest": "sha256:a3415b575c1168bd6d14b9bc9364ea2021abca6b08d5dfa72d7a0678a7a75b4d",
+    "downloaded_and_rehashed": false
+  },
+  "diagnosis": {
+    "original_call": "cohort.source_model(list(env.file.objects.values()))",
+    "required_signature": "source_model(objects, spec)",
+    "signature_source_blob": "97f8c1b8252ae75b951a71aca418a887de88b6c9",
+    "known_static_defect": "required scene spec argument omitted; deterministic TypeError if call reached",
+    "actual_exception_class_not_observed": true,
+    "local_scope": "authored stub with verified required signature and exact call shape",
+    "old_call_missing_spec_typeerror_reproduced": true,
+    "corrected_call_forwards_spec": true
+  },
+  "correction": {
+    "old_audit": "6e3d4c2f54a6aa839027169f55bf9a2a0fcbef85",
+    "new_audit": "692d070d1c3f99875f070ee3ab45a9756d6e5782",
+    "old_tests": "9f26c87e88ea90487d8d5b5895234eecb3ff3239",
+    "new_tests": "ce83db87f8a03b81617ee40598be2b08fd9a3dda",
+    "old_workflow": "ca479934c60553916f218d5c93c931b91559275b",
+    "new_workflow": "da1d79ba091f3ec709a5188dffa8142f8069ecc3",
+    "scope": "forward exact scene spec via load_source_scene; require full typed rows; add fixed phases and fixed TypeError category; no raw exception text; two new authored regression methods, not executed locally",
+    "comparison_functions_unchanged": true,
+    "source_pins_unchanged": true,
+    "workflow_only_two_hash_pins_updated": true,
+    "planned_controls": 12,
+    "corrected_full_suite_run": false
+  },
+  "retained": {
+    "combined_same_export_hierarchies": 199,
+    "historical_level30_extended_lights": 107,
+    "actual_new_extended_field_observations": 0,
+    "full_scene_provider_closure_proven": false,
+    "all_gates_open": true,
+    "Unity": false,
+    "device": false,
+    "XAPK": false
+  }
+}

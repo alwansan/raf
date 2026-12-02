@@ -80,3 +80,30 @@ class ExtendedLightTest(unittest.TestCase):
         stats=a.result_for([dict(fields=rows,cookie=cookie,effective_active=True)])
         self.assertEqual(a.status_for(stats),a.OBSERVED)
         self.assertEqual(stats["fields"]["shadow_type"]["unknown"],1)
+
+    def test_source_scene_load_for_both_pinned_specs(self):
+        from types import SimpleNamespace
+        from tools.gt_light_extended_export import audit as a
+        from tools.gt_light_two_scene_export import audit as cohort
+        from tools.gt_light_two_scene_export.test_audit import cohort as authored
+        for scene,spec in cohort.SPECS.items():
+            with self.subTest(scene=scene):
+                objects=authored(spec)
+                env=SimpleNamespace(file=SimpleNamespace(objects={o.path_id:o for o in objects}))
+                model,rows=a.load_source_scene(env,spec)
+                self.assertEqual(len(rows),spec["lights"])
+                self.assertEqual(set(rows),{i for i,r in model.items() if r["class"]==108})
+                self.assertTrue(all(isinstance(d,dict) for d in rows.values()))
+    def test_source_scene_rejects_wrong_spec_and_missing_body(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from tools.gt_light_extended_export import audit as a
+        from tools.gt_light_two_scene_export import audit as cohort
+        from tools.gt_light_two_scene_export.test_audit import cohort as authored
+        spec=cohort.SPECS["level35"]
+        objects=authored(spec)
+        env=SimpleNamespace(file=SimpleNamespace(objects={o.path_id:o for o in objects}))
+        with self.assertRaises(a.same.Rejected):
+            a.load_source_scene(env,cohort.SPECS["level36"])
+        with patch.object(a,"tree",return_value=None),self.assertRaisesRegex(a.same.Rejected,"extended_source_rows"):
+            a.load_source_scene(env,spec)

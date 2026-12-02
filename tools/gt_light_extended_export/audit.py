@@ -89,6 +89,12 @@ def result_for(cases):
 def status_for(stats):
     return PASS if stats["required_source_export_equal"]==stats["required_source_export_expected"] and stats["all_source_export_drift"]==0 else OBSERVED
 
+def load_source_scene(env,spec):
+    model=cohort.source_model(list(env.file.objects.values()),spec)
+    rows={i:tree(env.file.objects[i]) for i,r in model.items() if r["class"]==108}
+    require(len(rows)==spec["lights"] and all(isinstance(d,dict) for d in rows.values()),"extended_source_rows")
+    return model,rows
+
 def run(a):
     import UnityPy
     result=dict(status="INCONCLUSIVE",scope=SCOPE,source_commit=cohort.ZIP2_SHA,
@@ -98,14 +104,19 @@ def run(a):
                 original_identifiers_or_values_exported=False,full_scene_provider_closure_proven=False)
     phase="source"
     try:
-        previous=history();contract_history();cohort.history();cohort.verify_staged(a.source)
+        previous=history()
+        phase="extended_contract_history"
+        contract_history()
+        phase="source_population_history"
+        cohort.history()
+        phase="staged_source_verify"
+        cohort.verify_staged(a.source)
+        phase="source_scene_model_and_rows"
         models={};source_rows={}
         with open(os.devnull,"w") as quiet,redirect_stdout(quiet),redirect_stderr(quiet):
             for scene,spec in cohort.SPECS.items():
                 env=UnityPy.load(str(a.source/"Raft_Data"/scene))
-                model=cohort.source_model(list(env.file.objects.values()))
-                models[scene]=model
-                source_rows[scene]={i:tree(env.file.objects[i]) for i,r in model.items() if r["class"]==108}
+                models[scene],source_rows[scene]=load_source_scene(env,spec)
         phase="same_instance_extended_fields"
         trace,w1,b02=[same.read_trace(p) for p in (a.trace,a.w1,a.b02)]
         groups=cohort.partition(trace)
@@ -135,7 +146,7 @@ def run(a):
                       optional_unknown_not_admitted=True)
     except Exception as exc:
         result.update(phase=phase,reason=type(exc).__name__ if type(exc).__name__ in
-                      {"Rejected","Unresolved","AuditError","ValueError","OSError","FileNotFoundError","KeyError"} else "Other")
+                      {"Rejected","Unresolved","AuditError","ValueError","OSError","FileNotFoundError","KeyError","TypeError"} else "Other")
     a.output.write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
     print("GT_LIGHT_EXTENDED_EXPORT "+json.dumps(result,sort_keys=True,separators=(",",":")))
     return 0 if result["status"]==PASS else 2

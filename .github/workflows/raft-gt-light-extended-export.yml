@@ -70,9 +70,9 @@ jobs:
           test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
           test "$(git hash-object clients/GT/sessions/20261202-next-light-hierarchy/actual-46817824183.json)" = 503eefb09c049bd11cdf382e24063deefa9da25c
           test "$(git hash-object tools/gt_light_shadow_settings/audit.py)" = 51a8ebced89109039d92693bce4508677deb1be9
-          test "$(git hash-object tools/gt_light_extended_export/audit.py)" = 6e3d4c2f54a6aa839027169f55bf9a2a0fcbef85
+          test "$(git hash-object tools/gt_light_extended_export/audit.py)" = 692d070d1c3f99875f070ee3ab45a9756d6e5782
           test "$(git hash-object tools/gt_light_extended_export/contract.py)" = eb441d381ba4e2c94463e3d8e6551232a828864d
-          test "$(git hash-object tools/gt_light_extended_export/test_audit.py)" = 9f26c87e88ea90487d8d5b5895234eecb3ff3239
+          test "$(git hash-object tools/gt_light_extended_export/test_audit.py)" = ce83db87f8a03b81617ee40598be2b08fd9a3dda
           test "$(git hash-object clients/GT/sessions/20261202-light-two-scene-export/actual-46825465399.json)" = 80c75b95f8624d06ecd48bcbb58ea79741a6c0ce
           mkdir "$RUNNER_TEMP/gt-extended-light-safe" "$RUNNER_TEMP/gt-extended-light-private"
           python3 -m venv "$RUNNER_TEMP/gt-extended-light-py"
