@@ -218,7 +218,10 @@ def restore(project, backup, shaders, includes, license, *, shader_prefix="TextM
             saved = backup / target.relative_to(assets)
             saved.parent.mkdir(parents=True, exist_ok=True)
             saved.write_bytes(original)
-            Path(str(saved) + '.meta').write_bytes(meta_bytes)
+            saved_meta = Path(str(saved) + '.meta')
+            saved_meta.write_bytes(meta_bytes)
+            if saved.read_bytes() != original or saved_meta.read_bytes() != meta_bytes:
+                raise OSError('Vendor shader backup byte verification failed')
     except BaseException:
         shutil.rmtree(backup)
         raise
@@ -239,6 +242,8 @@ def restore(project, backup, shaders, includes, license, *, shader_prefix="TextM
             with destination.open('xb') as stream:
                 created.append(destination)
                 stream.write(content)
+            if destination.read_bytes() != content:
+                raise OSError('Vendor shader dependency byte verification failed')
 
         for target, source, original, meta, meta_bytes in plan:
             _require_safe_vendor_asset_path(assets, target)
@@ -247,7 +252,9 @@ def restore(project, backup, shaders, includes, license, *, shader_prefix="TextM
                 raise ValueError('Original exported vendor shader or metadata changed after backup')
             # Record before the write: even a failed write may truncate bytes.
             replaced.append((target, original))
-            target.write_text(source, encoding='utf-8')
+            target.write_text(source, encoding='utf-8', newline='')
+            if target.read_bytes() != source.encode('utf-8'):
+                raise OSError('Vendor shader byte verification failed')
             if meta.read_bytes() != meta_bytes:
                 raise ValueError('Original TMP shader GUID metadata changed')
     except BaseException:
@@ -256,6 +263,8 @@ def restore(project, backup, shaders, includes, license, *, shader_prefix="TextM
             try:
                 _require_safe_vendor_asset_path(assets, target)
                 target.write_bytes(original)
+                if target.read_bytes() != original:
+                    raise OSError('Vendor shader rollback byte verification failed')
             except BaseException:
                 rollback_failed = True
         for destination in reversed(created):

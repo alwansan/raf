@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "status": "SOURCE_CORRECTION_LOCAL_PASS_CI_PENDING",
+  "base_head": "12451d9c00cb26fe0d3505c56f590cc6190794a1",
+  "source_path": "scripts/restore_tmp_shaders.py",
+  "source_before_git_blob": "cf6e83b9f5344f95a08cba9c749f0fb0dcbe5d23",
+  "source_after_git_blob": "2e7d4324320faf130559f4b23148fc0f4faa598c",
+  "test_path": "tests/test_restore_tmp_shaders.py",
+  "test_before_git_blob": "9c658ead6787d89917381d56f409d30c86040ff3",
+  "test_after_git_blob": "b0aaf941a3a065d061941d06398589f1b83ca340",
+  "local_python": "3.13.5",
+  "local_exact_blob_verified": true,
+  "baseline_new_tests": {
+    "total": 6,
+    "pass": 1,
+    "fail": 4,
+    "error": 1
+  },
+  "candidate_new_tests": {
+    "total": 6,
+    "pass": 6
+  },
+  "candidate_combined_tmp_tests": {
+    "total": 10,
+    "pass": 10
+  },
+  "syntax_compile": true,
+  "scope": [
+    "read back each saved shader and meta before publication",
+    "read back each newly created dependency",
+    "preserve replacement source line endings with newline='' and compare exact UTF-8 bytes",
+    "verify rollback bytes and report incomplete rollback without losing the backup"
+  ],
+  "fixture": "authored temporary two-shader export, BOM/CRLF originals, CRLF sources, preexisting include, license and extra notice; five silent short-write controls return claimed full length",
+  "controls": [
+    "short original shader backup",
+    "short original meta backup",
+    "short ancillary dependency",
+    "short second shader replacement with earlier successful shader and preserved existing include",
+    "short rollback after a later publication failure"
+  ],
+  "unchanged": [
+    "vendor authentication and selected identities",
+    "GUID generation and original metadata",
+    "original shader/asset paths",
+    "dependency preflight and ownership",
+    "existing four TMP tests"
+  ],
+  "reproduce": "python3 -m unittest discover -s tests -p test_restore_tmp_shaders.py -v",
+  "limitations": [
+    "Fault injection demonstrates missing readback in prior code, not an observed original asset corruption or real game defect.",
+    "Not a general concurrent-writer or power-loss guarantee.",
+    "Local execution on exact reconstructed blobs in disposable directory, not full repository checkout.",
+    "Other vendor suites and official downloads not run locally; existing source-only CI expected on push; results not observed yet.",
+    "No original ZIP2 payload, Unity, device or XAPK."
+  ],
+  "trigger_review": {
+    "historical_same_source_commit": "2a38dfb2d6ffe3af50f5f3a04bd2fc3ca3524bda",
+    "historical_source_runs": [
+      41928163184,
+      41928163220,
+      41928163212,
+      41928163168,
+      41928163234,
+      41928163171
+    ],
+    "recent_postfx_source_run": 46813075704,
+    "known_current_protected_paths_unchanged": true,
+    "exhaustive_all_workflows_review": false
+  },
+  "original_source": false,
+  "unity": false,
+  "device": false,
+  "production_graphics_repair": false,
+  "XAPK": false
+}
