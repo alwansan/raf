@@ -1,0 +1,203 @@
+{
+  "status": "PASS_LEVEL38_EXTENDED_LIGHT_REQUIRED_SOURCE_EXPORT",
+  "head": "7a699701cbb1e6e681ac0eb2094c7253f969508a",
+  "run": 46846875632,
+  "job": 143341298043,
+  "plan_run": 46846875421,
+  "runner_run": 46846875407,
+  "controls_passed": 13,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "verified_bytes": 18213244,
+    "verified_files": 6
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 48643,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_extended": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_shadow_pixels_verified": false,
+    "extended": {
+      "active_source_shadow_type_population": {
+        "2": 1
+      },
+      "all_source_export_drift": 0,
+      "cookie_pointer_observations": {
+        "equal_null": 1
+      },
+      "fields": {
+        "bounce_intensity": {
+          "equal": 1
+        },
+        "color_temperature": {
+          "equal": 1
+        },
+        "cookie_size": {
+          "equal": 1
+        },
+        "culling_mask": {
+          "equal": 1
+        },
+        "inner_spot_angle": {
+          "equal": 1
+        },
+        "lightmap_bake_type": {
+          "equal": 1
+        },
+        "render_mode": {
+          "equal": 1
+        },
+        "shadow_bias": {
+          "equal": 1
+        },
+        "shadow_custom_resolution": {
+          "equal": 1
+        },
+        "shadow_near_plane": {
+          "equal": 1
+        },
+        "shadow_normal_bias": {
+          "equal": 1
+        },
+        "shadow_resolution": {
+          "equal": 1
+        },
+        "shadow_strength": {
+          "equal": 1
+        },
+        "shadow_type": {
+          "equal": 1
+        },
+        "spot_angle": {
+          "equal": 1
+        },
+        "use_color_temperature": {
+          "equal": 1
+        }
+      },
+      "optional_source_export_equal": 6,
+      "optional_source_export_unknown": 0,
+      "required_source_export_equal": 10,
+      "required_source_export_expected": 10,
+      "source_shadow_type_population": {
+        "2": 1
+      }
+    },
+    "extended_field_observations": 16,
+    "full_scene_provider_closure_proven": false,
+    "levels": {
+      "level38": {
+        "active_source_shadow_type_population": {
+          "2": 1
+        },
+        "all_source_export_drift": 0,
+        "cookie_pointer_observations": {
+          "equal_null": 1
+        },
+        "fields": {
+          "bounce_intensity": {
+            "equal": 1
+          },
+          "color_temperature": {
+            "equal": 1
+          },
+          "cookie_size": {
+            "equal": 1
+          },
+          "culling_mask": {
+            "equal": 1
+          },
+          "inner_spot_angle": {
+            "equal": 1
+          },
+          "lightmap_bake_type": {
+            "equal": 1
+          },
+          "render_mode": {
+            "equal": 1
+          },
+          "shadow_bias": {
+            "equal": 1
+          },
+          "shadow_custom_resolution": {
+            "equal": 1
+          },
+          "shadow_near_plane": {
+            "equal": 1
+          },
+          "shadow_normal_bias": {
+            "equal": 1
+          },
+          "shadow_resolution": {
+            "equal": 1
+          },
+          "shadow_strength": {
+            "equal": 1
+          },
+          "shadow_type": {
+            "equal": 1
+          },
+          "spot_angle": {
+            "equal": 1
+          },
+          "use_color_temperature": {
+            "equal": 1
+          }
+        },
+        "optional_source_export_equal": 6,
+        "optional_source_export_unknown": 0,
+        "required_source_export_equal": 10,
+        "required_source_export_expected": 10,
+        "source_shadow_type_population": {
+          "2": 1
+        }
+      }
+    },
+    "lights": 1,
+    "nonnull_cookie_identity_verified": false,
+    "optional_field_observations": 6,
+    "optional_unknown_not_admitted": true,
+    "original_identifiers_or_values_exported": false,
+    "required_field_observations": 10,
+    "scope": "level38; 16 extended scalar fields and cookie null-state; no original values or IDs published",
+    "single_scene_guid": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": true,
+    "source_shadow_population_is_serialized_only": true,
+    "source_unchanged": true,
+    "status": "PASS_LEVEL38_EXTENDED_LIGHT_REQUIRED_SOURCE_EXPORT"
+  },
+  "independent": {
+    "per_scene_fields_and_cookie_population_match": true,
+    "shadow_population_sums_match": true,
+    "required_equal": 10,
+    "optional_equal": 6,
+    "all_scalar_equal": 16,
+    "null_cookie_equal": 1,
+    "serialized_active": 1,
+    "prior_extended_source_export_lights": 198,
+    "new_distinct_cohort": 1,
+    "combined_extended_source_export_lights": 199,
+    "combined_extended_scalar_equal": 3184,
+    "combined_null_cookie_equal": 199,
+    "remaining_extended_source_export_lights": 0,
+    "remaining_by_scene": {},
+    "combined_hierarchy_lights": 199,
+    "historical_extended_editor_lights": 107
+  },
+  "artifact": {
+    "id": 15586972276,
+    "name": "gt-light-level38-extended-safe-aggregate",
+    "provider_reported_digest": "sha256:b0376e82443e152cc670833b9f2ab551e39b3532dc969a6c03ede50d98e6d430",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Final bounded CPU source-to-export extended scalar and null-cookie comparison. Complete historical 199-Light source/export extended scope, not full G6, full dependency closure, new Unity import, runtime, rendered shadows, Android, production integration or XAPK."
+}
