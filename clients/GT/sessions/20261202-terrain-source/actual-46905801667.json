@@ -1,0 +1,808 @@
+{
+  "status": "OBSERVED_ALL_82_TERRAIN_SOURCE_LINKS",
+  "head": "6a5ac490369e98802e81cbbf7069f4d04fcdf37b",
+  "run": 46905801667,
+  "job": 143547503567,
+  "plan_run": 46905801496,
+  "runner_run": 46905801542,
+  "code_pins_verified": 37,
+  "source_free_controls_passed": 9,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_82_scoped_owner_population_proven": true,
+    "counts": {
+      "owner_reciprocal_local_gameobject": 33,
+      "terrain_decoded": 33,
+      "terrain_headers": 33
+    },
+    "device_pixels_proven": false,
+    "external_candidate_provider_counts": {
+      "m_MaterialTemplate": {},
+      "m_TerrainData": {
+        "sharedassets1.assets": 2,
+        "sharedassets10.assets": 1,
+        "sharedassets11.assets": 1,
+        "sharedassets12.assets": 1,
+        "sharedassets13.assets": 1,
+        "sharedassets14.assets": 1,
+        "sharedassets15.assets": 1,
+        "sharedassets16.assets": 1,
+        "sharedassets17.assets": 1,
+        "sharedassets18.assets": 1,
+        "sharedassets19.assets": 1,
+        "sharedassets20.assets": 1,
+        "sharedassets21.assets": 1,
+        "sharedassets22.assets": 1,
+        "sharedassets23.assets": 1,
+        "sharedassets24.assets": 1,
+        "sharedassets25.assets": 1,
+        "sharedassets26.assets": 1,
+        "sharedassets27.assets": 1,
+        "sharedassets28.assets": 1,
+        "sharedassets29.assets": 1,
+        "sharedassets30.assets": 1,
+        "sharedassets31.assets": 1,
+        "sharedassets32.assets": 1,
+        "sharedassets33.assets": 1,
+        "sharedassets35.assets": 1,
+        "sharedassets37.assets": 1,
+        "sharedassets38.assets": 1,
+        "sharedassets39.assets": 1,
+        "sharedassets6.assets": 1,
+        "sharedassets8.assets": 1,
+        "sharedassets9.assets": 1
+      }
+    },
+    "field_states": {
+      "m_MaterialTemplate": {
+        "exact_null": 33
+      },
+      "m_TerrainData": {
+        "external_typed_header": 33
+      }
+    },
+    "historical_terrain_header_count_matches": true,
+    "historical_terrain_headers": 33,
+    "material_shader_mapping_verified": false,
+    "observed_owners": 82,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "selected_owners": 82,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_ALL_82_TERRAIN_SOURCE_LINKS",
+    "target_class_headers": {
+      "Material": 1556,
+      "TerrainData": 33
+    },
+    "terrain_data_payload_verified": false,
+    "unchanged_owners": 82,
+    "verified_owners": 82
+  },
+  "scene_owners": {
+    "level1": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 2,
+        "terrain_decoded": 2,
+        "terrain_headers": 2
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 2
+        },
+        "m_TerrainData": {
+          "external_typed_header": 2
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level10": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level11": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level12": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level13": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level14": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level15": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level16": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level17": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level18": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level19": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level20": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level21": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level22": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level23": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level24": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level25": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level26": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level27": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level28": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level29": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level30": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level31": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level32": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level33": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level35": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level37": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level38": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level39": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level6": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level8": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    },
+    "level9": {
+      "counts": {
+        "owner_reciprocal_local_gameobject": 1,
+        "terrain_decoded": 1,
+        "terrain_headers": 1
+      },
+      "field_states": {
+        "m_MaterialTemplate": {
+          "exact_null": 1
+        },
+        "m_TerrainData": {
+          "external_typed_header": 1
+        }
+      },
+      "source_unchanged": true,
+      "source_verified": true,
+      "status": "OBSERVED",
+      "target_headers": {
+        "Material": 0,
+        "TerrainData": 0
+      }
+    }
+  },
+  "artifact": {
+    "id": 15618436770,
+    "provider_digest": "sha256:0a8c26778ec69b23a41c50c31c23cb8d0537ee38ad0381c0d0961125606f0023",
+    "size_in_bytes": 1421,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "scope": "aggregate and logged positive scene partitions only; same-index aggregate distribution, not individual pointer-to-provider or unique-target proof",
+    "new_original_reads": false,
+    "source_free": true
+  },
+  "terrain_data_payload_verified": false,
+  "material_shader_mapping_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
