@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_LEVEL9_REDUCED_CONTEXT_SKYBOX_DIAGNOSIS_CI_PENDING",
+  "base_head": "a0b74c0aef9d2e17ba66055e4fe234ac40099780",
+  "prior_actual_run": 46860123709,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-render-settings-thirteen-scene-export/actual-46860123709.json",
+  "prior_actual_receipt_blob": "83fe94891f24b639e8f355cf2c291a8f55d3aa91",
+  "owner": "level9",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_providers": [
+    "globalgamemanagers",
+    "globalgamemanagers.assets",
+    "sharedassets6.assets",
+    "level9",
+    "sharedassets9.assets",
+    "sharedassets10.assets",
+    "sharedassets0.assets"
+  ],
+  "planned_provider_count": 7,
+  "planned_bytes": 138982540,
+  "planned_split_parts": 3,
+  "planned_controls": 11,
+  "code_evidence_pins": 29,
+  "code_blobs": {
+    ".github/workflows/raft-gt-render-settings-level9-skybox.yml": "758a839a63e3c431144db5a5fa3d524210313416",
+    "tools/gt_render_settings_level9_skybox/audit.py": "613fab1f6f773992e52ed7ace3e0b6b526b3a152",
+    "tools/gt_render_settings_level9_skybox/stage_trace.py": "d479c43cdf5b1e5eac54403eed65e4018a97085c",
+    "tools/gt_render_settings_level9_skybox/test_audit.py": "2efeced9489ef3b032ca7c75b7ed3449411576f2"
+  },
+  "reduced_provider_context": true,
+  "same_35_provider_context": false,
+  "prior_failure_cause_proven": false,
+  "actual_controls_passed": 0,
+  "actual_export": false,
+  "actual_typed_material_identity_verified": false,
+  "full_scene_provider_closure_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false,
+  "scope": "Distinct seven-provider experiment; no comparison of other 12 accepted scenes, no relaxation of trace or Material21 YAML identity, fixed phase/category allowlist and unknown fallback, no raw exception or IDs, source rehash; cannot establish cause of original 35-provider failure solely from different context."
+}

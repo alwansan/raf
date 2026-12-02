@@ -1,0 +1,576 @@
+{
+  "status": "PARTIAL_THIRTEEN_SCENE_RENDER_SETTINGS_FIELDS_MATCH_LEVEL9_SKYBOX_UNRESOLVED",
+  "head": "a0b74c0aef9d2e17ba66055e4fe234ac40099780",
+  "run": 46860123709,
+  "job": 143386890020,
+  "plan_run": 46860123678,
+  "runner_run": 46860123772,
+  "actual_job_conclusion": "failure",
+  "controls_passed": 17,
+  "code_pins_verified": 25,
+  "source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "null_skybox_scenes": 2,
+    "null_sun_scenes": 13,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "PASS_SOURCE_AUTHENTICATED",
+    "typed_material_targets_by_scene": 11,
+    "verified_bytes": 275270948,
+    "verified_files": 35,
+    "verified_split_parts": 3
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 1118222,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "distinct_scene_guids": true,
+    "fields_drift": 0,
+    "fields_equal": 247,
+    "fields_unknown": 0,
+    "full_scene_provider_closure_proven": false,
+    "original_assets_published": false,
+    "same_export_mapping_proven": true,
+    "scene_count": 13,
+    "scenes": {
+      "level10": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "status": "MATCH_NULL"
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level12": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "status": "MATCH_NULL"
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level25": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level26": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level27": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level28": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level31": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level32": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level33": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level37": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level39": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level8": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "actual_material_document_verified": true,
+          "same_export_trace_matched": true,
+          "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+          "typed_source_material": true
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      },
+      "level9": {
+        "fields": {
+          "field_mismatches": [],
+          "field_unknown": {},
+          "fields_checked": [
+            "m_AmbientSkyColor",
+            "m_AmbientEquatorColor",
+            "m_AmbientGroundColor",
+            "m_SubtractiveShadowColor",
+            "m_FogColor",
+            "m_AmbientIntensity",
+            "m_FogDensity",
+            "m_LinearFogStart",
+            "m_LinearFogEnd",
+            "m_ReflectionIntensity",
+            "m_HaloStrength",
+            "m_FlareStrength",
+            "m_FlareFadeSpeed",
+            "m_AmbientMode",
+            "m_FogMode",
+            "m_DefaultReflectionMode",
+            "m_DefaultReflectionResolution",
+            "m_ReflectionBounces",
+            "m_Fog"
+          ],
+          "fields_equal": 19,
+          "fields_in_scope": 19
+        },
+        "skybox": {
+          "reason": "Rejected",
+          "status": "UNKNOWN"
+        },
+        "sun": {
+          "status": "MATCH_NULL"
+        }
+      }
+    },
+    "skybox_states": {
+      "MATCH_NULL": 2,
+      "MATCH_TYPED_ACTUAL_MATERIAL": 10,
+      "UNKNOWN": 1
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PARTIAL_OR_DRIFT_RENDER_SETTINGS",
+    "sun_states": {
+      "MATCH_NULL": 13
+    },
+    "typed_material_identity_verified_all_external_scenes": false
+  },
+  "independent": {
+    "validated_scene_count": 13,
+    "fields_per_scene": 19,
+    "fields_equal": 247,
+    "skybox_states": {
+      "MATCH_TYPED_ACTUAL_MATERIAL": 10,
+      "UNKNOWN": 1,
+      "MATCH_NULL": 2
+    },
+    "accepted_complete_scene_settings": [
+      "level8",
+      "level10",
+      "level12",
+      "level25",
+      "level26",
+      "level27",
+      "level28",
+      "level31",
+      "level32",
+      "level33",
+      "level37",
+      "level39"
+    ],
+    "unresolved": "level9",
+    "reason": "Rejected (generic; exact predicate not captured)",
+    "source_exported_and_rehashed": true
+  },
+  "artifact": {
+    "id": 15591574444,
+    "provider_reported_digest": "sha256:5ece5d64ca7870739e58fd9e1fd7374c5432db9432a89f598e85fba6427c8dcd",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Verified actual CPU source-to-export observations. 247/247 fields and 13/13 null Sun, 2 null Skybox + 10 typed Material mappings; level9 source typed target verified but actual binding unresolved; no claim of entire cohort PASS or production integration, Unity, device, full scene dependency closure, XAPK. Temporary private outputs deleted."
+}
