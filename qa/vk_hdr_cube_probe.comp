@@ -1,0 +1,27 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform samplerCube skybox;
+layout(std430,set=0,binding=1) buffer Result {uvec4 values[96];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+vec3 dir(uint f,float s,float t){
+    if(f==0u)return vec3(1,-t,-s);
+    if(f==1u)return vec3(-1,-t,s);
+    if(f==2u)return vec3(s,1,t);
+    if(f==3u)return vec3(s,-1,-t);
+    if(f==4u)return vec3(s,-t,1);
+    return vec3(-s,-t,-1);
+}
+void main(){
+    uint i=gl_GlobalInvocationID.x,row=i/6u;
+    float s=(row&1u)!=0u?0.625:-0.625,t=(row&2u)!=0u?0.625:-0.625;
+    if(p.mode==1u)s=-s;
+    vec3 d=dir(i%6u,s,t);
+    if(p.mode!=2u)d=vec3(d.z,d.y,-d.x);
+    float lod=row>=4u?1.25:0.25;
+    if(p.mode==3u)lod=floor(lod);
+    vec4 raw=textureLod(skybox,d,lod);
+    vec3 exposed=(p.mode==4u?min(raw.rgb,vec3(1)):raw.rgb)*(p.mode==5u?1.0:1.5);
+    vec3 mapped=exposed/(vec3(1)+exposed);
+    result.values[2u*i]=floatBitsToUint(raw);
+    result.values[2u*i+1u]=floatBitsToUint(vec4(mapped,raw.a));
+}

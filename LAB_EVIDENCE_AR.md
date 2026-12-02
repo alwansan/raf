@@ -263,3 +263,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46850189918](https://github.com/alwansan/raf/actions/runs/46850189918) SUCCESS7/7،3×13 actual Bash controls،translated Vulkan32 readbacks وshader32+16 control؛ historical failure retained،cause missing log not established.
 - New Vulkan RGBA8 UNORM/SRGB cube consumer،6 faces×3 mips،36 uploads/1008 raw bytes،ambient/reflection/fog controls،16×48 paired output observations،JS stable separation counts validated،runtime pending؛ no original scene/Unity/device.
+
+
+## Ambient/fog PASS وHDR cube
+
+- [46851891419/job143358431140](https://github.com/alwansan/raf/actions/runs/46851891419/job/143358431140) SUCCESS:36 uploads،1008 raw bytes،16/16 cases،768/768 paired observations،96 exact restored،max_error1،Smoke7/7.
+- New HDR RGBA16F/RGBA32F cube direction/rotation/nearest spatial+linear mip/exposure and authored tone-map،JS half504/504 and stable counts validated،14×48 planned،3024 raw bytes،96 restored. Actual runtime pending،no original skybox provider/Unity/device proof.
