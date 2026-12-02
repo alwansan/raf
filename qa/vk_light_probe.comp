@@ -1,0 +1,30 @@
+#version 450
+layout(local_size_x=8) in;
+layout(std140,set=0,binding=0) uniform Coefficients {vec4 coeff[36];} u;
+layout(std430,set=0,binding=1) buffer Output {uvec4 values[704];uint guards[4];} o;
+layout(push_constant) uniform Params {uint mode;} p;
+const vec3 points[8]=vec3[8](vec3(0.0,0.0,0.0),vec3(1.0,0.0,0.0),vec3(0.0,1.0,0.0),vec3(0.0,0.0,1.0),vec3(0.25,0.25,0.25),vec3(0.125,0.25,0.5),vec3(0.5,0.125,0.125),vec3(0.125,0.125,0.125));
+const vec3 normals[8]=vec3[8](vec3(1,0,0),vec3(-1,0,0),vec3(0,1,0),vec3(0,-1,0),vec3(0,0,1),vec3(0,0,-1),vec3(1,2,2)/3.0,vec3(-2,2,-1)/3.0);
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    vec3 q=points[i/8u],n=normals[i%8u];
+    vec4 w=vec4(1.0-q.x-q.y-q.z,q);
+    if(p.mode==1u){uint best=0u;for(uint j=1u;j<4u;j++)if(w[j]>w[best])best=j;w=vec4(0);w[best]=1.0;}
+    if(p.mode==7u)w*=2.0;
+    if(p.mode==4u)n=-n;
+    float x=n.x,y=n.y,z=n.z;
+    float basis[9]=float[9](1.0,x,y,z,x*y,y*z,z*x,x*x-y*y,3.0*z*z-1.0);
+    vec3 lit=vec3(0);
+    for(uint t=0u;t<9u;t++){
+        vec3 mixc=vec3(0);float tag=0.0;
+        for(uint j=0u;j<4u;j++){
+            uint probe=p.mode==2u?(j==0u?3u:j==3u?0u:j):j;
+            vec4 c=u.coeff[p.mode==5u?t*4u+j:probe*9u+t];
+            mixc+=w[j]*(p.mode==6u?c.bgr:c.rgb);tag+=w[j]*c.w;
+        }
+        o.values[11u*i+t]=floatBitsToUint(vec4(mixc,tag));
+        if(p.mode!=3u||t<4u)lit+=basis[t]*mixc;
+    }
+    o.values[11u*i+9u]=floatBitsToUint(w);
+    o.values[11u*i+10u]=floatBitsToUint(vec4(lit,1.0));
+}
