@@ -1,0 +1,159 @@
+{
+  "status": "OBSERVED_BOUNDED_DETAIL_PROTOTYPE_FIELD_AND_DEPENDENCY_SCOPE",
+  "head": "82ff47235cfa089e9701c68d19284d1842aa3849",
+  "run": 46953079273,
+  "job": 143719609017,
+  "conclusion": "success",
+  "runner_run": 46953078891,
+  "runner_conclusion": "success",
+  "authored_and_receipt_pins_verified": 52,
+  "public_reference_pins_verified": 3,
+  "retained_controls_passed": 10,
+  "new_controls_passed": 6,
+  "retained_plan_passed": true,
+  "artifact": {
+    "id": 15644512151,
+    "name": "gt-terrain-detail-scope-aggregate",
+    "provider_digest": "sha256:89464cf78e93366f044cfb3264176d3bd2cdaf2edd66319f2135ac1d7e8e472f",
+    "size_in_bytes": 985,
+    "independently_downloaded": false
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "detail_entries_observed": 196,
+    "detail_list_states": {
+      "array_empty": 6,
+      "array_nonempty": 27
+    },
+    "detail_payload_verified": false,
+    "device": false,
+    "distinct_candidate_targets": {
+      "prototype": 0,
+      "prototypeTexture": 13
+    },
+    "distinct_candidate_typed_targets": {
+      "prototype": 0,
+      "prototypeTexture": 10
+    },
+    "field_shape_observations": 4312,
+    "field_states": {
+      "dryColor": {
+        "mapping_exact": 196
+      },
+      "dryColor.a": {
+        "finite_float_reader": 196
+      },
+      "dryColor.b": {
+        "finite_float_reader": 196
+      },
+      "dryColor.g": {
+        "finite_float_reader": 196
+      },
+      "dryColor.r": {
+        "finite_float_reader": 196
+      },
+      "healthyColor": {
+        "mapping_exact": 196
+      },
+      "healthyColor.a": {
+        "finite_float_reader": 196
+      },
+      "healthyColor.b": {
+        "finite_float_reader": 196
+      },
+      "healthyColor.g": {
+        "finite_float_reader": 196
+      },
+      "healthyColor.r": {
+        "finite_float_reader": 196
+      },
+      "holeTestRadius": {
+        "finite_float_reader": 196
+      },
+      "maxHeight": {
+        "finite_float_reader": 196
+      },
+      "maxWidth": {
+        "finite_float_reader": 196
+      },
+      "minHeight": {
+        "finite_float_reader": 196
+      },
+      "minWidth": {
+        "finite_float_reader": 196
+      },
+      "noiseSeed": {
+        "integer_reader": 196
+      },
+      "noiseSpread": {
+        "finite_float_reader": 196
+      },
+      "prototype": {
+        "pointer_schema_observed": 196
+      },
+      "prototypeTexture": {
+        "pointer_schema_observed": 196
+      },
+      "renderMode": {
+        "integer_reader": 196
+      },
+      "useInstancing": {
+        "integer_reader": 196
+      },
+      "usePrototypeMesh": {
+        "integer_reader": 196
+      }
+    },
+    "full_dependency_closure_proven": false,
+    "original_schema_equivalence_proven": false,
+    "outside_scope_catalog_owner_counts": {
+      "prototype": {},
+      "prototypeTexture": {
+        "resources.assets": 15
+      }
+    },
+    "pointer_observations": 392,
+    "pointer_states": {
+      "prototype": {
+        "exact_null": 196
+      },
+      "prototypeTexture": {
+        "catalog_basename_candidate_outside_admitted_owners": 15,
+        "external_basename_candidate_typed_header": 171,
+        "local_typed_header": 10
+      }
+    },
+    "production_integration": false,
+    "serialized_owners": 32,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "OBSERVED_BOUNDED_DETAIL_PROTOTYPE_FIELD_AND_DEPENDENCY_SCOPE",
+    "stream_providers_admitted": 0,
+    "target_header_disagreements": 0,
+    "terrain_data_objects": 33,
+    "terrain_data_payload_verified": false,
+    "typed_header_counts": {
+      "GameObject": 4253,
+      "Texture2D": 1973
+    },
+    "unity_version": "2021.3.45f2",
+    "unknown_key_counts": {
+      "unknown_color_keys": 0,
+      "unknown_top_level_keys": 0
+    },
+    "verified_serialized_bytes": 233248736
+  },
+  "independent_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 20,
+    "original_reads": false
+  },
+  "limitations": "All 22 public paths have matching reader shapes in 196 entries; not integer width, value parity or independent schema equivalence. External references are basename candidates, not independently verified external file identities. No original nonnull GameObject references observed. 13 distinct texture candidate identities, 10 in-scope typed matches, 3 remaining candidates in resources.assets by partition; 15 links into that owner. No payload/stream/export/Unity proof.",
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

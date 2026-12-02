@@ -1,0 +1,74 @@
+{
+  "status": "PREPARED_SINGLE_DETAIL_TEXTURE_PROVIDER_METADATA_SCOPE_ONLY",
+  "starting_head": "82ff47235cfa089e9701c68d19284d1842aa3849",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "catalog": {
+    "path": "tools/gt_skybox_exact_provider/provider-catalog.json",
+    "blob": "41bc2f997dc5c90ddfa43053c82915c5ad7cde7e",
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e"
+  },
+  "prior_actual": {
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-source-scope-actual-46953079273.json",
+    "run": 46953079273,
+    "job": 143719609017,
+    "detail_entries": 196,
+    "prototype_null_links": 196,
+    "texture_links": 196,
+    "local_typed_links": 10,
+    "external_basename_typed_links": 171,
+    "outside_owner_links": 15,
+    "distinct_candidate_targets": 13,
+    "distinct_candidate_typed_targets": 10,
+    "remaining_candidate_targets": 3
+  },
+  "candidate_owner": "resources.assets",
+  "provider_pin": {
+    "kind": "split",
+    "bytes": 111533516,
+    "sha256": "87493249f1adfc0c5eb8b82e4e199e208cd2c95eabe9796cab82116c4838595c",
+    "git_object": "1ee0ba7ee60cf76d9fa4a32ba5f5e4f0d0920aca",
+    "parts": [
+      {
+        "name": "part-00000",
+        "bytes": 47185920,
+        "blob": "1fa44da9000ef4f279e537e0023d16b327875d7a"
+      },
+      {
+        "name": "part-00001",
+        "bytes": 47185920,
+        "blob": "4184351f4d0d4161cbfc2fad0054daf293928633"
+      },
+      {
+        "name": "part-00002",
+        "bytes": 17161676,
+        "blob": "64b06d03b08e0208e395cba541364c443e55b009"
+      }
+    ]
+  },
+  "exact_new_sparse_paths": [
+    "/Raft/Raft_Data/resources.assets/part-00000",
+    "/Raft/Raft_Data/resources.assets/part-00001",
+    "/Raft/Raft_Data/resources.assets/part-00002"
+  ],
+  "planned_budget": {
+    "prior_plain_owners": 32,
+    "prior_plain_bytes": 233248736,
+    "additional_split_owners": 1,
+    "additional_serialized_bytes": 111533516,
+    "total_serialized_owners": 33,
+    "total_serialized_bytes": 344782252,
+    "additional_chunks": 3,
+    "streams_admitted": 0
+  },
+  "next": "Separate bounded source-only verification using pinned manifest/catalog and exact three chunks. Re-resolve the original 15 outside-scope prototypeTexture links in private memory from authenticated TerrainData readers; require exactly three distinct candidate targets and verify native Texture2D class28, exact path IDs and owner identity. Preserve distinction between basename-based candidates and proven external provider identity; no guessed targets or new source owner admission. Validate byte count and SHA-256 of reconstructed split file, before/after fingerprints, aggregate-only output. Do not replay accepted height/alpha/layer export comparisons. Descriptor/stream scope only after typed target observation.",
+  "actual_additional_provider_read": false,
+  "source_payload_verified": false,
+  "texture_identity_closure_proven": false,
+  "full_dependency_closure_proven": false,
+  "actual_export": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
