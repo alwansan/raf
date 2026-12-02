@@ -1,0 +1,77 @@
+name: GT G1-G2 detail lower-mip consumer oracle fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-detail-lower-mip-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  lower-mip-fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only pinned authored fixtures and accepted aggregate evidence
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/detail_mip_consumer.py
+            /clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/test_detail_mip_consumer.py
+            /tools/gt_top_engine_mip_import/audit.py
+            /tools/gt_top_engine_mip_import/MipImportValidation.cs
+            /tools/gt_top_engine_mip_import/MipRead.compute
+            /tools/gt_top_engine_cohort_payload/mip_census.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-top-mip-png-actual-46985987413.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-next-scope.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-holes-actual-46987446229.json
+      - name: Verify exact retained scope and exercise actual editor adaptation and lower-level oracle
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test ! -e zip2-original
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/detail_mip_consumer.py')" = '053968038f88e53bc86e06aa9f402cc950c94fd9' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_1_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/test_detail_mip_consumer.py')" = '32e024b834d49c4c78bc871e5a97bce387fbb4e0' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_2_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/audit.py')" = '350f2d039cd35f1fb79ae86a0f14111fa6a4e2b2' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_3_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/MipImportValidation.cs')" = '35d86e7dde8769385ea7cb8df7c76ef423c75144' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_4_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/MipRead.compute')" = '0d49844e3ab69a3d4911add31fd086448db7db10' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_5_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_top_engine_cohort_payload/mip_census.py')" = '3f7294e303457685a84050ffffcd7b2a2a9d64bc' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_6_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-top-mip-png-actual-46985987413.json')" = 'b7737308c12242c9cb9e58fc036ba9d6ce6e5942' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_7_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json')" = '14924c958e2f9a5e12f21a2b86d55f06657900bb' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_8_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-next-scope.json')" = 'ea235c66ddb417ec2af8c85a77e0596ccbec0cd9' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_9_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-holes-actual-46987446229.json')" = '9dbe8a5c28bb7482424c75a6786780ac379654a9' || { echo 'GT_DETAIL_MIP_FIXTURE_PIN_10_FAILED'; exit 1; }
+          echo 'GT_DETAIL_MIP_FIXTURE_PINS=10'
+          python3 -m venv "$RUNNER_TEMP/gt-detail-mip-fixture-python"
+          py="$RUNNER_TEMP/gt-detail-mip-fixture-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check Pillow==12.3.0
+          export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft"
+          "$py" -B - <<'PY'
+          import json
+          from pathlib import Path
+          from importlib.metadata import version
+          root=Path('clients/GT/sessions/20261202-terrain-source/')
+          p=json.loads((root/'terrain-detail-top-mip-png-actual-46985987413.json').read_text())
+          q=json.loads((root/'terrain-detail-texture-mip-layout-actual-46969779416.json').read_text())
+          h=json.loads((root/'terrain-holes-actual-46987446229.json').read_text())
+          t=p['observed']['pixel_and_importer_comparison']
+          a=q['observed']
+          assert version('Pillow')=='12.3.0'
+          assert p['run']==46985987413 and p['conclusion']=='success'
+          assert t['top_mip_rgba8_all_equal'] is True and t['importer_fields_all_equal'] is True
+          assert t['public_color_states']=={'color__Linear':13} and t['public_usage_states']=={'usage__AlwaysPadded':7,'usage__Default':6}
+          assert a['interpreted_levels']==58 and a['interpreted_lower_levels']==45 and a['interpreted_lower_bytes']==82080
+          assert a['verified_serialized_owners']==33 and a['verified_serialized_bytes']==344782252
+          assert h['run']==46987446229 and h['observed']['empty_fields_equal']==66 and h['observed']['terrain_documents_compared']==33
+          print('GT_DETAIL_MIP_RETAINED_SCOPE_PASS')
+          PY
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/' -p 'test_detail_mip_consumer.py' -v
+          test ! -e Raft
+          echo 'GT_DETAIL_MIP_ORACLE_FIXTURE_PASS NO_GAME_INPUT NO_UNITY'

@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED_DETAIL_LOWER_MIP_ORACLE_AND_EDITOR_ADAPTER_SOURCE_FREE",
+  "starting_head": "e7bb2d62c1ed4043a35bab776385beb92324183e",
+  "accepted": {
+    "top_mip": {
+      "run": 46985987413,
+      "job": 143839704923,
+      "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-top-mip-png-actual-46985987413.json",
+      "blob": "b7737308c12242c9cb9e58fc036ba9d6ce6e5942"
+    },
+    "holes": {
+      "run": 46987446229,
+      "job": 143844939313,
+      "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-holes-actual-46987446229.json",
+      "blob": "9dbe8a5c28bb7482424c75a6786780ac379654a9"
+    }
+  },
+  "scope": {
+    "multi_mip_textures": 6,
+    "interpreted_lower_levels": 45,
+    "interpreted_lower_bytes": 82080,
+    "max_lower_texels": 82080,
+    "top_level_sample_budget_per_texture": 64,
+    "max_points_per_level": 65536,
+    "prior_source_owners": 33,
+    "prior_source_bytes": 344782252
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/detail_mip_consumer.py",
+      "blob": "053968038f88e53bc86e06aa9f402cc950c94fd9"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-mip-consumer-draft/test_detail_mip_consumer.py",
+      "blob": "32e024b834d49c4c78bc871e5a97bce387fbb4e0"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-detail-lower-mip-fixture.yml",
+      "blob": "07f33579100ed9133d092ab6b9bf799098b30f8e"
+    }
+  ],
+  "retained_editor": {
+    "path": "tools/gt_top_engine_mip_import/MipImportValidation.cs",
+    "blob": "35d86e7dde8769385ea7cb8df7c76ef423c75144",
+    "compute_blob": "0d49844e3ab69a3d4911add31fd086448db7db10",
+    "audit_blob": "350f2d039cd35f1fb79ae86a0f14111fa6a4e2b2"
+  },
+  "planned_controls": 12,
+  "planned_authored_pins": 10,
+  "decision": "Use prior isolated explicit Load and disposable native A/B/A lifecycle with texture-only labels, new rectangular calibration and full lower-level coordinate coverage. Preserve imported geometry drift separately, do not attempt unproved rollback read. No original material, shader or TerrainData load. GPU tolerance 3/255 is explicit and distinct from exact compressed byte SHA.",
+  "limitations": "Actual public source-free fixture CI not observed. C# adaptation not compiled or executed. Authenticated six-target raw chain/sampler and same-export PNG/meta staging, native snapshot proof, guarded editor execution and aggregate verification remain to integrate after source-free tests. No Unity result, actual original read, all-mip export parity or runtime order proof in this step.",
+  "next": "Observe fixture CI. Integrate exact 33-owner rehydrate, join same-instance class156 and class28 traces; select exactly six multi-mip BC3 raw chains, preserve original bytes, PNG/meta and source sampler independently, with private guarded Unity license environment as previously approved. Confirm three calibration populations and snapshot digests/meta schema; compare all 45 lower levels, classify geometry/format/sRGB/mip regeneration and verify exact native byte preservation and rollback. No repeated accepted detail/holes comparisons.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "all_mip_export_parity_verified": false,
+  "XAPK": false
+}

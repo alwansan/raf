@@ -1,0 +1,91 @@
+{
+  "status": "PASS_SCOPED_TERRAINDATA_EMPTY_HOLES",
+  "head": "e7bb2d62c1ed4043a35bab776385beb92324183e",
+  "run": 46987446229,
+  "job": 143844939313,
+  "conclusion": "success",
+  "preflight": {
+    "authored_pins": 104,
+    "source_free_tests": 10,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46987445937,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46987445964,
+    "conclusion": "success"
+  },
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "device": false,
+    "holes_payload_verified": false,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "source_empty_reader_fields": 66,
+    "source_terrain_documents": 33,
+    "source_unchanged": true,
+    "status": "PASS_BOUNDED_TERRAIN_HOLES_STAGE",
+    "stream_providers_admitted": 0,
+    "verified_serialized_bytes": 233248736
+  },
+  "export_observed": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978931,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "alpha_payload_replayed": false,
+    "device": false,
+    "empty_fields_equal": 66,
+    "field_states": {
+      "m_Holes": {
+        "empty_payload_equal": 33
+      },
+      "m_HolesLOD": {
+        "empty_payload_equal": 33
+      }
+    },
+    "full_dependency_closure_proven": false,
+    "full_holes_geometry_verified": false,
+    "height_payload_replayed": false,
+    "holes_payload_verified": true,
+    "layer_links_replayed": false,
+    "ordered_field_observations": 66,
+    "production_integration": false,
+    "same_instance_trace_mapping_proven": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_reader_states": {
+      "m_Holes": {
+        "reader_array_empty": 33
+      },
+      "m_HolesLOD": {
+        "reader_array_empty": 33
+      }
+    },
+    "source_unchanged": true,
+    "status": "PASS_SCOPED_TERRAINDATA_EMPTY_HOLES",
+    "stream_providers_admitted": 0,
+    "terrain_data_payload_verified": false,
+    "terrain_documents_compared": 33,
+    "verified_export_input_bytes": 233248736
+  },
+  "artifact": {
+    "id": 15663638033,
+    "sha256": "f6e6b246bde38c25c52c14b27f0f41743bf1683e9dc17bffd68f6cf869280a89",
+    "bytes": 1167,
+    "source": "job log",
+    "independently_downloaded": false
+  },
+  "limitations": [
+    "Only source reader-empty m_Holes and m_HolesLOD matched the corresponding native export documents; no claim of full holes geometry, Unity or terrain integration."
+  ],
+  "next": "No repeat of accepted holes test. Focus on six multi-mip detail textures and 45 lower levels, with full lower-texel coverage and calibrated native preservation in an isolated Unity consumer."
+}
