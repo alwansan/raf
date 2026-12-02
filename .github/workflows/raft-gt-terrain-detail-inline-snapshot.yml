@@ -1,0 +1,281 @@
+name: GT G1-G2 bounded inline detail texture source snapshots (READ ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-terrain-detail-inline-snapshot.yml
+permissions:
+  contents: read
+jobs:
+  terrain-detail-inline-snapshot:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only bounded audit tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_render_settings_source_census/audit.py
+            /tools/gt_render_settings_source_census/test_audit.py
+            /tools/gt_render_settings_early_source/audit.py
+            /clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json
+            /clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json
+            /tools/gt_reflection_probe_source/audit.py
+            /tools/gt_reflection_probe_source/test_audit.py
+            /tools/gt_light_probe_source/audit.py
+            /tools/gt_light_probe_source/test_audit.py
+            /clients/GT/sessions/20261202-reflection-probe-source/reflection-probe-evidence-partition.json
+            /clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json
+            /tools/gt_light_probe_remaining/audit.py
+            /tools/gt_light_probe_remaining/test_audit.py
+            /clients/GT/sessions/20261202-light-probe-source/actual-46903785190.json
+            /docs/W2_RESOURCE_CENSUS_2026-11-04.md
+            /tools/gt_terrain_source/audit.py
+            /tools/gt_terrain_source/test_audit.py
+            /tools/gt_remaining_scene_lighting/pins.json
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_remaining_scene_lighting/test_audit.py
+            /tools/gt_ambient_level38_same_export/audit.py
+            /tools/gt_ambient_level38_same_export/test_audit.py
+            /tools/gt_ambient_level38_same_export/stage_trace.py
+            /tools/gt_skybox_level38_exact_provider/resolve.py
+            /tools/gt_skybox_exact_provider/provider-catalog.json
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_light_same_export/stage_trace.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json
+            /clients/GT/sessions/20261128-skybox-exact-provider/evidence.json
+            /clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json
+            /scripts/
+            /tools/gt_terrain_data_shapes/audit.py
+            /tools/gt_terrain_data_shapes/test_audit.py
+            /tools/gt_terrain_data_dependencies/audit.py
+            /tools/gt_terrain_data_dependencies/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-schema-partition.json
+            /clients/GT/sessions/20261202-terrain-source/actual-46905801667.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-next-scope.json
+            /tools/gt_terrain_detail_scope/audit.py
+            /tools/gt_terrain_detail_scope/test_audit.py
+            /tools/gt_terrain_detail_texture_provider/audit.py
+            /tools/gt_terrain_detail_texture_provider/test_audit.py
+            /tools/gt_terrain_detail_texture_descriptors/audit.py
+            /tools/gt_terrain_detail_texture_descriptors/test_audit.py
+            /tools/gt_terrain_detail_inline_snapshot/snapshot.py
+            /tools/gt_terrain_detail_inline_snapshot/test_snapshot.py
+            /tools/gt_terrain_detail_inline_snapshot/audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptors-actual-46962382609.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-inline-comparison-next-scope.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-actual-46956801616.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptor-next-scope.json
+            /tools/gt_terrain_texture_stream/audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-source-scope-actual-46953079273.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-next-scope.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-actual-46946342496.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-links-actual-46937112841.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json
+      - name: Verify tool blobs and source-free controls before any source checkout
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_render_settings_source_census/audit.py)" = ef45265eb8a067cdc236fe8a4be34f39bb639ceb
+          test "$(git hash-object tools/gt_render_settings_source_census/test_audit.py)" = 70f38dd877803ff7152b865b32f2cbe296aa09bb
+          test "$(git hash-object tools/gt_remaining_scene_lighting/pins.json)" = 5113b42905333c70e7ba2c1aa2cdfc4b0f7f39c1
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_remaining_scene_lighting/test_audit.py)" = 4ce5be299141e746aa75de26c21bd51c90f7ec31
+          test "$(git hash-object tools/gt_ambient_level38_same_export/audit.py)" = df9a3aeb5ad380d8442644d2a94e7026113e18c6
+          test "$(git hash-object tools/gt_ambient_level38_same_export/test_audit.py)" = 0a682c0b8c0655b0085a6283d772f34c773b9538
+          test "$(git hash-object tools/gt_ambient_level38_same_export/stage_trace.py)" = 0ecad7e2e7c889f1e9ffd0efdabc6afe18ec1692
+          test "$(git hash-object tools/gt_skybox_level38_exact_provider/resolve.py)" = c00d571a1e78d69e7f602383a6bf4bd32868cdf7
+          test "$(git hash-object tools/gt_skybox_exact_provider/provider-catalog.json)" = 41bc2f997dc5c90ddfa43053c82915c5ad7cde7e
+          test "$(git hash-object tools/gt_light_same_export/audit.py)" = d119a5bd0763afb80259c5da9a98df9c3a63194d
+          test "$(git hash-object tools/gt_light_same_export/stage_trace.py)" = 3d5f70e092879090f7e9ac9a3491783d1849518c
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object scripts/w1_stage_zip2_owners.py)" = 9ae972de1b478ceda51f56cce33d6111a8c72229
+          test "$(git hash-object scripts/b21_compare_export_lights.py)" = 1246ca47b7cd4dd8a3a933c843de973a2d95fc34
+          test "$(git hash-object scripts/b21_stage_light_lineage.py)" = ce27df170592e5dac292c9de74c28f2eccd96d3a
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json)" = 80fef1b1eca80a7436aee268e2e8435c83e4b380
+          test "$(git hash-object clients/GT/sessions/20261128-skybox-exact-provider/evidence.json)" = cb153589df24b866a11b04cc579501344a0239fa
+          test "$(git hash-object clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json)" = cb31cf3a47607dd44c4966a621c272fe97ffc33b
+          test "$(git hash-object tools/gt_render_settings_early_source/audit.py)" = 2a10aacbe2c4d7c90474a0580d9613bb9674bed6
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json)" = 86c5fa34ff5ae33c20e56ab1e48986fa789b4f20
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json)" = 49ba1a48bd221cc25844539c0cfd4d9c49a21b80
+          test "$(git hash-object tools/gt_reflection_probe_source/audit.py)" = 04ff0c693f434d8266808867f3122ad4a1b4ae09
+          test "$(git hash-object tools/gt_reflection_probe_source/test_audit.py)" = db84f7d01583decc49c901e0efc4b64e21463695
+          test "$(git hash-object tools/gt_light_probe_source/audit.py)" = 1f72a179f3211b6eb3f51566fb6dfb1e60a71aca
+          test "$(git hash-object tools/gt_light_probe_source/test_audit.py)" = 623a0bbf776989a97619b77c2dca149e1ff0a021
+          test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/reflection-probe-evidence-partition.json)" = cb8efe5bc675d2ebfe687c9bfbfb65fa6b73bedc
+          test "$(git hash-object clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json)" = 8f5bcf95a114a14066e030624d5b217852b220f9
+          test "$(git hash-object tools/gt_light_probe_remaining/audit.py)" = c2ebab8e634fc84a169c8ab1ed0cc32023a4bee7
+          test "$(git hash-object tools/gt_light_probe_remaining/test_audit.py)" = 9c8602b10b93e7461a120feaba1958cf7c5cb417
+          test "$(git hash-object clients/GT/sessions/20261202-light-probe-source/actual-46903785190.json)" = 0305115c5f040ecdb30498a30463aef6f5d86dd5
+          test "$(git hash-object docs/W2_RESOURCE_CENSUS_2026-11-04.md)" = 0288850ab95576e94f65dadf057832ab2a6d6a41
+          test "$(git hash-object tools/gt_terrain_source/audit.py)" = 5dd65c4f9d1388765ba2239739cd065ff831c6cb
+          test "$(git hash-object tools/gt_terrain_source/test_audit.py)" = 23e849c0d82e7bdda98b4be2d78e41f3a8ca85d5
+          test "$(git hash-object tools/gt_terrain_data_shapes/audit.py)" = 3bdf67cde24eafaf96dd813d8852c8d1e46cdd04
+          test "$(git hash-object tools/gt_terrain_data_shapes/test_audit.py)" = f1c3c9189572363422fe0256bdf597456d338039
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/actual-46905801667.json)" = cd67ec98b68c9754f113091a949f5b9a1423dc00
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-next-scope.json)" = 901b041d08111347f65b78643b795af4494a9492
+          test "$(git hash-object tools/gt_terrain_data_dependencies/audit.py)" = 64d2ebf92fcbc90828db92d31ac122b4c182fa46
+          test "$(git hash-object tools/gt_terrain_data_dependencies/test_audit.py)" = 323cd9fb04ae63b8a477f3bb26ca169e96eff3a4
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json)" = 6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json)" = eebf7be6f38fcff0a71f61cd555215e267c19b8d
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-schema-partition.json)" = 2e1a0333c2cd2423b16fdc1bf1114ca4d2d37f35
+          test "$(git hash-object tools/gt_terrain_detail_scope/audit.py)" = 621340596559d85d6c6ab8efe44ea888eae5bf02
+          test "$(git hash-object tools/gt_terrain_detail_scope/test_audit.py)" = 92970dcfa1dc2708a8307976ad5d3f7e849a9c65
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-public-schema-actual-46946342496.json)" = d1f40ae2aa3bf1a692d0bbcd78aef35510fe6746
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-scope-retained-partition.json)" = 238cf0ba25aa840e36b75fb8619b2221b6773c3c
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-links-actual-46937112841.json)" = e258bf3081ba298a18b79ad2c49fa1260cb77391
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json)" = 954b36cf265d599fe1ef0b36ae03514ca6e9241d
+          test "$(git hash-object tools/gt_terrain_detail_texture_provider/audit.py)" = 4b423634bd1f0038a4b7ba587002b1d93e36c6fc
+          test "$(git hash-object tools/gt_terrain_detail_texture_provider/test_audit.py)" = dde4516a69f6024ac9dfba785dc8aed2a620dd45
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-source-scope-actual-46953079273.json)" = e0f50156ac2f94fea2f14a1771d52019d45f04c0
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-next-scope.json)" = c21c8add3012986c0dfac4fc83b5d7d0fb6afa5d
+          test "$(git hash-object tools/gt_terrain_detail_texture_descriptors/audit.py)" = 64550db98ee087edccffe80337477182b3f3a4ce
+          test "$(git hash-object tools/gt_terrain_detail_texture_descriptors/test_audit.py)" = 24bb58eef25aa1f6e97d47117573ebecf9f0e381
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-provider-actual-46956801616.json)" = d583e74cd06c2a3260192f5d62c5f9df4c3a6909
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptor-next-scope.json)" = a8f4896b3f1491125def75283f5f2453cc4c974c
+          test "$(git hash-object tools/gt_terrain_texture_stream/audit.py)" = a08fc8b6765e27a66f907192487153072f878047
+          test "$(git hash-object tools/gt_terrain_detail_inline_snapshot/snapshot.py)" = 43a3ca8842cd6c7b0488d14ecee6169cdbd9b99b
+          test "$(git hash-object tools/gt_terrain_detail_inline_snapshot/test_snapshot.py)" = 3b0f9b6c33dedff6fc869542448f8dfafc852ea2
+          test "$(git hash-object tools/gt_terrain_detail_inline_snapshot/audit.py)" = 156bd264b746491730195a4020f19e1b08c91fd2
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptors-actual-46962382609.json)" = 7fda74bdd3f82dc6c12ec0a7d13a2ebf2dd0e3b1
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-inline-comparison-next-scope.json)" = f9a7e332ecb8d374fdf38efe4d651e8fa6460ba2
+          echo "GT_DETAIL_TEXTURE_SOURCE_SNAPSHOT_AUTHORED_AND_RECEIPT_PINS=66"
+          python3 -B -m unittest discover -s tools/gt_terrain_data_dependencies -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_terrain_detail_scope -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_terrain_detail_texture_provider -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_terrain_detail_texture_descriptors -p test_audit.py -v
+          python3 -B -m unittest discover -s tools/gt_terrain_detail_inline_snapshot -p test_snapshot.py -v
+          python3 -B -c 'import ast,pathlib; ast.parse(pathlib.Path("tools/gt_terrain_detail_inline_snapshot/audit.py").read_text())'
+          python3 -B - <<'PY'
+          from tools.gt_terrain_detail_scope import audit as detail
+          from tools.gt_terrain_detail_texture_provider import audit as provider
+          from tools.gt_terrain_detail_inline_snapshot import audit
+          from tools.gt_terrain_data_dependencies import audit as dep
+          counts, rows, catalog, prior_lists, prior, extra, accepted, storage = audit.plan(dep, detail, provider)
+          assert len(rows)==32 and sum(counts.values())==33 and sum(v['bytes'] for v in rows.values())+extra['bytes']==344782252 and len(extra['parts'])==3
+          print('GT_DETAIL_TEXTURE_SOURCE_SNAPSHOT_RETAINED_PLAN_PASS')
+          PY
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 4194304
+      - name: Checkout only pinned public geometry and class-ID reference files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: .gt-terrain-public-reference
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Source/AssetRipper.SourceGenerated.Extensions/HeightmapExtensions.cs
+            /Source/AssetRipper.SourceGenerated.Extensions/TerrainDataExtensions.cs
+            /Source/AssetRipper.SourceGenerated.Extensions.SourceGenerator/ClassIDType.cs
+            /Source/AssetRipper.Export.UnityProjects/ProjectExporter.Overrides.cs
+            /Source/AssetRipper.Export.UnityProjects/Textures/TextureAssetExporter.cs
+            /Source/AssetRipper.Export.UnityProjects/Textures/TextureExportCollection.cs
+            /Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs
+            /Source/AssetRipper.Export.UnityProjects/Configuration/ExportSettings.cs
+      - name: Authenticate public reference files without executing their code
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git -C .gt-terrain-public-reference rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.SourceGenerated.Extensions/HeightmapExtensions.cs)" = 3f3afffd6046eff6b323d68b5306a5cce8f2cdfe
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.SourceGenerated.Extensions/TerrainDataExtensions.cs)" = b5272336648e32f24be5d911edd1f9772b109744
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.SourceGenerated.Extensions.SourceGenerator/ClassIDType.cs)" = b8178d3cb918770f6930bc28ae0be02319aad766
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.Export.UnityProjects/ProjectExporter.Overrides.cs)" = 6459facefe0ee7a157d351d7eabf17277de1a965
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.Export.UnityProjects/Textures/TextureAssetExporter.cs)" = eb8ebe66d42b328dd751244f6e58e20680dd5401
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.Export.UnityProjects/Textures/TextureExportCollection.cs)" = a5032c7cbf94ea096ded9bddf99976461612f90b
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs)" = f8cec77003d86fa3d6ad1a04002927733a1986a6
+          test "$(git -C .gt-terrain-public-reference hash-object Source/AssetRipper.Export.UnityProjects/Configuration/ExportSettings.cs)" = 70e2f1c488ac183d9c2343b9ba7b73ceff260391
+          echo "GT_DETAIL_TEXTURE_SOURCE_SNAPSHOT_PUBLIC_PINS=8"
+      - name: Remove public reference checkout before original read
+        if: always()
+        run: |
+          set -euo pipefail
+          if test -d .gt-terrain-public-reference/.git; then rm -rf .gt-terrain-public-reference; fi
+          test ! -e .gt-terrain-public-reference
+      - name: Read only the 32 prior exact owners and three pinned parts of the single additional owner
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-terrain-detail-inline-snapshot
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets10.assets
+            /Raft/Raft_Data/sharedassets11.assets
+            /Raft/Raft_Data/sharedassets12.assets
+            /Raft/Raft_Data/sharedassets13.assets
+            /Raft/Raft_Data/sharedassets14.assets
+            /Raft/Raft_Data/sharedassets15.assets
+            /Raft/Raft_Data/sharedassets16.assets
+            /Raft/Raft_Data/sharedassets17.assets
+            /Raft/Raft_Data/sharedassets18.assets
+            /Raft/Raft_Data/sharedassets19.assets
+            /Raft/Raft_Data/sharedassets20.assets
+            /Raft/Raft_Data/sharedassets21.assets
+            /Raft/Raft_Data/sharedassets22.assets
+            /Raft/Raft_Data/sharedassets23.assets
+            /Raft/Raft_Data/sharedassets24.assets
+            /Raft/Raft_Data/sharedassets25.assets
+            /Raft/Raft_Data/sharedassets26.assets
+            /Raft/Raft_Data/sharedassets27.assets
+            /Raft/Raft_Data/sharedassets28.assets
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/sharedassets30.assets
+            /Raft/Raft_Data/sharedassets31.assets
+            /Raft/Raft_Data/sharedassets32.assets
+            /Raft/Raft_Data/sharedassets33.assets
+            /Raft/Raft_Data/sharedassets35.assets
+            /Raft/Raft_Data/sharedassets37.assets
+            /Raft/Raft_Data/sharedassets38.assets
+            /Raft/Raft_Data/sharedassets39.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets8.assets
+            /Raft/Raft_Data/sharedassets9.assets
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+      - name: Rehydrate prior exact candidates and fingerprint only thirteen inline texture payloads
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-terrain-detail-inline-snapshot rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C .gt-terrain-detail-inline-snapshot hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          python3 -m venv "$RUNNER_TEMP/gt-terrain-detail-inline-snapshot-python"
+          py="$RUNNER_TEMP/gt-terrain-detail-inline-snapshot-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0
+          mkdir -p "$RUNNER_TEMP/gt-terrain-detail-inline-snapshot-results"
+          "$py" -B -m tools.gt_terrain_detail_inline_snapshot.audit --source .gt-terrain-detail-inline-snapshot --output "$RUNNER_TEMP/gt-terrain-detail-inline-snapshot-results/aggregate.json"
+      - name: Upload only fixed state and count aggregates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-terrain-detail-inline-snapshot-aggregate
+          path: ${{ runner.temp }}/gt-terrain-detail-inline-snapshot-results/aggregate.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean only disposable read-only source checkout
+        if: always()
+        run: |
+          if test -d .gt-terrain-detail-inline-snapshot/.git; then rm -rf .gt-terrain-detail-inline-snapshot; fi

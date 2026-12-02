@@ -1,0 +1,99 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_TEXTURE_SOURCE_SNAPSHOTS_CI_PENDING",
+  "starting_head": "405927c5e6bbf25e9b6e5535f0ca31dee8fd0463",
+  "workflow": ".github/workflows/raft-gt-terrain-detail-inline-snapshot.yml",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_workflow_template_blob": "33204900fee0173d637c110e45fc256e84616ded",
+  "retained_plan_guard": {
+    "head": "405927c5e6bbf25e9b6e5535f0ca31dee8fd0463",
+    "run": 46964190116,
+    "job": 143760346889,
+    "conclusion": "success"
+  },
+  "new_pins": [
+    {
+      "path": "tools/gt_terrain_detail_inline_snapshot/snapshot.py",
+      "sha": "43a3ca8842cd6c7b0488d14ecee6169cdbd9b99b"
+    },
+    {
+      "path": "tools/gt_terrain_detail_inline_snapshot/test_snapshot.py",
+      "sha": "3b0f9b6c33dedff6fc869542448f8dfafc852ea2"
+    },
+    {
+      "path": "tools/gt_terrain_detail_inline_snapshot/audit.py",
+      "sha": "156bd264b746491730195a4020f19e1b08c91fd2"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptors-actual-46962382609.json",
+      "sha": "7fda74bdd3f82dc6c12ec0a7d13a2ebf2dd0e3b1"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-inline-comparison-next-scope.json",
+      "sha": "f9a7e332ecb8d374fdf38efe4d651e8fa6460ba2"
+    }
+  ],
+  "planned_authored_and_receipt_pins": 66,
+  "planned_public_pins": 8,
+  "local_tests": {
+    "command": "python -B -m unittest -v",
+    "passed": 5,
+    "failed": 0,
+    "tested_snapshot_and_tests_blobs_match": true,
+    "scope": "Five test methods, valid byte representations, malformed byte lists/memoryviews, exact six integer types, private aggregate partition and nonpositive metadata; original reader and new orchestration not locally executed."
+  },
+  "planned_source": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "additional_split_parts": 3,
+    "distinct_texture_candidates": 13,
+    "weighted_links": 196,
+    "streams_admitted": 0,
+    "integer_observations": 78
+  },
+  "public_route_review": {
+    "repository": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "pins": [
+      {
+        "path": "Source/AssetRipper.Export.UnityProjects/ProjectExporter.Overrides.cs",
+        "sha": "6459facefe0ee7a157d351d7eabf17277de1a965"
+      },
+      {
+        "path": "Source/AssetRipper.Export.UnityProjects/Textures/TextureAssetExporter.cs",
+        "sha": "eb8ebe66d42b328dd751244f6e58e20680dd5401"
+      },
+      {
+        "path": "Source/AssetRipper.Export.UnityProjects/Textures/TextureExportCollection.cs",
+        "sha": "a5032c7cbf94ea096ded9bddf99976461612f90b"
+      },
+      {
+        "path": "Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs",
+        "sha": "f8cec77003d86fa3d6ad1a04002927733a1986a6"
+      },
+      {
+        "path": "Source/AssetRipper.Export.UnityProjects/Configuration/ExportSettings.cs",
+        "sha": "70e2f1c488ac183d9c2343b9ba7b73ceff260391"
+      }
+    ],
+    "findings": [
+      "ProjectExporter.Overrides registers TextureAssetExporter for ITexture2D; later overrides and eligibility matter.",
+      "TextureAssetExporter.TryCreateCollection requires a SpriteInformationObject main asset, with sprite-mode condition; Export checks asset integrity, then TryConvertToBitmap and bitmap.Save with configured image format.",
+      "TextureExportCollection sets m_convert=true, uses image file extension and generates TextureImporter.",
+      "ExportSettings defaults to PNG; actual run configuration may differ.",
+      "TextureConverter ITexture2D route uses format, width, height, image count, ActualImageSize, version and image data; FlipY for non-Cubemap and UnpackNormal for NormalmapDXT5nm."
+    ],
+    "actual_detail_route_observed": false,
+    "actual_export_configuration_verified": false,
+    "actual_pixel_comparison": false,
+    "conclusion": "Ordinary texture image route is not serialized byte preservation. Actual target route must be proven from same-instance trace, configuration and output; do not force alpha native route or compare compressed source SHA256 to PNG bytes."
+  },
+  "limitations": "New code calculates private payload digests and six integer fields only, emits aggregate counts and length relations; no format layout or all-mip payload parity, raw values/digests, independent external identity, export, Unity/device or production proof. No original execution observed.",
+  "actual_source_snapshot": false,
+  "actual_export": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
