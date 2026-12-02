@@ -1,0 +1,57 @@
+{
+  "status": "PREPARED_SOURCE_ONLY_CI_PENDING",
+  "base_head": "20f3acdb8649aed26ca19dc719eae872c4bcf415",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "historical_early_census_run": 41922372594,
+  "historical_early_job": 126897937583,
+  "prior_hierarchy_runs": [
+    46091060299,
+    46817824183,
+    46819000207
+  ],
+  "levels": [
+    0,
+    1
+  ],
+  "expected_lights": 2,
+  "expected_bytes": 5928940,
+  "source_pin_rows": [
+    {
+      "level": 0,
+      "lights": 1,
+      "bytes": 3927436,
+      "blob": "2aec4377058baf72656a2ba0daea9aefc67fcb7e",
+      "sha256": "33e7855a700ae0d90d04f50d8ea75ab6f14e9d5aa0314a32e91b96fb1f6a3a62"
+    },
+    {
+      "level": 1,
+      "lights": 1,
+      "bytes": 2001504,
+      "blob": "1944f11673108f8db2084906ff5899003c97fc4a",
+      "sha256": "9ca3a83f4d8841d4052a4899d0855a2bb0fcc87d5378b8c50fb17902cd2418a0"
+    }
+  ],
+  "manifest_and_tree_metadata_matches": 2,
+  "source_payload_verified_now": 0,
+  "planned_new_tests": 4,
+  "actual_controls_observed": 0,
+  "actual_lights_admitted": 0,
+  "prior_classifier_unchanged": true,
+  "prior_assessment_unchanged": true,
+  "workflow_blob": "b02ae71074a06a98fc865eb44c51c9eb60e17ac0",
+  "audit_blob": "60a8a458d2da6369164d3b6176a91ab618cc8395",
+  "test_blob": "326800eef84215048efac1ff33c0927171b51408",
+  "active_status_counts": {
+    "in_progress": 0,
+    "queued": 0,
+    "waiting": 0,
+    "requested": 0,
+    "pending": 0
+  },
+  "scope_limit": "Two previously untested early-scene original hierarchies only. No replay of 197 admitted later-scene lights; no full export, Unity or runtime.",
+  "original_export": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
