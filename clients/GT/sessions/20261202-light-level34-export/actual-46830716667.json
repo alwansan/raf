@@ -1,0 +1,93 @@
+{
+  "status": "PASS_LEVEL34_LIGHT_SAME_EXPORT",
+  "head": "80f6f7a72d3a7424e342a561ea0d17e535a3c313",
+  "run": 46830716667,
+  "job": 143286808101,
+  "plan_run": 46830716570,
+  "runner_run": 46830716500,
+  "controls_passed": 8,
+  "official_source": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "split_parts_verified": 2,
+    "split_tree_verified": true,
+    "verified_bytes": 102089584,
+    "verified_files": 6
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 402655,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Android_device": false,
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "checks": 556,
+    "full_scene_provider_closure_proven": false,
+    "levels": {
+      "level34": {
+        "adjacent_child_transforms": 74,
+        "checks": {
+          "component_owner": 43,
+          "gameobject_activeSelf": 32,
+          "gameobject_component_membership": 43,
+          "light_m_Color": 11,
+          "light_m_Enabled": 11,
+          "light_m_Intensity": 11,
+          "light_m_Range": 11,
+          "light_m_Type": 11,
+          "m_LocalPosition": 32,
+          "m_LocalRotation": 32,
+          "m_LocalScale": 32,
+          "native_class": 149,
+          "ordered_transform_children": 32,
+          "transform_parent": 106
+        },
+        "mapped_objects": 149,
+        "mismatches": {},
+        "same_export_hierarchy_parity": true,
+        "selected_chain_transforms": 32,
+        "selected_source_gameobjects": 32,
+        "selected_source_lights": 11,
+        "selected_source_objects": 149
+      }
+    },
+    "lights": 11,
+    "mapped_objects": 149,
+    "raw_assets_published": false,
+    "same_export_hierarchy_parity": true,
+    "single_scene_guid": true,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_export_mapping_proven": true,
+    "source_unchanged": true,
+    "status": "PASS_LEVEL34_LIGHT_SAME_EXPORT"
+  },
+  "independent": {
+    "source_history_blob": "94ce95dfbae8951d128ca3cd6d93db15b854a3e6",
+    "source_history_run": 46819000207,
+    "source_history_population_join": true,
+    "chain_visits_history": 57,
+    "unique_chain_transforms": 32,
+    "object_partition_match": true,
+    "check_sums_match": true,
+    "prior_same_export_count": 186,
+    "new_distinct_cohort": 11,
+    "combined_same_export_hierarchies": 197,
+    "remaining_same_export_hierarchies": 2,
+    "remaining_levels": [
+      0,
+      1
+    ]
+  },
+  "artifact": {
+    "id": 15580410886,
+    "name": "gt-light-level34-safe-aggregate",
+    "provider_reported_digest": "sha256:fded7ed46f38593a33d9b54670f6bae81ce523ae35eafe7b314485537d90b2a3",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Bounded CPU same-instance export; no full dependency closure, import, runtime, Android rendering or XAPK. All G0-G6 remain open."
+}

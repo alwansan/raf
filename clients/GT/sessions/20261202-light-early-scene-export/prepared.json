@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_EARLY_SCENE_LIGHT_SAME_EXPORT_CI_PENDING",
+  "base_head": "80f6f7a72d3a7424e342a561ea0d17e535a3c313",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "expected_levels": [
+    0,
+    1
+  ],
+  "expected_lights": 2,
+  "expected_serialized_active": 2,
+  "expected_serialized_inactive": 0,
+  "expected_chain_visits": 5,
+  "expected_nonuniform_chains": 0,
+  "expected_depth_histograms": {
+    "level0": {
+      "1": 1
+    },
+    "level1": {
+      "2": 1
+    }
+  },
+  "prior_source_receipt": {
+    "run": 46820114597,
+    "job": 143251439642,
+    "blob": "cfd7b7d15d9709361bd0f1e6c1bb6aae371b2cdb"
+  },
+  "source_metadata_matched": 8,
+  "source_bytes": 166335968,
+  "split_provider": "sharedassets0.assets",
+  "split_tree": "c162118818a1e7377eeee6032d39fac4f977d80f",
+  "split_parts": [
+    {
+      "size": 47185920,
+      "blob": "ea227b69f100f7ca50a11d552420a489ace214ce"
+    },
+    {
+      "size": 47185920,
+      "blob": "18e669b8d56ccb28d6dd2dda88deac66baf5f289"
+    },
+    {
+      "size": 21606272,
+      "blob": "0f4a5a6f015c644220d65619693cf4b49e7e8a7f"
+    }
+  ],
+  "split_whole_bytes": 115978112,
+  "split_whole_sha256": "0498f738dc86e90ebfb2c29da6860ba74e5f81de727ff279d419497c1628a3c3",
+  "audit_blob": "cfb46374420ef430d192d8121d78bf692e96c320",
+  "trace_blob": "a979d61925910a66d2f75296cf9dedf2e3541d3a",
+  "test_blob": "1228ca56f79c25cd37764ec05e93ff9bd42b7d64",
+  "workflow_blob": "c43905d7c42d21e5da88419e15ca7cf0dd7b6d11",
+  "planned_controls": 10,
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_same_export": false,
+  "active_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "combined_same_export_hierarchies": 197,
+  "combined_source_hierarchy_lights": 199,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "scope": "One bounded private CPU export of final two historical Light-bearing scenes. Seven plain and one split selected neighboring providers, not full closure. Exact three-part and whole SHA verification, strict sparse zero counters, tuple stage pins, fixed capture scope, distinct scene GUIDs and ten authored controls before checkout. No new actual tests/source bytes/export observed at preparation. If accepted 199/199 historical same-export coverage, not complete G6 or all resources. No repeat of197; no protected Unity workflow/device/XAPK."
+}
