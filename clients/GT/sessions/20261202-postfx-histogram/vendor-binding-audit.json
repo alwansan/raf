@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "Unity-Technologies/PostProcessing",
+  "commit": "933df236f509ed64ae5763ed57af33f2342cd1c2",
+  "script_blob": "9f6fce35d4f7a2def379955896413d0414900a25",
+  "executed": "same audit and Git blob SHA1 functions on exact six connector-returned public source texts; standalone local checkout CLI not run",
+  "negative_pin_controls": 6,
+  "negative_pin_controls_rejected": 6,
+  "report": {
+    "status": "OBSERVED_PINNED_UPSTREAM_SOURCE_CONTRACT",
+    "source_blobs": 6,
+    "kernels": 2,
+    "clear_before_gather": true,
+    "typed_compute_bindings": 3,
+    "material_property_bindings": 6,
+    "passes": 3,
+    "pass_indices": [
+      0,
+      1,
+      2
+    ],
+    "keyword_routes": 2,
+    "include_edges": 6,
+    "bins": 64,
+    "group": [
+      16,
+      16,
+      1
+    ],
+    "debug_pixel_center_arithmetic": {
+      "assumed_width": 256,
+      "bin_count": 64,
+      "index_equal_bin_count": 2,
+      "outside_count": 2,
+      "actual_gpu_observed": false
+    },
+    "original_raft_equivalence": false,
+    "unity_import": false,
+    "device": false,
+    "XAPK": false
+  },
+  "source_pins": {
+    "compute": "6ae7e4dde5a2c01ea982d6b780dd4951c9cd22b6",
+    "include": "f2d1e1def735552d7d9404eefa44f9803086d674",
+    "common": "d70f2e5cc4cc9fedd74fd1c59f3003df7459bdd6",
+    "shader": "8ec509d6ff4823a8b0b390f3d2fea27ca0bd6bbc",
+    "component": "c5e319791c6be5061669b43ababd26155349f2e0",
+    "model": "aa2020b815473b27886f56b340d1856ae5eb2732"
+  },
+  "interpretation": "Public vendor declaration/caller contract only. Debug FragEditorHisto round(uv.x*64) can equal 64 under assumed 256-wide canonical pixel center arithmetic; two positions in model, not measured shader execution, original Raft activation or a proven device defect. Do not modify the vendor source or claim a runtime failure without independent evidence."
+}

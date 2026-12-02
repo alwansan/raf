@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PUBLIC_VENDOR_SOURCE_AND_AUTHORED_TRANSACTION",
+  "head": "2160b20940259584eccfd9d7280b11cd52cb828c",
+  "run": 46813075704,
+  "job": 143227891036,
+  "conclusion": "success",
+  "unit_guard": {
+    "run": 46813075738,
+    "job": 143227891913,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46813075891,
+    "job": 143227891416,
+    "conclusion": "success"
+  },
+  "official_job_log_verified": true,
+  "authored_tests": {
+    "histogram": 9,
+    "postfx": 3,
+    "tmp": 4,
+    "total": 16,
+    "failed": 0
+  },
+  "vendor_verification": {
+    "shaders": 14,
+    "includes": 14,
+    "bloom_passes": 4,
+    "compute_kernels": 2,
+    "git_blob_hashes_verified": true
+  },
+  "source_blob": "c1736a6810389c783e9cfc5adb8027c968a032d1",
+  "test_blob": "cd648f64436f827f1d3fd18d59bcfb5b3cae9762",
+  "actual_original_asset_migration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
