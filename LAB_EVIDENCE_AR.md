@@ -239,3 +239,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46843536523/job143329934706](https://github.com/alwansan/raf/actions/runs/46843536523/job/143329934706) SUCCESS:4 depth images،14/14 cases،224/224 readbacks،64/64 derived pairs exact،max_error1،Smoke7/7.
 - FFT512 authored inverse unnormalized،4 formats،2 storage passes وsampled consumer،4 sparse impulses،wrong-binding/partial column/restored،JS radix2 reference5632 max_error0،planned4194304 pixels و8388608 paired complex image samples. التنفيذ معلق، لا original FFT أو Unity/هاتف.
+
+
+## FFT512 PASS وnon-quarter spectrum update
+
+- [46845337232/job143336057579](https://github.com/alwansan/raf/actions/runs/46845337232/job/143336057579) SUCCESS: four formats،16/16 cases،4194304 pixel pairs/8388608 complex image samples،max_milli0،wrong consumer262144/partial column512 rejected لكل format،Smoke6/7 والفيديو جارٍ.
+- FFT512 six non-quarter impulses/two spectral frames/reused images،stale no-dispatch/wrong direction/restored،direct DFT oracle و26624 JS radix2 comparisons،stable negative sets262130/261752،half tolerance0.025/full0.0002،20 cases/5242880 pixels planned؛ runtime pending. لا أصل/Unity/هاتف.

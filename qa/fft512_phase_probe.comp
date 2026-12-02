@@ -1,0 +1,42 @@
+#version 450
+#ifndef FMT
+#define FMT rg16f
+#endif
+layout(local_size_x=64) in;
+layout(set=0,binding=0,FMT) uniform readonly image2D inputImage;
+layout(set=0,binding=1,FMT) uniform writeonly image2D outputImage;
+layout(push_constant) uniform Params {uint axis;uint frame;uint negative;} p;
+shared vec2 values[512];
+vec2 source(uint x,uint y){
+    if(x==0u&&y==0u)return vec2(6.0+5.0*float(p.frame),2.0-3.0*float(p.frame));
+    vec2 v=vec2(0);
+    if(x==3u&&y==7u)v=vec2(1.125,-0.625);
+    else if(x==17u&&y==7u)v=vec2(-0.5,0.875);
+    else if(x==509u&&y==505u)v=vec2(0.75,0.25);
+    else if(x==13u&&y==251u)v=vec2(-0.375,-0.875);
+    else if(x==257u&&y==129u)v=vec2(0.625,-0.25);
+    return p.frame!=0u?vec2(-v.y,v.x):v;
+}
+void main(){
+    uint lane=gl_LocalInvocationID.x,line=gl_WorkGroupID.x;
+    for(uint i=lane;i<512u;i+=64u){
+        uint k=bitfieldReverse(i)>>23u;
+        values[i]=p.axis==0u?source(k,line):imageLoad(inputImage,ivec2(line,k)).rg;
+    }
+    barrier();
+    for(uint span=2u;span<=512u;span*=2u){
+        uint halfspan=span/2u;
+        for(uint b=lane;b<256u;b+=64u){
+            uint j=b%halfspan,lo=(b/halfspan)*span+j,hi=lo+halfspan;
+            float theta=(p.negative!=0u?-6.283185307179586:6.283185307179586)*float(j)/float(span);
+            vec2 w=vec2(cos(theta),sin(theta)),u=values[lo],v=values[hi];
+            vec2 t=vec2(v.x*w.x-v.y*w.y,v.x*w.y+v.y*w.x);
+            values[lo]=u+t;values[hi]=u-t;
+        }
+        barrier();
+    }
+    for(uint i=lane;i<512u;i+=64u){
+        ivec2 xy=p.axis==0u?ivec2(i,line):ivec2(line,i);
+        imageStore(outputImage,xy,vec4(values[i],0,0));
+    }
+}
