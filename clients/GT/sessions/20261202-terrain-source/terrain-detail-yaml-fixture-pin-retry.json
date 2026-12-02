@@ -1,0 +1,43 @@
+{
+  "status": "FIXTURE_CI_PIN_MISMATCH_CORRECTED_RETRY_PREPARED",
+  "failed_run": 46977017023,
+  "failed_job": 143807242774,
+  "head": "6e49737f8b3917b320ad071dd4e906fe54134721",
+  "plan_guard": {
+    "run": 46977017009,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46977016760,
+    "conclusion": "success"
+  },
+  "failed_phase": "preflight_before_python",
+  "observed": "Checkout succeeded; verification exited 1 before pip or any Python tests. The fourth expected blob was mistyped; the 12 repository blob values were independently checked at the failed head and exactly one mismatched.",
+  "pin": {
+    "path": "clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py",
+    "incorrect": "39dbd0a079385d9c94acb28a1459472264eda9",
+    "verified": "39dbd0a079385d9c4d94acb28a1459472264eda9",
+    "all_12_corrected_workflow_pins_match_repository": true
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-yaml-fixture.yml",
+    "prior_blob": "a9dcbb6c463cea0bab3ca22d029145e7d4275d37",
+    "corrected_blob": "63fa617c1f62204d0573d0df504fd5452db67fbd",
+    "change": "Correct exact pin and add fixed per-pin and phase diagnostics; retain all 12 comparisons, same sparse checkout, absence gates, dependencies and test commands."
+  },
+  "python_files_changed": false,
+  "tests_observed_on_failed_run": 0,
+  "retained_tests_planned": 45,
+  "new_tests_planned": 18,
+  "retry_result": "not_observed",
+  "original_checkout": false,
+  "actual_export": false,
+  "source_authentication_verified": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Check corrected source-free fixture CI. If all controls pass, implement the authenticated exact33-owner private per-document adapter and combined ordinary export; otherwise isolate the exact failing test without weakening acceptance."
+}
