@@ -149,6 +149,10 @@ jobs:
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_rejection_diagnosis.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_version_projection.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-diagnostics-actual-46982253869.json
+            /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs
+            /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46980748493.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json
@@ -278,16 +282,20 @@ jobs:
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py')" = 'a392b9fd3a8902288f2937c072f8204e61c4e3b4' || { echo 'GT_DETAIL_ORDINARY_PIN_120_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_export_identity.py')" = '3047251721758a5df2be0e34ac4365a864984814' || { echo 'GT_DETAIL_ORDINARY_PIN_121_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_export_identity.py')" = '2bc519da042afa3bd9e242cad18cb0b6277d55e5' || { echo 'GT_DETAIL_ORDINARY_PIN_122_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '39dbd0a079385d9c4d94acb28a1459472264eda9' || { echo 'GT_DETAIL_ORDINARY_PIN_123_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '22d0841649fbc5047392a9aa30d1a273c601d105' || { echo 'GT_DETAIL_ORDINARY_PIN_123_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py')" = '2eb7f56f9377ff1a46f258edf36a0d8fb7ea86c2' || { echo 'GT_DETAIL_ORDINARY_PIN_124_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = '85be9d566769a1b312cec63da87c50df39300e7a' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = 'c46da642c44f49715f653994c7b2c90b61914393' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py')" = 'c31a622d16eb515d2c419c627626570bd0d53fb0' || { echo 'GT_DETAIL_ORDINARY_PIN_126_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json')" = '14924c958e2f9a5e12f21a2b86d55f06657900bb' || { echo 'GT_DETAIL_ORDINARY_PIN_127_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json')" = '8b76f0f0def5c1a3d90f19489a16b97272ae51b4' || { echo 'GT_DETAIL_ORDINARY_PIN_128_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py')" = 'a74971d04d30fb2adb236ce6ec677ab2b1ff475a' || { echo 'GT_DETAIL_ORDINARY_PIN_129_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py')" = '5dbc312aa6bf8c3d29dd47f933fd13a209a38650' || { echo 'GT_DETAIL_ORDINARY_PIN_129_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_rejection_diagnosis.py')" = 'dcb07054895772490d0ad6a3df07f267679117cd' || { echo 'GT_DETAIL_ORDINARY_PIN_130_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46980748493.json')" = '3c3b28e24ff65398231ad2a3dc57e6f73a80dc9b' || { echo 'GT_DETAIL_ORDINARY_PIN_131_FAILED'; exit 1; }
-          echo "GT_DETAIL_ORDINARY_PINS_PASS=131"
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_version_projection.py')" = 'f4e48b14eb69e18259e9d5c1ee7c835ce3fc9595' || { echo 'GT_DETAIL_ORDINARY_PIN_132_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-diagnostics-actual-46982253869.json')" = 'c5fc4fcf7420bfdea16182ecab2fba500ce7f58e' || { echo 'GT_DETAIL_ORDINARY_PIN_133_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs')" = 'b67f96d53bc2a6fe8f4b949f7510b8fd84d061bd' || { echo 'GT_DETAIL_ORDINARY_PIN_134_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj')" = '99388258c0fdd86d60fa8a19de604d4a7bdff791' || { echo 'GT_DETAIL_ORDINARY_PIN_135_FAILED'; exit 1; }
+          echo "GT_DETAIL_ORDINARY_PINS_PASS=135"
           mkdir "$RUNNER_TEMP/gt-detail-ordinary-private" "$RUNNER_TEMP/gt-detail-ordinary-safe"
           python3 -m venv "$RUNNER_TEMP/gt-detail-ordinary-python"
           py="$RUNNER_TEMP/gt-detail-ordinary-python/bin/python"
@@ -295,6 +303,7 @@ jobs:
           export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_actual_adapter.py' -v
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_rejection_diagnosis.py' -k test_diagnostic -v
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_version_projection.py' -k test_version -v
           "$py" -B - <<'PY'
           from detail_actual_adapter import plan
           p=plan()
@@ -338,7 +347,14 @@ jobs:
           test "$(git -C ar-host hash-object 'Source/AssetRipper.Export.Modules.Textures/TextureConverter.cs')" = 'f8cec77003d86fa3d6ad1a04002927733a1986a6'
           test "$(git -C ar-host hash-object 'Source/AssetRipper.Export.UnityProjects/Configuration/ExportSettings.cs')" = '70e2f1c488ac183d9c2343b9ba7b73ceff260391'
           test "$(git -C ar-host hash-object 'Source/AssetRipper.SourceGenerated.Extensions/TextureFormatExtensions.cs')" = '6ec5e12240e0b6bfd70798e6fc190b8de4e46caf'
-          echo "GT_DETAIL_ORDINARY_PUBLIC_PINS=20"
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetCreator.cs)" = b666093317bac89942c35f3cebe8abeb12e450a0
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/AssetRipper.SourceGenerated.Extensions.csproj)" = 6a628b59dd8f2b9445a882cb47726b1e098f2d3f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/IUnityAssetBase.cs)" = 76a0ddfce1b0b3f4510400936cdf572054af6d51
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Traversal/AssetWalker.cs)" = 1cd5e4a9d58df0d23f283cab23ae5cf04c506e76
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs)" = fa095c8dbd4cddc59f2deac798db4ebd167bd3b7
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AssetList.cs)" = b34eab6eededc99fb25676e15b3743c06a1c0712
+          test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AccessListBase.cs)" = bcbd2007f5503a1483228b636bc06631d472133f
+          echo "GT_DETAIL_ORDINARY_PUBLIC_PINS=27"
           test ! -e Raft && test ! -e .gt-detail-ordinary
           p="$RUNNER_TEMP/gt-detail-ordinary-private"
           python3 -m tools.gt_terrain_alpha_export.audit trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
@@ -357,6 +373,33 @@ jobs:
             -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
             --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
           dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
+          # Independently observe the public generated detail element version.
+          # Mutate only the disposable synthetic program AFTER exact code pins.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs')
+          t=p.read_text()
+          anchor='editor = ew.Finish(), release = rw.Finish(),'
+          assert t.count(anchor)==1
+          p.write_text(t.replace(anchor,anchor+'\n        editor_serialized_version = editorElement.SerializedVersion, release_serialized_version = releaseElement.SerializedVersion,'))
+          PY
+          timeout 600s dotnet publish 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj' -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/detail-schema" > "$p/detail-schema-build.log" 2>&1
+          timeout 60s dotnet "$p/detail-schema/DetailSchema.dll" 2021.3.45f2 > "$p/detail-schema.log"
+          export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
+          "$RUNNER_TEMP/gt-detail-ordinary-python/bin/python" -B - <<'PY'
+          import os,json
+          from pathlib import Path
+          from detail_actual_adapter import version_contract
+          p=Path(os.environ['RUNNER_TEMP'])/'gt-detail-ordinary-private'
+          raw=(p/'detail-schema.log').read_text()
+          lines=raw.splitlines()
+          prefix='GT_PUBLIC_DETAIL_SCHEMA '
+          assert len(raw)<=128*1024 and len(lines)==1 and lines[0].startswith(prefix)
+          schema=p/'detail-schema.json'
+          schema.write_text(lines[0][len(prefix):]+'\n')
+          v=version_contract(schema)
+          print('GT_DETAIL_PUBLIC_SERIALIZED_VERSION='+str(v))
+          PY
       - name: Require bounded disk budget before original checkout
         run: |
           set -euo pipefail
@@ -451,7 +494,7 @@ jobs:
           set -euo pipefail
           p="$RUNNER_TEMP/gt-detail-ordinary-private"
           export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
-          "$RUNNER_TEMP/gt-detail-ordinary-python/bin/python" -B -m detail_actual_adapter compare --source .gt-detail-ordinary --destination "$p/source" --project "$p/export/ExportedProject" --trace "$p/terrain.json" --w1 "$p/w1.json" --b02 "$p/b02.json" --report "$RUNNER_TEMP/gt-detail-ordinary-safe/compare.json"
+          "$RUNNER_TEMP/gt-detail-ordinary-python/bin/python" -B -m detail_actual_adapter compare --source .gt-detail-ordinary --destination "$p/source" --project "$p/export/ExportedProject" --trace "$p/terrain.json" --w1 "$p/w1.json" --b02 "$p/b02.json" --detail-schema "$p/detail-schema.json" --report "$RUNNER_TEMP/gt-detail-ordinary-safe/compare.json"
       - name: Upload only fixed aggregate receipts
         if: always()
         uses: actions/upload-artifact@v4

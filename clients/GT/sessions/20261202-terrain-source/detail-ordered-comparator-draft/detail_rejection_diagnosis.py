@@ -71,7 +71,7 @@ def classify_pointer(node, expected, terrain, physical):
     return 'external_pointer_drift'
 
 
-def observe_row(node, source, terrain, physical, row_states, field_states, extras):
+def observe_row(node, source, terrain, physical, row_states, field_states, extras, serialized_version=None):
     try:
         row=y.mapping(node)
     except Exception:
@@ -84,6 +84,9 @@ def observe_row(node, source, terrain, physical, row_states, field_states, extra
     extras['extra_top_fields']+=len(extra)
     extras['serializedVersion_present']+=int('serializedVersion' in extra)
     extras['other_extra_top_fields']+=len(extra-{'serializedVersion'})
+    if serialized_version is not None:
+        state=classify_value(row['serializedVersion'],serialized_version,y.integer,lambda a,b:a==b) if 'serializedVersion' in row else 'missing'
+        extras['serialized_version_'+state]+=1
     row_states['exact_keys' if not missing and not extra else 'key_set_drift']+=1
     for k in y.COLORS:
         try:
@@ -104,7 +107,7 @@ def observe_row(node, source, terrain, physical, row_states, field_states, extra
         field_states[k][classify_pointer(row[k],source[k],terrain,physical) if k in row else 'missing']+=1
 
 
-def diagnose(source,targets,tr,w1,b02,project):
+def diagnose(source,targets,tr,w1,b02,project,serialized_version=None):
     try:
         normalized,total=documents(source)
         require(set(targets)=={v[2] for rows in normalized.values() for v in rows})
@@ -136,7 +139,7 @@ def diagnose(source,targets,tr,w1,b02,project):
             docs['empty_list_equal' if not values else 'nonempty_list_length_equal']+=1
             aligned+=len(values)
             for node,src in zip(values,expected):
-                observe_row(node,src,ptr,physical,rows,fields,extras)
+                observe_row(node,src,ptr,physical,rows,fields,extras,serialized_version)
         require(sum(docs.values())==len(source) and aligned<=total and sum(rows.values())==aligned)
         require(all(sum(v.values())==aligned for v in fields.values()))
         return dict(status='OBSERVED_DETAIL_FIELD_DIAGNOSTICS',source_documents=len(source),

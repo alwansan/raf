@@ -113,9 +113,16 @@ def resolve_target(node, terrain, textures):
     return keys[0]
 
 
-def normalize_row(node, terrain, textures):
+def normalize_row(node, terrain, textures, serialized_version=None):
     row = mapping(node)
-    require(set(row) == FIELDS)
+    if serialized_version is None:
+        require(set(row) == FIELDS)
+    else:
+        # Only this public walker-injected metadata is projected out. Require
+        # exact lexical integer, exact expected version and no other extras.
+        require(type(serialized_version) is int and 0 < serialized_version <= 65535)
+        require(set(row) == FIELDS | {'serializedVersion'})
+        require(integer(row['serializedVersion']) == serialized_version)
     out = {}
     for k in COLORS:
         channels = mapping(row[k])
@@ -129,7 +136,7 @@ def normalize_row(node, terrain, textures):
     return out
 
 
-def read_document(project, ptr, textures):
+def read_document(project, ptr, textures, serialized_version=None):
     path = helper.file_for_guid(project, ptr[0], {'.asset'})
     raw = safe_bytes(path, MAX_YAML)
     # Reuse the reviewed parser for exact class, non-stripped anchor, duplicate
@@ -147,10 +154,10 @@ def read_document(project, ptr, textures):
     db = mapping(body['m_DetailDatabase'])
     values = db['m_DetailPrototypes']
     require(isinstance(values, yaml.SequenceNode) and len(values.value) <= 4096)
-    return [normalize_row(v, ptr, textures) for v in values.value]
+    return [normalize_row(v, ptr, textures, serialized_version) for v in values.value]
 
 
-def audit(source, targets, terrain_trace, w1, b02, project):
+def audit(source, targets, terrain_trace, w1, b02, project, serialized_version=None):
     """Input source is normalized/authenticated by future bounded source adapter.
     Missing data remains partial; never publish identifiers or exception strings.
     """
@@ -182,7 +189,7 @@ def audit(source, targets, terrain_trace, w1, b02, project):
         rows, missing = [], 0
         for key, ptr in terrain.items():
             try:
-                rows.append((key, read_document(project, ptr, physical)))
+                rows.append((key, read_document(project, ptr, physical, serialized_version)))
             except Exception:
                 missing += 1
         q = compare(source, rows, list(targets)) if rows else {'status':'NO_ADMITTED_DOCUMENTS'}
