@@ -125,7 +125,7 @@ with (p/"vk_shadow_spirv.h").open("w") as f:
         assert w[0]==0x07230203
         f.write("static const uint32_t "+name+"[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_shadow_probe.vert qa/vk_shadow_probe.frag qa/vk_depth_copy_probe.comp "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/comp.spv" "$tmp/vk_shadow_spirv.h" | tee evidence/vdc-shaders.txt
+sha256sum qa/vk_shadow_probe.vert qa/vk_shadow_probe.frag qa/vk_shadow_probe.comp "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/comp.spv" "$tmp/vk_shadow_spirv.h" | tee evidence/vdc-shaders.txt
 (cd "$tmp"; sha256sum -c <<'SUM'
 d6267c77440296f189c5768893822ad5fd12a49100f7a118934820f71eef394d  vert.spv
 989a771cb21ad770c937f5d782393c3af46b06f74f2760d15c146e6fe9809744  frag.spv

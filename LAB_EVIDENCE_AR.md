@@ -221,3 +221,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46839166894/job143315049866](https://github.com/alwansan/raf/actions/runs/46839166894/job/143315049866) SUCCESS: D16/D32،6 rendered depth images،14/14 cases و224/224 pixels max_error0،PCF/manual controls سليمة. Smoke6/7 والفيديو جارٍ عند الفحص.
 - Vulkan actual depth copy مؤلف،18 copies/6 images/20×16 observations،960 raw bytes/672 exact-copy parity bytes،3 shaders/SPIR-V reused مع SHA gates،الحساب ناجح والتنفيذ معلق. لا أصل/Unity/هاتف.
+
+
+## Depth copy: تصحيح manifest
+
+- [46840525868/job143319671617](https://github.com/alwansan/raf/actions/runs/46840525868/job/143319671617) FAILURE قبل C/runtime: اسم comp غير موجود في SHA manifest رغم نجاح3 source pins؛ Smoke46840525803 و46839166693 7/7. لا depth copy نتيجة.
+- تصحيح مسار واحد إلى vk_shadow_probe.comp؛ 6/6 JS manifest controls، C/shaders/7 SHA gates/workflow/validation unchanged؛ التنفيذ المصحح معلق.
