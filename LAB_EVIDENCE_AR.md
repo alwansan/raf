@@ -89,3 +89,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46810400920/job 143218865223](https://github.com/alwansan/raf/actions/runs/46810400920/job/143218865223) SUCCESS بوابة التشخيص فقط: RGBA8 المرجعي 2/2 (42 بكسلاً لكل صيغة)، DXT1/DXT5 compressed_passed=0 unsupported=2 على GLES3 SwiftShader. لا فك أو رفع مضغوط فعلي في ذلك الاختبار. Smoke 46809177042 نجح 7/7.
 - تجربة CPU decode مؤلفة داخل Android ثم رفع الناتج نفسه إلى GLES3؛ 12 عمليات رفع و36 رفض طول مخططاً، ضابطا BC1/BC3 إضافيان. التنفيذ معلق؛ لا أصل لعبة أو إصلاح إنتاجي. تفاصيل README.
+
+
+## BC decode ومرحلة AG normal
+
+- [46811545570/job 143222736214](https://github.com/alwansan/raf/actions/runs/46811545570/job/143222736214) SUCCESS: فك BC1/BC3 المؤلف داخل Android CPU، 12 رفع RGBA8،36 رفض طول،32 بكسل literal،42/42 لكل صيغة GPU؛ compressed native=0. Smoke 46810400918 و46811545458 نجحا 7/7.
+- AG normal مؤلف من BC3 ثم RGBA8 مع light readback، 3 ضوابط لكل منها 16 مخالفة للمرجع الطبيعي. الحساب تحقق، التنفيذ الفعلي معلق. لا دليل على إصلاح DXT5nm الأصلي أو G6. تفاصيل README.
