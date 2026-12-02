@@ -149,3 +149,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46822798322/job143260410826](https://github.com/alwansan/raf/actions/runs/46822798322/job/143260410826) FAIL: textureCompressionBC=1 وكل formats admitted، RGBA8 96/96، BC1 alpha direct normal 12 mismatched/16، BC3 غير منفذ. Smoke46822798352 و46821554863 PASS7/7. لا علة مثبتة ولا direct compressed PASS.
 - أضيف BC1 opaque ومقارنة textureLod/texelFetch، قيم mismatch لكل بكسل ومواصلة BC3 بعد mismatch مع إبقاء الفشل النهائي. CPU literal48/48، GPU معلق. تفاصيل README.
+
+
+## Vulkan BC: كل العينات صفرية وتشخيص النقل
+
+- [46823929949/job143264199305](https://github.com/alwansan/raf/actions/runs/46823929949/job/143264199305) FAIL: RGBA8 192/192، admitted BC1/BC3 جميع 192 قراءة صفرية (176 مخالفة و16 شفافة صحيحة)، كل guards سليمة. Smoke46823929963 7/7. لا علة جذرية مثبتة.
+- تشخيص split submission وraw roundtrip مستقل، يقرأ البايتات الفعلية والـguards ثم pixel readback. التنفيذ معلق، لا خفض شروط المطابقة ولا دعم ضغط مباشر مُثبت. تفاصيل README.
