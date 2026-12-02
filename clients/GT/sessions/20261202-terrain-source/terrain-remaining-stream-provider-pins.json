@@ -1,0 +1,142 @@
+{
+  "status": "PINNED_EXACT_REMAINING_TWO_STREAM_PROVIDER_METADATA_NOT_PAYLOAD",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "provider_count": 2,
+  "total_provider_bytes": 1027173024,
+  "total_parts": 23,
+  "providers": {
+    "sharedassets29.assets.resS": {
+      "kind": "split",
+      "bytes": 295782704,
+      "sha256": "03f8af3b413488fbd704e1360bf58e879fe8516822b221a08b273c45edbac7f3",
+      "git_object": "62feb114f39422f4fbb961f6c6c6266c232b27e2",
+      "parts": [
+        {
+          "name": "part-00000",
+          "bytes": 47185920,
+          "blob": "9877a334dcf9261af9fa511b08b588bdddaac3a5"
+        },
+        {
+          "name": "part-00001",
+          "bytes": 47185920,
+          "blob": "0cf62fdac2e8ecb8500ed29e29f48fc5055545a1"
+        },
+        {
+          "name": "part-00002",
+          "bytes": 47185920,
+          "blob": "c547b0eb9693e34af5c7e20841372954b8799365"
+        },
+        {
+          "name": "part-00003",
+          "bytes": 47185920,
+          "blob": "c8df277ae4feef8592a088bd947fae8c701f0b4d"
+        },
+        {
+          "name": "part-00004",
+          "bytes": 47185920,
+          "blob": "f22dcb9f83d64759c6e3bca519f612d1a79a8e4b"
+        },
+        {
+          "name": "part-00005",
+          "bytes": 47185920,
+          "blob": "57a8b1629fa0871aa25c48fe8145ec320dc2c187"
+        },
+        {
+          "name": "part-00006",
+          "bytes": 12667184,
+          "blob": "355922bb53a612ffeec229f318011aa8e3c7e9f1"
+        }
+      ]
+    },
+    "sharedassets35.assets.resS": {
+      "kind": "split",
+      "bytes": 731390320,
+      "sha256": "0f0173194b389884b3733b833e2c23deafdde3d7d0274ad9f0be828c45e986d4",
+      "git_object": "206069787d99c75569878d6bf9e3da82e11e13ef",
+      "parts": [
+        {
+          "name": "part-00000",
+          "bytes": 47185920,
+          "blob": "8859197b4d4073fd6828c4f452dafa3f6efd39b8"
+        },
+        {
+          "name": "part-00001",
+          "bytes": 47185920,
+          "blob": "addb64c8eee12d12c446ec1af43a3799d362caca"
+        },
+        {
+          "name": "part-00002",
+          "bytes": 47185920,
+          "blob": "ffcd81e15da8271e7a533e4b6b2cbf2dcad2a79b"
+        },
+        {
+          "name": "part-00003",
+          "bytes": 47185920,
+          "blob": "62ab4361ad42a1017a58e7734563f3c5ba09dc8a"
+        },
+        {
+          "name": "part-00004",
+          "bytes": 47185920,
+          "blob": "c7795e2e47b2fcbb9cace6d151b82fe103cb263e"
+        },
+        {
+          "name": "part-00005",
+          "bytes": 47185920,
+          "blob": "ce2f430e188898457bb2c0b6f4f5f9bc8eb376fd"
+        },
+        {
+          "name": "part-00006",
+          "bytes": 47185920,
+          "blob": "6eb76d9e086898d51f98c5f6a8e92348558e614c"
+        },
+        {
+          "name": "part-00007",
+          "bytes": 47185920,
+          "blob": "547836208df1b9c4be678c6a907beae6208f17b8"
+        },
+        {
+          "name": "part-00008",
+          "bytes": 47185920,
+          "blob": "5a5d9dc5b0bac5866f4077bb062856f699f09a58"
+        },
+        {
+          "name": "part-00009",
+          "bytes": 47185920,
+          "blob": "04b83caa82acfdd6d95653743a9b624dd391b078"
+        },
+        {
+          "name": "part-00010",
+          "bytes": 47185920,
+          "blob": "2f4469da030f1c0d5244e766a4f18873d1be813a"
+        },
+        {
+          "name": "part-00011",
+          "bytes": 47185920,
+          "blob": "643a6e45b8476f16eeb5082f7352969e254c48af"
+        },
+        {
+          "name": "part-00012",
+          "bytes": 47185920,
+          "blob": "dcffeb58de131ac0856d6a7033af498ca3b8caf3"
+        },
+        {
+          "name": "part-00013",
+          "bytes": 47185920,
+          "blob": "d1b56ed3d26831cda5c3785db1b1806a51ff7701"
+        },
+        {
+          "name": "part-00014",
+          "bytes": 47185920,
+          "blob": "1db49e8e0b0a94357d43507b04f16fca322bd44a"
+        },
+        {
+          "name": "part-00015",
+          "bytes": 23601520,
+          "blob": "76dca7ac1dff19b8facf1079be36d58b24dc2d3a"
+        }
+      ]
+    }
+  },
+  "raw_provider_bytes_read_in_session": false
+}

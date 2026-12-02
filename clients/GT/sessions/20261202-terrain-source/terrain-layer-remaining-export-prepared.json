@@ -1,0 +1,53 @@
+{
+  "status": "PREPARED_REMAINING_TERRAINLAYER_STREAM_EXPORT_CI_PENDING",
+  "starting_head": "f3d6b4409a35f3fa4d56089e3249364af14087aa",
+  "prior_actual_run": 46927818454,
+  "prior_actual_job": 143627603903,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-descriptors-actual-46927818454.json",
+  "prior_actual_receipt_blob": "b17fcfb69b86a6644cb818b488592341ee0f9ba2",
+  "stream_provider_pins": "clients/GT/sessions/20261202-terrain-source/terrain-remaining-stream-provider-pins.json",
+  "stream_provider_pins_blob": "1e85f3743d7c3bb4dcf177217f96af5cb1111961",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "selected_serialized_owners": [
+    "sharedassets29.assets",
+    "sharedassets35.assets"
+  ],
+  "selected_stream_providers": [
+    "sharedassets29.assets.resS",
+    "sharedassets35.assets.resS"
+  ],
+  "serialized_bytes": 36043492,
+  "stream_bytes": 1027173024,
+  "combined_export_input_bytes": 1063216516,
+  "stream_parts": 23,
+  "retained_completed_layers": 14,
+  "planned_layer_documents": 11,
+  "planned_pointer_comparisons": 33,
+  "planned_float32_comparisons": 33,
+  "planned_distinct_texture_targets": 21,
+  "planned_code_and_receipt_pins": 75,
+  "planned_public_yaml_pins": 3,
+  "planned_retained_controls": 15,
+  "planned_new_controls": 5,
+  "precheckout_runner_disk_min_bytes": 12884901888,
+  "precheckout_workspace_disk_min_bytes": 4294967296,
+  "poststage_export_disk_min_bytes": 6442450944,
+  "workflow": ".github/workflows/raft-gt-terrain-layer-remaining-export.yml",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-descriptors-actual-46927818454.json": "b17fcfb69b86a6644cb818b488592341ee0f9ba2",
+    "clients/GT/sessions/20261202-terrain-source/terrain-remaining-stream-provider-pins.json": "1e85f3743d7c3bb4dcf177217f96af5cb1111961",
+    "tools/gt_terrain_layer_remaining_export/audit.py": "89027da631cb83a758611904ec5e13f13796ae64",
+    "tools/gt_terrain_layer_remaining_export/test_audit.py": "3b085f662533eb233e13faafdf81628fd416e586",
+    ".github/workflows/raft-gt-terrain-layer-remaining-export.yml": "aa62842b476681dffed9c11c9c89de1a11364b72"
+  },
+  "structural_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "scope": "Disjoint remaining cohort only; pinned two serialized owners and only two newly evidenced streams. Separate authenticated source model, verified four-file actual export input; preserve public exporter and W1/B02/class trace same-instance identity, reject aliases, apply original pointer, nonempty texture-file and float32 comparisons, exact per-field acceptance. Verify inputs before and after; no scope growth; no original payload publication. 11/11 documents,33/33 pointer and33/33 float32 equality,21/21 mapped nonempty texture files required. No production import or byte/pixel parity.",
+  "actual_export": false,
+  "stream_provider_sha256_verified": false,
+  "texture_payload_or_importer_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

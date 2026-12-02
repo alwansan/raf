@@ -1,0 +1,97 @@
+{
+  "status": "OBSERVED_REMAINING_TERRAINLAYER_TEXTURE_DESCRIPTORS",
+  "head": "f3d6b4409a35f3fa4d56089e3249364af14087aa",
+  "run": 46927818454,
+  "job": 143627603903,
+  "plan_run": 46927818446,
+  "runner_run": 46927818389,
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 65,
+  "source_free_controls_passed": 8,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "device": false,
+    "distinct_texture_targets": 21,
+    "exact_null_links": 12,
+    "full_dependency_closure_proven": false,
+    "link_weighted_states": {
+      "stream_extent_within_manifest_not_staged": 21
+    },
+    "local_texture_links": 21,
+    "manifest_extent_is_not_payload_integrity": true,
+    "manifest_stream_provider_candidate_counts": {
+      "sharedassets29.assets.resS": 10,
+      "sharedassets35.assets.resS": 11
+    },
+    "observed_remaining_layers": 11,
+    "owners": {
+      "sharedassets29.assets": {
+        "distinct_texture_targets": 10,
+        "exact_null": 5,
+        "layers": 5,
+        "link_weighted_states": {
+          "stream_extent_within_manifest_not_staged": 10
+        },
+        "local_links": 10,
+        "manifest_stream_provider_candidate_counts": {
+          "sharedassets29.assets.resS": 10
+        },
+        "strict_decoded": 10,
+        "texture_headers": 199,
+        "unique_target_states": {
+          "stream_extent_within_manifest_not_staged": 10
+        }
+      },
+      "sharedassets35.assets": {
+        "distinct_texture_targets": 11,
+        "exact_null": 7,
+        "layers": 6,
+        "link_weighted_states": {
+          "stream_extent_within_manifest_not_staged": 11
+        },
+        "local_links": 11,
+        "manifest_stream_provider_candidate_counts": {
+          "sharedassets35.assets.resS": 11
+        },
+        "strict_decoded": 11,
+        "texture_headers": 383,
+        "unique_target_states": {
+          "stream_extent_within_manifest_not_staged": 11
+        }
+      }
+    },
+    "production_integration": false,
+    "retained_completed_layers": 14,
+    "same_export_mapping_proven": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "OBSERVED_REMAINING_TERRAINLAYER_TEXTURE_DESCRIPTORS",
+    "stream_payload_read": false,
+    "strict_decoded": 21,
+    "terrain_layer_payload_verified": false,
+    "texture_payload_decoded": false,
+    "texture_payload_or_importer_verified": false,
+    "unchanged_owners": 2,
+    "unique_target_states": {
+      "stream_extent_within_manifest_not_staged": 21
+    },
+    "verified_bytes": 36043492,
+    "verified_owners": 2
+  },
+  "artifact": {
+    "id": 15629774669,
+    "provider_digest": "sha256:d190e952bd9120590379f48fdcf299705ffac542214f0b1111939ee8c10406e5",
+    "size_in_bytes": 783,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 13,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
