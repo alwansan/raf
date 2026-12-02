@@ -1,0 +1,247 @@
+{
+  "status": "PASS_EARLY_SOURCE_SETTINGS_SCHEMA_AND_PROVIDER_PLANNING",
+  "run": 46876959354,
+  "job": 143445547257,
+  "head": "a3f3b2ee5813d5cd9062f1ea0a0d717983c5044d",
+  "plan_run": 46876959134,
+  "runner_run": 46876959259,
+  "code_pins_verified": 25,
+  "controls_passed": 15,
+  "new_controls_passed": 7,
+  "source_bytes": 6021696,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "expected_fields": 114,
+    "external_material_identity_verified": false,
+    "external_provider_scene_counts": {
+      "sharedassets0.assets": 2
+    },
+    "full_scene_provider_closure_proven": false,
+    "known_fields": 114,
+    "observed_scenes": 6,
+    "production_integration": false,
+    "same_export_mapping_proven": false,
+    "scenes": {
+      "level0": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "provider": "sharedassets0.assets",
+          "status": "external_provider_identified_not_typed"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      },
+      "level1": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "provider": "sharedassets0.assets",
+          "status": "external_provider_identified_not_typed"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      },
+      "level2": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "status": "null"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      },
+      "level3": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "status": "null"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      },
+      "level4": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "status": "null"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      },
+      "level5": {
+        "fields": {
+          "m_AmbientEquatorColor": "schema_known",
+          "m_AmbientGroundColor": "schema_known",
+          "m_AmbientIntensity": "schema_known",
+          "m_AmbientMode": "schema_known",
+          "m_AmbientSkyColor": "schema_known",
+          "m_DefaultReflectionMode": "schema_known",
+          "m_DefaultReflectionResolution": "schema_known",
+          "m_FlareFadeSpeed": "schema_known",
+          "m_FlareStrength": "schema_known",
+          "m_Fog": "schema_known",
+          "m_FogColor": "schema_known",
+          "m_FogDensity": "schema_known",
+          "m_FogMode": "schema_known",
+          "m_HaloStrength": "schema_known",
+          "m_LinearFogEnd": "schema_known",
+          "m_LinearFogStart": "schema_known",
+          "m_ReflectionBounces": "schema_known",
+          "m_ReflectionIntensity": "schema_known",
+          "m_SubtractiveShadowColor": "schema_known"
+        },
+        "known_fields": 19,
+        "skybox": {
+          "status": "null"
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "sun": "null",
+        "sun_binding": "null"
+      }
+    },
+    "selected_scenes": 6,
+    "skybox_states": {
+      "external_provider_identified_not_typed": 2,
+      "null": 4
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged_scenes": 6,
+    "status": "PASS_EARLY_SOURCE_SETTINGS_SCHEMA_AND_PROVIDER_PLANNING",
+    "sun_binding_states": {
+      "null": 6
+    },
+    "unknown_fields": 0,
+    "unobserved_fields": 0,
+    "verified_scenes": 6
+  },
+  "artifact": {
+    "id": 15600692358,
+    "provider_digest": "sha256:c8550b180c07578dfe503343dd05f13f12a0ddca2fae256aeb77c63a9f59e99c",
+    "independently_downloaded": false
+  },
+  "same_export_mapping_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
