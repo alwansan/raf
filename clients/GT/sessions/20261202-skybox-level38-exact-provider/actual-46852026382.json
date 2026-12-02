@@ -1,0 +1,110 @@
+{
+  "status": "PASS_LEVEL38_EXACT_SKYBOX_RENDER_SETTINGS_SAME_EXPORT",
+  "head": "d78a5f57540bcd8535732009b1e695428e413c34",
+  "run": 46852026382,
+  "job": 143358904605,
+  "plan_run": 46852025996,
+  "runner_run": 46852025926,
+  "controls_passed": 30,
+  "official_discovery": {
+    "bytes": 115978112,
+    "full_scene_provider_closure_proven": false,
+    "git_object": "c162118818a1e7377eeee6032d39fac4f977d80f",
+    "kind": "split",
+    "provider": "sharedassets0.assets",
+    "sha256": "0498f738dc86e90ebfb2c29da6860ba74e5f81de727ff279d419497c1628a3c3",
+    "status": "SELECTED_ONE_PROVIDER"
+  },
+  "official_stage": {
+    "full_scene_provider_closure_proven": false,
+    "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+    "provider_bytes": 115978112,
+    "provider_git_object": "c162118818a1e7377eeee6032d39fac4f977d80f",
+    "provider_kind": "split",
+    "provider_sha256": "0498f738dc86e90ebfb2c29da6860ba74e5f81de727ff279d419497c1628a3c3",
+    "selected_additional_providers": 1,
+    "selected_provider": "sharedassets0.assets",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "AUTHENTICATED_TYPED_MATERIAL",
+    "typed_material21_target": true,
+    "verified_chunk_count": 3
+  },
+  "official_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 740935,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "official_same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "fields": {
+      "field_mismatches": [],
+      "field_unknown": {},
+      "fields_checked": [
+        "m_AmbientSkyColor",
+        "m_AmbientEquatorColor",
+        "m_AmbientGroundColor",
+        "m_SubtractiveShadowColor",
+        "m_FogColor",
+        "m_AmbientIntensity",
+        "m_FogDensity",
+        "m_LinearFogStart",
+        "m_LinearFogEnd",
+        "m_ReflectionIntensity",
+        "m_HaloStrength",
+        "m_FlareStrength",
+        "m_FlareFadeSpeed",
+        "m_AmbientMode",
+        "m_FogMode",
+        "m_DefaultReflectionMode",
+        "m_DefaultReflectionResolution",
+        "m_ReflectionBounces",
+        "m_Fog"
+      ],
+      "fields_equal": 19,
+      "fields_in_scope": 19
+    },
+    "full_scene_provider_closure_proven": false,
+    "original_assets_mutated": false,
+    "original_assets_published": false,
+    "prior_19_fields_and_null_sun_regression_match": true,
+    "same_export_settings_identity_proven": true,
+    "scene_sha256": "205515429d83c0e502987f6c917fadd56bf3e8d5af18f6b38e95059db54a2932",
+    "selected_provider": "sharedassets0.assets",
+    "skybox": {
+      "actual_material_document_verified": true,
+      "same_export_trace_matched": true,
+      "status": "MATCH_TYPED_ACTUAL_MATERIAL",
+      "typed_source_material": true
+    },
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PASS_EXACT_SKYBOX_SAME_EXPORT",
+    "sun": {
+      "status": "MATCH_NULL"
+    }
+  },
+  "independent": {
+    "catalog_metadata_match": true,
+    "additional_provider_count": 1,
+    "combined_provider_count": 7,
+    "combined_provider_bytes": 134191356,
+    "fields_equal": 19,
+    "field_drift": 0,
+    "field_unknown": 0,
+    "null_sun_equal": true,
+    "typed_material_pointer_match": true,
+    "prior_partial_regression_equal": true,
+    "source_unchanged": true
+  },
+  "artifact": {
+    "id": 15589546626,
+    "name": "gt-skybox-level38-safe-aggregate",
+    "provider_reported_digest": "sha256:66e6bd24d4a0d511a58f2eeb08c34c012b7516f38784ee8b9bdddfdce7afd541",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Original source to same-export RenderSettings104 scalar/color fields and typed Skybox Material21 pointer only, no material shader/program or actual Unity/render/device proof. No full closure or production/XAPK."
+}
