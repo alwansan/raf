@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_INLINE_DETAIL_TEXTURE_COMPARISON_SCOPE_METADATA_ONLY",
+  "starting_head": "1b7924c831c5f7e8fe80fa211ce66db1828da3c7",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_descriptor_actual": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-descriptors-actual-46962382609.json",
+    "run": 46962382609,
+    "job": 143753737117,
+    "inline_targets": 13,
+    "weighted_inline_links": 196,
+    "external_stream_candidates": 0
+  },
+  "scope": {
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_parts": 3,
+    "texture_candidates": 13,
+    "weighted_links": 196,
+    "streams_admitted": 0,
+    "terrain_documents": 33,
+    "detail_entries": 196
+  },
+  "retained_comparators": [
+    {
+      "path": "tools/gt_terrain_alpha_payload/audit.py",
+      "blob": "efa4e578e042e2ca4a3c0b890b997480a8162a35",
+      "contract": "source_bytes and snapshot length/SHA256 plus six integer fields; native class28 YAML document validation"
+    },
+    {
+      "path": "tools/gt_terrain_alpha_counted_payload/audit.py",
+      "blob": "019afd83b6b7ba3b8444aafa4916f1284ff788d0",
+      "contract": "strict counted typeless hex; previous 66 alpha targets only, not proof for ordinary detail textures"
+    },
+    {
+      "path": "tools/gt_terrain_layer_links/audit.py",
+      "blob": "bf1097bbf0e72457a246dd647878b2c8d73502d4",
+      "contract": "same-instance trace mapping and native terrain link comparison, not a detail or texture payload result"
+    }
+  ],
+  "acceptance": {
+    "source_snapshot": "Rehydrate exact 13 private candidate identities and 196 link weights, require prior census/header/inline storage partition. Observe source payload length and SHA256 privately from strict reader, exact six integer field types m_Width,m_Height,m_TextureFormat,m_MipCount,m_CompleteImageSize,m_ImageCount; no guessed format or mip formula. Aggregate only, not raw hashes or IDs.",
+    "export_route": "Inspect authentic public/pinned normal texture exporter route before export admission. Ordinary detail texture may export as PNG, not native class28 YAML. Compare only like representations: native serialized bytes only against native serialized bytes, decoded pixels only against equivalent decoded pixels using validated format/mip contract. No forcing special alpha route, no fake native document, no claim that PNG byte equality proves compressed source payload.",
+    "same_instance": "For future authorized actual export, require original owner fingerprints and exact same-instance trace/terrain ordered detail bindings. Observe route and missing targets explicitly. Keep source-only snapshot separate from actual export/production proof. Do not replay already accepted height/alpha/layer comparisons.",
+    "limits": "13 targets, 196 weighted references; no stream admission or expansion to unrelated owners; no private source bytes or paths published."
+  },
+  "actual_source_snapshot": false,
+  "actual_export": false,
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "external_provider_identity_independently_proven": false,
+  "full_dependency_closure_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

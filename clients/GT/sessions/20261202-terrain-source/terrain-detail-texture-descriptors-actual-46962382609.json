@@ -1,0 +1,65 @@
+{
+  "status": "OBSERVED_SCOPED_DETAIL_TEXTURE_STORAGE_DESCRIPTORS",
+  "head": "1b7924c831c5f7e8fe80fa211ce66db1828da3c7",
+  "run": 46962382609,
+  "job": 143753737117,
+  "conclusion": "success",
+  "runner_run": 46962382536,
+  "runner_conclusion": "success",
+  "authored_and_receipt_pins_verified": 61,
+  "public_reference_pins_verified": 3,
+  "retained_controls_passed": 21,
+  "new_controls_passed": 5,
+  "retained_plan_passed": true,
+  "artifact": {
+    "id": 15649802739,
+    "name": "gt-terrain-detail-texture-descriptors-aggregate",
+    "provider_digest": "sha256:f8143ac2989cd2d0c56ae843b8c98e2567b51c8f96d0e89d4f2327d413769ea9",
+    "size_in_bytes": 616,
+    "independently_downloaded": false
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": false,
+    "detail_payload_verified": false,
+    "device": false,
+    "distinct_texture_candidates": 13,
+    "external_provider_identity_independently_proven": false,
+    "full_dependency_closure_proven": false,
+    "manifest_stream_candidate_link_counts": {},
+    "manifest_stream_candidate_target_counts": {},
+    "prior_candidate_header_report_reproduced": true,
+    "prior_census_reproduced": true,
+    "production_integration": false,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "OBSERVED_SCOPED_DETAIL_TEXTURE_STORAGE_DESCRIPTORS",
+    "stream_payload_read": false,
+    "stream_providers_admitted": 0,
+    "strict_decoded": 13,
+    "texture_payload_verified": false,
+    "unique_target_states": {
+      "inline_only": 13
+    },
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33,
+    "weighted_link_states": {
+      "inline_only": 196
+    },
+    "weighted_texture_links": 196
+  },
+  "independent_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 21,
+    "original_reads": false
+  },
+  "limitations": "13/13 strict Texture2D typetrees have nonempty inline image data and exact empty stream descriptor; 196/196 weighted references classified inline-only. No stream provider needed for this scoped cohort. This is a storage observation, not compressed payload byte equality, mip/format fidelity, image/pixel proof or production integration. External owner identity independently unproven.",
+  "texture_payload_verified": false,
+  "detail_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
