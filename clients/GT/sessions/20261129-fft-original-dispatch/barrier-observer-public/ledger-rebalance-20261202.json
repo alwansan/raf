@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_LEDGER_REBALANCE",
+  "base_head": "35c7de8a2894574279c210c09c49c268f3eff283",
+  "failed_guard": {
+    "run": 46810437837,
+    "job": 143218988805,
+    "conclusion": "failure",
+    "reason": "unsafe_or_oversized_plan_document",
+    "tests_run": 0
+  },
+  "max_document_bytes": 262144,
+  "oversize_bytes": 462,
+  "shard": {
+    "path": "clients/GT/ledger/20261202-common-01.json",
+    "blob": "f6f30d41f97afccce5bac233713506f6bd0653fd",
+    "bytes": 34374,
+    "keys": [
+      "latest_top_engine_shared_array_materials",
+      "latest_top_native_bc3_array"
+    ]
+  },
+  "roots": [
+    {
+      "path": "clients/GT/RESTORATION_PLAN.json",
+      "old_blob": "cd0ce9beadfcac3e8dd1068dfbf68ce2ae1d2fcc",
+      "new_blob": "9e0f71e4ab0bbaa094b3371de752dbf6f5700736",
+      "old_bytes": 262606,
+      "new_bytes": 228412,
+      "headroom": 33732,
+      "exact_nonmanifest_raw_members": 80
+    },
+    {
+      "path": "clients/GT/state.json",
+      "old_blob": "457169de965ad7c1d90a244bba3c412accc90c3d",
+      "new_blob": "d4062d2f029652098358a0aa55f54b0f31c138f6",
+      "old_bytes": 252342,
+      "new_bytes": 218148,
+      "headroom": 43996,
+      "exact_nonmanifest_raw_members": 92
+    }
+  ],
+  "old_part_references_unchanged": 18,
+  "parts_per_root_after": 19,
+  "top_level_raw_members_rehydrated_exact": true,
+  "existing_guard_source_unchanged": "7955735a4d5ae3b068d33366f7672e87a02686d7",
+  "existing_tests_unchanged": "f953873c9ff9c1b917449143772efad06e2879f9",
+  "new_ci_result_observed": false,
+  "graphics_result_changed": false,
+  "original_assets_read": false,
+  "production": false,
+  "XAPK": false
+}
