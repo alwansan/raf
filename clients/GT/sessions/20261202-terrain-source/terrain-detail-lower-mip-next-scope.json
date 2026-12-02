@@ -1,0 +1,75 @@
+{
+  "status": "PREPARED_NEXT_EXACT_LOWER_MIP_PRESERVATION_AND_EMPTY_HOLES_SCOPE",
+  "starting_head": "544d7b3b5795a1999becc3a6d7dfb0aab7279d4b",
+  "accepted_top_mip_receipt": {
+    "path": "clients/GT/sessions/20261202-terrain-source/terrain-detail-top-mip-png-actual-46985987413.json",
+    "blob": "b7737308c12242c9cb9e58fc036ba9d6ce6e5942",
+    "run": 46985987413,
+    "job": 143839704923,
+    "conclusion": "success",
+    "targets": 13,
+    "pixels": 1097728,
+    "rgb_mismatch": 0,
+    "alpha_mismatch": 0,
+    "importer_fields_equal": 39,
+    "ordered_detail_entries_equal": 196,
+    "usage_partition": {
+      "AlwaysPadded": 7,
+      "Default": 6
+    },
+    "color_partition": {
+      "Linear": 13
+    }
+  },
+  "lower_mip_scope": {
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "prior_layout_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json",
+    "prior_layout_blob": "14924c958e2f9a5e12f21a2b86d55f06657900bb",
+    "serialized_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers_admitted": 0,
+    "single_mip_textures": 7,
+    "multi_mip_textures": 6,
+    "interpreted_total_levels": 58,
+    "interpreted_lower_levels": 45,
+    "interpreted_lower_bytes": 82080,
+    "source_total_inline_bytes": 1179808,
+    "reference_native_consumer": {
+      "run": 46117813183,
+      "workflow": ".github/workflows/raft-gt-particle108-native-import.yml",
+      "limitation": "Native seven-mip diagnostic proved alpha Load/Point only, not full RGBA/source sampler parity. Do not inherit full acceptance."
+    },
+    "next_steps": [
+      "Authenticate exactly the six multi-mip source targets and private whole-chain records with prior 33-owner scope. Retain per-level bytes only within disposable environment; independently prove engine level order and descriptor semantics with explicit non-square/odd geometry and level swap controls.",
+      "Observe ordinary PNG importer actual mip count, per-level GPU Load or explicit point sample and compare to source-declared BC3 decoded RGBA under independently calibrated orientation, sRGB conversion, BC3 rounding and channel behavior. Treat regenerated lower mips as observations, never infer original equivalence from top mip and enableMipMap.",
+      "If ordinary regeneration differs, prepare separately isolated native/authored texture preserving original authenticated full-chain bytes with same-reference transaction and rollback; no change to ordinary exporter selection, no forced alpha, no production replacement until actual importer and consumer proof. Keep original GUID/PPtr identity, dimensions, format, color, sampler, mip count and byte evidence distinct.",
+      "Require authentic original/staged checks, public/synthetic controls before input, private captures only and fixed aggregate reports; no game build, XAPK or Android proof."
+    ],
+    "actual_lower_mip_comparison": false,
+    "all_mip_export_parity_verified": false,
+    "native_mip_order_independently_proven": false
+  },
+  "holes_prepared": {
+    "workflow": ".github/workflows/raft-gt-terrain-holes-export.yml",
+    "workflow_blob": "85cef580dec401015ea550503728309d1ba687e4",
+    "runner_path": "clients/GT/sessions/20261202-terrain-source/holes-empty-comparator-draft/run_holes.py",
+    "runner_blob": "0ab30385ecb056e40888f3087b4a891e758aef2f",
+    "authored_pins": 104,
+    "public_pins": 13,
+    "planned_controls": 10,
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "terrain_documents": 33,
+    "empty_field_observations": 66,
+    "streams": 0,
+    "scope_decision": "Independent exact32-owner run because retained holes audit requires exact32 source population; no extra resources owner or repeated detail payload comparisons.",
+    "new_run_observed": false,
+    "actual_export": false,
+    "holes_payload_verified": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
