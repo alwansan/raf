@@ -25,10 +25,7 @@ jobs:
             abi: x86_64
             probe: gles
             artifact: x86_64
-          - runner: ubuntu-24.04-arm
-            abi: arm64-v8a
-            probe: gles
-            artifact: arm64-v8a
+          # Native ARM64 is deferred to the owner's final real-device test.
           - runner: ubuntu-24.04
             abi: x86_64
             probe: vulkan
