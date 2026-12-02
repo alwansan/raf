@@ -203,3 +203,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46834648328/job143299977217](https://github.com/alwansan/raf/actions/runs/46834648328/job/143299977217) SUCCESS: 192/192 samples،96/96 BC/RGBA pairs max_error0،128 negative normal/light rejects، raw160B مطابق. Smoke6/7 والفيديو جارٍ عند الفحص، السابق7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
 - indexed mesh tangent graphics مؤلف مع BC3/RGBA8، 8 vertices/12 indices/stride44، 6×16 cases لكل صيغة، CPU separation ناجح، التنفيذ معلق. لا أصل اللعبة أو nonuniform hierarchy أو هاتف.
+
+
+## Indexed BC3 tangent PASS وreflected nonuniform transform
+
+- [46836072120/job143304718618](https://github.com/alwansan/raf/actions/runs/46836072120/job/143304718618) SUCCESS: 12/12 graphics cases،192/192 pixels،96/96 BC/RGBA pairs max_error0، Smoke7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة.
+- model scale(-1,0.5,2) وinverse-transpose/handedness/tangent، indexed BC3/RGBA8،12×16 cases و6×16 pairs، JS separation ناجح، Vulkan pending؛ لا original hierarchy أو هاتف.
