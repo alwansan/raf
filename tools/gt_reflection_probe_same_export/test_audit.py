@@ -2,6 +2,7 @@ import copy
 import unittest
 from pathlib import Path
 from types import SimpleNamespace as S
+from unittest.mock import patch
 from tools.gt_reflection_probe_same_export import audit as a
 from tools.gt_reflection_probe_export_contract import contract as c
 
@@ -111,6 +112,66 @@ class TestProbeExport(unittest.TestCase):
         go["m_Component"] = []
         with self.assertRaisesRegex(a.a.Rejected, "export_reciprocity"):
             a.compare_pair(d, actual, go, p, g)
+
+    def test_observation_matches_strict_fixture(self):
+        e = fixture("level0")
+        x = a.observe_schema(e)
+        self.assertEqual(x["probe_headers"], x["decoded_probes"])
+        self.assertEqual(x["field_schema_states"]["m_CullingMask"], {"schema_known": 2})
+        self.assertEqual(x["field_schema_states"]["m_Intensity"], {"known_absence": 2})
+        self.assertEqual(x["field_schema_states"]["m_BakedTexture"], {"exact_null": 2})
+        self.assertEqual(len(x["field_schema_states"]), 25)
+
+    def test_observe_extra_shape_without_accepting_it(self):
+        e = fixture("level1")
+        d = e.file.objects[1].read_typetree()
+        d["m_BoxSize"]["extra"] = 7
+        d["m_BakedTexture"]["extra"] = 0
+        r = a.observe_schema(e)["field_schema_states"]
+        self.assertEqual(r["m_BoxSize"], {"vector_additional_members": 1})
+        self.assertEqual(r["m_BakedTexture"], {"null_with_additional_members": 1})
+        with self.assertRaises(ValueError):
+            a.source_model(e, "level1")
+
+    def test_observe_missing_unknown_and_nonnull(self):
+        e = fixture("level1")
+        d = e.file.objects[1].read_typetree()
+        del d["m_Resolution"]
+        d["m_Intensity"] = 7
+        d["m_HDR"] = 3
+        d["m_CustomBakedTexture"] = ptr(0, 5)
+        d["m_BakedTexture"] = {"bad": "private-sentinel"}
+        r = a.observe_schema(e)["field_schema_states"]
+        for k, state in (("m_Resolution", "missing"), ("m_Intensity", "unexpected_presence"),
+                         ("m_HDR", "schema_unknown"), ("m_CustomBakedTexture", "nonnull"),
+                         ("m_BakedTexture", "pointer_schema_unknown")):
+            self.assertEqual(r[k], {state: 1})
+        self.assertNotIn("private-sentinel", str(r))
+
+    def test_fixed_reason_does_not_leak(self):
+        self.assertEqual(a.fixed_reason(ValueError("unadmitted_schema")), "unadmitted_schema")
+        for exc in (ValueError("private/path/42"), ValueError({"secret": 4}), RuntimeError("source_stage")):
+            self.assertEqual(a.fixed_reason(exc), "unclassified_error")
+
+    def test_stage_rechecks_after_rejection(self):
+        copied = {"lfs_used": False, "owners": [None] * 15, "verified_bytes": 167041702}
+        with patch.object(a, "plan", return_value={}), patch.object(a, "check_original") as original, \
+             patch.object(a.b, "stage", return_value=copied), patch.object(a.b, "verify_staged") as staged, \
+             patch.object(a, "models", side_effect=ValueError("private-sentinel")):
+            r = a.stage(Path("unused-source"), Path("unused-staged"))
+        self.assertEqual(original.call_count, 2)
+        self.assertEqual(staged.call_count, 2)
+        self.assertEqual(r["status"], "INCONCLUSIVE")
+        self.assertEqual(r["phase"], "source_model")
+        self.assertTrue(r["source_unchanged"])
+        self.assertFalse(r["strict_source_model_accepted"])
+        self.assertNotIn("private-sentinel", str(r))
+
+    def test_stage_phase_isolated(self):
+        with patch.object(a, "plan", return_value={}), patch.object(a, "check_original", side_effect=ValueError("private-sentinel")):
+            r = a.stage(Path("unused-source"), Path("unused-staged"))
+        self.assertEqual(r["phase"], "original_authentication")
+        self.assertFalse(r["source_unchanged"])
 
     def test_trace(self):
         text = a.render(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes()).decode()

@@ -112,8 +112,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/actual-46882002925.json)" = e54142b818b828c74633f335d6584fbf1e455f44
           test "$(git hash-object tools/gt_reflection_probe_export_contract/contract.py)" = 57c831fbbdb0f35a8593dea944c8e17b6fc566c0
           test "$(git hash-object tools/gt_reflection_probe_export_contract/test_contract.py)" = d2bd7d86c065fec4b8014495de6199fcf0d3ec5c
-          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = 79ab4ac1b93c044ea96d0d92fc97a0c8aea9e323
-          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = cf890e8dc62ef685fc32ef083ae64e90984f6c89
+          test "$(git hash-object tools/gt_reflection_probe_same_export/audit.py)" = 0c6566156e141515269fe176656a22e317789023
+          test "$(git hash-object tools/gt_reflection_probe_same_export/test_audit.py)" = bdc811ae8f538389625a95b5427547f525da715e
           echo "GT_CODE_PINS_VERIFIED=42"
           mkdir "$RUNNER_TEMP/gt-reflection-probe-same-export-safe" "$RUNNER_TEMP/gt-reflection-probe-same-export-private"
           python3 -m venv "$RUNNER_TEMP/gt-reflection-probe-same-export-py"
@@ -122,29 +122,6 @@ jobs:
           "$py" -B -m unittest discover -s tools/gt_reflection_probe_export_contract -p test_contract.py -v
           "$py" -B -m unittest discover -s tools/gt_reflection_probe_same_export -p test_audit.py -v
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '9.0.x'
-      - name: Obtain exact public AssetRipperCLI source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: nowl-it/AssetRipperCLI
-          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
-          path: ar-host
-          persist-credentials: false
-          lfs: false
-          sparse-checkout: Source
-      - name: Compile temporary exact class215 and GameObject1 capture and smoke test
-        run: |
-          set -euo pipefail
-          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
-          p="$RUNNER_TEMP/gt-reflection-probe-same-export-private"
-          python3 -m tools.gt_reflection_probe_same_export.audit trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
-          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$p/RaftExportLineage.cs"
-          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
-            -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
-            --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
-          dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
       - name: Read only 14 pinned plain files and three exact split chunks
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -181,6 +158,29 @@ jobs:
           "$RUNNER_TEMP/gt-reflection-probe-same-export-py/bin/python" -B -m tools.gt_reflection_probe_same_export.audit stage \
             --source .gt-reflection-probe-same-export-selected-source --destination "$p/source" \
             --report "$RUNNER_TEMP/gt-reflection-probe-same-export-safe/source.json"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile temporary exact class215 and GameObject1 capture and smoke test
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          p="$RUNNER_TEMP/gt-reflection-probe-same-export-private"
+          python3 -m tools.gt_reflection_probe_same_export.audit trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$p/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
       - name: Execute one actual bounded source export with same-instance private captures
         env:
           DOTNET_PROCESSOR_COUNT: '2'

@@ -91,14 +91,103 @@ def source_model(env, owner):
     return models
 
 
-def models(destination):
+# Diagnostic allowlist: never serialize an exception message, native ID, path or value.
+SAFE_REASONS = {
+    "prior_scope", "prior_owner_population", "prior_probe_schema", "bounded_context",
+    "source_owner", "source_object_budget", "source_probe_identity", "source_probe_typetree",
+    "source_probe_owner_pointer", "source_owner_class", "source_component_list",
+    "source_component_schema", "source_pointer_schema", "source_null_external",
+    "source_reciprocity", "source_field_missing", "source_presence_or_pointer_drift",
+    "source_probe_population", "source_total", "source_provider_population", "source_stage",
+    "staged_provider_population", "staged_file", "staged_plain_digest", "staged_split_digest",
+    "numeric_schema", "unadmitted_schema",
+}
+
+
+def fixed_reason(exc):
+    if isinstance(exc, ValueError) and len(exc.args) == 1 and type(exc.args[0]) is str and exc.args[0] in SAFE_REASONS:
+        return exc.args[0]
+    return "unclassified_error"
+
+
+def field_schema(k, d):
+    if k in contract.ABSENT:
+        return "unexpected_presence" if k in d else "known_absence"
+    if k not in d:
+        return "missing"
+    if k in contract.NULL:
+        raw = d[k]
+        if contract.exact_null(raw, ("m_FileID", "m_PathID")):
+            return "exact_null"
+        try:
+            pointer = a.source_pointer(raw)
+        except Exception:
+            return "pointer_schema_unknown"
+        return "null_with_additional_members" if pointer is None else "nonnull"
+    try:
+        contract.value(k, d[k])
+        return "schema_known"
+    except (ValueError, OverflowError):
+        raw = d[k]
+        if k in contract.VECTORS and isinstance(raw, dict):
+            keys = set(contract.VECTORS[k])
+            if keys < set(raw):
+                try:
+                    contract.value(k, {n: raw[n] for n in contract.VECTORS[k]})
+                    return "vector_additional_members"
+                except (ValueError, OverflowError):
+                    pass
+        return "schema_unknown"
+
+
+def observe_schema(env):
+    table = env.file.objects
+    require(len(table) <= scene.MAX_OBJECTS, "source_object_budget")
+    fields = {k: Counter() for k in contract.SCOPE}
+    headers = decoded = 0
+    for ident, obj in table.items():
+        name, cid = scene.kind(obj)
+        if name != "ReflectionProbe" and cid != 215:
+            continue
+        require((name, cid) == ("ReflectionProbe", 215) and a.pid(ident) and obj.path_id == ident,
+                "source_probe_identity")
+        headers += 1
+        d = scene.tree(obj)
+        if not isinstance(d, dict):
+            continue
+        decoded += 1
+        for k in contract.SCOPE:
+            fields[k][field_schema(k, d)] += 1
+    require(all(sum(v.values()) == decoded for v in fields.values()), "source_field_partition")
+    return {"probe_headers": headers, "decoded_probes": decoded,
+            "field_schema_states": {k: dict(v) for k, v in fields.items()}}
+
+
+def models(destination, diagnostics=None):
     import UnityPy
     out = {}
     with open(os.devnull, "w") as quiet, contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
         for owner in OWNERS:
-            env = UnityPy.load(str(destination / "Raft_Data" / owner))
-            out.update(source_model(env, owner))
-            del env
+            if diagnostics is None:
+                env = UnityPy.load(str(destination / "Raft_Data" / owner))
+                out.update(source_model(env, owner))
+                del env
+                continue
+            item = {"strict_model_accepted": False}
+            diagnostics[owner] = item
+            try:
+                env = UnityPy.load(str(destination / "Raft_Data" / owner))
+                try:
+                    item["schema_observation"] = observe_schema(env)
+                except Exception as exc:
+                    item["schema_observation_reason"] = fixed_reason(exc)
+                try:
+                    out.update(source_model(env, owner))
+                    item["strict_model_accepted"] = True
+                finally:
+                    del env
+            except Exception as exc:
+                item["strict_reason"] = fixed_reason(exc)
     require(len(out) == 4, "source_total")
     return out
 
@@ -113,18 +202,40 @@ def check_original(source, pins):
 
 
 def stage(source, destination):
-    pins = plan()
-    check_original(source, pins)
-    result = b.stage(source, destination, {"Raft_Data/" + k: (v["bytes"], v["sha256"]) for k, v in pins.items()})
-    require(not result["lfs_used"] and len(result["owners"]) == 15 and result["verified_bytes"] == 167041702,
-            "source_stage")
-    b.verify_staged(destination, pins)
-    rows = models(destination)
-    b.verify_staged(destination, pins)
-    check_original(source, pins)
-    return {"status": STAGE, "verified_files": 15, "verified_bytes": 167041702,
-            "verified_split_parts": 3, "source_probes": len(rows), "source_reciprocal_owners": len(rows),
-            "source_unchanged": True}
+    report = {"status": "INCONCLUSIVE", "source_unchanged": False,
+              "actual_export": False, "strict_source_model_accepted": False, "owner_diagnostics": {}}
+    phase = "prior_plan"
+    try:
+        pins = plan()
+        phase = "original_authentication"
+        check_original(source, pins)
+        report["original_authenticated"] = True
+        phase = "stage_copy"
+        result = b.stage(source, destination, {"Raft_Data/" + k: (v["bytes"], v["sha256"]) for k, v in pins.items()})
+        require(not result["lfs_used"] and len(result["owners"]) == 15 and result["verified_bytes"] == 167041702,
+                "source_stage")
+        phase = "staged_rehash_before"
+        b.verify_staged(destination, pins)
+        report.update(verified_files=15, verified_bytes=167041702, verified_split_parts=3)
+        phase = "source_model"
+        failure = None
+        try:
+            rows = models(destination, report["owner_diagnostics"])
+            report["strict_source_model_accepted"] = True
+        except Exception as exc:
+            failure = fixed_reason(exc)
+        phase = "staged_rehash_after"
+        b.verify_staged(destination, pins)
+        phase = "original_rehash_after"
+        check_original(source, pins)
+        report["source_unchanged"] = True
+        if failure is not None:
+            report.update(phase="source_model", reason=failure)
+            return report
+        report.update(status=STAGE, source_probes=len(rows), source_reciprocal_owners=len(rows))
+    except Exception as exc:
+        report.update(phase=phase, reason=fixed_reason(exc))
+    return report
 
 
 def mappings(rows, trace, w1, b02):

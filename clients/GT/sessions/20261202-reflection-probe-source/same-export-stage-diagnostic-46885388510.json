@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_SOURCE_STAGE_DIAGNOSTIC_CI_PENDING",
+  "base_head": "0c811b96804b29dc70244c1a1cb9d5c5c2663925",
+  "failed_run": 46885388510,
+  "failed_job": 143475062676,
+  "plan_run": 46885388360,
+  "runner_run": 46885388290,
+  "observed_stage_report": {
+    "status": "INCONCLUSIVE",
+    "phase": "stage",
+    "reason": "unclassified_error"
+  },
+  "code_pins_verified": 42,
+  "controls_passed": 18,
+  "temporary_capture_compile_and_smoke": "PASS",
+  "original_source_checkout_step": "PASS",
+  "original_authentication_observed": false,
+  "original_rehash_observed": false,
+  "actual_export_step": "SKIPPED",
+  "actual_compare_step": "SKIPPED",
+  "artifact": {
+    "id": 15605212932,
+    "provider_digest": "sha256:5abe2fce34a35148fd653fc0e78e83c0676b5ac208378622e3d96ac9192929f7",
+    "independently_downloaded": false
+  },
+  "prior_preparation": "clients/GT/sessions/20261202-reflection-probe-source/same-export-prepared.json",
+  "prior_preparation_blob": "ebee4264f3c50c10296a8aa7b895113813f6d022",
+  "correction": "Retain original strict source_model, field contract, mapping and comparison acceptance. Add stage checkpoints and independent aggregate field schema observations for all selected owners; fixed allowlisted reasons, source rehash after failed model; move source stage before compile so failed stage does not repeat successful compilation.",
+  "code_blobs": {
+    "tools/gt_reflection_probe_same_export/audit.py": "0c6566156e141515269fe176656a22e317789023",
+    "tools/gt_reflection_probe_same_export/test_audit.py": "bdc811ae8f538389625a95b5427547f525da715e"
+  },
+  "workflow_blob": "4eab7139c9149d7329730cecaf6817e2f27e6ada",
+  "planned_controls": 24,
+  "planned_code_pins": 42,
+  "source_scope_unchanged": true,
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_source_providers": 15,
+  "planned_source_bytes": 167041702,
+  "planned_probe_fields": 100,
+  "strict_acceptance_unchanged": true,
+  "new_actual_observed": false,
+  "same_export_mapping_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
