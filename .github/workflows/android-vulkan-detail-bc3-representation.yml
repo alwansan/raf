@@ -1,0 +1,32 @@
+name: RAFT isolated Android Vulkan BC3 versus CPU-decoded RGBA8 detail representation diagnostic
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-detail-bc3-representation.yml'
+      - 'qa/vk_detail_bc3_representation_probe.c'
+      - 'qa/vk_detail_bc3_representation_probe.vert'
+      - 'qa/vk_detail_bc3_representation_probe.frag'
+      - 'qa/vk_detail_bc3_representation_probe.sh'
+      - 'qa/vk_detail_bc3_representation_validate.py'
+permissions:
+  contents: read
+jobs:
+  vk-detail-bc3-representation:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Measure paired BC3 and ideal RGBA8 samples and cutoff
+        run: bash qa/vk_detail_bc3_representation_probe.sh
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-detail-bc3-representation-lavapipe-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
