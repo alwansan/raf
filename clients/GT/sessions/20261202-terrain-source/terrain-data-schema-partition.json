@@ -1,0 +1,123 @@
+{
+  "status": "ACCOUNTED_SCOPED_TERRAINDATA_SHAPE_COMPARISON_NOT_FULL_SCHEMA_EQUIVALENCE",
+  "version": "2021.3.45f2",
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json",
+  "prior_actual_receipt_blob": "6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd",
+  "public_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json",
+  "public_actual_receipt_blob": "eebf7be6f38fcff0a71f61cd555215e267c19b8d",
+  "scope_objects": 33,
+  "fixed_paths": 11,
+  "public_editor_release_selected_shapes_equal": 11,
+  "direct_shape_or_absence_compatible_paths": 10,
+  "direct_shape_or_absence_compatible_observations": 330,
+  "representation_difference_paths": 1,
+  "representation_difference_observations": 33,
+  "representation_difference": {
+    "path": "m_Heightmap.m_Holes",
+    "source_reader": "array_empty",
+    "public_schema": "byte_array",
+    "value_or_serialization_equivalence_proven": false
+  },
+  "total_scoped_observations": 363,
+  "field_comparison": {
+    "m_DetailDatabase": {
+      "original_reader_state": "mapping_nonempty",
+      "count": 33,
+      "public_editor": "mapping",
+      "public_release": "mapping",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_Heightmap": {
+      "original_reader_state": "mapping_nonempty",
+      "count": 33,
+      "public_editor": "mapping",
+      "public_release": "mapping",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_Heightmap.m_Heights": {
+      "original_reader_state": "array_nonempty",
+      "count": 33,
+      "public_editor": "list",
+      "public_release": "list",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_Heightmap.m_Holes": {
+      "original_reader_state": "array_empty",
+      "count": 33,
+      "public_editor": "byte_array",
+      "public_release": "byte_array",
+      "classification": "representation_difference_not_equivalence"
+    },
+    "m_Heightmap.m_HolesTexture": {
+      "original_reader_state": "absent",
+      "count": 33,
+      "public_editor": "absent",
+      "public_release": "absent",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_Heightmap.m_Resolution": {
+      "original_reader_state": "integer",
+      "count": 33,
+      "public_editor": "integer_primitive",
+      "public_release": "integer_primitive",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_Heightmap.m_Scale": {
+      "original_reader_state": "mapping_nonempty",
+      "count": 33,
+      "public_editor": "mapping",
+      "public_release": "mapping",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_SplatDatabase": {
+      "original_reader_state": "mapping_nonempty",
+      "count": 33,
+      "public_editor": "mapping",
+      "public_release": "mapping",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_SplatDatabase.m_AlphamapTextures": {
+      "original_reader_state": "absent",
+      "count": 33,
+      "public_editor": "absent",
+      "public_release": "absent",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_SplatDatabase.m_TerrainLayers": {
+      "original_reader_state": "array_nonempty",
+      "count": 33,
+      "public_editor": "list",
+      "public_release": "list",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    },
+    "m_TreeDatabase": {
+      "original_reader_state": "absent",
+      "count": 33,
+      "public_editor": "absent",
+      "public_release": "absent",
+      "classification": "shape_or_absence_compatible_not_value_parity"
+    }
+  },
+  "new_public_schema_paths": [
+    "m_SplatDatabase.m_AlphaTextures",
+    "m_DetailDatabase.m_TreeInstances",
+    "m_DetailDatabase.m_TreePrototypes",
+    "m_DetailDatabase.m_DetailPrototypes",
+    "m_Heightmap.m_HolesLOD"
+  ],
+  "public_reference_api_blobs": {
+    "Source/AssetRipper.SourceGenerated.Extensions/HeightmapExtensions.cs": "3f3afffd6046eff6b323d68b5306a5cce8f2cdfe",
+    "Source/AssetRipper.SourceGenerated.Extensions/TerrainDataExtensions.cs": "b5272336648e32f24be5d911edd1f9772b109744",
+    "Source/AssetRipper.SourceGenerated.Extensions.SourceGenerator/ClassIDType.cs": "b8178d3cb918770f6930bc28ae0be02319aad766"
+  },
+  "public_reference_commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "independent_in_session_mutation_controls_rejected": 10,
+  "new_original_reads": false,
+  "independent_original_reader_schema_equivalence_proven": false,
+  "terrain_data_payload_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
