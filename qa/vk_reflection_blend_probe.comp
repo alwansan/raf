@@ -1,0 +1,37 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform samplerCube probeA;
+layout(set=0,binding=2) uniform samplerCube probeB;
+layout(std430,set=0,binding=1) buffer Result {uvec4 values[192];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+vec3 dir(uint f,float s,float t){
+    if(f==0u)return vec3(1,-t,-s);
+    if(f==1u)return vec3(-1,-t,s);
+    if(f==2u)return vec3(s,1,t);
+    if(f==3u)return vec3(s,-1,-t);
+    if(f==4u)return vec3(s,-t,1);
+    return vec3(-s,-t,-1);
+}
+vec3 box(vec3 ray,vec3 lo,vec3 hi,vec3 origin){
+    const vec3 position=vec3(0.3125,-0.4375,0.1875);
+    vec3 farT=max((hi-position)/ray,(lo-position)/ray);
+    return position+min(farT.x,min(farT.y,farT.z))*ray-origin;
+}
+vec4 tone(vec4 a){vec3 x=a.rgb*1.5;return vec4(x/(vec3(1)+x),a.a);}
+void main(){
+    uint i=gl_GlobalInvocationID.x,row=i/6u;
+    float s=(row&1u)!=0u?0.625:-0.625,t=(row&2u)!=0u?0.625:-0.625;
+    vec3 ray=dir(i%6u,s,t);
+    vec3 da=box(ray,vec3(-2,-1.5,-2.5),vec3(2.5,2,1.5),vec3(-0.3125,0.125,0.0625));
+    vec3 db=p.mode==2u?da:box(ray,vec3(-1.75),vec3(1.75),vec3(0));
+    float lod=row>=4u?1.25:0.25;
+    vec4 a=textureLod(probeA,da,lod),b=textureLod(probeB,db,lod);
+    float wa=float(1u+(row&3u)),wb=5.0-wa;
+    if(p.mode==1u){float tmp=wa;wa=wb;wb=tmp;}
+    vec4 mixed=(wa*a+wb*b)/(p.mode==3u?1.0:5.0);
+    vec4 mapped=p.mode==4u?(wa*tone(a)+wb*tone(b))/5.0:tone(mixed);
+    result.values[4u*i]=floatBitsToUint(a);
+    result.values[4u*i+1u]=floatBitsToUint(b);
+    result.values[4u*i+2u]=floatBitsToUint(mixed);
+    result.values[4u*i+3u]=floatBitsToUint(mapped);
+}
