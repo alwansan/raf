@@ -227,3 +227,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46840525868/job143319671617](https://github.com/alwansan/raf/actions/runs/46840525868/job/143319671617) FAILURE قبل C/runtime: اسم comp غير موجود في SHA manifest رغم نجاح3 source pins؛ Smoke46840525803 و46839166693 7/7. لا depth copy نتيجة.
 - تصحيح مسار واحد إلى vk_shadow_probe.comp؛ 6/6 JS manifest controls، C/shaders/7 SHA gates/workflow/validation unchanged؛ التنفيذ المصحح معلق.
+
+
+## Vulkan depth copy PASS وperspective depth/foam
+
+- [46841829913/job143324141185](https://github.com/alwansan/raf/actions/runs/46841829913/job/143324141185) SUCCESS:7/7 shader pins،18/18 copies،20/20 cases و320/320 readbacks max_error0،960 raw bytes و672 byte-exact copy parity،استقلال الوجهة بعد تغيير المصدر،Smoke7/7.
+- forward/reversed Z depth attachment D16/D32 وauthored perspective depth/gap/foam consumer؛ 14 cases/224 observations و4 paired comparisons،JS oracle ناجح،التنفيذ معلق. لا أصل/Unity/هاتف.

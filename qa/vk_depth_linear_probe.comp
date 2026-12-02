@@ -1,0 +1,15 @@
+#version 450
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2D rawDepth;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[16];uint guards[4];} result;
+layout(push_constant) uniform Params {uint reversed;uint mode;} p;
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    float raw=texelFetch(rawDepth,xy,0).r;
+    float d=p.reversed!=0u&&p.mode!=2u?1.0-raw:raw;
+    float n=1.0,f=p.mode==3u?5.0:9.0;
+    float eye=n*f/(f-d*(f-n));
+    float gap=max(0.0,p.mode==4u?d-0.125:eye-(p.mode==5u?2.25:1.125));
+    float foam=clamp(1.0-gap/1.5,0.0,1.0);
+    result.pixels[xy.y*4+xy.x]=uvec4(round(clamp(vec4(raw,eye/9.0,gap/4.0,foam),0.0,1.0)*255.0));
+}
