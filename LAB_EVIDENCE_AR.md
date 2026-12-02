@@ -280,3 +280,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 ## View-relative mip/layer and one-subresource update
 
 - New authored RGBA8/BC3 view-relative addressing, full and restricted views, textureSize/textureQueryLevels, one absolute layer1/mip1 mutation then restoration. JS oracle validates baseline wrong views6/6, changed raw bytes18/16, payload/guards; 52 cases/570 samples/1584 raw bytes planned, 488 unchanged update bytes. Actual runtime pending. No original texture or phone proof.
+
+
+## View update PASS وdynamic material binding
+
+- [46856844931/job143375494477](https://github.com/alwansan/raf/actions/runs/46856844931/job/143375494477) SUCCESS:52/52 cases،570 pixels،1584 raw bytes،42 alias observations،488 untouched bytes،all meta/guard checks pass،Smoke7/7.
+- New authored two-draw Vulkan material diagnostic: RGBA8/BC3 distinct views/sets + three aligned dynamic UBO records،wrong set/offset/swap/decoy/reverse order/restoration،JS oracle rejects0/8/8/16/8/0/0؛ planned14 cases/224 pixels/28 draws،runtime pending. No original material/Unity/phone proof.
