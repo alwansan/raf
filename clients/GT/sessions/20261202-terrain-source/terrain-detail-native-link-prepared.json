@@ -1,0 +1,44 @@
+{
+  "status": "PREPARED_SCOPED_DETAIL_NATIVE_PPTR_TRANSACTION_FIXTURE",
+  "starting_head": "336b758a74f98768a9fbd1c2df4a79243600c49e",
+  "prior_actual": {
+    "run": 46990989958,
+    "job": 143857603370,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-lower-mip-unity-actual-46990989958.json",
+    "blob": "13ffd817527131551895aacd2ca380bb2a4750c4",
+    "conclusion": "success",
+    "saved_native_chains": 6,
+    "all_lower_levels": 45,
+    "lower_texels": 81918,
+    "png_regeneration_different_levels": 44,
+    "png_regeneration_different_texels": 39872,
+    "native_oracle_mismatch_channels": 0,
+    "png_rollbacks": 6
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_pointer_transaction.py",
+      "blob": "7bf8b52ac0f00a1c2c33121f416f5e7ce94193ba"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_pointer_transaction.py",
+      "blob": "9d46e3adc9d9160501a9350a38220561d2d6aed9"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-detail-native-link-fixture.yml",
+      "blob": "0ea2680d337f432783a5cbe1fe4ab662bc48ebde"
+    }
+  ],
+  "planned_authored_pins": 15,
+  "new_controls": 12,
+  "retained_real_helper_controls": 18,
+  "decision": "Prepare selected external prototypeTexture PPtr type-token 3->2 conversion only after exact source-key, class156 anchor, ordered field and same-instance identity admission. Preserve GUID/local ID, all unrelated bytes and inverse; detect other selected references within admitted class156 docs and leave untouched. No general GUID/type rewriting or production export changes.",
+  "limitations": "Source-free fixture not yet observed. Planner returns private offsets and bytes, does not write files or load Unity. Actual selected link multiplicities and other reference consumers outside class156 still unobserved; do not assume six distinct textures means six links. Actual original TerrainData import may require dependencies and compatibility checks, including unreadability policy and shader/render validation. No proof of production integration.",
+  "next": "Observe fixture. Integrate planner into fresh authenticated 33-owner same-instance export with exactly six multi-mip candidates, 33 class156 documents, 196 ordered entries and 13 targets. Inventory selected consumers including other classes and unadmitted references, preserve all file/meta bytes, and stage only an admitted isolated TerrainData/texture subset. Compare actual editor serialized and DetailPrototype.prototypeTexture identity in ordinary PNG vs native representation (observe uncorrected type first, apply scoped patch only if necessary); native raw chain and runtime link checks, then exact file and object rollback. Do not infer full rendering or production restoration.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "original_terrain_texture_links_loaded": false,
+  "XAPK": false
+}
