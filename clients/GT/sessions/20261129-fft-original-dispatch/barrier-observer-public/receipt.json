@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_BLOCKED_LOCAL_VULKAN_ENVIRONMENT",
+  "base_head": "9662ef9f91e566eca6d1616a65243284f90dad16",
+  "branch": "feature/android-native-port",
+  "prior_actual": {
+    "run": 46208411648,
+    "head": "16ac87d5caad7fea6b49c05b5c07f5bc46addf34",
+    "jobs": [
+      141176308459,
+      141176308692
+    ],
+    "formats": [
+      "RGHalf",
+      "ARGBHalf"
+    ],
+    "status": -102,
+    "matched_image_observations_per_format": 9,
+    "matching_barriers_per_format": 0,
+    "first_dispatch_verified": false
+  },
+  "historical_blobs": {
+    "tools/gt_fft_live_module/layer.cpp": "5b32b111a265a976a7e63488382a64681f2cd92e",
+    "tools/gt_fft_unity_native_half/audit.py": "3b81acea0295b1d70699e54f0f7f77e8d0f50518",
+    "tools/gt_fft_live_module/VkLayer_GT_fft_capture.json": "54417b2570c217b7c4eb873f7411f36dc2f37f05"
+  },
+  "unity_public_header": {
+    "repository": "Unity-Technologies/NativeRenderingPlugin",
+    "commit": "522254181faf188efa8b50c3e3bf6fce720b26e4",
+    "blob": "0409a9db006462402f0796efbefccad2e6c5d950",
+    "meaning": "Pipeline barriers inserted when needed; current recording state invalidated by resource access."
+  },
+  "files": {
+    "run.py": {
+      "git_blob": "6e2705f30a9b0d93ee020a47fb6cd5931a6fba47",
+      "sha256": "70ebf5b4f7f6b8282c09134d4d7972fda3e0b721a23fc5c44e0d9948e8c71cb5",
+      "bytes": 5956
+    },
+    "probe.cpp": {
+      "git_blob": "41c08f0f9a15b54941e89ac4f8182a259620035d",
+      "sha256": "69513963edffd661acdcbba1103c4f98f95dd1d0cb9c8616a2b64d8ad0333295",
+      "bytes": 8806
+    }
+  },
+  "local": {
+    "python_syntax_pass": true,
+    "receipt_classifier_controls_passed": 6,
+    "receipt_classifier_controls_total": 6,
+    "gpp_available": true,
+    "vulkan_loader_present": true,
+    "vulkan_headers_available": false,
+    "lavapipe_icd_available": false,
+    "apt_update_dns_failure": true,
+    "preflight": "vulkan_headers_unavailable",
+    "actual_cpp_compiled": false,
+    "generated_layer_executed": false,
+    "actual_vulkan_recorded_checks": 0,
+    "planned_checks": 15
+  },
+  "no_original_assets": true,
+  "no_original_b46_replay": true,
+  "no_fire34_replay": true,
+  "no_unity": true,
+  "no_queue_submission": true,
+  "no_workflow_changes": true,
+  "no_protected_run": true,
+  "water_repair_verified": false,
+  "production": false,
+  "android_device": false,
+  "XAPK": false
+}
