@@ -101,3 +101,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46812805721/job 143226992937](https://github.com/alwansan/raf/actions/runs/46812805721/job/143226992937) SUCCESS: 16 decode، 5×16 GPU max_error=0، 3 ضوابط normal/light ترفض16/16 لكل منها. Smoke 46812805642 7/7. ليس DXT5nm أو إضاءة RAFT الأصلية.
 - تجربة Vulkan histogram مؤلفة (64 bins،16×16 groups،19×17 مدخل، خمسة حالات) لدعم PostFX اختيارياً؛ الحساب مستقل ناجح، التنفيذ معلق. لا شيدر Unity أو تغيير الفرع العامل. تفاصيل README.
+
+
+## Histogram ومرحلة Depth/Shadow
+
+- [46813997707/job 143230934739](https://github.com/alwansan/raf/actions/runs/46813997707/job/143230934739) SUCCESS: Vulkan1.3 SwiftShader، 5×64 bins صحيحة، sums323/515/272/323/323، الضوابط رفض64/31/45، guards=0 errors. Smoke 46813997724 7/7. لا أصل لعبة.
+- تجربة depth-only FBO وsampler2DShadow مؤلفة: 7×16 بكسلاً raw و7×16 shadow؛ فصل ترتيب الرسم الصحيح، overwrite/missing/clear وcompare الخاطئ. المرجع الحسابي ناجح، التنفيذ معلق. لا إثبات ظلال RAFT الأصلية. تفاصيل README.
