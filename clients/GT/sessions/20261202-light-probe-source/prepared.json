@@ -1,0 +1,59 @@
+{
+  "status": "PREPARED_SCOPED_LIGHT_PROBE_SOURCE_LINK_CENSUS_CI_PENDING",
+  "base_head": "9937a2faa1f73d3e7534ae8fbcd5ce835ffa2ece",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "prior_reflection_partition": {
+    "path": "clients/GT/sessions/20261202-reflection-probe-source/reflection-probe-evidence-partition.json",
+    "blob": "cb8efe5bc675d2ebfe687c9bfbfb65fa6b73bedc",
+    "strict_matches": 92,
+    "accounted_observations": 100,
+    "production_integration": false
+  },
+  "prior_baked_map_census": {
+    "early": {
+      "run": 41921259677,
+      "scenes": 6,
+      "serialized_map_entries": 0,
+      "unassigned_renderers": 1497
+    },
+    "later": {
+      "run": 46090251018,
+      "scenes": 34,
+      "serialized_map_entries": 0,
+      "unassigned_renderers": 174700
+    },
+    "scope": "Prior six named Renderer/Terrain classes; do not equate no baked maps with no probe lighting."
+  },
+  "planned_scene_owners": 40,
+  "planned_bytes": 233237972,
+  "planned_split_parts": 4,
+  "planned_code_pins": 30,
+  "planned_source_free_controls": 8,
+  "fields": [
+    "m_LightProbes",
+    "m_LightingDataAsset"
+  ],
+  "class_headers": [
+    "LightProbes258",
+    "LightingDataAsset1120",
+    "LightProbeGroup220",
+    "LightProbeProxyVolume259"
+  ],
+  "scope": "Only authenticated scene owner class headers and LightmapSettings pointer classifications, separately distinguish absent, exact null, typed local header, unknown/missing/wrong identity, external catalog provider without verified target class. Rehash each source pre/post; no published IDs, coefficients, raw assets or values. No replay of reflection, RenderSettings, baked maps or Light hierarchy. No asserted count or external provider acquisition.",
+  "code_blobs": {
+    "tools/gt_light_probe_source/audit.py": "1f72a179f3211b6eb3f51566fb6dfb1e60a71aca",
+    "tools/gt_light_probe_source/test_audit.py": "623a0bbf776989a97619b77c2dca149e1ff0a021"
+  },
+  "workflow": ".github/workflows/raft-gt-light-probe-source.yml",
+  "workflow_blob": "d7fd710cac17f6f5d4e5f4668d3ffa141ebde520",
+  "local_tests_run": false,
+  "actual_source_observed": false,
+  "all_82_owner_population_proven": false,
+  "external_target_class_verified": false,
+  "baked_coefficients_verified": false,
+  "actual_export": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
