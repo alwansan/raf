@@ -108,6 +108,6 @@ def run(source,output):
     print("GT_REFLECTION_REMAINING_NONEMPTY "+json.dumps({k:v for k,v in results.items() if k in EARLY or v["status"]!="OBSERVED" or v["probe_headers"]},sort_keys=True,separators=(",",":")))
     return 0 if report["status"]==PASS else 2
 if __name__=="__main__":
-    p=argparse.ArgumentParser()
-    p.add_argument("--source",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
-    x=p.parse_args();raise SystemExit(run(x.source,x.output))
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--source",type=Path,required=True);parser.add_argument("--output",type=Path,required=True)
+    x=parser.parse_args();raise SystemExit(run(x.source,x.output))

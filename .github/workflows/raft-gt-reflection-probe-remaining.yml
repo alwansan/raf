@@ -80,8 +80,8 @@ jobs:
           test "$(git hash-object tools/gt_reflection_probe_source/audit.py)" = 04ff0c693f434d8266808867f3122ad4a1b4ae09
           test "$(git hash-object tools/gt_reflection_probe_source/test_audit.py)" = db84f7d01583decc49c901e0efc4b64e21463695
           test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/actual-46878637354.json)" = 662e517f4dfc3a6211a25d3164b8989518fd5628
-          test "$(git hash-object tools/gt_reflection_probe_remaining/audit.py)" = c48440640849c14f63f17e6ad313b252feaeffbb
-          test "$(git hash-object tools/gt_reflection_probe_remaining/test_audit.py)" = b6a18c51b8cda44e11a4adbb58171c5574821599
+          test "$(git hash-object tools/gt_reflection_probe_remaining/audit.py)" = 26ecb1d08117ce71feb538802d1ca34393c6be42
+          test "$(git hash-object tools/gt_reflection_probe_remaining/test_audit.py)" = d3c1de17b624c9ea3c36ddb30f7b890ec76c7082
           echo "GT_REFLECTION_REMAINING_CODE_PINS_VERIFIED=30"
           python3 -B -m unittest discover -s tools/gt_reflection_probe_remaining -p test_audit.py -v
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 4194304

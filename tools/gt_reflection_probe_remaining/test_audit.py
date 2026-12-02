@@ -1,9 +1,19 @@
-import copy,unittest
+import copy,runpy,sys,types,unittest
+from pathlib import Path
+from unittest.mock import patch
 from tools.gt_reflection_probe_remaining import audit as a
 from tools.gt_reflection_probe_source.test_audit import fixture
 class TestRemaining(unittest.TestCase):
     def test_pins(self):
         p=a.pins();self.assertEqual(len(p),44);self.assertEqual(sum(v["bytes"] for v in p.values()),592286323)
+    def test_cli_preserves_source_audit_module(self):
+        # Exercise the actual __main__ entry point with no original source.
+        # Stop at the first manifest access after prior receipt and catalog pins.
+        class StopAtManifest(Exception):pass
+        argv=[str(a.__file__),"--source","unused-source","--output","unused-output"]
+        with patch.dict(sys.modules,{"UnityPy":types.ModuleType("UnityPy")}), patch.object(sys,"argv",argv), patch.object(a.r,"authenticate_manifest",side_effect=StopAtManifest) as stop:
+            with self.assertRaises(StopAtManifest):runpy.run_path(str(a.__file__),run_name="__main__")
+            stop.assert_called_once_with(Path("unused-source"))
     def test_layer_mask_shape(self):
         for v,s in (({"m_Bits":4294967295},"layer_mask_bits_uint32"),({"m_Bits":-1},"layer_mask_bits_signed32"),(0,"scalar_uint32"),(-1,"scalar_signed32")):
             with self.subTest(v=v):self.assertEqual(a.mask_state({"m_CullingMask":v}),s)
