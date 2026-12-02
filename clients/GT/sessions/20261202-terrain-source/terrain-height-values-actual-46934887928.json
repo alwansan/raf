@@ -1,0 +1,94 @@
+{
+  "status": "PASS_SCOPED_TERRAINDATA_HEIGHT_VALUES",
+  "head": "681d10c72d693279f6109308662e5623920083f9",
+  "run": 46934887928,
+  "job": 143653705268,
+  "plan_run": 46934887874,
+  "plan_job": 143653705118,
+  "plan_conclusion": "failure",
+  "plan_failure": "unsafe_or_oversized_plan_document",
+  "runner_run": 46934887927,
+  "runner_job": 143653705160,
+  "runner_conclusion": "success",
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 91,
+  "public_reference_pins_verified": 13,
+  "retained_controls_passed": 43,
+  "new_controls_passed": 7,
+  "disk_precheck_passed": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "signed_short_source_arrays": 33,
+    "source_height_sample_count": 8684577,
+    "status": "PASS_TERRAINDATA_HEIGHT_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978939,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "alpha_payload_replayed": false,
+    "device": false,
+    "full_dependency_closure_proven": false,
+    "height_arrays_equal": 33,
+    "height_sample_states": {
+      "height_sample_sha256_equal": 33
+    },
+    "holes_payload_verified": false,
+    "production_integration": false,
+    "resolution_states": {
+      "resolution_equal": 33
+    },
+    "resolution_values_equal": 33,
+    "same_instance_trace_mapping_proven": true,
+    "scale_field_states": {
+      "x": {
+        "float32_equal": 33
+      },
+      "y": {
+        "float32_equal": 33
+      },
+      "z": {
+        "float32_equal": 33
+      }
+    },
+    "scale_values_equal": 99,
+    "scoped_height_samples_resolution_scale_equal": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_sample_count": 8684577,
+    "source_unchanged": true,
+    "status": "PASS_SCOPED_TERRAINDATA_HEIGHT_VALUES",
+    "stream_providers_admitted": 0,
+    "terrain_data_payload_verified": false,
+    "terrain_documents_compared": 33,
+    "terrain_layer_list_verified": false,
+    "verified_export_input_bytes": 233248736
+  },
+  "artifact": {
+    "id": 15637490281,
+    "provider_digest": "sha256:91c3802df9d9fb3bcbf732a2a19a4ba7e543819b210dbac3bdfdde7df3cb2b9a",
+    "size_in_bytes": 1184,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 14,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
