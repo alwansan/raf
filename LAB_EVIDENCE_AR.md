@@ -215,3 +215,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46837530945/job143309567102](https://github.com/alwansan/raf/actions/runs/46837530945/job/143309567102) SUCCESS:12/12 cases،192/192 pixels،96/96 BC/RGBA pairs max_error0،Smoke7/7. [خلاصة BC](BC_BACKEND_HANDOFF_AR.md) محدثة؛ الدفعة المؤلفة مكتملة ضمن حدودها.
 - Vulkan shadow depth writer D16/D32، actual compare sampler و4 taps مقابل manual PCF، 6 depth images و14×16 cases؛ الحساب المستقل ناجح، التنفيذ معلق. لا ظل أصلي أو هاتف، لا تعديل GT.
+
+
+## Vulkan shadow PASS وdepth copy
+
+- [46839166894/job143315049866](https://github.com/alwansan/raf/actions/runs/46839166894/job/143315049866) SUCCESS: D16/D32،6 rendered depth images،14/14 cases و224/224 pixels max_error0،PCF/manual controls سليمة. Smoke6/7 والفيديو جارٍ عند الفحص.
+- Vulkan actual depth copy مؤلف،18 copies/6 images/20×16 observations،960 raw bytes/672 exact-copy parity bytes،3 shaders/SPIR-V reused مع SHA gates،الحساب ناجح والتنفيذ معلق. لا أصل/Unity/هاتف.
