@@ -1,0 +1,421 @@
+{
+  "status": "PASS_HISTORICAL_LIGHT_RECEIPT_PARTITION",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "light_bearing_scene_count": 22,
+  "source_export_lights": 199,
+  "required_equal": 1990,
+  "optional_equal": 1194,
+  "scalar_equal": 3184,
+  "null_cookie_equal": 199,
+  "serialized_active": 178,
+  "serialized_inactive": 21,
+  "shadow_type_population": {
+    "0": 137,
+    "1": 2,
+    "2": 60
+  },
+  "active_shadow_type_population": {
+    "0": 126,
+    "1": 2,
+    "2": 50
+  },
+  "serialized_active_nonzero_shadow_type": 52,
+  "historical_extended_editor_lights": 107,
+  "extended_editor_remaining": 92,
+  "levels": {
+    "0": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46840527518
+    },
+    "1": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46840527518
+    },
+    "6": {
+      "lights": 7,
+      "active": 5,
+      "inactive": 2,
+      "shadow_types": {
+        "2": 7
+      },
+      "active_shadow_types": {
+        "2": 5
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46842073351
+    },
+    "8": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "9": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "10": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "12": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "24": {
+      "lights": 9,
+      "active": 0,
+      "inactive": 9,
+      "shadow_types": {
+        "0": 3,
+        "2": 6
+      },
+      "active_shadow_types": {},
+      "extended_editor_verified": false,
+      "receipt_run": 46845469227
+    },
+    "25": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "26": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "27": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "28": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "30": {
+      "lights": 107,
+      "active": 106,
+      "inactive": 1,
+      "shadow_types": {
+        "0": 106,
+        "2": 1
+      },
+      "active_shadow_types": {
+        "0": 105,
+        "2": 1
+      },
+      "extended_editor_verified": true,
+      "receipt_run": 46404199871
+    },
+    "31": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "32": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "33": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "34": {
+      "lights": 11,
+      "active": 10,
+      "inactive": 1,
+      "shadow_types": {
+        "0": 4,
+        "2": 7
+      },
+      "active_shadow_types": {
+        "0": 3,
+        "2": 7
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46837545696
+    },
+    "35": {
+      "lights": 28,
+      "active": 24,
+      "inactive": 4,
+      "shadow_types": {
+        "0": 8,
+        "1": 2,
+        "2": 18
+      },
+      "active_shadow_types": {
+        "0": 5,
+        "1": 2,
+        "2": 17
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46836066982
+    },
+    "36": {
+      "lights": 21,
+      "active": 17,
+      "inactive": 4,
+      "shadow_types": {
+        "0": 16,
+        "2": 5
+      },
+      "active_shadow_types": {
+        "0": 13,
+        "2": 4
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46836066982
+    },
+    "37": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    },
+    "38": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46846875632
+    },
+    "39": {
+      "lights": 1,
+      "active": 1,
+      "inactive": 0,
+      "shadow_types": {
+        "2": 1
+      },
+      "active_shadow_types": {
+        "2": 1
+      },
+      "extended_editor_verified": false,
+      "receipt_run": 46839007045
+    }
+  },
+  "full_scene_provider_closure_proven": false,
+  "original_game_runtime_verified": false,
+  "actual_shadow_pixels_for_this_population_verified": false,
+  "Android_device": false,
+  "XAPK": false,
+  "negative_controls": [
+    "missing_receipt",
+    "wrong_run",
+    "source_duplicate_scene",
+    "source_activity_contradiction",
+    "missing_scene",
+    "duplicate_scene",
+    "field_drift",
+    "unknown_cookie",
+    "incorrect_active_shadow",
+    "false_device",
+    "false_editor",
+    "wrong_source_commit",
+    "legacy_optional_unknown",
+    "global_partition_drift"
+  ],
+  "controls_passed": 14,
+  "inputs": [
+    {
+      "kind": "source",
+      "path": "clients/GT/sessions/20261128-original-light-hierarchy/evidence.json",
+      "blob": "7da181590265b2fef0401c41f45cb75ef61deeb1",
+      "run": 46091060299
+    },
+    {
+      "kind": "source",
+      "path": "clients/GT/sessions/20261202-next-light-hierarchy/actual-46817824183.json",
+      "blob": "503eefb09c049bd11cdf382e24063deefa9da25c",
+      "run": 46817824183
+    },
+    {
+      "kind": "source",
+      "path": "clients/GT/sessions/20261202-final-light-hierarchy/actual-46819000207.json",
+      "blob": "94ce95dfbae8951d128ca3cd6d93db15b854a3e6",
+      "run": 46819000207
+    },
+    {
+      "kind": "source",
+      "path": "clients/GT/sessions/20261202-early-light-hierarchy/actual-46820114597.json",
+      "blob": "cfd7b7d15d9709361bd0f1e6c1bb6aae371b2cdb",
+      "run": 46820114597
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261128-original-light-hierarchy/actual-46404199871.json",
+      "blob": "0ca39cc6622a58c5a193353bb3c05284d784bc43",
+      "run": 46404199871
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-extended-export/actual-46836066982.json",
+      "blob": "ebe21a7a14c0f576de390a77d6368de0f8944b9b",
+      "run": 46836066982
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-level34-extended-export/actual-46837545696.json",
+      "blob": "b906a13d72b5b414549b279cdde793125991ab3f",
+      "run": 46837545696
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-thirteen-scene-extended-export/actual-46839007045.json",
+      "blob": "11a55a07eecad23d111bb0eb36065f9e9277a7da",
+      "run": 46839007045
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-early-scene-extended-export/actual-46840527518.json",
+      "blob": "fc97bb65099dbcd4f30d0fe857afe803fa3616cb",
+      "run": 46840527518
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-level6-extended-export/actual-46842073351.json",
+      "blob": "be34e67ce6e70dca2cfbb642cabae3486115ef22",
+      "run": 46842073351
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-level24-extended-export/actual-46845469227.json",
+      "blob": "fc1845aae2a0e0887d2979bc89ff430d20b48e84",
+      "run": 46845469227
+    },
+    {
+      "kind": "extended",
+      "path": "clients/GT/sessions/20261202-light-level38-extended-export/actual-46846875632.json",
+      "blob": "67b9e6eebf07217fcdc32166f9ac7a14296a1a96",
+      "run": 46846875632
+    }
+  ],
+  "evidence_head": "903a03dc858e8b82d6fc55db7b4a8de6ec8a15be",
+  "execution": "audit and authored negative controls executed on exact connector-reported Git blobs; node CLI independently rehashes on checkout; CLI not run locally",
+  "scope": "Historical source-export receipt reconciliation only. No new original source data, Unity, render, runtime, production or XAPK."
+}
