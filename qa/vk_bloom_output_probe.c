@@ -6,7 +6,7 @@
 #include <string.h>
 #include <math.h>
 #include "vk_bloom_output_spirv.h"
-#define VK(call) do {VkResult r=(call);if(r!=VK_SUCCESS){fprintf(stderr,"%s failed: %d\n",#call,(int)r);return 1;}}while(0)
+#define VK(call) do {VkResult vk_call_status_=(call);if(vk_call_status_!=VK_SUCCESS){fprintf(stderr,"%s failed: %d\n",#call,(int)vk_call_status_);return 1;}}while(0)
 #define REQUIRE(t) do{if(!(t)){fprintf(stderr,"Failed: %s\n",#t);return 1;}}while(0)
 typedef struct {VkBuffer buffer;VkDeviceMemory memory;void *mapped;int coherent;} Buffer;
 static int make_buffer(VkDevice d,const VkPhysicalDeviceMemoryProperties *mp,VkDeviceSize size, VkBufferUsageFlags usage,Buffer *b){

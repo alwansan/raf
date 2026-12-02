@@ -304,3 +304,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46862090322/job143393732428](https://github.com/alwansan/raf/actions/runs/46862090322/job/143393732428) SUCCESS:12/12 cases،768 positions،3072 vec4 observations،30 producer dispatches،128 restored،max_micro0،Smoke7/7.
 - New actual color attachment consumer using pinned Bloom producer and vertex shader; RGBA16F/RGBA32F -> UNORM/SRGB manual vs hardware encode; transfer/clamp/bloom/alpha/exposure controls،JS stable counts verified،28 cases/1792 pixels/28 draws planned. Runtime pending،not original PostFX or native phone.
+
+
+## HDR raster output compile correction
+
+- [46863781512/job143399644276](https://github.com/alwansan/raf/actions/runs/46863781512/job/143399644276) FAILURE before guest،5 shader identity pins passed،5 C compile errors due to `VK` macro shadowing `Raster *r`،Smoke7/7. Not Vulkan rendering failure.
+- Rename macro-local status only; exact reverse substitution verified. Local C11 mock old rejected5/5, corrected compiled/executed both success and failure (5 calls each, single evaluation), full Android compilation/raster pending. No acceptance/shader/workflow changes or original game claim.
