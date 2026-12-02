@@ -1,0 +1,30 @@
+#version 450
+layout(local_size_x=8) in;
+layout(set=0,binding=0) uniform samplerCube probe;
+layout(std430,set=0,binding=1) buffer Result {uvec4 values[96];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+vec3 dir(uint f,float s,float t){
+    if(f==0u)return vec3(1,-t,-s);
+    if(f==1u)return vec3(-1,-t,s);
+    if(f==2u)return vec3(s,1,t);
+    if(f==3u)return vec3(s,-1,-t);
+    if(f==4u)return vec3(s,-t,1);
+    return vec3(-s,-t,-1);
+}
+void main(){
+    uint i=gl_GlobalInvocationID.x,row=i/6u;
+    float s=(row&1u)!=0u?0.625:-0.625,t=(row&2u)!=0u?0.625:-0.625;
+    vec3 ray=dir(i%6u,s,t);
+    const vec3 position=vec3(0.3125,-0.4375,0.1875),origin=vec3(-0.3125,0.125,0.0625);
+    vec3 lo=p.mode==3u?vec3(-1.75):vec3(-2,-1.5,-2.5);
+    vec3 hi=p.mode==3u?vec3(1.75):vec3(2.5,2,1.5);
+    vec3 farT=max((hi-position)/ray,(lo-position)/ray);
+    float travel=min(farT.x,min(farT.y,farT.z));
+    vec3 d=p.mode==1u?ray:position+travel*ray-(p.mode==2u?vec3(0):origin);
+    float lod=row>=4u?1.25:0.25;
+    if(p.mode==4u)lod=floor(lod);
+    vec4 raw=textureLod(probe,d,lod);
+    vec3 exposed=raw.rgb*(p.mode==5u?1.0:1.5);
+    result.values[2u*i]=floatBitsToUint(raw);
+    result.values[2u*i+1u]=floatBitsToUint(vec4(exposed/(vec3(1)+exposed),raw.a));
+}
