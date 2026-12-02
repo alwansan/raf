@@ -1,0 +1,105 @@
+{
+  "status": "PARTIAL_LEVEL9_TYPE_OUTSIDE_CONTRACT_AND_NONEXPORTABLE_MATERIAL",
+  "head": "358c78befb7f865419d469c1580be1de4cf78505",
+  "run": 46863700302,
+  "job": 143399357215,
+  "plan_run": 46863699973,
+  "runner_run": 46863700007,
+  "actual_job_conclusion": "failure",
+  "controls_passed": 10,
+  "code_pins_verified": 32,
+  "source": {
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "status": "PASS_LEVEL9_SOURCE_AUTHENTICATED",
+    "typed_source_material": true,
+    "verified_bytes": 138982540,
+    "verified_files": 7,
+    "verified_split_parts": 3
+  },
+  "actual_export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "private_log_bytes": 743500,
+    "private_trace_files_present": 3,
+    "tool_exception_categories": []
+  },
+  "same_export": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "device_pixels_proven": false,
+    "fields": {
+      "field_mismatches": [],
+      "field_unknown": {},
+      "fields_checked": [
+        "m_AmbientSkyColor",
+        "m_AmbientEquatorColor",
+        "m_AmbientGroundColor",
+        "m_SubtractiveShadowColor",
+        "m_FogColor",
+        "m_AmbientIntensity",
+        "m_FogDensity",
+        "m_LinearFogStart",
+        "m_LinearFogEnd",
+        "m_ReflectionIntensity",
+        "m_HaloStrength",
+        "m_FlareStrength",
+        "m_FlareFadeSpeed",
+        "m_AmbientMode",
+        "m_FogMode",
+        "m_DefaultReflectionMode",
+        "m_DefaultReflectionResolution",
+        "m_ReflectionBounces",
+        "m_Fog"
+      ],
+      "fields_equal": 19,
+      "fields_in_scope": 19
+    },
+    "full_scene_provider_closure_proven": false,
+    "observation": {
+      "first_pointer_shape_category": "type_outside_contract",
+      "independent_material_document": {
+        "status": "NOT_REACHED"
+      },
+      "independent_material_trace": {
+        "reason": "skybox_material_nonexportable",
+        "status": "UNKNOWN"
+      },
+      "strict_pointer_parser_accepted": false,
+      "strict_skybox": {
+        "phase": "actual_pointer",
+        "reason": "export_pointer_schema",
+        "status": "UNKNOWN"
+      },
+      "typed_pointer_component_equalities": {}
+    },
+    "original_assets_published": false,
+    "prior_35_provider_failure_cause_proven": false,
+    "prior_fields_and_sun_match": true,
+    "reduced_provider_context": true,
+    "same_35_provider_context": false,
+    "same_export_mapping_proven": true,
+    "scene": "level9",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_unchanged": true,
+    "status": "PARTIAL_LEVEL9_POINTER_SHAPE_DIAGNOSED",
+    "sun": {
+      "status": "MATCH_NULL"
+    }
+  },
+  "independent": {
+    "prior_fields_and_sun_exact_receipt_match": true,
+    "first_rejected_predicate": "type_outside_contract",
+    "typed_source_material_verified": true,
+    "unique_material_trace_nonexportable": true,
+    "actual_material_document_not_reached": true,
+    "engine_cache_redirect_hypothesis": "Public pinned exporter code redirects Material cache matches by name and resolved shader name to a nonexportable internal pointer. Exact target cache hit not yet observed.",
+    "prior_35_provider_failure_cause_proven": false
+  },
+  "artifact": {
+    "id": 15595073610,
+    "provider_reported_digest": "sha256:1a835aeb036fa062c1d0f7a4d58c5ad2e3d962e776e0a10ca422419d573784f7",
+    "downloaded_and_rehashed": false
+  },
+  "scope": "Actual reduced seven-provider diagnostic only; no raw pointer values, no acceptance relaxation or original asset mutation. Material identity and production integration unresolved."
+}
