@@ -137,3 +137,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46820040532/job 143251201693](https://github.com/alwansan/raf/actions/runs/46820040532/job/143251201693) SUCCESS: 112 writer +112 consumer checks، شيدر واحد، ضوابط stencil/color masks تطابق المرجع. Smoke46820038536 كان6/7 والفيديو جارياً. لا TMP أصلي.
 - Material color space مؤلف: sRGB albedo/linear data وtint، target linear، 7×16 checks؛ ضوابط تغيير format/sampler/white/tint، الحساب تحقق والتنفيذ معلق. لا أصل اللعبة ولا إصلاح المجسمات البيضاء. تفاصيل README.
+
+
+## Material color ومرحلة Vulkan BC
+
+- [46821555109/job 143256254929](https://github.com/alwansan/raf/actions/runs/46821555109/job/143256254929) SUCCESS: 5 uploads،7×16 checks، max_error≤1، خمسة ضوابط16/16. Smoke46820038536 7/7،46821554863 6/7 والفيديو جارياً. ليس أصل الخامات.
+- Vulkan BC1/BC3 admission مؤلف: RGBA8 إلزامي، ضغط مباشر مشروط بالقدرات،3×16 لكل مسار و4 guards؛ التنفيذ معلق. لا دليل دعم مباشر أو أصل اللعبة. تفاصيل README.
