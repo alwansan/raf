@@ -1,0 +1,50 @@
+{
+  "status": "PREPARED_EARLY_SCENE_EXTENDED_LIGHT_SOURCE_EXPORT_CI_PENDING",
+  "base_head": "0de5466fc91d7c5b5a2c1356e77fa02328625303",
+  "expected_levels": [
+    0,
+    1
+  ],
+  "expected_lights": 2,
+  "expected_serialized_active": 2,
+  "expected_serialized_inactive": 0,
+  "fields_per_light": 16,
+  "required_fields_per_light": 10,
+  "optional_fields_per_light": 6,
+  "planned_field_observations": 32,
+  "planned_required_observations": 20,
+  "planned_optional_observations": 12,
+  "expected_cookie_observations": 2,
+  "prior_source_export": {
+    "run": 46831912700,
+    "job": 143290822533,
+    "blob": "caa5ecadd391f7e450c2a386e97e0898d2ad1efd",
+    "mapped_objects": 39,
+    "checks": 120,
+    "source_files": 8,
+    "source_bytes": 166335968,
+    "split_parts": 3
+  },
+  "contract_blob": "eb441d381ba4e2c94463e3d8e6551232a828864d",
+  "contract_origin_blob": "51a8ebced89109039d92693bce4508677deb1be9",
+  "audit_blob": "a2df10052faa2c3c58628e2b0992f6f2cf51924c",
+  "test_blob": "786d5e6ccf87d65d973593409b5c73130e4b4692",
+  "workflow_blob": "7c7892c8eab35d21a5d1fe89746ed9491ed22ce6",
+  "planned_controls": 12,
+  "code_evidence_pins": 22,
+  "active_branch_status_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "actual_controls_passed": 0,
+  "actual_source_payload_verified": 0,
+  "actual_export": false,
+  "actual_extended_field_observations": 0,
+  "combined_same_export_hierarchies": 199,
+  "combined_extended_source_export_lights": 180,
+  "remaining_extended_before_new_result": 19,
+  "scope": "One bounded private CPU export of early levels0/1, fresh same-instance identity and distinct extended scalar properties/cookie state. Exact successful source-model spec call, contract and prior split authentication. New tests/source bytes/export/fields not observed at preparation. Non-null cookie identity unresolved; no inferred defaults; no Unity/device/production/XAPK; all gates open."
+}

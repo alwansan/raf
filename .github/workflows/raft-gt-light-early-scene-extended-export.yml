@@ -1,0 +1,187 @@
+name: GT G6 early levels0-1 two original extended Light settings same-export (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-light-early-scene-extended-export.yml'
+permissions:
+  contents: read
+concurrency:
+  group: raft-gt-g6-early-scene-extended-same-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-light-same-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only bounded trace, reader and tests
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/b21_compare_export_lights.py
+            /scripts/b21_scene_lightmap_links.py
+            /scripts/b21_stage_light_lineage.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/patch_export_lineage.py
+            /scripts/w1_stage_zip2_owners.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /tools/gt_original_light_hierarchy/test_audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_light_early_scene_export/audit.py
+            /tools/gt_light_early_scene_export/stage_trace.py
+            /tools/gt_light_early_scene_export/test_audit.py
+            /tools/gt_light_shadow_settings/audit.py
+            /tools/gt_light_extended_export/contract.py
+            /tools/gt_light_early_scene_extended_export/audit.py
+            /tools/gt_light_early_scene_extended_export/test_audit.py
+            /clients/GT/sessions/20261202-light-early-scene-export/actual-46831912700.json
+            /android-port/Experiments/ExportLineage/RaftExportLineage.cs
+            /android-port/Experiments/ExportLineage/Program.cs
+            /android-port/Experiments/ExportLineage/ExportLineage.csproj
+            /clients/GT/sessions/20261202-early-light-hierarchy/actual-46820114597.json
+      - name: Authenticate code and run source-free controls before any source checkout
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/b21_compare_export_lights.py)" = 1246ca47b7cd4dd8a3a933c843de973a2d95fc34
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object scripts/b21_stage_light_lineage.py)" = ce27df170592e5dac292c9de74c28f2eccd96d3a
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object scripts/w1_stage_zip2_owners.py)" = 9ae972de1b478ceda51f56cce33d6111a8c72229
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object tools/gt_original_light_hierarchy/test_audit.py)" = 0f293d259af54c55d725b68d6babe3170a719dd6
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_light_same_export/audit.py)" = d119a5bd0763afb80259c5da9a98df9c3a63194d
+          test "$(git hash-object tools/gt_light_early_scene_export/audit.py)" = cfb46374420ef430d192d8121d78bf692e96c320
+          test "$(git hash-object tools/gt_light_early_scene_export/stage_trace.py)" = a979d61925910a66d2f75296cf9dedf2e3541d3a
+          test "$(git hash-object tools/gt_light_early_scene_export/test_audit.py)" = 1228ca56f79c25cd37764ec05e93ff9bd42b7d64
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261202-early-light-hierarchy/actual-46820114597.json)" = cfd7b7d15d9709361bd0f1e6c1bb6aae371b2cdb
+          test "$(git hash-object tools/gt_light_shadow_settings/audit.py)" = 51a8ebced89109039d92693bce4508677deb1be9
+          test "$(git hash-object tools/gt_light_extended_export/contract.py)" = eb441d381ba4e2c94463e3d8e6551232a828864d
+          test "$(git hash-object tools/gt_light_early_scene_extended_export/audit.py)" = a2df10052faa2c3c58628e2b0992f6f2cf51924c
+          test "$(git hash-object tools/gt_light_early_scene_extended_export/test_audit.py)" = 786d5e6ccf87d65d973593409b5c73130e4b4692
+          test "$(git hash-object clients/GT/sessions/20261202-light-early-scene-export/actual-46831912700.json)" = caa5ecadd391f7e450c2a386e97e0898d2ad1efd
+          mkdir "$RUNNER_TEMP/gt-early-scene-extended-light-safe" "$RUNNER_TEMP/gt-early-scene-extended-light-private"
+          python3 -m venv "$RUNNER_TEMP/gt-early-scene-extended-light-py"
+          py="$RUNNER_TEMP/gt-early-scene-extended-light-py/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          "$py" -B -m unittest discover -s tools/gt_light_early_scene_extended_export -p test_audit.py -v
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Compile temporary optional hierarchy capture and smoke test
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          p="$RUNNER_TEMP/gt-early-scene-extended-light-private"
+          python3 -m tools.gt_light_early_scene_export.stage_trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$p/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Read only eight pinned providers including three exact split parts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-early-scene-extended-light-selected-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/level0
+            /Raft/Raft_Data/level1
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/sharedassets6.assets
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets1.assets
+            /Raft/Raft_Data/sharedassets2.assets
+      - name: Authenticate eight exact source providers, split tree and parts before export
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gt-early-scene-extended-light-py/bin/python" -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          from tools.gt_light_early_scene_export import audit as a
+          p=Path(os.environ["RUNNER_TEMP"])
+          r=a.authenticate(Path(".gt-early-scene-extended-light-selected-source").absolute(),p/"gt-early-scene-extended-light-private/source")
+          (p/"gt-early-scene-extended-light-safe/source.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("GT_LIGHT_SOURCE_AUTHENTICATED "+json.dumps(r,sort_keys=True))
+          PY
+      - name: Execute one actual bounded source export with same-instance private captures
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-early-scene-extended-light-private/w1.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/gt-early-scene-extended-light-private/b02.json
+          RAFT_PRIVATE_EXPORT_LIGHT_LINEAGE: ${{ runner.temp }}/gt-early-scene-extended-light-private/hierarchy.json
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-early-scene-extended-light-private"
+          rc=0
+          timeout 780s dotnet "$p/compiled/ExportLineage.dll" "$p/source" "$p/export" > "$p/export.log" 2>&1 || rc=$?
+          RC="$rc" python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          p=root/"gt-early-scene-extended-light-private"
+          raw=(p/"export.log").read_text(errors="replace")
+          r={"exit_code":int(os.environ["RC"]),"actual_export_completed":os.environ["RC"]=="0",
+             "private_trace_files_present":sum((p/x).is_file() for x in ("w1.json","b02.json","hierarchy.json")),
+             "tool_exception_categories":sorted(set(re.findall(r"\b(?:System|AssetRipper)\.[A-Za-z.]+Exception\b",raw))),
+             "private_log_bytes":(p/"export.log").stat().st_size}
+          (root/"gt-early-scene-extended-light-safe/export.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+          print("GT_LIGHT_ACTUAL_EXPORT "+json.dumps(r,sort_keys=True))
+          PY
+          test "$rc" = 0
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_LIGHT_LINEAGE"
+      - name: Verify both early scene extended Light settings against same-instance GUID/fileID and YAML fields
+        id: same-export
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-early-scene-extended-light-private"
+          "$RUNNER_TEMP/gt-early-scene-extended-light-py/bin/python" -B -m tools.gt_light_early_scene_extended_export.audit \
+            --source "$p/source" --project "$p/export/ExportedProject" --trace "$p/hierarchy.json" \
+            --w1 "$p/w1.json" --b02 "$p/b02.json" --output "$RUNNER_TEMP/gt-early-scene-extended-light-safe/same-export.json"
+      - name: Publish only safe aggregate reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-light-early-scene-extended-safe-aggregate
+          path: ${{ runner.temp }}/gt-early-scene-extended-light-safe/*.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Clean disposable source and private export
+        if: always()
+        run: |
+          set -euo pipefail
+          if test -d .gt-early-scene-extended-light-selected-source/.git; then rm -rf .gt-early-scene-extended-light-selected-source; fi
+          if test -d "$RUNNER_TEMP/gt-early-scene-extended-light-private"; then rm -rf "$RUNNER_TEMP/gt-early-scene-extended-light-private"; fi
