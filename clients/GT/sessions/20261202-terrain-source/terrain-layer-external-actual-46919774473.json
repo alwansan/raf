@@ -1,0 +1,93 @@
+{
+  "status": "RESOLVED_FIVE_SCOPED_TERRAINLAYER_EXTERNAL_TEXTURE_LINKS",
+  "head": "50a736578e8b9113d9e13441fe454b578b6270ed",
+  "run": 46919774473,
+  "job": 143597675925,
+  "plan_run": 46919774324,
+  "runner_run": 46919774205,
+  "code_and_receipt_pins_verified": 54,
+  "source_free_controls_passed": 8,
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "all_75_retained_layer_pointer_states_accounted": true,
+    "baseline_replay_matches_retained_owner": true,
+    "device": false,
+    "distinct_candidate_target_count": 3,
+    "distinct_resolved_target_count": 3,
+    "external_candidate_counts": {
+      "m_DiffuseTexture": 3,
+      "m_MaskMapTexture": 0,
+      "m_NormalMapTexture": 2
+    },
+    "external_candidate_resolution_states": {
+      "m_DiffuseTexture": {
+        "external_typed_header": 3
+      },
+      "m_MaskMapTexture": {},
+      "m_NormalMapTexture": {
+        "external_typed_header": 2
+      }
+    },
+    "full_dependency_closure_proven": false,
+    "observed_owners": 2,
+    "owners": {
+      "sharedassets0.assets": {
+        "invalid_headers": 0,
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "texture_headers": 1123
+      },
+      "sharedassets1.assets": {
+        "counts": {
+          "headers": 14,
+          "strict_decoded": 14,
+          "typed_headers": 14
+        },
+        "source_unchanged": true,
+        "source_verified": true,
+        "status": "OBSERVED",
+        "texture_headers": 416
+      }
+    },
+    "production_integration": false,
+    "reobserved_owner_field_states": {
+      "m_DiffuseTexture": {
+        "local_typed_header": 11,
+        "provider_not_observed": 3
+      },
+      "m_MaskMapTexture": {
+        "exact_null": 14
+      },
+      "m_NormalMapTexture": {
+        "exact_null": 2,
+        "local_typed_header": 10,
+        "provider_not_observed": 2
+      }
+    },
+    "same_export_mapping_proven": false,
+    "scoped_five_external_links_resolved": true,
+    "selected_owners": 2,
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "status": "RESOLVED_FIVE_SCOPED_TERRAINLAYER_EXTERNAL_TEXTURE_LINKS",
+    "terrain_layer_payload_verified": false,
+    "unchanged_owners": 2,
+    "verified_owners": 2
+  },
+  "artifact": {
+    "id": 15625549819,
+    "provider_digest": "sha256:6cb1653849c3f3040bd22622b753257097ee9b57321d891a6ea34c892eb91329",
+    "size_in_bytes": 780,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 10,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

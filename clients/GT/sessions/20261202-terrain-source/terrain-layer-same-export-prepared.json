@@ -1,0 +1,41 @@
+{
+  "status": "PREPARED_FOURTEEN_TERRAINLAYER_SAME_EXPORT_FIELDS_CI_PENDING",
+  "starting_head": "50a736578e8b9113d9e13441fe454b578b6270ed",
+  "prior_actual_run": 46919774473,
+  "prior_actual_job": 143597675925,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-external-actual-46919774473.json",
+  "prior_actual_receipt_blob": "15a4648b4eeea074cd15f8a9c116fa563a8c714e",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "source_version": "2021.3.45f2",
+  "selected_owners": [
+    "sharedassets0.assets",
+    "sharedassets1.assets"
+  ],
+  "selected_bytes": 150866500,
+  "split_parts": 3,
+  "planned_layer_objects": 14,
+  "planned_pointer_observations": 42,
+  "planned_scalar_observations": 42,
+  "planned_code_and_receipt_pins": 60,
+  "planned_public_yaml_api_pins": 3,
+  "planned_source_free_controls": 7,
+  "scope": "One bounded actual CPU export using exact prior two-owner source population, not a whole game export or another source-only census. Authenticate receipts and compile pinned disposable public exporter before original checkout. Preserve W1 and B02 same-instance captures; optional exact TerrainLayer1953259897 lineage restricted to sharedassets1.assets. Compare 14 strict source layers to actual native .terrainlayer/.asset documents selected by same-instance GUID/fileID and class, 42 pointers (26 non-null,16 null) with actual texture file existence and strict float32 equality for 42 metallic/smoothness/normal-scale observations. Reject missing or collapsed traces, duplicate keys, absent fields and wrong types. No raw assets, paths, IDs, logs or private trace uploaded. Two-owner scope deliberately not full exporter dependency or stream closure; exporter may fail on missing dependencies or material/shader gate. Never bypass exporter admission or claim texture payload/importer or Unity render parity. No game build.",
+  "code_blobs": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-layer-external-actual-46919774473.json": "15a4648b4eeea074cd15f8a9c116fa563a8c714e",
+    "tools/gt_terrain_layer_same_export/audit.py": "f96c0fe0b0f5aaa560b80475e9e70a82d59e7c24",
+    "tools/gt_terrain_layer_same_export/test_audit.py": "eac53c8f52f8b87df21ef2b898302215480decda",
+    ".github/workflows/raft-gt-terrain-layer-same-export.yml": "c9ba1a279f82443259340b12e84e408c58735553"
+  },
+  "workflow": ".github/workflows/raft-gt-terrain-layer-same-export.yml",
+  "structural_workflow_scope_check": "PASS_IN_SESSION",
+  "local_tests_run": false,
+  "actual_export": false,
+  "same_export_mapping_proven": false,
+  "full_dependency_closure_proven": false,
+  "terrain_layer_payload_verified": false,
+  "texture_payload_or_importer_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
