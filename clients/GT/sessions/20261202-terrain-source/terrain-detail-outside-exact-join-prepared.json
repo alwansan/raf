@@ -1,0 +1,53 @@
+{
+  "status": "PREPARED_EXACT_OUTSIDE_REFERENCE_JOIN_FIXTURE_AND_ACTUAL_ADAPTER_DRAFT",
+  "starting_head": "3bd31931f67af8e2678cc9a75a359f7a4b479d3e",
+  "prior_actual": {
+    "run": 46995355565,
+    "job": 143873127424,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46995355565.json",
+    "selected_links": 145,
+    "outside_candidates": 145,
+    "unchanged_links": 51,
+    "terrain_documents": 33
+  },
+  "prior_plan_guard": {
+    "run": 46997023989,
+    "conclusion": "success"
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census_join.py",
+      "blob": "4a2ca2eb9d39f35b644a965efb50e3cf5516286a"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census_join.py",
+      "blob": "852b5db29130c1fa949456b17d5e6ee2a3b45caa"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_actual_draft.py",
+      "blob": "eb76c2a10b4741c13d6d0ab9f74422e212b43f22"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-detail-outside-census-fixture.yml",
+      "blob": "d1aca9c67985d21f51b413cf1ff77722e31f4001"
+    }
+  ],
+  "fixture": {
+    "pins": 18,
+    "retained_inventory_controls": 12,
+    "retained_draft_controls": 9,
+    "new_join_controls": 13,
+    "total_planned_controls": 34,
+    "original_source_read": false,
+    "unity": false,
+    "result_observed": false
+  },
+  "decision": "Exact private (type byte offset, GUID) set equality between reviewed structural parser and retained lexical inventory; real helper pointer and duplicate/alias checks, all-digit GUID lexical support, safe fixed errors, per-document target multiset matching, whole cohort reconciliation, no semantic equivalence from equal counts. New standalone actual adapter reuses authenticated prior plan and bounded export inventory; no workflow for original input changed or triggered by this new fixture.",
+  "next": "Observe 34 fixture tests and exact pins. If PASS, review actual adapter and prepare bounded authentic classification only with the retained exact source scope, no changes to actual files or Unity. If tests fail, correct narrowly with new evidence.",
+  "limitations": "Actual adapter syntax only is planned in fixture; not invoked. No new authentic census or runtime proof. Neither additional links nor selected links are changed. G0-G6 remain open.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

@@ -1,0 +1,89 @@
+name: GT G1-G2 exact outside reference census fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-detail-outside-census-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  detail-outside-census-fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only authored controls and reviewed source-free helpers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_export_identity.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py
+            /tools/gt_ambient_level38_same_export/audit.py
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /scripts/b21_scene_lightmap_links.py
+            /scripts/b21_compare_export_lights.py
+            /scripts/w1_stage_zip2_owners.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_consumer_inventory.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_consumer_inventory.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46995355565.json
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census_join.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census_join.py
+            /clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_actual_draft.py
+      - name: Verify exact pins and run synthetic controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test ! -e ar-host
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_ordered_comparator.py')" = 'a392b9fd3a8902288f2937c072f8204e61c4e3b4' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_1_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_export_identity.py')" = '3047251721758a5df2be0e34ac4365a864984814' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_2_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '22d0841649fbc5047392a9aa30d1a273c601d105' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_3_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_ambient_level38_same_export/audit.py')" = 'df9a3aeb5ad380d8442644d2a94e7026113e18c6' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_4_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_light_same_export/audit.py')" = 'd119a5bd0763afb80259c5da9a98df9c3a63194d' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_5_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_remaining_scene_lighting/audit.py')" = '84133c4b34c1d3b1cda8a2b534676d38c062f1ee' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_6_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_original_light_hierarchy/audit.py')" = 'b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_7_FAILED'; exit 1; }
+          test "$(git hash-object 'scripts/b21_scene_lightmap_links.py')" = '5d8ae71825a16e41962e23dfc3e98b122a2cf001' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_8_FAILED'; exit 1; }
+          test "$(git hash-object 'scripts/b21_compare_export_lights.py')" = '1246ca47b7cd4dd8a3a933c843de973a2d95fc34' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_9_FAILED'; exit 1; }
+          test "$(git hash-object 'scripts/w1_stage_zip2_owners.py')" = '9ae972de1b478ceda51f56cce33d6111a8c72229' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_10_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_consumer_inventory.py')" = 'b7113466856b07d6ac6247367d275f6dc7bb7371' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_11_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_consumer_inventory.py')" = '8a614b00925f70df96bf45741b19c4a21e15032b' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_12_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census.py')" = 'c516c70a169146f88b5ef1692c614c5eec765ba7' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_13_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census.py')" = '3a35fbc975bc9b65bc009aae65ee8ee347bda4c6' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_14_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46995355565.json')" = '2e2a516de4c523f6f828d4f0c5b29628e0a884ca' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_15_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_census_join.py')" = '4a2ca2eb9d39f35b644a965efb50e3cf5516286a' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_16_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/test_detail_outside_census_join.py')" = '852b5db29130c1fa949456b17d5e6ee2a3b45caa' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_17_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_actual_draft.py')" = 'eb76c2a10b4741c13d6d0ab9f74422e212b43f22' || { echo 'GT_DETAIL_OUTSIDE_FIXTURE_PIN_18_FAILED'; exit 1; }
+          echo 'GT_DETAIL_OUTSIDE_FIXTURE_PINS_PASS=18'
+          python3 -m venv "$RUNNER_TEMP/gt-detail-outside-fixture"
+          py="$RUNNER_TEMP/gt-detail-outside-fixture/bin/python"
+          "$py" -m pip install --disable-pip-version-check PyYAML==6.0.3
+          export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft:$PWD/clients/GT/sessions/20261202-terrain-source/detail-native-link-draft"
+          "$py" -B - <<'PY'
+          import json, ast
+          from pathlib import Path
+          p=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-detail-native-link-inventory-actual-46995355565.json').read_text())
+          q=p['observed']; i=q['inventory']
+          assert p['run']==46995355565 and p['conclusion']=='success'
+          assert q['planned']['selected_detail_links']==145 and q['planned']['unchanged_detail_links']==51
+          assert i['other_pointer_candidates']==145 and i['unresolved_guid_occurrences']==0
+          assert q['patch_applied_to_disk'] is False and q['production_integration'] is False
+          ast.parse(Path('clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/detail_outside_actual_draft.py').read_text())
+          print('GT_DETAIL_OUTSIDE_RETAINED_INVENTORY_PASS')
+          PY
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/' -p 'test_detail_consumer_inventory.py' -v
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/' -p 'test_detail_outside_census.py' -v
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-native-link-draft/' -p 'test_detail_outside_census_join.py' -v
+          test ! -e Raft
+          test ! -e ar-host
+          echo 'GT_DETAIL_OUTSIDE_FIXTURE_PASS NO_GAME_INPUT NO_UNITY'
