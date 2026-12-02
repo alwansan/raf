@@ -179,3 +179,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46829177501/job143281677161](https://github.com/alwansan/raf/actions/runs/46829177501/job/143281677161) SUCCESS: Android Lavapipe، 12 uploads/528 raw bytes،40 cases، لكل صيغة 84 normal/84 layer/12 mip/84 restored، guards سليمة. Smoke7/7.
 - BC3 array fragment/straight alpha raster مؤلف مع RGBA8 مقابل، 7×16 لكل صيغة، ضوابط no-blend/opaque/wrong-layer/mip/no-draw، حساب CPU ناجح والتنفيذ معلق. لا Fire34 أصلي أو هاتف. تفاصيل README.
+
+
+## BC3 fragment alpha PASS وfractional LOD
+
+- [46830573438/job143286327662](https://github.com/alwansan/raf/actions/runs/46830573438/job/143286327662) SUCCESS: Android Lavapipe، 14/14 حالات رسم و224/224 بكسل max_error0، no-blend/opaque black4 لكل format، normal/restored black0. Smoke6/7 والفيديو جارٍ عند الفحص. لا Fire34 أصلية.
+- [تسليم BC](BC_BACKEND_HANDOFF_AR.md) للعملاء؛ اختبار fractional LOD0.25/1.25 وbilinear/trilinear جديد، raw528B،40 cases/640 pixels، الحساب مرجعي ناجح، GPU pending. لا تغيير GT أو الهاتف.

@@ -1,0 +1,26 @@
+# RAFT — خلاصة أدلة BC للعميل GT ومختبر المرئيات
+2 ديسمبر 2026 — مختبر qa/android-emulator فقط، مدخلات مؤلفة، دليل اختياري.
+
+## قرار استخدام الدليل
+- `-gpu lavapipe` مع Android API35 x86_64 واسم VkPhysicalDevice مثبت llvmpipe، وليس الهاتف. استخدم هذا الخيار في اختبار BC مختبري جديد ولا تغير إعدادات إنتاج اللعبة.
+- إعلان textureCompressionBC أو نجاح raw roundtrip وحدهما لا يثبتان صحة العينة. لا تستنتج فساد أصول اللعبة من أصفار SwiftShader. لا تفرض تحويل BC إلى RGBA8 أو تعديل شيدر بسبب هذا الدليل.
+- ARM64 الأصلي مؤجل للمالك بعد اكتمال العمل؛ Native Bridge ليس جهازاً أصلياً. لا XAPK أو انتظار إلزامي من GT.
+
+## سلسلة الأدلة الفعلية
+| التنفيذ | البيئة | النتيجة المحدودة |
+|---|---|---|
+| [46810400920](https://github.com/alwansan/raf/actions/runs/46810400920/job/143218865223) | GLES3 SwiftShader | DXT1/DXT5 غير معلنين؛ RGBA8 مرجعي ناجح، لا direct compressed upload |
+| [46811545570](https://github.com/alwansan/raf/actions/runs/46811545570/job/143222736214) | CPU decode ثم GLES3 | 12 decoded uploads و36 رفض طول، لا direct compressed upload |
+| [46823929949](https://github.com/alwansan/raf/actions/runs/46823929949/job/143264199305) | Vulkan SwiftShader | 192/192 RGBA8؛ 192/192 BC صفرية (176 مخالفة و16 شفافة صحيحة) |
+| [46825319114](https://github.com/alwansan/raf/actions/runs/46825319114/job/143268826171) | Android Vulkan SwiftShader | raw224/224؛ RGBA8 96/96؛ BC 8/96؛ فصل submit لم يحل القراءة |
+| [46826475679](https://github.com/alwansan/raf/actions/runs/46826475679/job/143272679628) | Linux native Lavapipe | raw224/224 و192/192 pixels و12/12 routes؛ SPIR-V مطابق |
+| [46827847902](https://github.com/alwansan/raf/actions/runs/46827847902/job/143277260454) | Android Vulkan Lavapipe | raw224/224 و192/192 pixels و12/12 routes؛ executable مطابق SwiftShader |
+| [46829177501](https://github.com/alwansan/raf/actions/runs/46829177501/job/143281677161) | Android Vulkan Lavapipe | BC3/RGBA8 2 layers ×3 mips، 528/528 bytes، 40/40 cases، 528/528 pixel observations |
+| [46830573438](https://github.com/alwansan/raf/actions/runs/46830573438/job/143286327662) | Android Vulkan Lavapipe | BC3/RGBA8 Fragment + actual blend؛ 14/14 cases و224/224 pixels، max_error=0 |
+
+المقارنة الحاسمة بين 46825319114 و46827847902: emulator37.3.10.0 build16970787، host/guest executable SHA256 `6d6753a0be1c777348d56d391f7e1a3119b0a1405e27877109df1c84f8109708`، SPIR-V `df3d1034aa5b744f4a193a4642cd30260aa5173389658d2fd40b64255167bb55`، raw224 مطابق. فقط اختلاف البيئة/backend مثبت عملياً، لا تحديد وظيفة driver المعيبة.
+
+اختبار الجسيمات: texture BC3 alpha0/85/170/255 على خلفية30,60,90,255. Normal/restored black_rgb=0، no-blend وforced opaque ينتجان4 black/16 لكل صيغة، مع 12/16 اختلافاً عن baseline. Wrong layer/mip16/16. لا استنتاج أن Fire34 الأصلي يملك الحالة نفسها.
+
+## الخطوة المفتوحة
+اختبار fractional LOD 0.25 و1.25 مع bilinear وmip-linear، ورفض nearest spatial/mip وwrong layer. منشور كمصدر مؤلف؛ التنفيذ لم يتحقق بعد. لا يثبت implicit LOD أو anisotropy أو sRGB compressed أو original assets. راجع README وLAB_EVIDENCE_AR.md لأدلة التنفيذ التفصيلية والأرشيفات؛ artifact digests مأخوذة من metadata وليس ZIP مفكوكاً.
