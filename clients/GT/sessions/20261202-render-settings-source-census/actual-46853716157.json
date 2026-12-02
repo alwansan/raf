@@ -1,0 +1,170 @@
+{
+  "status": "PASS_SELECTED_SOURCE_SETTINGS_SCHEMA_AND_PROVIDER_PLANNING",
+  "head": "031d7f45374488a9ac0e6848950a95cadb6a2710",
+  "run": 46853716157,
+  "job": 143364713385,
+  "plan_run": 46853715982,
+  "runner_run": 46853715988,
+  "controls_passed": 17,
+  "observed_report": "clients/GT/sessions/20261202-render-settings-source-census/observed-46853716157.json",
+  "observed_blob": "28fdbbab204c72717f22628b8332621f076609d1",
+  "origin": "unique safe aggregate line in official successful job log",
+  "artifact": {
+    "id": 15590825582,
+    "provider_reported_digest": "sha256:d35d497264f3ac945266fbbf8666b5e17f034e24005d7d92767437224a34a6bd",
+    "downloaded_and_rehashed": false
+  },
+  "independent": {
+    "groups": {
+      "null": [
+        7,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sharedassets0.assets": [
+        6,
+        8,
+        11,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        39
+      ],
+      "sharedassets9.assets": [
+        9
+      ]
+    },
+    "verified_scene_bytes": 224234368,
+    "known_schema_fields": 608,
+    "next": {
+      "status": "PLANNED_ONLY_NO_NEW_EXPORT",
+      "levels": [
+        8,
+        9,
+        10,
+        12,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        33,
+        37,
+        39
+      ],
+      "groups": {
+        "null": [
+          10,
+          12
+        ],
+        "sharedassets0.assets": [
+          8,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          33,
+          37,
+          39
+        ],
+        "sharedassets9.assets": [
+          9
+        ]
+      },
+      "prior_run": 46829206776,
+      "base_providers": 34,
+      "base_bytes": 159292836,
+      "additional_provider": "sharedassets0.assets",
+      "additional_bytes": 115978112,
+      "additional_parts": 3,
+      "planned_providers": 35,
+      "planned_bytes": 275270948,
+      "planned_fields": 247,
+      "planned_null_sun": 13,
+      "planned_null_skybox": 2,
+      "planned_typed_material": 11,
+      "full_scene_provider_closure_proven": false,
+      "actual_export": false,
+      "actual_fields_equal": 0,
+      "actual_material_identity_verified": false,
+      "unity": false,
+      "device": false,
+      "XAPK": false
+    },
+    "remaining_later": [
+      6,
+      7,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      29,
+      30,
+      34,
+      35,
+      36
+    ],
+    "early_outside_scope": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "negative_controls_passed": 15,
+    "negative_control_names": [
+      "missing_scene",
+      "completed_scene",
+      "unknown_field",
+      "missing_field",
+      "unknown_provider",
+      "null_with_provider",
+      "aggregate_drift",
+      "no_rehash",
+      "false_promotion",
+      "historical_drift",
+      "catalog_drift",
+      "prior_export_false",
+      "missing_base",
+      "part_drift",
+      "nonnull_sun"
+    ],
+    "audit": "clients/GT/sessions/20261202-render-settings-source-census/audit-cohorts.mjs",
+    "audit_blob": "bfd296e6633635d00692467ed03a2004dc369908",
+    "execution": "audit and controls executed against connector texts; standalone Node filesystem rehash CLI not run"
+  },
+  "scope": "Source schema and provider name only, not typed Material or export equivalence. Next cohort planned only; no new original source, Unity, device, XAPK or production integration; all G0-G6 open."
+}
