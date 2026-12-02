@@ -122,6 +122,8 @@ def rehydrate(dest, source, plan_data):
     import UnityPy
     counts,rows,catalog,lists,prior,pins,header,storage,snapshot,retained=plan_data
     private,docs,records,layouts,obs,route_fields={ },[],{},{},{},{}
+    pixel_inputs={}
+    from detail_pixel_parity import source_input
     manifest=mip_audit.manifest_sizes(source)
     with open(os.devnull,'w') as quiet,contextlib.redirect_stdout(quiet),contextlib.redirect_stderr(quiet):
         def read(name, f):
@@ -159,6 +161,10 @@ def rehydrate(dest, source, plan_data):
                 obs[key],records[key],layouts[key]=state,rec,chain
                 route_fields[key]={k:data[k] for k in ('m_TextureFormat','m_LightmapFormat','m_ColorSpace') if k in data}
                 require(candidate(route_fields[key])[0]==chain[2])
+                platform=getattr(getattr(env.file,'target_platform',None),'name',None)
+                if platform is None:
+                    platform=getattr(getattr(obj,'platform',None),'name',None)
+                pixel_inputs[key]=source_input(data,rec,chain,platform)
         for name in sorted({k[0] for k in weights}):
             read(name,lambda env:textures(env,name))
     common=dict(source_commit=detail.PIN,verified_serialized_owners=33,verified_serialized_bytes=TOTAL,
@@ -168,7 +174,7 @@ def rehydrate(dest, source, plan_data):
     require({**snap.summarize(weights,records),**common,'prior_descriptor_report_reproduced':True}==snapshot)
     require({**layout.summarize(weights,records,layouts),**common,'prior_descriptor_report_reproduced':True,
              'prior_snapshot_report_reproduced':True}==retained)
-    return docs,{key:(weight,route_fields[key]) for key,weight in weights.items()},records
+    return docs,{key:(weight,route_fields[key]) for key,weight in weights.items()},records,pixel_inputs
 
 
 def stage(args):
@@ -241,11 +247,14 @@ def compare(args):
     from tools.gt_ambient_level38_same_export import audit as helper
     p=plan()
     verify_original(args.source,p[5]);verify_staged(args.destination,p[5])
-    docs,targets,records=rehydrate(args.destination,args.source,p)
+    docs,targets,records,pixel_inputs=rehydrate(args.destination,args.source,p)
     tr,w1,b02=[helper.read_trace(x) for x in (args.trace,args.w1,args.b02)]
     version=version_contract(args.detail_schema)
     q=yaml_compare(docs,targets,tr,w1,b02,args.project,serialized_version=version)
+    from detail_pixel_parity import enum_contract,audit as pixel_audit
+    enums=enum_contract(json.loads(safe_bytes(args.detail_schema,128*1024)))
     original,_=documents(docs)
+    tex={}
     try:
         _,tex=join(tr,w1,b02,set(original),set(targets),helper)
         native=native_comparison(args.project,targets,records,tex)
@@ -255,16 +264,19 @@ def compare(args):
                     native_mip_order_independently_proven=False)
     from detail_rejection_diagnosis import diagnose
     diagnostics=diagnose(docs,targets,tr,w1,b02,args.project,serialized_version=version)
+    pixel_result=pixel_audit(args.project,targets,pixel_inputs,tex,enums)
     verify_original(args.source,p[5]);verify_staged(args.destination,p[5])
-    ok=q['status']=='SCOPED_NORMALIZED_FIXTURE_EQUAL'
+    ordered_ok=q['status']=='SCOPED_NORMALIZED_FIXTURE_EQUAL'
+    ok=ordered_ok and pixel_result['status']=='PASS_SCOPED_TOP_MIP_PNG_AND_IMPORTER'
     # Even a complete normalized join is not complete texture payload recovery.
     return dict(status=PASS if ok else PARTIAL,actual_export=True,source_unchanged=True,
                 verified_serialized_owners=33,verified_serialized_bytes=TOTAL,verified_additional_chunks=3,
                 source_documents=33,source_empty_documents=6,source_entries=196,source_targets=13,
                 stream_providers_admitted=0,retained_layout_reproduced=True,
-                ordered_detail_candidate_values_equal=ok,comparison=q,native_comparison=native,
+                ordered_detail_candidate_values_equal=ordered_ok,comparison=q,native_comparison=native,
+                pixel_and_importer_comparison=pixel_result,
                 rejection_diagnostics=diagnostics,public_detail_serialized_version=version,
-                serialized_version_projection_admitted=ok,
+                serialized_version_projection_admitted=ordered_ok,
                 **FLAGS)
 
 

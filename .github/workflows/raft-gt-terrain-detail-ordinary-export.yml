@@ -150,6 +150,10 @@ jobs:
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_rejection_diagnosis.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_rejection_diagnosis.py
             /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_version_projection.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_pixel_parity.py
+            /clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_pixel_parity.py
+            /scripts/t3_normalmap_dxt5_semantic.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46983981547.json
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-diagnostics-actual-46982253869.json
             /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs
             /clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj
@@ -284,7 +288,7 @@ jobs:
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_export_identity.py')" = '2bc519da042afa3bd9e242cad18cb0b6277d55e5' || { echo 'GT_DETAIL_ORDINARY_PIN_122_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_yaml_adapter.py')" = '22d0841649fbc5047392a9aa30d1a273c601d105' || { echo 'GT_DETAIL_ORDINARY_PIN_123_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_yaml_adapter.py')" = '2eb7f56f9377ff1a46f258edf36a0d8fb7ea86c2' || { echo 'GT_DETAIL_ORDINARY_PIN_124_FAILED'; exit 1; }
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = 'c46da642c44f49715f653994c7b2c90b61914393' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_actual_adapter.py')" = '8fdc4e6b284574a604ea79537d21f3f62fc2ede1' || { echo 'GT_DETAIL_ORDINARY_PIN_125_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_actual_adapter.py')" = 'c31a622d16eb515d2c419c627626570bd0d53fb0' || { echo 'GT_DETAIL_ORDINARY_PIN_126_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-texture-mip-layout-actual-46969779416.json')" = '14924c958e2f9a5e12f21a2b86d55f06657900bb' || { echo 'GT_DETAIL_ORDINARY_PIN_127_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-export-route-next-scope.json')" = '8b76f0f0def5c1a3d90f19489a16b97272ae51b4' || { echo 'GT_DETAIL_ORDINARY_PIN_128_FAILED'; exit 1; }
@@ -295,15 +299,20 @@ jobs:
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-diagnostics-actual-46982253869.json')" = 'c5fc4fcf7420bfdea16182ecab2fba500ce7f58e' || { echo 'GT_DETAIL_ORDINARY_PIN_133_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/Program.cs')" = 'b67f96d53bc2a6fe8f4b949f7510b8fd84d061bd' || { echo 'GT_DETAIL_ORDINARY_PIN_134_FAILED'; exit 1; }
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj')" = '99388258c0fdd86d60fa8a19de604d4a7bdff791' || { echo 'GT_DETAIL_ORDINARY_PIN_135_FAILED'; exit 1; }
-          echo "GT_DETAIL_ORDINARY_PINS_PASS=135"
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/detail_pixel_parity.py')" = '7b149680591e31f915e10d8db1e1aa9024eb44fe' || { echo 'GT_DETAIL_ORDINARY_PIN_136_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/test_detail_pixel_parity.py')" = '42ae207f28bad97c769a11b8db1f54a383720aab' || { echo 'GT_DETAIL_ORDINARY_PIN_137_FAILED'; exit 1; }
+          test "$(git hash-object 'scripts/t3_normalmap_dxt5_semantic.py')" = 'ada9e63cf75c989f72ffe847ac993973e9cdd0fc' || { echo 'GT_DETAIL_ORDINARY_PIN_138_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-ordinary-export-actual-46983981547.json')" = '874fc707e94dc9025a01524277d970ece9fbb5dc' || { echo 'GT_DETAIL_ORDINARY_PIN_139_FAILED'; exit 1; }
+          echo "GT_DETAIL_ORDINARY_PINS_PASS=139"
           mkdir "$RUNNER_TEMP/gt-detail-ordinary-private" "$RUNNER_TEMP/gt-detail-ordinary-safe"
           python3 -m venv "$RUNNER_TEMP/gt-detail-ordinary-python"
           py="$RUNNER_TEMP/gt-detail-ordinary-python/bin/python"
-          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3 Pillow==12.3.0
           export PYTHONPATH="$PWD:$PWD/clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft"
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_actual_adapter.py' -v
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_rejection_diagnosis.py' -k test_diagnostic -v
           "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_version_projection.py' -k test_version -v
+          "$py" -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-ordered-comparator-draft/' -p 'test_detail_pixel_parity.py' -v
           "$py" -B - <<'PY'
           from detail_actual_adapter import plan
           p=plan()
@@ -354,7 +363,9 @@ jobs:
           test "$(git -C ar-host hash-object Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs)" = fa095c8dbd4cddc59f2deac798db4ebd167bd3b7
           test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AssetList.cs)" = b34eab6eededc99fb25676e15b3743c06a1c0712
           test "$(git -C ar-host hash-object Source/AssetRipper.Assets/Generics/AccessListBase.cs)" = bcbd2007f5503a1483228b636bc06631d472133f
-          echo "GT_DETAIL_ORDINARY_PUBLIC_PINS=27"
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Textures/ImporterFactory.cs)" = 1072508b7b61b292f646d99cc79fb5e8f8e574d6
+          test "$(git -C ar-host hash-object Source/AssetRipper.SourceGenerated.Extensions/TextureUsageModeExtensions.cs)" = a4aa62483d29179cf38c7a4654d654e1fb3d49f3
+          echo "GT_DETAIL_ORDINARY_PUBLIC_PINS=29"
           test ! -e Raft && test ! -e .gt-detail-ordinary
           p="$RUNNER_TEMP/gt-detail-ordinary-private"
           python3 -m tools.gt_terrain_alpha_export.audit trace --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$p/RaftExportLineage.cs"
@@ -381,7 +392,21 @@ jobs:
           t=p.read_text()
           anchor='editor = ew.Finish(), release = rw.Finish(),'
           assert t.count(anchor)==1
-          p.write_text(t.replace(anchor,anchor+'\n        editor_serialized_version = editorElement.SerializedVersion, release_serialized_version = releaseElement.SerializedVersion,'))
+          from textwrap import dedent
+          extra=dedent("""\
+              editor_serialized_version = editorElement.SerializedVersion,
+              release_serialized_version = releaseElement.SerializedVersion,
+              texture_usage_codes = Enum.GetNames<AssetRipper.SourceGenerated.Enums.TextureUsageMode>().Select(name => new { name, code = (int)Enum.Parse<AssetRipper.SourceGenerated.Enums.TextureUsageMode>(name) }).ToArray(),
+              color_space_codes = Enum.GetNames<AssetRipper.SourceGenerated.Enums.ColorSpace>().Select(name => new { name, code = (int)Enum.Parse<AssetRipper.SourceGenerated.Enums.ColorSpace>(name) }).ToArray(),
+              normal_usage_codes = Enum.GetValues<AssetRipper.SourceGenerated.Enums.TextureUsageMode>().Where(v => v.IsNormalmap()).Select(v => (int)v).Distinct().ToArray(),
+              dxt5nm_usage = (int)AssetRipper.SourceGenerated.Enums.TextureUsageMode.NormalmapDXT5nm,
+              srgb_color_space = (int)AssetRipper.SourceGenerated.Enums.ColorSpace.Linear,
+              default_importer_type = (int)AssetRipper.SourceGenerated.Enums.TextureImporterType.Default,
+              normal_importer_type = (int)AssetRipper.SourceGenerated.Enums.TextureImporterType.NormalMap,
+              format_bc1 = (int)AssetRipper.SourceGenerated.Enums.TextureFormat.DXT1,
+              format_bc3 = (int)AssetRipper.SourceGenerated.Enums.TextureFormat.DXT5,
+          """)
+          p.write_text(t.replace(anchor,anchor+'\n'+extra))
           PY
           timeout 600s dotnet publish 'clients/GT/sessions/20261202-terrain-source/detail-public-schema-draft/DetailSchema.csproj' -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/detail-schema" > "$p/detail-schema-build.log" 2>&1
           timeout 60s dotnet "$p/detail-schema/DetailSchema.dll" 2021.3.45f2 > "$p/detail-schema.log"
@@ -398,6 +423,9 @@ jobs:
           schema=p/'detail-schema.json'
           schema.write_text(lines[0][len(prefix):]+'\n')
           v=version_contract(schema)
+          from detail_pixel_parity import enum_contract
+          enum_contract(json.loads(schema.read_text()))
+          print('GT_DETAIL_PUBLIC_TEXTURE_ENUM_CONTRACT_PASS')
           print('GT_DETAIL_PUBLIC_SERIALIZED_VERSION='+str(v))
           PY
       - name: Require bounded disk budget before original checkout

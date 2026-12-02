@@ -1,0 +1,255 @@
+{
+  "status": "PASS_SCOPED_ORDERED_DETAIL_VALUES_AND_CANDIDATE_LINKS",
+  "head": "03cea21c2bb6b6f3596c325ba2177c9e45d75b3e",
+  "run": 46983981547,
+  "job": 143832517275,
+  "conclusion": "success",
+  "preflight": {
+    "authored_pins": 135,
+    "public_pins": 27,
+    "source_free_tests": 27,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46983981409,
+    "conclusion": "success"
+  },
+  "plan_guard": {
+    "run": 46983981413,
+    "conclusion": "success"
+  },
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_mip_export_parity_verified": false,
+    "detail_payload_verified": false,
+    "device": false,
+    "external_provider_identity_independently_proven": false,
+    "full_dependency_closure_proven": false,
+    "production_integration": false,
+    "status": "PASS_BOUNDED_DETAIL_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "texture_payload_verified": false,
+    "unity": false,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33
+  },
+  "export_observed": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "ordinary_png_image_setting_observed": true,
+    "ordinary_yaml_lightmap_setting_observed": true,
+    "private_trace_files_present": 3,
+    "settings_line_count": 1
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_export": true,
+    "all_mip_export_parity_verified": false,
+    "comparison": {
+      "XAPK": false,
+      "actual_export": false,
+      "detail_payload_verified": false,
+      "device": false,
+      "documents_unproven": 0,
+      "exporter_settings_verified": false,
+      "ordered_comparison": {
+        "XAPK": false,
+        "actual_export": false,
+        "counts": {
+          "entry_equal": 196,
+          "equal_length_documents": 33,
+          "export_documents": 33,
+          "export_empty_documents": 6,
+          "export_entries": 196,
+          "extra_documents": 0,
+          "float32_equal": 2744,
+          "integer_equal": 784,
+          "mapping_shape_equal": 392,
+          "missing_documents": 0,
+          "null_prototype_equal": 196,
+          "ordered_pairs": 196,
+          "source_documents": 33,
+          "source_empty_documents": 6,
+          "source_entries": 196,
+          "typed_target_equal": 196
+        },
+        "detail_payload_verified": false,
+        "device": false,
+        "production_integration": false,
+        "status": "NORMALIZED_EQUAL",
+        "texture_payload_verified": false,
+        "unity": false
+      },
+      "production_integration": false,
+      "routes": {
+        "XAPK": false,
+        "actual_export": false,
+        "candidate_output_partition": {
+          "bc3_color_srgb__png_texture_importer": 6,
+          "unproven__png_texture_importer": 7
+        },
+        "detail_payload_verified": false,
+        "device": false,
+        "exporter_settings_verified": false,
+        "output_states": {
+          "png_texture_importer": 13
+        },
+        "production_integration": false,
+        "source_candidate_reasons": {
+          "recognized_tuple": 6,
+          "tuple_unproven": 7
+        },
+        "source_candidate_routes": {
+          "bc3_color_srgb": 6,
+          "unproven": 7
+        },
+        "texture_payload_verified": false,
+        "unity": false,
+        "weighted_output_states": {
+          "png_texture_importer": 196
+        }
+      },
+      "source_authentication_verified": false,
+      "source_entries": 196,
+      "status": "SCOPED_NORMALIZED_FIXTURE_EQUAL",
+      "terrain_documents": 33,
+      "texture_outputs_admitted": 13,
+      "texture_payload_verified": false,
+      "unity": false
+    },
+    "detail_payload_verified": false,
+    "device": false,
+    "external_provider_identity_independently_proven": false,
+    "full_dependency_closure_proven": false,
+    "native_comparison": {
+      "native_descriptor_field_states": {},
+      "native_mip_order_independently_proven": false,
+      "native_or_image_comparison_states": {
+        "png_pixel_parity_not_admitted": 13
+      },
+      "weighted_comparison_states": {
+        "png_pixel_parity_not_admitted": 196
+      }
+    },
+    "ordered_detail_candidate_values_equal": true,
+    "production_integration": false,
+    "public_detail_serialized_version": 2,
+    "rejection_diagnostics": {
+      "acceptance_changed": false,
+      "aligned_entries": 196,
+      "diagnostic_only": true,
+      "document_states": {
+        "empty_list_equal": 6,
+        "nonempty_list_length_equal": 27
+      },
+      "known_field_states": {
+        "dryColor.a": {
+          "equal": 196
+        },
+        "dryColor.b": {
+          "equal": 196
+        },
+        "dryColor.g": {
+          "equal": 196
+        },
+        "dryColor.r": {
+          "equal": 196
+        },
+        "healthyColor.a": {
+          "equal": 196
+        },
+        "healthyColor.b": {
+          "equal": 196
+        },
+        "healthyColor.g": {
+          "equal": 196
+        },
+        "healthyColor.r": {
+          "equal": 196
+        },
+        "holeTestRadius": {
+          "equal": 196
+        },
+        "maxHeight": {
+          "equal": 196
+        },
+        "maxWidth": {
+          "equal": 196
+        },
+        "minHeight": {
+          "equal": 196
+        },
+        "minWidth": {
+          "equal": 196
+        },
+        "noiseSeed": {
+          "equal": 196
+        },
+        "noiseSpread": {
+          "equal": 196
+        },
+        "prototype": {
+          "equal": 196
+        },
+        "prototypeTexture": {
+          "equal": 196
+        },
+        "renderMode": {
+          "equal": 196
+        },
+        "useInstancing": {
+          "equal": 196
+        },
+        "usePrototypeMesh": {
+          "equal": 196
+        }
+      },
+      "physical_targets": 13,
+      "raw_private_values_published": false,
+      "row_key_states": {
+        "key_set_drift": 196
+      },
+      "shape_counts": {
+        "extra_color_fields": 0,
+        "extra_top_fields": 196,
+        "missing_color_fields": 0,
+        "missing_known_top_fields": 0,
+        "other_extra_top_fields": 0,
+        "serializedVersion_present": 196,
+        "serialized_version_equal": 196
+      },
+      "source_documents": 33,
+      "source_entries": 196,
+      "status": "OBSERVED_DETAIL_FIELD_DIAGNOSTICS"
+    },
+    "retained_layout_reproduced": true,
+    "serialized_version_projection_admitted": true,
+    "source_documents": 33,
+    "source_empty_documents": 6,
+    "source_entries": 196,
+    "source_targets": 13,
+    "source_unchanged": true,
+    "status": "OBSERVED_SCOPED_DETAIL_ORDINARY_EXPORT",
+    "stream_providers_admitted": 0,
+    "texture_payload_verified": false,
+    "unity": false,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33
+  },
+  "artifact": {
+    "id": 15658569830,
+    "sha256": "b04f544f366acf4a8c3733fa961aa9d81b12602ea2913012102621caa11df732",
+    "bytes": 2013,
+    "source": "job log",
+    "independently_downloaded": false
+  },
+  "limitations": [
+    "Ordered detail value and typed candidate reference parity in the bounded ordinary export; not full independent external provider identity or complete production terrain restoration.",
+    "All 13 PNG importer outputs observed; seven prior conversion tuples unresolved. No actual pixel, importer field, all-mip, Unity or Android parity yet."
+  ],
+  "next": "Compare authenticated original top-mip BC1/BC3 bytes with same-instance PNG pixels using the public converter direction and source-declared normal transform, and inspect actual importer fields with exact public enum values. Keep unknown enum and mismatch states, no fit or forced exporter settings."
+}
