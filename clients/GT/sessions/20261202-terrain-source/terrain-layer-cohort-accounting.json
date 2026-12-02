@@ -1,0 +1,64 @@
+{
+  "status": "ACCOUNTED_ALL_25_SCOPED_TERRAINLAYER_EXPORT_FIELD_COMPARISONS",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "cohorts": [
+    {
+      "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-stream-export-actual-46925104029.json",
+      "blob": "2fc9ef710f62f490b4467bcd91eedafbdb3b59c3",
+      "owners": [
+        "sharedassets1.assets"
+      ],
+      "layers": 14,
+      "texture_target_owners": [
+        "sharedassets0.assets",
+        "sharedassets1.assets"
+      ],
+      "distinct_texture_targets": 19,
+      "pointers": 42,
+      "scalars": 42
+    },
+    {
+      "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-export-actual-46929444934.json",
+      "blob": "cc266f7ad2795f6cb9c0e8c9c3696b957ba1c4c5",
+      "owners": [
+        "sharedassets29.assets",
+        "sharedassets35.assets"
+      ],
+      "layers": 11,
+      "texture_target_owners": [
+        "sharedassets29.assets",
+        "sharedassets35.assets"
+      ],
+      "distinct_texture_targets": 21,
+      "pointers": 33,
+      "scalars": 33
+    }
+  ],
+  "totals": {
+    "layer_documents": 25,
+    "pointer_equal": 75,
+    "nonnull_pointer_equal": 47,
+    "null_pointer_equal": 28,
+    "float32_equal": 75,
+    "distinct_mapped_nonempty_texture_files": 40
+  },
+  "scope": "Separate same-instance exports of disjoint source owners and disjoint texture-target owners; does not prove a single global export, original texture payload parity, full TerrainLayer fields, TerrainData links, scene binding, production integration or Unity import.",
+  "terrain_data_next": {
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json",
+    "prior_blob": "954b36cf265d599fe1ef0b36ae03514ca6e9241d",
+    "terrain_data_objects": 33,
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "local_alpha_texture_links": 66,
+    "local_layer_links": 25,
+    "external_layer_links": 181,
+    "proposed_scope": "Audit only typed local alpha Texture2D descriptors and manifest extents; separate unique and link-weighted counts; no additional stream provider acquisition until observed."
+  },
+  "texture_payload_or_importer_verified": false,
+  "terrain_layer_payload_verified": false,
+  "terrain_data_payload_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

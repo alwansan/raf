@@ -1,0 +1,96 @@
+{
+  "status": "PASS_REMAINING_TERRAINLAYER_SAME_EXPORT_FIELDS",
+  "head": "f5a8cd9eeb98b0e4ed97f9631d67556b663e5ca3",
+  "run": 46929444934,
+  "job": 143633588369,
+  "plan_run": 46929445038,
+  "runner_run": 46929444874,
+  "conclusion": "success",
+  "code_and_receipt_pins_verified": 75,
+  "public_yaml_pins_verified": 3,
+  "retained_controls_passed": 15,
+  "new_controls_passed": 5,
+  "disk_precheck_passed": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "production_integration": false,
+    "serialized_owners": 2,
+    "source_layer_objects": 11,
+    "source_nonnull_texture_links": 21,
+    "source_null_texture_links": 12,
+    "split_parts": 23,
+    "status": "PASS_REMAINING_TERRAINLAYER_EXPORT_STAGE",
+    "stream_provider_sha256_verified": true,
+    "stream_providers": 2,
+    "verified_export_input_bytes": 1063216516,
+    "verified_serialized_bytes": 36043492,
+    "verified_stream_bytes": 1027173024
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 110993,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "device": false,
+    "distinct_texture_targets_mapped": 21,
+    "export_input_files_verified_unchanged": 4,
+    "field_states": {
+      "m_DiffuseTexture": {
+        "same_instance_pointer_equal": 11
+      },
+      "m_MaskMapTexture": {
+        "null_equal": 11
+      },
+      "m_Metallic": {
+        "float32_equal": 11
+      },
+      "m_NormalMapTexture": {
+        "null_equal": 1,
+        "same_instance_pointer_equal": 10
+      },
+      "m_NormalScale": {
+        "float32_equal": 11
+      },
+      "m_Smoothness": {
+        "float32_equal": 11
+      }
+    },
+    "float32_observations_equal": 33,
+    "full_dependency_closure_proven": false,
+    "layer_documents_compared": 11,
+    "pointer_observations_equal": 33,
+    "production_integration": false,
+    "same_export_mapping_proven": true,
+    "same_instance_trace_mapping_proven": true,
+    "scoped_same_export_fields_verified": true,
+    "source_unchanged": true,
+    "status": "PASS_REMAINING_TERRAINLAYER_SAME_EXPORT_FIELDS",
+    "stream_providers_verified_unchanged": 2,
+    "terrain_layer_payload_verified": false,
+    "texture_export_files_verified": 21,
+    "texture_payload_or_importer_verified": false,
+    "verified_export_input_bytes": 1063216516
+  },
+  "artifact": {
+    "id": 15632437392,
+    "provider_digest": "sha256:ad02985e2f00c2359c3a1912491b3e7f77187201026ddb4bc5b1f32b7c889c20",
+    "size_in_bytes": 1238,
+    "independently_downloaded": false
+  },
+  "independent_in_session_aggregate_check": {
+    "status": "PASS",
+    "rejected_mutations": 13,
+    "new_original_reads": false
+  },
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
