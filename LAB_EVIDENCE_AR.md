@@ -107,3 +107,9 @@ SHA256 للمرجع العددي المثبت: `a3ee962c94d68f1ffae375f70b188786
 
 - [46813997707/job 143230934739](https://github.com/alwansan/raf/actions/runs/46813997707/job/143230934739) SUCCESS: Vulkan1.3 SwiftShader، 5×64 bins صحيحة، sums323/515/272/323/323، الضوابط رفض64/31/45، guards=0 errors. Smoke 46813997724 7/7. لا أصل لعبة.
 - تجربة depth-only FBO وsampler2DShadow مؤلفة: 7×16 بكسلاً raw و7×16 shadow؛ فصل ترتيب الرسم الصحيح، overwrite/missing/clear وcompare الخاطئ. المرجع الحسابي ناجح، التنفيذ معلق. لا إثبات ظلال RAFT الأصلية. تفاصيل README.
+
+
+## Depth/Shadow ومرحلة Depth Copy
+
+- [46815135654/job 143234773255](https://github.com/alwansan/raf/actions/runs/46815135654/job/143234773255) SUCCESS: 7×16 raw و7×16 shadow مطابقان، max_raw_error=0؛ ضوابط ترتيب/overwrite/missing/clear/compare ثبتت. Smoke46815135570 كان6/7 والفيديو جارياً.
+- اختبار Depth Copy مؤلف: نسخ depth blit بين أهداف مستقلة واختبار تغير المصدر/نسخ جزئي ومصدر خاطئ/استعادة؛9×16 بكسلاً، مرجع الحساب ناجح، التنفيذ معلق. ليس شيدر Unity الأصلي. تفاصيل README.
