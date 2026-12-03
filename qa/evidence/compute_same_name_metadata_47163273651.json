@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "run": 47163273651,
+  "commit": "1f9229e782a80eacb6b53638ffab8efd1da8858b",
+  "conclusion": "success",
+  "scope": "authored Android Vulkan resource OpName variants",
+  "backends": {
+    "swiftshader": {
+      "job": 144456321678,
+      "artifact": 15754462337,
+      "zip_bytes": 31595,
+      "zip_sha256": "919020f3ffc2f9b9faf1972a634609774fe25e527c86ba7fdb21693d0f3ef30b"
+    },
+    "lavapipe": {
+      "job": 144456322186,
+      "artifact": 15755825341,
+      "zip_bytes": 32065,
+      "zip_sha256": "9ae60eba3687d4f1301e27798f97287d25447a4eaf82a8eacb78f71f0685d479"
+    }
+  },
+  "per_backend": {
+    "variants": [
+      "named",
+      "stripped",
+      "renamed"
+    ],
+    "dispatches": 18,
+    "raw_words": 1080,
+    "historical_parity": 1080,
+    "resource_name_transforms": 4
+  },
+  "audit": {
+    "method": "direct comparison of all actual log rows with independently accepted historical raw rows",
+    "raw_rows": 108,
+    "raw_words": 2160,
+    "mismatch": 0,
+    "historical_run": 47161460923,
+    "artifact_upload_digest_matches_metadata": true,
+    "artifact_zip_opened": false,
+    "logged_elf_sha256": {
+      "named": "59f60a367766b8e7154bad0448c1b856ef37ec1c7d7cd10ed3c78321f4074ece",
+      "stripped": "54e972dd3bb52e2f3a2e31c960e16c38b2ac7397289d0bde88aa6662a457d55c",
+      "renamed": "b267f951ac6f3ca085420cc655612cdffc867b7f2f00b118ccb93ef2c171e5c7"
+    },
+    "host_guest_logged_equal": true,
+    "smoke_run": 47163273733,
+    "smoke_pass": 7,
+    "two_pass_run": 47163273714,
+    "two_pass_conclusion": "success",
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}
