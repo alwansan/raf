@@ -100,7 +100,8 @@ public static class MipImportValidation {
                 AssetDatabase.ForceReserializeAssets(new[]{path},ForceReserializeAssetsOptions.ReserializeAssets);
                 AssetDatabase.ImportAsset(path,Sync);
                 t=AssetDatabase.LoadMainAssetAtPath(path) as Texture2D;
-                Need(t!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t,out string g,out long fid)&&fid!=0);
+                Need(t!=null);
+                Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t,out string g,out long fid)&&fid!=0);
                 r.baseline_identity=Identity(t,path,g,fid)&&Raw(t);Need(r.baseline_identity);
                 var a=Read(path);var m=Read(path+".meta");
                 string yaml=Utf8.GetString(a);
