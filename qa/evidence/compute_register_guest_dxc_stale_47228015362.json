@@ -1,0 +1,134 @@
+{
+  "run": 47228015362,
+  "commit": "ec89236dc88fb64073c4f2d3db83991248c03143",
+  "conclusion": "success",
+  "scope": "authored reversed linked DXC module actual stale ordinal dispatch ABA",
+  "jobs": {
+    "lavapipe": 144687345888,
+    "swiftshader": 144687346328
+  },
+  "artifacts": [
+    {
+      "id": 15784651970,
+      "size": 29966,
+      "sha256": "a51dc37f14ebd1050103148c35caf79af3b83ae9933dd6aa5a7dd82ed700dfac"
+    },
+    {
+      "id": 15785086428,
+      "size": 29515,
+      "sha256": "5a228606f5e9e504bc38eec88f9fadd60dff7b256e9ec9ea9f60b02d47ee2200"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_host_guest_elf_sha256": "c7cbe757e28d24d8c65aef24dcbcc183ecffb3f22790adf1ab90ac14ab0da786",
+  "per_backend": {
+    "dispatches": 6,
+    "words": 360,
+    "actual_wrong_dispatches": 2,
+    "wrong_delta_words": 24,
+    "restored_words": 120,
+    "guard_words": 84
+  },
+  "independent_log_comparison": {
+    "rows": 36,
+    "words": 720,
+    "all_match_oracle": true,
+    "backend_parity": true
+  },
+  "actual_rows": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "aaa00000aaa00001aaa00002aaa00003aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "000000eb000000fc0000010d0000011e0000012f000001400000015100000162bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "aaa00000aaa00001aaa00002aaa00003aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "000000f4000000fe0000010800000112bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": 47228015558,
+  "two_pass": 47228015423,
+  "game": false,
+  "admission": false
+}
