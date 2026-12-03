@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_SAMPLER_COMPILER_DIAGNOSTIC",
+  "actual_run": 47187782264,
+  "actual_job": 144544471904,
+  "actual_head": "1213f1ef875b48fd04b0998dddf2e395fac327ec",
+  "plan_run": 47188086357,
+  "plan_head": "beb98957f4bf7bf0e6e55c55e97b06ef396d1c5c",
+  "runner_run": 47187782275,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 36,
+  "controls_passed": 40,
+  "cli_preflight_passed": true,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15765647307,
+    "bytes": 682,
+    "digest": "sha256:bbbb982ddf5bab6dfc6170650aba06f5ab30db42042b1eb4196c2abf5aa193b9"
+  },
+  "observed": {
+    "XAPK": false,
+    "api_category_order": [
+      "not_imported",
+      "api_unavailable",
+      "api_inconclusive",
+      "api_no_errors",
+      "api_errors"
+    ],
+    "api_counts": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "calibration_verified": true,
+    "device": false,
+    "dispatch_executed": false,
+    "error_kind_order": [
+      "sampler_name",
+      "other_resource",
+      "syntax",
+      "type",
+      "symbol",
+      "unsupported",
+      "internal",
+      "other"
+    ],
+    "error_kind_presence": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "historical_pair_partition_reproduced": true,
+    "hlsl_sampler_token_only_change_verified": true,
+    "negative_control": {
+      "apiState": 3,
+      "errorMask": 1,
+      "errors": 2,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": false
+    },
+    "original_resource_bindings_verified": false,
+    "pair_category_order": [
+      "both_exact",
+      "only_A_exact",
+      "only_B_exact",
+      "neither_exact"
+    ],
+    "pair_counts": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "pairs": 3,
+    "positive_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "private_inputs_unchanged": true,
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_SAMPLER_COMPILER_DIAGNOSTIC",
+    "unity": true,
+    "variant_order": [
+      "A",
+      "B"
+    ],
+    "workgroup_order": [
+      "exact",
+      "nonexact"
+    ]
+  },
+  "interpretation": "Same three pairs reproduced. Sampler-name category A nonexact 1, B nonexact 0. Both B nonexact rows contain other_resource and other categories, with complete compiler-message API and calibrated synthetic sampler negative. No specific resource type, declaration or root cause established. Historical 20/22 isolated workgroup observations remain, not runtime or numeric proof."
+}
