@@ -1,0 +1,25 @@
+{
+  "status": "PREPARED_PRIVATE_NATIVE_ALPHA_STANDALONE_IMPORT",
+  "starting_head": "c501c90af41b106f77727a73731460a68ee1afdf",
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-sampler-actual-47016318307.json",
+  "scope": {
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "stream_providers": 0,
+    "alpha_textures": 66,
+    "terrain_docs_imported": 0,
+    "protected_export_files": 66,
+    "code_and_receipt_pins": 97,
+    "public_reference_pins": 10,
+    "retained_controls": 53,
+    "new_controls": 10,
+    "workflow": ".github/workflows/raft-gt-terrain-alpha-native-import.yml"
+  },
+  "decision": "Actual same-instance source/export binding and input admission of class28 only; exact document bytes excluding other documents, strict null-pointer and no stream gate, 66 byte payloads/396 int/396 sampler/198 additional values before editor. New standalone GUIDs are diagnostic only, preserve original exported anchor; no original terrain or original GUID admitted. Existing licensed private log guard before all original texture copies. Observe public metadata and raw if readable without setter, force binary save, independent saved class28 payload/selected metadata comparison, cleanup and original/staged/export rehash. No runtime GPU pixels or original subasset identity/terrain linkage claim. Fail closed on source schema or standalone identity drift.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

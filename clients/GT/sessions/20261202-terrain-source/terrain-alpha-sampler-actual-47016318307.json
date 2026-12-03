@@ -1,0 +1,83 @@
+{
+  "status": "PASS_SCOPED_NATIVE_ALPHA_SAMPLER",
+  "head": "c501c90af41b106f77727a73731460a68ee1afdf",
+  "run": 47016318307,
+  "job": 143946552212,
+  "conclusion": "success",
+  "code_and_receipt_pins": 92,
+  "public_reference_pins": 10,
+  "retained_controls_passed": 43,
+  "new_controls_passed": 10,
+  "plan_guard": 47016318205,
+  "runner_guard": 47016318217,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978939,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "Unity_import_verified": false,
+    "XAPK": false,
+    "actual_export": true,
+    "device": false,
+    "full_dependency_closure_proven": false,
+    "full_texture_metadata_verified": false,
+    "native_alpha_documents_compared": 66,
+    "prior_binding_recheck": {
+      "alpha_link_states": {
+        "same_file_local_equal": 66
+      },
+      "distinct_alpha_targets_mapped": 66,
+      "native_alpha_texture_documents_verified": 66,
+      "ordered_alpha_links_equal": 66,
+      "ordered_alpha_links_observed": 66,
+      "terrain_documents_compared": 33
+    },
+    "prior_payload_receipt_retained_not_recompared": true,
+    "production_integration": false,
+    "sampler_documents_all_six_equal": 66,
+    "sampler_field_states": {
+      "m_Aniso": {
+        "equal": 66
+      },
+      "m_FilterMode": {
+        "equal": 66
+      },
+      "m_MipBias": {
+        "equal": 66
+      },
+      "m_WrapU": {
+        "equal": 66
+      },
+      "m_WrapV": {
+        "equal": 66
+      },
+      "m_WrapW": {
+        "equal": 66
+      }
+    },
+    "sampler_observations_equal": 396,
+    "scoped_sampler_parity": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "PASS_SCOPED_NATIVE_ALPHA_SAMPLER",
+    "stream_providers_admitted": 0,
+    "texture_pixel_decode_verified": false,
+    "verified_export_input_bytes": 233248736
+  },
+  "limitations": "Scoped actual serialized export: 66 native alpha subassets/396 exact sampler fields, distinct from the prior 66 serialized payload comparisons. No editor import, pixels, full metadata or terrain dependency closure."
+}
