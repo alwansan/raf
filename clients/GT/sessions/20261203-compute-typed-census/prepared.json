@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_COMPUTE_TYPED_PROGRAM_CENSUS",
+  "input_head": "403824e6b433922ba5d13c03cca3f502b56c463b",
+  "original_full_source_run": 43124662931,
+  "original_full_source_job": 130873582388,
+  "historical_aggregate_from_official_log": true,
+  "historical_objects": 9,
+  "historical_compiled_entries": 42,
+  "historical_owner_population": [
+    {
+      "objects": 7,
+      "entries": 21,
+      "bytes": 111533516
+    },
+    {
+      "objects": 1,
+      "entries": 20,
+      "bytes": 115978112
+    },
+    {
+      "objects": 1,
+      "entries": 1,
+      "bytes": 9198256
+    }
+  ],
+  "source_owner_count": 3,
+  "source_bytes": 236709884,
+  "split_parts": 6,
+  "original_manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "prior_targeted_owner_set_not_complete_for_full_census": true,
+  "fft_entries_retained_not_rescanned": 20,
+  "other_objects": 8,
+  "other_entries": 22,
+  "scanner": "scripts/gt_compute_typed_program_census.py",
+  "scanner_blob": "d9651d0972d6db12f4c2e9eecd8f77576c1a9906",
+  "tests": "tests/test_gt_compute_typed_program_census.py",
+  "test_blob": "0edc4077b1623a451b69b4728cdcc8c54487b187",
+  "workflow": ".github/workflows/raft-gt-compute-typed-census.yml",
+  "workflow_blob": "da78ee8972818666a182a4db82e7631d83addae9",
+  "planned_pins": 6,
+  "planned_controls": 9,
+  "program_categories": [
+    "exact_one_executable",
+    "missing_direct_program",
+    "ambiguous_direct_program",
+    "invalid_container",
+    "unsupported_map_shape"
+  ],
+  "triplet_categories": [
+    "exact_one_bounded_triplet",
+    "missing_triplet",
+    "ambiguous_triplet",
+    "unsupported_map_shape"
+  ],
+  "raw_digest_multiset_not_ordered_slot_proof": true,
+  "actual_observed": false,
+  "original_runtime_kernel_index_verified": false,
+  "source_to_export_guid_verified": false,
+  "original_kernel6_restored": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "next_action": "CURRENT 2026-12-03: FFT backup CPU47103301847/job144242385892 PASS 8/8; plan47103301400/runner47103301497 PASS. Existing path triggers also ran indexed Unity47103301420/job144242385711 PASS: original owner115978112B,20 Vulkan1.1 routed module identities/3 resource names, authored fixture GUID/fileID/type3 and20 Android Vulkan bundle registrations; not GPU/game parity or actual same-export GUID. Full original export47103301414/job144242385917 observed in_progress (existing path trigger, no redispatch). Historical full-source official43124662931/job130873582388 yields9 class72 objects/42 compiled entries across resources.assets(7 objects/21 entries), sharedassets0(1/20), sharedassets29(1/1), not sharedassets36; exact three manifest owners236709884B. New bounded typed census prepared: 9 exact object digest checks, retained FFT20 not rescanned, other8/22 direct variantMap executable container/triplet categories and digest multiset joins with raw scans; 6 file pins/9 authored tests before original acquisition; no original bytes, names or IDs reported. Actual CI unobserved; reconcile full export separately, do not repeat. Next follow measured source-to-export/consumer gaps; Kernel6 runtime identity and Half -102 still open. Unity47092078672 and Shader48 14 CPU pairs retained; G0-G6 open, no production/XAPK."
+}

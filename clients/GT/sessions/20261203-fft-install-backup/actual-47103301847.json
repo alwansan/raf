@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PASS_INDEXED_FFT_BACKUP_TRANSACTION_CONTROLS",
+  "actual_run": 47103301847,
+  "actual_job": 144242385892,
+  "actual_head": "403824e6b433922ba5d13c03cca3f502b56c463b",
+  "plan_run": 47103301400,
+  "runner_run": 47103301497,
+  "controls_passed": 8,
+  "retained_controls": 4,
+  "new_controls": 4,
+  "official_steps_verified": true,
+  "source_free": true,
+  "additional_existing_path_triggers": {
+    "indexed_unity": {
+      "run": 47103301420,
+      "job": 144242385711,
+      "conclusion": "success",
+      "source_owner_verified_bytes": 115978112,
+      "source_candidate_routes": 20,
+      "valid_vulkan11_routes": 20,
+      "executable_spirv_matches_independent_candidates": 20,
+      "original_resource_names_rebound": 3,
+      "fixture_guid_fileid_verified": true,
+      "imported_reference_type3": true,
+      "original_reference_type2": false,
+      "android_vulkan_bundle": true,
+      "registrations": 20,
+      "gpu_parity": false,
+      "actual_same_export_guid_verified": false
+    },
+    "full_original_export": {
+      "run": 47103301414,
+      "job": 144242385917,
+      "status_at_observation": "in_progress",
+      "existing_path_trigger": true,
+      "redispatched": false
+    }
+  },
+  "original_kernel6_restored": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
