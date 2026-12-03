@@ -1,0 +1,96 @@
+{
+  "run": 47173051218,
+  "commit": "a337b63b561b6fd9abbfdaa41545ce57f86fbd61",
+  "scope": "authored Android x86_64 typed Vulkan descriptor disjoint map witness",
+  "jobs": {
+    "swiftshader": 144491353497,
+    "lavapipe": 144491354235
+  },
+  "artifacts": [
+    {
+      "id": 15759389255,
+      "size": 40563,
+      "sha256": "62fa633543c964da52ecf5ee9dc2455e5f3c5007de4282fe98cc316d59600eb6"
+    },
+    {
+      "id": 15757469377,
+      "size": 40067,
+      "sha256": "5f0da634b176b2cfa060835b3db8b09e84a31389733f3ad616b7df3e424d692b"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "maps": {
+    "class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture",
+      "UAV",
+      "sampler"
+    ],
+    "a": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "b": [
+      132,
+      131,
+      130,
+      129,
+      128
+    ]
+  },
+  "spirv_sha256": {
+    "a": "6b729ae676e606befb7e9b2dfcd5075dc0ea1441282064aebe276272b24f9c4e",
+    "b": "9591f0a584c4d2f24ea29387ac16e3236aaec3d7837012eeb1e33fe7bd19b53e"
+  },
+  "host_guest_elf_sha256": {
+    "a": "94dbb8aa34db60fbf0110200f207020c81c7c060a43af78aadf5f1ff98068deb",
+    "b": "b56e2ea3d1452736fdd2a951b9bf0852d8560c693fb54f8f5b443b3fb27703e6"
+  },
+  "per_backend": {
+    "maps": 2,
+    "dispatches": 22,
+    "words": 1936,
+    "historical_equal": 1936,
+    "map_equal": 968,
+    "wrong_delta": 156,
+    "restored_output_words": 400,
+    "changed_binding_operands": 10,
+    "cross_map_controls": 2
+  },
+  "independent_log_comparison": {
+    "rows": 264,
+    "words": 3872,
+    "errors": 0,
+    "historical_reference": "qa/evidence/compute_register_guest_47170911456.json",
+    "cross_backend_equal": true
+  },
+  "related_runs": {
+    "smoke": {
+      "id": 47173051079,
+      "conclusion": "success"
+    },
+    "two_pass": {
+      "id": 47173051204,
+      "conclusion": "failure",
+      "x86_64": {
+        "job": 144491353185,
+        "conclusion": "success"
+      },
+      "translated_arm64": {
+        "job": 144491353520,
+        "conclusion": "failure",
+        "phase": "host-dependencies",
+        "exit": 100,
+        "message": "E: Unable to locate package libpulse0",
+        "artifact": 15758328402,
+        "artifact_sha256": "19e15ad6d5a2c4f717a9696c71df0b1d45c26b2b076c96d1b142bd5222037a97"
+      }
+    }
+  },
+  "game": false,
+  "admission": false
+}

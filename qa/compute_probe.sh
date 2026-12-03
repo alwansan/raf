@@ -47,8 +47,25 @@ if [[ "$abi" == x86_64 ]]; then
   test -x "$qemu"
   ldd "$qemu" > evidence/qemu-dependencies-before.txt
   if grep -Fq 'libpulse.so.0 => not found' evidence/qemu-dependencies-before.txt; then
-    sudo apt-get update -qq
-    sudo apt-get install -y --no-install-recommends libpulse0
+    # An empty/stale package index previously returned update rc=0 but
+    # could not resolve libpulse0. Keep the dependency gate strict.
+    installed=0
+    for attempt in 1 2 3; do
+      echo "COMPUTE_APT_ATTEMPT=$attempt package=libpulse0"
+      if timeout -k 5s 120s sudo apt-get -o APT::Update::Error-Mode=any -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update 2>&1 | tee "evidence/libpulse-apt-update-$attempt.txt"; then
+        apt-cache policy libpulse0 | tee "evidence/libpulse-apt-policy-$attempt.txt"
+        if timeout -k 5s 120s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends libpulse0 2>&1 | tee "evidence/libpulse-apt-install-$attempt.txt"; then
+          installed=1
+          break
+        fi
+      fi
+      if (( attempt < 3 )); then sleep "$((attempt*5))"; fi
+    done
+    if (( installed != 1 )); then
+      echo "COMPUTE_APT_FAIL package=libpulse0 attempts=3"
+      exit 100
+    fi
+    echo "COMPUTE_APT_PASS package=libpulse0 attempt=$attempt"
   fi
   ldd "$qemu" > evidence/qemu-dependencies-after.txt
   # Raw QEMU ldd does not inherit the emulator launcher's bundled library paths.
