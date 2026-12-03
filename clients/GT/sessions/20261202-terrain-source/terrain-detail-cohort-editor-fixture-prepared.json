@@ -1,0 +1,60 @@
+{
+  "status": "POST_EDITOR_FIXTURE_PASS_AUTHORED_GUARDED_EDITOR_PREPARED",
+  "starting_head": "b6dca30bd27220c4e266e0106a841edd3175f6ac",
+  "post_editor_fixture": {
+    "run": 47012194887,
+    "job": 143932588969,
+    "conclusion": "success",
+    "tests": 10,
+    "plan_guard": 47012194751,
+    "runner_guard": 47012194729
+  },
+  "draft": {
+    "workflow": ".github/workflows/raft-gt-terrain-cohort-editor-fixture.yml",
+    "pins": [
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-cohort-editor-fixture/authored_cohort.py",
+        "blob": "8067ba1a180c637814a93c1a4a214ea6e99daa4e"
+      },
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-cohort-editor-fixture/MipImportValidation.cs",
+        "blob": "6aaeb682e8ca1589a1748447ebb9774c32dccb90"
+      },
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-cohort-editor-fixture/test_authored_cohort.py",
+        "blob": "8bbe617c53bff00dc168e8235e6775ca3394eaeb"
+      },
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/TerrainCohortEditor.cs",
+        "blob": "e4c48e5d53e20da9d2e9992fb1c7d83ec09dbdc7"
+      },
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_binary.py",
+        "blob": "4938fcf7fb5be103936f1bac596610a8de06e7f9"
+      },
+      {
+        "path": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_post_editor.py",
+        "blob": "453f77d510b66b2e787657e505401b65b6d68035"
+      },
+      {
+        "path": "tools/gt_top_engine_mip_import/private-editor.sh",
+        "blob": "445200bdb79aa8f2c7c43e9416b386e4263e0e88"
+      }
+    ],
+    "planned_tests": 7,
+    "terrains": 33,
+    "textures": 13,
+    "native_chains": 6,
+    "private_blobs": 131,
+    "dual_tokens": 290,
+    "synthetic_only": true,
+    "editor_compile_observed": false,
+    "actual_adapter_invoked": false
+  },
+  "decision": "Compile the unchanged editor draft behind the exact existing MipImportValidation.Run guard. Author a narrow YAML cohort with real generated PNG/BC3 bytes and editor-canonicalized authored-only meta; this is not a complete terrain schema or game source. Test direct YAML import A/B/A without public setter; report fixed failure phases if it rejects. Separate actual-source rehash from synthetic receipt; never set original source parity. No original source or player build.",
+  "original_source_read": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
