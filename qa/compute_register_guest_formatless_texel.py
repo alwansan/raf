@@ -7,7 +7,8 @@ from compute_entry_validate import require
 from compute_same_name_metadata import decode,encode
 WANTED={0:1,1:2}
 
-def graph(data, expected_depth=0):
+def graph(data, expected_depth=0, expected_write_mask=None):
+    require(expected_write_mask is None or (type(expected_write_mask) is int and expected_write_mask==0),"explicit write mask policy")
     require(expected_depth in (0,2),"explicit depth policy")
     h,ins=decode(data)
     def op(i):return i[0]&65535
@@ -55,7 +56,7 @@ def graph(data, expected_depth=0):
     written=[]
     for i in ins:
         if op(i)==99:
-            require(len(i)==4,"plain image write")
+            require((len(i)==4 if expected_write_mask is None else len(i)==5 and i[4]==0),"plain image write")
             found=[slot for slot,row in slots.items() if row["load"]==i[1]]
             require(len(found)==1,"direct written image")
             written+=found
@@ -66,8 +67,8 @@ def graph(data, expected_depth=0):
     require(not any(op(i) in (27,28,29,65,66,67,70,83,124,169,245) and len(i)>1 and i[1] in set(images)|{r["ptr"] for r in slots.values()} for i in ins),"unsupported image indirection")
     return h,ins,slots
 
-def admit(data,wanted,expected_depth=0):
-    _,_,slots=graph(data,expected_depth=expected_depth)
+def admit(data,wanted,expected_depth=0,expected_write_mask=None):
+    _,_,slots=graph(data,expected_depth=expected_depth,expected_write_mask=expected_write_mask)
     require({k:r["format"] for k,r in slots.items()}==wanted,"format contract mismatch")
     return slots
 

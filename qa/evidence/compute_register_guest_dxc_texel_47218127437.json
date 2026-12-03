@@ -1,0 +1,198 @@
+{
+  "run": 47218127437,
+  "commit": "d68c7d147602186fefde874829601491ec82dfcd",
+  "conclusion": "failure",
+  "scope": "authored DXC storage texel strict graph retry",
+  "jobs": {
+    "lavapipe": 144652907268,
+    "swiftshader": 144652907826
+  },
+  "artifacts": [
+    {
+      "id": 15781175309,
+      "size": 25142,
+      "sha256": "904b11fec787140b630c605ba066a187ffb15956744b98494159ce8922466502"
+    },
+    {
+      "id": 15780305989,
+      "size": 24694,
+      "sha256": "21ab654e55ad95cbc8f8342ecc48bedefcfa1c5926ff1098e266e89c3e6a2490"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "actual_module_sha256": {
+    "default": "29912471d315a2eeaa50ab94dffeead0e04d7ad0be48c5ff1d7f243651af2ce9",
+    "direct": "94553a63b398dfd2b2160fd887089d1a9f3cf7bd60463794a6c2ab737857f52a",
+    "fallback": "fb5a7a3be29e528d580e5bf49ed0170189ba9695efc3f92eb0b33b90ac5561de",
+    "flag": "4e8f85dfa1f2f57d471d21f1ccf344daf48f6d3f387b82a6fed8907e28f969fd"
+  },
+  "actual_raw_types": [
+    {
+      "capabilities": [
+        1,
+        47
+      ],
+      "image_write_operands": [
+        [
+          42,
+          43,
+          65
+        ],
+        [
+          69,
+          70,
+          88
+        ]
+      ],
+      "images": [
+        [
+          39,
+          18,
+          5,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          66,
+          18,
+          5,
+          0,
+          0,
+          0,
+          2,
+          2
+        ]
+      ],
+      "variant": "direct"
+    },
+    {
+      "capabilities": [
+        1,
+        46,
+        47
+      ],
+      "image_write_operands": [
+        [
+          46,
+          45,
+          44,
+          0
+        ],
+        [
+          54,
+          45,
+          53,
+          0
+        ]
+      ],
+      "images": [
+        [
+          3,
+          11,
+          5,
+          2,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          5,
+          11,
+          5,
+          2,
+          0,
+          0,
+          2,
+          2
+        ]
+      ],
+      "variant": "fallback"
+    },
+    {
+      "capabilities": [
+        56,
+        1,
+        46,
+        47
+      ],
+      "image_write_operands": [
+        [
+          44,
+          43,
+          42,
+          0
+        ],
+        [
+          52,
+          43,
+          51,
+          0
+        ]
+      ],
+      "images": [
+        [
+          3,
+          10,
+          5,
+          2,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "variant": "flag"
+    },
+    {
+      "capabilities": [
+        1,
+        46,
+        47
+      ],
+      "image_write_operands": [
+        [
+          40,
+          39,
+          38,
+          0
+        ],
+        [
+          48,
+          39,
+          47,
+          0
+        ]
+      ],
+      "images": [
+        [
+          3,
+          8,
+          5,
+          2,
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "variant": "default"
+    }
+  ],
+  "both_backends_identical": true,
+  "spirv_validation_passed": true,
+  "depth_confirmed": {
+    "glsl": 0,
+    "dxc": 2
+  },
+  "failure": "plain image write",
+  "dxc_optional_image_operands_mask": 0,
+  "guest_dispatches": 0,
+  "smoke": 47218127506,
+  "two_pass": 47218127542,
+  "game": false,
+  "admission": false
+}

@@ -136,6 +136,12 @@ for module in evidence/*.spv; do
   spirv-dis --raw-id "$module" -o "$module.spvasm"
 done
 phase=structure
+sha256sum -c <<'SUM'
+29912471d315a2eeaa50ab94dffeead0e04d7ad0be48c5ff1d7f243651af2ce9  evidence/tex-default.spv
+94553a63b398dfd2b2160fd887089d1a9f3cf7bd60463794a6c2ab737857f52a  evidence/tex-direct.spv
+fb5a7a3be29e528d580e5bf49ed0170189ba9695efc3f92eb0b33b90ac5561de  evidence/tex-fallback.spv
+4e8f85dfa1f2f57d471d21f1ccf344daf48f6d3f387b82a6fed8907e28f969fd  evidence/tex-flag.spv
+SUM
 sha256sum evidence/tex-*.spv | tee evidence/dxc-pre-admission-sha256.txt
 python3 -B qa/compute_register_guest_dxc_texel.py structure evidence
 sha256sum -c evidence/dxc-pre-admission-sha256.txt
