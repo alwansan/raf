@@ -18,7 +18,7 @@ from scripts.gt_nonfft_texture_samplers import sampler_census
 from scripts.gt_nonfft_resource_index_fields import need,rdef_category
 from scripts.gt_nonfft_constant_buffer_layout import chain,signature,layout_category
 from scripts.gt_nonfft_resource_names import reflect_raw
-from scripts.gt_nonfft_image_type_format import image_slots,category,verify_reflection,CLASS_ORDER,CATEGORIES
+from scripts.gt_nonfft_image_type_format import image_slots,category,verify_reflection,CLASS_ORDER,CATEGORIES,UNSUPPORTED
 from scripts.gt_nonfft_singleton_editor import read
 from scripts.gt_zip2_payloads import fingerprint,safe
 
@@ -92,6 +92,10 @@ def transition(a,b):
     need(category(a,b)==3)
     return 0 if a[1]==0 else 1 if b[1]==0 else 2
 
+def population_index(sig):
+    """Classify exactly the same three states as the prior image census."""
+    return 0 if sig is None else 2 if sig==UNSUPPORTED else 1
+
 def census(root,helper,compiler,scratch):
     import UnityPy
     seen=set();cohort=[0,0];cb=[0,0];descriptors=[0,0]
@@ -150,7 +154,7 @@ def census(root,helper,compiler,scratch):
                             resolved[i][desc[0]][result]+=1
                         counts[i][desc[0]][category(sa[slot],sb[slot])]+=1
                         for variant,sig in enumerate((sa[slot],sb[slot])):
-                            image_population[i][variant][0 if sig is None else 2 if sig==UNSUPPORTED else 1]+=1
+                            image_population[i][variant][population_index(sig)]+=1
                 slots={v:j for j,v in enumerate(sorted(d))}
                 for row in rows:
                     slot=slots[(0,0,row["bindPoint"],1)]
@@ -164,6 +168,7 @@ def census(root,helper,compiler,scratch):
     need([[sum(row) for row in g] for g in counts]==[[4,0,7,6,3],[12,6,18,20,4]])
     need(sum(row[3] for g in counts for row in g)==22)
     need(counts[1][1][3]==6 and counts[1][3][3]==16 and all(not any(row[4:]) for g in counts for row in g))
+    need(image_population==[[[7,13,0],[7,13,0]],[[16,44,0],[16,44,0]]])
     return dict(status="COMPLETE_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE",source_owners=3,source_bytes=236709884,
         original_objects=9,nonfft_objects=8,nonfft_entries=22,fft_entries_not_replayed=20,
         cohort_entries=cohort,original_descriptors=descriptors,constant_buffer_rows=cb,
@@ -180,6 +185,7 @@ def main():
     p=argparse.ArgumentParser()
     for k in ("root","helper","compiler","scratch","output","prior_image"):p.add_argument(k,type=Path)
     a=p.parse_args()
+    phase="prior_receipt_and_paths"
     try:
         safe(a.root);safe(a.scratch);safe(a.output)
         need(not a.output.exists() and not a.output.resolve().is_relative_to(a.root.resolve()) and not a.scratch.resolve().is_relative_to(a.root.resolve()))
@@ -187,11 +193,16 @@ def main():
         o=r["observed"];need(o["image_counts"][1][1][3]==6 and o["image_counts"][1][3][3]==16)
         need(sum(row[3] for g in o["image_counts"] for row in g)==22 and o["reflection_image_presence_crosscheck"])
         need(scan(b"DXBC"+bytes(40),a.helper) is None)
+        phase="source_census"
         r=census(a.root,a.helper,a.compiler,a.scratch);r["invalid_container_rejected"]=True
+        phase="aggregate_write"
         s=json.dumps(r,sort_keys=True);need(len(s)<8192)
         with a.output.open("x",encoding="utf-8") as f:f.write(s+"\n")
         print("GT_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE "+s,flush=True)
-    except Exception:
-        print("GT_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE_INCONCLUSIVE",flush=True);return 2
+    except Exception as exc:
+        # Emit only a fixed phase and allowlisted exception category, never raw messages.
+        kinds=(NameError,ValueError,TypeError,KeyError,OSError,AssertionError,RuntimeError)
+        kind=next((k.__name__ for k in kinds if type(exc) is k),"Other")
+        print("GT_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE_INCONCLUSIVE phase="+phase+" kind="+kind,flush=True);return 2
     return 0
 if __name__=="__main__":raise SystemExit(main())

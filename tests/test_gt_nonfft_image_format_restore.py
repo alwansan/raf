@@ -1,7 +1,7 @@
 import struct
 import unittest
-from scripts.gt_nonfft_image_format_restore import make_candidate,transition
-from scripts.gt_nonfft_image_type_format import image_slots
+from scripts.gt_nonfft_image_format_restore import make_candidate,transition,population_index
+from scripts.gt_nonfft_image_type_format import image_slots,UNSUPPORTED
 def op(code,*args):return [((1+len(args))<<16)|code,*args]
 def fixture(a=0,b=None,share=False,unbound=False,dim=1):
     words=op(22,1,32)+op(25,2,1,dim,0,0,0,2,a)+op(32,3,0,2)+op(59,3,4,0)+op(71,4,33,0)+op(71,4,34,0)
@@ -13,6 +13,10 @@ def fixture(a=0,b=None,share=False,unbound=False,dim=1):
     if unbound:words+=op(59,3,8,0)
     return struct.pack("<"+"I"*(5+len(words)),0x07230203,0x10000,0,9,0,*words)
 class Controls(unittest.TestCase):
+    def test_population_all_three_states(self):
+        concrete=image_slots(fixture(1))[0]
+        unknown=image_slots(fixture(0))[0]
+        self.assertEqual([population_index(x) for x in (None,concrete,unknown,UNSUPPORTED)],[0,1,1,2])
     def test_exact_no_edit(self):
         x=fixture();self.assertEqual(make_candidate(x,x),(0,x,0))
     def test_reversible_format_only(self):

@@ -185,8 +185,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json)" = d07e2bbbd70fbf82510f01427ad844c577c458ae
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/auto-register-ab-actual-47196937486.json)" = 325fff1ea8148ee7d0a0e5b838269add031f1113
           python3 -m unittest discover -s tests -p test_gt_nonfft_image_type_format.py -v
-          test "$(git hash-object scripts/gt_nonfft_image_format_restore.py)" = dba8201404de3acc387be236ec31ba9cfbfe77dd
-          test "$(git hash-object tests/test_gt_nonfft_image_format_restore.py)" = 5e8138bb02d75520ae2526d7b4084a6dbfddbf0c
+          test "$(git hash-object scripts/gt_nonfft_image_format_restore.py)" = 9d260c98b38d5c2276c420c4e2401f145f36303a
+          test "$(git hash-object tests/test_gt_nonfft_image_format_restore.py)" = f3676f8672877e757bbb95477080ae4d32a12de3
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-type-format-actual-47198702070.json)" = 38a517085c8c5efb2e489f9e2f103bca01ede2a7
           python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_restore.py -v
       - name: Install public DXBC scanner and pinned source reader before acquiring originals
