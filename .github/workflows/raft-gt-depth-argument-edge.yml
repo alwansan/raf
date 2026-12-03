@@ -1,0 +1,130 @@
+name: GT G4 Depth Copy original material argument edges (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-depth-argument-edge.yml
+permissions:
+  contents: read
+jobs:
+  depth-arg-edge:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout bounded authored scanner and prior actual evidence
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_depth_argument_edge/Program.cs
+            /tools/gt_depth_argument_edge/DepthArgumentEdge.csproj
+            /tools/gt_depth_dup_trace/Program.cs
+            /clients/GT/sessions/20261202-depth-copy-evidence/dup-reference-actual-47098474475.json
+      - name: Require retained exact source admission and authored pins
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_depth_argument_edge/Program.cs)" = 5fc38fdd686ac335d05874f611a66691100fcbb7
+          test "$(git hash-object tools/gt_depth_argument_edge/DepthArgumentEdge.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object tools/gt_depth_dup_trace/Program.cs)" = f0a83f7d6e2e7e95799e6248f74defdbd1ec5396
+          test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/dup-reference-actual-47098474475.json)" = 9eee20385f036f07ad5e464026b0d937fae7d398
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-depth-copy-evidence/dup-reference-actual-47098474475.json').read_text())
+          assert r['actual_run']==47098474475 and r['conclusions']['actual']=='success'
+          assert r['source_rehash_and_partitions_passed'] is True and r['private_cleanup_success'] is True
+          o=r['observed']
+          assert [o[k] for k in ('exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds')]==[2,1,1,1]
+          assert [o[k] for k in ('distinct_candidate_material_fields','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_argument_calls')]==[1,4,2,2,3]
+          assert o['actual_runtime_binding_verified'] is False
+          PY
+          echo 'GT_DEPTH_ARG_EDGE_PINS=4'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and test retained dup controls, exact parameter hop and alternate write
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_depth_argument_edge/DepthArgumentEdge.csproj -c Release --self-contained false -o "$RUNNER_TEMP/depth-arg-edge-tool" > "$RUNNER_TEMP/depth-arg-edge-build.log" 2>&1 || {
+            echo 'GT_DEPTH_ARG_EDGE_COMPILE_INCONCLUSIVE'
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/depth-arg-edge-tool/DepthArgumentEdge.dll" --selftest
+      - name: Obtain only previously authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-depth-arg-edge-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Classify original argument call edges and one exact typed parameter hop
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-depth-arg-edge-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-depth-arg-edge-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-depth-arg-edge-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/depth-arg-edge-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/depth-arg-edge-tool/DepthArgumentEdge.dll" "$p" "$RUNNER_TEMP/depth-arg-edge-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Verify strict fixed aggregate schema and partition totals
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'depth-arg-edge-safe/result.json').read_text())
+          arrays={'seed_stop_buckets':6,'read_stop_buckets':6,'constructor_pass_buckets':9,'read_pass_buckets':9,'read_argument_call_classes':8,'additional_field_write_predecessor_classes':6,'one_hop_stop_buckets':6,'one_hop_pass_buckets':9,'one_hop_argument_classes':8}
+          counts={'exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds','constructor_material_field_store_sites','distinct_candidate_material_fields','constructor_local_store_sites','constructor_receiver_calls','constructor_argument_calls','constructor_return_sites','candidate_return_methods','constructor_blit_observations','constructor_setpass_observations','constructor_unsupported_escapes','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_blit_observations','read_setpass_observations','read_receiver_calls','read_argument_calls','read_unsupported_escapes','one_hop_exact_parameter_targets','one_hop_parameter_load_sites','one_hop_blit_observations','one_hop_setpass_observations','one_hop_receiver_calls','one_hop_argument_calls','one_hop_return_sites','one_hop_field_store_sites'}
+          false={'all_writes_and_return_paths_proven','heap_identity_verified','actual_runtime_binding_verified','subshader_selection_verified','production_integration','unity','device','XAPK'}
+          assert set(r)=={'status','static_block_suffix_only','observations_may_overlap'}|set(arrays)|counts|false
+          assert r['status']=='PASS_DEPTH_ARGUMENT_EDGE_CLASSIFICATION' and r['static_block_suffix_only'] is True and r['observations_may_overlap'] is True
+          assert all(r[k] is False for k in false)
+          assert all(type(r[k]) is int and 0<=r[k]<=5000000 for k in counts)
+          for k,n in arrays.items():
+              assert len(r[k])==n and all(type(x) is int and 0<=x<=5000000 for x in r[k])
+          assert [r[k] for k in ('exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds')]==[2,1,1,1]
+          assert sum(r['seed_stop_buckets'])==1
+          assert r['distinct_candidate_material_fields']<=r['constructor_material_field_store_sites']<=r['all_declared_material_field_store_sites']
+          assert r['candidate_return_methods']<=r['constructor_return_sites']
+          assert sum(r['read_stop_buckets'])==r['declared_material_field_load_sites']+r['direct_candidate_return_calls']
+          assert sum(r['constructor_pass_buckets'])==r['constructor_blit_observations']+r['constructor_setpass_observations']
+          assert sum(r['read_pass_buckets'])==r['read_blit_observations']+r['read_setpass_observations']
+          assert [r[k] for k in ('distinct_candidate_material_fields','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_argument_calls')]==[1,4,2,2,3]
+          assert sum(r['read_argument_call_classes'])==3
+          assert sum(r['additional_field_write_predecessor_classes'])==1
+          assert r['one_hop_exact_parameter_targets']<=r['read_argument_call_classes'][0]
+          assert sum(r['one_hop_stop_buckets'])==r['one_hop_parameter_load_sites']
+          assert sum(r['one_hop_pass_buckets'])==r['one_hop_blit_observations']+r['one_hop_setpass_observations']
+          assert sum(r['one_hop_argument_classes'])==r['one_hop_argument_calls']
+          print('GT_DEPTH_ARG_EDGE_PARTITIONS_AND_SOURCE_REHASH_PASS')
+          PY
+      - name: Scrub original assembly and temporary tools
+        if: always()
+        run: |
+          rm -rf -- gt-depth-arg-edge-zip2 "$RUNNER_TEMP/depth-arg-edge-tool"
+          rm -f -- "$RUNNER_TEMP/depth-arg-edge-build.log"
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-depth-arg-edge-aggregate
+          path: ${{ runner.temp }}/depth-arg-edge-safe/result.json
+          retention-days: 14
+          if-no-files-found: error
