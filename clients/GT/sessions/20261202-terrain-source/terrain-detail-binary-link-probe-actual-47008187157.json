@@ -1,0 +1,88 @@
+{
+  "status": "PASS_SYNTHETIC_PUBLIC_AND_BINARY_PROTOTYPE_LINK_ABA",
+  "head": "f63590c0c2370c72342c08d15ad828a09eef9ae2",
+  "run": 47008187157,
+  "job": 143918839433,
+  "conclusion": "success",
+  "authored_pins": 8,
+  "source_free_validator_tests_passed": 9,
+  "plan_guard": 47008186999,
+  "runner_guard": 47008187056,
+  "observed": {
+    "XAPK": false,
+    "backend_vulkan": true,
+    "baseline_links": 2,
+    "baseline_properties_absent": true,
+    "binary_observations": [
+      {
+        "preload_order_equal": false,
+        "preload_rows": 0,
+        "preload_state": "empty",
+        "prototype_external_types": [
+          3,
+          3
+        ],
+        "prototype_order_equal": true
+      },
+      {
+        "preload_order_equal": false,
+        "preload_rows": 0,
+        "preload_state": "empty",
+        "prototype_external_types": [
+          2,
+          3
+        ],
+        "prototype_order_equal": true
+      },
+      {
+        "preload_order_equal": false,
+        "preload_rows": 0,
+        "preload_state": "empty",
+        "prototype_external_types": [
+          3,
+          3
+        ],
+        "prototype_order_equal": true
+      }
+    ],
+    "binary_ordered_links_proven": true,
+    "binary_phase": "complete",
+    "binary_preload_order_equal_all": false,
+    "candidate_links": 2,
+    "device": false,
+    "direct_native_links": 1,
+    "editor_failure_category": "",
+    "editor_phase": "complete",
+    "exact_terrain_snapshot_rollback": true,
+    "guid_encoding_calibrated": "swap_nibbles",
+    "native_meta_main_id_exact": true,
+    "original_false_flags_exact": true,
+    "original_source_read": false,
+    "original_terrain_links_loaded": false,
+    "other_bytes_exact": true,
+    "private_guard": true,
+    "production_integration": false,
+    "public_link_aba_proven": true,
+    "public_setter_used": true,
+    "representations": [
+      "non_utf8",
+      "non_utf8",
+      "non_utf8"
+    ],
+    "restored_links": 2,
+    "rollback_attempted": true,
+    "rollback_bytes_exact": true,
+    "route": "synthetic_public_setter_required",
+    "runtime_preload_semantics_proven": false,
+    "selected_native_guid_unique": true,
+    "selected_native_storage_exact": true,
+    "snapshot_hashes_exact": true,
+    "status": "OBSERVED_SYNTHETIC_PUBLIC_LINK_ABA",
+    "synthetic_only": true,
+    "terrain_bytes_unchanged_before_setter": true,
+    "terrain_identity_exact": true,
+    "unity": true,
+    "version_exact": true
+  },
+  "limitations": "Two synthetic public prototype links restored via authored-only public setter. Direct reimport with unchanged TerrainData and same GUID resolved only one of two links. Exact binary prototype order and external types A=[3,3], B=[2,3], A'=[3,3], calibrated GUID swap_nibbles; embedded typetree read succeeded. Preload list empty in all phases; no original preload persistence or runtime proof. Native four-mip synthetic storage and byte rollback exact. No original asset or production change."
+}

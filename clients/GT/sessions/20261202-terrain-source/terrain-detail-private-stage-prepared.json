@@ -1,0 +1,39 @@
+{
+  "status": "PREPARED_FULL_COHORT_PRIVATE_TERRAIN_LINK_STAGE",
+  "starting_head": "f63590c0c2370c72342c08d15ad828a09eef9ae2",
+  "retained_synthetic": {
+    "run": 47008187157,
+    "job": 143918839433,
+    "public_and_binary_prototype_links_passed": true,
+    "direct_native_links": 1,
+    "public_setter_required": true,
+    "preload_list_empty": true
+  },
+  "retained_cpu": {
+    "run": 47002579292,
+    "ordered_dual_token_plan": 290
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-private-stage-fixture.yml",
+    "blob": "4db8a4e02ffb9566f1377098137cc1d5d899dfc1",
+    "authored_pins": 21,
+    "planned_tests": 11,
+    "source_free_only": true
+  },
+  "scope": {
+    "terrain_documents": 33,
+    "texture_pairs": 13,
+    "selected_native_chains": 6,
+    "prototype_rows": 196,
+    "preload_rows": 196,
+    "dual_type_tokens": 290,
+    "private_blobs": 131,
+    "protected_source_export_files": 92
+  },
+  "decision": "Prepare private stage contract and draft actual adapter before any Unity/original-source re-execution. Reuse retained exact source and same-instance dual-token admission, re-admit 13 PNG/meta pairs, capture six exact source chains with previously reviewed helper, classify other dependency states without asserting closure, independent pure dual-byte inverse, 46 unique GUIDs and 131 bounded private blobs plus private manifest. Withhold all input from Assets until the existing licensed editor private log guard. New source-free full cohort fixture tests shape/order/byte integrity and corrupted plan rejection; actual adapter syntax only, not yet run. Next implement original YAML import A/B/A with public ordered identity and independent binary snapshots where supported, explicit non-detail unresolved scope, no public-setter fallback on originals.",
+  "original_source_read": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
