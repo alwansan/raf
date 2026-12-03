@@ -1,0 +1,116 @@
+name: GT G4 opaque original ComputeShader consumer correlation (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-compute-opaque-correlation.yml
+permissions:
+  contents: read
+jobs:
+  opaque-correlation:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_same_export_identity.py
+            /scripts/gt_compute_consumer_pptr.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/gt_compute_opaque_correlation.py
+            /tests/test_gt_compute_opaque_correlation.py
+            /clients/GT/sessions/20261203-compute-same-export-identity/consumer-pptr-actual-47117005459.json
+            /clients/GT/sessions/20261129-fft-original-dispatch/caller-il-actual-46200489786.json
+      - name: Verify exact authored code and prior evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/gt_compute_consumer_pptr.py)" = bf4f4a23dc0f1936557b62033fb76724456c241b
+          test "$(git hash-object scripts/gt_compute_opaque_correlation.py)" = 842830d235fccf3711bb3f0323d13a7b6f6b0c2e
+          test "$(git hash-object tests/test_gt_compute_opaque_correlation.py)" = 9d2145128080cef33838fc81be8d1aaa1e420303
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/consumer-pptr-actual-47117005459.json)" = 58b52e5e3392280ae3293b8af5619639fd8f314d
+          test "$(git hash-object clients/GT/sessions/20261129-fft-original-dispatch/caller-il-actual-46200489786.json)" = 126da78122c28a2106dca9eb6696c0516a57b0c4
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_compute_opaque_correlation.py -v
+      - name: Obtain five authenticated source files only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-opaque-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Rejoin the sole opaque candidate to historical component and typed metadata
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-opaque"
+          mkdir "$p" "$p/safe"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-opaque-zip2 --destination "$p/source" --byte-budget 240690072 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --path Raft_Data/globalgamemanagers.assets --path Raft_Data/Managed/Assembly-CSharp.dll --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_OPAQUE_SOURCE_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_compute_opaque_correlation "$p/source/Raft/Raft_Data" "clients/GT/sessions/20261203-compute-same-export-identity/consumer-pptr-actual-47117005459.json" "clients/GT/sessions/20261129-fft-original-dispatch/caller-il-actual-46200489786.json" "$p/safe/result.json"
+      - name: Verify fixed aggregate partitions and evidence limits
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-compute-opaque"
+          r=json.loads((p/"safe/result.json").read_text())
+          assert json.loads((p/"stage.json").read_text())["original_bytes_verified"]==240690072
+          assert r["status"]=="COMPLETE_OPAQUE_COMPUTE_CANDIDATE_CORRELATION"
+          assert [r[k] for k in ("source_files","source_bytes","opaque_candidates")]==[5,240690072,1]
+          assert r["monobehaviour_phase_counts"]==[0,0,9260,1,0,0,0]
+          keys=("exact_historical_fft_component","raw_one_item_tail_shape","partial_head_exact_script_pointer","exact_monoscript_object","exact_managed_class_metadata")
+          assert all(type(r[k]) is bool for k in keys)
+          assert r["historical_same_assembly_field_evidence_joined"] is all(r[k] for k in keys)
+          assert r["source_rehash_verified"] is True
+          assert all(r[k] is False for k in ("parsed_compute_pointer_verified","current_managed_field_redecoded","consumer_export_pointer_verified","full_dependency_closure","kernel_runtime_indices_verified","migration_authorized","production","unity","device","XAPK"))
+          print("GT_COMPUTE_OPAQUE_CORRELATION_PARTITIONS_PASS")
+          PY
+      - name: Scrub private source and staging metadata
+        if: always()
+        run: |
+          rm -rf -- gt-opaque-zip2 "$RUNNER_TEMP/gt-compute-opaque/source"
+          rm -f -- "$RUNNER_TEMP/gt-compute-opaque/stage.log" "$RUNNER_TEMP/gt-compute-opaque/stage.json"
+      - name: Publish fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-compute-opaque-correlation-aggregate
+          path: ${{ runner.temp }}/gt-compute-opaque/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
