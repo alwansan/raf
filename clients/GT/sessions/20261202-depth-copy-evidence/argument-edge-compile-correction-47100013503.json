@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_ARGUMENT_EDGE_COMPILE_CORRECTION",
+  "input_head": "8f2700257b655b7fb17f2d2971ef55ec9ab865ab",
+  "failed_run": 47100013503,
+  "failed_job": 144230992982,
+  "plan_run": 47100012907,
+  "runner_run": 47100012380,
+  "conclusions": {
+    "failed": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "observed": {
+    "pins_verified": 4,
+    "compile_exit": 2,
+    "compile_marker": "GT_DEPTH_ARG_EDGE_COMPILE_INCONCLUSIVE",
+    "compiler_diagnostic_observed": false,
+    "original_checkout": "skipped",
+    "original_scan": "skipped",
+    "aggregate": "skipped",
+    "cleanup": "success"
+  },
+  "static_candidate": "CS0136 nested out var target shadows outer local target",
+  "prior_scanner_blob": "5fc38fdd686ac335d05874f611a66691100fcbb7",
+  "scanner_blob": "1b2317f8b852b066b2a355c51fa2d8e681925743",
+  "prior_workflow_blob": "cb57771381fa1e4b7aba7b5fc27fe3f4c55dc438",
+  "workflow_blob": "386595839e91a6a8c57156b049be8ae296e94121",
+  "correction": "rename inner target to edgeTarget only; repin scanner and add fixed CS0136/other compile marker",
+  "planned_controls": 10,
+  "planned_pins": 4,
+  "actual_observed": false,
+  "source_read": false,
+  "strict_acceptance_changed": false,
+  "actual_runtime_binding_verified": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "next_action": "CURRENT 2026-12-03: Depth Copy argument-edge47100013503/job144230992982 failed at authored dotnet publish (exit2, raw compiler reason suppressed), four pins PASS, original source checkout/scan/aggregate skipped, cleanup PASS; plan47100012907/runner47100012380 PASS. Static review found nested out var target shadowing an enclosing target (CS0136 candidate); renamed only the inner binding to edgeTarget and updated scanner pin. Added fixed CS0136/other source-free compile failure marker, no raw logs. Corrected CI unobserved; retain ten planned controls, exact DLL admission, original counts/partitions, one-hop and privacy bounds. Do not infer actual pass selection or runtime binding. If still blocked classify new evidence or advance independent M2/M3/M4. Unity47092078672 PASS retained, Shader48 pair_interface14 CPU pairs, G0-G6 open; no production/XAPK."
+}

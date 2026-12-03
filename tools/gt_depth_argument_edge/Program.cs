@@ -340,9 +340,9 @@ internal static class Program
                 readBlit+=r.BlitSites;readSetPass+=r.SetPassSites;readReceiver+=r.ReceiverCalls;readArguments+=r.ArgumentCalls;readEscapes+=r.UnsupportedEscapes;
                 foreach(var edge in r.ArgEdges)
                 {
-                    int k=ArgClass(edge.Site,edge.Marked,m.Module,out var target);
+                    int k=ArgClass(edge.Site,edge.Marked,m.Module,out var edgeTarget);
                     readArgClasses[k]++;
-                    if(target!=null)oneHopTargets.Add((target,edge.Marked[0]));
+                    if(edgeTarget!=null)oneHopTargets.Add((edgeTarget,edge.Marked[0]));
                 }
                 for(int p=0;p<9;p++)readPasses[p]+=r.Passes[p];
             }

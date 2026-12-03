@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
-          test "$(git hash-object tools/gt_depth_argument_edge/Program.cs)" = 5fc38fdd686ac335d05874f611a66691100fcbb7
+          test "$(git hash-object tools/gt_depth_argument_edge/Program.cs)" = 1b2317f8b852b066b2a355c51fa2d8e681925743
           test "$(git hash-object tools/gt_depth_argument_edge/DepthArgumentEdge.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
           test "$(git hash-object tools/gt_depth_dup_trace/Program.cs)" = f0a83f7d6e2e7e95799e6248f74defdbd1ec5396
           test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/dup-reference-actual-47098474475.json)" = 9eee20385f036f07ad5e464026b0d937fae7d398
@@ -54,6 +54,11 @@ jobs:
         run: |
           set -euo pipefail
           timeout 240s dotnet publish tools/gt_depth_argument_edge/DepthArgumentEdge.csproj -c Release --self-contained false -o "$RUNNER_TEMP/depth-arg-edge-tool" > "$RUNNER_TEMP/depth-arg-edge-build.log" 2>&1 || {
+            if grep -qE 'error CS0136:' "$RUNNER_TEMP/depth-arg-edge-build.log"; then
+              echo 'GT_DEPTH_ARG_EDGE_COMPILE_CS0136'
+            else
+              echo 'GT_DEPTH_ARG_EDGE_COMPILE_OTHER_OR_UNCLASSIFIED'
+            fi
             echo 'GT_DEPTH_ARG_EDGE_COMPILE_INCONCLUSIVE'
             exit 2
           }
