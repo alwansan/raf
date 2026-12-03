@@ -1,4 +1,4 @@
-name: RAFT isolated Android HLSL disjoint descriptor maps
+name: RAFT isolated Android HLSL typed resource debug names
 on:
   push:
     branches: ['qa/android-emulator']
@@ -22,15 +22,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate disjoint A/B maps and historical raw parity
+      - name: Validate stripped restored and rotated names with identical numeric routes
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_register_guest_maps.sh "$BACKEND"
+        run: bash qa/compute_register_guest_names.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-register-maps-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-register-names-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error

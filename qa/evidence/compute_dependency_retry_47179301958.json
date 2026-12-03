@@ -1,0 +1,46 @@
+{
+  "run": 47179301958,
+  "commit": "89d119b6e06b6d0e446c9a970c3511cd58eba0a2",
+  "scope": "two-pass dependency retry and isolated compute smoke",
+  "jobs": {
+    "translated_arm64": {
+      "id": 144513745435,
+      "conclusion": "success",
+      "apt_attempt": 1,
+      "native_bridge": "libndk_translation.so"
+    },
+    "x86_64": {
+      "id": 144513745908,
+      "conclusion": "success",
+      "apt_attempt": 1
+    }
+  },
+  "per_job": {
+    "formats": [
+      "rgba32f",
+      "rgba16f"
+    ],
+    "first_pixels": 16,
+    "second_pixels": 16,
+    "control_pixels": 16,
+    "sentinel": true
+  },
+  "artifacts": [
+    {
+      "id": 15762697200,
+      "size": 17657,
+      "sha256": "5d231c41ae8240bed42f50b93c5703675dae972650e86005011c01e53fe9fc86"
+    },
+    {
+      "id": 15761098924,
+      "size": 16661,
+      "sha256": "2e890118ce6bace2c436ce90dc9840005bccba8acad3e2826a599a0005995c03"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "smoke_run": 47179301980,
+  "smoke_conclusion": "success",
+  "native_arm64": false,
+  "game": false,
+  "phone": false
+}
