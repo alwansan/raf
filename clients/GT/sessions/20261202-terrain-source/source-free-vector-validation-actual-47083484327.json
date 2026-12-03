@@ -1,0 +1,144 @@
+{
+  "status": "PASS_SOURCE_FREE_VULKAN_VALIDATOR_CANARIES",
+  "run": 47083484327,
+  "job": 144173253095,
+  "head_sha": "a701aee2e13ef227ab2926e36f4472e410502a9d",
+  "conclusion": "success",
+  "plan_run": 47083484098,
+  "plan_conclusion": "success",
+  "runner_run": 47083484353,
+  "runner_conclusion": "success",
+  "fixture_blob": "bc3b3311ba9a7481fbf0f9cd576d731a1cd625e6",
+  "spirv_tools_package": "2025.1~rc1-1~ubuntu0.24.04.2",
+  "mock_controls_passed": 8,
+  "observed": {
+    "XAPK": false,
+    "cli_comparison": {
+      "fs": {
+        "equals": "cli_option_rejected",
+        "split": "pass"
+      },
+      "vs": {
+        "equals": "cli_option_rejected",
+        "split": "pass"
+      }
+    },
+    "cli_comparison_calls": 4,
+    "device": false,
+    "observations": {
+      "fs_both_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "invalid_store_type",
+            "role": "candidate"
+          },
+          "vs": {
+            "category": "invalid_store_type",
+            "role": "untouched"
+          }
+        }
+      },
+      "fs_both_valid": {
+        "both_valid": true,
+        "stages": {
+          "fs": {
+            "category": "pass",
+            "role": "candidate"
+          },
+          "vs": {
+            "category": "pass",
+            "role": "untouched"
+          }
+        }
+      },
+      "fs_candidate_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "invalid_store_type",
+            "role": "candidate"
+          },
+          "vs": {
+            "category": "pass",
+            "role": "untouched"
+          }
+        }
+      },
+      "fs_untouched_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "pass",
+            "role": "candidate"
+          },
+          "vs": {
+            "category": "invalid_store_type",
+            "role": "untouched"
+          }
+        }
+      },
+      "vs_both_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "invalid_store_type",
+            "role": "untouched"
+          },
+          "vs": {
+            "category": "invalid_store_type",
+            "role": "candidate"
+          }
+        }
+      },
+      "vs_both_valid": {
+        "both_valid": true,
+        "stages": {
+          "fs": {
+            "category": "pass",
+            "role": "untouched"
+          },
+          "vs": {
+            "category": "pass",
+            "role": "candidate"
+          }
+        }
+      },
+      "vs_candidate_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "pass",
+            "role": "untouched"
+          },
+          "vs": {
+            "category": "invalid_store_type",
+            "role": "candidate"
+          }
+        }
+      },
+      "vs_untouched_invalid": {
+        "both_valid": false,
+        "stages": {
+          "fs": {
+            "category": "invalid_store_type",
+            "role": "untouched"
+          },
+          "vs": {
+            "category": "pass",
+            "role": "candidate"
+          }
+        }
+      }
+    },
+    "original_failure_cause_proven": false,
+    "production_integration": false,
+    "real_canaries": 8,
+    "real_validation_calls": 20,
+    "scratch_removed": true,
+    "source_read": false,
+    "status": "PASS_SOURCE_FREE_VULKAN_VALIDATOR_CANARIES",
+    "strict_acceptance_changed": false,
+    "unity": false
+  }
+}
