@@ -1,0 +1,48 @@
+{
+  "run": 47182397879,
+  "commit": "190df53f9d3c1bbb826d4008d9f8049adedfd7f2",
+  "scope": "authored exact class-aware name-to-binding contract",
+  "jobs": {
+    "lavapipe": 144524961695,
+    "swiftshader": 144524962107
+  },
+  "artifacts": [
+    {
+      "id": 15763796359,
+      "size": 52139,
+      "sha256": "c84bd6bfc7800d10bba8e0ee062154b5ca8bfc78462afbb2b919076383e42eee"
+    },
+    {
+      "id": 15765276039,
+      "size": 51703,
+      "sha256": "a3281ef0de341e5fcab3ac65cd9fb468b2f8cde8c41831fc3bcfa65e985d9013"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "per_backend": {
+    "maps": 2,
+    "typed_resources": 10,
+    "rejected": 10,
+    "rejected_dispatches": 0,
+    "dispatches": 22,
+    "words": 1936,
+    "historical_equal": 1936,
+    "wrong_delta": 156,
+    "restored_output_words": 400
+  },
+  "independent_log_comparison": {
+    "rows": 264,
+    "words": 3872,
+    "errors": 0,
+    "cross_backend_equal": true
+  },
+  "spirv_sha256": {
+    "a": "fc76b091c91e259a5f376e457fdfda865aaf0adbbb38886306a51cc727c7c1a5",
+    "b": "c11cb76b29923061b4f65f871fe49f966b31e31b25b58b5d1aa0924b18c5680d"
+  },
+  "smoke": 47182397828,
+  "two_pass": 47182397578,
+  "unity_resolver": false,
+  "game": false,
+  "admission": false
+}
