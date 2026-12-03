@@ -58,3 +58,5 @@ Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC
 3 ديسمبر 2026: [47006684879](https://github.com/alwansan/raf/actions/runs/47006684879/job/143913582454) padded staging PASS504/504 و2304 padding و168 مستعادة. edge الجديد يختبر imageOffset/extent على حافة BC3 غير المتعددة لأربعة،4 patch calls/96B/840 عينة مخططة مع حراسة كاملة،Lavapipe فقط. لا أصل أو XAPK.
 
 3 ديسمبر 2026: [47007973017](https://github.com/alwansan/raf/actions/runs/47007973017/job/143918087730) edge PASS840/840 و168 مستعادة. generation الجديد يختبر تخصيص A/B/A فعلياً تحت هوية منطقية مؤلفة ثابتة،6 descriptor writes و4 blocked retire و1176 عينة مخططة. لا استخدام كائن متلف،Lavapipe فقط،لا أصل أو XAPK.
+
+3 ديسمبر 2026: [47009446988](https://github.com/alwansan/raf/actions/runs/47009446988/job/143923181554) generation PASS1176/1176 و168 مستعادة. swizzle الجديد يستخدم صورة BC3 واحدة وخمس views فعلية،مقارنة تحويل القنوات في view والشيدر،ضابط double-remap/all ONE،84 dispatch/1176 عينة مخططة. لا تعويض ألوان ولا أصل أو XAPK،Lavapipe فقط.
