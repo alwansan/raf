@@ -1,0 +1,36 @@
+name: GT G4 FFT indexed installer backup transaction (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-indexed-fft-install-backup.yml
+      - scripts/gt_stage_indexed_fft_candidate.py
+      - tests/test_gt_stage_indexed_fft_candidate.py
+permissions:
+  contents: read
+jobs:
+  backup-transaction:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_gt_stage_indexed_fft_candidate.py
+      - name: Verify exact authored sources and run installer controls only
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_stage_indexed_fft_candidate.py)" = 9431ad04d06fcc87060e58ee81e3e305c6dc769e
+          test "$(git hash-object tests/test_gt_stage_indexed_fft_candidate.py)" = bc3ac0f590b4c3f2c9ea467157931cfca69dc705
+          python3 -m unittest discover -s tests -p test_gt_stage_indexed_fft_candidate.py -v
+          echo GT_INDEXED_FFT_INSTALL_BACKUP_CONTROLS_PASS

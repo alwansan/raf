@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from scripts import gt_stage_indexed_fft_candidate as a
 
 GUID="abcdef0123456789abcdef0123456789"
@@ -55,4 +56,46 @@ class Installer(unittest.TestCase):
         before=self.snapshot()
         with self.assertRaises(ValueError):a.install_fft(self.project,self.trace,self.shader,self.backup)
         self.assertEqual(self.snapshot(),before)
+    def test_backup_ancestor_redirect_rejected(self):
+        outside=self.root/"Outside";outside.mkdir()
+        (self.backup/"Assets").symlink_to(outside,target_is_directory=True)
+        before=self.snapshot()
+        with self.assertRaises(ValueError):a.install_fft(self.project,self.trace,self.shader,self.backup)
+        self.assertEqual(self.snapshot(),before)
+        self.assertEqual(list(outside.iterdir()),[])
+    def test_backup_root_redirect_rejected(self):
+        outside=self.root/"Outside";outside.mkdir()
+        alias=self.root/"Alias";alias.symlink_to(outside,target_is_directory=True)
+        before=self.snapshot()
+        with self.assertRaises(ValueError):a.install_fft(self.project,self.trace,self.shader,alias)
+        self.assertEqual(self.snapshot(),before)
+        self.assertEqual(list(outside.iterdir()),[])
+    def test_second_backup_open_failure_removes_only_created_snapshot(self):
+        before=self.snapshot()
+        sentinel=self.backup/"Sentinel";sentinel.write_bytes(b"keep")
+        target=self.backup/"Assets/Original.asset.meta"
+        real_open=Path.open
+        def fail_second(path,*args,**kwargs):
+            if path==target and args and args[0]=="xb":
+                raise OSError("authored backup failure")
+            return real_open(path,*args,**kwargs)
+        with patch.object(Path,"open",fail_second):
+            with self.assertRaises(OSError):a.install_fft(self.project,self.trace,self.shader,self.backup)
+        self.assertEqual(self.snapshot(),before)
+        self.assertFalse((self.backup/"Assets/Original.asset").exists())
+        self.assertFalse(target.exists())
+        self.assertEqual(sentinel.read_bytes(),b"keep")
+    def test_late_second_backup_conflict_preserved(self):
+        before=self.snapshot()
+        target=self.backup/"Assets/Original.asset.meta"
+        real_open=Path.open
+        def late_conflict(path,*args,**kwargs):
+            if path==target and args and args[0]=="xb":
+                with real_open(target,"xb") as stream:stream.write(b"late")
+            return real_open(path,*args,**kwargs)
+        with patch.object(Path,"open",late_conflict):
+            with self.assertRaises(FileExistsError):a.install_fft(self.project,self.trace,self.shader,self.backup)
+        self.assertEqual(self.snapshot(),before)
+        self.assertFalse((self.backup/"Assets/Original.asset").exists())
+        self.assertEqual(target.read_bytes(),b"late")
 if __name__=="__main__":unittest.main()

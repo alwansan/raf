@@ -59,27 +59,60 @@ def exported_fft(assets, trace):
     return asset, guid
 
 
+def _require_unlinked_fft_path(path):
+    # Check lexical ancestors before resolve() can hide a redirected path.
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError("original_fft_install_unsafe_path")
+
+
 def install_fft(project, trace, shader, backup):
+    project, backup = Path(project).absolute(), Path(backup).absolute()
+    _require_unlinked_fft_path(project)
+    _require_unlinked_fft_path(backup)
     project = project.resolve()
     backup = backup.resolve()
     if backup.is_relative_to(project) or not backup.is_dir():
         raise ValueError("original_fft_backup_must_be_outside_project")
+    _require_unlinked_fft_path(project / "Assets")
     old, guid = exported_fft(project / "Assets", trace)
     old_meta = old.with_suffix(".asset.meta")
+    for path in (old, old_meta):
+        _require_unlinked_fft_path(path)
+        if not path.is_file():
+            raise ValueError("original_fft_install_unsafe_asset")
     destination = old.with_suffix(".compute")
     destination_meta = destination.with_suffix(".compute.meta")
     saved = backup / old.relative_to(project)
     saved_meta = saved.with_suffix(".asset.meta")
     paths = (destination, destination_meta, saved, saved_meta)
-    if any(path.exists() or path.is_symlink() for path in paths):
-        raise ValueError("original_fft_install_path_conflict")
+    for path in paths:
+        _require_unlinked_fft_path(path)
+        if path.exists():
+            raise ValueError("original_fft_install_path_conflict")
     source = shader.read_text(encoding="utf-8")
     expected = [(entry(i), str(i)) for i in range(20)]
     if re.findall(r"(?m)^#pragma kernel (\w+) RAFT_FFT_SLOT=(\d+)$", source) != expected:
         raise ValueError("original_fft_install_kernel_order")
-    saved.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(old, saved)
-    shutil.copy2(old_meta, saved_meta)
+    # A partial backup pair must not survive a failed pre-mutation step.
+    # Exclusive creation prevents a late file from being silently overwritten.
+    original_pair = [(old, saved, old.read_bytes()),
+                     (old_meta, saved_meta, old_meta.read_bytes())]
+    created_backups = []
+    try:
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        for original_path, snapshot, payload in original_pair:
+            _require_unlinked_fft_path(snapshot)
+            with snapshot.open("xb") as output:
+                created_backups.append(snapshot)
+                output.write(payload)
+            shutil.copystat(original_path, snapshot)
+        if any(snapshot.read_bytes() != payload
+               for _, snapshot, payload in original_pair):
+            raise OSError("original_fft_backup_verification_failed")
+    except BaseException:
+        for snapshot in reversed(created_backups):
+            snapshot.unlink(missing_ok=True)
+        raise
     created = []
     changed = []
     references = 0
@@ -101,7 +134,10 @@ def install_fft(project, trace, shader, backup):
             if not count:
                 continue
             snapshot = backup / path.relative_to(project)
+            _require_unlinked_fft_path(path)
+            _require_unlinked_fft_path(snapshot)
             snapshot.parent.mkdir(parents=True, exist_ok=True)
+            _require_unlinked_fft_path(snapshot)
             with snapshot.open("xb") as output:
                 output.write(original)
             changed.append((path, snapshot))
@@ -117,6 +153,9 @@ def install_fft(project, trace, shader, backup):
                 "  externalObjects: {}\n  currentAPIMask: 4\n  userData:\n"
                 "  assetBundleName:\n  assetBundleVariant:\n"
             )
+        if any(original_path.read_bytes() != payload or snapshot.read_bytes() != payload
+               for original_path, snapshot, payload in original_pair):
+            raise ValueError("original_fft_original_or_backup_changed")
         old.unlink()
         old_meta.unlink()
     except BaseException:
