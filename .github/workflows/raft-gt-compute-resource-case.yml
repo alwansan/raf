@@ -1,0 +1,150 @@
+name: GT G4 original managed ResourceManager case comparison diagnostic (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-compute-resource-case.yml
+permissions:
+  contents: read
+jobs:
+  managed-resource-case:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_same_export_identity.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/gt_compute_resource_manager.py
+            /scripts/gt_compute_resource_join.py
+            /tests/test_gt_compute_resource_join.py
+            /tools/gt_compute_resource_case/Program.cs
+            /tools/gt_compute_resource_case/ComputeResourceCase.csproj
+            /clients/GT/sessions/20261203-compute-same-export-identity/resource-manager-actual-47124090955.json
+            /clients/GT/sessions/20261203-compute-same-export-identity/resource-join-actual-47125740469.json
+      - name: Authenticate authored scanner and previous actual table receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/gt_compute_resource_manager.py)" = b0da98f966de0e9fcd87cd652157fa9adc37a44b
+          test "$(git hash-object scripts/gt_compute_resource_join.py)" = 622931a439677fb4459374219ff36646592782c3
+          test "$(git hash-object tests/test_gt_compute_resource_join.py)" = 3b7cbc4538f689db00281ce68835753e32ff29d1
+          test "$(git hash-object tools/gt_compute_resource_case/Program.cs)" = 8887c3914961a28f8bb8797408e369fbb98ff232
+          test "$(git hash-object tools/gt_compute_resource_case/ComputeResourceCase.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-manager-actual-47124090955.json)" = 07b14f452a368a212a43ca17713f9a227b7fc836
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-join-actual-47125740469.json)" = 45e174d92b48d7c165c7bfe7295b85bb78b4c550
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_compute_resource_join.py -v
+          python3 - <<'PY'
+          from scripts.gt_compute_resource_join import ALL,DLL_PIN
+          assert sum(p[0] for p in ALL.values()) + DLL_PIN[0] == 242594428
+          import json
+          r=json.load(open("clients/GT/sessions/20261203-compute-same-export-identity/resource-join-actual-47125740469.json"))
+          assert r["actual_run"]==47125740469 and r["conclusion"]=="success"
+          assert r["aggregate"]["load_category_counts"]==[1,6,0,0,0,0,0,0]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Build metadata-only join scanner and run controls before original checkout
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-resource-case"
+          mkdir "$p" "$p/safe"
+          timeout 240s dotnet publish tools/gt_compute_resource_case/ComputeResourceCase.csproj -c Release --self-contained false -o "$p/tool" > "$p/build.log" 2>&1 || { echo GT_COMPUTE_RESOURCE_CASE_BUILD_INCONCLUSIVE; exit 2; }
+          dotnet "$p/tool/ComputeResourceCase.dll" --selftest
+      - name: Obtain only five original serialized files and managed DLL
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-compute-resource-case-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/globalgamemanagers.assets
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Compare ordinal and case-insensitive table keys with duplicate and collision rejection
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-resource-case"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-resource-case-zip2 --destination "$p/core" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/core-stage.json" > "$p/core.log" 2>&1 || { echo GT_COMPUTE_RESOURCE_CASE_CORE_STAGE_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-resource-case-zip2 --destination "$p/extra" --byte-budget 2672768 --path Raft_Data/globalgamemanagers --path Raft_Data/globalgamemanagers.assets --report "$p/extra-stage.json" > "$p/extra.log" 2>&1 || { echo GT_COMPUTE_RESOURCE_CASE_EXTRA_STAGE_INCONCLUSIVE; exit 2; }
+          dll="gt-compute-resource-case-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll"
+          python3 -B -m scripts.gt_compute_resource_join "$p/core/Raft/Raft_Data" "$p/extra/Raft/Raft_Data" "$dll" "clients/GT/sessions/20261203-compute-same-export-identity/resource-manager-actual-47124090955.json" "$p/query.json"
+          timeout 120s dotnet "$p/tool/ComputeResourceCase.dll" "$dll" "$p/query.json" "$p/safe/result.json"
+      - name: Verify aggregate partition and original source fingerprints
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.gt_compute_resource_join import ALL,OWNERS,DLL_PIN
+          from scripts.gt_zip2_payloads import fingerprint
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-compute-resource-case"
+          assert json.loads((p/"core-stage.json").read_text())["original_bytes_verified"]==236709884
+          assert json.loads((p/"extra-stage.json").read_text())["original_bytes_verified"]==2672768
+          assert all(fingerprint(p/("core" if n in OWNERS else "extra")/"Raft/Raft_Data"/n)==pin for n,pin in ALL.items())
+          assert fingerprint(Path("gt-compute-resource-case-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll"))==DLL_PIN
+          r=json.loads((p/"safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_BOUNDED_ORIGINAL_MANAGED_RESOURCE_CASE_DIAGNOSTIC"
+          assert [r[k] for k in ("types","methods","instructions","generic_compute_resource_load_sites","compute_type_token_resource_load_candidates")]==[3033,19118,491490,7,0]
+          assert r["ordinal_load_category_counts"]==[1,6,0,0,0,0,0,0]
+          a,b=r["case_insensitive_load_category_counts"],r["methods_with_case_candidate_and_compute_api"]
+          assert 0<r["folded_key_groups"]<=r["distinct_ordinal_key_groups"]<=2157
+          assert len(a)==8 and len(b)==5 and all(type(x) is int and x>=0 for x in a+b)
+          assert sum(a)==7 and a[0]==1 and a[6]==0
+          assert 0<=r["distinct_unique_case_candidate_targets"]==r["distinct_unique_case_candidate_nonfft_targets"]<=min(6,a[7])
+          assert all(x<=a[7] for x in b)
+          assert r["case_insensitive_static_diagnostic_only"] is True
+          assert all(r[k] is False for k in ("resource_path_resolution_verified","receiver_dataflow_verified","consumer_export_pointer_verified","kernel_runtime_indices_verified","full_dependency_closure","migration_authorized","production","unity","device","XAPK"))
+          print("GT_COMPUTE_RESOURCE_CASE_PARTITIONS_AND_REHASH_PASS")
+          PY
+      - name: Scrub private original source and query
+        if: always()
+        run: |
+          rm -rf -- gt-compute-resource-case-zip2 "$RUNNER_TEMP/gt-compute-resource-case/core" "$RUNNER_TEMP/gt-compute-resource-case/extra" "$RUNNER_TEMP/gt-compute-resource-case/tool"
+          rm -f -- "$RUNNER_TEMP/gt-compute-resource-case/query.json" "$RUNNER_TEMP/gt-compute-resource-case/build.log" "$RUNNER_TEMP/gt-compute-resource-case/core-stage.json" "$RUNNER_TEMP/gt-compute-resource-case/extra-stage.json" "$RUNNER_TEMP/gt-compute-resource-case/core.log" "$RUNNER_TEMP/gt-compute-resource-case/extra.log"
+      - name: Publish fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-compute-resource-case-aggregate
+          path: ${{ runner.temp }}/gt-compute-resource-case/safe/result.json
+          if-no-files-found: error
+          retention-days: 14

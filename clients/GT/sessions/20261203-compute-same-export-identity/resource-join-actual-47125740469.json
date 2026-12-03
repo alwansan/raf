@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "actual_run": 47125740469,
+  "actual_job": 144321504775,
+  "actual_head": "f3b39a9bb24ab19793add15b6a7c293608de96db",
+  "conclusion": "success",
+  "plan_run": 47125740567,
+  "plan_conclusion": "success",
+  "runner_run": 47125740383,
+  "runner_conclusion": "success",
+  "pins_verified": 13,
+  "python_controls_passed": 6,
+  "cecil_checks_passed": 7,
+  "source_files": 6,
+  "source_bytes": 242594428,
+  "source_rehash_verified": true,
+  "aggregate_partition_gate_passed": true,
+  "private_cleanup_success": true,
+  "artifact": {
+    "id": 15733060147,
+    "bytes": 524,
+    "digest": "sha256:35455cb57eb4c5b1e7b11803691e188069b2cd5d40b0a08738c51c716a4a7d6e"
+  },
+  "aggregate": {
+    "status": "COMPLETE_BOUNDED_ORIGINAL_MANAGED_RESOURCE_KEY_JOIN",
+    "types": 3033,
+    "methods": 19118,
+    "instructions": 491490,
+    "generic_compute_resource_load_sites": 7,
+    "compute_type_token_resource_load_candidates": 0,
+    "load_category_counts": [
+      1,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "distinct_unique_exact_targets_joined": 0,
+    "distinct_unique_exact_nonfft_targets_joined": 0,
+    "methods_with_join_and_compute_api": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ordinal_static_key_join_only": true,
+    "resource_path_resolution_verified": false,
+    "receiver_dataflow_verified": false,
+    "consumer_export_pointer_verified": false,
+    "kernel_runtime_indices_verified": false,
+    "full_dependency_closure": false,
+    "migration_authorized": false,
+    "production": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  }
+}
