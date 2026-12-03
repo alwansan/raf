@@ -1,0 +1,47 @@
+{
+  "status": "PREPARED_ORDERED_PRELOAD_SOURCE_EXPORT_AND_DUAL_TOKEN_PLAN",
+  "starting_head": "04b35cf714925514135a9acab09d299894b0d2a2",
+  "prior_public": {
+    "run": 47001131708,
+    "job": 143893755909,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-public-schema-actual-47001131708.json",
+    "element_version": 1,
+    "root_pointer": "Texture2D",
+    "controls_passed": 21
+  },
+  "prior_actual": {
+    "run": 46999651403,
+    "selected_links": 145,
+    "outside_links": 145,
+    "paired_documents": 27
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-preload-order-actual.yml",
+    "blob": "925163530560ebd602ba196f754794c673387555",
+    "retained_workflow_blob": "a0b60dac11f728093a46be10be22c3aa27e7fa50",
+    "authored_pins": 159,
+    "public_pins": 29,
+    "planned_controls": 119,
+    "new_controls": 11
+  },
+  "scope": {
+    "source_owners": 33,
+    "source_bytes": 344782252,
+    "split_chunks": 3,
+    "streams": 0,
+    "terrain_documents": 33,
+    "prototype_entries": 196,
+    "texture_targets": 13,
+    "selected_targets": 6,
+    "expected_selected_preload_offsets": 145,
+    "expected_selected_prototype_offsets": 145
+  },
+  "decision": "Read only exact fixed preload field on same authenticated staged terrain owners, resolve every nonnull source pointer using reviewed catalog and already admitted typed textures; independently match complete ordered lists per source document to same-instance export. Unknown/null/outside targets or missing list reject without guessing. Require exact lexical outside offset+GUID set equality; if complete, make in-memory dual 3->2 token plan for both lists, verify unchanged normalized prototype payload and exact ordered preload rows with new map, exact inverse. Never impose prototype order equality; count it separately. All 11 synthetic tests and prior gates run before original checkout.",
+  "limitations": "Actual field/source order and successful dual plan unobserved, synthetic tests new and pending. Same ordinary export is regenerated because prior private export disposed, no texture-only Unity repeat, no production, no device/XAPK. If source field absent, reader projection differs, or targets fall outside admitted set, stop at fixed phase and do not edit or claim parity.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

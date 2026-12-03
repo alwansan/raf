@@ -1,0 +1,57 @@
+{
+  "status": "PASS_PUBLIC_DETAIL_PRELOAD_ELEMENT_SCHEMA",
+  "head": "04b35cf714925514135a9acab09d299894b0d2a2",
+  "run": 47001131708,
+  "job": 143893755909,
+  "conclusion": "success",
+  "authored_pins": 5,
+  "public_pins": 7,
+  "controls_passed": 21,
+  "controls": {
+    "positive_and_diagnostic_controls": 6,
+    "negative_controls_rejected": 15
+  },
+  "observed": {
+    "status": "OBSERVED_PUBLIC_DETAIL_PRELOAD_ELEMENT_SCHEMA",
+    "version": "2021.3.45f2",
+    "native_class": 156,
+    "editor_sample_count": 1,
+    "release_sample_count": 1,
+    "public_synthetic_only": true,
+    "original_source_read": false,
+    "editor_element_version": 1,
+    "release_element_version": 1,
+    "editor": {
+      "$": "pointer:AssetRipper.SourceGenerated.Classes.ClassID_28.ITexture2D"
+    },
+    "release": {
+      "$": "pointer:AssetRipper.SourceGenerated.Classes.ClassID_28.ITexture2D"
+    },
+    "terrain_data_payload_verified": false,
+    "production_integration": false,
+    "Unity_import_verified": false,
+    "XAPK": false
+  },
+  "partition": {
+    "status": "PUBLIC_PRELOAD_ELEMENT_SCHEMA_PARTITIONED",
+    "public_list": "m_DetailDatabase.m_PreloadTextureAtlasData",
+    "editor_fields": 1,
+    "release_fields": 1,
+    "editor_texture_pointer_fields": 1,
+    "release_texture_pointer_fields": 1,
+    "shared_single_texture_pointer_candidate": true,
+    "public_candidate_path": "$",
+    "original_outside_field_identity_proven": false,
+    "original_semantic_equivalence_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "XAPK": false
+  },
+  "plan_guard": 47001131613,
+  "runner_guard": 47001131709,
+  "original_source_read": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
