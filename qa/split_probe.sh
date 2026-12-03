@@ -6,7 +6,7 @@ mkdir -p "$tmp/classes" "$tmp/dex" "$tmp/lib/arm64-v8a"
 [[ $(adb shell getprop ro.product.cpu.abi | tr -d '\r') == x86_64 ]]
 ndk_version=27.2.12479018
 cc="$root/ndk/$ndk_version/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
-if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk_version"; fi
+if [[ ! -x "$cc" ]]; then bash qa/sdkmanager_retry.sh evidence/sdk-ndk-split "ndk;$ndk_version"; fi
 test -x "$cc"
 "$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared qa/arm_probe.c -o "$tmp/lib/arm64-v8a/libraftarmprobe.so"
 readelf -h "$tmp/lib/arm64-v8a/libraftarmprobe.so" | tee evidence/split-elf.txt

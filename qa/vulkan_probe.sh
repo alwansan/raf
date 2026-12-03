@@ -8,7 +8,7 @@ cc="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 [[ $(uname -m) == x86_64 ]]
 [[ $(adb shell getprop ro.product.cpu.abi | tr -d '\r') == x86_64 ]]
 if [[ ! -x "$cc" ]]; then
-  sdkmanager "ndk;$ndk_version"
+  bash qa/sdkmanager_retry.sh evidence/sdk-ndk-vulkan "ndk;$ndk_version"
 fi
 test -x "$cc"
 {

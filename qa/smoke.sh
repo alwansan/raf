@@ -28,7 +28,7 @@ export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
 export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
 phase=sdk
 image="system-images;android-35;google_apis;$abi"
-sdkmanager "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator
+bash qa/sdkmanager_retry.sh evidence/sdk-install "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator
 phase=host-dependencies
 if [[ "$abi" == x86_64 ]]; then
   qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64"

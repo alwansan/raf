@@ -55,6 +55,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Check bounded SDK archive retry controls
+        run: bash qa/test_sdkmanager_retry.sh
       - name: Boot emulator and test synthetic shader APK
         env:
           EXPECTED_ABI: ${{ matrix.abi }}

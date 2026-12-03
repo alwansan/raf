@@ -17,7 +17,7 @@ grep -E '^ro.product.cpu.abilist=.*arm64-v8a' evidence/arm-translation-environme
 
 ndk_version=27.2.12479018
 cc="$root/ndk/$ndk_version/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
-if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk_version"; fi
+if [[ ! -x "$cc" ]]; then bash qa/sdkmanager_retry.sh evidence/sdk-ndk-arm "ndk;$ndk_version"; fi
 test -x "$cc"
 if [[ "${ARM_VULKAN_PROBE:-false}" == true ]]; then
   draw_flags=()
