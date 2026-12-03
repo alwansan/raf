@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_ORIGINAL_REGISTER_AB",
+  "base_head": "ffbdf08cf171a9ce3f9edd7d7e05d20bae60ef9d",
+  "prior_actual_run": 47189612681,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/resource-error-link-actual-47189612681.json",
+  "prior_receipt_blob": "f933fdf3eca82d11f86e661ccc2b564e588a2bde",
+  "workflow": ".github/workflows/raft-gt-nonfft-original-register-ab.yml",
+  "workflow_blob": "53434e943a236ea9a0fc77ac3a6af9d238d2022f",
+  "scanner_blob": "72b29d40949d18fd7e232eafa685cfa2812f7974",
+  "test_blob": "7cddcd146cbe0b4c645a633df765e463859ad60e",
+  "editor_blob": "6eedaf141217d10d834490775a1936dffd35a3f6",
+  "planned_pins": 44,
+  "planned_controls": 55,
+  "planned_new_controls": 8,
+  "planned_pairs": 3,
+  "planned_register_declarations": [
+    3,
+    0,
+    7,
+    6,
+    7
+  ],
+  "scope": "Same three sampler-corrected programs with source-validated disjoint descriptor map A. Restore numeric HLSL register annotations from original scalar space-zero DXBC declarations only; one-to-one namespace/slot join, exact reverse reconstruction, reject unsupported or shared SRV namespace collision. Compare same-run isolated Vulkan Unity workgroup/API/error partitions and synthetic global/local-register controls. No claim of C external SPIR-V roundtrip or Unity runtime binding parity; no dispatch/production/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
