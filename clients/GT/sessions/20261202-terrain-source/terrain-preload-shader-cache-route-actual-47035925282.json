@@ -1,0 +1,89 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CACHE_ROUTE",
+  "head": "e1ba59ecc519a33e7d67f1a53daa7b58336b51dc",
+  "run": 47035925282,
+  "job": 144011971859,
+  "conclusion": "success",
+  "plan_run": 47035925180,
+  "runner_run": 47035925117,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 113,
+  "public_reference_pins_verified": 17,
+  "retained_controls_passed": 98,
+  "new_controls_passed": 11,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 979672,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "all_330_changed_rows_match_observed_cache_tuple": true,
+    "cache_event_observations": 10,
+    "cache_join_states": {
+      "cache_tuple_exact_changed_path_id": 330,
+      "engine_same_path_candidate": 33
+    },
+    "device": false,
+    "diagnostic_complete": true,
+    "different_source_export_path_id_rows": 330,
+    "distinct_cache_events": 10,
+    "distinct_cache_redirect_tuples": 10,
+    "distinct_selected_targets": 10,
+    "engine_same_path_candidate_rows": 33,
+    "export_discrepancy_cause_proven": false,
+    "export_internal_guid_states": {
+      "engine_builtin_extra": 363
+    },
+    "external_candidate_provider_identity_proven": false,
+    "full_dependency_closure_proven": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "production_integration": false,
+    "protected_export_files": 66,
+    "protected_export_rehash": true,
+    "same_instance_export_sequence_comparison_performed": true,
+    "shader_program_parity_proven": false,
+    "source_preload_rows": 363,
+    "source_state_counts": {
+      "engine_builtin_extra": 33,
+      "local_shader_header": 20,
+      "other_external": 310
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CACHE_ROUTE",
+    "strict_acceptance_changed": false,
+    "strict_unproven_export_rows": 363,
+    "terrain_documents": 33,
+    "unity": false,
+    "verified_source_owners": 32
+  },
+  "artifacts": [
+    {
+      "id": 15684609501,
+      "size_in_bytes": 1294,
+      "independently_downloaded": false
+    }
+  ],
+  "scope_conclusion": "All 330 changed rows match ten observed exact Cache.Contains output tuples in this export instance; no counterfactual or program equivalence yet.",
+  "preload_persistence_blocker_retained": true,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
