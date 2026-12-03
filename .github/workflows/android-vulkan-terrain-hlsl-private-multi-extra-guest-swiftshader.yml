@@ -1,0 +1,30 @@
+name: RAFT isolated Android Vulkan HLSL three-extra exact supplied subset SwiftShader parity
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-terrain-hlsl-private-multi-extra-guest-swiftshader.yml'
+      - 'qa/vk_terrain_hlsl_private_multi_extra_guest_swiftshader.sh'
+      - 'qa/vk_terrain_hlsl_private_multi_extra_guest_swiftshader_validate.py'
+      - 'qa/vk_terrain_hlsl_private_multi_extra_guest_probe.c'
+permissions:
+  contents: read
+jobs:
+  vk-terrain-hlsl-private-multi-extra-guest-swiftshader:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare eight exact input subset candidates on SwiftShader
+        run: bash qa/vk_terrain_hlsl_private_multi_extra_guest_swiftshader.sh
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-terrain-hlsl-private-multi-extra-guest-swiftshader-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
