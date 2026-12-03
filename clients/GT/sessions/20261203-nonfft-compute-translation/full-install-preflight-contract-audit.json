@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_CONTRACT_AUDIT_SYNTHETIC_ONLY",
+  "audited_head": "d7ac9d12df8af5f40a92f57120053465725f0d9e",
+  "pending_actual_run": 47229807432,
+  "audited_scanner": {
+    "path": "scripts/gt_full_nonfft_consumer_census.py",
+    "blob": "8472819c64d5ed3a58aafe03df892fb1e32b7217"
+  },
+  "audited_installer": {
+    "path": "scripts/gt_nonfft_same_export_importer.py",
+    "ref": "ff5aa3d5027e9b0cc9c9a6e7a6a6f9d1f02ce5e5",
+    "functions": [
+      "reference_patch",
+      "transaction"
+    ]
+  },
+  "method": "Static review and local synthetic Python reproduction of the relevant regex and guard predicates; did not execute full repository modules, original source or Unity.",
+  "observed_synthetic": {
+    "canonical_single_line": {
+      "census_matches": 1,
+      "installer_matches": 1
+    },
+    "multiline_pointer": {
+      "census_matches": 0,
+      "installer_matches": 1,
+      "interpretation": "Census stricter; preserve conservative admission unless real evidence justifies a separately reviewed parser."
+    },
+    "oversized_yaml": {
+      "bytes": 67108870,
+      "lines": 65537,
+      "max_line_bytes": 1024,
+      "target_guid_hits": 0,
+      "census_line_bound_pass": true,
+      "installer_whole_file_bound_pass": false
+    },
+    "protected_asset_type2": {
+      "canonical_admitted_pointer_count": 1,
+      "census_reference_category_admitted": true,
+      "installer_protected_edit_rejected": true
+    }
+  },
+  "scope_limits": [
+    "No evidence these synthetic discrepancies occur in full Raft export.",
+    "The census also counts occurrences inside target pairs which the installer removes; counts cannot automatically be equated to transaction edits.",
+    "Do not weaken size or protected-pair guards or rerun the active census."
+  ],
+  "next_preflight": "If full static admission succeeds, before any mutation measure eligible YAML file size bound (64 MiB), separately count admitted type2 references inside protected FFT/conflict pairs and references inside removed target pairs, and reconcile exact reference_patch counts on eligible files. Publish only aggregate counts, with independent verification and no raw paths/identifiers. Fail closed or make an evidence-specific bounded streaming correction if actual data requires it. Keep source, metadata and rollback gates unchanged.",
+  "actual_full_export_observed": false,
+  "original_data_used": false,
+  "unity": false,
+  "transaction": false,
+  "dispatch": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
