@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Authored post-Private composite cleanup comparison; no original assets or guest."""
-import json,sys
+import json,re,sys
 from pathlib import Path
 import vk_terrain_hlsl_private_promotion as p
 from vk_terrain_hlsl_interface_probe_validate import (
-    contract,expected,interface,fold_composite,prune_dead_input,fold_selftest,selftest
+    contract,expected,interface,reflection,fold_composite,prune_dead_input,fold_selftest,selftest
 )
 OUT=p.OUT
 REF=Path("qa/evidence/terrain_hlsl_private_47076873972.json")
@@ -31,6 +31,55 @@ def candidate_layout(text,stage,rawsig,rawmap):
     records,m=contract(text,stage,has_extra)
     assert sig(records)==rawsig and m["Output"]==rawmap,"layout_drift"
     return has_extra
+def stale_location_census(text,stage):
+    # Observer only: do not construct a permissive interface map or admit it.
+    kind=("Vertex","Fragment")[stage]
+    ep=re.findall(r'^\s*OpEntryPoint '+kind+r' %\S+ "main"([^\n]*)$',text,re.M)
+    assert len(ep)==1,"entrypoint"
+    entry=set(ep[0].split())
+    locations=re.findall(r"^\s*OpDecorate (%\S+) Location (\d+)\s*$",text,re.M)
+    stale=[(v,int(loc)) for v,loc in locations if v not in entry]
+    inst=p.instructions(text)
+    defs={i[0]:i for i in inst if i[0]}
+    result=[]
+    for v,loc in stale:
+        decl=defs.get(v,(None,"",[],""))
+        storage=decl[3].split()[1] if decl[1]=="OpVariable" and len(decl[3].split())>=2 else "unknown"
+        uses={}
+        for rid,op,ids,raw in inst:
+            if v not in ids or op in ("OpName","OpDecorate"):continue
+            uses[op]=uses.get(op,0)+ids.count(v)
+        result.append({"location":loc,"storage":storage,"nonmetadata_uses":uses})
+    return sorted(result,key=lambda r:(r["location"],r["storage"]))
+def official_observation(text,stage,rawsig,rawmap,binary):
+    # Every accepted result must pass the original strict gate.
+    assert sig(reflection(text,stage))==rawsig,"register_offset_drift"
+    try:
+        retained=candidate_layout(text,stage,rawsig,rawmap)
+        strict=not retained
+        status="retained" if retained else "strict"
+        stale=[]
+    except AssertionError as exc:
+        if str(exc)!="location_not_entrypoint":raise
+        stale=stale_location_census(text,stage)
+        assert stale,"missing_stale_observation"
+        retained=None
+        strict=False
+        status="rejected_location_not_entrypoint"
+    return {"status":status,"extra_retained":retained,"strict_interface":strict,
+            "stale_locations":stale,"sha256":p.digest(binary),"census":p.census(text,(3,4)[stage])}
+def observer_selftest():
+    sample='''OpEntryPoint Vertex %main "main" %keep
+OpDecorate %keep Location 0
+OpDecorate %extra Location 3
+OpName %extra "unused"
+%extra = OpVariable %ptr Input
+'''
+    assert stale_location_census(sample,0)==[{"location":3,"storage":"Input","nonmetadata_uses":{}}]
+    assert stale_location_census(sample.replace('%main "main" %keep','%main "main" %keep %extra'),0)==[]
+    assert stale_location_census(sample+"%x = OpLoad %vec %extra\n",0)==[{"location":3,"storage":"Input","nonmetadata_uses":{"OpLoad":1}}]
+    assert stale_location_census(sample.replace("%extra = OpVariable %ptr Input","%extra = OpVariable %ptr Output"),0)==[{"location":3,"storage":"Output","nonmetadata_uses":{}}]
+    print("VPC_OBSERVER_SELFTEST_PASS controls=4")
 def proof_trial(text,stage):
     # Reuse the existing exact typed proof and zero-use removal guard unchanged.
     # Reject a nonmatching shape; never weaken the old proof to accept it.
@@ -54,8 +103,11 @@ def main():
     print("VPC_REFERENCE_PASS exact_binaries=12 observations=12 reference_run=47076873972",flush=True)
     selftest()
     fold_selftest()
+    observer_selftest()
     helptext=p.subprocess.run(["spirv-opt","--help"],check=True,capture_output=True,text=True,timeout=30).stdout
     assert all(f in helptext for f in FLAGS)
+    dead_variables_supported="--eliminate-dead-variables" in helptext
+    print("VPC_TOOL dead_variables_supported="+str(int(dead_variables_supported)),flush=True)
     results=[]
     for stage,name in enumerate(("vert","frag")):
         for mode in ("dead","live"):
@@ -73,8 +125,24 @@ def main():
             official_asm=Path(str(official)+".asm")
             p.cmd("spirv-dis",str(official),"-o",str(official_asm))
             official_text=official_asm.read_text()
-            retained=candidate_layout(official_text,stage,rawsig,rawmap)
-            if mode=="live":assert retained,"official_removed_live"
+            first=official_observation(official_text,stage,rawsig,rawmap,official)
+            if mode=="live":assert first["status"]=="retained","official_removed_or_rejected_live"
+            # Second official cleanup only for an exact unused stale input,
+            # plus the live control to demonstrate retention.
+            eligible=(first["stale_locations"]==[{"location":(3,4)[stage],"storage":"Input","nonmetadata_uses":{}}])
+            second={"status":"not_eligible"}
+            if mode=="live" or eligible:
+                if not dead_variables_supported:
+                    second={"status":"tool_unavailable"}
+                else:
+                    cleaned=Path(str(prefix)+"-dead-variables.spv")
+                    p.cmd("spirv-opt","--target-env=vulkan1.1","--preserve-bindings","--eliminate-dead-variables","--eliminate-dead-code-aggressive","--remove-unused-interface-variables",str(official),"-o",str(cleaned))
+                    p.cmd("spirv-val","--target-env","vulkan1.1",str(cleaned))
+                    cleaned_asm=Path(str(cleaned)+".asm")
+                    p.cmd("spirv-dis",str(cleaned),"-o",str(cleaned_asm))
+                    second=official_observation(cleaned_asm.read_text(),stage,rawsig,rawmap,cleaned)
+                    if mode=="live":assert second["status"]=="retained","second_removed_or_rejected_live"
+            print("VPC_OFFICIAL "+json.dumps({"stage":name,"mode":mode,"first":first,"second":second,"eligible_unused_stale":eligible},sort_keys=True),flush=True)
             # Separate exact proof counterfactual on the same promoted input, not
             # on the simplified output. Live controls must reject the proof.
             clean,proof=proof_trial(text,stage)
@@ -93,13 +161,16 @@ def main():
                 assert not candidate_layout(folded_asm.read_text(),stage,rawsig,rawmap)
                 proof_result["sha256"]=p.digest(folded)
             result={"stage":name,"mode":mode,"promoted_sha256":p.digest(binary),
-                    "official":{"extra_retained":retained,"strict_interface":not retained,"sha256":p.digest(official),"census":p.census(official_text,(3,4)[stage])},
+                    "official":first,"official_dead_variables":second,"eligible_unused_stale":eligible,
                     "proof":proof_result}
             results.append(result)
             print("VPC_RESULT "+json.dumps(result,sort_keys=True),flush=True)
     assert len(results)==4
-    assert all(r["official"]["extra_retained"] and not r["proof"]["accepted"] for r in results if r["mode"]=="live")
+    assert all(r["official"]["status"]=="retained" and r["official_dead_variables"]["status"] in ("retained","tool_unavailable") and not r["proof"]["accepted"] for r in results if r["mode"]=="live")
     counts={"official_dead_strict":sum(r["mode"]=="dead" and r["official"]["strict_interface"] for r in results),
+            "official_stale_rejected":sum(r["official"]["status"]=="rejected_location_not_entrypoint" for r in results),
+            "eligible_unused_stale":sum(r["eligible_unused_stale"] for r in results),
+            "dead_variables_dead_strict":sum(r["mode"]=="dead" and r["official_dead_variables"].get("strict_interface",False) for r in results),
             "proof_dead_strict":sum(r["mode"]=="dead" and r["proof"]["accepted"] for r in results),
             "live_controls_retained":2,"guest_executed":False}
     (OUT/"post-private-composite.json").write_text(json.dumps({"schema":1,"authored":True,"cpu_only":True,"semantic_equivalence":False,"game":False,"results":results,"counts":counts},indent=2,sort_keys=True)+"\n")

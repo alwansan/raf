@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "run": 47078326218,
+  "job": 144155335005,
+  "commit": "90d52f791d686545c1f585955aaf6aceb9d1cc86",
+  "conclusion": "failure",
+  "phase": "first_official_candidate_layout",
+  "reason": "location_not_entrypoint",
+  "exact_prior_binary_reproduction": 12,
+  "previous_controls": {
+    "prune": 9,
+    "fold": 9
+  },
+  "complete_results": 0,
+  "strict_admissions": 0,
+  "guest_executed": false,
+  "game": false,
+  "artifact": {
+    "id": 15704539751,
+    "digest": "05487ac5929d5d606decb7cd6c580d4a2a1e4f430cdf5681da3d8f31c4492be3",
+    "zip_opened": false
+  },
+  "diagnosis": "Original interface() rejected at least one Location decoration whose variable was absent from the selected entrypoint. Specific location, storage and use are not established from this failed run. No later proof trial or successful strict admission observed."
+}
