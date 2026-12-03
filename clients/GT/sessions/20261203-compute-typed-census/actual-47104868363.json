@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "PASS_ORIGINAL_COMPUTE_TYPED_PROGRAM_CENSUS",
+  "actual_run": 47104868363,
+  "actual_job": 144247884287,
+  "actual_head": "6101243ae374f2fcd5437892aa9bf7a7a0db00ff",
+  "plan_run": 47104868021,
+  "runner_run": 47104867972,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "code_pins_verified": 6,
+  "controls_passed": 9,
+  "official_steps_verified": true,
+  "aggregate_from_official_log": true,
+  "source_rehash_and_partitions_passed": true,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "digest_multiset_matches": 22,
+    "fft_entries_retained_not_rescanned": 20,
+    "historical_compiled_entries_verified": 42,
+    "historical_objects_verified": 9,
+    "original_kernel6_restored": false,
+    "other_compiled_entries": 22,
+    "other_objects": 8,
+    "per_object_distinct_name_sum": 14,
+    "production": false,
+    "program_classes": [
+      22,
+      0,
+      0,
+      0,
+      0
+    ],
+    "raw_executable_containers": 22,
+    "raw_unmatched": 0,
+    "runtime_kernel_indices_verified": false,
+    "same_export_guid_verified": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "PASS_ORIGINAL_COMPUTE_TYPED_PROGRAM_CENSUS",
+    "triplet_classes": [
+      22,
+      0,
+      0,
+      0
+    ],
+    "typed_executable_entries": 22,
+    "typed_unmatched": 0,
+    "unity": false
+  },
+  "full_export": {
+    "run": 47103301414,
+    "job": 144242385917,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps_at_observation": [
+      {
+        "name": "Compare authenticated original Mesh geometry to the same export",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Restore the authenticated original water FFT in the full reconstruction",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "redispatched": false
+  }
+}
