@@ -257,14 +257,14 @@ def verify(a,out):
     need(typed["28"]==283 and sum(typed.values())==287,"physical_target_closure")
     need(out.get("full_b46_pass") is True,"b46_full_guard")
     out.update(status=PASS,phase="complete",source_reference_closure_verified=True,
-               non28_full_content_verified=out["non28_content_exact_targets"]==4)
+               non28_supported_content_proof_complete=out["non28_content_exact_targets"]==4)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("prepare","verify"))
     for n in ("original","manifest","project","w1","b02","plan","out"):p.add_argument("--"+n,type=Path,required=True)
     a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="start",full_b46_pass=False,
-             source_reference_closure_verified=False,non28_full_content_verified=False,
+             source_reference_closure_verified=False,non28_supported_content_proof_complete=False,
              production=False,unity_executed=False,android_device=False,XAPK=False,
              original_game_runtime_verified=False,original_payload_exported=False,
              original_identifiers_exported=False,guard_relaxed=False)
