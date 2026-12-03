@@ -1,0 +1,219 @@
+name: GT G1-G2 authored terrain alpha local link fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-alpha-local-link-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  alpha-terrain-local-link-fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 110
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only authored terrain editor, independent reader and retained aggregate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/MipImportValidation.cs
+            /clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/validate.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json
+            /tools/gt_top_engine_mip_import/private-editor.sh
+      - name: Verify pins, retained original texture-only PASS and source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e ar-host && test ! -e .gt-terrain-alpha-native-import
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/MipImportValidation.cs')" = 'b7b4474fe8da41f71bed4ccb50ca266d68d1118f'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/validate.py')" = 'b8e67b59b56ec2d802bdbb6c4bdd3ee6e7922757'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json')" = 'ae056a2eb74adebe96cbfc927998174cb90147ac'
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/private-editor.sh')" = '445200bdb79aa8f2c7c43e9416b386e4263e0e88'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json').read_text());q=r['observed']
+          assert r['run']==47024317373 and r['job']==143973353803 and r['conclusion']=='success'
+          assert r['code_and_receipt_pins_verified']==107 and r['new_phase_controls_passed']==14
+          assert q['status']=='PASS_NATIVE_ALPHA_STANDALONE_SAVED' and q['complete_saved']==q['public_exact']==66
+          assert q['independent_saved_matches']=={k:66 for k in ('extra','integers','raw_bytes','raw_sha256','sampler')}
+          assert q['editor_state_counts']=={'saved':66} and r['phase']['phase_counts']=={'complete':66}
+          assert q['source_unchanged'] is True and q['protected_export_rehash'] is True and q['cleanup_exact'] is True
+          assert all(q[k] is False for k in ('original_guid_preservation_proven','original_terrain_links_loaded','runtime_gpu_pixels_proven','production_integration','device','XAPK'))
+          print('GT_ALPHA_LOCAL_LINK_RETAINED_TEXTURE_PASS')
+          PY
+          test "$(python3 -B 'clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/validate.py' --self-test)" = 'PASS alpha local-link controls 19'
+          echo 'GT_ALPHA_LOCAL_LINK_PINS=4 CONTROLS=19'
+          python3 -m venv "$RUNNER_TEMP/gt-alpha-local-reader"
+          "$RUNNER_TEMP/gt-alpha-local-reader/bin/python" -m pip install --disable-pip-version-check UnityPy==1.23.0
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Stage only authored TerrainData alpha-local-link editor project
+        id: mip_stage
+        run: |
+          set -euo pipefail
+          test ! -e gt-mip-import-project && test ! -e gt-mip-import-private && test ! -e Raft
+          mkdir -m 700 gt-mip-import-private
+          mkdir -p gt-mip-import-project/Assets/Editor gt-mip-import-project/Packages gt-mip-import-project/ProjectSettings
+          cp 'clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/MipImportValidation.cs' gt-mip-import-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{}}' > gt-mip-import-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-mip-import-project/ProjectSettings/ProjectVersion.txt
+          cat > gt-mip-import-project/ProjectSettings/ProjectSettings.asset <<'YAML'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
+            m_ObjectHideFlags: 0
+            serializedVersion: 26
+            companyName: GTValidation
+            productName: GTAlphaLocalLinkFixture
+            m_ActiveColorSpace: 1
+          YAML
+          test ! -e gt-mip-import-project/Assets/GTAlphaLocalLinkFixture
+      - name: Observe authored terrain and two local alpha subassets before and after binary persistence
+        id: mip_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-mip-import-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Independently verify saved local pointers and paired texture payloads
+        if: always() && steps.mip_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-mip-import-project gt-mip-import-private
+          test ! -e gt-mip-import-project/Assets/GTAlphaLocalLinkFixture
+          test ! -e gt-mip-import-project/Assets/GTAlphaLocalLinkFixture.meta
+          "$RUNNER_TEMP/gt-alpha-local-reader/bin/python" -B 'clients/GT/sessions/20261202-terrain-source/alpha-terrain-local-link-draft/validate.py' gt-mip-import-private "$GT_MIP_RUN_ID" "$UNITY_OUTCOME"
+      - name: Clean only disposable fixture directories
+        if: always()
+        run: |
+          sudo rm -rf gt-mip-import-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-alpha-local-reader"
+          rm -f "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"

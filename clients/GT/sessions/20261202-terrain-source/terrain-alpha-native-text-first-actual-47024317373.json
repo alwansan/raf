@@ -1,0 +1,98 @@
+{
+  "status": "PASS_NATIVE_ALPHA_STANDALONE_SAVED",
+  "head": "686c3ae2f36a618bc68c880c3fdd8a294ee5ca7e",
+  "run": 47024317373,
+  "job": 143973353803,
+  "plan_run": 47024317464,
+  "runner_run": 47024317376,
+  "conclusion": "success",
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 107,
+  "public_reference_pins_verified": 10,
+  "retained_controls_passed": 82,
+  "new_phase_controls_passed": 14,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978945,
+    "private_trace_files_present": 3
+  },
+  "stage": {
+    "XAPK": false,
+    "device": false,
+    "extra_fields_admitted": 198,
+    "integer_fields_admitted": 396,
+    "native_alpha_inputs": 66,
+    "original_assets_withheld_until_private_guard": true,
+    "production_integration": false,
+    "protected_export_files": 66,
+    "raw_payload_admitted": 66,
+    "sampler_fields_admitted": 396,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "PREPARED_PRIVATE_NATIVE_ALPHA_STANDALONE",
+    "terrain_documents_staged": 0,
+    "version2_empty_streams_admitted": 66
+  },
+  "observed": {
+    "XAPK": false,
+    "cleanup_exact": true,
+    "complete_saved": 66,
+    "device": false,
+    "editor_guard": true,
+    "editor_state_counts": {
+      "saved": 66
+    },
+    "independent_saved_matches": {
+      "extra": 66,
+      "integers": 66,
+      "raw_bytes": 66,
+      "raw_sha256": 66,
+      "sampler": 66
+    },
+    "original_guid_preservation_proven": false,
+    "original_terrain_links_loaded": false,
+    "production_integration": false,
+    "protected_export_rehash": true,
+    "public_exact": 66,
+    "runtime_gpu_pixels_proven": false,
+    "source_unchanged": true,
+    "standalone_identity_only": true,
+    "status": "PASS_NATIVE_ALPHA_STANDALONE_SAVED"
+  },
+  "phase": {
+    "status": "OBSERVED_FIXED_IMPORT_PHASE_PARTITION",
+    "rows": 66,
+    "phase_counts": {
+      "complete": 66
+    },
+    "public_exact_before_save": 66,
+    "diagnostic_only": true,
+    "production_integration": false,
+    "device": false,
+    "XAPK": false
+  },
+  "artifact": {
+    "id": 15680956717,
+    "size_in_bytes": 1462,
+    "independently_downloaded": false
+  },
+  "production_integration": false,
+  "unity": true,
+  "device": false,
+  "XAPK": false
+}
