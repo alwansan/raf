@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_CPU_ONLY_NATIVE_ALPHA_STAGE_DIAGNOSTIC",
+  "starting_head": "5c5c392cce5d725a53116e3d1f545dc15102f49a",
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json",
+  "scope": {
+    "source_owners": 32,
+    "source_bytes": 233248736,
+    "streams": 0,
+    "targets": 66,
+    "code_and_receipt_pins": 98,
+    "public_reference_pins": 10,
+    "retained_controls": 63,
+    "new_controls": 12,
+    "workflow": ".github/workflows/raft-gt-terrain-alpha-native-stage-diagnostic.yml"
+  },
+  "decision": "Retain unchanged strict snapshot and isolate. CPU-only same-instance per-target diagnosis of source shape, YAML class/pointers/stream, payload and metadata equality, diagnostic GUID/meta, protected file set and budget. Exact versioned-empty stream is classified, not admitted. Rehash observed export files and original/staged source. No texture staging, Unity, license attempt, or private value publication. Diagnostic completion is not acceptance. Workflow filename and trigger were checked before publishing.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}

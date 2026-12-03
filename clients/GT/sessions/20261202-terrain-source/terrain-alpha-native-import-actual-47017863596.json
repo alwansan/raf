@@ -1,0 +1,49 @@
+{
+  "status": "INCONCLUSIVE_NATIVE_ALPHA_STANDALONE_STAGE",
+  "head": "5c5c392cce5d725a53116e3d1f545dc15102f49a",
+  "run": 47017863596,
+  "job": 143951813613,
+  "conclusion": "failure",
+  "failed_phase": "private_texture_staging",
+  "code_and_receipt_pins": 97,
+  "public_reference_pins": 10,
+  "retained_controls_passed": 53,
+  "new_controls_passed": 10,
+  "plan_guard": 47017863454,
+  "runner_guard": 47017863381,
+  "license_inputs_present": true,
+  "vulkan_image_ready": true,
+  "stage": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978945,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "phase": "stage",
+    "production_integration": false,
+    "status": "INCONCLUSIVE_NATIVE_ALPHA_STANDALONE"
+  },
+  "editor_started": false,
+  "editor_compile_observed": false,
+  "saved_snapshots_verified": 0,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false,
+  "limitations": "Source/export authentication and prior binding stage succeeded. New staging exited2 with generic inconclusive report; exact failing predicate and population unknown. Unity import and independent snapshot verifier skipped. No assertion of original payload or sampler regression; retain previous receipts. Do not retry licensed job until CPU diagnosis identifies a distinct admission path."
+}
