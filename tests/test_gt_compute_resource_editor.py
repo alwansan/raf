@@ -1,21 +1,34 @@
 import unittest
-from scripts.gt_compute_resource_editor import verify_row
+from scripts.gt_compute_resource_editor import verify_row,verify_restart,FIRST_COUNTS,FIRST_DIAGNOSTIC,FIRST_FLAGS,SECOND_COUNTS,SECOND_FLAGS
 class Controls(unittest.TestCase):
+    run="123-1-"+"a"*40
     def row(self):
-        return {"runId":"123-1-"+"a"*40,"unityVersion":"2021.3.45f2","phase":"complete",
-        "guardVerified":True,"pairsAdmitted":6,"baselineNullLoads":6,"importedComputeAssets":6,
-        "guidMatches":6,"localFileIdMatches":6,"exactPathLoads":6,"caseVariantLoads":6,
-        "sameAssetLoads":6,"pairBytesUnchanged":6,"folderMetasGenerated":True,
-        "targetsRemoved":True,"postRemovalNullLoads":6,"gamePlayerBuilt":False,
-        "deviceTested":False,"dispatchExecuted":False}
-    def test_pass(self):
-        r=self.row();verify_row(r,r["runId"])
+        return {"runId":self.run,"unityVersion":"2021.3.45f2","phase":"awaiting_restart",
+                **{k:6 for k in FIRST_COUNTS},**{k:0 for k in FIRST_DIAGNOSTIC},
+                **{k:k in FIRST_FLAGS[:3] for k in FIRST_FLAGS},"postRemovalExistingGuidMissing":6}
+    def fresh(self):
+        return {"runId":self.run,"unityVersion":"2021.3.45f2","phase":"complete",
+                **{k:6 for k in SECOND_COUNTS},**{k:k in SECOND_FLAGS[:2] for k in SECOND_FLAGS}}
+    def test_pass(self):verify_row(self.row(),self.run)
     def test_fail_closed(self):
-        for k in ("guardVerified","caseVariantLoads","localFileIdMatches","postRemovalNullLoads","pairBytesUnchanged","folderMetasGenerated","dispatchExecuted"):
+        for k in ("guardVerified","caseVariantLoads","localFileIdMatches","postRemovalExistingGuidMissing","pairBytesUnchanged","folderMetasGenerated","dispatchExecuted"):
             r=self.row();r[k]=not r[k]
-            with self.assertRaises(ValueError):verify_row(r,r["runId"])
+            with self.assertRaises(ValueError):verify_row(r,self.run)
     def test_wrong_run(self):
         with self.assertRaises(ValueError):verify_row(self.row(),"other")
     def test_extra_private_field(self):
         r=self.row();r["key"]="fixture"
-        with self.assertRaises(ValueError):verify_row(r,r["runId"])
+        with self.assertRaises(ValueError):verify_row(r,self.run)
+    def test_fresh_pass(self):verify_restart(self.fresh(),self.run)
+    def test_fresh_all_gates(self):
+        for k in SECOND_COUNTS+SECOND_FLAGS:
+            r=self.fresh();r[k]=not r[k]
+            with self.assertRaises(ValueError):verify_restart(r,self.run)
+    def test_missing_fresh(self):
+        with self.assertRaises(ValueError):verify_restart(None,self.run)
+    def test_wrong_fresh_phase(self):
+        r=self.fresh();r["phase"]="restart"
+        with self.assertRaises(ValueError):verify_restart(r,self.run)
+    def test_invalid_same_session_diagnostic(self):
+        r=self.row();r["postRemovalGuidMissing"]=7
+        with self.assertRaises(ValueError):verify_row(r,self.run)

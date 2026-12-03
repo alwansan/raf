@@ -1,4 +1,4 @@
-name: GT G4 original ComputeShader isolated Unity resource load ABA (NO PLAYER)
+name: GT G4 original ComputeShader isolated Unity resource restart ABA (NO PLAYER)
 on:
   push:
     branches: [feature/android-native-port]
@@ -30,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/__init__.py
+            /clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-partial-47135754104.json
             /scripts/gt_compute_resource_editor.py
             /tools/gt_compute_resource_editor/MipImportValidation.cs
             /tests/test_gt_compute_resource_editor.py
@@ -61,9 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
-          test "$(git hash-object scripts/gt_compute_resource_editor.py)" = be23c4f033c3057a7a90c7f6904239a9a9c370b6
-          test "$(git hash-object tools/gt_compute_resource_editor/MipImportValidation.cs)" = 0ba9823ace545ca0a02cc2613638e0c70840f65c
-          test "$(git hash-object tests/test_gt_compute_resource_editor.py)" = 11ee54459e9f3de6281da378ab68b913a1fa24e0
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-partial-47135754104.json)" = fa85b619087636ac034eae412f884483a7f5fb42
+          test "$(git hash-object scripts/gt_compute_resource_editor.py)" = a75ebcc3c204157726b1f9e9272c789ea1c5fa05
+          test "$(git hash-object tools/gt_compute_resource_editor/MipImportValidation.cs)" = 4983dbb946b4a7f76b0bd3bba10e9a1719d71ee9
+          test "$(git hash-object tests/test_gt_compute_resource_editor.py)" = c9c4a9b8b34c55cd0248918bd68a9d5762975d31
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-relocation-actual-47133593411.json)" = eff4393984821947c5e1bc3acc03bd474e00006a
           test "$(git hash-object scripts/gt_compute_resource_relocation.py)" = d4e0fd074233438cb7754ef1a222fc460cd6e2d4
@@ -113,6 +115,16 @@ jobs:
           python3 -m unittest discover -s tests -p test_gt_compute_resource_layout.py -v
           python3 -m unittest discover -s tests -p test_gt_compute_resource_relocation.py -v
           python3 -m unittest discover -s tests -p test_gt_compute_resource_editor.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-partial-47135754104.json").read_text())
+          assert r["actual_run"]==47135754104 and r["conclusion"]=="failure"
+          a=r["aggregate"]
+          assert a["phase"]=="cleanup" and a["postRemovalNullLoads"]==0 and a["targetsRemoved"]
+          assert all(a[k]==6 for k in ("pairsAdmitted","baselineNullLoads","importedComputeAssets","guidMatches","localFileIdMatches","exactPathLoads","caseVariantLoads","sameAssetLoads","pairBytesUnchanged"))
+          assert a["source_rehash_verified"] and a["private_export_unchanged"] and a["private_inputs_unchanged"]
+          PY
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -333,15 +345,43 @@ jobs:
             -force-vulkan -force-device-index 0 -job-worker-count 2
             -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
             -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Reopen same cleaned project in a fresh guarded Unity editor process
+        id: mip_restart
+        if: steps.mip_unity.outcome == 'success'
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-compute-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+            -gtCleanupCheck true
       - name: Independently verify fixed editor receipt and protected private inputs
         if: always() && steps.mip_stage.outcome == 'success'
         env:
           UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+          RESTART_OUTCOME: ${{ steps.mip_restart.outcome }}
         run: |
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" gt-compute-editor-project gt-mip-import-private
           p="$RUNNER_TEMP/gt-compute-editor"
-          python3 -B -m scripts.gt_compute_resource_editor verify --core "$p/source/Raft/Raft_Data" --extra "$p/extra/Raft/Raft_Data" --project "$p/export/ExportedProject" --private gt-mip-import-private --state "$p/editor-state.json" --editor gt-compute-editor-project --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --output "$p/safe/result.json"
+          python3 -B -m scripts.gt_compute_resource_editor verify --core "$p/source/Raft/Raft_Data" --extra "$p/extra/Raft/Raft_Data" --project "$p/export/ExportedProject" --private gt-mip-import-private --state "$p/editor-state.json" --editor gt-compute-editor-project --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --restart-outcome "$RESTART_OUTCOME" --output "$p/safe/result.json"
       - name: Scrub original source, trace, export and private editor
         if: always()
         run: |
@@ -355,7 +395,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gt-compute-resource-editor-aggregate
+          name: gt-compute-resource-editor-restart-aggregate
           path: ${{ runner.temp }}/gt-compute-editor/safe/result.json
           if-no-files-found: warn
           retention-days: 14

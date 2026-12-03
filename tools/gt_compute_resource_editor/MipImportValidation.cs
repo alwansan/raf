@@ -16,7 +16,7 @@ public static class MipImportValidation
         public string runId,unityVersion,phase;
         public bool guardVerified,folderMetasGenerated,targetsRemoved,gamePlayerBuilt,deviceTested,dispatchExecuted;
         public int pairsAdmitted,baselineNullLoads,importedComputeAssets,guidMatches,localFileIdMatches,
-            exactPathLoads,caseVariantLoads,sameAssetLoads,pairBytesUnchanged,postRemovalNullLoads;
+            exactPathLoads,caseVariantLoads,sameAssetLoads,pairBytesUnchanged,postRemovalNullLoads,postRemovalCaseNullLoads,postRemovalGuidMissing,postRemovalExistingGuidMissing,postRemovalAssetDatabaseNull;
     }
     static void Need(bool yes) { if(!yes) throw new InvalidOperationException("GT_Compute_gate"); }
     static string Hash(string p) {
@@ -34,7 +34,57 @@ public static class MipImportValidation
     static string Flip(string key) {
         return new string(key.Select(c=>c>='a'&&c<='z'?(char)(c-32):c>='A'&&c<='Z'?(char)(c+32):c).ToArray());
     }
+    [Serializable] sealed class RestartResult {
+        public string runId,unityVersion,phase;
+        public bool guardVerified,targetsAbsent,gamePlayerBuilt,deviceTested,dispatchExecuted;
+        public int guidMissing,existingGuidMissing,assetDatabaseNull,exactNullLoads,caseNullLoads;
+    }
+    static bool EmptyTargets(string root) =>
+        !Directory.Exists(root) && !File.Exists(root+".meta") &&
+        !Directory.GetFiles(Application.dataPath,"*.asset",SearchOption.AllDirectories).Any() &&
+        !Directory.GetFiles(Application.dataPath,"*.asset.meta",SearchOption.AllDirectories).Any();
+    static bool Positive(Result r) =>
+        r.guardVerified && r.pairsAdmitted==6 && r.baselineNullLoads==6 && r.importedComputeAssets==6 &&
+        r.guidMatches==6 && r.localFileIdMatches==6 && r.exactPathLoads==6 && r.caseVariantLoads==6 &&
+        r.sameAssetLoads==6 && r.pairBytesUnchanged==6 && r.folderMetasGenerated && r.targetsRemoved &&
+        !r.gamePlayerBuilt && !r.deviceTested && !r.dispatchExecuted;
+    static void RestartCheck() {
+        var r=new RestartResult { unityVersion=Application.unityVersion,phase="guard" };
+        try {
+            r.runId=Arg("-gtMipRunId");
+            Need(Arg("-gtCleanupCheck")=="true" && Arg("-gtMipPrivate")==Priv &&
+                Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$") && r.unityVersion=="2021.3.45f2" &&
+                File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId);
+            r.guardVerified=true;
+            var first=JsonUtility.FromJson<Result>(File.ReadAllText(Path.Combine(Priv,"result.json")));
+            Need(first.runId==r.runId && first.unityVersion==r.unityVersion &&
+                first.phase=="awaiting_restart" && Positive(first) && first.postRemovalExistingGuidMissing==6);
+            r.phase="restart";
+            string root=Path.Combine(Application.dataPath,"Resources");
+            r.targetsAbsent=EmptyTargets(root);
+            Need(r.targetsAbsent);
+            var rows=JsonUtility.FromJson<Query>(File.ReadAllText(Path.Combine(Priv,"query.json"))).rows;
+            Need(rows!=null && rows.Length==6);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            foreach(var x in rows) {
+                if(string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(x.guid))) r.guidMissing++;
+                if(string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(Relative(x),AssetPathToGUIDOptions.OnlyExistingAssets))) r.existingGuidMissing++;
+                if(AssetDatabase.LoadAssetAtPath<ComputeShader>(Relative(x))==null) r.assetDatabaseNull++;
+                if(Resources.Load<ComputeShader>(x.key)==null) r.exactNullLoads++;
+                if(Resources.Load<ComputeShader>(Flip(x.key))==null) r.caseNullLoads++;
+            }
+            r.targetsAbsent=EmptyTargets(root);
+            Need(r.targetsAbsent && r.guidMissing==6 && r.existingGuidMissing==6 && r.assetDatabaseNull==6 &&
+                 r.exactNullLoads==6 && r.caseNullLoads==6);
+            r.phase="complete";
+        } catch(Exception) { /* Fixed safe counters only. */ }
+        finally {
+            try { File.WriteAllText(Path.Combine(Priv,"cleanup-result.json"),JsonUtility.ToJson(r,true)); }
+            finally { EditorApplication.Exit(r.phase=="complete"?0:1); }
+        }
+    }
     public static void Run() {
+        if(Environment.GetCommandLineArgs().Contains("-gtCleanupCheck")) { RestartCheck(); return; }
         var r=new Result { unityVersion=Application.unityVersion,phase="guard" };
         string root=Path.Combine(Application.dataPath,"Resources");
         Row[] rows=null;
@@ -107,19 +157,22 @@ public static class MipImportValidation
                     finally { AssetDatabase.AllowAutoRefresh(); }
                     AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
-                r.targetsRemoved=!Directory.Exists(root) && !File.Exists(root+".meta") &&
-                    !Directory.GetFiles(Application.dataPath,"*.asset",SearchOption.AllDirectories).Any();
+                r.targetsRemoved=EmptyTargets(root);
                 if(complete && r.targetsRemoved) {
                     foreach(var x in rows) {
-                        Need(string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(x.guid)) &&
-                            Resources.Load<ComputeShader>(x.key)==null);
-                        r.postRemovalNullLoads++;
+                        if(string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(x.guid))) r.postRemovalGuidMissing++;
+                        if(string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(Relative(x),AssetPathToGUIDOptions.OnlyExistingAssets))) r.postRemovalExistingGuidMissing++;
+                        if(AssetDatabase.LoadAssetAtPath<ComputeShader>(Relative(x))==null) r.postRemovalAssetDatabaseNull++;
+                        if(Resources.Load<ComputeShader>(x.key)==null) r.postRemovalNullLoads++;
+                        if(Resources.Load<ComputeShader>(Flip(x.key))==null) r.postRemovalCaseNullLoads++;
                     }
-                    r.phase="complete";
+                    r.phase="cleanup";
+                    Need(r.postRemovalExistingGuidMissing==6 && Positive(r));
+                    r.phase="awaiting_restart";
                 } else if(complete) r.phase="cleanup";
             } catch(Exception) { r.phase="cleanup"; }
             try { File.WriteAllText(Path.Combine(Priv,"result.json"),JsonUtility.ToJson(r,true)); }
-            finally { EditorApplication.Exit(r.phase=="complete"?0:1); }
+            finally { EditorApplication.Exit(r.phase=="awaiting_restart"?0:1); }
         }
     }
 }
