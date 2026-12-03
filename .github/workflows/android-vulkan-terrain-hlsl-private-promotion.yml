@@ -1,0 +1,37 @@
+name: RAFT isolated HLSL aggregate Private storage promotion census (CPU only)
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-terrain-hlsl-private-promotion.yml'
+      - 'qa/vk_terrain_hlsl_private_promotion.py'
+permissions:
+  contents: read
+jobs:
+  vk-terrain-hlsl-private-promotion:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install official authored-fixture compiler tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
+          glslangValidator --version
+          spirv-opt --version
+      - name: Compare baseline and official Private-to-local on authored live and dead controls
+        run: |
+          mkdir -p evidence
+          set -o pipefail
+          python3 -B qa/vk_terrain_hlsl_private_promotion.py | tee evidence/private-promotion.log
+      - name: Upload authored-only evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-terrain-hlsl-private-promotion-authored
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
