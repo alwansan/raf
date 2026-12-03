@@ -1,0 +1,49 @@
+{
+  "run": 47212892701,
+  "commit": "ca846af49b00d2801f933c1702129d79e119414f",
+  "scope": "authored cbuffer declaration token repair and numeric-slot dispatch, actual Android x86_64",
+  "jobs": {
+    "swiftshader": 144634648377,
+    "lavapipe": 144634649154
+  },
+  "artifacts": [
+    {
+      "id": 15779200613,
+      "size": 39888,
+      "sha256": "98278642032870a2cbcd2176a79941bcd44d2d4742d1884f80eadfbfc2585f05"
+    },
+    {
+      "id": 15777851633,
+      "size": 40375,
+      "sha256": "abbfaa44c8290fc5433efcb16a6ad121138a996814040222b503673cf9666523"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "source_inverse_exact": true,
+  "reflection": {
+    "roundtrip": "Params",
+    "alias": "QaBlockAlias",
+    "repaired": "Params",
+    "variable_name": "",
+    "type_id": 26,
+    "variable_id": 28
+  },
+  "per_backend": {
+    "dispatches": 45,
+    "words": 5400,
+    "alias_name_rejected": true,
+    "non_cbv_name_words_equal": true,
+    "layout_equal": true,
+    "name_based_dispatches": 0
+  },
+  "independent_log_comparison": {
+    "rows": 540,
+    "words": 10800,
+    "all_equal_to_historical": true,
+    "historical_receipt": "compute_register_guest_cb_dynamic_47196675375.json"
+  },
+  "smoke": 47212892794,
+  "two_pass": 47212892835,
+  "game": false,
+  "admission": false
+}
