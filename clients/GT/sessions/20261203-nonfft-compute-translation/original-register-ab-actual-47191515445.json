@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_ORIGINAL_REGISTER_AB",
+  "actual_run": 47191515445,
+  "actual_job": 144558005352,
+  "actual_head": "29057669db0f0b4b5bfcba660d122c9260229b79",
+  "plan_run": 47191636953,
+  "plan_head": "d51947abe638c9affa27fedcf782eb898485ac78",
+  "runner_run": 47191515394,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 44,
+  "controls_passed": 55,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15765804732,
+    "bytes": 826,
+    "digest": "sha256:cb5d4ae155e81a419948d100c6441d29bcde3041ff4f2a0e3f4f8aef35d2d5e4"
+  },
+  "observed": {
+    "XAPK": false,
+    "admission_counts": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ],
+    "api_category_order": [
+      "not_imported",
+      "api_unavailable",
+      "api_inconclusive",
+      "api_no_errors",
+      "api_errors"
+    ],
+    "api_counts": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "baseline_exact": 1,
+    "device": false,
+    "dispatch_executed": false,
+    "error_kind_order": [
+      "sampler_name",
+      "other_resource",
+      "syntax",
+      "type",
+      "symbol",
+      "unsupported",
+      "internal",
+      "other"
+    ],
+    "error_kind_presence": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "historical_baseline_exact_count_reproduced": true,
+    "negative_control": {
+      "apiState": 3,
+      "errorMask": 1,
+      "errors": 2,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": false
+    },
+    "original_index_variant_external_roundtrip_verified": false,
+    "original_indices_exact": 1,
+    "original_register_annotations_verified": true,
+    "original_resource_bindings_verified": false,
+    "pair_category_order": [
+      "both_exact",
+      "only_global_exact",
+      "only_original_exact",
+      "neither_exact"
+    ],
+    "pair_counts": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "pairs": 3,
+    "positive_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "private_inputs_unchanged": true,
+    "production": false,
+    "register_changes": [
+      0,
+      0,
+      7,
+      6,
+      7
+    ],
+    "register_declarations": [
+      3,
+      0,
+      7,
+      6,
+      7
+    ],
+    "register_number_only_reversible_change_verified": true,
+    "sampler_category_calibration": true,
+    "sampler_changes": [
+      3,
+      4
+    ],
+    "sampler_declarations": [
+      3,
+      4
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_ORIGINAL_REGISTER_AB",
+    "synthetic_global_register_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "synthetic_local_register_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "synthetic_register_pair_exact": true,
+    "unity": true,
+    "variant_order": [
+      "global_register_map",
+      "original_dxbc_register_indices"
+    ],
+    "workgroup_order": [
+      "exact",
+      "nonexact"
+    ]
+  },
+  "interpretation": "All 23 annotations independently mapped to original scalar DXBC registers; 20 numbers changed reversibly. Both synthetic register controls and sampler diagnostic calibration PASS; same-run [1,0,0,2] with baseline 1/3 reproduced, no recovery or regression. Other-resource and other categories unchanged; register-index-only cause not established. Historical isolated 20/22 retained; C external roundtrip and runtime binding unverified."
+}
