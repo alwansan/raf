@@ -52,3 +52,6 @@
 
 ## D exact fifth material blocker
 [47224802865](https://github.com/alwansan/raf/actions/runs/47224802865) failed only at bounded selection: exact five material graphs, populations 1094/545/121/11/1, last is multi-material; one mesh provider exceeds old 256MiB cap. 12 Texture2D targets have admitted stream descriptors (not yet top pixels). One narrowly scoped full SHA-pinned provider acquisition under existing D 2GiB incremental/6GiB total limits; no new draw or game claim.
+
+## D actual export reached
+[47227871251](https://github.com/alwansan/raf/actions/runs/47227871251) exact full large mesh provider545736336 bytes/range841920, total3.96GB, five selected source graphs and successful D export. Verifier failed at generic pre-join ValueError. Narrow exact selected trace map plus explicit phases/full fanout cap census; no Android build or new draw in failed run.

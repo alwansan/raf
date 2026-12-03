@@ -37,4 +37,20 @@ class Controls(unittest.TestCase):
         out={}
         with self.assertRaisesRegex(ValueError,"D_source_budget"):r.choose(rows,{a},{x:dict(stream=None)},{"a"},{},records,out)
         self.assertEqual(out["D_planned_added_source_bytes"],r.MAX_EXTRA+2)
+    def test_selected_trace_ignores_unrelated_nonexportable_rows(self):
+        g="1"*32;key=(21,"a",1)
+        def row(pid,fid,exportable=True):
+            return dict(class_id=21,source=dict(owner="a",path_id=pid),export=dict(file_id=fid,guid=g,type=2),exportable=exportable)
+        trace={"objects":[row(1,2100000),row(2,0,False),row(1,0,False)]}
+        out={}
+        self.assertEqual(r.selected_trace(trace,{key},w1=True,out=out,label="counts"),{key:(g,2100000)})
+        self.assertEqual(out["counts"]["selected_nonexportable_rows"],1)
+        trace["objects"].append(row(1,2100001))
+        with self.assertRaisesRegex(ValueError,"D_selected_trace_unique"):r.selected_trace(trace,{key},w1=True,out={},label="counts")
+    def test_selected_trace_target_alias_rejected(self):
+        g="1"*32
+        trace={"objects":[dict(class_id=21,source=dict(owner="a",path_id=i),export=dict(file_id=2100000,guid=g,type=2),exportable=True) for i in (1,2)]}
+        with self.assertRaisesRegex(ValueError,"D_selected_trace_target_alias"):r.selected_trace(trace,{(21,"a",1),(21,"a",2)},w1=True,out={},label="counts")
+    def test_canonical_export_enabled(self):
+        self.assertTrue(r.scene_enabled("1"));self.assertTrue(r.scene_enabled("true"));self.assertFalse(r.scene_enabled("0"));self.assertFalse(r.scene_enabled("false"))
 if __name__=="__main__":unittest.main()
