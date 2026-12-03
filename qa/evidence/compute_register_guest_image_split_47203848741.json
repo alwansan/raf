@@ -1,0 +1,71 @@
+{
+  "run": 47203848741,
+  "commit": "dd09bbd7a85f69dbf825046a4ebf35f7b99699e9",
+  "scope": "authored mixed-format image split actual Android execution",
+  "jobs": {
+    "lavapipe": 144602493137,
+    "swiftshader": 144602493237
+  },
+  "artifacts": [
+    {
+      "id": 15774157024,
+      "size": 30115,
+      "sha256": "6b4cda4a02d11f2970b489e2cfca510f143a5241ef47b0aee9de8fa86a48e0ef"
+    },
+    {
+      "id": 15772884391,
+      "size": 29653,
+      "sha256": "7b0b96e64fc3d7c8b8ebcc23c9721bf66dfb6ad8b3002754495264958d6783cd"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "spirv_sha256": {
+    "direct": "72400199f0b57b360cb23795a9ad78f5ab605ef3cb8b4156b232d9917ca6fe20",
+    "candidate": "29c7186d30d4e65edb94f87ec456908126643f753b991f7a89548055debf9204"
+  },
+  "per_backend": {
+    "dispatches": 2,
+    "scalar_values": 256,
+    "guard_bytes": 256,
+    "direct_candidate_equal": 128,
+    "raw_mismatches_dispatched": 0
+  },
+  "features_observed": {
+    "lavapipe": {
+      "read_without_format": 1,
+      "write_without_format": 1,
+      "extended_formats": 1
+    },
+    "swiftshader": {
+      "read_without_format": 0,
+      "write_without_format": 1,
+      "extended_formats": 1
+    }
+  },
+  "features_enabled_in_prior_test": {
+    "read_without_format": 0,
+    "write_without_format": 0
+  },
+  "independent_log_comparison": {
+    "rows": 8,
+    "scalar_values": 512,
+    "cross_backend_equal": true,
+    "direct_candidate_equal": true
+  },
+  "actual_direct_rows": [
+    [
+      0,
+      "rgba32f",
+      "0000000000000000000000000000803f0000803f000000400000803f0000004000000040000080400000004000004040000040400000c040000040400000804000008040000080bf00004040000000000000a0400000803f000080400000803f0000c040000040400000a040000000400000e0400000a0400000c0400000404000000041000000c00000c040000080bf00001041000000000000e040000000000000204100000040000000410000803f0000304100008040000010410000004000004041000040c000001041000000c000005041000080bf00002041000080bf000060410000803f00003041000000000000704100004040000040410000803f"
+    ],
+    [
+      1,
+      "rgba16f",
+      "000000000000003c0040003c003c004200440040004000450046004200420047004400bc0040000000460000004200400048003c004400440049004000450046004800c0004400bc004900bc0045003c004a000000460042004b003c00470045004a00c2004600c0004b00c000470000004c00bc00480040804c000080480044"
+    ]
+  ],
+  "smoke": 47203848754,
+  "two_pass": 47203848709,
+  "game": false,
+  "admission": false
+}
