@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "run": 47139363933,
+  "commit": "12de8d4f5a05951f18deeaf69dfc7715d823dee2",
+  "conclusion": "failure",
+  "jobs_observed": 0,
+  "check_suite_id": 127487070768,
+  "workflow_name_returned": ".github/workflows/android-vulkan-presentation-audit.yml",
+  "root_cause": "undetermined; no job execution; check annotation endpoint unavailable",
+  "smoke_run": 47139370132,
+  "smoke_conclusion": "success",
+  "next": "reuse previously successful compute archive audit workflow path for bounded presentation audit; retain earlier workflow in git history",
+  "presentation_retry": false,
+  "game": false
+}

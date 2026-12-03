@@ -1,10 +1,10 @@
-name: RAFT isolated compute archive provenance audit
+name: RAFT isolated archive audit (presentation diagnosis)
 on:
   push:
     branches: ['qa/android-emulator']
     paths:
       - '.github/workflows/android-compute-archive-audit.yml'
-      - 'qa/audit_compute_archives.py'
+      - 'qa/audit_present_failure.py'
 permissions:
   contents: read
   actions: read
@@ -17,14 +17,16 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify prior authored archives without guest execution
+      - name: Prepare bounded PNG decoder
+        run: python3 -m venv "$RUNNER_TEMP/vwp-audit-venv" && "$RUNNER_TEMP/vwp-audit-venv/bin/python" -m pip -q install 'Pillow==11.3.0'
+      - name: Audit the actual failed screenshots and native presentation markers
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -B qa/audit_compute_archives.py
-      - name: Upload aggregate audit only
+        run: "$RUNNER_TEMP/vwp-audit-venv/bin/python" -B qa/audit_present_failure.py
+      - name: Upload only the derived audit
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-compute-archive-audit
-          path: evidence/compute-archive-audit.json
+          name: raft-vwp-failure-audit
+          path: evidence/vwp-forensic-audit.json
           retention-days: 7
           if-no-files-found: error
