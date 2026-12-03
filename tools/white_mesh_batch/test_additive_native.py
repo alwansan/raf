@@ -6,7 +6,7 @@ from tools.gt_rank2_b46_missing_guid.test_census import material, pp, G, H, I, M
 from tools.white_mesh_batch import additive_native as a
 
 def entry(guid=G, rel="Assets/recovered.asset", kind=2, cls=28, root="Texture2D", meta_guid=None):
-    raw=("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!%d &2800000\n%s:\n  m_Name: authored\n"%(cls,root)).encode()
+    raw=(f"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!{cls} &2800000\n{root}:\n  m_Name: authored\n").encode()
     meta=("fileFormatVersion: 2\nguid: "+(meta_guid or guid)+"\nNativeFormatImporter:\n  mainObjectFileID: 2800000\n").encode()
     return a.Entry((2800000,guid,kind),rel,raw,meta)
 

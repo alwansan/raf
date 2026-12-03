@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "run": 47178747622,
+  "job": 144511781068,
+  "head": "8529b32d57d685bf26dfa14ef6f4c9606d2b2a4b",
+  "conclusion": "success",
+  "evidence": "official completed job steps and safe log JSON; artifact metadata, ZIP not independently opened",
+  "artifact": {
+    "id": 15762566782,
+    "name": "white-mesh-b46-rejection-safe",
+    "bytes": 1363,
+    "digest": "sha256:a29176571d2909cd479c575e0588278c75b07b3f2769a033bb3917d65d31c13e"
+  },
+  "source_free_tests": {
+    "legacy_before": 7,
+    "observer": 8,
+    "real_helpers": 6,
+    "legacy_after": 7
+  },
+  "prestage": {
+    "XAPK": false,
+    "additional_source_bytes": 2413553920,
+    "android_device": false,
+    "binary_or_runtime_reference_closure_verified": false,
+    "geometry_payload_comparison_replayed": false,
+    "integration_install_performed": false,
+    "mesh_streams_staged_for_export": 1,
+    "native_reference_plan_admitted": false,
+    "new_targets": 39,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "source_materials": 14,
+    "source_targets": 42,
+    "status": "OBSERVED_SHARED_TEXTURE_EXPORT_INPUT_SCOPE",
+    "texture_stream_providers": 3,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  },
+  "actual": {
+    "XAPK": false,
+    "android_device": false,
+    "asset_install_performed": false,
+    "authenticated_candidate_payloads": 0,
+    "baseline": {
+      "missing_distinct_guids": 287,
+      "missing_distinct_typed_targets": 287,
+      "missing_material_files": 172,
+      "missing_outside_selected_slots": 563,
+      "missing_selected_slots": 0,
+      "missing_slots": 563
+    },
+    "candidate_consumer_slots": 0,
+    "candidate_rejection_first_failure_counts": {
+      "candidate_shape": 0,
+      "codec_or_mip_descriptor": 0,
+      "declared_layout_length": 0,
+      "inline_length": 0,
+      "inline_or_stream_descriptor": 0,
+      "other_pre_admission_exception": 0,
+      "source_owner_or_object_lookup": 0,
+      "stream_local_availability": 283,
+      "stream_manifest_record": 0,
+      "stream_provider_cap": 0,
+      "stream_storage_or_extent": 0,
+      "texture_typetree_read": 0
+    },
+    "eligible_bounded_source_payload_candidates": 0,
+    "exact_source_linked_texture2d_candidates": 283,
+    "first_recoverable_source_class": null,
+    "full_export_b46_error": "missing_texture_guid",
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "missing_multiset_unchanged": true,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "same_export_trace_verified": true,
+    "slot_classes": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 559
+    },
+    "source_slot_exact_by_class": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 559
+    },
+    "status": "OBSERVED_B46_MISSING_SOURCE_PROVENANCE",
+    "target_classes": {
+      "exportable_other_texture": 4,
+      "exportable_texture2d": 283
+    },
+    "unavailable_or_unsupported_candidates": 283,
+    "unity_executed": false,
+    "white_mesh_repair_verified": false
+  },
+  "independent_partition": {
+    "authenticated": 0,
+    "counts": {
+      "candidate_shape": 0,
+      "codec_or_mip_descriptor": 0,
+      "declared_layout_length": 0,
+      "inline_length": 0,
+      "inline_or_stream_descriptor": 0,
+      "other_pre_admission_exception": 0,
+      "source_owner_or_object_lookup": 0,
+      "stream_local_availability": 283,
+      "stream_manifest_record": 0,
+      "stream_provider_cap": 0,
+      "stream_storage_or_extent": 0,
+      "texture_typetree_read": 0
+    },
+    "eligible": 0,
+    "unavailable": 283
+  },
+  "cleanup_success": true,
+  "additive_controls_failure": {
+    "run": 47179421581,
+    "job": 144514180281,
+    "head": "989cc3c0028c7c51629f4e3efb4e5dbca91ef752",
+    "reason": "authored fixture percent formatting interprets YAML directive %YAML as conversion; eight errors before exercising transaction",
+    "tests": 8,
+    "transaction_exercised": false
+  }
+}
