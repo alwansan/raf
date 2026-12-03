@@ -1,0 +1,359 @@
+name: GT G4 Depth Copy same-export isolated Unity import (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-depth-isolated-unity.yml
+permissions:
+  contents: read
+jobs:
+  depth-same-export:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 110
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only authored bounded audit and dependency files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_depth_same_export/audit.py
+            /scripts/w1_build_depth_wrapper.py
+            /scripts/w1_install_depth_copy.py
+            /scripts/w1_stage_zip2_owners.py
+            /scripts/patch_export_lineage.py
+            /tests/test_w1_depth_install.py
+            /tests/test_w1_depth_shaderlab.py
+            /tests/test_w1_zip2_owners.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/w1_rebind_depth_resources.py
+            /scripts/w1_depth_shaderlab.py
+            /scripts/verify_targeted_lfs_compute_sources.py
+            /scripts/w1_recover_graphics_programs.py
+            /scripts/w1_recover_depth_passes.py
+            /scripts/run_original_dxbc_translation_probe.py
+            /scripts/restore_builtin_shaders.py
+            /scripts/verify_export_lineage.py
+            /scripts/w1_audit_export_material_shaders.py
+            /scripts/gt_resource_register_contract.py
+            /scripts/w1_probe_engine_shader_redirects.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/restore_tmp_shaders.py
+            /scripts/w1_probe_original_shader_links.py
+            /scripts/mesh_source_files.py
+            /scripts/w1_verify_engine_export.py
+            /scripts/w1_match_embedded_engine_shaders.py
+            /android-port/Experiments/ExportLineage/RaftExportLineage.cs
+            /android-port/Experiments/ExportLineage/Program.cs
+            /android-port/Experiments/ExportLineage/ExportLineage.csproj
+            /clients/GT/sessions/20261202-depth-copy-evidence/receipt.json
+            /tools/gt_depth_same_export/editor_admission.py
+            /tools/gt_depth_same_export/MipImportValidation.cs
+            /android-port/Editor/GTOriginalWaterPassImportProbe.cs
+            /tools/gt_top_engine_mip_import/private-editor.sh
+            /clients/GT/sessions/20261202-depth-copy-evidence/same-export-actual-47089107164.json
+      - name: Authenticate authored code and run source-free admission controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object 'tools/gt_depth_same_export/audit.py')" = 'e6586ae30b88a0bbf5b0ec45dac4ac4dd609dfb8'
+          test "$(git hash-object 'scripts/w1_build_depth_wrapper.py')" = '77a179a5ed01daec0bc05ad4845a38a97cf9bc7c'
+          test "$(git hash-object 'scripts/w1_install_depth_copy.py')" = '1f7209b7eaa0ef0512a1a372776702d78a0849d7'
+          test "$(git hash-object 'scripts/w1_stage_zip2_owners.py')" = '9ae972de1b478ceda51f56cce33d6111a8c72229'
+          test "$(git hash-object 'scripts/patch_export_lineage.py')" = '25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38'
+          test "$(git hash-object 'tests/test_w1_depth_install.py')" = '87100fba336ec06d9803a4d04c871f1c3db8faf4'
+          test "$(git hash-object 'tests/test_w1_depth_shaderlab.py')" = '9696bf26ca4e8fa9f30bd607d3e191cc6f3658a4'
+          test "$(git hash-object 'tests/test_w1_zip2_owners.py')" = '5b18023dc71c3a71bbe232bda8b895ed63665477'
+          test "$(git hash-object 'scripts/b02_stage_texture_lineage.py')" = 'a9d678ba03f44b86b6f18149b787e06c8dd1535f'
+          test "$(git hash-object 'scripts/w1_rebind_depth_resources.py')" = '8966ce3b0f59c61a42cdd27a507b6c57eb6b811c'
+          test "$(git hash-object 'scripts/w1_depth_shaderlab.py')" = '10a6efbeea001607934973974182a3fe29a78429'
+          test "$(git hash-object 'scripts/verify_targeted_lfs_compute_sources.py')" = 'daeda62702b491780a1838a0f7af41461a62e795'
+          test "$(git hash-object 'scripts/w1_recover_graphics_programs.py')" = 'fce7fe2ac6635f9e67e03ea4aa8ec7b462603352'
+          test "$(git hash-object 'scripts/w1_recover_depth_passes.py')" = '087d655e618abb9a8a8e773968af877dd413a0fb'
+          test "$(git hash-object 'scripts/run_original_dxbc_translation_probe.py')" = '8640f32ab2835b542f70fc7e583096db499ec127'
+          test "$(git hash-object 'scripts/restore_builtin_shaders.py')" = 'fd5b3e5765da38b95c59c7ac6ae69a5eece3bd0c'
+          test "$(git hash-object 'scripts/verify_export_lineage.py')" = 'e1304ef81abfa2c8c9e33c5509d68c75e743dd12'
+          test "$(git hash-object 'scripts/w1_audit_export_material_shaders.py')" = '03f408f3e01c76310dd858e77c5b7584dec76cf8'
+          test "$(git hash-object 'scripts/gt_resource_register_contract.py')" = '04e0d8e6f89794247b6d4c0a8ebdd558b724f20a'
+          test "$(git hash-object 'scripts/w1_probe_engine_shader_redirects.py')" = 'e3b1f1700749ef2989683d43cf3e1b99db90cee7'
+          test "$(git hash-object 'scripts/probe_original_compute_containers.py')" = 'a80f85582732efe479981ea2efb8f634fa0a1bd3'
+          test "$(git hash-object 'scripts/probe_directx_shader_bridge.py')" = '558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69'
+          test "$(git hash-object 'scripts/restore_tmp_shaders.py')" = '2e7d4324320faf130559f4b23148fc0f4faa598c'
+          test "$(git hash-object 'scripts/w1_probe_original_shader_links.py')" = '20d76334132c01b389168fe65fbdae2553694489'
+          test "$(git hash-object 'scripts/mesh_source_files.py')" = 'edcdd489151faf5aaa9f5d953248c881e96dbe3b'
+          test "$(git hash-object 'scripts/w1_verify_engine_export.py')" = '59b08b8d07498f5bc0b7aecf58591003db00e30c'
+          test "$(git hash-object 'scripts/w1_match_embedded_engine_shaders.py')" = '404938fa89cc5c1d9978f5da07676cb23321b0fb'
+          test "$(git hash-object 'android-port/Experiments/ExportLineage/RaftExportLineage.cs')" = '4b84a325bb1766583adb4ba6cfd9a23225f23bb9'
+          test "$(git hash-object 'android-port/Experiments/ExportLineage/Program.cs')" = 'aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d'
+          test "$(git hash-object 'android-port/Experiments/ExportLineage/ExportLineage.csproj')" = '7e3fd92ce4f1b093780266c619c46b7871513f66'
+          test "$(git hash-object 'clients/GT/sessions/20261202-depth-copy-evidence/receipt.json')" = '8fb46190a45a95f02db44bd393a9d924c70bf79b'
+          test "$(git hash-object 'tools/gt_depth_same_export/editor_admission.py')" = '1052c23f5e867cfee367ca8c7f1b310a7f892c77'
+          test "$(git hash-object 'tools/gt_depth_same_export/MipImportValidation.cs')" = '668f26cedea061a3349d61b344f7c1dcc8e05097'
+          test "$(git hash-object 'android-port/Editor/GTOriginalWaterPassImportProbe.cs')" = '39aa8ee2e1a053c5111ef978ad9ff2cdd997aba5'
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/private-editor.sh')" = '445200bdb79aa8f2c7c43e9416b386e4263e0e88'
+          test "$(git hash-object 'clients/GT/sessions/20261202-depth-copy-evidence/same-export-actual-47089107164.json')" = 'f215e7434000912b9c96a313fe761053e381fb09'
+          echo 'GT_DEPTH_EDITOR_CODE_PINS=36'
+          mkdir -m 700 "$RUNNER_TEMP/gt-depth-same-export-private" "$RUNNER_TEMP/gt-depth-same-export-safe"
+          python3 -m venv "$RUNNER_TEMP/gt-depth-same-export-py"
+          py="$RUNNER_TEMP/gt-depth-same-export-py/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.25.4 PyYAML==6.0.3
+          "$py" -B -m unittest discover -s tests -p test_w1_depth_install.py -v
+          "$py" -B -m unittest discover -s tests -p test_w1_depth_shaderlab.py -v
+          "$py" -B -m unittest discover -s tests -p test_w1_zip2_owners.py -v
+          "$py" -B -m unittest tools.gt_depth_same_export.audit.Controls -v
+          "$py" -B -m unittest tools.gt_depth_same_export.editor_admission.Controls -v
+          "$py" -B - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-depth-copy-evidence/same-export-actual-47089107164.json').read_text())
+          assert r['actual_run']==47089107164 and r['actual_conclusion']=='success'
+          assert r['result']['same_instance_trace_guid_matches'] is True
+          assert r['result']['rollback_verified'] is True and r['result']['shader_documents_observed']==96
+          assert r['result']['unity'] is False and r['full_dependency_closure_proven'] is False
+          PY
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain pinned public exporter source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Build same-instance trace host before original checkout
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          p="$RUNNER_TEMP/gt-depth-same-export-private"
+          python3 -B -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Install official translation tools before original checkout
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Read only the two previously authenticated original providers
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-depth-same-export-source
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+      - name: Authenticate original owners and reconstruct private wrapper
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-depth-same-export-private"
+          q="$RUNNER_TEMP/gt-depth-same-export-safe"
+          py="$RUNNER_TEMP/gt-depth-same-export-py/bin/python"
+          test "$(git -C .gt-depth-same-export-source hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          "$py" -B -m tools.gt_depth_same_export.audit stage --checkout .gt-depth-same-export-source --source "$p/source" --report "$q/source.json"
+          rc=0
+          timeout 600s "$py" -B -m scripts.w1_build_depth_wrapper --source "$p/source/Raft_Data" --out "$p/wrapper.json" --private-shader "$p/wrapper.shader" > "$p/wrapper.log" 2>&1 || rc=$?
+          printf '{"phase":"wrapper","exit_code":%s}\n' "$rc" > "$q/wrapper.json"
+          test "$rc" = 0
+      - name: Execute one reduced-context original export with fresh private trace
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-depth-same-export-private/trace.json
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-depth-same-export-private"
+          q="$RUNNER_TEMP/gt-depth-same-export-safe"
+          test ! -e "$p/export" && test ! -e "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          rc=0
+          timeout 540s dotnet "$p/compiled/ExportLineage.dll" "$p/source" "$p/export" > "$p/export.log" 2>&1 || rc=$?
+          printf '{"phase":"export","exit_code":%s}\n' "$rc" > "$q/export.json"
+          test "$rc" = 0
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+      - name: Admit exact same-instance shader and meta into private staging only
+        id: mip_stage
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-depth-same-export-private"
+          q="$RUNNER_TEMP/gt-depth-same-export-safe"
+          py="$RUNNER_TEMP/gt-depth-same-export-py/bin/python"
+          test ! -e gt-depth-editor-project && test ! -e gt-mip-import-private
+          "$py" -B -m tools.gt_depth_same_export.editor_admission prepare --source "$p/source" --project "$p/export/ExportedProject" --shader "$p/wrapper.shader" --summary "$p/wrapper.json" --trace "$p/trace.json" --backup "$p/backup" --private gt-mip-import-private --state "$p/editor-state.json" --run "$GT_MIP_RUN_ID" --report "$q/editor-stage.json"
+          mkdir -p gt-depth-editor-project/Assets/Editor gt-depth-editor-project/Packages gt-depth-editor-project/ProjectSettings
+          cp tools/gt_depth_same_export/MipImportValidation.cs android-port/Editor/GTOriginalWaterPassImportProbe.cs gt-depth-editor-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{}}' > gt-depth-editor-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-depth-editor-project/ProjectSettings/ProjectVersion.txt
+          test -z "$(find gt-depth-editor-project/Assets -name '*.shader' -o -name '*.shader.meta')"
+      - name: Import selected original shader under unchanged private editor log guard
+        id: mip_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-depth-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Independently verify Unity receipt and unchanged private source and export
+        if: always() && steps.mip_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-depth-editor-project gt-mip-import-private
+          p="$RUNNER_TEMP/gt-depth-same-export-private"
+          q="$RUNNER_TEMP/gt-depth-same-export-safe"
+          "$RUNNER_TEMP/gt-depth-same-export-py/bin/python" -B -m tools.gt_depth_same_export.editor_admission verify --source "$p/source" --project "$p/export/ExportedProject" --private gt-mip-import-private --state "$p/editor-state.json" --editor-project gt-depth-editor-project --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --report "$q/editor-result.json"
+      - name: Retain fixed aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-depth-isolated-unity-aggregate
+          path: ${{ runner.temp }}/gt-depth-same-export-safe/*.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean disposable original checkout private editor and export
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-depth-editor-project gt-mip-import-private
+          if test -d .gt-depth-same-export-source/.git; then rm -rf .gt-depth-same-export-source; fi
+          if test -d "$RUNNER_TEMP/gt-depth-same-export-private"; then rm -rf "$RUNNER_TEMP/gt-depth-same-export-private"; fi
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
