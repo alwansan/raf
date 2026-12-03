@@ -1,0 +1,138 @@
+name: GT G4 original Depth Copy managed callsite census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-depth-managed-census.yml
+permissions:
+  contents: read
+jobs:
+  depth-managed:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only pinned authored scanner and prior evidence
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_depth_managed/source.py
+            /tools/gt_depth_managed/Program.cs
+            /tools/gt_depth_managed/DepthManaged.csproj
+            /scripts/w1_stage_zip2_owners.py
+            /scripts/w1_depth_shaderlab.py
+            /clients/GT/sessions/20261202-depth-copy-evidence/isolated-unity-actual-47092078672.json
+            /docs/W1_DEPTH_SHADERLAB_RECONSTRUCTION_2026-11-03.json
+      - name: Authenticate exact code and evidence, run source-free Python controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_depth_managed/source.py)" = ff44eb791478187d34a2a51b616858befefe3e64
+          test "$(git hash-object tools/gt_depth_managed/Program.cs)" = 83d39e8b554e264255b859f940e1b5dad097bde3
+          test "$(git hash-object tools/gt_depth_managed/DepthManaged.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object scripts/w1_stage_zip2_owners.py)" = 9ae972de1b478ceda51f56cce33d6111a8c72229
+          test "$(git hash-object scripts/w1_depth_shaderlab.py)" = 10a6efbeea001607934973974182a3fe29a78429
+          test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/isolated-unity-actual-47092078672.json)" = 6f55a6161d66b1e659908e00100757d35fa01575
+          test "$(git hash-object docs/W1_DEPTH_SHADERLAB_RECONSTRUCTION_2026-11-03.json)" = a5fd5d34598be3ed973706a3ec063974fefde643
+          echo 'GT_DEPTH_MANAGED_PINS=7'
+          python3 -B -m unittest tools.gt_depth_managed.source.Controls -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("clients/GT/sessions/20261202-depth-copy-evidence/isolated-unity-actual-47092078672.json").read_text())
+          b=json.loads(Path("docs/W1_DEPTH_SHADERLAB_RECONSTRUCTION_2026-11-03.json").read_text())
+          assert a["actual_run"]==47092078672 and a["result"]["serialized_subshader_pass_counts"]==[6,3]
+          assert a["result"]["same_export_guid_verified"] is True and a["result"]["unity"] is True
+          assert a["result"]["all_passes_rendered"] is False
+          assert b["genuine_dynamic_render_state_references"]==27 and sum(s["textures_rebound"] for s in b["stages"])==15
+          PY
+          python3 -m venv "$RUNNER_TEMP/depth-managed-venv"
+          "$RUNNER_TEMP/depth-managed-venv/bin/python" -m pip install --disable-pip-version-check UnityPy==1.25.4 -q
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile scanner and execute authored typed and branch-entry controls before original checkout
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_depth_managed/DepthManaged.csproj -c Release --self-contained false -o "$RUNNER_TEMP/depth-managed-tool" > "$RUNNER_TEMP/depth-managed-build.log" 2>&1 || {
+            echo 'GT_DEPTH_MANAGED_COMPILE_INCONCLUSIVE'
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/depth-managed-tool/DepthManaged.dll" --selftest
+      - name: Checkout only one exact shader owner and one managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-depth-managed-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Authenticate source bytes, exact Shader object and private literal query
+        run: |
+          set -euo pipefail
+          umask 077
+          "$RUNNER_TEMP/depth-managed-venv/bin/python" -B -m tools.gt_depth_managed.source gt-depth-managed-zip2 "$RUNNER_TEMP/depth-managed-private"
+      - name: Observe static typed managed callsites without running original code
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/depth-managed-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/depth-managed-tool/DepthManaged.dll" gt-depth-managed-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll "$RUNNER_TEMP/depth-managed-private/query.json" "$RUNNER_TEMP/depth-managed-safe/census.json"
+      - name: Verify aggregate partitions and exact source rehash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/depth-managed-venv/bin/python" -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          from tools.gt_depth_managed.source import DLL_PIN,OWNER,DLL
+          from scripts.w1_stage_zip2_owners import PINS,fingerprint
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          assert fingerprint(tmp/"depth-managed-private"/"owner"/OWNER)==PINS[OWNER]
+          assert fingerprint(Path("gt-depth-managed-zip2")/"Raft"/DLL)==DLL_PIN
+          r=json.loads((tmp/"depth-managed-safe"/"census.json").read_text())
+          assert r["status"]=="PASS_DEPTH_MANAGED_STATIC_CENSUS"
+          assert 1000<r["methods"]<=100000 and 10000<r["instructions"]<=5000000
+          assert r["direct_literal_find_sites"]<=min(r["shader_name_literals"],r["typed_find_sites"])
+          assert len(r["literal_pass_buckets"])==len(r["linked_pass_buckets"])==8
+          assert sum(r["literal_pass_buckets"])+r["unknown_pass_sites"]==r["typed_four_arg_blit_sites"]
+          assert sum(r["linked_pass_buckets"])==r["linked_declared_material_field_literal_blit_sites"]
+          assert all(type(a) is int and type(b) is int and 0<=b<=a for a,b in zip(r["literal_pass_buckets"],r["linked_pass_buckets"]))
+          for key,bound in (("texture_name_stats",15),("fog_name_stats",27)):
+              a=r[key]
+              assert len(a)==6 and all(type(n) is int and n>=0 for n in a)
+              assert 0<a[0]<=bound and a[1]<=a[0] and a[1]<=a[2] and a[3]<=a[2]
+              assert a[4]<=a[2] and a[5]<=a[2]
+          assert r["static_adjacency_only"] is True
+          for key in ("actual_runtime_binding_verified","heap_identity_verified","subshader_selection_verified","all_passes_drawn","production_integration","unity","device","XAPK"):
+              assert r[key] is False
+          print("GT_DEPTH_MANAGED_SOURCE_REHASH_AND_PARTITIONS_PASS")
+          PY
+      - name: Remove original and private inputs before publication
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-depth-managed-zip2 "$RUNNER_TEMP/depth-managed-private" "$RUNNER_TEMP/depth-managed-tool" "$RUNNER_TEMP/depth-managed-venv"
+          rm -f -- "$RUNNER_TEMP/depth-managed-build.log"
+      - name: Retain fixed aggregate counts only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-depth-managed-census
+          path: ${{ runner.temp }}/depth-managed-safe/census.json
+          if-no-files-found: error
+          retention-days: 14
