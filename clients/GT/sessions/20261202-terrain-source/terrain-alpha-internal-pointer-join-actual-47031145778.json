@@ -1,0 +1,105 @@
+{
+  "status": "OBSERVED_TERRAIN_INTERNAL_POINTER_SOURCE_JOIN",
+  "head": "cd27d5d0147da909e1b40cf8b43d1d1dbdaba29c",
+  "run": 47031145778,
+  "job": 143996023935,
+  "conclusion": "success",
+  "plan_run": 47031145603,
+  "runner_run": 47031145573,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 106,
+  "public_reference_pins_verified": 17,
+  "retained_controls_passed": 87,
+  "new_controls_passed": 11,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978953,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_root_field_count": 1,
+    "distinct_structural_path_count": 1,
+    "editor_started": false,
+    "export_internal_guid_states": {
+      "engine_builtin_extra": 363
+    },
+    "full_dependency_closure_proven": false,
+    "joint_states": [
+      {
+        "export": "engine_builtin_extra",
+        "relation": "engine_name_and_path_id_equal_candidate",
+        "rows": 33,
+        "source": "engine_builtin_extra"
+      },
+      {
+        "export": "engine_builtin_extra",
+        "relation": "path_id_different",
+        "rows": 20,
+        "source": "local_shader_header"
+      },
+      {
+        "export": "engine_builtin_extra",
+        "relation": "path_id_different",
+        "rows": 310,
+        "source": "other_external"
+      }
+    ],
+    "ordered_alpha_local_links": 66,
+    "original_export_relation_states": {
+      "engine_name_and_path_id_equal_candidate": 33,
+      "path_id_different": 330
+    },
+    "original_same_path_states": {
+      "engine_builtin_extra": 33,
+      "local_shader_header": 20,
+      "other_external": 310
+    },
+    "original_terrain_links_loaded": false,
+    "per_document_internal_row_counts": {
+      "11": 33
+    },
+    "phase": "complete",
+    "production_integration": false,
+    "protected_export_files": 66,
+    "protected_export_rehash": true,
+    "public_internal_constants_observed": true,
+    "same_individual_broad_export_guids_proven": false,
+    "same_structural_path_set_all_documents": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_provider_identity_proven": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_INTERNAL_POINTER_SOURCE_JOIN",
+    "strict_acceptance_changed": false,
+    "strict_unproven_rows": 363,
+    "terrain_files": 33
+  },
+  "artifacts": [
+    {
+      "id": 15684067278,
+      "size_in_bytes": 1355,
+      "independently_downloaded": false
+    }
+  ],
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
