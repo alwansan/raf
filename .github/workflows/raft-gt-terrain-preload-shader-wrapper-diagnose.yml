@@ -336,8 +336,8 @@ jobs:
           test "$(git hash-object 'scripts/t3_dxbc_signature_contract.py')" = '02f674907abdabac323472bce733f151befda9fe'
           test "$(git hash-object 'scripts/probe_w2_fullgame_texture_colors.py')" = 'a0998a3c4a6f75f2b66245e88878057ee7326502'
           test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrappers-actual-47040933087.json')" = 'd64ce0c35dee987e61d3e89b56512db72fd10b4f'
-          test "$(git hash-object 'tools/gt_terrain_preload_shaders/wrapper_diagnose.py')" = '33731c97558423f43a07ffabe8e4ff1d9245c772'
-          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py')" = '89d92b14286a8e77bade392422c6f54261916a8b'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/wrapper_diagnose.py')" = '780ccc5c62c6b94351a8f5507220f3ecb1effd60'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py')" = '107a7c9b6f3c386f57f6d55ba906dcc104b444f1'
           echo 'GT_TERRAIN_WRAPPER_DIAGNOSE_CODE_PINS=158'
           mkdir "$RUNNER_TEMP/gt-terrain-preload-shader-wrapper-diagnose-private" "$RUNNER_TEMP/gt-terrain-preload-shader-wrapper-diagnose-safe"
           python3 -m venv "$RUNNER_TEMP/gt-terrain-preload-shader-wrapper-diagnose-python"

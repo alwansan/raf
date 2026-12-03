@@ -1,0 +1,46 @@
+{
+  "status": "PREPARED_PATH_CORRECTION_AFTER_INCONCLUSIVE_FIRST_FAILURE_DIAGNOSTIC",
+  "run": 47042148811,
+  "job": 144032896583,
+  "head_sha": "ef12f7c142f7011b3fdfb8d971b50f1647ec8877",
+  "conclusion": "failure",
+  "exit_code": 2,
+  "plan_run": 47042148679,
+  "runner_run": 47042148680,
+  "code_and_receipt_pins": 158,
+  "retained_controls_passed": 149,
+  "new_controls_passed": 12,
+  "artifact_metadata": {
+    "id": 15687484647,
+    "size_bytes": 486,
+    "downloaded": false
+  },
+  "observed": {
+    "status": "INCONCLUSIVE_TERRAIN_PRELOAD_SHADER_WRAPPER_FIRST_FAILURES",
+    "phase": "private_source_selection",
+    "diagnostic_complete": false,
+    "failure_category": "independent_pass_diagnostic_contract_unproven",
+    "verified_source_owners": 1,
+    "verified_source_bytes": 34888388,
+    "source_unchanged": true,
+    "actual_export": false,
+    "strict_acceptance_changed": false,
+    "original_terrain_links_loaded": false,
+    "full_dependency_closure_proven": false,
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "private_output_published": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  },
+  "static_defect": "Original checkout contains Raft/Raft_Data/sharedassets1.assets; diagnose used Raft_Data/sharedassets1.assets. Prior successful translation and wrapper readers use Raft/Raft_Data. Correct only the provider path and fail closed if absent; no fallback.",
+  "corrected_pins": {
+    "tools/gt_terrain_preload_shaders/wrapper_diagnose.py": "780ccc5c62c6b94351a8f5507220f3ecb1effd60",
+    "tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py": "107a7c9b6f3c386f57f6d55ba906dcc104b444f1",
+    ".github/workflows/raft-gt-terrain-preload-shader-wrapper-diagnose.yml": "4c027c6d1a432bba9926a71a51527dcf9c990183"
+  },
+  "new_controls_planned": 14,
+  "actual_after_correction_observed": false
+}

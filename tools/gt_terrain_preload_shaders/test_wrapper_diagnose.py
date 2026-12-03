@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from tools.gt_terrain_preload_shaders import wrapper_diagnose as d
 
 GOOD=(d.OK,"none",2,2)
@@ -7,6 +9,18 @@ def groups():
     return [([BAD]+[GOOD]*7,"pass_blocked",44)]+[([GOOD],"all_passes_candidate_compiled",0) for _ in range(9)]
 
 class Controls(unittest.TestCase):
+    def test_provider_path_matches_pinned_checkout(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            target=root/"Raft"/"Raft_Data"/d.seq.PROVIDER
+            target.parent.mkdir(parents=True);target.write_bytes(b"synthetic")
+            self.assertEqual(d.provider_path(root),target)
+    def test_provider_path_rejects_old_layout(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            decoy=root/"Raft_Data"/d.seq.PROVIDER
+            decoy.parent.mkdir(parents=True);decoy.write_bytes(b"synthetic")
+            with self.assertRaises(ValueError):d.provider_path(root)
     def test_known_reason(self):
         self.assertEqual(d.classify(ValueError("original_921_incompatible_shared_uniform_block")),"shared_buffer_span_or_struct")
     def test_unknown_private_exception(self):

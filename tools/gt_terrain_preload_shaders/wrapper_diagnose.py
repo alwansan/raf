@@ -197,6 +197,12 @@ def summarize(groups):
         passes_in_complete_candidates=weighted["all_passes_candidate_compiled"],
         no_admission_relaxation=True,shader_program_parity_proven=False)
 
+def provider_path(source):
+    # Match the authenticated checkout and the successful wrapper/translation readers.
+    path=source/"Raft"/"Raft_Data"/seq.PROVIDER
+    need(path.is_file())
+    return path
+
 def compare(args,q):
     import UnityPy
     counts,rows,catalog,_=retained()
@@ -206,7 +212,7 @@ def compare(args,q):
         q["phase"]="private_source_selection"
         codes={};trees=[];weights=Counter()
         with open(os.devnull,"w") as quiet,contextlib.redirect_stdout(quiet),contextlib.redirect_stderr(quiet):
-            env=UnityPy.load(str(args.source/"Raft_Data"/seq.PROVIDER))
+            env=UnityPy.load(str(provider_path(args.source)))
             anchor=r.local_anchor(seq.observe(env,seq.PROVIDER,catalog,counts[seq.PROVIDER]))
             need(len(anchor)==10)
             for ident in anchor:
