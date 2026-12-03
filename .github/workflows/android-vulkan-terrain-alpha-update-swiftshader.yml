@@ -1,0 +1,29 @@
+name: RAFT isolated Android terrain alpha update exact-binary SwiftShader comparison
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-terrain-alpha-update-swiftshader.yml'
+      - 'qa/vk_terrain_alpha_update_swiftshader.sh'
+      - 'qa/vk_terrain_alpha_update_swiftshader_validate.py'
+permissions:
+  contents: read
+jobs:
+  terrain-alpha-update-swiftshader:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare scoped update and rollback using identical executable
+        run: bash qa/vk_terrain_alpha_update_swiftshader.sh
+      - name: Upload synthetic diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-terrain-alpha-update-swiftshader-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
