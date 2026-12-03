@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_SOURCE_FREE_VULKAN_VALIDATOR_CANARIES",
+  "prior_actual_run": 47078503163,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-second-vector-actual-47078503163.json",
+  "prior_actual_receipt_blob": "9faf4becab4498b5217161d1deb26388f4b8541a",
+  "fixture": "clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py",
+  "fixture_blob": "310dfdf000006f95edfb0eab117735081ceef41b",
+  "workflow": ".github/workflows/raft-gt-source-free-vector-validation.yml",
+  "planned_mock_controls": 7,
+  "planned_real_pair_canaries": 8,
+  "planned_real_module_checks": 16,
+  "local_spirv_tools_available": false,
+  "local_tests_run": false,
+  "actual_observed": false,
+  "source_read": false,
+  "original_failure_cause_proven": false,
+  "strict_acceptance_changed": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "independent_restoration_review": {
+    "M2": "active: original water/foam/depth source bindings and pass integration",
+    "M3": "active: original compute/FFT kernel6 mapping",
+    "M4": "active: original dummy-dependent shader/material documents",
+    "next": "Review latest evidence on independent M2/M3/M4; select an unmeasured original-resource binding or integration gap without replaying blocked Shader48 trials."
+  }
+}

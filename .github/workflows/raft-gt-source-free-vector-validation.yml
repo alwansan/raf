@@ -1,0 +1,39 @@
+name: GT source-free Vulkan validation canaries (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-source-free-vector-validation.yml
+permissions:
+  contents: read
+jobs:
+  source-free-validator:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only synthetic fixture
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py
+      - name: Verify exact authored fixture and run mocked controls
+        run: |
+          set -eu
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py')" = '310dfdf000006f95edfb0eab117735081ceef41b'
+          python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py'
+      - name: Install official SPIR-V tools
+        run: |
+          set -eu
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends spirv-tools
+          dpkg-query -W spirv-tools
+      - name: Run actual synthetic Vulkan 1.1 canaries
+        run: python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py' --real
