@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_REGISTER_RETENTION",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-register-retention.yml",
+  "prior_run": 47051915108,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_final_descriptor_collisions": 3,
+  "code_and_receipt_pins": 182,
+  "retained_controls": 243,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/register_retention.py": "4357b2e0b6a2dd13f46a7074215a50a82f99fc7b",
+    "tools/gt_terrain_preload_shaders/test_register_retention.py": "5b14285a9ca50f6cea59b7d7132f36902eb02555",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json": "1c7500b7079be76c9e830cda280029c4024abd10"
+  },
+  "scope": "Preserve each original translated uniform register in exact stage-local HLSL declarations, rejecting duplicate names, registers and conflicting explicit assignments. Test affected-stage -Od then both-stage -Od. Strict Vulkan1.1, original offset/interface and exact original UBO register mapping checks; CPU only, no Unity admission or raw outputs.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
