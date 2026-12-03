@@ -1,0 +1,177 @@
+{
+  "run": 47229433822,
+  "commit": "4a4adf9f0d398437c673d8822f285581f2c5aa5b",
+  "conclusion": "success",
+  "scope": "authored same-name DXC shader generation ABA and intentional old pipeline bind",
+  "jobs": {
+    "lavapipe": 144692297982,
+    "swiftshader": 144692298427
+  },
+  "artifacts": [
+    {
+      "id": 15785723871,
+      "size": 31553,
+      "sha256": "80fa14f4962f24c04b3b065f491bf3fb8358719ee656952a074a45974f954a95"
+    },
+    {
+      "id": 15786146326,
+      "size": 31146,
+      "sha256": "8ab4d5987351c8d4d05c7cf7f55c47d341bd349b9a726f9fb907cd5e8f447f58"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_host_guest_elf_sha256": "9edb34b0c3c49b7d051422bf603a5afb848985d4428f69421be2b62bb31ec9a2",
+  "actual_structure": {
+    "base_sha256": "f9bcae2bdd8bcb2f6f60733acc401ef576d744e8f309b8780ec6aad0932476fd",
+    "catalog": [
+      [
+        "KernelA",
+        1
+      ],
+      [
+        "KernelB",
+        3
+      ]
+    ],
+    "constant_id": 17,
+    "new": 300,
+    "new_sha256": "a0b951f794dfe1cbeeac8035d9c7db6fdfea952622d891d7ca29a3dc29ecb183",
+    "old": 100,
+    "restored_sha256": "f9bcae2bdd8bcb2f6f60733acc401ef576d744e8f309b8780ec6aad0932476fd",
+    "routes": {
+      "KernelA": {
+        "local_size": [
+          4,
+          1,
+          1
+        ],
+        "read_binding": 0,
+        "read_var": 6,
+        "write_binding": 1,
+        "write_var": 8
+      },
+      "KernelB": {
+        "local_size": [
+          8,
+          1,
+          1
+        ],
+        "read_binding": 0,
+        "read_var": 9,
+        "write_binding": 3,
+        "write_var": 10
+      }
+    }
+  },
+  "per_backend": {
+    "dispatches": 6,
+    "words": 360,
+    "stale_dispatches": 1,
+    "stale_delta_words": 4,
+    "restored_words": 60,
+    "unchanged_kernel_words": 120,
+    "guard_words": 84
+  },
+  "independent_log_comparison": {
+    "rows": 36,
+    "words": 720,
+    "all_match_oracle": true,
+    "backend_parity": true
+  },
+  "actual_rows": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000001410000014b000001550000015faaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": 47229433955,
+  "two_pass": 47229433858,
+  "game": false,
+  "admission": false
+}
