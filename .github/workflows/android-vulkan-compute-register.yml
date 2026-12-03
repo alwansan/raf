@@ -1,4 +1,4 @@
-name: RAFT isolated Android feature-gated formatless storage image writes
+name: RAFT isolated Android compiler formatless storage texel buffers
 on:
   push:
     branches: ['qa/android-emulator']
@@ -28,15 +28,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate write-without-format capability, actual feature enablement and raw image parity
+      - name: Validate actual compiler flag and per-format storage texel buffer write support
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_register_guest_formatless_write.sh "$BACKEND"
+        run: bash qa/compute_register_guest_formatless_texel.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-register-formatless-write-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-register-formatless-texel-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error

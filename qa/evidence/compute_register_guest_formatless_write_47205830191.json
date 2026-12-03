@@ -1,0 +1,72 @@
+{
+  "run": 47205830191,
+  "commit": "42885e6b2d681150fedb1c66503f6978f4ec04eb",
+  "scope": "authored capability-gated formatless image writes actual Android",
+  "jobs": {
+    "swiftshader": 144609597203,
+    "lavapipe": 144609597887
+  },
+  "artifacts": [
+    {
+      "id": 15776045366,
+      "size": 35138,
+      "sha256": "5cd04704fdeb7879723d2bf67abee3e0150e3a022bd78653fb31bd756fe7c386"
+    },
+    {
+      "id": 15774329304,
+      "size": 35586,
+      "sha256": "cbd870c0d97d9a7e06b774c98303e563121370aeec21c0e7d085e1c254d9c73d"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "formatless_sha256": "d7e2ddc395bd9d9f0e1528d18142e93043c1bb42f796d2b48e5e7cdece421f83",
+  "format_operands": 1,
+  "added_write_capability": 1,
+  "added_read_capability": 0,
+  "inverse_exact": true,
+  "per_backend": {
+    "dispatches": 3,
+    "scalar_values": 384,
+    "historical_equal": 384,
+    "guard_bytes": 384,
+    "negative_validator_controls": 2,
+    "denied_dispatches": 0
+  },
+  "features_observed": {
+    "lavapipe": {
+      "read_without_format": 1,
+      "write_without_format": 1
+    },
+    "swiftshader": {
+      "read_without_format": 0,
+      "write_without_format": 1
+    }
+  },
+  "write_enabled_only_for_formatless": true,
+  "read_enabled": false,
+  "independent_log_comparison": {
+    "rows": 12,
+    "scalar_values": 768,
+    "cross_backend_equal": true,
+    "all_variants_equal": true
+  },
+  "actual_direct_rows": [
+    [
+      0,
+      "rgba32f",
+      "0000000000000000000000000000803f0000803f000000400000803f0000004000000040000080400000004000004040000040400000c040000040400000804000008040000080bf00004040000000000000a0400000803f000080400000803f0000c040000040400000a040000000400000e0400000a0400000c0400000404000000041000000c00000c040000080bf00001041000000000000e040000000000000204100000040000000410000803f0000304100008040000010410000004000004041000040c000001041000000c000005041000080bf00002041000080bf000060410000803f00003041000000000000704100004040000040410000803f"
+    ],
+    [
+      1,
+      "rgba16f",
+      "000000000000003c0040003c003c004200440040004000450046004200420047004400bc0040000000460000004200400048003c004400440049004000450046004800c0004400bc004900bc0045003c004a000000460042004b003c00470045004a00c2004600c0004b00c000470000004c00bc00480040804c000080480044"
+    ]
+  ],
+  "two_pass": 47205829978,
+  "smoke": {
+    "run": 47205830004,
+    "status_at_observation": "in_progress"
+  },
+  "game": false,
+  "admission": false
+}
