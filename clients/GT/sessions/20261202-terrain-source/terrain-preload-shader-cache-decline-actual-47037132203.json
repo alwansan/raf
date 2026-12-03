@@ -1,0 +1,90 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SCOPED_CACHE_DECLINE",
+  "head": "5171f48f76d689d89495e37fbf88e7af8ace5ade",
+  "run": 47037132203,
+  "job": 144016036414,
+  "conclusion": "success",
+  "plan_run": 47037132155,
+  "runner_run": 47037132087,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 116,
+  "public_reference_pins_verified": 17,
+  "retained_controls_passed": 109,
+  "new_controls_passed": 10,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 980557,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "all_330_targeted_rows_match_exportable_trace": true,
+    "decline_event_observations": 10,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_declined_cache_targets": 10,
+    "distinct_direct_shader_providers_present": 10,
+    "distinct_exportable_shader48_targets": 10,
+    "distinct_selected_targets": 10,
+    "distinct_shader_export_guids": 10,
+    "engine_cache_globally_disabled": false,
+    "engine_same_path_candidate_rows": 33,
+    "external_candidate_provider_identity_proven": false,
+    "full_dependency_closure_proven": false,
+    "imported_shader_subasset_identity_proven": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "production_integration": false,
+    "protected_export_files": 86,
+    "protected_export_rehash": true,
+    "scoped_export_pointer_recovery_observed": true,
+    "shader_program_parity_proven": false,
+    "shader_provider_states": {
+      "shader_file_meta_present_imported_id_unproven": 10
+    },
+    "source_preload_rows": 363,
+    "source_state_counts": {
+      "engine_builtin_extra": 33,
+      "local_shader_header": 20,
+      "other_external": 310
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SCOPED_CACHE_DECLINE",
+    "strict_acceptance_changed": false,
+    "strict_row_outcomes": {
+      "engine_same_path_candidate": 33,
+      "exact_new_shader_trace_tuple": 330
+    },
+    "terrain_documents": 33,
+    "unity": false,
+    "verified_source_owners": 32
+  },
+  "artifacts": [
+    {
+      "id": 15686861521,
+      "size_in_bytes": 1329,
+      "independently_downloaded": false
+    }
+  ],
+  "scope_conclusion": "Scoped original target retention restores 330 ordered export tuples with ten distinct ShaderImporter candidate files and metadata; no imported local ID, program parity, or original terrain load.",
+  "preload_persistence_blocker_retained": true,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
