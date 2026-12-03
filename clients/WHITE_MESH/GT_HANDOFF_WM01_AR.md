@@ -22,3 +22,6 @@
 
 ## تحديث Material الفعلي
 [47196678253](https://github.com/alwansan/raf/actions/runs/47196678253) SUCCESS، [إيصال](actual-47196678253.json): 583/583 Saved PPtrs+UV في 192 Material، A=0 B=583 A2=0، 542/542 API+UV ضمن 178 Material source-linked shader؛ 14 Material/41 slots shader unproved. لا shader binary أو full dependency أو runtime. لا تستنتج أن جميع white meshes صُححت داخل اللعبة.
+
+## تحديد عائق المسار البصري
+[47200226319](https://github.com/alwansan/raf/actions/runs/47200226319) SUCCESS census، [إيصال](actual-47200226319.json): 677 MeshRenderer ضمن ستة مشاهد، 672 inactive hierarchy +5 disabled، 0 active/candidate/geometry probes؛ الـ41 slot غير مثبتة shader تعود لـ14 Material builtin. لا تفعّل المجسمات المعطلة اصطناعياً على أنها gameplay. جولة لاحقة توسع source-only إلى 40 مشهداً و42 resource owners، وتفصل local template activity عن runtime.
