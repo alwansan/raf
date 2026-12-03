@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "run": 47145768517,
+  "commit": "5f113c0aab0476168e7d25ca19bee160dc7ae926",
+  "conclusion": "success",
+  "scope": "authored x86_64 Android Vulkan ordinary-window surface destruction and recreation in same Activity/PID",
+  "backends": {
+    "lavapipe": {
+      "job": 144393237505,
+      "pid": 4110,
+      "artifact": 15746936172,
+      "zip_bytes": 39019,
+      "zip_sha256": "569f5b057486755de44d00f62e2d1ac083cabf2d1ed60859a380433e5d6df4f3",
+      "png_hashes": [
+        "06226603fb5568e6ce220706db207a6c2521d0fbbde4d873b56dfb1eea69999d",
+        "8554adc37dea8fe576496fcc90d84e7b970aa008d4b0ffa078385f8fa7ea1582",
+        "06226603fb5568e6ce220706db207a6c2521d0fbbde4d873b56dfb1eea69999d",
+        "06226603fb5568e6ce220706db207a6c2521d0fbbde4d873b56dfb1eea69999d",
+        "8554adc37dea8fe576496fcc90d84e7b970aa008d4b0ffa078385f8fa7ea1582",
+        "06226603fb5568e6ce220706db207a6c2521d0fbbde4d873b56dfb1eea69999d"
+      ]
+    },
+    "swiftshader": {
+      "job": 144393237906,
+      "pid": 3722,
+      "artifact": 15746281218,
+      "zip_bytes": 37284,
+      "zip_sha256": "0b4af85392e4c3a245cec258a807a67bf7b89f99634b56b379dff24fe9dc3566",
+      "png_hashes": [
+        "aa68373274f0dd88272799cb89686053a65e3594b2aed241514bc010535da67e",
+        "e4d6f455c1805a9f3f6bee7da76e8d15975447b94550fcd23b0787c675461caa",
+        "aa68373274f0dd88272799cb89686053a65e3594b2aed241514bc010535da67e",
+        "aa68373274f0dd88272799cb89686053a65e3594b2aed241514bc010535da67e",
+        "e4d6f455c1805a9f3f6bee7da76e8d15975447b94550fcd23b0787c675461caa",
+        "aa68373274f0dd88272799cb89686053a65e3594b2aed241514bc010535da67e"
+      ]
+    }
+  },
+  "per_backend": {
+    "generations": 2,
+    "release": 1,
+    "draws": 6,
+    "presents": 6,
+    "touches": 4,
+    "marker_controls": 7,
+    "focus_checks": 12,
+    "points": 108,
+    "first_attempt_captures": 6,
+    "swapchain": {
+      "width": 320,
+      "height": 592,
+      "images": 4,
+      "format": 37,
+      "colorspace": 0,
+      "present": "FIFO",
+      "transform": 1,
+      "alpha": 8
+    },
+    "image_indices_by_generation": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "audit": {
+    "zip_size_sha256_crc_verified": true,
+    "unique_members_each": 47,
+    "independent_pngs": 12,
+    "independent_rgb_points": 216,
+    "max_rgb_code_error": 0,
+    "all_capture_json_equal": true,
+    "focus_records_checked": 24,
+    "background_focus_launcher_both": true,
+    "per_backend_identical_corresponding_pngs_across_generations": true,
+    "logged_native_and_shader_hashes_equal": true,
+    "native_binary_rehashed_from_archive": false,
+    "smoke_run": 47145768507,
+    "smoke_pass": 7,
+    "swapchain_image_reuse_within_generation": false,
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}

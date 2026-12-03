@@ -1,4 +1,4 @@
-name: RAFT isolated Android Vulkan surface lifecycle
+name: RAFT isolated Android Vulkan swapchain image reuse
 on:
   push:
     branches: ['qa/android-emulator']
@@ -7,9 +7,7 @@ on:
       - 'qa/present_probe.*'
       - 'qa/PresentManifest.xml'
       - 'qa/present/**'
-      - 'qa/present_lifecycle/**'
-      - 'qa/present_lifecycle.sh'
-      - 'qa/present_lifecycle_validate.py'
+      - 'qa/present_reuse*'
       - 'qa/present_validate.py'
       - 'qa/probe.vert'
       - 'qa/sdkmanager_retry.sh'
@@ -28,15 +26,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify Vulkan surface destruction and recreation across Home and resume
+      - name: Verify repeated actual swapchain image reuse with twelve distinct frames
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/present_lifecycle.sh "$BACKEND"
+        run: bash qa/present_reuse.sh "$BACKEND"
       - name: Upload authored diagnostics only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-surface-lifecycle-${{ matrix.backend }}
+          name: raft-vulkan-image-reuse-${{ matrix.backend }}
           path: evidence/
           retention-days: 7
           if-no-files-found: error
