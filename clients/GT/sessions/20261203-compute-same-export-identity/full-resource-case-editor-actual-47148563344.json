@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "PASS_FULL_EXPORT_CASE_SPELLING_ISOLATED_EDITOR_ABA",
+  "actual_run": 47148563344,
+  "actual_job": 144403302305,
+  "actual_head": "dd678a2cd09450cf19f69a4015f4c42f0f4f3fad",
+  "plan_run": 47148563006,
+  "runner_run": 47148563018,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 31,
+  "controls_passed": 24,
+  "original_source_files": 134,
+  "original_source_bytes": 7532909297,
+  "editor_processes_success": 2,
+  "independent_verifier_passed": true,
+  "private_cleanup_success": true,
+  "artifact": {
+    "id": 15747624297,
+    "bytes": 556,
+    "digest": "sha256:fe4d886665b6e857f593240d21fa9a2442a16d0f35a9982734e9ecfe0be7df92"
+  },
+  "aggregate": {
+    "XAPK": false,
+    "asset_meta_bytes_unchanged": 6,
+    "device": false,
+    "dispatch_executed": false,
+    "exact_source_key_loads": 6,
+    "exported_spelling_loads": 6,
+    "fresh_editor_cleanup_counts": [
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "full_dependency_closure": false,
+    "full_export_editor_import_verified": false,
+    "full_export_protected_directories": 669,
+    "full_export_protected_files": 41177,
+    "full_export_resource_pairs_relocated": 0,
+    "full_export_unchanged": true,
+    "isolated_editor_resource_resolution_verified": true,
+    "local_file_id_matches": 6,
+    "managed_candidate_subset_verified": false,
+    "original_game_resource_resolution_verified": false,
+    "original_pairs": 6,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "same_export_exact_identities": 9,
+    "same_export_guid_matches": 6,
+    "source_and_export_spelling_same_object": 6,
+    "source_rehash_verified": true,
+    "status": "PASS_FULL_EXPORT_CASE_SPELLING_ISOLATED_EDITOR_ABA",
+    "unity": true
+  }
+}

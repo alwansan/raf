@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_METADATA_AGGREGATE_GATE_CORRECTION",
+  "base_head": "0847c67ad3a2a54931d0c8b0b7f6e6cb68ffca5b",
+  "prior_partial_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/kernel-metadata-partial-47149549626.json",
+  "prior_run": 47149549626,
+  "workflow": ".github/workflows/raft-gt-nonfft-kernel-metadata.yml",
+  "workflow_blob": "6e6bac360e136508d1c32657842d292ca25d3d7d",
+  "scanner_unchanged": true,
+  "planned_pins": 13,
+  "planned_controls": 16,
+  "corrected_field": "fft_entries_not_replayed",
+  "strict_aggregate_checks_retained": true,
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

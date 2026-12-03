@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_NONFFT_REPEATED_KERNEL_METADATA_PARTIAL_GATE_KEYERROR",
+  "actual_run": 47149549626,
+  "actual_job": 144406874069,
+  "actual_head": "0847c67ad3a2a54931d0c8b0b7f6e6cb68ffca5b",
+  "plan_run": 47149549413,
+  "runner_run": 47149549287,
+  "conclusions": {
+    "actual": "failure",
+    "plan": "failure",
+    "runner": "success"
+  },
+  "pins_verified": 12,
+  "controls_passed": 16,
+  "source_scanner_success": true,
+  "aggregate_from_official_log": true,
+  "aggregate_partition_gate_passed": false,
+  "gate_failure": "KeyError: fft_entries_retained_not_replayed; emitted field is fft_entries_not_replayed",
+  "private_cleanup_success": true,
+  "artifact_published": false,
+  "observed": {
+    "XAPK": false,
+    "all_distinct_binaries": 4,
+    "all_distinct_workgroups": 4,
+    "conflicts": 4,
+    "device": false,
+    "entries": 22,
+    "fft_entries_not_replayed": 20,
+    "groups": 4,
+    "historical_objects_verified": 9,
+    "metadata_namespace_field_counts": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        28,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ]
+    ],
+    "metadata_namespace_group_counts": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ]
+    ],
+    "name_groups": 14,
+    "objects": 8,
+    "production": false,
+    "repeated_entries": 12,
+    "runtime_kernel_indices_verified": false,
+    "selector_semantics_verified": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_REPEATED_KERNEL_METADATA_CENSUS",
+    "unity": false
+  }
+}

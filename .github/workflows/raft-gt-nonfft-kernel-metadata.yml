@@ -33,6 +33,7 @@ jobs:
             /scripts/gt_nonfft_kernel_metadata.py
             /tests/test_gt_nonfft_kernel_metadata.py
             /clients/GT/sessions/20261203-nonfft-compute-translation/kernel-identity-actual-47143699793.json
+            /clients/GT/sessions/20261203-nonfft-compute-translation/kernel-metadata-partial-47149549626.json
             /clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json
             /clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json
       - name: Verify exact authored files and source-free controls
@@ -51,6 +52,7 @@ jobs:
           test "$(git hash-object scripts/gt_nonfft_kernel_metadata.py)" = 4ab691c66c5e9e22f6b87d7bbb2640b903a6af06
           test "$(git hash-object tests/test_gt_nonfft_kernel_metadata.py)" = 1be6674152ca69e11bcbbc8518cceb57a57f6f61
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/kernel-identity-actual-47143699793.json)" = a8345922fca934d56e1302165ad48efca35c5e76
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/kernel-metadata-partial-47149549626.json)" = f2511e23ffce67204b8222ddc5c19ca6e37e300a
           python3 -m unittest discover -s tests -p test_gt_nonfft_kernel_identity.py -v
           python3 -m unittest discover -s tests -p test_gt_nonfft_kernel_metadata.py -v
           python3 - <<'PY'
@@ -65,6 +67,10 @@ jobs:
           assert c["actual_run"]==47143699793 and c["conclusions"]["actual"]=="success" and c["private_cleanup_success"]
           assert c["observed"]["program_group_counts"]==[10,0,0,0,4] and c["observed"]["repeated_selector_group_counts"]==[4,0,0,0]
           assert c["observed"]["repeated_name_entries"]==12 and c["observed"]["same_selector_conflict_groups"]==4
+          d=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/kernel-metadata-partial-47149549626.json").read_text())
+          assert d["actual_run"]==47149549626 and d["source_scanner_success"] and d["private_cleanup_success"]
+          assert d["observed"]["fft_entries_not_replayed"]==20 and not d["aggregate_partition_gate_passed"]
+          assert d["observed"]["metadata_namespace_group_counts"]==[[0,0,4,0,0]]*4
           PY
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
       - name: Obtain the exact three original compute owners (not full graphics)
@@ -102,7 +108,7 @@ jobs:
           from pathlib import Path
           r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-nonfft-kernel-metadata/safe/result.json").read_text())
           assert r["status"]=="COMPLETE_NONFFT_REPEATED_KERNEL_METADATA_CENSUS"
-          assert [r[k] for k in ("source_owners","source_bytes","historical_objects_verified","fft_entries_retained_not_replayed","objects","entries","name_groups","groups","repeated_entries","conflicts")]==[3,236709884,9,20,8,22,14,4,12,4]
+          assert [r[k] for k in ("source_owners","source_bytes","historical_objects_verified","fft_entries_not_replayed","objects","entries","name_groups","groups","repeated_entries","conflicts")]==[3,236709884,9,20,8,22,14,4,12,4]
           assert all(type(r[k]) is int and 0<=r[k]<=4 for k in ("all_distinct_binaries","all_distinct_workgroups"))
           v,f=r["metadata_namespace_group_counts"],r["metadata_namespace_field_counts"]
           assert len(v)==len(f)==4
