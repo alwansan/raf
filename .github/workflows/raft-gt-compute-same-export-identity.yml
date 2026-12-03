@@ -115,7 +115,29 @@ jobs:
           p="$RUNNER_TEMP/gt-compute-identity"
           python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-identity-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
           test ! -e "$p/export" && test ! -e "$RAFT_PRIVATE_EXPORT_LINEAGE"
-          timeout 540s dotnet "$p/compiled/ExportLineage.dll" "$p/source" "$p/export" > "$p/export.log" 2>&1 || { echo GT_COMPUTE_EXPORT_INCONCLUSIVE; exit 2; }
+          # The generic ZIP2 stager creates destination/Raft/Raft_Data.
+          # The unchanged ExportLineage host expects its input/Raft_Data.
+          input="$p/source/Raft"
+          test -d "$input/Raft_Data" && test ! -L "$input" && test ! -L "$input/Raft_Data"
+          python3 - "$input/Raft_Data" "$p/stage.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          from scripts.gt_compute_typed_program_census import OWNERS
+          from scripts.gt_zip2_payloads import fingerprint
+          root=Path(sys.argv[1])
+          assert {p.name for p in root.iterdir()}==set(OWNERS)
+          assert all(fingerprint(root/name)==pin for name,pin in OWNERS.items())
+          assert json.loads(Path(sys.argv[2]).read_text())["original_bytes_verified"]==236709884
+          print("GT_COMPUTE_EXPORT_INPUT_LAYOUT_PASS owners=3 verified_bytes=236709884")
+          PY
+          rc=0
+          timeout 540s dotnet "$p/compiled/ExportLineage.dll" "$input" "$p/export" > "$p/export.log" 2>&1 || rc=$?
+          printf 'GT_COMPUTE_EXPORT_EXIT=%s\n' "$rc"
+          if test "$rc" != 0; then
+            echo GT_COMPUTE_EXPORT_INCONCLUSIVE
+            exit 2
+          fi
+          echo GT_COMPUTE_EXPORT_COMPLETED
           test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
           python3 -B -m scripts.gt_compute_same_export_identity "$p/source/Raft/Raft_Data" "$p/export/ExportedProject" "$p/trace.json" "$p/safe/result.json"
       - name: Verify fixed aggregate partitions
