@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Strict descriptor-map gate, isolated collision control and packed oracle."""
+import re,sys,json
+from pathlib import Path
+NAMES=["normal","vertex_first","vertex_second","fragment_first","fragment_second","both_second","all_alias","restored"]
+ROUTES=[[0,0,0,0],[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,1,0,1],[2,2,2,2],[0,0,0,0]]
+CLEAR=(9,13,17,21)
+REGS=((2,5),(3,7))
+OFFSETS=((16,48),(32,64))
+def require_unique(pairs):
+    if len(set(pairs))!=len(pairs):raise ValueError("descriptor_collision")
+def reflection(text,stage):
+    result=[]
+    for name,off in zip(("StageFirst","StageSecond"),OFFSETS[stage]):
+        blocks=re.findall(rf'OpName (%\S+) "{name}"',text)
+        assert len(blocks)==1,name
+        block=blocks[0]
+        assert re.search(rf"OpDecorate {re.escape(block)} Block\s*$",text,re.M)
+        t=re.search(rf"^\s*{re.escape(block)} = OpTypeStruct (%\S+)\s*$",text,re.M)
+        assert t
+        v=re.search(rf"^\s*{re.escape(t.group(1))} = OpTypeVector (%\S+) 4\s*$",text,re.M)
+        assert v and re.search(rf"^\s*{re.escape(v.group(1))} = OpTypeInt 32 0\s*$",text,re.M)
+        assert re.search(rf"OpMemberDecorate {re.escape(block)} 0 Offset {off}\s*$",text,re.M)
+        ptr=re.findall(rf"^\s*(%\S+) = OpTypePointer Uniform {re.escape(block)}\s*$",text,re.M)
+        assert len(ptr)==1
+        var=re.findall(rf"^\s*(%\S+) = OpVariable {re.escape(ptr[0])} Uniform\s*$",text,re.M)
+        assert len(var)==1
+        pair=[]
+        for kind in ("DescriptorSet","Binding"):
+            values=re.findall(rf"OpDecorate {re.escape(var[0])} {kind} (\d+)\s*$",text,re.M)
+            assert len(values)==1
+            pair.append(int(values[0]))
+        result.append((name,var[0],tuple(pair),off))
+    assert len(re.findall(r'OpVariable %\S+ Uniform\s*$',text,re.M))==2
+    require_unique([r[2] for r in result])
+    assert [r[2] for r in result]==[(0,b) for b in REGS[stage]]
+    return result
+def interface(text,stage):
+    kind=("Vertex","Fragment")[stage]
+    ep=re.findall(rf'^\s*OpEntryPoint {kind} %\S+ "main"([^\n]*)$',text,re.M)
+    assert len(ep)==1,"entrypoint"
+    entry=set(ep[0].split())
+    result={"Input":{},"Output":{}}
+    for var,loc in re.findall(r"OpDecorate (%\S+) Location (\d+)\s*$",text,re.M):
+        assert var in entry,"location_not_entrypoint"
+        m=re.search(rf"^\s*{re.escape(var)} = OpVariable (%\S+) (Input|Output)\s*$",text,re.M)
+        assert m,"location_storage"
+        ptr,storage=m.groups()
+        t=re.search(rf"^\s*{re.escape(ptr)} = OpTypePointer {storage} (%\S+)\s*$",text,re.M)
+        assert t,"location_pointer"
+        v=re.search(rf"^\s*{re.escape(t.group(1))} = OpTypeVector (%\S+) ([234])\s*$",text,re.M)
+        assert v and re.search(rf"^\s*{re.escape(v.group(1))} = OpTypeInt 32 0\s*$",text,re.M),"location_type"
+        flat=bool(re.search(rf"OpDecorate {re.escape(var)} Flat\s*$",text,re.M))
+        assert int(loc) not in result[storage],"duplicate_location"
+        result[storage][int(loc)]=(int(v.group(2)),flat)
+    return result
+def expected(stage,extra):
+    ins={0:(2,False)} if stage==0 else {0:(4,True)}
+    if extra:ins[3 if stage==0 else 4]=(4,False if stage==0 else True)
+    return ins
+def contract(text,stage,extra):
+    print(f"VTI_CHECK stage={stage} phase=register_offset",flush=True)
+    records=reflection(text,stage)
+    print(f"VTI_CHECK stage={stage} phase=interface",flush=True)
+    maps=interface(text,stage)
+    assert maps["Input"]==expected(stage,extra),("input_contract",stage,maps["Input"])
+    assert set(maps["Output"])=={0} and maps["Output"][0][0]==4,("output_contract",stage,maps["Output"])
+    return records,maps
+def layout(paths):
+    assert len(paths)==4
+    records=[];maps=[]
+    for i,p in enumerate(paths):
+        stage=i%2
+        print(f"VTI_PHASE variant={'retained' if i<2 else 'cleaned'} stage={stage} phase=reflection",flush=True)
+        r,m=contract(Path(p).read_text(),stage,i<2)
+        records.append([(a,c,d) for a,b,c,d in r]);maps.append(m)
+    for stage in range(2):
+        assert records[stage]==records[stage+2],"register_or_offset_drift"
+        assert maps[stage]["Output"]==maps[stage+2]["Output"],"output_drift"
+        assert maps[stage]["Input"][0]==maps[stage+2]["Input"][0],"input_drift"
+    require_unique([a[1] for stage in records[2:] for a in stage])
+    print("VTI_LAYOUT_PASS retained_extra=2 removed_extra=2 required_locations=4 unchanged_registers=4 unchanged_offsets=4")
+    try:contract(Path(paths[1]).read_text(),1,False)
+    except AssertionError as e:assert isinstance(e.args[0],tuple) and e.args[0][0]=="input_contract"
+    else:raise AssertionError("retained extra input admitted")
+    print("VTI_NEGATIVE_PASS host_only=1 retained_extra_rejected=1")
+def reference(mode,i):
+    x,y=i%8,i//8
+    if 7*(2*x+1)+8*(2*y+1)>=112:return CLEAR
+    st=x%2;a,b=ROUTES[mode][2*st:2*st+2]
+    def value(r,k):return 31-k if r==1 else k+1
+    return tuple(value(a,8*st+k)+32*value(b,8*st+4+k) for k in range(4))
+def validate(lines):
+    def exact(s):assert lines.count(s)==1,s
+    backend=[s for s in lines if s.startswith("VTI_BACKEND device=")]
+    assert len(backend)==1 and re.search("llvmpipe|lavapipe",backend[0],re.I) and not re.search("SwiftShader",backend[0],re.I)
+    exact("VTI_CAP color=RGBA32_UINT vertex=R16G16_UINT cb_range=80 registers=4 query=0 admitted=1")
+    rows={}
+    for line in lines:
+        if line.startswith("VTI_ROW "):
+            m=re.fullmatch(r"VTI_ROW mode=(\w+) i=(\d+) words=([0-9a-f]{32})",line)
+            assert m,line
+            name,i,raw=m.groups();key=(name,int(i));assert key not in rows
+            rows[key]=tuple(int(raw[j:j+8],16) for j in range(0,32,8))
+    assert len(rows)==512
+    baseline=[reference(0,i) for i in range(64)]
+    expected_fields=((0,0),(64,0),(0,64),(48,0),(0,36),(0,100),(0,0),(0,0))
+    for mode,name in enumerate(NAMES):
+        vals=[rows[name,i] for i in range(64)]
+        assert vals==[reference(mode,i) for i in range(64)]
+        visible=sum(v!=CLEAR for v in vals)
+        delta=[sum(v!=baseline[i] for i,v in enumerate(vals) if i%2==stage) for stage in range(2)]
+        route=ROUTES[mode]
+        assert visible==28 and delta==[16 if 1 in route[:2] else 0,12 if 1 in route[2:] else 0]
+        low=sum((a&31)!=(b&31) for v,w in zip(vals,baseline) for a,b in zip(v,w))
+        high=sum((a>>5)!=(b>>5) for v,w in zip(vals,baseline) for a,b in zip(v,w))
+        assert (low,high)==expected_fields[mode]
+        route_text=",".join(map(str,route))
+        exact(f"VTI_CASE name={name} routes={route_text} pixels=64 visible=28 vertex_delta={delta[0]} fragment_delta={delta[1]} bad=0 guard_bad=0 input_bad=0 restored_bad=0")
+        if mode>=6:assert vals==baseline
+    assert sum(s.startswith("VTI_CASE ") for s in lines)==8
+    exact("VTI_PASS cases=8 draws=8 pixels=512 exact_words=2048 vertex_pixels=128 fragment_pixels=96 restored=64 output_guard_bytes=256 cb_bytes=240 cb_tail_guards=96 descriptor_writes=32 registers=4")
+    return rows
+def compare(lines,ref):
+    assert ref["schema"]==1 and ref["run"]==47055843788 and ref["job"]==144078863955 and ref["commit"]=="f0141ef92d427e9c1e7f794fb3b78733df4f821d"
+    assert ref["hashes"]["vtr"]=="6669f230d9676f988705f93b25846a8fe300b15808a4f078b382bbde340abde3" and set(ref["rows"])==set(NAMES)
+    rows=validate(lines)
+    for mode,name in enumerate(NAMES):
+        raw=ref["rows"][name]
+        assert len(raw)==2048 and re.fullmatch(r"[0-9a-f]+",raw)
+        for i in range(64):
+            expected="".join(f"{w:08x}" for w in reference(mode,i))
+            actual="".join(f"{w:08x}" for w in rows[name,i])
+            assert raw[32*i:32*(i+1)]==expected==actual,(name,i)
+    print("VTI_COMPARISON "+json.dumps({"status":"EXACT","positions":512,"exact_words":2048,"reference_run":47055843788},sort_keys=True))
+if __name__=="__main__":
+    if sys.argv[1]=="layout":layout(sys.argv[2:])
+    else:
+        compare(Path(sys.argv[1]).read_text().splitlines(),json.loads(Path(sys.argv[2]).read_text()))
