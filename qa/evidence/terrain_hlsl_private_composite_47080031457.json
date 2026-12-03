@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "run": 47080031457,
+  "job": 144161240343,
+  "commit": "dcc9a27cd8f8fe1092573fc56359cc3ac01d65d1",
+  "authored": true,
+  "cpu_only": true,
+  "guest_executed": false,
+  "game": false,
+  "semantic_equivalence": false,
+  "counts": {
+    "dead_variables_dead_strict": 2,
+    "eligible_unused_stale": 2,
+    "guest_executed": false,
+    "live_controls_retained": 2,
+    "official_dead_strict": 0,
+    "official_stale_rejected": 2,
+    "proof_dead_strict": 2
+  },
+  "results": [
+    {
+      "eligible_unused_stale": true,
+      "mode": "dead",
+      "official": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 0,
+          "other_boundaries": {},
+          "stores": {
+            "Output": 2
+          },
+          "variables": {
+            "Input": 2,
+            "Output": 2,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": null,
+        "sha256": "a6c3ab809d89650c32f69af7edd57a995ced4065dda83b1ef8a059ce88610dc2",
+        "stale_locations": [
+          {
+            "location": 3,
+            "nonmetadata_uses": {},
+            "storage": "Input"
+          }
+        ],
+        "status": "rejected_location_not_entrypoint",
+        "strict_interface": false
+      },
+      "official_dead_variables": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 0,
+          "other_boundaries": {},
+          "stores": {
+            "Output": 2
+          },
+          "variables": {
+            "Input": 1,
+            "Output": 2,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": false,
+        "sha256": "dd29b8b06a577d312a00d074268f4bcd3ecab83fa801bba21f69232ed1d7269c",
+        "stale_locations": [],
+        "status": "strict",
+        "strict_interface": true
+      },
+      "promoted_sha256": "24938438ddbec04b55e3c575fe901f4af3c0b912731cbbd6cd7b85265fa03965",
+      "proof": {
+        "accepted": true,
+        "fold": {
+          "extracted_indices": [
+            0
+          ],
+          "location": 3,
+          "member_count": 2,
+          "typed_extracts": 1,
+          "unused_member_index": 1
+        },
+        "sha256": "31db2685f1876bddcd08e5dba9af8dd2cd94c07aa7687c849baf8ba4a477ab2b",
+        "zero_use_guard": {
+          "dead_loads": 1,
+          "definitions": 1,
+          "entrypoint_refs": 1,
+          "live_loads": 0,
+          "location": 3,
+          "metadata": 2,
+          "unknown": 0
+        }
+      },
+      "stage": "vert"
+    },
+    {
+      "eligible_unused_stale": false,
+      "mode": "live",
+      "official": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 1,
+          "other_boundaries": {
+            "OpIAdd": 1
+          },
+          "stores": {
+            "Output": 2
+          },
+          "variables": {
+            "Input": 2,
+            "Output": 2,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": true,
+        "sha256": "dcbadc7fcb28d8ef20245e4192a960cf799a368c0f239a2dd9db62195d9971df",
+        "stale_locations": [],
+        "status": "retained",
+        "strict_interface": false
+      },
+      "official_dead_variables": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 1,
+          "other_boundaries": {
+            "OpIAdd": 1
+          },
+          "stores": {
+            "Output": 2
+          },
+          "variables": {
+            "Input": 2,
+            "Output": 2,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": true,
+        "sha256": "dcbadc7fcb28d8ef20245e4192a960cf799a368c0f239a2dd9db62195d9971df",
+        "stale_locations": [],
+        "status": "retained",
+        "strict_interface": false
+      },
+      "promoted_sha256": "b81c74af194096e2bc167d4908fb12e8c605dfd68542307ad1dfccecef52fdb1",
+      "proof": {
+        "accepted": false,
+        "reason": "extra_member_extracted",
+        "rejection": "AssertionError"
+      },
+      "stage": "vert"
+    },
+    {
+      "eligible_unused_stale": true,
+      "mode": "dead",
+      "official": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 0,
+          "other_boundaries": {},
+          "stores": {
+            "Output": 1
+          },
+          "variables": {
+            "Input": 3,
+            "Output": 1,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": null,
+        "sha256": "58f8d6c2c694028c3d70a642aeec3dac8db8981ccf5d3a323e086d7bca6ca2d2",
+        "stale_locations": [
+          {
+            "location": 4,
+            "nonmetadata_uses": {},
+            "storage": "Input"
+          }
+        ],
+        "status": "rejected_location_not_entrypoint",
+        "strict_interface": false
+      },
+      "official_dead_variables": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 0,
+          "other_boundaries": {},
+          "stores": {
+            "Output": 1
+          },
+          "variables": {
+            "Input": 2,
+            "Output": 1,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": false,
+        "sha256": "93138fc75d864fb3b2613c0a74385718ac8edf3cf496eccee91f525631bef10e",
+        "stale_locations": [],
+        "status": "strict",
+        "strict_interface": true
+      },
+      "promoted_sha256": "03d7522619144efa849967ae69841fe7c7162ae89ff4017efd1c400d98bdb83d",
+      "proof": {
+        "accepted": true,
+        "fold": {
+          "extracted_indices": [
+            0,
+            1
+          ],
+          "location": 4,
+          "member_count": 3,
+          "typed_extracts": 2,
+          "unused_member_index": 2
+        },
+        "sha256": "52aca2ca167b8df735898bf8f82fe5e95fe63edd3f6d7269e00b6acbe8ba0175",
+        "zero_use_guard": {
+          "dead_loads": 1,
+          "definitions": 1,
+          "entrypoint_refs": 1,
+          "live_loads": 0,
+          "location": 4,
+          "metadata": 3,
+          "unknown": 0
+        }
+      },
+      "stage": "frag"
+    },
+    {
+      "eligible_unused_stale": false,
+      "mode": "live",
+      "official": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 1,
+          "other_boundaries": {
+            "OpIAdd": 1
+          },
+          "stores": {
+            "Output": 1
+          },
+          "variables": {
+            "Input": 3,
+            "Output": 1,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": true,
+        "sha256": "82b39718f893501fb42a5880423c1e9f7130c52a3380cd0c433ec14ad25c956a",
+        "stale_locations": [],
+        "status": "retained",
+        "strict_interface": false
+      },
+      "official_dead_variables": {
+        "census": {
+          "bounded": false,
+          "composite_store_roots": {},
+          "extra_loads": 1,
+          "other_boundaries": {
+            "OpIAdd": 1
+          },
+          "stores": {
+            "Output": 1
+          },
+          "variables": {
+            "Input": 3,
+            "Output": 1,
+            "Uniform": 2
+          }
+        },
+        "extra_retained": true,
+        "sha256": "82b39718f893501fb42a5880423c1e9f7130c52a3380cd0c433ec14ad25c956a",
+        "stale_locations": [],
+        "status": "retained",
+        "strict_interface": false
+      },
+      "promoted_sha256": "7e2a91420a23c218b2b3bf5d50af4739703ab807a9759022d7702f9720901965",
+      "proof": {
+        "accepted": false,
+        "reason": "extra_member_extracted",
+        "rejection": "AssertionError"
+      },
+      "stage": "frag"
+    }
+  ],
+  "artifact": {
+    "id": 15704764151,
+    "digest": "b33ee48cfa5f9e699bac9cc9bc8fc0806d8fc5e54b61f730b48ee8d333fb83c7",
+    "zip_opened": false
+  },
+  "audit": {
+    "exact_prior_binaries": 12,
+    "observer_controls": 4,
+    "prune_controls": 9,
+    "fold_controls": 9,
+    "dead_strict_official": 2,
+    "dead_strict_proof": 2,
+    "live_retained": 2,
+    "live_proof_rejected": 2,
+    "live_official_binary_unchanged": 2,
+    "raw_disassembly_independently_opened": false
+  }
+}
