@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE",
+  "actual_run": 47202227317,
+  "actual_job": 144596686613,
+  "actual_head": "36d66ac1cf63480972cfd7e86860971f780d61b7",
+  "plan_run": 47202227217,
+  "runner_run": 47202227237,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 41,
+  "controls_passed": 80,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15771134097,
+    "bytes": 852,
+    "digest": "sha256:92bc2c12cbd99b0b9e2aee6e9c810803297a52cb5c313da1441936a2082332ca"
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "descriptor_class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture",
+      "UAV",
+      "sampler"
+    ],
+    "device": false,
+    "direct_roundtrip_layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "drift_descriptor_outcomes": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "entry_outcomes": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        14,
+        0,
+        0
+      ]
+    ],
+    "fft_entries_not_replayed": 20,
+    "format_only_reversible_candidate_verified": true,
+    "format_transitions": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "invalid_container_rejected": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_image_category_order": [
+      "not_image_both",
+      "exact_concrete_format",
+      "exact_unknown_format",
+      "format_only_drift",
+      "shape_only_drift",
+      "shape_and_format_drift",
+      "image_presence_drift",
+      "unsupported"
+    ],
+    "original_image_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "original_runtime_image_format_verified": false,
+    "outcome_order": [
+      "already_exact",
+      "shared_type_conflict",
+      "unsafe_type_scope",
+      "validator_rejected",
+      "reflection_or_workgroup_rejected",
+      "format_only_candidate_exact"
+    ],
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE",
+    "transition_order": [
+      "unknown_to_concrete",
+      "concrete_to_unknown",
+      "concrete_to_concrete"
+    ],
+    "unity": false,
+    "validated_format_words_changed": [
+      0,
+      0
+    ]
+  },
+  "interpretation": "8/22 already exact; all 14 format-only changed candidates rejected by Vulkan validator. All 22 drift rows (6 SRV buffer, 16 UAV) transition from direct Unknown to roundtrip concrete, so reverting roundtrip to Unknown alone admitted zero programs. Raw validator reason was not captured. Historical 20/22 isolated Unity observations remain separate."
+}

@@ -1,0 +1,286 @@
+name: GT G4 nonFFT reference formatless capabilities A/B (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-nonfft-image-format-capability-ab.yml
+permissions:
+  contents: read
+jobs:
+  nonfft-image-format-capability-ab:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_nonfft_compute_translation.py
+            /scripts/gt_nonfft_resource_names.py
+            /scripts/gt_nonfft_resource_index_fields.py
+            /scripts/gt_nonfft_dxbc_descriptor_scan.c
+            /scripts/gt_nonfft_dxbc_descriptors.py
+            /scripts/gt_nonfft_texture_samplers.py
+            /scripts/gt_nonfft_explicit_binding_compile.c
+            /scripts/gt_nonfft_explicit_bindings.py
+            /scripts/gt_nonfft_constant_buffer_layout.py
+            /scripts/gt_nonfft_dxbc_cb_extent.py
+            /scripts/gt_nonfft_image_type_format.py
+            /scripts/gt_nonfft_image_format_restore.py
+            /scripts/gt_nonfft_image_format_capability_ab.py
+            /tests/test_gt_nonfft_image_format_capability_ab.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/image-format-restore-actual-47202227317.json
+            /tests/test_gt_nonfft_image_format_restore.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/image-type-format-actual-47198702070.json
+            /tests/test_gt_nonfft_image_type_format.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json
+            /clients/GT/sessions/20261203-nonfft-compute-translation/auto-register-ab-actual-47196937486.json
+            /tests/test_gt_nonfft_dxbc_cb_extent.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/constant-buffer-layout-actual-47193324917.json
+            /tests/test_gt_nonfft_constant_buffer_layout.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/explicit-bindings-actual-47168989443.json
+            /clients/GT/sessions/20261203-nonfft-compute-translation/original-register-ab-actual-47191515445.json
+            /scripts/gt_nonfft_singleton_editor.py
+            /tests/test_gt_nonfft_explicit_bindings.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/texture-samplers-actual-47167043200.json
+            /tests/test_gt_nonfft_texture_samplers.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-descriptors-actual-47165213865.json
+            /tests/test_gt_nonfft_dxbc_descriptors.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/resource-index-fields-actual-47163376220.json
+            /tests/test_gt_nonfft_resource_index_fields.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json
+            /tests/test_gt_nonfft_resource_names.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/run_original_dxbc_translation_probe.py
+            /tests/test_gt_nonfft_compute_translation.py
+            /clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json
+      - name: Require prior exact program joins, diagnostic receipt and pinned authored files
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_nonfft_compute_translation.py)" = e43088e5bc4c36822e0183ae612fe4cc7d907894
+          test "$(git hash-object tests/test_gt_nonfft_compute_translation.py)" = 9d9d7f55831e5029e45cf4d219b64e039f67bb1f
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/run_original_dxbc_translation_probe.py)" = 8640f32ab2835b542f70fc7e583096db499ec127
+          test "$(git hash-object clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json)" = 08922411d7af95817c00483c92ba76105b53add5
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json").read_text())
+          assert r["actual_run"]==47104868363 and r["conclusions"]["actual"]=="success"
+          assert r["source_rehash_and_partitions_passed"] and r["private_cleanup_success"]
+          o=r["observed"]
+          assert [o[k] for k in ("historical_objects_verified","other_compiled_entries","typed_executable_entries","raw_executable_containers","digest_multiset_matches","typed_unmatched","raw_unmatched")]==[9,22,22,22,22,0,0]
+          assert o["program_classes"]==[22,0,0,0,0] and o["triplet_classes"]==[22,0,0,0]
+          PY
+          test "$(git hash-object scripts/gt_nonfft_resource_names.py)" = d21b18a3a637fb5a2d2b47638de3452ab94db3bb
+          test "$(git hash-object tests/test_gt_nonfft_resource_names.py)" = 870ad24840c78ed82c173ebedb7bfdb61ca87097
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json)" = 207f44f29141f210745622a2c7aabfdf032d23b7
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json").read_text())
+          assert r["actual_run"]==47159737024 and r["conclusions"]["actual"]=="success"
+          assert r["observed"]["exact_workgroup"]==3 and r["observed"]["nonexact_workgroup"]==1
+          assert not r["observed"]["compiler_diagnostic_isolation_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_compute_translation.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_resource_names.py -v
+          test "$(git hash-object scripts/gt_nonfft_resource_index_fields.py)" = 0a07f39920d2eae0b383d28d36c95c28b389c612
+          test "$(git hash-object tests/test_gt_nonfft_resource_index_fields.py)" = 45a9aef1280645535e1b934ba5b73e7e5433fbe6
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json)" = dc35e4a7bcd356deb74885f3d13117df4a3855ae
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json").read_text())
+          assert r["actual_run"]==47161384047 and r["conclusions"]["actual"]=="success"
+          assert r["private_cleanup_success"] and r["observed"]["source_rehash_verified"]
+          assert r["observed"]["structural_roundtrip_match"]==22
+          c=r["observed"]["name_category_counts"]
+          assert [[sum(row) for row in cohort] for cohort in c]==[[4,0,7,6,0],[12,6,18,20,0]]
+          assert all(sum(row[2:])==0 for cohort in c for row in cohort)
+          assert not r["observed"]["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_resource_index_fields.py -v
+          test "$(git hash-object scripts/gt_nonfft_dxbc_descriptor_scan.c)" = 5d273de18f750d781ebf93a2790368c5344cba97
+          test "$(git hash-object scripts/gt_nonfft_dxbc_descriptors.py)" = ca55958dfb9ce13024eb0db75122c9229c376fed
+          test "$(git hash-object tests/test_gt_nonfft_dxbc_descriptors.py)" = 56356b09937d5a64cb5ee992ee7f3d064eee096b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/resource-index-fields-actual-47163376220.json)" = 45626d23f80cfa861dc1914755ad757cd6fb43e5
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/resource-index-fields-actual-47163376220.json").read_text())
+          assert r["actual_run"]==47163376220 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"]
+          assert o["rdef_counts"]==[[4,0,0],[18,0,0]]
+          assert o["resource_rows"]==[[4,0,7,6,0],[12,6,18,20,0]]
+          for i,cohort in enumerate(o["resource_rows"]):
+              for j,n in enumerate(cohort):
+                  assert o["field_counts"][i][j][0]==[0,n,0,0,0]
+          assert not o["resource_register_mapping_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_dxbc_descriptors.py -v
+          test "$(git hash-object scripts/gt_nonfft_texture_samplers.py)" = c71aff478c11013a3f7fd9d5d77fe0c69e2aa434
+          test "$(git hash-object tests/test_gt_nonfft_texture_samplers.py)" = 6b7eeb4b86d27d1b251ca9be1749b515c48ac47f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-descriptors-actual-47165213865.json)" = e810fdfabcf1fc4efb73be7fd76803c25480eaea
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-descriptors-actual-47165213865.json").read_text())
+          assert r["actual_run"]==47165213865 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"]
+          assert o["scan_status_counts"]==[[4,0],[18,0]]
+          for i,n in enumerate([3,4]):
+              a,b=o["source_category_counts"][i],o["descriptor_category_counts"][i]
+              assert all(sum(row[1:])==0 for row in a)
+              assert all(sum(row[1:])==0 for j,row in enumerate(b) if j!=4)
+              assert b[4]==[0,0,n,0]
+          assert not o["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_texture_samplers.py -v
+          test "$(git hash-object scripts/gt_nonfft_explicit_binding_compile.c)" = 812bc3321719dd381a95bcad107a3deef01a6047
+          test "$(git hash-object scripts/gt_nonfft_explicit_bindings.py)" = 64da294c4109beb57d881bc6e2881ef509d07184
+          test "$(git hash-object tests/test_gt_nonfft_explicit_bindings.py)" = ca383a4d4be271f427b74a4a81f8a920fcb9f9cd
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/texture-samplers-actual-47167043200.json)" = 3cc011dba63a78ad697f29b42db35233310eecb1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/texture-samplers-actual-47167043200.json").read_text())
+          assert r["actual_run"]==47167043200 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"] and o["prior_declaration_gate_verified"]
+          assert [g[0] for g in o["forward_counts"]]==[[0,4,0,3,0,0],[0,14,0,4,0,0]]
+          assert [g[0] for g in o["reverse_counts"]]==[[0,3,0],[0,4,0]]
+          assert not o["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_explicit_bindings.py -v
+          test "$(git hash-object scripts/gt_nonfft_constant_buffer_layout.py)" = 46c354f92bd38e816d9f17e2b52b5e3a9adbfbd1
+          test "$(git hash-object tests/test_gt_nonfft_constant_buffer_layout.py)" = 1ac66e67f384843fa10ef15a8d76f433e85c2472
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/explicit-bindings-actual-47168989443.json)" = 4e60d225f1e7960a42fa7115a8e4f9e227effe5a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-register-ab-actual-47191515445.json)" = 31c26d5adb709e9cee48aec75ffae0dda6df8488
+          test "$(git hash-object scripts/gt_nonfft_singleton_editor.py)" = db2d76f7770170159424c4d6fcf6e6b19178186c
+          python3 -m unittest discover -s tests -p test_gt_nonfft_constant_buffer_layout.py -v
+          test "$(git hash-object scripts/gt_nonfft_dxbc_cb_extent.py)" = 2adfdda707cdf986927a401cd33b5a378c1524bc
+          test "$(git hash-object tests/test_gt_nonfft_dxbc_cb_extent.py)" = f833e25b84df5aed40bfddeb18605d44745070de
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/constant-buffer-layout-actual-47193324917.json)" = d575e3007aef7cd14b16bfd122f02c0a06daf34d
+          python3 -m unittest discover -s tests -p test_gt_nonfft_dxbc_cb_extent.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_type_format.py)" = 72b4b949ad8dcec1b8de687fc7e01c68b28e05e3
+          test "$(git hash-object tests/test_gt_nonfft_image_type_format.py)" = c068af954497f419a7a4aa373d35e63977ea5a3e
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json)" = d07e2bbbd70fbf82510f01427ad844c577c458ae
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/auto-register-ab-actual-47196937486.json)" = 325fff1ea8148ee7d0a0e5b838269add031f1113
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_type_format.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_format_restore.py)" = 9d260c98b38d5c2276c420c4e2401f145f36303a
+          test "$(git hash-object tests/test_gt_nonfft_image_format_restore.py)" = f3676f8672877e757bbb95477080ae4d32a12de3
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-type-format-actual-47198702070.json)" = 38a517085c8c5efb2e489f9e2f103bca01ede2a7
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_restore.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_format_capability_ab.py)" = 321f1841a45963824422f7ab404612941438002f
+          test "$(git hash-object tests/test_gt_nonfft_image_format_capability_ab.py)" = ec269d3db7e9d789e2a997ed90978f387725e836
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-format-restore-actual-47202227317.json)" = c703ac59fb0a05a294f493e0df78ff102fb0a2a4
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_capability_ab.py -v
+      - name: Install public DXBC scanner and pinned source reader before acquiring originals
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends libvkd3d-dev pkg-config gcc spirv-tools spirv-cross glslang-tools
+          dpkg-query -W libvkd3d-dev libvkd3d-shader1
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          cc -std=c11 -Wall -Wextra -Werror scripts/gt_nonfft_dxbc_descriptor_scan.c $(pkg-config --cflags --libs libvkd3d-shader) -o "$RUNNER_TEMP/gt-dxbc-descriptor-scan"
+          cc -std=c11 -Wall -Wextra -Werror scripts/gt_nonfft_explicit_binding_compile.c $(pkg-config --cflags --libs libvkd3d-shader) -o "$RUNNER_TEMP/gt-explicit-binding-compile"
+      - name: Obtain only original compute owners admitted by previous census
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-nonfft-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+      - name: Stage and compare format-only versus source-capability candidates privately
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-nonfft"
+          mkdir "$p" "$p/safe" "$p/scratch"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-nonfft-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_NONFFT_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
+          timeout 720s python3 -B -m scripts.gt_nonfft_image_format_capability_ab "$p/source/Raft/Raft_Data" "$RUNNER_TEMP/gt-dxbc-descriptor-scan" "$RUNNER_TEMP/gt-explicit-binding-compile" "$p/scratch" "$p/safe/result.json" "clients/GT/sessions/20261203-nonfft-compute-translation/image-format-restore-actual-47202227317.json"
+          test -z "$(ls -A "$p/scratch")"
+      - name: Independently verify capability diagnostic and A/B partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-nonfft/safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_NONFFT_IMAGE_FORMAT_CAPABILITY_AB"
+          assert [r[k] for k in ("source_owners","source_bytes","original_objects","nonfft_objects","fft_entries_not_replayed","nonfft_entries")]==[3,236709884,9,8,20,22]
+          assert r["cohort_entries"]==[4,18] and r["original_descriptors"]==[20,60]
+          assert r["constant_buffer_rows"]==[4,12] and r["direct_roundtrip_layout_counts"]==[[4,0,0,0,0],[12,0,0,0,0]]
+          assert r["entry_outcomes"]==[[4,0,0,0,0,0],[4,0,0,14,0,0]]
+          assert r["validated_format_words_changed"]==[0,0]
+          assert r["diagnostic_order"]==["valid","read_without_format","write_without_format","both_formatless","other","tool_error"]
+          assert r["retry_order"]==["not_applicable","no_reference_capability","validator_rejected","reflection_rejected","static_candidate_valid"]
+          assert r["capability_mask_order"]==["neither","read","write","both"]
+          def row(x,n):
+              assert len(x)==n and all(type(v) is int and v>=0 for v in x)
+          for i,n in enumerate((0,14)):
+              d=r["format_only_diagnostics"][i];row(d,6);assert sum(d)==n and d[0]==d[5]==0
+              for key in ("direct_capability_masks","roundtrip_capability_masks","added_capability_masks"):
+                  q=r[key][i];row(q,4);assert sum(q)==n
+              outcomes=r["capability_retry_outcomes"][i];row(outcomes,5)
+              assert outcomes[0]==4 and sum(outcomes)==n+4
+              assert outcomes[1]==r["added_capability_masks"][i][0]
+              rd=r["retry_diagnostics"][i];row(rd,6)
+              assert rd[5]==0 and sum(rd)==sum(outcomes[2:]) and rd[0]==sum(outcomes[3:])
+              assert sum(rd[1:5])==outcomes[2]
+              for cls in range(5):
+                  q=r["retry_drift_descriptor_outcomes"][i][cls];row(q,5)
+                  assert q[0]==0 and sum(q)==r["original_image_counts"][i][cls][3]
+                  assert all(q[j]==0 or outcomes[j]>0 for j in range(1,5))
+              assert sum(sum(x) for x in r["retry_drift_descriptor_outcomes"][i])==(22 if i else 0)
+          assert r["format_transitions"][1][1]==[6,0,0] and r["format_transitions"][1][3]==[16,0,0]
+          assert r["synthetic_calibration"] and r["source_rehash_verified"] and r["invalid_container_rejected"] and r["format_only_reversible_candidate_verified"]
+          assert all(r[k] is False for k in ("original_resource_bindings_verified","original_runtime_image_format_verified","semantic_or_numeric_parity","device_feature_support_verified","production","unity","device","XAPK"))
+          print("GT_NONFFT_IMAGE_FORMAT_CAPABILITY_AB_PARTITIONS_PASS")
+          PY
+      - name: Scrub original owners and private program outputs
+        if: always()
+        run: |
+          rm -rf -- gt-nonfft-zip2 "$RUNNER_TEMP/gt-nonfft/source" "$RUNNER_TEMP/gt-nonfft/scratch"
+          rm -f -- "$RUNNER_TEMP/gt-nonfft/stage.log" "$RUNNER_TEMP/gt-nonfft/stage.json" "$RUNNER_TEMP/gt-dxbc-descriptor-scan" "$RUNNER_TEMP/gt-explicit-binding-compile"
+      - name: Publish only fixed aggregate counts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-nonfft-image-format-capability-ab-aggregate
+          path: ${{ runner.temp }}/gt-nonfft/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
