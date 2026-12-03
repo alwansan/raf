@@ -74,12 +74,17 @@ def text_file(path,limit):
     if not path.is_file() or not 0<path.stat().st_size<=limit:raise ValueError("file_bound")
     return path.read_text(encoding="utf-8-sig")
 
-def trace_index(trace,names):
+def trace_index(trace,names,diagnostic=False):
     if not isinstance(trace,dict) or trace.get("schema_version")!=1 or not re.fullmatch(r"[0-9a-f]{32}",trace.get("export_instance","")):
         raise ValueError("trace_schema")
     rows=trace.get("objects")
     if not isinstance(rows,list) or len(rows)>100000:raise ValueError("trace_bound")
     indexed=defaultdict(list)
+    foreign=[]
+    all_guids=Counter()
+    owners={k[0] for k in names}
+    folded={(k[0].casefold(),k[1]) for k in names}
+    paths={k[1] for k in names}
     for row in rows:
         if not isinstance(row,dict):raise ValueError("trace_row")
         if row.get("class_id")!=72:continue
@@ -87,18 +92,31 @@ def trace_index(trace,names):
         if not isinstance(s,dict) or set(s)!={"owner","path_id"} or not isinstance(s["owner"],str) or type(s["path_id"]) is not int:
             raise ValueError("trace_source")
         key=(PurePosixPath(s["owner"].replace("\\","/")).name,s["path_id"])
+        g=raw_guid(row)
+        if g is not None:all_guids[g]+=1
         if key not in names:
-            code="unexpected_class72_path" if key[0] in {k[0] for k in names} else "unexpected_class72_owner"
-            raise ValueError(code)
+            code="unexpected_class72_path" if key[0] in owners else "unexpected_class72_owner"
+            if not diagnostic:raise ValueError(code)
+            # No alias is admitted, even if the case or path ID resembles
+            # a pinned original. Foreign rows are classified separately.
+            category=(0 if key[0] in owners else
+                      1 if (key[0].casefold(),key[1]) in folded else
+                      2 if key[1] in paths else 3)
+            foreign.append((key,row,category,g))
+            continue
         indexed[key].append(row)
-    return indexed
+    return indexed,foreign,all_guids
+
+def raw_guid(row):
+    p=row.get("export")
+    g=p.get("guid") if isinstance(p,dict) else None
+    return g.lower() if isinstance(g,str) and re.fullmatch("[0-9a-fA-F]{32}",g) and int(g,16)!=0 else None
 
 def target(row):
     p=row.get("export")
     if not isinstance(p,dict) or set(p)!={"file_id","guid","type"} or type(p["file_id"]) is not int or type(p["type"]) is not int or p["file_id"]!=7200000 or p["type"]!=2:
         return None
-    g=p["guid"]
-    return g.lower() if isinstance(g,str) and re.fullmatch("[0-9a-fA-F]{32}",g) and int(g,16)!=0 else None
+    return raw_guid(row)
 
 def metas(assets,selected):
     safe(assets)
@@ -132,10 +150,10 @@ def document(path,expected):
     if not isinstance(parsed,dict) or parsed.get("m_Name")!=expected:return CATEGORIES[9]
     return CATEGORIES[10]
 
-def audit(assets,trace,names):
+def audit(assets,trace,names,diagnostic=False):
     phase("trace_identity_index")
-    indexed=trace_index(trace,names)
-    phase("trace_identity_admitted")
+    indexed,foreign,all_guids=trace_index(trace,names,diagnostic)
+    phase("trace_identity_partitioned")
     prelim={};targets={}
     for k in names:
         rs=indexed[k]
@@ -146,7 +164,9 @@ def audit(assets,trace,names):
         guid=target(r)
         if guid is None:prelim[k]=CATEGORIES[3];continue
         targets[k]=guid
-    population=Counter(targets.values())
+    # Include every class72 row, even a nonexportable or malformed pointer
+    # with a parseable GUID. Never treat shared foreign GUIDs as unique.
+    population=all_guids
     phase("meta_guid_scan")
     meta=metas(assets,set(targets.values()))
     phase("meta_guid_scan_complete")
@@ -158,20 +178,39 @@ def audit(assets,trace,names):
         if len(paths)!=1:prelim[k]=CATEGORIES[6];continue
         prelim[k]=document(paths[0].with_suffix(""),names[k])
     if set(prelim)!=set(names):raise ValueError("partition")
-    return prelim
+    if not diagnostic:return prelim
+    categories=Counter(item[2] for item in foreign)
+    selected=set(targets.values())
+    extra={
+        "trace_class72_rows":sum(len(rows) for rows in indexed.values())+len(foreign),
+        "trace_expected_identity_rows":sum(len(rows) for rows in indexed.values()),
+        "trace_unadmitted_rows":len(foreign),
+        "unadmitted_identity_classes":[categories[i] for i in range(4)],
+        "unadmitted_distinct_identity_count":len({x[0] for x in foreign}),
+        "unadmitted_exportable_rows":sum(x[1].get("exportable") is True for x in foreign),
+        "unadmitted_type2_class72_pointer_rows":sum(target(x[1]) is not None for x in foreign),
+        "unadmitted_rows_sharing_candidate_guid":sum(x[3] in selected for x in foreign),
+        "candidate_guids_shared_with_unadmitted_rows":len({x[3] for x in foreign if x[3] in selected}),
+        "strict_trace_population_pass":not foreign,
+        "unadmitted_rows_accepted":False,
+        "migration_authorized":False,
+    }
+    if sum(extra["unadmitted_identity_classes"])!=len(foreign):raise ValueError("partition")
+    return prelim,extra
 
 def report(root,project,trace_path):
     names=source_names(root)
     phase("read_private_trace")
     trace=json.loads(text_file(trace_path,128*1024*1024))
-    results=audit(project/"Assets",trace,names)
+    results,trace_counts=audit(project/"Assets",trace,names,diagnostic=True)
     phase("source_rehash")
     for owner,pin in OWNERS.items():
         if fingerprint(root/owner)!=pin:raise ValueError("source_rehash")
     counts=Counter(results.values())
     other=Counter(v for k,v in results.items() if k!=FFT)
     if sum(counts.values())!=9 or sum(other.values())!=8:raise ValueError("report_partition")
-    return {"status":"COMPLETE_COMPUTE_SAME_EXPORT_IDENTITY_CENSUS","source_owners":3,
+    return {"status":"COMPLETE_COMPUTE_SAME_EXPORT_IDENTITY_DIAGNOSTIC","source_owners":3,
+        **trace_counts,
         "source_bytes":sum(x[0] for x in OWNERS.values()),"original_objects":9,
         "other_objects":8,"all_identity_categories":[counts[x] for x in CATEGORIES],
         "nonfft_identity_categories":[other[x] for x in CATEGORIES],

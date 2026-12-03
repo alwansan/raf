@@ -40,8 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
-          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = 2406d0a513bd7843956975f00502ba37f4a84e19
-          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = 75855bb00d40841be86419f96da4129caf97009c
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = 54c2cbd9810c4e98e7a407b34e79eb31fe7a85df
           test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
           test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
           test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
@@ -147,7 +147,15 @@ jobs:
           import json,os
           from pathlib import Path
           r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-compute-identity/safe/result.json").read_text())
-          assert r["status"]=="COMPLETE_COMPUTE_SAME_EXPORT_IDENTITY_CENSUS"
+          assert r["status"]=="COMPLETE_COMPUTE_SAME_EXPORT_IDENTITY_DIAGNOSTIC"
+          total,known,foreign=(r[k] for k in ("trace_class72_rows","trace_expected_identity_rows","trace_unadmitted_rows"))
+          classes=r["unadmitted_identity_classes"]
+          assert all(type(x) is int and x>=0 for x in [total,known,foreign]+classes)
+          assert total==known+foreign and len(classes)==4 and sum(classes)==foreign
+          assert all(type(r[k]) is int and 0<=r[k]<=foreign for k in ("unadmitted_distinct_identity_count","unadmitted_exportable_rows","unadmitted_type2_class72_pointer_rows","unadmitted_rows_sharing_candidate_guid","candidate_guids_shared_with_unadmitted_rows"))
+          assert r["candidate_guids_shared_with_unadmitted_rows"]<=r["unadmitted_rows_sharing_candidate_guid"]
+          assert r["strict_trace_population_pass"] is (foreign==0)
+          assert r["unadmitted_rows_accepted"] is False and r["migration_authorized"] is False
           assert [r[k] for k in ("source_owners","source_bytes","original_objects","other_objects")]==[3,236709884,9,8]
           a,b,f=r["all_identity_categories"],r["nonfft_identity_categories"],r["fft_identity_category"]
           assert len(a)==len(b)==11 and sum(a)==9 and sum(b)==8 and type(f) is int and 0<=f<11
