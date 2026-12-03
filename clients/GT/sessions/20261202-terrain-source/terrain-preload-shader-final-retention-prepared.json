@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_FINAL_RETENTION",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-final-retention.yml",
+  "prior_run": 47050652230,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_corrected_strict_named_offsets_passes": 3,
+  "prior_corrected_final_pair_failures": 3,
+  "code_and_receipt_pins": 179,
+  "retained_controls": 231,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/final_retention.py": "3ed6b3f185cb0780348422130e2526c89721d4dc",
+    "tools/gt_terrain_preload_shaders/test_final_retention.py": "dbf2090c61b51a7c46e5af279b078eeacce60553",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json": "1f5e3f6a70b14eb20e6f3ee2c21683aed9c888fa"
+  },
+  "scope": "Reidentify corrected strict named stage and full pair. Localize final failure with fixed compile/validate/reflection/offset/interface phases. Test only stage-local candidate: default, affected-stage -Od, both-stage -Od, both-stage --hlsl-offsets -Od. Stop on first strict original offset/interface and Vulkan1.1 success. No acceptance relaxation, raw outputs, Unity import, device, production admission or XAPK.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
