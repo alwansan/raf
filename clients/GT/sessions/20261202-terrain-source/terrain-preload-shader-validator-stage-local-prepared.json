@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_VALIDATOR_STAGE_LOCAL",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-validator-stage-local.yml",
+  "prior_run": 47046828559,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-layout-probe-actual-47046828559.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_named_other_validation_failures": 3,
+  "prior_declared_missing_combined_globals": 1,
+  "code_and_receipt_pins": 170,
+  "retained_controls": 195,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/validator_stage_local.py": "e9f30229c49bc751fcdbffae66ce9937536ee691",
+    "tools/gt_terrain_preload_shaders/test_validator_stage_local.py": "b4df3eaf2fe9ec1fac57e75ea05c5eabacf92311",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-layout-probe-actual-47046828559.json": "b76d3575d16fbe51af91b38145708fbc59450428"
+  },
+  "scope": "Classify the private first validator error header by fixed categories and aggregate existing numeric reflection profile for three named CB failures; no raw logs, names, indices or offsets. On the independently confirmed missing combined Globals pass only, try exact stage-local declarations selected by existing compile-stage macros and original explicit varying locations, with both entrypoints individually compiled, strict Vulkan1.1 validation, original offset and interface checks. CPU only; no ShaderLab admission or change to production.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
