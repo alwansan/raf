@@ -123,6 +123,8 @@ jobs:
           python3 -m unittest discover -s tests -p test_gt_nonfft_named_multi_editor.py -v
           python3 -m unittest discover -s tests -p test_gt_nonfft_sampler_name_ab.py -v
           python3 -m unittest discover -s tests -p test_gt_nonfft_sampler_diagnostic.py -v
+          # Fail before licensed editor/source acquisition if the CLI contract changes.
+          python3 -B -m scripts.gt_nonfft_sampler_diagnostic --help | grep -F -- '--prior_ab'
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -254,7 +256,7 @@ jobs:
           mkdir "$p" "$p/safe" "$p/scratch"
           python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-singleton-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_SINGLETON_SOURCE_INCONCLUSIVE; exit 2; }
           test ! -e gt-compute-editor-project && test ! -e gt-mip-import-private
-          python3 -B -m scripts.gt_nonfft_sampler_diagnostic prepare --root "$p/source/Raft/Raft_Data" --prior "clients/GT/sessions/20261203-nonfft-compute-translation/named-multi-editor-actual-47179493000.json" --prior-ab "clients/GT/sessions/20261203-nonfft-compute-translation/sampler-name-ab-actual-47182660735.json" --helper "$RUNNER_TEMP/gt-dxbc-descriptor-scan" --compiler "$RUNNER_TEMP/gt-explicit-binding-compile" --private gt-mip-import-private --state "$p/editor-state.json" --scratch "$p/scratch" --run "$GT_MIP_RUN_ID"
+          python3 -B -m scripts.gt_nonfft_sampler_diagnostic prepare --root "$p/source/Raft/Raft_Data" --prior "clients/GT/sessions/20261203-nonfft-compute-translation/named-multi-editor-actual-47179493000.json" --prior_ab "clients/GT/sessions/20261203-nonfft-compute-translation/sampler-name-ab-actual-47182660735.json" --helper "$RUNNER_TEMP/gt-dxbc-descriptor-scan" --compiler "$RUNNER_TEMP/gt-explicit-binding-compile" --private gt-mip-import-private --state "$p/editor-state.json" --scratch "$p/scratch" --run "$GT_MIP_RUN_ID"
           mkdir -p gt-compute-editor-project/Assets/Editor gt-compute-editor-project/Packages gt-compute-editor-project/ProjectSettings
           cp tools/gt_nonfft_sampler_diagnostic/MipImportValidation.cs gt-compute-editor-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{}}' > gt-compute-editor-project/Packages/manifest.json
