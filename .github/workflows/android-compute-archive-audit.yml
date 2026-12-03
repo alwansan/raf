@@ -1,0 +1,30 @@
+name: RAFT isolated compute archive provenance audit
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-compute-archive-audit.yml'
+      - 'qa/audit_compute_archives.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify prior authored archives without guest execution
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B qa/audit_compute_archives.py
+      - name: Upload aggregate audit only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-compute-archive-audit
+          path: evidence/compute-archive-audit.json
+          retention-days: 7
+          if-no-files-found: error
