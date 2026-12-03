@@ -1,0 +1,144 @@
+{
+  "status": "OBSERVED_BROAD_TERRAIN_PROVIDER_AND_UNKNOWN_CENSUS",
+  "head": "94d984480840f9b8b663146f2a0911a2001bd980",
+  "run": 47029661088,
+  "job": 143991092306,
+  "conclusion": "success",
+  "plan_run": 47029661085,
+  "runner_run": 47029661181,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 176,
+  "public_reference_pins_verified": 29,
+  "retained_detail_controls_passed": 119,
+  "retained_census_controls_passed": 12,
+  "new_controls_passed": 9,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_mip_export_parity_verified": false,
+    "detail_payload_verified": false,
+    "device": false,
+    "external_provider_identity_independently_proven": false,
+    "full_dependency_closure_proven": false,
+    "production_integration": false,
+    "status": "PASS_BOUNDED_DETAIL_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "texture_payload_verified": false,
+    "unity": false,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "verified_serialized_owners": 33
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "ordinary_png_image_setting_observed": true,
+    "ordinary_yaml_lightmap_setting_observed": true,
+    "private_trace_files_present": 3,
+    "settings_line_count": 1
+  },
+  "observed": {
+    "XAPK": false,
+    "cross_instance_individual_guid_equivalence_proven": false,
+    "detail_distinct_provider_states": {
+      "png_texture_importer": 13
+    },
+    "detail_source_target_trace_order_rejoined": true,
+    "detail_weighted_provider_states": {
+      "png_texture_importer": 196
+    },
+    "device": false,
+    "diagnostic_complete": true,
+    "direct_external_outcomes_by_family": {
+      "alpha": {},
+      "detail_prototype": {
+        "external3_file_meta_present_id_unproven": 196
+      },
+      "other": {},
+      "preload": {
+        "external3_file_meta_present_id_unproven": 196
+      },
+      "terrain_layers": {
+        "external2_anchor_terrain_layer": 206
+      }
+    },
+    "direct_external_pointer_rows": 598,
+    "distinct_direct_external_guids": 38,
+    "document_counts": {
+      "selected_alpha": 66,
+      "selected_terrain": 33
+    },
+    "editor_started": false,
+    "external3_imported_subasset_identity_proven": false,
+    "full_dependency_closure_proven": false,
+    "narrow_scope_missing_detail_preload_rows": 30,
+    "narrow_scope_unproven_rows": 363,
+    "ordered_alpha_local_links": 66,
+    "ordered_detail_prototype_pointer_states": {
+      "external_type3": 196
+    },
+    "ordered_preload_pointer_states": {
+      "external_type3": 196
+    },
+    "original_assets_staged_for_editor": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "pointer_counts_by_family": {
+      "alpha": {
+        "local_selected_alpha": 66
+      },
+      "detail_prototype": {
+        "external3": 196,
+        "null": 196
+      },
+      "other": {
+        "null": 330,
+        "unproven": 363
+      },
+      "preload": {
+        "external3": 196
+      },
+      "terrain_layers": {
+        "external2": 206
+      }
+    },
+    "production_integration": false,
+    "protected_export_files": 142,
+    "protected_export_rehash": true,
+    "serialized_export_inputs_verified_unchanged": 33,
+    "source_unchanged": true,
+    "status": "OBSERVED_BROAD_TERRAIN_PROVIDER_AND_UNKNOWN_CENSUS",
+    "terrain_files": 33,
+    "terrain_main_id_states": {
+      "terrain_main_id": 33
+    },
+    "unproven_pointer_family_counts": {
+      "other": 363
+    },
+    "unproven_pointer_location_counts": {
+      "other_field": 363
+    },
+    "unproven_pointer_reason_counts": {
+      "external_type0_unadmitted": 363
+    },
+    "unproven_rows": 363,
+    "verified_additional_chunks": 3,
+    "verified_serialized_bytes": 344782252,
+    "whole_file_shape_counts": {
+      "terrain_and_two_alpha_only": 33
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15683341880,
+      "size_in_bytes": 1610,
+      "independently_downloaded": false
+    }
+  ],
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
