@@ -37,3 +37,6 @@
 
 ## عائق source identity
 [47209183075](https://github.com/alwansan/raf/actions/runs/47209183075) failed exact GT source identity; [إيصال](actual-47209183075.json). لم يُستبدل shader. WM01 now independently recovers 58 programs/74 bindings/33 routes and builds fresh Android Vulkan bundle. لا نقل شهادة GT للشيدر المختلف.
+
+## الشيدر المختلف Android Vulkan PASS
+[47211273074](https://github.com/alwansan/raf/actions/runs/47211273074) SUCCESS؛ [إيصال](actual-47211273074.json): exact source key/name/raw تختلف عن GT؛ 58/58 programs،74/74 parameter records،66/66 offline entries، actual Android Vulkan bundle 33 VS/33 FS exact routes،4 passes/16 properties،0 compile errors/flag mismatches. No actual draw. WM01 next original C shader-only diagnostic ABA with preserved six texture slots; Linux editor Vulkan only, not Android gameplay.
