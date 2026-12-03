@@ -12,7 +12,41 @@ def expected(rev,mode,i):
     eye=9/(9-8*physical)
     gap=max(0,eye-1.125)
     return tuple(math.floor(max(0,min(1,x))*255+.5) for x in (raw,eye/9,gap/4,1-gap/1.5))
+def guest_reference(rev,mode,i):
+    # Mirror only the C reference arithmetic for checking its reported maximum.
+    # Keep expected() independent (rational projection) for numerical admission.
+    physical=(.25,.5,.75,.875)[i%4]
+    if mode=="decoy" or mode=="partial" and i%4>=2:physical=.125
+    if mode=="wrong_source":physical=1-physical
+    raw=1-physical if rev else physical
+    depth=1-raw if rev else raw
+    eye=1.0/(1.0-depth*(1.0-1.0/9.0))
+    gap=max(0.0,eye-1.125)
+    return tuple(math.floor(max(0,min(1,x))*255+.5) for x in (raw,eye/9.0,gap/4.0,1.0-gap/1.5))
+def maxima(rev,mode,vals):
+    independent=max(abs(a-b) for i,w in enumerate(vals) for a,b in zip(w,expected(rev,mode,i)))
+    guest=max(abs(a-b) for i,w in enumerate(vals) for a,b in zip(w,guest_reference(rev,mode,i)))
+    assert independent<=1 and guest<=1,"numeric_tolerance"
+    return independent,guest
+def selftest():
+    for rev in (0,1):
+        assert expected(rev,"direct",3)[1]==128
+        assert guest_reference(rev,"direct",3)[1]==127
+        rational=[expected(rev,"direct",i) for i in range(16)]
+        reciprocal=[guest_reference(rev,"direct",i) for i in range(16)]
+        assert maxima(rev,"direct",rational)==(0,1)
+        assert maxima(rev,"direct",reciprocal)==(1,0)
+        bad=[list(v) for v in rational]
+        bad[3][1]+=3
+        try:
+            maxima(rev,"direct",bad)
+        except AssertionError as exc:
+            assert str(exc)=="numeric_tolerance"
+        else:
+            raise AssertionError("accepted_out_of_tolerance")
+    print("VDCF_VALIDATOR_SELFTEST_PASS controls=10 tolerance=1",flush=True)
 def main(log):
+    selftest()
     lines=Path(log).read_text().splitlines()
     def exact(s):assert lines.count(s)==1,s
     backend=[x for x in lines if x.startswith("VDCF_BACKEND device=")]
@@ -38,9 +72,9 @@ def main(log):
                 exact(f"VDCF_COPY format={fmt} reversed={r} name={mode} width={width} height=4")
             for mode in CASES:
                 vals=[rows[fmt,r,mode,i] for i in range(16)]
-                maximum=max(abs(a-b) for i,w in enumerate(vals) for a,b in zip(w,expected(r,mode,i)))
-                assert maximum<=1
-                exact(f"VDCF_CASE format={fmt} reversed={r} name={mode} pixels=16 bad=0 guard_bad=0 max_error={maximum}")
+                independent,guest=maxima(r,mode,vals)
+                exact(f"VDCF_CASE format={fmt} reversed={r} name={mode} pixels=16 bad=0 guard_bad=0 max_error={guest}")
+                print(f"VDCF_ORACLE format={fmt} reversed={r} name={mode} rational_max={independent} guest_reference_max={guest}")
                 output[fmt][str(r)][mode]="".join(bytes(w).hex() for w in vals)
             counts=[]
             for mode in ("decoy","partial","wrong_source"):
