@@ -1,0 +1,29 @@
+{
+  "status": "AUTHORED_PUBLIC_COHORT_PASS_PRELOAD_SENTINEL_DIFFERENTIAL_PREPARED",
+  "starting_head": "5b39ea8c03e92304125228ab2f994e41e947a811",
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-cohort-editor-fixture-actual-47013685687.json",
+  "prior_run": 47013685687,
+  "prior_job": 143937691752,
+  "draft": {
+    "workflow": ".github/workflows/raft-gt-terrain-preload-sentinel.yml",
+    "planned_tests": 8,
+    "exact_pins": 6,
+    "terrains": 1,
+    "textures": 3,
+    "phases": [
+      "empty",
+      "matched",
+      "sentinel_first",
+      "sentinel_last",
+      "empty_restored"
+    ],
+    "saved_snapshots": 5,
+    "source_free": true
+  },
+  "decision": "No replay of six-chain A/B/A. Vary only the authored preload list with a distinct sentinel not in two prototype rows; compare AssetDatabase dependency census after direct YAML import, binary serialization and explicit reload; independently observe exact saved field presence, population, identities and order across all five phases. Dependency census does not prove in-memory field or runtime semantics. Use unchanged existing private guard/license/image. Actual original stage remains withheld until evidence admits a path.",
+  "original_source_read": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
