@@ -1,0 +1,110 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_VALIDATOR_STAGE_LOCAL",
+  "run": 47048111448,
+  "job": 144052854216,
+  "head_sha": "e4a08890e20e1f0f0638a7c3d4110aae3b3dcda1",
+  "conclusion": "success",
+  "plan_run": 47048111319,
+  "runner_run": 47048111340,
+  "code_and_receipt_pins": 170,
+  "retained_controls_passed": 195,
+  "new_controls_passed": 12,
+  "artifact_metadata": {
+    "id": 15690912995,
+    "size_bytes": 1127,
+    "downloaded": false
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "counterfactuals_admitted": 0,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_private_programs_staged": 27,
+    "full_dependency_closure_proven": false,
+    "independently_bound_stages": 28,
+    "independently_compiled_interface_checked_passes": 0,
+    "named_numeric_profile_totals": {
+      "compiled_array_element_counts_differ_original": 0,
+      "compiled_array_strides_differ_original": 0,
+      "compiled_member_offsets_differ_original": 0,
+      "compiled_member_offsets_match_original": 35,
+      "compiled_member_offsets_nonmonotonic": 0,
+      "compiled_members_matrix": 6,
+      "compiled_members_struct_or_array": 6,
+      "compiled_synthetic_padding_within_original_array_span": 12,
+      "compiled_synthetic_padding_within_original_struct_span": 0,
+      "original_source_buffers_checked": 15,
+      "validator_overlap_current_source_field": 0,
+      "validator_overlap_current_synthetic_padding": 0,
+      "validator_overlap_pair_reflection_matches": 0,
+      "validator_overlap_previous_source_field": 0,
+      "validator_overlap_previous_synthetic_padding": 0
+    },
+    "named_numeric_profiles_observed": 3,
+    "named_validator_header_categories": {
+      "member_overlap": 3
+    },
+    "no_admission_relaxation": true,
+    "original_pass_first_failure_categories": {
+      "constant_buffer_compile": 3,
+      "unknown_exception": 14
+    },
+    "original_pass_first_failure_phases": {
+      "pair_interface": 13,
+      "parameter_binding": 3,
+      "vertex_offsets": 1
+    },
+    "original_terrain_links_loaded": false,
+    "pass_phase_category_counts": [
+      {
+        "category": "unknown_exception",
+        "count": 13,
+        "phase": "pair_interface"
+      },
+      {
+        "category": "constant_buffer_compile",
+        "count": 3,
+        "phase": "parameter_binding"
+      },
+      {
+        "category": "unknown_exception",
+        "count": 1,
+        "phase": "vertex_offsets"
+      }
+    ],
+    "passes_in_complete_candidates": 0,
+    "phase": "complete",
+    "prior_first_failure_population_reproduced": true,
+    "private_output_published": false,
+    "private_scratch_removed": true,
+    "production_integration": false,
+    "shader_candidate_states": {
+      "pass_blocked": 10
+    },
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "source_authored_properties_serialized": 44,
+    "source_bound_candidates": 0,
+    "source_pass_weighted_shader_states": {
+      "pass_blocked": 17
+    },
+    "source_passes": 17,
+    "source_shader_documents": 10,
+    "source_unchanged": true,
+    "stage_local_counterfactual_states": {
+      "stage_local_strict_pair_pass": 1
+    },
+    "stage_local_strict_pair_passes": 1,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_VALIDATOR_STAGE_LOCAL",
+    "strict_acceptance_changed": false,
+    "unity": false,
+    "validated_entrypoints_before_first_failure": 26,
+    "validator_stage_local_population": {
+      "combined": 1,
+      "named": 3
+    },
+    "verified_source_bytes": 34888388,
+    "verified_source_owners": 1
+  }
+}

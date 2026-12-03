@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_PADDING_PAIR",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-padding-pair.yml",
+  "prior_run": 47048111448,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-validator-stage-local-actual-47048111448.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_named_overlap_failures": 3,
+  "prior_strict_stage_local_passes": 1,
+  "code_and_receipt_pins": 173,
+  "retained_controls": 207,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/padding_pair.py": "66b85261d6b9c8ae2957de46d7b3888ebd9e4eb3",
+    "tools/gt_terrain_preload_shaders/test_padding_pair.py": "108dd13ee599e4abcb5b229c6e5a04e07fa1ad19",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-validator-stage-local-actual-47048111448.json": "eec2e9dda3e80485c428b3838dbba2e972f10af3"
+  },
+  "scope": "For each named validator overlap failure, require per-stage positive synthetic padding within original array spans, no original reflected offset/stride/count drift, and existing strict source-read proof before attempting padding omission in private candidate. If exact offsets and Vulkan validation pass, re-bind full pair on fresh scratch, matching complete raw input and layout; require all original resource, stage, mesh, varying, offset and interface checks with explicit locations and stage-local declarations. Fixed categories only; no Unity import or production admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
