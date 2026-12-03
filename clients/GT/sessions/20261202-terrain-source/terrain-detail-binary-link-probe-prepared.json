@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_SYNTHETIC_BINARY_TERRAINDATA_PUBLIC_LINK_ABA",
+  "starting_head": "10a6afb97f33fba2237f855242e5350b443e8aa3",
+  "prior_probe": {
+    "run": 47006787500,
+    "job": 143913952338,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-editor-probe-actual-47006787500.json",
+    "observed": "two public texture identities; four fixed serialized property paths absent; strict UTF8 decode failure"
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-binary-link-probe.yml",
+    "blob": "f1f88d937f4bc7ce5d0927f672b788cc6c4458d0",
+    "authored_pins": 8,
+    "planned_validator_tests": 9,
+    "reader": "UnityPy==1.23.0",
+    "licensed_editor_route_unchanged": true
+  },
+  "fixture": {
+    "authored_terrain": 1,
+    "authored_png_textures": 2,
+    "selected_native_textures": 1,
+    "public_links_per_phase": 2,
+    "native_bc3_bytes": 112,
+    "native_mips": 4
+  },
+  "decision": "Use supported TerrainData.detailPrototypes and actual AssetDatabase identities; observe same-GUID direct reimport with terrain bytes unchanged, then authored-only setter control only if needed. Native importer may be generic only with exact persisted NativeFormatImporter metadata and main asset identity. Capture three private authored TerrainData snapshots A/B/A prime; verify hash/rollback and independent UnityPy SerializedFile version/class/embedded typetree, exact authored local ID and GUID calibrated across both known synthetic refs using fixed encodings. Report exact binary prototype order and separately preload field/order or bounded reader diagnostic; no binary mutation, no original asset access. Public A/B/A success does not imply binary read success, preload semantics or original import.",
+  "original_source_read": false,
+  "original_terrain_links_loaded": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
