@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_IMAGE_FORMAT_CAPABILITY_AB",
+  "actual_run": 47203994554,
+  "actual_job": 144603023075,
+  "actual_head": "b6e38a933fa542b9d6b4089ea95b256468bf82d0",
+  "plan_run": 47203994409,
+  "runner_run": 47203994494,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 44,
+  "controls_passed": 87,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15773799024,
+    "bytes": 1065,
+    "digest": "sha256:7feb5d2fd7c24b2d895909c65957780e22d979202257e8fe7e8f2d9fa9c61ec8"
+  },
+  "observed": {
+    "XAPK": false,
+    "added_capability_masks": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        0
+      ]
+    ],
+    "capability_mask_order": [
+      "neither",
+      "read",
+      "write",
+      "both"
+    ],
+    "capability_retry_outcomes": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        14
+      ]
+    ],
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "descriptor_class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture",
+      "UAV",
+      "sampler"
+    ],
+    "device": false,
+    "device_feature_support_verified": false,
+    "diagnostic_order": [
+      "valid",
+      "read_without_format",
+      "write_without_format",
+      "both_formatless",
+      "other",
+      "tool_error"
+    ],
+    "direct_capability_masks": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        0
+      ]
+    ],
+    "direct_roundtrip_layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "drift_descriptor_outcomes": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "entry_outcomes": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        14,
+        0,
+        0
+      ]
+    ],
+    "fft_entries_not_replayed": 20,
+    "format_only_diagnostics": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0
+      ]
+    ],
+    "format_only_reversible_candidate_verified": true,
+    "format_transitions": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "invalid_container_rejected": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_image_category_order": [
+      "not_image_both",
+      "exact_concrete_format",
+      "exact_unknown_format",
+      "format_only_drift",
+      "shape_only_drift",
+      "shape_and_format_drift",
+      "image_presence_drift",
+      "unsupported"
+    ],
+    "original_image_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "original_runtime_image_format_verified": false,
+    "outcome_order": [
+      "already_exact",
+      "shared_type_conflict",
+      "unsafe_type_scope",
+      "validator_rejected",
+      "reflection_or_workgroup_rejected",
+      "format_only_candidate_exact"
+    ],
+    "production": false,
+    "retry_diagnostics": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "retry_drift_descriptor_outcomes": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "retry_order": [
+      "not_applicable",
+      "no_reference_capability",
+      "validator_rejected",
+      "reflection_rejected",
+      "static_candidate_valid"
+    ],
+    "roundtrip_capability_masks": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        0,
+        0,
+        0
+      ]
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_IMAGE_FORMAT_CAPABILITY_AB",
+    "synthetic_calibration": true,
+    "transition_order": [
+      "unknown_to_concrete",
+      "concrete_to_unknown",
+      "concrete_to_concrete"
+    ],
+    "unity": false,
+    "validated_format_words_changed": [
+      0,
+      0
+    ]
+  },
+  "interpretation": "All 14 format-only rejection headlines named StorageImageWriteWithoutFormat. Direct references declared capability 56; roundtrip modules did not. Inserting only the missing source-proven capability after reversible format restoration admitted all 14 under Vulkan 1.1 static validation, descriptor reflection, workgroup and CB layout checks; all 22 drift rows (6 SRV buffer/16 UAV) corrected relative to direct reference. No runtime format, numerical or Android feature proof; historical Unity 20/22 unchanged."
+}
