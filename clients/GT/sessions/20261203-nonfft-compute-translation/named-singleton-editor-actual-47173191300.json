@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_NAMED_SINGLETON_UNITY_IMPORT_OBSERVATION",
+  "actual_run": 47173191300,
+  "actual_job": 144491867732,
+  "actual_head": "df2cf83190d7e53d0b8a3855872ddd12ec47df06",
+  "plan_run": 47173191368,
+  "runner_run": 47173191357,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 24,
+  "controls_passed": 23,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15757684038,
+    "bytes": 600,
+    "digest": "sha256:fca4faee5b2315014e300461b38dc9d0faaffb72e36ca62208c2f8b519a5c87d"
+  },
+  "observed": {
+    "XAPK": false,
+    "admitted": 4,
+    "admitted_original_names": 14,
+    "authenticated_single_entry_objects": 4,
+    "device": false,
+    "dispatch_executed": false,
+    "exact_name_observations": [
+      13,
+      13,
+      13
+    ],
+    "findIndexZero": 4,
+    "full_dependency_closure": false,
+    "hasKernel": 4,
+    "historical_unnamed_workgroup_exact": 3,
+    "imported": 4,
+    "importerMatches": 4,
+    "named_descriptor_rows": 20,
+    "original_guid_installed": false,
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "renamed_hlsl_roundtrip_structural_match": 4,
+    "semantic_or_numeric_parity": false,
+    "sourceUnchanged": 4,
+    "source_name_rows": 17,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_NAMED_SINGLETON_UNITY_IMPORT_OBSERVATION",
+    "unity": true,
+    "vulkan_editor_control_pass": true,
+    "workgroupExact": 3,
+    "workgroupReturned": 3
+  },
+  "interpretation": "Four named singleton imports, original name and isolated index zero recognized; 3/4 workgroups returned and exact, unchanged from historical unnamed cohort. No same-run controlled causal comparison or runtime binding proof. Do not repeat without new discriminator."
+}
