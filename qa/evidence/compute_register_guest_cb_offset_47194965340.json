@@ -1,0 +1,53 @@
+{
+  "run": 47194965340,
+  "commit": "f6b7661a8425ffcd2f875f3602cbab8d156568d6",
+  "scope": "authored valid CBV offset ABA Android witness",
+  "jobs": {
+    "lavapipe": 144570390158,
+    "swiftshader": 144570390383
+  },
+  "artifacts": [
+    {
+      "id": 15770636870,
+      "size": 44897,
+      "sha256": "af6b3cee534dfec50fd4a6277a0a1f1e28c29a90e80306d884fe5a24ffd5ffbc"
+    },
+    {
+      "id": 15767694635,
+      "size": 44448,
+      "sha256": "0f2605954e8824bc5c90b4e2e3f876feddfb068ec9325cd410c98c36646e8744"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "spirv_sha256": {
+    "correct": "4085eadc8caa17bf400a0ea86eb155a2d8feedf4c2552ed525cd272b3fc3f5c4",
+    "shifted": "68c812f33b23067d625109c18715520751cc91ce5de6885f70104785aca4e22a",
+    "restored": "4085eadc8caa17bf400a0ea86eb155a2d8feedf4c2552ed525cd272b3fc3f5c4"
+  },
+  "offsets": {
+    "correct": [
+      0,
+      4,
+      8
+    ],
+    "shifted": [
+      0,
+      16,
+      24
+    ]
+  },
+  "per_backend": {
+    "dispatches": 45,
+    "words": 4320,
+    "correct_restored": 1440,
+    "historical_words_per_correct_variant": 1320,
+    "shifted_delta": 195,
+    "same_host_input": true
+  },
+  "independent_cross_backend_raw_rows": 540,
+  "cross_backend_equal": true,
+  "smoke": 47194965390,
+  "two_pass": 47194965341,
+  "game": false,
+  "admission": false
+}
