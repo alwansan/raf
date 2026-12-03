@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CB_LAYOUT",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cb-layout-probe.yml",
+  "prior_run": 47045545774,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-probe-actual-47045545774.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_named_validation_failures": 3,
+  "prior_combined_missing_buffer_failures": 1,
+  "code_and_receipt_pins": 167,
+  "retained_controls": 183,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/cb_layout_probe.py": "34892653f439424a7236fc33f7f1d97854af800e",
+    "tools/gt_terrain_preload_shaders/test_cb_layout_probe.py": "45d58ce91de8f7d010d28487d99c78855144f380",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-probe-actual-47045545774.json": "ce58fc171a5f66e7960d9afad68fba75095b135a"
+  },
+  "scope": "Use private validator-reflection aggregate counts to distinguish typed array overlap from other validation failures. Only if candidate overlap is observed and existing exact source-read proof accepts every affected padding lane, build separate HLSL counterfactual and require strict Vulkan1.1 and original offsets. Compare exact missing combined buffer declaration presence with prior verified named stage. No repeated compiler-option experiment, source change, admission, or raw output.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
