@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_DXC_DIRECTIVE_AB",
+  "actual_run": 47214930851,
+  "actual_job": 144641829002,
+  "actual_head": "8a3d32d274306e068e9170c2f544c0698605006c",
+  "plan_run": 47214930290,
+  "runner_run": 47214930953,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 78,
+  "controls_passed": 139,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15778102490,
+    "bytes": 854,
+    "digest": "sha256:64b8b2cc3c02fbe5fcccf08911b02627c6c0bd08c8c6e4aa5197825bf8320633"
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_compiler_backend_verified": false,
+    "api_category_order": [
+      "not_imported",
+      "api_unavailable",
+      "api_inconclusive",
+      "api_no_errors",
+      "api_errors"
+    ],
+    "api_counts": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "calibration_verified": true,
+    "default_exact": 0,
+    "device": false,
+    "directive_exact": 2,
+    "directive_only_reversible": true,
+    "dispatch_executed": false,
+    "error_kind_order": [
+      "sampler_name",
+      "other_resource",
+      "syntax",
+      "type",
+      "symbol",
+      "unsupported",
+      "internal",
+      "other"
+    ],
+    "error_kind_presence": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "fine_error_kind_order": [
+      "typed_buffer",
+      "structured_buffer",
+      "image_format",
+      "register_binding",
+      "unrecognized_resource",
+      "compiler_failure",
+      "dxc_lexical",
+      "hlslcc_or_fxc_lexical"
+    ],
+    "fine_error_kind_presence": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "historical_two_missing_reproduced": true,
+    "imported": 4,
+    "negative_control": {
+      "apiState": 3,
+      "errorMask": 1,
+      "errors": 2,
+      "fineMask": 16,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": false
+    },
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "pair_category_order": [
+      "both_exact",
+      "only_default_exact",
+      "only_directive_exact",
+      "neither_exact"
+    ],
+    "pair_counts": [
+      0,
+      0,
+      2,
+      0
+    ],
+    "pairs": 2,
+    "positive_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "fineMask": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "private_inputs_unchanged": true,
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_DXC_DIRECTIVE_AB",
+    "synthetic_default_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "fineMask": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "synthetic_directive_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "fineMask": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "unity": true,
+    "unity_compiled_image_or_capability_verified": false,
+    "variant_order": [
+      "default",
+      "use_dxc_directive"
+    ],
+    "workgroup_order": [
+      "exact",
+      "nonexact"
+    ]
+  },
+  "interpretation": "Both historical missing workgroups reproduced and recovered by the sole reversible use_dxc directive; default reported errors, directive none. Actual compiler backend, Unity binary parity, dispatch, original runtime indices, production and Android unverified."
+}

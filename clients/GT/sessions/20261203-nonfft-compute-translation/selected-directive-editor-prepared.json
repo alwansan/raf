@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_SELECTED_DIRECTIVE_EDITOR",
+  "base_head": "8a3d32d274306e068e9170c2f544c0698605006c",
+  "prior_actual_run": 47214930851,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/dxc-directive-ab-actual-47214930851.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-selected-directive-editor.yml",
+  "workflow_blob": "f28832a8099452eaf4bcbb82564f2d956b38effe",
+  "scanner_blob": "7647c91045d3f8388c0c0a85ea29324d10f73349",
+  "test_blob": "88a7798ab6c0a1715c3c0bc6ee1b58db941ec0c1",
+  "editor_blob": "24ba22a736bb98688d0e309953cb6d42352be597",
+  "planned_pins": 79,
+  "planned_controls": 144,
+  "planned_entries": 22,
+  "planned_selected_directive": 2,
+  "planned_unchanged": 20,
+  "scope": "Recreate all 22 offline admitted HLSL candidates, validate exact unique+format flag intersection of two strict-route rows, reversible insertion of use_dxc only on those two, 20 untouched fingerprints, same isolated Unity Vulkan import and exact workgroup gates. No assembly, production, runtime or Android proof. Actual backend unknown.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
