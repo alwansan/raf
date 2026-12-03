@@ -1,0 +1,140 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SOURCE_TARGETS",
+  "head": "84b90cdec66513109e54117f0fda6bb7a159b2d5",
+  "run": 47032139164,
+  "job": 143999310125,
+  "conclusion": "success",
+  "plan_run": 47032139009,
+  "runner_run": 47032139055,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 49,
+  "public_reference_pins_verified": 3,
+  "retained_controls_passed": 10,
+  "new_controls_passed": 9,
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "additional_catalog_candidate_bytes": 0,
+    "additional_catalog_candidate_chunks": 0,
+    "additional_catalog_candidate_providers": [],
+    "catalog_candidate_provider_distinct_target_counts": {
+      "sharedassets1.assets": 10
+    },
+    "catalog_candidate_provider_link_counts": {
+      "sharedassets1.assets": 310
+    },
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_catalog_external_targets": 10,
+    "distinct_catalog_target_union": 10,
+    "distinct_local_shader_targets": 10,
+    "distinct_target_header_states": {
+      "typed_shader48_header": 10
+    },
+    "distinct_typed_shader_payload_shape_states": {
+      "parsed_form_nonempty_subshader_list": 10
+    },
+    "engine_builtin_rows_per_document": {
+      "1": 33
+    },
+    "external_candidate_provider_identity_proven": false,
+    "external_outside_catalog_rows": 0,
+    "ordered_source_preload_rows": 363,
+    "ordinal_state_counts": [
+      {
+        "engine_builtin_extra": 33
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      },
+      {
+        "local_shader_header": 2,
+        "other_external": 31
+      }
+    ],
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "prior_source_state_partition_reproduced": true,
+    "production_integration": false,
+    "public_field_schema_rejoined": true,
+    "shader_program_parity_proven": false,
+    "source_state_counts": {
+      "engine_builtin_extra": 33,
+      "local_shader_header": 20,
+      "other_external": 310
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SOURCE_TARGETS",
+    "strict_acceptance_changed": false,
+    "terrain_documents": 33,
+    "unity": false,
+    "verified_source_bytes": 233248736,
+    "verified_source_owners": 32,
+    "weighted_target_header_states": {
+      "typed_shader48_header": 330
+    },
+    "weighted_typed_shader_payload_shape_states": {
+      "parsed_form_nonempty_subshader_list": 330
+    }
+  },
+  "independent_aggregate_validation": {
+    "valid": 1,
+    "negative_controls_rejected": 18,
+    "verifier": "clients/GT/sessions/20261202-terrain-source/verify-preload-shader-source-receipt.cjs",
+    "execution": "source-free JavaScript against aggregate extracted from actual job log",
+    "artifact_independently_downloaded": false
+  },
+  "artifacts": [
+    {
+      "id": 15682724904,
+      "size_in_bytes": 796,
+      "independently_downloaded": false
+    }
+  ],
+  "limitations": {
+    "exact_order_per_document_proven": false,
+    "external_candidate_provider_identity_proven": false,
+    "shader_program_parity_proven": false,
+    "preload_persistence_blocker_retained": true,
+    "strict_unproven_export_rows": 363,
+    "full_dependency_closure_proven": false
+  },
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
