@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_DEPTH_SAME_EXPORT_PRIVATE_INSTALL_ROLLBACK",
+  "prior_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/receipt.json",
+  "prior_receipt_blob": "8fb46190a45a95f02db44bd393a9d924c70bf79b",
+  "prior_historical_pass_occurrences": 9,
+  "prior_historical_stage_identity_joins": 18,
+  "prior_historical_native_guid_provenance_verified": false,
+  "source_sha": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "source_providers": [
+    "resources.assets",
+    "sharedassets0.assets"
+  ],
+  "source_bytes": 227511628,
+  "source_split_parts": 6,
+  "public_exporter_sha": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+  "exact_wrapper_sha256": "0a7e11f750cac17ecc25cb7179c0a29850d6fb91fa983618f12e6bd8782ed1ea",
+  "authored_code_pins": 31,
+  "planned_new_controls": 7,
+  "retained_tests": [
+    "test_w1_depth_install.py",
+    "test_w1_depth_shaderlab.py",
+    "test_w1_zip2_owners.py"
+  ],
+  "audit": "tools/gt_depth_same_export/audit.py",
+  "audit_blob": "e6586ae30b88a0bbf5b0ec45dac4ac4dd609dfb8",
+  "workflow": ".github/workflows/raft-gt-depth-same-export.yml",
+  "source_scope_reduced": true,
+  "full_dependency_closure_proven": false,
+  "actual_observed": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
