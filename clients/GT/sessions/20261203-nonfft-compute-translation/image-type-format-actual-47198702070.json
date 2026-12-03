@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_IMAGE_TYPE_FORMAT",
+  "actual_run": 47198702070,
+  "actual_job": 144583957062,
+  "actual_head": "4fc9e9ef85729b64281022f342f4180542dc8ce2",
+  "plan_run": 47198818467,
+  "plan_head": "058ac239cf5103aab9e358a3cd6c5ee1d8673cb1",
+  "runner_run": 47198701792,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 38,
+  "controls_passed": 70,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15772005749,
+    "bytes": 706,
+    "digest": "sha256:833f6f599a9e349901ac0ccdf7838b0911eea5b20f17af92e5ce14600c6bb2a9"
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "descriptor_class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture",
+      "UAV",
+      "sampler"
+    ],
+    "device": false,
+    "direct_roundtrip_layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "fft_entries_not_replayed": 20,
+    "image_category_order": [
+      "not_image_both",
+      "exact_concrete_format",
+      "exact_unknown_format",
+      "format_only_drift",
+      "shape_only_drift",
+      "shape_and_format_drift",
+      "image_presence_drift",
+      "unsupported"
+    ],
+    "image_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "image_population": [
+      [
+        [
+          7,
+          13,
+          0
+        ],
+        [
+          7,
+          13,
+          0
+        ]
+      ],
+      [
+        [
+          16,
+          44,
+          0
+        ],
+        [
+          16,
+          44,
+          0
+        ]
+      ]
+    ],
+    "image_population_order": [
+      "not_image",
+      "image",
+      "unsupported"
+    ],
+    "invalid_container_rejected": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_image_format_verified": false,
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "production": false,
+    "reflection_image_presence_crosscheck": true,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_IMAGE_TYPE_FORMAT",
+    "unity": false,
+    "variant_order": [
+      "direct",
+      "roundtrip"
+    ]
+  },
+  "interpretation": "Among 80 joined descriptors, 23 non-image, 57 images: 10 concrete-format exact, 25 unknown-format exact, 22 format-only drift (6 SRV buffer,16 UAV), zero shape/presence/unsupported drift. Direct translated SPIR-V format is reference for this comparison, not original runtime resource format proof. Historical isolated 20/22 unchanged."
+}
