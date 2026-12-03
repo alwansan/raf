@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_COMPUTE_TRANSLATION_DIAGNOSTIC",
+  "actual_run": 47106538204,
+  "actual_job": 144253741002,
+  "actual_head": "a932429c0449e8967c34faee753b24dea759ad72",
+  "plan_run": 47106537859,
+  "runner_run": 47106537866,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 9,
+  "controls_passed": 11,
+  "official_steps_verified": true,
+  "aggregate_from_official_log": true,
+  "source_rehash_and_partitions_passed": true,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "direct_vulkan_validation_and_parse_passed": 22,
+    "direct_workgroup_matched": 22,
+    "entries": 22,
+    "fft_entries_not_replayed": 20,
+    "historical_object_sha_verified": 9,
+    "hlsl_generated": 22,
+    "kernel6_restored": false,
+    "objects": 8,
+    "phase_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22
+    ],
+    "production": false,
+    "roundtrip_vulkan_validation_and_parse_passed": 22,
+    "roundtrip_workgroup_matched": 22,
+    "same_export_guid_verified": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_COMPUTE_TRANSLATION_DIAGNOSTIC",
+    "structural_descriptor_match": 22,
+    "translated_direct": 22,
+    "unity": false
+  },
+  "tool_versions": {
+    "vkd3d_compiler": "1.2-15build1",
+    "spirv_tools": "2025.1~rc1-1~ubuntu0.24.04.2",
+    "spirv_cross": "2021.01.15+1.3.239.0-1build1",
+    "glslang_tools": "15.1.0-2~ubuntu0.24.04.2"
+  },
+  "full_export": {
+    "run": 47103301414,
+    "job": 144242385917,
+    "status": "in_progress",
+    "conclusion": null,
+    "steps_at_observation": [
+      {
+        "name": "Validate all nine native arrays and 28 material slots in the full export",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Restore the authenticated original water FFT in the full reconstruction",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "redispatched": false
+  }
+}

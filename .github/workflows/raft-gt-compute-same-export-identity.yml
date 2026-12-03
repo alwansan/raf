@@ -1,0 +1,151 @@
+name: GT G4 original ComputeShader same-export identity (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-compute-same-export-identity.yml
+permissions:
+  contents: read
+jobs:
+  compute-identity:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_same_export_identity.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/patch_export_lineage.py
+            /scripts/b02_stage_texture_lineage.py
+            /tests/test_gt_compute_same_export_identity.py
+            /android-port/Experiments/ExportLineage/RaftExportLineage.cs
+            /android-port/Experiments/ExportLineage/Program.cs
+            /android-port/Experiments/ExportLineage/ExportLineage.csproj
+            /clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json
+      - name: Verify exact authored code, prior translation and source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = 8ec7dc1fecca77c5e213b1c11e6e1d4b02a34310
+          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = b338678f2e1ab0811b7d34762f1d0eb218a7872b
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json)" = 550691bc258152754290797d334c6594ddbdd643
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json").read_text())
+          assert r["actual_run"]==47106538204 and r["conclusions"]["actual"]=="success"
+          assert r["observed"]["phase_counts"]==[0]*11+[22]
+          assert r["source_rehash_and_partitions_passed"] and r["private_cleanup_success"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_compute_same_export_identity.py -v
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain pinned public exporter
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: Source
+      - name: Build same-instance class72 trace host before source checkout
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-identity"
+          mkdir "$p" "$p/safe"
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -B -m scripts.patch_export_lineage --tool-source ar-host --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --compute-lineage
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj -c Release -p:PublishAot=false -p:PublishTrimmed=false -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false --self-contained false -o "$p/compiled" > "$p/compile.log" 2>&1 || { echo GT_COMPUTE_EXPORT_HOST_INCONCLUSIVE; exit 2; }
+          dotnet "$p/compiled/ExportLineage.dll" --probe-tool
+      - name: Obtain only the three authenticated source owners
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-compute-identity-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+      - name: Execute reduced-context original export and class72 identity census
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-compute-identity/trace.json
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-identity"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-identity-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
+          test ! -e "$p/export" && test ! -e "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          timeout 540s dotnet "$p/compiled/ExportLineage.dll" "$p/source" "$p/export" > "$p/export.log" 2>&1 || { echo GT_COMPUTE_EXPORT_INCONCLUSIVE; exit 2; }
+          test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+          python3 -B -m scripts.gt_compute_same_export_identity "$p/source/Raft/Raft_Data" "$p/export/ExportedProject" "$p/trace.json" "$p/safe/result.json"
+      - name: Verify fixed aggregate partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-compute-identity/safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_COMPUTE_SAME_EXPORT_IDENTITY_CENSUS"
+          assert [r[k] for k in ("source_owners","source_bytes","original_objects","other_objects")]==[3,236709884,9,8]
+          a,b,f=r["all_identity_categories"],r["nonfft_identity_categories"],r["fft_identity_category"]
+          assert len(a)==len(b)==11 and sum(a)==9 and sum(b)==8 and type(f) is int and 0<=f<11
+          assert all(type(x) is int and x>=0 for x in a+b)
+          assert all(x==y+int(i==f) for i,(x,y) in enumerate(zip(a,b)))
+          assert [r["exact_original_guid_document_names"],r["exact_nonfft_guid_document_names"]]==[a[10],b[10]]
+          assert r["source_rehash_verified"] is True and r["bounded_export_only"] is True
+          assert all(r[k] is False for k in ("full_dependency_closure","consumer_pptr_verified","kernel_runtime_indices_verified","production","unity","device","XAPK"))
+          print("GT_COMPUTE_SAME_EXPORT_PARTITIONS_PASS")
+          PY
+      - name: Scrub original source, trace and export
+        if: always()
+        run: |
+          rm -rf -- gt-compute-identity-zip2 "$RUNNER_TEMP/gt-compute-identity/source" "$RUNNER_TEMP/gt-compute-identity/export" "$RUNNER_TEMP/gt-compute-identity/compiled"
+          rm -f -- "$RUNNER_TEMP/gt-compute-identity/trace.json" "$RUNNER_TEMP/gt-compute-identity/compile.log" "$RUNNER_TEMP/gt-compute-identity/export.log" "$RUNNER_TEMP/gt-compute-identity/stage.log" "$RUNNER_TEMP/gt-compute-identity/stage.json"
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-compute-same-export-aggregate
+          path: ${{ runner.temp }}/gt-compute-identity/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
