@@ -62,3 +62,5 @@ Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC
 3 ديسمبر 2026: [47009446988](https://github.com/alwansan/raf/actions/runs/47009446988/job/143923181554) generation PASS1176/1176 و168 مستعادة. swizzle الجديد يستخدم صورة BC3 واحدة وخمس views فعلية،مقارنة تحويل القنوات في view والشيدر،ضابط double-remap/all ONE،84 dispatch/1176 عينة مخططة. لا تعويض ألوان ولا أصل أو XAPK،Lavapipe فقط.
 
 3 ديسمبر 2026: [47010870017](https://github.com/alwansan/raf/actions/runs/47010870017/job/143928063387) component mapping PASS1176/1176 و168 مستعادة. format الجديد يستخدم VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT وBC3_UNORM/SRGB views على نفس الصورة بالاتجاهين،مرجع ثابت لكل صيغة،256 عينة و192 زوجية و64 مستعادة مخططة. لا تعويض ألوان أو استنتاج عن الأصل؛Lavapipe فقط.
+
+3 ديسمبر 2026: [47012198981](https://github.com/alwansan/raf/actions/runs/47012198981/job/143932603061) mutable format PASS256/256 و192 pair exact و64 restored. color-route الجديد يجمع صيغة العرض وتبديل R/A الفعلي والشيدر،256 عينة و32 ضابط ترتيب gamma مخططاً،مع exact route equality. Lavapipe فقط،لا أصل أو XAPK.
