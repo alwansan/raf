@@ -52,3 +52,5 @@ Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC
 3 ديسمبر 2026: [47002544017](https://github.com/alwansan/raf/actions/runs/47002544017/job/143898799988) BC3 derived cache PASS1008/1008 و168 مستعادة. اختبار ordered-copy الجديد يفرق بين نفس multiset وترتيب الوجهات ويختبر التكرار والانتقاء والتراجع،22 regions/640B/1008 عينة مخططة،Lavapipe فقط. لا دمج أصل ولا XAPK.
 
 3 ديسمبر 2026: [47003931592](https://github.com/alwansan/raf/actions/runs/47003931592/job/143903768846) BC3 ordered cache PASS1008/1008 و168 مستعادة. dual الجديد يفصل نسختين مشتقتين،فحص دفعة كاملة قبل النسخ ورفض stale متأخر ثم ضابط نسخة قديمة وتراجع؛1008 عينة/24 regions/576B مخططاً. Lavapipe فقط،لا أصل أو XAPK.
+
+3 ديسمبر 2026: [47005345730](https://github.com/alwansan/raf/actions/runs/47005345730/job/143908855312) dual PASS1008/1008 و168 مستعادة،8 controls. اختبار pitch الجديد نقل BC3 متعدد الطبقات مع صفوف وارتفاع طبقة padded وقراءة مستقلة،7 upload/9 read regions و504 عينة مخططة،CPU-only negative pitch interpretation. Lavapipe فقط،التنفيذ معلق ولا أصل أو XAPK.
