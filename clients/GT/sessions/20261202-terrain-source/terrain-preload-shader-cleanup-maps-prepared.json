@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_MAPS",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-maps.yml",
+  "prior_run": 47057160016,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json",
+  "prior_plan_run": 47057479790,
+  "prior_plan_conclusion": "success",
+  "workflow_head": "76fb3990178bc4d40b6fc793eb3558a7bd24b25b",
+  "run": 47058402342,
+  "runner_run": 47058402159,
+  "run_status_at_preparation": "in_progress",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_strict_pair_passes": 0,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "code_and_receipt_pins": 190,
+  "retained_controls": 281,
+  "new_controls_planned": 13,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/cleanup_maps.py": "9a5d10ce91c3aef671b49f8bf1401f1363f2a465",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json": "e0afdb8901d0d55701d253e4e8504848bd870cf2"
+  },
+  "scope": "Read only the existing pinned provider, execute original cleanup and strict acceptance unchanged. Count four before/after interface maps, missing/extra/type-or-array drift, surviving extra locations, transition and cross-stage exact subset. Six observations and prior population required; no raw outputs, no candidate repair, no admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
