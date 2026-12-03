@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "OBSERVED_AUTHORED_IMPORT_DIAGNOSTIC",
+  "run": 47022993373,
+  "job": 143969042585,
+  "head": "df2804178f1b5074bbec8696a11a09aa557f29d2",
+  "conclusion": "success",
+  "plan_run": 47022993159,
+  "runner_run": 47022993333,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins": 4,
+  "source_free_controls_passed": 16,
+  "observed": {
+    "status": "OBSERVED_AUTHORED_IMPORT_DIAGNOSTIC",
+    "diagnostic_complete": true,
+    "cases": [
+      {
+        "force_binary": false,
+        "adapter_meta": false,
+        "first_state": "observed_exact",
+        "asset_exact": true,
+        "meta_exact": true,
+        "public_identity": true,
+        "raw_payload": true
+      },
+      {
+        "force_binary": false,
+        "adapter_meta": true,
+        "first_state": "observed_exact",
+        "asset_exact": true,
+        "meta_exact": true,
+        "public_identity": true,
+        "raw_payload": true
+      },
+      {
+        "force_binary": true,
+        "adapter_meta": false,
+        "first_state": "asset_hash",
+        "asset_exact": false,
+        "meta_exact": true,
+        "public_identity": true,
+        "raw_payload": true
+      },
+      {
+        "force_binary": true,
+        "adapter_meta": true,
+        "first_state": "asset_hash",
+        "asset_exact": false,
+        "meta_exact": true,
+        "public_identity": true,
+        "raw_payload": true
+      }
+    ],
+    "exact_case_count": 2,
+    "original_failure_predicate_proven": false,
+    "original_inputs": false,
+    "production_integration": false,
+    "device": false,
+    "XAPK": false
+  },
+  "interpretation": "ForceBinary changed the authored YAML asset bytes during initial import in both meta variants; all four public identity/raw observations matched. Original cohort predicate not proved.",
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}

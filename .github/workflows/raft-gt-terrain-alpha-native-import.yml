@@ -122,6 +122,10 @@ jobs:
             /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-stage-diagnostic-actual-47019129567.json
             /tools/gt_terrain_alpha_native_import/audit_v2.py
             /tools/gt_terrain_alpha_native_import/test_v2.py
+            /tools/gt_terrain_alpha_native_import/v3/MipImportValidation.cs
+            /tools/gt_terrain_alpha_native_import/v3/verify_phase.cjs
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-version2-actual-47020367183.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-authored-import-diagnostic-actual-47022993373.json
             /tools/gt_terrain_alpha_native_import/diagnose.py
             /tools/gt_terrain_alpha_native_import/test_diagnose.py
             /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json
@@ -235,7 +239,33 @@ jobs:
           test "$(git hash-object tools/gt_terrain_alpha_native_import/diagnose.py)" = 11814957b03f19e3027992ca884ac3170287295d
           test "$(git hash-object tools/gt_terrain_alpha_native_import/test_diagnose.py)" = 96485c52424c22fe350e03a5b0cfe4905f110fc4
           test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json)" = 3e589de8cb2605d344caea7dbcc282977cb4d867
-          echo "GT_ALPHA_NATIVE_V2_CODE_PINS=103"
+          test "$(git hash-object 'tools/gt_terrain_alpha_native_import/v3/MipImportValidation.cs')" = 'f2fe0f3f482d341c52b93a99e8d10e42416cd45e'
+          test "$(git hash-object 'tools/gt_terrain_alpha_native_import/v3/verify_phase.cjs')" = 'd69e6f7850185a658388512eac1c95c0ffe97ef8'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-version2-actual-47020367183.json')" = '6b7a658060e2d579d97157893551e817e3dff871'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-authored-import-diagnostic-actual-47022993373.json')" = 'de0c4a84561c26c301d94f43784a0fcf53e2ff6c'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-version2-actual-47020367183.json').read_text()); a=r['stage']; b=r['verification']
+          assert r['run']==47020367183 and r['conclusion']=='failure'
+          assert a['native_alpha_inputs']==a['version2_empty_streams_admitted']==a['raw_payload_admitted']==66
+          assert b['editor_state_counts']=={'import_rejected':66} and b['public_exact']==b['complete_saved']==0
+          assert b['editor_guard'] is True and b['cleanup_exact'] is True and b['source_unchanged'] is True
+          r=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-alpha-authored-import-diagnostic-actual-47022993373.json').read_text()); q=r['observed']
+          assert r['run']==47022993373 and r['job']==143969042585 and r['conclusion']=='success'
+          assert r['source_free_controls_passed']==16 and q['diagnostic_complete'] is True and q['exact_case_count']==2
+          assert q['original_failure_predicate_proven'] is False and q['original_inputs'] is False
+          assert len(q['cases'])==4
+          for i,c in enumerate(q['cases']):
+              assert c['force_binary'] is (i>=2) and c['adapter_meta'] is bool(i&1)
+              assert c['asset_exact'] is (i<2) and c['meta_exact'] is True
+              assert c['first_state']==('observed_exact' if i<2 else 'asset_hash')
+              assert c['public_identity'] is True and c['raw_payload'] is True
+          assert r['production_integration'] is False and r['device'] is False and r['XAPK'] is False
+          print('GT_ALPHA_NATIVE_V3_RETAINED_DIFFERENTIAL_PASS')
+          PY
+          test "$(node 'tools/gt_terrain_alpha_native_import/v3/verify_phase.cjs' --self-test)" = 'PASS phase controls 14'
+          echo "GT_ALPHA_NATIVE_V3_CODE_PINS=107 PHASE_CONTROLS=14"
           mkdir "$RUNNER_TEMP/gt-terrain-alpha-native-import-private" "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe"
           python3 -m venv "$RUNNER_TEMP/gt-terrain-alpha-native-import-python"
           py="$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python"
@@ -471,7 +501,7 @@ jobs:
           p="$RUNNER_TEMP/gt-terrain-alpha-native-import-private"
           "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit_v2 stage --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --trace "$p/terrain.json" --w1 "$p/w1.json" --b02 "$p/b02.json" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-stage.json"
           mkdir -p gt-mip-import-project/Assets/Editor gt-mip-import-project/Packages gt-mip-import-project/ProjectSettings
-          cp 'tools/gt_terrain_alpha_native_import/MipImportValidation.cs' gt-mip-import-project/Assets/Editor/
+          cp 'tools/gt_terrain_alpha_native_import/v3/MipImportValidation.cs' gt-mip-import-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{}}' > gt-mip-import-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-mip-import-project/ProjectSettings/ProjectVersion.txt
           cat > gt-mip-import-project/ProjectSettings/ProjectSettings.asset <<'YAML'
@@ -486,7 +516,7 @@ jobs:
             m_ActiveColorSpace: 1
           YAML
           test ! -e gt-mip-import-project/Assets/GTAlphaStandalone
-      - name: Import only admitted native Texture2D diagnostic documents and save binary copies
+      - name: Import exact admitted native texture text then persist and verify binary
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -520,6 +550,12 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" gt-mip-import-project gt-mip-import-private
           p="$RUNNER_TEMP/gt-terrain-alpha-native-import-private"
           "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit_v2 verify --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --exit-code "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-result.json"
+      - name: Independently classify fixed per-row import phase without accepting failures
+        if: always() && steps.mip_stage.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-mip-import-private
+          node 'tools/gt_terrain_alpha_native_import/v3/verify_phase.cjs' gt-mip-import-private "$GT_MIP_RUN_ID"
       - name: Upload only fixed state and count aggregates
         if: always()
         uses: actions/upload-artifact@v4

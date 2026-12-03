@@ -1,0 +1,30 @@
+{
+  "status": "PREPARED_NATIVE_ALPHA_TEXT_IMPORT_THEN_BINARY_SAVE",
+  "workflow": ".github/workflows/raft-gt-terrain-alpha-native-import.yml",
+  "prior_original_run": 47020367183,
+  "prior_authored_run": 47022993373,
+  "prior_authored_actual": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-authored-import-diagnostic-actual-47022993373.json",
+  "scope_owners": 32,
+  "scope_source_bytes": 233248736,
+  "scope_alpha_targets": 66,
+  "source_commit_and_admission_unchanged": true,
+  "code_and_receipt_pins": 107,
+  "public_reference_pins": 10,
+  "retained_controls": 82,
+  "new_phase_controls": 14,
+  "phase_control_functions_passed": 14,
+  "new_pins": {
+    "tools/gt_terrain_alpha_native_import/v3/MipImportValidation.cs": "f2fe0f3f482d341c52b93a99e8d10e42416cd45e",
+    "tools/gt_terrain_alpha_native_import/v3/verify_phase.cjs": "d69e6f7850185a658388512eac1c95c0ffe97ef8",
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-version2-actual-47020367183.json": "6b7a658060e2d579d97157893551e817e3dff871",
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-authored-import-diagnostic-actual-47022993373.json": "de0c4a84561c26c301d94f43784a0fcf53e2ff6c"
+  },
+  "change": "ForceText before initial exact byte check and public observation, ForceBinary only for explicit save and reload, ForceText restored per target; original v2 stage and verifier unchanged",
+  "editor_private_guard_unchanged": true,
+  "actual_original_predicate_proven": false,
+  "actual_editor_compile_observed": false,
+  "actual_source_read": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
