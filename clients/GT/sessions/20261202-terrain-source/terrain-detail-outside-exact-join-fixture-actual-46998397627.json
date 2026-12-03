@@ -1,0 +1,30 @@
+{
+  "status": "PASS_EXACT_OUTSIDE_REFERENCE_JOIN_SOURCE_FREE_FIXTURE",
+  "head": "9993af6a0032fa639dd7b37ff9eca7034811fddd",
+  "run": 46998397627,
+  "job": 143883972075,
+  "conclusion": "success",
+  "plan_guard": {
+    "run": 46998397497,
+    "conclusion": "success"
+  },
+  "runner_guard": {
+    "run": 46998397502,
+    "conclusion": "success"
+  },
+  "pins_verified": 18,
+  "controls_passed": 34,
+  "inventory_controls_passed": 12,
+  "draft_controls_passed": 9,
+  "new_join_controls_passed": 13,
+  "retained_inventory_receipt_gate": true,
+  "actual_adapter_syntax_checked": true,
+  "actual_adapter_invoked": false,
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false,
+  "evidence": "Completed job, exact fixed pin marker, three unittest counts with OK, retained inventory marker and final NO_GAME_INPUT NO_UNITY marker."
+}

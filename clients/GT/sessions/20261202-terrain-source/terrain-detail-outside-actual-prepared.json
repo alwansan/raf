@@ -1,0 +1,39 @@
+{
+  "status": "PREPARED_BOUNDED_AUTHENTIC_OUTSIDE_REFERENCE_CLASSIFICATION",
+  "starting_head": "9993af6a0032fa639dd7b37ff9eca7034811fddd",
+  "fixture": {
+    "run": 46998397627,
+    "job": 143883972075,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-outside-exact-join-fixture-actual-46998397627.json",
+    "blob": "6cf223201b06751f97c4a5098ed787c326df3a92",
+    "controls_passed": 34,
+    "pins_verified": 18
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-outside-actual.yml",
+    "blob": "a0b60dac11f728093a46be10be22c3aa27e7fa50",
+    "retained_workflow_blob": "f49dfe16abe9f5fb68697ff1fa97af355fde9668",
+    "authored_pins": 154,
+    "public_pins": 29,
+    "planned_source_free_controls": 108
+  },
+  "scope": {
+    "source_owners": 33,
+    "source_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers": 0,
+    "terrain_documents": 33,
+    "ordered_entries": 196,
+    "selected_textures": 6,
+    "selected_links": 145,
+    "outside_candidates": 145,
+    "unchanged_links": 51
+  },
+  "decision": "New isolated CPU-only workflow uses the previously successful exact checkout/public exporter/authentication/preflight and cleanup scope unchanged. Re-materialize one ordinary export only to classify the new outside-reference consumer fields and pair target counts within each document; no replay of prior texture-only Unity test, no patch applied. Exact lexical/structural offset and GUID sets must agree, cohort inventory must reconcile; no semantic equivalence inferred from matching counts. Only fixed aggregate receipts uploaded.",
+  "limitations": "New authentic classification not observed; same-instance export regenerated because previous private export was disposed. No original provider identity or Unity consumption proof, no production integration, no device, no XAPK.",
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
