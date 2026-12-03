@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_REPEATED_KERNEL_METADATA_CENSUS",
+  "base_head": "dd678a2cd09450cf19f69a4015f4c42f0f4f3fad",
+  "prior_actual_run": 47143699793,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/kernel-identity-actual-47143699793.json",
+  "independent_active_editor_run": 47148563344,
+  "workflow": ".github/workflows/raft-gt-nonfft-kernel-metadata.yml",
+  "workflow_blob": "9692fe02aefa0014cf1e8dde656694c7aeaca0df",
+  "scanner_blob": "4ab691c66c5e9e22f6b87d7bbb2640b903a6af06",
+  "test_blob": "1be6674152ca69e11bcbbc8518cceb57a57f6f61",
+  "planned_pins": 12,
+  "retained_controls": 8,
+  "new_controls": 8,
+  "planned_controls": 16,
+  "planned_source_owners": 3,
+  "planned_source_bytes": 236709884,
+  "planned_nonfft_objects": 8,
+  "planned_entries": 22,
+  "planned_repeated_groups": 4,
+  "planned_repeated_entries": 12,
+  "metadata_namespace_order": [
+    "kernel siblings",
+    "variant payload excluding exact DXBC and typed threadGroupSize",
+    "top-level keyword-labeled fields (heuristic)",
+    "five known resource fields"
+  ],
+  "group_categories": [
+    "absent",
+    "incomplete_or_unsupported",
+    "constant",
+    "partial_variation",
+    "all_distinct"
+  ],
+  "field_count_order": [
+    "selected_fields",
+    "unsupported_fields",
+    "fully_distinct_supported_fields"
+  ],
+  "scope": "Read-only bounded type-tagged comparison; preserve every repeated entry. Different metadata is not proof of selector semantics or runtime indices. No translation replay, full-export replay, production, dispatch, or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
