@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_PRIVATE_SCOPE_MAPS",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-private-scope-maps.yml",
+  "prior_run": 47073690378,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-private-actual-47073690378.json",
+  "prior_plan_run": 47073690333,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 207,
+  "retained_controls": 380,
+  "new_controls_planned": 9,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/private_scope_maps.py": "ed913b399a4779c267acdfccd4f54272f80d885c",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-private-actual-47073690378.json": "3608eb4af8a4f777054fac40c853e9159273c8cc"
+  },
+  "scope": "Read-only census of exact Private root structural use scopes on first promoted binaries and exact strict-pair map differences, aggregate Private/Function variable counts and surviving extra input use after original second trial. Require exact prior reproduction and six observations, no root identity assumed across optimization, no manual deletion, semantic liveness, causation, parity or admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
