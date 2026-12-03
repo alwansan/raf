@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "head": "4885a52f2dd6fd64dab57f11294f62910bfc077a",
+  "actual_run": 47092078672,
+  "actual_job": 144203364557,
+  "plan_run": 47092078303,
+  "runner_run": 47092078313,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "actual_code_pins_verified": 36,
+  "actual_retained_controls_passed": 28,
+  "actual_new_controls_passed": 8,
+  "test_counts": [
+    10,
+    5,
+    6,
+    7,
+    8
+  ],
+  "activation_inputs_present": true,
+  "private_editor_image_ready": true,
+  "source_authentication": {
+    "status": "PASS_DEPTH_TWO_OWNER_AUTHENTICATION",
+    "owners": 2,
+    "source_sha_verified": true,
+    "verified_bytes": 227511628,
+    "lfs_used": false
+  },
+  "staging": {
+    "status": "PASS_DEPTH_EDITOR_STAGE",
+    "export_rollback_verified": true,
+    "private_pairs": 1,
+    "same_export_guid_verified": true,
+    "shader_documents_observed": 96,
+    "source_unchanged": true
+  },
+  "result": {
+    "status": "PASS_DEPTH_ISOLATED_UNITY_IMPORT",
+    "XAPK": false,
+    "all_passes_rendered": false,
+    "compiler_errors": 0,
+    "device": false,
+    "editor_target_removed": true,
+    "export_rollback_verified": true,
+    "export_shader_and_meta_unchanged": true,
+    "full_dependency_closure_proven": false,
+    "private_input_pair_unchanged": true,
+    "production_integration": false,
+    "same_export_guid_verified": true,
+    "serialized_subshader_pass_counts": [
+      6,
+      3
+    ],
+    "shader_documents_observed": 96,
+    "source_unchanged": true,
+    "unity": true
+  },
+  "cleanup_step_success": true,
+  "static_native_integration_review": {
+    "pins": {
+      ".github/workflows/raft-unity-editor-android-import.yml": "2852478a8ade78ba30b9c6b849b4085479158519",
+      "android-port/Editor/AndroidNativeBuild.cs": "978009fd9658df98de57adf612ae0efa625f1bc4",
+      "android-port/Editor/GTOriginalWaterPassImportProbe.cs": "39aa8ee2e1a053c5111ef978ad9ff2cdd997aba5",
+      "tests/test_native_depth_pristine_source.py": "f8196ff53b64a9514129196f6a78b19379aec9f0",
+      "scripts/w1_install_depth_copy.py": "1f7209b7eaa0ef0512a1a372776702d78a0849d7",
+      "scripts/w1_build_depth_wrapper.py": "77a179a5ed01daec0bc05ad4845a38a97cf9bc7c",
+      "docs/W1_DEPTH_RASTER_EQUIVALENCE_2026-11-03.md": "e7b855effe9160a8009bcafe1eba1a9095d779d7",
+      "docs/W1_DEPTH_SHADERLAB_RECONSTRUCTION_2026-11-03.json": "a5fd5d34598be3ed973706a3ec063974fefde643"
+    },
+    "checks": {
+      "pristine_owner_stage_precedes_rebuild": true,
+      "exact_pristine_source": true,
+      "same_trace_install": true,
+      "production_calls_existing_gate": true,
+      "gate_checks_both_subshaders": true,
+      "gate_checks_shader_errors": true,
+      "dynamic_fog_not_executed": true,
+      "dynamic_references_27": true
+    },
+    "protected_workflow_edited": false,
+    "production_execution_observed": false
+  },
+  "prior_next_action": "CURRENT 2026-12-03: Prior CPU exact Depth Copy same-export install/rollback PASS47089107164; documentation guard47090341046/job144197299566 PASS. New isolated licensed Unity gate prepared: 36 pins,28 retained+8 new source-free controls, existing UNITY_LICENSE, shared concurrency and unchanged private log guard; preflight before two-owner acquisition. Fresh reduced export verifies exact wrapper/GUID and all96 shader/meta pairs rollback; copy only the admitted original shader/meta outside Assets; guarded editor imports single pair, requires GUID/name and serialized SubShaders6+3, zero errors, unchanged existing RequireOriginalDepthTopology, exact input/target bytes and removal; independent export/source rehash and strict aggregate receipt. Linux Vulkan editor import only, not all-pass GPU execution or Android compiler/device parity. Observe new CI; if unavailable or rejected record bounded blocker and continue independent M2/M3/M4, no protected bypass or repeated successful CPU diagnostics. Shader48 pair_interface retains14 pairs, G0-G6 open, no production/XAPK. Prior next_action retained in isolated-unity-prepared.json.",
+  "next_action": "CURRENT 2026-12-03: Actual Depth Copy isolated Unity47092078672/job144203364557 PASS on 4885a52f; plan47092078303 and runner47092078313 success. 36 pins/28 retained+8 new tests, two authenticated owners227511628B, 96 shader/meta pairs unchanged after rollback; guarded single-pair import verifies original GUID/name, both serialized SubShaders6+3, zero compiler errors, exact bytes and removal. No full dependency closure, all-pass Unity draws, Android compilation/selection/device or production. Static native route review confirms existing pristine-source reconstruction and traced installer plus same topology gate already wired; do not edit or run native build. Next distinct G4 gap: authenticate actual original managed callsites for Depth Copy material/shader selection, pass indices, sampler/RT and dynamic fog providers (27 references preserved but not exercised in historical Vulkan harness); use pinned existing managed-IL evidence tools and only necessary source owners, classify unresolved edges, no guessed bindings or repeated CPU/import runs. Continue independent M2/M3/M4 if blocked. Shader48 pair_interface retains14 pairs; G0-G6 open, no XAPK. Previous action archived in isolated-unity-actual-47092078672.json."
+}
