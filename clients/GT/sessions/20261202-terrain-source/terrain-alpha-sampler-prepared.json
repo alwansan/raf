@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_NATIVE_ALPHA_SAMPLER_PARITY",
+  "starting_head": "f499441ad4f11ce4be598d6e6f37ceec9b8b0f21",
+  "retained_preload_blocker": "clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-sentinel-actual-47014996144.json",
+  "prior_alpha_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "scope": {
+    "serialized_owners": 32,
+    "serialized_bytes": 233248736,
+    "stream_providers": 0,
+    "terrain_data": 33,
+    "alpha_targets": 66,
+    "planned_sampler_fields": 396,
+    "planned_retained_controls": 43,
+    "planned_new_controls": 10,
+    "code_and_receipt_pins": 92,
+    "public_reference_pins": 10,
+    "workflow": ".github/workflows/raft-gt-terrain-alpha-sampler.yml"
+  },
+  "decision": "Independent remaining Alpha sampler metadata. Native source m_TextureSettings six named fields; strict generated YAML version 2, exact enum bounds and finite binary32 mip bias, distinct missing/unproven/drift categories. Retain prior payload receipt, no repeated raw-payload comparator; reverify same-instance native typed bindings and before/after original/staged fingerprints in new export. No guessed defaults, aliases or whole-texture metadata closure.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}

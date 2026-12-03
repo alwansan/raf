@@ -1,0 +1,105 @@
+{
+  "status": "AUTHORED_PRELOAD_SENTINEL_DIAGNOSTIC_PASS_PERSISTENCE_BLOCKED",
+  "head": "f499441ad4f11ce4be598d6e6f37ceec9b8b0f21",
+  "run": 47014996144,
+  "job": 143942134800,
+  "conclusion": "success",
+  "authored_pins": 6,
+  "controls_passed": 8,
+  "plan_guard": 47014995967,
+  "runner_guard": 47014996087,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "editor_failure": "",
+    "editor_phase": "complete",
+    "guid_encoding": "swap_nibbles",
+    "original_source_read": false,
+    "phases": {
+      "empty": {
+        "public_prototype_rows": 2,
+        "saved_preload": {
+          "ordered_equal": true,
+          "rows": 0,
+          "sentinel": false,
+          "state": "empty"
+        },
+        "sentinel_dependency": {
+          "import": false,
+          "reload": false,
+          "saved": false
+        },
+        "source_preload_rows": 0
+      },
+      "empty_restored": {
+        "public_prototype_rows": 2,
+        "saved_preload": {
+          "ordered_equal": true,
+          "rows": 0,
+          "sentinel": false,
+          "state": "empty"
+        },
+        "sentinel_dependency": {
+          "import": false,
+          "reload": false,
+          "saved": false
+        },
+        "source_preload_rows": 0
+      },
+      "matched": {
+        "public_prototype_rows": 2,
+        "saved_preload": {
+          "ordered_equal": false,
+          "rows": 0,
+          "sentinel": false,
+          "state": "empty"
+        },
+        "sentinel_dependency": {
+          "import": false,
+          "reload": false,
+          "saved": false
+        },
+        "source_preload_rows": 2
+      },
+      "sentinel_first": {
+        "public_prototype_rows": 2,
+        "saved_preload": {
+          "ordered_equal": false,
+          "rows": 0,
+          "sentinel": false,
+          "state": "empty"
+        },
+        "sentinel_dependency": {
+          "import": true,
+          "reload": false,
+          "saved": false
+        },
+        "source_preload_rows": 2
+      },
+      "sentinel_last": {
+        "public_prototype_rows": 2,
+        "saved_preload": {
+          "ordered_equal": false,
+          "rows": 0,
+          "sentinel": false,
+          "state": "empty"
+        },
+        "sentinel_dependency": {
+          "import": true,
+          "reload": false,
+          "saved": false
+        },
+        "source_preload_rows": 2
+      }
+    },
+    "private_guard": true,
+    "production_integration": false,
+    "public_prototype_rows_all": 10,
+    "route": "sentinel_dependency_lost_by_save_or_reload",
+    "runtime_preload_semantics_proven": false,
+    "saved_preload_order_all": false,
+    "status": "OBSERVED_AUTHORED_PRELOAD_SENTINEL_DIFFERENTIAL"
+  },
+  "decision": "Original terrain cohort is withheld: authored sentinel was a dependency during YAML import in both non-prototype orders but not after forced binary save or reload, all five persisted preload lists empty. Public prototype order remains exact. This is not proof of in-memory preload contents or game/runtime semantics. No more same-route probe without distinct evidence; advance independent alpha texture sampler restoration."
+}
