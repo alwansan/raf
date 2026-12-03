@@ -1,0 +1,52 @@
+{
+  "status": "PREPARED_ISOLATED_TERRAINDATA_NATIVE_TEXTURE_LINK_ABA_SCOPE",
+  "retained_actual": {
+    "run": 47002579292,
+    "job": 143898931187,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-order-actual-47002579292.json",
+    "blob": "b3ff445adad3587f60961ad97e93bd603ec1c620"
+  },
+  "retained_native_chain_proof": {
+    "run": 46990989958,
+    "saved_native_chains": 6,
+    "lower_levels": 45,
+    "lower_texels": 81918,
+    "original_terrain_texture_links_loaded": false
+  },
+  "scope": {
+    "source_owners": 33,
+    "serialized_bytes": 344782252,
+    "split_chunks": 3,
+    "stream_providers": 0,
+    "terrain_documents": 33,
+    "nonempty_documents": 27,
+    "ordered_prototype_entries": 196,
+    "ordered_preload_entries": 196,
+    "selected_native_textures": 6,
+    "unchanged_png_textures": 7,
+    "prototype_type_tokens": 145,
+    "preload_type_tokens": 145,
+    "exact_total_type_tokens": 290,
+    "protected_meta_files_previous": 39
+  },
+  "execution_contract": {
+    "project": "fresh disposable Unity 2021.3.45f2 isolated project; no game build or scene launch; original source and ordinary exporter read only",
+    "baseline_A": "Admit same-instance original TerrainData bytes and meta, all 13 traced PNG/meta textures; inventory every non-detail dependency separately. Observe all 33 actual imported TerrainData objects, expected ordered 196 prototypeTexture +196 preload pointers via supported serialized field paths, Unity object class and exact GUID/local fileID and texture representation. Record unresolved other fields, do not claim closure. Stop if the detail baseline is not admitted.",
+    "candidate_B": "Only replace the six selected PNG representations using already validated exact native BC3 chain, source sampler and exact GUID/fileID lifecycle; apply the independently verified per-file 290 type-token transaction only to disposable TerrainData copies. Unselected seven PNGs and 102 pointer rows must remain unchanged. Reimport and verify identity/order through Unity; distinguish missing field or null from actual successful object reference. Independently verify native storage and source-byte identity with prior oracle contract; do not replay texture-only raster experiment as main result.",
+    "rollback_A_prime": "Remove six native disposable assets and restore original PNG/meta and all original TerrainData bytes/meta; refresh Unity, ensure all original ordered references and representations return; verify exact source/export and staged input byte hashes and absence of duplicate GUIDs/extra native assets.",
+    "evidence": "Private typed identities, original bytes and raw references stay in disposable environment. Emit fixed aggregate counts by phase, 33 doc equality, 392 ordered pointer observations per phase, selected290/unselected102, pointer class and GUID/fileID matches, native storage status, exact rollback, missing/unresolved non-detail deps separately, fixed failure category only.",
+    "gates": "First Plan Guard repair PASS, then authored staging+verification controls using synthetic inputs. Use only previously admitted editor route and authorized workflow with original pins and private cleanup. If environment or unsupported serialized field blocks, record first fixed failure phase; do not use a guessed Unity property or patch other fields."
+  },
+  "not_proven": [
+    "actual Unity TerrainData import or references",
+    "complete dependency closure",
+    "production native integration",
+    "Android rendering",
+    "G0-G6 closure"
+  ],
+  "original_assets_edited": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
