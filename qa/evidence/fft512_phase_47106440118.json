@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "run": 47106440118,
+  "job": 144253390726,
+  "commit": "3eea7a84a6b3b1e8610fb53614300e87258b9c55",
+  "conclusion": "failure",
+  "phase": "guest",
+  "backend": "FFTP_BACKEND device=SwiftShader Device (Subzero) api=1.3.0 max_invocations=256 max_shared=32768 extended=1",
+  "hashes": {
+    "qa/fft512_phase_probe.comp": "1e02ab08360bca2a8db9eb12c9f80981e0e624576a9e50c2a85eee2e1f6f03b1",
+    "qa/fft512_sample.comp": "488aedc7848efc6943015b218d2c402cdd51817ad902349ea1b1c33a1c496d86",
+    "qa/fft512_phase_probe.c": "8298942915e4ba477bb76c99a0ab5c96f1bf49170039324f27bb4ddeba31f473",
+    "fft_rg16f.spv": "7020188b61ff5864d3c27cabc29607e9477ea071134d8f8b5cf02c83ebe16e71",
+    "fft_rg32f.spv": "146ba86d34760f486ce061fbe24170a2fe8885bca08aa371ecc77dc825506214",
+    "fft_rgba16f.spv": "72498048cd761f2532b6913a03c01402de692c69752f6e7894ca399d930900ca",
+    "fft_rgba32f.spv": "c6f569282830a9c80f6b609c2b80e4a887cc113fccb4e7759b3bbf03aa385933",
+    "sample.spv": "692f55122ea599fb05bf28de2233ec1f5681e1f5a06ae44f48e5db3465b46b98",
+    "fft512_phase_spirv.h": "25f3b6f9c813e02f34f974c15a92b89206c9dc8a39175528c5c93813f21f2468",
+    "fftp": "2a22796f41a957cc626028dbe825f135a85f910820fc630011a7a7e2aca548f4"
+  },
+  "stats": {
+    "rg16f": {
+      "frame0": {
+        "row_bad": 0,
+        "final_bad": 0,
+        "separated": 0,
+        "detected": 0,
+        "guard_bad": 0,
+        "max_micro": 7027,
+        "row_groups": 512,
+        "column_groups": 512,
+        "limit_micro": 25000
+      },
+      "stale_frame0": {
+        "row_bad": 0,
+        "final_bad": 0,
+        "separated": 262130,
+        "detected": 262130,
+        "guard_bad": 0,
+        "max_micro": 7027,
+        "row_groups": 0,
+        "column_groups": 0,
+        "limit_micro": 25000
+      },
+      "frame1": {
+        "row_bad": 0,
+        "final_bad": 0,
+        "separated": 0,
+        "detected": 0,
+        "guard_bad": 0,
+        "max_micro": 6163,
+        "row_groups": 512,
+        "column_groups": 512,
+        "limit_micro": 25000
+      },
+      "wrong_direction": {
+        "row_bad": 0,
+        "final_bad": 0,
+        "separated": 261752,
+        "detected": 261752,
+        "guard_bad": 0,
+        "max_micro": 6163,
+        "row_groups": 512,
+        "column_groups": 512,
+        "limit_micro": 25000
+      },
+      "restored_frame1": {
+        "row_bad": 0,
+        "final_bad": 0,
+        "separated": 0,
+        "detected": 0,
+        "guard_bad": 0,
+        "max_micro": 6163,
+        "row_groups": 512,
+        "column_groups": 512,
+        "limit_micro": 25000
+      }
+    },
+    "rg32f": {
+      "frame0": {
+        "row_bad": 582,
+        "final_bad": 229122,
+        "separated": 0,
+        "detected": 0,
+        "guard_bad": 0,
+        "max_micro": 2927,
+        "row_groups": 512,
+        "column_groups": 512,
+        "limit_micro": 200
+      }
+    }
+  },
+  "artifact": {
+    "id": 15720566022,
+    "digest": "931f8434c62ddd647840098cf4b59c905b8a7a77d86f4d8f809700fb80e8925c",
+    "zip_opened": false
+  },
+  "audit": {
+    "exact_lavapipe_hashes": 10,
+    "host_guest_elf_match": true,
+    "reference_run": 46846932497,
+    "formats_admitted": 4,
+    "cases_measured": 6,
+    "cases_passed": 5,
+    "cases_failed": 1,
+    "cases_not_run": 14,
+    "positions_measured": 1572864,
+    "paired_samples": 3145728,
+    "raw_rows_logged": false,
+    "full_precision_limit_micro": 200,
+    "half_precision_limit_micro": 25000,
+    "game": false,
+    "phone": false
+  },
+  "diagnosis": "Identical authored executable passed RG16F all five cases; RG32F frame0 failed unchanged numeric gate (582 row and 229122 final positions exceed tolerance, max_micro 2927). RGBA formats admitted but not executed because original fail-fast stops. Cause not established; test twiddle intrinsic vs CPU-generated float32 table while keeping all original numeric thresholds."
+}
