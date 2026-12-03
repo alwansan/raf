@@ -30,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/__init__.py
+            /clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-preflight-47137790364.json
             /clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-partial-47135754104.json
             /scripts/gt_compute_resource_editor.py
             /tools/gt_compute_resource_editor/MipImportValidation.cs
@@ -62,10 +63,11 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-preflight-47137790364.json)" = 92b958ec7d78b346ed3d5d31af7aaab34ca3f4a4
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-partial-47135754104.json)" = fa85b619087636ac034eae412f884483a7f5fb42
           test "$(git hash-object scripts/gt_compute_resource_editor.py)" = a75ebcc3c204157726b1f9e9272c789ea1c5fa05
           test "$(git hash-object tools/gt_compute_resource_editor/MipImportValidation.cs)" = 4983dbb946b4a7f76b0bd3bba10e9a1719d71ee9
-          test "$(git hash-object tests/test_gt_compute_resource_editor.py)" = c9c4a9b8b34c55cd0248918bd68a9d5762975d31
+          test "$(git hash-object tests/test_gt_compute_resource_editor.py)" = 70ac936504fe9e2103c148cdf89b110bf5619f42
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-relocation-actual-47133593411.json)" = eff4393984821947c5e1bc3acc03bd474e00006a
           test "$(git hash-object scripts/gt_compute_resource_relocation.py)" = d4e0fd074233438cb7754ef1a222fc460cd6e2d4
@@ -114,6 +116,14 @@ jobs:
           python3 -m unittest discover -s tests -p test_gt_compute_same_export_identity.py -v
           python3 -m unittest discover -s tests -p test_gt_compute_resource_layout.py -v
           python3 -m unittest discover -s tests -p test_gt_compute_resource_relocation.py -v
+          python3 - <<'PY'
+          import sys, unittest
+          sys.path.insert(0,"tests")
+          from test_gt_compute_resource_editor import Controls
+          suite=unittest.defaultTestLoader.loadTestsFromTestCase(Controls)
+          assert suite.countTestCases()==10
+          assert callable(Controls("test_runner_callable").run)
+          PY
           python3 -m unittest discover -s tests -p test_gt_compute_resource_editor.py -v
           python3 - <<'PY'
           import json
