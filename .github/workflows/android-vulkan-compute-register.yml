@@ -1,4 +1,4 @@
-name: RAFT isolated Android DXC typed storage texel formats
+name: RAFT isolated Android DXC linked distinct compute entries
 on:
   push:
     branches: ['qa/android-emulator']
@@ -28,15 +28,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate standalone DXC explicit and feature-gated unknown texel formats
+      - name: Validate linked DXC entry selection and reject duplicate names
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_register_guest_dxc_texel.sh "$BACKEND"
+        run: bash qa/compute_register_guest_dxc_link.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-register-dxc-texel-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-register-dxc-link-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error
