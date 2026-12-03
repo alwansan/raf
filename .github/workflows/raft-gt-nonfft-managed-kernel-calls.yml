@@ -1,0 +1,149 @@
+name: GT G4 original nonFFT managed kernel-call evidence (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-nonfft-managed-kernel-calls.yml
+permissions:
+  contents: read
+jobs:
+  nonfft-managed-kernel-calls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_same_export_identity.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/gt_compute_managed_query.py
+            /scripts/gt_nonfft_managed_kernel_query.py
+            /tests/test_gt_nonfft_managed_kernel_query.py
+            /tools/gt_nonfft_managed_kernel/Program.cs
+            /tools/gt_nonfft_managed_kernel/ComputeManaged.csproj
+            /clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json
+            /tests/test_gt_compute_managed_query.py
+            /tools/gt_compute_managed/Program.cs
+            /tools/gt_compute_managed/ComputeManaged.csproj
+            /clients/GT/sessions/20261203-compute-same-export-identity/opaque-correlation-actual-47120061858.json
+      - name: Authenticate authored scanner and prior observed evidence
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/gt_compute_managed_query.py)" = c214f8b6079647f0947aa6cc3ba7afe56b6f52d3
+          test "$(git hash-object tests/test_gt_compute_managed_query.py)" = 06ee2a06ee5337c7128238a070d77b6ffbefe93c
+          test "$(git hash-object tools/gt_compute_managed/Program.cs)" = 984ede92691f0408525131f605a7521c732459d5
+          test "$(git hash-object tools/gt_compute_managed/ComputeManaged.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/opaque-correlation-actual-47120061858.json)" = 41c76be8f2cacd1337949e1e87dd0c18f2f7a6fb
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_compute_managed_query.py -v
+          test "$(git hash-object scripts/gt_nonfft_managed_kernel_query.py)" = 84756acd17a7cb6f3e0d7536d547259a5a6e6417
+          test "$(git hash-object tests/test_gt_nonfft_managed_kernel_query.py)" = e83510a99fc17a3219214a91d176602691448bb1
+          test "$(git hash-object tools/gt_nonfft_managed_kernel/Program.cs)" = 57c1f84dd8e9a9db4785d4b04a30384c0afb21b9
+          test "$(git hash-object tools/gt_nonfft_managed_kernel/ComputeManaged.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json)" = 285f5f43416092bc120d4401ce9f5cf976087c7e
+          python3 -m unittest discover -s tests -p test_gt_nonfft_managed_kernel_query.py -v
+          python3 - <<'PY'
+          from scripts.gt_compute_managed_query import OWNERS,DLL_PIN
+          assert sum(v[0] for v in OWNERS.values())+DLL_PIN[0] == 239921660
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Build metadata-only scanner and run synthetic Cecil controls before original checkout
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-managed"
+          mkdir "$p" "$p/safe"
+          timeout 240s dotnet publish tools/gt_nonfft_managed_kernel/ComputeManaged.csproj -c Release --self-contained false -o "$p/tool" > "$p/build.log" 2>&1 || { echo GT_COMPUTE_MANAGED_BUILD_INCONCLUSIVE; exit 2; }
+          dotnet "$p/tool/ComputeManaged.dll" --selftest
+      - name: Obtain only three original ComputeShader owners and managed DLL
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-compute-managed-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Authenticate private query and observe typed managed calls without executing game code
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-managed"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-managed-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_MANAGED_SOURCE_STAGE_INCONCLUSIVE; exit 2; }
+          dll="gt-compute-managed-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll"
+          python3 -B -m scripts.gt_nonfft_managed_kernel_query "$p/source/Raft/Raft_Data" "$dll" "clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json" "$p/query.json"
+          timeout 120s dotnet "$p/tool/ComputeManaged.dll" "$dll" "$p/query.json" "$p/safe/result.json"
+      - name: Verify aggregate partitions and original source rehash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.gt_compute_managed_query import OWNERS,DLL_PIN,fingerprint
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-compute-managed"
+          assert json.loads((p/"stage.json").read_text())["original_bytes_verified"]==236709884
+          assert all(fingerprint(p/"source/Raft/Raft_Data"/k)==v for k,v in OWNERS.items())
+          assert fingerprint(Path("gt-compute-managed-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll"))==DLL_PIN
+          r=json.loads((p/"safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_NONFFT_MANAGED_KERNEL_CALL_CENSUS"
+          assert [r[k] for k in ("types","methods","instructions","source_nonfft_groups","source_repeated_groups")]==[3033,19118,491490,14,4]
+          assert 1<=r["global_name_buckets"]<=34
+          a=r["api_counts"];l=r["literal_categories"];c=r["find_has_literal_categories"];d=r["dispatch_constant_suffix_categories"];m=r["methods_with_unique_repeated_literal_and_api"]
+          assert len(a)==len(l)==len(m)==6 and len(c)==2 and all(len(x)==6 for x in c) and len(d)==4
+          assert all(type(x) is int and x>=0 for x in a+l+m+d+c[0]+c[1])
+          assert a[0]==6 and a[2]==19 and sum(a)<=r["instructions"] and sum(l)<=r["instructions"] and l[0]==0
+          assert [sum(x) for x in c]==a[:2] and sum(d)==a[2]
+          assert all(x<=min(y,l[4],r["methods"]) for x,y in zip(m,a))
+          assert 0<=r["repeated_names_with_exact_typed_name_call"]<=min(4,c[0][4]+c[1][4])
+          assert r["static_adjacency_only"] is True
+          assert all(r[k] is False for k in ("receiver_identity_verified","original_runtime_indices_verified","original_selector_semantics_verified","original_resource_bindings_verified","dispatch_executed","production","unity","device","XAPK"))
+          print("GT_NONFFT_MANAGED_KERNEL_PARTITIONS_AND_REHASH_PASS")
+          PY
+      - name: Scrub private source query and scanner intermediates
+        if: always()
+        run: |
+          rm -rf -- gt-compute-managed-zip2 "$RUNNER_TEMP/gt-compute-managed/source" "$RUNNER_TEMP/gt-compute-managed/tool"
+          rm -f -- "$RUNNER_TEMP/gt-compute-managed/query.json" "$RUNNER_TEMP/gt-compute-managed/build.log" "$RUNNER_TEMP/gt-compute-managed/stage.log" "$RUNNER_TEMP/gt-compute-managed/stage.json"
+      - name: Publish fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-nonfft-managed-kernel-call-aggregate
+          path: ${{ runner.temp }}/gt-compute-managed/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
