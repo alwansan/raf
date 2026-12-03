@@ -1,0 +1,145 @@
+{
+  "run": 47231017101,
+  "commit": "280f27f75ce21b52ff580b6528f9f015afefcde7",
+  "conclusion": "failure",
+  "scope": "actual Android x86_64 Vulkan pipeline cache reload",
+  "jobs": {
+    "swiftshader": 144697799183,
+    "lavapipe": 144697799614
+  },
+  "artifacts": [
+    {
+      "id": 15787131054,
+      "size": 31322,
+      "sha256": "25053028d5263cd292f2bc59b2330740fb56a1637100e23015b0891ce2ec1871"
+    },
+    {
+      "id": 15786816192,
+      "size": 30229,
+      "sha256": "5f0e7834e17a5c7c40813e4bede6bdfd224b645887ac46fdeb48ae84b43a8aba"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_host_guest_elf_sha256": "13b5f9e8e07ef7ed5299dc24fb83e208947fc87a1ee0e39ab5ff83333e16b8f9",
+  "swiftshader": {
+    "conclusion": "success",
+    "bytes": 32,
+    "header_bytes": 32,
+    "payload_bytes": 0,
+    "header_hex": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+    "vendor": 6880,
+    "device": 49374,
+    "uuid": "53776966745368616465725555494400",
+    "header_controls": 6,
+    "dispatches": 6,
+    "words": 360,
+    "historical_exact": true
+  },
+  "lavapipe": {
+    "conclusion": "failure",
+    "failure": "actual<=n&&cache_header(data,actual,&props)",
+    "actual_raw_header_logged": false,
+    "dispatches": 0,
+    "reload": false,
+    "reason": "undetermined exact mismatch"
+  },
+  "actual_swiftshader_rows": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000001410000014b000001550000015faaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": 47231016947,
+  "two_pass": {
+    "run": 47231017083,
+    "status_at_observation": "in_progress"
+  },
+  "game": false,
+  "admission": false
+}
