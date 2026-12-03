@@ -1,0 +1,80 @@
+{
+  "run": 47202093730,
+  "commit": "f63cfa6cd8b330d950396d218b56a33b64a47079",
+  "job": 144596203739,
+  "scope": "authored two-write storage-image format split CPU witness",
+  "direct": {
+    "0": {
+      "format": 1,
+      "image": 31,
+      "load": 34,
+      "ptr": 32,
+      "var": 33
+    },
+    "1": {
+      "format": 2,
+      "image": 58,
+      "load": 61,
+      "ptr": 59,
+      "var": 60
+    }
+  },
+  "raw": {
+    "0": {
+      "format": 1,
+      "image": 63,
+      "load": 143,
+      "ptr": 64,
+      "var": 65
+    },
+    "1": {
+      "format": 1,
+      "image": 63,
+      "load": 164,
+      "ptr": 64,
+      "var": 88
+    }
+  },
+  "candidate": {
+    "0": {
+      "format": 1,
+      "image": 63,
+      "load": 143,
+      "ptr": 64,
+      "var": 65
+    },
+    "1": {
+      "format": 2,
+      "image": 165,
+      "load": 164,
+      "ptr": 166,
+      "var": 88
+    }
+  },
+  "spirv_sha256": {
+    "candidate": "29c7186d30d4e65edb94f87ec456908126643f753b991f7a89548055debf9204",
+    "direct": "72400199f0b57b360cb23795a9ad78f5ab605ef3cb8b4156b232d9917ca6fe20",
+    "naive": "067135100693adbc7d1450da0eca284007857bcf9a15cd31f3d3c4b357b16e65",
+    "raw": "77b1439d85c57c8680851174514ba02d8e8b3bcb95bd047bf737334c70de5829"
+  },
+  "changed_existing_operands": 2,
+  "new_types": 2,
+  "inverse_exact": true,
+  "rejected": [
+    "raw_collapsed",
+    "naive_global_format_edit",
+    "swapped_contract",
+    "truncated"
+  ],
+  "artifact": {
+    "id": 15771263605,
+    "size": 10281,
+    "sha256": "9e7aa65e889da75cdcf2e46dba2a772c79955572f6f5523bd4dc83f350ac2a5a"
+  },
+  "zip_bytes_checked": false,
+  "smoke": 47202093577,
+  "two_pass": 47202093630,
+  "dispatches": 0,
+  "game": false,
+  "admission": false
+}
