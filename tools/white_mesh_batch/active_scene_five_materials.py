@@ -22,6 +22,7 @@ from tools.gt_top_original_renderer import probe as graph
 from tools.gt_top_resource_closure import probe,prestage
 from tools.gt_distinct_rank_android_bundle import audit as bundle
 from scripts import gt_zip2_payloads as zip2
+from scripts import gt_verify_original_mesh_export as geo
 from scripts import verify_exported_material_texture_links as reg
 from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
 from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -30,6 +31,7 @@ from tools.gt_original_light_hierarchy.audit import Graph,kind,local
 
 HISTORY=Path("clients/WHITE_MESH/actual-47218156076.json")
 FAILED=Path("clients/WHITE_MESH/actual-47221653661.json")
+FAILED_PROVIDER=Path("clients/WHITE_MESH/actual-47224802865.json")
 MAX_EXTRA=2*1024**3
 MAX_PROVIDER=1024**3
 MAX_TOTAL=6*1024**3
@@ -39,7 +41,7 @@ PASS="OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA"
 SAFE=set(batch.SAFE)|{"five_material_receipt","D_plan_identity","D_material_population","D_source_budget",
  "D_source_acquisition","D_scene_selection","D_export_instance","D_graph_identity","D_material_join",
  "D_mesh_geometry","D_candidate_commitment","D_source_inventory","D_rollback","D_source_descriptor",
- "D_previous_selection_failure","D_source_population_drift","D_no_exact_graph_for_material","D_ordered_material_edges","D_extra_material_owner"}
+ "D_previous_selection_failure","D_source_population_drift","D_no_exact_graph_for_material","D_ordered_material_edges","D_extra_material_owner","D_previous_provider_failure","D_large_mesh_provider_extent","D_large_mesh_scope"}
 
 def need(ok,reason):
     if not ok:raise ValueError(reason)
@@ -64,6 +66,15 @@ def history():
          and f["prepare"]["all_original_owner_material_census"]["exact_source_shader_materials"]==5
          and f["shader_stage"]["source_translation_counts"]["roundtrip_vulkan11_valid"]==58
          and f["android_verify_skipped_build_observation"]["failure_type"]=="FileNotFoundError","D_previous_selection_failure")
+    f=old.load(FAILED_PROVIDER);p=f["prepare"]
+    need(f["run"]==47224802865 and f["job"]==144676167448 and f["head"]=="aa3499032c2d5ae978ae510e3a33b49418abd8c2"
+         and f["conclusion"]=="failure" and f["cleanup_success"] and f["android_build"]=="skipped"
+         and p["failure_reason"]=="D_no_exact_graph_for_material" and p["phase"]=="D_choose_bounded_exact_graphs"
+         and p["D_admitted_source_graphs_by_material_count"]==5 and p["D_anonymous_mesh_payload_eligible_graph_counts"]==[0,11,121,545,1094]
+         and p["D_anonymous_per_material_candidate_populations"]==[[1,0,1,1],[11,11,0,11],[121,121,0,121],[545,545,0,545],[1094,1094,0,1094]]
+         and p["distinct_mesh_descriptor_results"]=={"mesh_provider_over_budget":1,"source_mesh_descriptor_admitted":14}
+         and p["distinct_source_texture_targets"]==12 and p["source_five_material_texture_dependencies"]=={"admitted_stream_targets":12,"class_28":12,"null_slots":16,"saved_slots":45},
+         "D_previous_provider_failure")
 
 def collect_exact(paths,keys,out):
     """Separate source census, graph admission and complete ordered slot lists.
@@ -147,7 +158,32 @@ def ordered_edges(row,owner,expected):
         if k is None:need(fanout.pointer(p,owner)==("null",None),"D_ordered_material_edges")
         else:need(graph.actual_key(p,owner)==k,"D_ordered_material_edges")
 
-def choose(rows,materials,plans,required,before,records):
+def large_provider_extent(name,offset,size,records):
+    # Scope only the one known over-limit mesh; keep the original 64 MiB
+    # mesh range cap. The full provider must fit the unchanged D total
+    # incremental budget; a range-only or sparse substitute is forbidden.
+    rec=records.get("Raft_Data/"+name) if name else None
+    need(rec is not None and type(offset) is int and type(size) is int
+         and 0<size<=scene.MAX_MESH and offset>=0 and offset+size<=rec[1]
+         and scene.MAX_STREAM<rec[1]<=MAX_EXTRA,"D_large_mesh_provider_extent")
+    return rec[1]
+
+def admit_large_mesh(a,paths,records,mesh,before,out):
+    import UnityPy
+    p=paths[mesh[0]]
+    need(zip2.fingerprint(p)==tuple(records["Raft_Data/"+mesh[0]][1:]),"D_source_descriptor")
+    f=UnityPy.load(str(p)).file;o=f.objects[mesh[1]]
+    need(o.type.name=="Mesh","D_source_descriptor")
+    t=o.read_typetree()
+    name,offset,size=geo.source_stream_descriptor(t["m_StreamData"])
+    need(t["m_VertexData"]["m_VertexCount"]>0 and bool(t["m_IndexBuffer"]) and name not in before,"D_source_descriptor")
+    n=large_provider_extent(name,offset,size,records)
+    out.update(D_unique_large_mesh_provider_bytes=n,D_unique_large_mesh_range_bytes=size,
+               D_unique_large_mesh_source_descriptor_admitted=True,
+               D_large_provider_full_sha_required=True,D_mesh_range_cap_unchanged=True)
+    return dict(stream=name,range_bytes=size)
+
+def choose(rows,materials,plans,required,before,records,out=None):
     """Greedy minimum incremental bytes within explicit source budget.
     No row can stand in for a different material. Stable private tie-break."""
     chosen=[];names=set(required)
@@ -167,6 +203,7 @@ def choose(rows,materials,plans,required,before,records):
             options.append((len(refs)!=1,cost(names|deps)-cost(names),records["Raft_Data/"+c["scene"]][1],c["scene"],c["renderer"],c,deps))
         need(bool(options),"D_no_exact_graph_for_material")
         q=min(options,key=lambda x:x[:5]);names.update(q[6]);chosen.append(q[5])
+    if out is not None:out.update(D_planned_added_source_bytes=cost(names),D_planned_total_source_bytes=sum(x[0] for x in before.values())+cost(names),D_planned_added_source_files=len(names-set(before)))
     need(cost(names)<=MAX_EXTRA and sum(x[0] for x in before.values())+cost(names)<=MAX_TOTAL,"D_source_budget")
     return chosen,names
 
@@ -246,15 +283,23 @@ def prepare(a,out):
         out["phase"]="D_exact_candidate_census"
         rows=collect_exact(paths,keys,out)
         out["single_material_active_source_candidates"]=sum(len(x["material_refs"])==1 for x in rows)
-        cache={};reasons=Counter()
+        cache={};reasons=Counter();oversize=[]
         for m in sorted({tuple(x["mesh"]) for x in rows}):
             plan,reason=scene.mesh_plan(a,paths,records,m);cache[m]=plan;reasons[reason]+=1
+            if reason=="mesh_provider_over_budget":oversize.append(m)
         out["distinct_mesh_descriptor_results"]=dict(reasons)
+        need(len(oversize)==1 and reasons["source_mesh_descriptor_admitted"]==14,"D_large_mesh_scope")
+        large_key=oversize[0];blocked=[q for q in rows if tuple(q["mesh"])==large_key]
+        need(len(blocked)==1 and len(blocked[0]["material_refs"])>1
+             and sum(tuple(q["material"])==tuple(blocked[0]["material"]) for q in rows)==1,"D_large_mesh_scope")
+        out["phase"]="D_admit_unique_large_mesh_provider"
+        cache[large_key]=admit_large_mesh(a,paths,records,large_key,before,out)
         out["D_anonymous_mesh_payload_eligible_graph_counts"]=sorted(sum(tuple(q["material"])==k and cache[tuple(q["mesh"])] is not None for q in rows) for k in keys)
         out["phase"]="D_material_texture_dependencies"
         required,tex=material_dependencies(keys,paths,records,before,out)
         out["phase"]="D_choose_bounded_exact_graphs"
-        selected,names=choose(rows,keys,cache,required,before,records)
+        selected,names=choose(rows,keys,cache,required,before,records,out)
+        need(cache[large_key]["stream"] in names,"D_large_mesh_scope")
         out["D_selected_multi_material_graphs"]=sum(len(x["material_refs"])!=1 for x in selected)
         out["D_selected_non_target_material_edges"]=sum(k is not None and tuple(k) not in keys for x in selected for k in x["material_refs"])
         # All referenced serialized Material owners are included; unrelated
@@ -269,7 +314,8 @@ def prepare(a,out):
     plan=dict(schema=1,run_id=a.run_id,shader=list(shader),materials=sorted(keys),textures=sorted(tex),
         selected=selected,before=before,additions=adds,c_instance=w["export_instance"],candidate_sha=c["shader_sha"])
     (a.private/"d-plan.json").write_text(json.dumps(plan,sort_keys=True)+"\n")
-    out.update(status=STAGED,phase="complete",D_exact_source_additions_verified=True)
+    need(cache[large_key]["stream"] in adds and adds[cache[large_key]["stream"]][0]==out["D_unique_large_mesh_provider_bytes"],"D_large_mesh_scope")
+    out.update(status=STAGED,phase="complete",D_exact_source_additions_verified=True,D_unique_large_mesh_full_provider_sha_verified=True)
 
 def verify_export(a,out):
     history();p=old.load(a.private/"d-plan.json");src=candidate.Frozen(a)

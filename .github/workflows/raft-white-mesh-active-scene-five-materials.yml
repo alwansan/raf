@@ -336,7 +336,7 @@ jobs:
             --private wm01-unity-private --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --bundle-private gt-rank2-bundle-private --bundle-project gt-rank2-bundle-project \
             --out "$RUNNER_TEMP/wm01-c-actual-safe.json"
-      - name: Select representative natural active original scene for each of five exact materials and stage bounded source dependencies
+      - name: Select five exact graphs including one verified large mesh provider within unchanged D source budget
         run: |
           set -euo pipefail
           timeout 2400s python3 -B -m tools.white_mesh_batch.active_scene_five_materials prepare \

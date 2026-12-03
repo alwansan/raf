@@ -49,3 +49,6 @@
 
 ## D selection correction
 [47221653661](https://github.com/alwansan/raf/actions/runs/47221653661) failed at pre-D representative selection; 5 original material identities and full source translation remain confirmed. Unknown whether count or material coverage; corrected exact census distinguishes single/multi and preserves full ordered links. No D or new Android bundle was built. No new draw claim.
+
+## D exact fifth material blocker
+[47224802865](https://github.com/alwansan/raf/actions/runs/47224802865) failed only at bounded selection: exact five material graphs, populations 1094/545/121/11/1, last is multi-material; one mesh provider exceeds old 256MiB cap. 12 Texture2D targets have admitted stream descriptors (not yet top pixels). One narrowly scoped full SHA-pinned provider acquisition under existing D 2GiB incremental/6GiB total limits; no new draw or game claim.

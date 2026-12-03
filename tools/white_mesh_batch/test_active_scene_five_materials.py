@@ -23,4 +23,18 @@ class Controls(unittest.TestCase):
         row={"m_Materials":[{"fileID":"1"},{"fileID":"0"},{"fileID":"2"}]}
         r.ordered_edges(row,guid,[(guid,1),None,(guid,2)])
         with self.assertRaisesRegex(ValueError,"D_ordered_material_edges"):r.ordered_edges(row,guid,[(guid,2),None,(guid,1)])
+    def test_unique_provider_admission_keeps_range_and_total_bound(self):
+        n="a.resS";records={"Raft_Data/"+n:("split",731390320,"0"*64)}
+        self.assertEqual(r.large_provider_extent(n,0,24384,records),731390320)
+        for offset,size in ((731390320,1),(0,r.scene.MAX_MESH+1)):
+            with self.assertRaisesRegex(ValueError,"D_large_mesh_provider_extent"):r.large_provider_extent(n,offset,size,records)
+        records["Raft_Data/"+n]=("split",r.MAX_EXTRA+1,"0"*64)
+        with self.assertRaisesRegex(ValueError,"D_large_mesh_provider_extent"):r.large_provider_extent(n,0,1,records)
+    def test_combined_budget_not_raised(self):
+        a=("a",1);x=("x",3)
+        rows=[dict(material=a,mesh=x,scene="s",renderer=1)]
+        records={"Raft_Data/"+n:("plain",size,"0"*64) for n,size in (("a",1),("x",1),("s",r.MAX_EXTRA))}
+        out={}
+        with self.assertRaisesRegex(ValueError,"D_source_budget"):r.choose(rows,{a},{x:dict(stream=None)},{"a"},{},records,out)
+        self.assertEqual(out["D_planned_added_source_bytes"],r.MAX_EXTRA+2)
 if __name__=="__main__":unittest.main()
