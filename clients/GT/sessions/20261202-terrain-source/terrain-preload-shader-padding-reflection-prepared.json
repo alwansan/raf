@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_PADDING_REFLECTION",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-padding-reflection.yml",
+  "prior_run": 47049349692,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-pair-actual-47049349692.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_corrected_reflection_failures": 3,
+  "code_and_receipt_pins": 176,
+  "retained_controls": 219,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/padding_reflection.py": "d5343ba15e32ecb327843da742aad9ca80f48662",
+    "tools/gt_terrain_preload_shaders/test_padding_reflection.py": "16fa733d2778d9a2b5fcde35090eb0fe48474c79",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-pair-actual-47049349692.json": "98a849f977ee90c4806c269ea50cae1b22bfe375"
+  },
+  "scope": "Reidentify three corrected padding reflection failures and require original strict source-read proof and Vulkan1.1 validation. Classify exact entrypoint/offset/descriptor/block failure; bounded original raw-load census, including unparsed access counts; test -Od and --hlsl-offsets -Od on corrected HLSL only. Only strictly validated exact-offset option may enter fresh complete-pair check. No raw outputs or production admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
