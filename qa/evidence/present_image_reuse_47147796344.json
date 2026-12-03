@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "run": 47147796344,
+  "commit": "e58d97bcab9525182b8268761304c3103f47a554",
+  "conclusion": "success",
+  "scope": "authored x86_64 Android Vulkan distinct-frame same-swapchain image reuse",
+  "backends": {
+    "swiftshader": {
+      "job": 144400543519,
+      "pid": 3658,
+      "artifact": 15748306708,
+      "zip_bytes": 50922,
+      "zip_sha256": "bbf9ae89146cea4b4d9276f6db860f2fea4953974fb179cc88d751b07d42294a",
+      "png_sha256": [
+        "efee64ecf44b9ea8806a39ee79f52a636348376b909c8022c6134ea0f1d2e034",
+        "7fabd05563448756493ba1db8d59c2efc668837a9bc372c1320a81fcff999e48",
+        "696cfe7fbf232b123f4e3f3e369c912cf7c7acc7584e83e5f4299dd10d990f38",
+        "af1453f0a5012f93575d03f407ec47031748dbd92f4a28be2b81d891f68699be",
+        "d652e55ec0a432ad10db328c16582c81145941815594fbd37b6dfed426acf1c1",
+        "ac31a324e20bc521304079fd2c51160fb0498fd9326b4325ceb7844c7f2512e2",
+        "bae00fe58d00e18a0231d59eb1410f189e1c403aa55bae1c2f757ca338abeca4",
+        "e7b2225666b1630f27ca01f33382284ae382587a547e13e731a8b10cb05e0b08",
+        "6f21ba2cc05582fc5493948d5a568a041360bf678f16efa6e5c030492b23a748",
+        "5c4944cfa0bf0b46a798a8bb66018fcff94662cbf33f96ce2b612663626b69c0",
+        "f7d5f53fce205dfd30d89245a89e5e82f0f17c66ea7570c1af426becbca05441",
+        "a59ba010dd3a5e5c31b01a886fb67ab60ba5def393a96a867d5f66592c51912b"
+      ]
+    },
+    "lavapipe": {
+      "job": 144400543897,
+      "pid": 3659,
+      "artifact": 15746432964,
+      "zip_bytes": 54357,
+      "zip_sha256": "ee6306a603b6c2869b43ba18c1e476d76cf33c70cfad26a4699efa71db5ec66f",
+      "png_sha256": [
+        "c649d8b142b6b6219d5663c815638bb4b5f415508bcb22af331f7d325e62eced",
+        "2d298e28372f2b3a157f02ac2913bc26b35c6fe12f95ce674bfb559c26c76c8f",
+        "d4d607340ed9f37361fbc9fdeb85bb7d134374378aee3932698ff8d686e20e09",
+        "3e22c1768a1702828ba70241a1054664b6f0df93c9bacbd89fa953b39b454d0d",
+        "87e2ab8f684ef9e1d051ea36fdbcb9741b9973ca9beba5f5e2672fe8650a5f2a",
+        "e31346be1b3fc7d0b60dec4792f18a2cb4db4efefa9bcb044edc30a4a66e3396",
+        "00495ef9dd9dfd1665cdcdc118a9a169230af26abc33a4a7f0a39221cf623697",
+        "216de8e2b0a069de3c518673a08eff24a51934a755cccdd3ee9b8d889dc57e43",
+        "85541ad5ccbf715bb33f47680beb0ee69f672fae31e03e000d7abc7b31aa3163",
+        "ba438dabb5a172243239533b0f9cd7ae9dcc69ef7b644428ab0f675c9483ee9c",
+        "9748fef4cedb0a1f2f9b1d5114493a2f9260641ed79af8c60fa07ed2cbadf0b5",
+        "866d7d803d6a8fab29b5b59ce553a46a73480378465a840d470cd63ce23e89cb"
+      ]
+    }
+  },
+  "per_backend": {
+    "frames": 12,
+    "presents": 12,
+    "touches": 11,
+    "focus_checks": 24,
+    "points": 216,
+    "first_attempt_captures": 12,
+    "marker_controls": 7,
+    "stale_pair_discriminators": 132,
+    "image_count": 4,
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "observed_image_reuses": 8,
+    "max_error": 0
+  },
+  "audit": {
+    "zip_size_sha256_crc_verified": true,
+    "unique_members_each": 69,
+    "independent_pngs": 24,
+    "independent_rgb_points": 432,
+    "max_rgb_code_error": 0,
+    "all_capture_and_receipt_rows_match": true,
+    "focus_records_checked": 48,
+    "distinct_png_hashes_per_backend": 12,
+    "logged_generated_native_shader_hashes_equal": true,
+    "native_sha256": "04bc3b06583ac1ebcba3b6b8b19b0b22aad9f45b30e99452e764f2c57fbf3eab",
+    "native_binary_rehashed_from_archive": false,
+    "smoke_run": 47147796209,
+    "smoke_pass": 7,
+    "per_frame_independent_sync_objects": true,
+    "concurrent_frames_tested": false,
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}

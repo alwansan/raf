@@ -1,4 +1,4 @@
-name: RAFT isolated Android Vulkan swapchain image reuse
+name: RAFT isolated Android Vulkan synchronization reuse
 on:
   push:
     branches: ['qa/android-emulator']
@@ -8,6 +8,7 @@ on:
       - 'qa/PresentManifest.xml'
       - 'qa/present/**'
       - 'qa/present_reuse*'
+      - 'qa/present_sync*'
       - 'qa/present_validate.py'
       - 'qa/probe.vert'
       - 'qa/sdkmanager_retry.sh'
@@ -26,15 +27,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify repeated actual swapchain image reuse with twelve distinct frames
+      - name: Verify reusable acquire/fence/command slots and per-image present semaphores
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/present_reuse.sh "$BACKEND"
+        run: bash qa/present_sync.sh "$BACKEND"
       - name: Upload authored diagnostics only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-image-reuse-${{ matrix.backend }}
+          name: raft-vulkan-sync-reuse-${{ matrix.backend }}
           path: evidence/
           retention-days: 7
           if-no-files-found: error
