@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CB_COUNTERFACTUAL",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cb-probe.yml",
+  "prior_run": 47044394035,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-interface-probe-actual-47044394035.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_named_cb_failures": 3,
+  "prior_combined_vertex_offset_failures": 1,
+  "prior_cpu_varying_location_counterfactual_passes": 13,
+  "code_and_receipt_pins": 164,
+  "retained_controls": 173,
+  "new_controls_planned": 10,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/cb_probe.py": "aa20fcc6db91252a466124da307b6b642e62d4e2",
+    "tools/gt_terrain_preload_shaders/test_cb_probe.py": "9db293476dd5e947683f69361d1061f57339e74f",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-interface-probe-actual-47044394035.json": "d6cd68d30624320de34cb9384ccca926a2a00512"
+  },
+  "scope": "Reidentify original first-failure partition; inspect the exact named constant-buffer verification failure and combined vertex buffer lookup/offset failure using fixed categories; compare --hlsl-offsets, -Od, and both on unchanged HLSL with strict Vulkan1.1 validation, exact entrypoint and original offsets. No padding substitution, no candidate admission, no raw reflection or logs.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
