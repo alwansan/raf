@@ -7,7 +7,8 @@ from compute_entry_validate import require
 from compute_same_name_metadata import decode,encode
 WANTED={0:1,1:2}
 
-def graph(data):
+def graph(data, expected_depth=0):
+    require(expected_depth in (0,2),"explicit depth policy")
     h,ins=decode(data)
     def op(i):return i[0]&65535
     def collect(code,n):
@@ -25,7 +26,7 @@ def graph(data):
     require(1<=len(images)<=2,"one or two image types")
     for im in images.values():
         require(len(im)==9 and im[2] in floats and floats[im[2]][2:]==[32],"float32 image")
-        require(im[3:8]==[5,0,0,0,2] and im[8] in (0,1,2),"scalar storage texel buffer")
+        require(im[3:8]==[5,expected_depth,0,0,2] and im[8] in (0,1,2),"scalar storage texel buffer")
     dec={}
     for i in ins:
         if op(i)==71 and len(i)>=3 and i[2] in (33,34):
@@ -65,8 +66,8 @@ def graph(data):
     require(not any(op(i) in (27,28,29,65,66,67,70,83,124,169,245) and len(i)>1 and i[1] in set(images)|{r["ptr"] for r in slots.values()} for i in ins),"unsupported image indirection")
     return h,ins,slots
 
-def admit(data,wanted):
-    _,_,slots=graph(data)
+def admit(data,wanted,expected_depth=0):
+    _,_,slots=graph(data,expected_depth=expected_depth)
     require({k:r["format"] for k,r in slots.items()}==wanted,"format contract mismatch")
     return slots
 

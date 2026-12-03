@@ -4,6 +4,7 @@ A compiler comparison, not the Unity directive's actual backend identity.
 import json,re,sys
 from pathlib import Path
 from compute_entry_validate import require
+from compute_same_name_metadata import decode,encode
 from compute_register_guest_formatless_texel import graph,admit,WANTED,caps
 from compute_register_guest_texel_fallback import runtime as actual_runtime
 
@@ -23,27 +24,48 @@ def sources(root):
     (root/"tex-unknown.hlsl").write_text(unknown)
     print("DXCTEX_SOURCE_PASS attributes=2 inverse_exact=true")
 def structure(root):
-    def data(n):return (root/f"tex-{n}.spv").read_bytes()
+    modules={n:(root/f"tex-{n}.spv").read_bytes() for n in ("direct","fallback","flag","default")}
+    # Print actual compiler operands before any fixture-specific gate can fail.
+    for n,b in modules.items():
+        h,ins=decode(b)
+        print("DXCTEX_RAW_TYPES "+json.dumps({"variant":n,"images":[i[1:] for i in ins if (i[0]&65535)==25],"capabilities":[i[1] for i in ins if (i[0]&65535)==17],"image_write_operands":[i[1:] for i in ins if (i[0]&65535)==99]},sort_keys=True),flush=True)
     result={}
     for n in ("direct","fallback","flag"):
-        b=data(n)
+        b=modules[n]
+        depth=0 if n=="direct" else 2
         wanted={0:0,1:0} if n=="flag" else WANTED
-        slots=admit(b,wanted)
+        slots=admit(b,wanted,expected_depth=depth)
         _,_,c=caps(b)
         require(55 not in c and (56 in c)==(n=="flag"),"write-only capability contract")
-        result[n]={"formats":{k:v["format"] for k,v in slots.items()},"capabilities":c}
-    # Default DXC output is observed separately, never dispatched regardless
-    # of whether the inferred formats happen to be compatible.
-    _,_,slots=graph(data("default"))
-    _,_,c=caps(data("default"))
-    result["default"]={"formats":{k:v["format"] for k,v in slots.items()},"capabilities":c,"dispatched":False}
-    for n,wanted in (("flag",WANTED),("fallback",{0:1,1:1})):
-        try:admit(data(n),wanted)
-        except ValueError as e:require(str(e)=="format contract mismatch","specific wrong format rejection")
-        else:raise ValueError("wrong host format admitted")
+        result[n]={"formats":{k:v["format"] for k,v in slots.items()},"depth":depth,"capabilities":c}
+    # Default DXC output is observed, never dispatched.
+    _,_,slots=graph(modules["default"],expected_depth=2)
+    _,_,c=caps(modules["default"])
+    result["default"]={"formats":{k:v["format"] for k,v in slots.items()},"depth":2,"capabilities":c,"dispatched":False}
+    def reject(label,b,wanted,depth,message):
+        try:admit(b,wanted,expected_depth=depth)
+        except ValueError as e:
+            require(str(e)==message,"specific rejection: "+label+" "+str(e))
+            print("DXCTEX_REJECT "+json.dumps({"control":label,"reason":str(e),"dispatch":False},sort_keys=True))
+        else:raise ValueError("incorrectly admitted "+label)
+    reject("wrong_formatless_contract",modules["flag"],WANTED,2,"format contract mismatch")
+    reject("wrong_concrete_contract",modules["fallback"],{0:1,1:1},2,"format contract mismatch")
+    reject("legacy_depth_policy",modules["fallback"],WANTED,0,"scalar storage texel buffer")
+    reject("dxc_policy_on_glsl",modules["direct"],WANTED,2,"scalar storage texel buffer")
+    # Mutants are in memory only; no module rewrite is ever dispatched.
+    h,ins=decode(modules["fallback"])
+    for operand,value,label in ((4,1,"depth_comparison"),(7,1,"sampled_image")):
+        changed=0;mut=[]
+        for i in ins:
+            j=i[:]
+            if (i[0]&65535)==25:
+                j[operand]=value;changed+=1
+            mut.append(j)
+        require(changed==2,"two concrete image type controls")
+        reject(label,encode(h,mut),WANTED,2,"scalar storage texel buffer")
     (root/"dxc-structure.json").write_text(json.dumps(result,indent=2)+"\n")
     print("DXCTEX_STRUCTURE "+json.dumps(result,sort_keys=True))
-    print("DXCTEX_STRUCTURE_PASS explicit_formats=2 unknown_formats=2 negative_controls=2 default_dispatches=0")
+    print("DXCTEX_STRUCTURE_PASS explicit_formats=2 unknown_formats=2 negative_controls=6 default_dispatches=0 binary_rewrites=0")
 if __name__=="__main__":
     mode=sys.argv[1];root=Path(sys.argv[2])
     if mode=="sources":sources(root)

@@ -136,7 +136,9 @@ for module in evidence/*.spv; do
   spirv-dis --raw-id "$module" -o "$module.spvasm"
 done
 phase=structure
+sha256sum evidence/tex-*.spv | tee evidence/dxc-pre-admission-sha256.txt
 python3 -B qa/compute_register_guest_dxc_texel.py structure evidence
+sha256sum -c evidence/dxc-pre-admission-sha256.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then bash qa/sdkmanager_retry.sh evidence/sdk-ndk "ndk;$ndk"; fi

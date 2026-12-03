@@ -1,0 +1,42 @@
+{
+  "run": 47216252665,
+  "commit": "60ab7fa5d3ae25d866539bb30e4e7a8294741e1f",
+  "scope": "authored standalone DXC mixed texel formats, initial strict graph rejection",
+  "conclusion": "failure",
+  "jobs": {
+    "swiftshader": 144646439750,
+    "lavapipe": 144646440041
+  },
+  "artifacts": [
+    {
+      "id": 15778208999,
+      "size": 24343,
+      "sha256": "af5d792846b80718b91f6e5504b031c9f6a3f55491797405b7168482883118dd"
+    },
+    {
+      "id": 15777959221,
+      "size": 24786,
+      "sha256": "3e4c3879cea98bf19183833852ef5314dfb95630f12865f5ca5f738e8ec4d8d4"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "archive_sha256_verified": true,
+  "reported_version": "libdxcompiler.so: 1.9(dev;4950-b106a961); libdxil.so: 1.9",
+  "compiled_and_spirv_validated_before_failure": true,
+  "source_inverse_exact": true,
+  "failure_phase": "structure",
+  "failure": "ValueError: scalar storage texel buffer",
+  "guest_dispatches": 0,
+  "actual_op_type_image_operands_in_logs": false,
+  "source_supported_hypothesis": {
+    "source": "https://github.com/microsoft/DirectXShaderCompiler/blob/v1.8.2505.1/tools/clang/lib/SPIRV/LowerTypeVisitor.cpp",
+    "rwbuffer_depth": "Unknown",
+    "previous_gate_depth": 0,
+    "expected_dxc_depth": 2,
+    "actual_binary_operand_unverified": true
+  },
+  "smoke": 47216252842,
+  "two_pass": 47216252857,
+  "game": false,
+  "admission": false
+}
