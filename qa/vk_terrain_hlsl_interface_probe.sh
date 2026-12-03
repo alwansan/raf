@@ -103,7 +103,7 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
 spirv-opt --help > evidence/spirv-opt-help.txt
-for flag in --preserve-bindings --eliminate-dead-code-aggressive --remove-unused-interface-variables --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement --eliminate-local-single-block --eliminate-local-single-store --convert-local-access-chains --eliminate-local-multi-store --ssa-rewrite --eliminate-dead-inserts; do
+for flag in --preserve-bindings --eliminate-dead-code-aggressive --remove-unused-interface-variables --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement --eliminate-local-single-block --eliminate-local-single-store; do
   grep -Fq -- "$flag" evidence/spirv-opt-help.txt
 done
 for stage in vert frag; do
@@ -129,17 +129,12 @@ python3 qa/vk_terrain_hlsl_interface_probe_validate.py trace-selftest | tee evid
 for stage in vert frag; do
   python3 qa/vk_terrain_hlsl_interface_probe_validate.py trace "$stage" "evidence/$stage-inline.spvasm" | tee "evidence/$stage-trace.txt"
 done
-# Distinct official passes for local-memory/aggregate SSA propagation; no source change.
+# New exact typed struct-member proof; do not repeat the failed SSA sequence.
+python3 qa/vk_terrain_hlsl_interface_probe_validate.py fold-selftest | tee evidence/vti-fold-tests.txt
 for stage in vert frag; do
-  echo "VTI_PHASE variant=ssa_cleanup stage=$stage phase=optimize"
-  spirv-opt --target-env=vulkan1.1 --preserve-bindings --convert-local-access-chains --eliminate-local-multi-store --ssa-rewrite --eliminate-dead-inserts --eliminate-dead-code-aggressive --remove-unused-interface-variables "$tmp/$stage-inline.spv" -o "$tmp/$stage-ssa.spv"
-  spirv-val --target-env vulkan1.1 "$tmp/$stage-ssa.spv"
-  spirv-dis "$tmp/$stage-ssa.spv" -o "evidence/$stage-ssa.spvasm"
-done
-for stage in vert frag; do
-  echo "VTI_PHASE variant=ssa_cleanup stage=$stage phase=proof"
-  python3 qa/vk_terrain_hlsl_interface_probe_validate.py admit-candidate "$stage" "evidence/$stage-ssa.spvasm" "$tmp/$stage-pruned.spvasm" | tee "evidence/$stage-prune.txt"
-  spirv-as --target-env vulkan1.1 "$tmp/$stage-pruned.spvasm" -o "$tmp/$stage.spv"
+  echo "VTI_PHASE variant=typed_composite_fold stage=$stage phase=proof"
+  python3 qa/vk_terrain_hlsl_interface_probe_validate.py fold "$stage" "evidence/$stage-inline.spvasm" "$tmp/$stage-folded.spvasm" | tee "evidence/$stage-fold.txt"
+  spirv-as --target-env vulkan1.1 "$tmp/$stage-folded.spvasm" -o "$tmp/$stage.spv"
   spirv-val --target-env vulkan1.1 "$tmp/$stage.spv"
   spirv-dis "$tmp/$stage.spv" -o "evidence/$stage.spvasm"
 done
@@ -157,7 +152,7 @@ with (p/"vk_terrain_hlsl_interface_spirv.h").open("w") as f:
         assert w[0]==0x07230203
         f.write("static const uint32_t "+name+"[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vert-inline.spv" "$tmp/frag-inline.spv" "$tmp/vert-ssa.spv" "$tmp/frag-ssa.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
+sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vert-inline.spv" "$tmp/frag-inline.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi

@@ -289,6 +289,117 @@ OpStore %out %z
     text+='OpReturnValue %z\n'
     assert trace_graph(text,3)["bounded_or_unclassified"]
     print("VTI_TRACE_SELFTEST_PASS controls=3")
+# Authored fixture only. Fold exactly one typed struct construct/extract group.
+# Prior spirv-val establishes SSA validity; this proof rejects all unclassified users.
+def fold_composite(text,loc):
+    assert loc in (3,4)
+    lines=text.splitlines()
+    refs=[asm_ids(s) for s in lines]
+    defs={}
+    for i,s in enumerate(lines):
+        m=re.fullmatch(r"\s*(%[A-Za-z0-9_]+) = (Op[A-Za-z0-9_]+)(?: (.*?))?\s*",s)
+        if m:
+            ident,op,args=m.groups()
+            assert ident not in defs,"duplicate_definition"
+            defs[ident]=(i,op,(args or "").split())
+    def users(ident):
+        assert ident in defs,"undefined_id"
+        return [i for i,a in enumerate(refs) if ident in a and i!=defs[ident][0]]
+    var=re.findall(rf"^\s*OpDecorate (%[A-Za-z0-9_]+) Location {loc}\s*$",text,re.M)
+    assert len(var)==1,"extra_location"
+    var=var[0]
+    assert defs[var][1]=="OpVariable" and defs[var][2][-1]=="Input","extra_storage"
+    # Do not depend on friendly type ID names: derive type from the Input pointer.
+    ptr=defs[defs[var][2][0]]
+    assert ptr[1]=="OpTypePointer" and len(ptr[2])==2 and ptr[2][0]=="Input","pointer_type"
+    typ=ptr[2][1]
+    load=[key for key,(_,op,a) in defs.items() if op=="OpLoad" and a==[typ,var]]
+    assert len(load)==1,"single_plain_load"
+    load=load[0]
+    li=defs[load][0]
+    uses=users(load)
+    assert len(uses)==1,"load_use_count"
+    ci=uses[0]
+    cons=[key for key,(i,op,a) in defs.items() if i==ci and op=="OpCompositeConstruct"]
+    assert len(cons)==1,"load_not_struct_construct"
+    cons=cons[0]
+    struct,*members=defs[cons][2]
+    assert defs[struct][1]=="OpTypeStruct","not_struct"
+    member_types=defs[struct][2]
+    assert len(members)==len(member_types)==loc-1,"struct_arity"
+    assert members.count(load)==1,"repeated_extra_member"
+    slot=members.index(load)
+    assert slot==len(members)-1,"extra_member_slot"
+    for member,member_type in zip(members,member_types):
+        idx,op,args=defs[member]
+        assert op=="OpLoad" and len(args)==2 and args[0]==member_type and idx<ci,"typed_member"
+    # Restrict the entire proof to one basic block. No cross-block or call proof.
+    def block(i):
+        return max((j for j in range(i) if re.search(r" = OpLabel\s*$",lines[j])),default=-1)
+    assert block(li)>=0 and block(li)==block(ci),"load_block"
+    assert all(block(defs[m][0])==block(ci) for m in members),"member_block"
+    edits={}
+    extracted=[]
+    for ui in users(cons):
+        match=re.fullmatch(r"\s*(%[A-Za-z0-9_]+) = OpCompositeExtract (%[A-Za-z0-9_]+) "+re.escape(cons)+r" (\d+)\s*",lines[ui])
+        assert match,"unsupported_struct_user"
+        out,out_type,index=match.groups();index=int(index)
+        assert 0<=index<len(members) and index!=slot,"extra_member_extracted"
+        assert out_type==member_types[index],"extract_type"
+        assert ci<ui and block(ui)==block(ci),"extract_block"
+        edits[ui]=f"         {out} = OpCopyObject {out_type} {members[index]}"
+        extracted.append(index)
+    assert sorted(extracted)==list(range(slot)),"extract_population"
+    # Only the now-unused construct and its direct extracts change. Original
+    # zero-use removal guard must independently prove the extra load dead.
+    out="\n".join(edits.get(i,s) for i,s in enumerate(lines) if i!=ci)+"\n"
+    assert all(cons not in asm_ids(s) for s in out.splitlines()),"construct_survives"
+    assert sum(load in asm_ids(s) for s in out.splitlines())==1,"load_survives"
+    return out,{"location":loc,"member_count":len(members),"unused_member_index":slot,"extracted_indices":sorted(extracted),"typed_extracts":len(edits)}
+def fold(stage,src,dst):
+    st={"vert":0,"frag":1}[stage]
+    text=Path(src).read_text()
+    contract(text,st,True)
+    out,proof=fold_composite(text,(3,4)[st])
+    # Exactly the existing proof, with no relaxation for live load users.
+    clean,removed=prune_dead_input(out,("Vertex","Fragment")[st],(3,4)[st])
+    assert removed["dead_loads"]==1
+    contract(clean,st,False)
+    Path(dst).write_text(clean)
+    print("VTI_FOLD_PASS "+json.dumps({"stage":stage,**proof,"zero_use_guard":removed},sort_keys=True),flush=True)
+def fold_selftest():
+    src='''OpEntryPoint Vertex %main "main" %keep %extra
+OpDecorate %extra Location 3
+%extra = OpVariable %ptr Input
+%ptr = OpTypePointer Input %vec
+%pair = OpTypeStruct %grid %vec
+%label = OpLabel
+%a = OpLoad %grid %keep
+%b = OpLoad %vec %extra
+%c = OpCompositeConstruct %pair %a %b
+%d = OpCompositeExtract %grid %c 0
+'''
+    out,p=fold_composite(src,3)
+    assert p["extracted_indices"]==[0] and "%d = OpCopyObject %grid %a" in out
+    assert "%c =" not in out
+    out,p=prune_dead_input(out,"Vertex",3)
+    assert p["dead_loads"]==1
+    for variant,why in (
+        (src.replace("%grid %c 0","%vec %c 1"),"extra_member_extracted"),
+        (src+"OpStore %local %c\n","unsupported_struct_user"),
+        (src+"%z = OpCopyObject %vec %b\n","load_use_count"),
+        (src.replace("%grid %c 0","%vec %c 0"),"extract_type"),
+        (src.replace("%a %b","%b %a"),"extra_member_slot"),
+        (src.replace("%d =","%new_label = OpLabel\n%d ="),"extract_block"),
+        (src.replace("%d = OpCompositeExtract %grid %c 0\n",""),"extract_population"),
+    ):
+        try:fold_composite(variant,3)
+        except AssertionError as e:assert str(e)==why,(why,str(e))
+        else:raise AssertionError("unsafe fold admitted")
+    frag=src.replace("Vertex","Fragment").replace("Location 3","Location 4").replace("%pair = OpTypeStruct %grid %vec","%pair = OpTypeStruct %grid %grid %vec").replace("%c = OpCompositeConstruct %pair %a %b","%e = OpLoad %grid %keep\n%c = OpCompositeConstruct %pair %a %e %b").replace("%d = OpCompositeExtract %grid %c 0","%d = OpCompositeExtract %grid %c 0\n%f = OpCompositeExtract %grid %c 1")
+    out,p=fold_composite(frag,4)
+    assert p["extracted_indices"]==[0,1] and "%f = OpCopyObject %grid %e" in out
+    print("VTI_FOLD_SELFTEST_PASS controls=9 accepted=2 rejected=7")
 def reference(mode,i):
     x,y=i%8,i//8
     if 7*(2*x+1)+8*(2*y+1)>=112:return CLEAR
@@ -346,5 +457,7 @@ if __name__=="__main__":
     elif sys.argv[1]=="trace":trace(*sys.argv[2:])
     elif sys.argv[1]=="trace-selftest":trace_selftest()
     elif sys.argv[1]=="admit-candidate":admit_candidate(*sys.argv[2:])
+    elif sys.argv[1]=="fold":fold(*sys.argv[2:])
+    elif sys.argv[1]=="fold-selftest":fold_selftest()
     else:
         compare(Path(sys.argv[1]).read_text().splitlines(),json.loads(Path(sys.argv[2]).read_text()))
