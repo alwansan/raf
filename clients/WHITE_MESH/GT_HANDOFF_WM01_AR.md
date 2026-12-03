@@ -19,3 +19,6 @@
 
 ## تحديث Unity Android المثبت
 [47191478729](https://github.com/alwansan/raf/actions/runs/47191478729) SUCCESS، [إيصال](actual-47191478729.json): استيراد 288/288 الأصلية PNG/meta مع تطابق الهوية والنوع والأبعاد وعدد الـmips، لا lower mip byte equality أو runtime. المرحلة التالية actual Material saved-slot A/B/A على 583 source slots؛ ليست proof للعبة أو native arrays في GT.
+
+## تحديث Material الفعلي
+[47196678253](https://github.com/alwansan/raf/actions/runs/47196678253) SUCCESS، [إيصال](actual-47196678253.json): 583/583 Saved PPtrs+UV في 192 Material، A=0 B=583 A2=0، 542/542 API+UV ضمن 178 Material source-linked shader؛ 14 Material/41 slots shader unproved. لا shader binary أو full dependency أو runtime. لا تستنتج أن جميع white meshes صُححت داخل اللعبة.
