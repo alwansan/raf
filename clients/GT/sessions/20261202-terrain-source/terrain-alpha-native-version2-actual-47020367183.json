@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_NATIVE_ALPHA_STANDALONE_IMPORT_REJECTED",
+  "source_head": "ad27376e82c367a858c805d251fed44a934eaacf",
+  "run": 47020367183,
+  "job": 143960225054,
+  "conclusion": "failure",
+  "plan_run": 47020367439,
+  "runner_run": 47020367209,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "aggregate_artifact": 15679455883,
+  "observed_from": "job step summaries and fixed GT_ALPHA_NATIVE_V2_STAGE / VERIFY aggregate log lines",
+  "code_pins": 103,
+  "stage": {
+    "status": "PREPARED_PRIVATE_NATIVE_ALPHA_STANDALONE",
+    "native_alpha_inputs": 66,
+    "version2_empty_streams_admitted": 66,
+    "raw_payload_admitted": 66,
+    "integer_fields_admitted": 396,
+    "sampler_fields_admitted": 396,
+    "extra_fields_admitted": 198,
+    "protected_export_files": 66,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "terrain_documents_staged": 0,
+    "original_assets_withheld_until_private_guard": true
+  },
+  "verification": {
+    "status": "PARTIAL_NATIVE_ALPHA_STANDALONE",
+    "editor_guard": true,
+    "editor_state_counts": {
+      "import_rejected": 66
+    },
+    "complete_saved": 0,
+    "public_exact": 0,
+    "independent_saved_matches": {},
+    "cleanup_exact": true,
+    "source_unchanged": true,
+    "protected_export_rehash": true,
+    "original_guid_preservation_proven": false,
+    "original_terrain_links_loaded": false,
+    "runtime_gpu_pixels_proven": false
+  },
+  "first_failure_ambiguity": [
+    "write_asset",
+    "write_meta",
+    "import_call",
+    "asset_hash",
+    "meta_hash"
+  ],
+  "next": {
+    "status": "DRAFT_AUTHORED_ONLY_NOT_COMPILED_OR_RUN",
+    "file": "clients/GT/sessions/20261202-terrain-source/alpha-import-authored-diagnostic-draft/MipImportValidation.cs",
+    "cases": 4,
+    "axes": [
+      "ForceText vs ForceBinary",
+      "Unity-authored meta with only GUID replaced vs adapter NativeFormatImporter meta"
+    ],
+    "same_authored_texture_and_anchor": true,
+    "observes_independent_post_import_asset_and_meta_hashes": true,
+    "read_only_public_observation_after_byte_mismatch": true,
+    "original_inputs": false,
+    "workflow_modified": false,
+    "existing_actual_acceptance_gate_modified": false
+  },
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
