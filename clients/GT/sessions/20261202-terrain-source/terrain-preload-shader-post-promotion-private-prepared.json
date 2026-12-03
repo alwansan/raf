@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_PRIVATE",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-private.yml",
+  "prior_run": 47071888240,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-composite-actual-47071888240.json",
+  "prior_plan_run": 47071887339,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 205,
+  "retained_controls": 369,
+  "new_controls_planned": 11,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/post_promotion_private.py": "34b87ea65af5175b471c5ede0f8dff0921b4ee90",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-composite-actual-47071888240.json": "b107edee8de9c68b6cfebf56a2828580bb50cd9e"
+  },
+  "scope": "Classify each observed nonlocal store destination storage and root; only if every observed root in affected stage resolves to Private, copy the validated promoted binary and untouched other stage into disposable private scratch; after exact prior reproduction use official private-to-local plus retained promotion/cleanup on affected stage only. Validate both stages and exact original strict_pair. Distinct pair vs mode results separate. No semantic equivalence, manual deletion, admission or production.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
