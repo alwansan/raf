@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_CONSTANT_BUFFER_LAYOUT",
+  "actual_run": 47193324917,
+  "actual_job": 144564491873,
+  "actual_head": "2db031e49a247c8528b66f52cfde8ef31fe9b91a",
+  "plan_run": 47193444700,
+  "plan_head": "6e1dc220962487e725ebb3cdb0f31a3803bf1677",
+  "runner_run": 47193324421,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 31,
+  "controls_passed": 50,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15768946047,
+    "bytes": 721,
+    "digest": "sha256:09e108cb81183efd99afc94412492a0999982e1a7bfd88972c99b42123419bc7"
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "device": false,
+    "fft_entries_not_replayed": 20,
+    "invalid_container_rejected": true,
+    "layout_category_order": [
+      "exact",
+      "size_drift",
+      "member_layout_drift",
+      "both_drift",
+      "unsupported"
+    ],
+    "layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "member_category_order": [
+      "absent",
+      "invalid",
+      "empty_list",
+      "nonempty_dict_list"
+    ],
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_constant_buffer_layout_verified": false,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "size_category_order": [
+      "absent",
+      "invalid",
+      "reflection_size_unavailable",
+      "both_equal",
+      "direct_only_equal",
+      "roundtrip_only_equal",
+      "neither_equal"
+    ],
+    "source_bytes": 236709884,
+    "source_member_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "source_member_key_order": [
+      "params",
+      "parameters",
+      "members",
+      "variables"
+    ],
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "source_size_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "source_size_key_order": [
+      "size",
+      "byteSize",
+      "bufferSize",
+      "dataSize",
+      "sizeInBytes",
+      "byteCount",
+      "m_Size"
+    ],
+    "status": "COMPLETE_NONFFT_CONSTANT_BUFFER_LAYOUT",
+    "structural_roundtrip_match": 22,
+    "unity": false
+  },
+  "interpretation": "16/16 direct-versus-roundtrip reflected UBO layout signatures exact across 22 authenticated nonFFT entries. All eleven candidate source fields absent in the cbs rows. No original register extent or original byte-layout equivalence proven. Historical isolated 20/22 unchanged."
+}
