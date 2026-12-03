@@ -1,0 +1,11 @@
+#version 450
+// Authored conflict calibration; no original game resources.
+layout(local_size_x=2,local_size_y=2) in;
+layout(set=0,binding=0,rgba32f) uniform writeonly image2D wide;
+layout(set=0,binding=1,rgba16f) uniform writeonly image2D narrow;
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+    float x=float(p.x), y=float(p.y);
+    imageStore(wide,p,vec4(x+4*y,2*x-y,3*y+x,1+x-y));
+    imageStore(narrow,p,vec4(2*x+4*y,x-y,2*y+x,1+2*x-y));
+}
