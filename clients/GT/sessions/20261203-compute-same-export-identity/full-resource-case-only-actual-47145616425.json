@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_FULL_EXPORT_SIX_CASE_ONLY_RESOURCE_CANDIDATES",
+  "actual_run": 47145616425,
+  "actual_job": 144392693313,
+  "actual_head": "96048e049e7a48b9b5efcf662d3a46f97770d7d2",
+  "plan_run": 47145616449,
+  "runner_run": 47145616381,
+  "conclusions": {
+    "actual": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 25,
+  "controls_passed": 18,
+  "full_source_files": 134,
+  "full_source_bytes": 7532909297,
+  "full_export_source_and_identity_pass": true,
+  "same_export_exact_identities": 9,
+  "project_files": 41177,
+  "project_directories": 669,
+  "project_bytes": 7922252653,
+  "layout_category_counts": [
+    0,
+    0,
+    0,
+    0,
+    6,
+    0
+  ],
+  "failure_code": "layout_conflict",
+  "transaction_reached": false,
+  "private_cleanup_success": true,
+  "artifact_published": false,
+  "full_export_private_install": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
