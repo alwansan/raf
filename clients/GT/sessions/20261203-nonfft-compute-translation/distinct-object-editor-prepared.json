@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_DISTINCT_OBJECT_EDITOR",
+  "base_head": "20abf696612a05e76d25053fa2fdb5260c413d0b",
+  "prior_actual_run": 47219898726,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-selector-census-actual-47219898726.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-distinct-object-editor.yml",
+  "workflow_blob": "092a9a25c70a4343045470524cee9ede6190300a",
+  "scanner_blob": "16e8eb9e06bc651b01c0b758d3d4b9729536995a",
+  "test_blob": "94bf5b47042cb247629b0ffef46abd6e8a9951c4",
+  "editor_blob": "864745f1e9e271c104f4d293673e3d9957dc409e",
+  "planned_pins": 83,
+  "planned_controls": 151,
+  "planned_objects": 7,
+  "planned_entries": 10,
+  "planned_excluded_conflicting_entries": 12,
+  "scope": "Recreate all admitted candidates and independently join original object ordering/name/workgroup, preserve four singleton payloads and three dual-entry objects with per-kernel conditional blocks and synthetic two-kernel control. File-level directive on only objects containing a previously selected entry; count collateral directive exposure and do not assume safety. Compare authored order to editor FindKernel and exact workgroups; original runtime indices, resource ABI and dispatch remain unproved. Exclude one conflict object and preserve 12 entries, no production install.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

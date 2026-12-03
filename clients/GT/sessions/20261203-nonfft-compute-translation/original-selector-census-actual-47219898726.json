@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_ORIGINAL_SELECTOR_CENSUS",
+  "actual_run": 47219898726,
+  "actual_job": 144659055670,
+  "actual_head": "20abf696612a05e76d25053fa2fdb5260c413d0b",
+  "plan_run": 47219898524,
+  "plan_job": 144659055039,
+  "runner_run": 47219898654,
+  "conclusions": {
+    "actual": "success",
+    "plan": "failure",
+    "runner": "success"
+  },
+  "plan_failure": "unsafe_or_oversized_plan_document",
+  "pins_verified": 9,
+  "controls_passed": 19,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15781126170,
+    "bytes": 736,
+    "digest": "sha256:c7abf804b4b1b8a59c07f56e28e5394792523da1f7936dc998242368dd37f348"
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "dispatch_executed": false,
+    "entry_counts": [
+      4,
+      6,
+      12
+    ],
+    "key_shape_order": [
+      "empty",
+      "scalar",
+      "sequence",
+      "mapping",
+      "bytes",
+      "unsupported"
+    ],
+    "key_shapes_unique_repeated": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "keyword_field_lexical_presence": [
+      0,
+      0,
+      22,
+      0
+    ],
+    "keyword_field_lexical_presence_order": [
+      "object",
+      "platform_variant",
+      "kernel_metadata",
+      "program_metadata"
+    ],
+    "multi_entry_object_assembly_verified": false,
+    "noncontiguous_repeated_groups": 0,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "object_category_order": [
+      "singleton",
+      "multi_distinct",
+      "multi_repeated"
+    ],
+    "object_counts": [
+      4,
+      3,
+      1
+    ],
+    "original_entries": 42,
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "pair_count": 12,
+    "pair_difference_counts": [
+      0,
+      0,
+      12,
+      12,
+      12
+    ],
+    "pair_difference_order": [
+      "variant_key",
+      "kernel_metadata",
+      "program_metadata",
+      "workgroup",
+      "binary"
+    ],
+    "production": false,
+    "repeated_entries": 12,
+    "repeated_group_size_histogram": [
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "repeated_groups": 4,
+    "runtime_keyword_semantics_verified": false,
+    "selector_mask_counts": [
+      12,
+      0,
+      0,
+      0
+    ],
+    "selector_mask_order": [
+      "same_key_same_kernel_metadata",
+      "different_key_only",
+      "different_kernel_metadata_only",
+      "both_different"
+    ],
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_ORIGINAL_SELECTOR_CENSUS",
+    "unique_entries": 10,
+    "unity": false
+  },
+  "interpretation": "One original nonFFT object has four contiguous same-name groups of three. Across all 12 within-group pairs, variantMap keys and entire kernel metadata match, while program metadata, workgroup and binary differ. All keys empty. No selector inferred. Seven objects containing ten distinct-name entries can be investigated independently; preserve all twelve conflicting entries. Plan guard failed on oversized document only; do not claim guard success."
+}
