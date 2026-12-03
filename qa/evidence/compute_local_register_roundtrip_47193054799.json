@@ -1,0 +1,53 @@
+{
+  "run": 47193054799,
+  "commit": "7c5d05e734d676c10131b87025297493110f9e9c",
+  "job": 144563515421,
+  "scope": "authored HLSL class-local register normalization CPU witness",
+  "variants": [
+    "a",
+    "b"
+  ],
+  "register_changes": 14,
+  "binding_operand_changes": 14,
+  "exact_baseline_binaries": 2,
+  "negative_controls": 6,
+  "raw_generic_validator_rc": [
+    0,
+    0
+  ],
+  "collision_group_sizes": [
+    1,
+    2,
+    4
+  ],
+  "global_slots": {
+    "25": 2,
+    "47": 11,
+    "52": 7,
+    "68": 8,
+    "72": 13,
+    "90": 9,
+    "92": 14
+  },
+  "raw_slots": {
+    "25": 0,
+    "47": 0,
+    "52": 0,
+    "68": 1,
+    "72": 0,
+    "90": 2,
+    "92": 1
+  },
+  "raw_rejected": "unique set0 buffer",
+  "artifact": {
+    "id": 15768995660,
+    "size": 24826,
+    "sha256": "61798acff7b0ef478a0ea04d673f6b22adf86a7ad49a9c0abc2beb6b776db089"
+  },
+  "zip_bytes_checked": false,
+  "smoke": 47193054714,
+  "two_pass": 47193054617,
+  "dispatches": 0,
+  "game": false,
+  "admission": false
+}

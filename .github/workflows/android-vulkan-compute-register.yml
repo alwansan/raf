@@ -1,4 +1,4 @@
-name: RAFT isolated Android HLSL50 dual sampler roundtrip
+name: RAFT isolated Android constant buffer offset ABA
 on:
   push:
     branches: ['qa/android-emulator']
@@ -8,6 +8,7 @@ on:
       - 'qa/compute_register_namespace*'
       - 'qa/sdkmanager_retry.sh'
       - 'qa/pair_graph_gate.py'
+      - 'qa/compute_buffer_abi_gate.py'
 permissions:
   contents: read
 jobs:
@@ -23,15 +24,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate SPIR-V HLSL50 roundtrip structure and measured numerical parity
+      - name: Validate actual CBV offset drift and restored outputs
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_register_guest_roundtrip.sh "$BACKEND"
+        run: bash qa/compute_register_guest_cb_offset.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-register-roundtrip-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-register-cb-offset-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error
