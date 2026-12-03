@@ -222,7 +222,7 @@ def candidate(a,src,p,record,refs,targets,trace_ptr,trace_guid,mats,cache,privat
     finally:
         for frame in frames:frame.close()
 
-def verify(a,out):
+def verify(a,out,on_admitted=None):
     history();p=json.loads(a.plan.read_text())
     src=probe.Source(a);w,ptr,guid,mats=large.indexes(a)
     need(p["schema"]==1 and large.stage_inventory(a,src)==p["source_stage"],"source_inventory")
@@ -313,6 +313,7 @@ def verify(a,out):
             else:out["full_b46_after_failure"]=result
             need(ok and not after_bad and len(candidates)==5 and len(extra)==1
                  and after_counts["accepted"]==2121 and after_counts["slots"]==4263,"guard_after")
+            if on_admitted is not None:on_admitted(a,out,src,w,tx,tex,candidates,ix)
         finally:
             for rel in reversed(installed):
                 path,backup,new=changes[rel];four.replace_exact(path,backup)
