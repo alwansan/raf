@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_JOINT_EDITOR",
+  "base_head": "f1320a550750377e8512787b10ef2fab9ead1492",
+  "prior_actual_run": 47211094738,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/joint-capability-necessity-ab-actual-47211094738.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-joint-editor.yml",
+  "workflow_blob": "3fd3f8ccd9c2fbb420368e739f728f6afabc245f",
+  "scanner_blob": "2a05bf173e165894bf7c0ec0fa1e5047e0c500ac",
+  "test_blob": "61ccea5f02fdd8330cb7b800f17037d34a571607",
+  "editor_blob": "24ba22a736bb98688d0e309953cb6d42352be597",
+  "planned_pins": 74,
+  "planned_controls": 134,
+  "planned_new_controls": 5,
+  "planned_entries": 22,
+  "planned_routes": [
+    16,
+    5,
+    1
+  ],
+  "planned_unique_repeated": [
+    10,
+    12
+  ],
+  "planned_offline_compiler_flag_entries": 14,
+  "scope": "Reconstruct 22 private HLSL sources with exact admitted names and static resource signatures. Select 16 strict joint, 5 capability-minimized reference validated without adding a redundant device capability to candidate, and one corrected CBV declaration. Keep 12 repeated entries separate. Run isolated Vulkan Unity 2021.3.45f2 import and kernel/workgroup query, route and offline-flag cohort counts; no dispatch or game/player build. Unity compiler need not reproduce glslang flags; do not infer Unity-compiled image/capability parity from the import. Verify inputs unchanged, remove original payloads and publish aggregate only.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
