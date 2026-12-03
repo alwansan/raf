@@ -438,7 +438,7 @@ jobs:
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }}
       - name: Verify fresh independent Android bundle and exact decoded VS and FS routes
-        if: always() && steps.distinct_stage.outcome == 'success'
+        if: always() && steps.distinct_stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" gt-rank2-bundle-project gt-rank2-bundle-private

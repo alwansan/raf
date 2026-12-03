@@ -46,3 +46,6 @@
 
 ## WM01 exact shader source batch
 [47218156076](https://github.com/alwansan/raf/actions/runs/47218156076) SUCCESS [إيصال](actual-47218156076.json): source exact Shader48 has 5 materials/1772 active MeshRenderers/23 original scenes/15 meshes. C has only one material and14 renderer slots; same-run Android admitted shader-only temporary marker delta verified,26211 others unchanged,exact rollback. 4 materials not in C and1758 scene renderers outside trace. D expand all5 exact material owners and selected5 original active graphs; no claim all1772 repaired.
+
+## D selection correction
+[47221653661](https://github.com/alwansan/raf/actions/runs/47221653661) failed at pre-D representative selection; 5 original material identities and full source translation remain confirmed. Unknown whether count or material coverage; corrected exact census distinguishes single/multi and preserves full ordered links. No D or new Android bundle was built. No new draw claim.
