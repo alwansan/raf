@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "commit": "c16a06231366d054aae6268794e9288b54c40fe6",
+  "run": 47013541877,
+  "job": 143937197742,
+  "artifact": 15673998954,
+  "artifact_digest": "sha256:40d33f705751772f203601ebf5fbee672785f9e0de64c6e16e6a98639fe3ae3c",
+  "zip_opened": false,
+  "host": "53b7d98aba6d052b8b5b48da28c92361fe67b69924a7184fc7858708466a983a",
+  "guest": "53b7d98aba6d052b8b5b48da28c92361fe67b69924a7184fc7858708466a983a",
+  "records": [
+    "BCZ_BACKEND device=llvmpipe (LLVM 21.1.8, 256 bits) api=1.3.0 max_invocations=1024",
+    "BCZ_CAP format=BC3_UNORM mutable=0 feature=1 query=0 admitted=1",
+    "BCZ_CAP format=BC3_UNORM mutable=1 feature=1 query=0 admitted=1",
+    "BCZ_CAP format=BC3_SRGB mutable=0 feature=1 query=0 admitted=1",
+    "BCZ_CAP format=BC3_SRGB mutable=1 feature=1 query=0 admitted=1",
+    "BCZ_VIEW format=BC3_UNORM swap=0",
+    "BCZ_VIEW format=BC3_UNORM swap=1",
+    "BCZ_VIEW format=BC3_SRGB swap=0",
+    "BCZ_VIEW format=BC3_SRGB swap=1",
+    "BCZ_RAW image=shared phase=initial bytes=16 guard_bytes=32 bad=0 guard_bad=0 input_bad=0 payload=c040009024009024863179ce44444444",
+    "BCZ_LAYOUT images=1 mutable_images=1 views=4",
+    "BCZ_BIND phase=u_identity format=BC3_UNORM view_swap=0 shader_swap=0 writes=1 total_writes=1",
+    "BCZ_CASE phase=u_identity mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=313031c0cecfcec0313031c0cecfcec031303140cecfce4031303140cecfce40313031c0cecfcec0313031c0cecfcec031303140cecfce4031303140cecfce40",
+    "BCZ_CASE phase=u_identity mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=7f807f80807f80807f807f80cecfce807f807f80807f80807f807f80cecfce807f807f80807f80807f807f80cecfce807f807f40807f80407f807f40cecfce40",
+    "BCZ_BIND phase=u_view_swap format=BC3_UNORM view_swap=1 shader_swap=0 writes=1 total_writes=2",
+    "BCZ_CASE phase=u_view_swap mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=c0303131c0cfcecec0303131c0cfcece4030313140cfcece4030313140cfcecec0303131c0cfcecec0303131c0cfcece4030313140cfcece4030313140cfcece",
+    "BCZ_CASE phase=u_view_swap mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=80807f7f807f808080807f7f80cfcece80807f7f807f808080807f7f80cfcece80807f7f807f808080807f7f80cfcece40807f7f407f808040807f7f40cfcece",
+    "BCZ_BIND phase=u_shader_swap format=BC3_UNORM view_swap=0 shader_swap=1 writes=1 total_writes=3",
+    "BCZ_CASE phase=u_shader_swap mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=c0303131c0cfcecec0303131c0cfcece4030313140cfcece4030313140cfcecec0303131c0cfcecec0303131c0cfcece4030313140cfcece4030313140cfcece",
+    "BCZ_CASE phase=u_shader_swap mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=80807f7f807f808080807f7f80cfcece80807f7f807f808080807f7f80cfcece80807f7f807f808080807f7f80cfcece40807f7f407f808040807f7f40cfcece",
+    "BCZ_BIND phase=s_identity format=BC3_SRGB view_swap=0 shader_swap=0 writes=1 total_writes=4",
+    "BCZ_CASE phase=s_identity mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=080808c09d9f9dc0080808c09d9f9dc0080808409d9f9d40080808409d9f9d40080808c09d9f9dc0080808c09d9f9dc0080808409d9f9d40080808409d9f9d40",
+    "BCZ_CASE phase=s_identity mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=5253528052535280525352809d9f9d805253528052535280525352809d9f9d805253528052535280525352809d9f9d805253524052535240525352409d9f9d40",
+    "BCZ_BIND phase=s_view_swap format=BC3_SRGB view_swap=1 shader_swap=0 writes=1 total_writes=5",
+    "BCZ_CASE phase=s_view_swap mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=16 guard_bad=0 max_error=0 values=c0080808c09f9d9dc0080808c09f9d9d40080808409f9d9d40080808409f9d9dc0080808c09f9d9dc0080808c09f9d9d40080808409f9d9d40080808409f9d9d",
+    "BCZ_CASE phase=s_view_swap mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=805352528053525280535252809f9d9d805352528053525280535252809f9d9d805352528053525280535252809f9d9d405352524053525240535252409f9d9d",
+    "BCZ_BIND phase=s_shader_swap format=BC3_SRGB view_swap=0 shader_swap=1 writes=1 total_writes=6",
+    "BCZ_CASE phase=s_shader_swap mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=16 guard_bad=0 max_error=0 values=c0080808c09f9d9dc0080808c09f9d9d40080808409f9d9d40080808409f9d9dc0080808c09f9d9dc0080808c09f9d9d40080808409f9d9d40080808409f9d9d",
+    "BCZ_CASE phase=s_shader_swap mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=805352528053525280535252809f9d9d805352528053525280535252809f9d9d805352528053525280535252809f9d9d405352524053525240535252409f9d9d",
+    "BCZ_BIND phase=s_double_swap format=BC3_SRGB view_swap=1 shader_swap=1 writes=1 total_writes=7",
+    "BCZ_CASE phase=s_double_swap mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=080808c09d9f9dc0080808c09d9f9dc0080808409d9f9d40080808409d9f9d40080808c09d9f9dc0080808c09d9f9dc0080808409d9f9d40080808409d9f9d40",
+    "BCZ_CASE phase=s_double_swap mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=5253528052535280525352809d9f9d805253528052535280525352809d9f9d805253528052535280525352809d9f9d805253524052535240525352409d9f9d40",
+    "BCZ_BIND phase=u_restored format=BC3_UNORM view_swap=0 shader_swap=0 writes=1 total_writes=8",
+    "BCZ_CASE phase=u_restored mode=0 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=0 values=313031c0cecfcec0313031c0cecfcec031303140cecfce4031303140cecfce40313031c0cecfcec0313031c0cecfcec031303140cecfce4031303140cecfce40",
+    "BCZ_CASE phase=u_restored mode=1 pixels=16 ideal_bad=0 exact_bad=0 alpha_route_bad=0 wrong_order=0 guard_bad=0 max_error=1 values=7f807f80807f80807f807f80cecfce807f807f80807f80807f807f80cecfce807f807f80807f80807f807f80cecfce807f807f40807f80407f807f40cecfce40",
+    "BCZ_RAW image=shared phase=final bytes=16 guard_bytes=32 bad=0 guard_bad=0 input_bad=0 payload=c040009024009024863179ce44444444",
+    "BCZ_PASS images=1 views=4 cases=16 pixels=256 words=1024 exact_route_pixels=192 restored=32 wrong_order_rejected=32 raw_bytes=32 guard_bytes=64 image_writes=8 ideal_tolerance=2",
+    "BCZ_JOB_PASS host=x86_64 guest=x86_64 backend=lavapipe game=false phone=false",
+    "BCZ_JOB_EXIT phase=passed rc=0"
+  ],
+  "result": {
+    "records": 39,
+    "pixels": 256,
+    "paired": 192,
+    "restored": 32,
+    "wrong": 32,
+    "max": [
+      0,
+      1
+    ],
+    "sweep": [
+      {
+        "pair": "original_unorm_srgb",
+        "mode": 0,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "original_unorm_srgb",
+        "mode": 1,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "unorm_swap",
+        "mode": 0,
+        "differing_thresholds": 157,
+        "max_pixels": 8,
+        "total": 1256
+      },
+      {
+        "pair": "unorm_swap",
+        "mode": 1,
+        "differing_thresholds": 142,
+        "max_pixels": 8,
+        "total": 572
+      },
+      {
+        "pair": "srgb_swap",
+        "mode": 0,
+        "differing_thresholds": 184,
+        "max_pixels": 8,
+        "total": 1472
+      },
+      {
+        "pair": "srgb_swap",
+        "mode": 1,
+        "differing_thresholds": 93,
+        "max_pixels": 10,
+        "total": 648
+      },
+      {
+        "pair": "swapped_unorm_srgb",
+        "mode": 0,
+        "differing_thresholds": 90,
+        "max_pixels": 8,
+        "total": 720
+      },
+      {
+        "pair": "swapped_unorm_srgb",
+        "mode": 1,
+        "differing_thresholds": 95,
+        "max_pixels": 12,
+        "total": 740
+      },
+      {
+        "pair": "view_shader",
+        "mode": 0,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "view_shader",
+        "mode": 1,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "double_swap",
+        "mode": 0,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "double_swap",
+        "mode": 1,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "restored",
+        "mode": 0,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      },
+      {
+        "pair": "restored",
+        "mode": 1,
+        "differing_thresholds": 0,
+        "max_pixels": 0,
+        "total": 0
+      }
+    ]
+  },
+  "controls": [
+    "guest",
+    "raw",
+    "pixel",
+    "duplicate",
+    "missing_binding",
+    "zip"
+  ]
+}
