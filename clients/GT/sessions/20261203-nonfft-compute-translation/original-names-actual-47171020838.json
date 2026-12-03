@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_ORIGINAL_NAME_RESTORE_WITNESS",
+  "actual_run": 47171020838,
+  "actual_job": 144484090400,
+  "actual_head": "0d97908a446246ba411948c494bd61d2c928704b",
+  "plan_run": 47171020526,
+  "runner_run": 47171020602,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 29,
+  "controls_passed": 47,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15759371355,
+    "bytes": 649,
+    "digest": "sha256:922c7df644818cc26664ef41e7495c5fd82cc57727a2698c116d2ef6e28fe221"
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "device": false,
+    "fft_entries_not_replayed": 20,
+    "name_admission_counts": [
+      [
+        3,
+        0,
+        14
+      ],
+      [
+        12,
+        0,
+        44
+      ]
+    ],
+    "name_admission_order": [
+      "not_identifier",
+      "collision",
+      "admitted"
+    ],
+    "non_OpName_words_unchanged": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "observation_counts": [
+      [
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          13
+        ]
+      ],
+      [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    ],
+    "observation_order": [
+      "direct_reflection_by_slot",
+      "hlsl_exact_token",
+      "roundtrip_reflection_by_slot"
+    ],
+    "observation_pair_order": [
+      "admitted_observed",
+      "exact_name"
+    ],
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "phase_counts": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18
+      ]
+    ],
+    "phase_order": [
+      "named_spirv_invalid",
+      "named_structure_drift",
+      "hlsl_failed",
+      "roundtrip_compile_failed",
+      "roundtrip_invalid",
+      "roundtrip_structure_drift",
+      "structural_match"
+    ],
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_ORIGINAL_NAME_RESTORE_WITNESS",
+    "unity": false
+  },
+  "interpretation": "57 of 58 admitted original identifiers exact at direct reflection, HLSL token and roundtrip reflection; 15 nonidentifiers excluded, one admitted singleton name not preserved; all 22 structurally matched with non-OpName words unchanged. No Unity or numeric parity."
+}
