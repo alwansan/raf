@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "run": 47153474195,
+  "commit": "69f3a8fef07a9c8db17235d3b470d94da4c8caba",
+  "conclusion": "success",
+  "scope": "authored same-name distinct-output module actual wrong-dispatch ABA",
+  "backends": {
+    "lavapipe": {
+      "job": 144421002077,
+      "artifact": 15748999768,
+      "zip_bytes": 20204,
+      "zip_sha256": "418e42285dbbb6b14cffee9ef986040a7dd0e211c05ca55384d5cf4b4d509151"
+    },
+    "swiftshader": {
+      "job": 144421002432,
+      "artifact": 15749194924,
+      "zip_bytes": 20203,
+      "zip_sha256": "ae1b771348aaa2965231e7185009c9db14eb0f049c69b8fc0ff206675bd9a5e5"
+    }
+  },
+  "per_backend": {
+    "cases": 6,
+    "dispatches": 6,
+    "descriptor_writes": 5,
+    "changed": 36,
+    "raw_words": 360,
+    "guard_words": 84,
+    "actual_wrong_dispatches": 2,
+    "wrong_delta_words": 24,
+    "restored_pairs": 2,
+    "restored_words": 120,
+    "base_source_pins": 5,
+    "generated_pins": 6,
+    "reflection_negative_controls": 4
+  },
+  "audit": {
+    "method": "independent JS replay of actual job log rows",
+    "raw_rows": 36,
+    "independent_words": 720,
+    "mismatch": 0,
+    "cross_backend_equal_words": 360,
+    "wrong_deltas_per_triple": [
+      12,
+      12
+    ],
+    "restoration_per_triple": [
+      true,
+      true
+    ],
+    "logged_elf_sha256": "69610ca90cb8691f46ebd2be39b1469780a1c669f3319e96cad3abd77a898a9f",
+    "host_guest_logged_equal": true,
+    "artifact_upload_digest_matches_metadata": true,
+    "artifact_zip_opened": false,
+    "smoke_run": 47153474168,
+    "smoke_at_observation": "6 success, ARM64 translation in progress",
+    "prior_smoke_run": 47151720848,
+    "prior_smoke_at_observation": "6 success, video in progress",
+    "two_pass_run": 47153474223,
+    "two_pass_conclusion": "success",
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}
