@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_DXBC_CB_EXTENT",
+  "actual_run": 47194976616,
+  "actual_job": 144570433952,
+  "actual_head": "1781dcaafc83ea11feafeae1f97abc72aae8b766",
+  "plan_run": 47195159093,
+  "plan_head": "d3a6afa3e9b6601a488066b79066fc543790408e",
+  "runner_run": 47194976401,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 34,
+  "controls_passed": 60,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15767873875,
+    "bytes": 616,
+    "digest": "sha256:fbd858134f957275da3e2b7cc7067bd7228a79ab26238f08e097995dd5eb3b17"
+  },
+  "observed": {
+    "XAPK": false,
+    "access_pattern_order": [
+      "immediate_indexed",
+      "dynamic_indexed"
+    ],
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "device": false,
+    "direct_roundtrip_layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "extent_category_order": [
+      "unknown_zero_extent",
+      "reflected_size_unavailable",
+      "exact_both",
+      "both_smaller",
+      "both_larger",
+      "mixed"
+    ],
+    "extent_counts": [
+      [
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "fft_entries_not_replayed": 20,
+    "invalid_container_rejected": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_cb_declaration_slot_join_verified": true,
+    "original_constant_buffer_member_layout_verified": false,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_DXBC_CB_EXTENT",
+    "unity": false
+  },
+  "interpretation": "16/16 original SM5.0 declaration extents match both reflected block sizes, 15 immediate and one dynamic indexed declaration. Exact independent slot join and 16/16 direct/roundtrip layout retained. Original member names, offsets semantics and runtime numerical values not established. Historical isolated 20/22 unchanged. Plan guard PASS after 22-record archive."
+}
