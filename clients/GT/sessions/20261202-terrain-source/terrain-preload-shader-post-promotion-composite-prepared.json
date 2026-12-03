@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_COMPOSITE",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-composite.yml",
+  "prior_run": 47070215813,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-use-actual-47070215813.json",
+  "prior_plan_run": 47070215648,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 203,
+  "retained_controls": 361,
+  "new_controls_planned": 8,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/post_promotion_composite.py": "6bcfa3e519824b74dd061fbcb83fd60d4c964489",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-use-actual-47070215813.json": "45c1f69595d95c76ae9d1c4cb559e49b1c889253"
+  },
+  "scope": "Observe exact first composite/copy opcode and bounded structural SSA traversal through composite-only nodes to first non-composite boundary, same validated promoted binaries, 3 pairs x 2 modes. Count edges and inputs with boundary separately, no component liveness, semantic equivalence, deadness, manual deletion or admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

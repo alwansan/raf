@@ -1,0 +1,566 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_USE",
+  "run": 47070215813,
+  "job": 144127399114,
+  "head_sha": "2b42e7dc0d076e565786e4d4f5699967c2e95ca8",
+  "conclusion": "success",
+  "plan_run": 47070215648,
+  "plan_conclusion": "success",
+  "runner_run": 47070215644,
+  "runner_conclusion": "success",
+  "code_and_receipt_pins": 201,
+  "retained_controls_passed": 351,
+  "new_controls_passed": 10,
+  "artifact_metadata": [
+    {
+      "id": 15701202158,
+      "size_bytes": 1780,
+      "downloaded": false
+    }
+  ],
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "cleanup_extra_input_use": {
+      "affected_no_optimization": {
+        "fs": {
+          "direct_load_only": 1
+        },
+        "vs": {
+          "direct_load_only": 3
+        }
+      },
+      "both_no_optimization": {
+        "fs": {
+          "direct_load_only": 1
+        },
+        "vs": {
+          "direct_load_only": 3
+        }
+      }
+    },
+    "cleanup_load_consumers": {
+      "affected_no_optimization": {
+        "fs": {
+          "consumer_counts": {
+            "local_store": 1
+          },
+          "input_patterns": {
+            "local_store": 1
+          },
+          "inputs": 1,
+          "loads": 1
+        },
+        "vs": {
+          "consumer_counts": {
+            "local_store": 3
+          },
+          "input_patterns": {
+            "local_store": 3
+          },
+          "inputs": 3,
+          "loads": 3
+        }
+      },
+      "both_no_optimization": {
+        "fs": {
+          "consumer_counts": {
+            "local_store": 1
+          },
+          "input_patterns": {
+            "local_store": 1
+          },
+          "inputs": 1,
+          "loads": 1
+        },
+        "vs": {
+          "consumer_counts": {
+            "local_store": 3
+          },
+          "input_patterns": {
+            "local_store": 3
+          },
+          "inputs": 3,
+          "loads": 3
+        }
+      }
+    },
+    "cleanup_map_observations": {
+      "affected_no_optimization": {
+        "observed": 3
+      },
+      "both_no_optimization": {
+        "observed": 3
+      }
+    },
+    "cleanup_map_sides": {
+      "affected_no_optimization": {
+        "fragment_inputs": {
+          "after": {
+            "equal": 2,
+            "extra_locations": 1
+          },
+          "before": {
+            "equal": 2,
+            "extra_locations": 1
+          },
+          "extra_locations": 1,
+          "missing_locations": 0,
+          "surviving_extra_locations": 1,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "fragment_outputs": {
+          "after": {
+            "equal": 3
+          },
+          "before": {
+            "equal": 3
+          },
+          "extra_locations": 0,
+          "missing_locations": 0,
+          "surviving_extra_locations": 0,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "mesh_inputs": {
+          "after": {
+            "equal": 1,
+            "extra_locations": 2
+          },
+          "before": {
+            "equal": 1,
+            "extra_locations": 2
+          },
+          "extra_locations": 3,
+          "missing_locations": 0,
+          "surviving_extra_locations": 3,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "vertex_outputs": {
+          "after": {
+            "equal": 3
+          },
+          "before": {
+            "equal": 3
+          },
+          "extra_locations": 0,
+          "missing_locations": 0,
+          "surviving_extra_locations": 0,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        }
+      },
+      "both_no_optimization": {
+        "fragment_inputs": {
+          "after": {
+            "equal": 2,
+            "extra_locations": 1
+          },
+          "before": {
+            "equal": 2,
+            "extra_locations": 1
+          },
+          "extra_locations": 1,
+          "missing_locations": 0,
+          "surviving_extra_locations": 1,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "fragment_outputs": {
+          "after": {
+            "equal": 3
+          },
+          "before": {
+            "equal": 3
+          },
+          "extra_locations": 0,
+          "missing_locations": 0,
+          "surviving_extra_locations": 0,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "mesh_inputs": {
+          "after": {
+            "equal": 1,
+            "extra_locations": 2
+          },
+          "before": {
+            "equal": 1,
+            "extra_locations": 2
+          },
+          "extra_locations": 3,
+          "missing_locations": 0,
+          "surviving_extra_locations": 3,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        },
+        "vertex_outputs": {
+          "after": {
+            "equal": 3
+          },
+          "before": {
+            "equal": 3
+          },
+          "extra_locations": 0,
+          "missing_locations": 0,
+          "surviving_extra_locations": 0,
+          "transition": {
+            "unchanged": 3
+          },
+          "type_or_array_drift": 0
+        }
+      }
+    },
+    "cleanup_pair_subset": {
+      "affected_no_optimization": {
+        "exact_subset": 3,
+        "missing_locations": 0,
+        "type_or_array_drift": 0
+      },
+      "both_no_optimization": {
+        "exact_subset": 3,
+        "missing_locations": 0,
+        "type_or_array_drift": 0
+      }
+    },
+    "cleanup_phase_first_failures": {
+      "affected_no_optimization": {
+        "pair_interface": 3
+      },
+      "both_no_optimization": {
+        "pair_interface": 3
+      }
+    },
+    "counterfactuals_admitted": 0,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_private_programs_staged": 27,
+    "extra_input_semantic_deadness_proven": false,
+    "full_dependency_closure_proven": false,
+    "independently_bound_stages": 28,
+    "independently_compiled_interface_checked_passes": 0,
+    "input_removal_attempted": false,
+    "local_promotion_affected_stages": {
+      "affected_no_optimization": {
+        "fs": 1,
+        "vs": 2
+      },
+      "both_no_optimization": {
+        "fs": 1,
+        "vs": 2
+      }
+    },
+    "local_promotion_counterfactual_only": true,
+    "local_promotion_distinct_cpu_pair_passes": 0,
+    "local_promotion_mode_passes": 0,
+    "local_promotion_strict_failure_causes": {
+      "affected_no_optimization": {
+        "pair_interface": 3
+      },
+      "both_no_optimization": {
+        "pair_interface": 3
+      }
+    },
+    "local_promotion_trials": {
+      "affected_no_optimization": {
+        "strict_pair_failed": 3
+      },
+      "both_no_optimization": {
+        "strict_pair_failed": 3
+      }
+    },
+    "manual_input_removal_attempted": false,
+    "no_admission_relaxation": true,
+    "original_pass_first_failure_categories": {
+      "constant_buffer_compile": 3,
+      "unknown_exception": 14
+    },
+    "original_pass_first_failure_phases": {
+      "pair_interface": 13,
+      "parameter_binding": 3,
+      "vertex_offsets": 1
+    },
+    "original_terrain_links_loaded": false,
+    "output_dependence_proven": false,
+    "pass_phase_category_counts": [
+      {
+        "category": "unknown_exception",
+        "count": 13,
+        "phase": "pair_interface"
+      },
+      {
+        "category": "constant_buffer_compile",
+        "count": 3,
+        "phase": "parameter_binding"
+      },
+      {
+        "category": "unknown_exception",
+        "count": 1,
+        "phase": "vertex_offsets"
+      }
+    ],
+    "passes_in_complete_candidates": 0,
+    "phase": "complete",
+    "post_promotion_distinct_pairs": 3,
+    "post_promotion_input_use": {
+      "affected_no_optimization": {
+        "fs": {
+          "consumers": {
+            "composite_or_copy": 1
+          },
+          "direct_load_patterns": {
+            "composite_or_copy": 1
+          },
+          "direct_loads": 1,
+          "inputs": 1,
+          "use_counts": {
+            "direct_load_only": 1
+          }
+        },
+        "vs": {
+          "consumers": {
+            "composite_or_copy": 3
+          },
+          "direct_load_patterns": {
+            "composite_or_copy": 3
+          },
+          "direct_loads": 3,
+          "inputs": 3,
+          "use_counts": {
+            "direct_load_only": 3
+          }
+        }
+      },
+      "both_no_optimization": {
+        "fs": {
+          "consumers": {
+            "composite_or_copy": 1
+          },
+          "direct_load_patterns": {
+            "composite_or_copy": 1
+          },
+          "direct_loads": 1,
+          "inputs": 1,
+          "use_counts": {
+            "direct_load_only": 1
+          }
+        },
+        "vs": {
+          "consumers": {
+            "composite_or_copy": 3
+          },
+          "direct_load_patterns": {
+            "composite_or_copy": 3
+          },
+          "direct_loads": 3,
+          "inputs": 3,
+          "use_counts": {
+            "direct_load_only": 3
+          }
+        }
+      }
+    },
+    "post_promotion_map_sides": {
+      "affected_no_optimization": {
+        "fragment_inputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 1,
+          "extra_before": 1,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 1,
+          "unchanged_observations": 3
+        },
+        "fragment_outputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 0,
+          "extra_before": 0,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 0,
+          "unchanged_observations": 3
+        },
+        "mesh_inputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 3,
+          "extra_before": 3,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 3,
+          "unchanged_observations": 3
+        },
+        "vertex_outputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 0,
+          "extra_before": 0,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 0,
+          "unchanged_observations": 3
+        }
+      },
+      "both_no_optimization": {
+        "fragment_inputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 1,
+          "extra_before": 1,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 1,
+          "unchanged_observations": 3
+        },
+        "fragment_outputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 0,
+          "extra_before": 0,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 0,
+          "unchanged_observations": 3
+        },
+        "mesh_inputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 3,
+          "extra_before": 3,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 3,
+          "unchanged_observations": 3
+        },
+        "vertex_outputs": {
+          "expected_type_array_drift": 0,
+          "extra_after": 0,
+          "extra_before": 0,
+          "missing_expected": 0,
+          "new_extra": 0,
+          "removed_extra": 0,
+          "retained_extra": 0,
+          "unchanged_observations": 3
+        }
+      }
+    },
+    "post_promotion_observed_trials": {
+      "affected_no_optimization": {
+        "fs": 1,
+        "vs": 2
+      },
+      "both_no_optimization": {
+        "fs": 1,
+        "vs": 2
+      }
+    },
+    "post_promotion_pair_subset": {
+      "affected_no_optimization": {
+        "exact_subset": 3,
+        "missing_locations": 0,
+        "type_or_array_drift": 0
+      },
+      "both_no_optimization": {
+        "exact_subset": 3,
+        "missing_locations": 0,
+        "type_or_array_drift": 0
+      }
+    },
+    "post_promotion_use_distinct_pairs": 3,
+    "prior_cleanup_population_reproduced": true,
+    "prior_first_failure_population_reproduced": true,
+    "prior_local_promotion_population_reproduced": true,
+    "prior_post_promotion_maps_reproduced": true,
+    "private_output_published": false,
+    "private_scratch_removed": true,
+    "production_integration": false,
+    "retained_interface_maps_observed": {
+      "affected_no_optimization": 3,
+      "both_no_optimization": 3
+    },
+    "retained_interface_pair_states": {
+      "stage_local_strict_pair_blocked": 3
+    },
+    "retained_interface_probe_population": 3,
+    "retained_interface_side_states": {
+      "affected_no_optimization": {
+        "fragment_inputs": {
+          "equal": 2,
+          "extra_locations": 1
+        },
+        "fragment_outputs": {
+          "equal": 3
+        },
+        "mesh_inputs": {
+          "equal": 1,
+          "extra_locations": 2
+        },
+        "vertex_outputs": {
+          "equal": 3
+        }
+      },
+      "both_no_optimization": {
+        "fragment_inputs": {
+          "equal": 2,
+          "extra_locations": 1
+        },
+        "fragment_outputs": {
+          "equal": 3
+        },
+        "mesh_inputs": {
+          "equal": 1,
+          "extra_locations": 2
+        },
+        "vertex_outputs": {
+          "equal": 3
+        }
+      }
+    },
+    "retained_interface_strict_pair_passes": 0,
+    "retained_interface_trial_states": {
+      "affected_no_optimization": {
+        "reflection_or_contract_failed": 3
+      },
+      "both_no_optimization": {
+        "reflection_or_contract_failed": 3
+      }
+    },
+    "shader_candidate_states": {
+      "pass_blocked": 10
+    },
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "source_authored_properties_serialized": 44,
+    "source_bound_candidates": 0,
+    "source_pass_weighted_shader_states": {
+      "pass_blocked": 17
+    },
+    "source_passes": 17,
+    "source_shader_documents": 10,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_USE",
+    "strict_acceptance_changed": false,
+    "unity": false,
+    "validated_entrypoints_before_first_failure": 26,
+    "verified_source_bytes": 34888388,
+    "verified_source_owners": 1
+  }
+}
