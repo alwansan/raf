@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_MANAGED_KERNEL_CALL_CENSUS",
+  "actual_run": 47223420188,
+  "actual_job": 144671324913,
+  "actual_head": "9c98f18e42cb598ded9e891a7170d8053d2c3fac",
+  "plan_run": 47223420016,
+  "runner_run": 47223420012,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 17,
+  "python_controls_passed": 9,
+  "cecil_controls_passed": 8,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15780963717,
+    "bytes": 550,
+    "digest": "sha256:0c907602e9eec35e52973b1bfc8727dc270524f8a371908f73f371b2655037f2"
+  },
+  "observed": {
+    "status": "COMPLETE_NONFFT_MANAGED_KERNEL_CALL_CENSUS",
+    "types": 3033,
+    "methods": 19118,
+    "instructions": 491490,
+    "source_nonfft_groups": 14,
+    "source_repeated_groups": 4,
+    "global_name_buckets": 15,
+    "literal_categories": [
+      0,
+      7238,
+      0,
+      8,
+      0,
+      0
+    ],
+    "api_counts": [
+      6,
+      0,
+      19,
+      5,
+      0,
+      97
+    ],
+    "find_has_literal_categories": [
+      [
+        2,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "dispatch_constant_suffix_categories": [
+      16,
+      0,
+      3,
+      0
+    ],
+    "methods_with_unique_repeated_literal_and_api": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "repeated_names_with_exact_typed_name_call": 0,
+    "static_adjacency_only": true,
+    "receiver_identity_verified": false,
+    "original_runtime_indices_verified": false,
+    "original_selector_semantics_verified": false,
+    "original_resource_bindings_verified": false,
+    "dispatch_executed": false,
+    "production": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  },
+  "interpretation": "No globally unique repeated-group name literal or exact typed call; 4/6 FindKernel calls have exact distinct nonFFT literals, 2 unknown; three Dispatch constant suffix indices in 0..11 do not identify a receiver. Stop selector replay without new evidence. Advance seven admitted distinct-name objects without changing conflict object or FFT."
+}
