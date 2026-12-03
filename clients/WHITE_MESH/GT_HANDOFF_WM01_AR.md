@@ -1,0 +1,18 @@
+# WM01 — تسليم إصلاح مراجع الخامات إلى GT (دليل محدود، لا دمج تلقائي)
+
+## النتيجة المثبتة
+
+- [47182246063](https://github.com/alwansan/raf/actions/runs/47182246063): إضافة مزود ZIP2 أصلي واحد بحجم 388054288 بايت ضمن staging محدود؛ 283/283 Texture2D مطابقة المصدر (230 RGBA raw + 53 DXT5nm semantic)، 3018 mip levels source-observed، 559/559 روابط أصلية. الفشل كان شرط delta قديم، وليس فشل بكسلات. [إيصال](actual-47182246063.json).
+- [47189399734](https://github.com/alwansan/raf/actions/runs/47189399734): بعد إضافة المزود، إصلاح خمسة flipbook meta فقط (أربع خامات class187 مستعادة + واحدة موجودة مسبقاً ببيانات inline). 30/30 طبقة top mip مطابقة، 31457280 إحداثية، 563/563 رابطاً سابقاً مفقوداً و20 رابطاً إضافياً مثبتة بمصدر PPtr وUV. B46 غير المعدل PASS على 731 Material و4263 slot و2121 external refs. لا تغيير Material أو PNG، rollback exact. [إيصال](actual-47189399734.json).
+- [47191425236](https://github.com/alwansan/raf/actions/runs/47191425236): staging المعزول لـ288 PNG/meta من نفس التصدير PASS (261303216 bytes)، B46 PASS، rollback PASS. فشل تشغيل الحاوية لعدم تطابق tag؛ Unity لم يبدأ. [إيصال](actual-47191425236.json). التصحيح [47191478729](https://github.com/alwansan/raf/actions/runs/47191478729).
+
+## حدود تطبيق الدليل في مسار اللعبة
+
+قراءة GT فقط عند commit `d51947abe638c9affa27fedcf782eb898485ac78`، workflow `.github/workflows/raft-unity-editor-android-import.yml` blob `2852478a8ade78ba30b9c6b849b4085479158519`:
+- إعداد إنتاج GT يقوم أصلاً بمرحلة `gt_zip2_export_resources --profile full` (السطر 289 تقريباً)، مع `audit_texture_stream_coverage`؛ لا تفترض أنه يفتقد مزود WM01 لمجرد غيابه في staging المحدود. أثبت وجود المصدر في تشغيل الإنتاج الفعلي قبل أي تدخل.
+- GT يصدر Texture2DArray native باستخدام `--native-texture-arrays` (السطر 380)، ويطبق BC3 decoder patch، ثم `gt_write_unity_array_import_contract` مع تحقق أصلي للـarrays (السطر 426 وما بعده). **لا تنقل flipbook metadata كإصلاح إلى الأصول native**، ولا تستبدل mip chains بملفات PNG لمجرد نجاح B46 هنا. كل مسار يحتاج فحصه الفعلي.
+- GT يشغل B46 read-only بعد استعادة الخامات والشيدرات (السطر 3857). حد القراءة العام 4 MiB واستثناء native Texture2D محدود 16 MiB؛ احتمال رفض native class187 كبيرة يحتاج إيصال فشل حقيقي وتصنيفاً دقيقاً، وليس سبباً مثبتاً هنا. لا تخفف الحارس.
+- WM01 أثبت exact source→bounded export فقط، لا يدعي اكتمال 40 مشهداً أو نجاح Vulkan runtime أو عودة ألوان meshes داخل اللعبة. لا أصول خاصة أو GUID ثابتة من export مختلف؛ يجب الاشتقاق من نفس trace لكل تشغيل.
+- بوابة الانتقال: اختبار استيراد 288 هدفاً في Unity Android، ثم إثبات binding لمادة/مجسم أصلي على المصدر وUV/shader، ثم مقارنة مشهد أصلي A/B/A على Android، مع حفظ الأصول الأصلية والتحكم والرجوع. دمج أو إنتاج XAPK من صلاحية مسار GT بعد التحقق الكامل، وليس WM01.
+
+جميع إجراءات WM01 على `experiment/white-mesh-batch`؛ GT قراءة فقط.
