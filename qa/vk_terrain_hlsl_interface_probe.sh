@@ -98,7 +98,7 @@ timeout 15 adb shell cmd gpu vkjson > evidence/vulkan-reported.json 2>&1 || true
 
 
 phase=compile
-if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null || ! command -v spirv-dis >/dev/null || ! command -v spirv-opt >/dev/null; then
+if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null || ! command -v spirv-dis >/dev/null || ! command -v spirv-opt >/dev/null || ! command -v spirv-as >/dev/null; then
   sudo apt-get update -qq
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
@@ -118,12 +118,20 @@ for stage in vert frag; do
   spirv-val --target-env vulkan1.1 "$tmp/$stage-baseline.spv"
   spirv-dis "$tmp/$stage-baseline.spv" -o "evidence/$stage-baseline.spvasm"
   echo "VTI_PHASE variant=inline_scalar_cleanup stage=$stage phase=optimize"
-  spirv-opt --target-env=vulkan1.1 --preserve-bindings --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement=100 --eliminate-local-single-block --eliminate-local-single-store --eliminate-dead-code-aggressive --remove-unused-interface-variables "$tmp/$stage-retained.spv" -o "$tmp/$stage.spv"
-  echo "VTI_PHASE variant=cleaned stage=$stage phase=validate"
+  spirv-opt --target-env=vulkan1.1 --preserve-bindings --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement=100 --eliminate-local-single-block --eliminate-local-single-store --eliminate-dead-code-aggressive --remove-unused-interface-variables "$tmp/$stage-retained.spv" -o "$tmp/$stage-inline.spv"
+  spirv-val --target-env vulkan1.1 "$tmp/$stage-inline.spv"
+  spirv-dis "$tmp/$stage-inline.spv" -o "evidence/$stage-inline.spvasm"
+done
+python3 qa/vk_terrain_hlsl_interface_probe_validate.py diagnose evidence/vert-retained.spvasm evidence/frag-retained.spvasm evidence/vert-baseline.spvasm evidence/frag-baseline.spvasm evidence/vert-inline.spvasm evidence/frag-inline.spvasm | tee evidence/vti-diagnosis.txt
+python3 qa/vk_terrain_hlsl_interface_probe_validate.py selftest | tee evidence/vti-prune-tests.txt
+# Authored fixture only: no candidate if any unclassified/live use survives.
+for stage in vert frag; do
+  echo "VTI_PHASE variant=guarded_prune stage=$stage phase=proof"
+  python3 qa/vk_terrain_hlsl_interface_probe_validate.py prune "$stage" "evidence/$stage-inline.spvasm" "$tmp/$stage-pruned.spvasm" | tee "evidence/$stage-prune.txt"
+  spirv-as --target-env vulkan1.1 "$tmp/$stage-pruned.spvasm" -o "$tmp/$stage.spv"
   spirv-val --target-env vulkan1.1 "$tmp/$stage.spv"
   spirv-dis "$tmp/$stage.spv" -o "evidence/$stage.spvasm"
 done
-python3 qa/vk_terrain_hlsl_interface_probe_validate.py diagnose evidence/vert-retained.spvasm evidence/frag-retained.spvasm evidence/vert-baseline.spvasm evidence/frag-baseline.spvasm evidence/vert.spvasm evidence/frag.spvasm | tee evidence/vti-diagnosis.txt
 python3 qa/vk_terrain_hlsl_interface_probe_validate.py layout evidence/vert-retained.spvasm evidence/frag-retained.spvasm evidence/vert.spvasm evidence/frag.spvasm | tee evidence/vti-layout.txt
 python3 - "$tmp" <<'PY'
 from pathlib import Path
@@ -138,7 +146,7 @@ with (p/"vk_terrain_hlsl_interface_spirv.h").open("w") as f:
         assert w[0]==0x07230203
         f.write("static const uint32_t "+name+"[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
+sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vert-inline.spv" "$tmp/frag-inline.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi

@@ -106,6 +106,98 @@ def diagnose(paths):
     assert maps[1]["Input"]==expected(1,True)
     assert maps[2]["Input"]==expected(0,True),"baseline_vertex_population_changed"
     print("VTI_BASELINE_REPRODUCED vertex_extra=1",flush=True)
+# Narrow textual proof for *this authored fixture*, not a general SPIR-V rewriter.
+# Ignore quoted strings and comments when counting exact SSA identifiers.
+def asm_ids(line):
+    return [t for t in re.findall(r'"(?:\\.|[^"\\])*"|;[^\n]*|%[A-Za-z0-9_]+',line) if t.startswith("%")]
+def prune_dead_input(text,kind,loc):
+    assert kind in ("Vertex","Fragment") and loc in (3,4)
+    lines=text.splitlines()
+    ids=[asm_ids(s) for s in lines]
+    found=re.findall(rf"^\s*OpDecorate (%[A-Za-z0-9_]+) Location {loc}\s*$",text,re.M)
+    assert len(found)==1,"exact_extra_location"
+    var=found[0]
+    needle=re.escape(var)
+    ep=[];defs=[];metadata=[];loads=[];unknown=[]
+    for i,s in enumerate(lines):
+        if var not in ids[i]:continue
+        assert ids[i].count(var)==1,"repeated_var_reference"
+        if re.fullmatch(rf'\s*OpEntryPoint {kind} %[A-Za-z0-9_]+ "main"(?: %[A-Za-z0-9_]+)+\s*',s):
+            ep.append(i)
+        elif re.fullmatch(rf"\s*{needle} = OpVariable %[A-Za-z0-9_]+ Input\s*",s):
+            defs.append(i)
+        elif re.fullmatch(rf'\s*OpName {needle} "(?:\\.|[^"\\])*"\s*',s) or re.fullmatch(rf"\s*OpDecorate {needle} (?:Location {loc}|Flat)\s*",s):
+            metadata.append(i)
+        else:
+            load=re.fullmatch(rf"\s*(%[A-Za-z0-9_]+) = OpLoad %[A-Za-z0-9_]+ {needle}\s*",s)
+            if load:loads.append((i,load.group(1)))
+            else:unknown.append(i)
+    assert len(ep)==len(defs)==1,"entrypoint_or_definition"
+    assert not unknown,"unknown_extra_reference"
+    # Remove a direct plain load only if its result has no other reference at all.
+    # In particular no stores, arithmetic, access chains, composite ops, debug
+    # references or pointer escape are silently accepted.
+    for i,result in loads:
+        assert [j for j,tokens in enumerate(ids) if result in tokens]==[i],"live_load_result"
+        assert ids[i].count(result)==1,"repeated_load_result"
+    skip=set(defs+metadata+[i for i,_ in loads])
+    output=[]
+    for i,s in enumerate(lines):
+        if i in skip:continue
+        if i==ep[0]:
+            s,n=re.subn(rf" {needle}(?=\s|$)","",s)
+            assert n==1,"entrypoint_edit"
+        output.append(s)
+    result="\n".join(output)+"\n"
+    assert all(var not in asm_ids(s) for s in output),"remaining_extra_reference"
+    return result,{"location":loc,"entrypoint_refs":1,"definitions":1,"metadata":len(metadata),"dead_loads":len(loads),"unknown":0,"live_loads":0}
+def prune(stage,src,dst):
+    stage_index={"vert":0,"frag":1}[stage]
+    text=Path(src).read_text()
+    contract(text,stage_index,True)
+    loc=(3,4)[stage_index]
+    kind=("Vertex","Fragment")[stage_index]
+    # Log direct references before any edit; only authored instructions, no private data.
+    target=re.findall(rf"^\s*OpDecorate (%[A-Za-z0-9_]+) Location {loc}\s*$",text,re.M)
+    assert len(target)==1
+    refs=[s.strip() for s in text.splitlines() if target[0] in asm_ids(s)]
+    print("VTI_EXTRA_REFS "+json.dumps({"stage":stage,"location":loc,"references":refs},sort_keys=True),flush=True)
+    out,proof=prune_dead_input(text,kind,loc)
+    # The same original strict contract checks the textual result before assembly;
+    # runner then assembles, validates, disassembles and runs the same strict gate.
+    contract(out,stage_index,False)
+    Path(dst).write_text(out)
+    print("VTI_PRUNE_PASS "+json.dumps({"stage":stage,**proof},sort_keys=True),flush=True)
+def selftest():
+    src='''OpEntryPoint Vertex %main "main" %keep %extra
+OpName %extra "extra"
+OpDecorate %extra Location 3
+%extra = OpVariable %ptr Input
+%keep = OpVariable %ptr Input
+%extra_suffix = OpLoad %vec %keep
+; %extra appears here only in a comment
+OpName %keep "%extra"
+'''
+    clean,p=prune_dead_input(src,"Vertex",3)
+    assert p["dead_loads"]==0 and '%extra_suffix = OpLoad %vec %keep' in clean
+    assert 'OpName %keep "%extra"' in clean and 'OpEntryPoint Vertex %main "main" %keep' in clean
+    dead,p=prune_dead_input(src+'%dead = OpLoad %vec %extra\n',"Vertex",3)
+    assert p["dead_loads"]==1 and "%dead" not in dead
+    frag=src.replace("Vertex","Fragment").replace("Location 3","Location 4")+"OpDecorate %extra Flat\n"
+    _,p=prune_dead_input(frag,"Fragment",4)
+    assert p["metadata"]==3
+    for suffix,why in (
+        ("%dead = OpLoad %vec %extra\nOpStore %keep %dead\n","live_load_result"),
+        ("%dead = OpLoad %vec %extra Volatile\n","unknown_extra_reference"),
+        ("%alias = OpAccessChain %ptr %extra %index\n","unknown_extra_reference"),
+        ("OpDecorate %extra RelaxedPrecision\n","unknown_extra_reference"),
+        ('OpEntryPoint Vertex %other "other" %extra\n',"unknown_extra_reference"),
+        ("%dead = OpLoad %vec %extra\nOpName %dead \"dead\"\n","live_load_result"),
+    ):
+        try:prune_dead_input(src+suffix,"Vertex",3)
+        except AssertionError as e:assert str(e)==why,(why,str(e))
+        else:raise AssertionError("unsafe control admitted")
+    print("VTI_PRUNE_SELFTEST_PASS controls=9 accepted=3 rejected=6")
 def reference(mode,i):
     x,y=i%8,i//8
     if 7*(2*x+1)+8*(2*y+1)>=112:return CLEAR
@@ -158,5 +250,7 @@ def compare(lines,ref):
 if __name__=="__main__":
     if sys.argv[1]=="layout":layout(sys.argv[2:])
     elif sys.argv[1]=="diagnose":diagnose(sys.argv[2:])
+    elif sys.argv[1]=="selftest":selftest()
+    elif sys.argv[1]=="prune":prune(*sys.argv[2:])
     else:
         compare(Path(sys.argv[1]).read_text().splitlines(),json.loads(Path(sys.argv[2]).read_text()))
