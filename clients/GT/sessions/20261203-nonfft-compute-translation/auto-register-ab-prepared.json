@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_AUTO_REGISTER_AB",
+  "base_head": "cd3ab894e8102230547793b999cf759c3d7a53c5",
+  "prior_actual_run": 47194976616,
+  "prior_register_run": 47191515445,
+  "prior_receipts": [
+    "clients/GT/sessions/20261203-nonfft-compute-translation/original-register-ab-actual-47191515445.json",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json"
+  ],
+  "workflow": ".github/workflows/raft-gt-nonfft-auto-register-ab.yml",
+  "workflow_blob": "f9078c6c94921b7cbe75cc180d4b51852c65e611",
+  "scanner_blob": "ae2d5b18127dca273d949ab10e5787dcf9cb6ef6",
+  "test_blob": "deb682f23703234675b45232ee6da00b04f8ca42",
+  "editor_blob": "5d318656d9d4a2f694a99ce62d787df6bc7a55cf",
+  "planned_pins": 49,
+  "planned_controls": 62,
+  "planned_new_controls": 7,
+  "planned_pairs": 3,
+  "planned_register_annotations_removed": 23,
+  "scope": "Same three sampler-corrected baseline programs. Verify source register join, remove only exact register annotation spans, require reversible reconstruction, compare same-run isolated Vulkan Unity import/workgroup and compiler categories, synthetic explicit/automatic controls. No automatic allocation assumed to preserve original runtime binding; no external roundtrip, dispatch, production, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
