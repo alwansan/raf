@@ -1,0 +1,48 @@
+{
+  "run": 47188317099,
+  "commit": "3207e9a179b4d387a56ce836339b1ec2de48f27a",
+  "job": 144546439323,
+  "scope": "authored direct-load scalar binary pair-graph CPU gate",
+  "accepted": [
+    "dual-a",
+    "dual-b",
+    "pair-correct",
+    "pair-restored"
+  ],
+  "rejected": [
+    "actual_crossed",
+    "missing_pair",
+    "duplicate_pair",
+    "wrong_set",
+    "truncated",
+    "wrong_magic",
+    "sample_pointer_unresolved",
+    "implicit_lod_unsupported"
+  ],
+  "expected_pairs": [
+    [
+      0,
+      8,
+      0,
+      13
+    ],
+    [
+      0,
+      9,
+      0,
+      14
+    ]
+  ],
+  "cli_correct_accepted": true,
+  "cli_crossed_rejected": true,
+  "dispatches": 0,
+  "artifact": {
+    "id": 15766980889,
+    "size": 15275,
+    "sha256": "6152dcc849916ee5a27fb752d50118c6e22399f0083c5e6c4d64c955e378fdc5"
+  },
+  "zip_bytes_checked": false,
+  "smoke": 47188316987,
+  "game": false,
+  "admission": false
+}
