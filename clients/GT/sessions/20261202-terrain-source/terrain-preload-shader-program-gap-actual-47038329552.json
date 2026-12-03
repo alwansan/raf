@@ -1,0 +1,105 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_PROGRAM_GAP",
+  "head": "86c3d2c5ff5da73d099d9f63257f4d79a54c1701",
+  "run": 47038329552,
+  "job": 144020062227,
+  "conclusion": "success",
+  "plan_run": 47038329799,
+  "runner_run": 47038330056,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 129,
+  "public_reference_pins_verified": 17,
+  "retained_controls_passed": 119,
+  "new_controls_passed": 10,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 980555,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_linked_stage_dxbc": 27,
+    "export_complete_program_passes": 10,
+    "export_marker_counts": {
+      "balanced_braces": 10,
+      "dummy": 10,
+      "no_subprogram": 0,
+      "unknown_exporter": 0
+    },
+    "export_passes": 10,
+    "export_shader_documents": 10,
+    "export_shader_states": {
+      "dummy_with_linked_source_program": 10
+    },
+    "export_subshaders": 10,
+    "full_dependency_closure_proven": false,
+    "joint_states": [
+      {
+        "documents": 10,
+        "export_state": "dummy_with_linked_source_program",
+        "source_table": "d3d11_table_observed"
+      }
+    ],
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "production_integration": false,
+    "protected_export_files": 20,
+    "protected_export_rehash": true,
+    "same_instance_shader_trace_rejoined": true,
+    "shader_program_parity_proven": false,
+    "source_export_pass_count_relations": {
+      "different_count": 2,
+      "same_count": 8
+    },
+    "source_export_program_equivalence_proven": false,
+    "source_passes": 17,
+    "source_program_table_states": {
+      "d3d11_table_observed": 10
+    },
+    "source_shader_documents": 10,
+    "source_stage_link_states": {
+      "linked_exact_stage_dxbc": 34
+    },
+    "source_stage_slot_counts": {
+      "progFragment": 17,
+      "progVertex": 17
+    },
+    "source_stage_slots": 34,
+    "source_subshaders": 10,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_PROGRAM_GAP",
+    "strict_acceptance_changed": false,
+    "unity": false,
+    "verified_source_owners": 32
+  },
+  "artifacts": [
+    {
+      "id": 15686938030,
+      "size_in_bytes": 1311,
+      "independently_downloaded": false
+    }
+  ],
+  "scope_conclusion": "Ten exact source shader targets have 17 passes and 34 linked DXBC stages (27 distinct stage programs); all ten emitted ShaderLab documents are dummy. No translation, interface or runtime equivalence yet.",
+  "preload_persistence_blocker_retained": true,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

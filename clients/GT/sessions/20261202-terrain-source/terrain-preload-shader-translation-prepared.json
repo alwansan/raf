@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_TRANSLATION",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-translation.yml",
+  "prior_program_gap_run": 47038329552,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-program-gap-actual-47038329552.json",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_owners": 1,
+  "selected_provider": "sharedassets1.assets",
+  "provider_pin_source": "retained exact source manifest catalog and two unanimous local terrain anchors",
+  "planned_selected_shader_targets": 10,
+  "planned_source_passes": 17,
+  "planned_source_stage_slots": 34,
+  "planned_distinct_stage_programs": 27,
+  "code_and_receipt_pins": 132,
+  "public_reference_pins": 0,
+  "retained_controls": 129,
+  "new_controls_planned": 10,
+  "additional_pins": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-program-gap-actual-47038329552.json": "160995d4d72af81e5e4daf4e7c07267c64db6df4",
+    "tools/gt_terrain_preload_shaders/translation.py": "8010a8a21cb9b7f70e3ca8d8a3822fc167ad4d5d",
+    "tools/gt_terrain_preload_shaders/test_translation.py": "4db23dbe7d1b57a2bd62bbdd537972e0ab7c29ea"
+  },
+  "scope": "Original stage recovery without another export. Authenticate only sharedassets1.assets from immutable ZIP2 manifest and rederive ten local Shader48 targets. Rejoin all 34 stage slots and 17 pass populations, deduplicate 27 exact stage+DXBC byte commitments privately; translate each unique stage using existing vkd3d-compiler, spirv-val, spirv-cross and glslangValidator route. Count unique, weighted-slot and per-pass recovery. Original unchanged, fixed aggregate only; no interface parity, pass wrapper, shader install, Unity, device, or production.",
+  "source_read": false,
+  "actual_export": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "original_terrain_links_loaded": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
