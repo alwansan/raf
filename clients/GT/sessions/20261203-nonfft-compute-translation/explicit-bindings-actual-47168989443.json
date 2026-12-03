@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_EXPLICIT_BINDING_WITNESS",
+  "actual_run": 47168989443,
+  "actual_job": 144476820975,
+  "actual_head": "4fbca305ac1f8bf75e33d8a4fc9d339f3f14c42f",
+  "plan_run": 47168989469,
+  "runner_run": 47168989110,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 26,
+  "controls_passed": 41,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15757483558,
+    "bytes": 603,
+    "digest": "sha256:84c966d6bb0f23785d5225de45da3d5931f04534ccf5fb0aff8aad2ccf9363e9"
+  },
+  "observed": {
+    "XAPK": false,
+    "both_maps_exact": [
+      4,
+      18
+    ],
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "device": false,
+    "fft_entries_not_replayed": 20,
+    "invalid_container_rejected": true,
+    "mapping_order": [
+      "A",
+      "B"
+    ],
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "phase_counts": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ]
+    ],
+    "phase_order": [
+      "compile_failed",
+      "validation_failed",
+      "workgroup_mismatch",
+      "reflection_failed",
+      "binding_drift",
+      "exact"
+    ],
+    "production": false,
+    "reflection_category_order": [
+      "matched",
+      "missing",
+      "wrong_or_ambiguous",
+      "extra"
+    ],
+    "reflection_counts": [
+      [
+        [
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          60,
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "reflection_expected_counts": [
+      [
+        20,
+        20
+      ],
+      [
+        60,
+        60
+      ]
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_EXPLICIT_BINDING_WITNESS",
+    "unity": false
+  },
+  "interpretation": "Both explicit maps matched all 80 declared descriptors across 22 exact programs, with no class/slot/workgroup drift. Not semantic, numeric, runtime or original-name equivalence."
+}
