@@ -1,0 +1,38 @@
+name: RAFT isolated Android multi-entry compute chain
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-compute-entry-chain.yml'
+      - 'qa/compute_entry_chain_probe.c'
+      - 'qa/compute_entry_probe.spvasm'
+      - 'qa/compute_entry_chain.sh'
+      - 'qa/compute_entry_validate.py'
+      - 'qa/compute_entry_chain_validate.py'
+permissions:
+  contents: read
+jobs:
+  compute-entry-chain:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [lavapipe, swiftshader]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run dependent kernels with compute-to-compute barrier and independent word verification
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: bash qa/compute_entry_chain.sh "$BACKEND"
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-compute-entry-chain-${{ matrix.backend }}-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
