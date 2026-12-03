@@ -1,0 +1,30 @@
+name: RAFT isolated FFT strict archive audit
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-fft-archive-audit.yml'
+      - 'qa/audit_fft_archive.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify archived FFT summaries without guest execution
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B qa/audit_fft_archive.py
+      - name: Upload aggregate audit only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-fft-archive-audit
+          path: evidence/fft-archive-audit.json
+          retention-days: 7
+          if-no-files-found: error

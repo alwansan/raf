@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "run": 47129600240,
+  "job": 144335362312,
+  "commit": "761d709b5ccb9d51eab1c94de62157ad7f9e89fd",
+  "auditor_git_blob": "228f721c77ce22c63334a19b54e7dccfb7eb74f2",
+  "conclusion": "success",
+  "scope": "read-only independent CI audit of previously published authored compute diagnostic ZIPs",
+  "actual_markers": [
+    "ARCHIVE_AUDIT_SELFTEST_PASS controls=10",
+    "ARCHIVE_AUDIT_PASS run=47115043921 artifact=15726025885 backend=swiftshader rows=24 words=480",
+    "ARCHIVE_AUDIT_PASS run=47115043921 artifact=15725245863 backend=lavapipe rows=24 words=480",
+    "ARCHIVE_AUDIT_PASS run=47118228168 artifact=15724863960 backend=swiftshader rows=20 words=400",
+    "ARCHIVE_AUDIT_PASS run=47118228168 artifact=15727173079 backend=lavapipe rows=20 words=400",
+    "ARCHIVE_AUDIT_PASS run=47125965859 artifact=15732388043 backend=swiftshader rows=35 words=644",
+    "ARCHIVE_AUDIT_PASS run=47125965859 artifact=15733785242 backend=lavapipe rows=35 words=644",
+    "COMPUTE_ARCHIVE_AUDIT_PASS archives=6 raw_words=3048 reflection_pairs=3 admission=false"
+  ],
+  "archives": [
+    {
+      "run": 47115043921,
+      "artifact": 15726025885,
+      "backend": "swiftshader",
+      "rows": 24,
+      "words": 480
+    },
+    {
+      "run": 47115043921,
+      "artifact": 15725245863,
+      "backend": "lavapipe",
+      "rows": 24,
+      "words": 480
+    },
+    {
+      "run": 47118228168,
+      "artifact": 15724863960,
+      "backend": "swiftshader",
+      "rows": 20,
+      "words": 400
+    },
+    {
+      "run": 47118228168,
+      "artifact": 15727173079,
+      "backend": "lavapipe",
+      "rows": 20,
+      "words": 400
+    },
+    {
+      "run": 47125965859,
+      "artifact": 15732388043,
+      "backend": "swiftshader",
+      "rows": 35,
+      "words": 644
+    },
+    {
+      "run": 47125965859,
+      "artifact": 15733785242,
+      "backend": "lavapipe",
+      "rows": 35,
+      "words": 644
+    }
+  ],
+  "aggregate_artifact": {
+    "id": 15732708373,
+    "digest": "sha256:a5d59fe1c113620e32aa3677a5e4e7cecaee35b6763248fb52346a2be516de80",
+    "bytes": 1616
+  },
+  "audit": {
+    "zip_digests_sizes_crc_verified_by_ci": true,
+    "raw_rows_revalidated_by_ci": 3048,
+    "reflection_pairs": 3,
+    "source_hashes_recomputed_by_ci": true,
+    "selftest_controls": 10,
+    "aggregate_artifact_separately_opened": false,
+    "raw_binary_spirv_or_elf_rehashed": false,
+    "native_arm64": false,
+    "production_admission": false,
+    "game": false,
+    "smoke_run": 47129597162,
+    "smoke_conclusion": "success"
+  }
+}
