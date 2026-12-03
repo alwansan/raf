@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "run": 47123730243,
+  "commit": "f21150a295180caba0e8eb51c532dee17a65ff32",
+  "conclusion": "success",
+  "prior_failed_run": 47122009598,
+  "scope": "authored emulator smoke, SDK archive retry controls",
+  "jobs": [
+    {
+      "job": 144314308317,
+      "probe": "arm64-vulkan",
+      "artifact": 15731638446,
+      "sdk_invocations": 2,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314308700,
+      "probe": "arm64-split",
+      "artifact": 15729679082,
+      "sdk_invocations": 2,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314308868,
+      "probe": "vulkan",
+      "artifact": 15730838523,
+      "sdk_invocations": 2,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314308975,
+      "probe": "video",
+      "artifact": 15732420161,
+      "sdk_invocations": 1,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314308976,
+      "probe": "arm64-shader",
+      "artifact": 15731603579,
+      "sdk_invocations": 2,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314309034,
+      "probe": "arm64-translation",
+      "artifact": 15731413704,
+      "sdk_invocations": 2,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    },
+    {
+      "job": 144314309077,
+      "probe": "gles",
+      "artifact": 15729753819,
+      "sdk_invocations": 1,
+      "controls": 8,
+      "conclusion": "success",
+      "all_sdk_calls_first_attempt": true
+    }
+  ],
+  "audit": {
+    "smoke_jobs": 7,
+    "total_controls": 56,
+    "actual_sdk_calls": 12,
+    "actual_sdk_retry_observed": false,
+    "artifact_zip_independently_opened": false,
+    "native_arm64": false,
+    "game": false,
+    "production": false
+  }
+}
