@@ -1,0 +1,70 @@
+{
+  "run": 47189414609,
+  "commit": "d10a4937191345af17292abd0589485aeea7149f",
+  "scope": "authored real SPIR-V HLSL50 roundtrip Android numerical witness",
+  "jobs": {
+    "swiftshader": 144550406869,
+    "lavapipe": 144550407648
+  },
+  "artifacts": [
+    {
+      "id": 15768310739,
+      "size": 34703,
+      "sha256": "17edfa2e4386c8c77445201924fecfa04bd01cc12b7ac4cf92a26e86503d73d0"
+    },
+    {
+      "id": 15767032009,
+      "size": 35175,
+      "sha256": "def582bb69df4687d535ff34862e0c1593780a81581121478dd6cb54d9d53da2"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "spirv_sha256": {
+    "a": "96a199759b468d587a06bb1afb5e6321d5f340b492717969233f5f56a4430372",
+    "b": "4085eadc8caa17bf400a0ea86eb155a2d8feedf4c2552ed525cd272b3fc3f5c4"
+  },
+  "per_backend": {
+    "dispatches": 30,
+    "words": 2640,
+    "historical_equal": 2640,
+    "wrong_delta": 208,
+    "restored_output_words": 560,
+    "typed_slots": [
+      2,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14
+    ],
+    "pairs": [
+      [
+        0,
+        8,
+        0,
+        13
+      ],
+      [
+        0,
+        9,
+        0,
+        14
+      ]
+    ],
+    "workgroup_exact": 2
+  },
+  "independent_log_comparison": {
+    "rows": 360,
+    "words": 5280,
+    "historical_equal": true,
+    "cross_backend_equal": true
+  },
+  "two_pass": 47189415255,
+  "smoke": {
+    "run": 47189414686,
+    "status_at_observation": "in_progress"
+  },
+  "game": false,
+  "admission": false
+}

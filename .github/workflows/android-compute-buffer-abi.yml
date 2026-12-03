@@ -1,0 +1,31 @@
+name: RAFT isolated HLSL50 buffer ABI gate (CPU ONLY)
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-compute-buffer-abi.yml'
+      - 'qa/compute_buffer_abi_gate*'
+      - 'qa/compute_register_guest_roundtrip*'
+      - 'qa/compute_register_guest_dual*'
+      - 'qa/pair_graph_gate.py'
+permissions:
+  contents: read
+jobs:
+  buffer-abi:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact authored and roundtrip buffer ABI
+        run: bash qa/compute_buffer_abi_gate.sh
+      - name: Upload authored CPU evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-buffer-abi-cpu
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
