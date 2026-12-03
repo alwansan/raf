@@ -32,8 +32,8 @@ jobs:
       - name: Verify authored code and isolated Unity actual before full source checkout
         run: |
           set -euo pipefail
-          test "$(git hash-object scripts/gt_install_original_compute_resources.py)" = 54c2e68fb30e4d5f766c877a296d98b743cfe5ba
-          test "$(git hash-object tests/test_gt_install_original_compute_resources.py)" = 792c0797b9630b538ad545e34b09d9c4ae73fd22
+          test "$(git hash-object scripts/gt_install_original_compute_resources.py)" = 8beda8770c3148f0bb09ff845750ae8e63fdd66c
+          test "$(git hash-object tests/test_gt_install_original_compute_resources.py)" = 68d3e5e92cb76de0843307767f0307e875c5f78c
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-actual-47139467627.json)" = d2bd7e4689474c0f7e13281c76310dd758550f1a
           test "$(git hash-object scripts/gt_compute_resource_layout.py)" = 33f63d6d7834ebf0f9de280d44045e2e393421db
           test "$(git hash-object scripts/gt_compute_resource_relocation.py)" = d4e0fd074233438cb7754ef1a222fc460cd6e2d4
@@ -56,6 +56,7 @@ jobs:
           test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
           test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
           test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-install-partial-47142129072.json)" = 54d89aaf026b0f96d73b9f66490c8b146b2f6c8f
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
           python3 -m unittest discover -s tests -p test_gt_install_original_compute_resources.py -v
           python3 - <<'PY'

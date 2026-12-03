@@ -1,6 +1,7 @@
 import tempfile,unittest
+from unittest.mock import patch
 from pathlib import Path
-from scripts.gt_install_original_compute_resources import full_trace,layout_index,snapshot,select_plan,install
+from scripts.gt_install_original_compute_resources import full_trace,layout_index,snapshot,select_plan,install,failure_code
 class Controls(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=Path(t.name)
@@ -58,3 +59,36 @@ class Controls(unittest.TestCase):
     def test_trace_duplicate(self):
         t=self.trace();t["objects"].append(t["objects"][0])
         with self.assertRaises(ValueError):full_trace(t,{("file",1):"a"})
+    def test_layout_counts_before_reject(self):
+        (self.root/"Assets/Resources/Folder").mkdir(parents=True)
+        (self.root/"Assets/Resources/Folder/A.png").write_bytes(b"p")
+        seen=[]
+        b=snapshot(self.root)
+        with self.assertRaisesRegex(ValueError,"^layout_conflict$"):
+            select_plan(self.c,self.p,b,seen.append)
+        self.assertEqual(seen,[[0,0,1,0,0,0]])
+        self.assertEqual(snapshot(self.root),b)
+    def test_plan_parent_conflict(self):
+        (self.root/"Assets/Resources").mkdir()
+        (self.root/"Assets/Resources/Folder").write_bytes(b"p")
+        seen=[]
+        b=snapshot(self.root)
+        with self.assertRaisesRegex(ValueError,"^parent_collision$"):
+            select_plan(self.c,self.p,b,seen.append)
+        self.assertEqual(seen,[[0,0,0,0,0,1]])
+        self.assertEqual(snapshot(self.root),b)
+    def test_orphan_meta_fixed_category(self):
+        (self.root/"Assets/Resources.meta").write_bytes(b"p")
+        with self.assertRaisesRegex(ValueError,"^folder_meta_collision$"):
+            select_plan(self.c,self.p,snapshot(self.root))
+    def test_snapshot_root_fixed_category(self):
+        with self.assertRaisesRegex(ValueError,"^snapshot_root$"):
+            snapshot(self.root/"missing")
+    def test_snapshot_link_fixed_category(self):
+        (self.root/"Assets/link").symlink_to(self.root/"Assets/Old/a.asset")
+        with self.assertRaises(ValueError) as e:snapshot(self.root)
+        self.assertEqual(failure_code(e.exception),"symlinked_original_or_stage")
+    def test_exception_redaction(self):
+        self.assertEqual(failure_code(ValueError("private path SECRET")),"other_value_error")
+        self.assertEqual(failure_code(OSError("private path SECRET")),"os_error")
+        self.assertEqual(failure_code(ValueError("parent_collision")),"parent_collision")

@@ -15,8 +15,26 @@ from scripts.gt_compute_same_export_identity import raw_guid,document
 from scripts.gt_compute_resource_relocation import plan_moves
 from scripts.gt_zip2_payloads import fingerprint,safe
 
-def need(ok):
-    if not ok:raise ValueError("contract")
+def need(ok,code="contract"):
+    if not ok:raise ValueError(code)
+
+# Fixed diagnostic categories only; do not expose arbitrary exception messages.
+SAFE_CODES=frozenset(("contract","snapshot_root","snapshot_population","snapshot_bytes","snapshot_kind",
+    "layout_conflict","folder_meta_collision","pair_population","candidate_population","unsafe_key",
+    "resource_shape","destination_or_source","planned_collision","parent_collision","planned_parent_collision",
+    "pair_collision","symlinked_original_or_stage","hardlinked_original_or_stage","unexpected_source_or_stage_kind"))
+
+def failure_code(e):
+    if isinstance(e,ValueError) and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in SAFE_CODES:
+        return e.args[0]
+    for cls,code in ((FileNotFoundError,"file_missing"),(PermissionError,"permission"),
+                     (OSError,"os_error"),(UnicodeError,"decode"),(TypeError,"type_error"),
+                     (KeyError,"key_error"),(ValueError,"other_value_error")):
+        if isinstance(e,cls):return code
+    return "other_error"
+
+def phase(name):
+    print("GT_FULL_COMPUTE_RESOURCE_PHASE "+name,flush=True)
 
 def source_candidates(core,extra):
     import UnityPy
@@ -94,29 +112,32 @@ def layout_index(files):
     return index
 
 def snapshot(project):
-    safe(project);need(project.is_dir())
+    safe(project);need(project.is_dir(),"snapshot_root")
     files,dirs={},set();total=0
     for i,p in enumerate(project.rglob("*"),1):
-        need(i<=200000);safe(p)
+        need(i<=200000,"snapshot_population");safe(p)
         rel=p.relative_to(project).as_posix()
         if p.is_dir():dirs.add(rel)
         elif p.is_file():
-            total+=p.stat().st_size;need(total<=32*1024**3)
+            total+=p.stat().st_size;need(total<=32*1024**3,"snapshot_bytes")
             files[rel]=fingerprint(p)
-        else:raise ValueError("kind")
+        else:raise ValueError("snapshot_kind")
     return files,dirs
 
-def select_plan(candidates,paths,before):
+def select_plan(candidates,paths,before,observe=None):
     idx=layout_index(before[0])
     counts=Counter(classify(n,paths[k],idx) for k,n in candidates.items())
+    # Emit bounded counts before any reject, not private keys or paths.
+    category_counts=[counts[k] for k in KINDS]
+    if observe is not None:observe(category_counts)
     # Never replace or normalize an existing path; retain exact matches only.
-    need(counts[KINDS[3]]+counts[KINDS[5]]==len(candidates))
+    need(counts[KINDS[3]]+counts[KINDS[5]]==len(candidates),"layout_conflict")
     missing={k:n for k,n in candidates.items() if classify(n,paths[k],idx)==KINDS[5]}
     pairs,dirs=plan_moves(missing,{k:paths[k] for k in missing},before)
     occupied={p.casefold() for p in set(before[0])|before[1]}
-    need(all((d+".meta").casefold() not in occupied for d in dirs))
-    need(len(pairs)==2*len(missing))
-    return pairs,dirs,[counts[k] for k in KINDS]
+    need(all((d+".meta").casefold() not in occupied for d in dirs),"folder_meta_collision")
+    need(len(pairs)==2*len(missing),"pair_population")
+    return pairs,dirs,category_counts
 
 def install(project,before,pairs,dirs,verify):
     files,old_dirs=before
@@ -167,8 +188,17 @@ def report(source,project,trace_path,prior,output):
         gids,trace_rows,total72,foreign=full_trace(trace,names)
         paths=identify(project/"Assets",names,gids)
         print("GT_FULL_COMPUTE_RESOURCE_IDENTITY_PASS",flush=True)
+        phase("snapshot_begin")
         before=snapshot(project)
-        pairs,dirs,counts=select_plan(candidates,paths,before)
+        print("GT_FULL_COMPUTE_RESOURCE_SNAPSHOT "+json.dumps({
+            "files":len(before[0]),"directories":len(before[1]),
+            "bytes":sum(n for n,_ in before[0].values())},sort_keys=True),flush=True)
+        phase("layout_plan_begin")
+        def observe(counts):
+            print("GT_FULL_COMPUTE_RESOURCE_LAYOUT "+json.dumps({
+                "layout_category_counts":counts},sort_keys=True),flush=True)
+        pairs,dirs,counts=select_plan(candidates,paths,before,observe)
+        phase("layout_plan_pass")
         print("GT_FULL_COMPUTE_RESOURCE_BASELINE "+json.dumps({"layout_category_counts":counts,"project_files":len(before[0]),"class72_rows":total72,"unadmitted_class72_rows":foreign},sort_keys=True),flush=True)
         def verify(expected):
             final=identify(project/"Assets",names,gids)
@@ -177,7 +207,9 @@ def report(source,project,trace_path,prior,output):
             need(all(final[k]==paths[k] for k in names if k not in candidates))
             need(all(fingerprint(source/n)==pin for n,pin in ALL.items()))
             need(all(fingerprint((core if n in OWNERS else extra)/n)==pin for n,pin in ALL.items()))
+        phase("transaction_begin")
         protected=install(project,before,pairs,dirs,verify)
+        phase("transaction_pass")
     row={"status":"PASS_FULL_EXPORT_COMPUTE_RESOURCE_LAYOUT_INSTALL","source_files":5,"source_bytes":239382652,
          "same_export_exact_identities":9,"trace_rows":trace_rows,"class72_rows":total72,"unadmitted_class72_rows":foreign,
          "unique_nonfft_table_candidates":6,"duplicate_table_target_rejected":1,
@@ -195,7 +227,7 @@ def main():
     for n in ("source","project","trace","prior","output"):p.add_argument(n,type=Path)
     a=p.parse_args()
     try:report(a.source,a.project,a.trace,a.prior,a.output)
-    except Exception:
-        print("GT_FULL_COMPUTE_RESOURCE_INSTALL_INCONCLUSIVE",flush=True);return 2
+    except Exception as e:
+        print("GT_FULL_COMPUTE_RESOURCE_INSTALL_INCONCLUSIVE "+failure_code(e),flush=True);return 2
     return 0
 if __name__=="__main__":raise SystemExit(main())

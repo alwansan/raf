@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_RESOURCE_INSTALL_FIXED_DIAGNOSTICS",
+  "base_head": "960c8ffabe602dc734a3edc862c9d4c2ca9bd919",
+  "prior_failure_receipt": "clients/GT/sessions/20261203-compute-same-export-identity/full-resource-install-partial-47142129072.json",
+  "prior_failure_run": 47142129072,
+  "workflow": ".github/workflows/raft-gt-full-compute-resource-install.yml",
+  "scanner_blob": "8beda8770c3148f0bb09ff845750ae8e63fdd66c",
+  "test_blob": "68d3e5e92cb76de0843307767f0307e875c5f78c",
+  "workflow_blob": "765d5e9756c57f7d270e7d2c78bb552c177eb8a1",
+  "planned_pins": 25,
+  "planned_controls": 18,
+  "retained_controls": 12,
+  "new_controls": 6,
+  "diagnostic_scope": "Fixed snapshot, layout and transaction phase markers, aggregate snapshot files/directories/bytes and pre-rejection layout categories, allowlisted failure codes. No acceptance or bounds changes, no private path/key/GUID/log output. New evidence required before retrying any further rejection. No replays of isolated editor or 15 prior shader installs.",
+  "actual_observed": false,
+  "full_export_private_install": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

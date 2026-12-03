@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_KERNEL_NAME_SELECTOR_CENSUS",
+  "actual_run": 47143699793,
+  "actual_job": 144385818588,
+  "actual_head": "960c8ffabe602dc734a3edc862c9d4c2ca9bd919",
+  "plan_run": 47143699703,
+  "runner_run": 47143699566,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 9,
+  "controls_passed": 8,
+  "aggregate_from_official_log": true,
+  "official_steps_verified": true,
+  "private_cleanup_success": true,
+  "artifact_id": 15745826236,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "distinct_name_groups": 14,
+    "entries": 22,
+    "fft_entries_retained_not_replayed": 20,
+    "historical_objects_verified": 9,
+    "nonfft_objects": 8,
+    "production": false,
+    "program_group_counts": [
+      10,
+      0,
+      0,
+      0,
+      4
+    ],
+    "repeated_name_entries": 12,
+    "repeated_selector_group_counts": [
+      4,
+      0,
+      0,
+      0
+    ],
+    "runtime_kernel_indices_verified": false,
+    "same_export_install_verified": false,
+    "same_selector_conflict_groups": 4,
+    "selector_semantics_verified": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_KERNEL_NAME_SELECTOR_CENSUS",
+    "unity": false,
+    "unsupported_selector_entries": 0
+  },
+  "interpretation": "Four repeated exact-name groups (12 entries) have different binaries AND workgroup sizes within each group but all serialized variant-map keys compare equal per group. No kernel alias or deduplication admission. Serialized key is not full keyword/variant semantics; no runtime mapping inference."
+}
