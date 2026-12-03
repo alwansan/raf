@@ -48,3 +48,5 @@ Reflected nonuniform scale نجح؛ هذه السلسلة تغطي direct BC1/BC
 3 ديسمبر 2026: [46999749832](https://github.com/alwansan/raf/actions/runs/46999749832/job/143888773992) BC3 separate image/sampler PASS 1680/1680 عينة و336 مستعادة. اختبار raster الجديد يستخدم سلسلتي BC3_UNORM endpoint-only ومرجعين مستقلين لأربعة مثيلات،512 نقطة/16 draw/128 مستعادة مخططاً،ضابط force0 يثبت أثر المستويات الأدنى وحدها في العينة. Lavapipe فقط،التنفيذ معلق،لا دمج أصل أو XAPK.
 
 3 ديسمبر 2026: [47001128551](https://github.com/alwansan/raf/actions/runs/47001128551/job/143893744366) BC3 chain raster PASS 512/512 و128 مستعادة. اختبار cache الجديد يختبر نسخة مشتقة عبر vkCmdCopyImage مع ثبات المصدرين وحراسة غير المستهدف،72 dispatch/1008 عينة/12 منطقة نسخ/384 بايت مخططاً. لا استنتاج عن preload atlas الأصلي ولا تشغيل SwiftShader المحجوب،التنفيذ معلق.
+
+3 ديسمبر 2026: [47002544017](https://github.com/alwansan/raf/actions/runs/47002544017/job/143898799988) BC3 derived cache PASS1008/1008 و168 مستعادة. اختبار ordered-copy الجديد يفرق بين نفس multiset وترتيب الوجهات ويختبر التكرار والانتقاء والتراجع،22 regions/640B/1008 عينة مخططة،Lavapipe فقط. لا دمج أصل ولا XAPK.
