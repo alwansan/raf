@@ -1,0 +1,562 @@
+{
+  "latest_terrain_preload_shader_cleanup_input_use": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_INPUT_USE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-input-use.yml",
+    "prior_run": 47058402342,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-maps-actual-47058402342.json",
+    "prior_plan_run": 47059809249,
+    "prior_plan_conclusion": "success",
+    "workflow_head": "21261dc4b83add3ea4ce451f5fd43698976bafd6",
+    "run": 47059945576,
+    "runner_run": 47059945419,
+    "run_status_at_preparation": "in_progress",
+    "code_and_receipt_pins": 192,
+    "retained_controls": 294,
+    "new_controls_planned": 12,
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/cleanup_input_use.py": "763ed58f18eb21dbb2d0f8c10a4f326f362e22c1",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-maps-actual-47058402342.json": "635a454bab7d0120cf33023f128f1eceb45ed7ad"
+    },
+    "scope": "Read-only disassembly of existing validated cleaned binaries; classify exact extra input locations as declaration-only, direct load, pointer access, other use, or unknown. Require prior exact map census and counts, no raw output, removal, semantic deadness claim, acceptance change or candidate admission.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "semantic_deadness_proven": false,
+    "input_removal_attempted": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "actual_status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CLEANUP_INPUT_USE",
+    "actual_job": 144092637264,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-input-use-actual-47059945576.json",
+    "actual_conclusion": "success",
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "retained_controls_passed": 294,
+    "new_controls_passed": 12,
+    "extra_input_use": {
+      "affected_no_optimization": {
+        "fs": {
+          "direct_load_only": 1
+        },
+        "vs": {
+          "direct_load_only": 3
+        }
+      },
+      "both_no_optimization": {
+        "fs": {
+          "direct_load_only": 1
+        },
+        "vs": {
+          "direct_load_only": 3
+        }
+      }
+    }
+  },
+  "latest_terrain_preload_shader_cleanup_load_consumers": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_LOAD_CONSUMERS",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-load-consumers.yml",
+    "prior_run": 47059945576,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-input-use-actual-47059945576.json",
+    "prior_plan_run": 47061274765,
+    "prior_plan_conclusion": "success",
+    "workflow_head": "04e68b3dc1dd2127eb2da5c5bcb057e92c605cdd",
+    "run": 47061395662,
+    "runner_run": 47061395487,
+    "run_status_at_preparation": "in_progress",
+    "code_and_receipt_pins": 194,
+    "retained_controls": 306,
+    "new_controls_planned": 14,
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/cleanup_load_consumers.py": "59f92b0f1bf68f9a35c3225bd38ca03dda65f54d",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-input-use-actual-47059945576.json": "e873a2f248195608ebf0ca5e47a17dfae99a87af"
+    },
+    "scope": "Read-only immediate consumer census of exact extra-input SSA load values, per stage and mode. Categorize unused, local/output/nonlocal stores, composite/copy, arithmetic/logic, call/control, unknown; require prior exact input-use census. No raw output, source mutation, removal, semantic deadness or output-dependence claim, acceptance change or admission.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "semantic_deadness_proven": false,
+    "output_dependence_proven": false,
+    "input_removal_attempted": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "actual_status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CLEANUP_LOAD_CONSUMERS",
+    "actual_job": 144097501532,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-load-consumers-actual-47061395662.json",
+    "actual_conclusion": "success",
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "retained_controls_passed": 306,
+    "new_controls_passed": 14,
+    "load_consumers": {
+      "affected_no_optimization": {
+        "fs": {
+          "consumer_counts": {
+            "local_store": 1
+          },
+          "input_patterns": {
+            "local_store": 1
+          },
+          "inputs": 1,
+          "loads": 1
+        },
+        "vs": {
+          "consumer_counts": {
+            "local_store": 3
+          },
+          "input_patterns": {
+            "local_store": 3
+          },
+          "inputs": 3,
+          "loads": 3
+        }
+      },
+      "both_no_optimization": {
+        "fs": {
+          "consumer_counts": {
+            "local_store": 1
+          },
+          "input_patterns": {
+            "local_store": 1
+          },
+          "inputs": 1,
+          "loads": 1
+        },
+        "vs": {
+          "consumer_counts": {
+            "local_store": 3
+          },
+          "input_patterns": {
+            "local_store": 3
+          },
+          "inputs": 3,
+          "loads": 3
+        }
+      }
+    }
+  },
+  "latest_terrain_preload_shader_cleanup_local_promotion": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_LOCAL_PROMOTION",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-local-promotion.yml",
+    "prior_run": 47061395662,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-load-consumers-actual-47061395662.json",
+    "prior_plan_run": 47062667023,
+    "prior_plan_conclusion": "success",
+    "workflow_head": "89a3a6cd04d2d6a84c7c652a36a0d06cb7c24326",
+    "run": 47062812286,
+    "runner_run": 47062812261,
+    "run_status_at_preparation": "in_progress",
+    "code_and_receipt_pins": 196,
+    "retained_controls": 320,
+    "new_controls_planned": 12,
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/cleanup_local_promotion.py": "6bf209971bc2a1cfa6cbc5c6e074060c957403b7",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-load-consumers-actual-47061395662.json": "6701a3b8c11eb791871596764b2d0d1179f1e1c7"
+    },
+    "scope": "Require reproduced local-store-only pattern on exactly one affected stage per original pair; official SPIR-V inline/scalar-replacement/local-access-chain/SSA/dead-code/unused-interface cleanup with preserve-bindings. Private temporary output, original bytes checked unchanged, revalidate both stages Vulkan1.1 and original strict_pair; fixed outcomes and distinct pair counts. No manual input deletion, candidate admission or parity claim.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "semantic_deadness_proven": false,
+    "manual_input_removal_attempted": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "actual_status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CLEANUP_LOCAL_PROMOTION",
+    "actual_job": 144102230281,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json",
+    "actual_conclusion": "success",
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "retained_controls_passed": 320,
+    "new_controls_passed": 12,
+    "local_promotion_distinct_cpu_pair_passes": 0,
+    "local_promotion_mode_passes": 0,
+    "post_promotion_map_fixture": "clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py",
+    "post_promotion_map_fixture_sha": "ffb611d3b7edb9b4f123a24c1043d220cfa8fe42",
+    "post_promotion_map_synthetic_controls_passed": 11,
+    "post_promotion_map_actual_observed": false
+  },
+  "latest_terrain_preload_shader_cleanup_maps": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_MAPS",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-maps.yml",
+    "prior_run": 47057160016,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json",
+    "prior_plan_run": 47057479790,
+    "prior_plan_conclusion": "success",
+    "workflow_head": "76fb3990178bc4d40b6fc793eb3558a7bd24b25b",
+    "run": 47058402342,
+    "runner_run": 47058402159,
+    "run_status_at_preparation": "in_progress",
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "code_and_receipt_pins": 190,
+    "retained_controls": 281,
+    "new_controls_planned": 13,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/cleanup_maps.py": "9a5d10ce91c3aef671b49f8bf1401f1363f2a465",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json": "e0afdb8901d0d55701d253e4e8504848bd870cf2"
+    },
+    "scope": "Read only the existing pinned provider, execute original cleanup and strict acceptance unchanged. Count four before/after interface maps, missing/extra/type-or-array drift, surviving extra locations, transition and cross-stage exact subset. Six observations and prior population required; no raw outputs, no candidate repair, no admission.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "actual_status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CLEANUP_MAPS",
+    "actual_job": 144087492641,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-maps-actual-47058402342.json",
+    "actual_conclusion": "success",
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "retained_controls_passed": 281,
+    "new_controls_passed": 13,
+    "cross_stage_subset_exact": 6,
+    "extra_mesh_locations_per_mode": 3,
+    "extra_fragment_locations_per_mode": 1,
+    "missing_locations": 0,
+    "type_or_array_drift": 0
+  },
+  "latest_terrain_preload_shader_cleanup_phase": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_PHASE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-phase.yml",
+    "prior_run": 47054545373,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json",
+    "workflow_head": "3a24a063e5d818a8a74ab82260406e1c88ec4a43",
+    "run": 47057160016,
+    "runner_run": 47057159954,
+    "run_status_at_preparation": "in_progress",
+    "runner_conclusion": "success",
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "code_and_receipt_pins": 188,
+    "retained_controls": 267,
+    "new_controls_planned": 14,
+    "local_source_free_controls_passed": 14,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/cleanup_phase.py": "a5a063644032ad06833f2616ebcfaff1d0881fac",
+      "clients/GT/sessions/20261202-terrain-source/retained-interface-cleanup-phase-probe.py": "e018e28c69db6a76e8f4b0c89e52fa107d5b66ff",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json": "3dbbdd3be38b4617a5974566f5009a707ea77458"
+    },
+    "scope": "Reproduce the exact three failures in both retained modes; instrument the original cleanup reflection and original strict_pair only on failure, count first fixed stage/entrypoint/offset/register/interface category or unknown. No new cleanup algorithm, acceptance change or candidate admission. Positive original strict checks are not replaced. Require exact prior population and six observations.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "actual_status": "OBSERVED_TERRAIN_PRELOAD_SHADER_CLEANUP_PHASE",
+    "actual_job": 144083304874,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json",
+    "actual_conclusion": "success",
+    "cleanup_phase_first_failures": {
+      "affected_no_optimization": {
+        "pair_interface": 3
+      },
+      "both_no_optimization": {
+        "pair_interface": 3
+      }
+    },
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "retained_controls_passed": 267,
+    "new_controls_passed": 14
+  },
+  "latest_terrain_preload_shader_final_retention": {
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_FINAL_RETENTION",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-final-retention.yml",
+    "prior_run": 47050652230,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json",
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_corrected_strict_named_offsets_passes": 3,
+    "prior_corrected_final_pair_failures": 3,
+    "code_and_receipt_pins": 179,
+    "retained_controls": 231,
+    "new_controls_planned": 12,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/final_retention.py": "3ed6b3f185cb0780348422130e2526c89721d4dc",
+      "tools/gt_terrain_preload_shaders/test_final_retention.py": "dbf2090c61b51a7c46e5af279b078eeacce60553",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json": "1f5e3f6a70b14eb20e6f3ee2c21683aed9c888fa"
+    },
+    "scope": "Reidentify corrected strict named stage and full pair. Localize final failure with fixed compile/validate/reflection/offset/interface phases. Test only stage-local candidate: default, affected-stage -Od, both-stage -Od, both-stage --hlsl-offsets -Od. Stop on first strict original offset/interface and Vulkan1.1 success. No acceptance relaxation, raw outputs, Unity import, device, production admission or XAPK.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-prepared.json",
+    "actual_run": 47051915108,
+    "actual_job": 144065692954,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json",
+    "new_controls_passed": 12,
+    "prior_first_failure_population_reproduced": true,
+    "final_retention_mode_causes": {
+      "default": {
+        "buffer_lookup_missing": 3
+      },
+      "affected_no_optimization": {
+        "descriptor_collision": 3
+      },
+      "both_no_optimization": {
+        "descriptor_collision": 3
+      },
+      "both_hlsl_offsets_no_optimization": {
+        "descriptor_collision": 3
+      }
+    },
+    "final_retention_strict_pair_passes": 0,
+    "counterfactuals_admitted": 0,
+    "source_unchanged": true,
+    "plan_ci_conclusion": "failure",
+    "plan_ci_failure": "unsafe_or_oversized_plan_document"
+  },
+  "latest_terrain_preload_shader_post_promotion_composite": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_COMPOSITE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-composite.yml",
+    "prior_run": 47070215813,
+    "prepared_scope": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-composite-prepared.json",
+    "code_and_receipt_pins": 203,
+    "retained_controls": 361,
+    "new_controls_planned": 8,
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "run": 47071888240,
+    "actual_job": 144133121684,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-composite-actual-47071888240.json",
+    "actual_conclusion": "success",
+    "retained_controls_passed": 361,
+    "new_controls_passed": 8,
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true
+  },
+  "latest_terrain_preload_shader_post_promotion_maps": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_MAPS",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-maps.yml",
+    "prior_run": 47062812286,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json",
+    "prior_plan_run": 47064470437,
+    "prior_plan_conclusion": "success",
+    "code_and_receipt_pins": 199,
+    "retained_controls": 332,
+    "new_controls_planned": 19,
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_strict_pair_passes": 0,
+    "prior_distinct_cpu_counterfactual_passes": 14,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/post_promotion_maps.py": "96d00d1897e8559b65a5a6271a77e2454381b273",
+      "clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py": "ffb611d3b7edb9b4f123a24c1043d220cfa8fe42",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json": "26209fdaa3bd21b99c17b5ad82153875ff09938c"
+    },
+    "scope": "Observe exact strict_pair reflection before/after the identical guarded promotion trials. Require exact prior aggregate reproduction, 3 original pairs x 2 modes, unchanged other stage, fixed extra-retained/removed/new, expected drift and cross-stage subset counts only. No manual deletion, semantic parity claim, candidate admission or production.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "semantic_deadness_proven": false,
+    "manual_input_removal_attempted": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "run": 47067208182,
+    "actual_job": 144117157932,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-maps-actual-47067208182.json",
+    "actual_conclusion": "success",
+    "retained_controls_passed": 332,
+    "new_controls_passed": 19,
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "all_maps_unchanged": true,
+    "source_unchanged": true
+  },
+  "latest_terrain_preload_shader_post_promotion_private": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_PRIVATE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-private.yml",
+    "prior_run": 47071888240,
+    "prepared_scope": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-private-prepared.json",
+    "code_and_receipt_pins": 205,
+    "retained_controls": 369,
+    "new_controls_planned": 11,
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "run": 47073690378,
+    "actual_job": 144139282757,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-private-actual-47073690378.json",
+    "actual_conclusion": "success",
+    "retained_controls_passed": 369,
+    "new_controls_passed": 11,
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "eligible_trials": 6
+  },
+  "latest_terrain_preload_shader_post_promotion_use": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_USE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-use.yml",
+    "prior_run": 47067208182,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-maps-actual-47067208182.json",
+    "prepared_scope": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-use-prepared.json",
+    "code_and_receipt_pins": 201,
+    "retained_controls": 351,
+    "new_controls_planned": 10,
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "run": 47070215813,
+    "actual_job": 144127399114,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-use-actual-47070215813.json",
+    "actual_conclusion": "success",
+    "retained_controls_passed": 351,
+    "new_controls_passed": 10,
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true
+  },
+  "latest_terrain_preload_shader_private_scope_maps": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_PRIVATE_SCOPE_MAPS",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-private-scope-maps.yml",
+    "prior_run": 47073690378,
+    "prepared_scope": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-private-scope-maps-prepared.json",
+    "code_and_receipt_pins": 207,
+    "retained_controls": 380,
+    "new_controls_planned": 9,
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "run": 47076818553,
+    "actual_job": 144150089401,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-private-scope-maps-actual-47076818553.json",
+    "actual_conclusion": "success",
+    "retained_controls_passed": 380,
+    "new_controls_passed": 9,
+    "strict_pair_passes": 0,
+    "admitted": 0,
+    "source_unchanged": true,
+    "all_maps_unchanged": true
+  },
+  "latest_terrain_preload_shader_register_retention": {
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_REGISTER_RETENTION",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-register-retention.yml",
+    "prior_run": 47051915108,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json",
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_final_descriptor_collisions": 3,
+    "code_and_receipt_pins": 182,
+    "retained_controls": 243,
+    "new_controls_planned": 12,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/register_retention.py": "4357b2e0b6a2dd13f46a7074215a50a82f99fc7b",
+      "tools/gt_terrain_preload_shaders/test_register_retention.py": "5b14285a9ca50f6cea59b7d7132f36902eb02555",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json": "1c7500b7079be76c9e830cda280029c4024abd10"
+    },
+    "scope": "Preserve each original translated uniform register in exact stage-local HLSL declarations, rejecting duplicate names, registers and conflicting explicit assignments. Test affected-stage -Od then both-stage -Od. Strict Vulkan1.1, original offset/interface and exact original UBO register mapping checks; CPU only, no Unity admission or raw outputs.",
+    "actual_observed": true,
+    "strict_acceptance_changed": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-prepared.json",
+    "actual_run": 47053318835,
+    "actual_job": 144070416713,
+    "actual_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json",
+    "new_controls_passed": 12,
+    "prior_first_failure_population_reproduced": true,
+    "register_retention_mode_phases": {
+      "affected_no_optimization": {
+        "pair_interface": 3
+      },
+      "both_no_optimization": {
+        "pair_interface": 3
+      }
+    },
+    "register_retention_strict_pair_passes": 0,
+    "counterfactuals_admitted": 0,
+    "source_unchanged": true,
+    "plan_ci_conclusion": "success",
+    "plan_ci_run": 47053318776
+  },
+  "latest_terrain_preload_shader_retained_interface": {
+    "status": "PREPARED_TERRAIN_PRELOAD_SHADER_RETAINED_INTERFACE",
+    "workflow": ".github/workflows/raft-gt-terrain-preload-shader-retained-interface.yml",
+    "prior_run": 47053318835,
+    "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json",
+    "planned_source_owners": 1,
+    "planned_source_bytes": 34888388,
+    "planned_source_passes": 17,
+    "prior_final_interface_failures": 3,
+    "code_and_receipt_pins": 185,
+    "retained_controls": 255,
+    "new_controls_planned": 12,
+    "additional_pins": {
+      "tools/gt_terrain_preload_shaders/retained_interface.py": "300ee33605772e3f46f5dbecccb8d76db74d544b",
+      "tools/gt_terrain_preload_shaders/test_retained_interface.py": "c34dd7987eaa566be2b08b563375bb457bb5d918",
+      "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json": "76fc4dae168f824856b89c12f960ef0e37f75950"
+    },
+    "scope": "Classify four exact interface maps for both retained compiler modes. Check original UBO register map independently. Only exact supersets with no missing expected location or changed type/shape qualify for official spirv-opt dead-code/interface cleanup with preserved bindings; require tool capability and repeat strict Vulkan1.1, offsets, exact register mapping, entrypoints and interface checks. No raw outputs, acceptance relaxation, Unity admission or production.",
+    "actual_observed": false,
+    "strict_acceptance_changed": false,
+    "shader_program_parity_proven": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-prepared.json"
+  }
+}
