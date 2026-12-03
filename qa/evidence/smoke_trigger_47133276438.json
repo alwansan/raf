@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "run": 47133276438,
+  "commit": "27777d6105419ab1090362e7c5df807ceeed7ff3",
+  "conclusion": "success",
+  "scope": "smoke after evidence-only trigger exclusion",
+  "jobs": [
+    {
+      "job": 144348471204,
+      "name": "smoke (ubuntu-24.04, x86_64, video, x86_64-video)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15739471574,
+        "digest": "sha256:e934446d534974f358356ae90fe4b02ba43893f1942cebe1869e4212b95ab910",
+        "bytes": 37815
+      }
+    },
+    {
+      "job": 144348471595,
+      "name": "smoke (ubuntu-24.04, x86_64, gles, x86_64)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15738596030,
+        "digest": "sha256:f5ac3d6f41f9806432ec045167c4af3b5714569f2f1a597071c2f2e9da5882be",
+        "bytes": 21267
+      }
+    },
+    {
+      "job": 144348471714,
+      "name": "smoke (ubuntu-24.04, x86_64, arm64-split, x86_64-arm64-split)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1",
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15739481012,
+        "digest": "sha256:696ee28535c01bf292cea461c7ebe9da6a7afa9460912445e61b18f417b6e652",
+        "bytes": 32266
+      }
+    },
+    {
+      "job": 144348471719,
+      "name": "smoke (ubuntu-24.04, x86_64, arm64-translation, x86_64-arm64-translation)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1",
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15738521158,
+        "digest": "sha256:98b25c59734d56d4e01f670a30ca9b004cd85805267f47b9b873054cf639887e",
+        "bytes": 32067
+      }
+    },
+    {
+      "job": 144348471746,
+      "name": "smoke (ubuntu-24.04, x86_64, arm64-shader, x86_64-arm64-shader)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1",
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15740210130,
+        "digest": "sha256:852241bf29d06e1f77e944a7a2d9163b77750817cf599e1251e34f0fb5baf270",
+        "bytes": 38004
+      }
+    },
+    {
+      "job": 144348471766,
+      "name": "smoke (ubuntu-24.04, x86_64, vulkan, x86_64-vulkan)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1",
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15738061564,
+        "digest": "sha256:8efe1ba2c081a3d1f5028934f12c85127a6d1528b18cf9723a712819c257352e",
+        "bytes": 24312
+      }
+    },
+    {
+      "job": 144348471926,
+      "name": "smoke (ubuntu-24.04, x86_64, arm64-vulkan, x86_64-arm64-vulkan)",
+      "conclusion": "success",
+      "controls": [
+        "SDK_RETRY_CONTROL_PASS name=immediate attempts=1 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=transient attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=twice attempts=3 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=exhausted attempts=3 rc=9",
+        "SDK_RETRY_CONTROL_PASS name=unrelated attempts=1 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=unrelated_after_retry attempts=2 rc=7",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero attempts=2 rc=0",
+        "SDK_RETRY_CONTROL_PASS name=misleading_zero_exhausted attempts=3 rc=1"
+      ],
+      "install": [
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1",
+        "SDK_INSTALL_ATTEMPT attempt=1 max=3",
+        "SDK_INSTALL_PASS attempt=1"
+      ],
+      "artifact": {
+        "id": 15740185320,
+        "digest": "sha256:d94a70dad7039efac94237a69d580935e89d0e519c905234d1b7199e15681642",
+        "bytes": 33930
+      }
+    }
+  ],
+  "audit": {
+    "smoke_jobs": 7,
+    "controls": 56,
+    "actual_sdk_passes": 12,
+    "actual_sdk_retries": 0,
+    "artifact_zip_independently_opened": false,
+    "workflow_push_source_changes_verified": true,
+    "receipt_only_push_observation_pending": true,
+    "native_arm64": false,
+    "game": false
+  }
+}
