@@ -1,0 +1,47 @@
+{
+  "run": 47198455246,
+  "commit": "46e8ba6475984238a0658d448e419963907ff0d9",
+  "job": 144583062906,
+  "scope": "authored dynamic CBV automatic register allocation CPU normalization",
+  "removed_annotations": 7,
+  "automatic_slots": {
+    "28": 0,
+    "49": 1,
+    "54": 2,
+    "78": 3,
+    "82": 4,
+    "99": 5,
+    "101": 6
+  },
+  "baseline_slots": {
+    "28": 2,
+    "49": 11,
+    "54": 7,
+    "78": 8,
+    "82": 13,
+    "99": 9,
+    "101": 14
+  },
+  "unique_automatic_slots": true,
+  "changed_binding_operands": 7,
+  "raw_validator_rc": 0,
+  "raw_layout_observation": "Uniform storage",
+  "explicit_control_exact": true,
+  "normalized_exact": true,
+  "rejected": [
+    "wrong_mapping",
+    "nonbinding_workgroup_drift",
+    "truncated"
+  ],
+  "artifact": {
+    "id": 15769844163,
+    "size": 15033,
+    "sha256": "a77d8c581a661450f7c2e8909b59f586c3f20f6022ae2199793eea1c87294a00"
+  },
+  "zip_bytes_checked": false,
+  "smoke": 47198455281,
+  "two_pass": 47198455255,
+  "dispatches": 0,
+  "game": false,
+  "admission": false
+}
