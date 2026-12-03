@@ -1,0 +1,51 @@
+{
+  "run": 47168816446,
+  "job": 144476240862,
+  "commit": "9aea83494053ba166c8ac4c12d7b1465e5672cc0",
+  "scope": "authored HLSL CPU compilation and structural classification only",
+  "profiles": [
+    "default",
+    "retained"
+  ],
+  "raw": {
+    "CBV": 0,
+    "SRV_buffer": 0,
+    "SRV_texture": 1,
+    "UAV": 0,
+    "sampler": 0
+  },
+  "mapped": {
+    "CBV": 2,
+    "SRV_buffer": 7,
+    "SRV_texture": 8,
+    "UAV": 11,
+    "sampler": 13
+  },
+  "raw_validation_rc": [
+    0,
+    0
+  ],
+  "collisions": [
+    "CBV",
+    "SRV_buffer",
+    "UAV",
+    "sampler"
+  ],
+  "negative_controls": 8,
+  "explicit_derived_equal": [
+    true,
+    true
+  ],
+  "mapped_sha256": {
+    "default": "d170160fabcbe3665b580653f577d400b8336d6ce7e67479b5de85214429c322",
+    "retained": "301b69e14f4f869b136c0420ae163fba37996d26f43c7ba55d919b5b5d89619c"
+  },
+  "artifact": {
+    "id": 15756667386,
+    "size": 16239,
+    "sha256": "5307a5068d23c31b9f2b203d8a9719ff1b06f44b204467e9ff72fd6ba5924b32",
+    "zip_bytes_checked": false
+  },
+  "guest": false,
+  "admission": false
+}
