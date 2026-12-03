@@ -1,0 +1,130 @@
+name: GT G4 original ResourceManager compute path table census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-compute-resource-manager.yml
+permissions:
+  contents: read
+jobs:
+  resource-manager:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_same_export_identity.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/b02_stage_texture_lineage.py
+            /scripts/gt_compute_resource_manager.py
+            /tests/test_gt_compute_resource_manager.py
+            /clients/GT/sessions/20261203-compute-same-export-identity/managed-census-actual-47122178659.json
+      - name: Authenticate authored scanner and prior actual receipt
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/gt_compute_resource_manager.py)" = b0da98f966de0e9fcd87cd652157fa9adc37a44b
+          test "$(git hash-object tests/test_gt_compute_resource_manager.py)" = 202c2d7924ea770f34746ab8845875504b61e5c6
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/managed-census-actual-47122178659.json)" = db0d75820bf21055d12b0e0d2b9c9a2e36abe800
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_compute_resource_manager.py -v
+          python3 - <<'PY'
+          from scripts.gt_compute_resource_manager import OWNERS,EXTRA,ALL
+          assert len(ALL)==5
+          assert sum(p[0] for p in OWNERS.values())==236709884
+          assert sum(p[0] for p in EXTRA.values())==2672768
+          assert sum(p[0] for p in ALL.values())==239382652
+          PY
+      - name: Obtain only five pinned original serialized files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-resource-manager-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+            /Raft/Raft_Data/globalgamemanagers
+            /Raft/Raft_Data/globalgamemanagers.assets
+      - name: Census typed ResourceManager tables without printing resource keys
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-resource-manager"
+          mkdir "$p" "$p/safe"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-resource-manager-zip2 --destination "$p/core" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/core-stage.json" > "$p/core.log" 2>&1 || { echo GT_RESOURCE_MANAGER_CORE_STAGE_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-resource-manager-zip2 --destination "$p/extra" --byte-budget 2672768 --path Raft_Data/globalgamemanagers --path Raft_Data/globalgamemanagers.assets --report "$p/extra-stage.json" > "$p/extra.log" 2>&1 || { echo GT_RESOURCE_MANAGER_EXTRA_STAGE_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_compute_resource_manager "$p/core/Raft/Raft_Data" "$p/extra/Raft/Raft_Data" "clients/GT/sessions/20261203-compute-same-export-identity/managed-census-actual-47122178659.json" "$p/safe/result.json"
+      - name: Verify aggregate partition and original source fingerprints
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from scripts.gt_compute_resource_manager import OWNERS,EXTRA,ALL
+          from scripts.gt_zip2_payloads import fingerprint
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-resource-manager"
+          assert json.loads((p/"core-stage.json").read_text())["original_bytes_verified"]==236709884
+          assert json.loads((p/"extra-stage.json").read_text())["original_bytes_verified"]==2672768
+          assert all(fingerprint(p/("core" if n in OWNERS else "extra")/"Raft/Raft_Data"/n)==pin for n,pin in ALL.items())
+          r=json.loads((p/"safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_BOUNDED_ORIGINAL_RESOURCE_MANAGER_CENSUS"
+          assert [r[k] for k in ("source_files","source_bytes","authenticated_compute_targets")]==[5,239382652,9]
+          a,b=r["resource_manager_phase_counts"],r["row_counts"]
+          assert len(a)==4 and len(b)==6 and all(type(x) is int and x>=0 for x in a+b)
+          assert sum(a)==r["resource_manager_objects"]<=r["objects_examined"]<=100000
+          assert sum(b)==r["rows"]<=200000
+          assert 0<=r["external_slots_exact_owner_label"]<=r["external_slots_total"]
+          assert 0<=r["distinct_exact_targets"]<=min(9,b[4]+b[5])
+          assert 0<=r["distinct_exact_nonfft_targets"]<=min(8,b[5],r["distinct_exact_targets"])
+          assert 0<=r["distinct_targets_with_unique_table_key"]<=r["distinct_exact_targets"]
+          assert 0<=r["distinct_nonfft_targets_with_unique_table_key"]<=min(r["distinct_exact_nonfft_targets"],r["distinct_targets_with_unique_table_key"])
+          assert 0<=r["exact_target_keys_with_conflicting_pinned_targets"]<=r["exact_target_keys_with_duplicate_rows"]<=b[4]+b[5]
+          assert r["source_rehash_verified"] is True and r["bounded_source_only"] is True
+          assert all(r[k] is False for k in ("managed_load_path_join_verified","resource_path_resolution_verified","receiver_dataflow_verified","consumer_export_pointer_verified","kernel_runtime_indices_verified","full_dependency_closure","migration_authorized","production","unity","device","XAPK"))
+          print("GT_RESOURCE_MANAGER_PARTITIONS_AND_REHASH_PASS")
+          PY
+      - name: Scrub private original source and intermediates
+        if: always()
+        run: |
+          rm -rf -- gt-resource-manager-zip2 "$RUNNER_TEMP/gt-resource-manager/core" "$RUNNER_TEMP/gt-resource-manager/extra"
+          rm -f -- "$RUNNER_TEMP/gt-resource-manager/core-stage.json" "$RUNNER_TEMP/gt-resource-manager/extra-stage.json" "$RUNNER_TEMP/gt-resource-manager/core.log" "$RUNNER_TEMP/gt-resource-manager/extra.log"
+      - name: Publish fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-compute-resource-manager-aggregate
+          path: ${{ runner.temp }}/gt-resource-manager/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
