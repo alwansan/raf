@@ -1,0 +1,91 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SEQUENCE_AND_SLOTS",
+  "head": "1b87ec326cb080800d9f262ce45dc9adb73ac4eb",
+  "run": 47034517544,
+  "job": 144007250931,
+  "conclusion": "success",
+  "plan_run": 47034517331,
+  "runner_run": 47034517330,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 52,
+  "public_reference_pins_verified": 3,
+  "retained_controls_passed": 19,
+  "new_controls_passed": 12,
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_engine_source_path_ids": 1,
+    "distinct_external_metadata_tuples": 1,
+    "distinct_external_raw_path_spellings": 1,
+    "distinct_external_slots_per_document": {
+      "0": 2,
+      "1": 31
+    },
+    "distinct_external_slots_per_owner": {
+      "1": 31
+    },
+    "distinct_ordered_target_sequences": 1,
+    "distinct_owner_external_slots": 31,
+    "distinct_typed_shader48_targets": 10,
+    "export_discrepancy_cause_proven": false,
+    "external_candidate_provider_identity_proven": false,
+    "external_guid_shape_counts": {
+      "zero16": 310
+    },
+    "external_path_spelling_counts": {
+      "exact_bare_filename": 310
+    },
+    "external_type_shape_counts": {
+      "integer": 310
+    },
+    "local_anchor_documents": 2,
+    "ordinal_comparisons_to_local_anchor": 330,
+    "ordinal_matches_to_local_anchor": 330,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "production_integration": false,
+    "route_document_counts": {
+      "all_external": 31,
+      "all_local": 2
+    },
+    "same_instance_export_sequence_comparison_performed": false,
+    "sequence_comparison_counts": {
+      "ordered_equal_local_anchor": 33
+    },
+    "shader_program_parity_proven": false,
+    "source_preload_rows": 363,
+    "source_route_counts": {
+      "engine_builtin_extra": 33,
+      "local_shader_header": 20,
+      "other_external": 310
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SEQUENCE_AND_SLOTS",
+    "strict_acceptance_changed": false,
+    "terrain_documents": 33,
+    "unanimous_distinct_local_anchor": true,
+    "unique_target_count_per_document": {
+      "10": 33
+    },
+    "unity": false,
+    "verified_source_bytes": 233248736,
+    "verified_source_owners": 32
+  },
+  "artifacts": [
+    {
+      "id": 15685416725,
+      "size_in_bytes": 809,
+      "independently_downloaded": false
+    }
+  ],
+  "strict_unproven_export_rows": 363,
+  "preload_persistence_blocker_retained": true,
+  "full_dependency_closure_proven": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
