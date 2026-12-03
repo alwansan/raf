@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "head": "d65d27795c25a7e92859c385917a6b95dcb95c92",
+  "actual_run": 47089107164,
+  "actual_job": 144193000797,
+  "plan_run": 47089107045,
+  "runner_run": 47089107119,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "actual_conclusion": "success",
+  "actual_code_pins_verified": 31,
+  "actual_new_controls_passed": 7,
+  "actual_retained_controls_passed": 21,
+  "retained_test_counts": [
+    10,
+    5,
+    6
+  ],
+  "source_authentication": {
+    "status": "PASS_DEPTH_TWO_OWNER_AUTHENTICATION",
+    "owners": 2,
+    "source_sha_verified": true,
+    "verified_bytes": 227511628,
+    "lfs_used": false
+  },
+  "result": {
+    "status": "PASS_DEPTH_SAME_EXPORT_PRIVATE_INSTALL_ROLLBACK",
+    "authenticated_bytes": 227511628,
+    "authenticated_owners": 2,
+    "installed_targets": 1,
+    "other_shader_and_adjacent_meta_unchanged": true,
+    "rollback_verified": true,
+    "same_instance_trace_guid_matches": true,
+    "shader_documents_observed": 96,
+    "shader_meta_unchanged": true,
+    "source_export_scope_reduced": true,
+    "source_unchanged": true,
+    "source_wrapper_fingerprint_matches": true,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  },
+  "cleanup_step_conclusion": "success",
+  "full_dependency_closure_proven": false,
+  "prior_next_action": "CURRENT 2026-12-03: Plan guard47086935767/job144185405972 PASS11/11 after exact 13-row ledger migration; unchanged bound256KiB. G4 independent Depth Copy: prior historical receipt 8fb46190 has9 passes/18 stage joins, distinct states6+3, no actual same-instance original GUID proof. New bounded two-owner private same-export/install/rollback probe prepared with31 pins,7 new controls and retained installer/ShaderLab/source-stage tests. Authenticate original resources.assets and sharedassets0.assets (227511628 bytes,6 chunks), exact pinned public exporter and fresh W1 trace; regenerate wrapper only for installation, require exact historical wrapper fingerprint and topology, match same-instance trace GUID to target .meta, install in disposable export, verify selected shader only changed and rollback/all shader-adjacent meta hashes. No full dependency closure, actual execution or Unity/device claim yet. Check new CI and retain fixed results; if exact source admission fails classify blocker rather than repeat. Shader48 corrected six trials remain pair_interface;14/17 CPU pairs, all G0-G6 open, no production/XAPK. Exact prior next_action archived in ledger-revalidation-actual-47086935767.json.",
+  "followup_static_review": {
+    "existing_editor_gate": "android-port/Editor/GTOriginalWaterPassImportProbe.cs",
+    "editor_gate_blob": "39aa8ee2e1a053c5111ef978ad9ff2cdd997aba5",
+    "historical_unity_receipt": "docs/W1_DEPTH_UNITY_COMPILATION_2026-11-03.json",
+    "historical_unity_receipt_blob": "48ea42e80b31e70b15fc17dd9889473a0160b88a",
+    "historical_run": 41663393724,
+    "historical_shader_errors": 0,
+    "historical_selected_pass_count": 6,
+    "required_serialized_pass_counts": [
+      6,
+      3
+    ],
+    "new_unity_run_observed": false
+  },
+  "next_action": "CURRENT 2026-12-03: Depth Copy47089107164/job144193000797 PASS; plan47089107045/runner47089107119 success. 31 pins,7 new+21 retained controls, two authenticated owners227511628 bytes, exact wrapper and original same-instance GUID,1 private install,96 shader documents, other shader/adjacent meta unchanged, rollback verified. Reduced scope; full dependency closure and Unity/current game execution unproven. Next prepare isolated Unity editor import gate using existing pinned RequireOriginalDepthTopology (39aa8ee2) and historical exact wrapper compilation (41663393724): fresh same-export GUID/fingerprint, both serialized SubShaders6+3, zero compiler errors, before/after shader/meta snapshot and rollback, aggregate only; verify authorized environment and no duplicate work. If blocked, continue independent M2/M3/M4 original resource restoration. Shader48 pair_interface; retain14 prior CPU pairs. G0-G6 open; no production/XAPK. Prior action archived in same-export-actual-47089107164.json."
+}
