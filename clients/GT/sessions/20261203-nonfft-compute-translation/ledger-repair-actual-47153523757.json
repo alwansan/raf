@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PASS_EXISTING_BOUNDED_LEDGER_ARCHIVE_REVALIDATION",
+  "actual_run": 47153523757,
+  "actual_job": 144421177738,
+  "actual_head": "a47ab7398ceaa082f3f346ea8a81073c2a2c0f4d",
+  "conclusion": "success",
+  "controls_passed": 11,
+  "archive_path": "clients/GT/ledger/20261203-common-06.json",
+  "archive_blob": "311f7329b09846a702c46fa2d361c25fe651e8ea",
+  "archive_keys": 32,
+  "plan_bytes": 235350,
+  "state_bytes": 225134,
+  "unchanged_bound": 262144,
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  }
+}

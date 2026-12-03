@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_REPEATED_KERNEL_METADATA_CENSUS",
+  "actual_run": 47153524093,
+  "actual_job": 144421177355,
+  "actual_head": "a47ab7398ceaa082f3f346ea8a81073c2a2c0f4d",
+  "plan_run": 47153523757,
+  "runner_run": 47153523956,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 13,
+  "controls_passed": 16,
+  "source_scanner_success": true,
+  "aggregate_partition_gate_passed": true,
+  "private_cleanup_success": true,
+  "artifact": {
+    "id": 15751135705,
+    "bytes": 503,
+    "digest": "sha256:627a9718a857a5c25fb91e8d33ea26f1a83e05fa6bb23b1eaa548d78b559dbe0"
+  },
+  "observed": {
+    "XAPK": false,
+    "all_distinct_binaries": 4,
+    "all_distinct_workgroups": 4,
+    "conflicts": 4,
+    "device": false,
+    "entries": 22,
+    "fft_entries_not_replayed": 20,
+    "groups": 4,
+    "historical_objects_verified": 9,
+    "metadata_namespace_field_counts": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        28,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ]
+    ],
+    "metadata_namespace_group_counts": [
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ]
+    ],
+    "name_groups": 14,
+    "objects": 8,
+    "production": false,
+    "repeated_entries": 12,
+    "runtime_kernel_indices_verified": false,
+    "selector_semantics_verified": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_REPEATED_KERNEL_METADATA_CENSUS",
+    "unity": false
+  }
+}
