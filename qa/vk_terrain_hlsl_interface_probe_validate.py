@@ -84,6 +84,28 @@ def layout(paths):
     except AssertionError as e:assert isinstance(e.args[0],tuple) and e.args[0][0]=="input_contract"
     else:raise AssertionError("retained extra input admitted")
     print("VTI_NEGATIVE_PASS host_only=1 retained_extra_rejected=1")
+def diagnose(paths):
+    assert len(paths)==6
+    maps=[]
+    for i,p in enumerate(paths):
+        stage=i%2
+        variant=("retained","baseline","inline_scalar")[i//2]
+        text=Path(p).read_text()
+        # Run the original exact resource reflection, not a permissive substitute.
+        reflection(text,stage)
+        m=interface(text,stage)
+        want=expected(stage,False)
+        extra=sorted(set(m["Input"])-set(want))
+        missing=sorted(set(want)-set(m["Input"]))
+        drift=sum(m["Input"][k]!=want[k] for k in set(want)&set(m["Input"]))
+        print("VTI_DIAG "+json.dumps({"variant":variant,"stage":stage,"extra":extra,"missing":missing,"drift":drift,"calls":len(re.findall(r'\bOpFunctionCall\b',text)),"loads":len(re.findall(r'\bOpLoad\b',text)),"stores":len(re.findall(r'\bOpStore\b',text)),"access_chains":len(re.findall(r'\bOp(?:InBounds)?AccessChain\b',text))},sort_keys=True),flush=True)
+        maps.append(m)
+    # Reproduce the earlier *observed* baseline vertex survivor exactly. No assumption
+    # is made about the previously unreached fragment contract.
+    assert maps[0]["Input"]==expected(0,True)
+    assert maps[1]["Input"]==expected(1,True)
+    assert maps[2]["Input"]==expected(0,True),"baseline_vertex_population_changed"
+    print("VTI_BASELINE_REPRODUCED vertex_extra=1",flush=True)
 def reference(mode,i):
     x,y=i%8,i//8
     if 7*(2*x+1)+8*(2*y+1)>=112:return CLEAR
@@ -135,5 +157,6 @@ def compare(lines,ref):
     print("VTI_COMPARISON "+json.dumps({"status":"EXACT","positions":512,"exact_words":2048,"reference_run":47055843788},sort_keys=True))
 if __name__=="__main__":
     if sys.argv[1]=="layout":layout(sys.argv[2:])
+    elif sys.argv[1]=="diagnose":diagnose(sys.argv[2:])
     else:
         compare(Path(sys.argv[1]).read_text().splitlines(),json.loads(Path(sys.argv[2]).read_text()))
