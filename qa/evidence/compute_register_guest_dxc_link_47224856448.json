@@ -1,0 +1,244 @@
+{
+  "run": 47224856448,
+  "commit": "bc6f967e922694db7e0e36449f331bafc82cfa22",
+  "conclusion": "success",
+  "scope": "authored standalone DXC two distinct compute entries linked and executed on Android x86_64",
+  "jobs": {
+    "lavapipe": 144676353817,
+    "swiftshader": 144676354372
+  },
+  "artifacts": [
+    {
+      "id": 15781284866,
+      "size": 25963,
+      "sha256": "1895ee25997e4c9feeb88989421e48d6af554c638e2f0fe66b4d18b00b4638e9"
+    },
+    {
+      "id": 15783188040,
+      "size": 25557,
+      "sha256": "2b878e4b574242c454da8f2cd07beb94e00a51eb7e60571f89924aa5e88603c4"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "actual_module_sha256": {
+    "a": "913a0386199fa8c28398b7194bcb293019771e7ff0f80fc0876f49ca037fa65c",
+    "b": "6c085bdce823a0d26761fe486a36640bc66101c80d1e116e209a7cb3cd351fb9",
+    "duplicate-b": "a1a6b5b2d8083dbd7b5b415d25c7b93caa752262a674357f69da6dc991d7ee29",
+    "linked": "f9bcae2bdd8bcb2f6f60733acc401ef576d744e8f309b8780ec6aad0932476fd"
+  },
+  "actual_route_graphs": [
+    {
+      "module": "a",
+      "routes": {
+        "KernelA": {
+          "local_size": [
+            4,
+            1,
+            1
+          ],
+          "read_binding": 0,
+          "read_var": 4,
+          "write_binding": 1,
+          "write_var": 6
+        }
+      }
+    },
+    {
+      "module": "b",
+      "routes": {
+        "KernelB": {
+          "local_size": [
+            8,
+            1,
+            1
+          ],
+          "read_binding": 0,
+          "read_var": 4,
+          "write_binding": 3,
+          "write_var": 6
+        }
+      }
+    },
+    {
+      "module": "duplicate-b",
+      "routes": {
+        "KernelA": {
+          "local_size": [
+            8,
+            1,
+            1
+          ],
+          "read_binding": 0,
+          "read_var": 4,
+          "write_binding": 3,
+          "write_var": 6
+        }
+      }
+    },
+    {
+      "module": "linked",
+      "routes": {
+        "KernelA": {
+          "local_size": [
+            4,
+            1,
+            1
+          ],
+          "read_binding": 0,
+          "read_var": 6,
+          "write_binding": 1,
+          "write_var": 8
+        },
+        "KernelB": {
+          "local_size": [
+            8,
+            1,
+            1
+          ],
+          "read_binding": 0,
+          "read_var": 9,
+          "write_binding": 3,
+          "write_var": 10
+        }
+      }
+    }
+  ],
+  "duplicate_link_rejected": true,
+  "duplicate_dispatches": 0,
+  "per_backend": {
+    "dispatches": 8,
+    "words": 480,
+    "guard_words": 112
+  },
+  "independent_log_comparison": {
+    "rows": 48,
+    "words": 960,
+    "all_equal_to_historical": true
+  },
+  "actual_rows": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097000000a1000000ab000000b5000000bf000000c9000000d3000000dd000000e7aaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097000000a1000000ab000000b5000000bf000000c9000000d3000000dd000000e7aaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "000000eb000000fc0000010d0000011e0000012f000001400000015100000162000001730000018400000195000001a6000001b7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000000f4000000fe00000108000001120000011c00000126000001300000013a000001440000014e00000158000001620000016caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "000000eb000000fc0000010d0000011e0000012f000001400000015100000162000001730000018400000195000001a6000001b7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "000000f4000000fe00000108000001120000011c00000126000001300000013a000001440000014e00000158000001620000016caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022f000001730000018400000195000001a6000001b7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000590000005c0000005f0000006200000065000000680000006b0000006e0000007100000074000000770000007a0000007dccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000000f4000000fe00000108000001120000011c00000126000001300000013a000001440000014e00000158000001620000016caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "0000016f00000179000001830000018d00000197000001a1000001ab000001b5000001bf000001c9000001d3000001dd000001e7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000590000005c0000005f0000006200000065000000680000006b0000006e0000007100000074000000770000007a0000007dccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "0000028500000296000002a7000002b8000002c9000002da000002eb000002fc0000030d0000031e0000032f0000034000000351aaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "0000016f00000179000001830000018d00000197000001a1000001ab000001b5000001bf000001c9000001d3000001dd000001e7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 6,
+      "buffer": "input",
+      "bits": "0000008200000085000000880000008b0000008e0000009100000094000000970000009a0000009d000000a0000000a3000000a6ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 6,
+      "buffer": "physical0",
+      "bits": "000001ea000001f4000001fe00000208000002120000021c00000226000002300000023a000002440000024e0000025800000262aaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 6,
+      "buffer": "physical1",
+      "bits": "0000016f00000179000001830000018d00000197000001a1000001ab000001b5000001bf000001c9000001d3000001dd000001e7bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 7,
+      "buffer": "input",
+      "bits": "0000008200000085000000880000008b0000008e0000009100000094000000970000009a0000009d000000a0000000a3000000a6ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 7,
+      "buffer": "physical0",
+      "bits": "000001ea000001f4000001fe00000208000002120000021c00000226000002300000023a000002440000024e0000025800000262aaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 7,
+      "buffer": "physical1",
+      "bits": "0000035200000363000003740000038500000396000003a7000003b8000003c9000003da000003eb000003fc0000040d0000041ebbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": 47224856420,
+  "two_pass": 47224856395,
+  "game": false,
+  "admission": false
+}
