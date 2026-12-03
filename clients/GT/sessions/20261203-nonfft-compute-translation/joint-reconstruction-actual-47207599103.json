@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_JOINT_RECONSTRUCTION",
+  "actual_run": 47207599103,
+  "actual_job": 144615979225,
+  "actual_head": "82b24c483d1f49365fb6594de8e27834aafb085d",
+  "plan_run": 47207599276,
+  "runner_run": 47207598893,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 54,
+  "controls_passed": 98,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15776791284,
+    "bytes": 1052,
+    "digest": "sha256:660e628e98f8a86fcf8273075ed7bc73d117fd8659f3e0e0088b6045ea372e71"
+  },
+  "observed": {
+    "XAPK": false,
+    "candidate_exact_capabilities": [
+      3,
+      14
+    ],
+    "candidate_image_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "comparable_candidate_entries": [
+      4,
+      18
+    ],
+    "compiler_flag_entries": [
+      0,
+      14
+    ],
+    "constant_buffer_rows": [
+      4,
+      12
+    ],
+    "descriptor_class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture",
+      "UAV",
+      "sampler"
+    ],
+    "device": false,
+    "device_feature_support_verified": false,
+    "direct_roundtrip_layout_counts": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "drift_descriptor_outcomes": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "entry_outcomes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        14
+      ]
+    ],
+    "fft_entries_not_replayed": 20,
+    "invalid_container_rejected": true,
+    "multi_entry_object_assembly_verified": false,
+    "name_admission_counts": [
+      [
+        3,
+        0,
+        14
+      ],
+      [
+        12,
+        0,
+        44
+      ]
+    ],
+    "name_admission_order": [
+      "nonidentifier",
+      "collision",
+      "admitted"
+    ],
+    "name_stage_order": [
+      "admitted",
+      "direct_reflected",
+      "hlsl_token",
+      "final_reflected"
+    ],
+    "non_name_binary_mutation": false,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_descriptors": [
+      20,
+      60
+    ],
+    "original_image_category_order": [
+      "not_image_both",
+      "exact_concrete_format",
+      "exact_unknown_format",
+      "format_only_drift",
+      "shape_only_drift",
+      "shape_and_format_drift",
+      "image_presence_drift",
+      "unsupported"
+    ],
+    "original_image_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "original_name_comparable_population": [
+      14,
+      44
+    ],
+    "original_name_stage_counts": [
+      [
+        14,
+        13,
+        13,
+        13
+      ],
+      [
+        44,
+        44,
+        44,
+        44
+      ]
+    ],
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "original_runtime_image_format_verified": false,
+    "original_runtime_indices_verified": false,
+    "outcome_order": [
+      "compile_rejected",
+      "validator_rejected",
+      "structural_rejected",
+      "image_or_capability_drift",
+      "admitted_name_drift",
+      "admitted_scope_exact"
+    ],
+    "production": false,
+    "repeated_name_groups": 4,
+    "sampler_name_comparable_population": [
+      3,
+      4
+    ],
+    "sampler_name_stage_counts": [
+      [
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "source_sampler_declarations": [
+      3,
+      4
+    ],
+    "source_sampler_names_restored": [
+      3,
+      4
+    ],
+    "status": "COMPLETE_NONFFT_JOINT_RECONSTRUCTION",
+    "synthetic_compiler_calibration": true,
+    "unique_repeated_entry_counts": [
+      10,
+      12
+    ],
+    "unity": false
+  },
+  "interpretation": "22/22 compiled and passed Vulkan 1.1/descriptor/workgroup/CB gates, all 80 descriptor image signatures exact, 7/7 sampler names exact at all stages, 57/58 admitted original resource names exact at all stages (15 invalid identifier rows excluded). Joint gate 16 exact, 5 capability mismatch despite exact images, 1 admitted-name mismatch with exact capability. No program installed; 12 repeated entries/4 conflicting groups retained separately."
+}
