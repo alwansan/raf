@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_USE",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-use.yml",
+  "prior_run": 47067208182,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-maps-actual-47067208182.json",
+  "prior_plan_run": 47067207919,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 201,
+  "retained_controls": 351,
+  "new_controls_planned": 10,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/post_promotion_use.py": "cc2087ec1b430524da5714de647a7d3251b96a0b",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-post-promotion-maps-actual-47067208182.json": "8a6b532b28385c24b6dfb0d8a75aeb91d80e8da6"
+  },
+  "scope": "Read-only disassembly of the exact validated promoted binary during existing trial; distinguish declaration-only, direct load with immediate consumer counts, pointer/other/unknown. Require exact prior aggregates, 3 pairs x 2 modes, unchanged input maps. No source mutation, manual input deletion, semantic deadness or admission.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
