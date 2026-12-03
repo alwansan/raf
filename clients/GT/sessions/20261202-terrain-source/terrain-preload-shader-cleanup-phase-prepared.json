@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_CLEANUP_PHASE",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-cleanup-phase.yml",
+  "prior_run": 47054545373,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json",
+  "workflow_head": "3a24a063e5d818a8a74ab82260406e1c88ec4a43",
+  "run": 47057160016,
+  "runner_run": 47057159954,
+  "run_status_at_preparation": "in_progress",
+  "runner_conclusion": "success",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_strict_pair_passes": 0,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "code_and_receipt_pins": 188,
+  "retained_controls": 267,
+  "new_controls_planned": 14,
+  "local_source_free_controls_passed": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/cleanup_phase.py": "a5a063644032ad06833f2616ebcfaff1d0881fac",
+    "clients/GT/sessions/20261202-terrain-source/retained-interface-cleanup-phase-probe.py": "e018e28c69db6a76e8f4b0c89e52fa107d5b66ff",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json": "3dbbdd3be38b4617a5974566f5009a707ea77458"
+  },
+  "scope": "Reproduce the exact three failures in both retained modes; instrument the original cleanup reflection and original strict_pair only on failure, count first fixed stage/entrypoint/offset/register/interface category or unknown. No new cleanup algorithm, acceptance change or candidate admission. Positive original strict checks are not replaced. Require exact prior population and six observations.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
