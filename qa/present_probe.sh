@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$GITHUB_REPOSITORY" == alwansan/raf && "$GITHUB_REF" == refs/heads/qa/android-emulator ]]
+mode=${1:?backend required}
+[[ "$mode" == lavapipe || "$mode" == swiftshader ]]
+abi=x86_64
+[[ $(uname -m) == x86_64 ]]
+mkdir -p evidence
+tmp=$(mktemp -d)
+phase=setup
+cleanup(){
+  rc=$?
+  echo "VWP_JOB_EXIT phase=$phase rc=$rc"
+  if [[ -n "${emu_pid:-}" ]]; then kill "$emu_pid" 2>/dev/null || true; wait "$emu_pid" 2>/dev/null || true; fi
+  if [[ -n "${avd_root:-}" ]]; then rm -rf "$avd_root"; fi
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
+phase=sdk-discovery
+root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
+if [[ ! -d "$root" ]]; then
+  echo "Android SDK unavailable for $(uname -m) at $root"
+  ls -l /dev/kvm || true
+  exit 2
+fi
+export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
+export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
+phase=sdk
+image="system-images;android-35;google_apis;$abi"
+bash qa/sdkmanager_retry.sh evidence/sdk-install "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator
+phase=host-dependencies
+if [[ "$abi" == x86_64 ]]; then
+  qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+  test -x "$qemu"
+  ldd "$qemu" > evidence/qemu-dependencies-before.txt
+  if grep -Fq 'libpulse.so.0 => not found' evidence/qemu-dependencies-before.txt; then
+    sudo apt-get update -qq
+    sudo apt-get install -y --no-install-recommends libpulse0
+  fi
+  ldd "$qemu" > evidence/qemu-dependencies-after.txt
+  # Raw QEMU ldd does not inherit the emulator launcher's bundled library paths.
+  # Retain diagnostics, but use the supported launcher as the execution gate.
+  if grep -F '=> not found' evidence/qemu-dependencies-after.txt; then
+    echo 'Raw QEMU loader diagnostic only; checking official emulator launcher'
+  fi
+fi
+phase=emulator-launcher
+emulator -version 2>&1 | tee evidence/emulator-version.txt
+phase=gpu-mode
+emulator -help-gpu > evidence/emulator-gpu-help.txt 2>&1
+grep -iw "$mode" evidence/emulator-gpu-help.txt
+phase=kvm
+test -c /dev/kvm
+if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+  sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
+test -r /dev/kvm && test -w /dev/kvm
+emulator -accel-check 2>&1 | tee evidence/kvm-check.txt
+phase=avd-creation
+avd_root=$(mktemp -d)
+export ANDROID_USER_HOME="$avd_root/.android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_SDK_HOME="$avd_root"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+printf 'no\n' | avdmanager create avd -n raft-qa -k "$image" -p "$ANDROID_AVD_HOME/raft-qa.avd" --force 2>&1 | tee evidence/avd-create.txt
+ls -la "$ANDROID_AVD_HOME" | tee evidence/avd-directory.txt
+test -s "$ANDROID_AVD_HOME/raft-qa.ini"
+test -s "$ANDROID_AVD_HOME/raft-qa.avd/config.ini"
+emulator -list-avds | tee evidence/avd-list.txt
+grep -Fx raft-qa evidence/avd-list.txt
+phase=boot
+emulator -avd raft-qa -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$mode" -accel on > evidence/emulator.log 2>&1 &
+emu_pid=$!
+export ANDROID_SERIAL=emulator-5554
+deadline=$((SECONDS + 420))
+booted=0
+while (( SECONDS < deadline )); do
+  if ! kill -0 "$emu_pid" 2>/dev/null; then
+    echo 'Emulator process exited before Android booted'
+    exit 2
+  fi
+  if [[ $(timeout -k 2s 8s adb get-state 2>/dev/null || true) == device ]]; then
+    if [[ $(timeout -k 2s 8s adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true) == 1 ]]; then
+      booted=1
+      break
+    fi
+  fi
+  sleep 2
+done
+if (( booted != 1 )); then
+  echo 'Android boot deadline exceeded'
+  exit 2
+fi
+echo 'Android reported sys.boot_completed=1'
+guest=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')
+[[ "$guest" == "$abi" ]]
+{ uname -m; adb shell getprop ro.build.fingerprint; adb shell getprop ro.build.version.sdk; adb shell getprop ro.product.cpu.abilist; adb shell wm size; adb shell pm list features | grep -i vulkan || true; } > evidence/device.txt
+timeout 15 adb shell cmd gpu vkjson > evidence/vulkan-reported.json 2>&1 || true
+
+
+
+phase=compile
+if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null; then
+  sudo apt-get update -qq
+  sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
+fi
+glslangValidator -V --target-env vulkan1.0 -S vert -o "$tmp/vert.spv" qa/probe.vert
+glslangValidator -V --target-env vulkan1.0 -S frag -o "$tmp/frag.spv" qa/present_probe.frag
+for stage in vert frag; do spirv-val --target-env vulkan1.0 "$tmp/$stage.spv"; done
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import struct,sys
+p=Path(sys.argv[1])
+with (p/"present_spirv.h").open("w") as f:
+    f.write("#include <stdint.h>\n")
+    for stage in ("vert","frag"):
+        d=(p/(stage+".spv")).read_bytes()
+        assert len(d)>=20 and len(d)%4==0
+        w=struct.unpack("<"+"I"*(len(d)//4),d)
+        assert w[0]==0x07230203
+        f.write("static const uint32_t present_"+stage+"_spv[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
+PY
+ndk=27.2.12479018
+cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
+if [[ ! -x "$cc" ]]; then bash qa/sdkmanager_retry.sh evidence/sdk-ndk "ndk;$ndk"; fi
+test -x "$cc"
+mkdir -p "$tmp/apk/lib/x86_64" "$tmp/classes" "$tmp/dex"
+"$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared -I "$tmp" qa/present_probe.c -lvulkan -landroid -llog -o "$tmp/apk/lib/x86_64/libraftpresent.so"
+readelf -h "$tmp/apk/lib/x86_64/libraftpresent.so" | tee evidence/vwp-elf.txt
+grep -Fq 'Advanced Micro Devices X86-64' evidence/vwp-elf.txt
+bt="$root/build-tools/35.0.0"
+jar="$root/platforms/android-35/android.jar"
+javac --release 8 -cp "$jar" -d "$tmp/classes" qa/present/PresentProbe.java
+"$bt/d8" --min-api 24 --lib "$jar" --output "$tmp/dex" "$tmp/classes/org/raft/qa/present/PresentProbe.class"
+"$bt/aapt2" link -o "$tmp/unsigned.apk" -I "$jar" --manifest qa/PresentManifest.xml
+cp "$tmp/dex/classes.dex" "$tmp/apk/classes.dex"
+(cd "$tmp/apk"; zip -q "$tmp/unsigned.apk" classes.dex lib/x86_64/libraftpresent.so)
+"$bt/zipalign" -f 4 "$tmp/unsigned.apk" "$tmp/aligned.apk"
+keytool -genkeypair -keystore "$tmp/fixture.jks" -storepass android -keypass android -alias fixture -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Ephemeral Vulkan Presentation Fixture' >/dev/null 2>&1
+"$bt/apksigner" sign --ks "$tmp/fixture.jks" --ks-pass pass:android --out "$tmp/fixture.apk" "$tmp/aligned.apk"
+"$bt/apksigner" verify --print-certs "$tmp/fixture.apk" | tee evidence/vwp-signature.txt
+[[ $(unzip -Z1 "$tmp/fixture.apk" | grep -E '^lib/.*\.so$') == lib/x86_64/libraftpresent.so ]]
+libhash=$(sha256sum "$tmp/apk/lib/x86_64/libraftpresent.so" | cut -d ' ' -f1)
+[[ $(unzip -p "$tmp/fixture.apk" lib/x86_64/libraftpresent.so | sha256sum | cut -d ' ' -f1) == "$libhash" ]]
+sha256sum qa/probe.vert qa/present_probe.frag qa/present_probe.c qa/present/PresentProbe.java qa/PresentManifest.xml qa/present_validate.py qa/present_probe.sh "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/present_spirv.h" "$tmp/apk/lib/x86_64/libraftpresent.so" "$tmp/fixture.apk" | tee evidence/vwp-sha256.txt
+phase=install
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb install --abi x86_64 "$tmp/fixture.apk" | tr -d '\r' | tee evidence/vwp-install.txt
+grep -Fx Success evidence/vwp-install.txt
+adb shell dumpsys package org.raft.qa.present | grep -E 'primaryCpuAbi=|secondaryCpuAbi=' | tee evidence/vwp-package-abi.txt
+grep -Eq 'primaryCpuAbi=x86_64([[:space:]]|$)' evidence/vwp-package-abi.txt
+python3 -m venv "$tmp/venv"
+"$tmp/venv/bin/python" -m pip -q install 'Pillow==11.3.0'
+adb logcat -c
+adb shell am start -W -n org.raft.qa.present/.PresentProbe | tee evidence/vwp-launch.txt
+grep -qi '^Status: ok' evidence/vwp-launch.txt
+wait_frame(){
+  local frame=$1
+  for i in {1..40}; do
+    adb logcat -d -s RaftQaPresent:I AndroidRuntime:E > evidence/vwp-runtime.txt
+    if grep -Eq 'VWP_FAIL|VWP_JNI_FAIL' evidence/vwp-runtime.txt; then cat evidence/vwp-runtime.txt; return 1; fi
+    if grep -Fq "VWP_FRAME frame=$frame " evidence/vwp-runtime.txt; then return 0; fi
+    sleep 1
+  done
+  cat evidence/vwp-runtime.txt
+  return 1
+}
+phase=presentation
+for frame in 0 1 2; do
+  wait_frame "$frame"
+  "$tmp/venv/bin/python" qa/present_validate.py capture "$frame"
+  if [[ "$frame" != 2 ]]; then
+    read -r x y < <("$tmp/venv/bin/python" -c 'from PIL import Image; i=Image.open("evidence/vwp-baseline.png"); print(i.width//2,i.height//2)')
+    adb shell input tap "$x" "$y"
+  fi
+done
+adb logcat -d -s RaftQaPresent:I AndroidRuntime:E > evidence/vwp-runtime.txt
+cat evidence/vwp-runtime.txt
+phase=validation
+"$tmp/venv/bin/python" qa/present_validate.py check "$mode"
+adb uninstall org.raft.qa.present
+echo "VWP_JOB_PASS host=x86_64 guest=x86_64 backend=$mode game=false phone=false"
+phase=passed

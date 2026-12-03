@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.raft.qa.present" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="4194304" android:required="true"/>
+    <application android:label="RAFT Vulkan presentation fixture" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:allowBackup="false" android:extractNativeLibs="true">
+        <activity android:name=".PresentProbe" android:exported="true" android:screenOrientation="portrait"/>
+    </application>
+</manifest>

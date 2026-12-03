@@ -1,0 +1,39 @@
+name: RAFT isolated Android Vulkan swapchain presentation
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-presentation.yml'
+      - 'qa/present_probe.*'
+      - 'qa/PresentManifest.xml'
+      - 'qa/present/**'
+      - 'qa/present_validate.py'
+      - 'qa/probe.vert'
+      - 'qa/sdkmanager_retry.sh'
+permissions:
+  contents: read
+jobs:
+  presentation:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [lavapipe, swiftshader]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Draw three Vulkan frames onto Android SurfaceView and verify screenshots
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: bash qa/present_probe.sh "$BACKEND"
+      - name: Upload authored diagnostics only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-presentation-${{ matrix.backend }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
