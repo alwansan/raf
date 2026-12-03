@@ -1,0 +1,53 @@
+{
+  "status": "PREPARED_PUBLIC_PRELOAD_ATLAS_ELEMENT_SCHEMA_PROBE",
+  "starting_head": "227175a7c2243887c09f8e9b03002a7a05898d81",
+  "retained_actual": {
+    "run": 46999651403,
+    "job": 143888433774,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-outside-actual-46999651403.json",
+    "blob": "44477ffd4930a3ce5ddddecc4c3c0dce69598d07",
+    "selected_links": 145,
+    "outside_links": 145,
+    "paired_nonempty_documents": 27
+  },
+  "public_schema_reference": {
+    "run": 46913669557,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json",
+    "list": "m_DetailDatabase.m_PreloadTextureAtlasData",
+    "list_in_editor_and_release": true,
+    "element_schema_not_yet_observed": true
+  },
+  "files": [
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-preload-public-schema-draft/Program.cs",
+      "blob": "88847f8010741fcc1088881724f6564162c137e7"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-preload-public-schema-draft/DetailSchema.csproj",
+      "blob": "99388258c0fdd86d60fa8a19de604d4a7bdff791"
+    },
+    {
+      "path": "clients/GT/sessions/20261202-terrain-source/detail-preload-public-schema-draft/validate.mjs",
+      "blob": "8f04acbad02290f4fd3a47ec696552856781ee08"
+    },
+    {
+      "path": ".github/workflows/raft-gt-terrain-detail-preload-public-schema.yml",
+      "blob": "9b648639b1f9f84156dfaafb09581e6b3817dae1"
+    }
+  ],
+  "planned": {
+    "authored_pins": 5,
+    "public_pins": 7,
+    "positive_and_diagnostic_controls": 6,
+    "negative_controls": 15,
+    "public_synthetic_samples": 2
+  },
+  "decision": "Outside references all lie in a non-prototype detail database field and same-document target counts pair. The retained exact-version public schema exposes a candidate preload atlas list, but actual field identity and ordered source payload remain unproved. Observe its public generated element in editor/release with no original source input; accept root or nested typed texture pointer only when unique and equal in both modes, keep other shapes diagnostic. No asset edit or Unity experiment in this step.",
+  "next": "Observe public probe. If it identifies a unique Texture2D pointer shape, join the exact public field/path to all private outside offsets and original source rows before choosing any dual-reference transaction or isolated Unity TerrainData A/B/A. If no such shape, inspect other public detail database fields. Do not infer actual field identity, ordering or semantic equivalence merely from145 matched counts.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
