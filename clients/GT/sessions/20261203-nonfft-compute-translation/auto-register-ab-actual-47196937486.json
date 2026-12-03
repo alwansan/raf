@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_AUTO_REGISTER_AB",
+  "actual_run": 47196937486,
+  "actual_job": 144577535891,
+  "actual_head": "87e4987b99ae8e17ecdd7d41ca01d626711ccfe9",
+  "plan_run": 47197054805,
+  "plan_head": "956a1a38d97580af719a3fe5d643f59c2ddf0efe",
+  "runner_run": 47196937608,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 49,
+  "controls_passed": 62,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15769748369,
+    "bytes": 822,
+    "digest": "sha256:6c578593ff04c2884b192005b0ab590270f7135a47514a3e857a8366a3d47c3f"
+  },
+  "observed": {
+    "XAPK": false,
+    "admission_counts": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ],
+    "api_category_order": [
+      "not_imported",
+      "api_unavailable",
+      "api_inconclusive",
+      "api_no_errors",
+      "api_errors"
+    ],
+    "api_counts": [
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "automatic_exact": 1,
+    "automatic_variant_external_roundtrip_verified": false,
+    "baseline_exact": 1,
+    "baseline_original_register_join_verified": true,
+    "device": false,
+    "dispatch_executed": false,
+    "error_kind_order": [
+      "sampler_name",
+      "other_resource",
+      "syntax",
+      "type",
+      "symbol",
+      "unsupported",
+      "internal",
+      "other"
+    ],
+    "error_kind_presence": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    ],
+    "historical_baseline_exact_count_reproduced": true,
+    "negative_control": {
+      "apiState": 3,
+      "errorMask": 1,
+      "errors": 2,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": false
+    },
+    "original_resource_bindings_verified": false,
+    "pair_category_order": [
+      "both_exact",
+      "only_global_exact",
+      "only_automatic_exact",
+      "neither_exact"
+    ],
+    "pair_counts": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "pairs": 3,
+    "positive_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "private_inputs_unchanged": true,
+    "production": false,
+    "register_annotation_only_reversible_removal_verified": true,
+    "register_annotations_removed": [
+      3,
+      0,
+      7,
+      6,
+      7
+    ],
+    "register_declarations": [
+      3,
+      0,
+      7,
+      6,
+      7
+    ],
+    "sampler_category_calibration": true,
+    "sampler_changes": [
+      3,
+      4
+    ],
+    "sampler_declarations": [
+      3,
+      4
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_AUTO_REGISTER_AB",
+    "synthetic_automatic_register_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "synthetic_global_register_control": {
+      "apiState": 3,
+      "errorMask": 0,
+      "errors": 0,
+      "other": 0,
+      "warnings": 0,
+      "workgroupExact": true
+    },
+    "synthetic_register_pair_exact": true,
+    "unity": true,
+    "variant_order": [
+      "global_register_map",
+      "automatic_no_annotations"
+    ],
+    "workgroup_order": [
+      "exact",
+      "nonexact"
+    ]
+  },
+  "interpretation": "All 23 annotations removed reversibly, synthetic explicit/automatic controls and sampler calibration pass. Same-run [1,0,0,2], unchanged other_resource/other categories, no recovery or regression. Historical isolated 20/22 unchanged; automatic runtime binding not proven."
+}
