@@ -1,0 +1,31 @@
+name: RAFT isolated dynamic CBV automatic register normalization (CPU ONLY)
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-compute-auto-register.yml'
+      - 'qa/compute_auto_register_dynamic*'
+      - 'qa/compute_register_guest_cb_dynamic*'
+      - 'qa/compute_register_guest_dual.py'
+      - 'qa/pair_graph_gate.py'
+permissions:
+  contents: read
+jobs:
+  auto-register:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check automatic register allocation against pinned executed dynamic CBV
+        run: bash qa/compute_auto_register_dynamic.sh
+      - name: Upload authored CPU evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-auto-register-dynamic-cpu
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
