@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_EXACT_VERSION2_EMPTY_ALPHA_IMPORT",
+  "starting_head": "e4440edd41bfd9048ddad82b3d81e6fbb19dbe4a",
+  "prior_diagnostic": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-stage-diagnostic-actual-47019129567.json",
+  "scope": {
+    "source_owners": 32,
+    "source_bytes": 233248736,
+    "streams": 0,
+    "targets": 66,
+    "version2_empty_admission": 66,
+    "code_and_receipt_pins": 103,
+    "public_reference_pins": 10,
+    "retained_controls": 75,
+    "new_controls": 7,
+    "workflow": ".github/workflows/raft-gt-terrain-alpha-native-import.yml"
+  },
+  "decision": "Exact diagnosed version2-empty only, zero offset/size and empty path, reject other versions, absent/duplicate/extra keys, noncanonical numbers and nonnull pointers. Preserve isolated document bytes unchanged. Old audit and diagnostic unchanged; new adapter reuses strict remaining source/export and independent saved binary gates; existing licensed editor C# and private log guard unchanged. Fixed stage checkpoint and admitted counts, mandatory source rehash on rejected stage once authenticated. New-instance payload/sampler checks were not reached in diagnosis and must pass here before editor. Diagnostic GUIDs, no TerrainData import or production integration. Actual pending.",
+  "original_source_read": false,
+  "actual_export": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

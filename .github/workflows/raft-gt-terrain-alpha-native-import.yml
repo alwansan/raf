@@ -119,6 +119,12 @@ jobs:
             /tools/gt_terrain_alpha_native_import/audit.py
             /tools/gt_terrain_alpha_native_import/MipImportValidation.cs
             /tools/gt_terrain_alpha_native_import/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-stage-diagnostic-actual-47019129567.json
+            /tools/gt_terrain_alpha_native_import/audit_v2.py
+            /tools/gt_terrain_alpha_native_import/test_v2.py
+            /tools/gt_terrain_alpha_native_import/diagnose.py
+            /tools/gt_terrain_alpha_native_import/test_diagnose.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json
             /tools/gt_top_engine_mip_import/private-editor.sh
             /clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-sentinel-actual-47014996144.json
             /clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json
@@ -223,7 +229,13 @@ jobs:
           test "$(git hash-object tools/gt_terrain_alpha_native_import/MipImportValidation.cs)" = 41b7a4c082c5c9bce5a007cb8931339860575837
           test "$(git hash-object tools/gt_terrain_alpha_native_import/test_audit.py)" = 12e1149bf209746f7a89d636a1efdd0dfed6347d
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
-          echo "GT_ALPHA_NATIVE_IMPORT_CODE_PINS=97"
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-stage-diagnostic-actual-47019129567.json)" = 70d0d4fdd3b926e78e3b76b705ea44e76cda9796
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/audit_v2.py)" = d7f590ff27d82b186ca5e794bf2870a7d36a6504
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/test_v2.py)" = ca6571ad81b3ad6c366ebaaa17d748f49175ba57
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/diagnose.py)" = 11814957b03f19e3027992ca884ac3170287295d
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/test_diagnose.py)" = 96485c52424c22fe350e03a5b0cfe4905f110fc4
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json)" = 3e589de8cb2605d344caea7dbcc282977cb4d867
+          echo "GT_ALPHA_NATIVE_V2_CODE_PINS=103"
           mkdir "$RUNNER_TEMP/gt-terrain-alpha-native-import-private" "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe"
           python3 -m venv "$RUNNER_TEMP/gt-terrain-alpha-native-import-python"
           py="$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python"
@@ -236,6 +248,8 @@ jobs:
           "$py" -B -m unittest discover -s tools/gt_terrain_alpha_counted_payload -p test_audit.py -v
           "$py" -B -m unittest discover -s tools/gt_terrain_alpha_sampler -p test_audit.py -v
           "$py" -B -m unittest discover -s tools/gt_terrain_alpha_native_import -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_native_import -p test_diagnose.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_native_import -p test_v2.py -v
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
@@ -331,9 +345,6 @@ jobs:
           '
           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '9.0.x'
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -452,13 +463,13 @@ jobs:
           PY
           test "$rc" = 0
           test -s "$RAFT_PRIVATE_EXPORT_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE" && test -s "$RAFT_PRIVATE_EXPORT_TERRAIN_DATA_LINEAGE"
-      - name: Admit exact original native alpha documents into private texture-only staging
+      - name: Admit exact version2-empty original alpha documents into private texture-only staging
         id: mip_stage
         run: |
           set -euo pipefail
           test ! -e gt-mip-import-project && test ! -e gt-mip-import-private
           p="$RUNNER_TEMP/gt-terrain-alpha-native-import-private"
-          "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit stage --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --trace "$p/terrain.json" --w1 "$p/w1.json" --b02 "$p/b02.json" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-stage.json"
+          "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit_v2 stage --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --trace "$p/terrain.json" --w1 "$p/w1.json" --b02 "$p/b02.json" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-stage.json"
           mkdir -p gt-mip-import-project/Assets/Editor gt-mip-import-project/Packages gt-mip-import-project/ProjectSettings
           cp 'tools/gt_terrain_alpha_native_import/MipImportValidation.cs' gt-mip-import-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{}}' > gt-mip-import-project/Packages/manifest.json
@@ -508,7 +519,7 @@ jobs:
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" gt-mip-import-project gt-mip-import-private
           p="$RUNNER_TEMP/gt-terrain-alpha-native-import-private"
-          "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit verify --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --exit-code "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-result.json"
+          "$RUNNER_TEMP/gt-terrain-alpha-native-import-python/bin/python" -B -m tools.gt_terrain_alpha_native_import.audit_v2 verify --source .gt-terrain-alpha-native-import --destination "$p/source" --project "$p/export/ExportedProject" --private gt-mip-import-private --seal "$p/alpha-seal.json" --run-id "$GT_MIP_RUN_ID" --exit-code "$UNITY_OUTCOME" --report "$RUNNER_TEMP/gt-terrain-alpha-native-import-safe/native-result.json"
       - name: Upload only fixed state and count aggregates
         if: always()
         uses: actions/upload-artifact@v4

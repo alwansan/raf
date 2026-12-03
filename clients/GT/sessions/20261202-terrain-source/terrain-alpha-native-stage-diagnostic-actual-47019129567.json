@@ -1,0 +1,95 @@
+{
+  "status": "OBSERVED_NATIVE_ALPHA_STAGE_DIAGNOSTIC",
+  "head": "e4440edd41bfd9048ddad82b3d81e6fbb19dbe4a",
+  "run": 47019129567,
+  "job": 143956091225,
+  "conclusion": "success",
+  "code_and_receipt_pins": 98,
+  "public_reference_pins": 10,
+  "retained_controls_passed": 63,
+  "new_controls_passed": 12,
+  "plan_guard": 47019129615,
+  "runner_guard": 47019129486,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978955,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "aggregate_isolated_budget_pass": true,
+    "all_target_predicates_admitted": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_protected_export_files": 66,
+    "editor_started": false,
+    "export_extra_states": {
+      "m_ColorSpace": {
+        "admitted": 66
+      },
+      "m_IsReadable": {
+        "admitted": 66
+      },
+      "m_TextureDimension": {
+        "admitted": 66
+      }
+    },
+    "export_state_counts": {
+      "stream_shape": 66
+    },
+    "first_target_state_counts": {
+      "export_stream_shape": 66
+    },
+    "observed_export_files_rehashed": true,
+    "phase": "complete",
+    "prior_binding_recheck": {
+      "alpha_link_states": {
+        "same_file_local_equal": 66
+      },
+      "distinct_alpha_targets_mapped": 66,
+      "native_alpha_texture_documents_verified": 66,
+      "ordered_alpha_links_equal": 66,
+      "ordered_alpha_links_observed": 66,
+      "terrain_documents_compared": 33
+    },
+    "private_texture_staging_written": false,
+    "production_integration": false,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_extra_states": {
+      "m_ColorSpace": {
+        "admitted": 66
+      },
+      "m_IsReadable": {
+        "admitted": 66
+      },
+      "m_TextureDimension": {
+        "admitted": 66
+      }
+    },
+    "source_state_counts": {
+      "admitted": 66
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_NATIVE_ALPHA_STAGE_DIAGNOSTIC",
+    "stream_shape_counts": {
+      "version2_empty": 66
+    },
+    "strict_protected_population_equal": true,
+    "unity": false
+  },
+  "limitations": "All 66 strict source snapshots admitted; same-instance 66 typed links and three extra field representations match; all 66 original isolated document gates stop at stream_shape, exact version2_empty. New-instance payload/integers/sampler checks after isolation were not reached. Aggregate budget over admitted documents is vacuous because none admitted; do not infer final stage acceptance. Prior actual payload and sampler proofs retained. No Unity or original texture staging."
+}
