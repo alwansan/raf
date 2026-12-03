@@ -1,0 +1,72 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SOURCE_BOUND_WRAPPERS",
+  "head": "0e75e13d6f9a186609fca56a537e52cbf96bcca5",
+  "run": 47040933087,
+  "job": 144028784421,
+  "conclusion": "success",
+  "plan_run": 47040932945,
+  "runner_run": 47040932895,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 155,
+  "public_reference_pins_verified": 0,
+  "retained_controls_passed": 139,
+  "new_controls_passed": 10,
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_original_passes_in_complete_candidates": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_private_programs_staged": 27,
+    "final_compiled_entrypoints": 0,
+    "final_compiled_interface_checked_passes": 0,
+    "full_dependency_closure_proven": false,
+    "matched_mesh_inputs": 0,
+    "matched_varying_locations": 0,
+    "numeric_or_visual_equivalence": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "private_output_published": false,
+    "private_scratch_removed": true,
+    "production_integration": false,
+    "reflected_original_offsets": 0,
+    "shader_candidate_states": {
+      "combined_pass_compile_and_interface": 7,
+      "parameter_resource_mesh_binding": 3
+    },
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "source_authored_properties_serialized": 44,
+    "source_bound_candidates": 0,
+    "source_parameter_bound_stages": 28,
+    "source_pass_weighted_shader_states": {
+      "combined_pass_compile_and_interface": 14,
+      "parameter_resource_mesh_binding": 3
+    },
+    "source_passes": 17,
+    "source_passes_in_complete_candidates": 0,
+    "source_render_state_and_keyword_layout_passes": 17,
+    "source_shader_documents": 10,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_SOURCE_BOUND_WRAPPERS",
+    "strict_acceptance_changed": false,
+    "unity": false,
+    "unity_descriptor_assignment_proven": false,
+    "verified_source_bytes": 34888388,
+    "verified_source_owners": 1
+  },
+  "artifacts": [
+    {
+      "id": 15687104887,
+      "size_in_bytes": 765,
+      "independently_downloaded": false
+    }
+  ],
+  "scope_conclusion": "Diagnostic completed, not wrapper restoration. Original 17 render-state/empty-route layouts,44 authored properties,28/34 parameter-bound stages; 3 shaders blocked before combination,7 during combination/final checks; no complete candidate or entrypoint pair. Fixed first-failure substep diagnosis required.",
+  "preload_persistence_blocker_retained": true,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

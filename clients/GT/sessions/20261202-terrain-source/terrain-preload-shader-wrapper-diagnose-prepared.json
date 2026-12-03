@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_WRAPPER_FIRST_FAILURES",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-wrapper-diagnose.yml",
+  "prior_wrapper_run": 47040933087,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrappers-actual-47040933087.json",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "planned_owners": 1,
+  "selected_provider": "sharedassets1.assets",
+  "planned_source_bytes": 34888388,
+  "planned_selected_shader_targets": 10,
+  "planned_source_passes": 17,
+  "planned_source_stage_slots": 34,
+  "planned_distinct_stage_programs": 27,
+  "code_and_receipt_pins": 158,
+  "public_reference_pins": 0,
+  "retained_controls": 149,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrappers-actual-47040933087.json": "d64ce0c35dee987e61d3e89b56512db72fd10b4f",
+    "tools/gt_terrain_preload_shaders/wrapper_diagnose.py": "33731c97558423f43a07ffabe8e4ff1d9245c772",
+    "tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py": "89d92b14286a8e77bade392422c6f54261916a8b"
+  },
+  "scope": "Prior diagnostic only: zero complete candidates, 3 shaders failed binding and 7 combined construction. Re-derive exact source routes and layout; independently evaluate all 17 passes so a failing pass cannot hide later siblings. Preserve prior binding, shared-layout, combined HLSL, final offset and interface checks. Separate parameter binding, shared layout, stage-source, combination, per-stage compile/validation/reflection/offset, interface and attach phases. Fixed allowlisted exception/tool categories only; unknown safe bucket, no original identifiers or raw messages. Count complete candidates only when every pass and full wrapper attachment pass. Source unchanged, no installation or export; no numeric/visual parity or production.",
+  "source_read": false,
+  "actual_export": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "original_terrain_links_loaded": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
