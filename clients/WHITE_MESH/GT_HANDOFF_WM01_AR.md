@@ -28,3 +28,6 @@
 
 ## نتيجة المشاهد الأصلية الموسعة
 [47202227860](https://github.com/alwansan/raf/actions/runs/47202227860) SUCCESS، [إيصال](actual-47202227860.json): 40/40 scenes +42/42 resource owners، 723 source-active MeshRenderer و391 source-active ParticleSystemRenderer، 549 single-material source-linked meshes. 194 source-linked locally active template meshes منفصلة. المرحلة التالية real scene C export؛ لا claim رسم/Android runtime أو أن shader source-link يعني native program.
+
+## نتيجة C وإجراء تصحيح القياس
+[47204062045](https://github.com/alwansan/raf/actions/runs/47204062045) SUCCESS [إيصال](actual-47204062045.json): actual original scene graph + full mesh geometry + 6/6 source PPtr/UV typed +3/3 recovered PNG bytes; Dummy shader marker confirmed. historical enabled=false is invalid as a flag inference (BaseLoader scalar string vs bool/int); reobserve canonical original/export values. No activation, real draw or shader restoration claim. Source-route diagnostic next.
