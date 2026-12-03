@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "run": 47149691562,
+  "commit": "13109182d788cbdc46e7c8990f0543424102f7ba",
+  "conclusion": "success",
+  "scope": "authored Android x86_64 serial two-slot synchronization reuse",
+  "backends": {
+    "swiftshader": {
+      "job": 144407389010,
+      "pid": 4025,
+      "artifact": 15748913645,
+      "zip_bytes": 58531,
+      "zip_sha256": "cb842f375a9ab7b4e9ce6b5dcc1665ffca14e4992974def358cfc0a692c37f47"
+    },
+    "lavapipe": {
+      "job": 144407389494,
+      "pid": 4017,
+      "artifact": 15747823309,
+      "zip_bytes": 60212,
+      "zip_sha256": "b4b9e117131cd0867f715aabba3f5f9102d84266de81f1159111ca3d8c05fd6b"
+    }
+  },
+  "per_backend": {
+    "frames": 12,
+    "presents": 12,
+    "touches": 11,
+    "focus_checks": 24,
+    "points": 216,
+    "max_error": 0,
+    "first_attempt_captures": 12,
+    "marker_controls": 7,
+    "sync_controls": 8,
+    "slots": 2,
+    "acquire_semaphores": 2,
+    "fences": 2,
+    "commands": 2,
+    "present_semaphores": 4,
+    "slot_uses": [
+      6,
+      6
+    ],
+    "image_uses": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "slot_reuses": 10,
+    "present_semaphore_reuses": 8,
+    "slot_indices": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "image_indices": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "audit": {
+    "zip_size_sha256_crc_verified": true,
+    "unique_members_each": 70,
+    "independent_pngs": 24,
+    "independent_rgb_points": 432,
+    "max_rgb_code_error": 0,
+    "all_capture_and_receipt_rows_match": true,
+    "focus_records_checked": 48,
+    "sync_markers_rechecked": 24,
+    "distinct_png_hashes_per_backend": 12,
+    "logged_native_sha256": "787d01850cf92249303bb9ca48864e678e51855b7489df97cf44c94185e39d90",
+    "logged_generated_c_sha256": "bfb6079c290c2c8a0ae2a9c4057ee0ba49c11c7633f19c3ee74ba3e0eb3dee6a",
+    "native_binary_rehashed_from_archive": false,
+    "smoke_run": 47149691939,
+    "smoke_pass": 7,
+    "concurrent_frames_tested": false,
+    "phone": false,
+    "game": false,
+    "production_admission": false
+  }
+}
