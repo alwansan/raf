@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_IMPORTER_JOIN_DIAGNOSTIC",
+  "base_head": "583fc4ab143fa6f0ecbc2167cf244a3099dba013",
+  "prior_failed_run": 47225219235,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-partial-47225219235.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-importer-join-diagnostic.yml",
+  "workflow_blob": "a44695606901f50b63c63384ecc82aad09c09a61",
+  "scanner_blob": "1dd5d83a3f738deda00e4b933635caa4352afc39",
+  "test_blob": "4b8880c1a13d3c9450c2c734ed17eb01cf7e37f5",
+  "planned_pins": 16,
+  "planned_controls": 27,
+  "planned_source_owners": 3,
+  "planned_source_bytes": 236709884,
+  "planned_objects": 9,
+  "planned_target_objects": 7,
+  "scope": "Read-only fresh reduced-context export; no HLSL recreation and no Unity activation. Reproduce all static conditions of failed join separately: 9 identity categories, trace foreign rows and all-class GUID uniqueness, 7 target filename and NativeFormatImporter metadata partitions with allowlisted schema-presence flags. No original name, GUID, path or arbitrary metadata emitted. No changed admission rule, no transaction or production install. If all static conditions pass, investigate assembly/source join separately.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
