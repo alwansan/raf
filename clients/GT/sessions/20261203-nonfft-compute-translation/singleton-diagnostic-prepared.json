@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_SINGLETON_COMPILER_DIAGNOSTIC",
+  "base_head": "f7a5e977e998b9f9a2156bb6b7a3733dccaac442",
+  "prior_actual_run": 47157740710,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/singleton-editor-actual-47157740710.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-singleton-diagnostic.yml",
+  "workflow_blob": "e3858e3c0964a5873a206712b46a300d328a8b41",
+  "scanner_blob": "9498678e15572d2d8597ea357b3c3ff3a856560b",
+  "editor_blob": "464c5052ab15fc0367ce3cd78817feaecdc05570",
+  "test_blob": "b361dd038d174affbb1a49da7beb0b4cf2fd7fed",
+  "planned_pins": 17,
+  "planned_controls": 24,
+  "planned_new_controls": 6,
+  "scope": "Reproduce four anonymously aggregated singleton candidates only because one previous query failed and no target identifiers were retained. Exact prior translation and positive Vulkan control, synthetic invalid-symbol negative control, guarded reflection of Unity ComputeShader compiler-message API, fixed per-workgroup partitions and seven error-category masks only; unavailable diagnostic API explicitly inconclusive. No messages, private names, bytecode, index rows or logs published; unchanged source, no dispatch or GUID replacement.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

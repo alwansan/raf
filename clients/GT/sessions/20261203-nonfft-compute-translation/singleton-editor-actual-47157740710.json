@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_SINGLETON_TRANSLATED_UNITY_IMPORT_OBSERVATION",
+  "actual_run": 47157740710,
+  "actual_job": 144436317665,
+  "actual_head": "f7a5e977e998b9f9a2156bb6b7a3733dccaac442",
+  "plan_run": 47157740521,
+  "runner_run": 47157740567,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 13,
+  "controls_passed": 18,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15750239374,
+    "bytes": 524,
+    "digest": "sha256:9ff0d384aff14fec63c01076f8b2ed4112a3aa7eb691a2504a657a68c551c948"
+  },
+  "observed": {
+    "XAPK": false,
+    "admitted": 4,
+    "authenticated_single_entry_objects": 4,
+    "device": false,
+    "dispatch_executed": false,
+    "findIndexZero": 4,
+    "full_dependency_closure": false,
+    "hasKernel": 4,
+    "imported": 4,
+    "importerMatches": 4,
+    "original_guid_installed": false,
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "renamed_hlsl_roundtrip_structural_match": 4,
+    "semantic_or_numeric_parity": false,
+    "sourceUnchanged": 4,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_SINGLETON_TRANSLATED_UNITY_IMPORT_OBSERVATION",
+    "unity": true,
+    "vulkan_editor_control_pass": true,
+    "workgroupExact": 3,
+    "workgroupReturned": 3
+  }
+}
