@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_IMAGE_TYPE_FORMAT",
+  "base_head": "3d10be231e05e9f45ebd7b57109a5b9021c58496",
+  "prior_actual_run": 47196937486,
+  "prior_extent_run": 47194976616,
+  "prior_receipts": [
+    "clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/auto-register-ab-actual-47196937486.json"
+  ],
+  "workflow": ".github/workflows/raft-gt-nonfft-image-type-format.yml",
+  "workflow_blob": "a76bc5d853fb4f202b139f3f21618987583ffd53",
+  "scanner_blob": "72b4b949ad8dcec1b8de687fc7e01c68b28e05e3",
+  "test_blob": "c068af954497f419a7a4aa373d35e63977ea5a3e",
+  "planned_pins": 38,
+  "planned_controls": 70,
+  "planned_new_controls": 10,
+  "planned_entries": 22,
+  "planned_descriptors": [
+    20,
+    60
+  ],
+  "scope": "Compare actual SPIR-V image type operands by exact explicit map A descriptor slot for all80 original declarations in22 nonFFT programs: scalar type/width/sign, dimension/depth/array/MS/sample mode/access/combined, concrete versus unknown format, and independent reflection presence. Partition format/shape/presence drift and unsupported; no raw shader data, original runtime formats or numeric semantics claimed. CPU-only.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
