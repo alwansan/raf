@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_DXBC_DESCRIPTOR_CENSUS",
+  "actual_run": 47165213865,
+  "actual_job": 144463304714,
+  "actual_head": "9b9446275313cadd5634d09b6175571218675f66",
+  "plan_run": 47165213681,
+  "runner_run": 47165213725,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 19,
+  "controls_passed": 29,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15753429834,
+    "bytes": 696,
+    "digest": "sha256:f3185a54be6d2c99792d9e9071d70b69e391ab048408d387ce84b8a812356b93"
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "descriptor_category_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "descriptor_category_order": [
+      "unique_exact",
+      "ambiguous",
+      "no_same_class_metadata",
+      "unsupported_shape"
+    ],
+    "descriptor_class_order": [
+      "CBV",
+      "SRV_buffer",
+      "SRV_texture_candidate",
+      "UAV",
+      "sampler",
+      "unsupported"
+    ],
+    "device": false,
+    "fft_entries_not_replayed": 20,
+    "invalid_container_rejected": true,
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "production": false,
+    "resource_register_mapping_verified": false,
+    "scan_status_counts": [
+      [
+        4,
+        0
+      ],
+      [
+        18,
+        0
+      ]
+    ],
+    "scan_status_order": [
+      "success",
+      "failed"
+    ],
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_category_counts": [
+      [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "source_category_order": [
+      "unique_exact",
+      "ambiguous_or_nonscalar",
+      "other_class_same_index",
+      "no_same_index",
+      "scan_failed"
+    ],
+    "source_field_order": [
+      "cbs",
+      "inBuffers",
+      "textures",
+      "outBuffers",
+      "builtinSamplers"
+    ],
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_DXBC_DESCRIPTOR_CENSUS",
+    "unity": false
+  },
+  "interpretation": "All 73 typed resource bindPoint rows uniquely match scalar space-zero DXBC declarations by candidate class and register. Reverse scan has 7 additional sampler declarations with no builtinSamplers metadata; other reverse categories zero. This is declaration evidence, not complete source binding or runtime parity."
+}
