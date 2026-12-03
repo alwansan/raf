@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_JOINT_EDITOR_OBSERVATION",
+  "actual_run": 47213063867,
+  "actual_job": 144635251257,
+  "actual_head": "1ff13bb950f611e39ac1cb7169158a061ed8dcce",
+  "plan_run": 47213063846,
+  "runner_run": 47213063627,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 74,
+  "controls_passed": 134,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15778936202,
+    "bytes": 726,
+    "digest": "sha256:690583f5283d68fd161cc0b0651363a3abec5e671a2e90431d97e8bd1ba203b1"
+  },
+  "observed": {
+    "XAPK": false,
+    "admitted": 22,
+    "compiler_flag_entries": [
+      0,
+      14
+    ],
+    "device": false,
+    "dispatch_executed": false,
+    "entry_outcomes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        14
+      ]
+    ],
+    "findIndexZero": 22,
+    "flagAdmitted": 14,
+    "flagExact": 12,
+    "hasKernel": 22,
+    "imported": 22,
+    "importerMatches": 22,
+    "multi_entry_object_assembly_verified": false,
+    "offline_admitted_source_final_names_exact": 58,
+    "offline_image_signatures_exact": 80,
+    "offline_sampler_names_exact": 7,
+    "original_guid_installed": false,
+    "original_name_admissions": [
+      [
+        3,
+        0,
+        14
+      ],
+      [
+        12,
+        0,
+        44
+      ]
+    ],
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "repeatedAdmitted": 12,
+    "repeatedExact": 12,
+    "repeated_groups": 4,
+    "route0Admitted": 16,
+    "route0Exact": 14,
+    "route1Admitted": 5,
+    "route1Exact": 5,
+    "route2Admitted": 1,
+    "route2Exact": 1,
+    "routes": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        14,
+        4,
+        0
+      ]
+    ],
+    "semantic_or_numeric_parity": false,
+    "sourceUnchanged": 22,
+    "source_rehash_verified": true,
+    "source_rehash_verified_after_editor": true,
+    "source_sampler_names": [
+      3,
+      4
+    ],
+    "status": "COMPLETE_NONFFT_JOINT_EDITOR_OBSERVATION",
+    "uniqueAdmitted": 10,
+    "uniqueExact": 8,
+    "unique_repeated": [
+      10,
+      12
+    ],
+    "unity": true,
+    "unity_compiled_image_or_capability_verified": false,
+    "vulkan_editor_control_pass": true,
+    "workgroupExact": 20,
+    "workgroupReturned": 20
+  },
+  "interpretation": "All22 isolated Unity Vulkan imports and kernel index-zero queries succeeded; 20 exact workgroup results, two nonreturned in unique-name/flag/strict route intersection. 12/12 repeated, 8/10 unique, 12/14 flag, 14/16 strict, 5/5 minimized, 1/1 CBV repair. No improvement in total vs historical20/22; no actual Unity SPIR-V equivalence, runtime selection, dispatch, original GUID, or Android proof."
+}

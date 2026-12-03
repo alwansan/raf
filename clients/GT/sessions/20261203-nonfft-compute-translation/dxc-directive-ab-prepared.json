@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_DXC_DIRECTIVE_AB",
+  "base_head": "1ff13bb950f611e39ac1cb7169158a061ed8dcce",
+  "prior_actual_run": 47213063867,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/joint-editor-actual-47213063867.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-dxc-directive-ab.yml",
+  "workflow_blob": "f68031ad6d40217a3769ccc030a24c996ee95fa6",
+  "scanner_blob": "ce0d21024e3760a7e5b3082abc2ddf90c3dd0b94",
+  "test_blob": "fc9a50036906a18cf14f5f894a49af336c7d6393",
+  "editor_blob": "a992fb45d3ca30d859ac572a1d0c7b07707f08e9",
+  "planned_pins": 78,
+  "planned_controls": 139,
+  "planned_new_controls": 5,
+  "planned_pair_range": [
+    2,
+    6
+  ],
+  "prior_workgroup_missing": 2,
+  "public_documentation": "https://issuetracker.unity.com/issues/22492/compiler-timed-out-is-thrown-when-compiling-a-compute-shader",
+  "scope": "Recreate admitted HLSL, retain intersection unique-name and format-flag (contains both observed missing workgroups); default versus reversible insertion of only #pragma use_dxc. Existing ShaderUtil message API with positive and negative sampler controls, synthetic default/directive pair, fixed coarse and refined error-category counts; no raw logs/names. Prior original register and automatic register A/B did not improve. Directive experiment only, experimental Vulkan support; actual backend unverified unless independent evidence later. No install, dispatch, player, or device proof.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
