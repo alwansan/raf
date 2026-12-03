@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "run": 47076873972,
+  "job": 144150285238,
+  "commit": "4087b7df07040a9e77ecfd4023fd884cff0e9ac9",
+  "authored": true,
+  "cpu_only": true,
+  "guest_executed": false,
+  "game": false,
+  "semantic_equivalence": false,
+  "tools": [
+    "Glslang Version: 11:15.1.0",
+    "SPIRV-Tools v2025.1 unknown hash, 2026-05-13T06:03:38+00:00"
+  ],
+  "observations": [
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Function": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Function": 6,
+          "Output": 2,
+          "Private": 1
+        },
+        "variables": {
+          "Function": 4,
+          "Input": 2,
+          "Output": 2,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "59d9baf859749c9c944e7fd5ea3887430692ad0532346e9a1ea5bd552a618dd8",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "raw"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Private": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Output": 2,
+          "Private": 1
+        },
+        "variables": {
+          "Input": 2,
+          "Output": 2,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "b3fca256333b2406db24436b5409179af1ea023aa0292204325acc020c870ce6",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "baseline"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {},
+        "extra_loads": 1,
+        "other_boundaries": {
+          "OpConvertUToF": 1
+        },
+        "stores": {
+          "Output": 2
+        },
+        "variables": {
+          "Input": 2,
+          "Output": 2,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "24938438ddbec04b55e3c575fe901f4af3c0b912731cbbd6cd7b85265fa03965",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "private"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Function": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Function": 6,
+          "Output": 2,
+          "Private": 1
+        },
+        "variables": {
+          "Function": 4,
+          "Input": 2,
+          "Output": 2,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "bee7776f6783a92060fb4c2884252c0f3698116f9e61eff28a7ac1ee558f068a",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "raw"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Private": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Output": 2,
+          "Private": 1
+        },
+        "variables": {
+          "Input": 2,
+          "Output": 2,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "1cb5ee0d6cf62ac9287efc4f6d8cea45c511049522d1db8beddd17e0a724cc4d",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "baseline"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {},
+        "extra_loads": 1,
+        "other_boundaries": {
+          "OpConvertUToF": 1,
+          "OpIAdd": 1
+        },
+        "stores": {
+          "Output": 2
+        },
+        "variables": {
+          "Input": 2,
+          "Output": 2,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "b81c74af194096e2bc167d4908fb12e8c605dfd68542307ad1dfccecef52fdb1",
+      "stage": "vert",
+      "strict_interface": false,
+      "version": "private"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Function": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Function": 4,
+          "Output": 1,
+          "Private": 1
+        },
+        "variables": {
+          "Function": 2,
+          "Input": 3,
+          "Output": 1,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "9678a9c2d485f9d85fdaaa61ee60d04eb44659c82eab7d377bb96d976129edd9",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "raw"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Private": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Output": 1,
+          "Private": 1
+        },
+        "variables": {
+          "Input": 3,
+          "Output": 1,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "b59fcd03fe875c3738367c44f69a96e8e65509fda5e689386d6f65ac72a03363",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "baseline"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {},
+        "extra_loads": 1,
+        "other_boundaries": {
+          "OpConvertFToU": 1,
+          "OpSelect": 1
+        },
+        "stores": {
+          "Output": 1
+        },
+        "variables": {
+          "Input": 3,
+          "Output": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "dead",
+      "sha256": "03d7522619144efa849967ae69841fe7c7162ae89ff4017efd1c400d98bdb83d",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "private"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Function": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Function": 4,
+          "Output": 1,
+          "Private": 1
+        },
+        "variables": {
+          "Function": 2,
+          "Input": 3,
+          "Output": 1,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "372e0d040a5da4f4d791f8541264f332d14ac546a4b808a8324d34c41c017b1a",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "raw"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {
+          "Private": 1
+        },
+        "extra_loads": 1,
+        "other_boundaries": {},
+        "stores": {
+          "Output": 1,
+          "Private": 1
+        },
+        "variables": {
+          "Input": 3,
+          "Output": 1,
+          "Private": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "ab3fa5f3275a1c032b8fabbcf0c431d4abfbb3e2f0ee2412647672351b7a1097",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "baseline"
+    },
+    {
+      "census": {
+        "bounded": false,
+        "composite_store_roots": {},
+        "extra_loads": 1,
+        "other_boundaries": {
+          "OpConvertFToU": 1,
+          "OpIAdd": 1,
+          "OpSelect": 1
+        },
+        "stores": {
+          "Output": 1
+        },
+        "variables": {
+          "Input": 3,
+          "Output": 1,
+          "Uniform": 2
+        }
+      },
+      "extra_retained": true,
+      "mode": "live",
+      "sha256": "7e2a91420a23c218b2b3bf5d50af4739703ab807a9759022d7702f9720901965",
+      "stage": "frag",
+      "strict_interface": false,
+      "version": "private"
+    }
+  ],
+  "outcomes": [
+    {
+      "mode": "dead",
+      "outcome": "BOTH_BLOCKED",
+      "stage": "vert"
+    },
+    {
+      "mode": "live",
+      "outcome": "LIVE_RETAINED",
+      "stage": "vert"
+    },
+    {
+      "mode": "dead",
+      "outcome": "BOTH_BLOCKED",
+      "stage": "frag"
+    },
+    {
+      "mode": "live",
+      "outcome": "LIVE_RETAINED",
+      "stage": "frag"
+    }
+  ],
+  "artifact": {
+    "id": 15704058076,
+    "digest": "535b696544d3e49da96955ce3da4d430a0c663469e539a4d9b15f2192e86f23f",
+    "zip_opened": false
+  },
+  "independent_audit": {
+    "observations": 12,
+    "raw_private_stores": 4,
+    "baseline_private_roots": 4,
+    "after_private_variables": 0,
+    "after_private_stores": 0,
+    "dead_inputs_retained": 2,
+    "live_inputs_retained": 2,
+    "strict_admissions": 0,
+    "coarse_graph_is_not_component_liveness": true,
+    "raw_disassembly_independently_opened": false
+  }
+}
