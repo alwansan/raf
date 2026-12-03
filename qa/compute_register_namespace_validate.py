@@ -10,11 +10,30 @@ from compute_same_name_metadata import decode,encode
 
 EXPECTED={"CBV":2,"SRV_buffer":7,"SRV_texture":8,"UAV":11,"sampler":13}
 
+def parse_declarations(text):
+    # Only horizontal whitespace: a zero-operand opcode must not consume
+    # the following declaration's newline or numeric ID.
+    result={}
+    for line in text.splitlines():
+        m=re.fullmatch(r"[ \t]*(%\d+)[ \t]*=[ \t]*(Op\w+)\b[ \t]*(.*)",line)
+        if m:
+            i,op,args=m.groups()
+            require(i not in result,"duplicate declaration "+i)
+            result[i]=(op,args.split())
+    return result
+
+def declaration_regression():
+    fixture="  %38 = OpTypeSampler\n  %39 = OpTypePointer UniformConstant %38\n  %40 = OpVariable %39 UniformConstant\n  %41 = OpTypeVoid\n  %42 = OpTypeFunction %41\n"
+    expected={"%38":("OpTypeSampler",[]),"%39":("OpTypePointer",["UniformConstant","%38"]),"%40":("OpVariable",["%39","UniformConstant"]),"%41":("OpTypeVoid",[]),"%42":("OpTypeFunction",["%41"])}
+    require(parse_declarations(fixture)==expected,"zero-operand declaration regression")
+    require(parse_declarations(fixture.replace("\n","\r\n"))==expected,"CRLF declaration regression")
+    print("NSR_DECLARATION_REGRESSION_PASS zero_operand=2 following=2 line_endings=2")
+
 def classify(text):
     entries=re.findall(r'OpEntryPoint GLCompute (%\d+) "Kernel"',text)
     require(len(entries)==1 and text.count("OpEntryPoint ")==1,"entry")
     require(re.findall(r"OpExecutionMode "+re.escape(entries[0])+r" LocalSize (\d+) (\d+) (\d+)",text)==[("4","1","1")],"local size")
-    declarations={i:(op,args.split()) for i,op,args in re.findall(r"(?m)^\s*(%\d+)\s*=\s*(Op\w+)\s*([^\n]*)$",text)}
+    declarations=parse_declarations(text)
     decorations=collections.defaultdict(list)
     for i,dec,args in re.findall(r"(?m)^\s*OpDecorate (%\d+) (\w+)([^\n]*)$",text):
         decorations[i].append((dec,args.split()))
@@ -118,5 +137,6 @@ def finish(root):
     print("NSR_PASS profiles=2 explicit_maps=2 derived_maps=2 typed_descriptors=20 negative_controls=8 guest=false admission=false")
 
 if __name__=="__main__":
+    declaration_regression()
     require(len(sys.argv)==3 and sys.argv[1] in ("derive","finish"),"arguments")
     (main if sys.argv[1]=="derive" else finish)(Path(sys.argv[2]))
