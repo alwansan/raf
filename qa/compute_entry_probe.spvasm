@@ -1,0 +1,83 @@
+; Authored standalone two-entry compute routing module
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %ka "KernelA" %gid
+OpEntryPoint GLCompute %kb "KernelB" %gid
+OpExecutionMode %ka LocalSize 4 1 1
+OpExecutionMode %kb LocalSize 8 1 1
+OpName %ka "KernelA"
+OpName %kb "KernelB"
+OpName %src "Source"
+OpName %oa "OutputA"
+OpName %ob "OutputB"
+OpDecorate %gid BuiltIn GlobalInvocationId
+OpDecorate %array ArrayStride 4
+OpDecorate %block BufferBlock
+OpMemberDecorate %block 0 Offset 0
+OpDecorate %src DescriptorSet 0
+OpDecorate %src Binding 0
+OpDecorate %oa DescriptorSet 0
+OpDecorate %oa Binding 1
+OpDecorate %ob DescriptorSet 0
+OpDecorate %ob Binding 3
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%uint = OpTypeInt 32 0
+%bool = OpTypeBool
+%v3 = OpTypeVector %uint 3
+%ptr_input = OpTypePointer Input %v3
+%zero = OpConstant %uint 0
+%two = OpConstant %uint 2
+%three = OpConstant %uint 3
+%five = OpConstant %uint 5
+%limit = OpConstant %uint 13
+%length = OpConstant %uint 20
+%biasA = OpConstant %uint 100
+%biasB = OpConstant %uint 200
+%array = OpTypeArray %uint %length
+%block = OpTypeStruct %array
+%ptr_block = OpTypePointer Uniform %block
+%ptr_word = OpTypePointer Uniform %uint
+%gid = OpVariable %ptr_input Input
+%src = OpVariable %ptr_block Uniform
+%oa = OpVariable %ptr_block Uniform
+%ob = OpVariable %ptr_block Uniform
+%ka = OpFunction %void None %fn
+%a_entry = OpLabel
+%a_gid = OpLoad %v3 %gid
+%a_i = OpCompositeExtract %uint %a_gid 0
+%a_ok = OpULessThan %bool %a_i %limit
+OpSelectionMerge %a_end None
+OpBranchConditional %a_ok %a_body %a_end
+%a_body = OpLabel
+%a_ptr = OpAccessChain %ptr_word %src %zero %a_i
+%a_val = OpLoad %uint %a_ptr
+%a_mul = OpIMul %uint %a_val %three
+%a_add = OpIAdd %uint %a_mul %biasA
+%a_res = OpIAdd %uint %a_add %a_i
+%a_out = OpAccessChain %ptr_word %oa %zero %a_i
+OpStore %a_out %a_res
+OpBranch %a_end
+%a_end = OpLabel
+OpReturn
+OpFunctionEnd
+%kb = OpFunction %void None %fn
+%b_entry = OpLabel
+%b_gid = OpLoad %v3 %gid
+%b_i = OpCompositeExtract %uint %b_gid 0
+%b_ok = OpULessThan %bool %b_i %limit
+OpSelectionMerge %b_end None
+OpBranchConditional %b_ok %b_body %b_end
+%b_body = OpLabel
+%b_ptr = OpAccessChain %ptr_word %src %zero %b_i
+%b_val = OpLoad %uint %b_ptr
+%b_mul = OpIMul %uint %b_val %five
+%b_add = OpIAdd %uint %b_mul %biasB
+%b_idx = OpIMul %uint %b_i %two
+%b_res = OpIAdd %uint %b_add %b_idx
+%b_out = OpAccessChain %ptr_word %ob %zero %b_i
+OpStore %b_out %b_res
+OpBranch %b_end
+%b_end = OpLabel
+OpReturn
+OpFunctionEnd
