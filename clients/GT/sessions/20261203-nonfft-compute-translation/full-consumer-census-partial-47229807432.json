@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_FULL_NONFFT_CONSUMER_CENSUS_LINE_BOUND",
+  "actual_run": 47229807432,
+  "actual_job": 144693592721,
+  "actual_head": "d7ac9d12df8af5f40a92f57120053465725f0d9e",
+  "conclusions": {
+    "actual": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "plan_run": 47229807665,
+  "runner_run": 47229807085,
+  "source_materialization_step_passed": true,
+  "planned_source_files": 134,
+  "planned_source_bytes": 7532909297,
+  "full_export_completed": true,
+  "identity_phase_passed": true,
+  "scan_started": true,
+  "failure_code": "line_bound",
+  "exit_code": 2,
+  "full_census_completed": false,
+  "full_reference_and_path_admission_observed": false,
+  "aggregate_published": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "interpretation": "Exporter and identity phase passed; scanner failed at original per-line 8 MiB bound. No complete aggregate or reference admission. Exact target presence and line length unknown."
+}

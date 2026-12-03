@@ -83,8 +83,8 @@ jobs:
           assert a["same_session_cleanup_counts"]==[0,6,6,6,6] and a["asset_meta_pairs_unchanged"]==6
           assert r["independent_verifier_passed"] and r["private_cleanup_success"]
           PY
-          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 8472819c64d5ed3a58aafe03df892fb1e32b7217
-          test "$(git hash-object tests/test_gt_full_nonfft_consumer_census.py)" = 432b856f382f6953646c7e241a668ac36106fba7
+          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 7c8e455572f36b236854f1ae754f8e0cb0bc702f
+          test "$(git hash-object tests/test_gt_full_nonfft_consumer_census.py)" = 0507c4b2795fc068cb8a2ed491380ee8d9f9dbbf
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-actual-47228378735.json)" = a9d5037e0ba2fb239d86c4c543ec92a839d938b4
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-editor-actual-47148563344.json)" = 59a9f2983be828ae49f32b1a47fe913583e26656
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_consumer_census.py -v
@@ -235,6 +235,15 @@ jobs:
           assert all(0<=r[k]<=7 for k in ("projected_path_collisions","projected_resource_keys_unchanged","projected_filename_admitted"))
           ready=(r["projected_path_collisions"]==0 and r["projected_resource_keys_unchanged"]==r["projected_filename_admitted"]==7 and y[0][3]==0 and m[0][0]==m[0][1]==m[0][3]==0 and all(row[0]==row[1]==row[2]==row[5]==0 for row in l))
           assert r["static_reference_and_path_admission"] is ready
+          ll=r["long_lines_without_target_guid"];lb=r["long_line_bytes"];lf=r["long_line_files"];lm=r["max_long_line_bytes"]
+          assert all(type(v) is int and v>=0 for v in (ll,lb,lf,lm))
+          assert 0<lf<=ll and lf<=r["yaml_files_scanned"]+r["meta_files_scanned"]
+          assert lb>=ll*(8*1024*1024+1) and 8*1024*1024<lm<=lb
+          ov=r["transaction_eligible_yaml_over_64mib"];pt=r["transaction_protected_admitted_type2"]
+          rt2=r["transaction_removed_admitted_type2"];rt3=r["transaction_removed_admitted_type3"]
+          assert all(type(v) is int and v>=0 for v in (ov,pt,rt2,rt3))
+          assert ov<=r["yaml_files_scanned"] and pt+rt2<=y[0][0] and rt3<=y[0][1]
+          assert r["transaction_preflight_compatible"] is (ready and ov==0 and pt==0)
           assert r["full_export_unchanged"] and r["source_rehash_verified"]
           assert all(r[k] is False for k in ("translation_replayed","original_runtime_indices_verified","original_resource_bindings_verified","full_dependency_closure","transaction_executed","dispatch_executed","production","unity","device","XAPK"))
           print("GT_FULL_NONFFT_CONSUMER_PARTITIONS_PASS")
