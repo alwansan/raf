@@ -40,3 +40,6 @@
 
 ## الشيدر المختلف Android Vulkan PASS
 [47211273074](https://github.com/alwansan/raf/actions/runs/47211273074) SUCCESS؛ [إيصال](actual-47211273074.json): exact source key/name/raw تختلف عن GT؛ 58/58 programs،74/74 parameter records،66/66 offline entries، actual Android Vulkan bundle 33 VS/33 FS exact routes،4 passes/16 properties،0 compile errors/flag mismatches. No actual draw. WM01 next original C shader-only diagnostic ABA with preserved six texture slots; Linux editor Vulkan only, not Android gameplay.
+
+## WM01: actual original scene shader-only visual recovery confirmed
+[47214729532](https://github.com/alwansan/raf/actions/runs/47214729532) SUCCESS؛ [إيصال](actual-47214729532.json). One naturally active original scene MeshRenderer (not authored object), original mesh bytes+Material/GUID+6 Texture2D/UV/keywords exact, same-run Android Vulkan 33 routes, Linux software Vulkan diagnostic A/B/A: 5209 changed pixels across two views, chromatic 0→3927→0, 0 magenta-like, 18 captures, exact A2 repeat and bytes rollback. No device/gameplay/PC parity or all consumers claim. Next exact same-shader source batch census/temporary install marker delta, no GT modification.
