@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_TERRAIN_ALPHA_WHOLE_FILE_DIRECT_POINTER_CENSUS",
+  "workflow": ".github/workflows/raft-gt-terrain-alpha-local-file-census.yml",
+  "prior_standalone_run": 47024317373,
+  "prior_authored_local_run": 47027052124,
+  "prior_authored_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-link-fixture-actual-47027052124.json",
+  "planned_owners": 32,
+  "planned_terrain_files": 33,
+  "planned_alpha_local_links": 66,
+  "code_and_receipt_pins": 102,
+  "public_reference_pins": 10,
+  "retained_controls": 75,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_alpha_local_file_census/audit.py": "f7cff53e5f3bc5c684c8c35f72fda02679460cc3",
+    "tools/gt_terrain_alpha_local_file_census/test_audit.py": "02b7be890f2c56a6a70cb1f8ad8b80fa7e974bc5",
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json": "ae056a2eb74adebe96cbfc927998174cb90147ac",
+    "clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-link-fixture-actual-47027052124.json": "c156460a36890a0328e5cf1430a53479daf2769e"
+  },
+  "scope": "Complete native export documents per terrain, exact local alpha order, meta main anchor, pointer families, direct external provider existence and type2 native header only. Unknowns retained; no transitive or original external identity claim.",
+  "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+  "source_bytes": 233248736,
+  "editor_started": false,
+  "original_assets_staged_for_editor": false,
+  "original_terrain_links_loaded": false,
+  "full_dependency_closure_proven": false,
+  "original_source_read": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}
