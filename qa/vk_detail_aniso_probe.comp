@@ -1,0 +1,13 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[64];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    vec2 uv=(vec2(xy)+vec2(4.5))/16.0;
+    vec2 dx=vec2(p.mode==1u?4.0:p.mode==3u?2.0:1.0,0.0)/16.0;
+    vec2 dy=vec2(0.0,p.mode==2u?4.0:p.mode==3u?2.0:1.0)/16.0;
+    vec4 v=textureGrad(src,uv,dx,dy);
+    result.pixels[xy.y*8u+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
