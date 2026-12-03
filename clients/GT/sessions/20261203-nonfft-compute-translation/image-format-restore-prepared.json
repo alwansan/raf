@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_IMAGE_FORMAT_RESTORE_CANDIDATE",
+  "base_head": "9719bfe4a390e7d6bcae7e04daaabd977e1aed4d",
+  "prior_actual_run": 47198702070,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/image-type-format-actual-47198702070.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-image-format-restore.yml",
+  "workflow_blob": "d04b13098922b6180b74e14eb6c66d350e5a2050",
+  "scanner_blob": "dba8201404de3acc387be236ec31ba9cfbfe77dd",
+  "test_blob": "5e8138bb02d75520ae2526d7b4084a6dbfddbf0c",
+  "planned_pins": 41,
+  "planned_controls": 79,
+  "planned_new_controls": 9,
+  "planned_entries": 22,
+  "planned_format_drift_descriptors": 22,
+  "scope": "Create private candidate SPIR-V by restoring only reference OpTypeImage format operands, exact reversible word diff, reject conflicting shared types or unbound shared image variables. Independently validate Vulkan 1.1, descriptor reflection, workgroup and CB layouts. Count direction of 22 observed format divergences and accepted/rejected candidates. No original runtime format or numerical equivalence inferred; no Unity, dispatch, production, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
