@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_POST_PROMOTION_MAPS",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-post-promotion-maps.yml",
+  "prior_run": 47062812286,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json",
+  "prior_plan_run": 47064470437,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 199,
+  "retained_controls": 332,
+  "new_controls_planned": 19,
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_strict_pair_passes": 0,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/post_promotion_maps.py": "96d00d1897e8559b65a5a6271a77e2454381b273",
+    "clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py": "ffb611d3b7edb9b4f123a24c1043d220cfa8fe42",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json": "26209fdaa3bd21b99c17b5ad82153875ff09938c"
+  },
+  "scope": "Observe exact strict_pair reflection before/after the identical guarded promotion trials. Require exact prior aggregate reproduction, 3 original pairs x 2 modes, unchanged other stage, fixed extra-retained/removed/new, expected drift and cross-stage subset counts only. No manual deletion, semantic parity claim, candidate admission or production.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "semantic_deadness_proven": false,
+  "manual_input_removal_attempted": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,527 @@
+name: GT G1-G3 terrain preload Shader48 post-promotion interface census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-terrain-preload-shader-post-promotion-maps.yml
+permissions:
+  contents: read
+jobs:
+  terrain-preload-shader-post-promotion-maps:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout only bounded audit tools
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_render_settings_source_census/audit.py
+            /tools/gt_render_settings_source_census/test_audit.py
+            /tools/gt_render_settings_early_source/audit.py
+            /clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json
+            /clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json
+            /tools/gt_reflection_probe_source/audit.py
+            /tools/gt_reflection_probe_source/test_audit.py
+            /tools/gt_light_probe_source/audit.py
+            /tools/gt_light_probe_source/test_audit.py
+            /clients/GT/sessions/20261202-reflection-probe-source/reflection-probe-evidence-partition.json
+            /clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json
+            /tools/gt_light_probe_remaining/audit.py
+            /tools/gt_light_probe_remaining/test_audit.py
+            /clients/GT/sessions/20261202-light-probe-source/actual-46903785190.json
+            /docs/W2_RESOURCE_CENSUS_2026-11-04.md
+            /tools/gt_terrain_source/audit.py
+            /tools/gt_terrain_source/test_audit.py
+            /tools/gt_remaining_scene_lighting/pins.json
+            /tools/gt_remaining_scene_lighting/audit.py
+            /tools/gt_remaining_scene_lighting/test_audit.py
+            /tools/gt_ambient_level38_same_export/audit.py
+            /tools/gt_ambient_level38_same_export/test_audit.py
+            /tools/gt_ambient_level38_same_export/stage_trace.py
+            /tools/gt_skybox_level38_exact_provider/resolve.py
+            /tools/gt_skybox_exact_provider/provider-catalog.json
+            /tools/gt_light_same_export/audit.py
+            /tools/gt_light_same_export/stage_trace.py
+            /tools/gt_original_light_hierarchy/audit.py
+            /clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json
+            /clients/GT/sessions/20261128-skybox-exact-provider/evidence.json
+            /clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json
+            /scripts/
+            /tools/gt_terrain_data_shapes/audit.py
+            /tools/gt_terrain_data_shapes/test_audit.py
+            /tools/gt_terrain_data_dependencies/audit.py
+            /tools/gt_terrain_data_dependencies/test_audit.py
+            /tools/gt_terrain_layer_source/audit.py
+            /tools/gt_terrain_layer_source/test_audit.py
+            /tools/gt_terrain_layer_external/audit.py
+            /tools/gt_terrain_layer_external/test_audit.py
+            /tools/gt_terrain_layer_same_export/audit.py
+            /tools/gt_terrain_layer_same_export/test_audit.py
+            /tools/gt_terrain_texture_stream/audit.py
+            /tools/gt_terrain_texture_stream/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-same-export-actual-46921898552.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-texture-stream-actual-46923340715.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-stream-provider-pins.json
+            /tools/gt_terrain_layer_stream_export/audit.py
+            /tools/gt_terrain_layer_stream_export/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-external-actual-46919774473.json
+            /android-port/Experiments/ExportLineage/RaftExportLineage.cs
+            /android-port/Experiments/ExportLineage/Program.cs
+            /android-port/Experiments/ExportLineage/ExportLineage.csproj
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-source-actual-46917859439.json
+            /tools/gt_terrain_layer_source/Program.cs
+            /tools/gt_terrain_layer_source/LayerSchema.csproj
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-schema-partition.json
+            /clients/GT/sessions/20261202-terrain-source/actual-46905801667.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-data-next-scope.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-scope.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-stream-export-actual-46925104029.json
+            /tools/gt_terrain_layer_remaining/audit.py
+            /tools/gt_terrain_layer_remaining/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-descriptors-actual-46927818454.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-remaining-stream-provider-pins.json
+            /tools/gt_terrain_layer_remaining_export/audit.py
+            /tools/gt_terrain_layer_remaining_export/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-cohort-accounting.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-export-actual-46929444934.json
+            /tools/gt_terrain_alpha_descriptors/audit.py
+            /tools/gt_terrain_alpha_descriptors/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-descriptors-actual-46932302903.json
+            /tools/gt_terrain_alpha_export/audit.py
+            /tools/gt_terrain_alpha_export/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-export-actual-46933049631.json
+            /tools/gt_terrain_alpha_payload/audit.py
+            /tools/gt_terrain_alpha_payload/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-payload-actual-46933657697.json
+            /tools/gt_terrain_alpha_counted_payload/audit.py
+            /tools/gt_terrain_alpha_counted_payload/test_audit.py
+            /tools/gt_terrain_alpha_sampler/audit.py
+            /tools/gt_terrain_alpha_sampler/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json
+            /tools/gt_terrain_alpha_native_import/diagnose.py
+            /tools/gt_terrain_alpha_native_import/test_diagnose.py
+            /tools/gt_terrain_alpha_local_file_census/audit.py
+            /tools/gt_terrain_alpha_local_file_census/test_audit.py
+            /tools/gt_terrain_alpha_local_file_census/internal.py
+            /tools/gt_terrain_alpha_local_file_census/test_internal.py
+            /tools/gt_terrain_preload_shaders/audit.py
+            /tools/gt_terrain_preload_shaders/sequence.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-internal-pointer-join-actual-47031145778.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-source-actual-47032139164.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-sequence-actual-47034517544.json
+            /tools/gt_terrain_preload_shaders/cache_route.py
+            /tools/gt_terrain_preload_shaders/test_cache_route.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cache-route-actual-47035925282.json
+            /tools/gt_terrain_preload_shaders/cache_decline.py
+            /tools/gt_terrain_preload_shaders/test_cache_decline.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cache-decline-actual-47037132203.json
+            /tools/gt_terrain_preload_shaders/program_gap.py
+            /tools/gt_terrain_preload_shaders/test_program_gap.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-program-gap-actual-47038329552.json
+            /tools/gt_terrain_preload_shaders/translation.py
+            /tools/gt_terrain_preload_shaders/test_translation.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-translation-actual-47039620555.json
+            /tools/gt_terrain_preload_shaders/wrappers.py
+            /tools/gt_terrain_preload_shaders/test_wrappers.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrappers-actual-47040933087.json
+            /tools/gt_terrain_preload_shaders/wrapper_diagnose.py
+            /tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrapper-diagnose-actual-47043154016.json
+            /tools/gt_terrain_preload_shaders/interface_probe.py
+            /tools/gt_terrain_preload_shaders/test_interface_probe.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-interface-probe-actual-47044394035.json
+            /tools/gt_terrain_preload_shaders/cb_probe.py
+            /tools/gt_terrain_preload_shaders/test_cb_probe.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-probe-actual-47045545774.json
+            /tools/gt_terrain_preload_shaders/cb_layout_probe.py
+            /tools/gt_terrain_preload_shaders/test_cb_layout_probe.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-layout-probe-actual-47046828559.json
+            /tools/gt_terrain_preload_shaders/validator_stage_local.py
+            /tools/gt_terrain_preload_shaders/test_validator_stage_local.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-validator-stage-local-actual-47048111448.json
+            /tools/gt_terrain_preload_shaders/padding_pair.py
+            /tools/gt_terrain_preload_shaders/test_padding_pair.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-pair-actual-47049349692.json
+            /tools/gt_terrain_preload_shaders/padding_reflection.py
+            /tools/gt_terrain_preload_shaders/test_padding_reflection.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json
+            /tools/gt_terrain_preload_shaders/final_retention.py
+            /tools/gt_terrain_preload_shaders/test_final_retention.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json
+            /tools/gt_terrain_preload_shaders/register_retention.py
+            /tools/gt_terrain_preload_shaders/test_register_retention.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json
+            /tools/gt_terrain_preload_shaders/retained_interface.py
+            /tools/gt_terrain_preload_shaders/test_retained_interface.py
+            /tools/gt_terrain_preload_shaders/cleanup_phase.py
+            /tools/gt_terrain_preload_shaders/cleanup_maps.py
+            /tools/gt_terrain_preload_shaders/cleanup_input_use.py
+            /tools/gt_terrain_preload_shaders/cleanup_load_consumers.py
+            /tools/gt_terrain_preload_shaders/cleanup_local_promotion.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-load-consumers-actual-47061395662.json
+            /tools/gt_terrain_preload_shaders/post_promotion_maps.py
+            /clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-input-use-actual-47059945576.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-maps-actual-47058402342.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json
+            /clients/GT/sessions/20261202-terrain-source/retained-interface-cleanup-phase-probe.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json
+            /scripts/gt_original_921_all_variants.py
+            /scripts/gt_original_921_keyword_routes.py
+            /scripts/gt_original_921_shaderlab.py
+            /scripts/t3_spirv_interface_name_drift.py
+            /scripts/a12_shader_parameter_decode.py
+            /scripts/b25_foam_cb_namebridge.py
+            /scripts/gt_original_921_cb_hlsl.py
+            /scripts/gt_original_921_cb_layout.py
+            /scripts/gt_original_921_resource_rebind.py
+            /scripts/gt_original_921_semantics.py
+            /scripts/gt_runtime_keyword_contract.py
+            /scripts/t3_particle108_source_propstate.py
+            /scripts/w1_depth_shaderlab.py
+            /scripts/b24_original_foam_stage_translation.py
+            /scripts/t3_original_921_dxbc_semantic_join.py
+            /scripts/b45_blur_properties.py
+            /scripts/t3_original_particle_shader_state.py
+            /scripts/a12_probe_original_blur_passes.py
+            /scripts/t3_dxbc_signature_contract.py
+            /scripts/probe_w2_fullgame_texture_colors.py
+            /scripts/w1_recover_graphics_programs.py
+            /scripts/w1_recover_depth_passes.py
+            /scripts/b49_shaderlab_pass_contract.py
+            /scripts/verify_targeted_lfs_compute_sources.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/run_original_dxbc_translation_probe.py
+            /scripts/w1_rebind_depth_resources.py
+            /scripts/mesh_source_files.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/gt_resource_register_contract.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-file-census-actual-47028349830.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-broad-provider-census-actual-47029661088.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-link-fixture-actual-47027052124.json
+            /tools/gt_terrain_alpha_native_import/audit.py
+            /tools/gt_terrain_alpha_native_import/test_audit.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-sampler-actual-47016318307.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-sentinel-actual-47014996144.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json
+      - name: Verify tool blobs and source-free controls before any source checkout
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_render_settings_source_census/audit.py)" = ef45265eb8a067cdc236fe8a4be34f39bb639ceb
+          test "$(git hash-object tools/gt_render_settings_source_census/test_audit.py)" = 70f38dd877803ff7152b865b32f2cbe296aa09bb
+          test "$(git hash-object tools/gt_remaining_scene_lighting/pins.json)" = 5113b42905333c70e7ba2c1aa2cdfc4b0f7f39c1
+          test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
+          test "$(git hash-object tools/gt_remaining_scene_lighting/test_audit.py)" = 4ce5be299141e746aa75de26c21bd51c90f7ec31
+          test "$(git hash-object tools/gt_ambient_level38_same_export/audit.py)" = df9a3aeb5ad380d8442644d2a94e7026113e18c6
+          test "$(git hash-object tools/gt_ambient_level38_same_export/test_audit.py)" = 0a682c0b8c0655b0085a6283d772f34c773b9538
+          test "$(git hash-object tools/gt_ambient_level38_same_export/stage_trace.py)" = 0ecad7e2e7c889f1e9ffd0efdabc6afe18ec1692
+          test "$(git hash-object tools/gt_skybox_level38_exact_provider/resolve.py)" = c00d571a1e78d69e7f602383a6bf4bd32868cdf7
+          test "$(git hash-object tools/gt_skybox_exact_provider/provider-catalog.json)" = 41bc2f997dc5c90ddfa43053c82915c5ad7cde7e
+          test "$(git hash-object tools/gt_light_same_export/audit.py)" = d119a5bd0763afb80259c5da9a98df9c3a63194d
+          test "$(git hash-object tools/gt_light_same_export/stage_trace.py)" = 3d5f70e092879090f7e9ac9a3491783d1849518c
+          test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
+          test "$(git hash-object scripts/w1_stage_zip2_owners.py)" = 9ae972de1b478ceda51f56cce33d6111a8c72229
+          test "$(git hash-object scripts/b21_compare_export_lights.py)" = 1246ca47b7cd4dd8a3a933c843de973a2d95fc34
+          test "$(git hash-object scripts/b21_stage_light_lineage.py)" = ce27df170592e5dac292c9de74c28f2eccd96d3a
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object clients/GT/sessions/20261128-remaining-scene-lighting/evidence.json)" = 80fef1b1eca80a7436aee268e2e8435c83e4b380
+          test "$(git hash-object clients/GT/sessions/20261128-skybox-exact-provider/evidence.json)" = cb153589df24b866a11b04cc579501344a0239fa
+          test "$(git hash-object clients/GT/sessions/20261202-skybox-level38-exact-provider/actual-46852026382.json)" = cb31cf3a47607dd44c4966a621c272fe97ffc33b
+          test "$(git hash-object tools/gt_render_settings_early_source/audit.py)" = 2a10aacbe2c4d7c90474a0580d9613bb9674bed6
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-remaining-later-export/actual-46875178217.json)" = 86c5fa34ff5ae33c20e56ab1e48986fa789b4f20
+          test "$(git hash-object clients/GT/sessions/20261202-render-settings-early-source/actual-46877273701.json)" = 49ba1a48bd221cc25844539c0cfd4d9c49a21b80
+          test "$(git hash-object tools/gt_reflection_probe_source/audit.py)" = 04ff0c693f434d8266808867f3122ad4a1b4ae09
+          test "$(git hash-object tools/gt_reflection_probe_source/test_audit.py)" = db84f7d01583decc49c901e0efc4b64e21463695
+          test "$(git hash-object tools/gt_light_probe_source/audit.py)" = 1f72a179f3211b6eb3f51566fb6dfb1e60a71aca
+          test "$(git hash-object tools/gt_light_probe_source/test_audit.py)" = 623a0bbf776989a97619b77c2dca149e1ff0a021
+          test "$(git hash-object clients/GT/sessions/20261202-reflection-probe-source/reflection-probe-evidence-partition.json)" = cb8efe5bc675d2ebfe687c9bfbfb65fa6b73bedc
+          test "$(git hash-object clients/GT/sessions/20261202-light-probe-source/actual-46901716534.json)" = 8f5bcf95a114a14066e030624d5b217852b220f9
+          test "$(git hash-object tools/gt_light_probe_remaining/audit.py)" = c2ebab8e634fc84a169c8ab1ed0cc32023a4bee7
+          test "$(git hash-object tools/gt_light_probe_remaining/test_audit.py)" = 9c8602b10b93e7461a120feaba1958cf7c5cb417
+          test "$(git hash-object clients/GT/sessions/20261202-light-probe-source/actual-46903785190.json)" = 0305115c5f040ecdb30498a30463aef6f5d86dd5
+          test "$(git hash-object docs/W2_RESOURCE_CENSUS_2026-11-04.md)" = 0288850ab95576e94f65dadf057832ab2a6d6a41
+          test "$(git hash-object tools/gt_terrain_source/audit.py)" = 5dd65c4f9d1388765ba2239739cd065ff831c6cb
+          test "$(git hash-object tools/gt_terrain_source/test_audit.py)" = 23e849c0d82e7bdda98b4be2d78e41f3a8ca85d5
+          test "$(git hash-object tools/gt_terrain_data_shapes/audit.py)" = 3bdf67cde24eafaf96dd813d8852c8d1e46cdd04
+          test "$(git hash-object tools/gt_terrain_data_shapes/test_audit.py)" = f1c3c9189572363422fe0256bdf597456d338039
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/actual-46905801667.json)" = cd67ec98b68c9754f113091a949f5b9a1423dc00
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-next-scope.json)" = 901b041d08111347f65b78643b795af4494a9492
+          test "$(git hash-object tools/gt_terrain_data_dependencies/audit.py)" = 64d2ebf92fcbc90828db92d31ac122b4c182fa46
+          test "$(git hash-object tools/gt_terrain_data_dependencies/test_audit.py)" = 323cd9fb04ae63b8a477f3bb26ca169e96eff3a4
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-shapes-actual-46911827183.json)" = 6ce90332a4aff4f1b85d86a4eb5c8db526eba3cd
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-public-schema-actual-46913669557.json)" = eebf7be6f38fcff0a71f61cd555215e267c19b8d
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-schema-partition.json)" = 2e1a0333c2cd2423b16fdc1bf1114ca4d2d37f35
+          test "$(git hash-object tools/gt_terrain_layer_source/audit.py)" = 20ffe1ce32e11dc62aae1bba72ea493b3b3213ef
+          test "$(git hash-object tools/gt_terrain_layer_source/test_audit.py)" = 5795291fbd161e4958a5ffe5dbc3377ec81ee085
+          test "$(git hash-object tools/gt_terrain_layer_source/Program.cs)" = 33345a0fb655bc7100639a2d4c7313f69cecbaeb
+          test "$(git hash-object tools/gt_terrain_layer_source/LayerSchema.csproj)" = 81b84c74c6ca74ecb2e3eb190f944101d534716b
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-data-dependencies-actual-46916059412.json)" = 954b36cf265d599fe1ef0b36ae03514ca6e9241d
+          test "$(git hash-object tools/gt_terrain_layer_external/audit.py)" = 580fa524bb2af1462a39f1d12bc825c09064d41d
+          test "$(git hash-object tools/gt_terrain_layer_external/test_audit.py)" = be5723a543362048a9037cac294cac782aa3c7bf
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-source-actual-46917859439.json)" = 55a96837b872527990f85b05b4c1e20e72fde29f
+          test "$(git hash-object tools/gt_terrain_layer_same_export/audit.py)" = f96c0fe0b0f5aaa560b80475e9e70a82d59e7c24
+          test "$(git hash-object tools/gt_terrain_layer_same_export/test_audit.py)" = eac53c8f52f8b87df21ef2b898302215480decda
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-external-actual-46919774473.json)" = 15a4648b4eeea074cd15f8a9c116fa563a8c714e
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object tools/gt_terrain_texture_stream/audit.py)" = a08fc8b6765e27a66f907192487153072f878047
+          test "$(git hash-object tools/gt_terrain_texture_stream/test_audit.py)" = fe31e2fd479263d73ba55a9971ff8ec5aee604a0
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-same-export-actual-46921898552.json)" = 368c4485cf811807b7f94bca39f7e358fd8aeb17
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-texture-stream-actual-46923340715.json)" = b534be9f4c7d0d0d2534f4a5992562c977e4074f
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-stream-provider-pins.json)" = 63bca632708d86ff106f19d0412f12c364db92b7
+          test "$(git hash-object tools/gt_terrain_layer_stream_export/audit.py)" = 35492f34dd47f2f9c5abf21df6965418ca985cb8
+          test "$(git hash-object tools/gt_terrain_layer_stream_export/test_audit.py)" = 6db84418aa232fdabb4eab335c8ff9ace1db734c
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-scope.json)" = 1f928e285d1a14a551cfc8670935273cc6e00940
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-stream-export-actual-46925104029.json)" = 2fc9ef710f62f490b4467bcd91eedafbdb3b59c3
+          test "$(git hash-object tools/gt_terrain_layer_remaining/audit.py)" = f39f258e7f98c71eab2deef06b7c4fb23c482a63
+          test "$(git hash-object tools/gt_terrain_layer_remaining/test_audit.py)" = 65c023a54fba6b273b9453cfee9cf18fba6e0970
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-descriptors-actual-46927818454.json)" = b17fcfb69b86a6644cb818b488592341ee0f9ba2
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-remaining-stream-provider-pins.json)" = 1e85f3743d7c3bb4dcf177217f96af5cb1111961
+          test "$(git hash-object tools/gt_terrain_layer_remaining_export/audit.py)" = 89027da631cb83a758611904ec5e13f13796ae64
+          test "$(git hash-object tools/gt_terrain_layer_remaining_export/test_audit.py)" = 3b085f662533eb233e13faafdf81628fd416e586
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-cohort-accounting.json)" = 434ce3f43372a990c7bef6774c71d5ff6f18f5cb
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-layer-remaining-export-actual-46929444934.json)" = cc266f7ad2795f6cb9c0e8c9c3696b957ba1c4c5
+          test "$(git hash-object tools/gt_terrain_alpha_descriptors/audit.py)" = 140b37d1a5bf4fad5b0ff008b33e18b7c8d802db
+          test "$(git hash-object tools/gt_terrain_alpha_descriptors/test_audit.py)" = ffd38c42535f795a6adad3208d19bcd6d6adf165
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-descriptors-actual-46932302903.json)" = d62f798f1a2f7403efee8ce2a6c993408d2bc3e2
+          test "$(git hash-object tools/gt_terrain_alpha_export/audit.py)" = 0754f428b31548f0e20322f3d70f71e03f1210f1
+          test "$(git hash-object tools/gt_terrain_alpha_export/test_audit.py)" = 1fcf105790cf15797508c058e88f01a8500d2417
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-export-actual-46933049631.json)" = f54f3f0ec1e57087a8a1c13a1cad7e14398a86e1
+          test "$(git hash-object tools/gt_terrain_alpha_payload/audit.py)" = efa4e578e042e2ca4a3c0b890b997480a8162a35
+          test "$(git hash-object tools/gt_terrain_alpha_payload/test_audit.py)" = de084f639672cf585c7994955393929099e6c9f9
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-payload-actual-46933657697.json)" = 18b6a9be3efb005e7f111ca4052a13efd9d5fabb
+          test "$(git hash-object tools/gt_terrain_alpha_counted_payload/audit.py)" = 019afd83b6b7ba3b8444aafa4916f1284ff788d0
+          test "$(git hash-object tools/gt_terrain_alpha_counted_payload/test_audit.py)" = b9255a0f003390f7a3aefeb0fa3927b49f29cd78
+          test "$(git hash-object tools/gt_terrain_alpha_sampler/audit.py)" = fe9106ce45951e8bf44b381f376d67ddf58d1d31
+          test "$(git hash-object tools/gt_terrain_alpha_sampler/test_audit.py)" = 19dca913b8f9ce71fdb9c06537ccfa20227dacc5
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-sentinel-actual-47014996144.json)" = fdfb2902e13e31c3bba4be1653cb4e718fb6939d
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-counted-payload-actual-46934236827.json)" = 7120030ff06e8155d6c004029d7b5c941b5ba3bd
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-import-actual-47017863596.json)" = 3e589de8cb2605d344caea7dbcc282977cb4d867
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/diagnose.py)" = 11814957b03f19e3027992ca884ac3170287295d
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/test_diagnose.py)" = 96485c52424c22fe350e03a5b0cfe4905f110fc4
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/audit.py)" = 9a2b2e7b58d50fd38f43ce5fdb925d7fcfb682d1
+          test "$(git hash-object tools/gt_terrain_alpha_native_import/test_audit.py)" = 12e1149bf209746f7a89d636a1efdd0dfed6347d
+          test "$(git hash-object clients/GT/sessions/20261202-terrain-source/terrain-alpha-sampler-actual-47016318307.json)" = e0640d581f178d54371d4f4c9efaf9c1da746c75
+          test "$(git hash-object 'tools/gt_terrain_alpha_local_file_census/audit.py')" = 'f7cff53e5f3bc5c684c8c35f72fda02679460cc3'
+          test "$(git hash-object 'tools/gt_terrain_alpha_local_file_census/test_audit.py')" = '02b7be890f2c56a6a70cb1f8ad8b80fa7e974bc5'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-native-text-first-actual-47024317373.json')" = 'ae056a2eb74adebe96cbfc927998174cb90147ac'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-link-fixture-actual-47027052124.json')" = 'c156460a36890a0328e5cf1430a53479daf2769e'
+          test "$(git hash-object 'tools/gt_terrain_alpha_local_file_census/internal.py')" = 'd67e323d2740e33a6d5f6a4ba5511a101eae5313'
+          test "$(git hash-object 'tools/gt_terrain_alpha_local_file_census/test_internal.py')" = '28c314a73d9b68aa10e7a212099d3abf97da6753'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-local-file-census-actual-47028349830.json')" = 'c6ef5789f4b341d1f0c1bc6384caae14f27b79c7'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-broad-provider-census-actual-47029661088.json')" = '5ad4b529c40a66cc4327e0cd8d2c50b1b5ae36e7'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/audit.py')" = '700951ae2293f599a7a031431a5a82c2d90319c7'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/sequence.py')" = '59b977842317f91f8fd4eb4c86474fbac6de8b3d'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-alpha-internal-pointer-join-actual-47031145778.json')" = '7c6e02d88ee831c6b825cfc1ad07a665b16279fd'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-source-actual-47032139164.json')" = '9ad658181d599af8baefa7adaa6003e19d58e714'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-sequence-actual-47034517544.json')" = 'c9f63b543d83aedcb3b130598a2d8e3d356d38aa'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cache_route.py')" = '44a70c7be28af8a9c66387337c3cb75c4ae5f2d0'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_cache_route.py')" = '5c4cbd5325d43ba69e2032163219b9129cdf8bb7'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cache-route-actual-47035925282.json')" = 'a223fca75358dc64fe86f4f4f1433cb5b0a8ba99'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cache_decline.py')" = 'd1b62f3e446f53e18e1cbf667993064cab8b3043'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_cache_decline.py')" = '1a21d9ba96a701d82928e99b379bd8a06614cf4c'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cache-decline-actual-47037132203.json')" = 'ca52132ec993d6701356ec88975f7d41b74207eb'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/program_gap.py')" = '832c937b72675932617fba166dee84d99da92c49'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_program_gap.py')" = '1e2c0d4a41c38394a89d27db2a672a88f6369b4f'
+          test "$(git hash-object 'scripts/w1_recover_graphics_programs.py')" = 'fce7fe2ac6635f9e67e03ea4aa8ec7b462603352'
+          test "$(git hash-object 'scripts/w1_recover_depth_passes.py')" = '087d655e618abb9a8a8e773968af877dd413a0fb'
+          test "$(git hash-object 'scripts/b49_shaderlab_pass_contract.py')" = 'b54d0174622de7da0d454a451e63023778696bb5'
+          test "$(git hash-object 'scripts/verify_targeted_lfs_compute_sources.py')" = 'daeda62702b491780a1838a0f7af41461a62e795'
+          test "$(git hash-object 'scripts/probe_original_compute_containers.py')" = 'a80f85582732efe479981ea2efb8f634fa0a1bd3'
+          test "$(git hash-object 'scripts/run_original_dxbc_translation_probe.py')" = '8640f32ab2835b542f70fc7e583096db499ec127'
+          test "$(git hash-object 'scripts/w1_rebind_depth_resources.py')" = '8966ce3b0f59c61a42cdd27a507b6c57eb6b811c'
+          test "$(git hash-object 'scripts/mesh_source_files.py')" = 'edcdd489151faf5aaa9f5d953248c881e96dbe3b'
+          test "$(git hash-object 'scripts/probe_directx_shader_bridge.py')" = '558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69'
+          test "$(git hash-object 'scripts/gt_resource_register_contract.py')" = '04e0d8e6f89794247b6d4c0a8ebdd558b724f20a'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-program-gap-actual-47038329552.json')" = '160995d4d72af81e5e4daf4e7c07267c64db6df4'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/translation.py')" = '8010a8a21cb9b7f70e3ca8d8a3822fc167ad4d5d'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_translation.py')" = '4db23dbe7d1b57a2bd62bbdd537972e0ab7c29ea'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-translation-actual-47039620555.json')" = 'c27814dc3dee7d2cb0348d60a84be4dc8129caa5'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/wrappers.py')" = 'a4ea7efb06524bd8b2507fb3b06eaf3d3af268c9'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_wrappers.py')" = '118bbb82d37ce265ca4b55356acfca57f7f76862'
+          test "$(git hash-object 'scripts/gt_original_921_all_variants.py')" = '3ab23da40c1cfd8e77af5721e4bdd3d72fe749a9'
+          test "$(git hash-object 'scripts/gt_original_921_keyword_routes.py')" = '1672c7e9ad6698c2703d57dc30c760f4bd4a41af'
+          test "$(git hash-object 'scripts/gt_original_921_shaderlab.py')" = '33d08da56c3e11fb18f4ce511e8bfc17279edf67'
+          test "$(git hash-object 'scripts/t3_spirv_interface_name_drift.py')" = 'b52cae6d2c5a620a7069cac46f9bc8f0281a0291'
+          test "$(git hash-object 'scripts/a12_shader_parameter_decode.py')" = 'c057b630bfcab8d093ac77601b6e20d91215b20c'
+          test "$(git hash-object 'scripts/b25_foam_cb_namebridge.py')" = 'a21be69327a7a862de392b1a5aee53dcdd16d345'
+          test "$(git hash-object 'scripts/gt_original_921_cb_hlsl.py')" = '975bb92f79598b2c3179ee4fa301da1e29160e1f'
+          test "$(git hash-object 'scripts/gt_original_921_cb_layout.py')" = '61f668c59055f453f05334438aef3a0b5665010b'
+          test "$(git hash-object 'scripts/gt_original_921_resource_rebind.py')" = '53440b6e09f13c691bc4c5ade48cb27c87f6a027'
+          test "$(git hash-object 'scripts/gt_original_921_semantics.py')" = 'cfcfb698e0d5aca84dc622cd2d29b66ac2b767a4'
+          test "$(git hash-object 'scripts/gt_runtime_keyword_contract.py')" = '617a4ca349281a8e2ad99bf4f04364a028fb7c16'
+          test "$(git hash-object 'scripts/t3_particle108_source_propstate.py')" = '0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1'
+          test "$(git hash-object 'scripts/w1_depth_shaderlab.py')" = '10a6efbeea001607934973974182a3fe29a78429'
+          test "$(git hash-object 'scripts/b24_original_foam_stage_translation.py')" = '0f4a11a33908417e9428903266ee7baaca5c3c8d'
+          test "$(git hash-object 'scripts/t3_original_921_dxbc_semantic_join.py')" = '8a7b0178f4502d7c163a7c8a313e7f754cd68162'
+          test "$(git hash-object 'scripts/b45_blur_properties.py')" = 'f7cdff96cb3577ff6946e88ff71085289fa13395'
+          test "$(git hash-object 'scripts/t3_original_particle_shader_state.py')" = 'b5a5b7d28580393daeac36576d7f0ad56048c78c'
+          test "$(git hash-object 'scripts/a12_probe_original_blur_passes.py')" = '62a850c1f71e5aba12461ad64ec8027dd9987c1a'
+          test "$(git hash-object 'scripts/t3_dxbc_signature_contract.py')" = '02f674907abdabac323472bce733f151befda9fe'
+          test "$(git hash-object 'scripts/probe_w2_fullgame_texture_colors.py')" = 'a0998a3c4a6f75f2b66245e88878057ee7326502'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrappers-actual-47040933087.json')" = 'd64ce0c35dee987e61d3e89b56512db72fd10b4f'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/wrapper_diagnose.py')" = '780ccc5c62c6b94351a8f5507220f3ecb1effd60'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_wrapper_diagnose.py')" = '107a7c9b6f3c386f57f6d55ba906dcc104b444f1'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrapper-diagnose-actual-47043154016.json')" = 'fc61b2df946c4d94e638ea8ace2eedca386d15ce'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/interface_probe.py')" = '36a5cb456a4b4d73257a7281a3e0dca769bd4a81'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_interface_probe.py')" = '0d8af222a9ae3b18bab2373a9fd7d8c4eedd59ea'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-interface-probe-actual-47044394035.json')" = 'd6cd68d30624320de34cb9384ccca926a2a00512'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cb_probe.py')" = 'aa20fcc6db91252a466124da307b6b642e62d4e2'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_cb_probe.py')" = '9db293476dd5e947683f69361d1061f57339e74f'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-probe-actual-47045545774.json')" = 'ce58fc171a5f66e7960d9afad68fba75095b135a'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cb_layout_probe.py')" = '34892653f439424a7236fc33f7f1d97854af800e'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_cb_layout_probe.py')" = '45d58ce91de8f7d010d28487d99c78855144f380'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cb-layout-probe-actual-47046828559.json')" = 'b76d3575d16fbe51af91b38145708fbc59450428'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/validator_stage_local.py')" = 'e9f30229c49bc751fcdbffae66ce9937536ee691'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_validator_stage_local.py')" = 'b4df3eaf2fe9ec1fac57e75ea05c5eabacf92311'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-validator-stage-local-actual-47048111448.json')" = 'eec2e9dda3e80485c428b3838dbba2e972f10af3'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/padding_pair.py')" = '66b85261d6b9c8ae2957de46d7b3888ebd9e4eb3'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_padding_pair.py')" = '108dd13ee599e4abcb5b229c6e5a04e07fa1ad19'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-pair-actual-47049349692.json')" = '98a849f977ee90c4806c269ea50cae1b22bfe375'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/padding_reflection.py')" = 'd5343ba15e32ecb327843da742aad9ca80f48662'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_padding_reflection.py')" = '16fa733d2778d9a2b5fcde35090eb0fe48474c79'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-padding-reflection-actual-47050652230.json')" = '1f5e3f6a70b14eb20e6f3ee2c21683aed9c888fa'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/final_retention.py')" = '3ed6b3f185cb0780348422130e2526c89721d4dc'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_final_retention.py')" = 'dbf2090c61b51a7c46e5af279b078eeacce60553'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-final-retention-actual-47051915108.json')" = '1c7500b7079be76c9e830cda280029c4024abd10'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/register_retention.py')" = '4357b2e0b6a2dd13f46a7074215a50a82f99fc7b'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_register_retention.py')" = '5b14285a9ca50f6cea59b7d7132f36902eb02555'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json')" = '76fc4dae168f824856b89c12f960ef0e37f75950'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/retained_interface.py')" = '300ee33605772e3f46f5dbecccb8d76db74d544b'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/test_retained_interface.py')" = 'c34dd7987eaa566be2b08b563375bb457bb5d918'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cleanup_phase.py')" = 'a5a063644032ad06833f2616ebcfaff1d0881fac'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/retained-interface-cleanup-phase-probe.py')" = 'e018e28c69db6a76e8f4b0c89e52fa107d5b66ff'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-retained-interface-actual-47054545373.json')" = '3dbbdd3be38b4617a5974566f5009a707ea77458'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cleanup_maps.py')" = '9a5d10ce91c3aef671b49f8bf1401f1363f2a465'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-phase-actual-47057160016.json')" = 'e0afdb8901d0d55701d253e4e8504848bd870cf2'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cleanup_input_use.py')" = '763ed58f18eb21dbb2d0f8c10a4f326f362e22c1'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-maps-actual-47058402342.json')" = '635a454bab7d0120cf33023f128f1eceb45ed7ad'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cleanup_load_consumers.py')" = '59f92b0f1bf68f9a35c3225bd38ca03dda65f54d'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-input-use-actual-47059945576.json')" = 'e873a2f248195608ebf0ca5e47a17dfae99a87af'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/cleanup_local_promotion.py')" = '6bf209971bc2a1cfa6cbc5c6e074060c957403b7'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-load-consumers-actual-47061395662.json')" = '6701a3b8c11eb791871596764b2d0d1179f1e1c7'
+          test "$(git hash-object 'tools/gt_terrain_preload_shaders/post_promotion_maps.py')" = '96d00d1897e8559b65a5a6271a77e2454381b273'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py')" = 'ffb611d3b7edb9b4f123a24c1043d220cfa8fe42'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-cleanup-local-promotion-actual-47062812286.json')" = '26209fdaa3bd21b99c17b5ad82153875ff09938c'
+          echo 'GT_TERRAIN_POST_PROMOTION_MAPS_CODE_PINS=199'
+          mkdir "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-private" "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-safe"
+          python3 -m venv "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-python"
+          py="$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-python/bin/python"
+          "$py" -m pip install --disable-pip-version-check UnityPy==1.23.0 PyYAML==6.0.3
+          "$py" -B -m unittest discover -s tools/gt_terrain_layer_same_export -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_layer_remaining -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_descriptors -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_export -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_payload -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_counted_payload -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_sampler -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_native_import -p 'test_audit.py' -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_native_import -p 'test_diagnose.py' -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_local_file_census -p test_audit.py -v
+          "$py" -B -m unittest discover -s tools/gt_terrain_alpha_local_file_census -p test_internal.py -v
+          "$py" -B -c 'from tools.gt_terrain_alpha_local_file_census.internal import retained; retained(); print("GT_TERRAIN_INTERNAL_JOIN_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_cache_route.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.cache_route import retained; retained(); print("GT_TERRAIN_CACHE_ROUTE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_cache_decline.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.cache_decline import retained; retained(); print("GT_TERRAIN_CACHE_DECLINE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_program_gap.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.program_gap import retained; retained(); print("GT_TERRAIN_PROGRAM_GAP_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_translation.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.translation import retained; retained(); print("GT_TERRAIN_TRANSLATION_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_wrappers.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.wrappers import retained; retained(); print("GT_TERRAIN_WRAPPER_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_wrapper_diagnose.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.wrapper_diagnose import retained; retained(); print("GT_TERRAIN_WRAPPER_DIAGNOSE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_interface_probe.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.interface_probe import retained; retained(); print("GT_TERRAIN_INTERFACE_PROBE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_cb_probe.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.cb_probe import retained; retained(); print("GT_TERRAIN_CB_PROBE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_cb_layout_probe.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.cb_layout_probe import retained; retained(); print("GT_TERRAIN_CB_LAYOUT_PROBE_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_validator_stage_local.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.validator_stage_local import retained; retained(); print("GT_TERRAIN_VALIDATOR_STAGE_LOCAL_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_padding_pair.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.padding_pair import retained; retained(); print("GT_TERRAIN_PADDING_PAIR_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_padding_reflection.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.padding_reflection import retained; retained(); print("GT_TERRAIN_PADDING_REFLECTION_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_final_retention.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.final_retention import retained; retained(); print("GT_TERRAIN_FINAL_RETENTION_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_register_retention.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.register_retention import retained; retained(); print("GT_TERRAIN_REGISTER_RETENTION_RETAINED_PASS")'
+          "$py" -B -m unittest discover -s tools/gt_terrain_preload_shaders -p test_retained_interface.py -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders.retained_interface import retained; retained(); print("GT_TERRAIN_RETAINED_INTERFACE_RETAINED_PASS")'
+          "$py" -B -c 'from tools.gt_terrain_alpha_local_file_census import audit as c; from tools.gt_terrain_alpha_native_import import audit as a; c.retained(a); print("GT_ALPHA_WHOLE_FILE_RETAINED_PASS")'
+          "$py" -B clients/GT/sessions/20261202-terrain-source/retained-interface-cleanup-phase-probe.py -v
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.cleanup_phase.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import cleanup_phase as p, retained_interface as r; p.retained(r); print("GT_TERRAIN_CLEANUP_PHASE_RETAINED_PASS")'
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.cleanup_maps.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import cleanup_maps as m, cleanup_phase as p, retained_interface as r; m.retained(p,r); print("GT_TERRAIN_CLEANUP_MAPS_RETAINED_PASS")'
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.cleanup_input_use.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import cleanup_input_use as u, cleanup_maps as m, cleanup_phase as p, retained_interface as r; u.retained(m,p,r); print("GT_TERRAIN_CLEANUP_INPUT_USE_RETAINED_PASS")'
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.cleanup_load_consumers.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import cleanup_load_consumers as l, cleanup_input_use as u, cleanup_maps as m, cleanup_phase as p, retained_interface as r; l.retained(u,m,p,r); print("GT_TERRAIN_CLEANUP_LOAD_CONSUMERS_RETAINED_PASS")'
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.cleanup_local_promotion.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import cleanup_local_promotion as a, cleanup_load_consumers as l, cleanup_input_use as u, cleanup_maps as m, cleanup_phase as p, retained_interface as r; a.retained(l,u,m,p,r); print("GT_TERRAIN_CLEANUP_LOCAL_PROMOTION_RETAINED_PASS")'
+          "$py" -B clients/GT/sessions/20261202-terrain-source/local-promotion-map-observer.py -v
+          "$py" -B -m unittest tools.gt_terrain_preload_shaders.post_promotion_maps.Controls -v
+          "$py" -B -c 'from tools.gt_terrain_preload_shaders import post_promotion_maps as m, cleanup_local_promotion as a, cleanup_load_consumers as l, cleanup_input_use as u, cleanup_maps as c, cleanup_phase as p, retained_interface as r; m.retained(a,l,u,c,p,r); print("GT_TERRAIN_POST_PROMOTION_MAPS_RETAINED_PASS")'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Install official bounded CPU translation tools before source checkout
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e .gt-terrain-preload-shader-post-promotion-maps
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          command -v vkd3d-compiler spirv-val spirv-dis spirv-cross glslangValidator >/dev/null
+      - name: Read only the single authenticated original shader provider
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-terrain-preload-shader-post-promotion-maps
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/sharedassets1.assets
+      - name: Observe exact pre/post maps of unchanged guarded promotion trial
+        run: |
+          set -euo pipefail
+          test "$(git -C .gt-terrain-preload-shader-post-promotion-maps rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C .gt-terrain-preload-shader-post-promotion-maps hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          timeout 2400s "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-python/bin/python" -B -m tools.gt_terrain_preload_shaders.post_promotion_maps --source .gt-terrain-preload-shader-post-promotion-maps --report "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-safe/diagnose.json"
+      - name: Upload only fixed state and count aggregates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-terrain-preload-shader-post-promotion-maps-aggregate
+          path: ${{ runner.temp }}/gt-terrain-preload-shader-post-promotion-maps-safe/diagnose.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Clean only disposable read-only source checkout
+        if: always()
+        run: |
+          if test -d .gt-terrain-preload-shader-post-promotion-maps/.git; then rm -rf .gt-terrain-preload-shader-post-promotion-maps; fi
+          if test -d "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-private"; then rm -rf "$RUNNER_TEMP/gt-terrain-preload-shader-post-promotion-maps-private"; fi
