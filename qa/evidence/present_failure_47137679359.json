@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run": 47137679359,
+  "commit": "2a94bacabd73e43dec1f331a9bb35f9b1640d5c2",
+  "conclusion": "failure",
+  "scope": "authored Android Vulkan WSI first presentation test",
+  "backends": {
+    "lavapipe": {
+      "job": 144364178051,
+      "artifact": {
+        "id": 15738164429,
+        "bytes": 43033,
+        "digest": "sha256:77bb70005ea37e38fe8eb7906350ef0a007a3f2c3e7affc7fc71fb0d5ac68312"
+      },
+      "capture_pass_frames": [],
+      "failed_capture_frame": 0,
+      "phase": "presentation",
+      "exit": 1
+    },
+    "swiftshader": {
+      "job": 144364178500,
+      "artifact": {
+        "id": 15738114374,
+        "bytes": 43849,
+        "digest": "sha256:cf496442e23d7d26b506cfc76b23dd2b3306a3a35028356c16a83fcc2c08029f"
+      },
+      "capture_pass_frames": [
+        0,
+        1
+      ],
+      "failed_capture_frame": 2,
+      "phase": "presentation",
+      "exit": 1
+    }
+  },
+  "audit": {
+    "apk_build_install_launch_pass_both": true,
+    "native_markers_not_yet_independently_read": true,
+    "screenshot_archives_not_yet_independently_opened": true,
+    "game": false,
+    "production_admission": false,
+    "smoke_run": 47137679390,
+    "smoke_conclusion": "success"
+  }
+}
