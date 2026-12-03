@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_ORIGINAL_SELECTOR_CENSUS",
+  "base_head": "a4eb5dbd6dfe9b7a50fe9a8ce461b675ca8993a2",
+  "prior_actual_run": 47218396285,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/selected-directive-editor-actual-47218396285.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-original-selector-census.yml",
+  "workflow_blob": "28ecb6a568aa3805644030344e2586685279f3de",
+  "scanner_blob": "f8b30bed143a1ef8d7b5321a8d6b09104ba5f879",
+  "test_blob": "280114638b58d0cffab72c029b9e67638935bfe5",
+  "planned_pins": 9,
+  "planned_controls": 19,
+  "planned_objects": 8,
+  "planned_entries": 22,
+  "planned_repeated_groups": 4,
+  "planned_repeated_entries": 12,
+  "scope": "CPU-only authenticated original typed object partition and repeated same-name pairwise comparison of variantMap key, kernel-level metadata, nonbinary program metadata, workgroup and binary digest. Fixed counts only, distinguish lexical keyword-field presence from runtime semantics. Preserve source order and conflict groups; no assembly or runtime selection based solely on names.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

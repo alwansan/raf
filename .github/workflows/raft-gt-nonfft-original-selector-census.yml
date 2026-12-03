@@ -1,0 +1,115 @@
+name: GT G4 nonFFT original object selector census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-nonfft-original-selector-census.yml
+permissions:
+  contents: read
+jobs:
+  original-selector-census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /tests/test_gt_compute_typed_program_census.py
+            /scripts/gt_nonfft_original_selector_census.py
+            /tests/test_gt_nonfft_original_selector_census.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/selected-directive-editor-actual-47218396285.json
+      - name: Verify exact authored files and source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object tests/test_gt_compute_typed_program_census.py)" = 0edc4077b1623a451b69b4728cdcc8c54487b187
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          python3 -m unittest discover -s tests -p test_gt_compute_typed_program_census.py -v
+          test "$(git hash-object scripts/gt_nonfft_original_selector_census.py)" = f8b30bed143a1ef8d7b5321a8d6b09104ba5f879
+          test "$(git hash-object tests/test_gt_nonfft_original_selector_census.py)" = 280114638b58d0cffab72c029b9e67638935bfe5
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/selected-directive-editor-actual-47218396285.json)" = 95da8f7f7b45f539ff609650136858bd0d154d33
+          python3 -m unittest discover -s tests -p test_gt_nonfft_original_selector_census.py -v
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+      - name: Obtain the exact three original compute owners (not full graphics)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-compute-census-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+      - name: Verify original object identities and compare repeated kernel selector metadata
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-compute-census"
+          mkdir "$p" "$p/safe"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-compute-census-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_nonfft_original_selector_census "$p/source/Raft/Raft_Data" "clients/GT/sessions/20261203-nonfft-compute-translation/selected-directive-editor-actual-47218396285.json" "$p/safe/result.json"
+      - name: Check exact aggregate population and retain no identifiers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-compute-census/safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_NONFFT_ORIGINAL_SELECTOR_CENSUS"
+          assert [r[k] for k in ("source_owners","original_objects","original_entries","nonfft_objects","nonfft_entries","unique_entries","repeated_entries","repeated_groups")]==[3,9,42,8,22,10,12,4]
+          assert r["object_counts"]==[4,3,1] and r["entry_counts"]==[4,6,12]
+          h=r["repeated_group_size_histogram"]
+          assert len(h)==11 and sum(h)==4 and sum(i*n for i,n in enumerate(h,2))==12
+          n=r["pair_count"]
+          assert n==sum(i*(i-1)//2*v for i,v in enumerate(h,2))
+          assert 0<=r["noncontiguous_repeated_groups"]<=4
+          d=r["pair_difference_counts"];m=r["selector_mask_counts"]
+          assert len(d)==5 and all(0<=x<=n for x in d)
+          assert len(m)==4 and sum(m)==n and all(x>=0 for x in m)
+          assert d[:2]==[m[1]+m[3],m[2]+m[3]]
+          assert [sum(x) for x in r["key_shapes_unique_repeated"]]==[10,12]
+          assert len(r["keyword_field_lexical_presence"])==4 and all(0<=x<=b for x,b in zip(r["keyword_field_lexical_presence"],[8,8,22,22]))
+          assert r["source_rehash_verified"] is True
+          assert all(r[k] is False for k in ("runtime_keyword_semantics_verified","original_runtime_indices_verified","multi_entry_object_assembly_verified","original_resource_bindings_verified","dispatch_executed","production","unity","device","XAPK"))
+          print("GT_NONFFT_ORIGINAL_SELECTOR_PARTITIONS_PASS")
+          PY
+      - name: Scrub all original files
+        if: always()
+        run: |
+          rm -rf -- gt-compute-census-zip2 "$RUNNER_TEMP/gt-compute-census/source"
+          rm -f -- "$RUNNER_TEMP/gt-compute-census/stage.log" "$RUNNER_TEMP/gt-compute-census/stage.json"
+      - name: Retain fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-nonfft-original-selector-census-aggregate
+          path: ${{ runner.temp }}/gt-compute-census/safe/result.json
+          if-no-files-found: error
+          retention-days: 14

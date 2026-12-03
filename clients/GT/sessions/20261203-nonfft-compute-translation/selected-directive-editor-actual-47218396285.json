@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_SELECTED_DIRECTIVE_EDITOR",
+  "actual_run": 47218396285,
+  "actual_job": 144653836989,
+  "actual_head": "a4eb5dbd6dfe9b7a50fe9a8ce461b675ca8993a2",
+  "plan_run": 47218397124,
+  "runner_run": 47218396006,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 79,
+  "controls_passed": 144,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15780332647,
+    "bytes": 767,
+    "digest": "sha256:934873f12162be13e9bc55f5a77e99086cd13d77263b9aeb7effd20bd167f304"
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_compiler_backend_verified": false,
+    "admitted": 22,
+    "all22_exact": true,
+    "compiler_flag_entries": [
+      0,
+      14
+    ],
+    "device": false,
+    "directive_only_selected": 2,
+    "dispatch_executed": false,
+    "entry_outcomes": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        14
+      ]
+    ],
+    "findIndexZero": 22,
+    "flagAdmitted": 14,
+    "flagExact": 14,
+    "hasKernel": 22,
+    "imported": 22,
+    "importerMatches": 22,
+    "multi_entry_object_assembly_verified": false,
+    "offline_admitted_source_final_names_exact": 58,
+    "offline_image_signatures_exact": 80,
+    "offline_sampler_names_exact": 7,
+    "original_guid_installed": false,
+    "original_name_admissions": [
+      [
+        3,
+        0,
+        14
+      ],
+      [
+        12,
+        0,
+        44
+      ]
+    ],
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "repeatedAdmitted": 12,
+    "repeatedExact": 12,
+    "repeated_groups": 4,
+    "route0Admitted": 16,
+    "route0Exact": 16,
+    "route1Admitted": 5,
+    "route1Exact": 5,
+    "route2Admitted": 1,
+    "route2Exact": 1,
+    "routes": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        14,
+        4,
+        0
+      ]
+    ],
+    "semantic_or_numeric_parity": false,
+    "sourceUnchanged": 22,
+    "source_rehash_verified": true,
+    "source_rehash_verified_after_editor": true,
+    "source_sampler_names": [
+      3,
+      4
+    ],
+    "status": "COMPLETE_NONFFT_SELECTED_DIRECTIVE_EDITOR",
+    "uniqueAdmitted": 10,
+    "uniqueExact": 10,
+    "unique_repeated": [
+      10,
+      12
+    ],
+    "unity": true,
+    "unity_compiled_image_or_capability_verified": false,
+    "unmodified_entries": 20,
+    "vulkan_editor_control_pass": true,
+    "workgroupExact": 22,
+    "workgroupReturned": 22
+  },
+  "interpretation": "All 22 individually reconstructed Vulkan editor candidates import, HasKernel, index zero, and exact workgroup. Two directive edits; 20 original candidate hashes unchanged. Four repeated-name groups remain separate. No actual compiler backend, Unity binary format, object assembly, original resource binding or runtime selection, dispatch, semantic parity, production or Android proof."
+}
