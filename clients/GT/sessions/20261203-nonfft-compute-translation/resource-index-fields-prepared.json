@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_RESOURCE_INDEX_FIELD_CENSUS",
+  "base_head": "04c9b24c3da374ae4a21ea8a5360d07777f17d11",
+  "prior_actual_run": 47161384047,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-resource-index-fields.yml",
+  "workflow_blob": "f3a5c92a2da7f7819aefaa51425ace93bfbd99e1",
+  "scanner_blob": "0a07f39920d2eae0b383d28d36c95c28b389c612",
+  "test_blob": "45a9aef1280645535e1b934ba5b73e7e5433fbe6",
+  "planned_pins": 15,
+  "planned_controls": 23,
+  "planned_new_controls": 6,
+  "planned_entries": 22,
+  "planned_resource_rows": 73,
+  "scope": "Independent source-only DXBC RDEF chunk presence and fixed allowlist typed index/count field evidence, exact 73 occurrences in five resource fields across 22 authenticated nonFFT entries; distinguish absent, bounded integer, -1, noninteger, and other integer. No values or original names disclosed, no RDEF table parsing, no register mapping inference, no translation replay, no mutation or dispatch.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_TYPED_RESOURCE_NAME_CENSUS",
+  "actual_run": 47161384047,
+  "actual_job": 144449500511,
+  "actual_head": "04c9b24c3da374ae4a21ea8a5360d07777f17d11",
+  "plan_run": 47161383912,
+  "runner_run": 47161384021,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 12,
+  "controls_passed": 17,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15752683508,
+    "bytes": 619
+  },
+  "observed": {
+    "XAPK": false,
+    "cohort_entries": [
+      4,
+      18
+    ],
+    "device": false,
+    "fft_entries_not_replayed": 20,
+    "name_category_counts": [
+      [
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "name_category_order": [
+      "not_identifier",
+      "absent",
+      "hlsl_token_only",
+      "direct_reflection_only",
+      "roundtrip_reflection_only",
+      "both_reflections_no_token",
+      "both_reflections_and_token",
+      "duplicate_reflection_name"
+    ],
+    "nonfft_entries": 22,
+    "nonfft_objects": 8,
+    "original_objects": 9,
+    "original_resource_bindings_verified": false,
+    "production": false,
+    "resource_field_order": [
+      "cbs",
+      "inBuffers",
+      "textures",
+      "outBuffers",
+      "builtinSamplers"
+    ],
+    "resource_register_mapping_verified": false,
+    "semantic_or_numeric_parity": false,
+    "source_bytes": 236709884,
+    "source_owners": 3,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_TYPED_RESOURCE_NAME_CENSUS",
+    "structural_roundtrip_match": 22,
+    "supported_field_entries": [
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        18,
+        18,
+        18,
+        18,
+        18
+      ]
+    ],
+    "unity": false
+  },
+  "interpretation": "73 typed resource-name occurrences: 15 not identifiers, 58 absent, zero exact name matches. Structural translation is not binding equivalence. No claim of a compiler fix."
+}
