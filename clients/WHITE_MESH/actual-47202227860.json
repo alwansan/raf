@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "run": 47202227860,
+  "job": 144596689028,
+  "head": "d6f017c1e0558bb21ba368105b640322e8282b5f",
+  "conclusion": "success",
+  "evidence": "official job steps, aggregate log, artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15773243211,
+    "digest": "sha256:a9734e167a4174bafdb95fc117c3df72941f019c1394bdce6934516db6d72c84",
+    "bytes": 3058
+  },
+  "selection_controls_passed": 39,
+  "verify": {
+    "XAPK": false,
+    "additional_array_meta_targets": 1,
+    "additional_serialized_bytes": 543340439,
+    "additional_serialized_owners": 69,
+    "after": {
+      "accepted_external_slots": 2121,
+      "rejected_predicates": {},
+      "rejected_slot_classes": {},
+      "rejected_slots": 0,
+      "rejected_target_classes": {},
+      "rejected_targets": 0,
+      "rejected_trace_categories": {},
+      "scanned_materials": 731,
+      "scanned_texture_slots": 4263
+    },
+    "all_non_target_bytes_and_modes_unchanged": true,
+    "all_selected_serialized_owner_census_complete": true,
+    "all_selected_serialized_owners_authenticated": true,
+    "android_device": false,
+    "baseline_563_source_slots_verified": true,
+    "before": {
+      "accepted_external_slots": 2097,
+      "rejected_predicates": {
+        "type_rejected": 5
+      },
+      "rejected_slot_classes": {
+        "187": 24
+      },
+      "rejected_slots": 24,
+      "rejected_target_classes": {
+        "187": 5
+      },
+      "rejected_targets": 5,
+      "rejected_trace_categories": {
+        "exportable_other_texture": 5
+      },
+      "scanned_materials": 731,
+      "scanned_texture_slots": 4263
+    },
+    "candidate_results": {
+      "source_exact_inline_meta_only": 1,
+      "source_exact_meta_only": 4
+    },
+    "candidate_slots": {
+      "source_exact_inline_meta_only": 20,
+      "source_exact_meta_only": 4
+    },
+    "changed_meta_files": 5,
+    "distinct_locally_active_scene_or_template_materials": 114,
+    "distinct_materials_in_any_selected_renderer": 122,
+    "eligible_array_meta_targets": 5,
+    "exact_export_rollback": true,
+    "exact_original_563_source_slots_after": true,
+    "exact_rejection_delta": true,
+    "full_b46_after_pass": true,
+    "full_b46_before_failure": "reference_target_not_verified_texture",
+    "full_b46_material_files": 731,
+    "full_b46_resolved_texture_refs": 2121,
+    "full_b46_texture_slots": 4263,
+    "full_export_meta_repair_verified": true,
+    "guard_relaxed": false,
+    "inline_20_source_slots_after": true,
+    "inline_exact_consumer_slots": 20,
+    "inline_existing_png_source_top_layers_exact": 2,
+    "inline_expected_bc3_bytes": 2796256,
+    "inline_export_contains_all_source_cells": true,
+    "inline_export_png_height": 2048,
+    "inline_export_png_width": 1024,
+    "inline_independent_source_top_layers": 2,
+    "inline_meta_targets_admitted": 1,
+    "inline_source_bytes": 2796256,
+    "inline_source_decoder_orientation_candidates": 1,
+    "inline_source_depth": 2,
+    "inline_source_format_enum": 100,
+    "inline_source_height": 1024,
+    "inline_source_layout_unambiguous": true,
+    "inline_source_mip_count": 11,
+    "inline_source_slice_major_consistent": true,
+    "inline_source_width": 1024,
+    "new_stream_acquisition": false,
+    "no_new_rejected_targets": true,
+    "original_four_replayed": 4,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "complete",
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "private_stage_source_identity_verified": true,
+    "production": false,
+    "removed_rejected_slots": 24,
+    "removed_rejected_targets": 5,
+    "resource_template_activity_is_not_runtime_activity": true,
+    "resource_templates": {
+      "bounded_trace_counts": {
+        "active_mesh_renderer_in_bounded_trace": 196
+      },
+      "counts": {
+        "active_matching_material_slots": 388,
+        "active_multi_material_renderers": 63,
+        "matching_material_slots": 398,
+        "matching_renderers": 343,
+        "scanned_renderers": 2793,
+        "serialized_owners_scanned": 42,
+        "single_material_mesh_with_source_linked_shader": 194
+      },
+      "distinct_locally_active_materials": 112,
+      "distinct_locally_active_mesh_materials": 98,
+      "distinct_locally_active_meshes": 223,
+      "distinct_locally_active_source_shader_linked_materials": 101,
+      "distinct_matching_materials": 114,
+      "locally_active_matching_renderer_classes": {
+        "MeshRenderer": 196,
+        "ParticleSystemRenderer": 47,
+        "SkinnedMeshRenderer": 90
+      },
+      "locally_active_matching_serialized_owners": 2,
+      "locally_active_mesh_link_counts": {
+        "mesh_link_resolved": 286,
+        "mesh_serialized_owner_authenticated": 286,
+        "not_mesh_renderer_type": 47
+      },
+      "locally_active_shader_link_slot_counts": {
+        "export_shader_builtin": 16,
+        "source_linked_export_shader": 372
+      },
+      "matching_activity": {
+        "active": 333,
+        "hierarchy_inactive": 10
+      },
+      "matching_renderer_classes": {
+        "MeshRenderer": 201,
+        "ParticleSystemRenderer": 47,
+        "SkinnedMeshRenderer": 95
+      },
+      "matching_serialized_owners": 2,
+      "renderer_classes": {
+        "LineRenderer": 1,
+        "MeshRenderer": 2094,
+        "ParticleSystemRenderer": 454,
+        "SkinnedMeshRenderer": 241,
+        "TrailRenderer": 3
+      }
+    },
+    "reused_original_owners": 13,
+    "scene_or_template_activation_performed": false,
+    "scenes": {
+      "bounded_trace_counts": {
+        "active_mesh_renderer_outside_bounded_trace": 723
+      },
+      "counts": {
+        "active_matching_material_slots": 1271,
+        "active_multi_material_renderers": 391,
+        "matching_material_slots": 2175,
+        "matching_renderers": 2006,
+        "scanned_renderers": 176254,
+        "serialized_owners_scanned": 40,
+        "single_material_mesh_with_source_linked_shader": 549
+      },
+      "distinct_locally_active_materials": 10,
+      "distinct_locally_active_mesh_materials": 3,
+      "distinct_locally_active_meshes": 14,
+      "distinct_locally_active_source_shader_linked_materials": 8,
+      "distinct_matching_materials": 28,
+      "locally_active_matching_renderer_classes": {
+        "MeshRenderer": 723,
+        "ParticleSystemRenderer": 391
+      },
+      "locally_active_matching_serialized_owners": 26,
+      "locally_active_mesh_link_counts": {
+        "mesh_link_resolved": 723,
+        "mesh_serialized_owner_authenticated": 723,
+        "not_mesh_renderer_type": 391
+      },
+      "locally_active_shader_link_slot_counts": {
+        "export_shader_builtin": 225,
+        "source_linked_export_shader": 1046
+      },
+      "matching_activity": {
+        "active": 1114,
+        "hierarchy_inactive": 741,
+        "renderer_disabled": 151
+      },
+      "matching_renderer_classes": {
+        "MeshRenderer": 1588,
+        "ParticleSystemRenderer": 418
+      },
+      "matching_serialized_owners": 28,
+      "renderer_classes": {
+        "BillboardRenderer": 65,
+        "LineRenderer": 17,
+        "MeshRenderer": 174338,
+        "ParticleSystemRenderer": 1687,
+        "SkinnedMeshRenderer": 122,
+        "SpriteRenderer": 25
+      }
+    },
+    "shader_link_reason_material_counts": {
+      "export_shader_builtin": 14,
+      "source_linked_export_shader": 178
+    },
+    "shader_link_reason_slot_counts": {
+      "export_shader_builtin": 41,
+      "source_linked_export_shader": 542
+    },
+    "shader_link_unproved_materials": 14,
+    "shader_link_unproved_slots": 41,
+    "six_scene_prior_replay_exact": true,
+    "source_bytes_reverified": true,
+    "source_slot_uv_proven": 583,
+    "source_top_layers_exact": 30,
+    "source_top_pixel_coordinates": 31457280,
+    "staged_exact_material_slots": 583,
+    "staged_material_files": 192,
+    "staged_material_objects": 192,
+    "staged_material_shader_bytes": 499037,
+    "staged_materials_with_source_proven_export_shader": 178,
+    "staged_original_array_layers": 30,
+    "staged_original_arrays": 5,
+    "staged_original_texture2d": 283,
+    "staged_png_meta_bytes": 261303216,
+    "staged_source_proven_shader_files": 12,
+    "status": "OBSERVED_WM01_ALL_SCENE_AND_RESOURCE_RENDERER_CENSUS",
+    "unity_executed": false
+  },
+  "cleanup_success": true,
+  "additive_controls": {
+    "run": 47202227845,
+    "job": 144596688882,
+    "tests_passed": 8,
+    "conclusion": "success"
+  }
+}

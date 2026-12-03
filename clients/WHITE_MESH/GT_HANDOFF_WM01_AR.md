@@ -25,3 +25,6 @@
 
 ## تحديد عائق المسار البصري
 [47200226319](https://github.com/alwansan/raf/actions/runs/47200226319) SUCCESS census، [إيصال](actual-47200226319.json): 677 MeshRenderer ضمن ستة مشاهد، 672 inactive hierarchy +5 disabled، 0 active/candidate/geometry probes؛ الـ41 slot غير مثبتة shader تعود لـ14 Material builtin. لا تفعّل المجسمات المعطلة اصطناعياً على أنها gameplay. جولة لاحقة توسع source-only إلى 40 مشهداً و42 resource owners، وتفصل local template activity عن runtime.
+
+## نتيجة المشاهد الأصلية الموسعة
+[47202227860](https://github.com/alwansan/raf/actions/runs/47202227860) SUCCESS، [إيصال](actual-47202227860.json): 40/40 scenes +42/42 resource owners، 723 source-active MeshRenderer و391 source-active ParticleSystemRenderer، 549 single-material source-linked meshes. 194 source-linked locally active template meshes منفصلة. المرحلة التالية real scene C export؛ لا claim رسم/Android runtime أو أن shader source-link يعني native program.
