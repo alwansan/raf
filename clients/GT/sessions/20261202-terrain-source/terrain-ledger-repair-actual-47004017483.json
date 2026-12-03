@@ -1,0 +1,30 @@
+{
+  "status": "PASS_BOUNDED_LEDGER_REVALIDATION",
+  "head": "e12f18cd19931c3c68b625a38263ad3914c608e3",
+  "run": 47004017483,
+  "job": 143904080802,
+  "conclusion": "success",
+  "controls_passed": 11,
+  "guard_code_blob": "7955735a4d5ae3b068d33366f7672e87a02686d7",
+  "max_document_bytes": 262144,
+  "live_plan_bytes": 236318,
+  "live_state_bytes": 226102,
+  "archived_shared_rows": 28,
+  "archive_blob": "3f1d525c81cdb9a0189303d361927a2e685eeed3",
+  "observed": {
+    "device_proof_workstreams": 0,
+    "milestones": 6,
+    "native_build_latest_result_unverified": true,
+    "original_source_sha_pinned": true,
+    "owner_device_water_error_count": 42229,
+    "remaining_postvendor_dummy_material_docs": 770,
+    "source_owner_count": 82,
+    "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+    "workstreams": 12
+  },
+  "original_source_read": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

@@ -17,3 +17,5 @@ Plan Guard 46595241147 on 8a2335a0 completed successfully after the seven-row mi
 2026-12-02: Plan Guard 46935376948 PASS on f54d12a0, 11/11 tests, unchanged guard and 256 KiB bound; archived values retained. Receipt `../sessions/20261202-terrain-source/terrain-ledger-repair-actual-46935376948.json`.
 
 2026-12-03: Plan Guard 47002579091 failed before tests at unchanged 256 KiB plan bound (262213 bytes). Archived 28 identical superseded TOP-route/terrain detail checkpoint rows to `ledger/20261203-common-01.json` blob `3f1d525c81cdb9a0189303d361927a2e685eeed3`; exact logical per-key value roundtrip verified against `51de9451a1024ad3905f74ec2c70c3c4d8d27372` before adding the new actual checkpoint. Live plan/state 262213/251949 -> 236318/226102 bytes. Existing manifests, guard code and limit unchanged; no evidence removed. Current actual 47002579292 retained, new guard result pending.
+
+2026-12-03: Plan Guard 47004017483/job143904080802 PASS11/11 on e12f18cd after exact 28-row archive migration. Original bound, guard code, manifests and acceptance rules unchanged. Receipt `../sessions/20261202-terrain-source/terrain-ledger-repair-actual-47004017483.json`.

@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_SYNTHETIC_UNITY_TERRAINDATA_LINK_ABA",
+  "starting_head": "e12f18cd19931c3c68b625a38263ad3914c608e3",
+  "plan_guard": {
+    "run": 47004017483,
+    "job": 143904080802,
+    "conclusion": "success",
+    "controls_passed": 11,
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-ledger-repair-actual-47004017483.json"
+  },
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-link-unity-fixture.yml",
+    "blob": "f1bdf479e15ab7fd6bae8662ad627f6578405f7a",
+    "retained_unity_route": "6a0b2069dc0a6a24e1862f7a6591e9fca56ce281",
+    "authored_pins": 8,
+    "source_free_validator_tests": 8
+  },
+  "fixture": {
+    "terrain_documents": 1,
+    "synthetic_png_textures": 2,
+    "selected_native_textures": 1,
+    "prototype_rows": 2,
+    "preload_rows": 2,
+    "expected_links_per_phase": 4,
+    "exact_type_tokens": 2,
+    "native_bc3_bytes": 112,
+    "native_mips": 4
+  },
+  "decision": "Observe actual Unity SerializedObject paths, public detailPrototypes identity, direct preload object references, PNG/NativeFormatImporter GUID and local ID, exact two authored token changes and rollback on disposable synthetic TerrainData. Reuse licensed editor image/private output guard and same concurrency unchanged; no game input or scene/player build. Author preload only on the synthetic fixture. If API path/import fails, record fixed phase, not guessed original patch.",
+  "limitations": "C# and validation controls not yet executed; actual original terrain import remains unobserved. Fixture cannot certify original links, rendering or production. Private logs cleaned, fixed aggregate output only.",
+  "original_source_read": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

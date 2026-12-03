@@ -1,0 +1,208 @@
+name: GT G1-G2 synthetic TerrainData texture links Unity A-B-A (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-detail-link-unity-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  detail-terrain-link-fixture:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 110
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only authored fixture and aggregate receipts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/TerrainLinkObserver.cs
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/MipImportValidation.cs
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/validate.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/test_validate.py
+            /clients/GT/sessions/20261202-terrain-source/terrain-ledger-repair-actual-47004017483.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-order-actual-47002579292.json
+            /clients/GT/sessions/20261202-terrain-source/terrain-detail-native-terrain-link-aba-next-scope.json
+            /tools/gt_top_engine_mip_import/private-editor.sh
+      - name: Verify authored pins and source-free receipt controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e ar-host && test ! -e .gt-detail-ordinary
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/TerrainLinkObserver.cs')" = '90a8f6ca3c6d2bb6e0d26aba1f3eb72302df1867' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_1_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/MipImportValidation.cs')" = '4b86551ad07ac4a101f7df1be86fe2fffa31297f' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_2_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/validate.py')" = 'c1df6e82c37ee5d1a21ae27bd8b86158f72aa573' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_3_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/test_validate.py')" = '425a21b7760774c8d9702dfc206f5d297ba441f9' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_4_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-ledger-repair-actual-47004017483.json')" = '6c1a387b4848c9369a3014e7d8b4e38b20eb6be2' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_5_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-order-actual-47002579292.json')" = 'b3ff445adad3587f60961ad97e93bd603ec1c620' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_6_FAILED'; exit 1; }
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/terrain-detail-native-terrain-link-aba-next-scope.json')" = '5ff1d7965f83711bb53d90508b803d8371168717' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_7_FAILED'; exit 1; }
+          test "$(git hash-object 'tools/gt_top_engine_mip_import/private-editor.sh')" = '445200bdb79aa8f2c7c43e9416b386e4263e0e88' || { echo 'GT_TERRAIN_LINK_FIXTURE_PIN_8_FAILED'; exit 1; }
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-ledger-repair-actual-47004017483.json').read_text())
+          p=json.loads(Path('clients/GT/sessions/20261202-terrain-source/terrain-detail-preload-order-actual-47002579292.json').read_text())
+          assert r['run']==47004017483 and r['conclusion']=='success' and r['controls_passed']==11
+          assert p['run']==47002579292 and p['conclusion']=='success'
+          q=p['observed']['preload']
+          assert q['exact_type_tokens']==290 and q['equal_source_export_documents']==33
+          assert q['ordered_preload_rows']==196 and q['patch_applied_to_disk'] is False
+          print('GT_TERRAIN_LINK_RETAINED_SCOPE_PASS')
+          PY
+          python3 -B -m unittest discover -s 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/' -p 'test_validate.py' -v
+          echo 'GT_TERRAIN_LINK_FIXTURE_PINS=8'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Stage fresh authored-only editor project and private guard directory
+        id: mip_stage
+        run: |
+          set -euo pipefail
+          test ! -e gt-mip-import-project && test ! -e gt-mip-import-private && test ! -e Raft
+          mkdir -m 700 gt-mip-import-private
+          mkdir -p gt-mip-import-project/Assets/Editor gt-mip-import-project/Packages gt-mip-import-project/ProjectSettings
+          cp 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/TerrainLinkObserver.cs' 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/MipImportValidation.cs' gt-mip-import-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{}}' > gt-mip-import-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-mip-import-project/ProjectSettings/ProjectVersion.txt
+          cat > gt-mip-import-project/ProjectSettings/ProjectSettings.asset <<'YAML'
+          %YAML 1.1
+          %TAG !u! tag:unity3d.com,2011:
+          --- !u!129 &1
+          PlayerSettings:
+            m_ObjectHideFlags: 0
+            serializedVersion: 26
+            companyName: GTValidation
+            productName: GTDetailTerrainLinkFixture
+            m_ActiveColorSpace: 1
+          YAML
+          test ! -e gt-mip-import-project/Assets/GTLinkFixture
+      - name: Observe authored synthetic TerrainData pointer A/B/A
+        id: mip_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-mip-import-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Validate fixed synthetic phase counters and private guard
+        if: always() && steps.mip_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-mip-import-project gt-mip-import-private
+          python3 -B 'clients/GT/sessions/20261202-terrain-source/detail-terrain-link-unity-draft/validate.py' gt-mip-import-private "$GT_MIP_RUN_ID" "$UNITY_OUTCOME"
+      - name: Clean only disposable fixture directories
+        if: always()
+        run: |
+          sudo rm -rf gt-mip-import-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
