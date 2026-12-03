@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_JOINT_RECONSTRUCTION",
+  "base_head": "0547323ea92061f5c0970db00ad7a5ea688541bc",
+  "prior_actual_run": 47205973579,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/image-format-compiler-ab-actual-47205973579.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-joint-reconstruction.yml",
+  "workflow_blob": "299a895e53a2c37c6da364d4cbdc3f81941c90ec",
+  "scanner_blob": "bb23dfd5298392ce4410841021554b61974d9637",
+  "test_blob": "df9731edf0ae11aa6f20ddb567c6819ec301b9d5",
+  "planned_pins": 54,
+  "planned_controls": 98,
+  "planned_new_controls": 5,
+  "planned_synthetic_compiler_calibration": true,
+  "planned_entries": 22,
+  "planned_changed_entries": 14,
+  "planned_original_name_rows": 73,
+  "planned_admitted_names": 58,
+  "planned_invalid_names": 15,
+  "planned_source_sampler_names": 7,
+  "planned_unique_repeated_entries": [
+    10,
+    12
+  ],
+  "scope": "Joint private source candidate generation with authenticated resource and sampler OpName restoration, named HLSL entrypoint, --no-storage-format only for proven 14 changed entries; static Vulkan1.1, descriptor/workgroup/CB, reference image and capability, and admitted original/sampler name checks; preserve all 22 entries separately including 12 conflicting repeated-name entries. Reject or count partial name and ABI drift, no invented identifiers, no assembly, install, dispatch, numerical or device proof. Only fixed aggregate output.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
