@@ -1,4 +1,4 @@
-name: RAFT isolated Android same-name compute module routing
+name: RAFT isolated Android actual wrong same-name compute module ABA
 on:
   push:
     branches: ['qa/android-emulator']
@@ -25,15 +25,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Run two separate modules with the identical entry name and verify historical raw parity
+      - name: Dispatch correct wrong restored same-name modules and verify raw effects
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_same_name.sh "$BACKEND"
+        run: bash qa/compute_same_name_aba.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-same-name-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-same-name-aba-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error

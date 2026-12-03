@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "run": 47151720820,
+  "commit": "4a748df60ab63a4cefb7be138c34588e41be8b1a",
+  "conclusion": "success",
+  "scope": "authored Vulkan two modules same Kernel entry name",
+  "backends": {
+    "swiftshader": {
+      "job": 144414683422,
+      "artifact": 15749495972,
+      "zip_bytes": 19848,
+      "zip_sha256": "097ec97b9df97910daf7fb2b6824d25b8736b98f1865657853ffe60991d7b628",
+      "runtime_sha256": "65bb23159948f07f37089be2e161d8813ddbdcfe1b1cd067ea5f59e6f3f3edbd"
+    },
+    "lavapipe": {
+      "job": 144414683834,
+      "artifact": 15749221135,
+      "zip_bytes": 20288,
+      "zip_sha256": "0ffe471a2d3dbb8d991919e44d064523b44ac38522f0769d40212888dbc1495a",
+      "runtime_sha256": "288b7d1e9dd9c350b6907591213bdcf2541588952728db96604e524078caeffb"
+    }
+  },
+  "per_backend": {
+    "modules": 2,
+    "entry": "Kernel",
+    "local_sizes": [
+      4,
+      8
+    ],
+    "dispatches": 8,
+    "descriptor_writes": 7,
+    "changed": 98,
+    "raw_words": 480,
+    "guard_words": 112,
+    "wrong_module_counterfactuals": 8,
+    "wrong_binding_counterfactuals": 8,
+    "wrong_local_size_counterfactuals": 5,
+    "historical_raw_word_parity": 480,
+    "reflection_negative_controls": 4
+  },
+  "audit": {
+    "zip_sha256_size_crc_verified": true,
+    "unique_members_each": 19,
+    "raw_rows": 48,
+    "independent_raw_words": 960,
+    "canonical_python_rows_sha256": "4c89769003bbbb0b345b5bfa05ec1dca65d3ee653b6d23a5af6aebe6d18a9bd0",
+    "cross_backend_raw_parity": 480,
+    "disassembly_a_sha256": "79ad48fe2cc722dfadfd6e20adb0d1df14bf89f153627b66796158a03a1262c5",
+    "disassembly_b_sha256": "d4571f66392de3d771d14f4abb93f2a502271d37eb73873c7f5e5a850029acc6",
+    "logged_elf_sha256": "282cf0622b145f0e7f445e252e9e597252d236b16a47ec521910e20015856c2f",
+    "host_guest_logged_equal": true,
+    "elf_bytes_in_archive": false,
+    "smoke_run": 47151720848,
+    "smoke_at_observation": "6 successful, 1 in progress",
+    "two_pass_run": 47151720898,
+    "two_pass_conclusion": "success",
+    "actual_wrong_dispatches_tested": false,
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}
