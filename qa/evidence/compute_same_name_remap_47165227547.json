@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "run": 47165227547,
+  "commit": "7a780e868b6db9efe1e151c492c5a518ef18010f",
+  "conclusion": "success",
+  "scope": "authored nameless sparse numeric binding ABA Android x86_64",
+  "backends": {
+    "lavapipe": {
+      "job": 144463355650,
+      "artifact": 15754378596,
+      "zip_bytes": 33485,
+      "zip_sha256": "beac3109f002793ba62fc477c8a525be146afc7bf5cb5180c457985709df0f93"
+    },
+    "swiftshader": {
+      "job": 144463356106,
+      "artifact": 15754268876,
+      "zip_bytes": 33030,
+      "zip_sha256": "417e07412dce7015753f1fd01dabe25a34b59233c0de5ca94e3941a18cd3938a"
+    }
+  },
+  "per_backend": {
+    "variants": [
+      "correct",
+      "wrong",
+      "restored"
+    ],
+    "dispatches": 18,
+    "raw_words": 1080,
+    "historical_parity": 720,
+    "actual_wrong_cases": 6,
+    "wrong_delta_words": 136,
+    "restored_words": 360,
+    "delta_by_case": [
+      26,
+      16,
+      26,
+      26,
+      16,
+      26
+    ]
+  },
+  "audit": {
+    "method": "independent JS oracle replay of all actual log rows",
+    "raw_rows": 108,
+    "raw_words": 2160,
+    "mismatch": 0,
+    "cross_backend_equal_words": 1080,
+    "restored": true,
+    "logged_elf_sha256": {
+      "correct": "e34e823ebef72a622f40c4720cfb1b6a6bcf2ad13ce00c2218a1c855e74ff9f4",
+      "wrong": "7613c19a341d482c12ff996641b502b711626a5d882dd17325118aa3a61ab6e5"
+    },
+    "host_guest_logged_equal": true,
+    "artifact_upload_digest_matches_metadata": true,
+    "artifact_zip_opened": false,
+    "smoke_run": 47165227563,
+    "smoke_pass": 7,
+    "two_pass_run": 47165227403,
+    "two_pass_conclusion": "success",
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}

@@ -1,0 +1,28 @@
+name: RAFT isolated HLSL compute register namespace census
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/compute-register-namespace.yml'
+      - 'qa/compute_register_namespace*'
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and audit five distinct descriptor classes
+        run: bash qa/compute_register_namespace.sh
+      - name: Upload authored compiler evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-compute-register-namespace
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
