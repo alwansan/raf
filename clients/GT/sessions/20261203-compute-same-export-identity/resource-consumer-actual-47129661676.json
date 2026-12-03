@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "actual_run": 47129661676,
+  "actual_job": 144335577318,
+  "actual_head": "3e5df39eb122b90cff0bd7229940821ab6bd6f34",
+  "conclusion": "success",
+  "plan_run": 47129661055,
+  "plan_conclusion": "success",
+  "runner_run": 47129661285,
+  "runner_conclusion": "success",
+  "pins_verified": 15,
+  "python_controls_passed": 6,
+  "cecil_checks_passed": 21,
+  "source_files": 6,
+  "source_bytes": 242594428,
+  "source_rehash_verified": true,
+  "aggregate_partition_gate_passed": true,
+  "private_cleanup_success": true,
+  "artifact": {
+    "id": 15734817268,
+    "bytes": 659,
+    "digest": "sha256:f98449e90b2111abd7c63aeaedc9c5e07aa7557ea31cabc3a99aa20d5e3c61f0"
+  },
+  "aggregate": {
+    "status": "COMPLETE_BOUNDED_ORIGINAL_MANAGED_RESOURCE_CONSUMER_EDGES",
+    "types": 3033,
+    "methods": 19118,
+    "instructions": 491490,
+    "generic_compute_resource_load_sites": 7,
+    "compute_type_token_resource_load_candidates": 0,
+    "ordinal_load_category_counts": [
+      1,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "case_insensitive_load_category_counts": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      5
+    ],
+    "folded_key_groups": 2135,
+    "distinct_ordinal_key_groups": 2135,
+    "distinct_unique_case_candidate_targets": 5,
+    "distinct_unique_case_candidate_nonfft_targets": 5,
+    "methods_with_case_candidate_and_compute_api": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "candidate_consumer_counts": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "direct_candidate_api_receiver_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "distinct_exact_candidate_store_fields": 2,
+    "exact_candidate_field_access_counts": [
+      21,
+      2,
+      0
+    ],
+    "exact_candidate_field_direct_api_receiver_counts": [
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    "bounded_local_stack_edges_only": true,
+    "case_insensitive_static_diagnostic_only": true,
+    "resource_path_resolution_verified": false,
+    "receiver_dataflow_verified": false,
+    "consumer_export_pointer_verified": false,
+    "kernel_runtime_indices_verified": false,
+    "full_dependency_closure": false,
+    "migration_authorized": false,
+    "production": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  }
+}
