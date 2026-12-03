@@ -16,3 +16,6 @@
 - بوابة الانتقال: اختبار استيراد 288 هدفاً في Unity Android، ثم إثبات binding لمادة/مجسم أصلي على المصدر وUV/shader، ثم مقارنة مشهد أصلي A/B/A على Android، مع حفظ الأصول الأصلية والتحكم والرجوع. دمج أو إنتاج XAPK من صلاحية مسار GT بعد التحقق الكامل، وليس WM01.
 
 جميع إجراءات WM01 على `experiment/white-mesh-batch`؛ GT قراءة فقط.
+
+## تحديث Unity Android المثبت
+[47191478729](https://github.com/alwansan/raf/actions/runs/47191478729) SUCCESS، [إيصال](actual-47191478729.json): استيراد 288/288 الأصلية PNG/meta مع تطابق الهوية والنوع والأبعاد وعدد الـmips، لا lower mip byte equality أو runtime. المرحلة التالية actual Material saved-slot A/B/A على 583 source slots؛ ليست proof للعبة أو native arrays في GT.

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "run": 47191478729,
+  "job": 144562486833,
+  "head": "3323af46f78799665ecb4925799ae5ebb6deab49",
+  "conclusion": "success",
+  "evidence": "official job steps, safe aggregate logs, artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15767799286,
+    "digest": "sha256:8ab7c74573f33990f9ac76acc6cbbad9ee3b0a1b4e5035122325de5b6641cb14",
+    "bytes": 2750
+  },
+  "selection_controls_passed": 21,
+  "stage": {
+    "XAPK": false,
+    "additional_array_meta_targets": 1,
+    "after": {
+      "accepted_external_slots": 2121,
+      "rejected_predicates": {},
+      "rejected_slot_classes": {},
+      "rejected_slots": 0,
+      "rejected_target_classes": {},
+      "rejected_targets": 0,
+      "rejected_trace_categories": {},
+      "scanned_materials": 731,
+      "scanned_texture_slots": 4263
+    },
+    "all_non_target_bytes_and_modes_unchanged": true,
+    "android_device": false,
+    "baseline_563_source_slots_verified": true,
+    "before": {
+      "accepted_external_slots": 2097,
+      "rejected_predicates": {
+        "type_rejected": 5
+      },
+      "rejected_slot_classes": {
+        "187": 24
+      },
+      "rejected_slots": 24,
+      "rejected_target_classes": {
+        "187": 5
+      },
+      "rejected_targets": 5,
+      "rejected_trace_categories": {
+        "exportable_other_texture": 5
+      },
+      "scanned_materials": 731,
+      "scanned_texture_slots": 4263
+    },
+    "candidate_results": {
+      "source_exact_inline_meta_only": 1,
+      "source_exact_meta_only": 4
+    },
+    "candidate_slots": {
+      "source_exact_inline_meta_only": 20,
+      "source_exact_meta_only": 4
+    },
+    "changed_meta_files": 5,
+    "eligible_array_meta_targets": 5,
+    "exact_export_rollback": true,
+    "exact_original_563_source_slots_after": true,
+    "exact_rejection_delta": true,
+    "full_b46_after_pass": true,
+    "full_b46_before_failure": "reference_target_not_verified_texture",
+    "full_b46_material_files": 731,
+    "full_b46_resolved_texture_refs": 2121,
+    "full_b46_texture_slots": 4263,
+    "full_export_meta_repair_verified": true,
+    "guard_relaxed": false,
+    "inline_20_source_slots_after": true,
+    "inline_exact_consumer_slots": 20,
+    "inline_existing_png_source_top_layers_exact": 2,
+    "inline_expected_bc3_bytes": 2796256,
+    "inline_export_contains_all_source_cells": true,
+    "inline_export_png_height": 2048,
+    "inline_export_png_width": 1024,
+    "inline_independent_source_top_layers": 2,
+    "inline_meta_targets_admitted": 1,
+    "inline_source_bytes": 2796256,
+    "inline_source_decoder_orientation_candidates": 1,
+    "inline_source_depth": 2,
+    "inline_source_format_enum": 100,
+    "inline_source_height": 1024,
+    "inline_source_layout_unambiguous": true,
+    "inline_source_mip_count": 11,
+    "inline_source_slice_major_consistent": true,
+    "inline_source_width": 1024,
+    "no_new_rejected_targets": true,
+    "original_four_replayed": 4,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_runtime_binding_verified": false,
+    "original_payload_exported": false,
+    "original_texture_import_verified": false,
+    "phase": "complete",
+    "private_stage_source_identity_verified": true,
+    "production": false,
+    "removed_rejected_slots": 24,
+    "removed_rejected_targets": 5,
+    "source_bytes_reverified": true,
+    "source_lower_mip_bytes_verified": false,
+    "source_top_layers_exact": 30,
+    "source_top_pixel_coordinates": 31457280,
+    "staged_original_array_layers": 30,
+    "staged_original_arrays": 5,
+    "staged_original_texture2d": 283,
+    "staged_png_meta_bytes": 261303216,
+    "status": "OBSERVED_WM01_ANDROID_IMPORT_INPUT_STAGE",
+    "unity_executed": false
+  },
+  "verify": {
+    "XAPK": false,
+    "android_device": false,
+    "android_editor_target": true,
+    "android_vulkan_configured": true,
+    "editor_phase": "complete",
+    "guard_relaxed": false,
+    "imported_class_geometry_exact": {
+      "28": 283,
+      "187": 5
+    },
+    "imported_identity_exact": 288,
+    "imported_source_geometry_exact": 288,
+    "imported_texture_format_counts": {
+      "34": 225,
+      "47": 63
+    },
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_material_runtime_binding_verified": false,
+    "original_meta_bytes_unchanged": 288,
+    "original_payload_exported": false,
+    "original_png_bytes_unchanged": 288,
+    "original_texture_import_verified": true,
+    "phase": "complete",
+    "private_original_inputs_unchanged": true,
+    "production": false,
+    "source_lower_mip_bytes_verified": false,
+    "source_mip_count_equal_by_class": {
+      "28": 283,
+      "187": 5
+    },
+    "status": "OBSERVED_WM01_ORIGINAL_TEXTURE_IMPORT_ANDROID_TARGET",
+    "texture_importer_shape_exact": 288,
+    "unity_executed": true
+  },
+  "cleanup_success": true
+}
