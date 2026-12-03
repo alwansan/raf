@@ -125,8 +125,8 @@ jobs:
           RUN chmod 0755 /opt/gt-private-bin/unity-editor
           ENV PATH=/opt/gt-private-bin:\$PATH
           EOF
-          timeout 180s docker build --pull=false --tag raft-gt-rank2-android-bundle:local "$RUNNER_TEMP/wm01-import-docker" > "$RUNNER_TEMP/wm01-import-image-build.log" 2>&1
-          docker run --rm --network none --entrypoint /bin/bash raft-gt-rank2-android-bundle:local -c '
+          timeout 180s docker build --pull=false --tag raft-gt-wm01-import-android-bundle:local "$RUNNER_TEMP/wm01-import-docker" > "$RUNNER_TEMP/wm01-import-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-wm01-import-android-bundle:local -c '
             set -euo pipefail
             test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
             test -x "$(cat /opt/gt-real-unity-editor)"
