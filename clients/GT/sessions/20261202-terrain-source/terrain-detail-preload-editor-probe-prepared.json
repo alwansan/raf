@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_SOURCE_FREE_PRELOAD_EDITOR_VISIBILITY_PERSISTENCE_PROBE",
+  "starting_head": "a294a7222cc8227e85f9a6360a6531344fe4f37d",
+  "prior_failure": {
+    "run": 47005448383,
+    "job": 143909229384,
+    "phase": "authored_preload_field",
+    "category": "InvalidOperationException",
+    "receipt": "clients/GT/sessions/20261202-terrain-source/terrain-detail-terrain-link-unity-fixture-actual-47005448383.json",
+    "blob": "f13a4453aed7f081cda0f5f150b2a9d68c560d3a",
+    "baseline_links": 0
+  },
+  "retained_actual": 47002579292,
+  "retained_public_schema": 47001131708,
+  "workflow": {
+    "path": ".github/workflows/raft-gt-terrain-detail-preload-editor-probe.yml",
+    "blob": "118959265123def4bf8e7f6d9f3125fce81c33f7",
+    "authored_pins": 8,
+    "planned_validator_tests": 9,
+    "previous_workflow": "f1bdf479e15ab7fd6bae8662ad627f6578405f7a",
+    "licensed_editor_route_unchanged": true
+  },
+  "decision": "No repeated native conversion. Inspect exact property visibility and array/element/editability states; inspect only fixed authored TerrainData YAML detail database field. If exact database boundary and canonical/missing preload field proven, insert/replace that single synthetic list with one normal prototype and a distinct preload-only third PNG. Verify public prototype identities unchanged, direct property if exposed, dependency sentinel before/import/reserialize/restore, exact field/order after forced reserialization of synthetic asset, byte inverse and unchanged textures. If exact database/field unavailable, report diagnostic route without mutation. Persisted order plus direct dependency supports editor persistence only, not runtime semantics or original Unity links. No original assets, no player, no XAPK.",
+  "public_api_references": [
+    "https://docs.unity3d.com/2021.3/Documentation/ScriptReference/AssetDatabase.ForceReserializeAssets.html",
+    "https://docs.unity3d.com/2021.3/Documentation/ScriptReference/AssetDatabase.GetDependencies.html"
+  ],
+  "original_source_read": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
