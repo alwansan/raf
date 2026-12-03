@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_SAMPLER_COMPILER_DIAGNOSTIC",
+  "base_head": "d960794eb0bac7b83e68404531e17f8f4f6b0216",
+  "prior_actual_run": 47182660735,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/sampler-name-ab-actual-47182660735.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-sampler-diagnostic.yml",
+  "workflow_blob": "4084e22e31c7bd424ba2ec97dab53ebfabd282d1",
+  "scanner_blob": "d6964f617fed27fe486c0b4c1cb9f49de30b300c",
+  "editor_blob": "c623b977ccc4e6dd70753229aa894849c145dc68",
+  "test_blob": "21d24318f6f8e34b6f348892d7271d7a030beb14",
+  "planned_pins": 36,
+  "planned_controls": 40,
+  "planned_new_controls": 6,
+  "planned_pairs": 3,
+  "planned_sampler_declarations": 7,
+  "scope": "Calibrate Unity compiler-message API using a synthetic sample with a correct sampler name and a negative differing by sampler identifier only; force workgroup queries before reading messages. Inspect six exact A/B variants from authenticated prior scope, partition by variant/workgroup result/API state and eight fixed error categories. Do not infer cause from uncalibrated results, publish original messages, names or bytes, install production assets, dispatch or build XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
