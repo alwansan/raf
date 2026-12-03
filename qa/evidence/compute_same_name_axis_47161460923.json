@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "run": 47161460923,
+  "commit": "57ee35c0de97d3c511ae3f0ddd9efcac25dc8496",
+  "conclusion": "success",
+  "scope": "authored equal-count wrong-axis coverage Android x86_64",
+  "backends": {
+    "lavapipe": {
+      "job": 144449781277,
+      "artifact": 15752419062,
+      "zip_bytes": 25892,
+      "zip_sha256": "c9a6e214f4462796015a0c070ecdc6371145666631ee1c14a0678cf8884be70c"
+    },
+    "swiftshader": {
+      "job": 144449781633,
+      "artifact": 15753527298,
+      "zip_bytes": 24885,
+      "zip_sha256": "9e62d07565ccce097788d0bcef0acb8534643b52523891071257ee25d0048925"
+    }
+  },
+  "per_backend": {
+    "cases": 6,
+    "dispatches": 6,
+    "raw_words": 360,
+    "guard_words": 84,
+    "observed_total": 96,
+    "observed_active": 68,
+    "observed_rejected": 28,
+    "equal_total_wrong_axis": 2,
+    "missing_outputs": 10,
+    "axis_mask_deltas": 4,
+    "restored_words": 120,
+    "total_by_case": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "active_by_case": [
+      13,
+      8,
+      13,
+      13,
+      8,
+      13
+    ],
+    "xmask_by_case": [
+      "ffff",
+      "ff",
+      "ffff",
+      "ffff",
+      "ff",
+      "ffff"
+    ],
+    "ymask_by_case": [
+      1,
+      3,
+      1,
+      1,
+      3,
+      1
+    ]
+  },
+  "audit": {
+    "method": "independent JS replay of actual job logs",
+    "raw_rows": [
+      "MEC_ROW case=0 buffer=input bits=000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=0 buffer=physical0 bits=00000079000000830000008d00000097000000a1000000ab000000b5000000bf000000c9000000d3000000dd000000e7000000f1aaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=0 buffer=physical1 bits=000000100000000d0000ffff00000001bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013",
+      "MEC_ROW case=1 buffer=input bits=000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=1 buffer=physical0 bits=00000079000000830000008d00000097000000a1000000ab000000b5000000bfaaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=1 buffer=physical1 bits=0000001000000008000000ff00000003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013",
+      "MEC_ROW case=2 buffer=input bits=000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=2 buffer=physical0 bits=00000079000000830000008d00000097000000a1000000ab000000b5000000bf000000c9000000d3000000dd000000e7000000f1aaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=2 buffer=physical1 bits=000000100000000d0000ffff00000001bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013",
+      "MEC_ROW case=3 buffer=input bits=000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=3 buffer=physical0 bits=000000100000000d0000ffff00000001aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=3 buffer=physical1 bits=000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022f0000024000000251000002620000027300000284bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013",
+      "MEC_ROW case=4 buffer=input bits=000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=4 buffer=physical0 bits=0000001000000008000000ff00000003aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=4 buffer=physical1 bits=000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022fbbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013",
+      "MEC_ROW case=5 buffer=input bits=000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013",
+      "MEC_ROW case=5 buffer=physical0 bits=000000100000000d0000ffff00000001aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013",
+      "MEC_ROW case=5 buffer=physical1 bits=000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022f0000024000000251000002620000027300000284bbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    ],
+    "raw_row_count_across_backends": 36,
+    "independent_words": 720,
+    "mismatch": 0,
+    "cross_backend_equal_words": 360,
+    "wrong_axis_delta_flat_indices": [
+      [
+        28,
+        29,
+        30,
+        31,
+        32,
+        41,
+        42,
+        43
+      ],
+      [
+        21,
+        22,
+        23,
+        48,
+        49,
+        50,
+        51,
+        52
+      ]
+    ],
+    "restoration_per_triple": [
+      true,
+      true
+    ],
+    "logged_elf_sha256": "59f60a367766b8e7154bad0448c1b856ef37ec1c7d7cd10ed3c78321f4074ece",
+    "host_guest_logged_equal": true,
+    "artifact_upload_digest_matches_metadata": true,
+    "artifact_zip_opened": false,
+    "smoke_run": 47161460968,
+    "smoke_pass": 7,
+    "two_pass_run": 47161460972,
+    "two_pass_conclusion": "success",
+    "game": false,
+    "phone": false,
+    "production_admission": false
+  }
+}
