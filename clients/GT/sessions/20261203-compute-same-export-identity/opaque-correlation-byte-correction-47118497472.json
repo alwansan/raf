@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_CORRECTED_OPAQUE_CORRELATION_BYTE_SUM",
+  "base_head": "ec00a463ed3abcd5756e37e5296a4249d37dd755",
+  "prior_actual_run": 47118497472,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-compute-same-export-identity/opaque-correlation-actual-47118497472.json",
+  "source_scanner_conclusion": "success",
+  "overall_prior_conclusion": "failure",
+  "failure_reason": "final guard expected size typo",
+  "old_expected_bytes": 240690072,
+  "correct_pinned_bytes": 240680072,
+  "source_sizes": [
+    236709884,
+    758412,
+    3211776
+  ],
+  "scanner_unchanged_blob": "842830d235fccf3711bb3f0323d13a7b6f6b0c2e",
+  "test_unchanged_blob": "9d2145128080cef33838fc81be8d1aaa1e420303",
+  "workflow_blob": "5e6dbd66ad0d814f3af06384741d5c280b6f3555",
+  "planned_pins": 12,
+  "planned_controls": 4,
+  "additional_pinned_byte_sum_preflight": true,
+  "actual_retry_observed": false,
+  "ledger_part": {
+    "path": "ledger/20261203-common-05.json",
+    "blob_sha": "c61c34d63872610ea0b778406f17e9f8923493a6",
+    "keys": [
+      "latest_next23b_final_route_admission",
+      "latest_particle108_native_import",
+      "latest_top_engine_cohort_mip_source"
+    ],
+    "rehydration_verified": true,
+    "cap_unchanged": 262144,
+    "root_bytes": [
+      225087,
+      235303
+    ]
+  },
+  "parsed_compute_pointer_verified": false,
+  "consumer_export_pointer_verified": false,
+  "current_managed_field_redecoded": false,
+  "full_dependency_closure": false,
+  "migration_authorized": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "next_action": "CURRENT 2026-12-03: Opaque correlation47118497472/job144295877147 overall FAIL only final guard byte-sum typo, 12 pins/4 controls and source/scanner PASS; exact historical component SHA, one-item raw FFT tail, partial MonoScript PPtr, exact MonoScript/class and historical same-assembly field evidence joined TRUE in log; actual5 files240680072B vs guard240690072B, cleanup PASS, no artifact/partition gate. Correct three workflow byte literals and pre-source pinned sum assertion; scanner unchanged, retry pending. Rebalance three historical common keys into SHA-bound common-05 without data loss or cap change. After corrected gate advance nonFFT managed consumer census or independent M2/M4; no replay of full export. Full typed ComputeShader field, consumer export reference, runtime/migration/production unproven; no XAPK; G0-G6 open, Kernel6/Half -102 retained."
+}

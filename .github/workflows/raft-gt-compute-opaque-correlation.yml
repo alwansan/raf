@@ -53,6 +53,12 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-fft-original-dispatch/caller-il-actual-46200489786.json)" = 126da78122c28a2106dca9eb6696c0516a57b0c4
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
           python3 -m unittest discover -s tests -p test_gt_compute_opaque_correlation.py -v
+          python3 - <<'PY'
+          from scripts.gt_compute_opaque_correlation import OWNERS,SCRIPT_PIN,DLL_PIN
+          assert sum(v[0] for v in OWNERS.values()) == 236709884
+          assert sum(v[0] for v in OWNERS.values()) + SCRIPT_PIN[0] + DLL_PIN[0] == 240680072
+          print("GT_COMPUTE_OPAQUE_PINNED_BYTE_SUM_PASS")
+          PY
       - name: Obtain five authenticated source files only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,7 +86,7 @@ jobs:
           umask 077
           p="$RUNNER_TEMP/gt-compute-opaque"
           mkdir "$p" "$p/safe"
-          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-opaque-zip2 --destination "$p/source" --byte-budget 240690072 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --path Raft_Data/globalgamemanagers.assets --path Raft_Data/Managed/Assembly-CSharp.dll --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_OPAQUE_SOURCE_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-opaque-zip2 --destination "$p/source" --byte-budget 240680072 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --path Raft_Data/globalgamemanagers.assets --path Raft_Data/Managed/Assembly-CSharp.dll --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_OPAQUE_SOURCE_INCONCLUSIVE; exit 2; }
           python3 -B -m scripts.gt_compute_opaque_correlation "$p/source/Raft/Raft_Data" "clients/GT/sessions/20261203-compute-same-export-identity/consumer-pptr-actual-47117005459.json" "clients/GT/sessions/20261129-fft-original-dispatch/caller-il-actual-46200489786.json" "$p/safe/result.json"
       - name: Verify fixed aggregate partitions and evidence limits
         run: |
@@ -90,9 +96,9 @@ jobs:
           from pathlib import Path
           p=Path(os.environ["RUNNER_TEMP"])/"gt-compute-opaque"
           r=json.loads((p/"safe/result.json").read_text())
-          assert json.loads((p/"stage.json").read_text())["original_bytes_verified"]==240690072
+          assert json.loads((p/"stage.json").read_text())["original_bytes_verified"]==240680072
           assert r["status"]=="COMPLETE_OPAQUE_COMPUTE_CANDIDATE_CORRELATION"
-          assert [r[k] for k in ("source_files","source_bytes","opaque_candidates")]==[5,240690072,1]
+          assert [r[k] for k in ("source_files","source_bytes","opaque_candidates")]==[5,240680072,1]
           assert r["monobehaviour_phase_counts"]==[0,0,9260,1,0,0,0]
           keys=("exact_historical_fft_component","raw_one_item_tail_shape","partial_head_exact_script_pointer","exact_monoscript_object","exact_managed_class_metadata")
           assert all(type(r[k]) is bool for k in keys)
