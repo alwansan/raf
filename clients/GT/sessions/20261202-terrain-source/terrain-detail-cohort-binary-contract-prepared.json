@@ -1,0 +1,33 @@
+{
+  "status": "STAGE_FIXTURE_PASS_BINARY_COHORT_CONTRACT_PREPARED",
+  "starting_head": "833141c929c2725b4aad1bc35e1e6207815b61ff",
+  "stage_fixture": {
+    "run": 47009708113,
+    "job": 143924073927,
+    "conclusion": "success",
+    "pins": 21,
+    "tests": 11,
+    "plan_guard": 47009708049,
+    "runner_guard": 47009708037
+  },
+  "draft": {
+    "reader": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_binary.py",
+    "tests": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/test_terrain_cohort_binary.py",
+    "workflow": ".github/workflows/raft-gt-terrain-cohort-binary-fixture.yml",
+    "planned_controls": 14,
+    "terrains": 33,
+    "textures": 13,
+    "snapshots": 99,
+    "prototype_rows_per_phase": 196,
+    "preload_rows_per_phase": 196,
+    "candidate_type2_rows": 290,
+    "expected_reader": "UnityPy 1.23.0",
+    "editor_adapter_prepared": false,
+    "actual_binary_reader_invoked": false
+  },
+  "original_source_read": false,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}

@@ -1,0 +1,33 @@
+name: GT G1-G2 terrain cohort binary contract fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-cohort-binary-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  binary-contract:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_binary.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/test_terrain_cohort_binary.py
+      - name: Run authored tree and snapshot contract controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e ar-host && test ! -e .gt-detail-ordinary
+          cd 'clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft'
+          python3 -B -m unittest -v test_terrain_cohort_binary
+          echo 'GT_TERRAIN_COHORT_BINARY_CONTRACT_PASS NO_GAME_INPUT NO_UNITY'
