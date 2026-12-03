@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "run": 47143610248,
+  "commit": "21cedb2ac4f0e0bb34bfe908c028832fa73a539a",
+  "conclusion": "success",
+  "scope": "authored ordinary-window Android Vulkan WSI A/B/A on x86_64 software backends",
+  "backends": {
+    "swiftshader": {
+      "job": 144385492653,
+      "artifact": 15744709653,
+      "zip_bytes": 27726,
+      "zip_sha256": "ddbb0b77ed188909edda521329440136ecac8bc31ca57c9af588e37521b5e95a",
+      "png_sha256": [
+        "b91a9ff10a0a5c8c99b198b891ff9daa244f14928bc30537c7722dc688465c1b",
+        "5becda9159f8e21ae5fe2d4795ad655cd696d92db549b1d1c9efcaf570d10030",
+        "b91a9ff10a0a5c8c99b198b891ff9daa244f14928bc30537c7722dc688465c1b"
+      ],
+      "observed_points": 54,
+      "max_rgb_code_error": 0
+    },
+    "lavapipe": {
+      "job": 144385492247,
+      "artifact": 15745418693,
+      "zip_bytes": 28589,
+      "zip_sha256": "d9173231bbfc878e74d9477a6e6f26cc5d41b3f7666a8f85892875fe28507c57",
+      "png_sha256": [
+        "8cb7fd13e3c1d1b34df3285a7086782fc5845f69c70cb24a83ffadc33d43748b",
+        "90ad2d4a9decf9ff7fc0702bd57fa50492c859c20eb74c00f670b273dd03e71e",
+        "8cb7fd13e3c1d1b34df3285a7086782fc5845f69c70cb24a83ffadc33d43748b"
+      ],
+      "observed_points": 54,
+      "max_rgb_code_error": 0
+    }
+  },
+  "swapchain": {
+    "width": 320,
+    "height": 592,
+    "images": 4,
+    "format": 37,
+    "colorspace": 0,
+    "mode": "FIFO",
+    "transform": 1,
+    "alpha": 8
+  },
+  "audit": {
+    "zip_sha256_size_crc_verified": true,
+    "unique_members_per_zip": 33,
+    "all_6_pngs_redecoded": true,
+    "independent_pixel_count": 108,
+    "max_code_error": 0,
+    "exact_per_backend_baseline_restored_png_hash": true,
+    "focus_records_12_checked": true,
+    "first_attempt_capture_6": true,
+    "native_pins_per_backend": 8,
+    "logged_native_and_shader_hashes_equal": true,
+    "native_binary_rehashed_from_archive": false,
+    "smoke_run": 47143610405,
+    "smoke_jobs_passed": 7,
+    "surface_recreation_tested": false,
+    "immersive_mode": false,
+    "phone": false,
+    "game": false,
+    "production_admission": false
+  }
+}
