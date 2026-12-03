@@ -1,0 +1,30 @@
+name: RAFT isolated Android Vulkan HLSL supplied vertex attribute A/B
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-terrain-hlsl-attribute.yml'
+      - 'qa/vk_terrain_hlsl_attribute_probe.c'
+      - 'qa/vk_terrain_hlsl_attribute_probe.sh'
+      - 'qa/vk_terrain_hlsl_attribute_validate.py'
+permissions:
+  contents: read
+jobs:
+  vk-terrain-hlsl-attribute:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare fully supplied retained and folded vertex interfaces with live positive control
+        run: bash qa/vk_terrain_hlsl_attribute_probe.sh
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-terrain-hlsl-attribute-lavapipe-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
