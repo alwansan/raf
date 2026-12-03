@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_FREE_CLI_CORRECTION_PREPARED",
+  "failed_run": 47081850331,
+  "failed_job": 144167535900,
+  "failed_head": "8f5e651c2ec8210ddd9e8ef0355e5242213c040f",
+  "previous_plan_run": 47081850281,
+  "previous_plan_conclusion": "success",
+  "previous_runner_run": 47081850264,
+  "previous_runner_conclusion": "success",
+  "mock_controls_passed": 7,
+  "actual_synthetic_result": "inconclusive",
+  "failure_exit": 3,
+  "source_read": false,
+  "observed_tool_package": "2025.1~rc1-1~ubuntu0.24.04.2",
+  "original_vector_run": 47078503163,
+  "original_vector_tool_package": "2025.1~rc1-1~ubuntu0.24.04.2",
+  "original_vector_callsite": "tools/gt_terrain_preload_shaders/second_vector.py",
+  "original_vector_callsite_blob": "fc4feb3639fc4edbfffa5f0c2ebe84f482b7e047",
+  "historical_cli_form": [
+    "spirv-val",
+    "--target-env=vulkan1.1"
+  ],
+  "corrected_cli_form": [
+    "spirv-val",
+    "--target-env",
+    "vulkan1.1"
+  ],
+  "prior_successful_callsite_blobs": [
+    "34b87ea65af5175b471c5ede0f8dff0921b4ee90",
+    "6bf209971bc2a1cfa6cbc5c6e074060c957403b7",
+    "300ee33605772e3f46f5dbecccb8d76db74d544b"
+  ],
+  "public_parser_reference": "https://github.com/KhronosGroup/SPIRV-Tools/blob/main/tools/val/val.cpp",
+  "hypothesis": "Historical equals form rejected during CLI parsing; verify on same package and valid synthetic VS/FS using both forms before any original trial.",
+  "fixture": "clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries-v2.py",
+  "fixture_blob": "bc3b3311ba9a7481fbf0f9cd576d731a1cd625e6",
+  "workflow": ".github/workflows/raft-gt-source-free-vector-validation.yml",
+  "planned_mock_controls": 8,
+  "planned_real_pairs": 8,
+  "planned_pair_validation_calls": 16,
+  "planned_cli_comparison_calls": 4,
+  "planned_total_validator_calls": 20,
+  "actual_correction_observed": false,
+  "original_failure_cause_proven": false,
+  "original_replay": false,
+  "strict_acceptance_changed": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

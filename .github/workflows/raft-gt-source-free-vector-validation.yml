@@ -23,17 +23,18 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py
+            /clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries-v2.py
       - name: Verify exact authored fixture and run mocked controls
         run: |
           set -eu
-          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py')" = '310dfdf000006f95edfb0eab117735081ceef41b'
-          python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py'
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries-v2.py')" = 'bc3b3311ba9a7481fbf0f9cd576d731a1cd625e6'
+          python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries-v2.py'
       - name: Install official SPIR-V tools
         run: |
           set -eu
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends spirv-tools
           dpkg-query -W spirv-tools
+          test "$(dpkg-query -W -f='${Version}' spirv-tools)" = '2025.1~rc1-1~ubuntu0.24.04.2'
       - name: Run actual synthetic Vulkan 1.1 canaries
-        run: python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries.py' --real
+        run: python3 -B 'clients/GT/sessions/20261202-terrain-source/source-free-vector-validation-canaries-v2.py' --real
