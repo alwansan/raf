@@ -5,6 +5,8 @@ on:
     paths-ignore:
       - '*.md'
       - '**/*.md'
+      # Evidence receipts are data, never smoke executable inputs.
+      - 'qa/evidence/**'
   workflow_dispatch:
     inputs:
       capture_video:

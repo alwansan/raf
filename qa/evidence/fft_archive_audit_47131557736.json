@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "run": 47131557736,
+  "job": 144342331856,
+  "commit": "23d4549556956226fca018e0748a371906d2bee9",
+  "auditor_git_blob": "5dbcfcfe8b48e19e41ad3ceb674bca737ed7f6b4",
+  "conclusion": "success",
+  "source_run": 47111380706,
+  "scope": "independent CI audit of archived authored FFT numeric summaries, not raw-pixel recomputation",
+  "actual_markers": [
+    "ARCHIVE_AUDIT_SELFTEST_PASS controls=10",
+    "FFT_ARCHIVE_CONTROLS_PASS controls=6",
+    "FFT_ARCHIVE_PASS backend=swiftshader artifact=15722646153 cases=20 reported_positions=5242880 half_max_micro=4977 full_max_micro=2",
+    "FFT_ARCHIVE_PASS backend=lavapipe artifact=15721448970 cases=20 reported_positions=5242880 half_max_micro=10204 full_max_micro=2",
+    "FFT_ARCHIVE_AUDIT_PASS archives=2 summary_cases=40 reported_positions=10485760 raw_pixel_parity=false admission=false"
+  ],
+  "backends": {
+    "swiftshader": {
+      "artifact": 15722646153,
+      "cases": 20,
+      "reported_positions": 5242880,
+      "half_max_micro": 4977,
+      "full_max_micro": 2
+    },
+    "lavapipe": {
+      "artifact": 15721448970,
+      "cases": 20,
+      "reported_positions": 5242880,
+      "half_max_micro": 10204,
+      "full_max_micro": 2
+    }
+  },
+  "aggregate_artifact": {
+    "id": 15735540147,
+    "digest": "sha256:c99c8eb402cbf2a6bd0db2cf2a6df839f88b76a72921accf3978afb753ffb5f9",
+    "bytes": 1359
+  },
+  "audit": {
+    "zip_digest_crc_size_verified_by_ci": true,
+    "archived_lut_regenerated_by_ci": true,
+    "logged_hashes_matched_by_ci": 10,
+    "archived_case_summaries_rechecked": 40,
+    "reported_positions": 10485760,
+    "reported_paired_samples": 20971520,
+    "limits_micro": {
+      "half": 25000,
+      "full": 200
+    },
+    "archive_controls": 10,
+    "fft_controls": 6,
+    "raw_pixels_recomputed": false,
+    "raw_pixel_parity_claimed": false,
+    "aggregate_artifact_separately_opened": false,
+    "native_arm64": false,
+    "production_admission": false,
+    "game": false,
+    "smoke_run": 47131557472,
+    "smoke_conclusion": "success"
+  }
+}
