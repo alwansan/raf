@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONFFT_SINGLETON_COMPILER_DIAGNOSTIC",
+  "actual_run": 47159737024,
+  "actual_job": 144443562339,
+  "actual_head": "57b338f815828f77e2f876af8c29be3b32344d04",
+  "plan_run": 47159737008,
+  "runner_run": 47159737029,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 17,
+  "controls_passed": 24,
+  "private_cleanup_success": true,
+  "independent_verifier_passed": true,
+  "artifact": {
+    "id": 15752947529,
+    "bytes": 602,
+    "digest": "sha256:d11fa821a142f88476a7f7bbc1acbf4b026b3f4a78354af377d8335f1d7dd054"
+  },
+  "observed": {
+    "XAPK": false,
+    "compiler_diagnostic_isolation_verified": false,
+    "compiler_error_kind_presence_by_workgroup": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "device": false,
+    "diagnostic_categories": [
+      "not_imported",
+      "api_unavailable",
+      "api_inconclusive",
+      "api_no_errors",
+      "api_errors"
+    ],
+    "dispatch_executed": false,
+    "error_kind_order": [
+      "syntax",
+      "type",
+      "symbol",
+      "resource",
+      "unsupported",
+      "internal",
+      "other"
+    ],
+    "exact_workgroup": 3,
+    "message_api_coverage": 4,
+    "message_api_state_by_workgroup": [
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "negative_control_error_detected": false,
+    "negative_control_error_kind_mask": 0,
+    "negative_control_message_api_state": 3,
+    "nonexact_workgroup": 1,
+    "original_guid_installed": false,
+    "prior_three_of_four_reproduced": true,
+    "private_inputs_unchanged": true,
+    "production": false,
+    "semantic_or_numeric_parity": false,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONFFT_SINGLETON_COMPILER_DIAGNOSTIC",
+    "synthetic_vulkan_control_pass": true,
+    "unity": true
+  },
+  "interpretation": "One private compiler message was categorized as resource-related; negative compiler-message control did not detect its synthetic error, so isolation and exact cause remain unverified. No compiler fix or production claim."
+}

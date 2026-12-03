@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_TYPED_RESOURCE_NAME_CENSUS",
+  "base_head": "57b338f815828f77e2f876af8c29be3b32344d04",
+  "prior_actual_run": 47159737024,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-resource-names.yml",
+  "workflow_blob": "f65359aa83ae57131b925bc182a36cec432dad3a",
+  "scanner_blob": "d21b18a3a637fb5a2d2b47638de3452ab94db3bb",
+  "test_blob": "870ad24840c78ed82c173ebedb7bfdb61ca87097",
+  "planned_pins": 12,
+  "planned_controls": 17,
+  "planned_new_controls": 6,
+  "planned_entries": 22,
+  "scope": "Private exact 22 nonFFT source-derived programs; compare typed source resource names in five fields against direct/roundtrip SPIR-V reflection and exact comment/string-stripped HLSL identifier tokens. Separate 4 single-entry and 18 multi-entry candidates. Counts only; unsupported field shape explicit. No equivalence from token or name presence, no Vulkan-binding to DXBC-register inference, no mutation or dispatch. This independent binding census does not resolve the prior compiler error.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
