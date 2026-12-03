@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run": 47091882260,
+  "job": 144202669769,
+  "commit": "287170572aabf2dc7a4f90c1f22bb5829e6d1a06",
+  "conclusion": "failure",
+  "phase": "compile",
+  "exit_code": 1,
+  "reason": "sha256_inventory_wrong_compute_source_path",
+  "incorrect_path": "qa/vk_depth_copy_foam_probe.comp",
+  "correct_path": "qa/vk_depth_linear_probe.comp",
+  "expected_reference_run": 46843536523,
+  "observed_pins": {
+    "qa/vk_depth_linear_probe.vert": "9a8ac7cc84b5f60339242ae8e1d4b7655ba580893417c985f026f7edb46e71a1",
+    "qa/vk_depth_linear_probe.frag": "541d516ee8256204bab1e0c79188431f3ae33059bca5dd8f41d8317933a87200",
+    "vert.spv": "d6267c77440296f189c5768893822ad5fd12a49100f7a118934820f71eef394d",
+    "frag.spv": "989a771cb21ad770c937f5d782393c3af46b06f74f2760d15c146e6fe9809744",
+    "comp.spv": "63c81bca59b2c192da18793820d81d23f2912697f8a028c713f58111353ddcc7",
+    "vk_depth_linear_spirv.h": "f092b5976170f02b91c7085d6950a731992a367e093d4a9eb4803b7b273b31ff"
+  },
+  "expected_pins": {
+    "qa/vk_depth_linear_probe.vert": "9a8ac7cc84b5f60339242ae8e1d4b7655ba580893417c985f026f7edb46e71a1",
+    "qa/vk_depth_linear_probe.frag": "541d516ee8256204bab1e0c79188431f3ae33059bca5dd8f41d8317933a87200",
+    "qa/vk_depth_linear_probe.comp": "fe51c9a5fc92a95c10e20b7a7f26babaf3866a0592ee56b3b0917dc63bab3e97",
+    "vert.spv": "d6267c77440296f189c5768893822ad5fd12a49100f7a118934820f71eef394d",
+    "frag.spv": "989a771cb21ad770c937f5d782393c3af46b06f74f2760d15c146e6fe9809744",
+    "comp.spv": "63c81bca59b2c192da18793820d81d23f2912697f8a028c713f58111353ddcc7",
+    "vk_depth_linear_spirv.h": "f092b5976170f02b91c7085d6950a731992a367e093d4a9eb4803b7b273b31ff"
+  },
+  "completed_pin_gate": false,
+  "guest_executed": false,
+  "measured_rows": 0,
+  "game": false,
+  "artifact": {
+    "id": 15710653836,
+    "digest": "2b0eb82f9e3a714833a80fd7cab9aa8be86aac936a5ad7f0a22342eb9e667bc6",
+    "zip_opened": false
+  },
+  "diagnosis": "All three authored shader compilation and validation steps completed; two source digests, three SPIR-V digests and generated header digest match historical pins in printed inventory. Compute source digest missing due to erroneous path in inventory. Pipefail stopped before pin verification, C compilation, or guest execution. Wrong path also present in seven-pin manifest. Correct only these two paths, no hash or shader or validator changes.",
+  "smoke": {
+    "run": 47091882147,
+    "success": 7,
+    "total": 7
+  }
+}

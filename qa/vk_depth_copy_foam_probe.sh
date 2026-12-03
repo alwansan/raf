@@ -119,11 +119,11 @@ with (p/"vk_depth_linear_spirv.h").open("w") as f:
         assert w[0]==0x07230203
         f.write("static const uint32_t "+name+"[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_depth_linear_probe.vert qa/vk_depth_linear_probe.frag qa/vk_depth_copy_foam_probe.comp "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/comp.spv" "$tmp/vk_depth_linear_spirv.h" | tee evidence/vdl-shaders.txt
+sha256sum qa/vk_depth_linear_probe.vert qa/vk_depth_linear_probe.frag qa/vk_depth_linear_probe.comp "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/comp.spv" "$tmp/vk_depth_linear_spirv.h" | tee evidence/vdl-shaders.txt
 sha256sum -c <<SUM
 9a8ac7cc84b5f60339242ae8e1d4b7655ba580893417c985f026f7edb46e71a1  qa/vk_depth_linear_probe.vert
 541d516ee8256204bab1e0c79188431f3ae33059bca5dd8f41d8317933a87200  qa/vk_depth_linear_probe.frag
-fe51c9a5fc92a95c10e20b7a7f26babaf3866a0592ee56b3b0917dc63bab3e97  qa/vk_depth_copy_foam_probe.comp
+fe51c9a5fc92a95c10e20b7a7f26babaf3866a0592ee56b3b0917dc63bab3e97  qa/vk_depth_linear_probe.comp
 d6267c77440296f189c5768893822ad5fd12a49100f7a118934820f71eef394d  $tmp/vert.spv
 989a771cb21ad770c937f5d782393c3af46b06f74f2760d15c146e6fe9809744  $tmp/frag.spv
 63c81bca59b2c192da18793820d81d23f2912697f8a028c713f58111353ddcc7  $tmp/comp.spv
