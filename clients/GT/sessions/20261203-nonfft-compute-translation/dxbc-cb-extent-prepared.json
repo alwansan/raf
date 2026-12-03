@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_DXBC_CB_EXTENT",
+  "base_head": "85aee3e4bcc9840d29e4c0ec637ec176f4b7ea62",
+  "prior_actual_run": 47193324917,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/constant-buffer-layout-actual-47193324917.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-dxbc-cb-extent.yml",
+  "workflow_blob": "f196c38164ef3bd488f81408b1b72358cdff3880",
+  "scanner_blob": "2adfdda707cdf986927a401cd33b5a378c1524bc",
+  "test_blob": "f833e25b84df5aed40bfddeb18605d44745070de",
+  "planned_pins": 34,
+  "planned_controls": 60,
+  "planned_new_controls": 10,
+  "planned_entries": 22,
+  "planned_cb_rows": [
+    4,
+    12
+  ],
+  "public_format_reference": "https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/D3D12TokenizedProgramFormat.hpp",
+  "scope": "Read exact SM5.0 DCL_CONSTANT_BUFFER instruction extents from authenticated DXBC program, bounded instruction walk including custom-data blocks, reject duplicate/unsupported declarations, compare exact slot set with independent scanner and typed metadata, compare 16-byte vector extents to both reflected block sizes, partition zero unknown and immediate/dynamic access. No original member semantics, runtime binding, numeric parity or production claimed.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
