@@ -1,0 +1,32 @@
+{
+  "status": "BINARY_CONTRACT_FIXTURE_PASS_EDITOR_TRANSACTION_POST_REHASH_DRAFT_PREPARED",
+  "starting_head": "8b75bca20903de337572e8fd5b5738640a73ebd4",
+  "binary_fixture": {
+    "run": 47011083935,
+    "job": 143928810236,
+    "conclusion": "success",
+    "tests": 14,
+    "plan_guard": 47011083816,
+    "runner_guard": 47011083794
+  },
+  "draft": {
+    "editor": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/TerrainCohortEditor.cs",
+    "post_editor": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_post_editor.py",
+    "tests": "clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/test_terrain_cohort_post_editor.py",
+    "workflow": ".github/workflows/raft-gt-terrain-cohort-post-editor-fixture.yml",
+    "planned_tests": 10,
+    "terrains": 33,
+    "textures": 13,
+    "selected_native_chains": 6,
+    "public_rows_per_phase": 196,
+    "private_snapshots": 99,
+    "protected_export_files": 92,
+    "editor_compile_observed": false,
+    "actual_adapter_invoked": false
+  },
+  "original_source_read": false,
+  "unity": false,
+  "production_integration": false,
+  "device": false,
+  "XAPK": false
+}

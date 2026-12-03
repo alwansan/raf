@@ -1,0 +1,37 @@
+name: GT G1-G2 terrain cohort post-editor fixture (NO GAME INPUT)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - '.github/workflows/raft-gt-terrain-cohort-post-editor-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  post-editor:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_binary.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/test_terrain_cohort_binary.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_post_editor.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/test_terrain_cohort_post_editor.py
+            /clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/TerrainCohortEditor.cs
+      - name: Verify retained binary pins and authored post-editor controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft && test ! -e ar-host && test ! -e .gt-detail-ordinary
+          test "$(git hash-object 'clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft/terrain_cohort_binary.py')" = '4938fcf7fb5be103936f1bac596610a8de06e7f9'
+          cd 'clients/GT/sessions/20261202-terrain-source/detail-terrain-actual-link-draft'
+          python3 -B -m unittest -v test_terrain_cohort_post_editor
+          echo 'GT_TERRAIN_COHORT_POST_EDITOR_FIXTURE_PASS NO_GAME_INPUT NO_UNITY'
