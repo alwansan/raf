@@ -1,0 +1,33 @@
+name: RAFT isolated direct sampled-image pair graph gate (CPU ONLY)
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-compute-pair-graph-gate.yml'
+      - 'qa/pair_graph_gate*'
+      - 'qa/compute_register_guest_dual*'
+      - 'qa/compute_register_guest_cross*'
+      - 'qa/compute_same_name_metadata.py'
+      - 'qa/compute_register_namespace_validate.py'
+      - 'qa/compute_entry_validate.py'
+permissions:
+  contents: read
+jobs:
+  pair-graph:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate authored binary pair graph and reject calibrated crossed module
+        run: bash qa/pair_graph_gate.sh
+      - name: Upload authored CPU evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-direct-pair-graph-cpu
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
