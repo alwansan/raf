@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_SECOND_VECTOR",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-second-vector.yml",
+  "prior_run": 47076818553,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-private-scope-maps-actual-47076818553.json",
+  "prior_plan_run": 47076818454,
+  "prior_plan_conclusion": "success",
+  "code_and_receipt_pins": 209,
+  "retained_controls": 389,
+  "new_controls_planned": 8,
+  "prior_distinct_cpu_counterfactual_passes": 14,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/second_vector.py": "fc4feb3639fc4edbfffa5f0c2ebe84f482b7e047",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-private-scope-maps-actual-47076818553.json": "07df3510af561fae02fb2c13afea31372b9ff2fc"
+  },
+  "scope": "Observe exact second-trial direct-load consumers. Only try official simplify-instructions/vector-dce/dead-insert/dead-code/interface cleanup with preserve-bindings on affected stage if zero Private declarations, unchanged maps, and at least one composite consumer with all immediate consumers among composite/arithmetic/local store. Require prior aggregate reproduction; validate both stages and original strict_pair; separate distinct pair vs mode counts; no manual removal, parity, admission or production.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
