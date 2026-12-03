@@ -34,3 +34,6 @@
 
 ## نتيجة source route وتكامل مع GT
 [47207271333](https://github.com/alwansan/raf/actions/runs/47207271333) SUCCESS، [إيصال](actual-47207271333.json): source/export renderer enabled true (تصحيح القياس السابق)، 4 passes / 33 routes [8,13,8,4] / 58 programs /8 orphan VS، pass0 VS+FS 2/2 translated. Next WM01 C exact source identity join to GT previously compiled [46615723314](https://github.com/alwansan/raf/actions/runs/46615723314) candidate, regenerate exact SHA and temporary shader-only ABA; no new runtime proof or GT modification.
+
+## عائق source identity
+[47209183075](https://github.com/alwansan/raf/actions/runs/47209183075) failed exact GT source identity; [إيصال](actual-47209183075.json). لم يُستبدل shader. WM01 now independently recovers 58 programs/74 bindings/33 routes and builds fresh Android Vulkan bundle. لا نقل شهادة GT للشيدر المختلف.
