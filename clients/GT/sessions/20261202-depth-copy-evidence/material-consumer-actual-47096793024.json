@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "head": "f551e8716c7f1a40e9b161014d1e9464279dac80",
+  "actual_run": 47096793024,
+  "actual_job": 144219786424,
+  "plan_run": 47096792803,
+  "runner_run": 47096792748,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "code_pins_verified": 4,
+  "cecil_controls_passed": 5,
+  "original_assembly_bytes": 3211776,
+  "source_rehash_and_partitions_passed": true,
+  "private_cleanup_success": true,
+  "observed": {
+    "status": "PASS_DEPTH_MATERIAL_CONSUMER_CLASSIFICATION",
+    "exact_find_seed_sites": 2,
+    "distinct_shader_field_seeds": 1,
+    "field_material_constructor_seeds": 1,
+    "constructor_consumer_buckets": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "local_return_buckets": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "typed_return_candidate_sites": 0,
+    "typed_return_candidate_methods": 0,
+    "direct_calls_to_candidate_return_methods": 0,
+    "caller_consumer_buckets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "adjacent_candidate_return_blit_sites": 0,
+    "literal_blit_pass_buckets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unresolved_pass_sites": 0,
+    "static_adjacency_only": true,
+    "all_return_paths_proven": false,
+    "heap_identity_verified": false,
+    "actual_runtime_binding_verified": false,
+    "production_integration": false,
+    "unity": false,
+    "device": false,
+    "XAPK": false
+  },
+  "consumer_buckets": [
+    "boundary",
+    "dup",
+    "typed_return",
+    "other_return",
+    "local_store",
+    "material_field_store",
+    "pop",
+    "call",
+    "other"
+  ],
+  "local_return_buckets": [
+    "not_local",
+    "boundary",
+    "exact_return",
+    "other"
+  ],
+  "interpretation": {
+    "constructor_immediate_dup_observed": true,
+    "dup_copies_stack_reference_not_new_object": true,
+    "dup_post_consumer_unresolved": true,
+    "no_return_candidate_in_bounded_scan": true,
+    "zero_linked_blits_not_proof_no_runtime_calls": true
+  },
+  "prior_next_action": "CURRENT 2026-12-03: original managed Depth Copy census47095350605/job144214725586 PASS, plan47095350443/runner47095350433 success. 7 pins/6 Python+10 Cecil controls; 19118 methods/491490 IL; two exact Find sites, one declared Shader field, one adjacent field-load Material ctor, zero adjacent Material field stores or linked Blits; 3/3 texture names (9 literal sites,5 setter-method cooccurrences,0 direct PropertyToID),0/3 fog names in Assembly-CSharp only. No heap or runtime binding inference. New focused consumer probe prepared: four pins, five authored controls; only exact 3211776-byte DLL reacquired from pinned ZIP2 after compile/selftest, reuse original name evidence; seed2/1/1 must match, classify constructor immediate consumer, exact same-block typed local-return and direct candidate-return callsites/adjacent literal Blit pass, reject alternate entry/EH, no all-return-path or runtime proof. Source rehash and fixed aggregate only; inspect actual result and follow only new unresolved edge, no repeated successful import. Prior Unity47092078672 PASS retained, Shader48 pair_interface retains14 pairs, G0-G6 open, no production/XAPK."
+}
