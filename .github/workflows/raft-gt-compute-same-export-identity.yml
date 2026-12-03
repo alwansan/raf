@@ -40,8 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
-          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = 8ec7dc1fecca77c5e213b1c11e6e1d4b02a34310
-          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = b338678f2e1ab0811b7d34762f1d0eb218a7872b
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = 2406d0a513bd7843956975f00502ba37f4a84e19
+          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = 75855bb00d40841be86419f96da4129caf97009c
           test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
           test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
           test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69

@@ -1,7 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.gt_compute_same_export_identity import audit,CATEGORIES
+from scripts.gt_compute_same_export_identity import audit,CATEGORIES,safe_failure
+import json
 K=("fixture.assets",1)
 K2=("fixture.assets",2)
 G="a"*32
@@ -48,4 +49,15 @@ class Controls(unittest.TestCase):
     def test_ambiguous_document(self):
         with self.asset.open("a") as f:f.write("--- !u!72 &1\nComputeShader:\n  m_Name: Fixture\n")
         self.assertEqual(self.go([row()])[K],CATEGORIES[8])
+    def test_safe_failure_never_leaks_private_error_message(self):
+        private="fixture-private/path"
+        self.assertEqual(safe_failure(ValueError(private)),"other_private_value_error")
+        self.assertEqual(safe_failure(FileNotFoundError(private)),"private_file_missing")
+        self.assertEqual(safe_failure(KeyError(private)),"private_key_error")
+        self.assertEqual(safe_failure(json.JSONDecodeError(private,"",0)),"private_json_decode_error")
+        self.assertEqual(safe_failure(ValueError("source_name")),"source_name")
+    def test_foreign_owner_and_unknown_path_remain_rejected(self):
+        for k,code in [(("private.assets",2),"unexpected_class72_owner"),(K2,"unexpected_class72_path")]:
+            with self.assertRaisesRegex(ValueError,"^"+code+"$"):
+                self.go([row(k)])
 if __name__=="__main__":unittest.main()

@@ -17,8 +17,37 @@ CATEGORIES=("trace_missing","trace_duplicate","trace_nonexportable","pointer_wro
             "trace_guid_collision","meta_missing","meta_duplicate","asset_unsafe_or_missing",
             "document_wrong","name_wrong","exact_identity")
 
+# Only authored fixed codes may escape private processing. Never print arbitrary
+# exceptions, file paths, exported names, trace rows or object identifiers.
+SAFE_CODES=frozenset((
+    "owner_population","owner_digest","object_population","object_digest",
+    "variant_population","kernel_population","kernel_identity","variant_map_population",
+    "source_name","source_population","file_bound","trace_schema","trace_bound",
+    "trace_row","trace_source","unexpected_class72_identity","unexpected_class72_owner","unexpected_class72_path","assets_root",
+    "meta_population_bound","meta_total_bound","ambiguous_meta_guid","partition",
+    "source_rehash","report_partition","output_scope",
+    "symlinked_original_or_stage","hardlinked_original_or_stage","unexpected_source_or_stage_kind",
+))
+
+def safe_failure(exc):
+    if type(exc) is ValueError and len(exc.args)==1 and type(exc.args[0]) is str and exc.args[0] in SAFE_CODES:
+        return exc.args[0]
+    if isinstance(exc,UnicodeError):return "private_text_decode_error"
+    if isinstance(exc,json.JSONDecodeError):return "private_json_decode_error"
+    if isinstance(exc,FileNotFoundError):return "private_file_missing"
+    if isinstance(exc,PermissionError):return "private_permission_error"
+    if isinstance(exc,OSError):return "private_os_error"
+    if isinstance(exc,ValueError):return "other_private_value_error"
+    if isinstance(exc,TypeError):return "private_type_error"
+    if isinstance(exc,KeyError):return "private_key_error"
+    return "other_private_error"
+
+def phase(name):
+    print("GT_COMPUTE_IDENTITY_PHASE "+name,flush=True)
+
 def source_names(root):
     import UnityPy
+    phase("source_authentication")
     if set(p.name for p in root.iterdir())!=set(OWNERS):raise ValueError("owner_population")
     result={}
     for owner,pin in OWNERS.items():
@@ -37,6 +66,7 @@ def source_names(root):
             result[key]=name
         del env
     if set(result)!=set(PINS):raise ValueError("source_population")
+    phase("source_names_admitted")
     return result
 
 def text_file(path,limit):
@@ -57,7 +87,9 @@ def trace_index(trace,names):
         if not isinstance(s,dict) or set(s)!={"owner","path_id"} or not isinstance(s["owner"],str) or type(s["path_id"]) is not int:
             raise ValueError("trace_source")
         key=(PurePosixPath(s["owner"].replace("\\","/")).name,s["path_id"])
-        if key not in names:raise ValueError("unexpected_class72_identity")
+        if key not in names:
+            code="unexpected_class72_path" if key[0] in {k[0] for k in names} else "unexpected_class72_owner"
+            raise ValueError(code)
         indexed[key].append(row)
     return indexed
 
@@ -101,7 +133,9 @@ def document(path,expected):
     return CATEGORIES[10]
 
 def audit(assets,trace,names):
+    phase("trace_identity_index")
     indexed=trace_index(trace,names)
+    phase("trace_identity_admitted")
     prelim={};targets={}
     for k in names:
         rs=indexed[k]
@@ -113,7 +147,10 @@ def audit(assets,trace,names):
         if guid is None:prelim[k]=CATEGORIES[3];continue
         targets[k]=guid
     population=Counter(targets.values())
+    phase("meta_guid_scan")
     meta=metas(assets,set(targets.values()))
+    phase("meta_guid_scan_complete")
+    phase("physical_document_classification")
     for k,g in targets.items():
         if population[g]!=1:prelim[k]=CATEGORIES[4];continue
         paths=meta[g]
@@ -125,8 +162,10 @@ def audit(assets,trace,names):
 
 def report(root,project,trace_path):
     names=source_names(root)
+    phase("read_private_trace")
     trace=json.loads(text_file(trace_path,128*1024*1024))
     results=audit(project/"Assets",trace,names)
+    phase("source_rehash")
     for owner,pin in OWNERS.items():
         if fingerprint(root/owner)!=pin:raise ValueError("source_rehash")
     counts=Counter(results.values())
@@ -152,5 +191,6 @@ if __name__=="__main__":
             raise ValueError("output_scope")
         r=report(a.root,a.project,a.trace);t=json.dumps(r,sort_keys=True)
         a.output.write_text(t+"\n");print("GT_COMPUTE_SAME_EXPORT "+t)
-    except Exception:
-        print("GT_COMPUTE_SAME_EXPORT_INCONCLUSIVE");raise SystemExit(2)
+    except Exception as exc:
+        print("GT_COMPUTE_SAME_EXPORT_INCONCLUSIVE code="+safe_failure(exc),flush=True)
+        raise SystemExit(2)
