@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_INTERFACE_COUNTERFACTUAL",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-interface-probe.yml",
+  "prior_run": 47043154016,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrapper-diagnose-actual-47043154016.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_pair_interface_failures": 13,
+  "code_and_receipt_pins": 161,
+  "retained_controls": 163,
+  "new_controls_planned": 10,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/interface_probe.py": "36a5cb456a4b4d73257a7281a3e0dca769bd4a81",
+    "tools/gt_terrain_preload_shaders/test_interface_probe.py": "0d8af222a9ae3b18bab2373a9fd7d8c4eedd59ea",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-wrapper-diagnose-actual-47043154016.json": "fc61b2df946c4d94e638ea8ace2eedca386d15ce"
+  },
+  "scope": "Reproduce independent pass partition, inspect fixed per-side location/type/array state and strict comparison, attempt CPU-only explicit original location attributes only for exact mesh/fragment-output plus varying relocation-only candidates; require all original offset/interface predicates. No raw reflection, no admission or ShaderLab installation.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
