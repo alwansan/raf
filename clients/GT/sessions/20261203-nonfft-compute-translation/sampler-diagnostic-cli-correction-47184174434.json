@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "CLI_CORRECTION_RETRY_IN_PROGRESS",
+  "failed_run": 47184174434,
+  "failed_job": 144531402874,
+  "failed_head": "6c873bf32276badce663ad673bceb6278534e6cc",
+  "plan_run": 47184174366,
+  "runner_run": 47184174357,
+  "conclusions": {
+    "actual": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "observed": {
+    "authored_controls_passed": true,
+    "activation_inputs_present": true,
+    "editor_image_ready": true,
+    "translation_tools_ready": true,
+    "original_checkout_completed": true,
+    "stage_prepare_exit": 2,
+    "stage_prepare_reason": "ARGPARSE_UNRECOGNIZED_OPTION_PRIOR_AB_HYPHEN",
+    "unity_executed": false,
+    "independent_verifier_executed": false,
+    "private_cleanup_success": true,
+    "artifact_published": false
+  },
+  "correction": {
+    "commit": "1213f1ef875b48fd04b0998dddf2e395fac327ec",
+    "workflow_blob": "621ef076b1afd777cc27957d033c05cb07e219ce",
+    "old_flag": "--prior-ab",
+    "new_flag": "--prior_ab",
+    "preflight_cli_help_added": true,
+    "scanner_blob": "d6964f617fed27fe486c0b4c1cb9f49de30b300c",
+    "editor_blob": "c623b977ccc4e6dd70753229aa894849c145dc68",
+    "test_blob": "21d24318f6f8e34b6f348892d7271d7a030beb14",
+    "source_scope_and_acceptance_unchanged": true,
+    "planned_pins": 36,
+    "planned_controls": 40,
+    "retry_run": 47187782264,
+    "retry_runner_run": 47187782275,
+    "retry_observed_status": "in_progress"
+  },
+  "calibration_verified": false,
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "dispatch_executed": false,
+  "XAPK": false,
+  "interpretation": "CLI error before the diagnostic editor stage; no compiler category or original kernel conclusion. Corrected only the workflow argument spelling and added source-free help check. Prior A/B evidence retained. Retry outcome must be verified from jobs and safe aggregate."
+}
