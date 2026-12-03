@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_KERNEL_NAME_SELECTOR_CENSUS",
+  "base_head": "426a1a530dbc0a784c7adfa15f27217607f0e1f6",
+  "workflow": ".github/workflows/raft-gt-nonfft-kernel-identity.yml",
+  "scanner": "scripts/gt_nonfft_kernel_identity.py",
+  "scanner_blob": "8cf1080b6b1c22ef30be49b85c2900490f1bc731",
+  "test": "tests/test_gt_nonfft_kernel_identity.py",
+  "test_blob": "2a05c732973b2e52aa66798354cf4a110d1f8f5f",
+  "workflow_blob": "e4f19f3e363937e4fc31b64cd17fc283af1fd7d7",
+  "prior_translation_run": 47106538204,
+  "prior_typed_census_run": 47104868363,
+  "independent_active_full_export_run": 47142129072,
+  "planned_pins": 9,
+  "planned_controls": 8,
+  "planned_source_owners": 3,
+  "planned_source_bytes": 236709884,
+  "planned_nonfft_objects": 8,
+  "planned_entries": 22,
+  "planned_per_object_distinct_name_groups": 14,
+  "program_group_order": [
+    "singleton",
+    "repeated_same_binary_and_group",
+    "repeated_different_binary_only",
+    "repeated_different_group_only",
+    "repeated_different_binary_and_group"
+  ],
+  "selector_group_order": [
+    "all_same",
+    "all_distinct",
+    "partly_repeated",
+    "unsupported"
+  ],
+  "scope": "Private aggregate; exact name grouping within each authenticated original object. Typed serialized key equality only, not Unity keyword semantics, runtime index, translated shader merge, dispatch or parity. No FFT replay or full export replay.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,118 @@
+name: GT G4 original non-FFT kernel name and serialized selector census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-nonfft-kernel-identity.yml
+permissions:
+  contents: read
+jobs:
+  nonfft-kernel-identity:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/__init__.py
+            /scripts/gt_compute_typed_program_census.py
+            /scripts/gt_zip2_payloads.py
+            /scripts/probe_directx_shader_bridge.py
+            /scripts/probe_original_compute_containers.py
+            /scripts/mesh_source_files.py
+            /scripts/gt_nonfft_kernel_identity.py
+            /tests/test_gt_nonfft_kernel_identity.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json
+            /clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json
+      - name: Verify exact authored files and source-free controls
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_nonfft_kernel_identity.py)" = 8cf1080b6b1c22ef30be49b85c2900490f1bc731
+          test "$(git hash-object tests/test_gt_nonfft_kernel_identity.py)" = 2a05c732973b2e52aa66798354cf4a110d1f8f5f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json)" = 550691bc258152754290797d334c6594ddbdd643
+          test "$(git hash-object clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json)" = 08922411d7af95817c00483c92ba76105b53add5
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          python3 -m unittest discover -s tests -p test_gt_nonfft_kernel_identity.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json").read_text())
+          b=json.loads(Path("clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json").read_text())
+          assert a["actual_run"]==47106538204 and a["conclusions"]["actual"]=="success" and a["observed"]["structural_descriptor_match"]==22
+          assert b["actual_run"]==47104868363 and b["conclusions"]["actual"]=="success" and b["observed"]["per_object_distinct_name_sum"]==14 and b["observed"]["typed_executable_entries"]==22
+          assert a["private_cleanup_success"] and b["private_cleanup_success"]
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+      - name: Obtain the exact three original compute owners (not full graphics)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-nonfft-kernel-identity-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/resources.assets/part-00000
+            /Raft/Raft_Data/resources.assets/part-00001
+            /Raft/Raft_Data/resources.assets/part-00002
+            /Raft/Raft_Data/sharedassets0.assets/part-00000
+            /Raft/Raft_Data/sharedassets0.assets/part-00001
+            /Raft/Raft_Data/sharedassets0.assets/part-00002
+            /Raft/Raft_Data/sharedassets29.assets
+      - name: Authenticate source and partition 22 entries within 14 exact per-object name groups
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-nonfft-kernel-identity"
+          mkdir "$p" "$p/safe"
+          python3 -B -m scripts.gt_zip2_payloads --zip2-checkout gt-nonfft-kernel-identity-zip2 --destination "$p/source" --byte-budget 236709884 --path Raft_Data/resources.assets --path Raft_Data/sharedassets0.assets --path Raft_Data/sharedassets29.assets --report "$p/stage.json" > "$p/stage.log" 2>&1 || { echo GT_COMPUTE_SOURCE_ADMISSION_INCONCLUSIVE; exit 2; }
+          python3 -B -m scripts.gt_nonfft_kernel_identity "$p/source/Raft/Raft_Data" "$p/safe/result.json"
+      - name: Check exact aggregate population and retain no identifiers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-nonfft-kernel-identity/safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_NONFFT_KERNEL_NAME_SELECTOR_CENSUS"
+          assert [r[k] for k in ("source_owners","source_bytes","historical_objects_verified","fft_entries_retained_not_replayed","nonfft_objects","entries","distinct_name_groups")]==[3,236709884,9,20,8,22,14]
+          p,s=r["program_group_counts"],r["repeated_selector_group_counts"]
+          assert len(p)==5 and len(s)==4 and all(type(x) is int and x>=0 for x in p+s)
+          assert sum(p)==14 and sum(s)==sum(p[1:])
+          assert r["repeated_name_entries"]+p[0]==22
+          assert 2*sum(p[1:])<=r["repeated_name_entries"]<=22
+          assert 0<=r["same_selector_conflict_groups"]<=sum(p[2:])
+          assert 0<=r["unsupported_selector_entries"]<=22
+          assert r["source_rehash_verified"] is True
+          assert all(r[k] is False for k in ("selector_semantics_verified","runtime_kernel_indices_verified","semantic_or_numeric_parity","same_export_install_verified","production","unity","device","XAPK"))
+          print("GT_NONFFT_KERNEL_IDENTITY_PARTITIONS_PASS")
+          PY
+      - name: Scrub all original files
+        if: always()
+        run: |
+          rm -rf -- gt-nonfft-kernel-identity-zip2 "$RUNNER_TEMP/gt-nonfft-kernel-identity/source"
+          rm -f -- "$RUNNER_TEMP/gt-nonfft-kernel-identity/stage.log" "$RUNNER_TEMP/gt-nonfft-kernel-identity/stage.json"
+      - name: Retain fixed aggregate only
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-nonfft-kernel-identity-aggregate
+          path: ${{ runner.temp }}/gt-nonfft-kernel-identity/safe/result.json
+          if-no-files-found: error
+          retention-days: 14
