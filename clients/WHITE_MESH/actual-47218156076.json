@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "run": 47218156076,
+  "job": 144653006389,
+  "head": "003b4fa0a04fdd2a9bd0f163719e49a71df663bd",
+  "conclusion": "success",
+  "evidence": "official job steps, aggregate logs, artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15782770034,
+    "digest": "sha256:c3b0fe3bac92ab8c02096058d7d4d0c7fd7052da4be3f7ef1eeb081f7cb7edc3",
+    "bytes": 8084
+  },
+  "selection_controls_passed": 66,
+  "stage": {
+    "C_exact_shader_marker_delta": {
+      "material_documents": 1,
+      "other_slots": 0,
+      "prefab_slots": 0,
+      "renderer_objects": 14,
+      "renderer_slots": 14,
+      "scene_slots": 14
+    },
+    "C_full_asset_and_fanout_rollback_exact": true,
+    "C_same_shader_material_slot_closure_counts": {
+      "all_saved_slot_links_and_uv_typed": 1
+    },
+    "C_same_shader_material_texture_slot_census": {
+      "extra_export_slots": 0,
+      "null_exact": 3,
+      "source_pointer_uv_typed": 6
+    },
+    "C_source_material_join_counts": {
+      "exact_original_and_C_shader_links": 1,
+      "not_in_C_or_ambiguous": 4
+    },
+    "XAPK": false,
+    "additional_serialized_bytes": 542363543,
+    "additional_serialized_owners": 68,
+    "all_original_owner_material_census": {
+      "exact_source_shader_materials": 5,
+      "other_source_shader_pointer": 1551,
+      "owners_scanned": 82,
+      "scanned_materials": 1556
+    },
+    "all_selected_serialized_owners_authenticated": true,
+    "android_device": false,
+    "every_C_dummy_material_in_target_group_source_identity_exact": true,
+    "exact_source_shader_scope_census_complete": true,
+    "guard_relaxed": false,
+    "marker_delta_is_not_visual_equivalence": true,
+    "new_batch_renderer_draw_verified": false,
+    "original_C_source_bytes_reverified": true,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_guid_and_meta_exact": true,
+    "original_shader_installed_in_production": false,
+    "other_asset_files_protected": 26211,
+    "phase": "complete",
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "production": false,
+    "resource_template_activity_is_not_runtime_activity": true,
+    "resource_templates": {
+      "bounded_trace_counts": {},
+      "counts": {
+        "scanned_renderers": 2793,
+        "serialized_owners_scanned": 42
+      },
+      "distinct_locally_active_materials": 0,
+      "distinct_locally_active_mesh_materials": 0,
+      "distinct_locally_active_meshes": 0,
+      "distinct_locally_active_source_shader_linked_materials": 0,
+      "distinct_matching_materials": 0,
+      "locally_active_matching_renderer_classes": {},
+      "locally_active_matching_serialized_owners": 0,
+      "locally_active_mesh_link_counts": {},
+      "locally_active_shader_link_slot_counts": {},
+      "matching_activity": {},
+      "matching_renderer_classes": {},
+      "matching_serialized_owners": 0,
+      "renderer_classes": {
+        "LineRenderer": 1,
+        "MeshRenderer": 2094,
+        "ParticleSystemRenderer": 454,
+        "SkinnedMeshRenderer": 241,
+        "TrailRenderer": 3
+      }
+    },
+    "reused_original_owners": 14,
+    "scenes": {
+      "bounded_trace_counts": {
+        "active_mesh_renderer_in_bounded_trace": 14,
+        "active_mesh_renderer_outside_bounded_trace": 1758
+      },
+      "counts": {
+        "active_matching_material_slots": 1772,
+        "active_multi_material_renderers": 1,
+        "matching_material_slots": 1772,
+        "matching_renderers": 1772,
+        "scanned_renderers": 176254,
+        "serialized_owners_scanned": 40,
+        "single_material_mesh_with_source_linked_shader": 545
+      },
+      "distinct_locally_active_materials": 5,
+      "distinct_locally_active_mesh_materials": 5,
+      "distinct_locally_active_meshes": 15,
+      "distinct_locally_active_source_shader_linked_materials": 1,
+      "distinct_matching_materials": 5,
+      "locally_active_matching_renderer_classes": {
+        "MeshRenderer": 1772
+      },
+      "locally_active_matching_serialized_owners": 23,
+      "locally_active_mesh_link_counts": {
+        "mesh_link_resolved": 1772,
+        "mesh_serialized_owner_authenticated": 1772
+      },
+      "locally_active_shader_link_slot_counts": {
+        "source_linked_export_shader": 545,
+        "source_shader_not_in_C": 1227
+      },
+      "matching_activity": {
+        "active": 1772
+      },
+      "matching_renderer_classes": {
+        "MeshRenderer": 1772
+      },
+      "matching_serialized_owners": 23,
+      "renderer_classes": {
+        "BillboardRenderer": 65,
+        "LineRenderer": 17,
+        "MeshRenderer": 174338,
+        "ParticleSystemRenderer": 1687,
+        "SkinnedMeshRenderer": 122,
+        "SpriteRenderer": 25
+      }
+    },
+    "shader_only_change_verified": true,
+    "status": "OBSERVED_WM01_EXACT_SOURCE_SHADER_BATCH_TEMPORARY_ABA",
+    "unrelated_dummy_group_links_exact": true
+  },
+  "verify": {
+    "C_full_asset_and_fanout_rollback_exact": true,
+    "C_same_shader_material_slot_closure_counts": {
+      "all_saved_slot_links_and_uv_typed": 1
+    },
+    "XAPK": false,
+    "android_device": false,
+    "exact_C_shader_marker_delta": {
+      "material_documents": 1,
+      "other_slots": 0,
+      "prefab_slots": 0,
+      "renderer_objects": 14,
+      "renderer_slots": 14,
+      "scene_slots": 14
+    },
+    "fresh_distinct_candidate_android_bundle_and_exact_batch_ABA_verified": true,
+    "guard_relaxed": false,
+    "new_batch_renderer_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_installed_in_production": false,
+    "phase": "complete",
+    "production": false,
+    "resource_template_activity_is_not_runtime_activity": true,
+    "same_run_distinct_android_bundle_admission_verified": true,
+    "source_resource_template_consumer_counts": {
+      "bounded_trace_counts": {},
+      "counts": {
+        "scanned_renderers": 2793,
+        "serialized_owners_scanned": 42
+      },
+      "distinct_locally_active_materials": 0,
+      "distinct_locally_active_mesh_materials": 0,
+      "distinct_locally_active_meshes": 0,
+      "distinct_locally_active_source_shader_linked_materials": 0,
+      "distinct_matching_materials": 0,
+      "locally_active_matching_renderer_classes": {},
+      "locally_active_matching_serialized_owners": 0,
+      "locally_active_mesh_link_counts": {},
+      "locally_active_shader_link_slot_counts": {},
+      "matching_activity": {},
+      "matching_renderer_classes": {},
+      "matching_serialized_owners": 0,
+      "renderer_classes": {
+        "LineRenderer": 1,
+        "MeshRenderer": 2094,
+        "ParticleSystemRenderer": 454,
+        "SkinnedMeshRenderer": 241,
+        "TrailRenderer": 3
+      }
+    },
+    "source_scene_consumer_counts": {
+      "bounded_trace_counts": {
+        "active_mesh_renderer_in_bounded_trace": 14,
+        "active_mesh_renderer_outside_bounded_trace": 1758
+      },
+      "counts": {
+        "active_matching_material_slots": 1772,
+        "active_multi_material_renderers": 1,
+        "matching_material_slots": 1772,
+        "matching_renderers": 1772,
+        "scanned_renderers": 176254,
+        "serialized_owners_scanned": 40,
+        "single_material_mesh_with_source_linked_shader": 545
+      },
+      "distinct_locally_active_materials": 5,
+      "distinct_locally_active_mesh_materials": 5,
+      "distinct_locally_active_meshes": 15,
+      "distinct_locally_active_source_shader_linked_materials": 1,
+      "distinct_matching_materials": 5,
+      "locally_active_matching_renderer_classes": {
+        "MeshRenderer": 1772
+      },
+      "locally_active_matching_serialized_owners": 23,
+      "locally_active_mesh_link_counts": {
+        "mesh_link_resolved": 1772,
+        "mesh_serialized_owner_authenticated": 1772
+      },
+      "locally_active_shader_link_slot_counts": {
+        "source_linked_export_shader": 545,
+        "source_shader_not_in_C": 1227
+      },
+      "matching_activity": {
+        "active": 1772
+      },
+      "matching_renderer_classes": {
+        "MeshRenderer": 1772
+      },
+      "matching_serialized_owners": 23,
+      "renderer_classes": {
+        "BillboardRenderer": 65,
+        "LineRenderer": 17,
+        "MeshRenderer": 174338,
+        "ParticleSystemRenderer": 1687,
+        "SkinnedMeshRenderer": 122,
+        "SpriteRenderer": 25
+      }
+    },
+    "status": "OBSERVED_WM01_EXACT_SOURCE_SHADER_BATCH_ANDROID_ADMITTED_ABA"
+  },
+  "cleanup_success": true,
+  "additive_controls": {
+    "run": 47218155987,
+    "job": 144653005893,
+    "tests_passed": 8,
+    "conclusion": "success"
+  }
+}

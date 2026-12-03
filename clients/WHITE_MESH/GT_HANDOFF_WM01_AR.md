@@ -43,3 +43,6 @@
 
 ## WM01: actual original scene shader-only visual recovery confirmed
 [47214729532](https://github.com/alwansan/raf/actions/runs/47214729532) SUCCESS؛ [إيصال](actual-47214729532.json). One naturally active original scene MeshRenderer (not authored object), original mesh bytes+Material/GUID+6 Texture2D/UV/keywords exact, same-run Android Vulkan 33 routes, Linux software Vulkan diagnostic A/B/A: 5209 changed pixels across two views, chromatic 0→3927→0, 0 magenta-like, 18 captures, exact A2 repeat and bytes rollback. No device/gameplay/PC parity or all consumers claim. Next exact same-shader source batch census/temporary install marker delta, no GT modification.
+
+## WM01 exact shader source batch
+[47218156076](https://github.com/alwansan/raf/actions/runs/47218156076) SUCCESS [إيصال](actual-47218156076.json): source exact Shader48 has 5 materials/1772 active MeshRenderers/23 original scenes/15 meshes. C has only one material and14 renderer slots; same-run Android admitted shader-only temporary marker delta verified,26211 others unchanged,exact rollback. 4 materials not in C and1758 scene renderers outside trace. D expand all5 exact material owners and selected5 original active graphs; no claim all1772 repaired.
