@@ -1,0 +1,18 @@
+#version 450
+// Authored dynamic linear fog; not a recovered game shader.
+layout(local_size_x=4,local_size_y=4) in;
+layout(set=0,binding=0) uniform sampler2D rawDepth;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[16];uint guards[4];} result;
+layout(std140,set=0,binding=2) uniform FogParams {layout(offset=16) vec4 range;} params;
+layout(std140,set=0,binding=5) uniform FogTint {layout(offset=48) vec4 color;} tint;
+layout(push_constant) uniform Params {uint reversed;uint reserved;} p;
+void main(){
+    ivec2 xy=ivec2(gl_GlobalInvocationID.xy);
+    float raw=texelFetch(rawDepth,xy,0).r;
+    float depth=p.reversed!=0u?1.0-raw:raw;
+    float eye=9.0/(9.0-8.0*depth);
+    float fog=clamp((eye-params.range.x)/(params.range.y-params.range.x),0.0,1.0);
+    vec3 scene=vec3(0.375,0.5,0.625);
+    vec3 rgb=mix(scene,tint.color.rgb,fog);
+    result.pixels[xy.y*4+xy.x]=uvec4(round(clamp(vec4(fog,rgb),0.0,1.0)*255.0));
+}
