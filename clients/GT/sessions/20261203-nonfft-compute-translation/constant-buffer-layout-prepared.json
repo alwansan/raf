@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_CONSTANT_BUFFER_LAYOUT",
+  "base_head": "436d25730a90d07d53c85f879da3a7ba6cfad4e8",
+  "prior_actual_run": 47191515445,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-register-ab-actual-47191515445.json",
+  "binding_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/explicit-bindings-actual-47168989443.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-constant-buffer-layout.yml",
+  "workflow_blob": "5d75f8c8777ac3bab0f27fe24504f26b7436ef80",
+  "scanner_blob": "46c354f92bd38e816d9f17e2b52b5e3a9adbfbd1",
+  "test_blob": "1ac66e67f384843fa10ef15a8d76f433e85c2472",
+  "planned_pins": 31,
+  "planned_controls": 50,
+  "planned_new_controls": 9,
+  "planned_entries": 22,
+  "planned_cb_rows": [
+    4,
+    12
+  ],
+  "scope": "Independent CPU-only direct/roundtrip constant buffer layout on authenticated explicit map A, compare reflected block size, recursive member types/offsets/array and matrix stride/major without IDs/names, unsupported explicit. Seven candidate source size fields and four candidate member list fields only, not original byte semantics. No dispatch, installation, Unity, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
