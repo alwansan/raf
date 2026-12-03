@@ -1,0 +1,15 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D src;
+layout(std430,set=0,binding=1) buffer Result {uvec4 pixels[64];uint guards[4];} result;
+layout(push_constant) uniform Params {uint mode;} p;
+void main(){
+    uvec2 xy=gl_GlobalInvocationID.xy;
+    vec2 uv=(vec2(xy)+vec2(4.5))/16.0;
+    // Footprint is unchanged by swapping derivative slots or reversing one sign.
+    const vec2 gx[8]=vec2[8](vec2(1,0),vec2(4,0),vec2(1,0),vec2(2,0),vec2(0,1),vec2(0,4),vec2(-4,0),vec2(1,0));
+    const vec2 gy[8]=vec2[8](vec2(0,1),vec2(0,1),vec2(0,4),vec2(0,2),vec2(4,0),vec2(1,0),vec2(0,1),vec2(0,-4));
+    vec2 dx=gx[p.mode]/16.0,dy=gy[p.mode]/16.0;
+    vec4 v=textureGrad(src,uv,dx,dy);
+    result.pixels[xy.y*8u+xy.x]=uvec4(round(clamp(v,0.0,1.0)*255.0));
+}
