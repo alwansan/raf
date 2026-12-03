@@ -118,6 +118,7 @@ jobs:
             /clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json
             /clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json
             /scripts/gt_nonfft_same_export_importer.py
+            /clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json
             /tests/test_gt_nonfft_same_export_importer.py
             /tools/gt_nonfft_same_export_importer/MipImportValidation.cs
             /tests/test_gt_nonfft_distinct_object_editor.py
@@ -318,11 +319,18 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/actual-47113135754.json)" = 33b2cc2ee5fef080beb862bc9979b671d0ddb0d2
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json)" = 285f5f43416092bc120d4401ce9f5cf976087c7e
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json)" = df81c53d117a4f15e6a213e61f8944ef85825d7d
-          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 797019254b843db870cb94d41eae061cd7904e94
-          test "$(git hash-object tests/test_gt_nonfft_same_export_importer.py)" = a86ac0fc0dd6f8003e3252f73a0e3ef194327fc5
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object tests/test_gt_nonfft_same_export_importer.py)" = 36f2b6843245c97c960cb88f255d8ba8790d84e1
           test "$(git hash-object tools/gt_nonfft_same_export_importer/MipImportValidation.cs)" = 057cf2a8726b10fa78ca8e2e36aff365925f4a87
           python3 -m unittest discover -s tests -p test_gt_compute_same_export_identity.py -v
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json)" = 1f6e7ee02b9dc4ce80ecd4dff56218e231e55084
           python3 -m unittest discover -s tests -p test_gt_nonfft_same_export_importer.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_nonfft_same_export_importer import admit_diagnostic
+          admit_diagnostic(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json").read_text()))
+          PY
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -497,7 +505,7 @@ jobs:
           timeout 540s dotnet "$ex/compiled/ExportLineage.dll" "$p/source/Raft" "$ex/export" > "$ex/export.log" 2>&1 || rc=$?
           printf 'GT_NONFFT_SAME_EXPORT_EXIT=%s\n' "$rc"
           test "$rc" = 0 && test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
-          python3 -B -m scripts.gt_nonfft_same_export_importer prepare --project "$ex/export/ExportedProject" --trace "$RAFT_PRIVATE_EXPORT_LINEAGE" --managed "clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json" --root "$p/source/Raft/Raft_Data" --prior "clients/GT/sessions/20261203-nonfft-compute-translation/original-selector-census-actual-47219898726.json" --helper "$RUNNER_TEMP/gt-dxbc-descriptor-scan" --compiler "$RUNNER_TEMP/gt-explicit-binding-compile" --private gt-mip-import-private --state "$p/editor-state.json" --scratch "$p/scratch" --run "$GT_MIP_RUN_ID"
+          python3 -B -m scripts.gt_nonfft_same_export_importer prepare --diagnostic "clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json" --project "$ex/export/ExportedProject" --trace "$RAFT_PRIVATE_EXPORT_LINEAGE" --managed "clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json" --root "$p/source/Raft/Raft_Data" --prior "clients/GT/sessions/20261203-nonfft-compute-translation/original-selector-census-actual-47219898726.json" --helper "$RUNNER_TEMP/gt-dxbc-descriptor-scan" --compiler "$RUNNER_TEMP/gt-explicit-binding-compile" --private gt-mip-import-private --state "$p/editor-state.json" --scratch "$p/scratch" --run "$GT_MIP_RUN_ID"
           mkdir -p gt-compute-editor-project/Assets/Editor gt-compute-editor-project/Packages gt-compute-editor-project/ProjectSettings
           cp tools/gt_nonfft_same_export_importer/MipImportValidation.cs gt-compute-editor-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{}}' > gt-compute-editor-project/Packages/manifest.json

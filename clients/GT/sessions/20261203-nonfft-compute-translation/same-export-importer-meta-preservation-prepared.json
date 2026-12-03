@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_SAME_EXPORT_IMPORTER_METADATA_PRESERVATION",
+  "base_head": "840577e44ece120ff3e07252070b34d7f66f8452",
+  "prior_failed_run": 47225219235,
+  "diagnostic_run": 47226488302,
+  "diagnostic_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json",
+  "workflow": ".github/workflows/raft-gt-nonfft-same-export-importer.yml",
+  "workflow_blob": "327c92d2285424efe22244a230fd753d27013b94",
+  "scanner_blob": "19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6",
+  "test_blob": "36f2b6843245c97c960cb88f255d8ba8790d84e1",
+  "editor_blob": "057cf2a8726b10fa78ca8e2e36aff365925f4a87",
+  "planned_unique_pins": 98,
+  "planned_controls": 185,
+  "scope": "Correct only proven extra-root-field rejection. Strict single YAML mapping with duplicate keys/aliases/competing importer rejected, exact lexical splice of importer block, reparse expected semantic mapping, preserve every non-importer field byte-for-byte, require seven actual extra-root cases. Strict GUID/fileID/externalObjects/native fields and all transaction/rollback/FFT and conflict protections remain. Eight new synthetic tests, fixed safe failure codes, same isolated editor observation; editor meta-byte drift remains separate from CPU preservation. Actual result pending.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
