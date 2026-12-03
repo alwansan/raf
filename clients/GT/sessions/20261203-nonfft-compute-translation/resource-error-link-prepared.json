@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONFFT_RESOURCE_ERROR_LINK",
+  "base_head": "20acef376c0403fb884807b948dd1a5bde1695ab",
+  "prior_actual_run": 47187782264,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/sampler-diagnostic-actual-47187782264.json",
+  "prior_receipt_blob": "b69b93c14b6ef020ee31b1dd06d81b85ef61adb7",
+  "workflow": ".github/workflows/raft-gt-nonfft-resource-error-link.yml",
+  "workflow_blob": "9e600709dea9dad4f838b911b5f7b8e0cf275148",
+  "scanner_blob": "6670bb26f6a503317549b86cefb2283788e41eca",
+  "test_blob": "194acee31da851f7f7f38272d97e2131935debc8",
+  "editor_blob": "db60dfdfcfd4b1425c03d7863bcd8860528b3f69",
+  "planned_pins": 40,
+  "planned_controls": 47,
+  "planned_new_controls": 7,
+  "planned_pairs": 3,
+  "scope": "Same six admitted A/B variants; private lexical join of exact case-sensitive compiler-error identifier tokens to recognized HLSL declaration classes. Count ambiguous names, unclassified register lines, unlinked/linked and multi-class errors; separate incomplete API and positive/negative name-link calibration. Authored editor lexical self-test; no private strings or names, no inference of causation or complete declaration census, no production, dispatch, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
