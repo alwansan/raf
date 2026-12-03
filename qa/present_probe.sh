@@ -101,6 +101,13 @@ timeout 15 adb shell cmd gpu vkjson > evidence/vulkan-reported.json 2>&1 || true
 
 
 phase=compile
+# Retain the exact native graphics implementation and both original shader sources.
+sha256sum -c <<'SUM'
+7f03c3a5c1e434830a940cf9ba4e3740ed2beeb49cba13523e36a3ddfd83583e  qa/probe.vert
+c847fd833662e8080e3037f3e7dbb3750e6d115aa1156f253b2160236a9d9716  qa/present_probe.frag
+8c207c9352426f2c6c72eaba6d9851ccd7e5e02cb8558653c8c57b6743d1137f  qa/present_probe.c
+bfa84ea8fe9396a99b3e7cc5c0ff34c9cc0bc67dc5d87763d45585c500b2217c  qa/present_validate.py
+SUM
 if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null; then
   sudo apt-get update -qq
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
@@ -127,6 +134,15 @@ if [[ ! -x "$cc" ]]; then bash qa/sdkmanager_retry.sh evidence/sdk-ndk "ndk;$ndk
 test -x "$cc"
 mkdir -p "$tmp/apk/lib/x86_64" "$tmp/classes" "$tmp/dex"
 "$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIC -shared -I "$tmp" qa/present_probe.c -lvulkan -landroid -llog -o "$tmp/apk/lib/x86_64/libraftpresent.so"
+# The original two software-backend builds produced identical native bytes.
+(cd "$tmp"; sha256sum -c <<'SUM'
+ebc5c12b4c55b322bc1a61165e108bd3feb7b09d72f4d9a22b6f9d2a9c3143c9  vert.spv
+7830696707dda12443227e2fc8ce337849b35ca7ac2c344c015547a1270664ac  frag.spv
+ebd93de4880aa4ef37bc2eea7eff4044b53ce3cef8b6012d019bcd5e64012e07  present_spirv.h
+015a672bd2932b15c9cc3237df2eee3d16cc1f37dd87014ca3a2c9f13064b45f  apk/lib/x86_64/libraftpresent.so
+SUM
+)
+echo "VWP_NATIVE_IDENTITY_PASS source=4 generated=4 reference_run=47137679359"
 readelf -h "$tmp/apk/lib/x86_64/libraftpresent.so" | tee evidence/vwp-elf.txt
 grep -Fq 'Advanced Micro Devices X86-64' evidence/vwp-elf.txt
 bt="$root/build-tools/35.0.0"
@@ -170,10 +186,29 @@ wait_frame(){
   cat evidence/vwp-runtime.txt
   return 1
 }
+# Verify that a real application window owns focus around every capture.
+# No system setting or permission changes to suppress overlays, and no dialog taps.
+require_fixture_focus(){
+  local label=$1 line count
+  for i in {1..10}; do
+    timeout -k 2s 8s adb shell dumpsys window | tr -d '\r' | awk '/mCurrentFocus=/{print}' > "evidence/vwp-focus-$label.txt"
+    count=$(wc -l < "evidence/vwp-focus-$label.txt")
+    if [[ "$count" == 1 ]] && grep -Eq 'org\.raft\.qa\.present/(org\.raft\.qa\.present\.)?PresentProbe([[:space:]}]|$)' "evidence/vwp-focus-$label.txt"; then
+      echo "VWP_FOCUS_PASS label=$label"
+      return 0
+    fi
+    sleep 1
+  done
+  cat "evidence/vwp-focus-$label.txt"
+  echo "VWP_FOCUS_FAIL label=$label"
+  return 1
+}
 phase=presentation
 for frame in 0 1 2; do
   wait_frame "$frame"
+  require_fixture_focus "frame$frame-before"
   "$tmp/venv/bin/python" qa/present_validate.py capture "$frame"
+  require_fixture_focus "frame$frame-after"
   if [[ "$frame" != 2 ]]; then
     read -r x y < <("$tmp/venv/bin/python" -c 'from PIL import Image; i=Image.open("evidence/vwp-baseline.png"); print(i.width//2,i.height//2)')
     adb shell input tap "$x" "$y"

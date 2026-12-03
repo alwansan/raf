@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source_run": 47137679359,
+  "source_commit": "2a94bacabd73e43dec1f331a9bb35f9b1640d5c2",
+  "source_conclusion": "failure",
+  "audit_kind": "direct connector download and independent local ZIP/PNG replay in Business chat",
+  "archive_controls": {
+    "both_zip_size_sha256_crc_verified": true,
+    "first_last_pngs_resampled": true,
+    "final_points_exact_logged_records": 72,
+    "first_mismatch_points_exact_logged_records": 36,
+    "intermediate_attempt_pngs_not_retained": true
+  },
+  "failed_captures_visual_inspection": "Both show Android Viewing full screen / Got it system onboarding overlay; application background visibly dimmed. Not proof all underlying native pixel values match.",
+  "backends": {
+    "lavapipe": {
+      "artifact": 15738164429,
+      "zip_bytes": 43033,
+      "zip_sha256": "77bb70005ea37e38fe8eb7906350ef0a007a3f2c3e7affc7fc71fb0d5ac68312",
+      "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "native_frames": [
+        {
+          "frame": 0,
+          "image": 0,
+          "phase": 0,
+          "present": 0,
+          "fence": 0
+        }
+      ],
+      "touches": [],
+      "captures": [
+        {
+          "phase": 0,
+          "attempts": 6,
+          "pass": false,
+          "png_sha256": "6a8cb9f2f7daeb249adc9d177edaa005c4617f0defa49b3e63718150a555350e",
+          "first_png_sha256": "6a8cb9f2f7daeb249adc9d177edaa005c4617f0defa49b3e63718150a555350e",
+          "rgb_counts": [
+            {
+              "rgb": [
+                238,
+                237,
+                244
+              ],
+              "n": 6
+            },
+            {
+              "rgb": [
+                127,
+                0,
+                0
+              ],
+              "n": 6
+            },
+            {
+              "rgb": [
+                0,
+                127,
+                0
+              ],
+              "n": 6
+            }
+          ]
+        }
+      ]
+    },
+    "swiftshader": {
+      "artifact": 15738114374,
+      "zip_bytes": 43849,
+      "zip_sha256": "cf496442e23d7d26b506cfc76b23dd2b3306a3a35028356c16a83fcc2c08029f",
+      "device": "SwiftShader Device (Subzero)",
+      "native_frames": [
+        {
+          "frame": 0,
+          "image": 0,
+          "phase": 0,
+          "present": 0,
+          "fence": 0
+        },
+        {
+          "frame": 1,
+          "image": 1,
+          "phase": 1,
+          "present": 0,
+          "fence": 0
+        },
+        {
+          "frame": 2,
+          "image": 2,
+          "phase": 0,
+          "present": 0,
+          "fence": 0
+        }
+      ],
+      "touches": [
+        1,
+        2
+      ],
+      "captures": [
+        {
+          "phase": 0,
+          "attempts": 1,
+          "pass": true,
+          "png_sha256": "4a13b09a6614de0a261f9c40c10e1dbcea1037e2acc0dcb1d87e1406ef0275cf",
+          "rgb_counts": [
+            {
+              "rgb": [
+                255,
+                0,
+                0
+              ],
+              "n": 9
+            },
+            {
+              "rgb": [
+                0,
+                255,
+                0
+              ],
+              "n": 9
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "attempts": 1,
+          "pass": true,
+          "png_sha256": "cc615a6fc1e1c99d60e922e586256e7c4cd246a7e853c774adc3688d1a5739b6",
+          "rgb_counts": [
+            {
+              "rgb": [
+                0,
+                255,
+                0
+              ],
+              "n": 9
+            },
+            {
+              "rgb": [
+                255,
+                0,
+                0
+              ],
+              "n": 9
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "attempts": 6,
+          "pass": false,
+          "png_sha256": "f1319f9a3437fe30dc724828cefa0954584b9a3a25efd360b6ddd34263d8b2f5",
+          "first_png_sha256": "f1319f9a3437fe30dc724828cefa0954584b9a3a25efd360b6ddd34263d8b2f5",
+          "rgb_counts": [
+            {
+              "rgb": [
+                238,
+                237,
+                244
+              ],
+              "n": 6
+            },
+            {
+              "rgb": [
+                127,
+                0,
+                0
+              ],
+              "n": 6
+            },
+            {
+              "rgb": [
+                0,
+                127,
+                0
+              ],
+              "n": 6
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "swapchain_both": {
+    "width": 320,
+    "height": 640,
+    "images": 4,
+    "format": 37,
+    "colorspace": 0,
+    "present": "FIFO",
+    "transform": 1,
+    "alpha": 8
+  },
+  "cross_backend_logged_hashes": {
+    "native": "015a672bd2932b15c9cc3237df2eee3d16cc1f37dd87014ca3a2c9f13064b45f",
+    "vert": "ebc5c12b4c55b322bc1a61165e108bd3feb7b09d72f4d9a22b6f9d2a9c3143c9",
+    "frag": "7830696707dda12443227e2fc8ce337849b35ca7ac2c344c015547a1270664ac",
+    "header": "ebd93de4880aa4ef37bc2eea7eff4044b53ce3cef8b6012d019bcd5e64012e07",
+    "binary_bytes_rehashed": false
+  },
+  "failed_ci_audits": [
+    {
+      "run": 47139363933,
+      "jobs": 0
+    },
+    {
+      "run": 47141404372,
+      "jobs": 0
+    }
+  ],
+  "correction": {
+    "ordinary_application_window": true,
+    "immutable_native_and_validator_pins": 8,
+    "focus_checks": 6,
+    "tolerance_unchanged": 32,
+    "screen_points_per_backend": 54,
+    "actual_observed": false
+  },
+  "production_admission": false,
+  "game": false,
+  "native_arm64": false
+}
