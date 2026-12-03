@@ -1,0 +1,32 @@
+name: RAFT isolated class-local HLSL register normalization (CPU ONLY)
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-compute-local-register.yml'
+      - 'qa/compute_local_register_roundtrip*'
+      - 'qa/compute_buffer_abi_gate*'
+      - 'qa/compute_register_guest_roundtrip*'
+      - 'qa/compute_register_guest_dual*'
+      - 'qa/pair_graph_gate.py'
+permissions:
+  contents: read
+jobs:
+  local-register:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Normalize authored class-local register collisions to exact prior binaries
+        run: bash qa/compute_local_register_roundtrip.sh
+      - name: Upload authored CPU evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-local-register-cpu
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error

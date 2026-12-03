@@ -1,0 +1,37 @@
+{
+  "run": 47191233956,
+  "commit": "2c8b1fbb4f04f002f0671a3cfafa0048bf7dedd2",
+  "job": 144556999588,
+  "scope": "authored HLSL50 buffer ABI CPU witness",
+  "accepted": [
+    "dual-a",
+    "dual-b",
+    "rt-a",
+    "rt-b"
+  ],
+  "buffer_layouts": 12,
+  "members": 20,
+  "negative_controls": [
+    "cbv_offset",
+    "array_stride",
+    "missing_offset",
+    "buffer_binding",
+    "buffer_set",
+    "truncated"
+  ],
+  "dispatches": 0,
+  "artifact": {
+    "id": 15767557864,
+    "size": 15400,
+    "sha256": "125181c0b9d0c3cb22935550226f06bf1d1d7fa4da80399e73a95319938234ac"
+  },
+  "zip_bytes_checked": false,
+  "related_runs": {
+    "smoke": 47191234030,
+    "two_pass": 47191233662,
+    "prior_smoke": 47189414686,
+    "conclusion": "success"
+  },
+  "game": false,
+  "admission": false
+}
