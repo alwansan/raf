@@ -105,11 +105,11 @@ def main(log):
                 after=bytes.fromhex(output[fmt][str(r)][mode])
                 assert len(before)==len(after)==64
                 for i,(a,b) in enumerate(zip(before,after)):
-                    delta=abs(a-b)
-                    assert delta<=1,("cross_backend_word_drift",fmt,r,mode,i)
+                    word_delta=abs(a-b)
+                    assert word_delta<=1,("cross_backend_word_drift",fmt,r,mode,i)
                     count+=1
-                    max_delta=max(max_delta,delta)
-                    if delta:
+                    max_delta=max(max_delta,word_delta)
+                    if word_delta:
                         changed+=1
                         delta_by_channel[i%4]+=1
                         differences.append({"format":fmt,"reversed":r,"mode":mode,"position":i//4,"channel":i%4,"lavapipe":a,"swiftshader":b})
