@@ -1,0 +1,106 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_REGISTER_RETENTION",
+  "run": 47053318835,
+  "job": 144070416713,
+  "head_sha": "6ede5d1be67ab8089755f3ed3eaa15e3bac5f3a5",
+  "conclusion": "success",
+  "plan_run": 47053318776,
+  "runner_run": 47053318735,
+  "code_and_receipt_pins": 182,
+  "retained_controls_passed": 243,
+  "new_controls_passed": 12,
+  "artifact_metadata": [
+    {
+      "id": 15693596479,
+      "size_bytes": 983,
+      "downloaded": false
+    }
+  ],
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "counterfactuals_admitted": 0,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_private_programs_staged": 27,
+    "full_dependency_closure_proven": false,
+    "independently_bound_stages": 28,
+    "independently_compiled_interface_checked_passes": 0,
+    "no_admission_relaxation": true,
+    "original_pass_first_failure_categories": {
+      "constant_buffer_compile": 3,
+      "unknown_exception": 14
+    },
+    "original_pass_first_failure_phases": {
+      "pair_interface": 13,
+      "parameter_binding": 3,
+      "vertex_offsets": 1
+    },
+    "original_terrain_links_loaded": false,
+    "pass_phase_category_counts": [
+      {
+        "category": "unknown_exception",
+        "count": 13,
+        "phase": "pair_interface"
+      },
+      {
+        "category": "constant_buffer_compile",
+        "count": 3,
+        "phase": "parameter_binding"
+      },
+      {
+        "category": "unknown_exception",
+        "count": 1,
+        "phase": "vertex_offsets"
+      }
+    ],
+    "passes_in_complete_candidates": 0,
+    "phase": "complete",
+    "prior_first_failure_population_reproduced": true,
+    "private_output_published": false,
+    "private_scratch_removed": true,
+    "production_integration": false,
+    "register_retention_first_success_modes": {},
+    "register_retention_matrices_observed": 3,
+    "register_retention_mode_causes": {
+      "affected_no_optimization": {
+        "fixed_phase_failure": 3
+      },
+      "both_no_optimization": {
+        "fixed_phase_failure": 3
+      }
+    },
+    "register_retention_mode_phases": {
+      "affected_no_optimization": {
+        "pair_interface": 3
+      },
+      "both_no_optimization": {
+        "pair_interface": 3
+      }
+    },
+    "register_retention_pair_states": {
+      "stage_local_strict_pair_blocked": 3
+    },
+    "register_retention_probe_population": 3,
+    "register_retention_strict_pair_passes": 0,
+    "shader_candidate_states": {
+      "pass_blocked": 10
+    },
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "source_authored_properties_serialized": 44,
+    "source_bound_candidates": 0,
+    "source_pass_weighted_shader_states": {
+      "pass_blocked": 17
+    },
+    "source_passes": 17,
+    "source_shader_documents": 10,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_REGISTER_RETENTION",
+    "strict_acceptance_changed": false,
+    "unity": false,
+    "validated_entrypoints_before_first_failure": 26,
+    "verified_source_bytes": 34888388,
+    "verified_source_owners": 1
+  }
+}

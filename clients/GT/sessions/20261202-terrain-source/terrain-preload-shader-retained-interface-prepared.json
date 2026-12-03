@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_TERRAIN_PRELOAD_SHADER_RETAINED_INTERFACE",
+  "workflow": ".github/workflows/raft-gt-terrain-preload-shader-retained-interface.yml",
+  "prior_run": 47053318835,
+  "prior_receipt": "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json",
+  "planned_source_owners": 1,
+  "planned_source_bytes": 34888388,
+  "planned_source_passes": 17,
+  "prior_final_interface_failures": 3,
+  "code_and_receipt_pins": 185,
+  "retained_controls": 255,
+  "new_controls_planned": 12,
+  "additional_pins": {
+    "tools/gt_terrain_preload_shaders/retained_interface.py": "300ee33605772e3f46f5dbecccb8d76db74d544b",
+    "tools/gt_terrain_preload_shaders/test_retained_interface.py": "c34dd7987eaa566be2b08b563375bb457bb5d918",
+    "clients/GT/sessions/20261202-terrain-source/terrain-preload-shader-register-retention-actual-47053318835.json": "76fc4dae168f824856b89c12f960ef0e37f75950"
+  },
+  "scope": "Classify four exact interface maps for both retained compiler modes. Check original UBO register map independently. Only exact supersets with no missing expected location or changed type/shape qualify for official spirv-opt dead-code/interface cleanup with preserved bindings; require tool capability and repeat strict Vulkan1.1, offsets, exact register mapping, entrypoints and interface checks. No raw outputs, acceptance relaxation, Unity admission or production.",
+  "actual_observed": false,
+  "strict_acceptance_changed": false,
+  "shader_program_parity_proven": false,
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
