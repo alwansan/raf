@@ -123,6 +123,10 @@ assert w[0]==0x07230203
 (p/"compute_entry_spirv.h").write_text("#include <stdint.h>\nstatic const uint32_t entry_spv[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
 printf '%s  %s\n' '24a89be0fd0475c82af570fa9fb5ab0187b3406b571b96236d7437cba5cff258' "$tmp/entry.spv" '6ee297d51c2428fbc4af6f4020b84498ea65bce6c1d77b951f767f8ff908703d' "$tmp/compute_entry_spirv.h" | sha256sum -c
+# Admit the exact chain inputs whose SHA-256 was absent in the previous run.
+[[ $(git hash-object qa/compute_entry_chain_probe.c) == '9e22e3cc1a17de3abab43377b4c1871337a8455e' ]]
+[[ $(git hash-object qa/compute_entry_chain_validate.py) == '3e4d0731262a7ff7efa7eab2d320a1c72b97abe8' ]]
+echo 'MCC_SOURCE_BLOB_PIN_PASS chain_c=1 chain_validator=1'
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi
@@ -130,7 +134,9 @@ test -x "$cc"
 "$cc" -std=c11 -Wall -Wextra -Werror -O2 -fPIE -pie -I "$tmp" qa/compute_entry_chain_probe.c -lvulkan -o "$tmp/mcc"
 readelf -h "$tmp/mcc" | tee evidence/mcc-elf.txt
 grep -Fq 'Advanced Micro Devices X86-64' evidence/mcc-elf.txt
-sha256sum qa/compute_entry_probe.c qa/compute_entry_probe.spvasm qa/compute_entry_validate.py "$tmp/entry.spv" "$tmp/compute_entry_spirv.h" "$tmp/mcc" | tee evidence/mcc-sha256.txt
+sha256sum qa/compute_entry_chain_probe.c qa/compute_entry_probe.spvasm qa/compute_entry_validate.py qa/compute_entry_chain_validate.py "$tmp/entry.spv" "$tmp/compute_entry_spirv.h" "$tmp/mcc" | tee evidence/mcc-sha256.txt
+printf '%s  %s\n' 'a5017869658bcd1f3dbb6ecb769edb302991e61db2f12096b63fd4996431f8b5' "$tmp/mcc" | sha256sum -c
+echo 'MCC_ELF_PIN_PASS reference_run=47116541667'
 remote=/data/local/tmp/raft-qa-mcc
 phase=guest
 adb push "$tmp/mcc" "$remote"
@@ -143,5 +149,18 @@ timeout -k 5s 120s adb shell "$remote" 2>&1 | tr -d '\r' | tee evidence/mcc-runt
 adb shell rm -f "$remote"
 phase=validation
 python3 -B qa/compute_entry_chain_validate.py "$mode" evidence/mcc-runtime.txt
+python3 - "$mode" <<'PY'
+import json,re,sys
+from pathlib import Path
+old=json.loads(Path("qa/evidence/compute_entry_chain_47116541667.json").read_text())
+assert old["run"]==47116541667 and old["conclusion"]=="success"
+assert old["audit"]["exact_cross_backend_words"]==400
+text=Path("evidence/mcc-runtime.txt").read_text()
+rows=[{"case":int(c),"buffer":int(b),"bits":v} for c,b,v in re.findall(r"^MCC_ROW case=(\d+) buffer=(\d+) bits=([0-9a-f]{160})$",text,re.M)]
+assert len(rows)==20
+for mode in ("swiftshader","lavapipe"):
+    assert rows==old["backends"][mode]["rows"]
+print("MCC_RETAINED_ROWS_PASS reference_run=47116541667 rows=20 words=400 backends=2")
+PY
 echo "MCC_JOB_PASS host=x86_64 guest=x86_64 backend=$mode admission=false game=false phone=false"
 phase=passed
