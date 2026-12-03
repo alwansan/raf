@@ -1,0 +1,50 @@
+{
+  "run": 47214625031,
+  "commit": "153bf8811633364fff3626b6e4e6303b014e8c78",
+  "scope": "authored literal local-size ABA with compensated numeric coverage on Android x86_64",
+  "jobs": {
+    "lavapipe": 144640737478,
+    "swiftshader": 144640737714
+  },
+  "artifacts": [
+    {
+      "id": 15778892330,
+      "size": 40258,
+      "sha256": "365b86478da02addbfe5325608f174d91be2fbb9b33cd9b911a928acc2687cea"
+    },
+    {
+      "id": 15778249635,
+      "size": 39815,
+      "sha256": "e7fa1b81c2addb89f0a5b0434372ff99612c6b13239dfe52d62bd97bd9505400"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "source_and_binary_inverse_exact": true,
+  "local_size_x": [
+    4,
+    2,
+    4
+  ],
+  "groups_x": [
+    4,
+    7,
+    4
+  ],
+  "active": 13,
+  "per_backend": {
+    "dispatches": 45,
+    "words": 5400,
+    "negative_controls": 3,
+    "negative_dispatches": 0
+  },
+  "independent_log_comparison": {
+    "rows": 540,
+    "words": 10800,
+    "all_equal_to_historical": true,
+    "historical_receipt": "compute_register_guest_cb_dynamic_47196675375.json"
+  },
+  "smoke": 47214625157,
+  "two_pass": 47214625538,
+  "game": false,
+  "admission": false
+}
