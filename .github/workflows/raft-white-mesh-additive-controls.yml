@@ -1,0 +1,35 @@
+name: WHITE MESH additive repair transaction controls
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-additive-controls.yml
+      - tools/white_mesh_batch/**
+permissions:
+  contents: read
+concurrency:
+  group: raft-white-mesh-additive-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_rank2_b46_missing_guid
+            tools/white_mesh_batch
+      - name: Verify inherited registry and census before authored tests
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object tools/gt_rank2_b46_missing_guid/census.py)" = 1ef82b9ed227e26e9ce537429fbd0b9279b28079
+          test "$(git hash-object tools/gt_rank2_b46_missing_guid/test_census.py)" = 4ab9529318e071e1cd224f830c76030be7ccaed0
+          python3 -B -m unittest tools.white_mesh_batch.test_additive_native -v
