@@ -103,7 +103,7 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
 spirv-opt --help > evidence/spirv-opt-help.txt
-for flag in --preserve-bindings --eliminate-dead-code-aggressive --remove-unused-interface-variables --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement --eliminate-local-single-block --eliminate-local-single-store; do
+for flag in --preserve-bindings --eliminate-dead-code-aggressive --remove-unused-interface-variables --inline-entry-points-exhaustive --eliminate-dead-functions --scalar-replacement --eliminate-local-single-block --eliminate-local-single-store --convert-local-access-chains --eliminate-local-multi-store --ssa-rewrite --eliminate-dead-inserts; do
   grep -Fq -- "$flag" evidence/spirv-opt-help.txt
 done
 for stage in vert frag; do
@@ -124,10 +124,21 @@ for stage in vert frag; do
 done
 python3 qa/vk_terrain_hlsl_interface_probe_validate.py diagnose evidence/vert-retained.spvasm evidence/frag-retained.spvasm evidence/vert-baseline.spvasm evidence/frag-baseline.spvasm evidence/vert-inline.spvasm evidence/frag-inline.spvasm | tee evidence/vti-diagnosis.txt
 python3 qa/vk_terrain_hlsl_interface_probe_validate.py selftest | tee evidence/vti-prune-tests.txt
-# Authored fixture only: no candidate if any unclassified/live use survives.
+python3 qa/vk_terrain_hlsl_interface_probe_validate.py trace-selftest | tee evidence/vti-trace-tests.txt
+# Census both stages before candidate preparation so a vertex failure cannot hide fragment uses.
 for stage in vert frag; do
-  echo "VTI_PHASE variant=guarded_prune stage=$stage phase=proof"
-  python3 qa/vk_terrain_hlsl_interface_probe_validate.py prune "$stage" "evidence/$stage-inline.spvasm" "$tmp/$stage-pruned.spvasm" | tee "evidence/$stage-prune.txt"
+  python3 qa/vk_terrain_hlsl_interface_probe_validate.py trace "$stage" "evidence/$stage-inline.spvasm" | tee "evidence/$stage-trace.txt"
+done
+# Distinct official passes for local-memory/aggregate SSA propagation; no source change.
+for stage in vert frag; do
+  echo "VTI_PHASE variant=ssa_cleanup stage=$stage phase=optimize"
+  spirv-opt --target-env=vulkan1.1 --preserve-bindings --convert-local-access-chains --eliminate-local-multi-store --ssa-rewrite --eliminate-dead-inserts --eliminate-dead-code-aggressive --remove-unused-interface-variables "$tmp/$stage-inline.spv" -o "$tmp/$stage-ssa.spv"
+  spirv-val --target-env vulkan1.1 "$tmp/$stage-ssa.spv"
+  spirv-dis "$tmp/$stage-ssa.spv" -o "evidence/$stage-ssa.spvasm"
+done
+for stage in vert frag; do
+  echo "VTI_PHASE variant=ssa_cleanup stage=$stage phase=proof"
+  python3 qa/vk_terrain_hlsl_interface_probe_validate.py admit-candidate "$stage" "evidence/$stage-ssa.spvasm" "$tmp/$stage-pruned.spvasm" | tee "evidence/$stage-prune.txt"
   spirv-as --target-env vulkan1.1 "$tmp/$stage-pruned.spvasm" -o "$tmp/$stage.spv"
   spirv-val --target-env vulkan1.1 "$tmp/$stage.spv"
   spirv-dis "$tmp/$stage.spv" -o "evidence/$stage.spvasm"
@@ -146,7 +157,7 @@ with (p/"vk_terrain_hlsl_interface_spirv.h").open("w") as f:
         assert w[0]==0x07230203
         f.write("static const uint32_t "+name+"[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vert-inline.spv" "$tmp/frag-inline.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
+sha256sum qa/vk_terrain_hlsl_interface_probe.hlsl "$tmp/vert.spv" "$tmp/frag.spv" "$tmp/vert-retained.spv" "$tmp/frag-retained.spv" "$tmp/vert-baseline.spv" "$tmp/frag-baseline.spv" "$tmp/vert-inline.spv" "$tmp/frag-inline.spv" "$tmp/vert-ssa.spv" "$tmp/frag-ssa.spv" "$tmp/vk_terrain_hlsl_interface_spirv.h" | tee evidence/vti-shaders.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi

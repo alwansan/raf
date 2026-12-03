@@ -198,6 +198,97 @@ OpName %keep "%extra"
         except AssertionError as e:assert str(e)==why,(why,str(e))
         else:raise AssertionError("unsafe control admitted")
     print("VTI_PRUNE_SELFTEST_PASS controls=9 accepted=3 rejected=6")
+# Read-only bounded consumer census. No semantic-deadness claim follows from it.
+def trace_graph(text,loc):
+    lines=text.splitlines()
+    ids=[asm_ids(s) for s in lines]
+    found=re.findall(rf"^\s*OpDecorate (%[A-Za-z0-9_]+) Location {loc}\s*$",text,re.M)
+    assert len(found)==1,"trace_location"
+    start=found[0]
+    defs={}
+    for i,s in enumerate(lines):
+        m=re.match(r"\s*(%[A-Za-z0-9_]+) = (Op[A-Za-z0-9_]+)\b",s)
+        if m:
+            assert m.group(1) not in defs,"duplicate_definition"
+            defs[m.group(1)]=(i,m.group(2))
+    todo=[(start,0)];seen=set();edges=[];blocked=False;local_pointers=set();locals_done=set()
+    while todo:
+        var,depth=todo.pop(0)
+        if var in seen:continue
+        if depth>8 or len(seen)>=64:
+            blocked=True
+            continue
+        seen.add(var)
+        for i,tokens in enumerate(ids):
+            if var not in tokens:continue
+            s=lines[i].strip()
+            if var in defs and defs[var][0]==i:continue
+            m=re.match(r"(?:(%[A-Za-z0-9_]+) = )?(Op[A-Za-z0-9_]+)\b",s)
+            if not m:
+                blocked=True
+                continue
+            dst,op=m.groups()
+            if len(edges)>=128:
+                blocked=True
+                break
+            edges.append({"depth":depth,"id":var,"opcode":op,"instruction":s})
+            if op in ("OpName","OpDecorate","OpEntryPoint"):continue
+            if dst:
+                todo.append((dst,depth+1))
+            elif op=="OpStore":
+                # Also show references to the destination pointer, not merely SSA users.
+                # This is a census, not a memory/alias proof.
+                ptr=tokens[0]
+                if len(tokens)!=2 or tokens[1]!=var:
+                    blocked=True
+                    continue
+                local_pointers.add(ptr)
+                if ptr not in locals_done:
+                    locals_done.add(ptr)
+                    todo.append((ptr,depth+1))
+            else:
+                blocked=True
+    return {"location":loc,"visited":len(seen),"edges":edges,"bounded_or_unclassified":blocked,"store_pointers":sorted(local_pointers)}
+def trace(stage,src):
+    st={"vert":0,"frag":1}[stage]
+    text=Path(src).read_text()
+    contract(text,st,True)
+    report=trace_graph(text,(3,4)[st])
+    print("VTI_TRACE "+json.dumps({"stage":stage,**report},sort_keys=True),flush=True)
+def admit_candidate(stage,src,dst):
+    st={"vert":0,"frag":1}[stage]
+    text=Path(src).read_text()
+    reflection(text,st)
+    m=interface(text,st)
+    if m["Input"]==expected(st,False):
+        contract(text,st,False)
+        Path(dst).write_text(text)
+        print(f"VTI_CANDIDATE_PASS stage={stage} method=official_passes",flush=True)
+    else:
+        # Unchanged proof and rejection semantics; no broadening of manual removal.
+        prune(stage,src,dst)
+        print(f"VTI_CANDIDATE_PASS stage={stage} method=existing_unused_proof",flush=True)
+def trace_selftest():
+    text='''OpEntryPoint Vertex %main "main" %extra
+OpDecorate %extra Location 3
+%extra = OpVariable %ptr Input
+%local = OpVariable %localptr Function
+%x = OpLoad %vec %extra
+%y = OpCompositeExtract %uint %x 0
+OpStore %local %y
+%z = OpLoad %uint %local
+OpStore %out %z
+'''
+    graph=trace_graph(text,3)
+    assert {e["opcode"] for e in graph["edges"]}>={"OpLoad","OpCompositeExtract","OpStore"}
+    assert "%local" in graph["store_pointers"] and "%out" in graph["store_pointers"]
+    assert any(e["id"]=="%local" and e["opcode"]=="OpLoad" for e in graph["edges"])
+    # Prefix and strings are not references; bound stops cycles.
+    graph=trace_graph(text+'OpName %local "%extra"\n%extra_suffix = OpLoad %vec %other\n',3)
+    assert not any("%extra_suffix" in e["instruction"] for e in graph["edges"])
+    text+='OpReturnValue %z\n'
+    assert trace_graph(text,3)["bounded_or_unclassified"]
+    print("VTI_TRACE_SELFTEST_PASS controls=3")
 def reference(mode,i):
     x,y=i%8,i//8
     if 7*(2*x+1)+8*(2*y+1)>=112:return CLEAR
@@ -252,5 +343,8 @@ if __name__=="__main__":
     elif sys.argv[1]=="diagnose":diagnose(sys.argv[2:])
     elif sys.argv[1]=="selftest":selftest()
     elif sys.argv[1]=="prune":prune(*sys.argv[2:])
+    elif sys.argv[1]=="trace":trace(*sys.argv[2:])
+    elif sys.argv[1]=="trace-selftest":trace_selftest()
+    elif sys.argv[1]=="admit-candidate":admit_candidate(*sys.argv[2:])
     else:
         compare(Path(sys.argv[1]).read_text().splitlines(),json.loads(Path(sys.argv[2]).read_text()))
