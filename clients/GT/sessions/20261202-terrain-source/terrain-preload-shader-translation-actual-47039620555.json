@@ -1,0 +1,79 @@
+{
+  "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_TRANSLATION",
+  "head": "77f4c8530ac51405e8e18830a549e9854ff3396f",
+  "run": 47039620555,
+  "job": 144024361322,
+  "conclusion": "success",
+  "plan_run": 47039620505,
+  "runner_run": 47039620521,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 132,
+  "public_reference_pins_verified": 0,
+  "retained_controls_passed": 129,
+  "new_controls_passed": 10,
+  "tool_versions": {
+    "glslang-tools": "15.1.0-2~ubuntu0.24.04.2",
+    "spirv-cross": "2021.01.15+1.3.239.0-1build1",
+    "spirv-tools": "2025.1~rc1-1~ubuntu0.24.04.2",
+    "vkd3d-compiler": "1.2-15build1"
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_export": false,
+    "all_distinct_programs_roundtrip_valid": true,
+    "all_source_pass_stage_pairs_roundtrip_valid": true,
+    "device": false,
+    "diagnostic_complete": true,
+    "distinct_linked_stage_programs": 27,
+    "distinct_programs_attempted": 27,
+    "fragment_unique_program_states": {
+      "roundtrip_vulkan11_valid": 17
+    },
+    "full_dependency_closure_proven": false,
+    "interstage_interface_parity_proven": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "private_output_published": false,
+    "production_integration": false,
+    "shader_program_parity_proven": false,
+    "shaderlab_installed": false,
+    "source_pass_pair_recovery_states": {
+      "both_stages_roundtrip_valid": 17
+    },
+    "source_pass_stage_population": {
+      "one_vertex_one_fragment": 17
+    },
+    "source_passes": 17,
+    "source_shader_documents": 10,
+    "source_stage_slots": 34,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_PRELOAD_SHADER_TRANSLATION",
+    "strict_acceptance_changed": false,
+    "unique_program_recovery_states": {
+      "roundtrip_vulkan11_valid": 27
+    },
+    "unity": false,
+    "verified_source_bytes": 34888388,
+    "verified_source_owners": 1,
+    "vertex_unique_program_states": {
+      "roundtrip_vulkan11_valid": 10
+    },
+    "weighted_original_slot_recovery_states": {
+      "roundtrip_vulkan11_valid": 34
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15687098093,
+      "size_in_bytes": 663,
+      "independently_downloaded": false
+    }
+  ],
+  "scope_conclusion": "All 27 distinct exact source stages roundtrip validated, covering all 34 slots and 17 pass stage populations; no interstage, source-bound constants/resources, ShaderLab or numeric/visual parity.",
+  "preload_persistence_blocker_retained": true,
+  "unity": false,
+  "device": false,
+  "production_integration": false,
+  "XAPK": false
+}
