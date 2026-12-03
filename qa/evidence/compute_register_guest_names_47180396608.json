@@ -1,0 +1,58 @@
+{
+  "run": 47180396608,
+  "commit": "b1b77d4b259f9ccd07699a1f226513c769d5b285",
+  "scope": "authored Vulkan typed debug-name metadata-only isolation",
+  "jobs": {
+    "lavapipe": 144517722333,
+    "swiftshader": 144517722753
+  },
+  "artifacts": [
+    {
+      "id": 15762334052,
+      "size": 48992,
+      "sha256": "8c6d6acd3e15140677f4abcae37921d11c4ff5b97c44526778f1089c9b0c7aef"
+    },
+    {
+      "id": 15761239601,
+      "size": 48548,
+      "sha256": "e8ae00d349dc617df81acf22c0678c2d75e6db71e7eca0e0c722c646c3a859e8"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "original_names": {
+    "20": "",
+    "36": "InputTexture",
+    "40": "InputSampler",
+    "52": "OutputValues",
+    "58": "InputValues"
+  },
+  "spirv_sha256": {
+    "stripped": "165ccd7a9e41e79f74e55e0b1ca8bbdab0d18a0dbeea34c108af0b5c33c9ffe7",
+    "restored": "c11cb76b29923061b4f65f871fe49f966b31e31b25b58b5d1aa0924b18c5680d",
+    "rotated": "a5b00adf10020becfb5edbfdf75588d86aeb79cfe6bdd142a10bdaf328854798"
+  },
+  "per_backend": {
+    "variants": 3,
+    "dispatches": 33,
+    "words": 2904,
+    "historical_equal": 2904,
+    "variant_equal": 968,
+    "wrong_delta": 234,
+    "restored_output_words": 600,
+    "negative_controls": 2
+  },
+  "independent_log_comparison": {
+    "rows": 396,
+    "words": 5808,
+    "errors": 0,
+    "cross_backend_equal": true
+  },
+  "related_runs": {
+    "smoke": 47180396551,
+    "two_pass": 47180396550,
+    "both_success": true
+  },
+  "unity_resolver": false,
+  "game": false,
+  "admission": false
+}
