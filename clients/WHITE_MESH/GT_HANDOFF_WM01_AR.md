@@ -31,3 +31,6 @@
 
 ## نتيجة C وإجراء تصحيح القياس
 [47204062045](https://github.com/alwansan/raf/actions/runs/47204062045) SUCCESS [إيصال](actual-47204062045.json): actual original scene graph + full mesh geometry + 6/6 source PPtr/UV typed +3/3 recovered PNG bytes; Dummy shader marker confirmed. historical enabled=false is invalid as a flag inference (BaseLoader scalar string vs bool/int); reobserve canonical original/export values. No activation, real draw or shader restoration claim. Source-route diagnostic next.
+
+## نتيجة source route وتكامل مع GT
+[47207271333](https://github.com/alwansan/raf/actions/runs/47207271333) SUCCESS، [إيصال](actual-47207271333.json): source/export renderer enabled true (تصحيح القياس السابق)، 4 passes / 33 routes [8,13,8,4] / 58 programs /8 orphan VS، pass0 VS+FS 2/2 translated. Next WM01 C exact source identity join to GT previously compiled [46615723314](https://github.com/alwansan/raf/actions/runs/46615723314) candidate, regenerate exact SHA and temporary shader-only ABA; no new runtime proof or GT modification.
