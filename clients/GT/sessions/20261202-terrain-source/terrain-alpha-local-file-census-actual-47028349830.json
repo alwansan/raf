@@ -1,0 +1,111 @@
+{
+  "status": "OBSERVED_TERRAIN_ALPHA_WHOLE_FILE_DIRECT_POINTER_CENSUS",
+  "head": "8436ec2616bba41f6cffd065f51543d4b6439749",
+  "run": 47028349830,
+  "job": 143986764905,
+  "conclusion": "success",
+  "plan_run": 47028349795,
+  "runner_run": 47028349742,
+  "plan_conclusion": "success",
+  "runner_conclusion": "success",
+  "code_and_receipt_pins_verified": 102,
+  "public_reference_pins_verified": 10,
+  "retained_controls_passed": 75,
+  "new_controls_passed": 12,
+  "source": {
+    "XAPK": false,
+    "actual_export": false,
+    "alpha_links": 66,
+    "distinct_inline_alpha_targets": 66,
+    "production_integration": false,
+    "serialized_owners": 32,
+    "status": "PASS_ALPHA_PAYLOAD_EXPORT_STAGE",
+    "stream_providers_admitted": 0,
+    "terrain_data_objects": 33,
+    "verified_serialized_bytes": 233248736
+  },
+  "export": {
+    "actual_export_completed": true,
+    "exit_code": 0,
+    "missing_material_shader_graph": false,
+    "private_log_bytes": 978949,
+    "private_trace_files_present": 3
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_complete": true,
+    "direct_external_outcomes_by_family": {
+      "alpha": {},
+      "detail_prototype": {
+        "external3_file_meta_present_id_unproven": 181,
+        "external_provider_missing": 15
+      },
+      "other": {},
+      "preload": {
+        "external3_file_meta_present_id_unproven": 181,
+        "external_provider_missing": 15
+      },
+      "terrain_layers": {
+        "external2_anchor_terrain_layer": 206
+      }
+    },
+    "direct_external_pointer_rows": 598,
+    "distinct_direct_external_guids": 36,
+    "document_counts": {
+      "selected_alpha": 66,
+      "selected_terrain": 33
+    },
+    "editor_started": false,
+    "full_dependency_closure_proven": false,
+    "ordered_alpha_local_links": 66,
+    "original_assets_staged_for_editor": false,
+    "original_terrain_links_loaded": false,
+    "phase": "complete",
+    "pointer_counts_by_family": {
+      "alpha": {
+        "local_selected_alpha": 66
+      },
+      "detail_prototype": {
+        "external2": 15,
+        "external3": 181,
+        "null": 196
+      },
+      "other": {
+        "null": 330,
+        "unproven": 363
+      },
+      "preload": {
+        "external2": 15,
+        "external3": 181
+      },
+      "terrain_layers": {
+        "external2": 206
+      }
+    },
+    "production_integration": false,
+    "protected_export_files": 126,
+    "protected_export_rehash": true,
+    "serialized_export_inputs_verified_unchanged": 32,
+    "source_unchanged": true,
+    "status": "OBSERVED_TERRAIN_ALPHA_WHOLE_FILE_DIRECT_POINTER_CENSUS",
+    "terrain_files": 33,
+    "terrain_main_id_states": {
+      "terrain_main_id": 33
+    },
+    "whole_file_shape_counts": {
+      "terrain_and_two_alpha_only": 33
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15682334189,
+      "size_in_bytes": 1332,
+      "independently_downloaded": false
+    }
+  ],
+  "production_integration": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
