@@ -11,11 +11,13 @@ pkg=org.raft.qa.wm01native
 phase=setup
 remote="files/wm01-boot-autonomous"
 expected_input="$(realpath "${5:?embedded authored input}")"
+expected_api="${6:-Vulkan}"
+[[ "$expected_api" == Vulkan || "$expected_api" == OpenGLES3 ]]
 input_hash=$(sha256sum "$expected_input"|cut -d ' ' -f1)
-python3 - "$expected_input" "$run" <<'PY'
+python3 - "$expected_input" "$run" "$expected_api" <<'PY'
 import json,sys
 from pathlib import Path
-p=Path(sys.argv[1]);assert 0<p.stat().st_size<=1024 and json.loads(p.read_text())=={"run_id":sys.argv[2]}
+p=Path(sys.argv[1]);assert 0<p.stat().st_size<=1024 and json.loads(p.read_text())=={"run_id":sys.argv[2],"expected_backend":sys.argv[3]}
 PY
 touch "$priv/autonomous-input-admitted"
 snapshot(){
@@ -133,7 +135,7 @@ test -f "$priv/boot-receipt.json"
 collect_markers
 test -f "$priv/awake-verified" && test -f "$priv/first-frame-verified"
 phase=receipt_verify
-python3 - "$priv" "$run" "$gpu" "$expected_input" <<'PY'
+python3 - "$priv" "$run" "$gpu" "$expected_input" "$expected_api" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
 p=Path(sys.argv[1]);r=json.loads((p/"boot-receipt.json").read_text())
@@ -141,10 +143,17 @@ assert r["run_id"]==sys.argv[2] and r["input_sha256"]==hashlib.sha256(Path(sys.a
 # Preserve safe actual failed receipt phase and capabilities before enforcing pass.
 safe=dict(status=r.get("status"),phase=r.get("phase"),failure_category=r.get("failure_category"),device_family=r.get("device_family"),android_player=r.get("android_player"),linear=r.get("linear"),compute_supported=r.get("compute_supported"),bc1_supported=r.get("bc1_supported"),bc3_supported=r.get("bc3_supported"),readback_exact=r.get("readback_exact"),backend=r.get("backend"))
 (p/"boot-observed-safe.json").write_text(json.dumps(safe,sort_keys=True)+"\n")
-assert r["status"]=="OBSERVED_BOOT_ONLY" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["backend"]=="Vulkan"
-assert all(r[k] is True for k in ("android_player","linear","compute_supported","readback_exact"))
+api=sys.argv[5]
+assert r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["backend"]==api
+assert all(r[k] is True for k in ("android_player","linear"))
 assert type(r["bc1_supported"]) is bool and type(r["bc3_supported"]) is bool
-out=dict(status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT",guest_abi="x86_64",autonomous_embedded_input=True,internal_storage_awake_and_frame_verified=True,requested_emulator_gpu=sys.argv[3],observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=True,bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
+if api=="Vulkan":
+    assert r["status"]=="OBSERVED_BOOT_ONLY" and r["compute_supported"] is True and r["readback_exact"] is True
+    status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT"
+else:
+    assert api=="OpenGLES3" and r["status"]=="OBSERVED_GLES3_LIFECYCLE_ONLY" and r["readback_exact"] is False
+    status="OBSERVED_AUTHORED_GLES3_LIFECYCLE_ONLY"
+out=dict(status=status,guest_abi="x86_64",autonomous_embedded_input=True,internal_storage_awake_and_frame_verified=True,requested_emulator_gpu=sys.argv[3],expected_graphics_api=api,observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=api=="Vulkan",vulkan_runtime_verified=api=="Vulkan",bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
 (p/"boot-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 print("WM01_AUTHORED_PLAYER_BOOT "+json.dumps(out,sort_keys=True))
 PY

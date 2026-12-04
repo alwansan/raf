@@ -38,24 +38,26 @@ def readlog(p):
         a=f.read(8*1024**2)
         if p.stat().st_size>len(a):f.seek(max(len(a),p.stat().st_size-8*1024**2));a+=f.read(8*1024**2)
     return a.decode("utf8",errors="replace")
-def verify(project,private,run):
+def graphics_api_exact(r,expected):
+    return expected in {"Vulkan","OpenGLES3"} and r.get("graphics_api")==expected and r.get("android_vulkan_only") is (expected=="Vulkan") and r.get("android_gles3_only") is (expected=="OpenGLES3")
+def verify(project,private,run,expected="Vulkan"):
     root=project/"ProbeResults";guard=private/"editor-output-private";ex=private/"editor-exit-code";report=root/"build-safe.json";apk=root/"diagnostic.apk"
     g=guard.is_file() and not guard.is_symlink() and guard.read_text().strip()==run
     child=ex.read_text().strip() if ex.is_file() and not ex.is_symlink() else ""
     entered=(root/"method-entered").is_file() and (root/"method-entered").read_text().strip()==run
     out=dict(status="INCONCLUSIVE",run_id=run,wrapper_guard_exact=g,child_exit=int(child) if child.isdigit() and int(child)<=255 else None,
-             method_entered=entered,build_receipt_present=report.is_file(),apk_present=apk.is_file(),original_assets_loaded=False,XAPK=False)
+             method_entered=entered,expected_graphics_api=expected,build_receipt_present=report.is_file(),apk_present=apk.is_file(),original_assets_loaded=False,XAPK=False)
     out.update(classify([readlog(private/"editor.log"),readlog(private/"editor-stdout.log")]))
     if report.is_file():
         r=json.loads(report.read_text())
-        allowed=("status","phase","run_id","unity_version","failure_category","x86_64_enum","android_vulkan_only","linear","debuggable_requested","apk_sha256","apk_bytes")
+        allowed=("status","phase","run_id","unity_version","failure_category","x86_64_enum","android_vulkan_only","android_gles3_only","graphics_api","linear","debuggable_requested","apk_sha256","apk_bytes")
         out["build"]={k:r[k] for k in allowed if k in r}
-        if g and child=="0" and entered and r.get("run_id")==run and r.get("status")=="OBSERVED_AUTHORED_PLAYER_BUILD" and all(r.get(k) is True for k in ("x86_64_enum","android_vulkan_only","linear")) and apk.is_file() and apk.stat().st_size==r["apk_bytes"] and hashlib.file_digest(apk.open("rb"),"sha256").hexdigest()==r["apk_sha256"]:
+        if g and child=="0" and entered and r.get("run_id")==run and r.get("status")=="OBSERVED_AUTHORED_PLAYER_BUILD" and graphics_api_exact(r,expected) and all(r.get(k) is True for k in ("x86_64_enum","linear")) and apk.is_file() and apk.stat().st_size==r["apk_bytes"] and hashlib.file_digest(apk.open("rb"),"sha256").hexdigest()==r["apk_sha256"]:
             out["status"]="OBSERVED_AUTHORED_PLAYER_BUILD"
     return out
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--project",type=Path,required=True);p.add_argument("--private",type=Path,required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
-    out=verify(a.project,a.private,a.run_id);(a.private/"build-diagnostic-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
+    p=argparse.ArgumentParser();p.add_argument("--project",type=Path,required=True);p.add_argument("--private",type=Path,required=True);p.add_argument("--run-id",required=True);p.add_argument("--graphics-api",choices=("Vulkan","OpenGLES3"),default="Vulkan");a=p.parse_args()
+    out=verify(a.project,a.private,a.run_id,a.graphics_api);(a.private/"build-diagnostic-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_PLAYER_BUILD_DIAGNOSTIC "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" else 2
 if __name__=="__main__":raise SystemExit(main())

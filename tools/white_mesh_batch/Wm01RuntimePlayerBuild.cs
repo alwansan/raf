@@ -10,13 +10,14 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 public static class Wm01RuntimePlayerBuild {
- [Serializable] class Receipt { public string status="INCONCLUSIVE",phase="entry",run_id,unity_version,failure_category,apk_sha256;public bool x86_64_enum,android_vulkan_only,linear,debuggable_requested;public long apk_bytes; }
+ [Serializable] class Receipt { public string status="INCONCLUSIVE",phase="entry",run_id,unity_version,failure_category,apk_sha256,graphics_api;public bool x86_64_enum,android_vulkan_only,android_gles3_only,linear,debuggable_requested;public long apk_bytes; }
  static void Need(bool v){if(!v)throw new InvalidOperationException("WM01 player preflight");}
  static string HashFile(string p){using(var s=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(s.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
  public static void Build(){
    var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-gtMipRunId");
    string run=i>=0&&i+1<args.Length?args[i+1]:"";
-   var r=new Receipt{run_id=run,unity_version=Application.unityVersion};
+   int gi=Array.IndexOf(args,"-wm01GraphicsApi");string requested=gi>=0&&gi+1<args.Length?args[gi+1]:"Vulkan";
+   var r=new Receipt{run_id=run,unity_version=Application.unityVersion,graphics_api=requested};
    var root=Directory.GetParent(Application.dataPath).FullName;var output=Path.Combine(root,"ProbeResults");Directory.CreateDirectory(output);
    int code=2;
    try{
@@ -27,8 +28,13 @@ public static class Wm01RuntimePlayerBuild {
      r.phase="settings";PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"org.raft.qa.wm01native");
      PlayerSettings.companyName="WM01 QA";PlayerSettings.productName="Private Native Diagnostic";
      PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android,ScriptingImplementation.IL2CPP);
-     PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
-     r.android_vulkan_only=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan});Need(r.android_vulkan_only);
+     Need(requested=="Vulkan"||requested=="OpenGLES3");
+     var api=requested=="Vulkan"?GraphicsDeviceType.Vulkan:GraphicsDeviceType.OpenGLES3;
+     PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{api});
+     var actual=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android);
+     r.android_vulkan_only=actual.SequenceEqual(new[]{GraphicsDeviceType.Vulkan});
+     r.android_gles3_only=actual.SequenceEqual(new[]{GraphicsDeviceType.OpenGLES3});
+     Need(actual.SequenceEqual(new[]{api})&&r.android_vulkan_only!=r.android_gles3_only);
      PlayerSettings.colorSpace=ColorSpace.Linear;r.linear=PlayerSettings.colorSpace==ColorSpace.Linear;Need(r.linear);
      PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel24;EditorUserBuildSettings.buildAppBundle=false;
      PlayerSettings.Android.useCustomKeystore=false;PlayerSettings.Android.forceSDCardPermission=false;
@@ -41,7 +47,7 @@ public static class Wm01RuntimePlayerBuild {
      Need(AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets"}).Length==0&&AssetDatabase.FindAssets("t:Material",new[]{"Assets"}).Length==0);
      r.phase="authored_boot_input";
      string resource="Assets/Resources/Wm01BootInput.json";Need(!File.Exists(resource));
-     File.WriteAllText(resource,JsonUtility.ToJson(new Wm01AndroidNativeRuntime.BootInput{run_id=run}));
+     File.WriteAllText(resource,JsonUtility.ToJson(new Wm01AndroidNativeRuntime.BootInput{run_id=run,expected_backend=requested}));
      AssetDatabase.ImportAsset(resource,ImportAssetOptions.ForceSynchronousImport);
      var bootInput=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);
      Need(bootInput!=null&&bootInput.bytes.SequenceEqual(File.ReadAllBytes(resource)));

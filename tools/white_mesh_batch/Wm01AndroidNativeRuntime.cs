@@ -17,7 +17,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Item { public string label,raw_sha256;public int width,height,mips,format;public bool srgb;public Sampler source_sampler;public Level[] levels; }
  [Serializable] public class Slot { public string name,label;public bool is_null;public int[] uv_bits; }
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
- [Serializable] public class BootInput { public string run_id; }
+ [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
  [Serializable] public class Input { public string run_id,bundle_sha256;public Item[] items;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
@@ -87,7 +87,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    if(n.IndexOf("llvmpipe",StringComparison.OrdinalIgnoreCase)>=0||n.IndexOf("lavapipe",StringComparison.OrdinalIgnoreCase)>=0)return "lavapipe";
    return "other_or_unknown";
  }
- static void BootOnly(string root){
+ static void BootOnly(string root,bool autonomous=false){
    Mark("boot_enter");
    var r=new BootReceipt{unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),
       android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,compute_supported=SystemInfo.supportsComputeShaders,
@@ -97,17 +97,25 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      Need(!File.Exists(target)&&!File.Exists(target+".tmp")&&!File.Exists(Path.Combine(root,"input.json"))&&!File.Exists(Path.Combine(root,"bundle")));
      r.phase="boot_input";Mark("boot_input");var path=Path.Combine(root,"boot-input.json");Need(new FileInfo(path).Length<=1024);
      var raw=File.ReadAllBytes(path);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<BootInput>(System.Text.Encoding.UTF8.GetString(raw));Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
-     Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
+     Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.linear);
+     // GLES is only a diagnostic lifecycle control. It never admits Vulkan
+     // compute, BC payloads, source assets or the original runtime path.
+     if(autonomous&&c.expected_backend=="OpenGLES3"){
+       Need(r.backend=="OpenGLES3");
+       r.status="OBSERVED_GLES3_LIFECYCLE_ONLY";r.phase="complete";Mark("gles3_lifecycle_observed");
+     }else{
+     Need((String.IsNullOrEmpty(c.expected_backend)||c.expected_backend=="Vulkan")&&r.backend=="Vulkan"&&r.compute_supported);
      r.phase="boot_compute";Mark("boot_compute");var compute=Resources.Load<ComputeShader>("Wm01ReadMip");Need(compute!=null);
      t=new Texture2D(2,2,TextureFormat.RGBA32,false,true);
      t.SetPixels32(new[]{new Color32(255,0,0,255),new Color32(0,255,0,255),new Color32(0,0,255,255),new Color32(255,255,255,255)});t.Apply(false,false);
      var result=ReadMip(compute,t,new Level{level=0,width=2,height=2,points=new[]{new Point{x=0,y=0},new Point{x=1,y=0},new Point{x=0,y=1},new Point{x=1,y=1}}});
      var expected=new float[]{1,0,0,1,0,1,0,1,0,0,1,1,1,1,1,1};r.readback_exact=result.SequenceEqual(expected);Need(r.readback_exact);
      r.status="OBSERVED_BOOT_ONLY";r.phase="complete";Mark("boot_compute_exact");
+     }
    }catch(Exception e){r.failure_category=e.GetType().Name;}
    finally{if(t!=null)Destroy(t);}
    try{Need(!File.Exists(target)&&!File.Exists(target+".tmp"));File.WriteAllText(target+".tmp",JsonUtility.ToJson(r));File.Move(target+".tmp",target);Mark("boot_receipt_written");}catch(Exception){Mark("boot_receipt_write_failed");}
-   Application.Quit(r.status=="OBSERVED_BOOT_ONLY"?0:2);
+   Application.Quit(r.status=="OBSERVED_BOOT_ONLY"||r.status=="OBSERVED_GLES3_LIFECYCLE_ONLY"?0:2);
  }
  IEnumerator Start(){
    Mark("start_enter");Application.runInBackground=true;
@@ -117,7 +125,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      if(String.IsNullOrEmpty(autonomousRoot)){Application.Quit(2);yield break;}
      try{AtomicText(Path.Combine(autonomousRoot,"first-frame"),autonomousInputHash);Mark("autonomous_first_frame_written");}
      catch(Exception){Mark("autonomous_first_frame_failed");Application.Quit(2);yield break;}
-     BootOnly(autonomousRoot);yield break;
+     BootOnly(autonomousRoot,true);yield break;
    }
    string root=Path.Combine(Application.persistentDataPath,"wm01-private");
    bool ready=false;
