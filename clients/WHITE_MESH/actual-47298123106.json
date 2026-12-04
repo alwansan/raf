@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "run": 47298123106,
+  "job": 144922624465,
+  "head": "5fe05466cd57367f38a9181eb436f1a9f129a8bc",
+  "conclusion": "success",
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15823606841,
+    "bytes": 1134,
+    "digest": "sha256:c67328b8173a3d484bcbda3aa0dca854af9b511ec20a2d4009357f43561b518a"
+  },
+  "authored_controls": 8,
+  "observation": {
+    "address_matches": 6,
+    "authored_mesh_geometry_exact": true,
+    "authored_uv_exact": true,
+    "bundle_bytes": 9495,
+    "bundle_files": 1,
+    "container_rows": 6,
+    "direct_assetbundle_count": 1,
+    "direct_class_ids": {
+      "21": 1,
+      "28": 2,
+      "43": 1,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "environment_assetbundle_count": 1,
+    "environment_class_ids": {
+      "21": 1,
+      "28": 2,
+      "43": 1,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "exact_address_table_verified": true,
+    "game_runtime": false,
+    "local_typed_addresses": 6,
+    "manifest_preserved": true,
+    "material_probe": true,
+    "material_shader_edges": 1,
+    "material_signed_parser_exact": true,
+    "material_texture_edges": 1,
+    "mesh_draw_verified": false,
+    "mesh_index_bytes": 6,
+    "mesh_probe": true,
+    "mesh_runtime_readback": false,
+    "mesh_streamed": false,
+    "mesh_submeshes": 1,
+    "mesh_vertex_attributes": 2,
+    "mesh_vertex_bytes": 60,
+    "module_mode": "assetbundle",
+    "negative_container_object_path_ids": 2,
+    "negative_shader_path_ids": 1,
+    "negative_texture_path_ids": 1,
+    "original_payload_exported": false,
+    "serialized_files": 1,
+    "source_assets_authored": true,
+    "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+    "unity_version": "2021.3.45f2",
+    "unityfs_header": true
+  },
+  "limits": {
+    "mesh_only_builder_execution_verified": false,
+    "mesh_runtime_observer_executed": false,
+    "streamed_mesh_observed": false,
+    "original_assets_loaded": false
+  }
+}

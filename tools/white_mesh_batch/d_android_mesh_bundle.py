@@ -4,16 +4,17 @@ Invoke only in a future same-run D job; no original identifiers or bytes in logs
 import argparse,contextlib,json,hashlib
 from pathlib import Path
 from tools.white_mesh_batch.d_android_mesh_runtime import spec_rows,strict_equal
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact,layout_history
 from tools.white_mesh_batch.d_draw_slot_contract import need
 MANIFEST=b'{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
 PRE="PREPARED_WM01_ANDROID_MESH_BUNDLE"
 PASS="OBSERVED_WM01_ANDROID_MESH_BUNDLE"
-SAFE={"mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
+SAFE={"mesh_bundle_layout_history","mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def load(p):return json.loads(p.read_text())
 def stage_input(a):
+    layout_history()
     p=load(a.private/"meshes.json");spec=spec_rows(p)
     need(p["run_id"]==a.run_id,"mesh_bundle_stage")
     for r in p["rows"]:

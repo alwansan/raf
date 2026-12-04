@@ -2,6 +2,8 @@
 Observe the actual binary mesh independently; never repack to force a match.
 """
 from hashlib import sha256
+from pathlib import Path
+import json
 from tools.white_mesh_batch.d_android_mesh_contract import descriptor
 from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
 from tools.white_mesh_batch.d_draw_slot_contract import need
@@ -35,3 +37,15 @@ def exact(expected,tree,read_stream):
     observed=observe(tree,read_stream)
     need(strict_equal(expected,observed),"mesh_bundle_geometry_drift")
     return observed
+
+def layout_receipt_gate(r):
+    o=r["observation"];classes={"142":1,"200":1,"21":1,"28":2,"43":1,"48":1}
+    need(r["run"]==47298123106 and r["job"]==144922624465 and r["head"]=="5fe05466cd57367f38a9181eb436f1a9f129a8bc" and r["conclusion"]=="success" and r["artifact"]["id"]==15823606841 and r["authored_controls"]==8
+         and o["status"]=="OBSERVED_AUTHORED_BUNDLE_LAYOUT" and o["unity_version"]=="2021.3.45f2" and o["module_mode"]=="assetbundle"
+         and o["direct_class_ids"]==o["environment_class_ids"]==classes and o["container_rows"]==o["address_matches"]==o["local_typed_addresses"]==6
+         and o["mesh_vertex_bytes"]==60 and o["mesh_index_bytes"]==6 and o["mesh_vertex_attributes"]==2 and o["mesh_submeshes"]==1
+         and all(o[k] is True for k in ("manifest_preserved","exact_address_table_verified","authored_mesh_geometry_exact","authored_uv_exact","material_signed_parser_exact","source_assets_authored","mesh_probe"))
+         and all(o[k] is False for k in ("mesh_streamed","mesh_runtime_readback","mesh_draw_verified","original_payload_exported","game_runtime"))
+         and all(v is False for v in r["limits"].values()),"mesh_bundle_layout_history")
+def layout_history():
+    layout_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47298123106.json").read_text()))

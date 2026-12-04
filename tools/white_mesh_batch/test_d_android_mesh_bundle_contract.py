@@ -1,5 +1,7 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,layout_history,layout_receipt_gate
+from pathlib import Path
+import json
 def tree():
     return dict(m_IsReadable=True,m_VertexData=dict(m_VertexCount=3,m_DataSize=list(range(60)),m_Channels=[dict(stream=0,offset=0,format=0,dimension=3),dict(stream=0,offset=12,format=0,dimension=2)]),m_IndexBuffer=[0,0,1,0,2,0],m_IndexFormat=0,m_SubMeshes=[dict(firstByte=0,indexCount=3,topology=0,baseVertex=0,firstVertex=0,vertexCount=3)],m_StreamData=dict(path="",offset=0,size=0))
 def unused(*args):raise AssertionError("unexpected stream read")
@@ -29,3 +31,10 @@ class MeshBundle(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mesh_bundle_byte_type"):observe(x,unused)
         x=copy.deepcopy(t);x["m_VertexData"]["m_DataSize"][0]=1
         with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact(g,x,unused)
+
+    def test_pinned_layout_history_no_runtime_credit(self):
+        layout_history()
+        r=json.loads(Path("clients/WHITE_MESH/actual-47298123106.json").read_text())
+        for k,v in (("mesh_runtime_readback",True),("mesh_vertex_bytes",61),("mesh_streamed",True),("authored_mesh_geometry_exact",False)):
+            x=copy.deepcopy(r);x["observation"][k]=v
+            with self.assertRaisesRegex(ValueError,"mesh_bundle_layout_history"):layout_receipt_gate(x)
