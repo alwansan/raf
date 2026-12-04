@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_THREE_ORIGINAL_GEOMETRY_RECONSTRUCTIONS_SERIALIZED_IMPORT",
+  "prior_actual_run": 47429352108,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-unity-import-actual-47429352108.json",
+  "prior_authored_exact": 60,
+  "original_source_verified_meshes": 130,
+  "planned_representatives": 3,
+  "planned_vertices": 1062,
+  "planned_vertex_bytes": 36960,
+  "planned_index_bytes": 5004,
+  "planned_new_controls": 3,
+  "scope": "rejoin prior three source representatives; isolated Mesh recreation via public low-nibble layout and exact raw vertex/index bytes, native YAML copy and only active raw dimension flag restoration; exact public Mesh layout and buffer readback; not full original serialized Mesh, engine route, scene, production or device",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

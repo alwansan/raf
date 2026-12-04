@@ -441,15 +441,20 @@ def inventory(a,out):
     need(prior_payload["actual_run"]==47425924054 and prior_payload["conclusion"]=="success" and old_final["masked_verified_meshes"]==3 and old_final["source_unchanged"],"prior_payload_receipt")
     old_keys,old_providers,old_bytes=select_masked_meshes(masked_infos,known,set(),0)
     need(len(masked_infos)==130 and not masked_failures and len({masked_layout_signature(v) for v in masked_infos.values()})==3 and len(old_keys)==old["masked_selected_meshes"]==3 and len(old_providers)==old["provider_count"] and sum(known[x][1] for x in old_providers)==old["provider_bytes"] and old_bytes==old["selected_payload_bytes"]==41964,"prior_sample_rejoin")
-    masked_selected,providers,raw_bytes,budget_excluded=select_remaining_meshes(masked_infos,known,old_keys)
-    need(len(masked_selected)+budget_excluded==127 and not set(masked_selected)&set(old_keys),"remaining_cohort_scope")
-    out.update(prior_sample_meshes=3,remaining_cohort_meshes=127,remaining_budget_excluded=budget_excluded,prior_samples_replayed=False)
+    unity_representatives=getattr(a,"unity_representatives",False)
+    if unity_representatives:
+        masked_selected,providers,raw_bytes,budget_excluded=old_keys,old_providers,old_bytes,0
+        out.update(unity_representatives=True,prior_samples_replayed_for_new_editor_import=True)
+    else:
+        masked_selected,providers,raw_bytes,budget_excluded=select_remaining_meshes(masked_infos,known,old_keys)
+        need(len(masked_selected)+budget_excluded==127 and not set(masked_selected)&set(old_keys),"remaining_cohort_scope")
+        out.update(prior_sample_meshes=3,remaining_cohort_meshes=127,remaining_budget_excluded=budget_excluded,prior_samples_replayed=False)
     out.update(masked_descriptor_candidates=len(masked_infos),masked_descriptor_rejections=dict(masked_failures),masked_layout_signatures=len({masked_layout_signature(v) for v in masked_infos.values()}),masked_selected_meshes=len(masked_selected),masked_dimension_flags_semantics_verified=False)
     records={k:masked_infos[k] for k in masked_selected}
     for c in selected:
         records[c["mesh"]]=mesh_infos[c["mesh"]]
         for t in c["targets"]:records[t]=tex[t]
-    plan=dict(schema=4,selected=selected,prior_sample_meshes=3,budget_excluded=budget_excluded,masked_meshes=masked_selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
+    plan=dict(schema=5 if unity_representatives else 4,selected=selected,prior_sample_meshes=3,budget_excluded=budget_excluded,masked_meshes=masked_selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
     (p/"candidate-plan.json").write_text(json.dumps(plan,sort_keys=True,separators=(",",":")))
     need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_unchanged")
     need(all(re.fullmatch(r"Raft_Data/[A-Za-z0-9_.-]+\.(resS|resource)",x) for x in providers),"provider_checkout_scope")
@@ -604,7 +609,8 @@ class Controls(unittest.TestCase):
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("inventory","finalize"))
     for k in ("zip2","private","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--providers",type=Path);a=p.parse_args()
+    p.add_argument("--providers",type=Path);p.add_argument("--unity-representatives",action="store_true");a=p.parse_args()
+    need(not a.unity_representatives or a.mode=="inventory","representatives_inventory_only")
     out=dict(status="INCONCLUSIVE_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",phase="start",original_payload_exported=False,original_material_values_exported=False,original_mesh_identifiers_exported=False,production=False,device=False,XAPK=False)
     try:
         with (a.private/("candidate-"+a.mode+".log")).open("x") as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
