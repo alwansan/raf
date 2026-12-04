@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_ORIGINAL_ARRAY_NULL_MESH_SOURCE_CONTEXT",
+  "parallel_draw_run": 47446004571,
+  "parallel_renderer_context_run": 47447531303,
+  "prior_actual_run": 47412687978,
+  "prior_renderer_slots": 866,
+  "prior_typed_mesh_slots": 825,
+  "prior_null_or_unresolved_slots": 41,
+  "planned_new_controls": 5,
+  "scope": "Exact independent source rejoin for the 41 slots with unique MeshFilter and unresolved mesh; classify serialized pointer null identity, reciprocal local components, hierarchy activation, static batch and auxiliary stream metadata, and bounded typed Mesh PPtrs in other original components of the same GameObject. No inferred replacement, source edits, external providers, GPU, production or device admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
