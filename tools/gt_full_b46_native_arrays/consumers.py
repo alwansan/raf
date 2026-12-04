@@ -18,6 +18,7 @@ old=prior.old;need=old.need
 CHUNK=2*1024**2
 TEXT_CAP=32*1024**2
 MAX_TOTAL=24*1024**3
+MAX_YAML_CONTAINERS=1000000
 
 def patterns(guids):
     need(len(guids)==len(set(guids)) and 0<len(guids)<=64 and all(re.fullmatch("[0-9a-f]{32}",g) for g in guids),"guid_population")
@@ -61,9 +62,12 @@ def read_matches(path,expected,ascii,binary):
 
 def parse_nodes(node,guids,material_slots,root=False):
     """Return (GUID, category) for exact keys only; unknown/malformed mentions remain residual."""
-    stack=[(node,root)]
+    stack=[(node,root)];seen=set()
     while stack:
         x,isroot=stack.pop()
+        if type(x) in (list,dict):
+            need(id(x) not in seen and len(seen)<MAX_YAML_CONTAINERS,"yaml_alias_or_budget")
+            seen.add(id(x))
         if type(x) is list:stack.extend((v,False) for v in x)
         elif type(x) is dict:
             value=x.get("guid")
@@ -79,8 +83,8 @@ def parse_nodes(node,guids,material_slots,root=False):
                     except Exception:yield g,"malformed_pointer"
             stack.extend((v,False) for v in x.values())
 
-def classify(raw,is_meta,guids,ascii_counts):
-    counts=Counter();by_guid=Counter()
+def classify_detail(raw,is_meta,guids,ascii_counts):
+    counts=Counter();by_guid=Counter();pairs=Counter()
     if raw is not None:
         try:
             text=raw.decode("utf-8-sig").replace("\r\n","\n")
@@ -102,18 +106,49 @@ def classify(raw,is_meta,guids,ascii_counts):
                     rows.extend(parse_nodes(obj,guids,slots))
             by_guid.update(g for g,_ in rows)
             need(all(by_guid[g]<=n for g,n in ascii_counts.items()) and set(by_guid)<=set(ascii_counts),"mention_partition")
-            counts.update(k for _,k in rows)
+            counts.update(k for _,k in rows);pairs.update(rows)
         except Exception:
-            counts.clear();by_guid.clear()
-    residual=sum(ascii_counts.values())-sum(by_guid.values())
-    need(residual>=0,"mention_partition")
-    if residual:counts["unclassified_ascii_mention"]+=residual
-    return counts
+            counts.clear();by_guid.clear();pairs.clear()
+    for g,n in ascii_counts.items():
+        residual=n-by_guid[g]
+        need(residual>=0,"mention_partition")
+        if residual:
+            counts["unclassified_ascii_mention"]+=residual
+            pairs[(g,"unclassified_ascii_mention")]+=residual
+    return counts,pairs
 
-def scan(root,files,guids):
+def classify(raw,is_meta,guids,ascii_counts):
+    return classify_detail(raw,is_meta,guids,ascii_counts)[0]
+
+def expected_consumers(project,guids):
+    meta,refs,bad,_,counts=full.complete.scan(project)
+    need(not bad,"strict_material_census")
+    owners={};slots=Counter()
+    for g in guids:
+        need(g in meta,"expected_owner_absent")
+        path,metadata,folder=meta[g]
+        need(not folder and path.suffix.lower()==".png" and old.reg.is_texture(path,metadata,18700000),"expected_owner_type")
+        owners[g]=path.with_name(path.name+".meta").relative_to(project).as_posix()
+    need(len(set(owners.values()))==len(guids),"expected_owner_alias")
+    for (fid,g,kind),rows in refs.items():
+        if g in owners:
+            need(fid==18700000 and kind in (2,3),"expected_material_pointer")
+            slots[g]+=len(rows)
+    need(set(slots)==set(guids) and all(n>0 for n in slots.values()) and sum(slots.values())==28,"expected_material_population")
+    return owners,slots
+
+def check_expected(guids,pairs,actual_roots,owners,slots):
+    # The actual root path and per-GUID Material counts must agree, not just totals.
+    need(set(owners)==set(slots)==set(guids),"expected_consumer_scope")
+    need(actual_roots==Counter({(g,owners[g]):1 for g in guids}),"exact_root_owner")
+    need(all(pairs[(g,"root_meta_identity")]==1 for g in guids),"exact_root_population")
+    need(all(pairs[(g,"material_texenv")]==slots[g] for g in guids),"exact_material_population")
+    return dict(exact_root_owners_verified=len(guids),exact_per_guid_material_counts_verified=len(guids))
+
+def scan(root,files,guids,owners=None,slots=None):
     ap,bp=patterns(guids);targets=set(guids)
     need(len(files)<=old.reg.MAX_EXPORT_ENTRIES and sum(x[0] for x in files.values())<=MAX_TOTAL,"scan_budget")
-    counts=Counter();binary=Counter();metrics=Counter()
+    counts=Counter();binary=Counter();metrics=Counter();pairs=Counter();roots=Counter()
     for rel,expected in sorted(files.items()):
         p=root/rel
         need(p.resolve().is_relative_to(root.resolve()),"path_escape")
@@ -122,14 +157,18 @@ def scan(root,files,guids):
         if ac:
             metrics["files_with_ascii_mentions"]+=1
             metrics["ascii_mentions"]+=sum(ac.values())
-            counts.update(classify(raw,p.name.endswith(".meta"),targets,ac))
+            categories,detail=classify_detail(raw,p.name.endswith(".meta"),targets,ac)
+            counts.update(categories);pairs.update(detail)
+            for (g,k),n in detail.items():
+                if k=="root_meta_identity":roots[(g,rel)]+=n
         if bc:
             metrics["files_with_binary_candidates"]+=1;binary.update(bc)
     need(sum(counts.values())==metrics["ascii_mentions"],"global_partition")
+    verified=check_expected(guids,pairs,roots,owners,slots) if owners is not None and slots is not None else {}
     return dict(metrics=dict(metrics),ascii_categories=dict(counts),binary_candidate_mentions=sum(binary.values()),
         all_ascii_mentions_classified=counts["unclassified_ascii_mention"]==0,
         same_fileid_typed_consumers=counts["material_texenv"]+counts["other_typed_array_pointer"],
-        runtime_string_paths_verified=False,binary_semantic_references_verified=False)
+        runtime_string_paths_verified=False,binary_semantic_references_verified=False,**verified)
 
 def run(a,out):
     state=old.load(a.handoff);cfg=old.load(a.config)
@@ -141,7 +180,8 @@ def run(a,out):
     guard,res=full.grid.guard(a.project)
     need(guard=="PASS" and res==state["result"],"B46")
     out["phase"]="complete_consumer_census"
-    observed=scan(a.project,state["assets"],guids)
+    owners,slots=expected_consumers(a.project,guids)
+    observed=scan(a.project,state["assets"],guids,owners,slots)
     need(observed["ascii_categories"].get("root_meta_identity")==9
          and observed["ascii_categories"].get("material_texenv")==28,"known_source_population")
     need(full.inventory(a.project)==(state["assets"],state["dirs"]),"handoff_after")
@@ -180,6 +220,34 @@ class Controls(unittest.TestCase):
             with self.assertRaises(ValueError):read_matches(p,(1,"0"*64),ap,bp)
     def test_unparsed(self):
         self.assertEqual(self.classify("not unity yaml "+self.G),{"unclassified_ascii_mention":1})
+    def test_recursive_alias_is_residual(self):
+        self.assertEqual(self.classify("guid: "+self.G+"\ncycle: &x [*x]\n",True),{"unclassified_ascii_mention":1})
+    def test_repeated_alias_is_residual(self):
+        t="--- !u!114 &1\nMonoBehaviour:\n  a: &x {fileID: 18700000, guid: "+self.G+", type: 3}\n  b: *x\n"
+        self.assertEqual(self.classify(t),{"unclassified_ascii_mention":1})
+    def expected_fixture(self):
+        g,h=self.G,"a"*32
+        owners={g:"Assets/a.png.meta",h:"Assets/b.png.meta"}
+        slots={g:3,h:1}
+        pairs=Counter({(g,"root_meta_identity"):1,(h,"root_meta_identity"):1,(g,"material_texenv"):3,(h,"material_texenv"):1})
+        roots=Counter({(g,owners[g]):1,(h,owners[h]):1})
+        return [g,h],pairs,roots,owners,slots
+    def test_exact_expected(self):
+        self.assertEqual(check_expected(*self.expected_fixture()),{"exact_root_owners_verified":2,"exact_per_guid_material_counts_verified":2})
+    def test_swapped_owner_same_total(self):
+        gs,pairs,roots,owners,slots=self.expected_fixture()
+        roots=Counter({(gs[0],owners[gs[1]]):1,(gs[1],owners[gs[0]]):1})
+        with self.assertRaisesRegex(ValueError,"exact_root_owner"):check_expected(gs,pairs,roots,owners,slots)
+    def test_swapped_material_counts_same_total(self):
+        gs,pairs,roots,owners,slots=self.expected_fixture()
+        pairs[(gs[0],"material_texenv")]=1;pairs[(gs[1],"material_texenv")]=3
+        with self.assertRaisesRegex(ValueError,"exact_material_population"):check_expected(gs,pairs,roots,owners,slots)
+    def test_per_guid_residual(self):
+        h="a"*32
+        raw=("guid: "+self.G+"\n# "+h+"\n").encode()
+        totals,detail=classify_detail(raw,True,{self.G,h},Counter({self.G:1,h:1}))
+        self.assertEqual(totals,{"root_meta_identity":1,"unclassified_ascii_mention":1})
+        self.assertEqual(detail,{(self.G,"root_meta_identity"):1,(h,"unclassified_ascii_mention"):1})
 
 def main():
     p=argparse.ArgumentParser()

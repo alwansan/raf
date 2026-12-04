@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_ARRAY_CONSUMER_EXACT_OWNER_AND_PER_GUID_COUNTS",
+  "prior_controls_run": 47322823793,
+  "active_native_run": 47324529042,
+  "tool_blob": "619ae540b0d8cb349dce7aa6a22af9a07233c951",
+  "retained_controls": 9,
+  "new_controls": 6,
+  "planned_controls": 15,
+  "scope": "Independent source-free checks: private exact root owner path and per-GUID Material TexEnv population from strict typed census, aggregate equality insufficient; retain per-GUID residual mention accounting, reject repeated/recursive YAML aliases and cap container traversal; all counts only, no original identifiers, no original source acquisition or native transfer. Actual full census not yet run.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
