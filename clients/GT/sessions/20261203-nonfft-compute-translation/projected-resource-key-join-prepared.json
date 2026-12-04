@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PROJECTED_RESOURCE_KEY_JOIN_SOURCE_ONLY",
+  "base_head": "472112109d2f4c0b3e7e9f97f01484284045461e",
+  "prior_census_run": 47231511243,
+  "prior_private_install_run": 47234257058,
+  "prior_case_editor_run": 47148563344,
+  "source": "scripts/gt_full_nonfft_projected_resource_keys.py",
+  "source_blob": "3852a38a0299411f0f3301b319d224040db663d0",
+  "test": "tests/test_gt_full_nonfft_projected_resource_keys.py",
+  "test_blob": "3c6a122b744562225466220131835ce7c8b7e5ae",
+  "planned_tests": 7,
+  "expected_original_key_joins": 5,
+  "expected_admitted_without_unique_original_key": 2,
+  "expected_excluded_conflict_key_join": 1,
+  "scope": "Private ResourceManager joins for exact source table keys and full export Resources spellings. Project seven .asset/.meta to .compute/.meta pairs and require equality of complete casefolded index (only changed suffix); original key evidence for five only, conflict protected, other two not given invented keys. No changes to active structural workflow; standalone controls authored but not executed yet. Future scoped Unity test must query original source and export spelling and prove same object, separate from full export or original game runtime.",
+  "actual_observed": false,
+  "tests_executed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
