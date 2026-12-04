@@ -182,16 +182,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export GT_FULL_B46_SOURCE_REPORT="$RUNNER_TEMP/gt-full-b46-source-safe.json"
           python3 -m scripts.gt_zip2_export_resources \
             --zip2-checkout zip2-original \
             --input-root "$RUNNER_TEMP/b21-original/Raft_Data" \
             --profile full \
             --byte-budget 10000000000 \
-            --report "$RUNNER_TEMP/gt-full-b46-source-safe.json"
+            --report "$GT_FULL_B46_SOURCE_REPORT"
           python3 - <<'PY'
           import json,os
           from pathlib import Path
-          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-original-restore.json"
+          p=Path(os.environ["GT_FULL_B46_SOURCE_REPORT"])
           result=json.loads(p.read_text())
           assert result["original_resources_verified"]==134
           assert result["original_bytes_materialized_or_reused"]==7532909297
