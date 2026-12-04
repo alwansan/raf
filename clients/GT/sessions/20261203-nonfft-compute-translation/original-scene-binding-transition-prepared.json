@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_STATIC_SCENE_BINDING_TRANSITION_CONTROLS",
+  "base_head": "66e869bc89d73b003c7695df530facce3de4422e",
+  "active_original_script_editor_run": 47269824571,
+  "prior_source_pointer_actual": 47267130439,
+  "prior_private_install_actual": 47234257058,
+  "prior_structural_scene_actual": 47241819299,
+  "workflow": ".github/workflows/raft-gt-nonfft-scene-binding-transition-controls.yml",
+  "blobs": {
+    "scripts/gt_nonfft_scene_binding_transition.py": "2a54d582bfa42558e899f2cb7a9626513e853bb3",
+    "tests/test_gt_nonfft_scene_binding_transition.py": "ae2003092c2906756e5b7cabd4dadaebd1bbc1fe",
+    ".github/workflows/raft-gt-nonfft-scene-binding-transition-controls.yml": "48a6f1935dd4f0cd23754b57adaaf1ba3c1ee315"
+  },
+  "planned_synthetic_tests": 9,
+  "scope": "Independently verify exact original m_Script tuple (guid,11500000,3) and direct field target tuple before and after only approved type2-to-type3 edits to private scene copies. Bind target to exact seven same-instance original asset-to-compute importer plans, source and destination bytes, deterministic meta transformation, unchanged full export. Never acquire original sources in synthetic workflow. Future actual integration requires fresh original source named pointer replay, actual same-instance translation plan and actual Unity script and compute importer evidence. No scene load, execution, runtime or production claim.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
