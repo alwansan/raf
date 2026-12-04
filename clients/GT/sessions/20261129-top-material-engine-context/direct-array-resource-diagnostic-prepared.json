@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DIRECT_ORIGINAL_ARRAY_RESOURCE_LAYOUT_DIAGNOSIS",
+  "prior_actual_abi_run": 47362160078,
+  "prior_strict_resource_mapping_passed": 298,
+  "prior_strict_resource_mapping_unproven": 576,
+  "prior_source_layout_strict_passed": 1,
+  "prior_source_layout_unproven": 4,
+  "module_blob": "6e29bff1730a11eb71e381ae07a1790935bd6110",
+  "workflow_commit": "fe8ae1247a05cdfd1c1fcae7699e87e1d5e0d178",
+  "run_id_at_check": 47364009016,
+  "run_status_at_check": "in_progress",
+  "new_controls_planned": 9,
+  "scope": "Direct authenticated 82 owners; preserve 874 source stage occurrences and prior 298/576 strict mapping partition. Classify precise strict rejection categories and independent metadata lane/translated symbolic original-register census: missing/unique/shared texture-sampler references, explicit sampler metadata, prefix-only original register names, renumbered translated registers, source texture overrides. Four bounded existing property-layout opt-in counterfactual profiles plus strict baseline; no new binding choices or relaxed production gate. No repeat of previously successful CB offset, vertex or paired varying validation; private HLSL prerequisites regenerated. Source rehash and cleanup, no original IDs/raw output.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
