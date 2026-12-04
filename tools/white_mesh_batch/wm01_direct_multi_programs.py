@@ -76,7 +76,7 @@ def translate_one(item,folder,translator):
         and r["stage"]==ident[0] and r["bytes"]==len(code) and all(type(r[k]) is bool for k in ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid")),"multi_program_translation")
     return ident,tuple(r[k] for k in ("vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid"))
 
-def probe_programs(root,paths,records,rows,materials,shader,out):
+def probe_programs(root,paths,records,rows,materials,shader,out,*,parameter_probe=False):
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
     from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -131,3 +131,7 @@ def probe_programs(root,paths,records,rows,materials,shader,out):
     direct.need(all(counts[k]==TOTAL for k in ("attempted","vulkan11_valid","hlsl_recovered","roundtrip_vulkan11_valid"))
         and out["multi_program_paired_stages_roundtrip_valid"]==524 and out["multi_program_orphan_vs_roundtrip_valid"]==184 and out["multi_program_orphan_fs_roundtrip_valid"]==203,"multi_program_translation_incomplete")
     out["multi_additional_shader_translated"]=True
+    if parameter_probe:
+        from tools.white_mesh_batch.wm01_direct_multi_parameters import observe_parameters
+        dirs={ident:temp/("program-%03d"%i) for i,(ident,_) in enumerate(sorted(distinct.items()))}
+        observe_parameters(parsed,tables[0],route_rows,dirs,temp,out)
