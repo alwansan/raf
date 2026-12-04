@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate and artifact metadata reconciliation; ZIPs unopened; no original bytes",
+  "checks": {
+    "gt_job": true,
+    "gt_controls": true,
+    "gt_artifact": true,
+    "gt_census": true,
+    "gt_stage_partition": true,
+    "gt_pair_partition": true,
+    "gt_weighted": true,
+    "gt_limits": true,
+    "candidate_controls": true,
+    "wm_job": true,
+    "wm_artifact": true,
+    "wm_producer": true,
+    "wm_environment": true,
+    "wm_render": true,
+    "wm_ranges": true,
+    "wm_small": true,
+    "wm_serialized": true,
+    "wm_limits": true,
+    "wm_process": true
+  },
+  "gt": {
+    "run": 47353196505,
+    "job": 145110749549,
+    "head": "003ff2f4aee8bd48944e11048b42777acdbfbda3",
+    "artifact": {
+      "id": 15852456659,
+      "digest": "sha256:5da8edde3d8a6fc4931bcf5a209a2bacb02ce22ae1f5b142344243b433d67d14",
+      "bytes": 2275
+    },
+    "observation": {
+      "XAPK": false,
+      "device": false,
+      "distinct_linked_stage_programs": 450,
+      "distinct_original_shaders": 5,
+      "full_export_unchanged": true,
+      "gpu_pixel_parity_verified": false,
+      "material_runtime_binding_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_source_unchanged": true,
+      "phase": "complete",
+      "production": false,
+      "program_table_states": {
+        "d3d11_table_observed": 5
+      },
+      "shader_link_coverage": {
+        "all_serialized_slots_linked": 5
+      },
+      "shader_program_parity_verified": false,
+      "source_array_slots_exact": 28,
+      "source_passes": 20,
+      "source_stage_counts": {
+        "progFragment": 401,
+        "progVertex": 473
+      },
+      "source_stage_slots": 874,
+      "source_subshaders": 5,
+      "stage_link_states": {
+        "linked_exact_stage_dxbc": 874
+      },
+      "status": "OBSERVED_ARRAY_SOURCE_SHADER_PROGRAM_CENSUS",
+      "variant_pair_states": {
+        "unique_linked_vertex_fragment": 401,
+        "unpaired_permutation": 72
+      },
+      "weighted_array_slot_coverage": {
+        "all_serialized_slots_linked": 28
+      }
+    },
+    "candidate_controls": {
+      "run": 47354826846,
+      "job": 145116429611,
+      "source_free": 14,
+      "actual_candidate_overlap": false
+    }
+  },
+  "wm": {
+    "run": 47351002288,
+    "job": 145103097931,
+    "head": "4c09f5bc30ef9aa22e90375a16a9a0acffa92a85",
+    "artifact": {
+      "id": 15849813379,
+      "bytes": 3427,
+      "digest": "sha256:051fee5cc7b70bedc725f182ca10e1f83788e53f6570197dbc65f367b98367f6"
+    },
+    "producer_blob": "f1efbe7f3a3556ee8d88e9b8608d3496acb1cc82",
+    "nonblack_pixels": [
+      0,
+      2452,
+      2452,
+      0
+    ],
+    "repeat_exact": true,
+    "empty_exact": true,
+    "pre": {
+      "mesh_success": 0,
+      "mesh_trials": 8,
+      "raw_success": 4
+    },
+    "post": {
+      "mesh_success": 0,
+      "mesh_trials": 8,
+      "raw_success": 4
+    },
+    "process_alive_at_observation": true,
+    "clean_shutdown_verified": false
+  },
+  "interpretation": "Authored mesh visibility despite failed reads is established on API30 Vulkan Lavapipe. Original geometry correctness, complete byte parity and actual game repair remain unproved. GT all serialized stage slots are linked but 72 vertex permutations have no exact partner under current signature; pairing and distinct count do not prove translation or runtime parity.",
+  "decision": "Separate original raster measurement from strict admission; keep strict GPU gate unchanged. No duplicate original trial; wait for producer's bounded diagnostic. Candidate overlap controls are source-free only.",
+  "limits": {
+    "original_mesh_draw": false,
+    "original_shader_translation": false,
+    "original_material_runtime": false,
+    "production": false,
+    "physical_phone": false,
+    "XAPK": false
+  }
+}
