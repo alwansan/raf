@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_ARRAY_NAME_AND_CONSUMER_CONTROLS",
+  "actual_run": 47327230271,
+  "actual_job": 145021412316,
+  "actual_head": "6a1dca752857bcb8d373d5d152de27c42c363577",
+  "conclusion": "success",
+  "controls_passed": 26,
+  "observed_from": "job log unittest 26 OK",
+  "actual_full_consumer_census": false,
+  "actual_native_persistence": false,
+  "original_source_acquired": false,
+  "transfer_admitted": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

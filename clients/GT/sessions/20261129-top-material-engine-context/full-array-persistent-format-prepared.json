@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_NATIVE_BC3_COLOR_SPACE_AND_META_PRIMARY_ID",
+  "active_native_run": 47327230200,
+  "previous_controls_run": 47327230271,
+  "module_blob": "fa4a1ceffb505eeea25bf885c42847a3791e11e9",
+  "source_mapping_blob": "b3b0f47748604e095b13013c5c6354f088d87ff1",
+  "retained_controls": 26,
+  "new_controls": 8,
+  "planned_controls": 34,
+  "scope": "Future independent saved binary gate: exact original GraphicsFormat 100 sRGB or 101 UNorm, native root GUID and typed primary localID 18700000; same raw BC3 bytes do not imply same color-space interpretation. Reject unknown format, coerced flags, wrong primary ID and importer, duplicate YAML keys. Source-free controls only while current pinned native run active. Not wired into current full run; integrate into future necessary same-instance verification before native transfer. No production admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
