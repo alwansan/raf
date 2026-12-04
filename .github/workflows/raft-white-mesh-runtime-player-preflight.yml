@@ -1,4 +1,4 @@
-name: WHITE MESH authored large streamed mesh Vulkan GPU discriminator
+name: WHITE MESH authored streamed mesh range discriminator (measurement only)
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -108,9 +108,9 @@ jobs:
         run: |
           set -euo pipefail
           p=wm01-runtime-private/guest
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh --draw-probe --stream-probe
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh --draw-probe --stream-range-probe
           bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk "$p" "$GT_PLAYER_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json control
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh --draw-probe --stream-probe
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh --draw-probe --stream-range-probe
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4

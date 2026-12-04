@@ -21,7 +21,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
  [Serializable] sealed class GpuMeshObservation {
    public string status="INCONCLUSIVE",phase="entry",failure_category,bundle_sha256;
    public bool loaded_from_bundle,distinct_meshes,bundle_unloaded;
-   public string draw_receipt_json,strict_helper_json,stream_helper_json;
+   public string draw_receipt_json,strict_helper_json,stream_helper_json,stream_range_json;
    public List<GpuMeshRow> rows=new List<GpuMeshRow>();
  }
  static byte[] ReadGpuBytes(GraphicsBuffer buffer,int expectedBytes){

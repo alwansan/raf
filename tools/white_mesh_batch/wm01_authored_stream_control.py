@@ -13,7 +13,7 @@ def expected_geometry():
         vertex_sha256=sha(v),index_sha256=sha(ix),
         attributes=[dict(attribute=0,stream=0,offset=0,format=0,dimension=3),dict(attribute=4,stream=0,offset=12,format=0,dimension=2)],
         submeshes=[dict(index_start=0,index_count=N,topology=0,base_vertex=0,first_vertex=0,vertex_count=N)])
-def serialized_observation(tree,read_stream):
+def inspect_serialized(tree,read_stream):
     e=expected_geometry();v=tree["m_VertexData"];s=tree["m_StreamData"]
     size=s["size"];off=s["offset"];path=s["path"]
     assert type(size) is int and 0<=size<=1024**2 and type(off) is int and off>=0 and type(path) is str
@@ -30,10 +30,23 @@ def serialized_observation(tree,read_stream):
            for i,a in enumerate(v["m_Channels"]) if a["dimension"]!=0]
     sub=[dict(index_start=x["firstByte"]//2,index_count=x["indexCount"],topology=x["topology"],base_vertex=x["baseVertex"],first_vertex=x["firstVertex"],vertex_count=x["vertexCount"]) for x in tree["m_SubMeshes"]]
     assert all(x["firstByte"]%2==0 for x in tree["m_SubMeshes"])
-    g=dict(vertex_count=v["m_VertexCount"],vertex_stride=20,vertex_bytes=len(raw),vertex_sha256=sha(raw),index_bytes=len(index),index_sha256=sha(index),index_format=tree["m_IndexFormat"],attributes=attrs,submeshes=sub)
+    assert type(v["m_VertexCount"]) is int and v["m_VertexCount"]>0 and len(raw)%v["m_VertexCount"]==0
+    g=dict(vertex_count=v["m_VertexCount"],vertex_stride=len(raw)//v["m_VertexCount"],vertex_bytes=len(raw),vertex_sha256=sha(raw),index_bytes=len(index),index_sha256=sha(index),index_format=tree["m_IndexFormat"],attributes=attrs,submeshes=sub)
     exact=strict_equal(g,e) and tree.get("m_IsReadable") is False
-    return dict(authored_large_serialized_exact=exact,authored_large_streamed=streamed,authored_large_stream_bytes=size,original_assets_loaded=False)
-def serialized_bundle(path):
+    half=b"".join(struct.pack("<3f2e",i%128,(i//128)%128,i%7,i%2,(i//2)%2) for i in range(N))
+    half_attrs=[dict(attribute=0,stream=0,offset=0,format=0,dimension=3),
+                dict(attribute=4,stream=0,offset=12,format=1,dimension=2)]
+    half_uv_exact=tree.get("m_IsReadable") is False and g["vertex_count"]==N and g["vertex_stride"]==16 and strict_equal(attrs,half_attrs) and raw==half and strict_equal(sub,e["submeshes"]) and g["index_format"]==e["index_format"] and g["index_sha256"]==e["index_sha256"]
+    obs=dict(authored_large_serialized_exact=exact,authored_large_streamed=streamed,authored_large_stream_bytes=size,
+        authored_large_serialized_stride=g["vertex_stride"],authored_large_serialized_attributes=attrs,
+        authored_large_serialized_vertex_bytes=len(raw),authored_large_serialized_index_bytes=len(index),
+        authored_large_serialized_index_source_exact=g["index_sha256"]==e["index_sha256"] and g["index_format"]==e["index_format"],
+        authored_large_serialized_submeshes_source_exact=strict_equal(sub,e["submeshes"]),
+        authored_large_serialized_half_uv_exact=half_uv_exact,original_assets_loaded=False)
+    return obs,g,raw,index
+def serialized_observation(tree,read_stream):
+    return inspect_serialized(tree,read_stream)[0]
+def serialized_bundle(path,private=False):
     import UnityPy
     from UnityPy.helpers.ResourceReader import get_resource_data
     assert path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=1024**2
@@ -50,8 +63,9 @@ def serialized_bundle(path):
         assets[k.casefold()]=obj
     assert set(assets)=={"wm01_authored_readable","wm01_authored_unreadable","wm01_authored_large"} and len({x.path_id for x in assets.values()})==3
     obj=assets["wm01_authored_large"];tree=obj.read_typetree(check_read=False)
-    return serialized_observation(tree,lambda name,offset,size:get_resource_data(name,obj.assets_file,offset,size))
-def runtime_observation(r):
+    result=inspect_serialized(tree,lambda name,offset,size:get_resource_data(name,obj.assets_file,offset,size))
+    return result if private else result[0]
+def runtime_observation(r,serialized=None):
     from tools.white_mesh_batch.wm01_transport_control import gpu_failure
     loaded=json.loads(r["authored_loaded_mesh_json"]);q=json.loads(loaded.get("stream_helper_json") or "{}")
     assert type(q) is dict
@@ -63,4 +77,35 @@ def runtime_observation(r):
     vertex=type(g) is dict and q.get("vertex_read") is True and all(strict_equal(g.get(k),e[k]) for k in ("vertex_bytes","vertex_sha256"))
     index=type(g) is dict and q.get("index_read") is True and all(strict_equal(g.get(k),e[k]) for k in ("index_bytes","index_sha256"))
     exact=binding and vertex and index and strict_equal(g,e) and q.get("phase")=="complete" and all(x=="complete" for x in stages.values()) and not any(failures.values()) and all(q.get(k) is True for k in ("vertex_released","index_released"))
-    return dict(authored_large_gpu_exact=exact,authored_large_vertex_exact=vertex,authored_large_index_exact=index,authored_large_binding_exact=binding,authored_large_read_stages=stages,authored_large_failure_categories=failures,game_runtime=False)
+    meta=("vertex_count","vertex_stride","index_format","attributes","submeshes")
+    serialized_meta=type(g) is dict and serialized is not None and all(strict_equal(g.get(k),serialized[k]) for k in meta)
+    serialized_gpu=serialized_meta and binding and q.get("vertex_read") is True and q.get("index_read") is True and strict_equal(g,serialized) and q.get("phase")=="complete" and all(x=="complete" for x in stages.values()) and not any(failures.values()) and all(q.get(k) is True for k in ("vertex_released","index_released"))
+    return dict(authored_large_runtime_serialized_metadata_exact=serialized_meta,authored_large_gpu_serialized_exact=serialized_gpu,authored_large_gpu_exact=exact,authored_large_vertex_exact=vertex,authored_large_index_exact=index,authored_large_binding_exact=binding,authored_large_read_stages=stages,authored_large_failure_categories=failures,game_runtime=False)
+
+def range_observation(r,vertex,index):
+    """Read status and exact byte hashes vs actual serialized fixture, not source format."""
+    from tools.white_mesh_batch.wm01_transport_control import gpu_failure
+    loaded=json.loads(r["authored_loaded_mesh_json"]);q=json.loads(loaded.get("stream_range_json") or "{}")
+    raw=b"".join(struct.pack("<I",0x12345678^i) for i in range(len(vertex)//4))
+    expected={"vertex":vertex,"index":index,"raw_control":raw}
+    safe=[];complete=True
+    rows=q.get("buffers") if type(q) is dict else None
+    if type(rows) is not list or len(rows)!=3:return dict(authored_large_range_measurement_complete=False,authored_large_range_rows=safe)
+    for row,(label,data) in zip(rows,expected.items(),strict=True):
+        if type(row) is not dict or row.get("label")!=label or not 4096<=len(data)<=1024**2 or len(data)%4:
+            complete=False;break
+        trials=row.get("trials")
+        entry=dict(label=label,extent_exact=strict_equal(row.get("extent"),len(data)),released=row.get("released") is True,failure_category=gpu_failure(row.get("failure_category")),trials=[])
+        safe.append(entry)
+        if type(trials) is not list or len(trials)!=4:complete=False;continue
+        complete=complete and entry["extent_exact"] and entry["released"] and not entry["failure_category"]
+        for t,(name,offset,size) in zip(trials,(("head4",0,4),("head4096",0,4096),("tail4",len(data)-4,4),("full",0,len(data))),strict=True):
+            if type(t) is not dict:complete=False;break
+            shape=strict_equal([t.get("label"),t.get("offset"),t.get("bytes")],[name,offset,size])
+            status=t.get("status_observed") is True and type(t.get("done")) is bool and type(t.get("has_error")) is bool
+            failure=gpu_failure(t.get("failure_category"));phase=t.get("phase")
+            consistent=status and ((t["done"] and not t["has_error"] and phase=="complete" and type(t.get("read_bytes")) is int and t["read_bytes"]==size) or ((not t["done"] or t["has_error"]) and phase=="status"))
+            exact=shape and consistent and not failure and t["done"] and not t["has_error"] and t.get("sha256")==sha(data[offset:offset+size])
+            complete=complete and shape and consistent and not failure
+            entry["trials"].append(dict(label=name,offset=offset,bytes=size,status_observed=status,done=t.get("done") is True,has_error=t.get("has_error") is True,bytes_exact=exact,failure_category=failure))
+    return dict(authored_large_range_measurement_complete=bool(complete),authored_large_range_rows=safe)

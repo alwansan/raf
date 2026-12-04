@@ -107,3 +107,21 @@ class MeshCalibration(unittest.TestCase):
         tree["m_VertexData"]["m_DataSize"]=raw;tree["m_StreamData"]=dict(offset=0,size=0,path="")
         o=serialized_observation(tree,lambda *x:None)
         self.assertTrue(o["authored_large_serialized_exact"]);self.assertFalse(o["authored_large_streamed"])
+
+    def test_range_status_is_not_gpu_admission(self):
+        from tools.white_mesh_batch.wm01_authored_stream_control import range_observation
+        vertex=b"abcd"*2048;index=b"efgh"*1024
+        raw=b"".join(struct.pack("<I",0x12345678^i) for i in range(len(vertex)//4))
+        rows=[]
+        for label,data in (("vertex",vertex),("index",index),("raw_control",raw)):
+            trials=[]
+            for name,offset,size in (("head4",0,4),("head4096",0,4096),("tail4",len(data)-4,4),("full",0,len(data))):
+                bad=label=="vertex" and name=="full"
+                trials.append(dict(label=name,offset=offset,bytes=size,status_observed=True,done=True,has_error=bad,phase="status" if bad else "complete",read_bytes=0 if bad else size,sha256=None if bad else hashlib.sha256(data[offset:offset+size]).hexdigest()))
+            rows.append(dict(label=label,extent=len(data),released=True,trials=trials))
+        def verify():return range_observation(dict(authored_loaded_mesh_json=json.dumps(dict(stream_range_json=json.dumps(dict(buffers=rows))))),vertex,index)
+        o=verify();self.assertTrue(o["authored_large_range_measurement_complete"])
+        self.assertFalse(o["authored_large_range_rows"][0]["trials"][3]["bytes_exact"])
+        self.assertTrue(o["authored_large_range_rows"][2]["trials"][3]["bytes_exact"])
+        rows[0]["trials"][3]["status_observed"]=False
+        self.assertFalse(verify()["authored_large_range_measurement_complete"])
