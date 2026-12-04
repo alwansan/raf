@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_AGGREGATE_AND_AUTHORED_GATE_REVIEW",
+  "checks": {
+    "both_jobs_success": true,
+    "both_artifact_metadata_matches": true,
+    "site_two_auth": true,
+    "site_roles_partition": true,
+    "member_and_type_partition": true,
+    "site_no_binding": true,
+    "compiler_still_blocked": true,
+    "owner_provider_rehash": true,
+    "owner_IL_partition": true,
+    "b46_target_partition": true,
+    "b46_slot_partition": true,
+    "b46_remaining_other_targets": true,
+    "b46_no_admission": true,
+    "b46_original_source_unchanged": true
+  },
+  "observed": [
+    {
+      "run_id": 47304488168,
+      "job_id": 144943924188,
+      "head": "f3caa067fb2e673afbcac86419d312e2cdaefcaa",
+      "markers": [
+        "GT_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
+        "GT_SCRIPT_SITE_CONTEXT"
+      ],
+      "conclusion": "success",
+      "artifact": {
+        "id": 15826548649,
+        "size": 1763,
+        "digest": "sha256:b2a49bfbf8a3740531585085c20e140dca3975d1e6c9788f0e7dbd98af92680e",
+        "upload_digest_match": true,
+        "upload_id_match": true,
+        "zip_opened": false
+      },
+      "aggregates": [
+        {
+          "XAPK": false,
+          "compilation_failed_observed": true,
+          "compiler_error_categories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "compiler_error_observed": true,
+          "cs0246_attribute_line_clue_rows": 0,
+          "cs0246_attribute_suffix_candidate_names": 0,
+          "cs0246_candidate_categories": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cs0246_distinct_location_rows": 2,
+          "cs0246_distinct_simple_names": 1,
+          "cs0246_exact_column_token_rows": 2,
+          "cs0246_exported_type_candidate_names": 0,
+          "cs0246_full_provider_census": true,
+          "cs0246_location_categories": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "cs0246_location_parsed_log_lines": 4,
+          "cs0246_location_scope_only": true,
+          "cs0246_location_unparsed_log_lines": 0,
+          "cs0246_log_lines": 4,
+          "cs0246_metadata_readable_providers": 151,
+          "cs0246_metadata_unreadable_providers": 0,
+          "cs0246_original_providers_rehashed": 151,
+          "cs0246_owner_authenticated_token_sites": 2,
+          "cs0246_owner_decompiler_cause_proven": false,
+          "cs0246_owner_distinct_files": 1,
+          "cs0246_owner_file_categories": [
+            0,
+            0,
+            1
+          ],
+          "cs0246_owner_il_aggregate": {
+            "arity_name_occurrences": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bodies": 60,
+            "exact_name_occurrences": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "generated_name_occurrences": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "il_operand_categories": [
+              18,
+              280,
+              492,
+              0,
+              506,
+              1147
+            ],
+            "instructions": 2443,
+            "methods": 62,
+            "nested_reference_occurrences": [
+              4,
+              26,
+              5,
+              13,
+              2,
+              0,
+              0,
+              6,
+              183,
+              0
+            ],
+            "no_body_methods": 2,
+            "type_reference_occurrences": [
+              14,
+              88,
+              67,
+              54,
+              16,
+              0,
+              0,
+              109,
+              2400,
+              0
+            ],
+            "types": 8
+          },
+          "cs0246_owner_il_attempted": true,
+          "cs0246_owner_il_queries": 1,
+          "cs0246_owner_il_scan_performed": true,
+          "cs0246_owner_metadata_authenticated": true,
+          "cs0246_owner_metadata_readable": true,
+          "cs0246_owner_name_clue_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "cs0246_owner_scope_only": true,
+          "cs0246_owner_site_categories": [
+            0,
+            0,
+            2
+          ],
+          "cs0246_owner_token_context_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "cs0246_qualified_trial": {
+            "alternate_parse_errors": 0,
+            "alternate_roles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "attempted": false,
+            "baseline_missing_sites": 0,
+            "baseline_parse_errors": 0,
+            "baseline_roles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "baseline_site_roles": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "cohort_counts": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "compared_queries": 0,
+            "complete": false,
+            "owner_file_changed_count": 0,
+            "semantic_binding_verified": false,
+            "token_count_relation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "cs0246_simple_name_candidates_only": true,
+          "cs0246_target_assembly_typeref_candidate_names": 0,
+          "cs0246_typeref_candidate_names": 0,
+          "cs0246_unparsed_lines": 0,
+          "cs0246_using_line_clue_rows": 0,
+          "device": false,
+          "dispatch_executed": false,
+          "editor_action_outcome": "failure",
+          "editor_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "editor_flags": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "editor_guard_observed": true,
+          "editor_phase": "not_reached",
+          "editor_result_present": false,
+          "full_export_editor_import_verified": false,
+          "full_export_unchanged": true,
+          "license_error_observed": false,
+          "managed_providers_rehashed": 21,
+          "original_destination_declared_compute_fields_verified": false,
+          "original_destination_script_identity_verified": false,
+          "original_runtime_binding_verified": false,
+          "original_source_named_pointer_roundtrip_rows": 9,
+          "other_compiler_code_count": 0,
+          "package_error_observed": false,
+          "production": false,
+          "project_files": 41177,
+          "projected_assembly_definition": false,
+          "projected_code_drift_files": 0,
+          "projected_dependency_dlls": 20,
+          "projected_editor_only": true,
+          "projected_external_dependencies": 33,
+          "projected_settings_drift_files": 2,
+          "projected_source_files": 2394,
+          "projected_source_metas": 1605,
+          "scene_loaded": false,
+          "status": "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
+          "unity": false
+        },
+        {
+          "XAPK": false,
+          "authenticated_sites": 2,
+          "device": false,
+          "observed": {
+            "base_candidates": 0,
+            "base_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "exact_instruction_mapping_verified": false,
+            "exact_or_arity_name_matches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "generic_slot_candidates": 0,
+            "generic_slot_container_kinds": [
+              0,
+              0
+            ],
+            "generic_slot_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "initobj_candidates": 0,
+            "initobj_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "member_kinds": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "method_matches": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "missing_sites": 0,
+            "parse_errors": 0,
+            "roles": [
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "semantic_binding_verified": false,
+            "sites": 2,
+            "type_matches": [
+              0,
+              2,
+              0
+            ],
+            "type_token_candidates": 0,
+            "type_token_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_methods_with_body": 2
+          },
+          "owner_unmatched_sites": 0,
+          "production": false,
+          "queries": 1,
+          "status": "PASS_AUTHENTICATED_CS0246_SITE_CONTEXT"
+        }
+      ]
+    },
+    {
+      "run_id": 47305714507,
+      "job_id": 144948061978,
+      "head": "20fe675b77a7ef662f6b52efebfaa67c4587ba37",
+      "markers": [
+        "GT_B46_DESCRIPTOR_RECOVERY"
+      ],
+      "conclusion": "success",
+      "artifact": {
+        "id": 15826996347,
+        "size": 1281,
+        "digest": "sha256:496e6aa880cc7f67a312ee25f4c02723743b1027a366dffbf942a41b439ffd42",
+        "upload_digest_match": true,
+        "upload_id_match": true,
+        "zip_opened": false
+      },
+      "aggregates": [
+        {
+          "XAPK": false,
+          "additional_provider_authenticated": false,
+          "additional_provider_bytes": 0,
+          "asset_install_performed": false,
+          "authenticated_candidate_payloads": 0,
+          "baseline": {
+            "missing_distinct_guids": 287,
+            "missing_distinct_typed_targets": 287,
+            "missing_material_files": 172,
+            "missing_outside_selected_slots": 563,
+            "missing_selected_slots": 0,
+            "missing_slots": 563
+          },
+          "candidate_bc_chain_verified": false,
+          "candidate_recovery_inconclusive": false,
+          "candidate_selected": false,
+          "device": false,
+          "exact_source_linked_candidates": 283,
+          "full_export_b46_pass": false,
+          "guard_relaxed": false,
+          "legacy_eligible_candidates": 0,
+          "missing_multiset_unchanged": true,
+          "new_missing_provider_candidates": 0,
+          "original_identifiers_exported": false,
+          "phase": "complete",
+          "production": false,
+          "same_export_trace_verified": true,
+          "slot_categories": {
+            "descriptor_adapter": 0,
+            "eligible_missing": 0,
+            "eligible_staged": 0,
+            "inline_extent": 0,
+            "invalid_mip_layout": 0,
+            "mip_size_mismatch": 0,
+            "owner_or_typetree": 0,
+            "payload_extent": 0,
+            "provider_not_pinned": 0,
+            "provider_over_cap": 559,
+            "shape_or_stripped": 0,
+            "stream_extent": 0,
+            "unsafe_staged_provider": 0,
+            "unsupported_codec": 0
+          },
+          "source_owners_rehashed": 2,
+          "source_unchanged": true,
+          "status": "OBSERVED_B46_DESCRIPTOR_AND_BOUNDED_RECOVERY",
+          "target_categories": {
+            "descriptor_adapter": 0,
+            "eligible_missing": 0,
+            "eligible_staged": 0,
+            "inline_extent": 0,
+            "invalid_mip_layout": 0,
+            "mip_size_mismatch": 0,
+            "owner_or_typetree": 0,
+            "payload_extent": 0,
+            "provider_not_pinned": 0,
+            "provider_over_cap": 283,
+            "shape_or_stripped": 0,
+            "stream_extent": 0,
+            "unsafe_staged_provider": 0,
+            "unsupported_codec": 0
+          }
+        }
+      ]
+    }
+  ],
+  "wm": {
+    "head": "e8521a5842921b67cfb778f6b209293de767dd33",
+    "serialized_run": 47305585994,
+    "serialized_job": 144947627063,
+    "status_at_observation": "in_progress",
+    "steps_passed": 19,
+    "authored_run": 47305586085,
+    "authored_tests": 35,
+    "authored_conclusion": "success",
+    "runtime_result": false,
+    "producer_source_blobs": {
+      "mesh_bundle_contract": "0d2985391835e4438f3509619b4fc03432066a9c",
+      "mesh_contract": "078c3ff536a173b9146c183fed5ca88048a7743f",
+      "mesh_bundle": "2df24c924742ffd0ab187f1cb97ad82db2aff1a8"
+    }
+  },
+  "authored_gate_reproduction": {
+    "source_ref": "e01386b616bedffd54e76b738c8bb841461dfe56",
+    "method": "Local Python authored reproduction of mesh_request and spec_rows with stub need and strict_equal. No original bundle or complete producer module imported.",
+    "cases": 8,
+    "expected_observations": 8,
+    "complete_eligible_admitted": 1,
+    "partial_eligible_incorrectly_admitted": 4,
+    "missing_or_nonboolean_eligibility_incorrectly_admitted": 2,
+    "null_descriptor_typeerror": 1,
+    "actual_invalid_pack_observed": false,
+    "final_guest_admission_tested": false,
+    "recommendation": "Require exact runtime_single_stream_eligible integer 4 and all_four_runtime_single_stream_eligible is True, all four row eligibility/readability booleans and descriptor dicts before sum and guest launch. Add negative tests; final MeshData admission unchanged."
+  },
+  "b46_source_review": {
+    "blob": "ce8316d1fb268061e9199a646c959621627e08f0",
+    "cap_applies_before_local_provider_exists_check": true,
+    "recommendation": "Investigate bounded separately authorized same-instance pinned provider handling, with full identity rehash and exact range/payload caps; do not relax the current cap or infer source corruption. The four other typed targets remain separate."
+  },
+  "limits": {
+    "original_payload_recomputed": false,
+    "artifact_zip_opened": false,
+    "physical_phone": false,
+    "android_execution": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
