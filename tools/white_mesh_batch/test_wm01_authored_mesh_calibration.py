@@ -1,5 +1,5 @@
 import copy,json,unittest,struct,hashlib
-from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture,gpu_mesh_observation
+from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture,gpu_mesh_observation,expected_draw_frame,authored_draw_observation
 class MeshCalibration(unittest.TestCase):
     def test_exact(self):
         r=dict(authored_mesh_receipt_json=json.dumps(dict(status="OBSERVED_AUTHORED_MESH_DATA",phase="complete",rows=mesh_rows())))
@@ -35,3 +35,18 @@ class MeshCalibration(unittest.TestCase):
         self.assertFalse(verify()["authored_gpu_mesh_readback_exact"])
         q["rows"][1]["readable"]=True
         with self.assertRaises(AssertionError):verify()
+
+    def test_authored_draw_oracle_exact_and_drift(self):
+        q=dict(status="OBSERVED_AUTHORED_LOADED_MESH_DRAW_ATTEMPTS",phase="complete",width=64,height=64,shader_supported=True,bindings_exact=True,restored=True,targets_released=True,
+            frames=[expected_draw_frame(k) for k in ("empty0","A","B","A2","empty1")])
+        def verify():return authored_draw_observation(dict(authored_loaded_mesh_json=json.dumps(dict(draw_receipt_json=json.dumps(q)))))
+        self.assertTrue(verify()["authored_loaded_draw_exact"])
+        self.assertFalse(verify()["original_renderer_draw_verified"])
+        self.assertEqual(q["frames"][1]["black"],2048)
+        self.assertEqual(q["frames"][1]["sha256"],q["frames"][2]["sha256"])
+        q["frames"][2]["sha256"]="a"*64
+        self.assertFalse(verify()["authored_loaded_draw_exact"])
+        self.assertEqual(sum(x["all_exact"] for x in verify()["authored_draw_rows"]),4)
+        self.assertNotIn("a"*64,str(verify()))
+        q["frames"][2]=expected_draw_frame("B");q["restored"]=False
+        self.assertFalse(verify()["authored_loaded_draw_exact"])

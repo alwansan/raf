@@ -19,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,authored_mesh_calibration,authored_gpu_mesh;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -35,7 +35,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials);
  partial void RunAuthoredMeshCalibration(Receipt r);
  partial void RunAuthoredGpuMesh(Receipt r);
- partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha);
+ partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe);
  static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 runtime gate");}
  static string Hash(byte[] data){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
  static string HashFile(string p){using(var h=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
@@ -200,6 +200,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
      Need(c.mesh_probe?(!c.transport_control&&c.mesh_ordinals!=null&&c.mesh_ordinals.Length==4&&!String.IsNullOrEmpty(c.mesh_bundle_sha256)):(String.IsNullOrEmpty(c.mesh_bundle_sha256)&&(c.mesh_ordinals==null||c.mesh_ordinals.Length==0)&&!File.Exists(Path.Combine(root,"mesh-bundle"))));
      Need((!c.authored_mesh_calibration&&!c.authored_gpu_mesh&&String.IsNullOrEmpty(c.authored_loaded_mesh_sha256))||c.transport_control);
      Need(String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)||c.authored_gpu_mesh);
+     Need(!c.authored_loaded_mesh_draw||!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256));
      var bi=new FileInfo(bundlePath);Need(bi.Exists&&bi.Length>0&&bi.Length<=512L*1024*1024);
      r.bundle_sha256=HashFile(bundlePath);Need(r.bundle_sha256==c.bundle_sha256);
      r.phase="environment";Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
@@ -213,7 +214,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
        r.transport_control=true;r.transport_bytes=c.transport_bytes;
        if(c.authored_mesh_calibration){r.phase="authored_mesh_calibration";Mark("authored_mesh_calibration");RunAuthoredMeshCalibration(r);Need(!String.IsNullOrEmpty(r.authored_mesh_receipt_json));}
        if(c.authored_gpu_mesh){r.phase="authored_gpu_mesh";Mark("authored_gpu_mesh");RunAuthoredGpuMesh(r);Need(!String.IsNullOrEmpty(r.authored_gpu_mesh_json));}
-       if(!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)){r.phase="authored_loaded_mesh";Mark("authored_loaded_mesh");RunAuthoredLoadedMesh(r,c.authored_loaded_mesh_sha256);Need(!String.IsNullOrEmpty(r.authored_loaded_mesh_json));}
+       if(!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)){r.phase="authored_loaded_mesh";Mark("authored_loaded_mesh");RunAuthoredLoadedMesh(r,c.authored_loaded_mesh_sha256,c.authored_loaded_mesh_draw);Need(!String.IsNullOrEmpty(r.authored_loaded_mesh_json));}
        r.status="OBSERVED_TRANSPORT_ONLY";r.phase="complete";Mark("runtime_transport_control_exact");
      }else{
      Need(c.transport_bytes==0);

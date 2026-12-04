@@ -3,7 +3,7 @@ import argparse,hashlib,json,re,struct
 from pathlib import Path
 N=5500000
 def sha(data):return hashlib.sha256(data).hexdigest()
-def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
+def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False):
     assert re.fullmatch(r"[0-9]+-[0-9]+",run)
     prefix=("WM01 authored transport "+run+"\n").encode()
     raw=(prefix+bytes(range(256))*((N-len(prefix)+255)//256))[:N]
@@ -14,6 +14,9 @@ def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
     if loaded_sha is not None:
         assert gpu_mesh and re.fullmatch(r"[0-9a-f]{64}",loaded_sha)
         spec["authored_loaded_mesh_sha256"]=loaded_sha
+    if draw_probe:
+        assert loaded_sha is not None
+        spec["authored_loaded_mesh_draw"]=True
     return raw,(json.dumps(spec,sort_keys=True,separators=(",",":"))+"\n").encode()
 def mesh_rows():
     pos=(-1,0,0,1,0,0,1,1,0,-1,1,0);uv=(0,0,1,0,1,1,0,1)
@@ -69,8 +72,34 @@ def gpu_mesh_observation(r,loaded_sha=None):
         unreadable_gpu_mesh_readback_exact=rows[1]["readback_exact"],gpu_mesh_handles_released=all(x["handles_released"] for x in rows),
         gpu_mesh_control_complete=all(x["all_exact"] for x in rows),original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
 
-def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
-    raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha)
+def expected_draw_frame(label):
+    empty=label in ("empty0","empty1")
+    raw=bytearray()
+    for y in range(64):
+        for x in range(64):
+            c=(0,0,0,255) if empty or not 16<=y<48 else (255 if x<32 else 0,0 if x<32 else 255,255 if y>=32 else 0,255)
+            raw.extend(c)
+    return dict(label=label,sha256=sha(raw),pixels=4096,black=4096 if empty else 2048,
+        red=0 if empty else 512,green=0 if empty else 512,magenta=0 if empty else 512,cyan=0 if empty else 512,other=0,
+        samples=[raw[4*(y*64+x):4*(y*64+x)+4].hex() for x,y in ((16,8),(16,24),(48,24),(16,40),(48,40),(48,56))])
+def authored_draw_observation(r):
+    from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
+    loaded=json.loads(r["authored_loaded_mesh_json"])
+    q=json.loads(loaded.get("draw_receipt_json") or "{}")
+    rows=q.get("frames")
+    expected=[expected_draw_frame(k) for k in ("empty0","A","B","A2","empty1")]
+    safe=[]
+    if type(rows) is list and len(rows)<=5:
+        for x,e in zip(rows,expected):
+            if type(x) is not dict:break
+            flags={k:strict_equal(x.get(k),e[k]) for k in ("label","sha256","pixels","black","red","green","magenta","cyan","other","samples")}
+            safe.append(dict(label=e["label"],pixels_exact=flags["sha256"],coverage_exact=all(flags[k] for k in ("pixels","black","red","green","magenta","cyan","other")),samples_exact=flags["samples"],all_exact=strict_equal(x,e)))
+    complete=q.get("status")=="OBSERVED_AUTHORED_LOADED_MESH_DRAW_ATTEMPTS" and q.get("phase")=="complete" and not q.get("failure_category") and strict_equal([q.get("width"),q.get("height")],[64,64]) and all(q.get(k) is True for k in ("shader_supported","bindings_exact","restored","targets_released"))
+    return dict(authored_loaded_draw_exact=complete and len(safe)==5 and all(x["all_exact"] for x in safe),authored_draw_rows=safe,
+        authored_draw_receipt_complete=complete,authored_draw_failure_category=gpu_failure(q.get("failure_category")),original_renderer_draw_verified=False,game_runtime=False)
+
+def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False):
+    raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha,draw_probe)
     assert (p/"bundle").read_bytes()==raw and (p/"input.json").read_bytes()==data
     r=json.loads((p/"receipt.json").read_bytes());g=json.loads((p/"guest-safe.json").read_bytes())
     assert g["mode"]=="control" and g["run_id"]==run and g["android_api"]==30 and g["bundle_guest_sha_exact"] is True and g["input_guest_sha_exact"] is True
@@ -84,21 +113,23 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
     else:assert not r.get("authored_gpu_mesh_json")
     if loaded_sha:observed.update(gpu_mesh_observation(r,loaded_sha))
     else:assert not r.get("authored_loaded_mesh_json")
+    if draw_probe:observed.update(authored_draw_observation(r))
     return observed
 def main():
-    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a.add_argument("--draw-probe",action="store_true");a=a.parse_args()
     loaded_sha=None
     if a.loaded_mesh_bundle is not None:
         assert a.loaded_mesh_bundle.is_file() and not a.loaded_mesh_bundle.is_symlink() and 0<a.loaded_mesh_bundle.stat().st_size<=1024*1024
         loaded_sha=sha(a.loaded_mesh_bundle.read_bytes())
     if a.mode=="stage":
         a.private.mkdir(mode=0o700)
-        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha)
+        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe)
         (a.private/"bundle").write_bytes(raw);(a.private/"input.json").write_bytes(data)
     else:
-        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha)
+        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe)
         (a.private/"transport-control-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
         if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
         if loaded_sha and not out["authored_loaded_bundle_gpu_mesh_exact"]:raise SystemExit(2)
+        if a.draw_probe and not out["authored_loaded_draw_exact"]:raise SystemExit(2)
 if __name__=="__main__":main()
