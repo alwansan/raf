@@ -61,9 +61,10 @@ def make_input(cfg,run_id,bundle_sha):
 def exact_runtime_input(cfg,run,sha,mesh_request=None):
     p=make_input(cfg,run,sha)
     if mesh_request is not None:
-        need(type(mesh_request) is dict and set(mesh_request)=={"mesh_probe","mesh_bundle_sha256","mesh_ordinals"} and mesh_request["mesh_probe"] is True and type(mesh_request["mesh_bundle_sha256"]) is str and bool(re.fullmatch(r"[a-f0-9]{64}",mesh_request["mesh_bundle_sha256"])) and mesh_request["mesh_bundle_sha256"]!=sha,"runtime_commitment")
+        need(type(mesh_request) is dict and (set(mesh_request)=={"mesh_probe","mesh_bundle_sha256","mesh_ordinals"} or (set(mesh_request)=={"mesh_probe","mesh_gpu_probe","mesh_bundle_sha256","mesh_ordinals"} and mesh_request["mesh_gpu_probe"] is True)) and mesh_request["mesh_probe"] is True and type(mesh_request["mesh_bundle_sha256"]) is str and bool(re.fullmatch(r"[a-f0-9]{64}",mesh_request["mesh_bundle_sha256"])) and mesh_request["mesh_bundle_sha256"]!=sha,"runtime_commitment")
         ids=mesh_request["mesh_ordinals"]
         need(type(ids) is list and len(ids)==4 and all(type(i) is int and 0<=i<5 for i in ids) and ids==sorted(set(ids)),"runtime_commitment")
+        if mesh_request.get("mesh_gpu_probe"):need(ids==[0,1,2,4],"runtime_commitment")
         p.update(mesh_request)
     return bundle.packed(p)
 

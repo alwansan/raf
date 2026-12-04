@@ -2,7 +2,8 @@
 Only the four historically observed original single-material cases are eligible.
 Raw serialization stays separate; no expected geometry is sent to the guest.
 """
-import re
+import re,json
+from pathlib import Path
 from tools.white_mesh_batch.d_android_mesh_contract import HEX,staged_mesh_rows
 from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import original_transform_history,observed_single_stream_descriptor
@@ -51,3 +52,28 @@ def verify(plan,run,material_sha,mesh_sha,input_sha,receipt):
     return dict(status=PASS,mesh_rows_exact=4,vertex_buffer_bytes_exact=vb,index_buffer_bytes_exact=ib,ordered_material_edges_exact=4,
         raw_serialization_exact_rows=2,observed_dimension_transform_rows=2,all_four_raw_serialization_exact=False,
         original_gpu_mesh_readback_verified=True,renderer_draw_verified=False,game_runtime=False,physical_phone=False,XAPK=False,original_payload_exported=False)
+
+def loaded_gpu_receipt_gate(r):
+    o,g,b=r["observation"],r["guest"],r["build"]
+    need(r["run"]==47321332716 and r["job"]==145001287726 and r["head"]=="71cea0330cbcb994009df917617c310adabe401c" and r["conclusion"]=="success" and r["artifact"]["id"]==15833894049 and r["authored_controls"]==15
+        and o["status"]=="OBSERVED_AUTHORED_INTERNAL_TRANSPORT" and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+        and all(o[k] is True for k in ("authored_loaded_bundle_gpu_mesh_exact","authored_loaded_bundle_sha_exact","authored_loaded_default_targets_required","gpu_mesh_control_complete"))
+        and all(o[k] is False for k in ("original_bundle_gpu_mesh_verified","original_assets_loaded","mesh_draw_verified","game_runtime","physical_phone","XAPK"))
+        and b["child_exit"]==0 and b["build"]["apk_sha256"]==g["apk_sha256"] and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0 and "authored_loaded_mesh_complete" in g["markers"] and len(o["authored_loaded_gpu_mesh_rows"])==2,"mesh_loaded_gpu_history")
+    for i,x in enumerate(o["authored_loaded_gpu_mesh_rows"]):
+        need(x["ordinal"]==i and x["readable"] is (i==0) and x["phase"]=="complete" and all(x[k] is True for k in ("vertex_bytes_exact","index_bytes_exact","metadata_exact","index_attempted","vertex_release_ok","index_release_ok","all_exact")),"mesh_loaded_gpu_history")
+def loaded_gpu_history():
+    original_transform_history()
+    loaded_gpu_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47321332716.json").read_text()))
+
+PACK="OBSERVED_WM01_ANDROID_MESH_GPU_CANDIDATE"
+def gpu_request(stage,stage_sha,pack,plan,plan_sha,run,mesh_sha,material_sha):
+    loaded_gpu_history()
+    commitment(run,stage_sha,plan_sha,mesh_sha,material_sha)
+    need(stage["run_id"]==run and mesh_sha!=material_sha and plan["status"]==PLAN and plan["run_id"]==run and plan["stage_sha256"]==stage_sha and plan["mesh_bundle_sha256"]==mesh_sha
+        and pack["status"]==PACK and pack["phase"]=="complete" and pack["run_id"]==run and pack["stage_sha256"]==stage_sha and pack["bundle_sha256"]==mesh_sha and pack["gpu_plan_sha256"]==plan_sha
+        and pack["container_entries"]==pack["container_exact_address_matches"]==4 and pack["container_external_or_null"]==0 and pack["container_local_classes"]=={"Mesh":4}
+        and pack["mesh_rows_compared"]==4 and pack["mesh_rows_exact"]==2 and pack["mesh_rows_readable"]==0 and pack["low_nibble_only_hypothesis_rows"]==2
+        and pack["device_runtime_verified"] is False and plan["original_gpu_mesh_readback_verified"] is False and plan["raw_serialization_exact_rows"]==2 and plan["observed_dimension_transform_rows"]==2
+        and strict_equal([x["material_ordinal"] for x in staged_mesh_rows(stage)],ORDINALS) and strict_equal([x["material_ordinal"] for x in plan["rows"]],ORDINALS),"mesh_gpu_commitment")
+    return dict(mesh_probe=True,mesh_gpu_probe=True,mesh_bundle_sha256=mesh_sha,mesh_ordinals=ORDINALS[:])

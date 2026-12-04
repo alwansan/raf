@@ -1,6 +1,6 @@
 """Synthetic four-row GPU receipt gates; no original payload or Unity run."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_mesh_gpu_contract import make_plan,verify
+from tools.white_mesh_batch.d_android_mesh_gpu_contract import make_plan,verify,loaded_gpu_history,gpu_request
 from tools.white_mesh_batch.test_d_android_mesh_bundle_contract import tree,unused
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe_geometry
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor
@@ -45,3 +45,15 @@ class GpuContract(unittest.TestCase):
         for k,bad,reason in (("mesh_bundle_sha256","f"*64,"mesh_gpu_commitment"),("input_sha256","f"*64,"mesh_gpu_commitment"),("guest_api",35,"mesh_gpu_environment"),("backend","OpenGLES3","mesh_gpu_environment"),("bundle_unloaded",False,"mesh_gpu_incomplete")):
             _,_,f=fixture();f[-1][k]=bad
             with self.assertRaisesRegex(ValueError,reason):verify(*f)
+
+    def test_loaded_gpu_gate_and_request(self):
+        loaded_gpu_history()
+        s,_,f=fixture();p,run,ms,xs,_,_=f
+        pack=dict(status="OBSERVED_WM01_ANDROID_MESH_GPU_CANDIDATE",phase="complete",run_id=run,stage_sha256="a"*64,bundle_sha256=xs,gpu_plan_sha256="e"*64,
+            container_entries=4,container_exact_address_matches=4,container_external_or_null=0,container_local_classes={"Mesh":4},mesh_rows_compared=4,mesh_rows_exact=2,mesh_rows_readable=0,low_nibble_only_hypothesis_rows=2,device_runtime_verified=False)
+        req=gpu_request(s,"a"*64,pack,p,"e"*64,run,xs,ms)
+        self.assertIs(req["mesh_gpu_probe"],True)
+        self.assertEqual(req["mesh_ordinals"],[0,1,2,4])
+        self.assertNotIn("geometry",req)
+        for k,bad in (("gpu_plan_sha256","f"*64),("mesh_rows_exact",4),("device_runtime_verified",True),("mesh_rows_readable",1)):
+            with self.assertRaisesRegex(ValueError,"mesh_gpu_commitment"):gpu_request(s,"a"*64,pack|{k:bad},p,"e"*64,run,xs,ms)

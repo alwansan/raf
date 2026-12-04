@@ -19,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,authored_mesh_calibration,authored_gpu_mesh;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,authored_mesh_calibration,authored_gpu_mesh;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -196,6 +196,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
      var info=new FileInfo(inputPath);Need(info.Exists&&info.Length>0&&info.Length<=2*1024*1024);
      var raw=File.ReadAllBytes(inputPath);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<Input>(System.Text.Encoding.UTF8.GetString(raw));
      Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
+     Need(!c.mesh_gpu_probe||c.mesh_probe);
      Need(c.mesh_probe?(!c.transport_control&&c.mesh_ordinals!=null&&c.mesh_ordinals.Length==4&&!String.IsNullOrEmpty(c.mesh_bundle_sha256)):(String.IsNullOrEmpty(c.mesh_bundle_sha256)&&(c.mesh_ordinals==null||c.mesh_ordinals.Length==0)&&!File.Exists(Path.Combine(root,"mesh-bundle"))));
      Need((!c.authored_mesh_calibration&&!c.authored_gpu_mesh&&String.IsNullOrEmpty(c.authored_loaded_mesh_sha256))||c.transport_control);
      Need(String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)||c.authored_gpu_mesh);

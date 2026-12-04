@@ -9,11 +9,18 @@ using UnityEngine;
 public sealed partial class Wm01AndroidNativeRuntime {
     [Serializable] sealed class MeshProbeReceipt {
         public string status="INCONCLUSIVE",phase="start",run_id,material_bundle_sha256,mesh_bundle_sha256,input_sha256,unity_version,backend,device_family,failure_category;
-        public bool android_player,distinct_mesh_objects,distinct_material_objects;
+        public bool android_player,distinct_mesh_objects,distinct_material_objects,bundle_unloaded;
         public int guest_api;
         public List<Wm01AndroidMeshReadback.Row> rows=new List<Wm01AndroidMeshReadback.Row>();
     }
+    [Serializable] sealed class GpuProbeReceipt {
+        public string status="INCONCLUSIVE",phase="start",run_id,material_bundle_sha256,mesh_bundle_sha256,input_sha256,unity_version,backend,device_family,failure_category;
+        public bool android_player,distinct_mesh_objects,distinct_material_objects,bundle_unloaded;
+        public int guest_api;
+        public List<Wm01AndroidMeshGpuReadback.Row> rows=new List<Wm01AndroidMeshGpuReadback.Row>();
+    }
     partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials){
+        if(c.mesh_gpu_probe){RunGpuMeshProbe(root,c,r,materials);return;}
         var q=new MeshProbeReceipt{run_id=r.run_id,material_bundle_sha256=r.bundle_sha256,input_sha256=r.input_sha256,
             unity_version=r.unity_version,backend=r.backend,device_family=r.device_family,android_player=r.android_player};
         AssetBundle meshes=null;
@@ -48,5 +55,39 @@ public sealed partial class Wm01AndroidNativeRuntime {
             r.mesh_receipt_json=JsonUtility.ToJson(q);
         }
         Need(q.status=="OBSERVED_MESH_READBACK_ONLY");
+    }
+
+    void RunGpuMeshProbe(string root,Input c,Receipt r,Material[] materials){
+        var q=new GpuProbeReceipt{run_id=r.run_id,material_bundle_sha256=r.bundle_sha256,input_sha256=r.input_sha256,
+            unity_version=r.unity_version,backend=r.backend,device_family=r.device_family,android_player=r.android_player};
+        AssetBundle meshes=null;var seen=new HashSet<Mesh>();var used=new HashSet<Material>();var objects=new List<GameObject>();
+        try{
+            Need(c.mesh_probe&&c.mesh_gpu_probe&&materials.Length==5&&c.mesh_ordinals.SequenceEqual(new[]{0,1,2,4}));
+            using(var version=new AndroidJavaClass("android.os.Build$VERSION"))q.guest_api=version.GetStatic<int>("SDK_INT");
+            Need(q.guest_api==30&&q.android_player&&q.backend=="Vulkan"&&q.device_family=="lavapipe");
+            q.phase="bundle_load";var file=Path.Combine(root,"mesh-bundle");var fi=new FileInfo(file);
+            Need(fi.Exists&&fi.Length>0&&fi.Length<=512L*1024*1024);
+            q.mesh_bundle_sha256=HashFile(file);Need(q.mesh_bundle_sha256==c.mesh_bundle_sha256&&q.mesh_bundle_sha256!=r.bundle_sha256);
+            meshes=AssetBundle.LoadFromFile(file);Need(meshes!=null);Mark("runtime_mesh_bundle_loaded");
+            q.phase="readback";
+            foreach(int i in c.mesh_ordinals){
+                var m=meshes.LoadAsset<Mesh>("wm01_mesh"+i);var mat=materials[i];Need(m!=null&&mat!=null&&seen.Add(m)&&used.Add(mat));
+                var go=new GameObject("WM01 inactive GPU mesh probe");objects.Add(go);go.SetActive(false);
+                var filter=go.AddComponent<MeshFilter>();var renderer=go.AddComponent<MeshRenderer>();
+                filter.sharedMesh=m;renderer.sharedMaterials=new[]{mat};
+                q.rows.Add(Wm01AndroidMeshGpuReadback.Observe(m,mat,filter,renderer,i));
+                filter.sharedMesh=null;renderer.sharedMaterials=new Material[0];
+            }
+            q.distinct_mesh_objects=seen.Count==4;q.distinct_material_objects=used.Count==4;
+            Need(q.rows.Count==4&&q.distinct_mesh_objects&&q.distinct_material_objects);
+            q.phase="unload";meshes.Unload(true);meshes=null;q.bundle_unloaded=true;
+            q.phase="complete";q.status="OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS";Mark("runtime_mesh_readback_complete");
+        }catch(Exception e){q.failure_category=e.GetType().Name;}
+        finally{
+            foreach(var go in objects)if(go!=null)Destroy(go);
+            if(meshes!=null)try{meshes.Unload(true);}catch(Exception){}
+            r.mesh_receipt_json=JsonUtility.ToJson(q);
+        }
+        Need(q.status=="OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS");
     }
 }

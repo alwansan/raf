@@ -5,6 +5,7 @@ import argparse,json,shutil
 from pathlib import Path
 from tools.white_mesh_batch import d_android_native_runtime as native
 from tools.white_mesh_batch import d_android_mesh_runtime as mesh
+from tools.white_mesh_batch import d_android_mesh_gpu_contract as gpu
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history
 from tools.white_mesh_batch.d_draw_slot_contract import need
 PRE="PREPARED_WM01_ANDROID_DUAL_BUNDLE_READBACK"
@@ -24,7 +25,7 @@ def verify_receipts(cfg,stage,run,material_sha,mesh_sha,request,data,receipt,gue
     n=native.validate(cfg,run,material_sha,data,receipt,mesh_request=request)
     need(n["observed_device_family"]=="lavapipe","runtime_environment")
     q=json.loads(receipt["mesh_receipt_json"])
-    m=mesh.verify(stage,run,material_sha,mesh_sha,native.bundle.digest(data),q)
+    m=(gpu.verify if request.get("mesh_gpu_probe") is True else mesh.verify)(stage,run,material_sha,mesh_sha,native.bundle.digest(data),q)
     return dict(status=PASS,native=n,mesh=m,game_runtime=False,renderer_draw_verified=False,physical_phone=False,XAPK=False,original_payload_exported=False)
 def load(p):return json.loads(p.read_text())
 def inputs(a):
@@ -35,7 +36,12 @@ def inputs(a):
         need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=512*1024**2,"mesh_dual_bundle_commitment")
     mat_sha=native.sha_file(a.bundle);mesh_sha=native.sha_file(a.mesh_bundle)
     native.pack_gate(load(a.pack_receipt),a.run_id,mat_sha)
-    request=mesh_request(stage,native.sha_file(a.mesh_stage),load(a.mesh_pack_receipt),a.run_id,mesh_sha,mat_sha)
+    if a.gpu_plan is not None:
+        need(a.gpu_plan.is_file() and not a.gpu_plan.is_symlink(),"mesh_gpu_commitment")
+        plan=load(a.gpu_plan)
+        request=gpu.gpu_request(stage,native.sha_file(a.mesh_stage),load(a.mesh_pack_receipt),plan,native.sha_file(a.gpu_plan),a.run_id,mesh_sha,mat_sha)
+        stage=plan
+    else:request=mesh_request(stage,native.sha_file(a.mesh_stage),load(a.mesh_pack_receipt),a.run_id,mesh_sha,mat_sha)
     return cfg,stage,mat_sha,mesh_sha,request,native.exact_runtime_input(cfg,a.run_id,mat_sha,request)
 def stage_files(a):
     cfg,stage,ms,xs,request,data=inputs(a)
@@ -55,8 +61,8 @@ def verify_files(a):
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
     for k in ("config","bundle","mesh-bundle","mesh-stage","pack-receipt","mesh-pack-receipt","private","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--build-receipt",type=Path);a=p.parse_args()
-    safe=native.SAFE_RUNTIME|{"mesh_dual_bundle_commitment","mesh_runtime_population","mesh_runtime_commitment","mesh_runtime_environment","mesh_runtime_identity","mesh_runtime_descriptor_drift","mesh_runtime_incomplete"}
+    p.add_argument("--build-receipt",type=Path);p.add_argument("--gpu-plan",type=Path);a=p.parse_args()
+    safe=native.SAFE_RUNTIME|{"mesh_gpu_commitment","mesh_gpu_plan","mesh_gpu_readback","mesh_gpu_geometry_drift","mesh_gpu_environment","mesh_gpu_population","mesh_gpu_incomplete","mesh_loaded_gpu_history","mesh_dual_bundle_commitment","mesh_runtime_population","mesh_runtime_commitment","mesh_runtime_environment","mesh_runtime_identity","mesh_runtime_descriptor_drift","mesh_runtime_incomplete"}
     try:r=(stage_files if a.mode=="stage" else verify_files)(a)
     except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure",original_payload_exported=False,renderer_draw_verified=False,game_runtime=False,XAPK=False)
     if hasattr(a,"partial"):r["partial_native_observation"]=a.partial
