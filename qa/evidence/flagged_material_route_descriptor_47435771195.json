@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FLAGGED_MATERIAL_ROUTE_DESCRIPTOR_CENSUS_AUDIT",
+  "scope": "Independent lab receipt/log/source review and authored controls. No new lab GPU execution.",
+  "source": {
+    "run": 47435771195,
+    "job": 145400404308,
+    "head": "d8fa1f2a3f9acb003b043990e4db79626bd9fb44",
+    "receipt_blob": "e9583069d82844c4a6625723affdb9cd88c78e0c",
+    "artifact": {
+      "id": 15895642368,
+      "digest": "sha256:a060a688a09fa32a1a76f162d72ed096ed9460daee1a9d18fbec17c2c9fc92b6",
+      "size": 669
+    },
+    "authored_controls": 80
+  },
+  "source_pins": [
+    {
+      "path": "tools/gt_full_b46_native_arrays/flagged_material_route_census.py",
+      "blob": "8d4f0b0289774e5be1341df414e442fc9d8e60d3"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "84e4e930ae952f02d7b50eb8cd976942be0cec4c"
+    },
+    {
+      "path": "scripts/w1_probe_original_shader_links.py",
+      "blob": "20d76334132c01b389168fe65fbdae2553694489"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/original_array_draw_input_census.py",
+      "blob": "f34bf0ed9ba4bb9cf7f01ae87e55856b5fd78e8d"
+    }
+  ],
+  "prior_lab_evidence": "77a5d59a12ffac95c2a05435683fef0e1b4ccc85",
+  "observation": {
+    "XAPK": false,
+    "budget_excluded_classes": 0,
+    "budget_selected_classes": 16,
+    "budget_selected_materials": 16,
+    "budget_selected_meshes": 16,
+    "budget_selected_textures": 49,
+    "device": false,
+    "eligible_flagged_arrays": 1,
+    "eligible_flagged_exact_paired_routes": 130,
+    "eligible_flagged_materials": 16,
+    "eligible_flagged_meshes": 130,
+    "eligible_flagged_pairs": 130,
+    "eligible_flagged_textures": 49,
+    "eligible_layout_material_classes": 16,
+    "engine_route_verified": false,
+    "flagged_distinct_layouts": 3,
+    "flagged_distinct_materials": 16,
+    "flagged_meshes": 130,
+    "flagged_pair_states": {
+      "exact_descriptor_route_candidate": 130
+    },
+    "flagged_pairs": 130,
+    "flagged_slot_states": {
+      "exact_descriptor_route_candidate": 630
+    },
+    "flagged_slots": 630,
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "planned_payload_bytes": 128634882,
+    "planned_provider_bytes": 1779131136,
+    "planned_provider_count": 1,
+    "production": false,
+    "provider_acquired": false,
+    "source_pairs": 181,
+    "source_unchanged": true,
+    "status": "OBSERVED_FLAGGED_MATERIAL_ROUTE_DESCRIPTOR_CENSUS",
+    "strict_eligible_pairs": 51,
+    "typed_slots": 825,
+    "unresolved_direct_slots": 41
+  },
+  "derived": {
+    "strict_typed_slots": 195,
+    "all_direct_slots": 866,
+    "selected_unique_payload_objects": 65,
+    "provider_budget": 3221225472,
+    "payload_budget": 268435456,
+    "payload_budget_remaining": 139800574
+  },
+  "interpretation": "All130 flagged mesh/material pairs and630 typed renderer slots have descriptor candidates, one saved-keyword projection exact paired pass per pair in aggregate, 16 materials and 3 raw layouts form 16 distinct observed layout/material classes. This is not 48 Cartesian classes. Exact route count is pass-local saved keyword projection; it is not proof of engine-selected keywords or complete all-pass route. Scope remains prior direct shader group. resolve_pointer returns None only for pathID zero; non-null missing typed targets reject. Descriptor eligibility checks saved texture slots/UV/types and at least one exact paired route, not full saved scalar/vector property or runtime shader binding. 16 representatives and49 targets fit budgets; provider bytes planned, not downloaded. Producer selection greedy by class/provider incremental cost, not a global optimizer; no excluded classes here, so no observed coverage loss. Require exact private rejoin of source payloads, sampler/material projections and runtime draw witness. 41 unresolved direct slots remain outside typed population.",
+  "authored_controls": {
+    "union": {
+      "cases": 2048,
+      "matches": 2048
+    },
+    "greedy_boundary": {
+      "budget": 5,
+      "greedy_first_cost": 2,
+      "greedy_both_cost": 7,
+      "alternate_both_cost": 5
+    }
+  },
+  "checks": {
+    "conclusion": true,
+    "steps": true,
+    "checkout": true,
+    "artifact_digest": true,
+    "controls": true,
+    "receipt": true,
+    "prior_geometry": true,
+    "partition_pairs": true,
+    "partition_slots": true,
+    "flagged_meshes": true,
+    "exact_route_total": true,
+    "classes": true,
+    "selection": true,
+    "budget": true,
+    "scope": true,
+    "authored_union": true,
+    "authored_greedy_boundary": true
+  },
+  "checks_passed": 17,
+  "checks_total": 17,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
