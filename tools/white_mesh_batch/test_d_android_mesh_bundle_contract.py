@@ -1,5 +1,5 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor,layout_diagnosis
 from pathlib import Path
 import json
@@ -65,3 +65,19 @@ class MeshBundle(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact_serialized(s,t,unused)
     def test_previous_failure_history(self):
         previous_mesh_stage_failure_gate()
+
+    def test_failed_serialized_fields_are_bounded_safe(self):
+        t=tree();g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        t["m_VertexData"]["m_DataSize"][0]=9;t["m_VertexData"]["m_Channels"][1]["offset"]=8
+        observed,report=compare_serialized(s,t,unused)
+        self.assertFalse(report["all_fields_exact"])
+        self.assertEqual({k for k,v in report["fields_exact"].items() if not v},{"vertex_sha256","channels"})
+        self.assertEqual(report["channel_rows_different"],1)
+        self.assertNotIn(observed["vertex_sha256"],str(report))
+        self.assertNotIn(s["vertex_sha256"],str(report))
+        with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact_serialized(s,t,unused)
+        with self.assertRaisesRegex(ValueError,"mesh_bundle_descriptor_schema"):geometry_comparison(s|{"unexpected":"private"},observed)
+    def test_serialized_numeric_types_never_coerce(self):
+        t=tree();g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        q=copy.deepcopy(s);q["channels"][0][0]=False
+        self.assertFalse(geometry_comparison(s,q)["fields_exact"]["channels"])

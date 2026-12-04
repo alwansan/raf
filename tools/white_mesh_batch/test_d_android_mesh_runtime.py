@@ -45,3 +45,7 @@ class MeshRuntime(unittest.TestCase):
         self.assertFalse(strict_equal({"x":[1]},{"x":[True]}))
         self.assertFalse(strict_equal({"x":1},{"x":1.0}))
         self.assertTrue(strict_equal({"x":[1]},{"x":[1]}))
+
+    def test_deferred_serialized_mesh_never_admitted(self):
+        f=fixture();f[0]["rows"][2]["descriptor"]=None;f[-1]["rows"][2]["geometry"]=None
+        with self.assertRaisesRegex(ValueError,"mesh_runtime_layout_ineligible"):verify(*f)

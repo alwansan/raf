@@ -18,6 +18,7 @@ def spec_rows(stage):
     need(type(rows) is list and len(rows)==4,"mesh_runtime_population")
     ordinals=[x["material_ordinal"] for x in rows]
     need(all(integer(i) and 0<=i<5 for i in ordinals) and ordinals==sorted(set(ordinals)),"mesh_runtime_population")
+    need(all(type(x.get("descriptor")) is dict for x in rows),"mesh_runtime_layout_ineligible")
     return [dict(material_ordinal=x["material_ordinal"],geometry=x["descriptor"]) for x in rows]
 def verify(stage,run,material_sha,mesh_sha,input_sha,receipt):
     need(type(run) is str and bool(re.fullmatch(r"[0-9]+-[0-9]+",run)) and stage["run_id"]==run and receipt.get("run_id")==run,"mesh_runtime_commitment")

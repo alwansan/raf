@@ -42,10 +42,24 @@ def exact(expected,tree,read_stream):
     need(strict_equal(expected,observed),"mesh_bundle_geometry_drift")
     return observed
 
-def exact_serialized(expected,tree,read_stream):
+
+SERIALIZED_FIELDS=("vertex_count","vertex_bytes","vertex_sha256","channels","index_bytes","index_sha256","index_format","submesh_ranges")
+def geometry_comparison(expected,observed):
+    """Only flags/counts; no original hash, channel value or mesh identity."""
+    need(type(expected) is dict and type(observed) is dict and set(expected)==set(observed)==set(SERIALIZED_FIELDS),"mesh_bundle_descriptor_schema")
+    flags={k:strict_equal(expected[k],observed[k]) for k in SERIALIZED_FIELDS}
+    for key in ("channels","submesh_ranges"):
+        need(type(expected[key]) is list and type(observed[key]) is list and len(expected[key])<=32 and len(observed[key])<=32,"mesh_bundle_descriptor_schema")
+    return dict(fields_exact=flags,all_fields_exact=all(flags.values()),
+        channel_rows_different=abs(len(expected["channels"])-len(observed["channels"]))+sum(not strict_equal(x,y) for x,y in zip(expected["channels"],observed["channels"])),
+        submesh_rows_different=abs(len(expected["submesh_ranges"])-len(observed["submesh_ranges"]))+sum(not strict_equal(x,y) for x,y in zip(expected["submesh_ranges"],observed["submesh_ranges"])))
+def compare_serialized(expected,tree,read_stream):
     g=observe_geometry(tree,read_stream)
     observed=serialized_descriptor(g,g,[("shape",1)],[("shape",1)],0)
-    need(strict_equal(expected,observed),"mesh_bundle_geometry_drift")
+    return observed,geometry_comparison(expected,observed)
+def exact_serialized(expected,tree,read_stream):
+    observed,comparison=compare_serialized(expected,tree,read_stream)
+    need(comparison["all_fields_exact"] is True,"mesh_bundle_geometry_drift")
     return observed
 
 def layout_receipt_gate(r):

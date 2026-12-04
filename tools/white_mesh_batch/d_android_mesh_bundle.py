@@ -5,12 +5,12 @@ import argparse,contextlib,json,hashlib
 from pathlib import Path
 from tools.white_mesh_batch.d_android_mesh_contract import staged_mesh_rows
 from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact,exact_serialized,layout_history,original_runtime_history,previous_mesh_stage_failure_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact,compare_serialized,layout_history,original_runtime_history,previous_mesh_stage_failure_gate
 from tools.white_mesh_batch.d_draw_slot_contract import need
 MANIFEST=b'{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
 PRE="PREPARED_WM01_ANDROID_MESH_BUNDLE"
 PASS="OBSERVED_WM01_ANDROID_MESH_BUNDLE"
-SAFE={"mesh_previous_stage_failure","mesh_serialized_channel_shape","mesh_stage_population","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
+SAFE={"mesh_bundle_descriptor_schema","mesh_previous_stage_failure","mesh_serialized_channel_shape","mesh_stage_population","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def load(p):return json.loads(p.read_text())
@@ -36,12 +36,15 @@ def stage(a,out):
 def verify(a,out):
     p,spec=stage_input(a)
     need((a.project/"Packages/manifest.json").read_bytes()==MANIFEST,"mesh_bundle_manifest")
+    out["phase"]="mesh_bundle_build"
     report=load(a.project/"ProbeResults/build-safe.json")
+    out["editor_build"]={k:report[k] for k in ("status","phase","imported_meshes","addresses","manifest_bundles","external_bundle_dependencies","android_vulkan","original_mesh_files_exact") if k in report}
     f=a.project/"ProbeResults/Private/wm01-meshes"
     need((a.private/"editor-output-private").read_text().strip()==a.run_id and (a.private/"editor-exit-code").read_text().strip()=="0" and report["run_id"]==a.run_id and report["status"]=="OBSERVED_ANDROID_MESH_BUNDLE_BUILD" and report["phase"]=="complete" and report["unity_version"]=="2021.3.45f2" and report["input_sha256"]==sha(a.private/"meshes.json") and report["imported_meshes"]==report["addresses"]==4 and report["manifest_bundles"]==1 and report["external_bundle_dependencies"]==0 and report["android_vulkan"] is True and report["original_mesh_files_exact"] is True and f.is_file() and 0<f.stat().st_size==report["bundle_bytes"]<=512*1024**2 and sha(f)==report["bundle_sha256"],"mesh_bundle_build")
     for r in p["rows"]:
         b=r["mesh"];file=a.project/b["asset_path"]
         need(sha(file)==b["sha256"] and sha(Path(str(file)+".meta"))==b["meta_sha256"],"mesh_bundle_source_files")
+    out["phase"]="mesh_bundle_container"
     import UnityPy
     from UnityPy.helpers.ResourceReader import get_resource_data
     from tools.white_mesh_batch.d_android_native_bundle import serialized_container
@@ -52,16 +55,21 @@ def verify(a,out):
     need(out["container_entries"]==out["container_exact_address_matches"]==4 and out["container_external_or_null"]==0 and out["container_local_classes"]=={"Mesh":4},"mesh_bundle_container")
     out["phase"]="mesh_bundle_geometry";rows=[];out["mesh_observations"]=rows
     for x in spec:
+        row=dict(material_ordinal=x["material_ordinal"],geometry_exact=False,runtime_single_stream_eligible=False,phase="typetree")
+        rows.append(row)
         obj=assets[f'wm01_mesh{x["material_ordinal"]}']
         # UnityPy resolves only the stream associated with this exact serialized file.
         tree=obj.read_typetree(check_read=False)
         read=lambda name,offset,size:get_resource_data(name,obj.assets_file,offset,size)
-        g=exact_serialized(x["serialized_descriptor"],tree,read)
-        # Strict runtime readiness is an additional gate, not an inference
-        # from successful serialization. Ineligible formats remain deferred.
-        ready=x["descriptor"] is not None and tree.get("m_IsReadable") is True
+        row.update(phase="serialized_geometry",mesh_readable=tree.get("m_IsReadable") is True,streamed=bool(tree["m_StreamData"]["size"]))
+        g,comparison=compare_serialized(x["serialized_descriptor"],tree,read)
+        row.update(comparison,geometry_exact=comparison["all_fields_exact"])
+        need(row["geometry_exact"] is True,"mesh_bundle_geometry_drift")
+        # Strict runtime readiness is additional, never inferred from serialization.
+        row["phase"]="runtime_eligibility"
+        ready=x["descriptor"] is not None and row["mesh_readable"]
         if ready:exact(x["descriptor"],tree,read)
-        rows.append(dict(material_ordinal=x["material_ordinal"],geometry_exact=True,vertex_bytes=g["vertex_bytes"],index_bytes=g["index_bytes"],mesh_readable=tree.get("m_IsReadable") is True,runtime_single_stream_eligible=ready,runtime_layout_limit=x["runtime_layout_limit"]))
+        row.update(phase="complete",vertex_bytes=g["vertex_bytes"],index_bytes=g["index_bytes"],runtime_single_stream_eligible=ready,runtime_layout_limit=x["runtime_layout_limit"])
     out.update(status=PASS,phase="complete",run_id=a.run_id,bundle_sha256=report["bundle_sha256"],stage_sha256=report["input_sha256"],material_ordinals=[x["material_ordinal"] for x in rows],mesh_rows_exact=len(rows),runtime_single_stream_eligible=sum(x["runtime_single_stream_eligible"] for x in rows),all_four_runtime_single_stream_eligible=all(x["runtime_single_stream_eligible"] for x in rows),vertex_bytes_exact=sum(x["vertex_bytes"] for x in rows),index_bytes_exact=sum(x["index_bytes"] for x in rows),device_runtime_verified=False)
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
