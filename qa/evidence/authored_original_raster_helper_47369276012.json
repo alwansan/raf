@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "scope": "Official authored Android raster helper aggregate verification; private capture and artifact ZIP not opened by lab",
+  "checks": {
+    "job": true,
+    "controls": true,
+    "producer_exact": true,
+    "artifact": true,
+    "environment": true,
+    "helper": true,
+    "views": true,
+    "streamed_visibility": true,
+    "ranges": true,
+    "small": true,
+    "process": true,
+    "other_jobs": true,
+    "limits": true
+  },
+  "run": 47369276012,
+  "job": 145167460905,
+  "head": "f2ea096ec027fa05f1cdc21b2a357aa2fba3c3fd",
+  "producer_blob": "8a79b2f9174c84506c2c5e145f7a14e7abb429fe",
+  "artifact": {
+    "id": 15857169782,
+    "bytes": 3518,
+    "digest": "sha256:a9b0737207ca9f1d7329966aadcfa8e773f90ba0d6c59c50712458d3aa404469"
+  },
+  "observed": {
+    "guest_api": 30,
+    "guest_abi": "x86_64",
+    "backend": "Vulkan",
+    "device_family": "lavapipe",
+    "authored_helper_frames": 32,
+    "authored_helper_views": [
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 0,
+        "view": 0
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 0,
+        "view": 1
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 1,
+        "view": 0
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 1,
+        "view": 1
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 2,
+        "view": 0
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 2,
+        "view": 1
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 4,
+        "view": 0
+      },
+      {
+        "center_exact": true,
+        "color_exact": true,
+        "color_pixels": 5744,
+        "corners_exact": true,
+        "coverage_bounded": true,
+        "ordinal": 4,
+        "view": 1
+      }
+    ],
+    "draw_pixels_per_view": 5744,
+    "large_warmup_nonblack": [
+      0,
+      2452,
+      2452,
+      0
+    ],
+    "pre_post_mesh_readback_exact_count": 0,
+    "pre_post_raw_exact_count": 4,
+    "process_alive_at_collection": true,
+    "native_signal_observed": false,
+    "clean_shutdown_proven": false,
+    "original_assets": false,
+    "strict_original_gate": false
+  },
+  "decision": "Authored same-helper control establishes bounded color/center/corner and repeat/rollback transport evidence, not exact geometry silhouette or original mesh rendering. Preserve original strict gates and do not duplicate heavy original workflow while public dependency blocked."
+}
