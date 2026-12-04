@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "scope": "Independent safe aggregate and upload/metadata digest assertions, ZIPs unopened.",
+  "gt": {
+    "run": 47267130439,
+    "job": 144820407177,
+    "head": "9bf54948416153a26ab5cfb29ad2b0c33e506300",
+    "aggregate": {
+      "XAPK": false,
+      "consumer_scenes": 3,
+      "declared_direct_compute_typeref_candidates": 9,
+      "declared_field_name_counts": [
+        0,
+        0,
+        9
+      ],
+      "declared_field_type_verified": false,
+      "declared_managed_field_type_verified": false,
+      "destination_categories": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "device": false,
+      "diagnostic_distinct_exact_script_metadata": 1,
+      "diagnostic_only": true,
+      "diagnostic_original_monoscript_bytes_authenticated": true,
+      "diagnostic_original_monoscript_metadata_rows": 9,
+      "diagnostic_source_auth_categories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "diagnostic_source_providers_rehashed": 1,
+      "dispatch_executed": false,
+      "distinct_diagnostic_sources": 1,
+      "distinct_exact_script_sources": 0,
+      "distinct_script_pointers": 1,
+      "engine_type_resolution_categories": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "engine_type_resolution_only": true,
+      "exact_export_script_path_matches_source_metadata": true,
+      "exact_source_declared_compute_type_rows": 9,
+      "field_shape_counts": [
+        9,
+        0,
+        0
+      ],
+      "full_dependency_closure": false,
+      "full_export_editor_import_verified": false,
+      "full_export_unchanged": true,
+      "managed_assembly_identity_matches": true,
+      "managed_join_category": "unique_typedef_census",
+      "managed_provider_manifest_authenticated": true,
+      "meta_files_scanned": 18368,
+      "nonexportable_detail_counts": [
+        0,
+        0,
+        9
+      ],
+      "original_assembly_rehash_verified": true,
+      "original_consumer_exact_named_pointer_rows": 0,
+      "original_consumer_join_categories": [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "original_consumer_named_field_categories": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_consumer_object_missing_or_invalid": 0,
+      "original_consumer_providers_rehashed": 3,
+      "original_consumer_script_header_categories": [
+        0,
+        0,
+        9
+      ],
+      "original_consumer_source_scope_only": true,
+      "original_exact_typedef_count": 1,
+      "original_managed_providers_rehashed": 2,
+      "original_monoscript_bytes_authenticated": false,
+      "original_resource_bindings_verified": false,
+      "original_runtime_binding_verified": false,
+      "original_runtime_indices_verified": false,
+      "original_scene_trace_rows": 64643,
+      "original_script_identity_verified": false,
+      "production": false,
+      "project_files": 41177,
+      "public_instance_serializable_shape_rows": 9,
+      "reference_rows": 9,
+      "runtime_binding_verified": false,
+      "scene_files_examined": 40,
+      "script_trace_categories": [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      "script_trace_rows": 3844,
+      "source_rehash_verified": true,
+      "status": "COMPLETE_GENERATED_ORIGINAL_SCENE_ASSETS_TOOLS_FULL",
+      "target_meta_candidates": 1,
+      "tools_extra_field_categories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "tools_extra_field_is_last_rows": 9,
+      "tools_full_exact_named_pointer_rows": 9,
+      "tools_full_phase_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "tools_managed_providers_rehashed": 151,
+      "tools_other_schema_equal_rows": 0,
+      "tools_scene_providers_rehashed": 3,
+      "tools_scope_original_source_only": true,
+      "tools_source_header_exact_rows": 9,
+      "tools_version_groups": 1,
+      "unique_managed_plugin_candidate": false,
+      "unique_source_script_candidate": true,
+      "unity": false
+    },
+    "artifacts": [
+      {
+        "id": 15809936982,
+        "digest": "sha256:ead843f504cb44a3b325f226912eb4e1f97b7010dd7f88fb9f42bfaea758bbcf",
+        "size_in_bytes": 1055
+      }
+    ]
+  },
+  "player": {
+    "run": 47268177905,
+    "job": 144823933126,
+    "head": "67b1b34d5847dd0cfcc3c708df1879abde42d3e7",
+    "build": {
+      "XAPK": false,
+      "apk_present": true,
+      "build": {
+        "android_vulkan_only": true,
+        "apk_bytes": 12429064,
+        "apk_sha256": "acf9a61328e30956f30bb151780b00ac5af7327f711eeaa90ac2c83528e6bca6",
+        "debuggable_requested": true,
+        "failure_category": "",
+        "linear": true,
+        "phase": "complete",
+        "run_id": "47268177905-1",
+        "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+        "unity_version": "2021.3.45f2",
+        "x86_64_enum": true
+      },
+      "build_receipt_present": true,
+      "categories": [],
+      "child_exit": 0,
+      "compiler_error_codes": [],
+      "compiler_errors": [],
+      "method_entered": true,
+      "original_assets_loaded": false,
+      "run_id": "47268177905-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "wrapper_guard_exact": true
+    },
+    "terminal": "WM01_AUTHORED_PLAYER_BOOT_EXIT phase=receipt rc=1",
+    "artifacts": [
+      {
+        "id": 15810526288,
+        "digest": "sha256:88ebb531fc3eddf29368e9ca0c7a75ec3b64420dc1eb0f58e86586925c2ec741",
+        "size_in_bytes": 1046
+      }
+    ]
+  },
+  "verification": {
+    "public_assertions_passed": true,
+    "artifact_metadata_matches_upload": true,
+    "raw_zip_opened": false,
+    "original_source_named_pointer_roundtrips": 9,
+    "actual_compiled_script_identity": false,
+    "authored_android_player_built": true,
+    "boot_receipt_admitted": false,
+    "original_game_runtime_verified": false,
+    "XAPK": false
+  }
+}
