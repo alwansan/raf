@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_ARRAY_GRID_TRANSACTION",
+  "prior_actual_run": 47310443882,
+  "prior_resolved_texture2d_targets": 283,
+  "prior_resolved_texture2d_slots": 559,
+  "prior_missing_guid_count": 0,
+  "prior_unresolved_class187_slots": 4,
+  "tool_commit": "d42ee14fea53b99ed92c9dca0ab2442a5f7cd1bb",
+  "tool_blob": "c1f8cb42b0d3b33150af4d1b897a668137573396",
+  "workflow_commit": "7fc97cec6bd361da432bc876d476e5f05d1b175d",
+  "workflow_blob": "841ab7416a1586faf15383b1a580264837b27b38",
+  "planned_new_controls": 8,
+  "planned_retained_controls": 43,
+  "runs": [
+    {
+      "id": 47311964758,
+      "name": "GT B46 exact original array grid transaction (CPU ONLY)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47311964653,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Fresh exact A/B exporter source correction reproduces prior 283/559 resolved Texture2D, zero missing GUID and four class187 type failures. Authenticate each original class187 source via exact source PPtr and physical target. Observe actual original format, complete layer/mip byte extents, staged inline/stream BC3 payload; require every source-sized PNG cell and exact fixed slice-major vertical-flipped top pixels, orientation and order discrimination. Patch only proven missing zero grid fields; refuse unknown or inconsistent metadata and incomplete source payload. Run unchanged strict B46 and exact array target checks, restore original PNG/meta bytes and guard outcome. No claim of full lower-mip pixel parity, Unity import, production install or Android repair. Exact remaining strict guard error observed if not PASS.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
