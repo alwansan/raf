@@ -64,13 +64,19 @@ def errors(r,raw):
     # Source file lines are only a correspondence, not proof of actual pass.
     return dict(compiler_errors=count,error_category_counts=dict(c),candidate_file_line_pass_counts=dict(p),error_rows_truncated=r["errorsTruncated"])
 
+def q_detail_stage(path):
+    return json.loads(layout.read(path,1024**2)).get("multi_unity_detail_staged") is True
+
 def observe(a,out,packet,r,child,raw):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records
     import UnityPy
     history()
     direct.need(child in ("0","2") and r["fullAssetSha"]==layout.digest(raw) and r["vulkanOnly"] is True and r["imported"] is True and r["propertyCount"]==27 and r["success"]==(child=="0"),"multi_unity_diagnostic_receipt")
     direct.need(len(packet["lanes"])==7 and len(line_ranges(raw))==7,"multi_unity_diagnostic_receipt")
-    out.update(full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"])
+    from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history,compiler_details,resource_details
+    detail_history()
+    direct.need(q_detail_stage(a.stage_receipt),"multi_unity_detail_receipt")
+    out.update(full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
     lanes=r["lanes"];direct.need(type(lanes) is list and len(lanes)==(0 if r["success"] else 7),"multi_unity_diagnostic_receipt")
     if r["success"]:
         out.update(isolation_required=False,isolation_measurement_complete=False);return
@@ -81,6 +87,7 @@ def observe(a,out,packet,r,child,raw):
         direct.need(lane["ordinal"]==p["ordinal"]==i and lane["sourceSha"]==lane["assetSha"]==p["sha"]==layout.digest(raw_lane)
             and len(line_ranges(raw_lane))==1 and p["name"]==f"Hidden/WM01/OriginalPairIsolation{i}","multi_unity_diagnostic_receipt")
         q=errors(lane,raw_lane)
+        q["compiler_detail"]=compiler_details(sample.PRIVATE,i,lane,raw_lane)
         q.update(ordinal=i,imported=lane["imported"],shader_error=lane["shaderError"],bundle_built=lane["bundleBuilt"],property_count=lane["propertyCount"])
         if lane["bundleBuilt"]:
             direct.need(lane["imported"] is True and lane["shaderError"] is False and lane["errors"]==0 and lane["propertyCount"]==27,"multi_unity_diagnostic_receipt")
@@ -92,11 +99,14 @@ def observe(a,out,packet,r,child,raw):
             tree=matches[0];(platform,segments),=list(decoded_platforms(tree));passes=[x for s in tree["m_ParsedForm"]["m_SubShaders"] for x in s["m_Passes"]]
             direct.need(platform==18 and len(passes)==1,"multi_unity_diagnostic_receipt")
             tmp=sample.PRIVATE/f"isolated-spv-{i}";tmp.mkdir(mode=0o700)
-            try:q.update(sample.compare_modules(packet["modules"][i],sample.pass_modules(passes[0],records(segments),a.decoder,tmp)))
+            try:
+                actual=sample.pass_modules(passes[0],records(segments),a.decoder,tmp)
+                q.update(sample.compare_modules(packet["modules"][i],actual))
+                q["resource_detail"]=resource_details(packet["modules"][i],actual)
             except Exception as e:q["module_measurement_failure"]=type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"
         else:
             q["compiler_failure_observed"]=lane["shaderError"] is True and lane["errors"]>0
         results.append(q)
     out.update(isolation_required=True,isolation_measurement_complete=True,isolation_per_pass=results,isolation_bundles_built=sum(x["bundle_built"] is True for x in results),
         isolation_compiler_failures=sum(x.get("compiler_failure_observed") is True for x in results),
-        isolation_interstage_compatible=sum(x.get("interstage_compatible") is True for x in results),isolation_production_authorized=False)
+        isolation_interstage_compatible=sum(x.get("interstage_compatible") is True for x in results),isolation_production_authorized=False,multi_unity_detail_measurement_complete=True)

@@ -58,6 +58,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_diagnostics import history as diagnostic_history,prepare
     diagnostic_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history
+    detail_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -78,7 +80,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7)
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True)
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants
@@ -123,7 +125,7 @@ def verify(a,out):
     child=(PRIVATE/"editor-exit-code").read_text().strip()
     receipt=json.loads(layout.read(PROJECT/"ProbeResults/build-safe.json",65536))
     direct.need(receipt["runId"]==a.run_id and receipt["candidateSha"]==layout.digest(raw) and receipt["packetSha"]==layout.digest(packet_bytes),"multi_unity_sample_stage")
-    out.update(editor_imported=receipt["imported"],editor_shader_has_error=receipt["shaderError"],editor_vulkan_only=receipt["vulkanOnly"],editor_property_count=receipt["propertyCount"],editor_exit_zero=child=="0",editor_phase=receipt["phase"] if receipt["phase"] in ("start","import","bundle","complete") else "other")
+    out.update(editor_imported=receipt["imported"],editor_shader_has_error=receipt["shaderError"],editor_vulkan_only=receipt["vulkanOnly"],editor_property_count=receipt["propertyCount"],editor_exit_zero=child=="0",editor_phase=receipt["phase"] if receipt["phase"] in ("start","import","bundle","complete","isolation","isolation-complete") else "other")
     from tools.white_mesh_batch.wm01_direct_multi_unity_diagnostics import observe as observe_diagnostics
     observe_diagnostics(a,out,packet,receipt,child,raw)
     if receipt["success"] is not True:
@@ -160,7 +162,7 @@ def main():
     out=dict(status="INCONCLUSIVE",sample_only=True,original_pairs_requested=7,full_original_shader_recovered=False,engine_routes_verified=False,original_payload_exported=False,game_runtime=False,XAPK=False)
     try:
         with (PRIVATE/"sample-verify-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):verify(a,out)
-    except Exception as e:out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_unity_sample_history","multi_unity_sample_stage","multi_unity_sample_editor","multi_unity_sample_module","multi_unity_diagnostic_history","multi_unity_diagnostic_stage","multi_unity_diagnostic_receipt"} else "private_failure")
+    except Exception as e:out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_unity_sample_history","multi_unity_sample_stage","multi_unity_sample_editor","multi_unity_sample_module","multi_unity_diagnostic_history","multi_unity_diagnostic_stage","multi_unity_diagnostic_receipt","multi_unity_detail_history","multi_unity_detail_receipt","multi_unity_detail_resources"} else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n");print("WM01_MULTI_UNITY_SAMPLE "+json.dumps(out,sort_keys=True))
     return 0 if out["status"] in (OBSERVED,"OBSERVED_WM01_ADDITIONAL_SHADER_UNITY_FAILURE_ISOLATION") else 2
 if __name__=="__main__":raise SystemExit(main())

@@ -41,7 +41,25 @@ public static class Wm01MultiSampleDiagnostics {
             .Select(g=>new ErrorRow{categories=g.Key.category,line=g.Key.line,count=g.Count()}).ToArray();
         l.errorsTruncated=rows.Length>256;l.errorRows=rows.Take(256).ToArray();
     }
-    static Lane Compile(string root,string source,string asset,string dir,string bundle,int ordinal){
+    [Serializable] public class PrivateMessage { public string message="",details=""; public int line; }
+    [Serializable] public class PrivateMessages { public int count; public bool truncated; public PrivateMessage[] messages; }
+    static void WritePrivateMessages(Shader shader,Lane l,string priv){
+        var errors=shader==null?new PrivateMessage[0]:ShaderUtil.GetShaderMessages(shader)
+            .Where(m=>m.severity.ToString()=="Error").Select(m=>{
+                // Compiler API differs between editor versions. Read the
+                // optional details field/property privately when present.
+                object boxed=m;var t=boxed.GetType();
+                var f=t.GetField("messageDetails");var p=t.GetProperty("messageDetails");
+                string detail=f!=null?Convert.ToString(f.GetValue(boxed)):p!=null?Convert.ToString(p.GetValue(boxed,null)):"";
+                return new PrivateMessage{message=m.message??"",details=detail??"",line=m.line};
+            }).ToArray();
+        var selected=errors.Take(64).Select(x=>new PrivateMessage{line=x.line,
+            message=x.message.Substring(0,Math.Min(16384,x.message.Length)),
+            details=x.details.Substring(0,Math.Min(16384,x.details.Length))}).ToArray();
+        var receipt=new PrivateMessages{count=errors.Length,truncated=errors.Length>64||errors.Any(x=>x.message.Length>16384||x.details.Length>16384),messages=selected};
+        File.WriteAllText(Path.Combine(priv,"compiler-details-"+l.ordinal+".json"),JsonUtility.ToJson(receipt));
+    }
+    static Lane Compile(string root,string source,string asset,string dir,string bundle,int ordinal,string priv){
         var l=new Lane{ordinal=ordinal};Shader shader=null;
         try {
             l.sourceSha=Sha(source);string absolute=Path.Combine(root,asset);Need(!File.Exists(absolute));
@@ -61,6 +79,7 @@ public static class Wm01MultiSampleDiagnostics {
             // even in that case, before deleting the imported shader.
             Diagnose(shader,l);
         }
+        WritePrivateMessages(shader,l,priv);
         return l;
     }
     public static void Build(){
@@ -75,7 +94,7 @@ public static class Wm01MultiSampleDiagnostics {
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
             r.vulkanOnly=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan});Need(r.vulkanOnly);
             const string asset="Assets/Wm01LayoutProbe.shader";r.phase="bundle";
-            var full=Compile(root,source,asset,Path.Combine(output,"Private"),"wm01-multi-layout",-1);
+            var full=Compile(root,source,asset,Path.Combine(output,"Private"),"wm01-multi-layout",-1,priv);
             r.fullAssetSha=full.assetSha;r.imported=full.imported;r.propertyCount=full.propertyCount;r.shaderError=full.shaderError;r.errors=full.errors;r.errorRows=full.errorRows;r.errorsTruncated=full.errorsTruncated;r.bundleSha=full.bundleSha;r.success=full.bundleBuilt;
             if(r.success){r.phase="complete";rc=0;}
             else {
@@ -84,7 +103,7 @@ public static class Wm01MultiSampleDiagnostics {
                 var lanes=new List<Lane>();r.phase="isolation";
                 for(int pass=0;pass<7;pass++){
                     string laneAsset="Assets/Wm01Isolation"+pass+".shader";
-                    var l=Compile(root,Path.Combine(priv,"lane-"+pass+".shader"),laneAsset,Path.Combine(output,"Isolation",pass.ToString()),"wm01-isolation-"+pass,pass);
+                    var l=Compile(root,Path.Combine(priv,"lane-"+pass+".shader"),laneAsset,Path.Combine(output,"Isolation",pass.ToString()),"wm01-isolation-"+pass,pass,priv);
                     lanes.Add(l);
                     Need(AssetDatabase.DeleteAsset(laneAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
