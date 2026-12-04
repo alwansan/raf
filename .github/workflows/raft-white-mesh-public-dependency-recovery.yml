@@ -1,0 +1,89 @@
+name: WHITE MESH public dependency recovery only
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-public-dependency-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-public-dependency-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-tool:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      NUGET_PACKAGES: ${{ runner.temp }}/wm01-public-nuget
+    steps:
+      - name: Require live official NuGet service index
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/wm01-public-index.json"
+          if ! curl --fail --silent --show-error --connect-timeout 10 --max-time 30 --retry 2 --retry-delay 15 --retry-max-time 90 https://nuget.samboy.dev/v3/index.json -o "$p"; then
+            echo WM01_PUBLIC_DEPENDENCY_FEED_UNAVAILABLE=true
+            exit 2
+          fi
+          python3 - "$p" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert type(d["resources"]) is list and any(type(x) is dict and str(x.get("@type","")).startswith("PackageBaseAddress/") for x in d["resources"])
+          print("WM01_PUBLIC_DEPENDENCY_FEED_REACHABLE=true")
+          PY
+          rm -f "$p"
+      - name: Checkout only reviewed tool host and patch source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tools/gt_rank2_b46_provenance
+            tools/gt_top_original_renderer
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain the same immutable public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile and verify the exact public tool without any game input
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          mkdir "$RUNNER_TEMP/wm01-public-host"
+          python3 -m tools.gt_rank2_b46_provenance.stage --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --destination "$RUNNER_TEMP/wm01-public-host/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/wm01-public-host/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            -p:WarningsAsErrors=NU1603 -p:RestoreIgnoreFailedSources=false \
+            --self-contained false -o "$RUNNER_TEMP/wm01-public-build" >"$RUNNER_TEMP/wm01-public-build.log" 2>&1 || {
+              tail -40 "$RUNNER_TEMP/wm01-public-build.log"; exit 2;
+            }
+          python3 - "$RUNNER_TEMP/wm01-public-build/ExportLineage.deps.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          matches=[k.casefold() for k in d["libraries"] if k.split("/")[0].casefold()=="samboy063.cpp2il.core"]
+          assert matches==["samboy063.cpp2il.core/2022.1.0-development.1374"]
+          print("WM01_PUBLIC_CPP2IL_VERSION_EXACT=true")
+          PY
+          dotnet "$RUNNER_TEMP/wm01-public-build/ExportLineage.dll" --probe-tool | grep -Fx 'RAFT_EXPORTER_HOST exactSource=036098ab sameExportHandler=true'
+          echo WM01_PUBLIC_DEPENDENCY_RECOVERY_COMPLETE=true
+      - name: Remove public build and package cache
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/wm01-public-build" "$RUNNER_TEMP/wm01-public-host" "$RUNNER_TEMP/wm01-public-nuget"
+          rm -f "$RUNNER_TEMP/wm01-public-index.json" "$RUNNER_TEMP/wm01-public-build.log"

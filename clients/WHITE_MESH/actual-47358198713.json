@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "run": 47358198713,
+  "job": 145128292762,
+  "head": "32d851b501e3f595aa805550aafbb3b167132773",
+  "conclusion": "failure",
+  "failed_step": 5,
+  "artifact": null,
+  "evidence": "official job logs; no artifact available",
+  "observation": {
+    "feed": "https://nuget.samboy.dev/v3/index.json",
+    "attempts": 4,
+    "http_statuses": [
+      502,
+      502,
+      502,
+      502
+    ],
+    "feed_reachable": false,
+    "unity_player_prepared": false,
+    "original_assets_acquired": false,
+    "original_raster_executed": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
