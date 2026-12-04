@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_TARGET_DRAW_SIGNATURE",
+  "prior_actual_run": 47289974083,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/target-census-actual-47289974083.json",
+  "prior_positive_named_draw_slots": 1,
+  "diagnostic_commit": "22bcec37a4c1a7e236f57541108ee874c79052ee",
+  "workflow": ".github/workflows/raft-gt-depth-target-draw.yml",
+  "workflow_blob": "ae940edd0cdb685fb93b1ef7877227c7a3c1a801",
+  "scanner": "tools/gt_depth_target_draw/Program.cs",
+  "scanner_blob": "f3048b4073676278a355b20cbc5e0cde07c68913",
+  "planned_controls": 80,
+  "planned_new_controls": 7,
+  "draw_signature_shapes": [
+    "unclassified",
+    "exact_CommandBuffer_DrawMesh",
+    "exact_CommandBuffer_DrawRenderer",
+    "exact_CommandBuffer_DrawProcedural"
+  ],
+  "integer_origin_buckets": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "other_literal",
+    "unknown",
+    "not_applicable"
+  ],
+  "uncovered_find_consumer_kinds": [
+    "boundary",
+    "Material_Shader_ctor",
+    "Shader_field_store",
+    "local_store",
+    "return",
+    "dup",
+    "call",
+    "pop",
+    "other"
+  ],
+  "scope": "One original candidate-only named draw Material slot; admit exact scoped signatures, trace pass/submesh integer origins via bounded stack and local definitions, classify the second uncovered adjacent Find site's immediate consumer. Unknown overloads stay unclassified; no inferred actual object identity or rendering.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "draw_pass_execution_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
