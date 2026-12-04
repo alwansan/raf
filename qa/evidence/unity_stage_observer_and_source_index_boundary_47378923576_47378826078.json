@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "scope": "Independent lab official aggregate cross-check and authored mathematical controls only",
+  "gt": {
+    "run": 47378923576,
+    "job": 145201421674,
+    "head": "a4c17661789cadb53f54df78f0fc328402f74b20",
+    "artifact": {
+      "id": 15862448280,
+      "digest": "sha256:e2e82de4dd079675c05d4bd765da6c6e6802abd424994e1c1b11e1330d2daf3a"
+    },
+    "observed": {
+      "XAPK": false,
+      "active_color_space": 1,
+      "addedFiles": 0,
+      "all_original_compiler_routes_verified": false,
+      "changedFiles": 0,
+      "cleanup": true,
+      "device": false,
+      "fully_verified_shaders": 0,
+      "missingFiles": 0,
+      "original_runtime_keyword_selection_verified": false,
+      "original_shader_runtime_verified": false,
+      "phase": "complete",
+      "planScope": true,
+      "prior_actual_binary_run": 47374904650,
+      "prior_authored_unity_pin_run": 47376791649,
+      "private_diagnostic_selectors_only": true,
+      "production": false,
+      "project_color_space": 1,
+      "rows": [
+        {
+          "actualPasses": 4,
+          "compileAttempted": 66,
+          "compileSuccess": 66,
+          "complete": true,
+          "consumers": 20,
+          "errorStages": 0,
+          "exceptionStages": 0,
+          "expectedPasses": 4,
+          "expectedRoutes": 33,
+          "fullyVerifiedPairs": 0,
+          "fullyVerifiedStages": 33,
+          "identity": true,
+          "importHasError": false,
+          "imported": true,
+          "markerExact": 33,
+          "nonemptyBytecode": 33,
+          "phase": "complete",
+          "preprocessSuccess": 66,
+          "serializedScope": true,
+          "shaderIndex": 0,
+          "visitedRoutes": 33
+        },
+        {
+          "actualPasses": 4,
+          "compileAttempted": 184,
+          "compileSuccess": 184,
+          "complete": true,
+          "consumers": 2,
+          "errorStages": 0,
+          "exceptionStages": 0,
+          "expectedPasses": 4,
+          "expectedRoutes": 92,
+          "fullyVerifiedPairs": 0,
+          "fullyVerifiedStages": 92,
+          "identity": true,
+          "importHasError": false,
+          "imported": true,
+          "markerExact": 92,
+          "nonemptyBytecode": 92,
+          "phase": "complete",
+          "preprocessSuccess": 184,
+          "serializedScope": true,
+          "shaderIndex": 1,
+          "visitedRoutes": 92
+        },
+        {
+          "actualPasses": 4,
+          "compileAttempted": 184,
+          "compileSuccess": 184,
+          "complete": true,
+          "consumers": 2,
+          "errorStages": 0,
+          "exceptionStages": 0,
+          "expectedPasses": 4,
+          "expectedRoutes": 92,
+          "fullyVerifiedPairs": 0,
+          "fullyVerifiedStages": 92,
+          "identity": true,
+          "importHasError": false,
+          "imported": true,
+          "markerExact": 92,
+          "nonemptyBytecode": 92,
+          "phase": "complete",
+          "preprocessSuccess": 184,
+          "serializedScope": true,
+          "shaderIndex": 2,
+          "visitedRoutes": 92
+        },
+        {
+          "actualPasses": 4,
+          "compileAttempted": 184,
+          "compileSuccess": 184,
+          "complete": true,
+          "consumers": 2,
+          "errorStages": 0,
+          "exceptionStages": 0,
+          "expectedPasses": 4,
+          "expectedRoutes": 92,
+          "fullyVerifiedPairs": 0,
+          "fullyVerifiedStages": 92,
+          "identity": true,
+          "importHasError": false,
+          "imported": true,
+          "markerExact": 92,
+          "nonemptyBytecode": 92,
+          "phase": "complete",
+          "preprocessSuccess": 184,
+          "serializedScope": true,
+          "shaderIndex": 3,
+          "visitedRoutes": 92
+        },
+        {
+          "actualPasses": 4,
+          "compileAttempted": 184,
+          "compileSuccess": 184,
+          "complete": true,
+          "consumers": 2,
+          "errorStages": 0,
+          "exceptionStages": 0,
+          "expectedPasses": 4,
+          "expectedRoutes": 92,
+          "fullyVerifiedPairs": 0,
+          "fullyVerifiedStages": 92,
+          "identity": true,
+          "importHasError": false,
+          "imported": true,
+          "markerExact": 92,
+          "nonemptyBytecode": 92,
+          "phase": "complete",
+          "preprocessSuccess": 184,
+          "serializedScope": true,
+          "shaderIndex": 4,
+          "visitedRoutes": 92
+        }
+      ],
+      "same_export_rejoin": false,
+      "source_wrapper_stage": {
+        "XAPK": false,
+        "device": false,
+        "original_payload_exported": false,
+        "original_runtime_keyword_selection_verified": false,
+        "phase": "complete",
+        "private_original_source_pins": 3820,
+        "private_pass_count": 20,
+        "private_route_count": 401,
+        "private_source_cleanup": true,
+        "private_wrapper_count": 5,
+        "production": false,
+        "same_export_rejoin": false,
+        "source_unchanged": true,
+        "status": "STAGED_PRIVATE_ORIGINAL_ARRAY_UNITY_DIAGNOSTIC",
+        "unity": false,
+        "unpaired_vertex_records_preserved_during_generation": 72,
+        "weighted_array_slot_count": 28
+      },
+      "status": "OBSERVED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_COMPILER",
+      "total_routes_visited": 401,
+      "total_selector_exact": 401,
+      "total_stage_compile_success": 802,
+      "total_verified_pairs": 0,
+      "vulkan": true,
+      "weighted_verified_slots": 0
+    },
+    "observer_blob": "2bbf5b34a974668c360ffb9a64c8bae60afdfbd3"
+  },
+  "wm": {
+    "run": 47378826078,
+    "job": 145201064478,
+    "head": "4a033ec01cc52a96caa3872eb6903a207d62c522",
+    "artifact": {
+      "id": 15861139193,
+      "digest": "sha256:7b0a503ed2a4d2da8ccbd9450078030ed12c127dd92e7251a1868e7ae4f5ec2f"
+    },
+    "observed": {
+      "D_admitted_source_graphs_by_material_count": 5,
+      "D_anonymous_per_material_candidate_populations": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          11,
+          11,
+          0,
+          11
+        ],
+        [
+          121,
+          121,
+          0,
+          121
+        ],
+        [
+          545,
+          545,
+          0,
+          545
+        ],
+        [
+          1094,
+          1094,
+          0,
+          1094
+        ]
+      ],
+      "D_source_candidate_census": {
+        "active_multi": 1,
+        "active_single": 1771,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      "D_source_distinct_mesh_links": 15,
+      "D_source_matching_scene_owners": 23,
+      "XAPK": false,
+      "additional_serialized_bytes": 819595355,
+      "additional_serialized_owners": 82,
+      "all_selected_serialized_owners_authenticated": true,
+      "candidate_shader_unproved": 0,
+      "five_material_shader_groups": 4,
+      "game_runtime": false,
+      "matching_active_graph_populations": 1,
+      "mesh_high_nibble_dimension_rows": 10,
+      "mesh_index_triangles": 59531,
+      "mesh_ordered_slot_submesh_count_exact": 15,
+      "mesh_out_of_vertex_range_indices": 0,
+      "mesh_repeated_index_triangles": 0,
+      "mesh_stream_bytes_acquired": 0,
+      "mesh_stream_manifest_extents_valid": true,
+      "meshes_observed": 15,
+      "meshes_with_stream_reference": 10,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "planned_resource_owners": 42,
+      "planned_scene_owners": 40,
+      "planned_serialized_bytes": 819595355,
+      "reused_original_owners": 0,
+      "same_export_identity_verified": false,
+      "source_material_census": {
+        "materials": 1556,
+        "owner_unproved": 16
+      },
+      "source_owners_rehashed": true,
+      "status": "OBSERVED_WM01_INDEPENDENT_SOURCE_COHORT",
+      "topology_matching_groups": 1
+    },
+    "observer_blob": "585f6e6864a894112a76988c686cb5afb1e5d9fe"
+  },
+  "checks": {
+    "gt_stage_receipt": true,
+    "gt_route_count": true,
+    "gt_scope": true,
+    "gt_stage_calls": true,
+    "gt_half_verified": true,
+    "wm_owner_extent": true,
+    "wm_mesh_census": true,
+    "wm_stream_boundary": true
+  },
+  "source_free_stage_model": {
+    "enumerated_eight_pair_assignments": 256,
+    "distinct_aggregate_results": 1,
+    "compatible_independent_stage_assignment_count": "5164499756173817179311838344006023748659411585658447025661318713081295244033682389259290706560275662871806343945494986752",
+    "proof": "One verified stage per pair follows from R verified stages, zero fully verified pairs, R visited pairs, and per-stage counting. Equal marker, bytecode, and verified-stage counts imply marker and nonempty-bytecode sets coincide with the verified stages. Neither vertex nor fragment direction is identifiable from this receipt. No compiler implementation or stage-specific bytecode cause inferred.",
+    "recommendation": "Calibrate authored shaders using stage-separated marker/bytecode/status/extent, reverse call order and fresh independent asset/cache controls; do not assume missing vertex or fragment, linked blob, or compiler failure."
+  },
+  "source_free_mesh_model": {
+    "checks": [
+      {
+        "fixture": "valid",
+        "global_oob": 0,
+        "repeated_index": 0,
+        "declared_interval_misses": 0,
+        "zero_area": false
+      },
+      {
+        "fixture": "outside_declared_range_but_inside_mesh",
+        "global_oob": 0,
+        "repeated_index": 0,
+        "declared_interval_misses": 1,
+        "zero_area": null
+      },
+      {
+        "fixture": "base_adjusted_inside_mesh_outside_range",
+        "global_oob": 0,
+        "repeated_index": 0,
+        "declared_interval_misses": 1,
+        "zero_area": null
+      },
+      {
+        "fixture": "distinct_indices_coincident_positions",
+        "global_oob": 0,
+        "repeated_index": 0,
+        "declared_interval_misses": 0,
+        "zero_area": true
+      },
+      {
+        "fixture": "distinct_indices_collinear",
+        "global_oob": 0,
+        "repeated_index": 0,
+        "declared_interval_misses": 0,
+        "zero_area": true
+      },
+      {
+        "fixture": "global_oob",
+        "global_oob": 1,
+        "repeated_index": 0,
+        "declared_interval_misses": 1,
+        "zero_area": null
+      },
+      {
+        "fixture": "repeated_index",
+        "global_oob": 0,
+        "repeated_index": 1,
+        "declared_interval_misses": 0,
+        "zero_area": null
+      }
+    ],
+    "interpretation": "Global vertex index bounds and distinct indices do not prove declared submesh interval consistency or nonzero geometric triangle area. Treat interval check as a diagnostic pending exact Unity source semantics; zero area requires authenticated positions. No actual original position, stream or same-export parity inferred."
+  },
+  "producer_receipts_available_at_initial_check": false,
+  "artifact_zips_opened": false,
+  "original_gpu_test": false
+}
