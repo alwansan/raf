@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "actual_run": 47349505226,
+  "actual_job": 145097892109,
+  "actual_head": "59d12b4d8620a698bd3447fc4b0e28728fc9d741",
+  "artifact_id": 15849608209,
+  "conclusion": "success",
+  "cleanup_step": "success",
+  "observed": {
+    "XAPK": false,
+    "active_color_space": 1,
+    "addedFiles": 0,
+    "changedFiles": 0,
+    "cleanup": true,
+    "computeSupported": true,
+    "device": false,
+    "missingFiles": 0,
+    "original_source": false,
+    "phase": "complete",
+    "production": false,
+    "project_color_space": 1,
+    "rows": [
+      {
+        "bytes": 224,
+        "channels": 680,
+        "complete": true,
+        "extents": 8,
+        "finite": true,
+        "format": 101,
+        "gammaDistinguishingSamples": 170,
+        "identity": true,
+        "loadedFormat": 101,
+        "maxError": 5.960464477539063e-8,
+        "mismatchChannels": 0,
+        "phase": "complete",
+        "samples": 170
+      },
+      {
+        "bytes": 224,
+        "channels": 680,
+        "complete": true,
+        "extents": 8,
+        "finite": true,
+        "format": 100,
+        "gammaDistinguishingSamples": 170,
+        "identity": true,
+        "loadedFormat": 100,
+        "maxError": 0.0011824369430541992,
+        "mismatchChannels": 0,
+        "phase": "complete",
+        "samples": 170
+      }
+    ],
+    "status": "PASS_SYNTHETIC_PERSISTED_ARRAY_VULKAN_READBACK",
+    "vulkan": true
+  },
+  "original_array_gpu_parity_verified": false,
+  "original_material_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
