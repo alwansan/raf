@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_EXPLICIT_UNITY_CALLER_PASS_DRAW",
+  "prior_provider_run": 47300940626,
+  "prior_provider_controls": 101,
+  "prior_import_run": 47092078672,
+  "prior_topology": [
+    6,
+    3
+  ],
+  "planned_code_pins": 42,
+  "planned_new_source_free_controls": 9,
+  "planned_source_pass_texture_rows": 3,
+  "planned_draw_passes": [
+    2,
+    5
+  ],
+  "planned_calibration_cases": 2,
+  "planned_draw_cases": 12,
+  "workflow_commit": "4392f9211513f0fcb00f76307dff5eec68cb97a8",
+  "workflow_blob": "aa23241733454d9e3dec90afcbf8dd421946a630",
+  "runs": [
+    {
+      "id": 47302832317,
+      "name": "GT G4 Depth Copy isolated caller-pass Unity draw (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47302832232,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Existing two-owner reduced same-instance export, pinned original wrapper and unchanged private log guard; original serialized pass texture names and state commitments remain private; six-pass active route only. Author-controlled finite texture inputs, two clear depths, calibrated color/depth readback and nonclear/texture-response gate. No original runtime provider, Android subshader selection or numerical equivalence claim. No full game export or production change.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
