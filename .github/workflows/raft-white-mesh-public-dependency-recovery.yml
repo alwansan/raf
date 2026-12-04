@@ -17,7 +17,6 @@ jobs:
     timeout-minutes: 25
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
-      NUGET_PACKAGES: ${{ runner.temp }}/wm01-public-nuget
     steps:
       - name: Require live official NuGet service index
         run: |
@@ -59,6 +58,8 @@ jobs:
           sparse-checkout: |
             Source
       - name: Compile and verify the exact public tool without any game input
+        env:
+          NUGET_PACKAGES: ${{ runner.temp }}/wm01-public-nuget
         run: |
           set -euo pipefail
           umask 077

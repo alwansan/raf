@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "run": 47360013918,
+  "head": "9795a7bc5b32cc6661f81e3fabad4df5b2ee5fd6",
+  "conclusion": "failure",
+  "jobs": 0,
+  "observation": {
+    "workflow_job_started": false,
+    "feed_status_observed": false,
+    "public_tool_build_observed": false,
+    "likely_definition_error": "runner context in job-level env",
+    "validation_annotation_verified": false,
+    "original_assets_acquired": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
