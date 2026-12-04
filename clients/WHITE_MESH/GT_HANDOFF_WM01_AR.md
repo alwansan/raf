@@ -58,3 +58,6 @@
 
 ## D selected trace admission
 [47230987563](https://github.com/alwansan/raf/actions/runs/47230987563) D export SUCCESS; selected lineage 15/15 renderer/filter/mesh +8/8 material/shader exact, no ambiguity. Fanout rejected sole 142254040-byte .unity >128MiB. Narrow exact selected-scene full-read SHA/size exception; other limits unchanged. No new Android bundle or visual evidence yet.
+
+## D exact five-material success (2026-12-04)
+[Actual 47234024034](https://github.com/alwansan/raf/actions/runs/47234024034) [receipt](actual-47234024034.json) on 798d6597b958: 5/5 source Material→Shader links, 5/5 original active graph+geometry, 29 typed source texture slots+UV/16 exact null/0 extra,12/12 source top-pixel semantics (6 raw,6 declared unpack), all ordered multi-material edges. Shader-only marker delta1187 scene slots/1187 renderer objects/5 materials, full exact rollback including large scene, other29931 files protected. Same-run Android Vulkan 33 VS+33 FS [8,13,8,4] zero errors. No new visual draw; do not claim gameplay/whole 1772 population/Android device proof. GT can review this exact source identity and receipt; no merge or production install authorized by this diagnostic evidence alone. Next all native mip chains and sampler proof, then additional visual draw and Android lab candidate.
