@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "run": 47427578091,
+  "head": "2ee413c93d1868164f4b770d5f015c9d00e23160",
+  "conclusion": "success",
+  "authored_controls_per_job": 62,
+  "evidence": "official aggregate logs and artifact metadata; ZIPs not independently opened",
+  "lanes": [
+    {
+      "job": 145372033501,
+      "mode": "pinned",
+      "artifact": {
+        "id": 15891742261,
+        "bytes": 667,
+        "digest": "sha256:1519ad1601744884d48b26354af8f0d7f3b5c8ff7bc86d4a8c6b17b1c29d7997"
+      },
+      "stage": {
+        "XAPK": false,
+        "authored_only": true,
+        "game_runtime": false,
+        "mode": "pinned",
+        "original_shader_verified": false,
+        "status": "PREPARED_AUTHORED_UNITY_VARYING_PROBE"
+      },
+      "verify": {
+        "XAPK": false,
+        "authored_only": true,
+        "bundle_built": true,
+        "compiler_error_count": 0,
+        "compiler_rejected": false,
+        "exact_explicit_locations": true,
+        "fragment_input_location_shapes": [
+          {
+            "3": "vec2",
+            "7": "vec4"
+          }
+        ],
+        "fragment_module_count": 1,
+        "game_runtime": false,
+        "imported": true,
+        "interstage_compatible": true,
+        "mode": "pinned",
+        "original_shader_verified": false,
+        "shader_error": false,
+        "status": "OBSERVED_AUTHORED_UNITY_VARYING_PROBE",
+        "vertex_module_count": 1,
+        "vertex_output_location_shapes": [
+          {
+            "3": "vec2",
+            "5": "vec2",
+            "7": "vec4"
+          }
+        ]
+      }
+    },
+    {
+      "job": 145372033813,
+      "mode": "semantic",
+      "artifact": {
+        "id": 15890968671,
+        "bytes": 667,
+        "digest": "sha256:61f0e585c2f3420401284152ab17e5c86255bb5da775020a8415b45e0934defa"
+      },
+      "stage": {
+        "XAPK": false,
+        "authored_only": true,
+        "game_runtime": false,
+        "mode": "semantic",
+        "original_shader_verified": false,
+        "status": "PREPARED_AUTHORED_UNITY_VARYING_PROBE"
+      },
+      "verify": {
+        "XAPK": false,
+        "authored_only": true,
+        "bundle_built": true,
+        "compiler_error_count": 0,
+        "compiler_rejected": false,
+        "exact_explicit_locations": false,
+        "fragment_input_location_shapes": [
+          {
+            "0": "vec2",
+            "1": "vec4"
+          }
+        ],
+        "fragment_module_count": 1,
+        "game_runtime": false,
+        "imported": true,
+        "interstage_compatible": false,
+        "mode": "semantic",
+        "original_shader_verified": false,
+        "shader_error": false,
+        "status": "OBSERVED_AUTHORED_UNITY_VARYING_PROBE",
+        "vertex_module_count": 1,
+        "vertex_output_location_shapes": [
+          {
+            "0": "vec2",
+            "1": "vec2",
+            "2": "vec4"
+          }
+        ]
+      }
+    }
+  ]
+}
