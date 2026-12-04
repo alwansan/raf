@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-04",
+  "status": "REPRODUCED_AUTHORED_VERIFIER_GAP_NOT_ORIGINAL_ASSET_FAILURE",
+  "source": {
+    "stage_blob": "14aecac0a3e38159cf2e055101041c0f14d566b5",
+    "editor_blob": "5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57",
+    "array_source_blob": "846b6f451142b2ca912271a5d8705a436aa9593c",
+    "linear_mapping_blob": "5cdddd611bf18c79320560ba677795eaffd948fe",
+    "bc3_layout_blob": "b3b0f47748604e095b13013c5c6354f088d87ff1"
+  },
+  "finding": "saved_native reads desc.format_enum but compares only width/height/depth/mipcount, inline bytes, stream absence, GUID/local fileID, and sampler/name. Unity Persist reload checks geometry, identity, sampler and raw bytes but not graphicsFormat. Raw BC3 block equality cannot distinguish source enum100 sRGB vs101 UNorm. Constructor sets source-derived linear flag; actual saved format is not explicitly observed. No actual original mismatch inferred.",
+  "regression": {
+    "script": "qa/check_saved_array_graphics_format.py",
+    "commit": "2fdab79c4bd42bb262a94d907f0663db0b675526",
+    "blob": "d305888c82a53e42e19ad1c72acebbdd52b2a5b8",
+    "local_fragment_sha256": "4abaca186d32554bf37b806bdf668b722c5df259f2589f2eba87c3d59e069351",
+    "execution": "Actual local Python on exact transcribed saved_native, sampler and array_source fragments, fake UnityPy object and metadata reader. Real temporary files; not actual Unity binary or UnityPy decoding. Published script embeds exact fetched fragments. 2 matching sRGB/UNorm controls, 10 residual malformed or wrong-format acceptances reproduced; proposed strict format guard accepts only 2 valid and rejects all 10.",
+    "controls": 12,
+    "passed": 12,
+    "old_residual_acceptances": 10
+  },
+  "recommendation": "Require strict expected bool linear derived from authenticated source; desc.format_enum == (101 if row.linear else 100) in independent binary reader. Also observe exact Unity graphicsFormat after construction and reload, count verified rows independently. Preserve original bytes and avoid changing source/importer until actual evidence. If native persistence job completes, describe byte/geometry/sampler/identity parity separately from not-yet-verified format.",
+  "wm_review": {
+    "contract_blob": "f37876ea7e19ec788edf9688f0dd017875874edd",
+    "loaded_builder_blob": "c854fb8d50b25674269f3a095e20e08d10ad5507",
+    "loaded_runtime_blob": "4429ef8cbce0afdd409d0483b339d51b7dc90a18",
+    "host_blob": "659c87aecb1e101fdcedf5dfc21d40c636bd9406",
+    "ordered_controls": {
+      "run": 47321332753,
+      "job": 145001286493,
+      "tests": 43,
+      "conclusion": "success"
+    },
+    "integrated_controls": {
+      "run": 47321332763,
+      "job": 145001287530,
+      "tests": 41,
+      "conclusion": "success"
+    },
+    "note": "New semantic descriptor helper has raw_serialization_exact separately and runtime_readback_verified=false; ordinal and shape check alone is not original identity/provenance. It is not wired into original workflow. Future admission must bind exact source and same-instance observed pair. Loaded-mesh test embeds exact source-free bundle and authenticates SHA; no Raw target change, CPU upload or clone. No original readback credit."
+  },
+  "current": {
+    "gt_head": "603da7d429aac84d1524f1487a06d44cec92c9d9",
+    "wm_head": "122c00f01eb4e0277a9d61daa9b8dbd360fd4c67",
+    "gt_native_arrays": {
+      "run": 47321505815,
+      "head": "215f66066b3d6ac3a0b719344f8d1e66c583da0e",
+      "jobs": [
+        {
+          "id": 145001885424,
+          "status": "in_progress",
+          "conclusion": null,
+          "passed": 12,
+          "active": [
+            "Export all restored original graphics and canonical managed providers with same-instance traces"
+          ],
+          "failed": []
+        }
+      ]
+    },
+    "wm_loaded_mesh": {
+      "run": 47321332716,
+      "head": "71cea0330cbcb994009df917617c310adabe401c",
+      "jobs": [
+        {
+          "id": 145001287726,
+          "status": "completed",
+          "conclusion": "success",
+          "passed": 12,
+          "active": [],
+          "failed": []
+        }
+      ]
+    }
+  },
+  "limits": {
+    "actual_original_format_mismatch_observed": false,
+    "full_native_persistence_verified": false,
+    "actual_loaded_mesh_result_verified": false,
+    "game_repair_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
