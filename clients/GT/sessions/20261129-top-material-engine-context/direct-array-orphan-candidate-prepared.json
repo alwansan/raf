@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_ORPHAN_CANDIDATE_WITNESS",
+  "prior_actual_keyword_run": 47384250883,
+  "prior_compatible_orphans": 72,
+  "prior_exact_vertex_code_parameter": 36,
+  "module_blob": "ab7cce4c401a95f68d639597d293a20099b4ebad",
+  "workflow_commit": "c7abe6448450f4093060a2211ddf7358d0f11755",
+  "run_id_at_check": 47386165353,
+  "run_status_at_check": "in_progress",
+  "new_controls_planned": 6,
+  "scope": "Inventory all original D3D11 records and exact DXBC stage+SHA coverage including unlinked entries. Admit only unique strict same pass/bucket/tier one-bit VERTEXLIGHT_ON projected candidates for private CPU compilation, retain authentic VS and FS own metadata, exact parameters and resources, explicit locations, validate both compiled modules using reversible binary witness; compare paired versus projected combined source equality and classify exact VS/parameter subset. No fabricated original FS selection, runtime stage sharing, Unity install or production claim.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
