@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DIRECT_SOURCE_ARRAY_PARAMETER_ABI",
+  "prior_actual_run": 47360221991,
+  "module_blob": "361fa76818f0a9aa1f51c862ec49323b3667b6ad",
+  "workflow_commit": "b3ab2ca2b70cb78b05ff3f121827898b174c8fff",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_controls_planned": 8,
+  "source_owners": 82,
+  "source_shaders": 5,
+  "source_array_slots": 28,
+  "distinct_programs": 450,
+  "source_stage_occurrences": 874,
+  "source_paired_variants": 401,
+  "unpaired_vertex": 72,
+  "scope": "Reauthenticate direct source-only cohort. Regenerate 450 private translated prerequisites because previous private outputs destroyed. Exact per-stage source parameter index and blob decoding, name registry, texture/sampler mappings, resource rename SPIR-V equality excluding debug, CB named layout and Vulkan reflected offsets, vertex inputs, exact DXBC and bound SPIR-V paired varying checks. Separate shader keyword route and strict layout serialization gates. Preserve all terminal states and no relaxed gate. No AssetRipper or same-export identity, no runtime proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
