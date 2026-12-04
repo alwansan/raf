@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_FIVE_ARRAY_EDITOR",
+  "prior_actual_run": 47313381368,
+  "prior_B46_pass": true,
+  "prior_array_targets": 5,
+  "prior_array_slots": 24,
+  "prior_exact_layers": 30,
+  "prior_mip_extents": 330,
+  "original_payload_bytes": 41943840,
+  "stage_commit": "dfbd96bd0a16da44b4d4e59da39d23df5471602d",
+  "stage_blob": "5cdddd611bf18c79320560ba677795eaffd948fe",
+  "editor_commit": "682a721c8797e3ba6709ac2eb41c116ee82901db",
+  "editor_blob": "d2f6570e78e388564b11330466e934df1628c170",
+  "workflow_commit": "8b210115862086b586d76fffcd6219fe030d5204",
+  "workflow_blob": "63115749b2c8702251502b6503716856cbccf9a4",
+  "planned_new_controls": 2,
+  "planned_retained_controls": 57,
+  "runs": [
+    {
+      "id": 47315386561,
+      "name": "GT B46 five original arrays isolated Unity importer and BC3 mip validation (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47315386494,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Recreate corrected bounded export and exact five original class187 array identities, validate complete source and strict B46 transaction, copy only corrected five PNG/meta pairs and 41943840 exact BC3 bytes privately outside Assets, rollback export. Existing licensed Unity2021.3.45f2 private log guard. Actual importer shape, grid, width/height/depth, mip count, GUID and local fileID; independent memory-only native BC3 array creation, explicit SetPixelData for each source layer/mip, Apply(false,false), GetPixelData byte equality, counts only. No assumption of successful import, GPU pixel parity, persistent native asset, original material runtime binding, production or player. Verify source SHA, private input SHA, guard and editor cleanup.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
