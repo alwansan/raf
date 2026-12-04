@@ -1,5 +1,5 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,layout_history,layout_receipt_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate
 from pathlib import Path
 import json
 def tree():
@@ -38,3 +38,10 @@ class MeshBundle(unittest.TestCase):
         for k,v in (("mesh_runtime_readback",True),("mesh_vertex_bytes",61),("mesh_streamed",True),("authored_mesh_geometry_exact",False)):
             x=copy.deepcopy(r);x["observation"][k]=v
             with self.assertRaisesRegex(ValueError,"mesh_bundle_layout_history"):layout_receipt_gate(x)
+
+    def test_pinned_original_runtime_gate(self):
+        original_runtime_history()
+        r=json.loads(Path("clients/WHITE_MESH/actual-47293898667.json").read_text())
+        for k,v in (("gpu_mismatch_channels",1),("gpu_points",6523),("original_renderer_draw_verified",True),("runtime_texture_uv_edges",28)):
+            x=copy.deepcopy(r);x["runtime"][k]=v
+            with self.assertRaisesRegex(ValueError,"mesh_original_runtime_history"):original_runtime_receipt_gate(x)

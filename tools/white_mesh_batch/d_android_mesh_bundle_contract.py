@@ -49,3 +49,16 @@ def layout_receipt_gate(r):
          and all(v is False for v in r["limits"].values()),"mesh_bundle_layout_history")
 def layout_history():
     layout_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47298123106.json").read_text()))
+
+def original_runtime_receipt_gate(r):
+    o=r["runtime"];g=r["guest"];p=r["pack"];d=r["D_graph"];b=r["build"];c=o["partial_observation"]
+    need(r["run"]==47293898667 and r["job"]==144908628369 and r["head"]=="b6d46cdf4582717ccc1b36460e9d7041da928b4c" and r["conclusion"]=="success" and r["artifact"]["id"]==15823591758
+         and o["status"]=="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME" and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["observed_device_family"]=="lavapipe"
+         and o["native_textures"]==12 and o["mips"]==134 and o["gpu_points"]==6524 and o["gpu_mismatch_channels"]==0 and o["calibration_points"]==170 and o["calibration_mismatch_channels"]==0 and o["original_materials"]==5 and o["runtime_texture_uv_edges"]==29
+         and o["device_runtime_verified"] is True and all(o[k] is False for k in ("original_renderer_draw_verified","original_game_runtime_verified","physical_phone","production","XAPK","original_payload_exported"))
+         and g["transport_mode"]=="actual" and g["observed_android_api"]==30 and g["original_assets_loaded"] is True and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0 and g["apk_sha256"]==b["build"]["apk_sha256"]
+         and p["status"]=="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE" and p["material_rows_exact"]==5 and p["material_uv_slots_exact"]==45 and p["native_slots_exact"]==29 and p["null_slots_exact"]==16 and p["compressed_mip_levels"]==134
+         and c["receipt_commitment_exact"] is True and c["observations_are_admission"] is False and c["textures"]["rows_complete_exact"]==12 and c["textures"]["levels_exact"]==134
+         and d["distinct_mesh_geometry_exact"]==5 and d["multi_material_graphs"]==1 and d["selected_graph_counts"]=={"source_export_active_graph_exact":5} and d["ordered_material_edges_exact"] is True and d["rollback_exact"] is True,"mesh_original_runtime_history")
+def original_runtime_history():
+    original_runtime_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47293898667.json").read_text()))

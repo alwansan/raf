@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D actual Android native material runtime (verified internal transport)
+name: WHITE MESH WM01 D four original Android mesh assets and native material bundle
 on:
   workflow_dispatch:
   push:
@@ -94,6 +94,9 @@ jobs:
           python3 -B -m unittest tools.white_mesh_batch.test_whole_export_meta_repair tools.white_mesh_batch.test_inline_array_meta_repair tools.white_mesh_batch.test_android_texture_import tools.white_mesh_batch.test_android_material_binding tools.white_mesh_batch.test_renderer_census tools.white_mesh_batch.test_all_owner_census tools.white_mesh_batch.test_active_scene_export tools.white_mesh_batch.test_active_scene_source_route tools.white_mesh_batch.test_active_scene_admitted_shader tools.white_mesh_batch.test_active_scene_distinct_shader tools.white_mesh_batch.test_active_scene_shader_draw tools.white_mesh_batch.test_active_scene_shader_batch tools.white_mesh_batch.test_active_scene_five_materials tools.white_mesh_batch.test_active_scene_native_mip tools.white_mesh_batch.test_d_native_binding tools.white_mesh_batch.test_d_native_transfer_contract tools.white_mesh_batch.test_d_native_transfer tools.white_mesh_batch.test_d_android_native_bundle -v
           python3 -B -m unittest tools.white_mesh_batch.test_d_android_native_runtime tools.white_mesh_batch.test_wm01_guest_exit_diag -v
           bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
+          bash -n tools/white_mesh_batch/wm01_mesh_private_editor.sh
+          python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
+          python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history; layout_history(); original_runtime_history()"
           python3 -B -c "from tools.white_mesh_batch.d_android_native_runtime import transport_history; transport_history()"
           python3 -B -c "from tools.white_mesh_batch.active_scene_five_materials import history; history()"
       - name: Require existing scoped Unity activation inputs before source or editor preparation
@@ -391,6 +394,16 @@ jobs:
             --bundle-private gt-rank2-bundle-private --D-receipt "$RUNNER_TEMP/wm01-D-export-safe.json" \
             --private gt-mip-import-private --unity-project gt-mip-import-project \
             --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-native-stage-safe.json"
+      - name: Stage exact four original single-material Mesh assets before source cleanup
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m tools.white_mesh_batch.d_android_mesh_stage \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" --w1 "$RUNNER_TEMP/wm01-d-w1-private.json" --b02 "$RUNNER_TEMP/wm01-d-b02-private.json" --renderer-trace "$RUNNER_TEMP/wm01-d-renderer-private.json" --plan-private wm01-unity-private \
+            --native-private gt-mip-import-private --bundle-private gt-rank2-bundle-private --D-receipt "$RUNNER_TEMP/wm01-D-export-safe.json" \
+            --private wm01-mesh-private --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-mesh-stage-safe.json"
+          python3 -B -m tools.white_mesh_batch.d_android_mesh_bundle stage --private wm01-mesh-private --project wm01-mesh-project --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-mesh-bundle-stage-safe.json"
       - name: Remove original source and compiler before Unity; keep only private D export on runner
         run: |
           set -euo pipefail
@@ -658,28 +671,16 @@ jobs:
             --decoder "$RUNNER_TEMP/rank2-bundle-smolv/decode" --run-id "$GT_BUNDLE_RUN_ID" \
             --out "$RUNNER_TEMP/wm01-android-pack-verify-safe.json"
           test '${{ steps.packed_unity.outcome }}' = success
-      - name: Prepare exact private integrated bundle and source-free player project
+      - name: Prepare private Android Mesh-only editor using existing pinned Android image
         run: |
           set -euo pipefail
-          umask 077
-          mkdir -m 700 wm01-runtime-private
-          python3 -B -m tools.white_mesh_batch.d_android_native_runtime stage \
-            --config gt-mip-import-private/input.json --bundle gt-rank2-bundle-project/ProbeResults/Private/gt-rank2-bundle \
-            --pack-receipt "$RUNNER_TEMP/wm01-android-pack-verify-safe.json" --private wm01-runtime-private/guest \
-            --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-runtime-stage-safe.json"
-          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs wm01-runtime-project/Assets/
-          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
-          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
-          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
-          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
           base=raft-gt-rank2-android-bundle:local
-          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
-          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
-          printf '%s\n' "FROM $base" 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
-          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
-      - name: Build source-free Vulkan-only player for actual bundle
-        id: runtime_unity
+          mkdir "$RUNNER_TEMP/wm01-mesh-docker"
+          cp tools/white_mesh_batch/wm01_mesh_private_editor.sh "$RUNNER_TEMP/wm01-mesh-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' > "$RUNNER_TEMP/wm01-mesh-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-mesh:local "$RUNNER_TEMP/wm01-mesh-docker" >"$RUNNER_TEMP/wm01-mesh-docker-build.log" 2>&1
+      - name: Build exact four original Mesh assets into independent Android Vulkan bundle
+        id: mesh_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
         env:
@@ -689,33 +690,23 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: 2021.3.45f2
-          customImage: raft-wm01-android-runtime:local
-          projectPath: wm01-runtime-project
+          customImage: raft-wm01-android-mesh:local
+          projectPath: wm01-mesh-project
           targetPlatform: Android
-          buildMethod: Wm01RuntimePlayerBuild.Build
+          buildMethod: Wm01AndroidMeshBundleBuild.Build
           manualExit: true
           versioning: None
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
-      - name: Verify private player build and explicit bundle mode
-        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }}
+      - name: Verify exact four serialized Mesh43 objects and source vertex/index bytes
+        if: always() && (steps.mesh_unity.outcome == 'success' || steps.mesh_unity.outcome == 'failure')
         run: |
           set -euo pipefail
-          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
-          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_BUNDLE_RUN_ID" --graphics-api Vulkan --probe-mode bundle
-          test '${{ steps.runtime_unity.outcome }}' = success
-          docker image rm raft-wm01-android-runtime:local raft-gt-rank2-android-bundle:local >/dev/null 2>&1 || true
-      - name: Run actual private bundle on API30 Lavapipe guest and compare source oracle
-        run: |
-          set -euo pipefail
-          bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk wm01-runtime-private/guest "$GT_BUNDLE_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json
-          python3 -B -m tools.white_mesh_batch.d_android_native_runtime verify \
-            --config gt-mip-import-private/input.json --bundle gt-rank2-bundle-project/ProbeResults/Private/gt-rank2-bundle \
-            --pack-receipt "$RUNNER_TEMP/wm01-android-pack-verify-safe.json" --private wm01-runtime-private/guest \
-            --build-receipt wm01-runtime-private/build-diagnostic-safe.json \
-            --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-runtime-verify-safe.json"
+          sudo chown -R "$(id -u):$(id -g)" wm01-mesh-project wm01-mesh-private
+          python3 -B -m tools.white_mesh_batch.d_android_mesh_bundle verify --private wm01-mesh-private --project wm01-mesh-project --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-mesh-bundle-verify-safe.json"
+          test '${{ steps.mesh_unity.outcome }}' = success
       - name: Publish only safe aggregate observations
         if: always()
         uses: actions/upload-artifact@v4
@@ -733,10 +724,10 @@ jobs:
             ${{ runner.temp }}/wm01-native-verify-safe.json
             ${{ runner.temp }}/wm01-android-pack-stage-safe.json
             ${{ runner.temp }}/wm01-android-pack-verify-safe.json
-            ${{ runner.temp }}/wm01-runtime-stage-safe.json
-            ${{ runner.temp }}/wm01-runtime-verify-safe.json
-            wm01-runtime-private/build-diagnostic-safe.json
-            wm01-runtime-private/guest/boot-diagnostic-safe.json
+            ${{ runner.temp }}/wm01-mesh-stage-safe.json
+            ${{ runner.temp }}/wm01-mesh-bundle-stage-safe.json
+            ${{ runner.temp }}/wm01-mesh-bundle-verify-safe.json
+            wm01-mesh-project/ProbeResults/build-safe.json
             ${{ runner.temp }}/gt-shared-texture-prestage-safe.json
             ${{ runner.temp }}/t3-shader-parity-safe.json
           retention-days: 14
@@ -744,8 +735,9 @@ jobs:
       - name: Remove all private originals, export and traces
         if: always()
         run: |
-          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-docker-build.log"
-          docker image rm raft-wm01-android-runtime:local >/dev/null 2>&1 || true
+          sudo rm -rf wm01-mesh-project wm01-mesh-private "$RUNNER_TEMP/wm01-mesh-docker" "$RUNNER_TEMP/wm01-mesh-docker-build.log"
+          rm -f "$RUNNER_TEMP/wm01-android-mesh-stage-private.log" "$RUNNER_TEMP/wm01-mesh-bundle-stage-private.log" "$RUNNER_TEMP/wm01-mesh-bundle-verify-private.log"
+          docker image rm raft-wm01-android-mesh:local >/dev/null 2>&1 || true
           sudo rm -rf gt-rank2-bundle-project gt-rank2-bundle-private gt-mip-import-project gt-mip-import-private
           docker image rm raft-gt-mip-import:local >/dev/null 2>&1 || true
           rm -rf "$RUNNER_TEMP/gt-mip-import-docker"

@@ -8,12 +8,13 @@ from pathlib import Path
 from tools.white_mesh_batch import active_scene_five_materials as d
 from tools.white_mesh_batch import d_single_draw as prior
 from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history
 old,probe,graph,bundle,need=d.old,d.probe,d.graph,d.bundle,d.need
 PRE="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE"
-SAFE={"mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
+SAFE={"mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
 def stage(a,out):
-    layout_history()
+    layout_history();original_runtime_history()
+    out["phase"]="mesh_stage_commitment"
     plan=old.load(a.plan_private/"d-plan.json");cfg=old.load(a.native_private/"input.json")
     receipt=old.load(a.D_receipt);commit=old.load(a.bundle_private/"wm01-D-stage.json")
     need(plan["run_id"]==cfg["run_id"]==commit["run_id"]==a.run_id and receipt["status"]==d.CHECKED
@@ -22,9 +23,11 @@ def stage(a,out):
          and receipt["D_selected_graph_counts"]=={"source_export_active_graph_exact":5}
          and cfg["D_report_sha"]==commit["report_sha"]==bundle.digest(bundle.packed(receipt)) and commit["shader_sha"]==plan["candidate_sha"]==cfg["shader"]["sha256"]
          and len(cfg["materials"])==5 and not a.private.exists(),"mesh_stage_commitment")
+    out["phase"]="mesh_stage_case_selection"
     cases=select_cases(plan["materials"],plan["selected"])
     src=d.candidate.Frozen(a);inv=d.large.stage_inventory(a,src);before=d.batch.inventory.inventory(a.project)
     need(inv==dict(plan["before"],**plan["additions"]),"mesh_stage_inventory")
+    out["phase"]="mesh_stage_trace_join"
     w,_,_,_=d.large.indexes(a);trace=old.load(a.renderer_trace)
     need(w["export_instance"]==trace["export_instance"]!=plan["c_instance"],"mesh_stage_export_join")
     shader=tuple(plan["shader"]);rkeys=set();mkeys={(48,*shader)}
@@ -49,12 +52,14 @@ def stage(a,out):
         mk=mt[(21,*c["material"])];sk=mt[(48,*shader)]
         for g,k in (rk,fk,xk,mk):wanted[g].add(k)
         joins.append((c,rk,fk,xk,mk,sk))
+    out["phase"]="mesh_stage_document_read"
     docs=graph.actual_docs(a.project,wanted,scene_snapshot=read)
     ix=probe.file_index(a.project,{xk[0] for _,_,_,xk,_,_ in joins})
     source_by_export={mt[(21,*c["material"])]:c["material"] for c in cases}
     a.private.mkdir(mode=0o700)
     rows=[]
     for c,rk,fk,xk,mk,sk in joins:
+        out.update(phase="mesh_stage_source_graph",material_ordinal=c["material_ordinal"],completed_meshes=len(rows))
         q=c["source"];i=c["material_ordinal"];refs=d.source_graph(src,q)
         b=cfg["materials"][i]["material"]
         need((b["guid"],b["file_id"])==mk and (cfg["shader"]["guid"],cfg["shader"]["file_id"])==sk,"mesh_stage_export_join")
@@ -65,12 +70,14 @@ def stage(a,out):
         need(owner==graph.actual_key(fd["m_GameObject"],fk[0]) and rk[0]==fk[0]==owner[0] and d.scene_enabled(rd["m_Enabled"]),"mesh_stage_export_join")
         path=ix[xk[0]][0]
         need(path.suffix==".asset","mesh_stage_export_join")
+        out["phase"]="mesh_stage_geometry"
         geo=d.geo.source_geometry(src.obj(c["mesh"],"Mesh").read_typetree(),a.original/"Raft_Data",src.records,set())
         exported=d.geo.export_geometry(path,xk[1]);diff,_=d.geo.compare_geometry(geo,exported)
         need(not diff and len(geo)==10,"mesh_stage_geometry")
         actual_edges=[graph.actual_key(p,rk[0]) for p in rd["m_Materials"]]
         need(all(x in source_by_export for x in actual_edges),"mesh_stage_export_join")
         export_refs=[source_by_export[x] for x in actual_edges]
+        out["phase"]="mesh_stage_descriptor"
         spec=descriptor(geo,exported,refs,export_refs,q["material_slot"])
         # Source mesh is copied verbatim, with its exact meta and fileID.
         # Renderer/world context remains private; this is not scene recreation.
