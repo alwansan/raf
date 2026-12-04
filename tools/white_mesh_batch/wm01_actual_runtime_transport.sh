@@ -189,8 +189,9 @@ if [[ "$mode" == control ]] && python3 -c 'import json,sys;r=json.load(open(sys.
   fi
   phase=receipt_observed
 fi
-if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));sys.exit(0 if r.get("mesh_raster_probe") is True or r.get("mesh_raster_measurement") is True else 1)' "$priv/input.json";then
+if python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));m=sys.argv[2];sys.exit(0 if (m=="mesh" and (r.get("mesh_raster_probe") is True or r.get("mesh_raster_measurement") is True)) or (m=="control" and r.get("authored_original_helper") is True) else 1)' "$priv/input.json" "$mode";then
   phase=original_raster_pull
+  if [[ "$mode" == control ]];then phase=authored_original_helper_raster_pull;fi
   test ! -e "$priv/raster-captures.rgba"
   if timeout 30 adb exec-out run-as "$pkg" cat "$remote/raster-captures.rgba" 2>/dev/null | head -c 2097153 >"$priv/raster-captures.tmp";then
     if [[ "$(wc -c <"$priv/raster-captures.tmp")" = 2097152 ]];then
@@ -223,6 +224,7 @@ if sys.argv[4]=="mesh":
 if sys.argv[4]=="control":
     out["authored_raster_pulled"]=(p/"authored-raster.rgba").is_file()
     out["authored_stream_raster_pulled"]=(p/"authored-stream-raster.rgba").is_file()
+    out["authored_original_helper_raster_pulled"]=(p/"raster-captures.rgba").is_file()
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
 if [[ "$mode" == control || "$mode" == mesh ]];then

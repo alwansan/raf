@@ -19,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,mesh_raster_probe,mesh_raster_measurement,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,mesh_raster_probe,mesh_raster_measurement,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw,authored_original_helper;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -27,7 +27,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  }
  [Serializable] public class MatRow {public int ordinal,nonnull,declared_texture_slots,runtime_pointer_uv_exact;public bool shader_identity,keywords_exact;}
  [Serializable] public class Receipt {
-   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,raster_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json;
+   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,raster_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json,authored_original_helper_json;
    public bool android_player,linear,compute_supported,shader_supported,bc1_supported,bc3_supported,transport_control;public int shader_passes,shader_properties,transport_bytes;
    public List<TextureRow> textures=new List<TextureRow>(),calibration=new List<TextureRow>();public List<MatRow> materials=new List<MatRow>();
  }
@@ -36,6 +36,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  partial void RunOriginalRaster(string root,Receipt r,string meshSha,Mesh[] meshes,Material[] materials,Shader shader);
  partial void RunAuthoredMeshCalibration(Receipt r);
  partial void RunAuthoredGpuMesh(Receipt r);
+ partial void RunAuthoredOriginalHelper(Receipt r,string root);
  partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe,string privateRoot);
  static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 runtime gate");}
  static string Hash(byte[] data){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
@@ -204,6 +205,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
      Need((!c.authored_mesh_calibration&&!c.authored_gpu_mesh&&String.IsNullOrEmpty(c.authored_loaded_mesh_sha256))||c.transport_control);
      Need(String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)||c.authored_gpu_mesh);
      Need(!c.authored_loaded_mesh_draw||!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256));
+     Need(!c.authored_original_helper||c.transport_control);
      var bi=new FileInfo(bundlePath);Need(bi.Exists&&bi.Length>0&&bi.Length<=512L*1024*1024);
      r.bundle_sha256=HashFile(bundlePath);Need(r.bundle_sha256==c.bundle_sha256);
      r.phase="environment";Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
@@ -217,6 +219,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
        r.transport_control=true;r.transport_bytes=c.transport_bytes;
        if(c.authored_mesh_calibration){r.phase="authored_mesh_calibration";Mark("authored_mesh_calibration");RunAuthoredMeshCalibration(r);Need(!String.IsNullOrEmpty(r.authored_mesh_receipt_json));}
        if(c.authored_gpu_mesh){r.phase="authored_gpu_mesh";Mark("authored_gpu_mesh");RunAuthoredGpuMesh(r);Need(!String.IsNullOrEmpty(r.authored_gpu_mesh_json));}
+       if(c.authored_original_helper){Mark("authored_original_helper");RunAuthoredOriginalHelper(r,root);Need(!String.IsNullOrEmpty(r.authored_original_helper_json));}
        if(!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)){r.phase="authored_loaded_mesh";Mark("authored_loaded_mesh");RunAuthoredLoadedMesh(r,c.authored_loaded_mesh_sha256,c.authored_loaded_mesh_draw,root);Need(!String.IsNullOrEmpty(r.authored_loaded_mesh_json));}
        r.status="OBSERVED_TRANSPORT_ONLY";r.phase="complete";Mark("runtime_transport_control_exact");
      }else{
@@ -266,7 +269,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
    catch(Exception){}
    // Keep authored file-transfer controls alive until the bounded host acknowledgement.
    // Original raster captures use the same bounded acknowledgement; non-raster shutdown unchanged.
-   if((r.transport_control&&!String.IsNullOrEmpty(r.authored_loaded_mesh_json))||!String.IsNullOrEmpty(r.raster_receipt_json)){
+   if((r.transport_control&&(!String.IsNullOrEmpty(r.authored_loaded_mesh_json)||!String.IsNullOrEmpty(r.authored_original_helper_json)))||!String.IsNullOrEmpty(r.raster_receipt_json)){
      float pullDeadline=Time.realtimeSinceStartup+45;
      string ack=Path.Combine(root,"authored-pull-ack");
      while(!File.Exists(ack)&&Time.realtimeSinceStartup<pullDeadline)yield return null;

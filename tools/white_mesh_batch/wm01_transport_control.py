@@ -3,7 +3,7 @@ import argparse,hashlib,json,re,struct
 from pathlib import Path
 N=5500000
 def sha(data):return hashlib.sha256(data).hexdigest()
-def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False):
+def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False,original_helper=False):
     assert re.fullmatch(r"[0-9]+-[0-9]+",run)
     prefix=("WM01 authored transport "+run+"\n").encode()
     raw=(prefix+bytes(range(256))*((N-len(prefix)+255)//256))[:N]
@@ -17,6 +17,7 @@ def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe
     if draw_probe:
         assert loaded_sha is not None
         spec["authored_loaded_mesh_draw"]=True
+    if original_helper:spec["authored_original_helper"]=True
     return raw,(json.dumps(spec,sort_keys=True,separators=(",",":"))+"\n").encode()
 def mesh_rows():
     pos=(-1,0,0,1,0,0,1,1,0,-1,1,0);uv=(0,0,1,0,1,1,0,1)
@@ -135,8 +136,8 @@ def authored_draw_file_observation(path):
             count=sum(fp.read(extent)==expected_draw_bytes(k) for k in labels)
             exact=count==5 and not fp.read(1)
     return dict(authored_raster_private_bytes_exact=exact,authored_raster_frames_exact=count,authored_raster_payload_exported=False)
-def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False,stream_bundle=None):
-    raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha,draw_probe)
+def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False,stream_bundle=None,original_helper=False):
+    raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha,draw_probe,original_helper)
     assert (p/"bundle").read_bytes()==raw and (p/"input.json").read_bytes()==data
     r=json.loads((p/"receipt.json").read_bytes());g=json.loads((p/"guest-safe.json").read_bytes())
     assert g["mode"]=="control" and g["run_id"]==run and g["android_api"]==30 and g["bundle_guest_sha_exact"] is True and g["input_guest_sha_exact"] is True
@@ -162,9 +163,13 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe
         observed.update(warmup_observation(r,p/"authored-stream-raster.rgba"))
         post=range_observation(r,vertex,index,"stream_post_range_json")
         observed.update(authored_large_post_range_measurement_complete=post["authored_large_range_measurement_complete"],authored_large_post_range_rows=post["authored_large_range_rows"])
+    if original_helper:
+        from tools.white_mesh_batch.wm01_authored_original_helper import observe
+        observed.update(observe(r,g,p/"raster-captures.rgba"))
+    else:assert not r.get("authored_original_helper_json")
     return observed
 def main():
-    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a.add_argument("--draw-probe",action="store_true");a.add_argument("--stream-probe",action="store_true");a.add_argument("--stream-range-probe",action="store_true");a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a.add_argument("--draw-probe",action="store_true");a.add_argument("--stream-probe",action="store_true");a.add_argument("--stream-range-probe",action="store_true");a.add_argument("--original-helper",action="store_true");a=a.parse_args()
     loaded_sha=None
     if a.loaded_mesh_bundle is not None:
         assert a.loaded_mesh_bundle.is_file() and not a.loaded_mesh_bundle.is_symlink() and 0<a.loaded_mesh_bundle.stat().st_size<=1024*1024
@@ -173,12 +178,13 @@ def main():
     if a.stream_probe or a.stream_range_probe:assert a.draw_probe and a.loaded_mesh_bundle is not None
     if a.mode=="stage":
         a.private.mkdir(mode=0o700)
-        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe)
+        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe,a.original_helper)
         (a.private/"bundle").write_bytes(raw);(a.private/"input.json").write_bytes(data)
     else:
-        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe,a.loaded_mesh_bundle if (a.stream_probe or a.stream_range_probe) else None)
+        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha,a.draw_probe,a.loaded_mesh_bundle if (a.stream_probe or a.stream_range_probe) else None,a.original_helper)
         (a.private/"transport-control-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
+        if a.original_helper and not out["authored_original_helper_exact"]:raise SystemExit(2)
         if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
         if loaded_sha and not out["authored_loaded_bundle_gpu_mesh_exact"]:raise SystemExit(2)
         if a.draw_probe and not (out["authored_strict_helper_exact"] and out["authored_loaded_draw_exact"] and out["authored_raster_private_bytes_exact"]):raise SystemExit(2)
