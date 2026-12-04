@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_DRAW_RECEIPT_FAILURE_AND_EXACT_PROPERTY_REPAIR_AUDIT",
+  "scope": "qa/android-emulator; read-only run/API/log and exact Unity reference API audit; no new lab Unity compile or GPU execution",
+  "sources": [
+    {
+      "run": 47416388524,
+      "job": 145333113907,
+      "head": "67c555eafa87f00ab013d6f282b2249591c9b52f",
+      "artifact": {
+        "id": 15884292802,
+        "digest": "sha256:7653da4555a1273e20230654f04f06e73214418bc843bba8fcb69452f4a11e9e",
+        "size": 1551
+      },
+      "conclusion": "failure",
+      "tests": 172,
+      "checks": {
+        "job_conclusion_exact": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47417316984,
+      "job": 145336378420,
+      "head": "eac76d6ff7e83a66c990c106c4ccf9afc62025fc",
+      "artifact": {
+        "id": 15885512755,
+        "digest": "sha256:def7d6562938841fdd9479098694c1df6eb289200a715216f24dfbf319446309",
+        "size": 1708
+      },
+      "conclusion": "success",
+      "tests": 57,
+      "checks": {
+        "job_conclusion_exact": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "tools/gt_full_b46_native_arrays/OriginalArraySinglePassDraw.cs",
+      "ref": "67c555eafa87f00ab013d6f282b2249591c9b52f",
+      "repo": "alwansan/raf",
+      "blob": "3cafdb85633927f8e3b35b0bb3bf5d6fea82b554"
+    },
+    {
+      "path": "tools/gt_full_b46_native_arrays/original_array_single_pass_audit.py",
+      "ref": "67c555eafa87f00ab013d6f282b2249591c9b52f",
+      "repo": "alwansan/raf",
+      "blob": "838c4f26f6edeb4da9744f6515efd4fd8845ffbf"
+    },
+    {
+      "path": ".github/workflows/raft-gt-original-array-single-pass-draw.yml",
+      "ref": "67c555eafa87f00ab013d6f282b2249591c9b52f",
+      "repo": "alwansan/raf",
+      "blob": "4037fbc6efe66d2e035c81e309f1890e018fb73b"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-candidate-inputs-actual-47414231068.json",
+      "ref": "67c555eafa87f00ab013d6f282b2249591c9b52f",
+      "repo": "alwansan/raf",
+      "blob": "473788c85478085eb1913c85881c192b4c08877c"
+    },
+    {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_layout_repair.py",
+      "ref": "eac76d6ff7e83a66c990c106c4ccf9afc62025fc",
+      "repo": "alwansan/raf",
+      "blob": "25bbd8216242ec15c675859c3f041b816ba15d82"
+    },
+    {
+      "path": "Runtime/Export/Shaders/Material.bindings.cs",
+      "ref": "2021.3.45f2",
+      "repo": "Unity-Technologies/UnityCsReference",
+      "blob": "f31599068c757eb9c562a948134e61ad192e4d1b"
+    },
+    {
+      "path": "Editor/Mono/ShaderUtil.cs",
+      "ref": "2021.3.45f2",
+      "repo": "Unity-Technologies/UnityCsReference",
+      "blob": "01a92257a91288bbcd5ccab4dbdbfb0d4fd6c1f7"
+    }
+  ],
+  "gt": {
+    "source_stage": {
+      "XAPK": false,
+      "device": false,
+      "exact_source_pair": true,
+      "mesh_index_bytes": 216,
+      "mesh_vertex_bytes": 1584,
+      "mesh_vertices": 33,
+      "mip_extents": 55,
+      "original_engine_route_verified": false,
+      "original_pass_only": true,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "saved_color_vector_rows": 5,
+      "saved_float_rows": 24,
+      "saved_texture_rows": 6,
+      "skipped_saved_rows": 17,
+      "source_interface_locations": 9,
+      "source_unchanged": true,
+      "status": "STAGED_PRIVATE_ORIGINAL_ARRAY_SINGLE_PASS_DRAW",
+      "texture_bytes": 6291576,
+      "texture_payloads": 4
+    },
+    "verified_payload_counts": {
+      "array_payloads": 1,
+      "mesh_index_bytes": 216,
+      "mesh_payloads": 1,
+      "mesh_triangle_indices": 108,
+      "mesh_vertex_bytes": 1584,
+      "mesh_vertices": 33,
+      "texture2d_payloads": 3,
+      "texture_bytes": 6291576,
+      "texture_mip_extents": 55,
+      "texture_payloads": 4
+    },
+    "job_conclusion": "failure",
+    "editor_exit_code": 1,
+    "activation_success": true,
+    "editor_step_continue_on_error": true,
+    "missing_gpu_result": true,
+    "actual_draw_receipt_count": 0,
+    "compile_blocker_candidate": {
+      "file": "tools/gt_full_b46_native_arrays/OriginalArraySinglePassDraw.cs",
+      "line": 92,
+      "usage": "m.renderQueue=cfg.renderQueue;Need(m.rawRenderQueue==cfg.renderQueue);",
+      "reference_tag": "2021.3.45f2",
+      "reference_blob": "f31599068c757eb9c562a948134e61ad192e4d1b",
+      "internal_declaration": "extern internal int rawRenderQueue {[NativeName(\"GetCustomRenderQueue\")] get; }",
+      "public_accessor": "extern public int renderQueue {[NativeName(\"GetActualRenderQueue\")] get; [NativeName(\"SetCustomRenderQueue\")] set; }",
+      "interpretation": "Direct rawRenderQueue access is a static C# accessibility violation for ordinary project editor assemblies against the exact Unity 2021.3.45f2 reference. Strong candidate for compile failure, not proven actual first compiler error; private compiler output absent from public receipt. The effective renderQueue getter is not equivalent to the raw custom override (including -1). Use exact serialized custom queue readback or narrowly scoped validated reflection and preserve both raw/effective semantics. Run an authored compile-only preflight before expensive original staging; emit only fixed compiler error categories and phase on failure, no private source names or messages."
+    }
+  },
+  "wm": {
+    "properties_serialized": 27,
+    "flag_prefix_counts": {
+      "8": 2,
+      "32": 1
+    },
+    "remaining_states_serializable": 7,
+    "pass_lod_relations": {
+      "equal_parent": 7
+    },
+    "pass_lod_equivalence_verified": false,
+    "unity_import_verified": false,
+    "shaderlab_composed": false,
+    "interpretation": "Scoped Normal/Gamma text recovery admits all27 rows. All7 pass LODs equal parent SubShader; remaining state serializable on diagnostic copies, not proof of equivalence after removing redundant serialized pass LOD. Require Unity import/serialization and render state proof."
+  },
+  "checks": {
+    "gt_source_inputs_repeated": true,
+    "gt_stage_exact_pair": true,
+    "gt_editor_failure_not_success": true,
+    "gt_continue_on_error_masks_step": true,
+    "gt_cleanup_success": true,
+    "exact_unity_accessibility": true,
+    "gt_receipt_written_only_by_run": true,
+    "wm_repair_flags": true,
+    "wm_lod_equal_parent": true,
+    "wm_preserve_limits": true,
+    "global_limits": true
+  },
+  "checks_passed": 19,
+  "checks_total": 19,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
