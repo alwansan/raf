@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_RECEIVER_STOP_CLASSIFICATION",
+  "prior_actual_run": 47280640182,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/object-call-actual-47280640182.json",
+  "prior_read_receiver_calls": 1,
+  "prior_unsupported_read_stops": 1,
+  "diagnostic_commit": "badd4dce78a50cbd673120b9367006cb248a0121",
+  "workflow": ".github/workflows/raft-gt-depth-receiver-stop.yml",
+  "workflow_blob": "befbfdbf0f8be411ea854909a251ab7f27e784cf",
+  "scanner": "tools/gt_depth_receiver_stop/Program.cs",
+  "scanner_blob": "d18be160f7b01321148070a22aa9bbdb016d46b4",
+  "planned_controls": 30,
+  "planned_new_controls": 7,
+  "receiver_categories": [
+    "exact_Material_SetPass",
+    "exact_get_shader",
+    "exact_set_shader",
+    "exact_get_passCount",
+    "exact_renderQueue_access",
+    "exact_HasProperty",
+    "other_Material",
+    "Object",
+    "other_declaring_type",
+    "unclassified"
+  ],
+  "unsupported_categories": [
+    "conditional_branch",
+    "unconditional_branch",
+    "cast_box_unbox",
+    "address_load",
+    "field",
+    "local",
+    "call",
+    "prefix",
+    "throw",
+    "comparison",
+    "other"
+  ],
+  "seed_categories": [
+    "candidate_Material_field_read",
+    "candidate_Material_return_call"
+  ],
+  "scope": "CPU-only fixed aggregate classification of remaining receiver and unsupported opcode with original source SHA guard. Preserve conservative trace boundaries; no propagated reference across unsupported instruction, external resolver, lifetime/heap/complete control-flow proof, actual drawing or XAPK.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "unsupported_propagation_extended": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
