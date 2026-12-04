@@ -15,11 +15,14 @@ from tools.gt_rank2_b46_provenance import audit as old
 from tools.gt_shader_fanout import audit as fanout
 
 HISTORY=Path("clients/WHITE_MESH/actual-47234024034.json")
+FAILED=Path("clients/WHITE_MESH/actual-47238566939.json")
+PROGRESS_PHASES={"entry","format_support","input_hash","construct","load_raw","apply_sampler","apply_texture","initial_raw_hash","fresh_asset","save_asset","saved_guid","unload","reimport","reload","gpu_readback","saved_identity","delete_asset","refresh_deleted","verify_deleted","complete"}
+GUID_LOOKUPS={"empty","cached_deleted_path","unexpected_path"}
 HERE=Path(__file__).parent
 PRE="PREPARED_WM01_D_ALL_MIP_NATIVE"
 PASS="OBSERVED_WM01_D_NATIVE_ALL_MIP_VULKAN"
 need=d.need
-SAFE=set(d.SAFE)|{"native_D_history","native_D_commitment","native_D_fresh_private","native_D_source_extent","native_D_source_descriptor","native_D_route_unadmitted","native_D_texture_population","native_D_export_unchanged","native_D_editor_guard","native_D_editor_receipt","native_D_gpu_oracle","native_D_calibration","native_D_readback_population","native_D_asset_identity","native_D_rollback","native_D_editor_source","source_chain_extent","decode_extent","unsupported_source_mip_descriptor","range_capture_budget","provider_digest_mismatch","provider_size_mismatch","range_outside_provider","readback_population","nonfinite_or_out_of_range_read"}
+SAFE=set(d.SAFE)|{"native_D_history","native_D_previous_failure","native_D_progress_schema","native_D_commitment","native_D_fresh_private","native_D_source_extent","native_D_source_descriptor","native_D_route_unadmitted","native_D_texture_population","native_D_export_unchanged","native_D_editor_guard","native_D_editor_receipt","native_D_gpu_oracle","native_D_calibration","native_D_readback_population","native_D_asset_identity","native_D_rollback","native_D_editor_source","source_chain_extent","decode_extent","unsupported_source_mip_descriptor","range_capture_budget","provider_digest_mismatch","provider_size_mismatch","range_outside_provider","readback_population","nonfinite_or_out_of_range_read"}
 
 def history():
     d.history()
@@ -31,6 +34,14 @@ def history():
          and e["D_source_top_pixel_observations"]=={"RAW_MATCH":6,"SOURCE_DECLARED_UNPACK_MATCH":6}
          and e["D_exact_shader_marker_delta"]["renderer_slots"]==1187 and e["D_full_asset_and_fanout_rollback_exact"] is True
          and a["fresh_distinct_source_android_bundle_verified"] and v["new_batch_renderer_draw_verified"] is False,"native_D_history")
+    f=old.load(FAILED);s=f["native_stage"];v=f["native_verify"]
+    need(f["run"]==47238566939 and f["job"]==144723842823 and f["head"]=="9f772c16a07eeee9094a3e8e847ff7ab6bc4f141"
+         and f["conclusion"]=="failure" and f["D_verify"]["same_run_distinct_android_bundle_admission_verified"] is True
+         and s["source_texture_targets"]==12 and s["source_mip_levels"]==134 and s["source_raw_bytes"]==17476520
+         and s["source_route_counts"]=={"bc1_color":5,"bc3_color":1,"bc3_normal":6}
+         and s["source_chain_extent_exact"] and s["original_export_bytes_unchanged"] and s["source_sampler_descriptors_exact"]
+         and v["editor_phase"]=="native" and v["editor_failure_category"]=="InvalidOperationException" and v["native_observed"]==0
+         and v["calibration_observed"]==2,"native_D_previous_failure")
 
 def descriptor(t):
     w,h,n,fmt=(t[k] for k in ("m_Width","m_Height","m_MipCount","m_TextureFormat"))
@@ -93,13 +104,31 @@ def stage(a,out):
 
 def compare(item,row,native):
     need(row["label"]==item["label"] and row["raw_sha256"]==item["raw_sha256"],"native_D_asset_identity")
-    if native:need(all(row[k] is True for k in ("persistent_exact","geometry_exact","sampler_exact","raw_exact","deleted_exact")),"native_D_asset_identity")
+    if native:need(all(row[k] is True for k in ("persistent_exact","geometry_exact","sampler_exact","raw_exact","deleted_exact")) and row.get("deleted_guid_lookup") in {"empty","cached_deleted_path"},"native_D_asset_identity")
     need(len(row["levels"])==len(item["levels"])==item["mips"],"native_D_readback_population")
     points=bad=0
     for x,y in zip(item["levels"],row["levels"],strict=True):
         need(all(x[k]==y[k] for k in ("level","width","height")),"native_D_readback_population")
         points+=len(x["points"]);bad+=sum(base.raw_match(y["samples"],x["expected"],item["srgb"]))
     return points,bad
+
+def progress_summary(cfg,rows):
+    need(type(rows) is list and len(rows)<=len(cfg["items"]),"native_D_progress_schema")
+    phases=Counter();failures=Counter();formats=Counter();sampler=Counter();lookups=Counter()
+    for i,row in enumerate(rows):
+        need(row.get("index")==i and row.get("format")==cfg["items"][i]["format"] and row.get("phase") in PROGRESS_PHASES,"native_D_progress_schema")
+        phase=row["phase"];phases[phase]+=1
+        formats[str(row["format"])]+=1
+        if row.get("completed") is not True:failures[phase]+=1
+        if phase in {"saved_identity","delete_asset","refresh_deleted","verify_deleted","complete"}:
+            for field in ("filter","aniso","bias","wrap_u","wrap_v","wrap_w"):
+                if row.get(field+"_exact") is not True:sampler[field]+=1
+        lookup=row.get("deleted_guid_lookup")
+        if lookup in GUID_LOOKUPS:lookups[lookup]+=1
+    return dict(native_attempted=len(rows),native_completed=sum(x.get("completed") is True for x in rows),
+        native_attempted_formats=dict(formats),native_phase_counts=dict(phases),native_failure_phase_counts=dict(failures),
+        native_sampler_mismatch_fields=dict(sampler),native_deleted_guid_lookup_counts=dict(lookups),
+        native_cleanup_exact_count=sum(x.get("cleanup_exact") is True for x in rows))
 
 def verify(a,out):
     history();v=old.load(a.D_verify)
@@ -110,11 +139,22 @@ def verify(a,out):
     need(cfg["run_id"]==commit["run_id"]==r["run_id"]==a.run_id and cfg["D_report_sha"]==commit["report_sha"],"native_D_commitment")
     out.update(editor_phase=r.get("phase"),editor_failure_category=r.get("failure_category") if r.get("failure_category") in ("InvalidOperationException","ArgumentException","UnityException","IOException","NullReferenceException","FileNotFoundException","OutOfMemoryException") else None,
                native_observed=len(r.get("native") or []),calibration_observed=len(r.get("calibration") or []))
-    need(r["status"]=="OBSERVED" and r["private_guard"] is True and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2"
-         and (a.private/"editor-exit-code").read_text().strip()=="0","native_D_editor_receipt")
-    need(len(cfg["calibration"])==len(r["calibration"])==2 and len(cfg["items"])==len(r["native"])==12,"native_D_readback_population")
+    out["phase"]="editor_observations"
+    need(r["private_guard"] is True and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2","native_D_editor_receipt")
+    out.update(progress_summary(cfg,r.get("progress",[])))
+    need(len(cfg["calibration"])==len(r["calibration"])==2,"native_D_readback_population")
     cal=[compare(x,y,False) for x,y in zip(cfg["calibration"],r["calibration"],strict=True)]
-    vals=[compare(x,y,True) for x,y in zip(cfg["items"],r["native"],strict=True)]
+    out.update(calibration_points=sum(x[0] for x in cal),calibration_mismatch_channels=sum(x[1] for x in cal))
+    need(not any(x[1] for x in cal),"native_D_calibration")
+    items={x["label"]:x for x in cfg["items"]};seen=set();vals=[]
+    for y in r["native"]:
+        label=y["label"]
+        need(label in items and label not in seen,"native_D_readback_population")
+        seen.add(label);vals.append(compare(items[label],y,True))
+    out.update(native_partial_gpu_sample_points=sum(x[0] for x in vals),native_partial_gpu_mismatch_channels=sum(x[1] for x in vals),
+        native_partial_verified_levels=sum(items[k]["mips"] for k in seen))
+    need(r["status"]=="OBSERVED" and (a.private/"editor-exit-code").read_text().strip()=="0","native_D_editor_receipt")
+    need(len(cfg["items"])==len(r["native"])==out["native_completed"]==out["native_cleanup_exact_count"]==12,"native_D_readback_population")
     out.update(native_gpu_sample_points=sum(x[0] for x in vals),native_gpu_mismatch_channels=sum(x[1] for x in vals),
         calibration_points=sum(x[0] for x in cal),calibration_mismatch_channels=sum(x[1] for x in cal),native_gpu_levels=sum(x["mips"] for x in cfg["items"]))
     need(not any(x[1] for x in cal),"native_D_calibration")

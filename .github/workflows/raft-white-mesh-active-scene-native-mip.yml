@@ -553,7 +553,7 @@ jobs:
           '
           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
-      - name: Save and reimport twelve exact source native texture chains and read every mip via Vulkan
+      - name: Save and reimport all twelve native textures with per-asset phase and existing-GUID deletion verification
         id: mip_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
