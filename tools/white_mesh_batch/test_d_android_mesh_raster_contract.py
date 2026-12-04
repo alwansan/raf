@@ -95,3 +95,24 @@ class RasterContract(unittest.TestCase):
             for j,k in ((1,"draw"),(2,"repeat")):
                 c[0,v,k]=b;r["rows"][0]["views"][v]["frames"][j]["sha256"]=sha(b)
         self.assertEqual(measure_receipt(run,ms,xs,ins,r,c)["mesh_cases_visible"],3)
+
+    def test_color_partition_and_linear_white_thresholds(self):
+        from tools.white_mesh_batch.d_android_mesh_raster_contract import measure
+        blank=bytes(CLEAR)*(SIZE*SIZE)
+        samples=[(255,255,255,255),(240,241,250,255),(239,239,239,255),
+                 (128,128,128,255),(63,63,63,255),(1,1,1,255),
+                 (240,252,240,255),(255,0,255,255),(0,0,0,0)]
+        draw=b"".join(bytes(p) for p in samples)+blank[len(samples)*4:]
+        q=measure(blank,draw)
+        self.assertEqual(q["contribution"],8)
+        self.assertEqual(q["chromatic"],2)
+        self.assertEqual(q["magenta_like"],1)
+        self.assertEqual(q["neutral_dark"],2)
+        self.assertEqual(q["neutral_mid"],1)
+        self.assertEqual(q["neutral_bright"],1)
+        self.assertEqual(q["near_white"],2)
+        self.assertEqual(q["exact_white"],1)
+        self.assertEqual(q["alpha_only"],1)
+        self.assertEqual(q["rgb_unchanged"],SIZE*SIZE-8)
+        self.assertEqual(q["near_white_per_mille"],250)
+        self.assertIsNone(measure(blank,blank)["near_white_per_mille"])

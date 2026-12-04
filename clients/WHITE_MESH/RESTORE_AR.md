@@ -525,3 +525,8 @@
 ### WM01 — recovery workflow definition correction
 
 - [47360013918](https://github.com/alwansan/raf/actions/runs/47360013918) concluded failure with zero jobs. No package feed result, no compiler execution, no source acquisition. Likely invalid expression context: runner.temp was used in job-level env. Move NUGET_PACKAGES to the compile step where runner context is available; preserve isolated cache, exact version and preflight conditions. One lightweight push run only; no original measurement triggered. Diagnosis not confirmed by a detailed workflow validation annotation.
+
+### WM01 — public feed remains blocked; prepare stronger white-pixel measurement
+
+- [47361708585/job145140691107](https://github.com/alwansan/raf/actions/runs/47361708585) FAILURE step2 on `3a4cf5d65f21d174a53a4bf816002d86b2396a61`: recovery workflow definition fixed, three HTTPS attempts HTTP502, no original source or tool build. No alternate package version admitted. [Receipt](actual-47361708585.json).
+- While the feed is unavailable, extend independent private original raster aggregate classification (linear RGB8): disjoint chromatic/neutral dark/mid/bright/near-white counts, exact-white subset, magenta-like subset, alpha-only count, unchanged RGB and integer per-mille near-white fraction of contributing pixels (null when no contribution). Thresholds diagnostic only; no assumption that white is wrong or that black geometry is visible against the black clear. Synthetic threshold/partition regression, strict admission and capture commitments unchanged. No expensive original workflow edit or retry. Wait for a verified exact public-tool recovery before one original raster measurement. No GT/lab/production/XAPK changes.

@@ -38,17 +38,33 @@ def binary_raster_gate(r):
 def sha(b):return hashlib.sha256(b).hexdigest()
 def measure(clear,draw):
     need(type(clear) is bytes and type(draw) is bytes and len(clear)==len(draw)==4*SIZE*SIZE,"mesh_raster_extent")
+    # Counts are diagnostic only, on linear RGB8, not display sRGB.
+    # Bright/neutral is not evidence of a missing material without a reference.
     contribution=chromatic=magenta_like=0
+    neutral_dark=neutral_mid=neutral_bright=near_white=exact_white=alpha_only=0
     for i in range(0,len(draw),4):
-        p=draw[i:i+4]
-        if p==clear[i:i+4]:continue
-        # Color contribution ignores alpha-only changes.
-        if p[:3]==clear[i:i+3]:continue
+        p=draw[i:i+4];base=clear[i:i+4]
+        if p==base:continue
+        if p[:3]==base[:3]:
+            alpha_only+=1
+            continue
         contribution+=1
-        r,g,b=p[:3]
-        if max(r,g,b)-min(r,g,b)>=12:chromatic+=1
+        r,g,b=p[:3];lo=min(r,g,b);hi=max(r,g,b)
+        if hi-lo>=12:
+            chromatic+=1
+        elif lo>=240:
+            near_white+=1
+            if lo==255:exact_white+=1
+        elif lo>=192:neutral_bright+=1
+        elif hi<=63:neutral_dark+=1
+        else:neutral_mid+=1
         if r>=240 and b>=240 and g<=16:magenta_like+=1
-    return dict(contribution=contribution,chromatic=chromatic,magenta_like=magenta_like)
+    need(contribution==chromatic+neutral_dark+neutral_mid+neutral_bright+near_white,"mesh_raster_extent")
+    return dict(contribution=contribution,chromatic=chromatic,magenta_like=magenta_like,
+        neutral_dark=neutral_dark,neutral_mid=neutral_mid,neutral_bright=neutral_bright,
+        near_white=near_white,exact_white=exact_white,alpha_only=alpha_only,
+        rgb_unchanged=SIZE*SIZE-contribution,
+        near_white_per_mille=None if not contribution else (1000*near_white)//contribution)
 
 def verify(joint,run,material_sha,mesh_sha,input_sha,receipt,captures):
     """Require complete original readback first; no raster-driven admission.
