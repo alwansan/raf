@@ -95,5 +95,7 @@ jobs:
           python3 -m py_compile tools/gt_full_b46_native_arrays/pointer_rewrite.py
           test "$(git hash-object tools/gt_full_b46_native_arrays/private_transfer.py)" = 5102e66b8b84532c459cf77bccf89166ad1ff221
           python3 -m py_compile tools/gt_full_b46_native_arrays/private_transfer.py
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings tools.gt_full_b46_native_arrays.transfer_plan.Controls tools.gt_full_b46_native_arrays.pointer_rewrite.Controls tools.gt_full_b46_native_arrays.private_transfer.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/path_consumers.py)" = 08e17e8bd76c2eb7603c46fd8e3b9950bae95be1
+          python3 -m py_compile tools/gt_full_b46_native_arrays/path_consumers.py
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings tools.gt_full_b46_native_arrays.transfer_plan.Controls tools.gt_full_b46_native_arrays.pointer_rewrite.Controls tools.gt_full_b46_native_arrays.private_transfer.Controls tools.gt_full_b46_native_arrays.path_consumers.Controls
           echo 'GT_FULL_ARRAY_CONSUMER_CONTROLS=PASS original_source=false transfer=false'

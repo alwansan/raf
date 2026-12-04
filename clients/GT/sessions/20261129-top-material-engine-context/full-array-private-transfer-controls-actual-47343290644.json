@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_PRIVATE_TRANSFER_CONTROLS",
+  "actual_run": 47343290644,
+  "actual_job": 145076378962,
+  "actual_head": "b62c7653c1b4a57e5574d215315c5cdbdf550d9e",
+  "conclusion": "success",
+  "controls_passed": 80,
+  "source_free": true,
+  "transfer_admitted": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

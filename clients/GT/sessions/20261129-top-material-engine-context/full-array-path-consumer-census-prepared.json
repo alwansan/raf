@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_LITERAL_PATH_CANDIDATE_CENSUS_CONTROLS",
+  "module_blob": "08e17e8bd76c2eb7603c46fd8e3b9950bae95be1",
+  "previous_controls_run": 47343290644,
+  "planned_controls": 90,
+  "active_original_run": 47343291126,
+  "scope": "Private full inventory read-only rehash, exact full/relative old PNG paths, basenames, actual Resources path keys, UTF8/UTF16 LE/BE, slash variants, ASCII case fold, streaming chunk overlaps, ambiguous/self/other candidate counts, no names exported. No semantic path resolution or absence proof; not yet integrated into source run.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
