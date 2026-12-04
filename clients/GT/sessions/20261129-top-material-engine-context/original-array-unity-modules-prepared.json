@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_MODULES",
+  "prior_actual_compile_run": 47378923576,
+  "prior_authored_api_run": 47380685020,
+  "stage_blob": "8bf58fda1fa0769154034834b79526c86f7e1ba0",
+  "editor_blob": "b4bc119e760ea0e9708fa854ee1812059289cce3",
+  "audit_blob": "a47c069be18d3f70a47f9e21bcf6963a71cfb7a4",
+  "workflow_commit": "d90a4bbfc366815522def6e570cedecb50dd4753",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_audit_controls_planned": 6,
+  "scope": "Regenerate all five exact source wrappers and per-route original-pinned CPU reference location/type maps, 401 routes/3820 locations. Unity calibrated non-external Vertex API returns paired runtime snippet table; exact preprocess marker and byte hash per route, private bounded 512MiB aggregate, independently decode and validate exactly one Vertex and one Fragment module per route using pinned SMOL-V and spirv-val; compare actual source interface maps and compatible pairing, classify missing/extra/type drift without guessing aliases. Private original artifacts cleaned, no actual whole-program parity, production, device or engine keyword selection.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
