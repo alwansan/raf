@@ -126,3 +126,19 @@ def authored_meshdata_receipt_gate(r):
 def latest_mesh_history():
     for name,gate in (("actual-47305585994.json",actual_mesh_drift_receipt_gate),("actual-47308817207.json",authored_meshdata_receipt_gate)):
         gate(json.loads((Path("clients/WHITE_MESH")/name).read_text()))
+
+def authored_flag_receipt_gate(r):
+    o=r["observation"];rows=o["flag_observations"]
+    need(r["run"]==47314854059 and r["job"]==144979161179 and r["head"]=="b71079ddbbb3bf05f1cc1957f99bf0836669e168" and r["conclusion"]=="success" and r["artifact"]["id"]==15829184488 and r["authored_controls"]==17
+        and o["status"]=="OBSERVED_AUTHORED_BUNDLE_LAYOUT" and o["unity_version"]=="2021.3.45f2" and o["flag_rows_observed"]==3 and o["exact_address_table_verified"] is True and o["local_typed_addresses"]==10 and o["direct_class_ids"]["43"]==5 and len(rows)==3
+        and all(o[k] is True for k in ("flag_probe","hypothesis_discriminator_only","authored_mesh_geometry_exact")) and all(o[k] is False for k in ("original_flag_encoding_verified","original_readability_change_authorized","mesh_runtime_readback","mesh_draw_verified","game_runtime","original_payload_exported")),"mesh_authored_flag_history")
+    for i,x in enumerate(rows):
+        need(x["ordinal"]==i and x["input_dimension_high"] is (i!=1) and x["input_readable"] is (i==0)
+            and x["editor_readable"] is (i==0) and x["bundle_readable"] is (i==0) and x["editor_uv_dimension"]==2 and x["bundle_uv_dimension"]==(2 if i==1 else 18)
+            and all(x[k] is True for k in ("editor_geometry_metadata_exact","readability_exact","staged_bytes_preserved")) and x["geometry_vs_input"]["all_fields_exact"] is True
+            and all(v is True for v in x["geometry_vs_input"]["fields_exact"].values())
+            and x["geometry_vs_baseline"]["all_fields_exact"] is (i==1),"mesh_authored_flag_history")
+def authored_flag_history():
+    authored_flag_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47314854059.json").read_text()))
+    r=json.loads(Path("clients/WHITE_MESH/actual-47312002970.json").read_text())
+    need(r["run"]==47312002970 and r["job"]==144969428077 and r["head"]=="1ba5d5ae5b7aa05794c40127fd063a9ccc5e0598" and r["conclusion"]=="failure" and r["stage"]=={"status":"INCONCLUSIVE","phase":"mesh_stage_geometry","failure_type":"AttributeError","failure_reason":"private_failure","completed_meshes":0,"material_ordinal":0,"layout_observations":[]} and r["source_audit"]["mesh_identity_only_body_is_none"] is True and all(v is False for v in r["limits"].values()),"mesh_authored_flag_history")

@@ -7,13 +7,14 @@ from collections import defaultdict
 from pathlib import Path
 from tools.white_mesh_batch import active_scene_five_materials as d
 from tools.white_mesh_batch import d_single_draw as prior
-from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor,serialized_descriptor,layout_diagnosis,RUNTIME_LAYOUT_LIMITS
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,latest_mesh_history
+from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor,serialized_descriptor,layout_diagnosis,RUNTIME_LAYOUT_LIMITS,readability
+from tools.white_mesh_batch.d_android_mesh_export_readability import exact_export_observation
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,latest_mesh_history,authored_flag_history
 old,probe,graph,bundle,need=d.old,d.probe,d.graph,d.bundle,d.need
 PRE="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE"
-SAFE={"mesh_actual_drift_history","mesh_authored_runtime_history","mesh_serialized_channel_shape","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
+SAFE={"mesh_readability_schema","mesh_authored_flag_history","mesh_actual_drift_history","mesh_authored_runtime_history","mesh_serialized_channel_shape","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
 def stage(a,out):
-    layout_history();original_runtime_history();latest_mesh_history()
+    layout_history();original_runtime_history();latest_mesh_history();authored_flag_history()
     out["phase"]="mesh_stage_commitment"
     plan=old.load(a.plan_private/"d-plan.json");cfg=old.load(a.native_private/"input.json")
     receipt=old.load(a.D_receipt);commit=old.load(a.bundle_private/"wm01-D-stage.json")
@@ -73,9 +74,13 @@ def stage(a,out):
         out["phase"]="mesh_stage_geometry"
         source_tree=src.obj(c["mesh"],"Mesh").read_typetree()
         geo=d.geo.source_geometry(source_tree,a.original/"Raft_Data",src.records,set())
-        source_readable=source_tree.get("m_IsReadable") is True
-        export_readable=docs[xk][1].get("m_IsReadable") in (True,1)
-        exported=d.geo.export_geometry(path,xk[1]);diff,_=d.geo.compare_geometry(geo,exported)
+        out["phase"]="mesh_stage_readability"
+        source_readable=readability(source_tree)
+        # graph.actual_docs returns (43,None) for Mesh43, by design.
+        # Parse the same exact single-document YAML used by export_geometry.
+        exported,export_readable=exact_export_observation(path,xk[1])
+        out["phase"]="mesh_stage_geometry_compare"
+        diff,_=d.geo.compare_geometry(geo,exported)
         need(not diff and len(geo)==10,"mesh_stage_geometry")
         actual_edges=[graph.actual_key(p,rk[0]) for p in rd["m_Materials"]]
         need(all(x in source_by_export for x in actual_edges),"mesh_stage_export_join")
@@ -97,7 +102,7 @@ def stage(a,out):
     need(len(rows)==4 and len({x["mesh"]["guid"] for x in rows})==4,"mesh_stage_population")
     need(d.batch.inventory.inventory(a.project)==before and d.large.stage_inventory(a,src)==inv,"mesh_stage_inventory")
     (a.private/"meshes.json").write_bytes(bundle.packed(dict(run_id=a.run_id,D_report_sha=commit["report_sha"],candidate_sha=commit["shader_sha"],rows=rows)))
-    out.update(status=PRE,phase="complete",single_material_meshes=4,source_export_geometry_fields_exact=40,runtime_single_stream_eligible=sum(x["descriptor"] is not None for x in rows),runtime_single_stream_deferred=sum(x["descriptor"] is None for x in rows),ordered_material_edges_exact=4,multi_material_mesh_deferred=1,source_and_export_unchanged=True)
+    out.update(completed_meshes=len(rows),status=PRE,phase="complete",single_material_meshes=4,source_export_geometry_fields_exact=40,runtime_single_stream_eligible=sum(x["descriptor"] is not None for x in rows),runtime_single_stream_deferred=sum(x["descriptor"] is None for x in rows),ordered_material_edges_exact=4,multi_material_mesh_deferred=1,source_and_export_unchanged=True)
 def main():
     p=argparse.ArgumentParser()
     for n in ("original","manifest","project","w1","b02","renderer-trace","plan-private","native-private","bundle-private","D-receipt","private","out"):p.add_argument("--"+n,type=Path,required=True)

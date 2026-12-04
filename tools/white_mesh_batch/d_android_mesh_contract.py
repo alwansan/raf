@@ -95,3 +95,11 @@ def staged_mesh_rows(stage):
         g=r["serialized_descriptor"];s=r["descriptor"];reason=r["runtime_layout_limit"]
         need(type(g) is dict and ((type(s) is dict and reason is None) or (s is None and reason in RUNTIME_LAYOUT_LIMITS)),"mesh_stage_population")
     return rows
+
+def readability(tree):
+    """Tri-state, exact typed serialized flag. Never treat truthy text as true."""
+    need(type(tree) is dict,"mesh_readability_schema")
+    if "m_IsReadable" not in tree:return None
+    value=tree["m_IsReadable"]
+    need(type(value) is bool or (type(value) is int and value in (0,1)),"mesh_readability_schema")
+    return bool(value)

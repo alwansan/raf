@@ -5,17 +5,17 @@ import argparse,contextlib,json,hashlib
 from pathlib import Path
 from tools.white_mesh_batch.d_android_mesh_contract import staged_mesh_rows
 from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact,compare_serialized,layout_history,original_runtime_history,previous_mesh_stage_failure_gate,latest_mesh_history
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact,compare_serialized,layout_history,original_runtime_history,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history
 from tools.white_mesh_batch.d_draw_slot_contract import need
 MANIFEST=b'{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
 PRE="PREPARED_WM01_ANDROID_MESH_BUNDLE"
 PASS="OBSERVED_WM01_ANDROID_MESH_BUNDLE"
-SAFE={"mesh_actual_drift_history","mesh_authored_runtime_history","mesh_bundle_descriptor_schema","mesh_previous_stage_failure","mesh_serialized_channel_shape","mesh_stage_population","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
+SAFE={"mesh_authored_flag_history","mesh_actual_drift_history","mesh_authored_runtime_history","mesh_bundle_descriptor_schema","mesh_previous_stage_failure","mesh_serialized_channel_shape","mesh_stage_population","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def load(p):return json.loads(p.read_text())
 def stage_input(a):
-    layout_history();original_runtime_history();previous_mesh_stage_failure_gate();latest_mesh_history()
+    layout_history();original_runtime_history();previous_mesh_stage_failure_gate();latest_mesh_history();authored_flag_history()
     p=load(a.private/"meshes.json");spec=staged_mesh_rows(p)
     need(p["run_id"]==a.run_id,"mesh_bundle_stage")
     for r in p["rows"]:

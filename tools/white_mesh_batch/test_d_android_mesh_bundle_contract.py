@@ -1,5 +1,5 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate,latest_mesh_history
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history,authored_flag_receipt_gate
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor,layout_diagnosis
 from pathlib import Path
 import json
@@ -95,3 +95,10 @@ class MeshBundle(unittest.TestCase):
         _,r=compare_serialized(s,t,unused);self.assertFalse(r["low_nibble_only_hypothesis"])
     def test_latest_actual_mesh_histories(self):
         latest_mesh_history()
+
+    def test_authored_flag_history_not_original_admission(self):
+        authored_flag_history()
+        r=json.loads(Path("clients/WHITE_MESH/actual-47314854059.json").read_text())
+        for k,bad in (("bundle_uv_dimension",2),("bundle_readable",False),("editor_uv_dimension",18)):
+            x=copy.deepcopy(r);x["observation"]["flag_observations"][0][k]=bad
+            with self.assertRaisesRegex(ValueError,"mesh_authored_flag_history"):authored_flag_receipt_gate(x)

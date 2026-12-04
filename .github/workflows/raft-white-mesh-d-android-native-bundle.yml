@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D mesh-only channel and readability discriminator
+name: WHITE MESH WM01 D exact Mesh YAML readability and serialized drift discriminator
 on:
   workflow_dispatch:
   push:
@@ -96,7 +96,8 @@ jobs:
           bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
           bash -n tools/white_mesh_batch/wm01_mesh_private_editor.sh
           python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
-          python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,previous_mesh_stage_failure_gate,latest_mesh_history; layout_history(); original_runtime_history(); previous_mesh_stage_failure_gate(); latest_mesh_history()"
+          python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_export_readability -v
+          python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history; layout_history(); original_runtime_history(); previous_mesh_stage_failure_gate(); latest_mesh_history(); authored_flag_history()"
           python3 -B -c "from tools.white_mesh_batch.d_android_native_runtime import transport_history; transport_history()"
           python3 -B -c "from tools.white_mesh_batch.active_scene_five_materials import history; history()"
       - name: Require existing scoped Unity activation inputs before source or editor preparation

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "run": 47312002970,
+  "job": 144969428077,
+  "head": "1ba5d5ae5b7aa05794c40127fd063a9ccc5e0598",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15831591885,
+    "bytes": 8214,
+    "digest": "sha256:32f4bb390eeb81afb8f86f4b730da8e6ca92a2bfdb8b8e792cab622b7869d412"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "D_status": "OBSERVED_WM01_FIVE_MATERIAL_D_EXPORT",
+  "native_stage_status": "PREPARED_WM01_D_NATIVE_TRANSFER",
+  "stage": {
+    "status": "INCONCLUSIVE",
+    "phase": "mesh_stage_geometry",
+    "failure_type": "AttributeError",
+    "failure_reason": "private_failure",
+    "completed_meshes": 0,
+    "material_ordinal": 0,
+    "layout_observations": []
+  },
+  "source_audit": {
+    "mesh_identity_only_body_is_none": true,
+    "exact_exception_subcommand_observed": false
+  },
+  "limits": {
+    "new_original_geometry_result": false,
+    "original_bundle_built": false,
+    "original_runtime_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
