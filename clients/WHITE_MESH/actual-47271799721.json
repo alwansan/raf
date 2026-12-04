@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "run": 47271799721,
+  "job": 144835921939,
+  "head": "901fa3b387dacd1dae93a3ea5b58fc82caabd311",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15811793532,
+    "bytes": 945,
+    "digest": "sha256:820cb98ffff6b33ad7c18ceae38546c02602fb329c593add9d9f887b05ee1ed2"
+  },
+  "diagnostic": {
+    "XAPK": false,
+    "apk_present": false,
+    "build": {
+      "android_vulkan_only": true,
+      "apk_bytes": 0,
+      "apk_sha256": "",
+      "debuggable_requested": true,
+      "failure_category": "InvalidOperationException",
+      "linear": true,
+      "phase": "build",
+      "run_id": "47271799721-1",
+      "status": "INCONCLUSIVE",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [
+      "gradle_failure"
+    ],
+    "child_exit": 2,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47271799721-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not opened",
+  "emulator_step": "skipped",
+  "gradle_root_cause_verified": false
+}
