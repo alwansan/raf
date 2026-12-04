@@ -12,7 +12,7 @@ public static class MipImportValidation
     const string Priv = "/github/workspace/gt-mip-import-private";
     [Serializable] sealed class Row
     {
-        public int index,width,height,depth,mips,rawBytes;
+        public int index,width,height,depth,mips,rawBytes,rows,columns;
         public long fileId;
         public string guid,pngSha,metaSha,rawSha;
         public bool linear;
@@ -63,10 +63,18 @@ public static class MipImportValidation
             {
                 if(importer.textureShape==TextureImporterShape.Texture2DArray)r.importerArrayShapeMatches++;
                 // Read the serialized importer values after actual import. No changes to original settings.
-                var so=new SerializedObject(importer);
-                var rr=so.FindProperty("m_FlipbookRows");var cc=so.FindProperty("m_FlipbookColumns");
-                if(rr!=null&&cc!=null&&rr.intValue>0&&cc.intValue>0&&rr.intValue*cc.intValue==row.depth)
-                    r.importerGridMatches++;
+                int rows=0,cols=0;
+                var pr=typeof(TextureImporter).GetProperty("flipbookRows");var pc=typeof(TextureImporter).GetProperty("flipbookColumns");
+                if(pr!=null&&pc!=null&&pr.PropertyType==typeof(int)&&pc.PropertyType==typeof(int))
+                { rows=(int)pr.GetValue(importer,null);cols=(int)pc.GetValue(importer,null); }
+                else
+                {
+                    var so=new SerializedObject(importer);
+                    var rr=so.FindProperty("m_FlipbookRows")??so.FindProperty("flipbookRows");
+                    var cc=so.FindProperty("m_FlipbookColumns")??so.FindProperty("flipbookColumns");
+                    if(rr!=null&&cc!=null){rows=rr.intValue;cols=cc.intValue;}
+                }
+                if(rows==row.rows&&cols==row.columns)r.importerGridMatches++;
             }
             var obj=AssetDatabase.LoadAssetAtPath<Texture2DArray>(rel);
             if(obj==null)return;
@@ -150,7 +158,7 @@ public static class MipImportValidation
                 var x=cfg.arrays[i];
                 Need(x.index==i&&Regex.IsMatch(x.guid,@"^[0-9a-f]{32}$")&&x.fileId==18700000);
                 Need(x.width>0&&x.width<=16384&&x.height>0&&x.height<=16384&&x.depth>0&&x.depth<=2048&&x.mips>0&&x.mips<=15);
-                Need((long)x.width*x.height*x.depth<=16*1024*1024);
+                Need((long)x.width*x.height*x.depth<=16*1024*1024 && x.rows>0 && x.columns>0 && (long)x.rows*x.columns==x.depth);
                 int expected=0;
                 for(int j=0;j<x.mips;j++)expected=checked(expected+MipBytes(x.width,x.height,j)*x.depth);
                 Need(x.rawBytes==expected&&expected<=32*1024*1024);
