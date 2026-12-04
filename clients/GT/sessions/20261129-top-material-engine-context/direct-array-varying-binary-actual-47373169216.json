@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_VARYING_BINARY_WITNESS",
+  "actual_run": 47373169216,
+  "actual_job": 145181189718,
+  "actual_head": "dd3729c8f824fc3a63fd7b06e3b89967902d8b4a",
+  "artifact_id": 15860293492,
+  "conclusion": "success",
+  "source_free_controls_passed": 92,
+  "new_controls_passed": 9,
+  "observed": {
+    "XAPK": false,
+    "all_binary_pairs_verified": false,
+    "assetripper_used": false,
+    "authored_binary_calibration": true,
+    "binary_pair_states": {
+      "witness_unproven:source_pin_population": 401
+    },
+    "binary_witness_counts": {},
+    "device": false,
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "private_cleanup": true,
+    "private_program_prerequisites_regenerated": 450,
+    "production": false,
+    "same_export_rejoin": false,
+    "shader_binary_states": {
+      "binary_location_pairs_unproven": 5
+    },
+    "shaderlab_installed": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_VARYING_BINARY_WITNESS",
+    "unity": false,
+    "unity_varying_support_verified": false,
+    "weighted_array_slot_binary_states": {
+      "binary_location_pairs_unproven": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
