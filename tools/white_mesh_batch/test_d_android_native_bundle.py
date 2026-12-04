@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values,serialized_container,exact_module_manifest,INTEGRATED_MANIFEST
+from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values,serialized_container,exact_module_manifest,INTEGRATED_MANIFEST,observe_material
 class Contract(unittest.TestCase):
     def test_actual_five_draws(self):history()
     def test_only_proved_module_manifest_and_tamper(self):
@@ -58,3 +58,32 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):serialized_container(owner,tree,expected,{})
         tree["m_Container"][0]=row("wm01_shader",0,5)
         with self.assertRaises(ValueError):serialized_container(owner,tree,expected,{})
+
+    def test_material_observes_independent_failures(self):
+        from unittest.mock import patch
+        file=SimpleNamespace(objects={})
+        sh=SimpleNamespace(assets_file=file,path_id=-3)
+        texture=SimpleNamespace(assets_file=file,path_id=-5)
+        file.objects.update({-3:sh,-5:texture})
+        saved={"m_TexEnvs":[["_T",{"m_Texture":{"m_FileID":0,"m_PathID":-5},"m_Scale":{"x":1,"y":1},"m_Offset":{"x":0,"y":0}}]],"m_Colors":[],"m_Floats":[],"m_Ints":[]}
+        t={"m_Shader":{"m_FileID":0,"m_PathID":-3},"m_SavedProperties":saved,"m_ShaderKeywords":""}
+        obj=SimpleNamespace(assets_file=file,read_typetree=lambda:t)
+        spec={"saved_keywords":[],"slots":[{"name":"_T","label":"tex","is_null":False,"uv_bits":[1065353216,1065353216,0,0]}]}
+        original={"m_SavedProperties":{"m_Colors":[],"m_Floats":[],"m_Ints":[]}}
+        with patch("tools.white_mesh_batch.d_android_native_bundle.binding.adm.uv_bits",return_value=spec["slots"][0]["uv_bits"]):
+            good=observe_material(0,obj,spec,sh,{"tex":texture},lambda:original)
+            self.assertTrue(good["accepted"],good)
+            self.assertEqual(good["negative_local_texture_path_ids"],1)
+            t["m_Shader"]["m_PathID"]=99
+            spec["saved_keywords"]=["UNEXPECTED"]
+            saved["m_Floats"]=[["_F",1.0]]
+            bad=observe_material(1,obj,spec,sh,{"tex":texture},lambda:original)
+            self.assertFalse(bad["accepted"])
+            self.assertEqual(set(bad["errors"]),{"shader_pointer","keywords","numeric_compare"})
+            self.assertEqual(bad["nonnull"],1)
+            self.assertEqual(bad["uv_exact"],1)
+            self.assertNotIn("UNEXPECTED",str(bad))
+            saved["m_TexEnvs"][0][1]["m_Texture"]["m_PathID"]=-99
+            wrong=observe_material(2,obj,spec,sh,{"tex":texture},lambda:original)
+            self.assertFalse(wrong["accepted"])
+            self.assertEqual(wrong["pointer_mismatches"],1)

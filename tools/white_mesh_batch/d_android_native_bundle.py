@@ -15,7 +15,7 @@ PASS="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE"
 # The source-free A/B on Unity 2021.3.45f2 proved that this single
 # built-in module is needed to serialize Class142 and address rows.
 INTEGRATED_MANIFEST='{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
-SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"bundle_pointer_shape","bundle_pointer_component","bundle_uv_schema","bundle_texture_slots_schema","bundle_texture_slot_shape","bundle_texture_slot_identity","android_pack_actual_transfer_history","android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values"}
+SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"bundle_pointer_shape","bundle_pointer_component","bundle_uv_schema","bundle_texture_slots_schema","bundle_texture_slot_shape","bundle_texture_slot_identity","android_pack_actual_transfer_history","android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values","android_pack_material_checks"}
 
 def module_layout_history():
     r=old.load(Path("clients/WHITE_MESH/actual-47274262064.json"))
@@ -34,6 +34,8 @@ def exact_module_manifest(project):
 
 def history():
     module_layout_history()
+    r=old.load(Path("clients/WHITE_MESH/actual-47281892631.json"));o=r["observation"]
+    need(r["run"]==47281892631 and r["head"]=="5cfdc3e613e26175f54e1474350d16f390e84e49" and r["conclusion"]=="success" and r["authored_controls"]==3 and o["material_signed_parser_exact"] and o["authored_uv_exact"] and o["negative_container_object_path_ids"]==3 and o["material_shader_edges"]==o["material_texture_edges"]==1 and o["game_runtime"] is False,"android_pack_input")
     transfer.history()
     t=old.load(Path("clients/WHITE_MESH/actual-47258322532.json"));v=t["verify"];s=t["stage"];o=v["transfer_observation"];b=v["binding_observation"]
     need(t["run"]==47258322532 and t["job"]==144791202944 and t["head"]=="ad780bf12ef3e7ffd17dfb5bed2422d230a3b649" and t["conclusion"]=="success"
@@ -137,6 +139,56 @@ def local_pointer(owner,pp,target):
     fid,pid=pp
     return fid==0 and pid==target.path_id and owner.assets_file is target.assets_file and owner.assets_file.objects.get(pid) is target
 
+def observe_material(i,obj,m,sh,labels,original_loader):
+    """Collect independent bounded checks; aggregate failures never admit a row."""
+    row=dict(ordinal=i,accepted=False,errors={},nonnull=0,null=0,uv_exact=0)
+    def check(key,fn):
+        try:return True,fn()
+        except Exception as e:
+            row["errors"][key]={"type":type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","AssertionError","OverflowError","AttributeError","OSError","FileNotFoundError"} else "OtherError",
+                "reason":str(e) if str(e) in SAFE else "private_failure"}
+            return False,None
+    ok,t=check("typetree",obj.read_typetree)
+    if not ok:return row
+    def shader():
+        need(local_pointer(obj,signed_pptr(t["m_Shader"]),sh),"android_pack_shader_identity")
+    row["shader_pointer_exact"]=check("shader_pointer",shader)[0]
+    def keywords():
+        need(sorted(d.graph.keywords(t))==m["saved_keywords"],"android_pack_material_slots")
+    row["keywords_exact"]=check("keywords",keywords)[0]
+    ok_pre,pre=check("original_yaml_numeric_parse",lambda:numeric_values(original_loader(),exported=True))
+    ok_post,post=check("bundle_numeric_parse",lambda:numeric_values(t,exported=False))
+    if ok_pre and ok_post:
+        def numeric():
+            values={k:d.candidate.prior.compare_map(pre[k],post[k]) for k in pre}
+            row["numeric_containers"]=values
+            need(all(not(v["missing"] or v["unexpected"] or v["changed"]) for v in values.values()),"android_pack_material_values")
+        row["numeric_exact"]=check("numeric_compare",numeric)[0]
+    else:row["numeric_exact"]=False
+    ok_saved,saved=check("texture_slot_parse",lambda:bundle_texenvs(t["m_SavedProperties"]["m_TexEnvs"]))
+    def expected_slots():
+        slots={s["name"]:s for s in m["slots"]}
+        need(len(slots)==len(m["slots"]),"android_pack_material_slots")
+        return slots
+    ok_slots,slots=check("expected_slots",expected_slots)
+    if ok_saved and ok_slots:
+        row.update(saved_slots=len(saved),negative_local_texture_path_ids=sum(ptr[0]==0 and ptr[1]<0 for ptr,uv in saved.values()),
+            missing_slots=len(set(slots)-set(saved)),unexpected_slots=len(set(saved)-set(slots)))
+        row["slot_keys_exact"]=check("texture_slot_keys",lambda:need(set(saved)==set(slots),"android_pack_material_slots"))[0]
+        row.update(uv_mismatches=0,pointer_mismatches=0)
+        for name in sorted(set(saved)&set(slots)):
+            ptr,uv=saved[name];s=slots[name]
+            try:match_uv=binding.adm.uv_bits(uv)==s["uv_bits"]
+            except Exception:match_uv=False
+            if match_uv:row["uv_exact"]+=1
+            else:row["uv_mismatches"]+=1
+            try:match_ptr=ptr==(0,0) if s["is_null"] else local_pointer(obj,ptr,labels[s["label"]])
+            except Exception:match_ptr=False
+            if match_ptr:row["null" if s["is_null"] else "nonnull"]+=1
+            else:row["pointer_mismatches"]+=1
+        row["accepted"]=not row["errors"] and row["uv_exact"]==row["nonnull"]+row["null"]==len(slots)==len(saved)
+    return row
+
 def verify(a,out):
     history();cfg=old.load(a.private/"input.json");q=a.bundle_private/"integrated";p=old.load(q/"input.json")
     need(p["runId"]==cfg["run_id"]==a.run_id and len(p["files"])==18 and p["candidateSha"]==cfg["shader"]["sha256"],"android_pack_input")
@@ -171,29 +223,17 @@ def verify(a,out):
     need(all(x["geometry_exact"] for x in checks),"android_pack_texture_geometry")
     need(all(x["sampler_exact"] for x in checks),"android_pack_texture_sampler")
     need(all(x["all_compressed_mips_exact"] for x in checks),"android_pack_texture_payload")
-    out["phase"]="android_pack_material_refs";nonnull=null=0;rows=[]
+    out["phase"]="android_pack_material_refs"
+    rows=[]
     out["material_observations"]=rows
     for i,(obj,m) in enumerate(zip(materials,cfg["materials"],strict=True)):
-        row=dict(ordinal=i,checkpoint="typetree");rows.append(row)
-        t=obj.read_typetree();sp=t["m_Shader"]
-        row["checkpoint"]="shader_pointer";need(local_pointer(obj,signed_pptr(sp),sh),"android_pack_shader_identity");row["shader_pointer_exact"]=True
-        row["checkpoint"]="texture_slot_parse";saved=bundle_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);slots={s["name"]:s for s in m["slots"]}
-        row.update(saved_slots=len(saved),negative_local_texture_path_ids=sum(ptr[0]==0 and ptr[1]<0 for ptr,uv in saved.values()),missing_slots=len(set(slots)-set(saved)),unexpected_slots=len(set(saved)-set(slots)))
-        row["checkpoint"]="texture_slot_keys";need(set(saved)==set(slots),"android_pack_material_slots")
-        row["checkpoint"]="keywords";need(sorted(d.graph.keywords(t))==m["saved_keywords"],"android_pack_material_slots");row["keywords_exact"]=True
-        row["checkpoint"]="original_yaml_numeric_parse"
-        original=binding.clones.material_body(transfer.read(a.private/m["material"]["blob"],8*1024**2))[1]
-        pre=numeric_values(original,exported=True);row["checkpoint"]="bundle_numeric_parse";post=numeric_values(t,exported=False)
-        values={k:d.candidate.prior.compare_map(pre[k],post[k]) for k in pre}
-        row.update(checkpoint="numeric_compare",numeric_containers=values)
-        need(all(not (v["missing"] or v["unexpected"] or v["changed"]) for v in values.values()),"android_pack_material_values")
-        row.update(checkpoint="texture_pointer_uv",nonnull=0,null=0,uv_exact=0)
-        for name,(ptr,uv) in saved.items():
-            s=slots[name];need(binding.adm.uv_bits(uv)==s["uv_bits"],"android_pack_material_uv");row["uv_exact"]+=1
-            if s["is_null"]:need(ptr==(0,0),"android_pack_material_pointer");null+=1;row["null"]+=1
-            else:need(local_pointer(obj,ptr,labels[s["label"]]),"android_pack_material_pointer");nonnull+=1;row["nonnull"]+=1
-        row["checkpoint"]="complete"
-    out.update(material_observations=rows,native_slots_exact=nonnull,null_slots_exact=null)
+        rows.append(observe_material(i,obj,m,sh,labels,
+            lambda m=m:binding.clones.material_body(transfer.read(a.private/m["material"]["blob"],8*1024**2))[1]))
+    nonnull=sum(r["nonnull"] for r in rows);null=sum(r["null"] for r in rows)
+    out.update(native_slots_exact=nonnull,null_slots_exact=null,
+        material_rows_examined=len(rows),material_rows_exact=sum(r["accepted"] for r in rows),
+        material_uv_slots_exact=sum(r["uv_exact"] for r in rows))
+    need(len(rows)==5 and all(r["accepted"] for r in rows),"android_pack_material_checks")
     need((nonnull,null)==(29,16) and sum(x["mip_count"] for x in checks)==134 and sum(x["raw_bytes"] for x in checks)==17476520,"android_pack_material_slots")
     out.update(status=PASS,phase="complete",android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
 

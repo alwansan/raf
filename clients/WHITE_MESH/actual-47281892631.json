@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "run": 47281892631,
+  "job": 144869235822,
+  "head": "5cfdc3e613e26175f54e1474350d16f390e84e49",
+  "conclusion": "success",
+  "evidence": "official aggregate job log and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15815607969,
+    "bytes": 1046,
+    "digest": "sha256:14147cf1d65148b4c0c38226becf385ae21c0c6165050523d6f6c947e071e806"
+  },
+  "authored_controls": 3,
+  "observation": {
+    "address_matches": 5,
+    "authored_uv_exact": true,
+    "bundle_bytes": 8232,
+    "bundle_files": 1,
+    "container_rows": 5,
+    "direct_assetbundle_count": 1,
+    "direct_class_ids": {
+      "21": 1,
+      "28": 2,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "environment_assetbundle_count": 1,
+    "environment_class_ids": {
+      "21": 1,
+      "28": 2,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "exact_address_table_verified": true,
+    "game_runtime": false,
+    "local_typed_addresses": 5,
+    "manifest_preserved": true,
+    "material_probe": true,
+    "material_shader_edges": 1,
+    "material_signed_parser_exact": true,
+    "material_texture_edges": 1,
+    "module_mode": "assetbundle",
+    "negative_container_object_path_ids": 3,
+    "negative_shader_path_ids": 0,
+    "negative_texture_path_ids": 0,
+    "original_payload_exported": false,
+    "serialized_files": 1,
+    "source_assets_authored": true,
+    "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+    "unity_version": "2021.3.45f2",
+    "unityfs_header": true
+  }
+}

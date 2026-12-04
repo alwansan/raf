@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D actual Android native material bundle (assetbundle module A/B fix)
+name: WHITE MESH WM01 D actual Android native material bundle (signed material closure)
 on:
   workflow_dispatch:
   push:
