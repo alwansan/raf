@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_BC3_CONTEXT_LOOKUP_EXPLANATION_AND_ROUTE_LAYOUT_BOUNDARY",
+  "scope": "qa/android-emulator; independently reconciled official producer logs and authored fixture key enumeration; no new lab GPU execution",
+  "sources": [
+    {
+      "run": 47410892914,
+      "job": 145313781734,
+      "head": "45535a42069800ac85cabed76fe4ba1ecafcce1b",
+      "artifact": {
+        "id": 15880798818,
+        "digest": "sha256:80392b70c01f389773b9d85586e7928397bc58bcb6f30f3d5783d0d65c9d7878",
+        "size": 2454
+      },
+      "audit_blob": "eb4fa4a46a64b2901ab7b0f16baf6458fbeea522",
+      "prior_receipt_blob": "1305f8fa626a5d77770775283e24581a572e5608",
+      "prior_calibration_blob": "c9dd8b9614cd6b586615ee998e246cc6d2ed2585"
+    },
+    {
+      "run": 47410715681,
+      "job": 145313166912,
+      "head": "854ca14ebec371ebf166742ac3dce24089939ec6",
+      "artifact": {
+        "id": 15881474372,
+        "digest": "sha256:1ed2b33d56dc5196c0f4000ea6bb04805e7f476a7b6503921eed0be8b39b48cb",
+        "size": 2935
+      },
+      "receipt_blob": "cd2535e07722272c4ce121d0fba2a113bcccc355"
+    }
+  ],
+  "gt": {
+    "authored_channels": 8388608,
+    "authored_validation_channels": 4194304,
+    "lookup_keys_per_format": [
+      4096,
+      16384,
+      4096,
+      524288
+    ],
+    "original_arrays": 9,
+    "original_bytes": 72702656,
+    "source_samples": 20124,
+    "source_channels": 80496,
+    "lookup_matches": 80496,
+    "lookup_max_error": 0,
+    "residuals_explained": 11,
+    "prior_pillow_gate": false,
+    "prior_pillow_matched": 80485,
+    "prior_pillow_threshold": 0.006,
+    "context_threshold": 0.00001,
+    "lookup_threshold": 0.0005,
+    "original_receipt_exact_repeat": true,
+    "scope": "Same Unity Editor software Vulkan environment; lookup trained only on authored A, validated on authored B; zero observed error for original sample locations. Not cross-backend/device equivalence, full texel enumeration or original shader execution."
+  },
+  "authored_key_audit": {
+    "method": "Executed JavaScript enumeration of authored A/B block permutation, exact endpoint keys and selector counts from source; no pixel readback or decoder simulation.",
+    "contexts": [
+      {
+        "context": 0,
+        "samples": 524288,
+        "block_permutation_count": 65536,
+        "key_counts": [
+          4096,
+          16384,
+          4096,
+          524288
+        ],
+        "min_observations_per_key": [
+          128,
+          32,
+          128,
+          1
+        ],
+        "max_observations_per_key": [
+          128,
+          32,
+          128,
+          1
+        ],
+        "joint_selector_pairs": 8
+      },
+      {
+        "context": 1,
+        "samples": 524288,
+        "block_permutation_count": 65536,
+        "key_counts": [
+          4096,
+          16384,
+          4096,
+          524288
+        ],
+        "min_observations_per_key": [
+          128,
+          32,
+          128,
+          1
+        ],
+        "max_observations_per_key": [
+          128,
+          32,
+          128,
+          1
+        ],
+        "joint_selector_pairs": 8
+      }
+    ],
+    "total_joint_selector_pairs": 16,
+    "possible_joint_selector_pairs": 32,
+    "same_block_positions": 0,
+    "same_full_color_endpoint_context_for_same_alpha_pair": 0,
+    "distinct_full_color_endpoint_pairs_A": 65536,
+    "distinct_full_color_endpoint_pairs_B": 65536,
+    "full_color_endpoint_pair_intersection": 65536
+  },
+  "wm": {
+    "paired_keyword_sets": 524,
+    "orphan_only_sets": 387,
+    "conflicts": 0,
+    "strict_layout_serialized": false,
+    "layout_failure": "PrivateContractError",
+    "next_layout_isolation_run": 47412257790,
+    "next_run_status_at_observation": "in_progress",
+    "scope": "Unique projection is not authorization to collapse tier/bucket or select runtime keywords. No ShaderLab composition or draw."
+  },
+  "interpretation": "The previous 11 Pillow residuals are explained by the independently validated same-environment BC3 lookup without modifying source bytes or thresholds. Context A and B vary position and color/alpha associations but only 16/32 joint selector combinations; full RGB565 endpoint-pair cross product is not represented. Preserve original Pillow gate; distinguish backend-calibrated decode equivalence from portable pixel parity. Next original shader resource/CB execution and same ordered multi-material draw after layout admission.",
+  "checks": {
+    "gt_job_success": true,
+    "gt_head_exact": true,
+    "gt_digest": true,
+    "gt_controls": true,
+    "gt_source_geometry": true,
+    "original_receipt_reproduced": true,
+    "prior_calibration_retained": true,
+    "context_census": true,
+    "original_rows_exact": true,
+    "aggregate_reconciles": true,
+    "old_pillow_gate_preserved": true,
+    "authored_keys_reproduced": true,
+    "context_permutation_scope": true,
+    "wm_job_success": true,
+    "wm_head_exact": true,
+    "wm_digest": true,
+    "wm_receipt_and_controls": true,
+    "wm_unique_pairs_no_collapse": true,
+    "wm_layout_rejection_preserved": true,
+    "limits": true
+  },
+  "checks_passed": 20,
+  "checks_total": 20,
+  "artifact_zips_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
