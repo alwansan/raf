@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_BC3_CALIBRATION_CROSS_FORMAT_AND_COVERAGE_AUDIT",
+  "scope": "qa/android-emulator; official source-free Unity Vulkan result plus independently executed local CPU DDS decode and fixture coverage audit; no new lab GPU run",
+  "source": {
+    "run": 47409184841,
+    "job": 145307790821,
+    "head": "fdd7624a763d01a85d67213cdbc51ce23adc464f",
+    "artifact": {
+      "id": 15882630281,
+      "digest": "sha256:e39b01c05da6e5975630bd3eeb792420efada2a39cec6128099cd6f394ea8dc5",
+      "size": 2621
+    },
+    "source_blobs": {
+      "oracle": "2913c53f5cd92633790bcbab61aff8d1a85227df",
+      "editor": "5ab5cb4b482a505292d841098119b24d82e2ee1e",
+      "compute": "4ebb8122127b5137ab27764274bc83209573db73"
+    }
+  },
+  "prior_source": {
+    "run": 47407807521,
+    "receipt_blob": "1305f8fa626a5d77770775283e24581a572e5608",
+    "lab_evidence_blob": "6f0fb112d693a32e595494ab6f13d1fc57b64143",
+    "source_bytes_exact": true,
+    "strict_gpu_parity": false,
+    "rgb_mismatches": 8,
+    "alpha_mismatches": 3
+  },
+  "producer_formats": [
+    {
+      "format": 101,
+      "samples": 524288,
+      "channels": 2097152,
+      "rgb_failed_at_prior_tolerance": 0,
+      "alpha_failed_at_prior_tolerance": 271,
+      "rgb_max": 0.003921605792700067,
+      "alpha_max": 0.007843173251432523,
+      "rgb_endpoint": {
+        "channels": 786432,
+        "max_error": 7.362926712772833e-8,
+        "rms": 3.639827293740527e-8,
+        "within_0_0005": 786432,
+        "within_1e_5": 786432,
+        "within_prior_0_006": 786432
+      },
+      "alpha_endpoint": {
+        "channels": 131072,
+        "max_error": 7.433049820093629e-8,
+        "rms": 3.7702395786273017e-8,
+        "within_0_0005": 131072,
+        "within_1e_5": 131072,
+        "within_prior_0_006": 131072
+      },
+      "models": {
+        "alpha": [
+          {
+            "name": "floor",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 108740,
+            "validation_within_0_006": 130984,
+            "validation_max": 0.007843172550201394,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 393033,
+            "calibration_max": 0.007843173251432523
+          },
+          {
+            "name": "fraction",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 56528,
+            "validation_within_0_006": 131000,
+            "validation_max": 0.0062744948443244075,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 392910,
+            "calibration_max": 0.0062744948443244075
+          },
+          {
+            "name": "nearest",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 96488,
+            "validation_within_0_006": 131000,
+            "validation_max": 0.007843122295304816,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 392910,
+            "calibration_max": 0.007843122295304816
+          },
+          {
+            "name": "pillow",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 108740,
+            "validation_within_0_006": 130984,
+            "validation_max": 0.007843172550201394,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 393033,
+            "calibration_max": 0.007843173251432523
+          }
+        ],
+        "rgb": [
+          {
+            "name": "floor_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 214720,
+            "validation_within_0_006": 392832,
+            "validation_max": 0.007843173017688831,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1177536,
+            "calibration_max": 0.007843173017688831
+          },
+          {
+            "name": "floor_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 160640,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.005228793932721465,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.005228793932721465
+          },
+          {
+            "name": "floor_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 221056,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.003921642957949167,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.003921642957949167
+          },
+          {
+            "name": "nearest_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 300992,
+            "validation_within_0_006": 392896,
+            "validation_max": 0.007843132872207503,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179328,
+            "calibration_max": 0.007843133339694913
+          },
+          {
+            "name": "nearest_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 223680,
+            "validation_within_0_006": 389536,
+            "validation_max": 0.007843132872207503,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1171136,
+            "calibration_max": 0.007843133339694913
+          },
+          {
+            "name": "nearest_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 269856,
+            "validation_within_0_006": 389536,
+            "validation_max": 0.007843133310476938,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1171136,
+            "calibration_max": 0.007843133339694913
+          },
+          {
+            "name": "normalized_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 75392,
+            "validation_within_0_006": 391872,
+            "validation_max": 0.006578080756689919,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1177312,
+            "calibration_max": 0.006722663130078965
+          },
+          {
+            "name": "pillow",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 338816,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.003921605792700067,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.003921605792700067
+          },
+          {
+            "name": "replicate_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 338816,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.003921605792700067,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.003921605792700067
+          },
+          {
+            "name": "replicate_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 259840,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.005228749872033089,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.005228749872033089
+          },
+          {
+            "name": "replicate_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 302080,
+            "validation_within_0_006": 393216,
+            "validation_max": 0.003921568163615816,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1179648,
+            "calibration_max": 0.003921568163615816
+          }
+        ]
+      }
+    },
+    {
+      "format": 100,
+      "samples": 524288,
+      "channels": 2097152,
+      "rgb_failed_at_prior_tolerance": 30048,
+      "alpha_failed_at_prior_tolerance": 271,
+      "rgb_max": 0.009089882944463779,
+      "alpha_max": 0.007843173251432523,
+      "rgb_endpoint": {
+        "channels": 786432,
+        "max_error": 0.001194206977563228,
+        "rms": 0.0006504011700011022,
+        "within_0_0005": 368640,
+        "within_1e_5": 40960,
+        "within_prior_0_006": 786432
+      },
+      "alpha_endpoint": {
+        "channels": 131072,
+        "max_error": 7.433049820093629e-8,
+        "rms": 3.7702395786273017e-8,
+        "within_0_0005": 131072,
+        "within_1e_5": 131072,
+        "within_prior_0_006": 131072
+      },
+      "models": {
+        "alpha": [
+          {
+            "name": "floor",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 108740,
+            "validation_within_0_006": 130984,
+            "validation_max": 0.007843172550201394,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 393033,
+            "calibration_max": 0.007843173251432523
+          },
+          {
+            "name": "fraction",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 56528,
+            "validation_within_0_006": 131000,
+            "validation_max": 0.0062744948443244075,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 392910,
+            "calibration_max": 0.0062744948443244075
+          },
+          {
+            "name": "nearest",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 96488,
+            "validation_within_0_006": 131000,
+            "validation_max": 0.007843122295304816,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 392910,
+            "calibration_max": 0.007843122295304816
+          },
+          {
+            "name": "pillow",
+            "validation_channels": 131072,
+            "validation_within_0_0005": 108740,
+            "validation_within_0_006": 130984,
+            "validation_max": 0.007843172550201394,
+            "calibration_channels": 393216,
+            "calibration_within_0_006": 393033,
+            "calibration_max": 0.007843173251432523
+          }
+        ],
+        "rgb": [
+          {
+            "name": "floor_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 117280,
+            "validation_within_0_006": 363104,
+            "validation_max": 0.00940045917829857,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1092064,
+            "calibration_max": 0.00940045917829857
+          },
+          {
+            "name": "floor_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 110784,
+            "validation_within_0_006": 366528,
+            "validation_max": 0.01018834688934156,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1108096,
+            "calibration_max": 0.010327344279975725
+          },
+          {
+            "name": "floor_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 117600,
+            "validation_within_0_006": 363680,
+            "validation_max": 0.009089882944463779,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1095808,
+            "calibration_max": 0.009089882944463779
+          },
+          {
+            "name": "nearest_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 134048,
+            "validation_within_0_006": 380160,
+            "validation_max": 0.009089882944463779,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1150304,
+            "calibration_max": 0.009089882944463779
+          },
+          {
+            "name": "nearest_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 119712,
+            "validation_within_0_006": 377216,
+            "validation_max": 0.01018834688934156,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1138560,
+            "calibration_max": 0.010549422790207097
+          },
+          {
+            "name": "nearest_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 120864,
+            "validation_within_0_006": 372768,
+            "validation_max": 0.011657108108917236,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1115616,
+            "calibration_max": 0.0125385063819492
+          },
+          {
+            "name": "normalized_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 120032,
+            "validation_within_0_006": 385376,
+            "validation_max": 0.01068862419838712,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1163616,
+            "calibration_max": 0.011316178523834375
+          },
+          {
+            "name": "pillow",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 152928,
+            "validation_within_0_006": 383104,
+            "validation_max": 0.009089882944463779,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1159712,
+            "calibration_max": 0.009089882944463779
+          },
+          {
+            "name": "replicate_floor",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 152928,
+            "validation_within_0_006": 383104,
+            "validation_max": 0.009089882944463779,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1159712,
+            "calibration_max": 0.009089882944463779
+          },
+          {
+            "name": "replicate_fraction",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 139136,
+            "validation_within_0_006": 379840,
+            "validation_max": 0.01018834688934156,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1143296,
+            "calibration_max": 0.010327344279975725
+          },
+          {
+            "name": "replicate_nearest",
+            "validation_channels": 393216,
+            "validation_within_0_0005": 137280,
+            "validation_within_0_006": 374144,
+            "validation_max": 0.009089882944463779,
+            "calibration_channels": 1179648,
+            "calibration_within_0_006": 1115488,
+            "calibration_max": 0.009089882944463779
+          }
+        ]
+      }
+    }
+  ],
+  "predeclared_model_admission": [
+    {
+      "format": 101,
+      "all_heldout_at_strict": {
+        "alpha": [],
+        "rgb": []
+      },
+      "all_heldout_at_prior": {
+        "alpha": [],
+        "rgb": [
+          "floor_fraction",
+          "floor_nearest",
+          "pillow",
+          "replicate_floor",
+          "replicate_fraction",
+          "replicate_nearest"
+        ]
+      }
+    },
+    {
+      "format": 100,
+      "all_heldout_at_strict": {
+        "alpha": [],
+        "rgb": []
+      },
+      "all_heldout_at_prior": {
+        "alpha": [],
+        "rgb": []
+      }
+    }
+  ],
+  "independent_cpu": {
+    "pillow_version": "12.3.0",
+    "actual_cpu_dds_decoded_in_current_session": true,
+    "alpha_selector_observations": 524288,
+    "alpha_floor_histogram": {
+      "0": 524288
+    },
+    "alpha_nearest_histogram": {
+      "0": 387602,
+      "-1": 136686
+    },
+    "alpha_max_rational_normalized_error": 0.003361344537815142,
+    "rgb_selector_channel_observations": 1572864,
+    "rgb_replication_floor_histogram": {
+      "0": 1572864
+    },
+    "partition_blocks": {
+      "calibration": 49152,
+      "validation": 16384
+    },
+    "per_channel_pair_coverage": {
+      "red": {
+        "all": 1024,
+        "calibration": 768,
+        "validation": 256,
+        "intersection": 0
+      },
+      "green": {
+        "all": 4096,
+        "calibration": 3072,
+        "validation": 1024,
+        "intersection": 0
+      },
+      "blue": {
+        "all": 1024,
+        "calibration": 1024,
+        "validation": 1024,
+        "intersection": 1024
+      }
+    },
+    "observed_joint_selector_combinations": 8,
+    "possible_joint_selector_combinations": 32
+  },
+  "interpretation": [
+    "Authored BC3 GPU decode itself reproduces differences exceeding .006 versus Pillow, including 271 alpha channels per format and 30048 sRGB RGB channels. Identical alpha aggregate statistics are not proof of per-coordinate equality. A simple floor-versus-nearest CPU explanation is insufficient; actual original residuals remain unclassified.",
+    "sRGB endpoints already show small error versus ideal EOTF, although all endpoint channels remain within .006. Do not combine or assign numerical causes without paired private observations.",
+    "Validation split is deterministic a=b mod4: red and green component pair sets are disjoint, blue pair sets overlap entirely. Each selector appears, but alpha and RGB selectors are coupled j mod8 / j mod4; only 8 of 32 joint combinations. Full cross-product and cross-channel independence are not implied. This does not invalidate current per-component coverage.",
+    "Next collect private failing-block residuals, compare the same authored and private block under UNorm/sRGB with matched positions, independent uncompressed reference and backend. Add separately varied selector combinations and a blue held-out pair split if needed. Preserve original strict threshold and no production changes."
+  ],
+  "checks": {
+    "job_completed": true,
+    "exact_head": true,
+    "artifact_digest": true,
+    "authored_controls": true,
+    "source_free_scope": true,
+    "all_channels_reconcile": true,
+    "all_partition_totals": true,
+    "cpu_pillow_model_reconciles": true,
+    "previous_cpu_values_reproduced": true,
+    "alpha_cross_format_summary_equal": true,
+    "rgb_format_difference": true,
+    "endpoint_difference": true,
+    "no_exact_candidate": true,
+    "prior_source_not_reclassified": true,
+    "partition_limits": true,
+    "scope_retained": true
+  },
+  "checks_passed": 16,
+  "checks_total": 16,
+  "artifact_zip_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
