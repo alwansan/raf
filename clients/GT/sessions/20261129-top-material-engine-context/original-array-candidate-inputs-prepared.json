@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+  "prior_actual_run": 47412687978,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-draw-input-census-actual-47412687978.json",
+  "source_blob": "abeeb19c0dc284018c34eb2d1c2a0153673044f5",
+  "workflow_blob": "c11b9ca1b2a52fce939296ad93d5c9157357861c",
+  "scope": "Rejoin exact 825 typed renderer slots, 180 Mesh identities, 19 source materials. Classify single-stream uncompressed triangle geometry and source material texture dependency BC1/BC3/array exact extents; require source exact paired diagnostic keyword projection without assuming actual engine selection. Choose at most one deterministic mesh/material representative per source shader with 3GiB provider and 256MiB unique payload budget. Acquire only exact manifest-referenced providers, re-read typed original records, authenticate full provider and ranges, verify inline pins, index bounds and mip extents. Source-only proof; no runtime vertex upload, shader draw, lighting parity or Android device. Report excluded descriptors and selected/verified groups, including zero if none eligible. Private input cleanup, no original bytes or identifiers published.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

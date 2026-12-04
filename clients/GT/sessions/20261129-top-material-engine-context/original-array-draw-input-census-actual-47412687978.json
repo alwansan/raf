@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_DRAW_INPUT_CENSUS",
+  "actual_run": 47412687978,
+  "actual_job": 145320132724,
+  "actual_head": "38f0a534dc3d300e40db396e261d21eadf82f943",
+  "artifact_id": 15881044043,
+  "conclusion": "success",
+  "source_free_controls_passed": 60,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "material_keyword_states": {
+      "invalid_keyword_occurrences": 23,
+      "serialized_valid": 24
+    },
+    "material_pass_candidate_counts": {
+      "compatible_orphan_candidates": 224,
+      "compatible_paired_candidates": 1028,
+      "compatible_paired_multiple": 96,
+      "compatible_total_multiple": 96,
+      "exact_paired_keyword_set": 24,
+      "material_keywords_in_shader_universe": 0,
+      "material_keywords_outside_shader_universe": 0,
+      "material_passes": 96,
+      "no_exact_keyword_set": 72,
+      "passes_with_nonmaterial_required_candidates": 96,
+      "passes_with_saved_keywords_outside_pass": 0
+    },
+    "material_property_counts": {
+      "array_edges": 28,
+      "color_declared_type_exact": 110,
+      "color_saved": 156,
+      "color_undeclared": 46,
+      "float_declared_type_exact": 488,
+      "float_declared_type_unproved": 1,
+      "float_saved": 922,
+      "float_undeclared": 433,
+      "tex_declared_type_exact": 160,
+      "tex_saved": 160,
+      "tex_target_Texture2D": 64,
+      "tex_target_Texture2DArray": 28,
+      "tex_target_null": 68,
+      "tex_uv_exact": 160
+    },
+    "mesh_counts": {
+      "distinct_exact_submesh_materials": 19,
+      "distinct_renderer_materials": 19,
+      "distinct_typed_meshes": 180,
+      "exact_material_submesh_count_renderers": 825,
+      "exact_material_submesh_count_slots": 825,
+      "mesh_submesh_tables_verified": 180,
+      "submeshes": 180
+    },
+    "original_engine_keyword_route_verified": false,
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "private_cleanup": true,
+    "production": false,
+    "renderer_counts": {
+      "mesh_filter_unique": 866,
+      "mesh_filters_scanned": 176345,
+      "null_or_unresolved_mesh_renderers": 41,
+      "null_or_unresolved_mesh_slots": 41,
+      "renderer_objects_scanned": 184954,
+      "renderer_without_material_list": 5907,
+      "selected_enabled": 866,
+      "selected_mesh_renderer": 866,
+      "selected_renderers": 866,
+      "selected_slots": 866,
+      "typed_mesh_renderers": 825,
+      "typed_mesh_slots": 825
+    },
+    "source_scope": {
+      "array_edges": 28,
+      "arrays": 9,
+      "materials": 24,
+      "passes": 20,
+      "shaders": 5
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_ARRAY_DRAW_INPUT_CENSUS"
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
