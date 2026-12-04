@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_STREAMING_SOURCE_CHAINS",
+  "prior_actual_run": 47305714507,
+  "prior_over_cap_targets": 283,
+  "prior_over_cap_slots": 559,
+  "tool_commit": "bc460d10c13e4decfe1d05a87931ebdca41ff552",
+  "tool_blob": "bb91c70b88555548d8af8c3e4f2c452be8114777",
+  "workflow_commit": "f9ef47aafce5fb260961a6705fcff3575e3aed7f",
+  "workflow_blob": "684fe181ad4f777214ff78a09b985a99bfa42f39",
+  "actual_run": 47307240128,
+  "observed_status": "queued",
+  "planned_new_controls": 9,
+  "planned_retained_controls": 16,
+  "legacy_provider_cap_bytes": 268435456,
+  "streaming_provider_cap_bytes": 2147483648,
+  "allowed_existing_texture_provider_sizes": [
+    95361248,
+    538497440,
+    1779131136
+  ],
+  "payload_cap_bytes": 33554432,
+  "batch_capture_cap_bytes": 134217728,
+  "maximum_batch_targets": 32,
+  "maximum_decode_pixels_per_top_mip": 16777216,
+  "stream_chunk_bytes": 2097152,
+  "scope": "New separate streaming-only lane requires exact current prestage plan, pinned manifest and same-instance missing PPtr/typed source joins, previous descriptor first-failure partition. No additional provider acquisition beyond existing export prestage. Whole-provider SHA256 checked during same sequential range read, only bounded selected ranges held. Prioritize largest consumer coverage, decode full BC chain, rehash owners and missing set. No legacy cap/guard change, no actual asset install or B46 admission; four other classes remain separate. Total process RSS is not asserted; cap is for captured payloads and per-decode dimensions.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
