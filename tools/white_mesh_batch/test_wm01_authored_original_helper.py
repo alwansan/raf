@@ -1,7 +1,7 @@
 import unittest,tempfile,json
 from pathlib import Path
 from tools.white_mesh_batch.d_android_mesh_raster_contract import SIZE,FRAMES,CLEAR,ORDINALS,sha
-from tools.white_mesh_batch.wm01_authored_original_helper import COLORS,SYNTHETIC_MESH_SHA,observe,color_observation
+from tools.white_mesh_batch.wm01_authored_original_helper import COLORS,SYNTHETIC_MESH_SHA,observe,color_observation,expected_texture_route,texture_route_exact
 from tools.white_mesh_batch.wm01_transport_control import fixture
 def authored():
     blank=bytes(CLEAR)*(SIZE*SIZE)
@@ -17,7 +17,7 @@ def authored():
             for k in FRAMES:
                 b=draw if k in ("draw","repeat") else blank
                 captures[i,v,k]=b;view["frames"].append(dict(label=k,bytes=len(b),sha256=sha(b)))
-    return dict(transport_control=True,run_id=run,bundle_sha256=ms,input_sha256=ins,authored_original_helper_json=json.dumps(q)),captures
+    return dict(transport_control=True,run_id=run,bundle_sha256=ms,input_sha256=ins,authored_original_helper_json=json.dumps(q),authored_original_texture_route_json=json.dumps(expected_texture_route())),captures
 class AuthoredOriginalHelper(unittest.TestCase):
     def test_opt_in_flag(self):
         self.assertNotIn("authored_original_helper",json.loads(fixture("123-1")[1]))
@@ -35,3 +35,11 @@ class AuthoredOriginalHelper(unittest.TestCase):
     def test_wrong_color_is_not_admitted(self):
         _,c=authored();c[0,0,"draw"]=c[1,0,"draw"]
         self.assertFalse(color_observation(c)[0]["color_exact"])
+
+    def test_texture_route_requires_exact_native_format_uv_and_post_binding(self):
+        r,_=authored()
+        self.assertTrue(texture_route_exact(r))
+        for k,v in (("format",12),("offset_bits",[0,0]),("post_exact",False),("raw_sha256","0"*64)):
+            q=expected_texture_route();q["rows"][1][k]=v
+            r["authored_original_texture_route_json"]=json.dumps(q)
+            self.assertFalse(texture_route_exact(r))

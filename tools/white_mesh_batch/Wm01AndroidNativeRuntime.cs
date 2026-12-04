@@ -27,7 +27,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  }
  [Serializable] public class MatRow {public int ordinal,nonnull,declared_texture_slots,runtime_pointer_uv_exact;public bool shader_identity,keywords_exact;}
  [Serializable] public class Receipt {
-   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,raster_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json,authored_original_helper_json;
+   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,raster_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json,authored_original_helper_json,authored_original_texture_route_json;
    public bool android_player,linear,compute_supported,shader_supported,bc1_supported,bc3_supported,transport_control;public int shader_passes,shader_properties,transport_bytes;
    public List<TextureRow> textures=new List<TextureRow>(),calibration=new List<TextureRow>();public List<MatRow> materials=new List<MatRow>();
  }

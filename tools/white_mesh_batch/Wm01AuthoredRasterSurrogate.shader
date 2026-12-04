@@ -1,6 +1,6 @@
 Shader "WM01/AuthoredRasterSurrogate" {
  Properties {
-  _DiagnosticColor ("Diagnostic binary color", Vector) = (1,1,1,1)
+  _MainTex ("Authored native blocks", 2D) = "white" {}
   _Pad0 ("Unused 0", Float) = 0
   _Pad1 ("Unused 1", Float) = 0
   _Pad2 ("Unused 2", Float) = 0
@@ -21,9 +21,12 @@ Shader "WM01/AuthoredRasterSurrogate" {
   Tags { "RenderType"="Opaque" "Queue"="Geometry" }
   CGINCLUDE
   #include "UnityCG.cginc"
-  float4 _DiagnosticColor;
-  float4 vert(float4 vertex:POSITION):SV_POSITION { return UnityObjectToClipPos(vertex); }
-  fixed4 frag():SV_Target { return _DiagnosticColor; }
+  sampler2D _MainTex;
+  float4 _MainTex_ST;
+  struct App { float4 vertex:POSITION; float2 uv:TEXCOORD0; };
+  struct Varying { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; };
+  Varying vert(App v) { Varying o; o.pos=UnityObjectToClipPos(v.vertex); o.uv=TRANSFORM_TEX(v.uv,_MainTex); return o; }
+  fixed4 frag(Varying i):SV_Target { return tex2D(_MainTex,i.uv); }
   ENDCG
   Pass {
    Name "CONTROL0"

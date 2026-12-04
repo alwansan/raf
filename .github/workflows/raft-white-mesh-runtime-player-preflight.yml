@@ -1,4 +1,4 @@
-name: WHITE MESH exercise exact original raster helper on authored colored cubes
+name: WHITE MESH authored native BC1 BC3 texture sampling through exact raster helper
 on:
   push:
     branches: [experiment/white-mesh-batch]

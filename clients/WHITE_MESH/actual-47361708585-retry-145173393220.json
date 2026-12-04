@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "run": 47361708585,
+  "job": 145173393220,
+  "conclusion": "failure",
+  "failed_step": 2,
+  "observation": {
+    "http_status": 522,
+    "feed_reachable": false,
+    "public_tool_build": false,
+    "original_assets_acquired": false,
+    "original_raster_executed": false
+  }
+}
