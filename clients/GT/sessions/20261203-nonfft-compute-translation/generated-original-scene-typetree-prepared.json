@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_GENERATED_ORIGINAL_SCENE_TYPETREE_CENSUS",
+  "base_head": "62d1306eb9c18c26fae13eff1426bdb8a9d6544e",
+  "prior_actual_run": 47257437381,
+  "workflow": ".github/workflows/raft-gt-full-generated-scene-typetree.yml",
+  "workflow_blob": "013600ff235aed9006160f7d28ecbf62db381ad8",
+  "planned_repo_pins": 84,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 131,
+  "external_generator": {
+    "version": "0.0.10",
+    "wheel_sha256": "c61b3986d49ccd69d62e5147795d1e82c1f6582cfdd3df169f95dd00cd605219",
+    "publisher_commit": "df79bd6a786d4ba52ed4a7b3d40047ecf578256b",
+    "known_header_alignment_issue": "https://github.com/K0lb3/UnityPy/issues/388",
+    "source_refs": [
+      "https://github.com/K0lb3/UnityPy/blob/417d595/UnityPy/files/ObjectReader.py",
+      "https://github.com/UnityPy-Org/TypeTreeGeneratorAPI/blob/df79bd6a786d4ba52ed4a7b3d40047ecf578256b/bindings/python/TypeTreeGeneratorAPI/TypeTreeGenerator.py"
+    ]
+  },
+  "scope": "Replay exact source consumer header and opaque field result. Generate exact class layout from SHA-authenticated managed providers with pinned AssetsTools backend. Substitute only validated player class-database header, use private direct typed field PPtr and full read consumption plus exact in-memory byte roundtrip; no source writes, no guessed offsets, no runtime execution. Private diagnostic log scrubbed; safe aggregate only.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
