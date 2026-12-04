@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_DEFERRED_SHADER_TRANSLATION_PARAMETER_OWNERSHIP_BOUNDARY",
+  "scope": "qa/android-emulator; official aggregate log/API checks and source-free CPU countermodel; no new GPU run",
+  "sources": [
+    {
+      "run": 47405454454,
+      "job": 145294687457,
+      "head": "dc5ef1804070c0cee563565cb887cdf647265935",
+      "artifact": {
+        "id": 15877463937,
+        "digest": "sha256:8992e921e53aabe24e64e223b2343191d6dea89d00cb91c7c2901d045cca8a60",
+        "size": 1857
+      },
+      "marker": "WM01_INDEPENDENT_SOURCE_COHORT",
+      "tests": 41,
+      "checks": {
+        "job_completed_success": true,
+        "commit_scoped_run_and_exact_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47403704458,
+      "job": 145288589178,
+      "head": "c25344bd6754dcaac7df02428642aa5c1c887d6f",
+      "artifact": {
+        "id": 15879670686,
+        "digest": "sha256:b3477d505155a134ab68312e5a3aa21e30bf85836ee04244bf228b184502a8ed",
+        "size": 2085
+      },
+      "marker": "WM01_INDEPENDENT_SOURCE_COHORT",
+      "tests": 37,
+      "checks": {
+        "job_completed_success": true,
+        "commit_scoped_run_and_exact_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47404026833,
+      "job": 145289690732,
+      "head": "5444521bdf6eee352d7b6c4330bcb4ce94df22b9",
+      "artifact": {
+        "id": 15877998782,
+        "digest": "sha256:4c943000be91c47d366b0408cd8d03d5df36942d17ffe4388cd4ce8d1bc0a516",
+        "size": 1408
+      },
+      "marker": "GT_ORIGINAL_ARRAY_MATERIAL_PROPERTY_GPU",
+      "tests": 161,
+      "checks": {
+        "job_completed_success": true,
+        "commit_scoped_run_and_exact_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_blobs": {
+    "wm_translation": "186f924a0f9a26b114bfa8f649e2ae857b442f87",
+    "prior_payload_receipt": "9f4d97150a8196225156a95f51744202bfdfd628",
+    "gt_audit": "e8bc22a0b162a47248391cbb3a141f8c9318d824"
+  },
+  "wm": {
+    "distinct_source_codes": {
+      "vertex": 68,
+      "fragment": 593,
+      "total": 661
+    },
+    "stage_occurrences": {
+      "vertex": 708,
+      "fragment": 727,
+      "total": 1435
+    },
+    "distinct_parameter_indices": 381,
+    "pass_counts": [
+      [
+        80,
+        112,
+        72
+      ],
+      [
+        156,
+        0,
+        13
+      ],
+      [
+        32,
+        0,
+        0
+      ],
+      [
+        80,
+        16,
+        72
+      ],
+      [
+        40,
+        56,
+        36
+      ],
+      [
+        120,
+        0,
+        10
+      ],
+      [
+        16,
+        0,
+        0
+      ]
+    ],
+    "source_code_bytes": 2546680,
+    "prior_extra_texture_mips": 57,
+    "prior_extra_texture_bytes": 9786816,
+    "extra_texture_reacquired_this_run": false,
+    "scope": "Exact stage identity and roundtrip validity only. Code deduplication keys stage+SHA; parameter index ownership per exact route must be retained independently. No unique code-to-parameter mapping can be inferred from totals. No actual parameter swaps or errors inferred."
+  },
+  "authored_countermodel": {
+    "routes": 6,
+    "code_ids": 4,
+    "parameter_ids": 4,
+    "unique_route_parameter_assignments": 180,
+    "coarse_counts_preserved": 180,
+    "exact_route_assignment": 1,
+    "wrong_route_assignments": 179,
+    "wrong_code_parameter_multisets": 179,
+    "scope": "Synthetic assignments, not original shader parameter graph"
+  },
+  "gt": {
+    "source_scope": {
+      "arrays": 9,
+      "edges": 28,
+      "materials": 24,
+      "shaders": 5
+    },
+    "draws": 168,
+    "matched_channels": 672,
+    "changed_channels": 224,
+    "restored_channels": 224,
+    "scope": "Exact source property joins and synthetic object binding/independent probe draw, not original shader math or native texel/descriptor binding."
+  },
+  "checks": {
+    "prior_payload_receipt_exact": true,
+    "same_graph_across_runs": true,
+    "all_7_passes_match": true,
+    "paired_and_orphan_totals": true,
+    "translation_counts_exact": true,
+    "parameter_index_scope": true,
+    "stage_identity_and_limits": true,
+    "prior_payload_only": true,
+    "gt_exact_scope": true,
+    "gt_all_28_edge_rows": true,
+    "gt_aggregate_exact": true,
+    "gt_not_original_arithmetic": true,
+    "all_limits": true,
+    "synthetic_parameter_ownership_discriminator": true
+  },
+  "checks_passed": 26,
+  "checks_total": 26,
+  "artifact_zips_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "original_game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
