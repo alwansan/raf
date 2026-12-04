@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_BC3_DECODE_CALIBRATION",
+  "prior_actual_run": 47407807521,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-gpu-readback-actual-47407807521.json",
+  "oracle_blob": "2913c53f5cd92633790bcbab61aff8d1a85227df",
+  "editor_blob": "5ab5cb4b482a505292d841098119b24d82e2ee1e",
+  "compute_blob": "4ebb8122127b5137ab27764274bc83209573db73",
+  "workflow_blob": "1714853a0f0d7118b096d7bc329baf6c99374b4b",
+  "planned_alpha_endpoint_pairs": 65536,
+  "planned_color_endpoint_pairs": {
+    "r": 1024,
+    "g": 4096,
+    "b": 1024
+  },
+  "planned_samples_per_format": 524288,
+  "planned_channels_both_formats": 4194304,
+  "source_free": true,
+  "scope": "Exhaustive ordered alpha endpoint pairs, all 8 alpha and 4 color selectors and all per-channel 565 endpoint pairs. Same synthetic bytes both UNorm/sRGB, GPU Load, exact byte readback; independent predeclared bit-replication/normalized floor/nearest/fractional endpoint and interpolation models versus Pillow DDS and IEC sRGB transform, disjoint deterministic partitions, strict thresholds 1e-5/0.0005 and retained prior 0.006 reporting. No model fitted to original residuals or source reclassification. No original source acquisition or payload, production/device/XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
