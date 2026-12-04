@@ -26,6 +26,14 @@ def authored_raster_gate(r):
 def raster_history():
     loaded_gpu_history()
     authored_raster_gate(json.loads(Path("clients/WHITE_MESH/actual-47328961442.json").read_text()))
+    binary_raster_gate(json.loads(Path("clients/WHITE_MESH/actual-47334801340.json").read_text()))
+def binary_raster_gate(r):
+    o,b,g=r["observation"],r["build"],r["guest"]
+    need(r["run"]==47334801340 and r["job"]==145047344500 and r["head"]=="d0a873d4e26637de366b092d995846929667e19d" and r["conclusion"]=="success" and r["artifact"]["id"]==15840118324 and r["authored_controls"]==17
+        and all(o[k] is True for k in ("authored_raster_private_bytes_exact","authored_loaded_draw_exact","authored_draw_receipt_complete","authored_loaded_bundle_gpu_mesh_exact","authored_loaded_bundle_sha_exact","gpu_mesh_control_complete"))
+        and strict_equal(o["authored_raster_frames_exact"],5) and o["authored_raster_payload_exported"] is False and o["original_assets_loaded"] is False and o["original_renderer_draw_verified"] is False and o["game_runtime"] is False and o["XAPK"] is False
+        and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+        and b["child_exit"]==0 and b["build"]["apk_sha256"]==g["apk_sha256"] and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0,"mesh_raster_binary_history")
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def measure(clear,draw):

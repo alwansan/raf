@@ -6,6 +6,7 @@ from pathlib import Path
 from tools.white_mesh_batch import d_android_native_runtime as native
 from tools.white_mesh_batch import d_android_mesh_runtime as mesh
 from tools.white_mesh_batch import d_android_mesh_gpu_contract as gpu
+from tools.white_mesh_batch import d_android_mesh_raster_contract as raster
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history
 from tools.white_mesh_batch.d_draw_slot_contract import need
 PRE="PREPARED_WM01_ANDROID_DUAL_BUNDLE_READBACK"
@@ -42,6 +43,10 @@ def inputs(a):
         request=gpu.gpu_request(stage,native.sha_file(a.mesh_stage),load(a.mesh_pack_receipt),plan,native.sha_file(a.gpu_plan),a.run_id,mesh_sha,mat_sha)
         stage=plan
     else:request=mesh_request(stage,native.sha_file(a.mesh_stage),load(a.mesh_pack_receipt),a.run_id,mesh_sha,mat_sha)
+    if getattr(a,"raster_probe",False):
+        need(request.get("mesh_gpu_probe") is True,"mesh_raster_joint_gate")
+        raster.raster_history()
+        request["mesh_raster_probe"]=True
     return cfg,stage,mat_sha,mesh_sha,request,native.exact_runtime_input(cfg,a.run_id,mat_sha,request)
 def stage_files(a):
     cfg,stage,ms,xs,request,data=inputs(a)
@@ -61,17 +66,27 @@ def verify_files(a):
         try:q=json.loads(r.get("mesh_receipt_json") or "{}")
         except (TypeError,ValueError):q={}
         a.mesh_partial=gpu.partial_observation(stage,a.run_id,ms,xs,native.bundle.digest(data),q)
-    return verify_receipts(cfg,stage,a.run_id,ms,xs,request,data,r,guest,build)
+    joint=verify_receipts(cfg,stage,a.run_id,ms,xs,request,data,r,guest,build)
+    if request.get("mesh_raster_probe") is True:
+        a.joint=joint
+        need(type(r.get("raster_receipt_json")) is str and bool(r["raster_receipt_json"]),"mesh_raster_receipt")
+        need(guest.get("raster_private_capture_pulled") is True,"mesh_raster_capture_file")
+        q=json.loads(r["raster_receipt_json"])
+        observed=raster.verify_capture_file(joint,a.run_id,ms,xs,native.bundle.digest(data),q,a.private/"raster-captures.rgba")
+        return dict(status="OBSERVED_WM01_ANDROID_JOINT_ISOLATED_RASTER",joint=joint,raster=observed,game_runtime=False,renderer_draw_verified=False,physical_phone=False,XAPK=False,original_payload_exported=False)
+    need(not r.get("raster_receipt_json"),"mesh_raster_receipt")
+    return joint
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
     for k in ("config","bundle","mesh-bundle","mesh-stage","pack-receipt","mesh-pack-receipt","private","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--build-receipt",type=Path);p.add_argument("--gpu-plan",type=Path);a=p.parse_args()
-    safe=native.SAFE_RUNTIME|{"mesh_gpu_commitment","mesh_gpu_plan","mesh_gpu_readback","mesh_gpu_geometry_drift","mesh_gpu_environment","mesh_gpu_population","mesh_gpu_incomplete","mesh_loaded_gpu_history","mesh_dual_bundle_commitment","mesh_runtime_population","mesh_runtime_commitment","mesh_runtime_environment","mesh_runtime_identity","mesh_runtime_descriptor_drift","mesh_runtime_incomplete"}
+    p.add_argument("--build-receipt",type=Path);p.add_argument("--gpu-plan",type=Path);p.add_argument("--raster-probe",action="store_true");a=p.parse_args()
+    safe=native.SAFE_RUNTIME|{"mesh_authored_raster_history","mesh_raster_binary_history","mesh_raster_joint_gate","mesh_raster_commitment","mesh_raster_environment","mesh_raster_population","mesh_raster_binding","mesh_raster_capture","mesh_raster_capture_file","mesh_raster_receipt","mesh_raster_repeat_rollback","mesh_raster_no_contribution","mesh_gpu_commitment","mesh_gpu_plan","mesh_gpu_readback","mesh_gpu_geometry_drift","mesh_gpu_environment","mesh_gpu_population","mesh_gpu_incomplete","mesh_loaded_gpu_history","mesh_dual_bundle_commitment","mesh_runtime_population","mesh_runtime_commitment","mesh_runtime_environment","mesh_runtime_identity","mesh_runtime_descriptor_drift","mesh_runtime_incomplete"}
     try:r=(stage_files if a.mode=="stage" else verify_files)(a)
     except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure",original_payload_exported=False,renderer_draw_verified=False,game_runtime=False,XAPK=False)
     if hasattr(a,"partial"):r["partial_native_observation"]=a.partial
     if hasattr(a,"mesh_partial"):r["partial_mesh_observation"]=a.mesh_partial
+    if hasattr(a,"joint") and r["status"]=="INCONCLUSIVE":r["verified_joint_readback"]=a.joint
     a.out.write_text(json.dumps(r,sort_keys=True)+"\n")
     print("WM01_ANDROID_DUAL_BUNDLE_"+a.mode.upper()+" "+json.dumps(r,sort_keys=True))
-    return 0 if r["status"] in {PRE,PASS} else 2
+    return 0 if r["status"] in {PRE,PASS,"OBSERVED_WM01_ANDROID_JOINT_ISOLATED_RASTER"} else 2
 if __name__=="__main__":raise SystemExit(main())

@@ -19,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,mesh_raster_probe,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -27,12 +27,13 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  }
  [Serializable] public class MatRow {public int ordinal,nonnull,declared_texture_slots,runtime_pointer_uv_exact;public bool shader_identity,keywords_exact;}
  [Serializable] public class Receipt {
-   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json;
+   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json,raster_receipt_json,authored_mesh_receipt_json,authored_gpu_mesh_json,authored_loaded_mesh_json;
    public bool android_player,linear,compute_supported,shader_supported,bc1_supported,bc3_supported,transport_control;public int shader_passes,shader_properties,transport_bytes;
    public List<TextureRow> textures=new List<TextureRow>(),calibration=new List<TextureRow>();public List<MatRow> materials=new List<MatRow>();
  }
  // Missing partial implementation is fail-closed: mesh_receipt_json stays empty.
- partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials);
+ partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials,Shader shader);
+ partial void RunOriginalRaster(string root,Receipt r,string meshSha,Mesh[] meshes,Material[] materials,Shader shader);
  partial void RunAuthoredMeshCalibration(Receipt r);
  partial void RunAuthoredGpuMesh(Receipt r);
  partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe,string privateRoot);
@@ -197,6 +198,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
      var raw=File.ReadAllBytes(inputPath);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<Input>(System.Text.Encoding.UTF8.GetString(raw));
      Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
      Need(!c.mesh_gpu_probe||c.mesh_probe);
+     Need(!c.mesh_raster_probe||c.mesh_gpu_probe);
      Need(c.mesh_probe?(!c.transport_control&&c.mesh_ordinals!=null&&c.mesh_ordinals.Length==4&&!String.IsNullOrEmpty(c.mesh_bundle_sha256)):(String.IsNullOrEmpty(c.mesh_bundle_sha256)&&(c.mesh_ordinals==null||c.mesh_ordinals.Length==0)&&!File.Exists(Path.Combine(root,"mesh-bundle"))));
      Need((!c.authored_mesh_calibration&&!c.authored_gpu_mesh&&String.IsNullOrEmpty(c.authored_loaded_mesh_sha256))||c.transport_control);
      Need(String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)||c.authored_gpu_mesh);
@@ -254,7 +256,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
        }
      }
      Need(r.textures.Count==12&&r.materials.Count==5&&r.materials.Sum(x=>x.runtime_pointer_uv_exact)==29);
-     if(c.mesh_probe){r.phase="mesh_readback";Mark("runtime_mesh_readback");RunMeshProbe(root,c,r,admittedMaterials);Need(!String.IsNullOrEmpty(r.mesh_receipt_json));}
+     if(c.mesh_probe){r.phase="mesh_readback";Mark("runtime_mesh_readback");RunMeshProbe(root,c,r,admittedMaterials,sh);Need(!String.IsNullOrEmpty(r.mesh_receipt_json));}
      r.phase="complete";r.status="OBSERVED";
      }
    }catch(Exception e){r.failure_category=e.GetType().Name;}

@@ -19,8 +19,8 @@ public sealed partial class Wm01AndroidNativeRuntime {
         public int guest_api;
         public List<Wm01AndroidMeshGpuReadback.Row> rows=new List<Wm01AndroidMeshGpuReadback.Row>();
     }
-    partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials){
-        if(c.mesh_gpu_probe){RunGpuMeshProbe(root,c,r,materials);return;}
+    partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials,Shader shader){
+        if(c.mesh_gpu_probe){RunGpuMeshProbe(root,c,r,materials,shader);return;}
         var q=new MeshProbeReceipt{run_id=r.run_id,material_bundle_sha256=r.bundle_sha256,input_sha256=r.input_sha256,
             unity_version=r.unity_version,backend=r.backend,device_family=r.device_family,android_player=r.android_player};
         AssetBundle meshes=null;
@@ -57,10 +57,10 @@ public sealed partial class Wm01AndroidNativeRuntime {
         Need(q.status=="OBSERVED_MESH_READBACK_ONLY");
     }
 
-    void RunGpuMeshProbe(string root,Input c,Receipt r,Material[] materials){
+    void RunGpuMeshProbe(string root,Input c,Receipt r,Material[] materials,Shader shader){
         var q=new GpuProbeReceipt{run_id=r.run_id,material_bundle_sha256=r.bundle_sha256,input_sha256=r.input_sha256,
             unity_version=r.unity_version,backend=r.backend,device_family=r.device_family,android_player=r.android_player};
-        AssetBundle meshes=null;var seen=new HashSet<Mesh>();var used=new HashSet<Material>();var objects=new List<GameObject>();
+        AssetBundle meshes=null;var seen=new HashSet<Mesh>();var used=new HashSet<Material>();var objects=new List<GameObject>();var loadedMeshes=new List<Mesh>();var loadedMaterials=new List<Material>();
         try{
             Need(c.mesh_probe&&c.mesh_gpu_probe&&materials.Length==5&&c.mesh_ordinals.SequenceEqual(new[]{0,1,2,4}));
             using(var version=new AndroidJavaClass("android.os.Build$VERSION"))q.guest_api=version.GetStatic<int>("SDK_INT");
@@ -76,10 +76,16 @@ public sealed partial class Wm01AndroidNativeRuntime {
                 var filter=go.AddComponent<MeshFilter>();var renderer=go.AddComponent<MeshRenderer>();
                 filter.sharedMesh=m;renderer.sharedMaterials=new[]{mat};
                 q.rows.Add(Wm01AndroidMeshGpuReadback.Observe(m,mat,filter,renderer,i));
+                loadedMeshes.Add(m);loadedMaterials.Add(mat);
                 filter.sharedMesh=null;renderer.sharedMaterials=new Material[0];
             }
             q.distinct_mesh_objects=seen.Count==4;q.distinct_material_objects=used.Count==4;
             Need(q.rows.Count==4&&q.distinct_mesh_objects&&q.distinct_material_objects);
+            // The host still independently verifies every hash before granting any
+            // raster credit. A missing/failed optional draw must not erase GPU evidence.
+            if(c.mesh_raster_probe&&q.rows.All(x=>x.phase=="complete"&&String.IsNullOrEmpty(x.failure_category))){
+                try{RunOriginalRaster(root,r,q.mesh_bundle_sha256,loadedMeshes.ToArray(),loadedMaterials.ToArray(),shader);}catch(Exception){}
+            }
             q.phase="unload";meshes.Unload(true);meshes=null;q.bundle_unloaded=true;
             q.phase="complete";q.status="OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS";Mark("runtime_mesh_readback_complete");
         }catch(Exception e){q.failure_category=e.GetType().Name;}

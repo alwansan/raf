@@ -168,6 +168,17 @@ if [[ "$mode" == control ]] && python3 -c 'import json,sys;sys.exit(0 if json.lo
   fi
   phase=receipt_observed
 fi
+if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("mesh_raster_probe") is True else 1)' "$priv/input.json";then
+  phase=original_raster_pull
+  test ! -e "$priv/raster-captures.rgba"
+  if timeout 30 adb exec-out run-as "$pkg" cat "$remote/raster-captures.rgba" 2>/dev/null | head -c 2097153 >"$priv/raster-captures.tmp";then
+    if [[ "$(wc -c <"$priv/raster-captures.tmp")" = 2097152 ]];then
+      mv "$priv/raster-captures.tmp" "$priv/raster-captures.rgba"
+    fi
+  fi
+  rm -f "$priv/raster-captures.tmp"
+  phase=receipt_observed
+fi
 python3 - "$priv" "$apk_sha" "$run" "$mode" <<'PY'
 import json,sys,hashlib
 from pathlib import Path
@@ -181,6 +192,7 @@ out=dict(apk_sha256=sys.argv[2],android_api=30,requested_gpu="lavapipe",bundle_g
 assert out["bundle_guest_sha_exact"] and out["input_guest_sha_exact"]
 if sys.argv[4]=="mesh":
     out["mesh_guest_sha_exact"]=(p/"mesh-guest-exact").is_file()
+    out["raster_private_capture_pulled"]=(p/"raster-captures.rgba").is_file()
     assert out["mesh_guest_sha_exact"]
     try:
         m=json.loads(r.get("mesh_receipt_json") or "{}")

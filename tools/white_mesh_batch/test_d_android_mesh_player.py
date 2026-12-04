@@ -69,3 +69,14 @@ class DualBundle(unittest.TestCase):
         r["mesh_receipt_json"]=json.dumps(m)
         r["textures"][0]["levels"][0]["samples"][0]=1
         with self.assertRaises(ValueError):verify_receipts(*args)
+
+    def test_raster_flag_requires_explicit_gpu_and_boolean(self):
+        cfg,run,ms,_,_=native_fixture()
+        req=dict(mesh_probe=True,mesh_gpu_probe=True,mesh_raster_probe=True,mesh_bundle_sha256="c"*64,mesh_ordinals=[0,1,2,4])
+        data=exact_runtime_input(cfg,run,ms,req)
+        self.assertIs(json.loads(data)["mesh_raster_probe"],True)
+        self.assertNotIn(b'"vertex_sha256"',data)
+        for k,bad in (("mesh_gpu_probe",False),("mesh_raster_probe",False),("mesh_raster_probe",1),("mesh_ordinals",[0,1,3,4])):
+            with self.assertRaisesRegex(ValueError,"runtime_commitment"):exact_runtime_input(cfg,run,ms,req|{k:bad})
+        req.pop("mesh_gpu_probe")
+        with self.assertRaisesRegex(ValueError,"runtime_commitment"):exact_runtime_input(cfg,run,ms,req)

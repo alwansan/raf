@@ -131,3 +131,12 @@ public static class Wm01OriginalAssetRaster {
         return q;
     }
 }
+
+public sealed partial class Wm01AndroidNativeRuntime {
+    partial void RunOriginalRaster(string root,Receipt r,string meshSha,Mesh[] meshes,Material[] materials,Shader shader){
+        Mark("runtime_original_raster");
+        var q=Wm01OriginalAssetRaster.Observe(root,r.run_id,r.bundle_sha256,meshSha,r.input_sha256,r.device_family,meshes,materials,shader);
+        r.raster_receipt_json=JsonUtility.ToJson(q);
+        Mark("runtime_original_raster_receipt");
+    }
+}
