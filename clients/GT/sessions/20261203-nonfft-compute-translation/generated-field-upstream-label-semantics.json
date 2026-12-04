@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_GENERATED_FIELD_LABEL_SEMANTICS_REVIEWED",
+  "base_head": "a9c29f2a6b2a6947d0e4827cb06a84c61964beb3",
+  "active_diagnostic_run": 47261027841,
+  "active_diagnostic_job": 144800214345,
+  "prior_actual_run": 47258876428,
+  "publisher": {
+    "repo": "UnityPy-Org/TypeTreeGeneratorAPI",
+    "commit": "df79bd6a786d4ba52ed4a7b3d40047ecf578256b",
+    "files": [
+      {
+        "path": "TypeTreeGeneratorAPI/TypeTreeGeneratorAPI.csproj",
+        "blob": "2a1bf7e6b036b1b4c0f19ee7cc3cba2e43ff2005",
+        "finding": "AssetsTools.NET.MonoCecil package 1.0.1; AssetStudio and AssetsTools enabled in source."
+      },
+      {
+        "path": "TypeTreeGeneratorAPI/TypeTreeGenerator/AssetsTools/AssetsToolsGenerator.cs",
+        "blob": "038451db33b57a05d8304df0d1e51275af39a56c",
+        "finding": "Copies template field.Type, field.Name, level and IsAligned directly into generated node."
+      },
+      {
+        "path": "TypeTreeGeneratorAPI/TypeTreeGenerator/AssetStudio/AssetStudioUtility/TypeDefinitionConverter.cs",
+        "blob": "16b8b59c103572d2956e207310b88780abc016e4",
+        "finding": "Engine object uses Helper.AddPPtr(nodes,typeRef.Name,name,indent)."
+      },
+      {
+        "path": "TypeTreeGeneratorAPI/TypeTreeGenerator/AssetStudio/AssetStudioUtility/SerilizedTypeHelper.cs",
+        "blob": "55591615c2d82c259cf11be4c6ec5bf8a1af99cc",
+        "finding": "Writes PPtr<type>, int m_FileID and SInt64 m_PathID for Unity >=5."
+      },
+      {
+        "path": "TypeTreeGeneratorAPI/TypeTreeGenerator/AssetRipper/SerializableTypeConverter.cs",
+        "blob": "78c361cf53bfb8efbfadfe10848a56d7f4a530b3",
+        "finding": "Engine pointers emit generic PPtr<Object>; not direct type evidence."
+      },
+      {
+        "path": "TypeTreeGeneratorAPI/NativeAPI.cs",
+        "blob": "d587b2846189ecd2f5bd3eb4b529a615b39a73af",
+        "finding": "Default native API prepends generated MonoBehaviour root nodes; prior builtin-header correction remains necessary."
+      }
+    ]
+  },
+  "historical_assetstools_source": {
+    "repo": "nesrak1/AssetsTools.NET",
+    "path": "AssetsTools.NET.MonoCecil/MonoCecilTempGenerator.cs",
+    "revisions": [
+      {
+        "commit": "2b301883c1beb707cc6887657b165134258b3930",
+        "blob": "18797488c8fdb10658cbef84d1bc85ee2cd4a689"
+      },
+      {
+        "commit": "e765dce842133b4bae05796424901ed520a174ce",
+        "blob": "dd6d5629310b69d6ad6446aaa68edf0828f7b662"
+      }
+    ],
+    "finding": "Both historical revisions format engine reference label with a literal dollar prefix before type name: PPtr<$ComputeShader> for a ComputeShader declaration. The exact package-to-source commit mapping has not been verified; therefore this is a source-supported hypothesis, not a measured label in the shipped wheel."
+  },
+  "unitypy_source": {
+    "repo": "K0lb3/UnityPy",
+    "ref": "417d595",
+    "path": "UnityPy/helpers/TypeTreeHelper.py",
+    "blob": "7eb916eb6da8606bf2cde2afdf8e7dcaf9de117d",
+    "finding": "Reader consumes children, checks byte size; object conversion checks PPtr< prefix. Does not by itself authenticate typed field identity."
+  },
+  "decision": "No repeated export while 47261027841 is active. Inspect fixed aggregate when complete. If qualified alias bucket is measured, require exact source-derived managed TypeDef, exact same field name, unique pointer child types/levels/flags, full read, byte-identical reserialization and original target identity before considering explicitly scoped alias recognition. Do not relax old canonical gate or infer a successful read from label alone. If AssetStudio exact canonical gate succeeds, prefer that independently verified original-source route; if both fail, preserve failures and choose new evidence or independent restoration.",
+  "actual_field_labels_verified": false,
+  "alias_admitted": false,
+  "original_named_pointer_verified": false,
+  "runtime": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
