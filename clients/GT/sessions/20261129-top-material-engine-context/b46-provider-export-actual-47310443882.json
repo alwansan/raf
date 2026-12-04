@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_B46_EXACT_PROVIDER_REEXPORT",
+  "actual_run": 47310443882,
+  "actual_job": 144964121949,
+  "actual_head": "b3e4280692ec33b4d421e4b86cf1d1d8ab493b6f",
+  "artifact_id": 15829675529,
+  "artifact_digest": "sha256:59447e2cc5dd462572a4efb587209bb8aca54e42f7d696a250d782b52368e3ce",
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "controls_passed": 43,
+  "private_cleanup_success": true,
+  "prepared": {
+    "XAPK": false,
+    "added_provider_bytes": 388054288,
+    "added_providers": 1,
+    "all_previous_source_files_unchanged": true,
+    "baseline_other_slots": 4,
+    "baseline_source_slots": 563,
+    "baseline_texture2d_slots": 559,
+    "baseline_texture2d_targets": 283,
+    "device": false,
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "native_mip_install_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "status": "PREPARED_B46_EXACT_PROVIDER_REEXPORT",
+    "texture_pixel_parity_verified": false,
+    "unity": false
+  },
+  "observed": {
+    "XAPK": false,
+    "after_missing": {
+      "missing_distinct_guids": 0,
+      "missing_distinct_typed_targets": 0,
+      "missing_material_files": 0,
+      "missing_outside_selected_slots": 0,
+      "missing_selected_slots": 0,
+      "missing_slots": 0
+    },
+    "all_texture2d_slots_restored": true,
+    "b46_error": "other_strict_guard_failure",
+    "device": false,
+    "distinct_export_instances": true,
+    "exact_fully_resolved_texture2d_targets": 283,
+    "exact_resolved_other_slots": 0,
+    "exact_resolved_texture2d_slots": 559,
+    "exact_resolved_texture2d_targets": 283,
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "native_mip_install_verified": false,
+    "new_missing_source_slots": 0,
+    "no_new_missing_source_slots": true,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "removed_missing_source_slots": 563,
+    "retained_missing_source_slots": 0,
+    "source_slot_results_by_class": [
+      {
+        "class_id": 28,
+        "counts": {
+          "exact_source_slot_resolved": 559
+        }
+      },
+      {
+        "class_id": 187,
+        "counts": {
+          "target_type_unresolved": 4
+        }
+      }
+    ],
+    "source_unchanged": true,
+    "status": "OBSERVED_B46_EXACT_PROVIDER_REEXPORT",
+    "texture_pixel_parity_verified": false,
+    "unity": false
+  },
+  "interpretation": "Actual distinct source exporter A/B, one 388054288-byte added provider. 283/283 exact class28 targets,559/559 slots fully resolved, missing GUID census 287 to 0, no new missing source slots. Four class187 slots have physical GUIDs but strict target-type admission unresolved; exact other B46 rejection not retained. Source bytes unchanged, no pixel/mip or production/game proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
