@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_EXACT_OWNER_CONSUMER_CONTROLS",
+  "actual_run": 47325807616,
+  "actual_job": 145016558954,
+  "actual_head": "21e91a9d297a990066b44b875dd97660818b6798",
+  "conclusion": "success",
+  "controls_passed": 15,
+  "observed_from": "job log unittest 15 OK",
+  "actual_full_consumer_census": false,
+  "original_source_acquired": false,
+  "transfer_admitted": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

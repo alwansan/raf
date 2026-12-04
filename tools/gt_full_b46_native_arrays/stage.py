@@ -23,8 +23,16 @@ def sampler(tree):
     bias=s.get("m_MipBias")
     need(type(bias) in (int,float) and math.isfinite(bias) and abs(bias)<=32,"source_sampler_bias")
     result["bias"]=float(bias)
-    name=tree.get("m_Name")
-    need(type(name) is str and 0<len(name)<=1024 and "\x00" not in name,"source_name")
+    # Empty is an actual serialized value; absent/non-string is not.
+    # Never replace an original name with an export filename or guessed name.
+    need("m_Name" in tree,"source_name_missing")
+    name=tree["m_Name"]
+    need(type(name) is str,"source_name_type")
+    need(len(name)<=1024 and "\x00" not in name,"source_name_extent")
+    try:
+        name.encode("utf-8",errors="strict")
+    except UnicodeError:
+        raise ValueError("source_name_encoding") from None
     result["name"]=name
     return result
 
@@ -67,7 +75,7 @@ def safe_reason(exc):
         "repair_scope_run","repair_scope_shape","repair_scope_membership","source_join","source_target",
         "corrected_grid","source_pixels","source_sampler","source_sampler_filter","source_sampler_aniso",
         "source_sampler_wrapU","source_sampler_wrapV","source_sampler_wrapW","source_sampler_bias",
-        "source_name","nine_arrays","source_population","scope_drift","full_corrected_census",
+        "source_name","source_name_missing","source_name_type","source_name_extent","source_name_encoding","nine_arrays","source_population","scope_drift","full_corrected_census",
         "source_grid_geometry","source_grid_incomplete","array_payload_budget","array_inline_shape",
         "array_inline_alias","array_stream_descriptor","array_inline_extent","array_stream_extent",
         "array_provider_not_staged","array_atlas_extent","array_mip_extent","array_payload_extent"}
@@ -97,7 +105,7 @@ def admit(a,out):
     out.update(all_class187_targets=sum(p[0]==18700000 for p in refs),
         all_class187_slots=sum(len(v) for p,v in refs.items() if p[0]==18700000),
         selected_repair_targets=len(targets),selected_repair_slots=sum(len(refs[p]) for p in targets),
-        source_joined_targets=0,source_payload_targets=0,source_pixel_targets=0,source_sampler_targets=0)
+        source_joined_targets=0,source_payload_targets=0,source_pixel_targets=0,source_sampler_targets=0,source_empty_names=0)
     candidates=[];cache={}
     for ptr in targets:
         slots=refs[ptr]
@@ -125,6 +133,7 @@ def admit(a,out):
         tree=src.obj(key,"Texture2DArray").read_typetree(check_read=False)
         samp=sampler(tree)
         out["source_sampler_targets"]+=1
+        out["source_empty_names"]+=int(samp["name"]=="")
         candidates.append((ptr,key,path,raw,source,rows,cols,samp,len(slots)))
     out["phase"]="source_population"
     need(len(candidates)==N and len({x[1] for x in candidates})==N and len({x[0][1] for x in candidates})==N,"nine_arrays")
@@ -228,6 +237,21 @@ class Controls(unittest.TestCase):
         self.assertEqual(sampler(t),dict(name="Synthetic",filter=2,aniso=4,wrapU=1,wrapV=2,wrapW=0,bias=0.25))
         t["m_TextureSettings"]["m_WrapU"]=4
         with self.assertRaises(ValueError):sampler(t)
+    def test_empty_source_name_exact(self):
+        t={"m_Name":"","m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":0.0}}
+        self.assertEqual(sampler(t)["name"],"")
+    def test_missing_and_nonstring_names_rejected(self):
+        t={"m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":0.0}}
+        with self.assertRaisesRegex(ValueError,"source_name_missing"):sampler(t)
+        t["m_Name"]=None
+        with self.assertRaisesRegex(ValueError,"source_name_type"):sampler(t)
+    def test_invalid_names_rejected(self):
+        t={"m_Name":"a\x00b","m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":0.0}}
+        with self.assertRaisesRegex(ValueError,"source_name_extent"):sampler(t)
+        t["m_Name"]="a"*1025
+        with self.assertRaisesRegex(ValueError,"source_name_extent"):sampler(t)
+        t["m_Name"]="\ud800"
+        with self.assertRaisesRegex(ValueError,"source_name_encoding"):sampler(t)
     def test_nonfinite(self):
         t={"m_Name":"Synthetic","m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":float("nan")}}
         with self.assertRaises(ValueError):sampler(t)

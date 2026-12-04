@@ -132,12 +132,16 @@ jobs:
           test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
           test "$(git hash-object tools/gt_rank2_b46_complete_targets/audit.py)" = 39f6ab43301775e91b1af3560e0ad62f4f49dbd3
           python3 -B -m unittest tools.gt_full_b46_source_correction.audit.Controls -v
-          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 3470bbef69d984dbf86b28189133bd2fe9ed4ed7
+          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = af94d6ad992e879765faee2fb6213cbe3adf60fd
           test "$(git hash-object tools/gt_full_b46_native_arrays/MipImportValidation.cs)" = 5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57
           test "$(git hash-object tools/gt_rank2_b46_array_editor/stage.py)" = 5cdddd611bf18c79320560ba677795eaffd948fe
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-b46-source-correction-actual-47319544642.json)" = 6eaf2996cd0dcc484b2a656c5bfc0d45db53739c
-          python3 -B -m unittest tools.gt_full_b46_native_arrays.stage.Controls -v
+          test "$(git hash-object tools/gt_full_b46_native_arrays/consumers.py)" = 36d7aadd9d960bd9e6b2bdac047bceef99fddff9
+          test "$(git hash-object tools/gt_shader_fanout/audit.py)" = f85a0f3a4e92d382065d10dfb84e7d96dde3a43e
+          test "$(git hash-object tools/gt_distinct_rank_extra_texture_refs/audit.py)" = 1c91a9e2dd606093eb3d98280c3bba255053bca9
+          python3 -m py_compile tools/gt_full_b46_native_arrays/stage.py tools/gt_full_b46_native_arrays/consumers.py
+          python3 -B -m unittest tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.consumers.Controls -v
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -367,6 +371,18 @@ jobs:
           else
             echo 'GT_FULL_B46_NO_ADMITTED_HANDOFF'
           fi
+      - name: Observe full incoming array consumer census independently before Unity admission
+        id: array_consumer_census
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.consumers \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --out "$RUNNER_TEMP/gt-full-array-consumers-safe.json"
       - name: Admit nine source-exact arrays from independently verified full handoff
         id: array_stage
         run: |
@@ -433,6 +449,7 @@ jobs:
             ${{ runner.temp }}/gt-full-b46-correction-safe.json
             ${{ runner.temp }}/gt-full-b46-handoff-safe.json
             ${{ runner.temp }}/gt-full-b46-native-scope-safe.json
+            ${{ runner.temp }}/gt-full-array-consumers-safe.json
             ${{ runner.temp }}/gt-full-b46-native-stage-safe.json
             ${{ runner.temp }}/gt-full-b46-native-actual-safe.json
           retention-days: 14
@@ -443,6 +460,6 @@ jobs:
           sudo rm -rf -- gt-full-array-editor-project gt-mip-import-private
           docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
           rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
-          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-b46-native-state-private.json" "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" "$RUNNER_TEMP/gt-full-b46-native-capture-private.log" "$RUNNER_TEMP/gt-full-b46-native-admit-private.log" "$RUNNER_TEMP/gt-full-b46-native-verify-private.log"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-b46-native-state-private.json" "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" "$RUNNER_TEMP/gt-full-b46-native-capture-private.log" "$RUNNER_TEMP/gt-full-array-consumers-private.log" "$RUNNER_TEMP/gt-full-b46-native-admit-private.log" "$RUNNER_TEMP/gt-full-b46-native-verify-private.log"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-private-export-b" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21" ar-host zip2-original
           rm -f "$RUNNER_TEMP/gt-shared-texture-plan-private.json" "$RUNNER_TEMP/gt-shared-texture-prepare-private.log" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/gt-b46-provenance-private.log" "$RUNNER_TEMP/gt-b46-recovery-private.log" "$RUNNER_TEMP/gt-b46-streaming-private.log" "$RUNNER_TEMP/gt-b46-streaming-parts-private.log" "$RUNNER_TEMP/gt-b46-provider-export-private.json" "$RUNNER_TEMP/gt-b46-provider-export-prepare-private.log" "$RUNNER_TEMP/gt-b46-provider-export-verify-private.log" "$RUNNER_TEMP/b21-original-export-b-private.log" "$RUNNER_TEMP/b21-w1-b-private.json" "$RUNNER_TEMP/b21-b02-b-private.json" "$RUNNER_TEMP/gt-renderer-b-private.json" "$RUNNER_TEMP/gt-b46-array-grid-private.log" "$RUNNER_TEMP/gt-b46-complete-targets-private.log" "$RUNNER_TEMP/gt-full-b46-source-safe.json" "$RUNNER_TEMP/gt-full-b46-handoff-private.json" "$RUNNER_TEMP/gt-full-b46-apply-private.log" "$RUNNER_TEMP/gt-full-b46-verify-private.log"

@@ -170,13 +170,29 @@ def scan(root,files,guids,owners=None,slots=None):
         same_fileid_typed_consumers=counts["material_texenv"]+counts["other_typed_array_pointer"],
         runtime_string_paths_verified=False,binary_semantic_references_verified=False,**verified)
 
+def scope_guids(a):
+    from tools.gt_full_b46_native_arrays import stage as native_stage
+    if a.scope is not None:
+        need(a.w1 is not None and a.b02 is not None and a.config is None,"scope_inputs")
+        w,b=old.load(a.w1),old.load(a.b02)
+        old.trace_indexes(w,b)
+        _,refs,bad,_,_=full.complete.scan(a.project)
+        need(not bad,"strict_material_census")
+        return [p[1] for p in native_stage.selected_scope(a,w,refs)]
+    need(a.config is not None and a.w1 is None and a.b02 is None,"config_inputs")
+    cfg=old.load(a.config)
+    need(cfg["runId"]==a.run and len(cfg["arrays"])==9,"config_run")
+    need(all(r["fileId"]==18700000 for r in cfg["arrays"]),"typed_scope")
+    return [r["guid"] for r in cfg["arrays"]]
+
 def run(a,out):
-    state=old.load(a.handoff);cfg=old.load(a.config)
-    need(state["run"]==a.source_run and cfg["runId"]==a.run and len(cfg["arrays"])==9,"current_run")
+    state=old.load(a.handoff)
+    need(state["run"]==a.source_run,"current_run")
     need(state["changed_metas"]==9 and len(state["assets"])==41158,"full_scope")
     need(full.inventory(a.project)==(state["assets"],state["dirs"]),"handoff_before")
-    guids=[r["guid"] for r in cfg["arrays"]]
-    need(all(r["fileId"]==18700000 for r in cfg["arrays"]),"typed_scope")
+    out["phase"]="repair_scope"
+    guids=scope_guids(a)
+    need(len(guids)==len(set(guids))==9,"scope_population")
     guard,res=full.grid.guard(a.project)
     need(guard=="PASS" and res==state["result"],"B46")
     out["phase"]="complete_consumer_census"
@@ -242,6 +258,19 @@ class Controls(unittest.TestCase):
         gs,pairs,roots,owners,slots=self.expected_fixture()
         pairs[(gs[0],"material_texenv")]=1;pairs[(gs[1],"material_texenv")]=3
         with self.assertRaisesRegex(ValueError,"exact_material_population"):check_expected(gs,pairs,roots,owners,slots)
+    def test_scope_uses_current_capture(self):
+        import unittest.mock as mock
+        from types import SimpleNamespace
+        from tools.gt_full_b46_native_arrays import stage as native_stage
+        guids=[format(i,"032x") for i in range(1,10)]
+        a=SimpleNamespace(scope=Path("scope"),w1=Path("w1"),b02=Path("b02"),config=None,project=Path("."),source_run="r")
+        with mock.patch.object(old,"load",side_effect=[{},{}]),mock.patch.object(old,"trace_indexes"),mock.patch.object(full.complete,"scan",return_value=({}, {}, {}, {}, {})),mock.patch.object(native_stage,"selected_scope",return_value=[(18700000,g,3) for g in guids]) as selected:
+            self.assertEqual(scope_guids(a),guids)
+            selected.assert_called_once_with(a,{}, {})
+    def test_scope_rejects_mixed_inputs(self):
+        from types import SimpleNamespace
+        a=SimpleNamespace(scope=Path("scope"),w1=Path("w1"),b02=Path("b02"),config=Path("cfg"))
+        with self.assertRaisesRegex(ValueError,"scope_inputs"):scope_guids(a)
     def test_per_guid_residual(self):
         h="a"*32
         raw=("guid: "+self.G+"\n# "+h+"\n").encode()
@@ -251,7 +280,11 @@ class Controls(unittest.TestCase):
 
 def main():
     p=argparse.ArgumentParser()
-    for n in ("project","handoff","config","out"):p.add_argument("--"+n,type=Path,required=True)
+    for n in ("project","handoff","out"):p.add_argument("--"+n,type=Path,required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--scope",type=Path)
+    mode.add_argument("--config",type=Path)
+    p.add_argument("--w1",type=Path);p.add_argument("--b02",type=Path)
     p.add_argument("--run",required=True);p.add_argument("--source-run",required=True);a=p.parse_args()
     out=dict(status="INCONCLUSIVE_FULL_ARRAY_CONSUMER_CENSUS",phase="start",production=False,unity=False,device=False,XAPK=False,
         original_identifiers_exported=False,transfer_admitted=False,binary_semantic_references_verified=False,runtime_string_paths_verified=False)
