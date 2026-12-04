@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e Raft
-          test "$(git hash-object tools/gt_depth_blit_field/Program.cs)" = edc895acda819bb8c937ec80ccbd07fdcf308ee1
+          test "$(git hash-object tools/gt_depth_blit_field/Program.cs)" = 28c9f005478bf67f75036ebd4723f7c5685075d0
           test "$(git hash-object tools/gt_depth_blit_field/DepthBlitField.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
           test "$(git hash-object tools/gt_depth_blit_producer/Program.cs)" = 8e5ada662ac0ec6827f7ab65ab4c71e10046a579
           test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/blit-producer-actual-47284663964.json)" = cb933ec08c47414ae39dca1941947584edf0aaf6
