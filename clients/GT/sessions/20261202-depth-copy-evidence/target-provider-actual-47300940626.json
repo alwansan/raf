@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "PASS_DEPTH_EXACT_PROVIDER_AND_WRITE_CENSUS",
+  "actual_run": 47300940626,
+  "actual_job": 144932024089,
+  "actual_head": "a7550eae876cbf9d7377281577c85a45cdeeb752",
+  "artifact_id": 15823543349,
+  "artifact_digest": "sha256:496a5593bcff79bb11fad776f867a3eee6ee6a585d037ecaed99a680cc951830",
+  "conclusion": "success",
+  "controls_passed": 101,
+  "code_pins_verified": 4,
+  "raw_providers": 152,
+  "canonical_providers": 151,
+  "known_alias_excluded": 1,
+  "provider_authentication_before_and_after": true,
+  "retained_aggregate_identical": true,
+  "independent_verifier_passed": true,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "definition_kinds": [
+      0,
+      1,
+      0
+    ],
+    "device": false,
+    "distinct_literal_values": 4,
+    "enum_matching_members": 1,
+    "enum_members": 28,
+    "external_forwarding_resolved": false,
+    "fields": 1,
+    "production": false,
+    "providers_read": 151,
+    "runtime_value_verified": false,
+    "status": "PASS_DEPTH_EXACT_PROVIDER_AND_WRITE_CENSUS",
+    "type_resolution": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "write_classes": [
+      0,
+      0,
+      4
+    ],
+    "write_relations": [
+      0,
+      1,
+      3
+    ],
+    "writes": 4
+  },
+  "interpretation": "Unique exact external assembly/type definition is an enum with 28 literal members, one matching the comparison. Four distinct integer literal write roots, one equal and three unequal. No runtime field value, branch feasibility, heap identity, dynamic subshader or pass selection proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
