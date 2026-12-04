@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "scope": "Independent official safe aggregate checks; artifact ZIPs unopened; separate analytical selector test executed in JavaScript runtime",
+  "checks": {
+    "gt_job": true,
+    "gt_artifact": true,
+    "gt_env": true,
+    "gt_rows": true,
+    "gt_cleanup": true,
+    "gt_limits": true,
+    "wm_job": true,
+    "wm_artifact": true,
+    "wm_receipt": true,
+    "wm_boundary": true,
+    "wm_controls": true,
+    "wm_limits": true
+  },
+  "gt": {
+    "run": 47349505226,
+    "job": 145097892109,
+    "head": "59d12b4d8620a698bd3447fc4b0e28728fc9d741",
+    "artifact": {
+      "id": 15849608209,
+      "digest": "sha256:cdc3a1e8a95dde5bba7621cb02646b1d3566c7f2c12908de2c114ce5850abb93",
+      "bytes": 574
+    },
+    "rows": [
+      {
+        "bytes": 224,
+        "channels": 680,
+        "complete": true,
+        "extents": 8,
+        "finite": true,
+        "format": 101,
+        "gammaDistinguishingSamples": 170,
+        "identity": true,
+        "loadedFormat": 101,
+        "maxError": 5.960464477539063e-8,
+        "mismatchChannels": 0,
+        "phase": "complete",
+        "samples": 170
+      },
+      {
+        "bytes": 224,
+        "channels": 680,
+        "complete": true,
+        "extents": 8,
+        "finite": true,
+        "format": 100,
+        "gammaDistinguishingSamples": 170,
+        "identity": true,
+        "loadedFormat": 100,
+        "maxError": 0.0011824369430541992,
+        "mismatchChannels": 0,
+        "phase": "complete",
+        "samples": 170
+      }
+    ],
+    "cleanup": true,
+    "original_source": false,
+    "android_device": false
+  },
+  "wm": {
+    "run": 47347843747,
+    "job": 145092116118,
+    "head": "c3e9483c9f7fe0f32e1938eaa8b49d5041b1efa0",
+    "artifact": {
+      "id": 15847389862,
+      "digest": "sha256:58041d45723bf2ea7dff054e6a7a4e2c2c4fd90244e48563647322ebcc78a023",
+      "bytes": 1972
+    },
+    "producer_blob": "9c95be89438bfd1bf7196f4b1d2ebf3961babdfe",
+    "phase": "authored_raster_pull",
+    "exit": 1,
+    "build_pass": true,
+    "receipt_pulled": true,
+    "observation_available": false,
+    "global_native_signal": true,
+    "process_alive": false
+  },
+  "selector_oracle": {
+    "path": "qa/check_bc3_nonconstant_selectors.mjs",
+    "commit": "3519a86674c4cd7cb4d7302d3ae8cce3c56b8570",
+    "git_blob": "d339e0c76095f7dd9b0fc5415396ce273c46909d",
+    "blocks": 16,
+    "formats": 2,
+    "pixels": 512,
+    "channels": 2048,
+    "selector_mutations": 5120,
+    "orientation_checks": 96,
+    "min_separation": 0.0392156862745098,
+    "max_ideal_error": 1.1102230246251565e-16,
+    "actual_gpu": false
+  },
+  "decision": "Preserve WM capture generation vs transport uncertainty; accept no new large raster or pre/post range conclusion until independent host oracle. GT current actual GPU success covers constant endpoint blocks only; extend later with nonconstant selector fixture, no duplicate original jobs.",
+  "limits": {
+    "original_gpu_parity": false,
+    "original_shader_runtime": false,
+    "original_mesh_draw": false,
+    "production": false,
+    "physical_phone": false,
+    "XAPK": false
+  }
+}
