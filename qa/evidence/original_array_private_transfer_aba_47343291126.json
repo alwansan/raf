@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "run": 47343291126,
+  "job": 145076382760,
+  "head": "b62c7653c1b4a57e5574d215315c5cdbdf550d9e",
+  "artifact": {
+    "id": 15844754983,
+    "digest": "sha256:635728321a56a4472f0f57b33d69af5d89e3778052af99b2c07ff73e54e38eeb",
+    "bytes": 4338
+  },
+  "scope": "Independent reconciliation of official aggregate logs and artifact metadata; ZIP unopened; no original payload",
+  "checks": {
+    "official_success": true,
+    "controls": true,
+    "artifact": true,
+    "original_strict_handoff": true,
+    "original_persistence": true,
+    "path_inventory": true,
+    "scope": true,
+    "installed_native": true,
+    "consumer_counts": true,
+    "rollback": true,
+    "limits": true
+  },
+  "observed": {
+    "native_arrays": 9,
+    "material_files": 24,
+    "material_slots": 28,
+    "original_type2_slots": 0,
+    "original_type3_slots": 28,
+    "exact_type_edits": 28,
+    "removed_png_meta_files": 18,
+    "added_native_meta_files": 18,
+    "installed_files": 41158,
+    "rollback_exact": true
+  },
+  "limits": {
+    "retained_install": false,
+    "original_runtime_binding": false,
+    "gpu_pixel_parity": false,
+    "unmodified_generic_B46": false,
+    "runtime_string_paths": false,
+    "binary_semantic_closure": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
