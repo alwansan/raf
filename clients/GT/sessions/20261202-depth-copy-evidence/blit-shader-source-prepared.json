@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_BLIT_SHADER_SOURCE_GRAPH",
+  "prior_actual_run": 47287273840,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/blit-write-stack-actual-47287273840.json",
+  "prior_exact_material_shader_constructor_origins": 1,
+  "diagnostic_commit": "62844059719f5750eccc932a09c5d5f382c62dbd",
+  "workflow": ".github/workflows/raft-gt-depth-blit-shader-source.yml",
+  "workflow_blob": "4fe4991fa7afba43e78aeb7051971b9ffdad99a8",
+  "scanner": "tools/gt_depth_blit_shader_source/Program.cs",
+  "scanner_blob": "73f29b74039da3644cd77cc0dbd1363e2a039d9c",
+  "planned_controls": 66,
+  "planned_new_controls": 8,
+  "root_kinds": [
+    "unclassified",
+    "Shader_Find",
+    "previous_shader_field_definition",
+    "other_shader_field",
+    "local",
+    "argument",
+    "direct_shader_return",
+    "other_shader_return",
+    "null",
+    "shader_cast_or_isinst"
+  ],
+  "terminal_kinds": [
+    "exact_depth_copy_name_literal",
+    "other_name_literal",
+    "null",
+    "unresolved"
+  ],
+  "stop_kinds": [
+    "stack",
+    "local",
+    "field",
+    "call",
+    "argument",
+    "other",
+    "cycle",
+    "budget"
+  ],
+  "edge_kinds": [
+    "Find_name",
+    "local_store",
+    "declared_field_store",
+    "direct_return",
+    "cast"
+  ],
+  "scope": "Reverse structural graph limited to 12 levels and 256 operations. Follow authenticated direct same-module field definitions and declared stores, exact nonvirtual nongeneric calls and structural returns, local reaching stores, and Shader.Find string origins. Reject partial stack, address escape, ambiguous field references, unresolved calls, argument and budget boundaries. Never equate static origins with heap identity or actual shader lookup success. No raw names or IL in published evidence.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "shader_runtime_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
