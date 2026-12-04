@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "run": 47417316984,
+  "job": 145336378420,
+  "head": "eac76d6ff7e83a66c990c106c4ccf9afc62025fc",
+  "conclusion": "success",
+  "authored_controls": 57,
+  "artifact": {
+    "id": 15885512755,
+    "bytes": 1708,
+    "digest": "sha256:def7d6562938841fdd9479098694c1df6eb289200a715216f24dfbf319446309"
+  },
+  "evidence": "official aggregate log and artifact metadata; ZIP not independently opened",
+  "observation": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_instances_observed": 1,
+    "multi_layout_repair_flag_prefix_counts": {
+      "8": 2,
+      "32": 1
+    },
+    "multi_layout_repair_measurement_complete": true,
+    "multi_layout_repair_pass_lod_and_remaining_state": [
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      }
+    ],
+    "multi_layout_repair_pass_lod_equivalence_verified": false,
+    "multi_layout_repair_pass_lod_relations": {
+      "equal_parent": 7
+    },
+    "multi_layout_repair_production_authorized": false,
+    "multi_layout_repair_properties_serialized": 27,
+    "multi_layout_repair_property_failures": {},
+    "multi_layout_repair_property_table_representable": true,
+    "multi_layout_repair_remaining_states_serializable": 7,
+    "multi_layout_repair_shaderlab_composed": false,
+    "multi_layout_repair_source_unchanged": true,
+    "multi_layout_repair_unity_import_verified": false,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_state_layout_shader_owner_rehashed": true,
+    "multi_texture_payload_acquired": false,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "same_export_identity_verified": false,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_WM01_ADDITIONAL_SHADER_LAYOUT_REPAIR_CENSUS",
+    "topology_matching_groups": 1
+  }
+}
