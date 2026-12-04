@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_SOURCE_FREE_UNITY_FLAGGED_CHANNEL_SERIALIZED_IMPORT_MATRIX",
+  "prior_actual_run": 47427710991,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-mesh-cohort-actual-47427710991.json",
+  "prior_verified_meshes": 130,
+  "prior_layout_signatures": 3,
+  "authored_baseline_dimensions": 4,
+  "planned_flagged_imports": 60,
+  "planned_classifier_controls": 3,
+  "scope": "Unity 2021.3.45f2 authored float32 UV0 channels; exact saved native mesh YAML, single dimension field substitution, compare unchanged import file and original vertex/index bytes, public mesh API format/offset/stride/dimension; classify failures, no claim of original flag semantics or original geometry import",
+  "original_source_acquired": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
