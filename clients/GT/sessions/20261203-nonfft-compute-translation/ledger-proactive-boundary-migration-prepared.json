@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PROACTIVE_BOUNDED_LEDGER_MIGRATION_EXACT_LOGICAL_ROUNDTRIP",
+  "base_head": "da2d33168cadeb7474a79ebc202816363be35e3d",
+  "prior_guard_run": 47252372010,
+  "bound_bytes": 262144,
+  "manifest_parts_before": [
+    29,
+    29
+  ],
+  "manifest_parts_after": [
+    30,
+    30
+  ],
+  "manifest_part_limit": 32,
+  "live_bytes_before": [
+    261993,
+    251777
+  ],
+  "live_bytes_after": [
+    230015,
+    219799
+  ],
+  "archived_rows": 27,
+  "archive_path": "clients/GT/ledger/20261204-common-02.json",
+  "archive_blob": "ab2b3b845ef3ca599e464ba1b1d37034dbc06efe",
+  "archive_bytes": 33172,
+  "exact_raw_json_row_token_equality": true,
+  "exact_logical_key_value_roundtrip": true,
+  "prior_manifest_entries_unchanged": true,
+  "guard_code_unchanged": true,
+  "acceptance_rules_unchanged": true,
+  "guard_revalidation_observed": false,
+  "active_full_export_run": 47252372138,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
