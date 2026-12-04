@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ARRAY_SOURCE_SHADER_PROGRAM_CENSUS",
+  "actual_run": 47353196505,
+  "actual_job": 145110749549,
+  "actual_head": "003ff2f4aee8bd48944e11048b42777acdbfbda3",
+  "artifact_id": 15852456659,
+  "conclusion": "success",
+  "cleanup_step": "success",
+  "new_controls_passed": 8,
+  "retained_array_controls_passed": 98,
+  "independent_candidate_controls": {
+    "run": 47354826846,
+    "job": 145116429611,
+    "head": "8759490c14cc4c5f3b36b8330573fdf30307bbc2",
+    "passed": 14,
+    "conclusion": "success"
+  },
+  "handoff": {
+    "XAPK": false,
+    "changed_meta_files": 9,
+    "device": false,
+    "external_resolved_slots": 4553,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "material_documents": 1536,
+    "original_graphics_files_verified": 134,
+    "original_identifiers_exported": false,
+    "original_managed_providers_verified": 151,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "retained_export_reverified": true,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+    "texture_slots": 10216,
+    "unity": false
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "distinct_linked_stage_programs": 450,
+    "distinct_original_shaders": 5,
+    "full_export_unchanged": true,
+    "gpu_pixel_parity_verified": false,
+    "material_runtime_binding_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_source_unchanged": true,
+    "phase": "complete",
+    "production": false,
+    "program_table_states": {
+      "d3d11_table_observed": 5
+    },
+    "shader_link_coverage": {
+      "all_serialized_slots_linked": 5
+    },
+    "shader_program_parity_verified": false,
+    "source_array_slots_exact": 28,
+    "source_passes": 20,
+    "source_stage_counts": {
+      "progFragment": 401,
+      "progVertex": 473
+    },
+    "source_stage_slots": 874,
+    "source_subshaders": 5,
+    "stage_link_states": {
+      "linked_exact_stage_dxbc": 874
+    },
+    "status": "OBSERVED_ARRAY_SOURCE_SHADER_PROGRAM_CENSUS",
+    "variant_pair_states": {
+      "unique_linked_vertex_fragment": 401,
+      "unpaired_permutation": 72
+    },
+    "weighted_array_slot_coverage": {
+      "all_serialized_slots_linked": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
