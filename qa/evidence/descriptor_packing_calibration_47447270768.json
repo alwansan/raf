@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_DESCRIPTOR_PACKING_CALIBRATION_AUDIT",
+  "source": {
+    "run": 47447270768,
+    "job": 145439815867,
+    "head": "5e8fc4d28c1a37dc6e73f08b5a0c5ee46ce8229f",
+    "receipt_path": "clients/WHITE_MESH/actual-47447270768.json",
+    "receipt_blob": "6984edac5cdf65b8002baffe74ed04e1efb964de",
+    "artifact": {
+      "id": 15901432124,
+      "digest": "sha256:d47a3469b9726a3748fc80510278f27656579fcb29fa51a5a7c054a19dad4bd7",
+      "size": 5410
+    },
+    "authored_controls": 143,
+    "source_pins": [
+      {
+        "path": "tools/white_mesh_batch/wm01_direct_multi_unity_binding_calibration.py",
+        "blob": "e3324ac52418d17fa1adbb8ffd2f3f2361b4be4d"
+      },
+      {
+        "ref": "experiment/white-mesh-batch",
+        "path": "tools/white_mesh_batch/wm01_authored_descriptor_census.py",
+        "blob": "235ef066e6297ebb35abbea636afa0ce55c40bbd"
+      }
+    ]
+  },
+  "observed": {
+    "calibration": {
+      "default": {
+        "actual_sampled_edges_complete": true,
+        "bundle_built": true,
+        "calibration_observations": 9,
+        "image_candidates": [],
+        "known_dimension_oracle_exact": true,
+        "measurement_complete": true,
+        "sampler_candidates": []
+      },
+      "dxc": {
+        "actual_sampled_edges_complete": true,
+        "bundle_built": true,
+        "calibration_observations": 9,
+        "image_candidates": [],
+        "known_dimension_oracle_exact": true,
+        "measurement_complete": true,
+        "sampler_candidates": []
+      }
+    },
+    "counts": {
+      "fragment_resource_occurrences": 56,
+      "image_occurrences": 29,
+      "sampler_occurrences": 27,
+      "metadata_comparisons": 21,
+      "variant_image_occurrences": 87
+    },
+    "io": {
+      "fragment_inputs_exact": 5,
+      "fragment_outputs_exact": 7,
+      "fragment_resource_names_types_exact": 0,
+      "interstage_compatible": 7,
+      "vertex_inputs_exact": 7,
+      "vertex_outputs_exact": 5,
+      "vertex_resource_names_types_exact": 7
+    },
+    "state": {
+      "fogColor": 2,
+      "gpuProgramID": 7
+    },
+    "bundle_bytes": 19935,
+    "original_descriptor_mapping_admitted": false
+  },
+  "gt_status": [
+    {
+      "run": 47446004571,
+      "jobs": [
+        {
+          "job": 145435505615,
+          "status": "in_progress",
+          "conclusion": null,
+          "active": "Draw remaining 114 authenticated original geometry and material cases"
+        }
+      ]
+    },
+    {
+      "run": 47447531303,
+      "jobs": []
+    }
+  ],
+  "interpretation": "Both authored texture dimension/edge oracles complete (nine observations each, three textures across three variant tables, not nine distinct textures). All seven tested exact index encodings fail for both image and sampler in each compiler mode; no source descriptor mapping attempted/admitted. This rejects only tested encodings, not general metadata mapping. Authored-only census introduces reversed declarations and active constant buffers; low-bit projections may be ambiguous if metadata bits are constant or zero. Require discriminating observations and unique mapping across actual descriptor set/binding and edges before any original source mapping. Actual backend not verified, no runtime binding. Full sample still builds but location/state/name residuals unchanged.",
+  "authored_controls": {
+    "projection_model": {
+      "cases": 280,
+      "matches": 280
+    },
+    "ambiguity_cases": [
+      {
+        "rows": "constant upper bits",
+        "matching_projection_indices": [
+          1,
+          2,
+          7
+        ]
+      },
+      {
+        "rows": "vary middle byte",
+        "matching_projection_indices": [
+          1
+        ]
+      },
+      {
+        "rows": "no match",
+        "matching_projection_indices": []
+      }
+    ],
+    "scope": "Synthetic integers only; no real Unity indices or GPU run."
+  },
+  "checks": {
+    "job_success": true,
+    "checkout": true,
+    "digest": true,
+    "controls": true,
+    "stage": true,
+    "verify": true,
+    "calibration_modes": true,
+    "calibration_complete": true,
+    "none_matched": true,
+    "mapping_fail_closed": true,
+    "bundle": true,
+    "io": true,
+    "resources": true,
+    "metadata": true,
+    "state": true,
+    "scope": true,
+    "old_hypotheses": true,
+    "next_hypotheses": true,
+    "authored_projection_model": true,
+    "authored_ambiguity_discriminator": true
+  },
+  "checks_passed": 20,
+  "checks_total": 20,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
