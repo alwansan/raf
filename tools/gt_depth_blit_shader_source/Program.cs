@@ -1393,7 +1393,7 @@ internal static class Program
         Check(sg.RootKinds[2]==1&&sg.Terminals[0]==1&&sg.FieldWrites==1&&sg.Edges[2]==1);
         sg=ShaderConstructorSources(sourceFieldMethod,sourceFieldCtor,new[]{sourceFieldMethod},new HashSet<FieldDefinition>{f},"SYNTH");
         Check(sg.Stops[2]==1&&sg.Terminals[3]==1);
-        var getSyntheticShader=Method("GetSyntheticShader",shader);var gsi=getSyntheticShader.Body.GetILProcessor();
+        var getSyntheticShader=new MethodDefinition("GetSyntheticShader",MethodAttributes.Static|MethodAttributes.Public,shader);plainOwner.Methods.Add(getSyntheticShader);var gsi=getSyntheticShader.Body.GetILProcessor();
         gsi.Emit(OpCodes.Ldstr,"SYNTH");gsi.Emit(OpCodes.Call,find);gsi.Emit(OpCodes.Ret);
         var sourceGetterMethod=Method("ShaderGetterSynthetic",m.TypeSystem.Void);var sgi=sourceGetterMethod.Body.GetILProcessor();
         var sourceGetterCtor=Instruction.Create(OpCodes.Newobj,ctor);
