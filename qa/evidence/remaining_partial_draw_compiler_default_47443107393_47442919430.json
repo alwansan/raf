@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_REMAINING_PARTIAL_DRAW_AND_DEFAULT_COMPILER_AUDIT",
+  "scope": "Independent lab receipt/log and source audit, authored controls; no new lab GPU execution",
+  "sources": [
+    {
+      "run": 47443107393,
+      "job": 145425662158,
+      "head": "ccdb9bc218e1618cdba75757e241543ce7fb21cd",
+      "artifact": {
+        "id": 15896884944,
+        "digest": "sha256:3a567319adccbb75e6db523fa914542db01aa44e2bbefa5aa5b5009e3af32190",
+        "size": 2404
+      },
+      "tests": 89,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47442919430,
+      "job": 145425022894,
+      "head": "7e0fe48cee186b2a6dd21d3a599f16b447a66c0a",
+      "artifact": {
+        "id": 15897913309,
+        "digest": "sha256:4152749d7d99a1d2022afbd9feb21b36aa4146750b7de2a2d3a65e59471f2ae2",
+        "size": 4841
+      },
+      "tests": 132,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47443107393.json",
+      "blob": "e0486727e2fe20fb9bda552a66ecbdfe17881ec2"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47442919430.json",
+      "blob": "a8429f3d7458ff3666cd4fd868145a446679934b"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "ccdb9bc218e1618cdba75757e241543ce7fb21cd",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedRemainingMaterialDraw.cs",
+      "blob": "981a1923cc3c0ce2ec2115c004b70cac09dc3521"
+    },
+    {
+      "ref": "feature/android-native-port",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedRemainingMaterialDraw.cs",
+      "blob": "84aaf3bac166cd4fbd3a52e88583bb62509d60dc"
+    },
+    {
+      "ref": "feature/android-native-port",
+      "path": "tools/gt_full_b46_native_arrays/flagged_remaining_draw_audit.py",
+      "blob": "51524c4d1b75d0561dba0bde9ffe4f6d2a5fe68a"
+    },
+    {
+      "ref": "7e0fe48cee186b2a6dd21d3a599f16b447a66c0a",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_compiler_switch.py",
+      "blob": "74b8737ecd4c0c16f1d182d4670f0db332c649b3"
+    }
+  ],
+  "gt": {
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "legacy_range_limit_would_reject": true,
+      "material_draw_candidate_states": {
+        "candidate_with_skipped_saved_rows": 16,
+        "diagnostic_draw_input_candidate": 16
+      },
+      "native_texture_config_states": {
+        "native_draw_config_supported": 49
+      },
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "prior_draw_representatives_excluded": 16,
+      "production": false,
+      "provider_count": 1,
+      "provider_range_count": 162,
+      "remaining_draw_binding_counts": {
+        "saved_color_vector_rows": 570,
+        "saved_float_rows": 2736,
+        "saved_texture_rows": 684,
+        "skipped_saved_rows": 2956
+      },
+      "shared_exact_source_pair": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "source_interface_locations": 9,
+      "source_unchanged": true,
+      "status": "STAGED_FLAGGED_REMAINING_VULKAN_DRAW",
+      "typed_texture_conflict_states": {
+        "same_name_typed_texenv_null": 1
+      },
+      "verified_payload_counts": {
+        "array_textures": 1,
+        "empty_saved_keyword_materials": 16,
+        "exact_source_program_pair": 16,
+        "material_projection_supported": 16,
+        "materials": 16,
+        "materials_with_skipped_saved_rows": 16,
+        "mesh_index_bytes": 778488,
+        "mesh_vertex_bytes": 3971932,
+        "meshes": 114,
+        "saved_color_vector_rows": 80,
+        "saved_float_rows": 384,
+        "saved_texture_rows": 96,
+        "skipped_saved_rows": 388,
+        "texture_bytes": 128102208,
+        "texture_mip_extents": 566,
+        "texture_payloads_with_native_draw_config": 49,
+        "textures": 49
+      }
+    },
+    "observed": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_draws_complete": false,
+      "all_supported_material_bindings_exact": true,
+      "case_count": 114,
+      "case_counts": {
+        "chromatic_contribution": 16,
+        "draw_complete": 16,
+        "geometry_control": 16,
+        "material_exact": 114,
+        "mesh_exact": 114,
+        "repeat_exact": 16,
+        "rgb_contribution": 16
+      },
+      "case_phase_counts": {
+        "complete": 16,
+        "draw": 98
+      },
+      "child_success": true,
+      "compiler_error_counts": {},
+      "complete_original_material_restored": false,
+      "cumulative_chromatic_contribution": 32,
+      "cumulative_geometry_draw_complete": 32,
+      "device": false,
+      "environment_verified": true,
+      "full_cohort_chromatic_contribution": false,
+      "full_cohort_draws_complete": false,
+      "mip_extents": 566,
+      "original_engine_keyword_route_verified": false,
+      "original_game_pixel_parity_verified": false,
+      "original_payload_exported": false,
+      "original_scene_lighting_verified": false,
+      "prior_draw_representatives": 16,
+      "production": false,
+      "result_present": true,
+      "shared_texture_readback_exact": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "status": "OBSERVED_FLAGGED_ORIGINAL_MATERIAL_DRAW",
+      "texture_bytes": 128102208,
+      "texture_count": 49,
+      "totals": {
+        "chromaticChangedPixels": 103491,
+        "colorMatches": 570,
+        "floatMatches": 2736,
+        "nonfiniteChannels": 0,
+        "rgbChangedPixels": 103642,
+        "skippedSavedRows": 2956,
+        "slotMatches": 684,
+        "sourceDrawCalls": 288
+      },
+      "typed_texture_conflict_states": {
+        "same_name_typed_texenv_null": 1
+      },
+      "wrapper_entered": true
+    },
+    "interpretation": "162 actual provider ranges confirm legacy127 cap would reject; repaired capture succeeded. 114 geometry and supported material bindings exact, 16 completed six-view draws, 98 draw phase incomplete, 288 actual source draw calls; cumulative32/130. Old periodic unload every16 suggests shared resource lifetime hypothesis; aggregate does not identify successful ordinals or exception. 16 complete does not establish first16. New code removes mid-batch unload, observes shared object liveness and safe subphase/error categories, requires all draws and liveness. This alone does not establish GPU residency or root cause. Prior 16 excluded, rerun remaining114 without double counting earlier partial16. Null typed texture row conflict confirmed, no coercion. Zero nonfinite only observed frames, not missing98."
+  },
+  "wm": {
+    "default_passes": [
+      2,
+      6
+    ],
+    "explicit_dxc_passes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "compiled_passes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "failed_passes": [
+      2,
+      6
+    ],
+    "full_diagnostics": {
+      "candidate_file_line_pass_counts": {
+        "2": 1,
+        "6": 1
+      },
+      "compiler_errors": 2,
+      "error_category_counts": {
+        "expected": 2,
+        "syntax_error": 2,
+        "unexpected_token": 2
+      },
+      "error_rows_truncated": false
+    },
+    "interpretation": "Exact directive removal and revert contract; actual default route rejects syntax/unexpected token in original pass2 and6; not proof of actual backend or exact offending token. Other five compiled. Next strict semantic-only source spelling diagnostic and comparison-only location normalization, not runtime interface acceptance."
+  },
+  "authored_controls": {
+    "prefix_model": {
+      "cases": 1530,
+      "matches": 1530
+    },
+    "aggregate_ambiguity": [
+      {
+        "complete": 16,
+        "prefix": 16,
+        "first": 16
+      },
+      {
+        "complete": 16,
+        "prefix": 0,
+        "first": 0
+      }
+    ]
+  },
+  "checks": {
+    "gt_inventory": true,
+    "gt_stage": true,
+    "gt_observed": true,
+    "gt_range": true,
+    "gt_payload": true,
+    "gt_bindings": true,
+    "gt_partition": true,
+    "gt_cumulative": true,
+    "gt_conflict": true,
+    "gt_scope": true,
+    "gt_lifetime_hypothesis": true,
+    "gt_strict_repair_gate": true,
+    "wm_stage": true,
+    "wm_actual": true,
+    "wm_artifact": true,
+    "wm_modes": true,
+    "wm_failure": true,
+    "wm_other_five": true,
+    "wm_scope": true,
+    "authored_prefix_model": true,
+    "authored_aggregate_ambiguity": true
+  },
+  "checks_passed": 31,
+  "checks_total": 31,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
