@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_ORIGINAL_FLAGGED_GEOMETRY_AND_COMPILER_RESOURCE_AUDIT",
+  "scope": "qa/android-emulator only; official producer aggregate log, receipt, checkout and artifact metadata cross-check plus independently executed authored JS controls; no original asset bytes or new GPU execution",
+  "sources": [
+    {
+      "run": 47432675092,
+      "job": 145389734775,
+      "head": "1208cff95fcafbcbcdd6a8267c38ae27ad5cdb7f",
+      "artifact": {
+        "id": 15893034716,
+        "digest": "sha256:0d139a896dccf0d1b2a4b99f989e5026f511bfadf8e1bcfc00ce213c6a66b1fc",
+        "size": 1886
+      },
+      "tests": 80,
+      "checks": {
+        "completed_success": true,
+        "all_job_steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47432370085,
+      "job": 145388687438,
+      "head": "071da6e49dbd42584134502b476f6a30466da3f6",
+      "artifact": {
+        "id": 15893599879,
+        "digest": "sha256:9dd72b79d0160a2f19850070b44d5deaf530e4804b7f49fcb922753616b799c8",
+        "size": 3785
+      },
+      "tests": 99,
+      "checks": {
+        "completed_success": true,
+        "all_job_steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "1208cff95fcafbcbcdd6a8267c38ae27ad5cdb7f",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedOriginalMeshImport.cs",
+      "blob": "4a4e68676c4fde6f5220287b86ad978d794a06c6"
+    },
+    {
+      "ref": "1208cff95fcafbcbcdd6a8267c38ae27ad5cdb7f",
+      "path": "tools/gt_full_b46_native_arrays/flagged_original_import_stage.py",
+      "blob": "77f861b9c5adb801a314e0fd947467586168366c"
+    },
+    {
+      "ref": "1208cff95fcafbcbcdd6a8267c38ae27ad5cdb7f",
+      "path": "tools/gt_full_b46_native_arrays/flagged_original_import_audit.py",
+      "blob": "26a950c096443f0f9f01afec0e56d89af82a4530"
+    },
+    {
+      "ref": "071da6e49dbd42584134502b476f6a30466da3f6",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_detail.py",
+      "blob": "0a297fe309a1d1d1040f62e04de88800f24c2e44"
+    }
+  ],
+  "gt": {
+    "receipt_blob": "75224ac92d13192de9a3e7adb260213f3ef6e06f",
+    "observation": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_reconstructed_original_geometry_imports_exact": true,
+      "baseline_exact": 3,
+      "child_success": true,
+      "compiler_error_counts": {},
+      "copy_exact": 3,
+      "device": false,
+      "flagged_exact": 3,
+      "original_complete_mesh_import_verified": false,
+      "original_payload_exported": false,
+      "phase_counts": {
+        "baseline": {
+          "exact": 3
+        },
+        "copy": {
+          "exact": 3
+        },
+        "flagged": {
+          "exact": 3
+        }
+      },
+      "production": false,
+      "representatives": 3,
+      "result_present": true,
+      "status": "OBSERVED_FLAGGED_ORIGINAL_GEOMETRY_IMPORT",
+      "wrapper_entered": true
+    },
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "index_bytes": 5004,
+      "meshes": 3,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "source_unchanged": true,
+      "status": "STAGED_ORIGINAL_FLAGGED_MESH_REPRESENTATIVES",
+      "vertex_bytes": 36960,
+      "vertices": 1062
+    },
+    "interpretation": "Three source-derived reconstructed single-stream Mesh representatives, one per raw signature, pass baseline, native unmodified copy and original active flag patch. Check compares public attribute format/dimension/offset/stream, exact submesh topology and ranges, CPU-accessible MeshData complete vertex/index bytes. Source plan is hashed, but RecalculateBounds creates new bounds, not original bounds parity; original full Mesh asset, inactive channel metadata, finite numerical attribute values, GPU readback, raster and engine route not established. 3/130 original flagged geometry imports measured; remaining127 planned, strict admission unchanged."
+  },
+  "wm": {
+    "receipt_blob": "a9d2241c790508e82f5fd851929a13a419bf95ab",
+    "full_bundle": false,
+    "passes_built": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "passes_failed": [
+      2,
+      6
+    ],
+    "compiler_safe_detail": [
+      {
+        "ordinal": 2,
+        "detail": {
+          "candidate_line_correspondence": null,
+          "detail_vocabulary": [
+            "[redacted]",
+            "vertex",
+            "[redacted]",
+            "with",
+            "[redacted]",
+            "no",
+            "[redacted]"
+          ],
+          "message_detail_present": true,
+          "message_vocabulary": [
+            "[redacted]",
+            "error",
+            "[redacted]",
+            "generated",
+            "[redacted]",
+            "is",
+            "invalid",
+            "[redacted]",
+            "expected",
+            "[redacted]",
+            "to",
+            "be",
+            "float",
+            "scalar",
+            "or",
+            "vector"
+          ],
+          "phrases": [
+            "spir-v"
+          ]
+        }
+      },
+      {
+        "ordinal": 6,
+        "detail": {
+          "candidate_line_correspondence": null,
+          "detail_vocabulary": [
+            "[redacted]",
+            "vertex",
+            "[redacted]",
+            "with",
+            "[redacted]",
+            "no",
+            "[redacted]"
+          ],
+          "message_detail_present": true,
+          "message_vocabulary": [
+            "[redacted]",
+            "error",
+            "[redacted]",
+            "generated",
+            "[redacted]",
+            "is",
+            "invalid",
+            "[redacted]",
+            "expected",
+            "[redacted]",
+            "to",
+            "be",
+            "float",
+            "scalar",
+            "or",
+            "vector"
+          ],
+          "phrases": [
+            "spir-v"
+          ]
+        }
+      }
+    ],
+    "fragment_resources": {
+      "occurrences": 50,
+      "images": 26,
+      "samplers": 24,
+      "exact_names_types": 0,
+      "shape_multisets_equal": 5,
+      "sampler_prefix_equal": 0
+    },
+    "interpretation": "Unity reports generated SPIR-V invalid in vertex context, expected float scalar or vector; opcode and operand identity redacted, no proof of exact compiler bug. Five fragments preserve kind/type/array counts, not names; zero exact name/type matches and zero prefix-normalized multiset matches. Equal aggregate shapes or descriptor ordinal alone cannot prove source resource identity. Request exact private serialized Unity resource name/variant metadata and binding correspondence, then independent authored distinct-resource A/B/A pixel witness if candidate is admitted. Do not promote a no-optimization change or numeric rewrite before strict evidence."
+  },
+  "authored_controls": {
+    "index_element_offset": {
+      "cases": 544,
+      "matches": 544,
+      "scope": "authored byte buffers, both 16/32-bit indices, nonzero starts and signed base vertex; not original geometry"
+    },
+    "binding_swap": {
+      "names_types_equal": true,
+      "bindings_types_equal": true,
+      "identity_binding_equal": false
+    }
+  },
+  "checks": {
+    "gt_observation_matches_log": true,
+    "gt_stage_matches_log": true,
+    "gt_three_imports": true,
+    "gt_extent": true,
+    "gt_scope": true,
+    "gt_source_cleanup": true,
+    "wm_observation_matches_log": true,
+    "wm_receipt_digest": true,
+    "wm_seven_pairs": true,
+    "wm_full_failed": true,
+    "wm_pass_partition": true,
+    "wm_io": true,
+    "wm_fs_shapes": true,
+    "wm_fs_names": true,
+    "wm_compiler": true,
+    "wm_no_admission": true,
+    "authored_index_model": true,
+    "authored_binding_counterexample": true
+  },
+  "checks_passed": 28,
+  "checks_total": 28,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
