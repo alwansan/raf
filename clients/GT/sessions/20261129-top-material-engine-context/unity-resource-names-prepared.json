@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_UNITY_RESOURCE_NAME_RETENTION",
+  "prior_actual_run": 47393217299,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-resource-unity-actual-47393217299.json",
+  "shader_blob": "12b282132682969dcb409edb29bf3615ee18566a",
+  "audit_blob": "358db001f7990a321e2f67e9203d9592aee09adc",
+  "workflow_blob": "8c15a6a3bb41e91255abd6ddf3ec493d64dd4937",
+  "planned_rows": 16,
+  "planned_modules": 16,
+  "planned_ordinary_external_pairs": 8,
+  "planned_new_controls": 4,
+  "source_free": true,
+  "scope": "Two same-shape authored texture/sampler and constant-buffer pairs, both used in distinct shader routes. Compare Unity ordinary combined binary vs external individual stage modules for actual OpName/OpMemberName descriptor variable, pointee and member names and exact authored names, resource shape census, raw/SMOL-V encoding, per-module spirv-opt strip-debug negative with descriptor population and shape preservation. No original ZIP2 acquisition, guessed aliases, actual material binding or runtime proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
