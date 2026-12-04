@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_BLIT_PRODUCER_CENSUS",
+  "prior_actual_run": 47283240231,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/passcount-branch-actual-47283240231.json",
+  "prior_count_constant": 3,
+  "prior_distinct_branches": 2,
+  "prior_shared_region_blit_observations": 1,
+  "diagnostic_commit": "edfd2f16934abadf41d8afd0661da319d6a72348",
+  "workflow": ".github/workflows/raft-gt-depth-blit-producer.yml",
+  "workflow_blob": "587718b3effbcd013206ce06fd5c970c5b8f445d",
+  "scanner": "tools/gt_depth_blit_producer/Program.cs",
+  "scanner_blob": "8e5ada662ac0ec6827f7ab65ab4c71e10046a579",
+  "planned_controls": 44,
+  "planned_new_controls": 8,
+  "branch_kind_order": [
+    "count_only",
+    "stop_only",
+    "both"
+  ],
+  "region_order": [
+    "taken_only",
+    "fallthrough_only",
+    "shared"
+  ],
+  "draw_class_order": [
+    "Blit",
+    "SetPass"
+  ],
+  "branch_relation_classes": [
+    "eq",
+    "ne_un",
+    "lt",
+    "le",
+    "gt",
+    "ge",
+    "unsigned_ordering",
+    "truth",
+    "false",
+    "other"
+  ],
+  "blit_shapes": [
+    "unclassified",
+    "Graphics_four_arg",
+    "Graphics_three_arg",
+    "CommandBuffer_four_arg",
+    "CommandBuffer_three_arg"
+  ],
+  "pass_kinds": [
+    "unresolved",
+    "adjacent_literal",
+    "adjacent_int32_local",
+    "no_explicit_pass"
+  ],
+  "material_producers": [
+    "unresolved",
+    "candidate_field",
+    "candidate_return_call",
+    "null",
+    "local_load",
+    "other_typed_field",
+    "other_typed_call"
+  ],
+  "material_local_kinds": [
+    "not_local",
+    "unsupported_or_not_typed",
+    "entry_without_store_possible",
+    "all_structural_reaching_stores_candidate",
+    "mixed_or_other"
+  ],
+  "scope": "Branch-specific structural call census, exact adjacent typed argument producer, reverse structural reaching local store definitions with address escape, EH, alternate-entry, graph and bound rejection. No feasible-path, actual object identity, pass execution or visual equivalence claim. CPU only, unchanged authenticated original DLL.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "draw_argument_heap_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
