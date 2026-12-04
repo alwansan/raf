@@ -1,0 +1,522 @@
+// Fixed aggregate static CIL census. Never execute original assemblies or emit names/IL.
+using System.Security.Cryptography;
+using System.Text.Json;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+internal static class Program
+{
+    private const string DllSha="0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e";
+    private static bool U(TypeReference t,string name) =>
+        t.FullName=="UnityEngine."+name && (t.Scope?.Name=="UnityEngine.CoreModule" ||
+            t.Scope?.Name=="UnityEngine" || t.Scope?.Name=="UnityEngine.dll");
+    private static bool Sig(MethodReference m,params string[] names) =>
+        m.Parameters.Count==names.Length && m.Parameters.Select(p=>p.ParameterType.FullName).SequenceEqual(names);
+    private static bool Find(Instruction i) => i.OpCode.Code==Code.Call && i.Operand is MethodReference m &&
+        U(m.DeclaringType,"Shader") && m.Name=="Find" && !m.HasThis &&
+        U(m.ReturnType,"Shader") && Sig(m,"System.String");
+    private static bool Ctor(Instruction i) => i.OpCode.Code==Code.Newobj && i.Operand is MethodReference m &&
+        U(m.DeclaringType,"Material") && m.Name==".ctor" && m.HasThis &&
+        m.ReturnType.FullName=="System.Void" && m.Parameters.Count==1 && U(m.Parameters[0].ParameterType,"Shader");
+    private static bool Blit(Instruction i) => i.OpCode.Code==Code.Call && i.Operand is MethodReference m &&
+        U(m.DeclaringType,"Graphics") && m.Name=="Blit" && !m.HasThis &&
+        m.ReturnType.FullName=="System.Void" && m.Parameters.Count==4 &&
+        U(m.Parameters[0].ParameterType,"Texture") && U(m.Parameters[1].ParameterType,"RenderTexture") &&
+        U(m.Parameters[2].ParameterType,"Material") && m.Parameters[3].ParameterType.FullName=="System.Int32";
+    private static bool PropertyId(Instruction i) => i.OpCode.Code==Code.Call && i.Operand is MethodReference m &&
+        U(m.DeclaringType,"Shader") && m.Name=="PropertyToID" && !m.HasThis &&
+        m.ReturnType.FullName=="System.Int32" && Sig(m,"System.String");
+    private static bool Call(Instruction i) => i.OpCode.Code is Code.Call or Code.Callvirt;
+    private static bool Setter(Instruction i) => Call(i) && i.Operand is MethodReference m &&
+        m.ReturnType.FullName=="System.Void" && m.Parameters.Count>=2 &&
+        (m.Parameters[0].ParameterType.FullName is "System.String" or "System.Int32") &&
+        ((!m.HasThis && U(m.DeclaringType,"Shader") && m.Name is "SetGlobalFloat" or "SetGlobalInt" or "SetGlobalVector" or "SetGlobalColor" or "SetGlobalTexture") ||
+        (m.HasThis && U(m.DeclaringType,"Material") && m.Name is "SetFloat" or "SetInt" or "SetVector" or "SetColor" or "SetTexture"));
+    private static bool FogSetter(Instruction i) => Call(i) && i.Operand is MethodReference m &&
+        U(m.DeclaringType,"RenderSettings") && !m.HasThis && m.ReturnType.FullName=="System.Void" &&
+        m.Parameters.Count==1 && m.Name is "set_fog" or "set_fogColor" or "set_fogMode" or
+            "set_fogDensity" or "set_fogStartDistance" or "set_fogEndDistance";
+    private static bool RTCall(Instruction i) => Call(i) && i.Operand is MethodReference m &&
+        ((U(m.DeclaringType,"RenderTexture") && !m.HasThis && m.Name is "GetTemporary" or "ReleaseTemporary" or "set_active") ||
+         (U(m.DeclaringType,"Graphics") && !m.HasThis && m.Name=="SetRenderTarget"));
+    private static bool Literal(Instruction i,string name) => i.OpCode.Code==Code.Ldstr && i.Operand is string s && s==name;
+    private static bool LoadField(Instruction i,string type) => i.OpCode.Code is Code.Ldfld or Code.Ldsfld &&
+        i.Operand is FieldDefinition f && U(f.FieldType,type);
+    private static bool StoreField(Instruction i,string type) => i.OpCode.Code is Code.Stfld or Code.Stsfld &&
+        i.Operand is FieldDefinition f && U(f.FieldType,type);
+    private static int? IntLiteral(Instruction i) => i.OpCode.Code switch
+    {
+        Code.Ldc_I4_M1=>-1,Code.Ldc_I4_0=>0,Code.Ldc_I4_1=>1,Code.Ldc_I4_2=>2,Code.Ldc_I4_3=>3,
+        Code.Ldc_I4_4=>4,Code.Ldc_I4_5=>5,Code.Ldc_I4_6=>6,Code.Ldc_I4_7=>7,Code.Ldc_I4_8=>8,
+        Code.Ldc_I4_S when i.Operand is sbyte s=>s,Code.Ldc_I4 when i.Operand is int n=>n,_=>null
+    };
+    private static HashSet<Instruction> Entrances(MethodDefinition m)
+    {
+        var set=new HashSet<Instruction>();
+        foreach(var i in m.Body.Instructions)
+        {
+            if(i.Operand is Instruction t) set.Add(t);
+            if(i.Operand is Instruction[] ts) foreach(var x in ts) set.Add(x);
+        }
+        return set;
+    }
+    // Exact adjacency only, reject alternate entries or EH; no general CFG/stack inference.
+    private static bool Chain(MethodDefinition m,HashSet<Instruction> targets,int start,int end)
+    {
+        if(m.Body.HasExceptionHandlers||start<0||end>=m.Body.Instructions.Count||end<start) return false;
+        for(int j=start+1;j<=end;j++) if(targets.Contains(m.Body.Instructions[j])) return false;
+        return true;
+    }
+    private static IEnumerable<TypeDefinition> Recurse(TypeDefinition t)
+    {
+        yield return t;
+        foreach(var n in t.NestedTypes) foreach(var v in Recurse(n)) yield return v;
+    }
+    private static string[] ReadNames(JsonElement root,string key)
+    {
+        var a=root.GetProperty(key).EnumerateArray().Select(x=>x.GetString()??throw new InvalidOperationException()).ToArray();
+        if(a.Length==0||a.Length>27||a.Distinct(StringComparer.Ordinal).Count()!=a.Length ||
+           a.Any(x=>x.Length==0||x.Length>256||x.IndexOfAny(new[]{'\0','\r','\n'})>=0)) throw new InvalidOperationException();
+        return a;
+    }
+    // Classify only immediate consumers, then follow exact local aliases inside
+    // one straight-line block. No CFG merge, field heap identity, or virtual dispatch claim.
+    private static int? Local(Instruction i, bool store)
+    {
+        if(store) return i.OpCode.Code switch {
+            Code.Stloc_0=>0,Code.Stloc_1=>1,Code.Stloc_2=>2,Code.Stloc_3=>3,
+            Code.Stloc or Code.Stloc_S when i.Operand is VariableDefinition v=>v.Index,_=>null};
+        return i.OpCode.Code switch {
+            Code.Ldloc_0=>0,Code.Ldloc_1=>1,Code.Ldloc_2=>2,Code.Ldloc_3=>3,
+            Code.Ldloc or Code.Ldloc_S when i.Operand is VariableDefinition v=>v.Index,_=>null};
+    }
+    private static int SkipNops(MethodDefinition m,HashSet<Instruction> e,int start)
+    {
+        var il=m.Body.Instructions;
+        int p=start;
+        while(p<il.Count && il[p].OpCode.Code==Code.Nop && p-start<4 && !e.Contains(il[p]))p++;
+        return p;
+    }
+    private static string Consumer(MethodDefinition m,HashSet<Instruction> e,int i)
+    {
+        int p=SkipNops(m,e,i+1);var il=m.Body.Instructions;
+        if(!Chain(m,e,i,p))return "boundary";
+        var x=il[p];
+        if(x.OpCode.Code==Code.Dup)return "dup";
+        if(x.OpCode.Code==Code.Ret)return U(m.ReturnType,"Material")?"typed_return":"other_return";
+        if(Local(x,true).HasValue)return "local_store";
+        if(StoreField(x,"Material"))return "material_field_store";
+        if(x.OpCode.Code==Code.Pop)return "pop";
+        if(Call(x))return "call";
+        return "other";
+    }
+    private static string ReturnFromLocal(MethodDefinition m,HashSet<Instruction> e,int constructor)
+    {
+        var il=m.Body.Instructions;int p=SkipNops(m,e,constructor+1);
+        if(!Chain(m,e,constructor,p))return "boundary";
+        int? local=Local(il[p],true);
+        if(!local.HasValue)return "not_local";
+        if(local.Value<0||local.Value>=m.Body.Variables.Count||!U(m.Body.Variables[local.Value].VariableType,"Material"))return "other";
+        int load=SkipNops(m,e,p+1),ret=SkipNops(m,e,load+1);
+        if(!Chain(m,e,constructor,ret))return "boundary";
+        return Local(il[load],false)==local&&il[ret].OpCode.Code==Code.Ret&&U(m.ReturnType,"Material")?"exact_return":"other";
+    }
+    private static MethodDefinition? OwnTarget(Instruction i,ModuleDefinition module)
+    {
+        // Direct method definitions only: no resolver, generic or virtual dispatch.
+        if(i.OpCode.Code!=Code.Call || i.Operand is not MethodDefinition d || d.Module!=module || d.IsVirtual || !d.HasBody)return null;
+        return d;
+    }
+    // Track a known suffix of the evaluation stack; values below the suffix are
+    // unknown. Never assume aliasing through an unsupported result or a join.
+    private readonly record struct V(bool Mark,int? Number=null);
+    private sealed class TraceResult
+    {
+        public HashSet<FieldDefinition> Fields=new();
+        public HashSet<Instruction> StoreSites=new();
+        public List<(Instruction Site,int[] Marked)> ArgEdges=new();
+        public int Stores, LocalStores, ReceiverCalls, ArgumentCalls, BlitSites, SetPassSites, Returns, Pops, UnsupportedEscapes;
+        public int[] Passes=new int[9]; // -1,0..5,other,unknown
+        public string Stop="exhausted";
+    }
+    private static bool MethodCall(Instruction i) => i.OpCode.Code is Code.Call or Code.Callvirt or Code.Newobj;
+    private static bool MaterialSetPass(MethodReference m) =>
+        U(m.DeclaringType,"Material")&&m.HasThis&&m.Name=="SetPass"&&m.ReturnType.FullName=="System.Boolean"&&Sig(m,"System.Int32");
+    private static bool ThreeBlit(MethodReference m) =>
+        U(m.DeclaringType,"Graphics")&&!m.HasThis&&m.Name=="Blit"&&m.ReturnType.FullName=="System.Void"&&m.Parameters.Count==3&&
+        U(m.Parameters[0].ParameterType,"Texture")&&U(m.Parameters[1].ParameterType,"RenderTexture")&&U(m.Parameters[2].ParameterType,"Material");
+    private static bool CommandBlit(MethodReference m)
+    {
+        if(m.DeclaringType.FullName!="UnityEngine.Rendering.CommandBuffer"||
+           m.DeclaringType.Scope?.Name!="UnityEngine.CoreModule"||!m.HasThis||m.Name!="Blit"||m.ReturnType.FullName!="System.Void")return false;
+        var p=m.Parameters;
+        if(p.Count!=3&&p.Count!=4)return false;
+        bool Image(TypeReference x)=>U(x,"Texture")||U(x,"RenderTexture")||
+            (x.FullName=="UnityEngine.Rendering.RenderTargetIdentifier"&&x.Scope?.Name=="UnityEngine.CoreModule");
+        return Image(p[0].ParameterType)&&Image(p[1].ParameterType)&&U(p[2].ParameterType,"Material")&&
+            (p.Count==3||p[3].ParameterType.FullName=="System.Int32");
+    }
+    private static TraceResult Trace(MethodDefinition m,HashSet<Instruction> e,int seed)
+    {
+        var r=new TraceResult();var il=m.Body.Instructions;
+        var stack=new List<V>{new(true)};
+        var locals=new Dictionary<int,V>();
+        V Pop(){if(stack.Count==0)return default;var x=stack[^1];stack.RemoveAt(stack.Count-1);return x;}
+        void Push(V x)=>stack.Add(x);
+        void UsePass(V x){int b=!x.Number.HasValue?8:x.Number.Value>=-1&&x.Number.Value<=5?x.Number.Value+1:7;r.Passes[b]++;}
+        bool Alive()=>stack.Any(x=>x.Mark)||locals.Values.Any(x=>x.Mark);
+        if(m.Body.HasExceptionHandlers){r.Stop="boundary";return r;}
+        for(int i=seed+1;i<il.Count&&i<=seed+96;i++)
+        {
+            var x=il[i];var code=x.OpCode.Code;
+            if(e.Contains(x)){r.Stop="boundary";return r;}
+            if(!Alive()){r.Stop="consumed";return r;}
+            if(stack.Count>64||locals.Count>64){r.Stop="budget";return r;}
+            if(code==Code.Nop)continue;
+            if(code==Code.Dup){var v=Pop();Push(v);Push(v);continue;}
+            if(code==Code.Pop){if(Pop().Mark)r.Pops++;continue;}
+            if(code==Code.Ret)
+            {
+                if(U(m.ReturnType,"Material")&&Pop().Mark)r.Returns++;
+                r.Stop="return";return r;
+            }
+            var number=IntLiteral(x);
+            if(number.HasValue){Push(new(false,number));continue;}
+            var st=Local(x,true);var ld=Local(x,false);
+            if(st.HasValue)
+            {
+                var v=Pop();
+                if(st.Value<0||st.Value>=m.Body.Variables.Count){r.Stop="unsupported";return r;}
+                if(v.Mark&&!U(m.Body.Variables[st.Value].VariableType,"Material"))
+                {r.UnsupportedEscapes++;r.Stop="unsupported";return r;}
+                locals[st.Value]=v;if(v.Mark)r.LocalStores++;continue;
+            }
+            if(ld.HasValue)
+            {
+                if(ld.Value<0||ld.Value>=m.Body.Variables.Count){r.Stop="unsupported";return r;}
+                Push(locals.GetValueOrDefault(ld.Value));continue;
+            }
+            if(code is Code.Stfld or Code.Stsfld)
+            {
+                var v=Pop();var receiver=code==Code.Stfld?Pop():default;
+                if(receiver.Mark){r.UnsupportedEscapes++;r.Stop="unsupported";return r;}
+                if(v.Mark)
+                {
+                    if(!StoreField(x,"Material")){r.UnsupportedEscapes++;r.Stop="unsupported";return r;}
+                    r.Fields.Add((FieldDefinition)x.Operand);r.StoreSites.Add(x);r.Stores++;
+                }
+                continue;
+            }
+            if(code is Code.Ldfld or Code.Ldsfld)
+            {
+                if(code==Code.Ldfld&&Pop().Mark){r.UnsupportedEscapes++;r.Stop="unsupported";return r;}
+                Push(default);continue;
+            }
+            if(MethodCall(x)&&x.Operand is MethodReference call)
+            {
+                if(call.CallingConvention==MethodCallingConvention.VarArg||call.Parameters.Count>32){r.Stop="unsupported";return r;}
+                var args=new V[call.Parameters.Count];
+                for(int a=args.Length-1;a>=0;a--)args[a]=Pop();
+                var recv=code!=Code.Newobj&&call.HasThis?Pop():default;
+                if(recv.Mark)r.ReceiverCalls++;
+                if(args.Any(v=>v.Mark))
+                {
+                    r.ArgumentCalls++;
+                    r.ArgEdges.Add((x,Enumerable.Range(0,args.Length).Where(n=>args[n].Mark).ToArray()));
+                }
+                if(recv.Mark&&MaterialSetPass(call)){r.SetPassSites++;UsePass(args[0]);}
+                else if((Blit(x)||ThreeBlit(call)||CommandBlit(call))&&args[2].Mark)
+                {r.BlitSites++;UsePass(args.Length==4?args[3]:default);}
+                // Unknown return values cannot propagate the tracked reference.
+                if(code==Code.Newobj||call.ReturnType.FullName!="System.Void")Push(default);
+                // Calls that take an address could invalidate a local; address
+                // producers are deliberately unsupported below.
+                continue;
+            }
+            if(code is Code.Ldarg_0 or Code.Ldarg_1 or Code.Ldarg_2 or Code.Ldarg_3 or Code.Ldarg or Code.Ldarg_S or
+                Code.Ldnull or Code.Ldstr or Code.Ldc_R4 or Code.Ldc_R8 or Code.Ldc_I8)
+            {Push(default);continue;}
+            // Stop at branches, arbitrary operations, address loads, indirect
+            // stores, prefixes and unknown opcodes rather than guessing.
+            r.Stop="unsupported";return r;
+        }
+        r.Stop=Alive()?"budget":"consumed";return r;
+    }
+    // Only static categories leave scratch. Internal target means a direct
+    // same-module nonvirtual method definition and exact declared Material parameter.
+    private static int ArgClass(Instruction site,int[] marked,ModuleDefinition module,out MethodDefinition? target)
+    {
+        target=null;
+        if(marked.Length!=1)return 7;
+        if(site.Operand is not MethodReference call)return 6;
+        int p=marked[0];
+        if(p<0||p>=call.Parameters.Count)return 6;
+        var own=OwnTarget(site,module);
+        if(own!=null&&!own.HasGenericParameters&&p<own.Parameters.Count&&U(own.Parameters[p].ParameterType,"Material"))
+        {target=own;return 0;}
+        if(own!=null)return 1;
+        if(U(call.DeclaringType,"Graphics")&&call.Name=="Blit")return 2;
+        if(call.DeclaringType.FullName=="UnityEngine.Rendering.CommandBuffer"&&
+           call.DeclaringType.Scope?.Name=="UnityEngine.CoreModule"&&call.Name=="Blit")return 3;
+        if(U(call.DeclaringType,"Object")&&call.Name is "Destroy" or "DestroyImmediate" or "DontDestroyOnLoad")return 4;
+        if(U(call.DeclaringType,"Material"))return 5;
+        return 6;
+    }
+    // Exact declared parameter shape and method specification clues only.
+    // A substituted type is a candidate, not verified CLR resolution or aliasing.
+    private static int ParameterShape(TypeReference t)
+    {
+        if(U(t,"Material"))return 0;
+        if(U(t,"Object"))return 1;
+        if(t.FullName=="System.Object" && t is not TypeSpecification && t is not GenericParameter)return 2;
+        if(t is GenericParameter g)return g.Type==GenericParameterType.Method?3:4;
+        if(t is TypeSpecification)return 5;
+        if(t.Namespace=="UnityEngine"&&(t.Scope?.Name=="UnityEngine.CoreModule"||t.Scope?.Name=="UnityEngine"||t.Scope?.Name=="UnityEngine.dll"))return 6;
+        return 7;
+    }
+    private static int DispatchShape(Instruction site)
+    {
+        if(site.OpCode.Code==Code.Newobj)return 6;
+        if(site.Operand is GenericInstanceMethod)return site.OpCode.Code==Code.Call?0:1;
+        if(site.Operand is MethodDefinition)return site.OpCode.Code==Code.Call?2:3;
+        return site.OpCode.Code==Code.Call?4:5;
+    }
+    private static int GenericArgumentShape(MethodReference call,TypeReference p)
+    {
+        // 0 not method generic, 1 no exact method-spec positional candidate,
+        // 2..9 categories corresponding to ParameterShape.
+        if(p is not GenericParameter g||g.Type!=GenericParameterType.Method)return 0;
+        if(call is not GenericInstanceMethod inst||g.Position<0||g.Position>=inst.GenericArguments.Count||
+           inst.ElementMethod.GenericParameters.Count!=inst.GenericArguments.Count)return 1;
+        return 2+ParameterShape(inst.GenericArguments[g.Position]);
+    }
+    private static int? ArgumentIndex(MethodDefinition m,Instruction i)
+    {
+        int? slot=i.OpCode.Code switch {
+            Code.Ldarg_0=>0,Code.Ldarg_1=>1,Code.Ldarg_2=>2,Code.Ldarg_3=>3,
+            Code.Ldarg or Code.Ldarg_S when i.Operand is ParameterDefinition p=>p.Index+(m.HasThis?1:0),_=>null};
+        return slot.HasValue?slot.Value-(m.HasThis?1:0):null;
+    }
+    private static int StorePredecessor(MethodDefinition m,HashSet<Instruction> e,int i)
+    {
+        if(!Chain(m,e,i-1,i))return 0;
+        var x=m.Body.Instructions[i-1];
+        if(x.OpCode.Code==Code.Ldnull)return 1;
+        if(Local(x,false).HasValue)return 2;
+        if(x.OpCode.Code is Code.Ldfld or Code.Ldsfld)return 3;
+        if(MethodCall(x))return 4;
+        return 5;
+    }
+    private static object Scan(AssemblyDefinition asm,string name)
+    {
+        var ms=asm.Modules.SelectMany(m=>m.Types.SelectMany(Recurse)).SelectMany(t=>t.Methods).Where(m=>m.HasBody).ToArray();
+        if(ms.Length>100000)throw new InvalidOperationException();
+        var entries=ms.ToDictionary(m=>m,Entrances);
+        var shaders=new HashSet<FieldDefinition>();int exactFind=0;
+        foreach(var m in ms)
+        {
+            var il=m.Body.Instructions;var e=entries[m];
+            for(int i=1;i<il.Count;i++)
+            {
+                if(!Find(il[i])||!Chain(m,e,i-1,i)||!Literal(il[i-1],name))continue;
+                exactFind++;
+                if(Chain(m,e,i-1,i+1)&&StoreField(il[i+1],"Shader"))shaders.Add((FieldDefinition)il[i+1].Operand);
+            }
+        }
+        string[] stops={"consumed","return","boundary","budget","unsupported","exhausted"};
+        var seedStops=new int[6];var readStops=new int[6];
+        var fields=new HashSet<FieldDefinition>();var returnMethods=new HashSet<MethodDefinition>();
+        var seedStoreSites=new HashSet<Instruction>();
+        var readArgClasses=new int[8];var extraWriteClasses=new int[6];
+        var readDispatchShapes=new int[7];var readParameterShapes=new int[8];var readGenericArgumentShapes=new int[10];
+        int markedArgumentObservations=0;
+        var oneHopTargets=new HashSet<(MethodDefinition Method,int Parameter)>();
+        int seeds=0,dup=0,seedStores=0,seedLocalStores=0,seedReceiverCalls=0,seedArgumentCalls=0,seedReturns=0,seedBlit=0,seedSetPass=0,seedEscape=0;
+        var seedPasses=new int[9];
+        foreach(var m in ms)
+        {
+            var il=m.Body.Instructions;var e=entries[m];
+            for(int i=1;i<il.Count;i++)
+            {
+                if(!Ctor(il[i])||!Chain(m,e,i-1,i)||!LoadField(il[i-1],"Shader")||!shaders.Contains((FieldDefinition)il[i-1].Operand))continue;
+                seeds++;
+                if(Consumer(m,e,i)=="dup")dup++;
+                var r=Trace(m,e,i);seedStops[Array.IndexOf(stops,r.Stop)]++;
+                fields.UnionWith(r.Fields);seedStoreSites.UnionWith(r.StoreSites);seedStores+=r.Stores;seedLocalStores+=r.LocalStores;
+                seedReceiverCalls+=r.ReceiverCalls;seedArgumentCalls+=r.ArgumentCalls;seedReturns+=r.Returns;
+                if(r.Returns>0)returnMethods.Add(m);
+                seedBlit+=r.BlitSites;seedSetPass+=r.SetPassSites;seedEscape+=r.UnsupportedEscapes;
+                for(int p=0;p<9;p++)seedPasses[p]+=r.Passes[p];
+            }
+        }
+        int fieldReads=0,fieldWrites=0,returnCalls=0,readBlit=0,readSetPass=0,readReceiver=0,readArguments=0,readEscapes=0;
+        var readPasses=new int[9];
+        foreach(var m in ms)
+        {
+            var il=m.Body.Instructions;var e=entries[m];
+            for(int i=0;i<il.Count;i++)
+            {
+                var x=il[i];
+                if(StoreField(x,"Material")&&fields.Contains((FieldDefinition)x.Operand))
+                {
+                    fieldWrites++;
+                    if(!seedStoreSites.Contains(x))extraWriteClasses[StorePredecessor(m,e,i)]++;
+                }
+                bool field=LoadField(x,"Material")&&fields.Contains((FieldDefinition)x.Operand);
+                var target=OwnTarget(x,m.Module);bool ret=target!=null&&returnMethods.Contains(target);
+                if(!field&&!ret)continue;
+                if(field)fieldReads++;else returnCalls++;
+                var r=Trace(m,e,i);readStops[Array.IndexOf(stops,r.Stop)]++;
+                readBlit+=r.BlitSites;readSetPass+=r.SetPassSites;readReceiver+=r.ReceiverCalls;readArguments+=r.ArgumentCalls;readEscapes+=r.UnsupportedEscapes;
+                foreach(var edge in r.ArgEdges)
+                {
+                    int k=ArgClass(edge.Site,edge.Marked,m.Module,out var edgeTarget);
+                    readArgClasses[k]++;
+                    readDispatchShapes[DispatchShape(edge.Site)]++;
+                    if(edge.Site.Operand is not MethodReference reference)throw new InvalidOperationException();
+                    foreach(int parameter in edge.Marked)
+                    {
+                        if(parameter<0||parameter>=reference.Parameters.Count)throw new InvalidOperationException();
+                        var type=reference.Parameters[parameter].ParameterType;
+                        markedArgumentObservations++;
+                        readParameterShapes[ParameterShape(type)]++;
+                        readGenericArgumentShapes[GenericArgumentShape(reference,type)]++;
+                    }
+                    if(edgeTarget!=null)oneHopTargets.Add((edgeTarget,edge.Marked[0]));
+                }
+                for(int p=0;p<9;p++)readPasses[p]+=r.Passes[p];
+            }
+        }
+        int oneHopLoads=0,oneHopBlit=0,oneHopSetPass=0,oneHopReceiver=0,oneHopArguments=0,oneHopReturns=0,oneHopStores=0;
+        var oneHopPasses=new int[9];var oneHopStops=new int[6];var oneHopArgClasses=new int[8];
+        if(oneHopTargets.Count>64)throw new InvalidOperationException();
+        foreach(var edge in oneHopTargets)
+        {
+            var m=edge.Method;var il=m.Body.Instructions;var e=entries[m];
+            for(int i=0;i<il.Count;i++)
+            {
+                if(ArgumentIndex(m,il[i])!=edge.Parameter)continue;
+                oneHopLoads++;
+                if(oneHopLoads>1024)throw new InvalidOperationException();
+                var r=Trace(m,e,i);oneHopStops[Array.IndexOf(stops,r.Stop)]++;
+                oneHopBlit+=r.BlitSites;oneHopSetPass+=r.SetPassSites;oneHopReceiver+=r.ReceiverCalls;
+                oneHopArguments+=r.ArgumentCalls;oneHopReturns+=r.Returns;oneHopStores+=r.Stores;
+                for(int p=0;p<9;p++)oneHopPasses[p]+=r.Passes[p];
+                foreach(var call in r.ArgEdges)oneHopArgClasses[ArgClass(call.Site,call.Marked,m.Module,out _)]++;
+            }
+        }
+        if(readArgClasses.Sum()!=readArguments||extraWriteClasses.Sum()!=fieldWrites-seedStoreSites.Count||
+           oneHopStops.Sum()!=oneHopLoads||oneHopPasses.Sum()!=oneHopBlit+oneHopSetPass||oneHopArgClasses.Sum()!=oneHopArguments)
+            throw new InvalidOperationException();
+        if(seedStops.Sum()!=seeds||readStops.Sum()!=fieldReads+returnCalls||seedPasses.Sum()!=seedBlit+seedSetPass||
+           readPasses.Sum()!=readBlit+readSetPass||seedStores>fieldWrites)throw new InvalidOperationException();
+        if(readDispatchShapes.Sum()!=readArguments||readParameterShapes.Sum()!=markedArgumentObservations||
+           readGenericArgumentShapes.Sum()!=markedArgumentObservations||markedArgumentObservations<readArguments||
+           readGenericArgumentShapes.Skip(1).Sum()!=readParameterShapes[3])throw new InvalidOperationException();
+        return new {status="PASS_DEPTH_ARGUMENT_SIGNATURE_SHAPES",exact_find_seed_sites=exactFind,distinct_shader_field_seeds=shaders.Count,
+            read_argument_dispatch_shapes=readDispatchShapes,read_marked_argument_observations=markedArgumentObservations,
+            read_declared_parameter_shapes=readParameterShapes,read_method_generic_argument_shapes=readGenericArgumentShapes,
+            generic_substitution_is_candidate_only=true,
+            constructor_seeds=seeds,dup_seeds=dup,seed_stop_buckets=seedStops,
+            constructor_material_field_store_sites=seedStores,distinct_candidate_material_fields=fields.Count,
+            constructor_local_store_sites=seedLocalStores,constructor_receiver_calls=seedReceiverCalls,constructor_argument_calls=seedArgumentCalls,
+            constructor_return_sites=seedReturns,candidate_return_methods=returnMethods.Count,
+            constructor_blit_observations=seedBlit,constructor_setpass_observations=seedSetPass,constructor_pass_buckets=seedPasses,
+            constructor_unsupported_escapes=seedEscape,declared_material_field_load_sites=fieldReads,
+            all_declared_material_field_store_sites=fieldWrites,direct_candidate_return_calls=returnCalls,
+            read_stop_buckets=readStops,read_blit_observations=readBlit,read_setpass_observations=readSetPass,read_pass_buckets=readPasses,
+            read_receiver_calls=readReceiver,read_argument_calls=readArguments,read_unsupported_escapes=readEscapes,
+            read_argument_call_classes=readArgClasses,additional_field_write_predecessor_classes=extraWriteClasses,
+            one_hop_exact_parameter_targets=oneHopTargets.Count,one_hop_parameter_load_sites=oneHopLoads,
+            one_hop_stop_buckets=oneHopStops,one_hop_blit_observations=oneHopBlit,one_hop_setpass_observations=oneHopSetPass,
+            one_hop_pass_buckets=oneHopPasses,one_hop_receiver_calls=oneHopReceiver,one_hop_argument_calls=oneHopArguments,
+            one_hop_argument_classes=oneHopArgClasses,one_hop_return_sites=oneHopReturns,one_hop_field_store_sites=oneHopStores,
+            static_block_suffix_only=true,observations_may_overlap=true,all_writes_and_return_paths_proven=false,
+            heap_identity_verified=false,actual_runtime_binding_verified=false,subshader_selection_verified=false,production_integration=false,
+            unity=false,device=false,XAPK=false};
+    }
+    private static void Selftest()
+    {
+        using var a=AssemblyDefinition.CreateAssembly(new AssemblyNameDefinition("Synthetic",new Version(1,0)),"Synthetic",ModuleKind.Dll);
+        var m=a.MainModule;var scope=new AssemblyNameReference("UnityEngine.CoreModule",new Version(0,0));m.AssemblyReferences.Add(scope);
+        TypeReference T(string n)=>new TypeReference("UnityEngine",n,m,scope);
+        var shader=T("Shader");var mat=T("Material");
+        MethodReference F(string n,TypeReference d,TypeReference ret,bool instance,params TypeReference[] args)
+        {var x=new MethodReference(n,ret,d){HasThis=instance};foreach(var p in args)x.Parameters.Add(new ParameterDefinition(p));return x;}
+        var find=F("Find",shader,shader,false,m.TypeSystem.String);
+        var ctor=F(".ctor",mat,m.TypeSystem.Void,true,shader);
+        var setter=F("SyntheticSetter",mat,m.TypeSystem.Void,true,m.TypeSystem.Int32);
+        var blit=F("Blit",T("Graphics"),m.TypeSystem.Void,false,T("Texture"),T("RenderTexture"),mat,m.TypeSystem.Int32);
+        var t=new TypeDefinition("Synthetic","Harness",TypeAttributes.Public|TypeAttributes.Class,m.TypeSystem.Object);m.Types.Add(t);
+        var f=new FieldDefinition("Shader",FieldAttributes.Static|FieldAttributes.Public,shader);t.Fields.Add(f);
+        var mf=new FieldDefinition("Mat",FieldAttributes.Static|FieldAttributes.Public,mat);t.Fields.Add(mf);
+        MethodDefinition Method(string n,TypeReference ret)
+        {var v=new MethodDefinition(n,MethodAttributes.Static|MethodAttributes.Public,ret);t.Methods.Add(v);return v;}
+        var init=Method("Init",m.TypeSystem.Void);var il=init.Body.GetILProcessor();
+        il.Emit(OpCodes.Ldstr,"SYNTH");il.Emit(OpCodes.Call,find);il.Emit(OpCodes.Stsfld,f);il.Emit(OpCodes.Ret);
+        var make=Method("Make",m.TypeSystem.Void);il=make.Body.GetILProcessor();
+        il.Emit(OpCodes.Ldsfld,f);il.Emit(OpCodes.Newobj,ctor);il.Emit(OpCodes.Dup);il.Emit(OpCodes.Ldc_I4_1);
+        il.Emit(OpCodes.Callvirt,setter);il.Emit(OpCodes.Stsfld,mf);il.Emit(OpCodes.Ret);
+        var draw=Method("Draw",m.TypeSystem.Void);il=draw.Body.GetILProcessor();draw.Body.Variables.Add(new VariableDefinition(mat));
+        il.Emit(OpCodes.Ldsfld,mf);il.Emit(OpCodes.Stloc_0);il.Emit(OpCodes.Ldnull);il.Emit(OpCodes.Ldnull);il.Emit(OpCodes.Ldloc_0);
+        il.Emit(OpCodes.Ldc_I4_2);il.Emit(OpCodes.Call,blit);il.Emit(OpCodes.Ret);
+        JsonElement Q()=>JsonSerializer.SerializeToElement(Scan(a,"SYNTH"));
+        void Check(bool v){if(!v)throw new InvalidOperationException();}
+        var q=Q();Check(q.GetProperty("dup_seeds").GetInt32()==1&&q.GetProperty("constructor_receiver_calls").GetInt32()==1);
+        Check(q.GetProperty("constructor_material_field_store_sites").GetInt32()==1&&q.GetProperty("distinct_candidate_material_fields").GetInt32()==1);
+        Check(q.GetProperty("read_blit_observations").GetInt32()==1&&q.GetProperty("read_pass_buckets")[3].GetInt32()==1);
+        var helper=Method("Helper",m.TypeSystem.Void);helper.Parameters.Add(new ParameterDefinition(mat));
+        var hi=helper.Body.GetILProcessor();
+        hi.Emit(OpCodes.Ldnull);hi.Emit(OpCodes.Ldnull);hi.Emit(OpCodes.Ldarg_0);hi.Emit(OpCodes.Ldc_I4_3);hi.Emit(OpCodes.Call,blit);hi.Emit(OpCodes.Ret);
+        var invoke=Method("Invoke",m.TypeSystem.Void);var ii=invoke.Body.GetILProcessor();
+        ii.Emit(OpCodes.Ldsfld,mf);ii.Emit(OpCodes.Call,helper);ii.Emit(OpCodes.Ret);
+        var clear=Method("Clear",m.TypeSystem.Void);var ci=clear.Body.GetILProcessor();
+        ci.Emit(OpCodes.Ldnull);ci.Emit(OpCodes.Stsfld,mf);ci.Emit(OpCodes.Ret);
+        q=Q();Check(q.GetProperty("one_hop_exact_parameter_targets").GetInt32()==1&&q.GetProperty("one_hop_parameter_load_sites").GetInt32()==1);
+        Check(q.GetProperty("one_hop_blit_observations").GetInt32()==1&&q.GetProperty("one_hop_pass_buckets")[4].GetInt32()==1);
+        Check(q.GetProperty("additional_field_write_predecessor_classes")[1].GetInt32()==1);
+        hi.InsertBefore(helper.Body.Instructions[0],Instruction.Create(OpCodes.Br,helper.Body.Instructions[3]));
+        q=Q();Check(q.GetProperty("one_hop_blit_observations").GetInt32()==0&&q.GetProperty("one_hop_stop_buckets")[2].GetInt32()==1);
+        t.Methods.Remove(invoke);t.Methods.Remove(helper);t.Methods.Remove(clear);
+        var d=draw.Body.GetILProcessor();var constant=draw.Body.Instructions[5];d.Replace(constant,Instruction.Create(OpCodes.Ldc_I4_4));
+        q=Q();Check(q.GetProperty("read_pass_buckets")[3].GetInt32()==0&&q.GetProperty("read_pass_buckets")[5].GetInt32()==1);
+        d.InsertBefore(draw.Body.Instructions[0],Instruction.Create(OpCodes.Br,draw.Body.Instructions[2]));
+        q=Q();Check(q.GetProperty("read_blit_observations").GetInt32()==0&&q.GetProperty("read_stop_buckets")[2].GetInt32()==1);
+        var g=make.Body.GetILProcessor();g.InsertBefore(make.Body.Instructions[0],Instruction.Create(OpCodes.Br,make.Body.Instructions[3]));
+        q=Q();Check(q.GetProperty("constructor_material_field_store_sites").GetInt32()==0&&q.GetProperty("seed_stop_buckets")[2].GetInt32()==1);
+        Check(ParameterShape(mat)==0&&ParameterShape(T("Object"))==1&&ParameterShape(m.TypeSystem.Object)==2);
+        Check(ParameterShape(new ArrayType(mat))==5&&ParameterShape(T("Shader"))==6&&ParameterShape(m.TypeSystem.Int32)==7);
+        var generic=F("Generic",t,m.TypeSystem.Void,false);
+        var gp=new GenericParameter("SyntheticT",generic);generic.GenericParameters.Add(gp);generic.Parameters.Add(new ParameterDefinition(gp));
+        var spec=new GenericInstanceMethod(generic);spec.GenericArguments.Add(mat);
+        Check(ParameterShape(gp)==3&&GenericArgumentShape(spec,gp)==2&&GenericArgumentShape(generic,gp)==1);
+        var typeGp=new GenericParameter("SyntheticU",t);t.GenericParameters.Add(typeGp);
+        Check(ParameterShape(typeGp)==4&&GenericArgumentShape(spec,typeGp)==0);
+        Check(DispatchShape(Instruction.Create(OpCodes.Call,spec))==0&&DispatchShape(Instruction.Create(OpCodes.Callvirt,spec))==1);
+        Check(DispatchShape(Instruction.Create(OpCodes.Call,draw))==2&&DispatchShape(Instruction.Create(OpCodes.Call,blit))==4&&DispatchShape(Instruction.Create(OpCodes.Newobj,ctor))==6);
+        Console.WriteLine("GT_DEPTH_SIGNATURE_SHAPES_SELFTEST_PASS=16");
+    }
+    private static int Main(string[] args)
+    {
+        try
+        {
+            if(args.Length==1&&args[0]=="--selftest"){Selftest();return 0;}
+            if(args.Length!=2)throw new InvalidOperationException();
+            var dll=new FileInfo(args[0]);var result=new FileInfo(args[1]);
+            if(!dll.Exists||dll.Length!=3211776||result.Exists)throw new InvalidOperationException();
+            if(Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(dll.FullName))).ToLowerInvariant()!=DllSha)throw new InvalidOperationException();
+            using var asm=AssemblyDefinition.ReadAssembly(dll.FullName,new ReaderParameters{InMemory=true,ReadSymbols=false});
+            var r=JsonSerializer.SerializeToElement(Scan(asm,"UltimateWater/Depth/Depth Copy"));
+            if(r.GetProperty("exact_find_seed_sites").GetInt32()!=2||r.GetProperty("distinct_shader_field_seeds").GetInt32()!=1||
+               r.GetProperty("constructor_seeds").GetInt32()!=1||r.GetProperty("dup_seeds").GetInt32()!=1)throw new InvalidOperationException();
+            if(r.GetProperty("distinct_candidate_material_fields").GetInt32()!=1||
+               r.GetProperty("declared_material_field_load_sites").GetInt32()!=4||
+               r.GetProperty("all_declared_material_field_store_sites").GetInt32()!=2||
+               r.GetProperty("direct_candidate_return_calls").GetInt32()!=2||
+               r.GetProperty("read_argument_calls").GetInt32()!=3)throw new InvalidOperationException();
+            string json=JsonSerializer.Serialize(r);if(json.Length>8192)throw new InvalidOperationException();
+            File.WriteAllText(result.FullName,json+"\n");Console.WriteLine("GT_DEPTH_SIGNATURE_SHAPES "+json);return 0;
+        }
+        catch {Console.WriteLine("GT_DEPTH_SIGNATURE_SHAPES_INCONCLUSIVE");return 2;}
+    }
+}
