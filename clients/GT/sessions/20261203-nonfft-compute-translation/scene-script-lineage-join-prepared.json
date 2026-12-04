@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_SCENE_SCRIPT_TUPLE_JOIN_SOURCE_ONLY",
+  "base_head": "bf60ab4e4fc6187daa66f917ad53f3d220ad6a4b",
+  "active_projected_resource_editor_run": 47244581867,
+  "prior_structural_run": 47241819299,
+  "files": [
+    {
+      "path": "scripts/gt_full_nonfft_scene_script_lineage.py",
+      "blob": "9ce8b58a6649b4b135eea60a853e75f4bbceccfe"
+    },
+    {
+      "path": "tests/test_gt_full_nonfft_scene_script_lineage.py",
+      "blob": "512a41919204b432ce27934a6334cc019b0959bc"
+    },
+    {
+      "path": "scripts/gt_patch_compute_script_lineage.py",
+      "blob": "2b4c3d516ab54dd5e9515b51ca976b8075dd4aab"
+    }
+  ],
+  "planned_controls": 7,
+  "planned_reference_rows": 9,
+  "scope": "Re-extract full m_Script tuple from exact nine admitted class114 docs; replay strict structural rows, distinguish scalar/array/nested path syntax, join same-instance class115 tuple by GUID, signed file ID and type against ALL traced classes. Missing/ambiguous/wrong class/not exportable/invalid source remain rejected. Optional helper opt-in adds class115 to existing pinned disposable exporter, no mutation of production exporter or existing workflow. Next authenticate original MonoScript bytes via exact owner/path and original managed TypeDef/field metadata. No runtime or original field type proof; no original data or editor run in this step.",
+  "tests_executed": false,
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
