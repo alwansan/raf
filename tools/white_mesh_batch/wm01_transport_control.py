@@ -72,6 +72,30 @@ def gpu_mesh_observation(r,loaded_sha=None):
         unreadable_gpu_mesh_readback_exact=rows[1]["readback_exact"],gpu_mesh_handles_released=all(x["handles_released"] for x in rows),
         gpu_mesh_control_complete=all(x["all_exact"] for x in rows),original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
 
+def authored_strict_geometry():
+    vertices=struct.pack("<20f",-1,0,0,0,0,1,0,0,1,0,1,1,0,1,1,-1,1,0,0,1)
+    indices=struct.pack("<6H",0,1,2,0,2,3)
+    return dict(vertex_count=4,vertex_stride=20,vertex_bytes=80,index_bytes=12,index_format=0,
+        vertex_sha256=sha(vertices),index_sha256=sha(indices),
+        attributes=[dict(attribute=0,stream=0,offset=0,format=0,dimension=3),
+                    dict(attribute=4,stream=0,offset=12,format=0,dimension=2)],
+        submeshes=[dict(index_start=0,index_count=6,topology=0,base_vertex=0,first_vertex=0,vertex_count=4)])
+def authored_strict_helper_observation(r):
+    from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
+    loaded=json.loads(r["authored_loaded_mesh_json"])
+    q=json.loads(loaded.get("strict_helper_json") or "{}")
+    assert type(q) is dict
+    allowed={"get_handle","handle_check","extent_invalid","extent_smaller","extent_larger","extent_exact","index_range","request","wait","readback_status","copy","length","hash","complete"}
+    stages={k:q.get(k) if q.get(k) in allowed else "unknown" for k in ("vertex_read_stage","index_read_stage")}
+    failures={k:gpu_failure(q.get(k)) for k in ("failure_category","vertex_failure_category","index_failure_category")}
+    binding=type(q.get("material_ordinal")) is int and q["material_ordinal"]==1 and q.get("readable") is False and all(q.get(k) is True for k in ("single_stream","mesh_material_binding_exact","default_buffer_targets"))
+    g=q.get("geometry");e=authored_strict_geometry()
+    vertex=type(g) is dict and q.get("vertex_read") is True and all(strict_equal(g.get(k),e[k]) for k in ("vertex_bytes","vertex_sha256"))
+    index=type(g) is dict and q.get("index_read") is True and all(strict_equal(g.get(k),e[k]) for k in ("index_bytes","index_sha256"))
+    exact=binding and vertex and index and strict_equal(g,e) and q.get("phase")=="complete" and all(x=="complete" for x in stages.values()) and not any(failures.values()) and all(q.get(k) is True for k in ("vertex_released","index_released"))
+    return dict(authored_strict_helper_exact=exact,authored_strict_helper_binding=binding,
+        authored_strict_helper_vertex_exact=vertex,authored_strict_helper_index_exact=index,
+        authored_strict_helper_stages=stages,authored_strict_helper_failures=failures,original_bundle_gpu_mesh_verified=False)
 def expected_draw_bytes(label):
     empty=label in ("empty0","empty1")
     raw=bytearray()
@@ -127,6 +151,7 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe
     if loaded_sha:observed.update(gpu_mesh_observation(r,loaded_sha))
     else:assert not r.get("authored_loaded_mesh_json")
     if draw_probe:
+        observed.update(authored_strict_helper_observation(r))
         observed.update(authored_draw_observation(r))
         observed.update(authored_draw_file_observation(p/"authored-raster.rgba"))
     return observed
@@ -146,5 +171,5 @@ def main():
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
         if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
         if loaded_sha and not out["authored_loaded_bundle_gpu_mesh_exact"]:raise SystemExit(2)
-        if a.draw_probe and not (out["authored_loaded_draw_exact"] and out["authored_raster_private_bytes_exact"]):raise SystemExit(2)
+        if a.draw_probe and not (out["authored_strict_helper_exact"] and out["authored_loaded_draw_exact"] and out["authored_raster_private_bytes_exact"]):raise SystemExit(2)
 if __name__=="__main__":main()

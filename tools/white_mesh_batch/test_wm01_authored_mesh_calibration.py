@@ -65,3 +65,20 @@ class MeshCalibration(unittest.TestCase):
             self.assertEqual(o["authored_raster_frames_exact"],4)
             p.write_bytes(raw[:-1])
             self.assertFalse(authored_draw_file_observation(p)["authored_raster_private_bytes_exact"])
+
+    def test_strict_original_helper_on_authored_unreadable_mesh(self):
+        from tools.white_mesh_batch.wm01_transport_control import authored_strict_geometry,authored_strict_helper_observation
+        q=dict(material_ordinal=1,readable=False,single_stream=True,mesh_material_binding_exact=True,default_buffer_targets=True,
+            vertex_read=True,index_read=True,vertex_released=True,index_released=True,phase="complete",
+            vertex_read_stage="complete",index_read_stage="complete",geometry=authored_strict_geometry())
+        def verify():
+            return authored_strict_helper_observation(dict(authored_loaded_mesh_json=json.dumps(dict(strict_helper_json=json.dumps(q)))))
+        self.assertTrue(verify()["authored_strict_helper_exact"])
+        self.assertFalse(verify()["original_bundle_gpu_mesh_verified"])
+        q.update(vertex_read=False,vertex_read_stage="extent_larger",vertex_failure_category="InvalidOperationException",phase="vertex_read")
+        result=verify()
+        self.assertFalse(result["authored_strict_helper_exact"])
+        self.assertFalse(result["authored_strict_helper_vertex_exact"])
+        self.assertTrue(result["authored_strict_helper_index_exact"])
+        q["vertex_read_stage"]="PRIVATE_STAGE";q["vertex_failure_category"]="PRIVATE_ERROR"
+        self.assertNotIn("PRIVATE_",str(verify()))

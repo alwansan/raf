@@ -21,7 +21,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
  [Serializable] sealed class GpuMeshObservation {
    public string status="INCONCLUSIVE",phase="entry",failure_category,bundle_sha256;
    public bool loaded_from_bundle,distinct_meshes,bundle_unloaded;
-   public string draw_receipt_json;
+   public string draw_receipt_json,strict_helper_json;
    public List<GpuMeshRow> rows=new List<GpuMeshRow>();
  }
  static byte[] ReadGpuBytes(GraphicsBuffer buffer,int expectedBytes){
@@ -92,6 +92,8 @@ public sealed partial class Wm01AndroidNativeRuntime {
    finally{if(m!=null)Destroy(m);}
    r.authored_gpu_mesh_json=JsonUtility.ToJson(q);
  }
+ // Implemented only in the dedicated source-free strict-helper preflight.
+ partial void ObserveAuthoredStrictHelper(Mesh mesh,GpuMeshObservation observation);
  partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe,string privateRoot){
    var q=new GpuMeshObservation();AssetBundle pack=null;
    try{
@@ -104,7 +106,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
      Need(a!=null&&b!=null&&a!=b);q.distinct_meshes=true;
      // No buffer-target modification, UploadMeshData, CPU conversion or mesh cloning.
      q.phase="readback";q.rows.Add(ObserveGpuQuad(a,0));q.rows.Add(ObserveGpuQuad(b,1));
-     if(drawProbe){q.phase="draw";Mark("authored_loaded_mesh_draw");q.draw_receipt_json=JsonUtility.ToJson(DrawAuthoredLoadedMeshes(a,b,privateRoot));Mark("authored_loaded_mesh_draw_receipt");}
+     if(drawProbe){ObserveAuthoredStrictHelper(b,q);q.phase="draw";Mark("authored_loaded_mesh_draw");q.draw_receipt_json=JsonUtility.ToJson(DrawAuthoredLoadedMeshes(a,b,privateRoot));Mark("authored_loaded_mesh_draw_receipt");}
      q.phase="unload";pack.Unload(true);pack=null;q.bundle_unloaded=true;
      q.status="OBSERVED_AUTHORED_LOADED_GPU_MESH_ATTEMPTS";q.phase="complete";Mark("authored_loaded_mesh_complete");
    }catch(Exception e){q.failure_category=e.GetType().Name;}
