@@ -174,7 +174,7 @@ def original_il_census(p,pin,assembly,accepted,paths,t):
     return result
 
 def diagnose(log,stage,project,managed,s,error_locations,token_at):
-    sites,_,_=error_locations(log);accepted=[]
+    sites,_,_=error_locations(log);accepted=[];locations=[]
     root="Assets/"+("Plugins" if s["target_assembly"]=="Assembly-CSharp-firstpass" else "Scripts")+"/"+s["target_assembly"]+"/"
     for path,line,col,name in sorted(sites):
         if not path.startswith(root) or path not in s["inputs"]:continue
@@ -186,6 +186,7 @@ def diagnose(log,stage,project,managed,s,error_locations,token_at):
         except UnicodeError:continue
         if line>len(lines) or not token_at(lines[line-1],col,name):continue
         accepted.append((path,name,token_context(lines[line-1],col,name)))
+        locations.append((path,line,col,name))
     # Always keep a complete fixed aggregate, even with no owner match.
     result=summarize_sites(accepted,{},lambda _:())
     result.update(cs0246_owner_authenticated_token_sites=len(accepted),
@@ -193,6 +194,8 @@ def diagnose(log,stage,project,managed,s,error_locations,token_at):
         cs0246_owner_scope_only=True,cs0246_owner_il_scan_performed=False,
         cs0246_owner_il_attempted=False,cs0246_owner_il_queries=0,cs0246_owner_il_aggregate=empty_il(),
         cs0246_owner_decompiler_cause_proven=False)
+    from scripts.gt_original_script_qualified_trial import compare as qualified_compare
+    result["cs0246_qualified_trial"]=qualified_compare(project,s,locations)
     if not accepted:return result
     assembly=s["target_assembly"];p=managed/(assembly+".dll")
     safe(p);pin=tuple(s["managed_pins"][assembly])
