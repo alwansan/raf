@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_FLAGGED_ORIGINAL_MESH_MATERIAL_ROUTE_CENSUS",
+  "prior_actual_run": 47434083162,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-original-cohort-import-actual-47434083162.json",
+  "prior_import_exact_meshes": 130,
+  "source_pairs_total": 181,
+  "source_typed_slots": 825,
+  "source_direct_slots": 866,
+  "prior_strict_eligible_pairs": 51,
+  "original_source_owner_count": 82,
+  "planned_new_controls": 3,
+  "scope": "Exact original renderer slot -> mesh -> material -> shader -> saved texture descriptor and exact paired keyword-set routes. Partition 130 flagged mesh candidates separately from 50 strict meshes; rank each layout/material class deterministically by provider/payload cost, account for every pair and slot, no source provider acquisition or payload export. Diagnostic only; no Unity scene/engine admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

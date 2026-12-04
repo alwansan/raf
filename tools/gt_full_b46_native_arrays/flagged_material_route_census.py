@@ -1,0 +1,163 @@
+"""Original flagged mesh/material/texture route closure after exact Unity geometry import.
+No payload provider acquisition, exported identities, or runtime route admission.
+"""
+import argparse,contextlib,gc,json,unittest
+from pathlib import Path
+from collections import Counter,defaultdict
+from tools.gt_full_b46_native_arrays.original_array_expanded_inputs import (
+    need,BASE,zip2,direct,abi,keyword_routes,read_renderers,objects,normalize_texenvs,
+    material_keywords,resolve_pointer,relation_counts,strict_mesh_record,expanded_record,
+    reason,OLD_REASONS,NEW_REASONS,geo,channel_diagnostic,independent_streams,
+    texture_record,masked_layout_signature,choose,pin,MAX_PROVIDER,MAX_RAW)
+def pair_state(mi,tex):
+    if not mi["eligible"]:return "material_or_keyword_route_unproved"
+    if not mi["targets"]<=set(tex):return "texture_descriptor_unproved"
+    return "exact_descriptor_route_candidate"
+
+def candidate(mesh,material,mi,rec,tex,shader):
+    targets=sorted(mi["targets"])
+    records=[(mesh,rec)]+[(k,tex[k]) for k in targets]
+    return dict(shader=shader,mesh=mesh,material=material,targets=targets,exact_routes=mi["exact_routes"],providers=sorted({r["provider"] for k,r in records if r["provider"]}),raw=[(k,r["bytes"]+r.get("indexBytes",0)) for k,r in records])
+
+def class_representatives(candidates,records,known):
+    # Each class is an exact private material identity and raw channel signature.
+    # Rank one representative per class under the existing aggregate budgets.
+    classes=defaultdict(list)
+    for c in candidates:
+        key=(c["material"],masked_layout_signature(records[c["mesh"]]))
+        classes[key].append(c)
+    chosen=[];providers=set();raw_keys=set();raw_bytes=0
+    for key in sorted(classes):
+        feasible=[]
+        for c in classes[key]:
+            add=set(c["providers"])-providers
+            cost=sum(known[k][1] for k in add)
+            extra=sum(n for k,n in c["raw"] if k not in raw_keys)
+            if len(providers|add)<=32 and sum(known[k][1] for k in providers)+cost<=MAX_PROVIDER and raw_bytes+extra<=MAX_RAW:
+                feasible.append((cost,extra,c["mesh"],c))
+        if not feasible:continue
+        _,extra,_,c=min(feasible,key=lambda x:x[:3])
+        chosen.append(c);providers.update(c["providers"]);raw_keys.update(k for k,n in c["raw"]);raw_bytes+=extra
+    return classes,chosen,providers,raw_bytes
+
+def inventory(a,out):
+    previous=json.loads((BASE/"original-array-flagged-original-cohort-import-actual-47434083162.json").read_text())
+    q0=previous["observed"]
+    need(previous["actual_run"]==47434083162 and previous["conclusion"]=="success" and q0["full_cohort_reconstructed_geometry_import_exact"] is True and q0["cumulative_flagged_exact"]==130 and previous["stage"]["source_unchanged"] is True,"prior_unity_cohort")
+    pin()
+    diagnosis=json.loads((BASE/"original-array-channel-diagnostic-actual-47424312825.json").read_text())
+    dq=diagnosis["observed"]
+    need(diagnosis["actual_run"]==47424312825 and diagnosis["conclusion"]=="success" and dq["channel_rejection_categories"]=={"dimension_high_bits_valid_low_nibble":130,"only_high_dimension_bits":130} and dq["helper_masked_stream_matches"]==130 and dq["helper_masked_stream_mismatches"]==0,"prior_channel_diagnosis")
+    prior=json.loads((BASE/"original-array-texture-effect-actual-47419423989.json").read_text())
+    need(prior["actual_run"]==47419423989 and prior["conclusion"]=="success" and prior["observed"]["baseline_and_restoration_verified"] and prior["observed"]["source_pixel_categories"]["chromaticPixels"]==5174,"prior_color")
+    p=a.private.resolve();root=p/"source-owners";known=zip2.manifest(a.zip2)
+    need(not root.exists(),"private_root")
+    out["phase"]="source_owners";z=zip2.stage(a.zip2,root,["Raft_Data/"+n for n in direct.OWNERS],byte_budget=zip2.MAX_BYTES)
+    need(z["files_selected"]==82 and z["original_bytes_verified"]==819595355,"owner_scope")
+    out["phase"]="source_joins";cohort,codes=abi.load_cohort(root,known)
+    index,materials,objects_count,ar=direct.scan_owners(root,known);cnt,edges=direct.partition(index,materials);groups,states=direct.shader_scope(index,edges)
+    need(objects_count==1209137 and len(materials)==1556 and ar==9 and len(edges)==28 and not states and set(groups)==set(cohort),"source_scope")
+    mat={e[0]:e[3] for e in edges};need(len(mat)==24,"material_scope")
+    info={};shader_ord={k:i for i,k in enumerate(sorted(cohort))}
+    for k,(parsed,table,rows,pairs,consumers,npass,nsub) in cohort.items():
+        pl,orphan,passes=abi.layout_records(parsed,rows,pairs);packet,_=keyword_routes(parsed,pl,orphan,passes);info[k]=(parsed,packet)
+    del codes,cohort;gc.collect()
+    capture=[];group_evidence=defaultdict(Counter);q=read_renderers(root,known,index,mat,info,capture,group_evidence)
+    need(len(capture)==825 and len({m for m,t in capture})==180 and len({t for m,t in capture})==19,"renderer_scope")
+    pairs=sorted(set(capture));need(len(pairs)<=825,"mesh_material_pairs")
+    out["phase"]="source_descriptors";materials_info={};texture_keys=set();mesh_infos={};counts=Counter();strict_meshes=set();strict_failures=Counter();expanded_failures=Counter();mesh_failure_by_key={};channel_diagnostics=Counter();channel_diagnosed=0;helper_masked_matches=0;helper_masked_mismatches=0;masked_infos={};masked_failures=Counter()
+    for key,t,ext in objects(root,known,{v for _,v in pairs},index):
+        saved=normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);state,k,invalid=material_keywords(t)
+        parsed,packet=info[mat[key]];props={v["m_Name"]:v for v in parsed["m_PropInfo"]["m_Props"]}
+        targets=set();unsupported=False
+        for name,((fid,pid),uv) in saved.items():
+            target=resolve_pointer(key[0],ext,{"m_FileID":fid,"m_PathID":pid})
+            if uv is None or name not in props or props[name]["m_Type"]!=4:unsupported=True
+            if target is None:continue
+            if target[0] not in index or index[target[0]].get(target[1]) not in ("Texture2D","Texture2DArray"):unsupported=True;continue
+            targets.add(target)
+        texture_keys.update(targets)
+        routes=relation_counts(k,packet,set(parsed["m_KeywordNames"]))
+        # Exact empty saved projection candidates are diagnostic only, not runtime admission.
+        route_count=routes["exact_paired_keyword_set"]
+        materials_info[key]=dict(targets=targets,eligible=not unsupported and k is not None and route_count>0,exact_routes=route_count)
+        counts["materials_descriptor_eligible" if materials_info[key]["eligible"] else "materials_descriptor_unproved"]+=1
+    for key,t,ext in objects(root,known,{m for m,_ in pairs},index):
+        try:
+            mesh_infos[key]=strict_mesh_record(t,known);strict_meshes.add(key);counts["strict_meshes"]+=1;continue
+        except (ValueError,KeyError,TypeError) as e:
+            why=reason(e,OLD_REASONS);strict_failures[why]+=1
+        try:
+            mesh_infos[key]=expanded_record(t,known);counts["expanded_meshes"]+=1
+        except (ValueError,KeyError,TypeError) as e:
+            why=reason(e,NEW_REASONS|OLD_REASONS);expanded_failures[why]+=1;mesh_failure_by_key[key]=why;counts["remaining_meshes"]+=1
+            if why=="expanded_channel":
+                vd=t["m_VertexData"];ch=[tuple(c[k] for k in geo.CHANNEL_FIELDS) for c in vd["m_Channels"]]
+                flags=channel_diagnostic(ch);channel_diagnostics.update(flags);channel_diagnosed+=1
+                if "only_high_dimension_bits" in flags:
+                    # Pinned MeshHandler masks the low nibble in stride math.
+                    # This does NOT authenticate flag semantics or admit a mesh.
+                    masked=[(s,o,f,d&15) for s,o,f,d in ch]
+                    if independent_streams(ch,vd["m_VertexCount"])==independent_streams(masked,vd["m_VertexCount"]):
+                        helper_masked_matches+=1
+                        try:masked_infos[key]=expanded_record(t,known,diagnostic_mask=True)
+                        except (ValueError,KeyError,TypeError) as exc:
+                            masked_failures[reason(exc,NEW_REASONS|OLD_REASONS|{"masked_channel_contract","masked_helper_disagrees"})]+=1
+                    else:helper_masked_mismatches+=1
+    need(len(strict_meshes)==50 and sum(strict_failures.values())==130 and len(mesh_infos)+sum(expanded_failures.values())==180,"retained_mesh_scope")
+    tex={}
+    for key,t,ext in objects(root,known,texture_keys,index):
+        try:tex[key]=texture_record(t,index[key[0]][key[1]],known);counts["texture_descriptor_eligible"]+=1
+        except (ValueError,KeyError,TypeError):counts["texture_descriptor_unproved"]+=1
+    need(len(pairs)==181 and len(masked_infos)==130 and not masked_failures and helper_masked_matches==130 and not helper_masked_mismatches and len(strict_meshes)==50,"verified_geometry_scope")
+    need(len({masked_layout_signature(v) for v in masked_infos.values()})==3 and len(tex)==58,"retained_texture_and_layout_scope")
+    strict_candidates=[];flagged_candidates=[];states=Counter();slot_states=Counter()
+    pair_slots=Counter(capture);material_sets=defaultdict(set);layout_sets=defaultdict(set)
+    eligible_meshes=set();eligible_materials=set();eligible_targets=set()
+    for mesh,material in pairs:
+        mi=materials_info[material];state=pair_state(mi,tex)
+        if mesh in strict_meshes:
+            if state=="exact_descriptor_route_candidate":strict_candidates.append(candidate(mesh,material,mi,mesh_infos[mesh],tex,shader_ord[mat[material]]))
+            continue
+        need(mesh in masked_infos,"flagged_pair_identity")
+        states[state]+=1;slot_states[state]+=pair_slots[(mesh,material)]
+        material_sets[material].add(mesh);layout_sets[masked_layout_signature(masked_infos[mesh])].add(mesh)
+        if state=="exact_descriptor_route_candidate":
+            c=candidate(mesh,material,mi,masked_infos[mesh],tex,shader_ord[mat[material]])
+            flagged_candidates.append(c);eligible_meshes.add(mesh);eligible_materials.add(material);eligible_targets.update(c["targets"])
+    need(len(strict_candidates)==51 and len(strict_meshes|set(masked_infos))==180 and sum(states.values())+sum(m in strict_meshes for m,t in pairs)==181,"pair_partition")
+    need(sum(slot_states.values())+sum(n for (m,t),n in pair_slots.items() if m in strict_meshes)==825,"slot_partition")
+    need(set().union(*material_sets.values())==set(masked_infos) and set().union(*layout_sets.values())==set(masked_infos),"flagged_mesh_coverage")
+    previous_group,_,_=choose(strict_candidates,known)
+    need(len(previous_group)==1,"prior_shader_group")
+    need(all(c["shader"]==previous_group[0]["shader"] for c in flagged_candidates),"known_direct_shader_scope")
+    classes,chosen,providers,raw_bytes=class_representatives(flagged_candidates,masked_infos,known)
+    need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_rehash")
+    out.update(status="OBSERVED_FLAGGED_MATERIAL_ROUTE_DESCRIPTOR_CENSUS",phase="complete",source_unchanged=True,source_pairs=181,typed_slots=825,unresolved_direct_slots=41,strict_eligible_pairs=51,flagged_meshes=130,flagged_pairs=sum(states.values()),flagged_slots=sum(slot_states.values()),flagged_pair_states=dict(states),flagged_slot_states=dict(slot_states),flagged_distinct_materials=len(material_sets),flagged_distinct_layouts=len(layout_sets),eligible_flagged_meshes=len(eligible_meshes),eligible_flagged_materials=len(eligible_materials),eligible_flagged_textures=len(eligible_targets),eligible_flagged_arrays=sum(tex[k]["kind"]=="Texture2DArray" for k in eligible_targets),eligible_flagged_pairs=len(flagged_candidates),eligible_flagged_exact_paired_routes=sum(c["exact_routes"] for c in flagged_candidates),eligible_layout_material_classes=len(classes),budget_selected_classes=len(chosen),budget_excluded_classes=len(classes)-len(chosen),budget_selected_meshes=len({c["mesh"] for c in chosen}),budget_selected_materials=len({c["material"] for c in chosen}),budget_selected_textures=len({t for c in chosen for t in c["targets"]}),planned_provider_count=len(providers),planned_provider_bytes=sum(known[x][1] for x in providers),planned_payload_bytes=raw_bytes,provider_acquired=False,original_shader_math_drawn=False,engine_route_verified=False,production=False,device=False,XAPK=False)
+
+class Controls(unittest.TestCase):
+    def test_pair_state(self):
+        self.assertEqual(pair_state(dict(eligible=False,targets=set()),{}),"material_or_keyword_route_unproved")
+        self.assertEqual(pair_state(dict(eligible=True,targets={("x",1)}),{}),"texture_descriptor_unproved")
+        self.assertEqual(pair_state(dict(eligible=True,targets={("x",1)}),{("x",1):{}}),"exact_descriptor_route_candidate")
+    def test_class_partition_and_shared_payload(self):
+        m1=("a",1);m2=("a",2);m3=("a",3);t=("a",9);mat=("a",10);other=("a",11)
+        r={m1:dict(channels=[[0,0,0,19]],indexFormat=0),m2:dict(channels=[[0,0,0,19]],indexFormat=0),m3:dict(channels=[[0,0,0,35]],indexFormat=0)}
+        def c(m,ma,provider):return dict(mesh=m,material=ma,providers=[provider],raw=[(m,5),(t,10)])
+        classes,chosen,p,b=class_representatives([c(m1,mat,"big"),c(m2,mat,"small"),c(m3,mat,"small"),c(m2,other,"small")],r,{"big":("plain",100,""),"small":("plain",10,"")})
+        self.assertEqual(len(classes),3);self.assertEqual([x["mesh"] for x in chosen],[m2,m3,m2]);self.assertEqual(p,{"small"});self.assertEqual(b,20)
+    def test_class_budget_exclusion(self):
+        m=("a",1);r={m:dict(channels=[[0,0,0,19]],indexFormat=0)}
+        c=dict(mesh=m,material=("a",2),providers=["x"],raw=[(m,5)])
+        classes,chosen,p,b=class_representatives([c],r,{"x":("plain",MAX_PROVIDER+1,"")})
+        self.assertEqual(len(classes),1);self.assertEqual((chosen,p,b),([],set(),0))
+
+def main():
+    p=argparse.ArgumentParser()
+    for k in ("zip2","private","out"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();out=dict(status="INCONCLUSIVE_FLAGGED_MATERIAL_ROUTE_CENSUS",phase="start",original_payload_exported=False,original_mesh_identifiers_exported=False,original_material_values_exported=False,production=False,device=False,XAPK=False)
+    try:
+        with (a.private/"route-census.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):inventory(a,out)
+    except Exception:out["rejection"]="private_source_contract"
+    a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_MATERIAL_ROUTE_CENSUS "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
+if __name__=="__main__":raise SystemExit(main())
