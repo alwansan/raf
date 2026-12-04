@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "scope": "Official combined shader composition aggregate verification and source-free authored dense interface allocation model; artifact ZIP unopened",
+  "checks": {
+    "job": true,
+    "controls": true,
+    "artifact": true,
+    "prior": true,
+    "composed": true,
+    "pair_partition": true,
+    "shader_partition": true,
+    "orphans": true,
+    "wrapper_not_admitted": true,
+    "cleanup": true,
+    "limits": true,
+    "producer": true
+  },
+  "gt": {
+    "run": 47369373258,
+    "job": 145167801495,
+    "head": "147ad60488535f19cee6cdceeab98c69484e06a6",
+    "artifact": {
+      "id": 15857079250,
+      "bytes": 716,
+      "digest": "sha256:7689f97571f45013447790d94d3ddd421dedbebf186929527c581a844ccb916c"
+    },
+    "producer_blob": "48454c663b3cfe37e46d662451aa65731442ef20",
+    "observation": {
+      "XAPK": false,
+      "all_original_pairs_combined_verified": false,
+      "all_private_diagnostic_wrappers_complete": false,
+      "assetripper_used": false,
+      "candidate_step_counts": {
+        "both_combined_entrypoints_vulkan_valid": 401,
+        "combined_pair_composed": 401,
+        "reflected_combined_fragment_inputs": 1315
+      },
+      "device": false,
+      "nuget_used": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "original_shader_runtime_verified": false,
+      "pair_candidate_states": {
+        "both_entries_and_varyings_verified": 159,
+        "combined_varying_location_unproven": 242
+      },
+      "phase": "complete",
+      "private_cleanup": true,
+      "private_diagnostic_selectors_only": true,
+      "private_program_prerequisites_regenerated": 450,
+      "private_unpaired_vertex_records_preserved": 72,
+      "production": false,
+      "safe_rejection_categories": {},
+      "same_export_rejoin": false,
+      "shader_candidate_states": {
+        "pair_composition_or_validation_unproven": 5
+      },
+      "shaderlab_installed": false,
+      "source_unchanged": true,
+      "status": "OBSERVED_DIRECT_ARRAY_SHADERLAB_COMPOSITION",
+      "unity": false,
+      "weighted_array_slot_candidate_states": {
+        "pair_composition_or_validation_unproven": 28
+      }
+    }
+  },
+  "checker": {
+    "path": "qa/check_combined_varying_identity_model.mjs",
+    "commit": "d87979f1b46005b17e2f6ab778a5bfa2738159f1",
+    "git_blob": "f04fa3bc4755420c5d9a9f0729805e8ba1db6adf",
+    "executed_cases": 26244,
+    "pinned_accepted": 26244,
+    "dense_location_type_accepted": 12035,
+    "dense_location_type_rejected": 14209,
+    "dense_original_identity_correct": 5120,
+    "dense_false_positive": 6915,
+    "uniform_type_false_positive": 5281,
+    "mixed_type_false_positive": 1634,
+    "actual_compiler_executed": false,
+    "original_shader": false
+  },
+  "decision": "Producer strips explicit Vulkan locations before composition; independently check actual reflected location/name/original register correspondence, component masks and interpolation for all 401 pairs, not just the 242 rejected by location/type-only gate. Dense allocation model demonstrates possibility, not actual cause or false-positive count in original 159 accepted pairs. Preserve all 72 unmatched vertex variants and actual keyword identity, do not admit wrapper before exact mapping. WM authored helper exercise separate, no original raster result yet.",
+  "limits": {
+    "original_shader_runtime": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "production": false,
+    "XAPK": false
+  }
+}
