@@ -407,13 +407,30 @@ jobs:
       - name: Compile and test private Roslyn syntax comparison before original checkout
         run: |
           set -euo pipefail
-          timeout 180s dotnet publish tools/gt_qualified_trial_syntax/QualifiedTrialSyntax.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-qualified-trial-tool" > "$RUNNER_TEMP/gt-qualified-trial-build.log" 2>&1 || {
+          default_sdk="$(dotnet --version)"
+          [[ "$default_sdk" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo GT_QUALIFIED_TRIAL_DEFAULT_SDK_UNKNOWN; exit 2; }
+          echo "GT_QUALIFIED_TRIAL_DEFAULT_SDK=$default_sdk"
+          sdk9="$(dotnet --list-sdks | awk '$1 ~ /^9\.0\.[0-9]+$/ {print $1}' | sort -V | tail -n 1)"
+          [[ "$sdk9" =~ ^9\.0\.[0-9]+$ ]] || { echo GT_QUALIFIED_TRIAL_SDK9_MISSING; exit 2; }
+          sdk_dir="$(mktemp -d "$RUNNER_TEMP/gt-qualified-sdk9.XXXXXX")"
+          printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' "$sdk9" > "$sdk_dir/global.json"
+          (
+            cd "$sdk_dir"
+            selected_sdk="$(dotnet --version)"
+            test "$selected_sdk" = "$sdk9"
+            echo "GT_QUALIFIED_TRIAL_SELECTED_SDK=$selected_sdk" >&3
+            timeout 180s dotnet publish "$GITHUB_WORKSPACE/tools/gt_qualified_trial_syntax/QualifiedTrialSyntax.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-qualified-trial-tool"
+          ) 3>&1 > "$RUNNER_TEMP/gt-qualified-trial-build.log" 2>&1 || {
             python3 - "$RUNNER_TEMP/gt-qualified-trial-build.log" <<'PY'
           import re,sys
           from pathlib import Path
           raw=Path(sys.argv[1]).read_text(errors="replace")
           for line,col,code in sorted(set(re.findall(r"Program\.cs\((\d+),(\d+)\): error (CS\d{4})\b",raw)))[:16]:
               print(f"GT_QUALIFIED_TRIAL_SYNTAX_COMPILER_DIAGNOSTIC {code} {line}:{col}")
+          codes=sorted(set(re.findall(r"\b(?:error|warning)\s+((?:CS|MSB|NETSDK|NU)\d{4,5})\b",raw,re.IGNORECASE)))[:24]
+          for code in codes:
+              print(f"GT_QUALIFIED_TRIAL_BUILD_DIAGNOSTIC {code.upper()}")
+          print(f"GT_QUALIFIED_TRIAL_BUILD_CODE_COUNT={len(codes)}")
           PY
             echo GT_QUALIFIED_TRIAL_SYNTAX_COMPILE_INCONCLUSIVE
             exit 2
