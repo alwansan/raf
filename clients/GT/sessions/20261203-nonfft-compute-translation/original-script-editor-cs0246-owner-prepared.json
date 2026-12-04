@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_CS0246_EXACT_ORIGINAL_OWNER_AND_NAME_CLUES",
+  "diagnostic_commit": "54a39b56373a3b6d525910bdad28e89c6bc215ec",
+  "prior_actual_run": 47274487864,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-location-actual-47274487864.json",
+  "prior_exact_other_emitted_source_sites": 2,
+  "prior_full_provider_census": 151,
+  "prior_exact_type_candidates": 0,
+  "prior_source_pointer_roundtrips": 9,
+  "planned_new_controls": 6,
+  "blobs": {
+    "scripts/gt_original_script_error_owner.py": "786330fbdaac530ee8bf1941b5309b5ede6bde30",
+    "tests/test_gt_original_script_error_owner.py": "3d17c3de17ef8445bbdf8bf031a354c686e00524",
+    "scripts/gt_original_script_editor_projection.py": "62c54445bbb3930d84776cd2aaeaa6c9f05937eb",
+    ".github/workflows/raft-gt-full-original-script-editor.yml": "9c31af60f473e5c14d9dfa5eba9d073d74124dad"
+  },
+  "scope": "Private exact UTF16 compiler token + stage/export SHA joins; count distinct files and original canonical TypeDef path candidates with explicit NestedClass family. Bounded lexical context and exact generic-parameter, original member and MemberRef name clues; no source change, no fuzzy generic filename mapping, no admitted CLR binding or IL instruction/signature decode. Metadata unreadable remains unadmitted. Publish only fixed aggregate. Fresh run needed because private source/logs were scrubbed; do not repeat unchanged workflow.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "il_scan_performed": false,
+  "decompiler_cause_proven": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
