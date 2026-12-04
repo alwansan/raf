@@ -1,0 +1,119 @@
+"""Compile actual five source materials and twelve authenticated native
+Texture2Ds together with the recovered Android Vulkan shader. Never publish
+bundle, private identities, texture bytes or original assets. Same-job
+transfer must have passed before this stage; no device/game claim.
+"""
+import argparse,contextlib,json,shutil
+from pathlib import Path
+from tools.white_mesh_batch import d_native_transfer as transfer
+from tools.white_mesh_batch import active_scene_distinct_shader as distinct
+from tools.white_mesh_batch import d_native_binding as binding
+d=transfer.d;old=d.old;bundle=d.bundle;need=d.need
+PRE="PREPARED_WM01_D_ANDROID_NATIVE_BUNDLE"
+PASS="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE"
+SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values"}
+
+def history():
+    transfer.history();h=old.load(Path("clients/WHITE_MESH/actual-47255783266.json"));s=h["stage"];r=h["verify"]
+    need(h["run"]==47255783266 and h["job"]==144782603422 and h["head"]=="ae2c3bae5c572038dd17f48387dbe4c17ffce3b1" and h["conclusion"]=="success"
+         and s["exact_ordered_material_edges"]==s["source_submeshes"]==3 and s["engine_database_keys_exact"]==2 and s["saved_slots"]==27 and s["nonnull_slots"]==10
+         and r["status"]=="OBSERVED_WM01_D_LAST_MULTI_DRAW" and r["actual_capture_count"]==72 and r["visible_views"]==r["changed_views"]==8 and r["chromatic_increase_views"]==4 and r["original_ordered_three_materials_runtime_verified"] and r["engine_shader_runtime_name_and_property_layout_verified"]==2
+         and sum(x["shader_changed_pixels"] for x in r["views"])==1832 and all(x["exact_repeat"] and x["exact_pixel_rollback"] and x["clear_exact"] and x["B"]["error_magenta_like"]==0 for x in r["views"])
+         and r["original_asset_bytes_exact_after"] and h["D_verify"]["same_run_distinct_android_bundle_admission_verified"],"android_pack_last_draw_history")
+
+def stage(a,out):
+    history();r=old.load(a.transfer_receipt);cfg=old.load(a.private/"input.json");capture=old.load(a.private/"receipt.json");snap=old.load(a.private/"transfer.json")
+    need(r["status"]==transfer.PASS and r["actual_private_export_install_observed"] and r["full_export_fanout_rollback_exact"] and r["actual_native_serialized_assets"]==12 and r["actual_material_pointer_changes"]==29
+         and cfg["run_id"]==capture["run_id"]==snap["run_id"]==a.run_id and snap["input_sha"]==d.imp.digest(a.private/"input.json"),"android_pack_transfer_gate")
+    prior=old.load(a.bundle_private/"wm01-stage.json");need(prior["run_id"]==a.run_id and prior["shader_sha"]==cfg["shader"]["sha256"],"android_pack_input")
+    natives,_,_=transfer.payloads(a,cfg,capture)
+    q=a.bundle_private/"integrated";need(not q.exists() and not a.bundle_project.exists(),"android_pack_input");q.mkdir(mode=0o700)
+    rows=[]
+    def add(path,address,raw,meta,sha,msha,guid,fid):
+        need(bundle.digest(raw)==sha and bundle.digest(meta)==msha,"android_pack_input")
+        i=len(rows);f=f"input{i}.bytes";m=f"input{i}.meta.bytes";(q/f).write_bytes(raw);(q/m).write_bytes(meta)
+        rows.append(dict(path=path,address=address,file=f,metaFile=m,sha256=sha,metaSha256=msha,guid=guid,fileId=fid))
+    sh=cfg["shader"]
+    add("Assets/GTRank2Bundle.shader","wm01_shader",transfer.read(a.private/sh["blob"],8*1024**2),transfer.read(a.private/sh["meta_blob"],4*1024**2),sh["sha256"],sh["meta_sha256"],sh["guid"],sh["file_id"])
+    for i,(m,f) in enumerate(zip(cfg["materials"],cfg["fixed_files"],strict=True)):
+        b=m["material"]
+        add(f"Assets/WM01Pack/Material{i}.mat",f"wm01_material{i}",transfer.read(a.private/f,8*1024**2),transfer.read(a.private/b["meta_blob"],4*1024**2),m["fixed_sha256"],b["meta_sha256"],b["guid"],b["file_id"])
+    for i,n in enumerate(natives):
+        add(f"Assets/WM01Pack/Native{i}.asset",f"wm01_native{i}",n.asset,n.meta,n.asset_sha,n.meta_sha,n.guid,2800000)
+    need(len(rows)==len({x["guid"] for x in rows})==18,"android_pack_population")
+    (q/"input.json").write_bytes(bundle.packed(dict(runId=a.run_id,candidateSha=sh["sha256"],files=rows)))
+    ed=a.bundle_project/"Assets/Editor";ed.mkdir(parents=True)
+    (ed/"Rank2BundleShaderValidation.cs").write_bytes(Path(__file__).with_name("Wm01DAndroidNativeBundle.cs").read_bytes())
+    (ed/"Rank2BundleCompilerFilter.cs").write_bytes((bundle.HERE/"Rank2BundleCompilerFilter.cs").read_bytes())
+    for rel,data in {"Packages/manifest.json":'{"dependencies":{}}\n',"ProjectSettings/ProjectVersion.txt":"m_EditorVersion: 2021.3.45f2\n"}.items():
+        p=a.bundle_project/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data)
+    # The already verified shader-only editor receipt must not admit this run.
+    for name in ("editor-output-private","editor-exit-code","editor.log","editor-stdout.log"):
+        p=a.bundle_private/name
+        if p.exists():p.unlink()
+    out.update(status=PRE,phase="complete",native_targets=12,material_targets=5,shader_targets=1,original_assets_exported=False)
+
+def local_pointer(owner,pp,target):
+    fid,pid=pp
+    return fid==0 and pid==target.path_id and owner.assets_file is target.assets_file and owner.assets_file.objects.get(pid) is target
+
+def verify(a,out):
+    history();cfg=old.load(a.private/"input.json");q=a.bundle_private/"integrated";p=old.load(q/"input.json")
+    need(p["runId"]==cfg["run_id"]==a.run_id and len(p["files"])==18,"android_pack_input")
+    out["phase"]="android_pack_shader_routes";shader={}
+    distinct.verify(a,shader);out["shader_observation"]=shader
+    need(shader["status"]==distinct.PASS and shader["exact_compiled_serialized_route_sets_verified"],"android_pack_shader_identity")
+    import UnityPy
+    data=transfer.read(a.bundle_project/"ProbeResults/Private/gt-rank2-bundle",512*1024**2)
+    env=UnityPy.load(data)
+    assets={k.casefold():v for k,v in env.container.items()}
+    need(len(assets)==len(env.container),"android_pack_bundle_container")
+    def get(addr,typ):
+        need(addr in assets and assets[addr].type.name==typ,"android_pack_bundle_container")
+        return assets[addr]
+    sh=get("wm01_shader","Shader");natives=[get(f"wm01_native{i}","Texture2D") for i in range(12)];materials=[get(f"wm01_material{i}","Material") for i in range(5)]
+    need(len({(id(x.assets_file),x.path_id) for x in [sh,*natives,*materials]})==18,"android_pack_population")
+    need(sh.read_typetree()["m_ParsedForm"]["m_Name"]==distinct.exported_shader_identity((a.bundle_private/"candidate.shader").read_text()),"android_pack_shader_identity")
+    out["phase"]="android_pack_texture_payload";checks=[];labels={}
+    for i,(obj,item) in enumerate(zip(natives,cfg["native_items"],strict=True)):
+        t=obj.read_typetree(check_read=False);labels[item["label"]]=obj
+        geom=(t["m_Width"],t["m_Height"],t["m_MipCount"],t["m_TextureFormat"],t["m_ColorSpace"])==(item["width"],item["height"],item["mips"],item["format"],int(item["srgb"]))
+        sampler=binding.native.base.source_sampler(t)==item["source_sampler"]
+        raw=bytes(obj.read().get_image_data());expected=transfer.read(a.private/item["raw_file"],32*1024**2)
+        exact=len(raw)==len(expected) and bundle.digest(raw)==item["raw_sha256"]==bundle.digest(expected)
+        checks.append(dict(ordinal=i,geometry_exact=geom,sampler_exact=sampler,all_compressed_mips_exact=exact,mip_count=t["m_MipCount"],raw_bytes=len(raw)))
+    out["texture_observations"]=checks
+    need(all(x["geometry_exact"] for x in checks),"android_pack_texture_geometry")
+    need(all(x["sampler_exact"] for x in checks),"android_pack_texture_sampler")
+    need(all(x["all_compressed_mips_exact"] for x in checks),"android_pack_texture_payload")
+    out["phase"]="android_pack_material_refs";nonnull=null=0;rows=[]
+    for i,(obj,m) in enumerate(zip(materials,cfg["materials"],strict=True)):
+        t=obj.read_typetree();sp=t["m_Shader"]
+        need(local_pointer(obj,(sp["m_FileID"],sp["m_PathID"]),sh),"android_pack_shader_identity")
+        saved=d.normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);slots={s["name"]:s for s in m["slots"]}
+        need(set(saved)==set(slots) and sorted(d.graph.keywords(t))==m["saved_keywords"],"android_pack_material_slots")
+        original=binding.clones.material_body(transfer.read(a.private/m["material"]["blob"],8*1024**2))[1]
+        # Both saved forms are typed; the existing value comparator expects
+        # source typetree entries, so independently compare normalized numeric
+        # values through the source adapter only when its schema admits them.
+        for name,(ptr,uv) in saved.items():
+            s=slots[name];need(binding.adm.uv_bits(uv)==s["uv_bits"],"android_pack_material_uv")
+            if s["is_null"]:need(ptr==(0,0),"android_pack_material_pointer");null+=1
+            else:need(local_pointer(obj,ptr,labels[s["label"]]),"android_pack_material_pointer");nonnull+=1
+        rows.append(dict(ordinal=i,saved_slots=len(saved),nonnull=sum(not s["is_null"] for s in m["slots"]),shader_pointer_exact=True))
+    out.update(material_observations=rows,native_slots_exact=nonnull,null_slots_exact=null)
+    need((nonnull,null)==(29,16),"android_pack_material_slots")
+    out.update(status=PASS,phase="complete",android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=False,device_runtime_verified=False)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
+    for k in ("private","bundle-private","bundle-project","transfer-receipt","decoder","out"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    out=dict(status="INCONCLUSIVE",phase="start",original_game_runtime_verified=False,android_device=False,production=False,XAPK=False,original_payload_exported=False,original_identifiers_exported=False)
+    try:
+        with (a.out.parent/("wm01-D-android-pack-"+a.mode+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):(stage if a.mode=="stage" else verify)(a,out)
+    except Exception as e:out.update(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in SAFE else "private_failure")
+    with a.out.open("x") as f:json.dump(out,f,sort_keys=True,indent=2);f.write("\n")
+    print("WM01_D_ANDROID_PACK_"+a.mode.upper()+" "+json.dumps(out,sort_keys=True))
+    return 0 if out["status"]==(PRE if a.mode=="stage" else PASS) else 2
+if __name__=="__main__":raise SystemExit(main())
