@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_B46_NATIVE_ARRAY_PERSISTENCE",
+  "prior_actual_run": 47319544642,
+  "prior_full_b46_pass": true,
+  "source_arrays": 9,
+  "source_layers": 52,
+  "source_mip_extents": 572,
+  "source_payload_bytes": 72702656,
+  "prior_bounded_array_editor": 47315386561,
+  "stage_commit": "7f5a48ef15944e9c06250559e9ae0e7fb446e02a",
+  "stage_blob": "14aecac0a3e38159cf2e055101041c0f14d566b5",
+  "editor_commit": "832cb32d0c403082b669b7af4cdd9f7da0e83ba0",
+  "editor_blob": "5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57",
+  "workflow_commit": "215f66066b3d6ac3a0b719344f8d1e66c583da0e",
+  "workflow_blob": "f2879f02e69d4b421660d3800271181ffa1d2ffa",
+  "planned_new_controls": 2,
+  "planned_retained_controls": 59,
+  "runs": [
+    {
+      "id": 47321505815,
+      "name": "GT full nine original array native save reload and binary verification (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47321505185,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Use full B46-corrected export verified in same run, authenticate nine original class187 arrays and 28 source-linked slots. Stage exact private PNG/meta/raw BC3 and source sampler/name. Guarded Unity2021.3.45f2 import and native full mip byte upload, ForceBinary native save, retain original GUID in generated NativeFormatImporter meta only, unload/reimport and verify original GUID/fileID, geometry, sampler/name, exact GetPixelData all 572 ranges. Independent UnityPy native binary typed-object/local-ID/inline byte and sampler verification. No source asset publication; full export/source unchanged; no claim of original game Material binding, GPU sampling, Android compatibility or production installation. Cleanup private files.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
