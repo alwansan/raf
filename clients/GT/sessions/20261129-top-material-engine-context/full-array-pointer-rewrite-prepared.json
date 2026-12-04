@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_SCOPED_MATERIAL_POINTER_KIND_REWRITE_AND_BINDING_CLEANUP_RETEST",
+  "previous_binding_run": 47338313831,
+  "previous_controls_run": 47339509646,
+  "editor_blob": "6b8360c96003bd98be6b118c424897aa58068b19",
+  "rewriter_blob": "9bb51d708a550aa79f1009170dd70af99df6408f",
+  "planned_controls": 72,
+  "scope": "Synthetic binding cleanup requires exact bounded pre/post file hashes and directory inventory, permits only initial Editor script/meta and folder meta; negative controls require actual null binding and type3 null independently. Pure pointer rewriter validates exact B46 parsed Material/doc/TexEnv slot census and all occurrences of nine target GUIDs in those slots, rewrites only type token 3 to 2, preserves GUID/FileID/non-target data, exact byte delta, newline/BOM/ordering, verifies after parsed graph; already type2 unchanged, reject unlisted target, scope drift, mixed endings. No original transfer or guard change until binding gate passes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

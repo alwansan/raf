@@ -3,6 +3,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEditor;
@@ -17,7 +19,7 @@ public static class MipImportValidation
     [Serializable] sealed class Row
     {
         public int requestedFormat,loadedFormat,canonicalPointerType,bytesExact,mipsExact,variantFilesUnchanged;
-        public bool nativeIdentity,canonicalBinding,type2Binding,type3Binding,wrongLocalIdRejected,wrongGuidRejected;
+        public bool nativeIdentity,canonicalBinding,type2Binding,type3Binding,type3Null,wrongLocalIdRejected,wrongGuidRejected;
         public string phase;
     }
     [Serializable] sealed class Report
@@ -25,6 +27,7 @@ public static class MipImportValidation
         public string runId,unityVersion,phase;
         public int activeColorSpace,projectColorSpace;
         public bool guardVerified,shaderImported,cleanup;
+        public int baselineFiles,remainingFiles,addedFiles,missingFiles,changedFiles;
         public Row[] rows;
     }
     static void Need(bool condition) { if(!condition)throw new InvalidOperationException("GT_binding_gate"); }
@@ -58,14 +61,29 @@ public static class MipImportValidation
     {
         return mat!=null&&mat.HasProperty("_Array")&&ExactTexture(mat.GetTexture("_Array"),guid,format);
     }
-    static bool ObserveVariant(string path,string yaml,string guid,GraphicsFormat format,Row row)
+    static Dictionary<string,string> Snapshot()
+    {
+        var files=Directory.GetFiles(Application.dataPath,"*",SearchOption.AllDirectories);
+        Need(files.Length<=128);
+        var result=new Dictionary<string,string>(StringComparer.Ordinal);
+        using(var sha=SHA256.Create())
+            foreach(string p in files)
+            {
+                Need(new FileInfo(p).Length<=1024*1024);
+                result.Add(p,Convert.ToBase64String(sha.ComputeHash(File.ReadAllBytes(p))));
+            }
+        return result;
+    }
+    static bool ObserveVariant(string path,string yaml,string guid,GraphicsFormat format,Row row,int mode=0)
     {
         Text(path,yaml);
         var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
         Need(mat!=null&&mat.HasProperty("_Array"));
         bool exact=ExactMaterial(mat,guid,format);
+        bool missing=mat.GetTexture("_Array")==null;
+        if(mode==2)row.type3Null=missing;
         if(File.ReadAllText(Disk(path),Utf8)==yaml)row.variantFilesUnchanged++;
-        return exact;
+        return mode==1?missing:exact;
     }
     static void Observe(int index,Shader shader,Row row)
     {
@@ -125,11 +143,11 @@ public static class MipImportValidation
             row.phase="kind2";
             row.type2Binding=ObserveVariant(variants[0],rx.Replace(yaml,"{fileID: 18700000, guid: "+guid+", type: 2}",1),guid,fmt,row);
             row.phase="kind3";
-            row.type3Binding=ObserveVariant(variants[1],rx.Replace(yaml,"{fileID: 18700000, guid: "+guid+", type: 3}",1),guid,fmt,row);
+            row.type3Binding=ObserveVariant(variants[1],rx.Replace(yaml,"{fileID: 18700000, guid: "+guid+", type: 3}",1),guid,fmt,row,2);
             row.phase="negative_controls";
-            row.wrongLocalIdRejected=!ObserveVariant(variants[2],rx.Replace(yaml,"{fileID: 2800000, guid: "+guid+", type: 2}",1),guid,fmt,row);
+            row.wrongLocalIdRejected=ObserveVariant(variants[2],rx.Replace(yaml,"{fileID: 2800000, guid: "+guid+", type: 2}",1),guid,fmt,row,1);
             string missing=Guid.NewGuid().ToString("N");Need(string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(missing)));
-            row.wrongGuidRejected=!ObserveVariant(variants[3],rx.Replace(yaml,"{fileID: 18700000, guid: "+missing+", type: 2}",1),guid,fmt,row);
+            row.wrongGuidRejected=ObserveVariant(variants[3],rx.Replace(yaml,"{fileID: 18700000, guid: "+missing+", type: 2}",1),guid,fmt,row,1);
             row.phase="complete";
         }
         catch(Exception) { /* Report fixed phases and booleans only. */ }
@@ -144,6 +162,8 @@ public static class MipImportValidation
     public static void Run()
     {
         var r=new Report{unityVersion=Application.unityVersion,phase="guard",rows=new[]{new Row{phase="not_entered"},new Row{phase="not_entered"}}};
+        Dictionary<string,string> baseline=null;
+        string[] dirs=null;
         try
         {
             r.runId=Arg("-gtMipRunId");
@@ -152,6 +172,9 @@ public static class MipImportValidation
             r.guardVerified=true;r.phase="color_space";
             r.activeColorSpace=(int)QualitySettings.activeColorSpace;r.projectColorSpace=(int)PlayerSettings.colorSpace;
             Need(r.activeColorSpace==1&&r.projectColorSpace==1);
+            baseline=Snapshot();r.baselineFiles=baseline.Count;
+            dirs=Directory.GetDirectories(Application.dataPath,"*",SearchOption.AllDirectories).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
+            Need(baseline.Keys.All(p=>p==Disk("Assets/Editor.meta")||p==Disk("Assets/Editor/MipImportValidation.cs")||p==Disk("Assets/Editor/MipImportValidation.cs.meta")));
             r.phase="shader";
             Text(ShaderPath,@"Shader ""Hidden/GT/ArrayBindingProbe"" {
  Properties { _Array (""Array"", 2DArray) = """" {} }
@@ -181,7 +204,19 @@ public static class MipImportValidation
             if(r.guardVerified)
             {
                 Delete(ShaderPath);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                r.cleanup=!Directory.GetFiles(Application.dataPath,"*",SearchOption.AllDirectories).Any(p=>!p.EndsWith(".cs")&&!p.EndsWith(".cs.meta"));
+                try
+                {
+                    var after=Snapshot();r.remainingFiles=after.Count;
+                    if(baseline!=null)
+                    {
+                        r.addedFiles=after.Keys.Count(p=>!baseline.ContainsKey(p));
+                        r.missingFiles=baseline.Keys.Count(p=>!after.ContainsKey(p));
+                        r.changedFiles=baseline.Keys.Count(p=>after.ContainsKey(p)&&after[p]!=baseline[p]);
+                        r.cleanup=r.addedFiles==0&&r.missingFiles==0&&r.changedFiles==0&&
+                            Directory.GetDirectories(Application.dataPath,"*",SearchOption.AllDirectories).OrderBy(p=>p,StringComparer.Ordinal).SequenceEqual(dirs);
+                    }
+                }
+                catch(Exception) {r.cleanup=false;}
             }
             try {File.WriteAllText(Path.Combine(Priv,"binding-result.json"),JsonUtility.ToJson(r,true));}
             finally {EditorApplication.Exit(r.phase=="complete"&&r.cleanup?0:1);}

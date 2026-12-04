@@ -36,7 +36,7 @@ jobs:
       - name: Verify source-free diagnostic and isolated project
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/SyntheticArrayBindingProbe.cs)" = d698477a4b859bac820e7f07ccc2d2636bc3e248
+          test "$(git hash-object tools/gt_full_b46_native_arrays/SyntheticArrayBindingProbe.cs)" = 6b8360c96003bd98be6b118c424897aa58068b19
           test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           mkdir -p gt-array-binding-probe-project/Assets/Editor gt-array-binding-probe-project/Packages gt-array-binding-probe-project/ProjectSettings
@@ -179,19 +179,21 @@ jobs:
           assert r["guardVerified"] is True
           assert r["phase"] in ("color_space","shader","observations","complete")
           assert type(r["shaderImported"]) is bool and type(r["cleanup"]) is bool
+          cleanup_counts=("baselineFiles","remainingFiles","addedFiles","missingFiles","changedFiles")
+          assert all(type(r[k]) is int and 0<=r[k]<=128 for k in cleanup_counts)
           assert r["activeColorSpace"] in (0,1) and r["projectColorSpace"] in (0,1)
           assert len(r["rows"])==2
           rows=[]
           for i,q in enumerate(r["rows"]):
               assert q["phase"] in ("not_entered","native_create","canonical_material","kind2","kind3","negative_controls","complete")
               counts={"requestedFormat":65535,"loadedFormat":65535,"canonicalPointerType":3,"bytesExact":224,"mipsExact":8,"variantFilesUnchanged":4}
-              flags=("nativeIdentity","canonicalBinding","type2Binding","type3Binding","wrongLocalIdRejected","wrongGuidRejected")
+              flags=("nativeIdentity","canonicalBinding","type2Binding","type3Binding","type3Null","wrongLocalIdRejected","wrongGuidRejected")
               assert all(type(q[k]) is int and 0<=q[k]<=lim for k,lim in counts.items())
               assert all(type(q[k]) is bool for k in flags)
               rows.append(dict(case="unorm" if i==0 else "srgb",phase=q["phase"],**{k:q[k] for k in list(counts)+list(flags)}))
           complete=r["phase"]=="complete" and r["cleanup"] and r["shaderImported"] and r["activeColorSpace"]==r["projectColorSpace"]==1
-          observed=complete and all(q["phase"]=="complete" and q["nativeIdentity"] and q["canonicalBinding"] and q["bytesExact"]==224 and q["mipsExact"]==8 and q["requestedFormat"]==q["loadedFormat"]==(101 if i==0 else 100) for i,q in enumerate(rows))
-          out=dict(status="OBSERVED_SYNTHETIC_NATIVE_ARRAY_BINDING" if observed else "INCONCLUSIVE_SYNTHETIC_NATIVE_ARRAY_BINDING",phase=r["phase"],project_color_space=r["projectColorSpace"],active_color_space=r["activeColorSpace"],shader_imported=r["shaderImported"],cleanup=r["cleanup"],rows=rows,original_source=False,production=False,device=False,XAPK=False)
+          observed=complete and all(q["phase"]=="complete" and q["nativeIdentity"] and q["canonicalBinding"] and q["canonicalPointerType"]==2 and q["type2Binding"] and not q["type3Binding"] and q["type3Null"] and q["wrongLocalIdRejected"] and q["wrongGuidRejected"] and q["variantFilesUnchanged"]==4 and q["bytesExact"]==224 and q["mipsExact"]==8 and q["requestedFormat"]==q["loadedFormat"]==(101 if i==0 else 100) for i,q in enumerate(rows))
+          out=dict(status="OBSERVED_SYNTHETIC_NATIVE_ARRAY_BINDING" if observed else "INCONCLUSIVE_SYNTHETIC_NATIVE_ARRAY_BINDING",phase=r["phase"],project_color_space=r["projectColorSpace"],active_color_space=r["activeColorSpace"],shader_imported=r["shaderImported"],cleanup=r["cleanup"],cleanup_counts={k:r[k] for k in cleanup_counts},rows=rows,original_source=False,production=False,device=False,XAPK=False)
           Path(os.environ["RUNNER_TEMP"],"gt-synthetic-binding-safe.json").write_text(json.dumps(out,indent=2)+"\n")
           print("GT_SYNTHETIC_ARRAY_BINDING "+json.dumps(out,sort_keys=True))
           if not observed:raise SystemExit(2)

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_TRANSFER_PATH_AND_SLOT_CONTROLS",
+  "actual_run": 47339509646,
+  "actual_job": 145063425809,
+  "actual_head": "e30bd9649d898166924910dd223125bf4e7175ba",
+  "conclusion": "success",
+  "controls_passed": 63,
+  "observed_from": "job log unittest 63 OK",
+  "transfer_admitted": false,
+  "original_source": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

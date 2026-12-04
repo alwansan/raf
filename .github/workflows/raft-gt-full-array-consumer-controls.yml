@@ -90,5 +90,8 @@ jobs:
           test "$(git hash-object scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
           test "$(git hash-object tools/gt_full_b46_native_arrays/transfer_plan.py)" = 390fd3c4b44b313226d8a317ccbe18bd675c1f2e
           python3 -m py_compile tools/gt_full_b46_native_arrays/transfer_plan.py
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings tools.gt_full_b46_native_arrays.transfer_plan.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/pointer_rewrite.py)" = 9bb51d708a550aa79f1009170dd70af99df6408f
+          test "$(git hash-object scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          python3 -m py_compile tools/gt_full_b46_native_arrays/pointer_rewrite.py
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings tools.gt_full_b46_native_arrays.transfer_plan.Controls tools.gt_full_b46_native_arrays.pointer_rewrite.Controls
           echo 'GT_FULL_ARRAY_CONSUMER_CONTROLS=PASS original_source=false transfer=false'
