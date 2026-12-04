@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "Independent lab official aggregate and artifact metadata reconciliation; ZIP archives not opened; no original source",
+  "checks": {
+    "gt_job": true,
+    "gt_binding": true,
+    "gt_cleanup": true,
+    "gt_boundary": true,
+    "gt_digest": true,
+    "gt_controls": true,
+    "wm_job": true,
+    "wm_helper": true,
+    "wm_environment": true,
+    "wm_raster": true,
+    "wm_digest": true,
+    "wm_boundary": true
+  },
+  "local_oracle": {
+    "path": "qa/check_array_material_pointer_offsets.py",
+    "git_blob": "e41f048c83896582c9531db3877b6c336a00731a",
+    "execution": "local Python 3.13.5, exact Git blob independently verified",
+    "positive_cases": 2304,
+    "rejection_controls": 6,
+    "exact_type_byte_edits": 32256,
+    "outside_texenv_preserved_requires_census": true,
+    "original_source": false,
+    "unity": false,
+    "transfer": false,
+    "game_runtime": false
+  },
+  "gt": {
+    "run": 47341221665,
+    "job": 145069276411,
+    "head": "75ab83e42ece51a8d80fa7a0b9cae9668cfb020e",
+    "artifact": {
+      "id": 15846065379,
+      "digest": "sha256:d4551b1fa84271e5177284943e9cd9cd8ce6958fb75e74a78604fd9baece6c10"
+    },
+    "type2_exact": 2,
+    "type3_null": 2,
+    "cleanup": true,
+    "controls_run": 47341221479,
+    "controls": 72
+  },
+  "wm": {
+    "run": 47341066339,
+    "job": 145068747099,
+    "head": "ca9d4561aaf71e516b90140de4a8486a5ac13a3f",
+    "artifact": {
+      "id": 15844962016,
+      "digest": "sha256:151022505933631325f2c98d44120dd46ae583d0ddadd3332de4042442b1d667"
+    },
+    "strict_helper_authored_only": true,
+    "raster_frames": 5,
+    "native_signal_after_receipt": true
+  },
+  "original_discriminator": [
+    {
+      "id": 145063307824,
+      "status": "in_progress",
+      "conclusion": null,
+      "passed": 34,
+      "active": [
+        "Prepare licensed editor software Vulkan image with private log guard"
+      ]
+    }
+  ],
+  "limits": {
+    "original_material_runtime_binding": false,
+    "original_mesh_full_gpu": false,
+    "original_transfer": false,
+    "production": false,
+    "phone": false,
+    "XAPK": false
+  },
+  "decision": "No duplicate original job. Require exact independent index/vertex diagnostics; keep full consumer census before scoped pointer changes."
+}
