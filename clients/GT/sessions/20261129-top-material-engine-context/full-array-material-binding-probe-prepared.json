@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SYNTHETIC_NATIVE_ARRAY_MATERIAL_PPTR_KIND_COMPARISON",
+  "active_original_run": 47336551524,
+  "probe_blob": "d698477a4b859bac820e7f07ccc2d2636bc3e248",
+  "scope": "Independent source-free Unity2021.3.45f2 Linear project. Two authored native binary BC3 arrays (101 UNorm and100 sRGB), exact reloaded identity/8 mip extents224 bytes each. Authored ShaderLab 2DArray property and canonical Unity-saved Material, compare canonical type and separate text Material files with only PPtr type2/type3 changed, wrong fileID and absent GUID controls, count unchanged text and GetTexture exact typed native GUID/fileID/geometry/format. Generic B46 currently supports serialized YAML and PNG array but not binary native array; no guard change or transfer. Actual native binding in original Materials/real GPU/game remains separate.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_LINEAR_NATIVE_PERSISTENCE_CONTROLS",
+  "actual_run": 47336551048,
+  "actual_job": 145053280691,
+  "actual_head": "846aacd543e27b7eb049f732358ca5dbe32f29bd",
+  "conclusion": "success",
+  "controls_passed": 48,
+  "observed_from": "job log Ran 48 tests and PASS",
+  "actual_full_native_run": 47336551524,
+  "actual_full_native_persistence": false,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
