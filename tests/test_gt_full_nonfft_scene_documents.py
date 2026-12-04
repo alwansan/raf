@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-from scripts.gt_full_nonfft_scene_documents import scene_rows
+from scripts.gt_full_nonfft_scene_documents import scene_rows,header_census
 G='abcdef0123456789abcdef0123456789'
 S='1234567890abcdef1234567890abcdef'
 def ptr(t=2):return '{fileID: 7200000, guid: '+G+', type: '+str(t)+'}'
@@ -29,7 +29,32 @@ class Controls(unittest.TestCase):
     def test_long_line_target_rejected(self):
         with self.assertRaisesRegex(ValueError,'long_line_target'):self.scan(doc('  blob: '+('x'*250)+G+'x'*250),limit=256)
     def test_duplicate_doc_rejected(self):
-        with self.assertRaisesRegex(ValueError,'document_identity'):self.scan(doc('  field: '+ptr())+doc('  field: '+ptr()))
+        with self.assertRaisesRegex(ValueError,'duplicate_document_id'):self.scan(doc('  field: '+ptr())+doc('  field: '+ptr()))
     def test_reference_before_header_rejected(self):
         with self.assertRaisesRegex(ValueError,'target_document_bound'):self.scan((ptr()+'\n').encode())
+    def headers(self,data,legacy=2,hard=100):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'a.unity';p.write_bytes(b'%YAML 1.1\n'+data)
+            return header_census(p,{G},legacy,hard)
+    def test_population_separate_from_duplicates(self):
+        data=doc('  field: '+ptr(),1)+doc('  value: 1',2)+doc('  value: 2',3)
+        r=self.headers(data)
+        self.assertEqual((r['headers'],r['unique_ids'],r['duplicate_headers'],r['first_legacy_rejection']),(3,3,0,'population'))
+    def test_duplicate_target_and_class_collision(self):
+        data=doc('  field: '+ptr(),1)+doc('  value: 2',1).replace(b'!u!114',b'!u!4')
+        r=self.headers(data)
+        self.assertEqual((r['duplicate_ids'],r['duplicate_class_conflict_headers'],r['target_duplicate_ids'],r['first_legacy_rejection']),(1,1,1,'duplicate'))
+    def test_unrelated_duplicate_after_population(self):
+        data=doc('  field: '+ptr(),1)+doc('  x: 0',2)+doc('  x: 0',3)+doc('  x: 0',2)
+        r=self.headers(data)
+        self.assertEqual((r['first_legacy_rejection'],r['duplicate_headers'],r['target_duplicate_ids']),('population',1,0))
+    def test_hard_bound_rejected(self):
+        with self.assertRaisesRegex(ValueError,'diagnostic_header_bound'):self.headers(doc('  field: '+ptr(),1)+doc('  x: 0',2)+doc('  x: 0',3),2,2)
+    def test_exact_observed_bound_allows_unique_only(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'a.unity';p.write_bytes(doc('  field: '+ptr(),1)+doc('  x: 0',2)+doc('  x: 0',3))
+            with self.assertRaisesRegex(ValueError,'document_count_bound'):scene_rows(p,{G},2,max_documents=2)
+            self.assertEqual(len(scene_rows(p,{G},2,max_documents=3)),1)
+            p.write_bytes(doc('  field: '+ptr(),1)+doc('  x: 0',1))
+            with self.assertRaisesRegex(ValueError,'duplicate_document_id'):scene_rows(p,{G},2,max_documents=3)
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_NONFFT_SCENE_HEADER_DIAGNOSTIC_CONDITIONAL_RETRY",
+  "base_head": "848c4998021e22f15251d797110d132cad15d1dd",
+  "prior_failed_run": 47237138787,
+  "prior_partial": "clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-partial-47237138787.json",
+  "workflow": ".github/workflows/raft-gt-full-nonfft-scene-admission.yml",
+  "workflow_blob": "89ff27e1405669cf167c1a0457d9b6f4a52d4c6c",
+  "document_parser_blob": "93dbd1bdd328e90f23b3132a91dee382dac050ac",
+  "scanner_blob": "528eaa6d236bbd7afab5325bc396ede029172ee7",
+  "test_blob": "f5aa7b7928f0c9ac5332b1bf4a0c412931d08e06",
+  "planned_unique_pins": 45,
+  "planned_test_invocations": 61,
+  "legacy_header_limit": 200000,
+  "diagnostic_hard_header_limit": 1000000,
+  "scope": "Separate duplicate-ID and population predicates in each of three actual consumer scenes, count duplicate classes and target-bearing duplicates without emitting IDs. If any duplicate exists, return a read-only diagnostic only. If no duplicate and old population failure reproduced, parse all three with exact observed header counts, still strict uniqueness and original per-document limits; compare nine A/B fields. If neither cause reproduced, no admission. Prior private byte transaction remains valid. No Unity, runtime, production or XAPK.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -10,7 +10,7 @@ from scripts.gt_full_nonfft_consumer_census import (
     patterns,fingerprint,safe,text_file,project_plan,
 )
 from scripts.gt_full_nonfft_private_install import offsets,projected_hash
-from scripts.gt_full_nonfft_scene_documents import scene_rows
+from scripts.gt_full_nonfft_scene_documents import scene_rows,header_census
 
 def need(ok,code="contract"):
     if not ok:raise ValueError(code)
@@ -27,9 +27,9 @@ def admit(r):
          and o["full_export_unchanged_after_rollback"] is True and o["source_rehash_verified"] is True,"prior")
     return o
 
-def paired_scene(path,guids,positions,copy):
+def paired_scene(path,guids,positions,copy,max_documents=200000):
     need(path!=copy and not copy.exists() and len(positions)>0,"scope")
-    a=scene_rows(path,guids,2)
+    a=scene_rows(path,guids,2,max_documents=max_documents)
     need(len(a)==len(positions),"structural_count")
     expected=projected_hash(path,positions)
     shutil.copyfile(path,copy);need(fingerprint(copy)==fingerprint(path),"copy")
@@ -38,7 +38,7 @@ def paired_scene(path,guids,positions,copy):
             f.seek(pos);need(f.read(1)==b"2","byte")
             f.seek(pos);need(f.write(b"3")==1,"byte")
     need(fingerprint(copy)==expected,"copy_B_hash")
-    b=scene_rows(copy,guids,3)
+    b=scene_rows(copy,guids,3,max_documents=max_documents)
     need(a==b and offsets(copy,patterns(guids))==([],len(a)),"structural_B")
     return a
 
@@ -54,24 +54,37 @@ def audit_scenes(project,files,guids,tmp):
                 found.append((rel,o[0]))
     need(len(found)==3 and sum(len(pos) for _,pos in found)==9,"scene_partition")
     need(sum(len(pos) for rel,pos in found if files[rel][0]>64*1024*1024)==6,"large_partition")
+    diagnostics=[]
+    for rel,pos in found:
+        row=header_census(project/rel,guids)
+        need(row["target_rows"]==len(pos),"header_partition")
+        diagnostics.append(row)
+    diagnostic_counts=sorted(diagnostics,key=lambda r:tuple(r[k] for k in sorted(r)))
+    print("GT_FULL_NONFFT_SCENE_HEADER_CENSUS "+json.dumps(diagnostic_counts,sort_keys=True),flush=True)
+    base=dict(scene_files_examined=scene_population,consumer_scenes=3,header_census=diagnostic_counts,
+              header_census_complete=True,oversized_scene_reference_rows=6,all_original_scene_bytes_unchanged=True)
+    # Do not permit any duplicated scene-local ID, even outside the target document.
+    if any(r["duplicate_headers"] for r in diagnostics):
+        return dict(base,structural_admission=False,structural_rejection="duplicate_scene_ids")
+    if not any(r["first_legacy_rejection"]=="population" for r in diagnostics):
+        return dict(base,structural_admission=False,structural_rejection="legacy_rejection_not_reproduced")
     classes=Counter();components=set();targets=set();script_shapes=0;paths=set();total=0
     per_scene=[]
     for i,(rel,pos) in enumerate(found):
         original=project/rel;need(fingerprint(original)==files[rel],"source_scene")
-        rows=paired_scene(original,guids,pos,tmp/(str(i)+".unity"))
+        rows=paired_scene(original,guids,pos,tmp/(str(i)+".unity"),max_documents=diagnostics[i]["headers"])
         need(fingerprint(original)==files[rel],"source_scene")
         for cls,local,field,g,script_shape in rows:
             classes[cls]+=1;components.add((rel,local));targets.add(g)
             paths.add((rel,local,field));script_shapes+=int(script_shape)
         total+=len(rows);per_scene.append(len(rows))
     need(total==len(paths)==9 and len(targets)==1,"field_partition")
-    return dict(scene_files_examined=scene_population,consumer_scenes=3,structural_reference_rows=total,
+    return dict(base,structural_admission=True,structural_rejection="none",structural_reference_rows=total,
                 structural_AB_identical_rows=total,distinct_target_guids=len(targets),
                 distinct_scene_documents=len(components),distinct_field_paths=len(paths),
                 reference_rows_per_scene_sorted=sorted(per_scene),
                 class114_reference_rows=classes[114],other_class_reference_rows=total-classes[114],
-                monobehaviour_script_pointer_shape_rows=script_shapes,oversized_scene_reference_rows=6,
-                exact_patched_copy_hashes=3,all_original_scene_bytes_unchanged=True)
+                monobehaviour_script_pointer_shape_rows=script_shapes,exact_patched_copy_hashes=3)
 
 def run(a):
     old=admit(json.loads(text_file(a.prior,65536)))
@@ -95,10 +108,10 @@ def run(a):
         need(snapshot(a.project)==before,"snapshot")
         need(all(fingerprint(a.source/n)==pin and fingerprint((core if n in OWNERS else extra)/n)==pin
                  for n,pin in ALL.items()),"source")
-        return dict(r,status="COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB",project_files=len(before[0]),
+        return dict(r,status="COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB" if r["structural_admission"] else "COMPLETE_FULL_NONFFT_SCENE_HEADER_DIAGNOSTIC",project_files=len(before[0]),
                     source_owners_rehashed=5,authenticated_source_objects=9,admitted_targets=7,
                     full_export_unchanged=True,source_rehash_verified=True,
-                    structural_export_pointer_verified=True,declared_managed_field_type_verified=False,
+                    structural_export_pointer_verified=r["structural_admission"],declared_managed_field_type_verified=False,
                     original_script_identity_verified=False,original_resource_bindings_verified=False,
                     original_runtime_indices_verified=False,full_export_editor_import_verified=False,
                     full_dependency_closure=False,dispatch_executed=False,unity=False,production=False,device=False,XAPK=False)
@@ -117,7 +130,8 @@ def main():
                "source","identity","snapshot","long_line_target","yaml_token","yaml_document","root",
                "mapping_key","root_component","node_bound","pointer_shape","node_kind","target_document_bound",
                "structural_partition","edge_bound","document_identity","document_header","lexical_partition",
-               "duplicate_field_path","reference_bound","reference_shape","reference_byte","args"}
+               "duplicate_field_path","reference_bound","reference_shape","reference_byte","args",
+               "duplicate_document_id","document_count_bound","diagnostic_header_bound","header_partition"}
         code=e.args[0] if type(e) is ValueError and len(e.args)==1 and type(e.args[0]) is str and e.args[0] in codes else type(e).__name__
         print("GT_FULL_NONFFT_STRUCTURAL_SCENE_INCONCLUSIVE "+code,flush=True);return 2
     return 0

@@ -101,12 +101,13 @@ jobs:
           test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
           test "$(git hash-object scripts/gt_full_nonfft_private_install.py)" = bb50e898cacd5bd65d7ec65d83f3a9725b6b1ffd
           test "$(git hash-object tests/test_gt_full_nonfft_private_install.py)" = 6367ef13687cbe687ff73a129c97ee88e1080728
-          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 28f022620ed9291bb7d5a6dbed2ebd38b961dc59
-          test "$(git hash-object tests/test_gt_full_nonfft_scene_documents.py)" = 38928effb968f8f294f4c65e85dbe889f9a56582
-          test "$(git hash-object scripts/gt_full_nonfft_scene_admission.py)" = 1805c4029439ceb24932487cdb3c269827c6853b
+          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 93dbd1bdd328e90f23b3132a91dee382dac050ac
+          test "$(git hash-object tests/test_gt_full_nonfft_scene_documents.py)" = f5aa7b7928f0c9ac5332b1bf4a0c412931d08e06
+          test "$(git hash-object scripts/gt_full_nonfft_scene_admission.py)" = 528eaa6d236bbd7afab5325bc396ede029172ee7
           test "$(git hash-object tests/test_gt_full_nonfft_scene_admission.py)" = 0107a6f505a39ae280c1b041062e547b44cca630
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json)" = e09039aab8802e45d91e37904bc44131f0882e2a
           test "$(git hash-object tests/test_gt_full_nonfft_stream_boundary_exhaustive.py)" = c16a3cc7662de1ef3777c8ca46b41d965f544606
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-partial-47237138787.json)" = 73d4bbb6dd3f9fe284db0047185ffdbde564fb75
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_private_install.py -v
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_stream_boundary_exhaustive.py -v
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_documents.py -v
@@ -233,7 +234,7 @@ jobs:
           python3 -m scripts.verify_assetripper_script_import \
             --log "$RUNNER_TEMP/gt-export-log.private.txt" > "$RUNNER_TEMP/gt-script-import.private.txt" 2>&1 || { echo GT_FULL_COMPUTE_EXPORT_SCRIPT_IMPORT_INCONCLUSIVE; exit 2; }
           echo GT_FULL_COMPUTE_EXPORT_READY
-      - name: Parse exact nine structural scene PPtrs and compare private type3 copies
+      - name: Diagnose scene document identity and conditionally parse unique documents
         run: |
           set -euo pipefail
           umask 077
@@ -251,14 +252,38 @@ jobs:
           import json,os
           from pathlib import Path
           r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-full-compute-safe/result.json").read_text())
-          assert r["status"]=="COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB"
-          assert [r[k] for k in ("project_files","source_owners_rehashed","authenticated_source_objects","admitted_targets","consumer_scenes","structural_reference_rows","structural_AB_identical_rows","distinct_target_guids","distinct_field_paths","oversized_scene_reference_rows","exact_patched_copy_hashes")]==[41177,5,9,7,3,9,9,1,9,6,3]
-          assert r["scene_files_examined"]>=3 and 3<=r["distinct_scene_documents"]<=9
-          assert len(r["reference_rows_per_scene_sorted"])==3 and sum(r["reference_rows_per_scene_sorted"])==9 and min(r["reference_rows_per_scene_sorted"])>0
-          assert r["class114_reference_rows"]+r["other_class_reference_rows"]==9 and 0<=r["monobehaviour_script_pointer_shape_rows"]<=r["class114_reference_rows"]<=9
-          assert all(r[k] is True for k in ("all_original_scene_bytes_unchanged","full_export_unchanged","source_rehash_verified","structural_export_pointer_verified"))
+          assert r["status"] in ("COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB","COMPLETE_FULL_NONFFT_SCENE_HEADER_DIAGNOSTIC")
+          assert [r[k] for k in ("project_files","source_owners_rehashed","authenticated_source_objects","admitted_targets","consumer_scenes","oversized_scene_reference_rows")]==[41177,5,9,7,3,6]
+          assert r["scene_files_examined"]>=3 and r["header_census_complete"] is True
+          hs=r["header_census"]
+          assert len(hs)==3 and sum(h["target_rows"] for h in hs)==9
+          for h in hs:
+              assert h["headers"]==h["unique_ids"]+h["duplicate_headers"] and 0<h["unique_ids"]<=h["headers"]<=1000000
+              assert 0<=h["duplicate_ids"]<=h["duplicate_headers"] and 0<=h["duplicate_class_conflict_headers"]<=h["duplicate_headers"]
+              assert 0<=h["target_duplicate_ids"]<=h["duplicate_ids"] and 0<h["target_headers"]<=h["target_rows"]
+              assert 0<=h["stripped_headers"]<=h["headers"] and h["first_legacy_rejection"] in ("none","population","duplicate")
+              if h["first_legacy_rejection"]=="none":
+                  assert h["headers"]<=200000 and h["duplicate_headers"]==0
+              if h["first_legacy_rejection"]=="population":
+                  assert h["unique_ids"]>200000
+              if h["first_legacy_rejection"]=="duplicate":
+                  assert h["duplicate_headers"]>0
+          duplicates=any(h["duplicate_headers"] for h in hs)
+          population=any(h["first_legacy_rejection"]=="population" for h in hs)
+          admitted=not duplicates and population
+          assert r["structural_admission"] is admitted and r["structural_export_pointer_verified"] is admitted
+          if admitted:
+              assert r["status"]=="COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB" and r["structural_rejection"]=="none"
+              assert [r[k] for k in ("structural_reference_rows","structural_AB_identical_rows","distinct_target_guids","distinct_field_paths","exact_patched_copy_hashes")]==[9,9,1,9,3]
+              assert 3<=r["distinct_scene_documents"]<=9 and len(r["reference_rows_per_scene_sorted"])==3 and sum(r["reference_rows_per_scene_sorted"])==9
+              assert r["class114_reference_rows"]+r["other_class_reference_rows"]==9 and 0<=r["monobehaviour_script_pointer_shape_rows"]<=r["class114_reference_rows"]<=9
+          else:
+              assert r["status"]=="COMPLETE_FULL_NONFFT_SCENE_HEADER_DIAGNOSTIC"
+              assert r["structural_rejection"]==("duplicate_scene_ids" if duplicates else "legacy_rejection_not_reproduced")
+              assert "structural_reference_rows" not in r and "exact_patched_copy_hashes" not in r
+          assert all(r[k] is True for k in ("all_original_scene_bytes_unchanged","full_export_unchanged","source_rehash_verified"))
           assert all(r[k] is False for k in ("declared_managed_field_type_verified","original_script_identity_verified","original_resource_bindings_verified","original_runtime_indices_verified","full_export_editor_import_verified","full_dependency_closure","dispatch_executed","unity","production","device","XAPK"))
-          print("GT_FULL_NONFFT_STRUCTURAL_SCENE_INDEPENDENT_PASS")
+          print("GT_FULL_NONFFT_SCENE_HEADER_DIAGNOSTIC_INDEPENDENT_PASS structural_admission="+str(admitted).lower())
           PY
       - name: Scrub private originals, export, traces and logs
         if: always()

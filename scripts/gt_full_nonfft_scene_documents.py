@@ -4,6 +4,8 @@ from collections import Counter
 import yaml
 
 LIMIT = 8 * 1024 * 1024
+LEGACY_DOCUMENT_LIMIT = 200000
+HARD_DOCUMENT_LIMIT = 1000000
 HEADER = re.compile(rb'^--- !u!([1-9][0-9]*) &(-?[0-9]+)(?: stripped)?\r?\n?$')
 GUID = re.compile(r'[0-9a-fA-F]{32}\Z')
 STR = 'tag:yaml.org,2002:str'
@@ -81,9 +83,10 @@ def document_rows(body, guids, expected_type, class_id, local_id):
     walk(component, (label,), 0)
     return found
 
-def scene_rows(path, guids, expected_type, limit=LIMIT):
+def scene_rows(path, guids, expected_type, limit=LIMIT, max_documents=LEGACY_DOCUMENT_LIMIT):
     """Return private rows; callers must only publish aggregate counts."""
     need(expected_type in (2, 3) and guids and all(GUID.fullmatch(g) and g == g.lower() for g in guids), 'args')
+    need(type(max_documents) is int and 1 <= max_documents <= HARD_DOCUMENT_LIMIT, 'document_count_bound')
     token = b'|'.join(g.encode() for g in sorted(guids))
     probe = re.compile(token, re.I)
     raw = re.compile(rb'\b(' + token + rb')\b', re.I)
@@ -107,7 +110,8 @@ def scene_rows(path, guids, expected_type, limit=LIMIT):
             m = HEADER.fullmatch(line)
             if m:
                 finish(); current = (int(m[1]), int(m[2])); body.clear(); hits.clear(); overflow = False
-                need(current[1] not in seen and len(seen) < 200000, 'document_identity')
+                need(current[1] not in seen, 'duplicate_document_id')
+                need(len(seen) < max_documents, 'document_count_bound')
                 seen.add(current[1]); continue
             need(not line.startswith(b'---'), 'document_header')
             observed = Counter(m[1].decode().lower() for m in raw.finditer(line))
@@ -123,3 +127,64 @@ def scene_rows(path, guids, expected_type, limit=LIMIT):
         finish()
     need(len(rows) == len(set(rows)), 'duplicate_field_path')
     return rows
+
+def header_census(path, guids, legacy_limit=LEGACY_DOCUMENT_LIMIT, hard_limit=HARD_DOCUMENT_LIMIT):
+    """Observe the two old document_identity predicates independently.
+    No private IDs or paths leave this function. All IDs remain scene-local.
+    The hard bound is not an admission override: any duplicate blocks parsing.
+    """
+    need(0 < legacy_limit <= hard_limit <= HARD_DOCUMENT_LIMIT, 'document_count_bound')
+    need(guids and all(GUID.fullmatch(g) and g == g.lower() for g in guids), 'args')
+    probe = re.compile(rb'|'.join(g.encode() for g in sorted(guids)), re.I)
+    raw = re.compile(rb'\b(' + probe.pattern + rb')\b', re.I)
+    ids = Counter()
+    first_class = {}
+    target_ids = set()
+    headers = duplicate_headers = class_conflicts = stripped_headers = 0
+    target_headers = target_rows = 0
+    first = 'none'
+    current = None
+    current_has_target = False
+    with path.open('rb') as f:
+        while True:
+            line, long = bounded_line(f, probe)
+            if long:
+                continue
+            if not line:
+                break
+            m = HEADER.fullmatch(line)
+            if m:
+                cls, local = int(m[1]), int(m[2])
+                need(headers < hard_limit, 'diagnostic_header_bound')
+                headers += 1
+                stripped_headers += int(line.rstrip(b'\r\n').endswith(b' stripped'))
+                if ids[local]:
+                    duplicate_headers += 1
+                    class_conflicts += int(first_class[local] != cls)
+                    if first == 'none':
+                        first = 'duplicate'
+                elif len(ids) >= legacy_limit and first == 'none':
+                    first = 'population'
+                if not ids[local]:
+                    first_class[local] = cls
+                ids[local] += 1
+                current = local
+                current_has_target = False
+                continue
+            need(not line.startswith(b'---'), 'document_header')
+            n = sum(1 for _ in raw.finditer(line))
+            if n:
+                need(current is not None, 'target_document_bound')
+                target_rows += n
+                need(target_rows <= 10000, 'edge_bound')
+                if not current_has_target:
+                    target_headers += 1
+                    target_ids.add(current)
+                    current_has_target = True
+    need(headers == len(ids) + duplicate_headers and 0 < target_rows and 0 < target_headers <= target_rows, 'header_partition')
+    return dict(headers=headers, unique_ids=len(ids), duplicate_headers=duplicate_headers,
+                duplicate_ids=sum(v > 1 for v in ids.values()),
+                duplicate_class_conflict_headers=class_conflicts, stripped_headers=stripped_headers,
+                target_rows=target_rows, target_headers=target_headers,
+                target_duplicate_ids=sum(ids[v] > 1 for v in target_ids),
+                first_legacy_rejection=first)

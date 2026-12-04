@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_FULL_NONFFT_STRUCTURAL_SCENE_DOCUMENT_IDENTITY_REJECTION",
+  "actual_run": 47237138787,
+  "actual_job": 144719007968,
+  "actual_head": "848c4998021e22f15251d797110d132cad15d1dd",
+  "plan_run": 47237138692,
+  "runner_run": 47237138638,
+  "conclusions": {
+    "actual": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 44,
+  "control_invocations_passed": 56,
+  "full_export_success": true,
+  "identity_phase_pass": true,
+  "failed_predicate": "document_identity",
+  "possible_causes": [
+    "duplicate scene-local ID",
+    "unique document population >= 200000 before next header"
+  ],
+  "precise_cause_known": false,
+  "actual_exit": 2,
+  "complete_structural_aggregate": false,
+  "artifact_published": false,
+  "private_cleanup_commands_observed": true,
+  "prior_full_private_install_success_retained": 47234257058,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "production": false
+}
