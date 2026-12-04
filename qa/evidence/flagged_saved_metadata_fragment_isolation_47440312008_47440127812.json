@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FLAGGED_SAVED_METADATA_AND_FRAGMENT_ISOLATION_AUDIT",
+  "scope": "lab branch only; official receipt/log/artifact metadata and source contract audit plus authored controls; no new lab GPU run",
+  "sources": [
+    {
+      "run": 47440312008,
+      "job": 145416028585,
+      "head": "660b7dd46ee54a2775f4e184485d5d50d618e968",
+      "artifact": {
+        "id": 15898191601,
+        "digest": "sha256:5873b7e40aad37d7bc747df69c87e4d98d13d7bacb82061672d947007dc24ef7",
+        "size": 791
+      },
+      "tests": 81,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47440127812,
+      "job": 145415391341,
+      "head": "56213fb6be22afdb9559b15e1d63bb58d9437a94",
+      "artifact": {
+        "id": 15898427095,
+        "digest": "sha256:f0c6143487e912bcc4d6f6742561df5a8b482baa1839fc79f21eacd0f17aa9b0",
+        "size": 4774
+      },
+      "tests": 123,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json",
+      "blob": "9a7b1a8895b470900a09463ff7ea59d82fc1a69a"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47440127812.json",
+      "blob": "d0a38e41478646b4f16a6184a2185cd2515b8c5f"
+    },
+    {
+      "ref": "qa/android-emulator",
+      "path": "qa/evidence/flagged_vulkan_draw_stage_guard_47439207743_47438694200.json",
+      "blob": "fafa4cd1518826a2fdd216ac5a0ec3c0a82ee577"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "660b7dd46ee54a2775f4e184485d5d50d618e968",
+      "path": "tools/gt_full_b46_native_arrays/flagged_saved_property_metadata.py",
+      "blob": "ed03ee2e6b2e0ebc9def330fba2e9ea9905d3ac9"
+    },
+    {
+      "ref": "56213fb6be22afdb9559b15e1d63bb58d9437a94",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_one_stage.py",
+      "blob": "56503f7e70946dcb3900b3ebb1f868e67ec56193"
+    }
+  ],
+  "gt": {
+    "observed": {
+      "XAPK": false,
+      "authenticated_unique_parameter_blobs": 46,
+      "complete_original_material_restored": false,
+      "complete_scoped_metadata_name_census": true,
+      "declared_unprojected_type_codes": {
+        "4": 1
+      },
+      "device": false,
+      "distinct_saved_names": 37,
+      "materials": 16,
+      "metadata_distinct_name_classes": {
+        "absent_scoped_parameter_and_registry_names": 36,
+        "selected_pair_parameter_metadata": 1
+      },
+      "metadata_row_classes": {
+        "absent_scoped_parameter_and_registry_names": 387,
+        "selected_pair_parameter_metadata": 1
+      },
+      "metadata_rows_by_category": {
+        "color_vector_undeclared": {
+          "absent_scoped_parameter_and_registry_names": 36
+        },
+        "float_declared_type_unproved": {
+          "selected_pair_parameter_metadata": 1
+        },
+        "float_undeclared": {
+          "absent_scoped_parameter_and_registry_names": 351
+        }
+      },
+      "original_material_values_exported": false,
+      "original_names_exported": false,
+      "original_payload_exported": false,
+      "other_common_rows": 0,
+      "other_numeric_rows": 0,
+      "other_resource_rows": 0,
+      "phase": "complete",
+      "production": false,
+      "provider_acquired": false,
+      "runtime_unused_proven": false,
+      "selected_common_rows": 0,
+      "selected_numeric_rows": 0,
+      "selected_program_occurrences": 2,
+      "selected_resource_rows": 1,
+      "skipped_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "skipped_rows": 388,
+      "source_passes": 4,
+      "source_program_occurrences": 74,
+      "source_unchanged": true,
+      "stage_occurrences": {
+        "fragment": 33,
+        "vertex": 41
+      },
+      "status": "OBSERVED_FLAGGED_SAVED_PROPERTY_METADATA_CLASSIFICATION",
+      "unresolved_common_name_indices": 0
+    },
+    "interpretation": "All388 previously skipped rows partitioned; 387 occurrences of36 exact names absent in the scoped D3D11 source shader parameter metadata and name registry. Scope74 program occurrences/46 cached parameter blobs/four passes of one shader, not every shader/backend/runtime property access. One saved float row shares a name with selected resource metadata and declared texture type4; zero selected numeric hits. Do not coerce/delete, check same-name typed TexEnv and pointer identity privately. No actual runtime-unused conclusion. Remaining114 original geometry cases are separate from16 prior cases and should use exact exclusion and shared textures."
+  },
+  "wm": {
+    "offline": [
+      {
+        "admitted": true,
+        "fragment_compiled": true,
+        "fragment_valid": true,
+        "lane": 7,
+        "pass_ordinal": 2,
+        "retained_stage": "vertex",
+        "retained_stage_binary_exact": true,
+        "vertex_compiled": true,
+        "vertex_valid": true
+      },
+      {
+        "admitted": true,
+        "fragment_compiled": true,
+        "fragment_valid": true,
+        "lane": 8,
+        "pass_ordinal": 2,
+        "retained_stage": "fragment",
+        "retained_stage_binary_exact": true,
+        "vertex_compiled": true,
+        "vertex_valid": true
+      },
+      {
+        "admitted": true,
+        "fragment_compiled": true,
+        "fragment_valid": true,
+        "lane": 9,
+        "pass_ordinal": 6,
+        "retained_stage": "vertex",
+        "retained_stage_binary_exact": true,
+        "vertex_compiled": true,
+        "vertex_valid": true
+      },
+      {
+        "admitted": true,
+        "fragment_compiled": true,
+        "fragment_valid": true,
+        "lane": 10,
+        "pass_ordinal": 6,
+        "retained_stage": "fragment",
+        "retained_stage_binary_exact": true,
+        "vertex_compiled": true,
+        "vertex_valid": true
+      }
+    ],
+    "lanes": [
+      {
+        "bundle_built": true,
+        "candidate_file_line_pass_counts": {},
+        "compiler_detail": {
+          "detail_records": [],
+          "detail_truncated": false,
+          "observed_errors": 0,
+          "raw_messages_exported": false
+        },
+        "compiler_errors": 0,
+        "error_category_counts": {},
+        "error_rows_truncated": false,
+        "imported": true,
+        "lane": 7,
+        "pass_ordinal": 2,
+        "retained_inputs_exact": true,
+        "retained_module_count": 1,
+        "retained_outputs_exact": true,
+        "retained_resource_detail": [
+          {
+            "actual_count": 0,
+            "exact": true,
+            "exact_count": 0,
+            "expected_count": 0,
+            "extra_by_kind": {},
+            "kind_counts_exact": true,
+            "kind_name_counts_exact": true,
+            "kind_type_array_counts_exact": true,
+            "missing_by_kind": {},
+            "resource_binding_equivalence_verified": false,
+            "sampler_prefix_projection_collisions": 0,
+            "sampler_prefix_projection_exact": true
+          }
+        ],
+        "retained_runtime_equivalence_verified": false,
+        "retained_stage": "vertex",
+        "shader_error": false
+      },
+      {
+        "bundle_built": false,
+        "candidate_file_line_pass_counts": {
+          "unmapped": 1
+        },
+        "compiler_detail": {
+          "detail_records": [
+            {
+              "candidate_line_correspondence": null,
+              "detail_vocabulary": [
+                "[redacted]",
+                "vertex",
+                "[redacted]",
+                "with",
+                "[redacted]",
+                "no",
+                "[redacted]"
+              ],
+              "message_detail_present": true,
+              "message_vocabulary": [
+                "[redacted]",
+                "error",
+                "[redacted]",
+                "generated",
+                "[redacted]",
+                "is",
+                "invalid",
+                "[redacted]",
+                "expected",
+                "[redacted]",
+                "to",
+                "be",
+                "float",
+                "scalar",
+                "or",
+                "vector"
+              ],
+              "phrases": [
+                "spir-v"
+              ],
+              "spirv_opcode_categories": [],
+              "validator_diagnostic_class": "image_coordinate_not_float"
+            }
+          ],
+          "detail_truncated": false,
+          "observed_errors": 1,
+          "raw_messages_exported": false
+        },
+        "compiler_errors": 1,
+        "compiler_failure_observed": true,
+        "error_category_counts": {
+          "expected": 1,
+          "invalid": 1
+        },
+        "error_rows_truncated": false,
+        "imported": true,
+        "lane": 8,
+        "pass_ordinal": 2,
+        "retained_stage": "fragment",
+        "shader_error": true
+      },
+      {
+        "bundle_built": true,
+        "candidate_file_line_pass_counts": {},
+        "compiler_detail": {
+          "detail_records": [],
+          "detail_truncated": false,
+          "observed_errors": 0,
+          "raw_messages_exported": false
+        },
+        "compiler_errors": 0,
+        "error_category_counts": {},
+        "error_rows_truncated": false,
+        "imported": true,
+        "lane": 9,
+        "pass_ordinal": 6,
+        "retained_inputs_exact": true,
+        "retained_module_count": 1,
+        "retained_outputs_exact": true,
+        "retained_resource_detail": [
+          {
+            "actual_count": 0,
+            "exact": true,
+            "exact_count": 0,
+            "expected_count": 0,
+            "extra_by_kind": {},
+            "kind_counts_exact": true,
+            "kind_name_counts_exact": true,
+            "kind_type_array_counts_exact": true,
+            "missing_by_kind": {},
+            "resource_binding_equivalence_verified": false,
+            "sampler_prefix_projection_collisions": 0,
+            "sampler_prefix_projection_exact": true
+          }
+        ],
+        "retained_runtime_equivalence_verified": false,
+        "retained_stage": "vertex",
+        "shader_error": false
+      },
+      {
+        "bundle_built": false,
+        "candidate_file_line_pass_counts": {
+          "unmapped": 1
+        },
+        "compiler_detail": {
+          "detail_records": [
+            {
+              "candidate_line_correspondence": null,
+              "detail_vocabulary": [
+                "[redacted]",
+                "vertex",
+                "[redacted]",
+                "with",
+                "[redacted]",
+                "no",
+                "[redacted]"
+              ],
+              "message_detail_present": true,
+              "message_vocabulary": [
+                "[redacted]",
+                "error",
+                "[redacted]",
+                "generated",
+                "[redacted]",
+                "is",
+                "invalid",
+                "[redacted]",
+                "expected",
+                "[redacted]",
+                "to",
+                "be",
+                "float",
+                "scalar",
+                "or",
+                "vector"
+              ],
+              "phrases": [
+                "spir-v"
+              ],
+              "spirv_opcode_categories": [],
+              "validator_diagnostic_class": "image_coordinate_not_float"
+            }
+          ],
+          "detail_truncated": false,
+          "observed_errors": 1,
+          "raw_messages_exported": false
+        },
+        "compiler_errors": 1,
+        "compiler_failure_observed": true,
+        "error_category_counts": {
+          "expected": 1,
+          "invalid": 1
+        },
+        "error_rows_truncated": false,
+        "imported": true,
+        "lane": 10,
+        "pass_ordinal": 6,
+        "retained_stage": "fragment",
+        "shader_error": true
+      }
+    ],
+    "interpretation": "Within four matched diagnostic lanes, both retained original VS with authored constant FS compile; both retained original FS with authored stub VS fail with image-coordinate class even while diagnostic context says vertex. This discriminates original fragment-associated failure from original vertex source requirement, not definitive compiler instruction root cause or proof original VS Unity binary equals original. Retained independent normalized module byte identity, actual Unity VS IO/resource reflection only. Stub changes opposite stage, may change cross-stage compiler specialization; no gameplay parity. Next fragment coordinate scanner only exact admitted changes preserving both normalized modules, no Load casts, no guessed dimensions."
+  },
+  "authored_controls": {
+    "name_index_walk": {
+      "cases": 729,
+      "matches": 729
+    },
+    "class_precedence": {
+      "cases": 12,
+      "matches": 12
+    }
+  },
+  "checks": {
+    "gt_receipt": true,
+    "gt_prior": true,
+    "gt_population": true,
+    "gt_partition": true,
+    "gt_category_partition": true,
+    "gt_metadata_scope": true,
+    "gt_conflict": true,
+    "gt_scope": true,
+    "wm_stage": true,
+    "wm_result": true,
+    "wm_artifact": true,
+    "wm_offline": true,
+    "wm_lane_join": true,
+    "wm_baseline": true,
+    "wm_vertex": true,
+    "wm_fragment": true,
+    "wm_summary": true,
+    "wm_scope": true,
+    "authored_name_traversal": true,
+    "authored_classification": true
+  },
+  "checks_passed": 30,
+  "checks_total": 30,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
