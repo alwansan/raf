@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PASS_PROACTIVE_LEDGER_MIGRATION",
+  "actual_run": 47253458585,
+  "actual_job": 144774755454,
+  "actual_head": "fdec9d48173e7249a87c5f96c6a172b926fd726d",
+  "conclusion": "success",
+  "control_invocations_passed": 11,
+  "live_plan_bytes": 230015,
+  "live_state_bytes": 219799,
+  "ledger_parts": 30,
+  "bound_bytes": 262144,
+  "archived_rows": 27,
+  "guard_code_unchanged": true,
+  "source_backed_ledger_valid": true,
+  "workstreams": 12,
+  "milestones": 6,
+  "device_proof_workstreams": 0,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

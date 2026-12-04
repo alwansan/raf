@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SCRIPT_ENGINE_TYPE_RESOLUTION_CENSUS",
+  "base_head": "fdec9d48173e7249a87c5f96c6a172b926fd726d",
+  "prior_actual_run": 47252372138,
+  "prior_plan_guard_run": 47253458585,
+  "workflow": ".github/workflows/raft-gt-full-script-engine-type-resolution.yml",
+  "workflow_blob": "0ff5ed18147f282a2cab76ace0eb0a8aed90100d",
+  "planned_repo_pins": 74,
+  "planned_upstream_pins": 8,
+  "planned_test_invocations": 108,
+  "scope": "Private fresh full export with exact prior destination and declaration replay; compute source metadata based .cs destination path using pinned exporter rules, verify snapshot/meta tuple; resolve direct field class TypeRefs against SHA-authenticated original engine assembly exact CLR identity (name/version/culture/key token), explicit bounded TypeForwarder chain only; count public instance nonstatic nonreadonly nonliteral nonserialized-excluded field shapes. No exported script semantic compile, scene runtime resource binding, dispatch or production admission.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
