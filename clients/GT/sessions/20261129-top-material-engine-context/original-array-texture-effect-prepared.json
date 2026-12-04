@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_TEXTURE_EFFECT",
+  "prior_actual_run": 47417898160,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-single-pass-actual-47417898160.json",
+  "stage_blob": "e8c1faa236a3328255938ffcde8634e8ac650cd1",
+  "editor_blob": "c09989de6e8e73acb900d587a725b9c3848dd8f3",
+  "audit_blob": "b5c06927190be10e112993354abf333b75fee9a9",
+  "workflow_blob": "8900f9fdb2ce2b5239b55189766db7f099c36c91",
+  "scope": "Retain actual source-free preflight, same original pair and exact source geometry/textures/material, reproduce 36 original frames and six prior source pixel populations. Classify selected serialized LightMode and literal color mask; allowlisted pass-kind and directional route counts only. In same draw process isolate one actual texture pointer at a time with two authored constant BC1/BC3 alternatives, same dimensions/mips/slices/native format and sampler, all non-target material slots/UV/scalars/vectors unchanged. Six views x four textures x four A/B/C/A frames=96 source counterfactual draws plus six clear controls; baseline RGBA contribution split into RGB contribution and chromatic/white/black/other pixels; per-target RGB vs RGBA response and exact rollback required. No claim of in-game route, lighting, color parity or repair; zero response remains an observation, not hidden failure. Private raw data and assets never published.",
+  "planned_counterfactual_draws": 96,
+  "planned_alternative_textures": 8,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
