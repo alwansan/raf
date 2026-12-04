@@ -29,7 +29,7 @@ property_counts=base.property_counts
 material_keywords=base.material_keywords
 relation_counts=base.relation_counts
 mesh_for=base.mesh_for
-def read_renderers(source,known,index,selected,shader_info,capture):
+def read_renderers(source,known,index,selected,shader_info,capture,group_evidence):
     import UnityPy
     counters=Counter();props=Counter();routes=Counter();keyword_states=Counter();renderers=[];filters=defaultdict(list);selected_seen=set()
     for owner in sorted(direct.OWNERS):
@@ -83,6 +83,10 @@ def read_renderers(source,known,index,selected,shader_info,capture):
         elif index[mesh[0]].get(mesh[1])!="Mesh":label="mesh_type_unproved"
         else:label="typed_mesh";meshes.add(mesh);joins.append((mesh,n,matched))
         counters[label+"_renderers"]+=1;counters[label+"_slots"]+=len(matched)
+        for _,target in matched:
+            g=group_evidence[selected[target]];g["direct_slots"]+=1
+            g["mesh_renderer_slots" if kind=="MeshRenderer" else "skinned_renderer_slots" if kind=="SkinnedMeshRenderer" else "other_renderer_slots"]+=1
+            g[label+"_slots"]+=1
     need(len(meshes)<=1024,"typed_mesh_budget")
     mesh_counts={};out=Counter()
     for owner in sorted({k[0] for k in meshes}):
@@ -157,6 +161,24 @@ OLD_REASONS=frozenset(("mesh_layout","mesh_channels","mesh_position_stream","mes
 NEW_REASONS=frozenset(("expanded_shape","expanded_channel","expanded_position","expanded_compressed","expanded_bone_data","expanded_empty_stream","expanded_noncontiguous_attributes","expanded_stream_extent","expanded_submesh_extent","expanded_index_format","expanded_schema","expanded_vertex_storage","expanded_helper_disagrees"))
 def reason(e,allow):
     return str(e) if type(e) is ValueError and str(e) in allow else "schema_or_other"
+def channel_diagnostic(ch):
+    """Fixed categories only; never export actual attribute values or alter admission."""
+    flags=set()
+    if not isinstance(ch,(list,tuple)) or not ch:return {"invalid_channel_table"}
+    for row in ch:
+        if not isinstance(row,(list,tuple)) or len(row)!=4 or any(type(x) is not int for x in row):
+            flags.add("invalid_channel_row");continue
+        stream,offset,form,dim=row
+        if not 0<=stream<=3:flags.add("stream_outside_contract")
+        if not 0<=offset<=255:flags.add("offset_outside_contract")
+        if not 0<=form<=11:flags.add("format_outside_contract")
+        if not 0<=dim<=4:
+            if 5<=dim<=255 and 1<=(dim&15)<=4:flags.add("dimension_high_bits_valid_low_nibble")
+            elif 5<=dim<=255 and (dim&15)==0:flags.add("dimension_high_bits_zero_low_nibble")
+            else:flags.add("dimension_other_invalid")
+    if flags=={"dimension_high_bits_valid_low_nibble"}:
+        flags.add("only_high_dimension_bits")
+    return flags or {"no_channel_contract_violation"}
 def stream_layout(ch,n,vb):
     need(type(n) is int and 0<n<=2000000 and type(vb) is int and 0<vb<=pixels.MAX_PAYLOAD,"expanded_shape")
     active=[(i,*c) for i,c in enumerate(ch) if c[3]]
@@ -256,10 +278,10 @@ def inventory(a,out):
     for k,(parsed,table,rows,pairs,consumers,npass,nsub) in cohort.items():
         pl,orphan,passes=abi.layout_records(parsed,rows,pairs);packet,_=keyword_routes(parsed,pl,orphan,passes);info[k]=(parsed,packet)
     del codes,cohort;gc.collect()
-    capture=[];q=read_renderers(root,known,index,mat,info,capture)
+    capture=[];group_evidence=defaultdict(Counter);q=read_renderers(root,known,index,mat,info,capture,group_evidence)
     need(len(capture)==825 and len({m for m,t in capture})==180 and len({t for m,t in capture})==19,"renderer_scope")
     pairs=sorted(set(capture));need(len(pairs)<=825,"mesh_material_pairs")
-    out["phase"]="source_descriptors";materials_info={};texture_keys=set();mesh_infos={};counts=Counter();strict_meshes=set();strict_failures=Counter();expanded_failures=Counter();mesh_failure_by_key={}
+    out["phase"]="source_descriptors";materials_info={};texture_keys=set();mesh_infos={};counts=Counter();strict_meshes=set();strict_failures=Counter();expanded_failures=Counter();mesh_failure_by_key={};channel_diagnostics=Counter();channel_diagnosed=0;helper_masked_matches=0;helper_masked_mismatches=0
     for key,t,ext in objects(root,known,{v for _,v in pairs},index):
         saved=normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);state,k,invalid=material_keywords(t)
         parsed,packet=info[mat[key]];props={v["m_Name"]:v for v in parsed["m_PropInfo"]["m_Props"]}
@@ -285,6 +307,16 @@ def inventory(a,out):
             mesh_infos[key]=expanded_record(t,known);counts["expanded_meshes"]+=1
         except (ValueError,KeyError,TypeError) as e:
             why=reason(e,NEW_REASONS|OLD_REASONS);expanded_failures[why]+=1;mesh_failure_by_key[key]=why;counts["remaining_meshes"]+=1
+            if why=="expanded_channel":
+                vd=t["m_VertexData"];ch=[tuple(c[k] for k in geo.CHANNEL_FIELDS) for c in vd["m_Channels"]]
+                flags=channel_diagnostic(ch);channel_diagnostics.update(flags);channel_diagnosed+=1
+                if "only_high_dimension_bits" in flags:
+                    # Pinned MeshHandler masks the low nibble in stride math.
+                    # This does NOT authenticate flag semantics or admit a mesh.
+                    masked=[(s,o,f,d&15) for s,o,f,d in ch]
+                    if independent_streams(ch,vd["m_VertexCount"])==independent_streams(masked,vd["m_VertexCount"]):
+                        helper_masked_matches+=1
+                    else:helper_masked_mismatches+=1
     need(len(strict_meshes)==50 and sum(strict_failures.values())==130 and len(mesh_infos)+sum(expanded_failures.values())==180,"retained_mesh_scope")
     tex={}
     for key,t,ext in objects(root,known,texture_keys,index):
@@ -312,7 +344,12 @@ def inventory(a,out):
         slots=sum(t in mats for m,t in capture)
         failures=Counter(mesh_failure_by_key[m] for m in {m for m,t in grp} if m in mesh_failure_by_key)
         group_rows.append(dict(group=k,prior_draw_group=k==prior_shader,materials=len(mats),typed_renderer_slots=slots,typed_materials=len({t for m,t in grp}),typed_meshes=len({m for m,t in grp}),strict_meshes=len({m for m,t in grp if m in strict_meshes}),expanded_meshes=len({m for m,t in grp if m in mesh_infos and m not in strict_meshes}),remaining_mesh_reasons=dict(failures),eligible_pairs=sum(x["shader"]==k for x in cand),selected=any(x["shader"]==k for x in selected)))
-    out.update(strict_failure_reasons=dict(strict_failures),expanded_failure_reasons=dict(expanded_failures),shader_groups=group_rows,prior_draw_array_texture_index=arr_index,prior_draw_array_rgb_response=prior["observed"]["texture_groups"][arr_index]["rgb_changed_views"]>0,stream_layout_runtime_verified=False)
+    need(channel_diagnosed==expanded_failures["expanded_channel"] and helper_masked_matches+helper_masked_mismatches==channel_diagnostics["only_high_dimension_bits"],"channel_diagnostic_coverage")
+    need(sum(g["direct_slots"] for g in group_evidence.values())==q["renderer_counts"]["selected_slots"],"renderer_group_coverage")
+    for shader,k in shader_ord.items():
+        group_rows[k]["direct_renderer_slot_evidence"]=dict(group_evidence[shader])
+        group_rows[k]["direct_renderer_slots"]=group_evidence[shader]["direct_slots"]
+    out.update(channel_rejection_meshes=channel_diagnosed,channel_rejection_categories=dict(channel_diagnostics),helper_masked_stream_matches=helper_masked_matches,helper_masked_stream_mismatches=helper_masked_mismatches,channel_admission_relaxed=False,strict_failure_reasons=dict(strict_failures),expanded_failure_reasons=dict(expanded_failures),shader_groups=group_rows,prior_draw_array_texture_index=arr_index,prior_draw_array_rgb_response=prior["observed"]["texture_groups"][arr_index]["rgb_changed_views"]>0,stream_layout_runtime_verified=False)
     records={}
     for c in selected:
         records[c["mesh"]]=mesh_infos[c["mesh"]]
@@ -398,6 +435,15 @@ class Controls(unittest.TestCase):
                     expected=[(0,12),(start,width*dim)]
                     self.assertEqual(independent_streams(ch,n),expected)
                     self.assertEqual([(r["offset"],r["stride"]) for r in stream_layout(ch,n,start+n*width*dim)],expected)
+    def test_channel_diagnostic_high_bits(self):
+        self.assertEqual(channel_diagnostic([(0,0,0,3),(1,0,2,0x14)]),{"dimension_high_bits_valid_low_nibble","only_high_dimension_bits"})
+        self.assertEqual(independent_streams([(0,0,0,3),(1,0,2,0x14)],3),independent_streams([(0,0,0,3),(1,0,2,4)],3))
+    def test_channel_diagnostic_mixed(self):
+        self.assertEqual(channel_diagnostic([(4,256,12,0x14)]),{"stream_outside_contract","offset_outside_contract","format_outside_contract","dimension_high_bits_valid_low_nibble"})
+    def test_channel_diagnostic_zero_and_invalid(self):
+        self.assertEqual(channel_diagnostic([(0,0,0,0x10),(0,0,0,5),(0,0,0,True)]),{"dimension_high_bits_zero_low_nibble","dimension_other_invalid","invalid_channel_row"})
+        self.assertEqual(channel_diagnostic([(0,0,0,3)]),{"no_channel_contract_violation"})
+        self.assertEqual(channel_diagnostic([]),{"invalid_channel_table"})
     def test_stream_gap(self):
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(1,4,0,3)],3,96)
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(2,0,0,3)],3,84)

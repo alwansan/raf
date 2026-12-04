@@ -1,0 +1,137 @@
+{
+  "status": "OBSERVED_EXPANDED_GEOMETRY_NO_NEW_ADMISSION",
+  "actual_run": 47422808133,
+  "actual_job": 145355482573,
+  "actual_head": "a02496df9a99306c4eb3d9d2b1f2ea31acbfba09",
+  "artifact_id": 15890261665,
+  "conclusion": "success",
+  "controls_passed": 69,
+  "observed": {
+    "XAPK": false,
+    "descriptor_counts": {
+      "materials_descriptor_eligible": 19,
+      "remaining_meshes": 130,
+      "strict_meshes": 50,
+      "texture_descriptor_eligible": 58
+    },
+    "device": false,
+    "eligible_pairs": 51,
+    "expanded_failure_reasons": {
+      "expanded_channel": 130
+    },
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "prior_draw_array_rgb_response": false,
+    "prior_draw_array_texture_index": 3,
+    "production": false,
+    "provider_bytes": 0,
+    "provider_count": 0,
+    "selected_exact_diagnostic_routes": 0,
+    "selected_materials": 0,
+    "selected_meshes": 0,
+    "selected_payload_bytes": 0,
+    "selected_shader_groups": 0,
+    "selected_textures": 0,
+    "shader_groups": [
+      {
+        "eligible_pairs": 51,
+        "expanded_meshes": 0,
+        "group": 0,
+        "materials": 20,
+        "prior_draw_group": true,
+        "remaining_mesh_reasons": {
+          "expanded_channel": 130
+        },
+        "selected": false,
+        "strict_meshes": 50,
+        "typed_materials": 19,
+        "typed_meshes": 180,
+        "typed_renderer_slots": 825
+      },
+      {
+        "eligible_pairs": 0,
+        "expanded_meshes": 0,
+        "group": 1,
+        "materials": 1,
+        "prior_draw_group": false,
+        "remaining_mesh_reasons": {},
+        "selected": false,
+        "strict_meshes": 0,
+        "typed_materials": 0,
+        "typed_meshes": 0,
+        "typed_renderer_slots": 0
+      },
+      {
+        "eligible_pairs": 0,
+        "expanded_meshes": 0,
+        "group": 2,
+        "materials": 1,
+        "prior_draw_group": false,
+        "remaining_mesh_reasons": {},
+        "selected": false,
+        "strict_meshes": 0,
+        "typed_materials": 0,
+        "typed_meshes": 0,
+        "typed_renderer_slots": 0
+      },
+      {
+        "eligible_pairs": 0,
+        "expanded_meshes": 0,
+        "group": 3,
+        "materials": 1,
+        "prior_draw_group": false,
+        "remaining_mesh_reasons": {},
+        "selected": false,
+        "strict_meshes": 0,
+        "typed_materials": 0,
+        "typed_meshes": 0,
+        "typed_renderer_slots": 0
+      },
+      {
+        "eligible_pairs": 0,
+        "expanded_meshes": 0,
+        "group": 4,
+        "materials": 1,
+        "prior_draw_group": false,
+        "remaining_mesh_reasons": {},
+        "selected": false,
+        "strict_meshes": 0,
+        "typed_materials": 0,
+        "typed_meshes": 0,
+        "typed_renderer_slots": 0
+      }
+    ],
+    "shader_groups_with_eligible_pairs": 1,
+    "source_mesh_material_pairs": 181,
+    "source_texture_targets": 58,
+    "source_unchanged": true,
+    "status": "INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",
+    "stream_layout_runtime_verified": false,
+    "strict_failure_reasons": {
+      "mesh_channels": 130
+    }
+  },
+  "finalize": {
+    "XAPK": false,
+    "device": false,
+    "engine_route_verified": false,
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "production": false,
+    "provider_count": 0,
+    "selected_complete_payload_groups": 0,
+    "selected_shader_groups": 0,
+    "source_unchanged": true,
+    "status": "OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+    "verified_payload_counts": {}
+  },
+  "cleanup": "success",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

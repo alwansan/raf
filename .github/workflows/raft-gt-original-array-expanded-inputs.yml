@@ -110,8 +110,10 @@ jobs:
           test "$(git hash-object scripts/gt_verify_original_mesh_export.py)" = 77e6a626ac9542b6704ac1a46bc454ba7983e2bf
           test "$(git hash-object tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-texture-effect-actual-47419423989.json)" = bd77b31adb60b26c2b6b60ea5e3706de972a7c1a
-          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py)" = aff3adfd3bc7d81c7ea5d0aad13f92a016abd7b9
+          test "$(git hash-object tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py)" = 381ccadd73bb9073f727f47b0bfc9be0ea848147
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-failure-47421253399.json)" = 217ba181bd4ae767f64cd7cd11a6a192698dc9a1
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-actual-47422808133.json)" = 3f953016e1122ca0119acf70849cf8c9cb59d00b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-channel-diagnostic-prepared.json)" = e4e1c59a0f972be4670656c195520874ca22fba6
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.direct_source_array_recovery.Controls tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_program_census.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls tools.gt_full_b46_native_arrays.direct_source_array_abi.Controls tools.gt_full_b46_native_arrays.direct_array_keyword_structure.Controls tools.gt_full_b46_native_arrays.original_array_draw_input_census.Controls tools.gt_full_b46_native_arrays.original_array_candidate_inputs.Controls tools.gt_full_b46_native_arrays.original_array_expanded_inputs.Controls
       - name: Verify disk space before original checkout
         run: |

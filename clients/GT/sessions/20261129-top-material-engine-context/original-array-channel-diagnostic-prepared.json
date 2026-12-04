@@ -1,0 +1,25 @@
+{
+  "status": "PREPARED_CHANNEL_REJECTION_AND_DIRECT_RENDERER_GROUP_DIAGNOSIS",
+  "prior_actual_run": 47422808133,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-actual-47422808133.json",
+  "prior_expanded_channel_rejections": 130,
+  "prior_strict_meshes": 50,
+  "prior_eligible_pairs": 51,
+  "prior_new_admissions": 0,
+  "public_helper": {
+    "repository": "K0lb3/UnityPy",
+    "commit": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+    "blob": "4f55c45ac11a0bde381d9c14aedc97d3fc3c19da",
+    "version": "1.23.0",
+    "source_behavior": "get_streams stride uses dimension & 0xF; higher flag meaning not proven"
+  },
+  "planned_new_controls": 3,
+  "planned_controls": 72,
+  "diagnostic_only": true,
+  "channel_admission_relaxed": false,
+  "original_payload_exported": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
