@@ -275,6 +275,11 @@ def probe_textures(a,root,paths,records,shader,materials,out):
     out["phase"]="authenticate_source_texture_providers"
     out.update(texture_provider_plan([records["Raft_Data/"+name][1] for name in sorted(requests)]))
     total=0;rows=[];authenticated=0;provider_bytes=0
+    native_dir=None
+    if a.native_bundle:
+        native_dir=Path("gt-rank2-bundle-private/direct-native")
+        need(native_dir.parent.is_dir() and not native_dir.exists(),"direct_native_fresh")
+        native_dir.mkdir(mode=0o700)
     for name,req in sorted(requests.items()):
         out["phase"]="authenticate_source_texture_providers"
         # Per-provider sparse checkout, complete authenticated stage, same-read
@@ -292,6 +297,10 @@ def probe_textures(a,root,paths,records,shader,materials,out):
                 need(len(raw)==size,"source_texture_chain_extent")
                 levels=mip.layout(item["width"],item["height"],item["mips"],item["format"])
                 rows.append(texture_chain_observation(raw,levels,item["format"]));total+=len(raw)
+                if native_dir is not None:
+                    from hashlib import sha256
+                    item.update(raw_file=f"native{i}.raw",raw_sha256=sha256(raw).hexdigest(),raw_bytes=len(raw))
+                    (native_dir/item["raw_file"]).write_bytes(raw)
             need(not data and fingerprint(stream_root/name)==pin,"source_stream_rehash")
             del raw,data
         authenticated+=1;provider_bytes+=pin[0]
@@ -304,6 +313,9 @@ def probe_textures(a,root,paths,records,shader,materials,out):
         source_nonconstant_mips=sum(x["nonconstant_mips"] for x in rows),source_nonconstant_top_mips=sum(x["top_nonconstant"] for x in rows),
         source_texture_sampler_descriptors_observed=len(items))
     out["stream_providers_rehashed"]=True
+    if native_dir is not None:
+        from tools.white_mesh_batch import wm01_direct_native_bundle as direct_native
+        direct_native.stage_native(native_dir,items,a.shader_bundle_run_id,out)
 
 def texture_history():
     vertex_history();texture_budget_history()
@@ -331,6 +343,18 @@ def shader_history():
          and o["source_shader_candidate_recovered"] is True and o["source_candidate_private_only"] is True
          and all(o[k] is False for k in ("same_export_identity_verified","original_payload_exported","android_shader_bundle_built","android_runtime_draw_verified","game_runtime","XAPK")),"source_shader_history")
     shader_recovery_gate(o)
+
+def android_shader_history():
+    shader_history()
+    from tools.white_mesh_batch.wm01_direct_shader_bundle import stage_gate,PASS as BUNDLE_PASS
+    a=json.loads(Path("clients/WHITE_MESH/actual-47387594304.json").read_text());o=a["observation"]
+    need(a["run"]==47387594304 and a["job"]==145232023556 and a["head"]=="4aaf046c05ef1570d781262a9ef78f809c1e56f7" and a["conclusion"]=="success" and a["authored_controls"]==16 and a["artifact"]["id"]==15867084374
+         and o["status"]==BUNDLE_PASS and o["android_shader_bundle_verified"] is True and o["source_only_stage_gate_exact"] is True
+         and o["registered_routes"]==33 and o["actual_imported_source_property_count"]==16 and o["errors"]==0 and o["used_keyword_flag_mismatches"]==0
+         and o["vertex_routes_by_pass"]==o["fragment_routes_by_pass"]==[8,13,8,4] and o["vulkan_platform_only"] is True
+         and o["editor_byte_commitments_verified"] is True and o["exact_compiled_serialized_route_sets_verified"] is True
+         and all(o[k] is False for k in ("same_export_identity_verified","original_payload_exported","original_renderer_draw_verified","game_runtime","XAPK")),"source_android_shader_history")
+    stage_gate(a["stage"],"47387594304-1")
 
 def probe_shader(a,root,paths,records,shader,out):
     import UnityPy
@@ -366,7 +390,8 @@ def probe_shader(a,root,paths,records,shader,out):
     del raw,tree,obj,env;gc.collect()
 
 def run(a,out):
-    if a.shader_bundle_run_id:shader_history()
+    if a.native_bundle:android_shader_history()
+    elif a.shader_bundle_run_id:shader_history()
     elif a.shader_probe:texture_history()
     elif a.texture_probe:vertex_history();texture_budget_history()
     elif a.vertex_probe:history()
@@ -447,12 +472,15 @@ def run(a,out):
             mesh_stream_manifest_extents_valid=all(x["stream_manifest_extent_valid"] for x in measures))
         if a.vertex_probe:probe_vertex_bytes(a,root,paths,records,meshkeys,out)
         elif a.texture_probe:probe_textures(a,root,paths,records,shader,materials,out)
-        elif a.shader_probe:probe_shader(a,root,paths,records,shader,out)
+        elif a.shader_probe:
+            probe_shader(a,root,paths,records,shader,out)
+            if a.native_bundle:probe_textures(a,root,paths,records,shader,materials,out)
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
         out.update(source_owners_rehashed=True,status=SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");a=p.parse_args()
+    if a.native_bundle and not a.shader_bundle_run_id:p.error("--native-bundle requires --shader-bundle-run-id")
     if a.shader_bundle_run_id and not a.shader_probe:p.error("--shader-bundle-run-id requires --shader-probe")
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False)
     try:
@@ -460,7 +488,7 @@ def main():
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        safe={"source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        safe={"source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
         out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))

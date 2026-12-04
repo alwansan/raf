@@ -90,3 +90,13 @@ class DirectSourceCohort(unittest.TestCase):
         for k,v in (("run_id","123-2"),("same_export_identity_verified",True),("source_owners_rehashed",False),("source_shader_bundle_stage_ready",False)):
             bad=copy.deepcopy(q);bad[k]=v
             with self.assertRaises(ValueError):stage_gate(bad,"123-1")
+
+    def test_actual_android_shader_history(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import android_shader_history
+        android_shader_history()
+    def test_native_bundle_packet_gate(self):
+        from tools.white_mesh_batch.wm01_direct_native_bundle import packet_gate
+        q=dict(run_id="123-1",candidate_sha256="a"*64,items=[dict(raw_file=f"native{i}.raw",mips=11+(i<2),raw_bytes=1000000 if i<11 else 6476520,srgb=False,format=10) for i in range(12)])
+        packet_gate(q,"123-1","a"*64)
+        q["items"][0]["raw_file"]="other.raw"
+        with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)
