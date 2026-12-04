@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_EXACT_DESCRIPTOR_AND_BOUNDED_RECOVERY",
+  "prior_provenance_run": 46669567547,
+  "prior_exact_texture2d_targets": 283,
+  "prior_exact_texture2d_slots": 559,
+  "prior_other_texture_targets": 4,
+  "prior_other_texture_slots": 4,
+  "prior_missing_typed_targets": 287,
+  "prior_missing_slots": 563,
+  "prior_eligible_candidates": 0,
+  "tool_commit": "5adeca544c89f418974e0877289cf832a66b0309",
+  "tool_blob": "ce8316d1fb268061e9199a646c959621627e08f0",
+  "workflow_commit": "20fe675b77a7ef662f6b52efebfaa67c4587ba37",
+  "workflow_blob": "255b10c9caad8f29f733acb0f255bacdc31f9180",
+  "planned_new_controls": 9,
+  "planned_retained_controls": 7,
+  "provider_cap_bytes": 268435456,
+  "payload_cap_bytes": 33554432,
+  "max_new_providers": 1,
+  "runs": [
+    {
+      "id": 47305714507,
+      "name": "GT B46 exact missing texture descriptor and bounded source recovery (CPU ONLY)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47305714390,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Fresh bounded export required to recreate private exact missing-set/source joins after old private cleanup. Retain previous 287/563 baseline and source-linked 283/559 Texture2D population. Distinguish fixed mutually exclusive first-rejection categories and exact bounded missing provider candidates. Acquire at most one newly justified manifest-selected source provider within existing cap, no oversized bypass, no format fallback. Authenticate candidate bytes and BC mip chain; rehash accessed serialized owners and selected provider, unchanged missing-set and pinned manifest. No GUID installation, no guard relaxation, no full-export B46 admission. Actual tests and recovery unobserved.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
