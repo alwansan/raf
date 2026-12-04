@@ -13,6 +13,7 @@ MAX_TOPOLOGY_MATCHES=8
 MAX_PAYLOAD=64*1024**2
 PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_COHORT"
 VERTEX_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_VERTEX_BYTES"
+TEXTURE_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_TEXTURE_CHAINS"
 MAX_STREAM_TOTAL=2*1024**3
 MAX_VERTICES=500000
 MAX_TRIANGLES=1000000
@@ -177,8 +178,97 @@ def probe_vertex_bytes(a,root,paths,records,meshkeys,out):
     need(all(fingerprint(stream_root/n)==tuple(records["Raft_Data/"+n][1:]) for n in names),"source_stream_rehash")
     out["stream_providers_rehashed"]=True
 
+def vertex_history():
+    history()
+    a=json.loads(Path("clients/WHITE_MESH/actual-47380463297.json").read_text());o=a["observation"]
+    need(a["run"]==47380463297 and a["job"]==145206860086 and a["head"]=="4890156b54b1544a84a446847956c3dc1749c62e" and a["conclusion"]=="success" and a["authored_controls"]==7 and a["artifact"]["id"]==15863743999
+        and o["status"]==VERTEX_PASS and o["mesh_vertex_payloads_read"]==o["meshes_position_layout_supported"]==o["meshes_uv0_layout_supported"]==15
+        and o["position_vertices_examined"]==o["uv0_vertices_examined"]==40108 and o["geometric_triangles_examined"]==59531
+        and o["position_nonfinite"]==o["uv0_nonfinite"]==o["zero_cross_product_triangles"]==o["meshes_constant_uv0"]==0
+        and o["stream_providers_authenticated"]==3 and o["stream_providers_rehashed"] is True and o["source_owners_rehashed"] is True
+        and all(o[k] is False for k in ("same_export_identity_verified","original_payload_exported","game_runtime","XAPK")),"source_vertex_history")
+
+def uv_observation(uv):
+    need(type(uv) in (tuple,list) and len(uv)==4 and all(type(x) in (int,float) and math.isfinite(x) for x in uv),"source_material_uv")
+    bits=tuple(struct.pack("<f",x) for x in uv)
+    need(all(math.isfinite(struct.unpack("<f",b)[0]) for b in bits),"source_material_uv")
+    return dict(identity=tuple(uv)==(1.,1.,0.,0.),zero_scale=uv[0]==0 or uv[1]==0,negative_scale=uv[0]<0 or uv[1]<0)
+
+def texture_chain_observation(raw,levels,fmt):
+    from tools.gt_top_engine_cohort_payload import mip_census as mip
+    need(type(raw) is bytes and len(raw)==sum(x[3] for x in levels),"source_texture_chain_extent")
+    q=mip.observe(raw,levels,fmt)
+    w,h,off,size=levels[0];need(off==0,"source_texture_chain_extent")
+    top=mip.decode_level(raw[:size],w,h,fmt)
+    return dict(mips=q["mips"],decoded_mips=q["decoded_lower_mips"]+1,nonconstant_mips=q["nonconstant_lower_mips"]+int(top),top_nonconstant=top)
+
+def probe_textures(a,root,paths,records,shader,materials,out):
+    import UnityPy
+    from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+    from scripts.w1_probe_original_shader_links import resolve_pointer
+    from scripts.gt_zip2_payloads import fingerprint
+    from tools.white_mesh_batch import active_scene_native_mip as native
+    from tools.gt_top_engine_cohort_payload import mip_census as mip
+    out["phase"]="source_material_texture_edges"
+    cache={}
+    def file(n):
+        need(n in paths,"source_texture_owner")
+        if n not in cache:cache[n]=UnityPy.load(str(paths[n])).file
+        return cache[n]
+    sf=file(shader[0]);obj=sf.objects.get(shader[1]);need(obj is not None and obj.type.name=="Shader","source_shader_type")
+    props=obj.read_typetree()["m_ParsedForm"]["m_PropInfo"]["m_Props"]
+    need(len(props)==16 and len({p["m_Name"] for p in props})==16,"source_shader_properties")
+    declared={p["m_Name"]:p for p in props}
+    targets=set();stats=Counter();used=set()
+    for key in sorted(materials):
+        f=file(key[0]);mat=f.objects.get(key[1]);need(mat is not None and mat.type.name=="Material","source_material_type")
+        t=mat.read_typetree();ext=[x.path for x in f.externals]
+        need(resolve_pointer(key[0],ext,t["m_Shader"])==shader,"source_material_shader")
+        slots=normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"])
+        for name,((fid,pid),uv) in slots.items():
+            stats["saved_slots"]+=1;v=uv_observation(uv)
+            stats["identity_uv"]+=v["identity"];stats["zero_scale"]+=v["zero_scale"];stats["negative_scale"]+=v["negative_scale"]
+            p=declared.get(name);stats["declared_texture_property"]+=p is not None and p.get("m_Type")==4
+            if not pid:stats["null_slots"]+=1;continue
+            k=resolve_pointer(key[0],ext,{"m_FileID":fid,"m_PathID":pid})
+            need(k is not None and k[0] in paths,"source_texture_owner")
+            target=file(k[0]).objects.get(k[1]);need(target is not None and target.type.name=="Texture2D","source_texture_type")
+            stats["typed_nonnull_slots"]+=1;stats["nonnull_declared_texture_property"]+=p is not None and p.get("m_Type")==4
+            targets.add(k);used.add(name)
+    out.update(source_texture_slot_census=dict(stats),source_materials_observed=len(materials),source_distinct_texture_targets=len(targets),source_nonnull_property_names_count=len(used))
+    need(len(materials)==5 and len(targets)==12 and stats["saved_slots"]==45 and stats["null_slots"]==16 and stats["typed_nonnull_slots"]==29,"source_texture_population")
+    out["phase"]="source_texture_native_descriptor"
+    requests=defaultdict(list);items={};routes=Counter();formats=Counter()
+    for i,k in enumerate(sorted(targets)):
+        t=file(k[0]).objects[k[1]].read_typetree(check_read=False)
+        name,off,size,item=native.descriptor(t)
+        rec=records.get("Raft_Data/"+name);need(rec is not None and off+size<=rec[1],"source_texture_stream_extent")
+        requests[name].append((i,off,size));items[i]=item;routes[item["source_route"]]+=1;formats[str(item["format"])]+=1
+    need(sum(n for req in requests.values() for _,_,n in req)<=128*1024**2,"source_texture_chain_budget")
+    out.update(source_texture_route_counts=dict(routes),source_texture_format_counts=dict(formats))
+    cache.clear();gc.collect()
+    out["phase"]="authenticate_source_texture_providers"
+    stream_root=acquire_streams(a,root,records,set(requests),out)
+    out["phase"]="source_texture_full_chain_decode"
+    total=0;rows=[]
+    for name,req in sorted(requests.items()):
+        pin=tuple(records["Raft_Data/"+name][1:]);data=mip.capture(stream_root/name,pin,req)
+        for i,_,size in req:
+            raw=bytes(data.pop(i));item=items[i]
+            need(len(raw)==size,"source_texture_chain_extent")
+            levels=mip.layout(item["width"],item["height"],item["mips"],item["format"])
+            rows.append(texture_chain_observation(raw,levels,item["format"]));total+=len(raw)
+    need(len(rows)==12,"source_texture_population")
+    out.update(source_texture_chains_read=len(rows),source_texture_bytes_read=total,
+        source_mips_observed=sum(x["mips"] for x in rows),source_mips_decoded=sum(x["decoded_mips"] for x in rows),
+        source_nonconstant_mips=sum(x["nonconstant_mips"] for x in rows),source_nonconstant_top_mips=sum(x["top_nonconstant"] for x in rows),
+        source_texture_sampler_descriptors_observed=len(items))
+    need(all(fingerprint(stream_root/n)==tuple(records["Raft_Data/"+n][1:]) for n in requests),"source_stream_rehash")
+    out["stream_providers_rehashed"]=True
+
 def run(a,out):
-    if a.vertex_probe:history()
+    if a.texture_probe:vertex_history()
+    elif a.vertex_probe:history()
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
     from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -226,16 +316,16 @@ def run(a,out):
         out.update(topology_matching_groups=len(matches),candidate_shader_unproved=unproved)
         need(0<len(matches)<=MAX_TOPOLOGY_MATCHES,"source_topology_population")
         accepted=[];out["phase"]="source_active_graph_census"
-        for _,materials in matches:
+        for shader,materials in matches:
             safe={}
             try:rows=cohort.collect_exact(paths,materials,safe)
             except ValueError as e:
                 if str(e) in {"D_source_population_drift","D_no_exact_graph_for_material"}:continue
                 raise
-            accepted.append((materials,rows,safe))
+            accepted.append((materials,rows,safe,shader))
         out["matching_active_graph_populations"]=len(accepted)
         need(len(accepted)==1,"source_cohort_not_unique")
-        materials,rows,safe=accepted[0]
+        materials,rows,safe,shader=accepted[0]
         out.update(safe);meshkeys=sorted({tuple(r["mesh"]) for r in rows})
         need(len(meshkeys)==15,"source_mesh_population")
         out["phase"]="source_mesh_index_and_stream_contract"
@@ -255,11 +345,12 @@ def run(a,out):
             mesh_high_nibble_dimension_rows=sum(x["high_nibble_dimensions"] for x in measures),
             mesh_stream_manifest_extents_valid=all(x["stream_manifest_extent_valid"] for x in measures))
         if a.vertex_probe:probe_vertex_bytes(a,root,paths,records,meshkeys,out)
+        elif a.texture_probe:probe_textures(a,root,paths,records,shader,materials,out)
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
-        out.update(source_owners_rehashed=True,status=VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
+        out.update(source_owners_rehashed=True,status=TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--vertex-probe",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False)
     try:
         with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
@@ -269,5 +360,5 @@ def main():
         out.update(failure_type=type(e).__name__)
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==(VERTEX_PASS if a.vertex_probe else PASS) else 2
+    return 0 if out["status"]==(TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())

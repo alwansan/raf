@@ -32,3 +32,22 @@ class DirectSourceCohort(unittest.TestCase):
         raw=b"".join(struct.pack("<5f",*p) for p in ((0,0,0,0,0),(1,0,0,0,0),(float("nan"),1,0,0,0)))
         q=vertex_observation(3,channels,raw,0,struct.pack("<3H",0,1,2),[(0,3,0,0,0,3)])
         self.assertEqual(q["position_nonfinite"],1);self.assertEqual(q["geometric_triangles_examined"],0);self.assertTrue(q["uv0_constant"])
+
+    def test_actual_vertex_history(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import vertex_history
+        vertex_history()
+    def test_source_uv_transform_controls(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import uv_observation
+        self.assertTrue(uv_observation((1,1,0,0))["identity"])
+        self.assertTrue(uv_observation((0,1,0,0))["zero_scale"])
+        self.assertTrue(uv_observation((-1,1,0,0))["negative_scale"])
+        for uv in (None,(1,1,0),("1",1,0,0),(1,1,float("nan"),0)):
+            with self.assertRaises(ValueError):uv_observation(uv)
+    def test_bc1_source_chain_decoder(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import texture_chain_observation
+        from tools.gt_top_engine_cohort_payload.mip_census import layout
+        levels=layout(8,4,2,10)
+        red=struct.pack("<HHI",0xf800,0,0);green=struct.pack("<HHI",0x07e0,0,0)
+        q=texture_chain_observation(red+green+red,levels,10)
+        self.assertEqual(q,dict(mips=2,decoded_mips=2,nonconstant_mips=1,top_nonconstant=True))
+        with self.assertRaises(ValueError):texture_chain_observation(red+green,levels,10)
