@@ -93,3 +93,20 @@ class GpuContract(unittest.TestCase):
         q=partial_observation(*f)
         self.assertFalse(q["environment_exact"])
         self.assertEqual(q["rows_observed"],0)
+
+    def test_independent_buffer_stages_are_bounded_not_admission(self):
+        _,_,f=fixture();r=f[-1]["rows"][2]
+        r.update(vertex_read=False,phase="vertex_read",failure_category="InvalidOperationException",
+                 vertex_read_stage="extent_larger",vertex_failure_category="InvalidOperationException",
+                 index_read_stage="complete",index_failure_category="")
+        q=partial_observation(*f);row=q["rows"][2]
+        self.assertEqual(row["vertex_read_stage"],"extent_larger")
+        self.assertEqual(row["index_read_stage"],"complete")
+        self.assertFalse(row["vertex_exact"]);self.assertTrue(row["index_exact"])
+        self.assertEqual(q["rows_index_exact"],4);self.assertEqual(q["rows_complete_exact"],3)
+        with self.assertRaisesRegex(ValueError,"mesh_gpu_readback"):verify(*f)
+        r["vertex_read_stage"]="PRIVATE_STAGE";r["vertex_failure_category"]="PRIVATE_ERROR"
+        q=partial_observation(*f)
+        self.assertEqual(q["rows"][2]["vertex_read_stage"],"unknown")
+        self.assertEqual(q["rows"][2]["vertex_failure_category"],"other")
+        self.assertNotIn("PRIVATE_",str(q))

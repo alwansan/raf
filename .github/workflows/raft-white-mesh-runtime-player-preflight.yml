@@ -1,4 +1,4 @@
-name: WHITE MESH authored raster private binary pull and original raster helper compile control
+name: WHITE MESH authored raster and independent original GPU diagnostic compile control
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           mkdir -m 700 wm01-runtime-private
           mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AuthoredMeshCalibration.cs tools/white_mesh_batch/Wm01AuthoredGpuMesh.cs tools/white_mesh_batch/Wm01AuthoredMeshDraw.cs tools/white_mesh_batch/Wm01OriginalAssetRaster.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AuthoredMeshCalibration.cs tools/white_mesh_batch/Wm01AuthoredGpuMesh.cs tools/white_mesh_batch/Wm01AuthoredMeshDraw.cs tools/white_mesh_batch/Wm01OriginalAssetRaster.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs wm01-runtime-project/Assets/
           cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
           cp tools/white_mesh_batch/Wm01AuthoredMeshDraw.shader wm01-runtime-project/Assets/Resources/
           cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
@@ -45,7 +45,7 @@ jobs:
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
           python3 - <<'PY'
           from pathlib import Path
-          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==9
+          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==11
           PY
       - name: Validate Android editor image and prepare private log wrapper before source acquisition
         run: |

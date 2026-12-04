@@ -119,6 +119,13 @@ def partial_observation(plan,run,material_sha,mesh_sha,input_sha,receipt):
             default_buffer_targets=o.get("default_buffer_targets") is True,single_stream=o.get("single_stream") is True,
             binding_exact=o.get("mesh_material_binding_exact") is True,
             vertex_released=o.get("vertex_released") is True,index_released=o.get("index_released") is True)
+        # Optional bounded stages from newer diagnostics; historical receipts remain valid.
+        allowed_read_stages={"get_handle","handle_check","extent_invalid","extent_smaller","extent_larger","extent_exact","index_range","request","wait","readback_status","copy","length","hash","complete"}
+        for prefix in ("vertex","index"):
+            k=prefix+"_read_stage"
+            if k in o:q[k]=phase(o[k],allowed_read_stages)
+            k=prefix+"_failure_category"
+            if k in o:q[k]=category(o[k])
         q["identity_exact"]=all(q[k] for k in ("readability_exact","default_buffer_targets","single_stream","binding_exact"))
         if not q["identity_exact"]:continue
         g,x=e.get("geometry"),o.get("geometry")

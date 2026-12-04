@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "run": 47330228119,
+  "job": 145031709700,
+  "head": "128a5afa2b8980793deb1acface0b7d89c48296c",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15841083962,
+    "bytes": 19099,
+    "digest": "sha256:c17313b657120e674f805e98b232cdebb86465ed96c8bdebafd4f681d7172563"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "failed_step": 46,
+  "prebuild_and_dual_bundle_staging": "PASS",
+  "cleanup": "PASS",
+  "guest": {
+    "activity_snapshot_observed": false,
+    "actual_runtime_receipt_pulled": true,
+    "apk_sha256": "b9178eb3e448c93843188843c94e29f2a12e938c19ba71c27f37e44e521a11e9",
+    "app_exit_records": [],
+    "app_process_observed": true,
+    "app_scoped_log_lines": 315,
+    "autonomous_embedded_input_admitted": false,
+    "categories": [
+      "native_signal",
+      "process_death"
+    ],
+    "display_awake_observed": false,
+    "exit": 0,
+    "global_fatal_exception_seen": false,
+    "global_native_signal_seen": true,
+    "input_published": true,
+    "internal_awake_hash_verified": false,
+    "internal_before_scene_hash_verified": false,
+    "internal_first_frame_hash_verified": false,
+    "launcher_resolved": true,
+    "markers": [
+      "component_awake",
+      "start_enter",
+      "first_frame",
+      "ready_written",
+      "input_seen",
+      "runtime_calibration",
+      "runtime_bundle_load",
+      "runtime_bundle_loaded",
+      "runtime_native_texture",
+      "runtime_materials",
+      "runtime_mesh_readback",
+      "runtime_mesh_bundle_loaded",
+      "runtime_mesh_readback_complete"
+    ],
+    "observed_android_api": 30,
+    "original_assets_loaded": true,
+    "original_mesh_bundle_loaded": true,
+    "phase": "complete",
+    "power_snapshot_observed": false,
+    "process_alive": false,
+    "ready_pulled": true,
+    "receipt_pulled": true,
+    "requested_android_api": 30,
+    "requested_emulator_gpu": "lavapipe",
+    "run_as_admitted": true,
+    "surface_snapshot_observed": false,
+    "target_activity_resumed_observed": false,
+    "target_surface_observed": false,
+    "target_window_focus_observed": false,
+    "transport_mode": "mesh",
+    "vkjson_device_families": [],
+    "vkjson_device_name_fields": 0,
+    "vkjson_parsed": true,
+    "vulkan_level_feature": true,
+    "vulkan_version_feature": true,
+    "window_snapshot_observed": false
+  },
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "mesh_gpu_readback",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "partial_mesh_observation": {
+      "bundle_unloaded": true,
+      "environment_exact": true,
+      "failure_category": null,
+      "game_runtime": false,
+      "observations_are_admission": false,
+      "phase": "complete",
+      "receipt_commitment_exact": true,
+      "renderer_draw_verified": false,
+      "rows": [
+        {
+          "binding_exact": true,
+          "complete_exact": true,
+          "default_buffer_targets": true,
+          "failure_category": null,
+          "identity_exact": true,
+          "index_exact": true,
+          "index_released": true,
+          "metadata_exact": true,
+          "ordinal": 0,
+          "phase": "complete",
+          "readability_exact": true,
+          "single_stream": true,
+          "vertex_exact": true,
+          "vertex_released": true
+        },
+        {
+          "binding_exact": true,
+          "complete_exact": true,
+          "default_buffer_targets": true,
+          "failure_category": null,
+          "identity_exact": true,
+          "index_exact": true,
+          "index_released": true,
+          "metadata_exact": true,
+          "ordinal": 1,
+          "phase": "complete",
+          "readability_exact": true,
+          "single_stream": true,
+          "vertex_exact": true,
+          "vertex_released": true
+        },
+        {
+          "binding_exact": true,
+          "complete_exact": false,
+          "default_buffer_targets": true,
+          "failure_category": "InvalidOperationException",
+          "identity_exact": true,
+          "index_exact": false,
+          "index_released": false,
+          "metadata_exact": true,
+          "ordinal": 2,
+          "phase": "vertex_read",
+          "readability_exact": true,
+          "single_stream": true,
+          "vertex_exact": false,
+          "vertex_released": true
+        },
+        {
+          "binding_exact": true,
+          "complete_exact": false,
+          "default_buffer_targets": true,
+          "failure_category": "InvalidOperationException",
+          "identity_exact": true,
+          "index_exact": false,
+          "index_released": false,
+          "metadata_exact": true,
+          "ordinal": 4,
+          "phase": "vertex_read",
+          "readability_exact": true,
+          "single_stream": true,
+          "vertex_exact": false,
+          "vertex_released": true
+        }
+      ],
+      "rows_complete_exact": 2,
+      "rows_identity_exact": 4,
+      "rows_index_exact": 2,
+      "rows_metadata_exact": 4,
+      "rows_observed": 4,
+      "rows_vertex_exact": 2
+    },
+    "partial_native_observation": {
+      "bc1_supported": true,
+      "bc3_supported": true,
+      "calibration": {
+        "identity_exact": 2,
+        "invalid_levels": 0,
+        "levels_exact": 8,
+        "mismatch_channels": 0,
+        "points_compared": 170,
+        "rows": [
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 4,
+            "levels_observed": 4,
+            "mismatch_channels": 0,
+            "ordinal": 0,
+            "points_compared": 85
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 4,
+            "levels_observed": 4,
+            "mismatch_channels": 0,
+            "ordinal": 1,
+            "points_compared": 85
+          }
+        ],
+        "rows_complete_exact": 2,
+        "rows_observed": 2
+      },
+      "failure_category": null,
+      "materials": {
+        "rows": [
+          {
+            "complete_exact": true,
+            "ordinal": 0
+          },
+          {
+            "complete_exact": true,
+            "ordinal": 1
+          },
+          {
+            "complete_exact": true,
+            "ordinal": 2
+          },
+          {
+            "complete_exact": true,
+            "ordinal": 3
+          },
+          {
+            "complete_exact": true,
+            "ordinal": 4
+          }
+        ],
+        "rows_exact": 5,
+        "rows_observed": 5,
+        "runtime_edges_exact": 29
+      },
+      "observations_are_admission": false,
+      "observed_device_family": "lavapipe",
+      "observed_vulkan_environment": true,
+      "phase": "complete",
+      "receipt_commitment_exact": true,
+      "shader_supported_layout_exact": true,
+      "textures": {
+        "identity_exact": 12,
+        "invalid_levels": 0,
+        "levels_exact": 134,
+        "mismatch_channels": 0,
+        "points_compared": 6524,
+        "rows": [
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 0,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 1,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 2,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 12,
+            "levels_observed": 12,
+            "mismatch_channels": 0,
+            "ordinal": 3,
+            "points_compared": 597
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 12,
+            "levels_observed": 12,
+            "mismatch_channels": 0,
+            "ordinal": 4,
+            "points_compared": 597
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 5,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 6,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 7,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 8,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 9,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 10,
+            "points_compared": 533
+          },
+          {
+            "complete_exact": true,
+            "identity_exact": true,
+            "invalid_levels": 0,
+            "levels_exact": 11,
+            "levels_observed": 11,
+            "mismatch_channels": 0,
+            "ordinal": 11,
+            "points_compared": 533
+          }
+        ],
+        "rows_complete_exact": 12,
+        "rows_observed": 12
+      }
+    },
+    "renderer_draw_verified": false,
+    "status": "INCONCLUSIVE"
+  }
+}
