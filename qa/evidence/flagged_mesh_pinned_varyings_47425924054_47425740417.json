@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FLAGGED_SOURCE_PAYLOAD_AND_PINNED_VARYING_CLOSURE",
+  "scope": "qa/android-emulator; official source-only measurement reconciliation and authored JS models; no new lab GPU run",
+  "sources": [
+    {
+      "run": 47425924054,
+      "job": 145366281060,
+      "head": "6e9d97b7393d4203062a4d83d5ea827d353506af",
+      "artifact": {
+        "id": 15889129113,
+        "digest": "sha256:1473c255a9a6392eff594db2a54e2aba644878cf3c5ba761c6693a35974d6c1d",
+        "size": 1579
+      },
+      "tests": 75,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47425740417,
+      "job": 145365648498,
+      "head": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "artifact": {
+        "id": 15890432133,
+        "digest": "sha256:c6a58f2f65787ee14baaaca508bb4507e8fb94621e3d7903b2fb48664f330b5a",
+        "size": 3353
+      },
+      "tests": 80,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "6e9d97b7393d4203062a4d83d5ea827d353506af",
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "f9d869038a4d7e6854931c1bf40d297a0fbf8308"
+    },
+    {
+      "ref": "6e9d97b7393d4203062a4d83d5ea827d353506af",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-channel-diagnostic-actual-47424312825.json",
+      "blob": "0e532b14604f7f139d9889e09051ec44ce96fa88"
+    },
+    {
+      "ref": "6e9d97b7393d4203062a4d83d5ea827d353506af",
+      "path": "scripts/gt_verify_original_mesh_export.py",
+      "blob": "77e6a626ac9542b6704ac1a46bc454ba7983e2bf"
+    },
+    {
+      "ref": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_pair_compose.py",
+      "blob": "fd4c35f0615136c4c9ace455257fda420067ce23"
+    },
+    {
+      "ref": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_pinned_varyings.py",
+      "blob": "b85aa0e301761e7f62ec4d6d06091c30a8f1c015"
+    },
+    {
+      "ref": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "path": "clients/WHITE_MESH/actual-47424167303.json",
+      "blob": "a0b7d21ec8ea215640a38561b8fd67a3bf16a49c"
+    }
+  ],
+  "gt": {
+    "inventory": {
+      "XAPK": false,
+      "channel_admission_relaxed": false,
+      "channel_rejection_categories": {
+        "dimension_high_bits_valid_low_nibble": 130,
+        "only_high_dimension_bits": 130
+      },
+      "channel_rejection_meshes": 130,
+      "descriptor_counts": {
+        "materials_descriptor_eligible": 19,
+        "remaining_meshes": 130,
+        "strict_meshes": 50,
+        "texture_descriptor_eligible": 58
+      },
+      "device": false,
+      "eligible_pairs": 51,
+      "expanded_failure_reasons": {
+        "expanded_channel": 130
+      },
+      "helper_masked_stream_matches": 130,
+      "helper_masked_stream_mismatches": 0,
+      "masked_descriptor_candidates": 130,
+      "masked_descriptor_rejections": {},
+      "masked_dimension_flags_semantics_verified": false,
+      "masked_layout_signatures": 3,
+      "masked_selected_meshes": 3,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "prior_draw_array_rgb_response": false,
+      "prior_draw_array_texture_index": 3,
+      "production": false,
+      "provider_bytes": 1779131136,
+      "provider_count": 1,
+      "selected_exact_diagnostic_routes": 0,
+      "selected_materials": 0,
+      "selected_meshes": 0,
+      "selected_payload_bytes": 41964,
+      "selected_shader_groups": 0,
+      "selected_textures": 0,
+      "shader_groups": [
+        {
+          "direct_renderer_slot_evidence": {
+            "direct_slots": 866,
+            "mesh_renderer_slots": 866,
+            "null_or_unresolved_mesh_slots": 41,
+            "typed_mesh_slots": 825
+          },
+          "direct_renderer_slots": 866,
+          "eligible_pairs": 51,
+          "expanded_meshes": 0,
+          "group": 0,
+          "materials": 20,
+          "prior_draw_group": true,
+          "remaining_mesh_reasons": {
+            "expanded_channel": 130
+          },
+          "selected": false,
+          "strict_meshes": 50,
+          "typed_materials": 19,
+          "typed_meshes": 180,
+          "typed_renderer_slots": 825
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 1,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 2,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 3,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 4,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        }
+      ],
+      "shader_groups_with_eligible_pairs": 1,
+      "source_mesh_material_pairs": 181,
+      "source_texture_targets": 58,
+      "source_unchanged": true,
+      "status": "INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",
+      "stream_layout_runtime_verified": false,
+      "strict_failure_reasons": {
+        "mesh_channels": 130
+      }
+    },
+    "finalize": {
+      "XAPK": false,
+      "channel_admission_relaxed": false,
+      "device": false,
+      "engine_route_verified": false,
+      "masked_dimension_flags_semantics_verified": false,
+      "masked_selected_meshes": 3,
+      "masked_verified_meshes": 3,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "production": false,
+      "provider_count": 1,
+      "selected_complete_payload_groups": 0,
+      "selected_shader_groups": 0,
+      "source_unchanged": true,
+      "status": "OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+      "verified_payload_counts": {
+        "expanded_mesh_payloads": 3,
+        "expanded_stream_payload_bytes": 36960,
+        "expanded_streams": 3,
+        "masked_mesh_payloads": 3,
+        "mesh_index_bytes": 5004,
+        "mesh_payloads": 3,
+        "mesh_triangle_indices": 2502,
+        "mesh_vertex_bytes": 36960,
+        "mesh_vertices": 1062
+      }
+    },
+    "derived": {
+      "sampled_meshes": 3,
+      "source_layout_signatures": 3,
+      "sampled_vertices": 1062,
+      "triangle_indices": 2502,
+      "triangles": 834,
+      "vertex_bytes": 36960,
+      "index_bytes": 5004,
+      "total_bytes": 41964,
+      "provider_bytes": 1779131136,
+      "sampled_mesh_fraction": 0.023076923076923078
+    },
+    "interpretation": "All130 masked diagnostic descriptors satisfy subsequent strict layout checks with raw channel fields retained separately. One mesh per three raw channel-table/index-format signatures authenticated, all single stream in selected sample, not proof all130 single-stream or payloads checked. Exact original byte range, raw descriptor, index bounds and zero padding checked; no proof numeric attribute decoding, finite values, high-bit semantics, Unity mesh upload or rasterization. Actual admitted source mesh count remains50, no new full mesh/material/shader payload group. Next privately test actual Unity source-derived meshes with exact CPU/GPU upload and attribute readback plus rendered witness, retain raw flags and compare original loader behavior; do not silently clear flags or authorize device."
+  },
+  "wm": {
+    "totals": {
+      "accepted": 524,
+      "combined_pair_varying_locations_compatible": 524,
+      "exact_interstage": 524,
+      "fragment_inputs_locations_exact": 524,
+      "fragment_outputs_locations_exact": 524,
+      "fragment_resource_names_types_exact": 524,
+      "observed": 524,
+      "pinned_attribute_population_preserved": 524,
+      "vertex_inputs_locations_exact": 524,
+      "vertex_outputs_locations_exact": 524,
+      "vertex_resource_names_types_exact": 524
+    },
+    "per_pass": [
+      {
+        "accepted": 80,
+        "combined_pair_varying_locations_compatible": 80,
+        "exact_interstage": 80,
+        "fragment_inputs_locations_exact": 80,
+        "fragment_outputs_locations_exact": 80,
+        "fragment_resource_names_types_exact": 80,
+        "observed": 80,
+        "pinned_attribute_population_preserved": 80,
+        "vertex_inputs_locations_exact": 80,
+        "vertex_outputs_locations_exact": 80,
+        "vertex_resource_names_types_exact": 80
+      },
+      {
+        "accepted": 156,
+        "combined_pair_varying_locations_compatible": 156,
+        "exact_interstage": 156,
+        "fragment_inputs_locations_exact": 156,
+        "fragment_outputs_locations_exact": 156,
+        "fragment_resource_names_types_exact": 156,
+        "observed": 156,
+        "pinned_attribute_population_preserved": 156,
+        "vertex_inputs_locations_exact": 156,
+        "vertex_outputs_locations_exact": 156,
+        "vertex_resource_names_types_exact": 156
+      },
+      {
+        "accepted": 32,
+        "combined_pair_varying_locations_compatible": 32,
+        "exact_interstage": 32,
+        "fragment_inputs_locations_exact": 32,
+        "fragment_outputs_locations_exact": 32,
+        "fragment_resource_names_types_exact": 32,
+        "observed": 32,
+        "pinned_attribute_population_preserved": 32,
+        "vertex_inputs_locations_exact": 32,
+        "vertex_outputs_locations_exact": 32,
+        "vertex_resource_names_types_exact": 32
+      },
+      {
+        "accepted": 80,
+        "combined_pair_varying_locations_compatible": 80,
+        "exact_interstage": 80,
+        "fragment_inputs_locations_exact": 80,
+        "fragment_outputs_locations_exact": 80,
+        "fragment_resource_names_types_exact": 80,
+        "observed": 80,
+        "pinned_attribute_population_preserved": 80,
+        "vertex_inputs_locations_exact": 80,
+        "vertex_outputs_locations_exact": 80,
+        "vertex_resource_names_types_exact": 80
+      },
+      {
+        "accepted": 40,
+        "combined_pair_varying_locations_compatible": 40,
+        "exact_interstage": 40,
+        "fragment_inputs_locations_exact": 40,
+        "fragment_outputs_locations_exact": 40,
+        "fragment_resource_names_types_exact": 40,
+        "observed": 40,
+        "pinned_attribute_population_preserved": 40,
+        "vertex_inputs_locations_exact": 40,
+        "vertex_outputs_locations_exact": 40,
+        "vertex_resource_names_types_exact": 40
+      },
+      {
+        "accepted": 120,
+        "combined_pair_varying_locations_compatible": 120,
+        "exact_interstage": 120,
+        "fragment_inputs_locations_exact": 120,
+        "fragment_outputs_locations_exact": 120,
+        "fragment_resource_names_types_exact": 120,
+        "observed": 120,
+        "pinned_attribute_population_preserved": 120,
+        "vertex_inputs_locations_exact": 120,
+        "vertex_outputs_locations_exact": 120,
+        "vertex_resource_names_types_exact": 120
+      },
+      {
+        "accepted": 16,
+        "combined_pair_varying_locations_compatible": 16,
+        "exact_interstage": 16,
+        "fragment_inputs_locations_exact": 16,
+        "fragment_outputs_locations_exact": 16,
+        "fragment_resource_names_types_exact": 16,
+        "observed": 16,
+        "pinned_attribute_population_preserved": 16,
+        "vertex_inputs_locations_exact": 16,
+        "vertex_outputs_locations_exact": 16,
+        "vertex_resource_names_types_exact": 16
+      }
+    ],
+    "delta": [
+      {
+        "pass_ordinal": 0,
+        "paired": 80,
+        "previous_compatible": 70,
+        "now_compatible": 80,
+        "recovered": 10
+      },
+      {
+        "pass_ordinal": 1,
+        "paired": 156,
+        "previous_compatible": 144,
+        "now_compatible": 156,
+        "recovered": 12
+      },
+      {
+        "pass_ordinal": 2,
+        "paired": 32,
+        "previous_compatible": 20,
+        "now_compatible": 32,
+        "recovered": 12
+      },
+      {
+        "pass_ordinal": 3,
+        "paired": 80,
+        "previous_compatible": 0,
+        "now_compatible": 80,
+        "recovered": 80
+      },
+      {
+        "pass_ordinal": 4,
+        "paired": 40,
+        "previous_compatible": 40,
+        "now_compatible": 40,
+        "recovered": 0
+      },
+      {
+        "pass_ordinal": 5,
+        "paired": 120,
+        "previous_compatible": 108,
+        "now_compatible": 120,
+        "recovered": 12
+      },
+      {
+        "pass_ordinal": 6,
+        "paired": 16,
+        "previous_compatible": 16,
+        "now_compatible": 16,
+        "recovered": 0
+      }
+    ],
+    "interpretation": "Retaining explicit Vulkan location attributes fixes all126 previous location/type incompatibilities, all four stage IO maps match individually bound baseline for524/524. Resource names/types exact, not binding ordinal or full numeric parity. Source attribute population is a multiset, not independent per-semantic identity proof; same-type semantic swap counterexample illustrates limit. Explicit syntax not accepted Unity production syntax by this receipt; actual Android-target compiler output and original stage provenance/engine routing, fog equivalence and raster evidence remain separate. Keep184 VS/203 FS orphans unpaired."
+  },
+  "authored_controls": {
+    "method": "Independent JS models of raw layout signature/budget selection and location-population predicates, no actual original data or GPU execution.",
+    "selection_example": {
+      "raw_signatures": 3,
+      "masked_signatures": 2,
+      "selected": [
+        2,
+        3,
+        4
+      ],
+      "raw": 264,
+      "providers": [
+        "p"
+      ]
+    },
+    "semantic_swap_counterexample": {
+      "same_attribute_population": true,
+      "same_location_type_map": true,
+      "same_semantic_association": false
+    }
+  },
+  "checks": {
+    "gt_previous_reproduced": true,
+    "gt_diagnostic_descriptors": true,
+    "gt_exact_source_payload_counts": true,
+    "gt_preserve_raw": true,
+    "gt_exact_checks": true,
+    "gt_selection_control": true,
+    "gt_no_runtime_admission": true,
+    "wm_all_exact": true,
+    "wm_delta": true,
+    "wm_source_integrity": true,
+    "wm_transform": true,
+    "wm_semantic_boundary": true,
+    "wm_no_admission": true
+  },
+  "checks_passed": 21,
+  "checks_total": 21,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
