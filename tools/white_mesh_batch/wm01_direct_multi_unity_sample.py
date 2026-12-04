@@ -69,6 +69,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     switch_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_semantic_default import history as semantic_history,probe as semantic_probe
     semantic_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_binding_calibration import history as calibration_history,stage_calibration
+    calibration_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -99,14 +101,15 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
     lanes=prepare(parsed,programs,PRIVATE)
-    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes)))
+    calibration=stage_calibration(PRIVATE)
+    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,calibration=calibration)))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_compiler_switch_staged=True,multi_unity_semantic_default_staged=True,multi_unity_repair_noopt_passes=[])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_compiler_switch_staged=True,multi_unity_semantic_default_staged=True,multi_unity_binding_calibration_staged=True,multi_unity_repair_noopt_passes=[])
 
-def pass_modules(p,entries,decoder,tmp):
+def pass_modules(p,entries,decoder,tmp,*,binding_audit=False):
     from scripts.w1_recover_depth_passes import stage_variants
     from scripts.gt_verify_921_shader_bundle import unity_vulkan_modules,spirv_execution_models
     from scripts.w1_recover_graphics_programs import command
@@ -126,7 +129,11 @@ def pass_modules(p,entries,decoder,tmp):
             direct.need(command(["spirv-val","--target-env","vulkan1.1",str(path)]),"multi_unity_sample_module")
             model=spirv_execution_models(raw)
             direct.need(model in ({0},{4}),"multi_unity_sample_module")
-            models[str(next(iter(model)))].append(signature(read_reflection(path)))
+            sig=signature(read_reflection(path))
+            if binding_audit:
+                from tools.white_mesh_batch.wm01_direct_multi_unity_binding_calibration import sampled_pairs
+                sig["sampled_pairs"]=sampled_pairs(raw)
+            models[str(next(iter(model)))].append(sig)
     direct.need(bool(models["0"]) and bool(models["4"]),"multi_unity_sample_module")
     return models
 
@@ -171,16 +178,20 @@ def verify(a,out):
     (platform,segments),=list(decoded_platforms(tree));entries=records(segments)
     passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]]
     direct.need(platform==18 and len(passes)==7,"multi_unity_sample_module")
+    from tools.white_mesh_batch.wm01_direct_multi_unity_binding_calibration import history as calibration_history,observe_calibration,source_census
+    calibration_history()
+    calibration=observe_calibration(a,packet,receipt,q,out)
     rows=[];fail=Counter()
     for i,p in enumerate(passes):
         tmp=PRIVATE/f"spv-{i}";tmp.mkdir(mode=0o700)
         try:
             from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import metadata_census
             from tools.white_mesh_batch.wm01_direct_multi_unity_detail import resource_details
-            actual_modules=pass_modules(p,entries,a.decoder,tmp)
+            actual_modules=pass_modules(p,entries,a.decoder,tmp,binding_audit=True)
             row=compare_modules(packet["modules"][i],actual_modules)
             row["resource_detail"]=resource_details(packet["modules"][i],actual_modules)
             row["serialized_resource_metadata"]=metadata_census(p,entries,packet["modules"][i],actual_modules)
+            row["binding_calibration_census"]=source_census(p,entries,packet["modules"][i],actual_modules,calibration["default" if i in (2,6) else "dxc"])
             rows.append(row)
         except Exception as e:
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1

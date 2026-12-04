@@ -24,6 +24,7 @@ public static class Wm01MultiSampleDiagnostics {
         public ErrorRow[] errorRows=new ErrorRow[0];
         public Lane[] lanes=new Lane[0];
         public Lane[] oneStageLanes=new Lane[0];
+        public Lane[] calibrationLanes=new Lane[0];
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("SampleDiagnosticGate");}
     static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return String.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
@@ -97,7 +98,15 @@ public static class Wm01MultiSampleDiagnostics {
             const string asset="Assets/Wm01LayoutProbe.shader";r.phase="bundle";
             var full=Compile(root,source,asset,Path.Combine(output,"Private"),"wm01-multi-layout",-1,priv);
             r.fullAssetSha=full.assetSha;r.imported=full.imported;r.propertyCount=full.propertyCount;r.shaderError=full.shaderError;r.errors=full.errors;r.errorRows=full.errorRows;r.errorsTruncated=full.errorsTruncated;r.bundleSha=full.bundleSha;r.success=full.bundleBuilt;
-            if(r.success){r.phase="complete";rc=0;}
+            if(r.success){
+                var calibration=new List<Lane>();
+                for(int iCal=0;iCal<2;iCal++){
+                    int ordinal=11+iCal;string calAsset="Assets/Wm01Calibration"+ordinal+".shader";
+                    var l=Compile(root,Path.Combine(priv,"calibration-"+ordinal+".shader"),calAsset,Path.Combine(output,"Calibration",ordinal.ToString()),"wm01-calibration-"+ordinal,ordinal,priv);
+                    calibration.Add(l);Need(AssetDatabase.DeleteAsset(calAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                }
+                r.calibrationLanes=calibration.ToArray();r.phase="complete";rc=0;
+            }
             else {
                 Need(r.imported&&r.propertyCount==27&&r.shaderError&&r.errors>0);
                 Need(AssetDatabase.DeleteAsset(asset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
