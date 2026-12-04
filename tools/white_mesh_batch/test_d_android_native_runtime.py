@@ -1,0 +1,71 @@
+"""Synthetic contract only, never original Android or texture evidence."""
+import copy,unittest
+from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle
+
+def fixture():
+    # 134 valid mip levels, 6524 sampled points, twelve texture identities.
+    # Distinct synthetic extents large enough for 64 points at lower levels.
+    # Last three tiny mips use all texels; larger levels select bounded points.
+    run="123-1";sha="a"*64;cfg={"run_id":run,"native_items":[],"materials":[]}
+    specs=[12,12]+[11]*10
+    capacity=[]
+    for i,n in enumerate(specs):
+        # Extra top extent ensures even final level retains 64 texels.
+        w=h=8<<(n-1)
+        rows=[]
+        for j in range(n):
+            x,y=w>>j,h>>j
+            count=48
+            if len(capacity)<92:count+=1
+            capacity.append(count)
+            points=[dict(x=p%x,y=p//x) for p in range(count)]
+            rows.append(dict(level=j,width=x,height=y,points=points,expected=[0,255,0,255]*count))
+        cfg["native_items"].append(dict(label="T"+str(i),raw_sha256=("%064x"%i),width=w,height=h,mips=n,format=10 if i<5 else 12,srgb=False,
+            source_sampler=dict(filter_mode=1,aniso=1,mip_bias_bits=0,wrap_u=0,wrap_v=0,wrap_w=0),levels=rows))
+    # 134*48 + 92 = 6524
+    assert sum(capacity)==6524
+    next_label=0
+    for i,n in enumerate((6,7,5,6,5)):
+        slots=[]
+        for j in range(n):
+            slots.append(dict(name="_T"+str(j),label="T"+str(next_label%12),is_null=False,uv_bits=[1065353216,1065353216,0,0]));next_label+=1
+        for j in range((4,2,4,3,3)[i]):slots.append(dict(name="_N"+str(j),label="",is_null=True,uv_bits=[1065353216,1065353216,0,0]))
+        cfg["materials"].append(dict(saved_keywords=[],slots=slots))
+    payload=bundle.packed(make_input(cfg,run,sha))
+    receipt=dict(run_id=run,input_sha256=bundle.digest(payload),bundle_sha256=sha,android_player=True,backend="Vulkan",unity_version="2021.3.45f2",linear=True,compute_supported=True,shader_supported=True,shader_passes=4,shader_properties=16,status="OBSERVED",phase="complete",failure_category="",textures=[],materials=[])
+    for item in cfg["native_items"]:
+        receipt["textures"].append({k:item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb")}|dict(readable=True,device_format_supported=True,sampler_exact=True,levels=[{k:l[k] for k in ("level","width","height")}|dict(samples=[v/255 for v in l["expected"]]) for l in item["levels"]]))
+    for i,m in enumerate(cfg["materials"]):
+        n=sum(not s["is_null"] for s in m["slots"])
+        receipt["materials"].append(dict(ordinal=i,shader_identity=True,keywords_exact=True,nonnull=n,declared_texture_slots=n,runtime_pointer_uv_exact=n))
+    return cfg,run,sha,payload,receipt
+
+class RuntimeContract(unittest.TestCase):
+    def test_positive_and_no_oracle_disclosure(self):
+        c,r,s,p,v=fixture()
+        self.assertNotIn(b'"expected"',p)
+        self.assertEqual(validate(c,r,s,p,v)["gpu_points"],6524)
+        self.assertFalse(validate(c,r,s,p,v)["original_game_runtime_verified"])
+    def test_stale_receipt_and_byte_tamper(self):
+        c,r,s,p,v=fixture();v["run_id"]="124-1"
+        with self.assertRaises(ValueError):validate(c,r,s,p,v)
+        v["run_id"]=r
+        with self.assertRaises(ValueError):validate(c,r,s,p+b" ",v)
+    def test_bc_support_conversion_and_pixel_drift(self):
+        for key,value in (("device_format_supported",False),("format",4),("raw_sha256","f"*64),("sampler_exact",False)):
+            c,r,s,p,v=fixture();v["textures"][0][key]=value
+            with self.assertRaises(ValueError):validate(c,r,s,p,v)
+        c,r,s,p,v=fixture();v["textures"][0]["levels"][0]["samples"][0]=1
+        with self.assertRaises(ValueError):validate(c,r,s,p,v)
+    def test_missing_level_sample_and_reference(self):
+        for change in ("level","sample","pointer"):
+            c,r,s,p,v=fixture()
+            if change=="level":v["textures"][0]["levels"].pop()
+            elif change=="sample":v["textures"][0]["levels"][0]["samples"].pop()
+            else:v["materials"][0]["runtime_pointer_uv_exact"]-=1
+            with self.assertRaises(ValueError):validate(c,r,s,p,v)
+    def test_reject_outside_coordinates_and_unknown_material_label(self):
+        c,r,s,p,v=fixture();c["native_items"][0]["levels"][0]["points"][0]["x"]=-1
+        with self.assertRaises(ValueError):make_input(c,r,s)
+        c,r,s,p,v=fixture();c["materials"][0]["slots"][0]["label"]="UNKNOWN"
+        with self.assertRaises(ValueError):make_input(c,r,s)
