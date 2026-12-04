@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "gt": {
+    "run": 47374904650,
+    "job": 145187296204,
+    "head": "1f69cb73ed19921d993b7eb3c31388744c9cc685",
+    "producer_blob": "7a9f39ae49c31b36833e678655240136da599066",
+    "observed": {
+      "XAPK": false,
+      "all_binary_pairs_verified": true,
+      "assetripper_used": false,
+      "authored_binary_calibration": true,
+      "binary_pair_states": {
+        "exact_binary_location_pair_verified": 401
+      },
+      "binary_witness_counts": {
+        "compiled_source_locations": 3820,
+        "declared_locations_not_reflected": 0,
+        "declared_source_locations": 3820,
+        "fragment_input_locations": 1315,
+        "inverse_non_debug_binary_equal_stages": 802,
+        "location_permutation_verified_stages": 802,
+        "matched_original_fragment_input_locations": 1315,
+        "source_location_operands_verified": 3820,
+        "stage_prefixed_source_pins": 3820
+      },
+      "device": false,
+      "nuget_used": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "private_cleanup": true,
+      "private_program_prerequisites_regenerated": 450,
+      "production": false,
+      "same_export_rejoin": false,
+      "shader_binary_states": {
+        "all_binary_location_pairs_verified": 5
+      },
+      "shaderlab_installed": false,
+      "source_unchanged": true,
+      "status": "OBSERVED_COMBINED_PIN_BINARY_WITNESS",
+      "unity": false,
+      "unity_varying_support_verified": false,
+      "weighted_array_slot_binary_states": {
+        "all_binary_location_pairs_verified": 28
+      }
+    },
+    "artifact_id": 15860957116,
+    "artifact_digest": "sha256:ce898303fd6e836d9607e124e3fda23b55d028a58d2d4afb703c7d8158b5e326"
+  },
+  "wm": {
+    "run": 47372981783,
+    "job": 145180521630,
+    "head": "55e1baf8e964ff206f6b95f3cd9c6cedf80b7b8f",
+    "producer_blob": "1f6b40692b20d9b4948f3375eb68bf0f98d5daff",
+    "artifact": {
+      "id": 15860847251,
+      "bytes": 3530,
+      "digest": "sha256:b09b546e4233f048cc04c8b8dd4c3a9f855ce697de53bf339f8201a4b9283f2f"
+    },
+    "authored_controls": 25,
+    "texture_route_exact": true,
+    "frames": 32,
+    "guest_api": 30,
+    "backend": "Vulkan",
+    "device_family": "lavapipe",
+    "strict_original_flags_false": true
+  },
+  "smoke": {
+    "run": 47373031703,
+    "attempt": 2,
+    "job": 145186898415,
+    "success": true,
+    "original_failure": "host libpulse0 unavailable",
+    "shader_pixels": 32,
+    "negative_control_pixels": 16,
+    "transfer_pixels": 32,
+    "artifact_id": 15862171513,
+    "artifact_digest": "sha256:41ae41dcae9d4d06c70e0f99ad9a873b53e02cc5c47a89c565ea7eb2b3a4f0aa"
+  },
+  "checks": {
+    "gt_exact": true,
+    "wm_observation_exact": true,
+    "wm_build_exact": true,
+    "wm_guest_exact": true,
+    "gt_binary_pair_401": true,
+    "gt_stages_802": true,
+    "gt_pins_3820": true,
+    "wm_authored": true
+  },
+  "independent_uv_model": {
+    "actual_constant_uv_routes": 4,
+    "actual_pixel_differences": {
+      "linear": 0,
+      "repeat": 0,
+      "v_flip": 0,
+      "constant_post_transform": 0,
+      "scale_offset_alias": 0
+    },
+    "extended_uv_routes": 64,
+    "extended_uv_differences": {
+      "linear": 0,
+      "repeat": 16,
+      "v_flip": 0,
+      "constant_post_transform": 16,
+      "scale_offset_alias": 8
+    },
+    "note": "Ideal CPU texture model only; uniform vertical rows cannot distinguish V flip even with added UVs. No actual GPU or original asset execution; does not challenge separately checked material metadata."
+  },
+  "artifact_zip_opened": false,
+  "scope": "Lab-only official receipt cross-check and authored CPU model. No original runtime, phone or XAPK claim."
+}
