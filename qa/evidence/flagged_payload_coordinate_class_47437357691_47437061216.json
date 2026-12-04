@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FLAGGED_PAYLOAD_AND_VERTEX_IMAGE_COORDINATE_AUDIT",
+  "scope": "qa/android-emulator only; independent official aggregate log, receipt, checkout, artifact metadata and source contract audit plus authored JS controls; no new lab GPU execution",
+  "sources": [
+    {
+      "run": 47437357691,
+      "job": 145405822094,
+      "head": "9f75887d5e0b578be3ccad5421b7a72575642307",
+      "artifact": {
+        "id": 15894859280,
+        "digest": "sha256:f98b589d0779d0cd01ff256c845c18ed1f8a6ac92e61e55ee77fbc155ecda4d4",
+        "size": 1318
+      },
+      "tests": 83,
+      "checks": {
+        "completed_success": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "tests": true
+      }
+    },
+    {
+      "run": 47437061216,
+      "job": 145404821059,
+      "head": "33d56068c0bf320230dbe7856b634590f5727bb4",
+      "artifact": {
+        "id": 15893938800,
+        "digest": "sha256:877e60bc4db6feb72783fbca8c074c2be78fc608fa6f930bab1d960e476a53a6",
+        "size": 4581
+      },
+      "tests": 114,
+      "checks": {
+        "completed_success": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "tests": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-payload-actual-47437357691.json",
+      "blob": "b5127da9fd35228b6fcd039c884a8d761a588409"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47437061216.json",
+      "blob": "64f67e09643d377904754fa80f5eb489bba4d80e"
+    },
+    {
+      "ref": "qa/android-emulator",
+      "path": "qa/evidence/flagged_material_route_descriptor_47435771195.json",
+      "blob": "c47f97dc8ebb5de22e23052367d80bf0c298b6c4"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "9f75887d5e0b578be3ccad5421b7a72575642307",
+      "path": "tools/gt_full_b46_native_arrays/flagged_material_payload_closure.py",
+      "blob": "10b56467c698724907f7bfe031187278708d088b"
+    },
+    {
+      "ref": "9f75887d5e0b578be3ccad5421b7a72575642307",
+      "path": "tools/gt_full_b46_native_arrays/original_array_single_pass_stage.py",
+      "blob": "7b88c8bc80888949cefc3e1fedd37233f930bfe8"
+    },
+    {
+      "ref": "33d56068c0bf320230dbe7856b634590f5727bb4",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_coordinate_probe.py",
+      "blob": "c4c39638ba07de93495e63f198486c3d2f678724"
+    }
+  ],
+  "gt": {
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "material_draw_candidate_states": {
+        "candidate_with_skipped_saved_rows": 16,
+        "diagnostic_draw_input_candidate": 16
+      },
+      "native_texture_config_states": {
+        "native_draw_config_supported": 49
+      },
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "production": false,
+      "provider_count": 1,
+      "source_unchanged": true,
+      "status": "OBSERVED_FLAGGED_MATERIAL_PAYLOAD_CLOSURE",
+      "verified_payload_counts": {
+        "array_textures": 1,
+        "empty_saved_keyword_materials": 16,
+        "exact_source_program_pair": 16,
+        "material_projection_supported": 16,
+        "materials": 16,
+        "materials_with_skipped_saved_rows": 16,
+        "mesh_index_bytes": 89406,
+        "mesh_vertex_bytes": 443268,
+        "meshes": 16,
+        "saved_color_vector_rows": 80,
+        "saved_float_rows": 384,
+        "saved_texture_rows": 96,
+        "skipped_saved_rows": 388,
+        "texture_bytes": 128102208,
+        "texture_mip_extents": 566,
+        "texture_payloads_with_native_draw_config": 49,
+        "textures": 49
+      }
+    },
+    "derived": {
+      "total_payload_bytes": 128634882,
+      "projected_saved_rows": 560,
+      "total_counted_saved_rows": 948
+    },
+    "interpretation": "16 representatives/49 native texture configurations and 566 mip-layer extents authenticated privately; count-only evidence, ZIP not independently opened. Texture format/sRGB/sampler configuration acceptance is not actual Unity upload or GPU readback. 96 texture slot rows can include null entries; not 96 distinct nonnull bindings. 560 projected rows and 388 skipped (unsupported/undeclared float/color types and all saved integer rows). The 16 candidate-with-skips count overlaps the16 diagnostic candidates; not32. Same source shader and exact saved-keyword pair selection counts do not independently prove pair binary identity across16; next shared-pair equality, classify skipped rows, actual Vulkan draw and rollback. No game runtime parity."
+  },
+  "wm": {
+    "target_scanner_rows": [
+      {
+        "applied": false,
+        "casts": 0,
+        "failure_phase": "no_recognized_coordinate_cast",
+        "method_counts": {},
+        "offline_binary_identity": false,
+        "ordinal": 2,
+        "recognized_calls": 0,
+        "unknown_texture_calls": 0,
+        "vertex_body_recognized": true,
+        "vertex_function_count": 2,
+        "vertex_intrinsic_counts": {
+          "asfloat": 1,
+          "asuint": 1,
+          "dot": 6,
+          "max": 1,
+          "min": 2,
+          "rsqrt": 2,
+          "sqrt": 1
+        },
+        "vertex_type_token_counts": {
+          "bool3": 2,
+          "float3": 6,
+          "float4": 9,
+          "uint3": 4
+        }
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "failure_phase": "no_recognized_coordinate_cast",
+        "method_counts": {},
+        "offline_binary_identity": false,
+        "ordinal": 6,
+        "recognized_calls": 0,
+        "unknown_texture_calls": 0,
+        "vertex_body_recognized": true,
+        "vertex_function_count": 2,
+        "vertex_intrinsic_counts": {
+          "asfloat": 1,
+          "asuint": 1,
+          "dot": 6,
+          "max": 1,
+          "min": 2,
+          "rsqrt": 2,
+          "sqrt": 1
+        },
+        "vertex_type_token_counts": {
+          "bool3": 2,
+          "float3": 6,
+          "float4": 9,
+          "uint3": 4
+        }
+      }
+    ],
+    "compiled_passes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "failed_passes": [
+      2,
+      6
+    ],
+    "fixed_diagnostic_class": "image_coordinate_not_float",
+    "exact_serialized_fragment_name_comparisons": 15,
+    "interpretation": "Actual Unity unchanged compiler diagnostic identifies image coordinate float scalar/vector expectation in vertex context; opcode/operand identity not established. Scanner recognized entry and one known helper per failing pass with no recognized sampling calls; not an exhaustive absence of all image instructions because scanner is bounded to recognized helper names and sampling method list (e.g. Load not included). No cast applied; no no-opt pragma. Next independently inspect compiled vertex descriptors and image op census; stage-exclusive source guarded candidate must preserve both normalized modules. Do not claim compiler cause or patch success yet."
+  },
+  "authored_controls": {
+    "material_projection": {
+      "cases": 4500,
+      "matches": 4500
+    },
+    "fixed_diagnostic": {
+      "cases": 6,
+      "matches": 6
+    }
+  },
+  "checks": {
+    "gt_inventory_log": true,
+    "gt_final_log": true,
+    "gt_prior_plan": true,
+    "gt_extent": true,
+    "gt_population": true,
+    "gt_config": true,
+    "gt_material": true,
+    "gt_candidate_partition": true,
+    "gt_scope": true,
+    "wm_stage_log": true,
+    "wm_verify_log": true,
+    "wm_artifact": true,
+    "wm_scanner": true,
+    "wm_same_intrinsic_census": true,
+    "wm_unchanged": true,
+    "wm_failure_partition": true,
+    "wm_class": true,
+    "wm_interfaces": true,
+    "wm_metadata": true,
+    "wm_scope": true,
+    "authored_projection": true,
+    "authored_diagnostic": true
+  },
+  "checks_passed": 32,
+  "checks_total": 32,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
