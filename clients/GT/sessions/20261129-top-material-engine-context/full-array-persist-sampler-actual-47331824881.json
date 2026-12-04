@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SYNTHETIC_CHECKED_STALE_GUID_AND_ORIGINAL_NAME_FORMAT_REMAINS_OPEN",
+  "actual_run": 47331824881,
+  "actual_job": 145037121028,
+  "actual_head": "1dd8f58aca5f8f2a444a3f90ccd9c41015ee1679",
+  "artifact_id": 15838274576,
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "observed_from": "safe aggregate job log",
+  "cases": 6,
+  "native_byte_exact_cases": 6,
+  "strict_prior_guid_blocked": 2,
+  "checked_prior_guid_saved_reloaded_exact": 2,
+  "checked_prior_guid_sampler_all_7_exact": 2,
+  "fresh_cases_name_bit_lost_at_create": 2,
+  "checked_cases_name_bit_restored_after_create": 2,
+  "checked_prior_guid_and_fileid_exact": 2,
+  "checked_prior_primary_meta_id_exact": 2,
+  "checked_prior_observed_graphics_formats": [
+    101,
+    101
+  ],
+  "requested_graphics_formats": [
+    101,
+    100
+  ],
+  "exact_srgb_not_proven": true,
+  "source_free_controls": {
+    "run": 47331824925,
+    "job": 145037116954,
+    "passed": 35,
+    "conclusion": "success"
+  },
+  "original_source": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

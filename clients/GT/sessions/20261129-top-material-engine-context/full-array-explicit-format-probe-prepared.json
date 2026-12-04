@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SOURCE_FREE_EXPLICIT_GRAPHICS_FORMAT_PERSISTENCE_COMPARISON",
+  "prior_run": 47331824881,
+  "probe_blob": "a292293c17587989753b13d9d363a54276130259",
+  "case_count": 4,
+  "scope": "Use already-proven checked stale prior PNG GUID and restore name after CreateAsset in all four synthetic cases. Compare old TextureFormat.DXT5(bool linear) vs Unity 2021.3 GraphicsFormat-specific constructor (100 sRGB/101 UNorm), full mip chain with exact count, record active/project color space and actual enum at save/reload. Independently inspect each synthetic native saved binary with UnityPy 1.23.0 for serialized format, bytes, name and typed pathID. Original full export not repeated before color gate known. No live-resource collision accepted. Explicit format overload verified in Unity-Technologies/UnityCsReference 2021.3 Runtime/Export/Graphics/Texture.cs.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

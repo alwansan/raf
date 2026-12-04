@@ -36,7 +36,7 @@ jobs:
       - name: Verify source-free diagnostic and isolated project
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/SyntheticPersistProbe.cs)" = 1b02a7baa5f1872fe8340ea97b784ef05c36c1b7
+          test "$(git hash-object tools/gt_full_b46_native_arrays/SyntheticPersistProbe.cs)" = a292293c17587989753b13d9d363a54276130259
           test "$(git hash-object tools/gt_full_b46_native_arrays/MipImportValidation.cs)" = 5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           mkdir -p gt-array-persist-probe-project/Assets/Editor gt-array-persist-probe-project/Packages gt-array-persist-probe-project/ProjectSettings
@@ -138,7 +138,7 @@ jobs:
           '
           printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
-      - name: Run six source-free synthetic GUID and sampler cases
+      - name: Run four source-free legacy versus explicit graphics-format cases
         id: array_unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -168,30 +168,52 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" gt-array-persist-probe-project gt-mip-import-private
+          python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
           python3 - <<'PY'
           import json,os
+          import UnityPy
           from pathlib import Path
           p=Path("gt-mip-import-private")
           r=json.loads((p/"probe-result.json").read_text())
           assert r["runId"]==os.environ["GT_MIP_RUN_ID"] and r["unityVersion"]=="2021.3.45f2"
           assert r["phase"]=="complete" and r["guardVerified"] is True and r["cleanup"] is True
-          labels=["fresh_named","fresh_empty_name","strict_prior_named","strict_prior_empty_name","checked_prior_named","checked_prior_empty_name"]
+          labels=["legacy_linear_named","legacy_srgb_empty_name","explicit_linear_named","explicit_srgb_empty_name"]
           phases={"not_entered","fresh_paths","guid_before_create","sampler_setters","create_asset","save_assets","force_reserialize","save_reserialized","native_file_extent","native_meta_shape","copy_temp","delete_temp","guid_before_rebind","install_binary_meta","import_binary","load_binary","unload_reload","reload_bytes","copy_saved","complete"}
           counts=("nativeAttempts","nativeArrays","nativeByteExactMips","nativeByteExactBytes","savedArrays","reloadArrays","reloadGuidMatches","reloadFileIdMatches","reloadSamplerMatches","reloadByteExactMips","reloadByteExactBytes")
-          bools=("occupiedBeforePersist","occupiedBeforeRebind","tempAssetExists","tempMetaExists","tempSidecarExists","primaryIdMatches","oldGuidMapped","oldGuidLive","oldPathAbsent")
+          bools=("occupiedBeforePersist","occupiedBeforeRebind","tempAssetExists","tempMetaExists","tempSidecarExists","primaryIdMatches","oldGuidMapped","oldGuidLive","oldPathAbsent","explicitFormatConstructor")
           masks=("samplerAfterSetMask","samplerAfterCreateMask","samplerAfterReserializeMask","samplerAfterReloadMask")
-          formats=("formatAfterSet","formatAfterReload")
-          assert len(r["cases"])==6
+          formats=("formatAfterSet","formatAfterReload","requestedFormat","activeColorSpace","projectColorSpace")
+          assert len(r["cases"])==4
           rows=[]
           for i,item in enumerate(r["cases"]):
-              assert item["caseLabel"]==labels[i] and item["priorImportObserved"]==(i>=2)
+              assert item["caseLabel"]==labels[i] and item["priorImportObserved"] is True
               q=item["result"];assert q["persistPhase"] in phases
               assert q["persistException"] in ("",None,"invalid_operation","io","argument","other")
               assert all(type(q[k]) is bool for k in bools)
               assert all(type(q[k]) is int and 0<=q[k]<=(224 if k.endswith("Bytes") else 8 if k.endswith("Mips") else 1) for k in counts)
               assert all(type(q[k]) is int and 0<=q[k]<=127 for k in masks)
               assert all(type(q[k]) is int and 0<=q[k]<=65535 for k in formats)
-              rows.append(dict(case=labels[i],phase=q["persistPhase"],exception=q["persistException"],**{k:q[k] for k in counts+bools+masks+formats}))
+              want=101 if i%2==0 else 100
+              assert q["requestedFormat"]==want and q["explicitFormatConstructor"]==(i>=2)
+              independent=dict(binary_read=False,binary_format=None,binary_format_exact=False,binary_bytes_exact=False,binary_name_exact=False,binary_file_id_exact=False)
+              asset=p/"saved"/f"a{i}.asset"
+              if asset.is_file():
+                  try:
+                      assert not asset.is_symlink() and asset.stat().st_size<=128*1024*1024
+                      objects=[obj for obj in UnityPy.load(str(asset)).objects if obj.type.name=="Texture2DArray"]
+                      assert len(objects)==1
+                      obj=objects[0];tree=obj.read_typetree(check_read=False)
+                      fmt=tree.get("m_Format",tree.get("m_TextureFormat"))
+                      payload=tree.get("m_ImageData",tree.get("image data"))
+                      expected=bytes((j*17+i*31)&255 for j in range(224))
+                      assert type(fmt) is int and 0<=fmt<=65535
+                      independent.update(binary_read=True,binary_format=fmt,binary_format_exact=fmt==want,
+                          binary_bytes_exact=isinstance(payload,(bytes,bytearray,list,tuple)) and bytes(payload)==expected,
+                          binary_name_exact=tree.get("m_Name")==("Synthetic" if i%2==0 else ""),
+                          binary_file_id_exact=obj.path_id==18700000)
+                  except Exception:
+                      pass
+              rows.append(dict(case=labels[i],phase=q["persistPhase"],exception=q["persistException"],**{k:q[k] for k in counts+bools+masks+formats},**independent))
           out=dict(status="OBSERVED_SYNTHETIC_PERSISTENCE_PHASES",cases=rows,cleanup=True,original_source=False,production=False,device=False,XAPK=False)
           Path(os.environ["RUNNER_TEMP"],"gt-synthetic-persist-safe.json").write_text(json.dumps(out,indent=2)+"\n")
           print("GT_SYNTHETIC_ARRAY_PERSIST "+json.dumps(out,sort_keys=True))

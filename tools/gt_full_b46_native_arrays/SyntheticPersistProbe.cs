@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 
 public static class MipImportValidation
 {
@@ -27,7 +28,8 @@ public static class MipImportValidation
         public string persistPhase,persistException;
         public bool occupiedBeforePersist,occupiedBeforeRebind,tempAssetExists,tempMetaExists,tempSidecarExists;
         public int samplerAfterSetMask,samplerAfterCreateMask,samplerAfterReserializeMask,samplerAfterReloadMask;
-        public int formatAfterSet,formatAfterReload;
+        public int formatAfterSet,formatAfterReload,requestedFormat,activeColorSpace,projectColorSpace;
+        public bool explicitFormatConstructor;
         public bool primaryIdMatches;
         public bool oldGuidMapped,oldGuidLive,oldPathAbsent;
         public int importAttempts,importedArrays,guidMatches,fileIdMatches,dimensionMatches,mipCountMatches,
@@ -191,7 +193,7 @@ public static class MipImportValidation
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         }
     }
-    static void Native(Row row,Result r,bool permitTombstone,bool restoreName)
+    static void Native(Row row,Result r,bool permitTombstone,bool restoreName,bool explicitFormat)
     {
         r.nativeAttempts++;
         Texture2DArray arr=null;
@@ -205,7 +207,12 @@ public static class MipImportValidation
             // Original arrays are full mip chains. No generated mip data is accepted.
             int full=1;for(int d=Math.Max(row.width,row.height);d>1;d>>=1)full++;
             Need(row.mips==full);
-            arr=new Texture2DArray(row.width,row.height,row.depth,TextureFormat.DXT5,true,row.linear);
+            GraphicsFormat wanted=row.linear?GraphicsFormat.RGBA_DXT5_UNorm:GraphicsFormat.RGBA_DXT5_SRGB;
+            r.requestedFormat=(int)wanted;r.explicitFormatConstructor=explicitFormat;
+            r.activeColorSpace=(int)QualitySettings.activeColorSpace;r.projectColorSpace=(int)PlayerSettings.colorSpace;
+            arr=explicitFormat
+                ?new Texture2DArray(row.width,row.height,row.depth,wanted,TextureCreationFlags.MipChain,row.mips)
+                :new Texture2DArray(row.width,row.height,row.depth,TextureFormat.DXT5,true,row.linear);
             Need(arr.width==row.width&&arr.height==row.height&&arr.depth==row.depth&&arr.mipmapCount==row.mips);
             int cursor=0;
             for(int layer=0;layer<row.depth;layer++)
@@ -265,7 +272,7 @@ public static class MipImportValidation
     }
     public static void Run()
     {
-        var report=new ProbeReport{unityVersion=Application.unityVersion,phase="guard",cases=new ProbeCase[6]};
+        var report=new ProbeReport{unityVersion=Application.unityVersion,phase="guard",cases=new ProbeCase[4]};
         try
         {
             report.runId=Arg("-gtMipRunId");
@@ -273,12 +280,12 @@ public static class MipImportValidation
             Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==report.runId);
             report.guardVerified=true;report.phase="synthetic_observations";
             Directory.CreateDirectory(Path.Combine(Priv,"saved"));
-            for(int i=0;i<6;i++)
+            for(int i=0;i<4;i++)
             {
-                bool prior=i>=2,empty=(i%2)==1,permitTombstone=i>=4,restoreName=i>=2;
-                string prefix=i<2?"fresh_":i<4?"strict_prior_":"checked_prior_";
+                bool prior=true,empty=(i%2)==1,permitTombstone=true,restoreName=true,explicitFormat=i>=2;
+                string prefix=explicitFormat?"explicit_":"legacy_";
                 var result=new Result{phase="synthetic",persistPhase="not_entered"};
-                var item=new ProbeCase{caseLabel=prefix+(empty?"empty_name":"named"),result=result};
+                var item=new ProbeCase{caseLabel=prefix+(empty?"srgb_empty_name":"linear_named"),result=result};
                 report.cases[i]=item;
                 string guid=prior?FormerPngGuid(i):Guid.NewGuid().ToString("N");
                 item.priorImportObserved=prior;
@@ -287,7 +294,7 @@ public static class MipImportValidation
                 var raw=new byte[224];for(int j=0;j<raw.Length;j++)raw[j]=(byte)((j*17+i*31)&255);
                 string p=Path.Combine(Priv,"a"+i+".bc3");
                 File.WriteAllBytes(p,raw);row.rawBytes=raw.Length;row.rawSha=Hash(p);
-                Native(row,result,permitTombstone,restoreName);
+                Native(row,result,permitTombstone,restoreName,explicitFormat);
             }
             report.cleanup=!Directory.GetFiles(Application.dataPath,"*.asset",SearchOption.AllDirectories).Any()&&
                 !Directory.GetFiles(Application.dataPath,"*.asset.meta",SearchOption.AllDirectories).Any()&&
