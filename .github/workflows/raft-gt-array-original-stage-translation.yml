@@ -166,6 +166,9 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
           python3 -m py_compile tools/gt_full_b46_native_arrays/shader_translation.py
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/public_restore_retry.py)" = 2802d6cc9a2c215fc3246dd5d38c162610795d1c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-original-stage-translation-failure-47356529620.json)" = 6d2343d182dd5542929cbdfc5e5a318acf474059
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.public_restore_retry.Controls
       - name: Install official bounded CPU translation tools before source checkout
         run: |
           set -euo pipefail
@@ -195,13 +198,34 @@ jobs:
             --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
             --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
           python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
-          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
-            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
-            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
-            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
-            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
-              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
-            }
+          build_public_tool() {
+            timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+              -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+              -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+              --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+              > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1
+          }
+          if build_public_tool; then
+            echo 'GT_PUBLIC_TOOL_BUILD=first_attempt_success'
+          else
+            rc=$?
+            if ! python3 -B -m tools.gt_full_b46_native_arrays.public_restore_retry \
+              --log "$RUNNER_TEMP/b21-build-public-tool.log" --exit-code "$rc"; then
+              echo 'GT_PUBLIC_TOOL_BUILD=nonretryable_failure'
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"
+              exit "$rc"
+            fi
+            echo 'GT_PUBLIC_TOOL_BUILD=bounded_retry_same_pinned_dependencies'
+            sleep 20
+            if build_public_tool; then
+              echo 'GT_PUBLIC_TOOL_BUILD=second_attempt_success'
+            else
+              rc=$?
+              echo 'GT_PUBLIC_TOOL_BUILD=second_attempt_failed_no_more_retries'
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"
+              exit "$rc"
+            fi
+          fi
           dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
       - name: Check disk for full 7.53GB Raft source and actual AssetRipper export
         run: |
