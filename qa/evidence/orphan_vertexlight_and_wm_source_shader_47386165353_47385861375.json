@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "scope": "Independent aggregate cross-check and authored fixed-point stage-routing discriminator",
+  "gt": {
+    "run": 47386165353,
+    "job": 145226951861,
+    "artifact": {
+      "id": 15868171276,
+      "digest": "sha256:aad9dba7caab4448a6e634ebd2d83d96ce9332a3ff4aada1e553e5aeaf3006fd",
+      "bytes": 941
+    },
+    "observed": {
+      "XAPK": false,
+      "all_projected_candidates_verified": true,
+      "device": false,
+      "original_missing_fragment_program_recovered": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "original_stage_sharing_verified": false,
+      "phase": "complete",
+      "private_cleanup": true,
+      "production": false,
+      "projected_candidate_counts": {
+        "compiled_source_locations": 804,
+        "declared_locations_not_reflected": 0,
+        "declared_source_locations": 804,
+        "fragment_input_locations": 300,
+        "identical_vertex_parameter_projected_source_witnesses": 36,
+        "inverse_non_debug_binary_equal_stages": 144,
+        "location_permutation_verified_stages": 144,
+        "matched_original_fragment_input_locations": 300,
+        "projected_combined_source_different_from_paired": 36,
+        "projected_combined_source_equal_to_paired": 36,
+        "projected_original_fragment_pin_set_equal": 72,
+        "source_location_operands_verified": 804,
+        "stage_prefixed_source_pins": 804
+      },
+      "projected_candidate_states": {
+        "exact_binary_location_pair_verified": 72
+      },
+      "projected_vertex_identity_counts": {
+        "different_code_different_parameters": 36,
+        "equal_code_equal_parameters": 36
+      },
+      "raw_program_entries_by_stage": {
+        "0": 401,
+        "1": 473
+      },
+      "raw_table_counts": {
+        "multi_program_records": 0,
+        "records": 1332,
+        "referenced_entries": 874,
+        "shader_distinct_linked_programs": 602,
+        "shader_distinct_raw_programs": 602,
+        "shader_distinct_unlinked_fragment_programs": 0,
+        "shader_distinct_unlinked_vertex_programs": 0
+      },
+      "raw_unlinked_entries_by_stage": {},
+      "removed_public_engine_bit_counts": {
+        "VERTEXLIGHT_ON": 72
+      },
+      "same_export_rejoin": false,
+      "shader_projected_candidate_states": {
+        "all_projected_candidate_pairs_verified": 5
+      },
+      "source_scope": {
+        "paired_routes": 401,
+        "passes": 20,
+        "shaders": 5,
+        "unpaired_vertex": 72,
+        "weighted_slots": 28
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_ORIGINAL_ARRAY_ORPHAN_CANDIDATE_WITNESS",
+      "unity": false,
+      "weighted_slot_projected_candidate_states": {
+        "all_projected_candidate_pairs_verified": 28
+      }
+    },
+    "head": "c7abe6448450f4093060a2211ddf7358d0f11755",
+    "observer_blob": "ab7cce4c401a95f68d639597d293a20099b4ebad"
+  },
+  "wm": {
+    "run": 47385861375,
+    "job": 145225897992,
+    "artifact": {
+      "id": 15868206328,
+      "digest": "sha256:a1c816f12b69881c1150d3edc81ace346f9a27ad5003bf57f2cc552ae3b4df99",
+      "bytes": 1580
+    },
+    "observed": {
+      "D_admitted_source_graphs_by_material_count": 5,
+      "D_anonymous_per_material_candidate_populations": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          11,
+          11,
+          0,
+          11
+        ],
+        [
+          121,
+          121,
+          0,
+          121
+        ],
+        [
+          545,
+          545,
+          0,
+          545
+        ],
+        [
+          1094,
+          1094,
+          0,
+          1094
+        ]
+      ],
+      "D_source_candidate_census": {
+        "active_multi": 1,
+        "active_single": 1771,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      "D_source_distinct_mesh_links": 15,
+      "D_source_matching_scene_owners": 23,
+      "XAPK": false,
+      "additional_serialized_bytes": 819595355,
+      "additional_serialized_owners": 82,
+      "all_selected_serialized_owners_authenticated": true,
+      "android_runtime_draw_verified": false,
+      "android_shader_bundle_built": false,
+      "candidate_shader_unproved": 0,
+      "five_material_shader_groups": 4,
+      "game_runtime": false,
+      "matching_active_graph_populations": 1,
+      "mesh_high_nibble_dimension_rows": 10,
+      "mesh_index_triangles": 59531,
+      "mesh_ordered_slot_submesh_count_exact": 15,
+      "mesh_out_of_vertex_range_indices": 0,
+      "mesh_repeated_index_triangles": 0,
+      "mesh_stream_bytes_acquired": 0,
+      "mesh_stream_manifest_extents_valid": true,
+      "meshes_observed": 15,
+      "meshes_with_stream_reference": 10,
+      "offline_source_entrypoints_compiled": 66,
+      "original_payload_exported": false,
+      "original_source_orphan_vertex": 8,
+      "original_source_pairs": 33,
+      "original_source_programs": 58,
+      "phase": "complete",
+      "physical_phone": false,
+      "planned_resource_owners": 42,
+      "planned_scene_owners": 40,
+      "planned_serialized_bytes": 819595355,
+      "reused_original_owners": 0,
+      "same_export_identity_verified": false,
+      "source_candidate_four_passes_exact": true,
+      "source_candidate_private_only": true,
+      "source_engine_route_contract_exact": true,
+      "source_keyword_route_inventory": {
+        "source_exact_keyword_routes_by_pass": [
+          8,
+          13,
+          8,
+          4
+        ],
+        "source_keyword_universe_size_by_pass": [
+          5,
+          9,
+          3,
+          4
+        ],
+        "source_unmatched_vertex_keyword_sets_by_pass": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "source_used_flag_byte_population_across_passes": {
+          "0": 21
+        }
+      },
+      "source_layout_census": {
+        "original_authored_color_property_count": 0,
+        "original_authored_float_property_count": 2,
+        "original_authored_property_count": 16,
+        "original_authored_range_property_count": 5,
+        "original_authored_texture_property_count": 9,
+        "original_authored_vector_property_count": 0,
+        "original_property_hide_in_inspector_count": 2,
+        "original_property_toggle_count": 1,
+        "original_render_states_serialized": 4
+      },
+      "source_material_census": {
+        "materials": 1556,
+        "owner_unproved": 16
+      },
+      "source_owners_rehashed": true,
+      "source_parameter_records": {
+        "constant_buffer_bindings_from_variant": 226,
+        "constant_buffer_layouts_with_shared_members_table": 214,
+        "constant_buffer_named_32bit_lanes": 6881,
+        "constant_buffer_named_member_occurrences": 810,
+        "constant_buffer_named_struct_occurrences": 32,
+        "distinct_original_parameter_blobs": 46,
+        "named_constant_buffer_candidate_stages_vulkan11_valid": 74,
+        "named_constant_buffer_reflected_offsets_verified": 956,
+        "named_original_numeric_members_in_distinct_parameter_blobs": 323,
+        "named_original_resource_entries_in_distinct_parameter_blobs": 395,
+        "original_variant_stages_with_cb_bindings": 68,
+        "original_variant_stages_with_parameter_records": 74,
+        "original_variant_stages_with_textures": 29,
+        "original_vertex_fragment_varying_records_matched": 211,
+        "original_vertex_input_semantics_restored": 164,
+        "resource_rebound_stages_verified_spirv_identical_excluding_debug": 74,
+        "translated_constant_buffer_declarations_mapped": 350,
+        "translated_sampler_declarations_mapped_to_source_texture": 294,
+        "translated_texture_declarations_mapped_to_source_name": 302,
+        "vertex_variants_with_verified_mesh_inputs": 41,
+        "vulkan_vertex_fragment_locations_matched": 151
+      },
+      "source_pass_modes_exact": true,
+      "source_property_count": 16,
+      "source_shader_candidate_recovered": true,
+      "source_shader_owner_rehashed": true,
+      "source_translation_counts": {
+        "attempted": 58,
+        "hlsl_recovered": 58,
+        "roundtrip_vulkan11_valid": 58,
+        "vulkan11_valid": 58
+      },
+      "status": "OBSERVED_WM01_INDEPENDENT_SOURCE_SHADER_RECOVERY",
+      "topology_matching_groups": 1
+    },
+    "head": "33fcf44ed84137b185c2c912a2e472bf0f9a9b78",
+    "producer_blob": "a8a21c241e131c426b78f4e8df9e66ec80efed02"
+  },
+  "checks": {
+    "raw_stage_population": true,
+    "raw_inventory_closed": true,
+    "projected_scope": true,
+    "projected_identity": true,
+    "projected_interface": true,
+    "gt_limits": true,
+    "wm_receipt_exact": true,
+    "wm_programs": true,
+    "wm_parameters": true,
+    "wm_route_scope": true,
+    "wm_limits": true
+  },
+  "lighting_model": {
+    "barycentric_weights_over_four": [
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        4
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "base_vertex_scalar": [
+      8,
+      12,
+      16
+    ],
+    "vertex_light_contribution": [
+      4,
+      20,
+      32
+    ],
+    "alternate_light_contribution": [
+      28,
+      4,
+      16
+    ],
+    "reference_scaled_values": [
+      48,
+      128,
+      192,
+      104,
+      124,
+      140
+    ],
+    "results": {
+      "zero_light": {
+        "mismatch_samples": 6,
+        "values": [
+          32,
+          48,
+          64,
+          44,
+          48,
+          52
+        ]
+      },
+      "ignored_vertexlight": {
+        "mismatch_samples": 6,
+        "values": [
+          32,
+          48,
+          64,
+          44,
+          48,
+          52
+        ]
+      },
+      "wrong_light_binding": {
+        "mismatch_samples": 6,
+        "values": [
+          144,
+          64,
+          128,
+          120,
+          100,
+          116
+        ]
+      },
+      "wrong_fragment_consumption": {
+        "mismatch_samples": 6,
+        "values": [
+          40,
+          80,
+          112,
+          68,
+          78,
+          86
+        ]
+      },
+      "stage_sharing_correct": {
+        "mismatch_samples": 0,
+        "values": [
+          48,
+          128,
+          192,
+          104,
+          124,
+          140
+        ]
+      }
+    },
+    "zero_light_cannot_distinguish_keyword_state": true,
+    "scope": "Authored illustrative scalar varying only, not Unity's real lighting formula or actual GPU execution. Use nonzero asymmetric per-vertex light input and independently vary bound light slots; compare vertexlight enabled/disabled and deliberately wrong fragment discriminator, retaining original route identity. Identical interface and valid binaries do not prove engine selection."
+  },
+  "wm_bundle": {
+    "run": 47387594304,
+    "status_at_inspection": "in_progress",
+    "head": "4aaf046c05ef1570d781262a9ef78f809c1e56f7",
+    "observer_blob": "d9a915b476ad2077d6f2ab985f5d7103cdd0c905"
+  },
+  "artifact_zips_opened": false,
+  "actual_gpu_executed_by_lab": false
+}
