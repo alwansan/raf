@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+  "actual_run": 47319544642,
+  "actual_job": 144995168007,
+  "actual_head": "81ca6f2cfaf5fdc737d0b1cba15036018d75d9c0",
+  "artifact_id": 15832842879,
+  "artifact_digest": "sha256:8e39a819edeaed24882774b900d7eb3e0db63b5d8c6af42c10d5e5c36e946941",
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "controls_passed": 59,
+  "private_cleanup_success": true,
+  "correction": {
+    "XAPK": false,
+    "admitted_array_slots": 28,
+    "admitted_array_targets": 9,
+    "after": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {},
+      "invalid_slots": 0,
+      "invalid_target_reasons": {},
+      "invalid_typed_targets": 0,
+      "material_documents": 1536
+    },
+    "after_guard": "PASS",
+    "all_other_asset_bytes_unchanged": true,
+    "authenticated_array_bytes": 72702656,
+    "before": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {
+        "target_type_rejected": 28
+      },
+      "invalid_slots": 28,
+      "invalid_target_reasons": {
+        "target_type_rejected": 9
+      },
+      "invalid_typed_targets": 9,
+      "material_documents": 1536
+    },
+    "before_guard": "reference_target_not_verified_texture",
+    "changed_meta_files": 9,
+    "corrected_export_retained": true,
+    "device": false,
+    "exact_source_joined_slots": 28,
+    "exact_top_layers": 52,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "invalid_source_classes": {
+      "187": 9
+    },
+    "material_bytes_unchanged": true,
+    "mip_byte_extents": 572,
+    "new_invalid_targets": 0,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "removed_invalid_targets": 9,
+    "repair_slot_categories": {
+      "source_grid_repair_admitted": 28
+    },
+    "repair_target_categories": {
+      "source_grid_repair_admitted": 9
+    },
+    "retained_invalid_targets": 0,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_CORRECTION",
+    "strict_resolved_slots": 4553,
+    "unity": false
+  },
+  "observed": {
+    "XAPK": false,
+    "changed_meta_files": 9,
+    "device": false,
+    "external_resolved_slots": 4553,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "material_documents": 1536,
+    "original_graphics_files_verified": 134,
+    "original_identifiers_exported": false,
+    "original_managed_providers_verified": 151,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "retained_export_reverified": true,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+    "texture_slots": 10216,
+    "unity": false
+  },
+  "interpretation": "Actual full source export with 134 SHA-verified graphics files and 151 canonical managed providers. 41158 Asset files,1536 material documents,10216 slots,4553 external refs/3357 typed targets. All nine class187 arrays/28 refs repaired solely through source-proven grid metadata,52 exact top layers,572 mip byte extents,72702656 source bytes. Unmodified B46 PASS and independent full private handoff rehash PASS, zero invalid targets. Corrected export was disposable and deleted in cleanup, not a production installation or Unity/device proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
