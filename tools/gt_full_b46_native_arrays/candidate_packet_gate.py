@@ -69,11 +69,27 @@ def source_inventory(parsed,table,*,variants,linker):
     need(0<len(rows)<=MAX_ROWS,"source_stage_population")
     return rows,unique
 
+def permutation(meta):
+    return tuple(canonical(meta.get(k)) for k in ("m_ShaderHardwareTier","m_KeywordIndices","m_GlobalKeywordIndices","m_LocalKeywordIndices"))
+
+def source_pairs(source):
+    groups={}
+    for key,(meta,_,_) in source.items():
+        si,pi,stage,bucket,_=key
+        if stage not in (0,1):continue
+        g=(si,pi,bucket,permutation(json.loads(meta)))
+        groups.setdefault(g,{0:[],1:[]})[stage].append(key)
+    pairs=set()
+    for group in groups.values():
+        need(len(group[0])<=1 and len(group[1])<=1,"source_ambiguous_permutation")
+        if group[0] and group[1]:pairs.add((group[1][0],group[0][0]))
+    return pairs
+
 def packet_rows(packet):
     need(type(packet) is dict and type(packet.get("schema")) is int and packet["schema"]==1,"candidate_schema")
     pairs=packet.get("paired");orphans=packet.get("unpaired")
     need(type(pairs) is list and type(orphans) is list and 0<2*len(pairs)+len(orphans)<=MAX_ROWS,"candidate_row_budget")
-    out={}
+    out={};pair_locations=set()
     def add(parent,stage,row):
         need(type(parent) is dict and type(row) is dict,"candidate_row")
         key=location(parent.get("subshader"),parent.get("pass"),stage,row.get("player_bucket"),row.get("bucket_ordinal"))
@@ -82,13 +98,14 @@ def packet_rows(packet):
         ref=row.get("program_ref")
         need(type(ref) is str and re.fullmatch(r"program-[0-9]{3,5}",ref) is not None,"candidate_program_path")
         out[key]=(canonical(row["original_variant_metadata"]),canonical(row["original_D3D11_link"]),ref)
+        return key
     for p in pairs:
         need(type(p) is dict,"candidate_pair")
-        add(p,1,p.get("vs"));add(p,0,p.get("fs"))
+        pair_locations.add((add(p,1,p.get("vs")),add(p,0,p.get("fs"))))
     for p in orphans:
         need(type(p) is dict,"candidate_orphan")
         add(p,p.get("stage"),p.get("variant"))
-    return out
+    return out,pair_locations
 
 def read_code(root,ref):
     root=Path(root);folder=root/ref;path=folder/"source.dxbc"
@@ -104,8 +121,9 @@ def verify_packet(source_identity,candidate_identity,parsed,table,packet,root,*,
     need(type(packet) is dict and type(packet.get("original_shader_ParsedForm_full_private")) is dict
          and canonical(packet["original_shader_ParsedForm_full_private"])==canonical(parsed),"candidate_parsed_form_drift")
     source,codes=source_inventory(parsed,table,variants=variants,linker=linker)
-    candidate=packet_rows(packet)
+    candidate,pairs=packet_rows(packet)
     need(set(source)==set(candidate),"candidate_occurrence_population")
+    need(source_pairs(source)==pairs,"candidate_variant_pairing_drift")
     checked={};ref_identity={};total=0
     for key,(metadata,origin,ident) in source.items():
         cm,co,ref=candidate[key]
@@ -171,6 +189,16 @@ class Controls(unittest.TestCase):
     def test_duplicate_occurrence(self):
         self.packet["paired"].append(self.packet["paired"][0])
         with self.assertRaisesRegex(ValueError,"candidate_duplicate_occurrence"):self.check()
+    def test_pair_split(self):
+        p=self.packet["paired"].pop()
+        self.packet["unpaired"]=[{"subshader":0,"pass":0,"stage":s,"variant":p[f]} for s,f in ((1,"vs"),(0,"fs"))]
+        with self.assertRaisesRegex(ValueError,"candidate_variant_pairing_drift"):self.check()
+    def test_ambiguous_source_permutation(self):
+        self.parsed["m_SubShaders"][0]["m_Passes"][0]["progVertex"]["m_SubPrograms"].append(dict(self.meta))
+        self.packet["original_shader_ParsedForm_full_private"]=json.loads(json.dumps(self.parsed))
+        row=self.row(1);row["bucket_ordinal"]=1
+        self.packet["unpaired"]=[{"subshader":0,"pass":0,"stage":1,"variant":row}]
+        with self.assertRaisesRegex(ValueError,"source_ambiguous_permutation"):self.check()
     def test_path_escape(self):
         self.packet["paired"][0]["fs"]["program_ref"]="../program-000"
         with self.assertRaisesRegex(ValueError,"candidate_program_path"):self.check()
