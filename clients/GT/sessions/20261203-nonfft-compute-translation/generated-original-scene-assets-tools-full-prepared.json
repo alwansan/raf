@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ASSETS_TOOLS_FULL_ORIGINAL_SCENE",
+  "base_head": "a11927f4c16d655340f343df4880e8d1f5d42efe",
+  "prior_actual_run": 47264682859,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-consumption-gap-actual-47264682859.json",
+  "workflow": ".github/workflows/raft-gt-full-generated-scene-assets-tools-full.yml",
+  "workflow_blob": "ca5605ba37e6a627252e56506d9e384598321cd0",
+  "planned_repo_pins": 100,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 171,
+  "scope": "Use actual exact AssetsTools field order, narrow documented dollar label for independently resolved direct original ComputeShader declaration only, exact signed child widths/levels/flags and both full reader+writer+target checks. Compare missing-field type/position and remaining schema without revealing names. No guessed tail padding or prefix admission; no production/device claims.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

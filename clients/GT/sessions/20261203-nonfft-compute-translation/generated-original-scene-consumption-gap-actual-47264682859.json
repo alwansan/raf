@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_GENERATED_SCENE_GAP_FOUR_BYTES_AND_ONE_FIELD",
+  "actual_run": 47264682859,
+  "actual_job": 144812306602,
+  "actual_head": "f10a0e4f50cd8cad325a2244a35fb034cdef64b0",
+  "plan_run": 47264682768,
+  "runner_run": 47264682757,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "repo_pins_verified": 96,
+  "upstream_pins_verified": 9,
+  "control_invocations_passed": 161,
+  "observed": {
+    "XAPK": false,
+    "consumer_scenes": 3,
+    "declared_direct_compute_typeref_candidates": 9,
+    "declared_field_name_counts": [
+      0,
+      0,
+      9
+    ],
+    "declared_field_type_verified": false,
+    "declared_managed_field_type_verified": false,
+    "destination_categories": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device": false,
+    "diagnostic_distinct_exact_script_metadata": 1,
+    "diagnostic_only": true,
+    "diagnostic_original_monoscript_bytes_authenticated": true,
+    "diagnostic_original_monoscript_metadata_rows": 9,
+    "diagnostic_source_auth_categories": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "diagnostic_source_providers_rehashed": 1,
+    "dispatch_executed": false,
+    "distinct_diagnostic_sources": 1,
+    "distinct_exact_script_sources": 0,
+    "distinct_script_pointers": 1,
+    "engine_type_resolution_categories": [
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "engine_type_resolution_only": true,
+    "exact_export_script_path_matches_source_metadata": true,
+    "exact_source_declared_compute_type_rows": 9,
+    "field_shape_counts": [
+      9,
+      0,
+      0
+    ],
+    "full_dependency_closure": false,
+    "full_export_editor_import_verified": false,
+    "full_export_unchanged": true,
+    "gap_builtin_header_exact_prefix_rows": 9,
+    "gap_consumed_size_histogram": [
+      [
+        1660,
+        1
+      ],
+      [
+        1672,
+        4
+      ],
+      [
+        1696,
+        1
+      ],
+      [
+        1720,
+        1
+      ],
+      [
+        1768,
+        1
+      ],
+      [
+        1804,
+        1
+      ]
+    ],
+    "gap_diagnostic_only": true,
+    "gap_embedded_typetree_present_rows": 0,
+    "gap_export_only_key_count_histogram": [
+      [
+        1,
+        9
+      ]
+    ],
+    "gap_full_roundtrip_admitted_rows": 0,
+    "gap_generated_backend_key_order_equal_rows": 0,
+    "gap_generated_backend_normalized_layout_equal_rows": 0,
+    "gap_generated_header_match_rows": 9,
+    "gap_generated_only_key_count_histogram": [
+      [
+        0,
+        9
+      ]
+    ],
+    "gap_generated_prefix_byte_equal_rows": 9,
+    "gap_header_size_histogram": [
+      [
+        32,
+        9
+      ]
+    ],
+    "gap_managed_providers_rehashed": 151,
+    "gap_native_bounded_same_count_rows": 9,
+    "gap_prefix_named_target_observed_rows": 9,
+    "gap_raw_size_histogram": [
+      [
+        1664,
+        1
+      ],
+      [
+        1676,
+        4
+      ],
+      [
+        1700,
+        1
+      ],
+      [
+        1724,
+        1
+      ],
+      [
+        1772,
+        1
+      ],
+      [
+        1808,
+        1
+      ]
+    ],
+    "gap_remaining_size_histogram": [
+      [
+        4,
+        9
+      ]
+    ],
+    "gap_scene_providers_rehashed": 3,
+    "gap_studio_export_key_categories": [
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    "gap_tools_export_key_categories": [
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap_version_groups": 1,
+    "gap_zero_tail_rows": 9,
+    "managed_assembly_identity_matches": true,
+    "managed_join_category": "unique_typedef_census",
+    "managed_provider_manifest_authenticated": true,
+    "meta_files_scanned": 18368,
+    "nonexportable_detail_counts": [
+      0,
+      0,
+      9
+    ],
+    "original_assembly_rehash_verified": true,
+    "original_consumer_exact_named_pointer_rows": 0,
+    "original_consumer_join_categories": [
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "original_consumer_named_field_categories": [
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    "original_consumer_object_missing_or_invalid": 0,
+    "original_consumer_providers_rehashed": 3,
+    "original_consumer_script_header_categories": [
+      0,
+      0,
+      9
+    ],
+    "original_consumer_source_scope_only": true,
+    "original_exact_typedef_count": 1,
+    "original_managed_providers_rehashed": 2,
+    "original_monoscript_bytes_authenticated": false,
+    "original_resource_bindings_verified": false,
+    "original_runtime_binding_verified": false,
+    "original_runtime_indices_verified": false,
+    "original_scene_trace_rows": 64643,
+    "original_script_identity_verified": false,
+    "production": false,
+    "project_files": 41177,
+    "public_instance_serializable_shape_rows": 9,
+    "reference_rows": 9,
+    "runtime_binding_verified": false,
+    "scene_files_examined": 40,
+    "script_trace_categories": [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    "script_trace_rows": 3844,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_GENERATED_ORIGINAL_SCENE_CONSUMPTION_GAP",
+    "target_meta_candidates": 1,
+    "unique_managed_plugin_candidate": false,
+    "unique_source_script_candidate": true,
+    "unity": false
+  },
+  "artifact_id": 15808642211,
+  "independent_verifier_passed": true,
+  "private_cleanup_commands_succeeded": true,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
