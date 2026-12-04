@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_AGGREGATE_RECONCILIATION",
+  "checks": {
+    "heads_and_success": true,
+    "artifacts": true,
+    "controls": true,
+    "array_stage": true,
+    "array_import": true,
+    "array_bytes": true,
+    "array_integrity": true,
+    "array_scope": true,
+    "texture_counts": true,
+    "texture_mips": true,
+    "texture_bytes": true,
+    "format_partition": true,
+    "semantic_partition": true,
+    "pixel_counts": true,
+    "texture_integrity": true,
+    "texture_scope": true
+  },
+  "results": [
+    {
+      "run": 47315386561,
+      "job": 144980977194,
+      "head": "8b210115862086b586d76fffcd6219fe030d5204",
+      "marker": "GT_B46_ARRAY_EDITOR",
+      "head_verified": true,
+      "conclusion": "success",
+      "successful_steps": 27,
+      "tests": 59,
+      "aggregates": [
+        {
+          "XAPK": false,
+          "arrays": 5,
+          "device": false,
+          "export_rollback": true,
+          "gpu_pixel_parity_verified": false,
+          "material_runtime_binding_verified": false,
+          "native_persistent_asset_verified": false,
+          "original_identifiers_exported": false,
+          "original_payload_bytes": 41943840,
+          "original_payload_exported": false,
+          "phase": "complete",
+          "production": false,
+          "source_layers": 30,
+          "source_materials_unchanged": true,
+          "source_mip_extents": 330,
+          "source_unchanged": true,
+          "status": "PASS_B46_ARRAY_EDITOR_STAGE",
+          "strict_B46_replayed": true,
+          "unity": false
+        },
+        {
+          "XAPK": false,
+          "device": false,
+          "dimensionMatches": 5,
+          "fileIdMatches": 5,
+          "gpu_pixel_parity_verified": false,
+          "guard_verified": true,
+          "guidMatches": 5,
+          "importAttempts": 5,
+          "importedArrays": 5,
+          "imported_all_exact_identity_and_geometry": true,
+          "importerArrayShapeMatches": 5,
+          "importerGridMatches": 5,
+          "material_runtime_binding_verified": false,
+          "mipCountMatches": 5,
+          "nativeArrays": 5,
+          "nativeAttempts": 5,
+          "nativeByteExactBytes": 41943840,
+          "nativeByteExactMips": 330,
+          "native_all_source_mip_bytes_exact": true,
+          "native_persistent_asset_verified": false,
+          "original_identifiers_exported": false,
+          "original_payload_exported": false,
+          "phase": "complete",
+          "private_assets_removed": true,
+          "private_inputs_unchanged": true,
+          "production": false,
+          "source_unchanged": true,
+          "status": "OBSERVED_B46_ARRAY_EDITOR",
+          "unity": true
+        }
+      ],
+      "artifact": {
+        "id": 15830249124,
+        "bytes": 2662,
+        "digest": "sha256:777e4a3288a26cc5d663d755b1f70aee528b9e0850062a0dfb9ab91e7ece5eb1",
+        "upload_match": true,
+        "zip_opened": false
+      }
+    },
+    {
+      "run": 47316656618,
+      "job": 144985333276,
+      "head": "3d3f6d861f9df2dfe50b1dd815cb597476c135d6",
+      "marker": "GT_B46_RESTORED_TEXTURE_PIXELS",
+      "head_verified": true,
+      "conclusion": "success",
+      "successful_steps": 23,
+      "tests": 62,
+      "aggregates": [
+        {
+          "XAPK": false,
+          "all_export_top_mips_semantically_exact": true,
+          "all_source_mip_chains_decoded": true,
+          "batch_count": 9,
+          "declared_mip_levels": 3018,
+          "device": false,
+          "exact_source_slots": 559,
+          "export_lower_mip_pixel_parity_verified": false,
+          "export_unchanged": true,
+          "format_classifications": {
+            "10_raw_rgba_exact": 172,
+            "12_declared_dxt5nm_exact": 53,
+            "12_raw_rgba_exact": 58
+          },
+          "format_counts": {
+            "10": 172,
+            "12": 111
+          },
+          "metrics": {
+            "all_source_transparency_lost": 53,
+            "authenticated_batches": 9,
+            "authenticated_payload_bytes": 258244320,
+            "authenticated_payloads": 283,
+            "decoded_mip_levels": 3018,
+            "pixel_coordinates": 291377152,
+            "provider_bytes_hashed": 3492488592,
+            "raw_alpha_mismatch": 64601992,
+            "raw_rgb_mismatch": 64618496
+          },
+          "native_mip_install_verified": false,
+          "original_identifiers_exported": false,
+          "original_payload_exported": false,
+          "phase": "complete",
+          "planned_source_bytes": 258244320,
+          "production": false,
+          "source_chain_classifications": {
+            "decoded": 283
+          },
+          "source_linked_texture2d_targets": 283,
+          "source_unchanged": true,
+          "status": "OBSERVED_B46_RESTORED_TEXTURE_PIXELS",
+          "top_mip_consumer_slot_classifications": {
+            "declared_dxt5nm_exact": 146,
+            "raw_rgba_exact": 413
+          },
+          "top_mip_target_classifications": {
+            "declared_dxt5nm_exact": 53,
+            "raw_rgba_exact": 230
+          },
+          "unity": false
+        }
+      ],
+      "artifact": {
+        "id": 15832190941,
+        "bytes": 2440,
+        "digest": "sha256:ec35faaa071ce7b200480b8c349e1d220e091aa8d2136820810925f9206d9f2b",
+        "upload_match": true,
+        "zip_opened": false
+      }
+    }
+  ],
+  "source_review": {
+    "array_editor_blob": "d2f6570e78e388564b11330466e934df1628c170",
+    "texture_audit_blob": "87ec8dd6e0c905134376bdd6af24552c15cee16b",
+    "semantic_observation_blob": "846b6f451142b2ca912271a5d8705a436aa9593c",
+    "normalmap_transform_blob": "ada9e63cf75c989f72ffe847ac993973e9cdd0fc",
+    "interpretation": "Unity import tests actual PNG importer identity, grid, dimensions and mip count separately from in-memory native BC3 readback; does not compare generated importer lower mips to source. All source BC chains decode; exported top mip comparison admits raw RGBA or only source-declared Gamma DXT5nm unpack, which moves original alpha to red, preserves green, reconstructs blue and moves original red to alpha. Raw alpha loss metrics are not semantic failure or proof of GPU alpha equivalence. No native install, original shader sampling or game result."
+  },
+  "arithmetic_controls": {
+    "commit": "4a440860803fd4f41114af3ef411cd8c3a1f0a39",
+    "path": "qa/check_b46_dxt5nm_bc3_arithmetic.mjs",
+    "blob": "2933928754ebab2ed22427ba3e4ec608a487fbfb",
+    "execution": "Independent authored JS arithmetic oracle on transcribed Python/C# formulae; not actual Python/C# or original assets",
+    "normal": {
+      "z_pairs_exact": 65536,
+      "clamped_pairs": 14496,
+      "z_min": 127,
+      "z_max": 254,
+      "authored_channel_cases": 5,
+      "authored_channel_cases_exact": 5
+    },
+    "bc3": {
+      "authored_chains": 1089,
+      "authored_mip_extents_exact": 10043
+    }
+  },
+  "wm": {
+    "head": "73b49346873c123f996c613447ef17fbfa17e5e1",
+    "control_run": 47316670004,
+    "control_job": 144985376852,
+    "control_test_counts": [
+      41
+    ],
+    "run": 47316669921,
+    "job": 144985378533,
+    "status": "in_progress",
+    "conclusion": null,
+    "successful_steps": 19,
+    "active": [
+      "Select five exact graphs including one verified large mesh provider within unchanged D source budget"
+    ],
+    "original_new_geometry_result_verified": false
+  },
+  "limits": {
+    "source_bytes_independently_recomputed": false,
+    "actual_gpu_pixels_for_cohorts_verified": false,
+    "native_persistent_install_verified": false,
+    "exported_lower_mip_pixel_parity_verified": false,
+    "game_repair_verified": false,
+    "production_changes": false,
+    "native_arm64_deferred": true,
+    "XAPK": false
+  }
+}
