@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FLAGGED_VULKAN_DRAW_AND_EXACT_STAGE_GUARD_AUDIT",
+  "scope": "lab receipt/log/source review and independent authored models; no new lab GPU execution",
+  "sources": [
+    {
+      "run": 47439207743,
+      "job": 145412176242,
+      "head": "a5492b7c69fb73bee6ff46f3e1482f9ef895c2fa",
+      "artifact": {
+        "id": 15896821263,
+        "digest": "sha256:4c4a0f12e16572652b93ffe46de6735603589a347966bc36cea8d1006288857d",
+        "size": 2146
+      },
+      "tests": 85,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47438694200,
+      "job": 145410446405,
+      "head": "5fd60a73b58fb3186f483936cd67b4ad4c60c075",
+      "artifact": {
+        "id": 15896880920,
+        "digest": "sha256:90e355548fc32b2ba1efebeaf1556363b3ec10b52850cead90d7c6d6d0ed4165",
+        "size": 4522
+      },
+      "tests": 118,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-draw-actual-47439207743.json",
+      "blob": "4ca0a0a6a98d7410a94a57517a3941eaa6a5e0d4"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47438694200.json",
+      "blob": "719316e5a9d17bbc86f89c16b88018f027556ecf"
+    },
+    {
+      "ref": "qa/android-emulator",
+      "path": "qa/evidence/flagged_payload_coordinate_class_47437357691_47437061216.json",
+      "blob": "5162b75fe3c2e330aa2b8fe486c9f7c89cca45aa"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "a5492b7c69fb73bee6ff46f3e1482f9ef895c2fa",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedOriginalMaterialDraw.cs",
+      "blob": "4de3a13150ddc9abde9f05c5bc3eab4bdafaea4d"
+    },
+    {
+      "ref": "a5492b7c69fb73bee6ff46f3e1482f9ef895c2fa",
+      "path": "tools/gt_full_b46_native_arrays/flagged_material_draw_audit.py",
+      "blob": "6393fde04c766f780c9e962d995808fd99976ce4"
+    },
+    {
+      "ref": "5fd60a73b58fb3186f483936cd67b4ad4c60c075",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_stage_guard.py",
+      "blob": "e5ac45d078030ce5f27aa5e3a96c2e73cbecbd93"
+    }
+  ],
+  "gt": {
+    "observed": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_draws_complete": true,
+      "all_supported_material_bindings_exact": true,
+      "case_count": 16,
+      "case_counts": {
+        "chromatic_contribution": 16,
+        "draw_complete": 16,
+        "geometry_control": 16,
+        "material_exact": 16,
+        "mesh_exact": 16,
+        "repeat_exact": 16,
+        "rgb_contribution": 16
+      },
+      "case_phase_counts": {
+        "complete": 16
+      },
+      "child_success": true,
+      "compiler_error_counts": {},
+      "complete_original_material_restored": false,
+      "device": false,
+      "environment_verified": true,
+      "mip_extents": 566,
+      "original_engine_keyword_route_verified": false,
+      "original_game_pixel_parity_verified": false,
+      "original_payload_exported": false,
+      "original_scene_lighting_verified": false,
+      "production": false,
+      "result_present": true,
+      "shared_texture_readback_exact": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "status": "OBSERVED_FLAGGED_ORIGINAL_MATERIAL_DRAW",
+      "texture_bytes": 128102208,
+      "texture_count": 49,
+      "totals": {
+        "chromaticChangedPixels": 79805,
+        "colorMatches": 80,
+        "floatMatches": 384,
+        "nonfiniteChannels": 0,
+        "rgbChangedPixels": 79905,
+        "skippedSavedRows": 388,
+        "slotMatches": 96,
+        "sourceDrawCalls": 288
+      },
+      "wrapper_entered": true
+    },
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "material_draw_candidate_states": {
+        "candidate_with_skipped_saved_rows": 16,
+        "diagnostic_draw_input_candidate": 16
+      },
+      "native_texture_config_states": {
+        "native_draw_config_supported": 49
+      },
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "production": false,
+      "provider_count": 1,
+      "shared_exact_source_pair": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "source_interface_locations": 9,
+      "source_unchanged": true,
+      "status": "STAGED_FLAGGED_ORIGINAL_MATERIAL_VULKAN_DRAW",
+      "verified_payload_counts": {
+        "array_textures": 1,
+        "empty_saved_keyword_materials": 16,
+        "exact_source_program_pair": 16,
+        "material_projection_supported": 16,
+        "materials": 16,
+        "materials_with_skipped_saved_rows": 16,
+        "mesh_index_bytes": 89406,
+        "mesh_vertex_bytes": 443268,
+        "meshes": 16,
+        "saved_color_vector_rows": 80,
+        "saved_float_rows": 384,
+        "saved_texture_rows": 96,
+        "skipped_saved_rows": 388,
+        "texture_bytes": 128102208,
+        "texture_mip_extents": 566,
+        "texture_payloads_with_native_draw_config": 49,
+        "textures": 49
+      }
+    },
+    "derived": {
+      "views": 96,
+      "frames": 576,
+      "source_draw_calls": 288,
+      "source_only_frame_pairs": 192,
+      "source_plus_depth_witness_frames": 96,
+      "reference_pixel_positions": 884736,
+      "projected_properties": 560,
+      "skipped_properties": 388
+    },
+    "interpretation": "Actual software Vulkan StandaloneLinux64 Unity Editor single-pass draws, not Android/game. 16 class representatives, 49 textures exact CPU-accessible GetPixelData readback after Apply and sampler properties; MeshData CPU exact, not GPU buffer readback. Material getters within 1e-5, exact texture object references; not descriptor-level runtime proof. Six synthetic orthographic views each, source draws in modes2/3/5 (mode5 includes depth witness), 576 camera frames total; count79905 RGB changes versus colored clear frame and79805 source-chromatic changed pixels across96 source views. Repeat tolerance1e-5, not bitwise. Independent authored counterexamples: chromatic changed metric can accept constant colored output or unchanged spread, separate geometry and source pixel counts do not prove spatial overlap, depth witness not part of aggregate admission. No individual texture causal intervention or original image baseline; recommend per-slot distinct-resource intervention and spatial overlap/depth controls before claiming texture contribution. 388 skipped rows classified, not proof unused; producer next metadata census."
+  },
+  "wm": {
+    "stage_guard_rows": [
+      {
+        "applied": true,
+        "attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "mode": "bodies_and_fragment_resources",
+        "offline_binary_identity": true,
+        "ordinal": 2,
+        "vertex_image_instruction_count": 0,
+        "vertex_image_opcodes": {},
+        "vertex_reflected_image_sampler_count": 0
+      },
+      {
+        "applied": true,
+        "attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "mode": "bodies_and_fragment_resources",
+        "offline_binary_identity": true,
+        "ordinal": 6,
+        "vertex_image_instruction_count": 0,
+        "vertex_image_opcodes": {},
+        "vertex_reflected_image_sampler_count": 0
+      }
+    ],
+    "compiled_passes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "failed_passes": [
+      2,
+      6
+    ],
+    "interpretation": "Original independent compiled VS reflected image/sampler and image opcode census zero in both failed samples, guarded candidate both normalized SPIR-V stages byte-identical, fragment-only declarations4/2 guarded. Actual Unity same rejection despite guard; do not infer exact failing compiler instruction or actual Unity preprocessor stage behavior from independent compiler. Next one-original-stage diagnostic four lanes, retained stage exact independent binary, stub stage not visual parity; distinguish baseline, retained-stage compile and module identity."
+  },
+  "authored_controls": {
+    "pixel_model": {
+      "cases": 15625,
+      "matches": 15625,
+      "chromatic_changed_same_spread": 2112
+    },
+    "chromatic_boundary": {
+      "background": [
+        0.125,
+        0.25,
+        0.375
+      ],
+      "source": [
+        0.25,
+        0.375,
+        0.5
+      ],
+      "rgb_changed": true,
+      "chromatic_changed": true,
+      "background_spread": 0.25,
+      "source_spread": 0.25,
+      "interpretation": "constant chromatic shader output or brightness change passes; does not identify texture contribution"
+    },
+    "spatial_boundary": {
+      "geometry_pixels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source_pixels": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "overlap": 0,
+      "threshold_passes": true
+    }
+  },
+  "checks": {
+    "gt_inventory": true,
+    "gt_stage": true,
+    "gt_actual": true,
+    "gt_prior_payload": true,
+    "gt_shared_pair": true,
+    "gt_environment": true,
+    "gt_texture": true,
+    "gt_case_counts": true,
+    "gt_draw_counts": true,
+    "gt_properties": true,
+    "gt_scope": true,
+    "wm_stage": true,
+    "wm_actual": true,
+    "wm_artifact": true,
+    "wm_guard_scope": true,
+    "wm_original_vertex_image_census": true,
+    "wm_binary_identity": true,
+    "wm_failure": true,
+    "wm_retained_success": true,
+    "wm_scope": true,
+    "authored_pixel_model": true,
+    "authored_chromatic_boundary": true,
+    "authored_spatial_boundary": true
+  },
+  "checks_passed": 33,
+  "checks_total": 33,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
