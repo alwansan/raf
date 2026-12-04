@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_HIGH_DIMENSION_CHANNEL_AND_COMBINED_INTERFACE_AUDIT",
+  "scope": "qa/android-emulator; read-only producer logs and source; executed authored JS models only, no new lab GPU run",
+  "sources": [
+    {
+      "run": 47424312825,
+      "job": 145360709312,
+      "head": "c9905c02976cde54253a0c067dafe45bbfadc231",
+      "artifact": {
+        "id": 15890342412,
+        "digest": "sha256:adaaf16f4142c8a5d029808a1069d15d8f8a1ccced7e2e6752b745ab8aadf13d",
+        "size": 1362
+      },
+      "tests": 72,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47424167303,
+      "job": 145360228284,
+      "head": "4a2c3f6e143378946cf896e282382bd0c0de3016",
+      "artifact": {
+        "id": 15888443921,
+        "digest": "sha256:58c15d03b1092cd7acef076d515dd2096da8f8d8cbcc6daa14b5101c6d229790",
+        "size": 3237
+      },
+      "tests": 76,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "repo": "alwansan/raf",
+      "ref": "c9905c02976cde54253a0c067dafe45bbfadc231",
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "381ccadd73bb9073f727f47b0bfc9be0ea848147"
+    },
+    {
+      "repo": "K0lb3/UnityPy",
+      "ref": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+      "path": "UnityPy/helpers/MeshHelper.py",
+      "blob": "4f55c45ac11a0bde381d9c14aedc97d3fc3c19da"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "4a2c3f6e143378946cf896e282382bd0c0de3016",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_pair_compose.py",
+      "blob": "a90c4cc29c592ea229f9ee692b31ccda366d8325"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_pinned_varyings.py",
+      "blob": "b85aa0e301761e7f62ec4d6d06091c30a8f1c015"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "54db5a0707fcd01ce3ab43097b1983e4f4e98969",
+      "path": "clients/WHITE_MESH/actual-47424167303.json",
+      "blob": "a0b7d21ec8ea215640a38561b8fd67a3bf16a49c"
+    }
+  ],
+  "gt": {
+    "inventory": {
+      "XAPK": false,
+      "channel_admission_relaxed": false,
+      "channel_rejection_categories": {
+        "dimension_high_bits_valid_low_nibble": 130,
+        "only_high_dimension_bits": 130
+      },
+      "channel_rejection_meshes": 130,
+      "descriptor_counts": {
+        "materials_descriptor_eligible": 19,
+        "remaining_meshes": 130,
+        "strict_meshes": 50,
+        "texture_descriptor_eligible": 58
+      },
+      "device": false,
+      "eligible_pairs": 51,
+      "expanded_failure_reasons": {
+        "expanded_channel": 130
+      },
+      "helper_masked_stream_matches": 130,
+      "helper_masked_stream_mismatches": 0,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "prior_draw_array_rgb_response": false,
+      "prior_draw_array_texture_index": 3,
+      "production": false,
+      "provider_bytes": 0,
+      "provider_count": 0,
+      "selected_exact_diagnostic_routes": 0,
+      "selected_materials": 0,
+      "selected_meshes": 0,
+      "selected_payload_bytes": 0,
+      "selected_shader_groups": 0,
+      "selected_textures": 0,
+      "shader_groups": [
+        {
+          "direct_renderer_slot_evidence": {
+            "direct_slots": 866,
+            "mesh_renderer_slots": 866,
+            "null_or_unresolved_mesh_slots": 41,
+            "typed_mesh_slots": 825
+          },
+          "direct_renderer_slots": 866,
+          "eligible_pairs": 51,
+          "expanded_meshes": 0,
+          "group": 0,
+          "materials": 20,
+          "prior_draw_group": true,
+          "remaining_mesh_reasons": {
+            "expanded_channel": 130
+          },
+          "selected": false,
+          "strict_meshes": 50,
+          "typed_materials": 19,
+          "typed_meshes": 180,
+          "typed_renderer_slots": 825
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 1,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 2,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 3,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "direct_renderer_slot_evidence": {},
+          "direct_renderer_slots": 0,
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 4,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        }
+      ],
+      "shader_groups_with_eligible_pairs": 1,
+      "source_mesh_material_pairs": 181,
+      "source_texture_targets": 58,
+      "source_unchanged": true,
+      "status": "INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",
+      "stream_layout_runtime_verified": false,
+      "strict_failure_reasons": {
+        "mesh_channels": 130
+      }
+    },
+    "finalize": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "production": false,
+      "provider_count": 0,
+      "selected_complete_payload_groups": 0,
+      "selected_shader_groups": 0,
+      "source_unchanged": true,
+      "status": "OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+      "verified_payload_counts": {}
+    },
+    "interpretation": "All130 initial channel rejections specifically caused by high dimension bits with low nibble1-4. Raw vs masked installed MeshHandler layout comparison matches130/130; helper implementation inherently applies low nibble for stride, so this is not an independent proof of high-bit semantics, contiguous source attributes, byte extents, no bones, GPU upload or actual rendering. All866 direct slots belong to prior group0 including41 serialized null mesh pointers. No other group has direct observed slot. New candidates0; no providers or payloads acquired."
+  },
+  "wm": {
+    "pair_summary": {
+      "accepted": 524,
+      "combined_hlsl": 524,
+      "combined_pair_varying_locations_compatible": 398,
+      "fragment_compiled": 524,
+      "fragment_io_locations_exact": 12,
+      "fragment_resource_names_types_exact": 524,
+      "fragment_valid": 524,
+      "merged_layouts": 524,
+      "observed": 524,
+      "vertex_compiled": 524,
+      "vertex_io_locations_exact": 8,
+      "vertex_resource_names_types_exact": 524,
+      "vertex_valid": 524
+    },
+    "per_pass": [
+      {
+        "pass_ordinal": 0,
+        "total": 80,
+        "compatible": 70,
+        "incompatible": 10,
+        "vs_whole_io_exact": 0,
+        "fs_whole_io_exact": 0
+      },
+      {
+        "pass_ordinal": 1,
+        "total": 156,
+        "compatible": 144,
+        "incompatible": 12,
+        "vs_whole_io_exact": 0,
+        "fs_whole_io_exact": 0
+      },
+      {
+        "pass_ordinal": 2,
+        "total": 32,
+        "compatible": 20,
+        "incompatible": 12,
+        "vs_whole_io_exact": 4,
+        "fs_whole_io_exact": 8
+      },
+      {
+        "pass_ordinal": 3,
+        "total": 80,
+        "compatible": 0,
+        "incompatible": 80,
+        "vs_whole_io_exact": 0,
+        "fs_whole_io_exact": 0
+      },
+      {
+        "pass_ordinal": 4,
+        "total": 40,
+        "compatible": 40,
+        "incompatible": 0,
+        "vs_whole_io_exact": 0,
+        "fs_whole_io_exact": 0
+      },
+      {
+        "pass_ordinal": 5,
+        "total": 120,
+        "compatible": 108,
+        "incompatible": 12,
+        "vs_whole_io_exact": 0,
+        "fs_whole_io_exact": 0
+      },
+      {
+        "pass_ordinal": 6,
+        "total": 16,
+        "compatible": 16,
+        "incompatible": 0,
+        "vs_whole_io_exact": 4,
+        "fs_whole_io_exact": 4
+      }
+    ],
+    "compatible_fraction": 0.7595419847328244,
+    "incompatible_fraction": 0.24045801526717558,
+    "whole_stage_io_exact_vs": 8,
+    "whole_stage_io_exact_fs": 12,
+    "fog_lexical_absent_occurrences_by_symbol": {
+      "unity_FogColor": 1435,
+      "unity_FogParams": 1435,
+      "unity_FogStart": 1435,
+      "unity_FogEnd": 1435,
+      "unity_FogDensity": 1435
+    },
+    "interpretation": "524 combined pairs compile/validate and resource name/type shape matches; binding ordinal/CB numeric parity and runtime not proved. 126 mismatched interstage location/type maps,80 in zero-based pass3. Type-location compatibility alone is weaker than original interface parity and cannot prove semantic identity if same-type varyings swap. Lexical absence of five fixed fog symbols in 1435 bound stage occurrences is not proof of no fog effect. Next explicit vk::location discriminator is Vulkan-only offline, not a Unity production syntax admission; job47425740417 in progress at last check."
+  },
+  "authored_controls": {
+    "method": "Executed JS mirrors of pinned helper stream calculation and aggregate location/type predicates. No private source values, actual installed package execution or GPU execution in this lab turn.",
+    "high_nibble_positive_cases": 2880,
+    "positive_matches": 2880,
+    "zero_low_nibble_counterexample": {
+      "raw": [
+        {
+          "offset": 0,
+          "stride": 12,
+          "mask": 1
+        },
+        {
+          "offset": 48,
+          "stride": 0,
+          "mask": 2
+        }
+      ],
+      "masked": [
+        {
+          "offset": 0,
+          "stride": 12,
+          "mask": 1
+        },
+        {
+          "offset": 48,
+          "stride": 0,
+          "mask": 0
+        }
+      ],
+      "interpretation": "Stride unchanged but channel mask differs, hence do not generalize 130 observed valid-low-nibble cases to arbitrary flags."
+    },
+    "location_examples": [
+      {
+        "kind": "compatible_but_both_shifted",
+        "baseVS": {
+          "2": "vec4",
+          "5": "vec2"
+        },
+        "baseFS": {
+          "2": "vec4",
+          "5": "vec2"
+        },
+        "vs": {
+          "0": "vec4",
+          "1": "vec2"
+        },
+        "fs": {
+          "0": "vec4",
+          "1": "vec2"
+        },
+        "compatible": true,
+        "vs_outputs_exact": false,
+        "fs_inputs_exact": false
+      },
+      {
+        "kind": "compatible_type_map_semantic_swap",
+        "baseVS": {
+          "0": "vec4",
+          "1": "vec4"
+        },
+        "baseFS": {
+          "0": "vec4",
+          "1": "vec4"
+        },
+        "vs": {
+          "0": "vec4",
+          "1": "vec4"
+        },
+        "fs": {
+          "0": "vec4",
+          "1": "vec4"
+        },
+        "semantic_swap": true,
+        "compatible": true,
+        "vs_outputs_exact": true,
+        "fs_inputs_exact": true
+      },
+      {
+        "kind": "incompatible_location",
+        "baseVS": {
+          "2": "vec4"
+        },
+        "baseFS": {
+          "2": "vec4"
+        },
+        "vs": {
+          "0": "vec4"
+        },
+        "fs": {
+          "1": "vec4"
+        },
+        "compatible": false,
+        "vs_outputs_exact": false,
+        "fs_inputs_exact": false
+      },
+      {
+        "kind": "extra_vertex_output_compatible",
+        "baseVS": {
+          "0": "vec4"
+        },
+        "baseFS": {
+          "0": "vec4"
+        },
+        "vs": {
+          "0": "vec4",
+          "1": "vec2"
+        },
+        "fs": {
+          "0": "vec4"
+        },
+        "compatible": true,
+        "vs_outputs_exact": false,
+        "fs_inputs_exact": true
+      }
+    ]
+  },
+  "checks": {
+    "gt_rejections": true,
+    "gt_helper_contract": true,
+    "gt_group_direct": true,
+    "gt_no_admission": true,
+    "gt_authored_flags": true,
+    "wm_pinned_receipt": true,
+    "wm_compile": true,
+    "wm_pair_drift": true,
+    "wm_fog_lexical": true,
+    "wm_census_scope": true,
+    "wm_observation_boundary": true,
+    "pinned_gate": true,
+    "scope": true
+  },
+  "checks_passed": 21,
+  "checks_total": 21,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
