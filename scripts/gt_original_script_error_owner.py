@@ -5,6 +5,10 @@ No decompiled source edits, raw identifiers, signature/IL resolution or runtime 
 """
 import contextlib
 import io
+import json
+import os
+import subprocess
+from pathlib import Path
 import re
 from collections import defaultdict
 from scripts.gt_nonfft_script_engine_type_resolution import expected_path
@@ -113,6 +117,62 @@ def summarize_sites(sites,paths,clues):
         cs0246_owner_site_categories=site_counts,cs0246_owner_token_context_categories=contexts,
         cs0246_owner_name_clue_counts=matches)
 
+IL_COUNTS=("types","methods","bodies","instructions","no_body_methods")
+IL_ARRAYS={"type_reference_occurrences":10,"exact_name_occurrences":10,"arity_name_occurrences":10,
+    "generated_name_occurrences":10,"nested_reference_occurrences":10,"il_operand_categories":6}
+def empty_il():
+    return {**{k:0 for k in IL_COUNTS},**{k:[0]*v for k,v in IL_ARRAYS.items()}}
+def validate_il(row,expected_types):
+    need(isinstance(row,dict) and set(row)==set(IL_COUNTS)|set(IL_ARRAYS),"owner_il_schema")
+    for k in IL_COUNTS:need(type(row[k]) is int and 0<=row[k]<=500000,"owner_il_count")
+    for k,n in IL_ARRAYS.items():
+        need(isinstance(row[k],list) and len(row[k])==n and all(type(v) is int and 0<=v<=500000 for v in row[k]),"owner_il_array")
+    need(row["types"]==expected_types and 0<expected_types<=512,"owner_il_types")
+    need(row["methods"]<=8192 and row["methods"]==row["bodies"]+row["no_body_methods"],"owner_il_bodies")
+    need(sum(row["il_operand_categories"])==row["instructions"],"owner_il_operands")
+    total=row["type_reference_occurrences"]
+    need(all(x+y<=z for x,y,z in zip(row["exact_name_occurrences"],row["arity_name_occurrences"],total)),"owner_il_matches")
+    for k in ("generated_name_occurrences","nested_reference_occurrences"):
+        need(all(x<=y for x,y in zip(row[k],total)),"owner_il_partition")
+    return row
+
+def original_il_census(p,pin,assembly,accepted,paths,t):
+    # Authenticated RID families and compiler token via private stdin only.
+    result=dict(cs0246_owner_il_attempted=False,cs0246_owner_il_scan_performed=False,
+        cs0246_owner_il_queries=0,cs0246_owner_il_aggregate=empty_il())
+    tool=os.environ.get("GT_ORIGINAL_SCRIPT_OWNER_IL_TOOL")
+    if not tool:return result
+    ids={id(row):i+1 for i,row in enumerate(rows(t,"TypeDef",50000))}
+    requests=set()
+    for path,name,_ in accepted:
+        candidates=paths.get(path,[])
+        if len(candidates)==1:
+            requests.add((tuple(sorted(ids[id(row)] for row in candidates[0])),name))
+    if not requests:return result
+    result["cs0246_owner_il_attempted"]=True
+    try:
+        need(len(requests)<=32,"owner_il_requests")
+        tool=Path(tool);safe(tool);need(tool.is_file(),"owner_il_tool")
+        aggregate=empty_il()
+        for rids,name in sorted(requests):
+            need(0<len(rids)<=512 and 0<len(name)<=256,"owner_il_request_bound")
+            need(fingerprint(p)==pin,"owner_il_source_digest")
+            request=dict(sha256=pin[1],assembly=assembly,token=name,type_rids=rids)
+            proc=subprocess.run(["dotnet",str(tool),str(p)],input=json.dumps(request),text=True,
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=90,check=False)
+            need(proc.returncode==0 and len(proc.stdout)<=8192,"owner_il_analyzer")
+            row=validate_il(json.loads(proc.stdout),len(rids))
+            for k in IL_COUNTS:aggregate[k]+=row[k]
+            for k,n in IL_ARRAYS.items():
+                for i in range(n):aggregate[k][i]+=row[k][i]
+        result.update(cs0246_owner_il_scan_performed=True,cs0246_owner_il_queries=len(requests),
+            cs0246_owner_il_aggregate=aggregate)
+    except Exception:
+        pass
+    finally:
+        need(fingerprint(p)==pin,"owner_il_source_drift")
+    return result
+
 def diagnose(log,stage,project,managed,s,error_locations,token_at):
     sites,_,_=error_locations(log);accepted=[]
     root="Assets/"+("Plugins" if s["target_assembly"]=="Assembly-CSharp-firstpass" else "Scripts")+"/"+s["target_assembly"]+"/"
@@ -131,6 +191,7 @@ def diagnose(log,stage,project,managed,s,error_locations,token_at):
     result.update(cs0246_owner_authenticated_token_sites=len(accepted),
         cs0246_owner_metadata_authenticated=False,cs0246_owner_metadata_readable=False,
         cs0246_owner_scope_only=True,cs0246_owner_il_scan_performed=False,
+        cs0246_owner_il_attempted=False,cs0246_owner_il_queries=0,cs0246_owner_il_aggregate=empty_il(),
         cs0246_owner_decompiler_cause_proven=False)
     if not accepted:return result
     assembly=s["target_assembly"];p=managed/(assembly+".dll")
@@ -148,6 +209,7 @@ def diagnose(log,stage,project,managed,s,error_locations,token_at):
             paths=metadata_owner_index(t,assembly)
             result.update(summarize_sites(accepted,paths,lambda f:family_clues(t,f)))
             result["cs0246_owner_metadata_readable"]=True
+            result.update(original_il_census(p,pin,assembly,accepted,paths,t))
     except Exception:
         # No partial metadata admission or private exception text.
         pass
