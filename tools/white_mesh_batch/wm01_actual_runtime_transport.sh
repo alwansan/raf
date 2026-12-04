@@ -171,7 +171,7 @@ if sys.argv[4]=="mesh":
     assert out["mesh_guest_sha_exact"]
     try:
         m=json.loads(r.get("mesh_receipt_json") or "{}")
-        safe_mesh=dict(status=m.get("status") if m.get("status") in {"OBSERVED_MESH_READBACK_ONLY","INCONCLUSIVE"} else "UNKNOWN",phase=m.get("phase") if m.get("phase") in {"start","bundle_load","readback","complete"} else "unknown",rows=len(m.get("rows",[])))
+        safe_mesh=dict(status=m.get("status") if m.get("status") in {"OBSERVED_MESH_READBACK_ONLY","OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS","INCONCLUSIVE"} else "UNKNOWN",phase=m.get("phase") if m.get("phase") in {"start","bundle_load","readback","unload","complete"} else "unknown",rows=len(m.get("rows",[])))
         print("WM01_ACTUAL_MESH_RECEIPT "+json.dumps(safe_mesh,sort_keys=True))
     except (TypeError,ValueError):pass
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
