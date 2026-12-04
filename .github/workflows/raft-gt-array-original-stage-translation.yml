@@ -1,0 +1,346 @@
+name: GT recover 450 exact original array shader stage programs (CPU ONLY)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-array-original-stage-translation.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  provenance:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only B21 scripts/W1/B02 SHA-locked staging source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/gt_rank2_b46_recovery
+            tools/gt_rank2_b46_streaming
+            tools/gt_rank2_b46_streaming_parts
+            tools/gt_rank2_b46_provider_export
+            tools/gt_rank2_b46_array_grid
+            tools/gt_rank2_b46_complete_targets
+            tools/gt_full_b46_source_correction
+            tools/gt_rank2_b46_array_editor
+            tools/gt_full_b46_native_arrays
+            Raft/Raft_Data/Managed
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify authored provenance controls before source acquisition
+        run: |
+          set -euo pipefail
+          python3 -c "import shutil; assert shutil.disk_usage('.').free > 12 * 1024**3"
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          python3 -m py_compile tools/gt_rank2_b46_provenance/stage.py tools/gt_rank2_b46_provenance/audit.py tools/gt_rank2_b46_provenance/test_audit.py
+          python3 -B -m unittest discover -s tools/gt_rank2_b46_provenance -p 'test_*.py' -v
+          test "$(git hash-object tools/gt_rank2_b46_recovery/audit.py)" = ce8316d1fb268061e9199a646c959621627e08f0
+          test "$(git hash-object tools/gt_rank2_b46_provenance/audit.py)" = e5123e3b215498fa7acd07b5d87445bafdd15620
+          test "$(git hash-object tools/gt_distinct_rank_texture_closure/audit.py)" = 7e9489d723ebf12966ee22f0a4580551498efb90
+          test "$(git hash-object tools/gt_top_resource_closure/probe.py)" = 7c6930b6cfd6560f89def401652edd1d6a33ae33
+          test "$(git hash-object tools/gt_top_resource_closure/prestage.py)" = 56961dbb6cc07a02e012ec5f4e05c6a169f674b1
+          test "$(git hash-object tools/gt_top_engine_cohort_payload/mip_census.py)" = 3f7294e303457685a84050ffffcd7b2a2a9d64bc
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/actual-46669567547.json)" = eeadd698a451d3d56072647e600ee5b1ef209f87
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-provider-scope-46669567547.json)" = 025544f953ff12d2f951cd576970373d5e869501
+          python3 -B -m unittest tools.gt_rank2_b46_recovery.audit.Controls -v
+          test "$(git hash-object tools/gt_rank2_b46_streaming/audit.py)" = bb91c70b88555548d8af8c3e4f2c452be8114777
+          test "$(git hash-object scripts/gt_particle108_source_pixel_parity.py)" = 7cc1c8069cb76038ea40c7222719fcb2f8bc9537
+          test "$(git hash-object tools/gt_distinct_rank_shared_texture_export/audit.py)" = 51e9702d4cc08b0a3d84a4fcdc639479d0ca6cf6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-descriptor-recovery-actual-47305714507.json)" = 05f6e2ba022e625c4a7325719a85229f3cdd0d41
+          python3 -B -m unittest tools.gt_rank2_b46_streaming.audit.Controls -v
+          test "$(git hash-object tools/gt_rank2_b46_streaming_parts/audit.py)" = cc8243d0b3f1fa29648479ab614b7022dd19a3e2
+          test "$(git hash-object tools/gt_rank2_b46_streaming/audit.py)" = bb91c70b88555548d8af8c3e4f2c452be8114777
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object tools/gt_top_resource_closure/sparse_checkout.py)" = 60b0a2605bd042f133dd2771a4d84ffb42656227
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-streaming-actual-47307240128.json)" = c8c0d81d4b6f704808707f65d609d8d0612c1390
+          python3 -B -m unittest tools.gt_rank2_b46_streaming_parts.audit.Controls -v
+          test "$(git hash-object tools/gt_rank2_b46_provider_export/audit.py)" = 2c04d146aa86d955c31e5153c848a155ac13068c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-streaming-parts-actual-47308882086.json)" = ba47a054dcb2b677d2a0e77da4af283000fdcff1
+          test "$(git hash-object scripts/verify_exported_material_texture_links.py)" = 26e2a4166fda46bbfee6d413376c0aa021589aa3
+          test "$(git hash-object tools/gt_rank2_b46_missing_guid/census.py)" = 1ef82b9ed227e26e9ce537429fbd0b9279b28079
+          python3 -B -m unittest tools.gt_rank2_b46_provider_export.audit.Controls -v
+          test "$(git hash-object tools/gt_rank2_b46_array_grid/audit.py)" = c1f8cb42b0d3b33150af4d1b897a668137573396
+          test "$(git hash-object tools/gt_rank2_b46_provider_export/audit.py)" = 2c04d146aa86d955c31e5153c848a155ac13068c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-provider-export-actual-47310443882.json)" = 7f8bde7d517bc443a6a4b02fb165683a4914f07d
+          test "$(git hash-object scripts/gt_bc3_array_layout.py)" = b3b0f47748604e095b13013c5c6354f088d87ff1
+          test "$(git hash-object scripts/gt_compare_original_bc3_to_flipbook_pixels.py)" = 74c305ead87b75586afc8e689912a0b34795a055
+          test "$(git hash-object tools/gt_top_resource_closure/texture_observation.py)" = 846b6f451142b2ca912271a5d8705a436aa9593c
+          test "$(git hash-object scripts/b45_install_original_blur.py)" = 2bd281b0f39bc8c82114c758e932ce29eedec24d
+          python3 -B -m unittest tools.gt_rank2_b46_array_grid.audit.Controls -v
+          test "$(git hash-object tools/gt_rank2_b46_complete_targets/audit.py)" = 39f6ab43301775e91b1af3560e0ad62f4f49dbd3
+          test "$(git hash-object tools/gt_rank2_b46_array_grid/audit.py)" = c1f8cb42b0d3b33150af4d1b897a668137573396
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-array-grid-actual-47311964758.json)" = d1d7d3fce9d16964108074b3e81b1633a296b2e0
+          python3 -B -m unittest tools.gt_rank2_b46_complete_targets.audit.Controls -v
+          test "$(git hash-object tools/gt_full_b46_source_correction/audit.py)" = e0ed03eaf1fbc6a9ef1ef4b4ba8353b6b4667b9a
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/b46-complete-targets-actual-47313381368.json)" = 992e3031ba9fdfcb2a90a2f52699ebc61b1a5dee
+          test "$(git hash-object scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object tools/gt_rank2_b46_complete_targets/audit.py)" = 39f6ab43301775e91b1af3560e0ad62f4f49dbd3
+          python3 -B -m unittest tools.gt_full_b46_source_correction.audit.Controls -v
+          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 61ea48bbb5cb0648f52aec18ed81d80ff6fbad67
+          test "$(git hash-object tools/gt_full_b46_native_arrays/NativePersistValidation.cs)" = 6c3b9f41aed0e52b5560bb791a61ac0c0176f627
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object tools/gt_full_b46_native_arrays/persistent_format.py)" = 9a87be4e85717679de111781307bee3f9d4b144f
+          test "$(git hash-object scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
+          test "$(git hash-object scripts/probe_w2_color_space_settings.py)" = 417193c4ca05c33331ceeb81009c328777e3b783
+          test "$(git hash-object tools/gt_rank2_b46_array_editor/stage.py)" = 5cdddd611bf18c79320560ba677795eaffd948fe
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-b46-source-correction-actual-47319544642.json)" = 6eaf2996cd0dcc484b2a656c5bfc0d45db53739c
+          test "$(git hash-object tools/gt_full_b46_native_arrays/consumers.py)" = 36d7aadd9d960bd9e6b2bdac047bceef99fddff9
+          test "$(git hash-object tools/gt_shader_fanout/audit.py)" = f85a0f3a4e92d382065d10dfb84e7d96dde3a43e
+          test "$(git hash-object tools/gt_distinct_rank_extra_texture_refs/audit.py)" = 1c91a9e2dd606093eb3d98280c3bba255053bca9
+          python3 -m py_compile tools/gt_full_b46_native_arrays/stage.py tools/gt_full_b46_native_arrays/consumers.py
+          test "$(git hash-object tools/gt_full_b46_native_arrays/private_transfer.py)" = 5102e66b8b84532c459cf77bccf89166ad1ff221
+          test "$(git hash-object tools/gt_full_b46_native_arrays/transfer_plan.py)" = 390fd3c4b44b313226d8a317ccbe18bd675c1f2e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/pointer_rewrite.py)" = 9bb51d708a550aa79f1009170dd70af99df6408f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-material-binding-actual-47341221665.json)" = 0bca7310fc803b6fd2b5bdbb7474665f72f1692e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-pointer-rewrite-controls-actual-47341221479.json)" = 7b00d658322d464206ab048ea588200b74503138
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-b46-native-linear-persistence-actual-47336551524.json)" = 74ab60b7dbbe21fb9d3f752846359d2fe83129cf
+          python3 -m py_compile tools/gt_full_b46_native_arrays/private_transfer.py
+          test "$(git hash-object tools/gt_full_b46_native_arrays/shader_consumers.py)" = d89421694f7b492ce5b050282c7dab244a3f9d73
+          test "$(git hash-object tools/gt_full_b46_native_arrays/path_consumers.py)" = 08e17e8bd76c2eb7603c46fd8e3b9950bae95be1
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-private-transfer-actual-47343291126.json)" = 8600347db5aceeb7304f5cb6eba7722ec1d0640e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-path-consumer-controls-actual-47344520968.json)" = 83c8d7ee6faa0faef01b6ded38b37a14cf4cb98a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/shader_program_census.py)" = facf483ea4ec9ae8d1c12d615ff005d899a81c4f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-original-shader-consumers-actual-47347876909.json)" = 744c7baa331e20be82c18a49801e62917ae1240d
+          test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
+          test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
+          python3 -m py_compile tools/gt_full_b46_native_arrays/shader_consumers.py tools/gt_full_b46_native_arrays/shader_program_census.py
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.shader_program_census.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/candidate_packet_gate.py)" = 25ad55a0324048c5d7330e17011e05ac8eeddca1
+          test "$(git hash-object tools/gt_full_b46_native_arrays/shader_translation.py)" = 1bb3f32de2fa90594d913450dd9972f8d74e1763
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-source-shader-program-census-actual-47353196505.json)" = a0473403abfef0d09f20021a43df93eb8f7b47ce
+          python3 -m py_compile tools/gt_full_b46_native_arrays/shader_translation.py
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls
+      - name: Install official bounded CPU translation tools before source checkout
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          command -v vkd3d-compiler spirv-val spirv-cross glslangValidator >/dev/null
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings tools.gt_full_b46_native_arrays.transfer_plan.Controls tools.gt_full_b46_native_arrays.pointer_rewrite.Controls tools.gt_full_b46_native_arrays.private_transfer.Controls tools.gt_full_b46_native_arrays.path_consumers.Controls tools.gt_full_b46_native_arrays.shader_consumers.Controls
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Obtain exact public AssetRipperCLI source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            Source
+      - name: Compile SHA-pinned optional W1+B02 plus all-texture provenance trace in disposable public checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/b21"
+          python3 -m tools.gt_rank2_b46_provenance.stage \
+            --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
+            --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
+          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
+              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
+            }
+          dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
+      - name: Check disk for full 7.53GB Raft source and actual AssetRipper export
+        run: |
+          df -h /
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable full Raft graphics ZIP2 checkout, never Git LFS
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage exact original managed providers for full AssetRipper import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers \
+            --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" \
+            --destination "$RUNNER_TEMP/b21-original/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/b21-original/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/b21-original/Raft_Data/Managed/PlayFab_o.dll"
+      - name: Restore complete 134 SHA-authentic original graphics and scenes to real exporter input
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GT_FULL_B46_SOURCE_REPORT="$RUNNER_TEMP/gt-full-b46-source-safe.json"
+          python3 -m scripts.gt_zip2_export_resources \
+            --zip2-checkout zip2-original \
+            --input-root "$RUNNER_TEMP/b21-original/Raft_Data" \
+            --profile full \
+            --byte-budget 10000000000 \
+            --report "$GT_FULL_B46_SOURCE_REPORT"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["GT_FULL_B46_SOURCE_REPORT"])
+          result=json.loads(p.read_text())
+          assert result["original_resources_verified"]==134
+          assert result["original_bytes_materialized_or_reused"]==7532909297
+          assert result["git_lfs_used"] is False
+          assert result["original_payload_sha256_and_size_verified"]
+          print("GT_REAL_EXPORT_INPUT_READY originalFiles=134 originalBytes=7532909297 managed=true LFS=false")
+          PY
+      - name: Export all restored original graphics and canonical managed providers with same-instance traces
+        env:
+          DOTNET_PROCESSOR_COUNT: '2'
+          RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE: '1'
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/b21-w1-private.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: ${{ runner.temp }}/b21-b02-private.json
+          RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE: ${{ runner.temp }}/gt-renderer-private.json
+        run: |
+          set -euo pipefail
+          if timeout 1500s dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" \
+            "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" --full-install \
+            > "$RUNNER_TEMP/b21-original-export-private.log" 2>&1; then
+            test -s "$RAFT_PRIVATE_EXPORT_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE"
+            test -s "$RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE"
+            test -d "$RUNNER_TEMP/b21-private-export/ExportedProject/Assets"
+            echo 'GT_FULL_B46_ORIGINAL_EXPORT_COMPLETED=true'
+          else
+            echo 'GT_FULL_B46_ORIGINAL_EXPORT_INCONCLUSIVE'
+            exit 2
+          fi
+      - name: Capture exact pre-correction nine-array cohort without original identifier publication
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.stage capture \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
+            --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --private gt-mip-import-private --editor gt-full-array-editor-project \
+            --script tools/gt_full_b46_native_arrays/NativePersistValidation.cs \
+            --state "$RUNNER_TEMP/gt-full-b46-native-state-private.json" \
+            --out "$RUNNER_TEMP/gt-full-b46-native-scope-safe.json"
+      - name: Apply source-authenticated correction to full disposable export only on strict B46 pass
+        run: |
+          set -euo pipefail
+          timeout 2700s python3 -B -m tools.gt_full_b46_source_correction.audit apply \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --state "$RUNNER_TEMP/gt-full-b46-handoff-private.json" --run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --out "$RUNNER_TEMP/gt-full-b46-correction-safe.json"
+      - name: Independently revalidate retained corrected full export before private handoff
+        run: |
+          set -euo pipefail
+          if test -s "$RUNNER_TEMP/gt-full-b46-handoff-private.json"; then
+            timeout 1800s python3 -B -m tools.gt_full_b46_source_correction.audit verify \
+              --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+              --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+              --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+              --state "$RUNNER_TEMP/gt-full-b46-handoff-private.json" --run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+              --out "$RUNNER_TEMP/gt-full-b46-handoff-safe.json"
+          else
+            echo 'GT_FULL_B46_NO_ADMITTED_HANDOFF'
+          fi
+      - name: Recover and verify all 450 unique linked original stage programs
+        run: |
+          set -euo pipefail
+          timeout 7200s python3 -B -m tools.gt_full_b46_native_arrays.shader_translation \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
+            --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --out "$RUNNER_TEMP/gt-array-shader-translation-safe.json"
+      - name: Publish only safe aggregate observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-array-original-stage-translation-safe
+          path: |
+            ${{ runner.temp }}/gt-full-b46-correction-safe.json
+            ${{ runner.temp }}/gt-full-b46-handoff-safe.json
+            ${{ runner.temp }}/gt-full-b46-native-scope-safe.json
+            ${{ runner.temp }}/gt-full-b46-native-stage-safe.json
+            ${{ runner.temp }}/gt-full-b46-native-actual-safe.json
+            ${{ runner.temp }}/gt-array-shader-translation-safe.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Remove all private originals, export and traces
+        if: always()
+        run: |
+          sudo rm -rf -- gt-full-array-editor-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-full-array-transfer-private.log" "$RUNNER_TEMP/gt-array-shader-translation-private.log"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-b46-native-state-private.json" "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" "$RUNNER_TEMP/gt-full-b46-native-capture-private.log" "$RUNNER_TEMP/gt-full-array-consumers-private.log" "$RUNNER_TEMP/gt-full-b46-native-admit-private.log" "$RUNNER_TEMP/gt-full-b46-native-verify-private.log"
+          rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-private-export-b" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21" ar-host zip2-original
+          rm -f "$RUNNER_TEMP/gt-shared-texture-plan-private.json" "$RUNNER_TEMP/gt-shared-texture-prepare-private.log" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/gt-b46-provenance-private.log" "$RUNNER_TEMP/gt-b46-recovery-private.log" "$RUNNER_TEMP/gt-b46-streaming-private.log" "$RUNNER_TEMP/gt-b46-streaming-parts-private.log" "$RUNNER_TEMP/gt-b46-provider-export-private.json" "$RUNNER_TEMP/gt-b46-provider-export-prepare-private.log" "$RUNNER_TEMP/gt-b46-provider-export-verify-private.log" "$RUNNER_TEMP/b21-original-export-b-private.log" "$RUNNER_TEMP/b21-w1-b-private.json" "$RUNNER_TEMP/b21-b02-b-private.json" "$RUNNER_TEMP/gt-renderer-b-private.json" "$RUNNER_TEMP/gt-b46-array-grid-private.log" "$RUNNER_TEMP/gt-b46-complete-targets-private.log" "$RUNNER_TEMP/gt-full-b46-source-safe.json" "$RUNNER_TEMP/gt-full-b46-handoff-private.json" "$RUNNER_TEMP/gt-full-b46-apply-private.log" "$RUNNER_TEMP/gt-full-b46-verify-private.log"
