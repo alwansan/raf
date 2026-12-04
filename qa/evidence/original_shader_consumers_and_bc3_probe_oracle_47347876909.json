@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate and artifact metadata verification; ZIP unopened; separate source-free analytical JS audit executed in tool runtime",
+  "run": 47347876909,
+  "job": 145092231870,
+  "head": "ed2cb8f67db915e247b1fecf30d2d39a5b50ffc8",
+  "artifact": {
+    "id": 15849872066,
+    "digest": "sha256:4c3109e72a8e1511233f7983cd27194f889f1328ffb9487a51e0c8205d219997",
+    "bytes": 2839
+  },
+  "checks": {
+    "job": true,
+    "controls": true,
+    "artifact": true,
+    "strict_handoff": true,
+    "shader_source": true,
+    "dummy": true,
+    "same_inventory": true,
+    "literal_candidates": true,
+    "unchanged": true,
+    "limits": true
+  },
+  "original": {
+    "shader_objects": 5,
+    "exact_source_2darray_property_slots": 28,
+    "exact_source_export_pointer_slots": 28,
+    "dummy_exported_shader_slots": 28,
+    "path_census": {
+      "ambiguous_pattern_count": 0,
+      "binary_semantic_references_verified": false,
+      "bytes_rehashed": 7848286567,
+      "candidate_counts": {},
+      "export_unchanged": true,
+      "files_rehashed": 41158,
+      "files_with_literal_candidates": 0,
+      "files_with_other_or_ambiguous_candidates": 0,
+      "literal_candidate_scan_only": true,
+      "overlapping_counts": true,
+      "possible_affected_owners": 0,
+      "runtime_string_paths_verified": false
+    }
+  },
+  "analytical_oracle": {
+    "path": "qa/check_persisted_bc3_probe_discrimination.mjs",
+    "git_blob": "5161d27c9aba7b3d9eb9759f74941a9bfa85d924",
+    "commit": "62269babb003724da0e0a8e727b338b4948c382b",
+    "editor_blob": "c7900d76e0c055ba9c02a075010f12a0ea6c4a59",
+    "compute_blob": "4ebb8122127b5137ab27764274bc83209573db73",
+    "checks_passed": 6,
+    "blocks_per_format": 14,
+    "points_per_format": 170,
+    "channels_total": 1360,
+    "min_correct_vs_opposite_gamma_max_channel": 0.11420325028296965,
+    "max_endpoint_replication_vs_normalized": 0.003704491317776837,
+    "min_distinct_block_max_channel": 0.03137254901960784,
+    "tolerance": 0.006,
+    "within_block_pixel_permutation_detectable": false,
+    "interpolated_color_alpha_selectors_covered": false,
+    "actual_GPU": false
+  },
+  "limits": {
+    "original_runtime_shader": false,
+    "material_runtime_binding": false,
+    "semantic_path_closure": false,
+    "original_gpu_pixel_parity": false,
+    "game_runtime": false,
+    "device": false,
+    "XAPK": false
+  },
+  "decision": "Five original shader objects must be restored for 28 exact slots before claiming real rendering. Authored compute only tests endpoints/explicit layer+mip; add nonconstant selector fixtures and independent source shader semantics later. WM pre/post draw result still pending in live restore; no duplicate heavy test."
+}
