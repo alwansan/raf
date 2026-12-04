@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_TEXTURE_CAUSAL_RESPONSE_AND_ANDROID_LAYOUT_SERIALIZATION_BOUNDARY",
+  "scope": "qa/android-emulator; read-only producer logs and source contract audit; executed authored JS category/mask controls; no new lab GPU or Android run",
+  "sources": [
+    {
+      "run": 47419423989,
+      "job": 145343723870,
+      "head": "76e3cda1d96c065d6eca7f954918ba67f49478a8",
+      "artifact": {
+        "id": 15886018335,
+        "digest": "sha256:ca2f3a88a2dfc3f2651d5ba094c5888be61aaa08b2b548ca2316fae7e762d5f9",
+        "size": 3772
+      },
+      "tests": 178,
+      "checks": {
+        "job_success": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47419264008,
+      "job": 145343177285,
+      "head": "22e94abeb912fc246a15c6037c9642074eb6c5a1",
+      "artifact": {
+        "id": 15884054390,
+        "digest": "sha256:47ffd1f7531241ebc12149bda95c02ae63fd149a24a5e469d3b40c85e99e5891",
+        "size": 2256
+      },
+      "tests": 62,
+      "checks": {
+        "job_success": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "76e3cda1d96c065d6eca7f954918ba67f49478a8",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-single-pass-actual-47417898160.json",
+      "blob": "214f6bd2c29b16fd06bd831a50fdb725898ebd52"
+    },
+    {
+      "ref": "76e3cda1d96c065d6eca7f954918ba67f49478a8",
+      "path": "tools/gt_full_b46_native_arrays/OriginalArrayTextureEffectDraw.cs",
+      "blob": "c09989de6e8e73acb900d587a725b9c3848dd8f3"
+    },
+    {
+      "ref": "76e3cda1d96c065d6eca7f954918ba67f49478a8",
+      "path": "tools/gt_full_b46_native_arrays/original_array_texture_effect_stage.py",
+      "blob": "e8c1faa236a3328255938ffcde8634e8ac650cd1"
+    },
+    {
+      "ref": "76e3cda1d96c065d6eca7f954918ba67f49478a8",
+      "path": "tools/gt_full_b46_native_arrays/original_array_texture_effect_audit.py",
+      "blob": "b5c06927190be10e112993354abf333b75fee9a9"
+    },
+    {
+      "ref": "22e94abeb912fc246a15c6037c9642074eb6c5a1",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_layout_import.py",
+      "blob": "8e0c0a220a0c5f0b08d2888d69556d265e68955e"
+    },
+    {
+      "ref": "22e94abeb912fc246a15c6037c9642074eb6c5a1",
+      "path": "tools/white_mesh_batch/Wm01MultiLayoutImport.cs",
+      "blob": "8d87f9ea0cc331f8af6f4d39bf97912497f5e812"
+    },
+    {
+      "ref": "22e94abeb912fc246a15c6037c9642074eb6c5a1",
+      "path": "scripts/w1_depth_shaderlab.py",
+      "blob": "10a6efbeea001607934973974182a3fe29a78429"
+    }
+  ],
+  "gt": {
+    "prior_draw_exact_repeat": true,
+    "source_pixel_categories": {
+      "blackPixels": 0,
+      "chromaticPixels": 5174,
+      "otherPixels": 0,
+      "sourcePixels": 5174,
+      "sourceRgbPixels": 5174,
+      "whitePixels": 0
+    },
+    "pass_census": {
+      "directional_paired_route_counts_by_kind": {
+        "untagged": 10
+      },
+      "minimum_enabled_keyword_count_by_kind": {
+        "untagged": 0
+      },
+      "paired_route_counts_by_kind": {
+        "untagged": 33
+      },
+      "pass_kind_counts": {
+        "untagged": 4
+      },
+      "selected_pass_color_mask": "unproved",
+      "selected_pass_kind": "untagged"
+    },
+    "derived": {
+      "effect_rows": 24,
+      "counterfactual_draws": 96,
+      "clear_control_frames": 6,
+      "source_baseline_pixel_observations": 5174,
+      "baseline_rgb_changed": 5174,
+      "baseline_chromatic": 5174,
+      "baseline_repeated_target_arm_pixel_observations": 20696,
+      "changed_RGB_pixel_observations_all_B_and_C": 15522,
+      "B_vs_C_changed_RGB_pixel_observations": 10348,
+      "targetGroups": [
+        {
+          "index": 0,
+          "views": 6,
+          "b_rgb_changed": 0,
+          "c_rgb_changed": 0,
+          "bc_rgb_changed": 0,
+          "restore_differences": 0,
+          "baseline_rgb": 5174,
+          "rgb_changed_views": 0
+        },
+        {
+          "index": 1,
+          "views": 6,
+          "b_rgb_changed": 5174,
+          "c_rgb_changed": 0,
+          "bc_rgb_changed": 5174,
+          "restore_differences": 0,
+          "baseline_rgb": 5174,
+          "rgb_changed_views": 6
+        },
+        {
+          "index": 2,
+          "views": 6,
+          "b_rgb_changed": 5174,
+          "c_rgb_changed": 5174,
+          "bc_rgb_changed": 5174,
+          "restore_differences": 0,
+          "baseline_rgb": 5174,
+          "rgb_changed_views": 6
+        },
+        {
+          "index": 3,
+          "views": 6,
+          "b_rgb_changed": 0,
+          "c_rgb_changed": 0,
+          "bc_rgb_changed": 0,
+          "restore_differences": 0,
+          "baseline_rgb": 5174,
+          "rgb_changed_views": 0
+        }
+      ],
+      "white_black_category_note": "Chromatic test precedes near-white and near-black tests; whitePixels=0 means zero under ordered classifier, not zero in independent RGB near-white box.",
+      "counterfactual_constants": {
+        "B": {
+          "rgb": [
+            1,
+            0,
+            0
+          ],
+          "bc3_alpha": 1
+        },
+        "C": {
+          "rgb": [
+            0,
+            1,
+            1
+          ],
+          "bc3_alpha": 0.25098039215686274
+        }
+      }
+    },
+    "scope": "Actual isolated Unity Editor Vulkan original recovered pass. Two texture identities causally affect RGB under the authored A/B/C/A intervention. Target swaps affect every saved slot referencing the identity, not necessarily just one shader resource. B and C vary color and BC3 alpha together; do not attribute response specifically to RGB or alpha sampling, infer channel semantics, or infer nonresponsive identities are unused in all conditions. Equal changed counts not exact mask overlap. Ordered chromatic classifier cannot establish independent near-white exclusion."
+  },
+  "wm": {
+    "observation": {
+      "XAPK": false,
+      "actual_vulkan_serialization_observed": true,
+      "authored_diagnostic_programs_only": true,
+      "editor_exit_zero": true,
+      "editor_imported": true,
+      "editor_property_count": 27,
+      "editor_shader_has_error": false,
+      "editor_vulkan_only": true,
+      "exact_pass_lod_rows": 7,
+      "exact_pass_non_lod_state_rows": 0,
+      "exact_pass_state_and_type_rows": 0,
+      "exact_property_rows": 27,
+      "exact_shader_and_subshader_headers": true,
+      "full_original_shader_recovered": false,
+      "game_runtime": false,
+      "imported_passes": 7,
+      "imported_properties": 27,
+      "original_payload_exported": false,
+      "pass_lod_serialized_equivalence_verified": true,
+      "pass_topology_exact": true,
+      "phase": "complete",
+      "private_bundle_bytes": 7086,
+      "serialized_layout_exact": false,
+      "status": "OBSERVED_WM01_ADDITIONAL_SHADER_LAYOUT_IMPORT_PROBE"
+    },
+    "scope": "Actual Unity Android Vulkan AssetBundle serialization with authored diagnostic shaders, NOT execution on emulator or recovered original programs. Exact all27 properties, headers, topology and local LOD7/7; all seven complete non-LOD state rows differ. Strict whole-layout equality remains false. No evidence which field(s) differ. Next report fixed schema-field mismatch histograms, distinguish exact type/serialized representation/sentinel/inactive vs effective render state; do not normalize without proof."
+  },
+  "authored_controls": {
+    "method": "Executed JS mirrors of public classification predicates on authored numeric values; no private data or GPU calls.",
+    "color_category_examples": [
+      {
+        "rgb": [
+          0.985,
+          1,
+          1.015
+        ],
+        "within_white_box": true,
+        "category": "chromatic"
+      },
+      {
+        "rgb": [
+          0.99,
+          0.99,
+          0.99
+        ],
+        "within_white_box": true,
+        "category": "white"
+      },
+      {
+        "rgb": [
+          0.019,
+          -0.019,
+          0
+        ],
+        "within_white_box": false,
+        "category": "chromatic"
+      },
+      {
+        "rgb": [
+          0.2,
+          0.5,
+          0.8
+        ],
+        "within_white_box": false,
+        "category": "chromatic"
+      }
+    ],
+    "color_mask_name_examples": [
+      {
+        "record": {
+          "name": "",
+          "val": 15
+        },
+        "serializer_literal": true,
+        "stage_literal": true
+      },
+      {
+        "record": {
+          "name": {
+            "name": ""
+          },
+          "val": 15
+        },
+        "serializer_literal": true,
+        "stage_literal": false
+      },
+      {
+        "record": {
+          "name": "<noninit>",
+          "val": 15
+        },
+        "serializer_literal": true,
+        "stage_literal": false
+      },
+      {
+        "record": {
+          "name": {
+            "name": "<noninit>"
+          },
+          "val": 15
+        },
+        "serializer_literal": true,
+        "stage_literal": false
+      },
+      {
+        "record": {
+          "name": "_Mask",
+          "val": 15
+        },
+        "serializer_literal": false,
+        "stage_literal": false
+      },
+      {
+        "record": {
+          "name": {
+            "name": "_Mask"
+          },
+          "val": 15
+        },
+        "serializer_literal": false,
+        "stage_literal": false
+      }
+    ],
+    "mask_scope": "Unproved receipt can result from overstrict report schema: valid literal float values in Python and nested or sentinel names are not necessarily dynamic. Use existing property_name and val with integer-valued finite range checks and report source literal vs property-bound separately. No actual original mask value inferred."
+  },
+  "checks": {
+    "gt_preflight": true,
+    "gt_prior_draw_exact": true,
+    "gt_stage_exact": true,
+    "gt_effect_complete": true,
+    "gt_baseline_population": true,
+    "gt_target_response": true,
+    "gt_pass_kind": true,
+    "gt_isolation_contract": true,
+    "gt_color_classifier_limit": true,
+    "gt_mask_report_boundary": true,
+    "wm_stage_scope": true,
+    "wm_actual_import": true,
+    "wm_nonlod_open": true,
+    "limits": true
+  },
+  "checks_passed": 22,
+  "checks_total": 22,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
