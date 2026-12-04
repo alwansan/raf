@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_COMBINED_PIN_BINARY_WITNESS",
+  "actual_run": 47374904650,
+  "actual_job": 145187296204,
+  "actual_head": "1f69cb73ed19921d993b7eb3c31388744c9cc685",
+  "artifact_id": 15860957116,
+  "conclusion": "success",
+  "source_free_controls_passed": 104,
+  "new_controls_passed": 12,
+  "observed": {
+    "XAPK": false,
+    "all_binary_pairs_verified": true,
+    "assetripper_used": false,
+    "authored_binary_calibration": true,
+    "binary_pair_states": {
+      "exact_binary_location_pair_verified": 401
+    },
+    "binary_witness_counts": {
+      "compiled_source_locations": 3820,
+      "declared_locations_not_reflected": 0,
+      "declared_source_locations": 3820,
+      "fragment_input_locations": 1315,
+      "inverse_non_debug_binary_equal_stages": 802,
+      "location_permutation_verified_stages": 802,
+      "matched_original_fragment_input_locations": 1315,
+      "source_location_operands_verified": 3820,
+      "stage_prefixed_source_pins": 3820
+    },
+    "device": false,
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "private_cleanup": true,
+    "private_program_prerequisites_regenerated": 450,
+    "production": false,
+    "same_export_rejoin": false,
+    "shader_binary_states": {
+      "all_binary_location_pairs_verified": 5
+    },
+    "shaderlab_installed": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_COMBINED_PIN_BINARY_WITNESS",
+    "unity": false,
+    "unity_varying_support_verified": false,
+    "weighted_array_slot_binary_states": {
+      "all_binary_location_pairs_verified": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
