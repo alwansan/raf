@@ -1,4 +1,4 @@
-name: WHITE MESH independent original Shader48 direct source recovery
+name: WHITE MESH independent source-derived Android Vulkan shader bundle
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -14,9 +14,11 @@ jobs:
   direct:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    environment: UNITY_LICENSE
+    timeout-minutes: 90
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
+      GT_BUNDLE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -77,6 +79,56 @@ jobs:
           fi
           timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
           timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler spirv-tools spirv-cross glslang-tools
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Validate Android editor image and prepare private log wrapper before source acquisition
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/rank2-bundle-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/rank2-bundle-docker"
+          cp tools/gt_distinct_rank_android_bundle/private-editor.sh "$RUNNER_TEMP/rank2-bundle-docker/"
+          cat > "$RUNNER_TEMP/rank2-bundle-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-gt-rank2-android-bundle:local "$RUNNER_TEMP/rank2-bundle-docker" > "$RUNNER_TEMP/rank2-bundle-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-gt-rank2-android-bundle:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Build SHA-pinned SMOL-V decoder
+        run: |
+          set -euo pipefail
+          smolv="$RUNNER_TEMP/rank2-bundle-smolv"
+          mkdir -p "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
       - name: Checkout exact immutable ZIP2 manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -88,21 +140,57 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Recover exact original source shader and compile all 66 entrypoints
+      - name: Recover exact original source shader and stage private Android candidate
+        id: distinct_stage
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-direct-safe"
-          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --shader-probe
+          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --shader-probe --shader-bundle-run-id "$GT_BUNDLE_RUN_ID"
+      - name: Build only the private Android Vulkan shader asset bundle
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-rank2-android-bundle:local
+          projectPath: gt-rank2-bundle-project
+          targetPlatform: Android
+          buildMethod: RaftGT.Rank2BundleShaderValidation.Validate
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }}
+      - name: Verify source-derived compiled Vulkan stage routes independently
+        if: always() && steps.distinct_stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" gt-rank2-bundle-project gt-rank2-bundle-private
+          python3 -B -m tools.white_mesh_batch.wm01_direct_shader_bundle \
+            --stage-receipt "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" \
+            --bundle-private gt-rank2-bundle-private --bundle-project gt-rank2-bundle-project \
+            --decoder "$RUNNER_TEMP/rank2-bundle-smolv/decode" --run-id "$GT_BUNDLE_RUN_ID" \
+            --out "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json"
+          test '${{ steps.unity.outcome }}' = success
       - name: Publish only aggregate source cohort observation
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wm01-direct-source-cohort-safe
-          path: ${{ runner.temp }}/wm01-direct-safe/aggregate.json
+          path: |
+            ${{ runner.temp }}/wm01-direct-safe/aggregate.json
+            ${{ runner.temp }}/wm01-direct-safe/android-shader-bundle.json
           retention-days: 7
           if-no-files-found: warn
       - name: Remove all private serialized owners and staging
         if: always()
         run: |
-          rm -rf zip2-original "$RUNNER_TEMP/wm01-direct-safe"
+          sudo rm -rf zip2-original gt-rank2-bundle-private gt-rank2-bundle-project "$RUNNER_TEMP/wm01-direct-safe" "$RUNNER_TEMP/rank2-bundle-docker" "$RUNNER_TEMP/rank2-bundle-smolv"
+          docker image rm raft-gt-rank2-android-bundle:local >/dev/null 2>&1 || true

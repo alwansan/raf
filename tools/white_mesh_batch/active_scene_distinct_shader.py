@@ -119,6 +119,22 @@ def recover_source_candidate(tree,key,rec,root,out):
     serialized_admission.exact_serialized_keys(source,bundle.route_sets(engine["passes"]),engine["filter_passes"])
     return raw,source,engine,prop_count
 
+def stage_recovered_candidate(a,raw,source,engine,prop_count,rec,out):
+    """Private same-run bundle staging shared by independent and export-backed paths."""
+    out["phase"]="private_android_bundle_stage"
+    need(not a.bundle_private.exists() and not a.bundle_project.exists(),"fresh_bundle_stage")
+    a.bundle_private.mkdir(mode=0o700);sp=bundle.packed(source);ep=bundle.packed(engine)
+    for n,b in (("candidate.shader",raw),("source.json",sp),("engine.json",ep),("source-property-count",str(prop_count).encode("ascii"))):
+        (a.bundle_private/n).write_bytes(b)
+    commitment=dict(schema=1,run_id=a.run_id,shader_sha=bundle.digest(raw),source_sha=bundle.digest(sp),
+        engine_sha=bundle.digest(ep),source_owner_sha=rec[2],property_count=prop_count)
+    (a.bundle_private/"wm01-stage.json").write_bytes(bundle.packed(commitment))
+    ed=a.bundle_project/"Assets/Editor";ed.mkdir(parents=True)
+    (ed/"Rank2BundleShaderValidation.cs").write_bytes(Path(__file__).with_name("Wm01DistinctBundleValidation.cs").read_bytes())
+    (ed/"Rank2BundleCompilerFilter.cs").write_bytes((bundle.HERE/"Rank2BundleCompilerFilter.cs").read_bytes())
+    (a.bundle_project/"Packages").mkdir();(a.bundle_project/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
+    (a.bundle_project/"ProjectSettings").mkdir();(a.bundle_project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
+
 def stage(a,out):
     history();scene.verify(a,out)
     out["status"]="INCONCLUSIVE";out["phase"]="canonical_source_renderer"
@@ -137,19 +153,7 @@ def stage(a,out):
         source_shader_parsed_name_equal_to_GT=parsed["m_Name"]==other.read_typetree()["m_ParsedForm"]["m_Name"])
     with tempfile.TemporaryDirectory(prefix="wm01-distinct-shader-private-",dir=a.out.parent) as d:
         raw,source,engine,prop_count=recover_source_candidate(tree,key,rec,Path(d)/"recovered",out)
-        out["phase"]="private_android_bundle_stage"
-        need(not a.bundle_private.exists() and not a.bundle_project.exists(),"fresh_bundle_stage")
-        a.bundle_private.mkdir(mode=0o700);sp=bundle.packed(source);ep=bundle.packed(engine)
-        for n,b in (("candidate.shader",raw),("source.json",sp),("engine.json",ep),("source-property-count",str(prop_count).encode("ascii"))):
-            (a.bundle_private/n).write_bytes(b)
-        commitment=dict(schema=1,run_id=a.run_id,shader_sha=bundle.digest(raw),source_sha=bundle.digest(sp),
-            engine_sha=bundle.digest(ep),source_owner_sha=rec[2],property_count=prop_count)
-        (a.bundle_private/"wm01-stage.json").write_bytes(bundle.packed(commitment))
-        ed=a.bundle_project/"Assets/Editor";ed.mkdir(parents=True)
-        (ed/"Rank2BundleShaderValidation.cs").write_bytes(Path(__file__).with_name("Wm01DistinctBundleValidation.cs").read_bytes())
-        (ed/"Rank2BundleCompilerFilter.cs").write_bytes((bundle.HERE/"Rank2BundleCompilerFilter.cs").read_bytes())
-        (a.bundle_project/"Packages").mkdir();(a.bundle_project/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
-        (a.bundle_project/"ProjectSettings").mkdir();(a.bundle_project/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
+        stage_recovered_candidate(a,raw,source,engine,prop_count,rec,out)
     need(large.stage_inventory(a,src)==dict(p["before_source"],**p["additions"]),"source_addition_identity")
     out.update(status=STAGED,phase="complete",distinct_shader_fresh_candidate_staged=True,
         source_engine_route_contract_exact=True,prior_GT_shader_candidate_reused=False,

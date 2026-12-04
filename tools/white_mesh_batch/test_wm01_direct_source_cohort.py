@@ -75,3 +75,18 @@ class DirectSourceCohort(unittest.TestCase):
         shader_recovery_gate(q)
         q["source_translation_counts"]["roundtrip_vulkan11_valid"]=57
         with self.assertRaises(ValueError):shader_recovery_gate(q)
+
+    def test_actual_shader_history(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import shader_history
+        shader_history()
+    def test_direct_shader_bundle_stage_gate(self):
+        import json,copy
+        from pathlib import Path
+        from tools.white_mesh_batch.wm01_direct_shader_bundle import stage_gate
+        from tools.white_mesh_batch.wm01_direct_source_cohort import SHADER_STAGE
+        q=json.loads(Path("clients/WHITE_MESH/actual-47385861375.json").read_text())["observation"]
+        q.update(status=SHADER_STAGE,run_id="123-1",source_shader_bundle_stage_ready=True)
+        stage_gate(q,"123-1")
+        for k,v in (("run_id","123-2"),("same_export_identity_verified",True),("source_owners_rehashed",False),("source_shader_bundle_stage_ready",False)):
+            bad=copy.deepcopy(q);bad[k]=v
+            with self.assertRaises(ValueError):stage_gate(bad,"123-1")
