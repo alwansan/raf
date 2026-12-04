@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "Actual locally executed source-free test of exact pinned scanner excerpts and independent full-buffer byte-fold oracle; no original payload or paths",
+  "scanner_blob": "08e17e8bd76c2eb7603c46fd8e3b9950bae95be1",
+  "checker": "qa/check_path_literal_bytefold.py",
+  "checker_git_blob": "b09e2a595165ac3ba67dc969ee3f27bb11db8def",
+  "checker_commit": "fa51aeff2b0780d3d3fdc97c29d74e5d8b9882ad",
+  "python": "3.13.5",
+  "executed_local_blob_matches_repository": true,
+  "stream_cases": 1296,
+  "matched_candidate_occurrences": 14544,
+  "negative_controls": 3,
+  "unicode_alias": [
+    {
+      "encoding": "utf-8",
+      "bytefold_collision": false,
+      "literal_full_path_candidates": 0
+    },
+    {
+      "encoding": "utf-16-le",
+      "bytefold_collision": true,
+      "literal_full_path_candidates": 1
+    },
+    {
+      "encoding": "utf-16-be",
+      "bytefold_collision": true,
+      "literal_full_path_candidates": 1
+    }
+  ],
+  "conclusion": "Streaming counts agree with independent full-buffer oracle on authored fixtures. Bytewise ASCII folding on UTF16 can conflate distinct non-ASCII codepoints, not merely ASCII case. Counts are candidates, never exact Unicode references.",
+  "recommendation": "Keep exact encoded matches separately; for ASCII-insensitive UTF16 use code-unit-aware folding at both possible byte alignments, preserving non-ASCII code units and surrogate bytes. Treat byte-fold hits as broad candidates until disambiguated. Do not infer runtime semantic closure or duplicate running tests.",
+  "gt_transfer_controls": {
+    "run": 47343290644,
+    "job": 145076378962,
+    "verified": true,
+    "count": 80
+  },
+  "gt_original": [
+    {
+      "id": 145076382760,
+      "status": "completed",
+      "conclusion": "success",
+      "passed": 28,
+      "active": [],
+      "failed": []
+    }
+  ],
+  "wm_original": [
+    {
+      "id": 145063307824,
+      "status": "in_progress",
+      "conclusion": null,
+      "passed": 36,
+      "active": [
+        "Verify all material saved and runtime references, native GPU oracle and rollback"
+      ],
+      "failed": []
+    }
+  ],
+  "original_source": false,
+  "runtime_semantic_closure": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
