@@ -3,7 +3,7 @@ Texture2Ds together with the recovered Android Vulkan shader. Never publish
 bundle, private identities, texture bytes or original assets. Same-job
 transfer must have passed before this stage; no device/game claim.
 """
-import argparse,contextlib,json,shutil
+import argparse,contextlib,json
 from pathlib import Path
 from tools.white_mesh_batch import d_native_transfer as transfer
 from tools.white_mesh_batch import active_scene_distinct_shader as distinct
@@ -53,21 +53,45 @@ def stage(a,out):
         if p.exists():p.unlink()
     out.update(status=PRE,phase="complete",native_targets=12,material_targets=5,shader_targets=1,original_assets_exported=False)
 
+def container_reader(entry):
+    """UnityPy container entries may be ObjectReader or a PPtr wrapper.
+    Admit only the actual canonical reader in its serialized file table."""
+    from UnityPy.files.ObjectReader import ObjectReader
+    from UnityPy.classes.PPtr import PPtr
+    if isinstance(entry,PPtr):
+        entry=entry.deref()
+    need(isinstance(entry,ObjectReader) and entry.assets_file.objects.get(entry.path_id) is entry,"android_pack_bundle_container")
+    return entry
+
+def numeric_values(tree,*,exported):
+    """Preserve exact signed float32, integer and RGBA bits, with duplicate
+    rejection. Normalize original YAML and built binary material independently."""
+    saved=tree.get("m_SavedProperties")
+    need(type(saved) is dict and {"m_Colors","m_Floats","m_Ints"}<=set(saved),"android_pack_material_values")
+    p=d.candidate.prior
+    return dict(color={k:tuple(p.f32(v) for v in values) for k,values in d.candidate.normalize_colors(saved["m_Colors"],exported=exported).items()},
+                float=p.scalar_map(saved["m_Floats"],exported,False),int=p.scalar_map(saved["m_Ints"],exported,True))
+
 def local_pointer(owner,pp,target):
     fid,pid=pp
     return fid==0 and pid==target.path_id and owner.assets_file is target.assets_file and owner.assets_file.objects.get(pid) is target
 
 def verify(a,out):
     history();cfg=old.load(a.private/"input.json");q=a.bundle_private/"integrated";p=old.load(q/"input.json")
-    need(p["runId"]==cfg["run_id"]==a.run_id and len(p["files"])==18,"android_pack_input")
+    need(p["runId"]==cfg["run_id"]==a.run_id and len(p["files"])==18 and p["candidateSha"]==cfg["shader"]["sha256"],"android_pack_input")
+    for x in p["files"]:
+        need(d.imp.digest(q/x["file"])==d.imp.digest(a.bundle_project/x["path"])==x["sha256"] and d.imp.digest(q/x["metaFile"])==d.imp.digest(Path(str(a.bundle_project/x["path"])+".meta"))==x["metaSha256"],"android_pack_input")
     out["phase"]="android_pack_shader_routes";shader={}
     distinct.verify(a,shader);out["shader_observation"]=shader
     need(shader["status"]==distinct.PASS and shader["exact_compiled_serialized_route_sets_verified"],"android_pack_shader_identity")
     import UnityPy
     data=transfer.read(a.bundle_project/"ProbeResults/Private/gt-rank2-bundle",512*1024**2)
     env=UnityPy.load(data)
-    assets={k.casefold():v for k,v in env.container.items()}
-    need(len(assets)==len(env.container),"android_pack_bundle_container")
+    assets={}
+    for k,v in env.container.items():
+        need(type(k) is str and bool(k) and k.casefold() not in assets,"android_pack_bundle_container")
+        assets[k.casefold()]=container_reader(v)
+    need(set(assets)>={x["address"] for x in p["files"]}|{"wm01_routes"},"android_pack_bundle_container")
     def get(addr,typ):
         need(addr in assets and assets[addr].type.name==typ,"android_pack_bundle_container")
         return assets[addr]
@@ -93,17 +117,17 @@ def verify(a,out):
         saved=d.normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);slots={s["name"]:s for s in m["slots"]}
         need(set(saved)==set(slots) and sorted(d.graph.keywords(t))==m["saved_keywords"],"android_pack_material_slots")
         original=binding.clones.material_body(transfer.read(a.private/m["material"]["blob"],8*1024**2))[1]
-        # Both saved forms are typed; the existing value comparator expects
-        # source typetree entries, so independently compare normalized numeric
-        # values through the source adapter only when its schema admits them.
+        pre=numeric_values(original,exported=True);post=numeric_values(t,exported=False)
+        values={k:d.candidate.prior.compare_map(pre[k],post[k]) for k in pre}
+        need(all(not (v["missing"] or v["unexpected"] or v["changed"]) for v in values.values()),"android_pack_material_values")
         for name,(ptr,uv) in saved.items():
             s=slots[name];need(binding.adm.uv_bits(uv)==s["uv_bits"],"android_pack_material_uv")
             if s["is_null"]:need(ptr==(0,0),"android_pack_material_pointer");null+=1
             else:need(local_pointer(obj,ptr,labels[s["label"]]),"android_pack_material_pointer");nonnull+=1
-        rows.append(dict(ordinal=i,saved_slots=len(saved),nonnull=sum(not s["is_null"] for s in m["slots"]),shader_pointer_exact=True))
+        rows.append(dict(ordinal=i,saved_slots=len(saved),nonnull=sum(not s["is_null"] for s in m["slots"]),shader_pointer_exact=True,numeric_containers=values))
     out.update(material_observations=rows,native_slots_exact=nonnull,null_slots_exact=null)
-    need((nonnull,null)==(29,16),"android_pack_material_slots")
-    out.update(status=PASS,phase="complete",android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=False,device_runtime_verified=False)
+    need((nonnull,null)==(29,16) and sum(x["mip_count"] for x in checks)==134 and sum(x["raw_bytes"] for x in checks)==17476520,"android_pack_material_slots")
+    out.update(status=PASS,phase="complete",android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))

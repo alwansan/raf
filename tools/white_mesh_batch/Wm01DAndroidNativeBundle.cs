@@ -185,6 +185,12 @@ namespace RaftGT
                 var textures=pack.files.Where(f=>f.path.EndsWith(".asset",StringComparison.Ordinal)).Select(f=>AssetDatabase.LoadAssetAtPath<Texture2D>(f.path)).ToArray();
                 if(materials.Length!=5||textures.Length!=12||materials.Any(m=>m==null||m.shader!=shader)||textures.Any(t=>t==null))throw new InvalidOperationException("WM01PackDependencies");
                 AssetDatabase.SaveAssets();
+                // Detect any reserialization or identity drift before the Android build.
+                foreach(var f in pack.files){
+                    string path=Path.Combine(Directory.GetParent(Application.dataPath).FullName,f.path);
+                    if(HashFile(path)!=f.sha256||HashFile(path+".meta")!=f.metaSha256)
+                        throw new InvalidOperationException("WM01PackPreBuildDrift");
+                }
 
                 const string bundleName = "gt-rank2-bundle";
                 Directory.CreateDirectory(bundleDirectory);
