@@ -63,3 +63,15 @@ class DirectSourceCohort(unittest.TestCase):
         self.assertTrue(q["sequential_provider_staging"])
         for bad in (sizes[:-1],sizes[:-1]+[sizes[-1]+1],[MAX_STREAM_TOTAL+1,1,1,TEXTURE_PROVIDER_TOTAL-MAX_STREAM_TOTAL-3],[True,*sizes[1:]]):
             with self.assertRaises(ValueError):texture_provider_plan(bad)
+
+    def test_actual_texture_history(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import texture_history
+        texture_history()
+    def test_shader_recovery_counts(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import shader_recovery_gate
+        q=dict(original_source_programs=58,original_source_pairs=33,original_source_orphan_vertex=8,source_property_count=16,source_pass_modes_exact=True,
+               source_translation_counts=dict(attempted=58,vulkan11_valid=58,hlsl_recovered=58,roundtrip_vulkan11_valid=58),
+               source_parameter_records=dict(original_variant_stages_with_parameter_records=74),offline_source_entrypoints_compiled=66)
+        shader_recovery_gate(q)
+        q["source_translation_counts"]["roundtrip_vulkan11_valid"]=57
+        with self.assertRaises(ValueError):shader_recovery_gate(q)

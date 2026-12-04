@@ -69,22 +69,9 @@ def stage_programs(pairs,orphans,passes,unique,parsed,root,out):
         unpaired=[{"subshader":o["subshader"],"pass":o["pass"],"stage":o["stage"],"variant":row(o["variant"])} for o in orphans])
     (root/"original-private-variant-manifest.json").write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n")
     return dirs
-def stage(a,out):
-    history();scene.verify(a,out)
-    out["status"]="INCONCLUSIVE";out["phase"]="canonical_source_renderer"
-    src,p=route.reobserve(a,out)
-    need(out["actual_original_mesh_geometry_exact"] and out["shader_program_observation"]["dummy"]
-         and out["recovered_slot_observations"]=={"source_linked_png_bytes_exact":3,"target_typed":3},"scene_exact_replay")
-    key=tuple(p["shader"]);obj=src.obj(key,"Shader");tree=obj.read_typetree();parsed=tree["m_ParsedForm"]
-    counts={};report=impact.load_original(a.original,a.manifest,private_slot_counts=counts)
-    gt=variants.select_scene_shader(counts,report,"vegetation",get_tree=variants.authenticated_shader_reader(a.original))
-    need(key!=gt,"distinct_source_identity")
-    rec=src.records["Raft_Data/"+key[0]]
-    need(fingerprint(a.original/"Raft_Data"/key[0])==tuple(rec[1:]),"source_shader_pin")
-    other=src.obj(gt,"Shader")
-    out.update(distinct_GT_source_key_confirmed=True,source_shader_owner_pin_verified=True,
-        source_shader_raw_object_equal_to_GT=obj.get_raw_data()==other.get_raw_data(),
-        source_shader_parsed_name_equal_to_GT=parsed["m_Name"]==other.read_typetree()["m_ParsedForm"]["m_Name"])
+def recover_source_candidate(tree,key,rec,root,out):
+    """Recover one authenticated Shader48; caller establishes source identity."""
+    parsed=tree["m_ParsedForm"]
     out["phase"]="exact_distinct_source_topology"
     tables=[records(x) for platform,x in decoded_platforms(tree) if platform==4]
     need(len(tables)==1,"source_d3d11_table");table=tables[0];s=summarize(parsed,table)
@@ -103,34 +90,53 @@ def stage(a,out):
     out.update(original_source_programs=58,original_source_pairs=33,original_source_orphan_vertex=8,
         source_property_count=prop_count,source_keyword_route_inventory=stats,source_pass_modes_exact=True)
     out["phase"]="all_original_stage_translation"
+    dirs=stage_programs(pairs,orphans,passes,unique,parsed,root,out)
+    out["phase"]="exact_source_resource_parameter_rebinding"
+    param=variants.stage_parameter_records(pairs,orphans,passes,table,root,dirs)
+    need(param["original_variant_stages_with_parameter_records"]==74,"source_parameter_population")
+    out["source_parameter_records"]=param
+    out["phase"]="original_source_properties_and_render_state"
+    layout,layout_stats=routes.shaderlab_layout(parsed,passes,expected_property_count=prop_count)
+    (root/"original-private-layout.txt").write_text(layout,encoding="utf8")
+    out["source_layout_census"]=layout_stats
+    routed=json.loads(json.dumps(packet))
+    for row in routed:
+        for r in row["routes"]:
+            for role in ("vs","fs"):r[role]=dirs[tuple(r[role])]
+    (root/"original-private-keyword-routes.json").write_text(json.dumps(routed),encoding="utf8")
+    out["phase"]="compose_distinct_original_keyword_candidate"
+    mapped=candidate.remap_shader(shaderlab.compose(root,engine_keywords=False),routed)
+    need(pass_coverage(mapped)["passes_with_complete_program"]==4,"candidate_pass_coverage")
+    out["phase"]="offline_all_66_entrypoints"
+    shaderlab.verify_entrypoints(mapped,root,routes=[[r["enabled"] for r in row["routes"]] for row in packet])
+    out["offline_source_entrypoints_compiled"]=66
+    mapped,spec=adm.engine_declarations(mapped,routed,passes);raw=mapped.encode("utf8")
+    need(exported_shader_identity(mapped)==parsed["m_Name"] and "DummyShaderTextExporter" not in mapped
+         and pass_coverage(mapped)["passes_with_complete_program"]==4,"source_candidate_identity")
+    source=dict(zip2=ZIP2_SHA,owner=key[0],path_id=key[1],owner_sha256=rec[2],
+        routes=packet,keyword_names=list(parsed["m_KeywordNames"]),keyword_flags=list(parsed["m_KeywordFlags"]))
+    engine=bundle.bind(source,raw,[dict(passType=x["mode"],variants=x["variants"]) for x in spec])
+    serialized_admission.exact_serialized_keys(source,bundle.route_sets(engine["passes"]),engine["filter_passes"])
+    return raw,source,engine,prop_count
+
+def stage(a,out):
+    history();scene.verify(a,out)
+    out["status"]="INCONCLUSIVE";out["phase"]="canonical_source_renderer"
+    src,p=route.reobserve(a,out)
+    need(out["actual_original_mesh_geometry_exact"] and out["shader_program_observation"]["dummy"]
+         and out["recovered_slot_observations"]=={"source_linked_png_bytes_exact":3,"target_typed":3},"scene_exact_replay")
+    key=tuple(p["shader"]);obj=src.obj(key,"Shader");tree=obj.read_typetree();parsed=tree["m_ParsedForm"]
+    counts={};report=impact.load_original(a.original,a.manifest,private_slot_counts=counts)
+    gt=variants.select_scene_shader(counts,report,"vegetation",get_tree=variants.authenticated_shader_reader(a.original))
+    need(key!=gt,"distinct_source_identity")
+    rec=src.records["Raft_Data/"+key[0]]
+    need(fingerprint(a.original/"Raft_Data"/key[0])==tuple(rec[1:]),"source_shader_pin")
+    other=src.obj(gt,"Shader")
+    out.update(distinct_GT_source_key_confirmed=True,source_shader_owner_pin_verified=True,
+        source_shader_raw_object_equal_to_GT=obj.get_raw_data()==other.get_raw_data(),
+        source_shader_parsed_name_equal_to_GT=parsed["m_Name"]==other.read_typetree()["m_ParsedForm"]["m_Name"])
     with tempfile.TemporaryDirectory(prefix="wm01-distinct-shader-private-",dir=a.out.parent) as d:
-        root=Path(d)/"recovered";dirs=stage_programs(pairs,orphans,passes,unique,parsed,root,out)
-        out["phase"]="exact_source_resource_parameter_rebinding"
-        param=variants.stage_parameter_records(pairs,orphans,passes,table,root,dirs)
-        need(param["original_variant_stages_with_parameter_records"]==74,"source_parameter_population")
-        out["source_parameter_records"]=param
-        out["phase"]="original_source_properties_and_render_state"
-        layout,layout_stats=routes.shaderlab_layout(parsed,passes,expected_property_count=prop_count)
-        (root/"original-private-layout.txt").write_text(layout,encoding="utf8")
-        out["source_layout_census"]=layout_stats
-        routed=json.loads(json.dumps(packet))
-        for row in routed:
-            for r in row["routes"]:
-                for role in ("vs","fs"):r[role]=dirs[tuple(r[role])]
-        (root/"original-private-keyword-routes.json").write_text(json.dumps(routed),encoding="utf8")
-        out["phase"]="compose_distinct_original_keyword_candidate"
-        mapped=candidate.remap_shader(shaderlab.compose(root,engine_keywords=False),routed)
-        need(pass_coverage(mapped)["passes_with_complete_program"]==4,"candidate_pass_coverage")
-        out["phase"]="offline_all_66_entrypoints"
-        shaderlab.verify_entrypoints(mapped,root,routes=[[r["enabled"] for r in row["routes"]] for row in packet])
-        out["offline_source_entrypoints_compiled"]=66
-        mapped,spec=adm.engine_declarations(mapped,routed,passes);raw=mapped.encode("utf8")
-        need(exported_shader_identity(mapped)==parsed["m_Name"] and "DummyShaderTextExporter" not in mapped
-             and pass_coverage(mapped)["passes_with_complete_program"]==4,"source_candidate_identity")
-        source=dict(zip2=ZIP2_SHA,owner=key[0],path_id=key[1],owner_sha256=rec[2],
-            routes=packet,keyword_names=list(parsed["m_KeywordNames"]),keyword_flags=list(parsed["m_KeywordFlags"]))
-        engine=bundle.bind(source,raw,[dict(passType=x["mode"],variants=x["variants"]) for x in spec])
-        serialized_admission.exact_serialized_keys(source,bundle.route_sets(engine["passes"]),engine["filter_passes"])
+        raw,source,engine,prop_count=recover_source_candidate(tree,key,rec,Path(d)/"recovered",out)
         out["phase"]="private_android_bundle_stage"
         need(not a.bundle_private.exists() and not a.bundle_project.exists(),"fresh_bundle_stage")
         a.bundle_private.mkdir(mode=0o700);sp=bundle.packed(source);ep=bundle.packed(engine)

@@ -14,6 +14,7 @@ MAX_PAYLOAD=64*1024**2
 PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_COHORT"
 VERTEX_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_VERTEX_BYTES"
 TEXTURE_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_TEXTURE_CHAINS"
+SHADER_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_SHADER_RECOVERY"
 MAX_STREAM_TOTAL=2*1024**3
 MAX_VERTICES=500000
 MAX_TRIANGLES=1000000
@@ -303,8 +304,53 @@ def probe_textures(a,root,paths,records,shader,materials,out):
         source_texture_sampler_descriptors_observed=len(items))
     out["stream_providers_rehashed"]=True
 
+def texture_history():
+    vertex_history();texture_budget_history()
+    a=json.loads(Path("clients/WHITE_MESH/actual-47384059034.json").read_text());o=a["observation"]
+    need(a["run"]==47384059034 and a["job"]==145219562973 and a["head"]=="4c0411d88255944f4b030e47e68fe799558c3cb8" and a["conclusion"]=="success" and a["authored_controls"]==12 and a["artifact"]["id"]==15865486411
+         and o["status"]==TEXTURE_PASS and o["source_texture_chains_read"]==o["source_texture_sampler_descriptors_observed"]==12
+         and o["source_mips_decoded"]==o["source_mips_observed"]==134 and o["source_nonconstant_mips"]==106 and o["source_nonconstant_top_mips"]==11
+         and o["source_texture_bytes_read"]==17476520 and o["stream_providers_authenticated"]==4 and o["stream_provider_bytes_authenticated"]==TEXTURE_PROVIDER_TOTAL
+         and o["stream_providers_rehashed"] is True and o["source_owners_rehashed"] is True
+         and all(o[k] is False for k in ("same_export_identity_verified","original_payload_exported","game_runtime","XAPK")),"source_texture_history")
+
+def shader_recovery_gate(o):
+    need(o["original_source_programs"]==58 and o["original_source_pairs"]==33 and o["original_source_orphan_vertex"]==8
+         and o["source_property_count"]==16 and o["source_pass_modes_exact"] is True
+         and o["source_translation_counts"]=={"attempted":58,"vulkan11_valid":58,"hlsl_recovered":58,"roundtrip_vulkan11_valid":58}
+         and o["source_parameter_records"]["original_variant_stages_with_parameter_records"]==74
+         and o["offline_source_entrypoints_compiled"]==66,"source_shader_recovery_gate")
+
+def probe_shader(a,root,paths,records,shader,out):
+    import UnityPy
+    from scripts.gt_zip2_payloads import fingerprint
+    from tools.white_mesh_batch import active_scene_distinct_shader as distinct
+    from tools.gt_distinct_rank_android_bundle import audit as bundle
+    from scripts.b49_shaderlab_pass_contract import pass_coverage
+    from scripts.restore_builtin_shaders import exported_shader_identity
+    out["phase"]="source_shader_owner_pin"
+    path=paths[shader[0]];rec=records["Raft_Data/"+shader[0]]
+    need(fingerprint(path)==tuple(rec[1:]),"source_shader_pin")
+    env=UnityPy.load(str(path));obj=env.file.objects.get(shader[1])
+    need(obj is not None and obj.type.name=="Shader","source_shader_type")
+    tree=obj.read_typetree();parsed=tree["m_ParsedForm"]
+    raw,source,engine,props=distinct.recover_source_candidate(tree,shader,rec,root/"recovered-shader",out)
+    shader_recovery_gate(out)
+    need(props==16 and source["owner"]==shader[0] and source["path_id"]==shader[1] and source["owner_sha256"]==rec[2]
+         and exported_shader_identity(raw.decode("utf8"))==parsed["m_Name"]
+         and pass_coverage(raw.decode("utf8"))["passes_with_complete_program"]==4,"source_shader_candidate")
+    # Candidate remains runner-private, not an exported Unity asset or a
+    # substitute for the earlier same-export admission.
+    p=root/"source-candidate.shader";p.write_bytes(raw)
+    need(p.read_bytes()==raw and fingerprint(path)==tuple(rec[1:]),"source_shader_pin")
+    out.update(source_shader_owner_rehashed=True,source_engine_route_contract_exact=True,
+        source_candidate_four_passes_exact=True,source_candidate_private_only=True,
+        source_shader_candidate_recovered=True,android_shader_bundle_built=False,android_runtime_draw_verified=False)
+    del raw,tree,obj,env;gc.collect()
+
 def run(a,out):
-    if a.texture_probe:vertex_history();texture_budget_history()
+    if a.shader_probe:texture_history()
+    elif a.texture_probe:vertex_history();texture_budget_history()
     elif a.vertex_probe:history()
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
@@ -383,20 +429,21 @@ def run(a,out):
             mesh_stream_manifest_extents_valid=all(x["stream_manifest_extent_valid"] for x in measures))
         if a.vertex_probe:probe_vertex_bytes(a,root,paths,records,meshkeys,out)
         elif a.texture_probe:probe_textures(a,root,paths,records,shader,materials,out)
+        elif a.shader_probe:probe_shader(a,root,paths,records,shader,out)
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
-        out.update(source_owners_rehashed=True,status=TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
+        out.update(source_owners_rehashed=True,status=SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False)
     try:
         with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        safe={"source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        safe={"source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
         out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==(TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
+    return 0 if out["status"]==(SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())

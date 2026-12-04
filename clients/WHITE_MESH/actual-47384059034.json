@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "run": 47384059034,
+  "job": 145219562973,
+  "head": "4c0411d88255944f4b030e47e68fe799558c3cb8",
+  "conclusion": "success",
+  "authored_controls": 12,
+  "artifact": {
+    "id": 15865486411,
+    "bytes": 1140,
+    "digest": "sha256:59e98267fa5d035cb85dbbcb9fe78d786d3d5042189ea43d8be2b94731b5af13"
+  },
+  "evidence": "official aggregate log and artifact metadata; ZIP not independently opened",
+  "observation": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "same_export_identity_verified": false,
+    "sequential_provider_staging": true,
+    "source_distinct_texture_targets": 12,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_materials_observed": 5,
+    "source_mips_decoded": 134,
+    "source_mips_observed": 134,
+    "source_nonconstant_mips": 106,
+    "source_nonconstant_top_mips": 11,
+    "source_nonnull_property_names_count": 7,
+    "source_owners_rehashed": true,
+    "source_texture_bytes_read": 17476520,
+    "source_texture_chains_completed": 12,
+    "source_texture_chains_read": 12,
+    "source_texture_format_counts": {
+      "10": 5,
+      "12": 7
+    },
+    "source_texture_route_counts": {
+      "bc1_color": 5,
+      "bc3_color": 1,
+      "bc3_normal": 6
+    },
+    "source_texture_sampler_descriptors_observed": 12,
+    "source_texture_slot_census": {
+      "declared_texture_property": 45,
+      "identity_uv": 45,
+      "negative_scale": 0,
+      "nonnull_declared_texture_property": 29,
+      "null_slots": 16,
+      "saved_slots": 45,
+      "typed_nonnull_slots": 29,
+      "zero_scale": 0
+    },
+    "status": "OBSERVED_WM01_INDEPENDENT_SOURCE_TEXTURE_CHAINS",
+    "stream_largest_provider_bytes": 1779131136,
+    "stream_provider_bytes_authenticated": 2480045424,
+    "stream_provider_bytes_planned": 2480045424,
+    "stream_providers_authenticated": 4,
+    "stream_providers_planned": 4,
+    "stream_providers_rehashed": true,
+    "stream_providers_rehashed_count": 4,
+    "topology_matching_groups": 1
+  }
+}

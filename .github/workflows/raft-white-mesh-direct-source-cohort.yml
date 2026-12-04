@@ -1,4 +1,4 @@
-name: WHITE MESH sequential authenticated source texture provider decoding
+name: WHITE MESH independent original Shader48 direct source recovery
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -69,6 +69,14 @@ jobs:
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
           python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort -v
+      - name: Install bounded original DXBC SPIR-V translation tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - name: Checkout exact immutable ZIP2 manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,12 +88,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Authenticate and decode original texture providers sequentially
+      - name: Recover exact original source shader and compile all 66 entrypoints
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-direct-safe"
-          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --texture-probe
+          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --shader-probe
       - name: Publish only aggregate source cohort observation
         if: always()
         uses: actions/upload-artifact@v4
