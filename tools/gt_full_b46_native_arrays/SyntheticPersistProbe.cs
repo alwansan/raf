@@ -253,6 +253,7 @@ public static class MipImportValidation
         public string runId,unityVersion,phase;
         public ProbeCase[] cases;
         public bool guardVerified,cleanup;
+        public int activeColorSpace,projectColorSpace;
     }
     static string FormerPngGuid(int i)
     {
@@ -278,7 +279,11 @@ public static class MipImportValidation
             report.runId=Arg("-gtMipRunId");
             Need(Regex.IsMatch(report.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")==Priv&&report.unityVersion=="2021.3.45f2");
             Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==report.runId);
-            report.guardVerified=true;report.phase="synthetic_observations";
+            report.guardVerified=true;report.phase="color_space_gate";
+            report.projectColorSpace=(int)PlayerSettings.colorSpace;
+            report.activeColorSpace=(int)QualitySettings.activeColorSpace;
+            Need(PlayerSettings.colorSpace==ColorSpace.Linear&&QualitySettings.activeColorSpace==ColorSpace.Linear);
+            report.phase="synthetic_observations";
             Directory.CreateDirectory(Path.Combine(Priv,"saved"));
             for(int i=0;i<4;i++)
             {

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_GAMMA_PROJECT_FORCES_BC3_UNORM_BOTH_CONSTRUCTORS",
+  "actual_run": 47333348704,
+  "actual_job": 145042355817,
+  "actual_head": "8b935864d6db4096755a1e56bebe00a9aa4a758f",
+  "artifact_id": 15841140887,
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "observed_from": "safe aggregate job log",
+  "cases": 4,
+  "saved_reloaded_identity_sampler_bytes_exact": 4,
+  "independent_binary_bytes_name_fileid_exact": 4,
+  "project_color_space": 0,
+  "active_color_space": 0,
+  "requested_formats": [
+    101,
+    100,
+    101,
+    100
+  ],
+  "observed_binary_formats": [
+    101,
+    101,
+    101,
+    101
+  ],
+  "exact_graphics_format_cases": 2,
+  "source_original_color_space_reference": {
+    "run": 41913026554,
+    "head": "7536e2afb58bafc938f0cc0381a8d60e1e2c142e",
+    "doc_blob": "427bd0812358bf1ac50255f5abf443d82ea9d1ab",
+    "tool_blob": "ada921dc53b667f531e6787f38ae6bc97ea4171f",
+    "original_value": 1,
+    "source_owner_sha256": "6d1288cd08b91d8c321ed2526503404b64b978819985b9b7fa5a9a146c29a8f5"
+  },
+  "causality": "Gamma context observed, role in normalization not yet isolated",
+  "original_source": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SOURCE_MATCHING_LINEAR_PROJECT_FORMAT_COMPARISON",
+  "prior_run": 47333348704,
+  "prior_actual_original_color_space_run": 41913026554,
+  "probe_blob": "449af0081b6604f985f406c97c2e5f1a6ed0f781",
+  "project_settings_blob": "cf2f649a7f73e22c4576d5f2c51601411f5164fd",
+  "case_count": 4,
+  "scope": "Repeat only source-free four constructor/format cases with authored isolated PlayerSettings.m_ActiveColorSpace=1, matching authenticated original B04 result. Unity must confirm both project and active color space Linear before creating assets. Independent saved binary verifies raw payload, name, localID and exact format. If project not actually Linear, publish bounded block observation; no original source acquisition, no full export, no production changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
