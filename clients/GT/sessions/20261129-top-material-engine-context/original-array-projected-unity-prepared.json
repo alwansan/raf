@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_PROJECTED_UNITY_ANDROID_VULKAN_MODULES",
+  "prior_actual_run": 47386165353,
+  "prior_paired_unity_run": 47382477521,
+  "stage_blob": "fe4946569f72b9913e95dcc71ac4885b47edc6b2",
+  "editor_blob": "73140b61c874dd5fa07dabcee6dccd3dac2970ec",
+  "audit_blob": "6f7e43906367e98adc3eb2fdfc61009e30d0dcfe",
+  "workflow_blob": "c2e1b26116be63a520a5907d957802f599a15583",
+  "planned_paired_controls": 401,
+  "planned_projected_candidates": 72,
+  "planned_paired_locations": 3820,
+  "planned_projected_locations": 804,
+  "planned_new_partition_controls": 2,
+  "actual_observed": false,
+  "scope": "Same-run 401 exact original paired diagnostic selectors as controls and 72 distinct source-backed projected vertexlight candidates; retain original occurrence metadata, strict one-bit same-scope projection and source DXBC varying signatures. Independently classify paired/projected Unity Android Vulkan module validation and exact source interface location/type maps. Preserve original missing fragment recovery and stage sharing as unverified; private original source only, no production, device, runtime engine routing or XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

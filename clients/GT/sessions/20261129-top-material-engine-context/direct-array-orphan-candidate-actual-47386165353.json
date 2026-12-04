@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_ORPHAN_CANDIDATE_WITNESS",
+  "actual_run": 47386165353,
+  "actual_job": 145226951861,
+  "actual_head": "c7abe6448450f4093060a2211ddf7358d0f11755",
+  "artifact_id": 15868171276,
+  "conclusion": "success",
+  "source_free_controls_passed": 119,
+  "new_controls_passed": 6,
+  "observed": {
+    "XAPK": false,
+    "all_projected_candidates_verified": true,
+    "device": false,
+    "original_missing_fragment_program_recovered": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_stage_sharing_verified": false,
+    "phase": "complete",
+    "private_cleanup": true,
+    "production": false,
+    "projected_candidate_counts": {
+      "compiled_source_locations": 804,
+      "declared_locations_not_reflected": 0,
+      "declared_source_locations": 804,
+      "fragment_input_locations": 300,
+      "identical_vertex_parameter_projected_source_witnesses": 36,
+      "inverse_non_debug_binary_equal_stages": 144,
+      "location_permutation_verified_stages": 144,
+      "matched_original_fragment_input_locations": 300,
+      "projected_combined_source_different_from_paired": 36,
+      "projected_combined_source_equal_to_paired": 36,
+      "projected_original_fragment_pin_set_equal": 72,
+      "source_location_operands_verified": 804,
+      "stage_prefixed_source_pins": 804
+    },
+    "projected_candidate_states": {
+      "exact_binary_location_pair_verified": 72
+    },
+    "projected_vertex_identity_counts": {
+      "different_code_different_parameters": 36,
+      "equal_code_equal_parameters": 36
+    },
+    "raw_program_entries_by_stage": {
+      "0": 401,
+      "1": 473
+    },
+    "raw_table_counts": {
+      "multi_program_records": 0,
+      "records": 1332,
+      "referenced_entries": 874,
+      "shader_distinct_linked_programs": 602,
+      "shader_distinct_raw_programs": 602,
+      "shader_distinct_unlinked_fragment_programs": 0,
+      "shader_distinct_unlinked_vertex_programs": 0
+    },
+    "raw_unlinked_entries_by_stage": {},
+    "removed_public_engine_bit_counts": {
+      "VERTEXLIGHT_ON": 72
+    },
+    "same_export_rejoin": false,
+    "shader_projected_candidate_states": {
+      "all_projected_candidate_pairs_verified": 5
+    },
+    "source_scope": {
+      "paired_routes": 401,
+      "passes": 20,
+      "shaders": 5,
+      "unpaired_vertex": 72,
+      "weighted_slots": 28
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_ARRAY_ORPHAN_CANDIDATE_WITNESS",
+    "unity": false,
+    "weighted_slot_projected_candidate_states": {
+      "all_projected_candidate_pairs_verified": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
