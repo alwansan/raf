@@ -1,5 +1,8 @@
 # استمرار سجل استعادة مختبر RAFT البصري — 3 ديسمبر 2026
 
+> **انتقل السجل الحي إلى [RESTORE_CONTINUATION_20261204_PART2.md](RESTORE_CONTINUATION_20261204_PART2.md).** هذا الجزء محفوظ تاريخيًا ولا يُضاف إليه بعد الآن. اقرأ نهاية الجزء الجديد أولًا.
+
+
 **هذا هو الجزء الحي الذي تُضاف إليه الأدلة الجديدة.** مرجع الاستعادة الرئيسي [RESTORE_AR.md](RESTORE_AR.md) محفوظ، وسجله السابق مثبت عند [6e0e26660e675e1b4c5fef96233036f91e75b009](https://github.com/alwansan/raf/blob/6e0e26660e675e1b4c5fef96233036f91e75b009/qa/android-visual-validation/RESTORE_AR.md)، blob c5c0be000fd4af07416300f8cf5ce5600a8843fe (993814 UTF-8 bytes). لا حذف أو إعادة كتابة للأدلة السابقة. اقرأ [HANDOFF_AR.md](HANDOFF_AR.md) و[BASELINE.json](BASELINE.json) و[PLAN_AR.md](PLAN_AR.md) و[MEMORY_AR.md)، وتحقق من رؤوس الفروع وActions. اكتب فقط في qa/android-visual-validation؛ GT/emulator للقراءة؛ Business chat فقط. لا إعادة الاختبارات السابقة أو XAPK أو native ARM64/هاتف. الحالة AUTHORED_BASELINE_COMPLETE / BLOCKED_NO_ADMITTED_RUNNABLE_AUTHORIZED_CANDIDATE؛ baseline4/4 (24 screenshots,1200 GL,58800 ROI)، test head16faa2074158078487b9bc4e0365d1dcdd752d19؛ G0–G6 open. يجب وجود مرشح أصل مأذون قابل للتشغيل ومثبت بالهوية قبل قبول اختبار بصري.
 
 ### Isolated original ComputeShader Editor load succeeds in B; post-removal rollback gate fails — 3 ديسمبر 2026
