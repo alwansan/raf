@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SEVEN_PASS_SEMANTIC_DEFAULT_COMPILATION_AUDIT",
+  "source": {
+    "run": 47445906314,
+    "job": 145435176254,
+    "head": "47b42101b334f153413104febd8379acd2d6654a",
+    "receipt_path": "clients/WHITE_MESH/actual-47445906314.json",
+    "receipt_blob": "47f4c26764c37d4e37a16404d7655e6f2afaaab7",
+    "artifact": {
+      "id": 15901225734,
+      "digest": "sha256:79a5e4fa7af4f8d340ad264757a9a89760a112cc93b37bb963370680014941a8",
+      "size": 5276
+    },
+    "authored_controls": 138,
+    "source_pin": {
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_semantic_default.py",
+      "blob": "32961aa0cc471da4fd118f43e971e67b9b552836"
+    }
+  },
+  "semantic_rows": [
+    {
+      "applied": true,
+      "comparison_only_location_remap": true,
+      "comparison_only_location_results": [
+        {
+          "binary_exact": true,
+          "location_words_changed": 1,
+          "stage": "vert"
+        },
+        {
+          "binary_exact": true,
+          "location_words_changed": 1,
+          "stage": "frag"
+        }
+      ],
+      "direct_binary_comparison": {
+        "accepted": false,
+        "frag_normalized_binary_exact": false,
+        "vert_normalized_binary_exact": false
+      },
+      "direct_binary_identity": false,
+      "mode": "comparison_only_location_remap",
+      "ordinal": 2,
+      "removed_location_attributes": 2
+    },
+    {
+      "applied": true,
+      "comparison_only_location_remap": true,
+      "comparison_only_location_results": [
+        {
+          "binary_exact": true,
+          "location_words_changed": 1,
+          "stage": "vert"
+        },
+        {
+          "binary_exact": true,
+          "location_words_changed": 1,
+          "stage": "frag"
+        }
+      ],
+      "direct_binary_comparison": {
+        "accepted": false,
+        "frag_normalized_binary_exact": false,
+        "vert_normalized_binary_exact": false
+      },
+      "direct_binary_identity": false,
+      "mode": "comparison_only_location_remap",
+      "ordinal": 6,
+      "removed_location_attributes": 2
+    }
+  ],
+  "observed": {
+    "counts": {
+      "fragment_resource_occurrences": 56,
+      "image_occurrences": 29,
+      "sampler_occurrences": 27,
+      "metadata_comparisons": 21,
+      "variant_image_occurrences": 87
+    },
+    "io": {
+      "fragment_inputs_exact": 5,
+      "fragment_outputs_exact": 7,
+      "fragment_resource_names_types_exact": 0,
+      "interstage_compatible": 7,
+      "vertex_inputs_exact": 7,
+      "vertex_outputs_exact": 5,
+      "vertex_resource_names_types_exact": 7
+    },
+    "state": {
+      "fogColor": 2,
+      "gpuProgramID": 7
+    },
+    "bundle_bytes": 19975,
+    "properties": 27,
+    "pass_count": 7
+  },
+  "gt_lifetime_repair_run": {
+    "run": 47446004571,
+    "jobs": [
+      {
+        "job": 145435505615,
+        "status": "in_progress",
+        "conclusion": null,
+        "draw_step": "in_progress"
+      }
+    ],
+    "scope": "status at audit; no final result claimed"
+  },
+  "interpretation": "First actual seven-pass Vulkan sample bundle success in Unity Android-target editor; 14 decoded modules validated, not all original variants. Passes2/6 have one location word per stage restored on private comparison-only copies; actual candidate source uses semantic-only syntax. Actual VS/FS interstage compatibility 7/7, exact original VS outputs and FS inputs only5/7. 56 fragment resources are occurrences, 29 images and27 samplers; 21 metadata comparisons,87 image occurrences across variant rows, not distinct textures. No exact resource names in actual stripped SPIR-V and no binding equivalence, actual backend identity, runtime routes or game parity. 2 fog names and7 gpuProgramID differences remain. Next independent authored binding calibration requires unique surviving mappings across both compiler modes, no production admission.",
+  "authored_controls": {
+    "location_model": {
+      "cases": 768,
+      "matches": 768
+    },
+    "invalid_map_cases": 8,
+    "nonlocation_drift_rejected": true,
+    "scope": "synthetic word-array model, not actual SPIR-V compile or binary validation"
+  },
+  "audit_correction": "Initial independent check incorrectly tested length of an empty object; corrected to Object.keys(...).length, no producer change.",
+  "checks": {
+    "job_success": true,
+    "checkout": true,
+    "digest": true,
+    "controls": true,
+    "stage": true,
+    "verify": true,
+    "semantic": true,
+    "untouched": true,
+    "bundle": true,
+    "properties": true,
+    "io": true,
+    "resources": true,
+    "metadata": true,
+    "state": true,
+    "scope": true,
+    "authored_location_model": true,
+    "authored_rejections": true,
+    "authored_nonlocation_drift": true
+  },
+  "checks_passed": 18,
+  "checks_total": 18,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
