@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_FULL_NONFFT_CONSUMER_CENSUS_BLOCKED_OLD_FILE_BOUND",
+  "actual_run": 47231511243,
+  "actual_job": 144699524328,
+  "actual_head": "677ecbf7a5e649537422d3f5bccc5de2923e29d2",
+  "plan_run": 47231511208,
+  "runner_run": 47231511228,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 35,
+  "controls_passed": 36,
+  "independent_verifier_passed": true,
+  "private_cleanup_success": true,
+  "artifact": {
+    "id": 15787233936,
+    "bytes": 926,
+    "digest": "sha256:7da9950f7d7b4fb38892192ddfbe5292a5a15f3a996bcd7b5d5f58ac9b79f14c"
+  },
+  "observed": {
+    "XAPK": false,
+    "all_class_guid_unique": true,
+    "authenticated_source_objects": 9,
+    "category_order": [
+      "seven_admitted",
+      "conflict_object",
+      "FFT"
+    ],
+    "device": false,
+    "dispatch_executed": false,
+    "distinct_targets_with_nonidentity_mentions": [
+      1,
+      1,
+      1
+    ],
+    "full_dependency_closure": false,
+    "full_export_unchanged": true,
+    "full_source_bytes": 7532909297,
+    "full_source_files": 134,
+    "layout_category_counts": [
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "long_line_bytes": 364794118,
+    "long_line_files": 17,
+    "long_lines_without_target_guid": 22,
+    "max_long_line_bytes": 33428828,
+    "meta_files_scanned": 18368,
+    "meta_reference_categories": [
+      [
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "non_yaml_non_meta_files_not_scanned": 11005,
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "production": false,
+    "project_bytes": 7922252653,
+    "project_dirs": 669,
+    "project_files": 41177,
+    "projected_filename_admitted": 7,
+    "projected_path_collisions": 0,
+    "projected_resource_keys_unchanged": 7,
+    "reference_category_order": [
+      "canonical_type2",
+      "canonical_type3",
+      "own_meta_identity",
+      "other_or_noncanonical"
+    ],
+    "source_owners_rehashed": 5,
+    "source_rehash_verified": true,
+    "static_reference_and_path_admission": true,
+    "status": "COMPLETE_FULL_NONFFT_CONSUMER_CENSUS",
+    "target_reference_file_counts": [
+      3,
+      1,
+      2
+    ],
+    "trace_class72_rows": 13,
+    "trace_rows": 5926,
+    "transaction_eligible_yaml_over_64mib": 2,
+    "transaction_executed": false,
+    "transaction_preflight_compatible": false,
+    "transaction_protected_admitted_type2": 0,
+    "transaction_removed_admitted_type2": 0,
+    "transaction_removed_admitted_type3": 0,
+    "translation_replayed": false,
+    "unadmitted_class72_rows": 4,
+    "unity": false,
+    "yaml_files_scanned": 11804,
+    "yaml_reference_categories": [
+      [
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    "yaml_reference_scope_counts": [
+      [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "yaml_scope_order": [
+      "scene",
+      "prefab",
+      "asset",
+      "other_assets",
+      "outside_assets"
+    ]
+  },
+  "interpretation": "Actual full census passes static reference/path admission, with nine canonical type2 occurrences in three scene files, no protected/removed reference conversions, no collisions, 22 target-free long lines. Old whole-file 64MiB guard rejects two eligible YAML files; target presence in those two was not isolated by prior census. No transaction or runtime proof."
+}
