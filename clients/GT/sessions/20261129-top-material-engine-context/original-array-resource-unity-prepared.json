@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_RESOURCE_UNITY_ANDROID_VULKAN_MODULES",
+  "prior_actual_run": 47389758610,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-projected-unity-actual-47389758610.json",
+  "reflection_blob": "d636492d8e0975c385e7042b6e103a28adc75b35",
+  "stage_blob": "b1d7869752a7dd1f696c779835b7608ddd8567c2",
+  "audit_blob": "ad946580248bb9b6b6288608e64c3358381c1de2",
+  "workflow_blob": "040d21d133b067880e910c5e376ad68bf40c694b",
+  "planned_route_count": 473,
+  "planned_paired_routes": 401,
+  "planned_projected_routes": 72,
+  "planned_stage_reflections": 946,
+  "planned_new_controls": 8,
+  "scope": "Authenticated same-route CPU HLSL vs Unity Android Vulkan reflection for descriptor resources, exact unique names, type/member layout and offsets, descriptor set/binding positions independently, name-free shape multiset only as structural census. Unknown shapes and duplicate or missing names remain unproven. Source-free real shader calibration before acquisition, bounded private manifests and aggregate-only reporting; not original DXBC equivalence, actual resource uploads, original engine routing, rendering or production admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

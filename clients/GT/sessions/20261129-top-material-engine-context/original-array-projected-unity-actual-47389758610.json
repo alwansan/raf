@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_PROJECTED_UNITY_ANDROID_VULKAN_MODULES",
+  "actual_run": 47389758610,
+  "actual_job": 145239643541,
+  "actual_head": "cfaed6d7eaaaac47b8ea1d7442f0b9a2136d3bff",
+  "artifact_id": 15870965921,
+  "conclusion": "success",
+  "source_free_controls_passed": 151,
+  "observed": {
+    "XAPK": false,
+    "all_diagnostic_unity_interfaces_exact": true,
+    "all_projected_unity_interfaces_exact": true,
+    "assets_unchanged": true,
+    "device": false,
+    "editor_vulkan": true,
+    "interface_counts": {
+      "actual_fragment_inputs": 1615,
+      "actual_fragment_locations_matched": 1615,
+      "actual_vertex_outputs": 3009,
+      "expected_fragment_inputs": 1615,
+      "expected_vertex_outputs": 3009,
+      "fragment_exact_location_types": 1615,
+      "fragment_extra_locations": 0,
+      "fragment_missing_locations": 0,
+      "fragment_type_drift": 0,
+      "validated_combined_modules": 946,
+      "vertex_exact_location_types": 3009,
+      "vertex_extra_locations": 0,
+      "vertex_missing_locations": 0,
+      "vertex_type_drift": 0
+    },
+    "original_missing_fragment_program_recovered": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_runtime_verified": false,
+    "original_stage_sharing_verified": false,
+    "partition_interface_counts": {
+      "paired": {
+        "actual_fragment_inputs": 1315,
+        "actual_fragment_locations_matched": 1315,
+        "actual_vertex_outputs": 2505,
+        "expected_fragment_inputs": 1315,
+        "expected_vertex_outputs": 2505,
+        "fragment_exact_location_types": 1315,
+        "fragment_extra_locations": 0,
+        "fragment_missing_locations": 0,
+        "fragment_type_drift": 0,
+        "validated_combined_modules": 802,
+        "vertex_exact_location_types": 2505,
+        "vertex_extra_locations": 0,
+        "vertex_missing_locations": 0,
+        "vertex_type_drift": 0
+      },
+      "projected": {
+        "actual_fragment_inputs": 300,
+        "actual_fragment_locations_matched": 300,
+        "actual_vertex_outputs": 504,
+        "expected_fragment_inputs": 300,
+        "expected_vertex_outputs": 504,
+        "fragment_exact_location_types": 300,
+        "fragment_extra_locations": 0,
+        "fragment_missing_locations": 0,
+        "fragment_type_drift": 0,
+        "validated_combined_modules": 144,
+        "vertex_exact_location_types": 504,
+        "vertex_extra_locations": 0,
+        "vertex_missing_locations": 0,
+        "vertex_type_drift": 0
+      }
+    },
+    "partition_module_states": {
+      "paired": {
+        "unity_pair_exact_source_interface": 401
+      },
+      "projected": {
+        "unity_pair_exact_source_interface": 72
+      }
+    },
+    "partition_scope": {
+      "paired_locations": 3820,
+      "paired_routes": 401,
+      "projected_locations": 804,
+      "projected_routes": 72
+    },
+    "phase": "complete",
+    "private_binary_results_read": 473,
+    "private_diagnostic_selectors_only": true,
+    "production": false,
+    "route_module_states": {
+      "unity_pair_exact_source_interface": 473
+    },
+    "same_export_rejoin": false,
+    "shader_interface_states": {
+      "all_unity_source_interfaces_exact": 5
+    },
+    "source_scope": {
+      "expected_locations": 4624,
+      "passes": 20,
+      "routes": 473,
+      "shaders": 5,
+      "weighted_slots": 28
+    },
+    "source_wrapper_stage": {
+      "XAPK": false,
+      "cpu_expected_interface_locations": 4624,
+      "device": false,
+      "original_missing_fragment_program_recovered": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "original_stage_sharing_verified": false,
+      "phase": "complete",
+      "private_original_source_pins": 4624,
+      "private_paired_route_count": 401,
+      "private_pass_count": 20,
+      "private_projected_route_count": 72,
+      "private_projected_source_pins": 804,
+      "private_route_count": 473,
+      "private_source_cleanup": true,
+      "private_wrapper_count": 5,
+      "production": false,
+      "same_export_rejoin": false,
+      "source_unchanged": true,
+      "status": "STAGED_PRIVATE_ORIGINAL_ARRAY_PROJECTED_BINARY_DIAGNOSTIC",
+      "unity": false,
+      "unpaired_vertex_records_preserved_during_generation": 72,
+      "weighted_array_slot_count": 28
+    },
+    "status": "OBSERVED_ORIGINAL_ARRAY_PROJECTED_UNITY_ANDROID_VULKAN_MODULES",
+    "weighted_slot_interface_states": {
+      "all_unity_source_interfaces_exact": 28
+    },
+    "whole_program_equivalence_verified": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
