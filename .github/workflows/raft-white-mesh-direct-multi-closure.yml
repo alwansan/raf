@@ -1,9 +1,10 @@
-name: WHITE MESH test exact binary-preserving vertex texture coordinate cast
+name: WHITE MESH recover exact vertex call ranges and classify validator type expectation
 on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-direct-multi-closure.yml
+      - tools/white_mesh_batch/wm01_direct_multi_unity_coordinate_probe.py
       - tools/white_mesh_batch/test_wm01_direct_multi_unity_coordinate_probe.py
   workflow_dispatch:
 permissions:

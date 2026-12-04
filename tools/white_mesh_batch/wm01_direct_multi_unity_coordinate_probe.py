@@ -15,7 +15,10 @@ DIMENSIONS={"1D":1,"1DArray":2,"2D":2,"2DArray":3,"3D":3,"Cube":3,"CubeArray":4}
 METHODS=("Sample","SampleLevel","SampleBias","SampleGrad","SampleCmp","SampleCmpLevelZero","Gather","GatherRed","GatherGreen","GatherBlue","GatherAlpha","GatherCmp","GatherCmpRed","GatherCmpGreen","GatherCmpBlue","GatherCmpAlpha")
 DECL=re.compile(r"\bTexture("+"|".join(sorted(DIMENSIONS,key=len,reverse=True))+r")\s*(?:<[^;{}>]+>)?\s+([A-Za-z_]\w*)\s*;")
 CALL=re.compile(r"\b([A-Za-z_]\w*)\s*\.\s*("+"|".join(sorted(METHODS,key=len,reverse=True))+r")\s*\(")
-VS=re.compile(r"\bvoid\s+gt_vs_spirv_cross_main\s*\(\s*\)\s*\{")
+ENTRY="gt_vs_main"
+HELPERS=("gt_vs_spirv_cross_main","vert_main","gt_vs_vert_main")
+FUNCTION=re.compile(r"\b(?:void|gt_vs_SPIRV_Cross_Output)\s+("+ "|".join((ENTRY,*HELPERS))+r")\s*\([^{};]*\)\s*\{")
+INTRINSICS=("asfloat","asint","asuint","abs","sign","saturate","min","max","clamp","round","floor","ceil","trunc","frac","rsqrt","sqrt","rcp","pow","exp2","log2","normalize","dot","mul","lerp","fmod","countbits","firstbithigh","firstbitlow")
 
 def history():
     prior.history()
@@ -34,11 +37,22 @@ def history():
         d=rows[i]["compiler_detail"]["detail_records"]
         direct.need(len(d)==1 and d[0]["spirv_opcode_categories"]==[] and d[0]["message_vocabulary"][-5:]==["be","float","scalar","or","vector"] and "vertex" in d[0]["detail_vocabulary"],"multi_unity_coordinate_history")
 
+def scanner_history():
+    history()
+    a=json.loads(Path("clients/WHITE_MESH/actual-47435628331.json").read_text());q=a["observation"]
+    direct.need(a["run"]==47435628331 and a["job"]==145399924703 and a["head"]=="5fbec1cd802024f51d5e1adddde6747c79a1e8ea" and a["conclusion"]=="failure" and a["authored_controls"]==109 and a["artifact"]["id"]==15894012691
+        and q["status"]=="INCONCLUSIVE" and q["failure_reason"]=="multi_unity_coordinate_no_exact_candidate" and q["multi_unity_coordinate_probe_measurement_complete"] is True and q["multi_unity_coordinate_probe_applied_passes"]==[] and len(q["multi_unity_coordinate_probe_rows"])==7
+        and all(q["multi_unity_coordinate_probe_rows"][i]["vertex_body_recognized"] is False for i in BAD),"multi_unity_coordinate_history")
+
 def diagnostic_class(text):
     # Fixed public validator phrases only; no raw errors exported.
     if re.search(r"Expected Coordinate to be (?:a )?float scalar or vector",text,re.I):return "image_coordinate_not_float"
     if re.search(r"Expected input to be (?:a )?float scalar or vector",text,re.I):return "conversion_input_not_float"
     if re.search(r"Expected Result Type to be (?:a )?float scalar or vector",text,re.I):return "result_type_not_float"
+    # Classify only fixed public semantic words, without exposing operand IDs.
+    for word in ("operand","operand type","argument","argument type","object","object type","input type","value","value type","sample","sample type","coordinate type","result","type"):
+        if re.search(r"Expected "+re.escape(word)+r" to be (?:a )?float scalar or vector",text,re.I):return word.replace(" ","_")+"_not_float"
+    if re.search(r"Expected [^\r\n]{1,96} to be (?:a )?float scalar or vector",text,re.I):return "unclassified_float_type_expectation"
     return "other"
 
 def balanced(text,start):
@@ -52,33 +66,57 @@ def balanced(text,start):
         elif c=="," and len(stack)==1:commas.append(j)
     raise ValueError("unclosed")
 
+def vertex_ranges(masked):
+    # Bound the scan to the actual entry wrapper and only exact known helper
+    # symbols called from it. Never scan the fragment body or arbitrary names.
+    found={}
+    for m in FUNCTION.finditer(masked):
+        name=m[1];start=m.end()-1;end,_=balanced(masked,start)
+        if name in found:raise ValueError("ambiguous_vertex_function")
+        found[name]=(start+1,end)
+    if ENTRY not in found:
+        # Legacy authored tests may contain only the explicitly prefixed body.
+        return [found["gt_vs_spirv_cross_main"]] if set(found)=={"gt_vs_spirv_cross_main"} else []
+    queue=[ENTRY];visited=set();ranges=[]
+    while queue:
+        name=queue.pop()
+        if name in visited:continue
+        visited.add(name);lo,hi=found[name];ranges.append((lo,hi))
+        for helper in HELPERS:
+            if re.search(r"\b"+helper+r"\s*\(",masked[lo:hi]):
+                if helper not in found:raise ValueError("missing_vertex_helper_definition")
+                queue.append(helper)
+    return sorted(ranges)
+
 def cast_coordinates(source):
     masked=mask_noncode(source)
-    matches=list(VS.finditer(masked))
-    if len(matches)!=1:return source,{"vertex_body_recognized":False,"recognized_calls":0,"casts":0}
-    start=matches[0].end()-1;end,_=balanced(masked,start)
+    ranges=vertex_ranges(masked)
+    if not ranges:return source,{"vertex_body_recognized":False,"recognized_calls":0,"casts":0}
+    bodies="\n".join(masked[lo:hi] for lo,hi in ranges)
+    intrinsic_counts={n:len(re.findall(r"\b"+n+r"\s*\(",bodies)) for n in INTRINSICS}
+    intrinsic_counts={n:v for n,v in intrinsic_counts.items() if v}
+    declared_types=Counter(re.findall(r"\b(?:float|half|int|uint|bool)[1-4]?\b",bodies))
     declarations={}
     for m in DECL.finditer(masked):
         if m[2] in declarations:raise ValueError("ambiguous_texture_declaration")
         declarations[m[2]]=DIMENSIONS[m[1]]
     changes=[];counts=Counter();unknown=0
-    for m in CALL.finditer(masked,start+1,end):
-        stop,commas=balanced(masked,m.end()-1)
-        if stop>=end or not commas:raise ValueError("sample_call_arguments")
-        if m[1] not in declarations:unknown+=1;continue
-        lo=commas[0]+1;hi=commas[1] if len(commas)>1 else stop
-        expr=source[lo:hi]
-        if not expr.strip():raise ValueError("sample_coordinate_empty")
-        n=declarations[m[1]];typ="float"+str(n) if n>1 else "float"
-        # HLSL numeric cast implements the sampling method's implicit float
-        # argument conversion; the exact independent compiler gate below
-        # rejects any generated-code change (including unintended conversion).
-        replacement=" ("+typ+")("+expr.strip()+")"
-        changes.append((lo,hi,replacement));counts[m[2]]+=1
+    for start,end in ranges:
+        for m in CALL.finditer(masked,start,end):
+            stop,commas=balanced(masked,m.end()-1)
+            if stop>=end or not commas:raise ValueError("sample_call_arguments")
+            if m[1] not in declarations:unknown+=1;continue
+            lo=commas[0]+1;hi=commas[1] if len(commas)>1 else stop
+            expr=source[lo:hi]
+            if not expr.strip():raise ValueError("sample_coordinate_empty")
+            n=declarations[m[1]];typ="float"+str(n) if n>1 else "float"
+            replacement=" ("+typ+")("+expr.strip()+")"
+            changes.append((lo,hi,replacement));counts[m[2]]+=1
+    changes.sort()
     if any(a[1]>b[0] for a,b in zip(changes,changes[1:])):raise ValueError("nested_sample_coordinates")
     result=source
     for lo,hi,new in reversed(changes):result=result[:lo]+new+result[hi:]
-    return result,dict(vertex_body_recognized=True,recognized_calls=len(changes),unknown_texture_calls=unknown,casts=len(changes),method_counts=dict(counts))
+    return result,dict(vertex_body_recognized=True,vertex_function_count=len(ranges),vertex_intrinsic_counts=intrinsic_counts,vertex_type_token_counts=dict(declared_types),recognized_calls=len(changes),unknown_texture_calls=unknown,casts=len(changes),method_counts=dict(counts))
 
 def probe(source,folder,pi):
     from scripts.w1_recover_graphics_programs import command
@@ -86,7 +124,8 @@ def probe(source,folder,pi):
     if pi not in BAD:return source,row
     try:
         candidate,counts=cast_coordinates(source);row.update(counts)
-        if candidate==source:return source,row
+        if candidate==source:
+            row["failure_phase"]="no_recognized_coordinate_cast";return source,row
         p=folder/"coordinate-probe.hlsl";p.write_text(candidate)
         exact={}
         for suffix,label,macro in (("vert","vs","VERTEX"),("frag","fs","FRAGMENT")):

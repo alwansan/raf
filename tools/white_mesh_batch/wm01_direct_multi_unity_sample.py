@@ -61,7 +61,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     diagnostic_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history
     detail_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_coordinate_probe import history as coordinate_history,probe
+    from tools.white_mesh_batch.wm01_direct_multi_unity_coordinate_probe import scanner_history as coordinate_history,probe
     coordinate_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
@@ -77,7 +77,9 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
         programs.append(program(text))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
     out.update(multi_unity_coordinate_probe_rows=coordinate_rows,multi_unity_coordinate_probe_applied_passes=[x["ordinal"] for x in coordinate_rows if x["applied"]],multi_unity_coordinate_probe_measurement_complete=True)
-    direct.need(bool(out["multi_unity_coordinate_probe_applied_passes"]),"multi_unity_coordinate_no_exact_candidate")
+    # If the scanner found no exact change, use the unchanged source only
+    # for the new validator diagnostic class. Do not admit a guessed repair.
+    out["multi_unity_coordinate_unchanged_diagnostic"]=not bool(out["multi_unity_coordinate_probe_applied_passes"])
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
