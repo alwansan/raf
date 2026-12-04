@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_EXPANDED_INPUT_SCOPE_AND_FOG_BINDING_DISCRIMINATOR",
+  "scope": "qa/android-emulator; read-only official runs/source reconciliation and authored JS guard classification. No new lab GPU execution.",
+  "sources": [
+    {
+      "run": 47422808133,
+      "job": 145355482573,
+      "head": "a02496df9a99306c4eb3d9d2b1f2ea31acbfba09",
+      "artifact": {
+        "id": 15890261665,
+        "digest": "sha256:38b2a66391d0a996f1e0add9845a28a3152751f3a397a6263a6f4ad2d1271db9",
+        "size": 1209
+      },
+      "tests": 69,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47422616971,
+      "job": 145354808762,
+      "head": "15e482d9036b7416def9901b0e2157aa14b996b4",
+      "artifact": {
+        "id": 15890341205,
+        "digest": "sha256:8cac089f3c6dfcf6e108be398f3bb2598699a647cedb4f23f9805a5f8193bb47",
+        "size": 2793
+      },
+      "tests": 71,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "a02496df9a99306c4eb3d9d2b1f2ea31acbfba09",
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "aff3adfd3bc7d81c7ea5d0aad13f92a016abd7b9"
+    },
+    {
+      "ref": "a02496df9a99306c4eb3d9d2b1f2ea31acbfba09",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-draw-input-census-actual-47412687978.json",
+      "blob": "d747b1e24eb25d54c5cc5f4c540aa11b18ff79dd"
+    },
+    {
+      "ref": "a02496df9a99306c4eb3d9d2b1f2ea31acbfba09",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-texture-effect-actual-47419423989.json",
+      "blob": "bd77b31adb60b26c2b6b60ea5e3706de972a7c1a"
+    },
+    {
+      "ref": "15e482d9036b7416def9901b0e2157aa14b996b4",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_fog_probe.py",
+      "blob": "20c7009add94954826b607352907c4a9af05e774"
+    },
+    {
+      "ref": "15e482d9036b7416def9901b0e2157aa14b996b4",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_layout_import.py",
+      "blob": "31822b64cdd76b015daee8921572d7bada99e58e"
+    },
+    {
+      "ref": "15e482d9036b7416def9901b0e2157aa14b996b4",
+      "path": "clients/WHITE_MESH/actual-47420915222.json",
+      "blob": "9fcff81592c2771454bd3d057a352d260c6c1edc"
+    },
+    {
+      "ref": "15e482d9036b7416def9901b0e2157aa14b996b4",
+      "path": "tools/white_mesh_batch/wm01_direct_source_cohort.py",
+      "blob": "643749ef7c4f09844e5758b218ff65223604fa35"
+    }
+  ],
+  "gt": {
+    "inventory": {
+      "XAPK": false,
+      "descriptor_counts": {
+        "materials_descriptor_eligible": 19,
+        "remaining_meshes": 130,
+        "strict_meshes": 50,
+        "texture_descriptor_eligible": 58
+      },
+      "device": false,
+      "eligible_pairs": 51,
+      "expanded_failure_reasons": {
+        "expanded_channel": 130
+      },
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "prior_draw_array_rgb_response": false,
+      "prior_draw_array_texture_index": 3,
+      "production": false,
+      "provider_bytes": 0,
+      "provider_count": 0,
+      "selected_exact_diagnostic_routes": 0,
+      "selected_materials": 0,
+      "selected_meshes": 0,
+      "selected_payload_bytes": 0,
+      "selected_shader_groups": 0,
+      "selected_textures": 0,
+      "shader_groups": [
+        {
+          "eligible_pairs": 51,
+          "expanded_meshes": 0,
+          "group": 0,
+          "materials": 20,
+          "prior_draw_group": true,
+          "remaining_mesh_reasons": {
+            "expanded_channel": 130
+          },
+          "selected": false,
+          "strict_meshes": 50,
+          "typed_materials": 19,
+          "typed_meshes": 180,
+          "typed_renderer_slots": 825
+        },
+        {
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 1,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 2,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 3,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        },
+        {
+          "eligible_pairs": 0,
+          "expanded_meshes": 0,
+          "group": 4,
+          "materials": 1,
+          "prior_draw_group": false,
+          "remaining_mesh_reasons": {},
+          "selected": false,
+          "strict_meshes": 0,
+          "typed_materials": 0,
+          "typed_meshes": 0,
+          "typed_renderer_slots": 0
+        }
+      ],
+      "shader_groups_with_eligible_pairs": 1,
+      "source_mesh_material_pairs": 181,
+      "source_texture_targets": 58,
+      "source_unchanged": true,
+      "status": "INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",
+      "stream_layout_runtime_verified": false,
+      "strict_failure_reasons": {
+        "mesh_channels": 130
+      }
+    },
+    "finalize": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "production": false,
+      "provider_count": 0,
+      "selected_complete_payload_groups": 0,
+      "selected_shader_groups": 0,
+      "source_unchanged": true,
+      "status": "OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+      "verified_payload_counts": {}
+    },
+    "prior_selected_materials_without_observed_renderer_slots": 5,
+    "typed_slots_fraction": 0.9526558891454965,
+    "typed_mesh_descriptor_admitted_fraction": 0.2777777777777778,
+    "strict_descriptor_rejections": 130,
+    "actual_installed_package_authored_format_cases": 192,
+    "interpretation": [
+      "The prior class-name fix now passes actual installed pinned UnityPy1.23.0 preflight. All 825 exact typed slots and 180 meshes belong to group0. All19 distinct selected materials with any observed renderer slot already occur in those exact typed slots; five of24 selected materials have no observed renderer slot in the prior authenticated census, including the one material of each other group. Thus the other four groups' absence is not a geometry-format admission or provider-budget problem, and 41 null Mesh PPtrs do not create a missing selected material population. Do not infer unused at runtime outside the scanned scope.",
+      "All130 rejected mesh descriptors fail the same initial compound channel guard in both profiles. The observed receipt does not identify which field is out of range; high-nibble dimension is a plausible hypothesis only, as already observed in a different WM cohort. First classify source stream, offset, format, raw dimension and low/high nibble independently; keep raw flags and reject unsupported semantics. No blanket bit masking or admission.",
+      "The sole actual original Texture2DArray is target3 with zero RGB response in the earlier isolated route. The two responsive identities1 and2 are Texture2D, not the array. No actual array contribution to RGB has been demonstrated by this route; other route/context may respond. Prior exact BC3 native readback remains independent evidence, not original shader array sampling."
+    ]
+  },
+  "wm": {
+    "observation": {
+      "XAPK": false,
+      "actual_vulkan_serialization_observed": true,
+      "authored_diagnostic_programs_only": true,
+      "editor_exit_zero": true,
+      "editor_imported": true,
+      "editor_property_count": 27,
+      "editor_shader_has_error": false,
+      "editor_vulkan_only": true,
+      "exact_pass_lod_rows": 7,
+      "exact_pass_non_lod_state_rows": 0,
+      "exact_pass_state_and_type_rows": 0,
+      "exact_property_rows": 27,
+      "exact_shader_and_subshader_headers": true,
+      "full_original_shader_recovered": false,
+      "game_runtime": false,
+      "imported_passes": 7,
+      "imported_properties": 27,
+      "multi_fog_probe_binding_names_exact": 5,
+      "multi_fog_probe_imported_binding_classes": {
+        "unity_builtin_fog_color": 7
+      },
+      "multi_fog_probe_measurement_complete": true,
+      "multi_fog_probe_mode": "CGPROGRAM",
+      "multi_fog_probe_original_programs_composed": false,
+      "multi_fog_probe_pass_states_except_gpu_id_exact": 5,
+      "multi_fog_probe_per_pass": [
+        {
+          "binding_name_exact": true,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": true,
+          "raw_color_exact": true,
+          "source_binding": "unity_builtin_fog_color"
+        },
+        {
+          "binding_name_exact": false,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": false,
+          "raw_color_exact": false,
+          "source_binding": "inactive"
+        },
+        {
+          "binding_name_exact": true,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": true,
+          "raw_color_exact": true,
+          "source_binding": "unity_builtin_fog_color"
+        },
+        {
+          "binding_name_exact": true,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": true,
+          "raw_color_exact": true,
+          "source_binding": "unity_builtin_fog_color"
+        },
+        {
+          "binding_name_exact": true,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": true,
+          "raw_color_exact": true,
+          "source_binding": "unity_builtin_fog_color"
+        },
+        {
+          "binding_name_exact": false,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": false,
+          "raw_color_exact": false,
+          "source_binding": "inactive"
+        },
+        {
+          "binding_name_exact": true,
+          "gpu_program_id_equal": false,
+          "imported_binding": "unity_builtin_fog_color",
+          "other_color_fields_exact": true,
+          "pass_state_except_gpu_program_id_exact": true,
+          "raw_color_exact": true,
+          "source_binding": "unity_builtin_fog_color"
+        }
+      ],
+      "multi_fog_probe_production_authorized": false,
+      "multi_fog_probe_raw_color_exact": 5,
+      "multi_fog_probe_runtime_equivalence_verified": false,
+      "multi_fog_probe_source_binding_classes": {
+        "inactive": 2,
+        "unity_builtin_fog_color": 5
+      },
+      "multi_state_diff_directive_comparable": 7,
+      "multi_state_diff_directive_exact": 5,
+      "multi_state_diff_directive_groups": {
+        "Color": 2
+      },
+      "multi_state_diff_input_unchanged": true,
+      "multi_state_diff_leaf_totals": {
+        "fogColor.name:name_activity_changed": 2,
+        "gpuProgramID:numeric_value_changed": 7
+      },
+      "multi_state_diff_measurement_complete": true,
+      "multi_state_diff_normalized_admission": false,
+      "multi_state_diff_per_pass": [
+        {
+          "different_leaf_categories": {
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [],
+            "comparable": true,
+            "exact": true
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "fogColor.name:name_activity_changed": 1,
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "fogColor": 1,
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [
+              "Color"
+            ],
+            "comparable": true,
+            "exact": false
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [],
+            "comparable": true,
+            "exact": true
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [],
+            "comparable": true,
+            "exact": true
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [],
+            "comparable": true,
+            "exact": true
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "fogColor.name:name_activity_changed": 1,
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "fogColor": 1,
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [
+              "Color"
+            ],
+            "comparable": true,
+            "exact": false
+          }
+        },
+        {
+          "different_leaf_categories": {
+            "gpuProgramID:numeric_value_changed": 1
+          },
+          "different_root_fields": {
+            "gpuProgramID": 1
+          },
+          "pass_type_exact": true,
+          "shaderlab_directives": {
+            "changed_directive_groups": [],
+            "comparable": true,
+            "exact": true
+          }
+        }
+      ],
+      "multi_state_diff_root_totals": {
+        "fogColor": 2,
+        "gpuProgramID": 7
+      },
+      "multi_state_diff_runtime_equivalence_verified": false,
+      "original_payload_exported": false,
+      "pass_lod_serialized_equivalence_verified": true,
+      "pass_topology_exact": true,
+      "phase": "complete",
+      "private_bundle_bytes": 7084,
+      "serialized_layout_exact": false,
+      "status": "OBSERVED_WM01_ADDITIONAL_SHADER_LAYOUT_IMPORT_PROBE"
+    },
+    "prior_hlsl_root_totals": {
+      "fogColor": 2,
+      "gpuProgramID": 7
+    },
+    "interpretation": "Replacing only authored program delimiters with CGPROGRAM did not resolve source fog binding drift: source inactive in passes1,5 (zero-based) becomes unity_FogColor in actual serialized Android diagnostic bundle. Other fog fields exact all7, five state records exact excluding gpuProgramID. Need actual private authored discriminator for explicit literal, omitted, Fog Off and property-bound color, changing one factor at a time with exact serialization and runtime state evidence. Do not assert fogMode, default values, or semantic equivalence. All seven gpuProgramID differences and strict full state rejection remain."
+  },
+  "authored_controls": {
+    "method": "Independent JS enumeration of all byte-sized dimension values and synthetic compound guard examples. No original dimension values exposed; no new payload admission.",
+    "dimension_byte_categories": {
+      "plain_inactive": 1,
+      "plain_active": 4,
+      "flagged_low_1_to_4": 60,
+      "flagged_low_zero": 15,
+      "low_5_to_15": 176
+    },
+    "compound_guard_cases": [
+      {
+        "category": "valid",
+        "channel": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "expected": true,
+        "admitted": true,
+        "pass": true
+      },
+      {
+        "category": "flagged_dimension",
+        "channel": [
+          0,
+          0,
+          0,
+          19
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      },
+      {
+        "category": "stream_above_cap",
+        "channel": [
+          4,
+          0,
+          0,
+          3
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      },
+      {
+        "category": "offset_above_cap",
+        "channel": [
+          0,
+          256,
+          0,
+          3
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      },
+      {
+        "category": "format_above_cap",
+        "channel": [
+          0,
+          0,
+          12,
+          3
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      },
+      {
+        "category": "noninteger",
+        "channel": [
+          0,
+          0,
+          0,
+          3.5
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      },
+      {
+        "category": "low_dimension_outside_range",
+        "channel": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "expected": false,
+        "admitted": false,
+        "pass": true
+      }
+    ]
+  },
+  "checks": {
+    "gt_helper_fixed": true,
+    "gt_inventory_scope": true,
+    "gt_groups": true,
+    "gt_prior_scope": true,
+    "gt_empty_selection": true,
+    "gt_array_rejoin": true,
+    "gt_guard_ambiguity": true,
+    "wm_prior_measurement": true,
+    "wm_single_variable": true,
+    "wm_exact_bindings": true,
+    "wm_layout_exact_boundary": true,
+    "scope": true
+  },
+  "checks_passed": 20,
+  "checks_total": 20,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
