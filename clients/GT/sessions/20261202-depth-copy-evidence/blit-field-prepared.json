@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_BLIT_FIELD_PROVENANCE",
+  "prior_actual_run": 47284663964,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/blit-producer-actual-47284663964.json",
+  "prior_command_buffer_blit_pass": 0,
+  "prior_field_reference_observations": 1,
+  "diagnostic_commit": "4b34f8ef77adf75a55aa470d9d1224dfc41ad9f5",
+  "workflow": ".github/workflows/raft-gt-depth-blit-field.yml",
+  "workflow_blob": "8e4df41210a3da31f78d842005d3ac92c0360f5a",
+  "scanner": "tools/gt_depth_blit_field/Program.cs",
+  "scanner_blob": "edc895acda819bb8c937ec80ccbd07fdcf308ee1",
+  "planned_controls": 51,
+  "planned_new_controls": 7,
+  "field_identity_kinds": [
+    "no_adjacent_field",
+    "unresolved_field",
+    "previous_candidate_definition",
+    "different_definition"
+  ],
+  "field_reference_kinds": [
+    "unresolved_or_none",
+    "direct_same_module_definition",
+    "exact_unique_same_module_member_reference"
+  ],
+  "write_producer_kinds": [
+    "unresolved",
+    "Material_Shader_ctor",
+    "previous_candidate_field",
+    "previous_candidate_return",
+    "null",
+    "local",
+    "other_material_field",
+    "other_material_call",
+    "argument",
+    "dup"
+  ],
+  "constructor_shader_kinds": [
+    "unresolved",
+    "prior_candidate_shader_field",
+    "exact_depth_copy_find_literal",
+    "other_find_literal",
+    "find_unresolved_name",
+    "other_shader_field",
+    "shader_return_call",
+    "null"
+  ],
+  "scope": "Exact field definition and limited same-module reference census, static load/store/address sites and adjacent write sources, no external resolution, field lifetime, reaching heap write or runtime draw proof. Original SHA retained, CPU only.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "draw_field_reaching_write_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
