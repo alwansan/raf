@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_SPARSE_VARYING_AB",
+  "prior_actual_run": 47374904650,
+  "prior_verified_pairs": 401,
+  "prior_verified_locations": 3820,
+  "editor_blob": "4e37ab2c5c8c71b1523a7b0079bf74400b49146d",
+  "template_blob": "5e26bf1dfcfbee7fd6319ed85fbf372ca7e248c5",
+  "workflow_commit": "bd902a083e10285623684d5b891d4700755762f6",
+  "run_id_at_check": 47376791649,
+  "run_status_at_check": "queued",
+  "scope": "Pinned licensed Unity2021.3.45f2 Vulkan/Linear source-free numerical fixture. Four separately imported shader cases: dense unpinned baseline, sparse unpinned TEXCOORD3, exact explicit locations0/3, intentionally swapped fragment pin to location0 with semantic3. Same-type distinctive input vectors, 16 reads/64 channels per case, compare correct and alternate values; explicit location effect only if both pinned and swapped discriminator match. Classify import/compiler/draw failure separately; dense control prerequisite, no original program or actual engine parity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
