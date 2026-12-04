@@ -123,19 +123,24 @@ def verify(a,out):
             tree=o.read_typetree();p=tree["m_ParsedForm"]
             if p["m_Name"]==expected["name"]:matches.append(tree)
     direct.need(len(matches)==1 and list(matches[0]["platforms"])==[18],"multi_layout_import_platform")
-    out.update(compare(expected,layout_snapshot(matches[0]["m_ParsedForm"])))
+    actual=layout_snapshot(matches[0]["m_ParsedForm"])
+    out.update(compare(expected,actual))
+    if a.diff_census:
+        from tools.white_mesh_batch.wm01_direct_multi_state_diff import history as diff_history,census
+        diff_history()
+        out.update(census(expected,actual))
     out.update(status=OBSERVED,phase="complete",private_bundle_bytes=len(bundle),actual_vulkan_serialization_observed=True,
         pass_lod_serialized_equivalence_verified=out["exact_pass_lod_rows"]==7 and out["pass_topology_exact"],full_original_shader_recovered=False)
 
 def main():
     p=argparse.ArgumentParser()
     for k in ("private","project","stage-receipt","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--run-id",required=True);a=p.parse_args()
+    p.add_argument("--run-id",required=True);p.add_argument("--diff-census",action="store_true");a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="start",authored_diagnostic_programs_only=True,original_payload_exported=False,game_runtime=False,XAPK=False,full_original_shader_recovered=False)
     try:
         with (a.private/"verify-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):verify(a,out)
     except Exception as e:
-        out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_layout_import_history","multi_layout_import_stage","multi_layout_import_editor","multi_layout_import_platform"} else "private_failure")
+        out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_layout_import_history","multi_layout_import_stage","multi_layout_import_editor","multi_layout_import_platform","multi_state_diff_history","multi_state_diff_topology","multi_state_diff_population"} else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_MULTI_LAYOUT_IMPORT "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]==OBSERVED else 2
