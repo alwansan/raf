@@ -24,8 +24,8 @@ jobs:
       - name: Verify synthetic-only inputs
         run: |
           set -euo pipefail
-          test "$(git hash-object scripts/gt_nonfft_scene_binding_transition.py)" = 2a54d582bfa42558e899f2cb7a9626513e853bb3
-          test "$(git hash-object tests/test_gt_nonfft_scene_binding_transition.py)" = ae2003092c2906756e5b7cabd4dadaebd1bbc1fe
+          test "$(git hash-object scripts/gt_nonfft_scene_binding_transition.py)" = 02224b25efb796e9311e2b300565c19d637a2a7b
+          test "$(git hash-object tests/test_gt_nonfft_scene_binding_transition.py)" = d79e99570cbb5a79e267c4788c2eda43d8b83f8b
           test ! -e Raft
           python3 -m pip install --disable-pip-version-check -q PyYAML==6.0.3
           python3 -B -m unittest discover -s tests -p test_gt_nonfft_scene_binding_transition.py -v

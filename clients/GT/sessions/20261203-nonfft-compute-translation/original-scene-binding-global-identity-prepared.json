@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_STATIC_SCENE_BINDING_GLOBAL_GUID_AND_CASEFOLD_CONTROLS",
+  "base_head": "b29391081f5a3e7b46a013255a11f9b50000f7d1",
+  "active_original_script_diagnostic_run": 47272115212,
+  "prior_synthetic_control_run": 47270764112,
+  "prior_synthetic_controls": 9,
+  "planned_new_controls": 5,
+  "planned_total_controls": 14,
+  "workflow": ".github/workflows/raft-gt-nonfft-scene-binding-transition-controls.yml",
+  "workflow_blob": "9613bdc8f000f4140939cb2ef9802d6b2d823011",
+  "blobs": {
+    "scripts/gt_nonfft_scene_binding_transition.py": "02224b25efb796e9311e2b300565c19d637a2a7b",
+    "tests/test_gt_nonfft_scene_binding_transition.py": "d79e99570cbb5a79e267c4788c2eda43d8b83f8b"
+  },
+  "scope": "Independent static gate only. Require unique root meta owner for exact seven compute GUIDs and source script GUID across all authenticated Assets .meta files; fail on malformed candidate, duplicate root, drift, missing owner or casefold collision across existing files/directories and all fourteen proposed compute/meta paths. Non-root references do not count as ownership. Keep original script/compute tuple, same-instance importer bytes and full export snapshot gates. Synthetic CI only, no full export duplication or Unity.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

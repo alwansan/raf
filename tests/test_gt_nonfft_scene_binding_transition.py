@@ -1,6 +1,6 @@
 import hashlib,tempfile,unittest
 from pathlib import Path
-from scripts.gt_nonfft_scene_binding_transition import verify_scene,verify_pair,partition
+from scripts.gt_nonfft_scene_binding_transition import verify_scene,verify_pair,partition,verify_identity_census,verify_destination_paths
 from scripts.gt_nonfft_same_export_importer import importer_meta
 from scripts.gt_zip2_payloads import fingerprint
 G="abcdef0123456789abcdef0123456789"
@@ -52,3 +52,43 @@ class Controls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"target_meta"):verify_pair(p,before,(a,b,code,bad),dict(q,metaSha=sha(bad)))
             b.write_bytes(b"occupied")
             with self.assertRaisesRegex(ValueError,"target_collision"):verify_pair(p,before,(a,b,code,meta),q)
+
+    def test_casefold_destination_file_and_folder_collision(self):
+        for occupied in ({"Assets/TEST.COMPUTE":(1,"x")},{"Assets/TEST.COMPUTE.META":(1,"x")}):
+            with self.assertRaisesRegex(ValueError,"target_collision"):
+                verify_destination_paths((occupied,set()),["Assets/test.compute"])
+        with self.assertRaisesRegex(ValueError,"target_collision"):
+            verify_destination_paths(({},{"Assets/TEST.COMPUTE"}),["Assets/test.compute"])
+    def test_casefold_planned_collision(self):
+        with self.assertRaisesRegex(ValueError,"target_collision"):
+            verify_destination_paths(({},set()),["Assets/Test.compute","Assets/test.compute"])
+        verify_destination_paths(({},set()),["Assets/Test.compute","Assets/Other.compute"])
+    def test_global_meta_census_nonroot_and_exact(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);(p/"Assets").mkdir()
+            def add(rel,data):
+                q=p/rel;q.write_bytes(data);return rel,fingerprint(q)
+            a=dict([add("Assets/target.asset",b"original"),
+                    add("Assets/target.asset.meta",("fileFormatVersion: 2\nguid: "+G+"\nNativeFormatImporter:\n  mainObjectFileID: 7200000\n").encode()),
+                    add("Assets/script.cs",b"source"),
+                    add("Assets/script.cs.meta",("fileFormatVersion: 2\nguid: "+S+"\nMonoImporter: {}\n").encode()),
+                    add("Assets/ref.asset.meta",("fileFormatVersion: 2\nguid: "+"f"*32+"\nNativeFormatImporter:\n  userData: "+G+"\n").encode())])
+            owners={G:("Assets/target.asset.meta","other_asset"),S:("Assets/script.cs.meta","source_script_candidate")}
+            self.assertEqual(verify_identity_census(p,(a,{"Assets"}),owners),3)
+            a.update([add("Assets/duplicate.asset",b"x"),add("Assets/duplicate.asset.meta",("fileFormatVersion: 2\nguid: "+G+"\nNativeFormatImporter: {}\n").encode())])
+            with self.assertRaisesRegex(ValueError,"meta_identity_collision"):
+                verify_identity_census(p,(a,{"Assets"}),owners)
+    def test_global_meta_census_malformed_candidate(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);(p/"Assets").mkdir()
+            q=p/"Assets/target.asset.meta";q.write_bytes(("guid: "+G+"\n[broken").encode())
+            f={"Assets/target.asset.meta":fingerprint(q)}
+            with self.assertRaisesRegex(ValueError,"meta_identity_collision"):
+                verify_identity_census(p,(f,{"Assets"}),{G:("Assets/target.asset.meta","other_asset")})
+    def test_global_meta_census_rejects_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);(p/"Assets").mkdir()
+            q=p/"Assets/target.asset.meta";q.write_bytes(b"a")
+            f={"Assets/target.asset.meta":fingerprint(q)};q.write_bytes(b"b")
+            with self.assertRaisesRegex(ValueError,"meta_drift"):
+                verify_identity_census(p,(f,{"Assets"}),{G:("Assets/target.asset.meta","other_asset")})

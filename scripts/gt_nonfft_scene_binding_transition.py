@@ -58,12 +58,56 @@ def verify_scene(original,copy,guids,expected):
     need(partition(actual_b)==exp and a==b,"destination_tuple")
     need(fingerprint(original)==pin,"source_drift")
     return len(exp)
+
+def verify_identity_census(project,before,owners):
+    """Single pass over all Assets meta: exact owner only, no hidden collisions.
+
+    owners maps each GUID to its expected .meta path and candidate category.
+    The prior source and importer checks remain mandatory.
+    """
+    files,dirs=before
+    need(type(owners) is dict and 0<len(owners)<=8 and all(guid(g) for g in owners),"identity_population")
+    need(len({p for p,c in owners.values()})==len(owners),"identity_population")
+    need(all(relpath(p) and p.endswith(".meta") and p in files and c in ("other_asset","source_script_candidate")
+             for p,c in owners.values()),"identity_owner")
+    hits=set();scanned=0
+    for rel,pin in sorted(files.items()):
+        if not rel.startswith("Assets/") or not rel.lower().endswith(".meta"):continue
+        need(relpath(rel) and rel.endswith(".meta"),"meta_path")
+        p=project/rel;safe(p)
+        need(0<pin[0]<=1024*1024 and p.is_file() and p.stat().st_size==pin[0],"meta_bound")
+        with p.open("rb") as stream:data=stream.read(1024*1024+1)
+        need(digest(data)==pin,"meta_drift")
+        scanned+=1
+        lower=data.lower()
+        for g,(expected,category) in owners.items():
+            if g.encode() not in lower:continue
+            ptr=(g,11500000,3) if category=="source_script_candidate" else (g,7200000,2)
+            observed=candidate(data,rel,files,dirs,ptr)
+            if observed is None:continue
+            need(rel==expected and observed==category and g not in hits,"meta_identity_collision")
+            hits.add(g)
+    need(hits==set(owners),"meta_identity_missing")
+    return scanned
+
+def verify_destination_paths(before,paths):
+    files,dirs=before
+    occupied={x.casefold() for x in set(files)|dirs}
+    proposed=set()
+    for path in paths:
+        need(relpath(path) and path.endswith(".compute"),"target_path")
+        for name in (path,path+".meta"):
+            key=name.casefold()
+            need(key not in occupied and key not in proposed,"target_collision")
+            proposed.add(key)
+
 def verify_pair(project,before,pair,q):
     """Require exact existing native asset/meta and deterministic importer-only replacement."""
     old,new,code,meta=pair
     for p in (old,new,old.with_suffix(".asset.meta"),new.with_suffix(".compute.meta")):safe(p)
     a=old.relative_to(project).as_posix();b=new.relative_to(project).as_posix()
     need(relpath(a) and relpath(b) and old.suffix==".asset" and new==old.with_suffix(".compute"),"target_path")
+    verify_destination_paths(before,[b])
     need(a in before[0] and a+".meta" in before[0] and b not in before[0] and b+".meta" not in before[0] and
          not new.exists() and not new.with_suffix(".compute.meta").exists(),"target_collision")
     need(fingerprint(old)==before[0][a] and fingerprint(old.with_suffix(".asset.meta"))==before[0][a+".meta"],"target_drift")
@@ -80,12 +124,17 @@ def prepare(project,before,rows,pairs,qrows,script_query,private):
     need(len(rows)==9 and len(pairs)==len(qrows)==7,"population")
     targets=dict(verify_pair(project,before,p,q) for p,q in zip(pairs,qrows))
     need(len(targets)==7 and len(set(targets.values()))==7,"target_population")
+    verify_destination_paths(before,targets.values())
     script=(script_query.get("guid"),11500000,3);need(exact_script(script),"script_identity")
     rel=script_query.get("path");need(relpath(rel) and rel.endswith(".cs") and rel in before[0] and rel+".meta" in before[0],"script_path")
     src=project/rel;m=project/(rel+".meta");safe(src);safe(m)
     need(fingerprint(src)==before[0][rel] and fingerprint(m)==before[0][rel+".meta"] and
          before[0][rel][1]==script_query.get("sha") and before[0][rel+".meta"][1]==script_query.get("metaSha"),"script_digest")
     need(candidate(m.read_bytes(),rel+".meta",*before,script)=="source_script_candidate","script_meta")
+    need(script[0] not in targets,"script_target_guid_collision")
+    owners={g:(str(PurePosixPath(path).with_suffix(".asset"))+".meta","other_asset") for g,path in targets.items()}
+    owners[script[0]]=(rel+".meta","source_script_candidate")
+    meta_scanned=verify_identity_census(project,before,owners)
     by_scene=defaultdict(list)
     for r in rows:
         k=row_key(r);need(k[3]==script and k[2] in targets,"row_join")
@@ -100,4 +149,5 @@ def prepare(project,before,rows,pairs,qrows,script_query,private):
     need(total==9 and snapshot(project)==before,"export_drift")
     return dict(static_transition_exact_rows=total,static_script_tuple_preserved_rows=total,
         static_scene_copies=3,static_destination_importer_pairs=7,static_referenced_compute_targets=1,
+        static_meta_files_scanned=meta_scanned,static_unique_root_guid_owners=8,static_casefold_destination_paths=14,
         full_export_unchanged=True,scene_loaded=False,unity=False,dispatch_executed=False,production=False,device=False,XAPK=False)
