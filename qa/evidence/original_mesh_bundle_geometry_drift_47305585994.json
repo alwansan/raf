@@ -1,0 +1,277 @@
+{
+  "status": "PASS_INDEPENDENT_RECONCILIATION_OF_FAILED_GEOMETRY_GATE",
+  "date": "2026-12-04",
+  "run": 47305585994,
+  "job": 144947627063,
+  "head": "e8521a5842921b67cfb778f6b209293de767dd33",
+  "conclusion": "failure",
+  "checks": {
+    "failed_exact_step": true,
+    "stage_4": true,
+    "stage_ordinals": true,
+    "layout_split": true,
+    "build_step": true,
+    "mesh_container": true,
+    "mesh_partial": true,
+    "native_pack": true,
+    "transfer_editor": true,
+    "arrays_source": true,
+    "array_meta_delta": true,
+    "artifact": true
+  },
+  "stage": {
+    "status": "PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE",
+    "phase": "complete",
+    "single_material_meshes": 4,
+    "completed_meshes": 3,
+    "completed_meshes_counter_note": "Pinned stage source blob df53e2f56b013c4fbabb15ba390925d365e30a11 sets counter at start of each iteration, then final asserts four rows; counter 3 is not evidence of incomplete stage.",
+    "source_export_geometry_fields_exact": 40,
+    "ordered_material_edges_exact": 4,
+    "layout": [
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 0,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 0,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": true,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 0,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 1,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": true,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 1,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 2,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": "mesh_channel_layout",
+        "runtime_single_stream_eligible": false,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 1,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 4,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": "mesh_channel_layout",
+        "runtime_single_stream_eligible": false,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      }
+    ]
+  },
+  "failure": {
+    "XAPK": false,
+    "container_entries": 4,
+    "container_exact_address_matches": 4,
+    "container_expected_addresses": 4,
+    "container_external_or_null": 0,
+    "container_local_classes": {
+      "Mesh": 4
+    },
+    "failure_reason": "mesh_bundle_geometry_drift",
+    "failure_type": "ValueError",
+    "mesh_observations": [
+      {
+        "geometry_exact": true,
+        "index_bytes": 1584,
+        "material_ordinal": 0,
+        "mesh_readable": false,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": false,
+        "vertex_bytes": 7776
+      },
+      {
+        "geometry_exact": true,
+        "index_bytes": 3096,
+        "material_ordinal": 1,
+        "mesh_readable": false,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": false,
+        "vertex_bytes": 14208
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "mesh_bundle_geometry",
+    "status": "INCONCLUSIVE"
+  },
+  "native_pack": {
+    "material_rows_exact": 5,
+    "mip_levels": 134,
+    "uv_slots_exact": 45,
+    "nonnull": 29,
+    "null": 16,
+    "texture_observations": [
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 0,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 1,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 2,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 12,
+        "ordinal": 3,
+        "raw_bytes": 2796216,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 12,
+        "ordinal": 4,
+        "raw_bytes": 2796216,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 5,
+        "raw_bytes": 699064,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 6,
+        "raw_bytes": 699064,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 7,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 8,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 9,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 10,
+        "raw_bytes": 699064,
+        "sampler_exact": true
+      },
+      {
+        "all_compressed_mips_exact": true,
+        "geometry_exact": true,
+        "mip_count": 11,
+        "ordinal": 11,
+        "raw_bytes": 1398128,
+        "sampler_exact": true
+      }
+    ],
+    "device_runtime_verified": false
+  },
+  "related_B46_array_meta": {
+    "same_provider_bytes": 388054288,
+    "original_four_replayed": 4,
+    "repaired_targets": 5,
+    "repaired_slots": 24,
+    "full_b46_before_failure": "reference_target_not_verified_texture",
+    "full_b46_after_pass": true,
+    "full_b46_material_files": 731,
+    "full_b46_resolved_texture_refs": 2121,
+    "full_b46_texture_slots": 4263,
+    "candidate_results": {
+      "source_exact_inline_meta_only": 1,
+      "source_exact_meta_only": 4
+    },
+    "rollback": true,
+    "scope": "WM01 private export, not GT's distinct B export. Cross-lane evidence for possible correction; do not transfer PASS without independently verifying exact source identities, original array depth/layers and target metadata."
+  },
+  "artifact": {
+    "id": 15828329084,
+    "digest": "sha256:1d1f357ca4a54a07dcda993d9030690585ba07ccffb71f72b091f104f22f57b9",
+    "size": 15695,
+    "upload_metadata_match": true,
+    "zip_opened": false
+  },
+  "conclusions": {
+    "layout": "Two formerly rejected source rows (ordinals2/4) each have one raw dimension outside1–4, one active stream only. Exact raw value and encoding semantics unobserved. No evidence that multi-stream is the blocker.",
+    "bundle": "Four typed assets present; first two exact serialized geometry but not readable. Failure at next geometry comparison, ordinal2 inferred from ordered stage and prefix, exact changed fields unknown. Do not assert reason or normalize channel flags.",
+    "next": "Use newly authored field-comparison discriminator on a distinct bounded private job only if needed; separate serialized layout/readability/runtime checks. If source flag decoding is proposed, first authenticate exact original/Android serialization semantics with authored control and raw-field comparison. No original guest launch from this failed gate."
+  },
+  "limits": {
+    "original_payload_independently_recomputed": false,
+    "game_repair": false,
+    "android_mesh_runtime": false,
+    "native_arm64_deferred": true,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
