@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DIRECT_ARRAY_SHADERLAB_COMPOSITION",
+  "prior_actual_sampler_run": 47365914427,
+  "prior_authored_gpu_run": 47367627765,
+  "module_blob": "97c3f1134d7c1058a4799e4947ed20a0e4c347dc",
+  "workflow_commit": "147ad60488535f19cee6cdceeab98c69484e06a6",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_controls_planned": 9,
+  "source_shaders": 5,
+  "source_passes": 20,
+  "paired_routes": 401,
+  "unpaired_vertex_records": 72,
+  "scope": "Authenticate direct source cohort and exact original keyword packet join to stage occurrence and code identities. Regenerate 450 private prerequisites; recover exact texture/sampler mapping and merge source-authenticated CB layouts, restore vertex semantics, use existing Unity-oriented resource declaration and varying adapter and combine paired entries. CPU Vulkan compile and validate both entrypoints for every paired route; reflect fragment input vs vertex output location/type. Only full successful shaders receive a private diagnostic wrapper preserving all original pass layouts and explicit one-of-N test selector branches; retain all orphan rows in private source manifest, never synthesize them. No actual engine keyword selection, Unity shader import or runtime parity, same-export identity or original payload publication.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
