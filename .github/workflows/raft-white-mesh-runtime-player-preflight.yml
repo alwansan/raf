@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android Unity player x86_64 boot preflight (module dependencies)
+name: WHITE MESH authored Android Unity player x86_64 boot preflight (app-owned handshake)
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -110,6 +110,8 @@ jobs:
             wm01-runtime-private/build-diagnostic-safe.json
             wm01-runtime-project/ProbeResults/build-safe.json
             wm01-runtime-private/boot-safe.json
+            wm01-runtime-private/boot-diagnostic-safe.json
+            wm01-runtime-private/boot-observed-safe.json
           retention-days: 7
           if-no-files-found: warn
       - name: Remove private player and diagnostics

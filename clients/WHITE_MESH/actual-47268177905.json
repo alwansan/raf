@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "run": 47268177905,
+  "job": 144823933126,
+  "head": "67b1b34d5847dd0cfcc3c708df1879abde42d3e7",
+  "conclusion": "failure",
+  "evidence": "official job aggregate log and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15810526288,
+    "bytes": 1046,
+    "digest": "sha256:88ebb531fc3eddf29368e9ca0c7a75ec3b64420dc1eb0f58e86586925c2ec741"
+  },
+  "build_diagnostic": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_vulkan_only": true,
+      "apk_bytes": 12429064,
+      "apk_sha256": "acf9a61328e30956f30bb151780b00ac5af7327f711eeaa90ac2c83528e6bca6",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "linear": true,
+      "phase": "complete",
+      "run_id": "47268177905-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47268177905-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "guest_steps_passed": [
+    "sdk",
+    "apk_signature_and_x86_64_native_libs",
+    "kvm",
+    "boot",
+    "install",
+    "launch"
+  ],
+  "boot_failure_phase": "receipt",
+  "boot_exit": 1,
+  "guest_gpu_readback_verified": false,
+  "original_assets_loaded": false,
+  "game_runtime": false
+}

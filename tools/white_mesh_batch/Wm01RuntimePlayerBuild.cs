@@ -32,7 +32,12 @@ public static class Wm01RuntimePlayerBuild {
      PlayerSettings.colorSpace=ColorSpace.Linear;r.linear=PlayerSettings.colorSpace==ColorSpace.Linear;Need(r.linear);
      PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel24;EditorUserBuildSettings.buildAppBundle=false;
      PlayerSettings.Android.useCustomKeystore=false;PlayerSettings.Android.forceSDCardPermission=false;
-     r.phase="scene";var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);Need(EditorSceneManager.SaveScene(scene,"Assets/Wm01Boot.unity"));
+     r.phase="scene";var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+     var probe=new GameObject("WM01 Authored Probe");Need(probe.AddComponent<Wm01AndroidNativeRuntime>()!=null);
+     var camera=new GameObject("WM01 Authored Camera").AddComponent<Camera>();
+     camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.black;
+     Need(EditorSceneManager.SaveScene(scene,"Assets/Wm01Boot.unity"));
+     Need(UnityEngine.Object.FindObjectsOfType<Wm01AndroidNativeRuntime>().Length==1);
      Need(AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets"}).Length==0&&AssetDatabase.FindAssets("t:Material",new[]{"Assets"}).Length==0);
      r.phase="build";string apk=Path.Combine(output,"diagnostic.apk");Need(!File.Exists(apk));
      r.debuggable_requested=true;
