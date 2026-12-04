@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_GRAPHICS_INLINE_ARRAY_SAMPLERS",
+  "prior_actual_sampler_run": 47365914427,
+  "prior_original_explicit_sampler_words": {
+    "84": 168,
+    "85": 576
+  },
+  "editor_blob": "798c77c5a38a78a1d210eb422249ef3b0b7b9073",
+  "shader_blob": "d1e53661373d0eda8aa67d9ba9b4cf2f3aa9cc4d",
+  "workflow_commit": "be6468431531a3620f7e4081e9cdce0e85798b64",
+  "run_id_at_check": 47367627765,
+  "run_status_at_check": "queued",
+  "planned_rows": 8,
+  "planned_samples": 256,
+  "planned_channels": 1024,
+  "scope": "Authored linear RGBA32 Texture2DArray fixture; independent analytical Point Clamp and Linear Clamp integer mip samples, two texture default filters with Repeat wrap, both vertex and fragment paths, two slices, two integer mips, eight UV positions including out of range. Require numeric agreement and distinguish wrong filter and wrap independently, licensed pinned Unity2021.3.45f2 Vulkan, no original inputs and exact Assets cleanup. No fractional LOD/mip blend/aniso proof, no original shader runtime or device parity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
