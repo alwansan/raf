@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_SCRIPT_EDITOR_IDENTITY_CHECK_NOT_RUN",
+  "base_head": "9bf54948416153a26ab5cfb29ad2b0c33e506300",
+  "active_run": 47267130439,
+  "active_job": 144820407177,
+  "prior_source_scene_gap_run": 47264682859,
+  "prior_editor_run": 47244581867,
+  "upstream_script_exporter": {
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "script_exporter_blob": "53db5d5159f370e0dfa0fd4636f09883b53d08a9",
+    "script_collection_blob": "ba74769787d88a1fa6e97c0aaee92e6a60a67f7a",
+    "script_hashing_blob": "1a6bc1bc9b08fddf5319ee977cd96035511ca75f",
+    "finding": "Decompiled script redirect uses source MonoScript fileID and deterministic hash. Export collection decompiles assemblies and can create an EmptyScript for absent generated source. Therefore exact redirect path/meta alone cannot prove compiled original class or fields."
+  },
+  "editor_probe": "tools/gt_nonfft_original_script_editor/OriginalScriptIdentityValidation.cs",
+  "scope": "Prepare only, not deployed into actual project or launched. Require exact same-instance source script and meta from private export, original managed script assembly/full class metadata and nine admitted field rows. Use actual MonoScript.GetClass with exact assembly/fullname and concrete MonoBehaviour inheritance; direct declared public instance nonreadonly nonserialized ComputeShader fields. No synthetic replacement class, scene opening, instantiation, dispatch, source mutation, or upload of private query. Guarded batch private output only.",
+  "next_requirements": [
+    "Wait for full source named-pointer audit result; if not admitted, preserve source block.",
+    "Create private query from authenticated source metadata and original export snapshot; retain exact source path/GUID/fileID and source/meta digests. Do not guess class names or accept stub solely on path.",
+    "Run only in isolated licensed Unity 2021.3.45f2 editor with compiled original exported script and real dependency closure; if full compilation blocked, report exact compile category and do not substitute synthetic script. Validate query and fixed aggregate independently, rehash source/export and clean private data.",
+    "After compiled script identity passes, separately test exact installed compute GUID/fileID and all nine serialized scene references with dependency-safe non-executing inspection; do not treat class reflection as scene load, runtime binding, dispatch or device evidence."
+  ],
+  "actual_observed": false,
+  "editor_compiled": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "editor_probe_blob": "27459d9cc6ae03a035d3d91088db1f11f25684fa"
+}
