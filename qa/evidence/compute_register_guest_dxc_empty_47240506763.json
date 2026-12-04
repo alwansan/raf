@@ -1,0 +1,247 @@
+{
+  "run": 47240506763,
+  "commit": "abcfb537abc0d5e47b9a9e455d41e3895166c35b",
+  "conclusion": "success",
+  "scope": "empty pipeline cache with no shaders or dispatch; mapped native writes complete header but returns only 20 bytes",
+  "jobs": {
+    "lavapipe": 144730551181,
+    "swiftshader": 144730551452
+  },
+  "artifacts": [
+    {
+      "id": 15790757892,
+      "size": 75660,
+      "sha256": "6f0c3ddff0dc2fc4aac784dee6b50916b4b813d5c312297b465c4512d28a715c"
+    },
+    {
+      "id": 15790794002,
+      "size": 46492,
+      "sha256": "14d351554be12e19f8cbc24bb98f503798a82cf6d61d290a9d35fde35356291a"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_empty_host_guest_elf_sha256": "1503ad3bd1a19420f734164b6663fe7155a004e7c23865b3e0e9a1ddda59035f",
+  "actual_receipts": {
+    "lavapipe": {
+      "admission": false,
+      "dispatches": 0,
+      "game": false,
+      "guest": {
+        "compiled_cache_export_bytes": 20,
+        "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+        "requested": 32,
+        "samples": [
+          {
+            "after_return_changes": 0,
+            "fill": "a5",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032362e32a5a5a5a5a5a5a5a5a5a5a5a5",
+            "result": 0,
+            "returned": 20
+          },
+          {
+            "after_return_changes": 0,
+            "fill": "5a",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032362e325a5a5a5a5a5a5a5a5a5a5a5a",
+            "result": 0,
+            "returned": 20
+          }
+        ],
+        "stable_first32_prefix": 20,
+        "uuid": "32362e322e302d646576656c61616161"
+      },
+      "mapped_linux": {
+        "compiled_cache_export_bytes": 20,
+        "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+        "requested": 32,
+        "samples": [
+          {
+            "after_return_changes": 12,
+            "fill": "a5",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+            "result": 0,
+            "returned": 20
+          },
+          {
+            "after_return_changes": 12,
+            "fill": "5a",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+            "result": 0,
+            "returned": 20
+          }
+        ],
+        "stable_first32_prefix": 32,
+        "uuid": "32362e322e302d646576656c61616161"
+      },
+      "pipelines": 0,
+      "reloads": 0,
+      "shader_modules": 0,
+      "system_linux": {
+        "compiled_cache_export_bytes": 32,
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "requested": 32,
+        "samples": [
+          {
+            "after_return_changes": 0,
+            "fill": "a5",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+            "result": 0,
+            "returned": 32
+          },
+          {
+            "after_return_changes": 0,
+            "fill": "5a",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+            "result": 0,
+            "returned": 32
+          }
+        ],
+        "stable_first32_prefix": 32,
+        "uuid": "32352e322e382d307562756e7475302e"
+      }
+    },
+    "swiftshader": {
+      "admission": false,
+      "dispatches": 0,
+      "game": false,
+      "guest": {
+        "compiled_cache_export_bytes": 32,
+        "device": "SwiftShader Device (Subzero)",
+        "requested": 32,
+        "samples": [
+          {
+            "after_return_changes": 0,
+            "fill": "a5",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+            "result": 0,
+            "returned": 32
+          },
+          {
+            "after_return_changes": 0,
+            "fill": "5a",
+            "guard_changes": 0,
+            "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+            "result": 0,
+            "returned": 32
+          }
+        ],
+        "stable_first32_prefix": 32,
+        "uuid": "53776966745368616465725555494400"
+      },
+      "pipelines": 0,
+      "reloads": 0,
+      "shader_modules": 0
+    }
+  },
+  "independent_log_comparison": {
+    "raw_rows": 396,
+    "words": 7920,
+    "all_equal_to_historical": true,
+    "empty_samples": 8
+  },
+  "actual_rows_per_process": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000001410000014b000001550000015faaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": {
+    "run": 47240506916,
+    "status_at_observation": "in_progress"
+  },
+  "two_pass": 47240506778,
+  "game": false,
+  "admission": false
+}
