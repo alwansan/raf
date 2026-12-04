@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "run": 47422616971,
+  "job": 145354808762,
+  "head": "15e482d9036b7416def9901b0e2157aa14b996b4",
+  "conclusion": "success",
+  "authored_controls": 71,
+  "artifact": {
+    "id": 15890341205,
+    "bytes": 2793,
+    "digest": "sha256:8cac089f3c6dfcf6e108be398f3bb2598699a647cedb4f23f9805a5f8193bb47"
+  },
+  "evidence": "official stage and verification aggregate logs, artifact metadata; ZIP not independently opened",
+  "stage": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_instances_observed": 1,
+    "multi_layout_import_authored_programs_only": true,
+    "multi_layout_import_program_mode": "CGPROGRAM",
+    "multi_layout_import_run_id": "47422616971-1",
+    "multi_layout_import_stage_ready": true,
+    "multi_layout_repair_flag_prefix_counts": {
+      "8": 2,
+      "32": 1
+    },
+    "multi_layout_repair_measurement_complete": true,
+    "multi_layout_repair_pass_lod_and_remaining_state": [
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      },
+      {
+        "lod_relation": "equal_parent",
+        "remaining_state_serializable": true
+      }
+    ],
+    "multi_layout_repair_pass_lod_equivalence_verified": false,
+    "multi_layout_repair_pass_lod_relations": {
+      "equal_parent": 7
+    },
+    "multi_layout_repair_production_authorized": false,
+    "multi_layout_repair_properties_serialized": 27,
+    "multi_layout_repair_property_failures": {},
+    "multi_layout_repair_property_table_representable": true,
+    "multi_layout_repair_remaining_states_serializable": 7,
+    "multi_layout_repair_shaderlab_composed": false,
+    "multi_layout_repair_source_unchanged": true,
+    "multi_layout_repair_unity_import_verified": false,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_state_layout_shader_owner_rehashed": true,
+    "multi_texture_payload_acquired": false,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "same_export_identity_verified": false,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "PREPARED_WM01_ADDITIONAL_SHADER_LAYOUT_IMPORT_PROBE",
+    "topology_matching_groups": 1
+  },
+  "verify": {
+    "XAPK": false,
+    "actual_vulkan_serialization_observed": true,
+    "authored_diagnostic_programs_only": true,
+    "editor_exit_zero": true,
+    "editor_imported": true,
+    "editor_property_count": 27,
+    "editor_shader_has_error": false,
+    "editor_vulkan_only": true,
+    "exact_pass_lod_rows": 7,
+    "exact_pass_non_lod_state_rows": 0,
+    "exact_pass_state_and_type_rows": 0,
+    "exact_property_rows": 27,
+    "exact_shader_and_subshader_headers": true,
+    "full_original_shader_recovered": false,
+    "game_runtime": false,
+    "imported_passes": 7,
+    "imported_properties": 27,
+    "multi_fog_probe_binding_names_exact": 5,
+    "multi_fog_probe_imported_binding_classes": {
+      "unity_builtin_fog_color": 7
+    },
+    "multi_fog_probe_measurement_complete": true,
+    "multi_fog_probe_mode": "CGPROGRAM",
+    "multi_fog_probe_original_programs_composed": false,
+    "multi_fog_probe_pass_states_except_gpu_id_exact": 5,
+    "multi_fog_probe_per_pass": [
+      {
+        "binding_name_exact": true,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": true,
+        "raw_color_exact": true,
+        "source_binding": "unity_builtin_fog_color"
+      },
+      {
+        "binding_name_exact": false,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": false,
+        "raw_color_exact": false,
+        "source_binding": "inactive"
+      },
+      {
+        "binding_name_exact": true,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": true,
+        "raw_color_exact": true,
+        "source_binding": "unity_builtin_fog_color"
+      },
+      {
+        "binding_name_exact": true,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": true,
+        "raw_color_exact": true,
+        "source_binding": "unity_builtin_fog_color"
+      },
+      {
+        "binding_name_exact": true,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": true,
+        "raw_color_exact": true,
+        "source_binding": "unity_builtin_fog_color"
+      },
+      {
+        "binding_name_exact": false,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": false,
+        "raw_color_exact": false,
+        "source_binding": "inactive"
+      },
+      {
+        "binding_name_exact": true,
+        "gpu_program_id_equal": false,
+        "imported_binding": "unity_builtin_fog_color",
+        "other_color_fields_exact": true,
+        "pass_state_except_gpu_program_id_exact": true,
+        "raw_color_exact": true,
+        "source_binding": "unity_builtin_fog_color"
+      }
+    ],
+    "multi_fog_probe_production_authorized": false,
+    "multi_fog_probe_raw_color_exact": 5,
+    "multi_fog_probe_runtime_equivalence_verified": false,
+    "multi_fog_probe_source_binding_classes": {
+      "inactive": 2,
+      "unity_builtin_fog_color": 5
+    },
+    "multi_state_diff_directive_comparable": 7,
+    "multi_state_diff_directive_exact": 5,
+    "multi_state_diff_directive_groups": {
+      "Color": 2
+    },
+    "multi_state_diff_input_unchanged": true,
+    "multi_state_diff_leaf_totals": {
+      "fogColor.name:name_activity_changed": 2,
+      "gpuProgramID:numeric_value_changed": 7
+    },
+    "multi_state_diff_measurement_complete": true,
+    "multi_state_diff_normalized_admission": false,
+    "multi_state_diff_per_pass": [
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "fogColor.name:name_activity_changed": 1,
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "fogColor": 1,
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [
+            "Color"
+          ],
+          "comparable": true,
+          "exact": false
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "fogColor.name:name_activity_changed": 1,
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "fogColor": 1,
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [
+            "Color"
+          ],
+          "comparable": true,
+          "exact": false
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      }
+    ],
+    "multi_state_diff_root_totals": {
+      "fogColor": 2,
+      "gpuProgramID": 7
+    },
+    "multi_state_diff_runtime_equivalence_verified": false,
+    "original_payload_exported": false,
+    "pass_lod_serialized_equivalence_verified": true,
+    "pass_topology_exact": true,
+    "phase": "complete",
+    "private_bundle_bytes": 7084,
+    "serialized_layout_exact": false,
+    "status": "OBSERVED_WM01_ADDITIONAL_SHADER_LAYOUT_IMPORT_PROBE"
+  }
+}
