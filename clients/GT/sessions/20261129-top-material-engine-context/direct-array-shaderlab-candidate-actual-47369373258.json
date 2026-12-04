@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_DIRECT_ARRAY_SHADERLAB_COMPOSITION",
+  "actual_run": 47369373258,
+  "actual_job": 145167801495,
+  "actual_head": "147ad60488535f19cee6cdceeab98c69484e06a6",
+  "artifact_id": 15857079250,
+  "conclusion": "success",
+  "source_free_controls_passed": 74,
+  "new_controls_passed": 9,
+  "cleanup_step": "success",
+  "observed": {
+    "XAPK": false,
+    "all_original_pairs_combined_verified": false,
+    "all_private_diagnostic_wrappers_complete": false,
+    "assetripper_used": false,
+    "candidate_step_counts": {
+      "both_combined_entrypoints_vulkan_valid": 401,
+      "combined_pair_composed": 401,
+      "reflected_combined_fragment_inputs": 1315
+    },
+    "device": false,
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_runtime_verified": false,
+    "pair_candidate_states": {
+      "both_entries_and_varyings_verified": 159,
+      "combined_varying_location_unproven": 242
+    },
+    "phase": "complete",
+    "private_cleanup": true,
+    "private_diagnostic_selectors_only": true,
+    "private_program_prerequisites_regenerated": 450,
+    "private_unpaired_vertex_records_preserved": 72,
+    "production": false,
+    "safe_rejection_categories": {},
+    "same_export_rejoin": false,
+    "shader_candidate_states": {
+      "pair_composition_or_validation_unproven": 5
+    },
+    "shaderlab_installed": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_DIRECT_ARRAY_SHADERLAB_COMPOSITION",
+    "unity": false,
+    "weighted_array_slot_candidate_states": {
+      "pair_composition_or_validation_unproven": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
