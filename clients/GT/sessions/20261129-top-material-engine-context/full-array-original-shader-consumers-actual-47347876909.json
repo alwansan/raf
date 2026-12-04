@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_SHADER_CONSUMERS",
+  "actual_run": 47347876909,
+  "actual_job": 145092231870,
+  "actual_head": "ed2cb8f67db915e247b1fecf30d2d39a5b50ffc8",
+  "artifact_id": 15849872066,
+  "conclusion": "success",
+  "preflight_array_controls_passed": 98,
+  "cleanup_step": "success",
+  "handoff": {
+    "XAPK": false,
+    "changed_meta_files": 9,
+    "device": false,
+    "external_resolved_slots": 4553,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "material_documents": 1536,
+    "original_graphics_files_verified": 134,
+    "original_identifiers_exported": false,
+    "original_managed_providers_verified": 151,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "retained_export_reverified": true,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+    "texture_slots": 10216,
+    "unity": false
+  },
+  "incoming": {
+    "XAPK": false,
+    "all_ascii_mentions_classified": true,
+    "ascii_categories": {
+      "material_texenv": 28,
+      "root_meta_identity": 9
+    },
+    "binary_candidate_mentions": 0,
+    "binary_semantic_references_verified": false,
+    "device": false,
+    "exact_per_guid_material_counts_verified": 9,
+    "exact_root_owners_verified": 9,
+    "export_unchanged": true,
+    "metrics": {
+      "ascii_mentions": 37,
+      "bytes_rehashed": 7848286567,
+      "files_rehashed": 41158,
+      "files_with_ascii_mentions": 33
+    },
+    "original_identifiers_exported": false,
+    "phase": "complete",
+    "production": false,
+    "runtime_string_paths_verified": false,
+    "same_fileid_typed_consumers": 28,
+    "status": "OBSERVED_FULL_ARRAY_CONSUMER_CENSUS",
+    "transfer_admitted": false,
+    "unity": false
+  },
+  "shader": {
+    "XAPK": false,
+    "device": false,
+    "distinct_original_shader_objects_read": 5,
+    "exact_source_export_shader_pointer_slots": 28,
+    "exported_shader_categories": {
+      "dummy_shader": 28
+    },
+    "full_export_unchanged": true,
+    "gpu_pixel_parity_verified": false,
+    "material_runtime_binding_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_source_unchanged": true,
+    "path_census": {
+      "ambiguous_pattern_count": 0,
+      "binary_semantic_references_verified": false,
+      "bytes_rehashed": 7848286567,
+      "candidate_counts": {},
+      "export_unchanged": true,
+      "files_rehashed": 41158,
+      "files_with_literal_candidates": 0,
+      "files_with_other_or_ambiguous_candidates": 0,
+      "literal_candidate_scan_only": true,
+      "overlapping_counts": true,
+      "possible_affected_owners": 0,
+      "runtime_string_paths_verified": false
+    },
+    "phase": "complete",
+    "production": false,
+    "source_array_slots_exact": 28,
+    "source_property_categories": {
+      "exact_2darray_property": 28
+    },
+    "status": "OBSERVED_ORIGINAL_ARRAY_SHADER_CONSUMERS"
+  },
+  "independent_synthetic_gpu_run": 47349505226,
+  "independent_synthetic_gpu_status_at_check": "in_progress",
+  "next": "Prioritize exact restoration of the five source Shader48 objects covering all 28 affected slots. Join source object identity and original shader names to already recovered candidate shader programs and property contracts, classify exact pass/variant program coverage before any replacement, no name-only or dummy substitution. Do not duplicate the completed source census or active synthetic GPU job. Preserve original GUID/fileID/material bytes and source and prove real Unity material binding separately.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
