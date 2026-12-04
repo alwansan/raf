@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "PASS_DEPTH_EXPLICIT_UNITY_DRAW",
+  "actual_run": 47302832317,
+  "actual_job": 144938374694,
+  "actual_head": "4392f9211513f0fcb00f76307dff5eec68cb97a8",
+  "artifact_id": 15824469292,
+  "artifact_digest": "sha256:2814db96715ef4de0dcaf448db65b3595228926cfc0ef45dde43b01396cf8b66",
+  "conclusion": "success",
+  "code_pins_verified": 42,
+  "controls_passed": 45,
+  "test_counts": [
+    10,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "private_cleanup_success": true,
+  "source_pass_admission": {
+    "private_names_disclosed": false,
+    "source_passes": 3,
+    "status": "PASS_DEPTH_DRAW_REQUEST_ADMISSION",
+    "texture_slots": 6
+  },
+  "isolated_import": {
+    "XAPK": false,
+    "all_passes_rendered": false,
+    "compiler_errors": 0,
+    "device": false,
+    "editor_target_removed": true,
+    "export_rollback_verified": true,
+    "export_shader_and_meta_unchanged": true,
+    "full_dependency_closure_proven": false,
+    "private_input_pair_unchanged": true,
+    "production_integration": false,
+    "same_export_guid_verified": true,
+    "serialized_subshader_pass_counts": [
+      6,
+      3
+    ],
+    "shader_documents_observed": 96,
+    "source_unchanged": true,
+    "status": "PASS_DEPTH_ISOLATED_UNITY_IMPORT",
+    "unity": true
+  },
+  "observed": {
+    "XAPK": false,
+    "all_passes_rendered": false,
+    "android_selection_verified": false,
+    "calibration_passed": 2,
+    "device": false,
+    "finite_cases": 12,
+    "nonclear_cases": [
+      6,
+      6
+    ],
+    "production": false,
+    "selected_passes": [
+      2,
+      5
+    ],
+    "source_runtime_binding_verified": false,
+    "status": "PASS_DEPTH_EXPLICIT_UNITY_DRAW",
+    "texture_response_cases": [
+      4,
+      4
+    ]
+  },
+  "interpretation": "Six-pass active Linux Unity Vulkan editor route; both original managed caller pass indices 2/5 submitted under authored finite texture inputs. Two calibrated clear-depth cases, 12 finite/nonclear draws, eight texture perturbation responses. Original shader and meta unchanged, original export rollback verified. Does not establish numerical parity against native DXBC, second subshader execution, actual game provider values or Android selection.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
