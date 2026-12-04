@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "run": 47253455354,
+  "job": 144774745396,
+  "head": "4c2fa048447b5d5d8be3d0860e2cf13d94034a6a",
+  "conclusion": "success",
+  "artifact": [
+    {
+      "id": 15802869070,
+      "digest": "sha256:b5519cc86d583b351b8b873c9100302ccaef0aba44d99d2bddec31e79ed188fc",
+      "size_in_bytes": 6016
+    }
+  ],
+  "aggregate": {
+    "XAPK": false,
+    "android_device": false,
+    "canonical_source_bytes": 936628,
+    "canonical_source_providers": 1,
+    "engine_database_exact_records": 196,
+    "engine_database_identity_counts": {
+      "exact_engine_database_key_and_pointer": 2
+    },
+    "engine_database_pins_verified": true,
+    "exact_engine_database_key_and_pointer_count": 2,
+    "exact_source_material_shader_trace_count": 2,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_program_equivalence_verified": false,
+    "original_source_export_inventory_exact": true,
+    "phase": "complete",
+    "production": false,
+    "shader_identity_status_counts": {
+      "canonical_shader_object_unproved": 2
+    },
+    "status": "OBSERVED_WM01_D_MULTI_ENGINE_DATABASE_IDENTITY",
+    "unrelated_dependency_closure_verified": false,
+    "unrelated_material_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 2,
+      "uniquely_traced_keys": 2
+    },
+    "unrelated_shader_executable_verified": false,
+    "unrelated_shader_observations": [
+      {
+        "android_engine_program_verified": false,
+        "canonical_object_authenticated": false,
+        "canonical_pointer_exact": false,
+        "engine_database_identity": "exact_engine_database_key_and_pointer",
+        "export_pointer_kind": "engine",
+        "identity_status": "canonical_shader_object_unproved",
+        "original_program_equivalence_verified": false,
+        "parsed_identity_exact": false,
+        "source_object_authenticated": true,
+        "source_owner_kind": "serialized_game_owner",
+        "trace_observation": "exact_engine_redirect_trace"
+      },
+      {
+        "android_engine_program_verified": false,
+        "canonical_object_authenticated": false,
+        "canonical_pointer_exact": false,
+        "engine_database_identity": "exact_engine_database_key_and_pointer",
+        "export_pointer_kind": "engine",
+        "identity_status": "canonical_shader_object_unproved",
+        "original_program_equivalence_verified": false,
+        "parsed_identity_exact": false,
+        "source_object_authenticated": true,
+        "source_owner_kind": "serialized_game_owner",
+        "trace_observation": "exact_engine_redirect_trace"
+      }
+    ]
+  },
+  "verification": {
+    "public_aggregate_checked": true,
+    "upload_metadata_digest_agrees": true,
+    "zip_opened": false,
+    "original_game_runtime_verified": false,
+    "android_device": false
+  }
+}
