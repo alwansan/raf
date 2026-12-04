@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_PASSCOUNT_BRANCH_REGIONS",
+  "prior_actual_run": 47281906782,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/receiver-stop-actual-47281906782.json",
+  "prior_exact_passcount_receiver_observations": 1,
+  "prior_conditional_stop_observations": 1,
+  "diagnostic_commit": "bf4bca5bc39593b9c787f5381b3bc4b565c0fd58",
+  "actual_run_pending": 47283240231,
+  "runner_run_pending": 47283239989,
+  "workflow": ".github/workflows/raft-gt-depth-passcount-branch.yml",
+  "workflow_blob": "32a9d349dcc55e7d8cd46589d55fb0fd9a05274f",
+  "scanner": "tools/gt_depth_passcount_branch/Program.cs",
+  "scanner_blob": "0facbc3ee2bddc739ebb6d7af3cea1daf6d4225f",
+  "planned_controls": 36,
+  "planned_new_controls": 6,
+  "count_branch_kinds": [
+    "unproven",
+    "direct_truth_test",
+    "direct_constant_binary_branch",
+    "constant_comparison_then_truth_test"
+  ],
+  "region_classes": [
+    "taken_only",
+    "fallthrough_only",
+    "shared"
+  ],
+  "region_draw_classes": [
+    "typed_Blit_signature",
+    "typed_Material_SetPass_signature"
+  ],
+  "scope": "Exact passCount result local/constant/branch adjacency with alternate-entry rejection; compare exact branch identity with prior unsupported stop; bounded structural CFG successor partitions for typed drawing calls, candidate return and field reads; no material propagation through unsupported operations, feasible-path proof or actual rendering. Original SHA unchanged, no full export.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "branch_feasibility_verified": false,
+  "branch_material_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
