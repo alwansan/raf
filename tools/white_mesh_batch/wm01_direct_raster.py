@@ -106,3 +106,24 @@ def main():
     print("WM01_DIRECT_RASTER "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]==(PRE if a.mode=="stage" else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())
+
+def raster_history():
+    binding.binding_history()
+    a=load(Path("clients/WHITE_MESH/actual-47396796945.json"));o=a["observation"];n=o["native"];q=o["raster"]
+    direct.need(a["run"]==47396796945 and a["job"]==145264362722 and a["head"]=="c80f2e3399de1c79615d4df57bd9b55d51d0b614" and a["conclusion"]=="success" and a["authored_controls"]==26 and a["artifact"]["id"]==15873379002
+        and o["status"]==PASS and o["android_api"]==30 and o["device_family"]=="lavapipe" and o["measurement_only"] is True
+        and n["device_runtime_verified"] is True and n["native_textures"]==12 and n["mips"]==134 and n["gpu_points"]==6524 and n["calibration_points"]==170
+        and n["gpu_mismatch_channels"]==n["calibration_mismatch_channels"]==0 and n["runtime_texture_uv_edges"]==29 and n["original_materials"]==5
+        and q["binding_pairs_runtime_exact"]==q["visible_pairs"]==q["chromatic_pairs"]==17 and q["captures_compared"]==136 and q["source_instances_represented"]==1771
+        and all(x["visible_views"]==x["chromatic_views"]==2 and len(x["views"])==2 and all(v["repeat_exact"] is True and v["empty_rollback_exact"] is True for v in x["views"]) for x in q["rows"])
+        and [x["ordinal"] for x in q["rows"]]==list(range(17)) and sum(x["source_instances"] for x in q["rows"])==1771
+        and all(o[k] is False for k in ("same_export_identity_verified","strict_original_gpu_mesh_readback_verified","game_runtime","physical_phone","XAPK"))
+        and all(q[k] is False for k in ("original_game_runtime_verified","white_mesh_repair_verified","original_renderer_draw_verified")),"direct_raster_actual_history")
+    counts={k:sum(v[k] for x in q["rows"] for v in x["views"]) for k in ("contribution","chromatic","near_white","exact_white","magenta_like","neutral_dark","neutral_mid","neutral_bright","alpha_only")}
+    direct.need(counts==a["totals"] and counts["contribution"]==76998 and counts["chromatic"]==58084 and counts["near_white"]==22 and counts["exact_white"]==12 and counts["magenta_like"]==0
+        and counts["neutral_dark"]==18892 and counts["neutral_mid"]==counts["neutral_bright"]==0,"direct_raster_actual_history")
+    from tools.white_mesh_batch.wm01_direct_shader_bundle import stage_gate
+    stage_gate(a["stage"],"47396796945-1")
+    direct.need(a["pack"]["source_binding_pairs_exact"]==17 and a["pack"]["source_binding_instances_covered"]==1771 and a["pack"]["editor_byte_commitments_verified"] is True
+        and a["build"]["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and a["build"]["child_exit"]==0
+        and a["guest"]["apk_sha256"]==a["build"]["build"]["apk_sha256"] and a["guest"]["observed_android_api"]==30 and a["guest"]["actual_runtime_receipt_pulled"] is True and a["guest"]["exit"]==0,"direct_raster_actual_history")

@@ -327,6 +327,9 @@ def probe_textures(a,root,paths,records,shader,materials,out):
         direct_native.stage_native(native_dir,items,a.shader_bundle_run_id,out)
         if a.material_bundle:
             direct_material.stage_materials(native_dir,source_material_rows,sorted(targets),a.shader_bundle_run_id,out)
+            if a.binding_bundle:
+                from tools.white_mesh_batch.wm01_direct_export_bridge import stage_keys
+                stage_keys(native_dir,shader,sorted(materials),sorted(targets),a.shader_bundle_run_id)
 
 def texture_history():
     vertex_history();texture_budget_history()
