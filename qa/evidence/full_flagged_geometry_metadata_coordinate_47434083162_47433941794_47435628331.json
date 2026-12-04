@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FULL_FLAGGED_GEOMETRY_AND_UNITY_METADATA_COORDINATE_AUDIT",
+  "scope": "lab branch only; official aggregate receipts/logs, source review and authored JS controls; no new GPU execution",
+  "sources": [
+    {
+      "run": 47434083162,
+      "job": 145394651004,
+      "head": "a3d7b93290d561a07d26b5152295f0eae815b7f6",
+      "artifact": {
+        "id": 15895945793,
+        "digest": "sha256:438678aa12292b1410325b06cfcd4b5cdcce1a2fd75f7817f228b17c324f8f8b",
+        "size": 1992
+      },
+      "tests": 80,
+      "conclusion": "success",
+      "checks": {
+        "conclusion": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true,
+        "step_contract": true
+      }
+    },
+    {
+      "run": 47433941794,
+      "job": 145394184880,
+      "head": "e4c0d14271cfdcfaa3564f4cb0ecc8aa7cbd2ed7",
+      "artifact": {
+        "id": 15895802501,
+        "digest": "sha256:83a1ac05dcec089bc13304d2d1d02e09b1b783dae9b5b9c6c08ba5279f239dac",
+        "size": 4293
+      },
+      "tests": 104,
+      "conclusion": "success",
+      "checks": {
+        "conclusion": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true,
+        "step_contract": true
+      }
+    },
+    {
+      "run": 47435628331,
+      "job": 145399924703,
+      "head": "5fbec1cd802024f51d5e1adddde6747c79a1e8ea",
+      "artifact": {
+        "id": 15894012691,
+        "digest": "sha256:dfa623858838aa21bef80e9ec5dca3985566737820ed8f967921011b14bedc7f",
+        "size": 2633
+      },
+      "tests": 109,
+      "conclusion": "failure",
+      "checks": {
+        "conclusion": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true,
+        "step_contract": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-original-cohort-import-actual-47434083162.json",
+      "blob": "925652b18ee2175de67b0cc51208503db9b3c420"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47433941794.json",
+      "blob": "67a9ed05b815df2aa9d2b4f517191e4935558ddf"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47435628331.json",
+      "blob": "1258ed5dab9c8b6672f27dafbe3c393c9e4934f4"
+    },
+    {
+      "ref": "qa/android-emulator",
+      "path": "qa/evidence/original_flagged_geometry_compiler_resources_47432675092_47432370085.json",
+      "blob": "427a0fbc1c3b0266fe4a5fafe50cd6bae9d80703"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "a3d7b93290d561a07d26b5152295f0eae815b7f6",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedOriginalMeshCohortImport.cs",
+      "blob": "ed161f54dfbb9739fd40f4344f472ffe26246df0"
+    },
+    {
+      "ref": "a3d7b93290d561a07d26b5152295f0eae815b7f6",
+      "path": "tools/gt_full_b46_native_arrays/flagged_original_cohort_import_audit.py",
+      "blob": "1757a361266b320a908178fe10103fe5135ea6fe"
+    },
+    {
+      "ref": "a3d7b93290d561a07d26b5152295f0eae815b7f6",
+      "path": "tools/gt_full_b46_native_arrays/flagged_original_cohort_import_stage.py",
+      "blob": "290bdb6cc0c3e4aaa3122e707de4fcb4b0567c91"
+    },
+    {
+      "ref": "e4c0d14271cfdcfaa3564f4cb0ecc8aa7cbd2ed7",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_repair_probe.py",
+      "blob": "63ff97998069849a9f4277e5e87d46a18a60e44d"
+    },
+    {
+      "ref": "5fbec1cd802024f51d5e1adddde6747c79a1e8ea",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_coordinate_probe.py",
+      "blob": "9ad5b22a14c70c831d140b0caecd2e35e62e6ed0"
+    }
+  ],
+  "gt": {
+    "observation": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_reconstructed_original_geometry_imports_exact": true,
+      "baseline_exact": 127,
+      "child_success": true,
+      "compiler_error_counts": {},
+      "copy_exact": 127,
+      "cumulative_flagged_exact": 130,
+      "device": false,
+      "flagged_exact": 127,
+      "full_cohort_reconstructed_geometry_import_exact": true,
+      "original_complete_mesh_import_verified": false,
+      "original_payload_exported": false,
+      "phase_counts": {
+        "baseline": {
+          "exact": 127
+        },
+        "copy": {
+          "exact": 127
+        },
+        "flagged": {
+          "exact": 127
+        }
+      },
+      "prior_representatives": 3,
+      "production": false,
+      "remaining_cohort_meshes": 127,
+      "result_present": true,
+      "status": "OBSERVED_FLAGGED_ORIGINAL_GEOMETRY_IMPORT",
+      "wrapper_entered": true
+    },
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "index_bytes": 862890,
+      "meshes": 127,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "prior_representatives_excluded": 3,
+      "production": false,
+      "source_unchanged": true,
+      "status": "STAGED_REMAINING_ORIGINAL_FLAGGED_MESH_COHORT",
+      "vertex_bytes": 4378240,
+      "vertices": 135946
+    },
+    "cumulative": {
+      "meshes": 130,
+      "vertices": 137008,
+      "vertex_bytes": 4415200,
+      "index_bytes": 867894
+    },
+    "interpretation": "Actual source-derived reconstructed Unity Editor Mesh geometry all130/130, remaining127 x3 exact phases; prior3 counted once. Public CPU MeshData bytes, layout and submesh checks, not original asset or GPU execution. Bounds recalculated. Prior identities rejoined by producer private deterministic selection; individual keys not published. Classification completion can be green for mismatches; actual all-exact counts are necessary. No production admission."
+  },
+  "wm": {
+    "noopt_passes": [
+      2,
+      6
+    ],
+    "full_sample_failed": true,
+    "passes_built": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "passes_failed": [
+      2,
+      6
+    ],
+    "serialized_fragment_comparisons": 15,
+    "distinct_sample_pass_image_occurrences": 26,
+    "variant_image_occurrences": 78,
+    "sampler_occurrences": 24,
+    "metadata_name_population_exact": 15,
+    "direct_index_matches": 0,
+    "interpretation": "Texture metadata names present exactly, 15 comparisons = 5 passes x3 rows, not 78 distinct textures. Common rows overridden by variant index; combined table reused for FS, not proof of module-specific active binding. Direct set0 binding hypothesis failed, no inference that set0 is correct or that binding names are lost in runtime. No-opt did not repair two compiler failures; actual optimization backend behavior not separately measured."
+  },
+  "coordinate": {
+    "status": "INCONCLUSIVE",
+    "failure_reason": "multi_unity_coordinate_no_exact_candidate",
+    "rows": [
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 0,
+        "recognized_calls": 0
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 1,
+        "recognized_calls": 0
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 2,
+        "recognized_calls": 0,
+        "vertex_body_recognized": false
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 3,
+        "recognized_calls": 0
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 4,
+        "recognized_calls": 0
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 5,
+        "recognized_calls": 0
+      },
+      {
+        "applied": false,
+        "casts": 0,
+        "offline_binary_identity": false,
+        "ordinal": 6,
+        "recognized_calls": 0,
+        "vertex_body_recognized": false
+      }
+    ],
+    "interpretation": "Exact old scanner regex only accepts void gt_vs_spirv_cross_main() body. Both original candidates not recognized; no cast, no offline equivalence trial, no Unity build or proof that coordinate cast fails. Original validator category hypothesis unconfirmed. Next recognize exact entry and reachable known helpers, avoid scanning fragment/dead helpers; preserve binary identity and separate unchanged error-class diagnostic."
+  },
+  "authored_controls": {
+    "overlay": {
+      "cases": 400,
+      "matches": 400
+    },
+    "entry_regex": {
+      "cases": 4,
+      "recognized": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "scope": "authored function spellings, not private source"
+    }
+  },
+  "checks": {
+    "gt_log": true,
+    "gt_all_three_phases": true,
+    "gt_prior_join": true,
+    "gt_extent": true,
+    "gt_strict_unchanged": true,
+    "gt_cleanup": true,
+    "wm_log": true,
+    "wm_artifact": true,
+    "wm_noopt_scope": true,
+    "wm_noopt_failed": true,
+    "wm_metadata": true,
+    "wm_names": true,
+    "wm_binding_unproved": true,
+    "wm_scope": true,
+    "coordinate_log": true,
+    "coordinate_artifact": true,
+    "coordinate_stage": true,
+    "coordinate_scan": true,
+    "coordinate_no_source_admission": true,
+    "authored_overlay": true,
+    "authored_entry_counterexample": true
+  },
+  "checks_passed": 36,
+  "checks_total": 36,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
