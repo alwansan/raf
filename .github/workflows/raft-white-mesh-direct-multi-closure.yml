@@ -1,10 +1,10 @@
-name: WHITE MESH test stage-exclusive Unity compilation with exact SPIR-V gate
+name: WHITE MESH isolate original vertex versus fragment compiler rejection
 on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-direct-multi-closure.yml
-      - tools/white_mesh_batch/test_wm01_direct_multi_unity_stage_guard.py
+      - tools/white_mesh_batch/test_wm01_direct_multi_unity_one_stage.py
       - tools/white_mesh_batch/test_wm01_direct_multi_unity_coordinate_probe.py
   workflow_dispatch:
 permissions:
@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample tools.white_mesh_batch.test_wm01_direct_multi_unity_diagnostics tools.white_mesh_batch.test_wm01_direct_multi_unity_detail tools.white_mesh_batch.test_wm01_direct_multi_unity_repair_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_coordinate_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_stage_guard -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample tools.white_mesh_batch.test_wm01_direct_multi_unity_diagnostics tools.white_mesh_batch.test_wm01_direct_multi_unity_detail tools.white_mesh_batch.test_wm01_direct_multi_unity_repair_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_coordinate_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_stage_guard tools.white_mesh_batch.test_wm01_direct_multi_unity_one_stage -v
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
