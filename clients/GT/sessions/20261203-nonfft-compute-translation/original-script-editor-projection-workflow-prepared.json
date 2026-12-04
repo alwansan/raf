@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_SCRIPT_EDITOR_PROJECTION_WORKFLOW",
+  "base_head": "4c58cff0babea7129a1dbd8e6367d038cfa3ee34",
+  "prior_actual_run": 47267130439,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-assets-tools-full-actual-47267130439.json",
+  "workflow": ".github/workflows/raft-gt-full-original-script-editor.yml",
+  "workflow_blob": "55406296d0a4358c0a487dfd054b45b39deae4e1",
+  "planned_repo_pins": 107,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 179,
+  "scope": "Replay original byte-exact source named pointer evidence. Project the complete emitted target assembly C# cohort and its source metas into a private new project, stage original SHA-authenticated CLR dependency closure (exclude target DLL and engine/framework/package duplicates), use projected assembly config and pinned Unity packages, do not change emitted C# or target metadata. Compile actual source with scoped licensed Unity 2021.3.45f2 custom build method, no player or scene load. Verify MonoScript identity and declared fields; report fixed compiler/package/license categories if blocked; private logs and source scrubbed. Full dependency/compile compatibility not guaranteed by metadata plan; no runtime claims.",
+  "actual_observed": false,
+  "editor_compiled": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
