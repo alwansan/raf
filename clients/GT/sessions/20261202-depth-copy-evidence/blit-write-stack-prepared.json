@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_BLIT_WRITE_STACK_ORIGINS",
+  "prior_actual_run": 47286131600,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/blit-field-actual-47286131600.json",
+  "prior_exact_draw_field_writes": 1,
+  "prior_adjacent_producer_unresolved": 1,
+  "diagnostic_commit": "fd1e52afb5e46f8ec781a32adb83f1063cbcbea9",
+  "workflow": ".github/workflows/raft-gt-depth-blit-write-stack.yml",
+  "workflow_blob": "f6c0d81bf97295ab01dc3408efcf0016610cb6c2",
+  "scanner": "tools/gt_depth_blit_write_stack/Program.cs",
+  "scanner_blob": "7be794c8341b574ce4429a4577356533e25706fe",
+  "planned_controls": 58,
+  "planned_new_controls": 7,
+  "origin_kinds": [
+    "unsupported_or_no_origin",
+    "partial_with_stop",
+    "structural_origins_without_stops"
+  ],
+  "receiver_extra_kind": "static_field_no_receiver",
+  "stop_kinds": [
+    "graph_or_consumer_unadmitted",
+    "budget",
+    "entry_without_producer",
+    "backedge",
+    "unsupported_stack_effect",
+    "multi_push_unclassified"
+  ],
+  "producer_kinds": [
+    "unresolved",
+    "Material_Shader_ctor",
+    "candidate_material_field",
+    "candidate_material_return",
+    "null",
+    "local",
+    "other_typed_material_field",
+    "other_typed_material_call",
+    "argument_load",
+    "Material_castclass",
+    "Material_isinst",
+    "other_call",
+    "other_field"
+  ],
+  "scope": "Bounded reverse structural evaluation-stack origins for field value and instance receiver; retain prior exact field and original DLL SHA checks. Reject cycles/backedges, EH, unsupported stack effects and unbounded paths. Enumerate local reaching stores where supported; no complete CLR verification, heap identity, runtime or rendering claim.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "reverse_stack_complete_clr_verification": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
