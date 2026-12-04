@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_PATH_CONSUMER_CONTROLS",
+  "actual_run": 47344520968,
+  "actual_job": 145080619509,
+  "actual_head": "b0f5402f09359619672dc53df5eb57ed72661213",
+  "conclusion": "success",
+  "controls_passed": 90,
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

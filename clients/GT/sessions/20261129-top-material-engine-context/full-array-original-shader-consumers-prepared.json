@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_SHADER_PROPERTY_AND_LITERAL_PATH_CENSUS",
+  "prior_transfer_run": 47343291126,
+  "prior_controls_run": 47344520968,
+  "module_blob": "d89421694f7b492ce5b050282c7dab244a3f9d73",
+  "planned_source_free_controls": 98,
+  "scope": "Fresh full original source and strict B46 export with exact 28-slot source provenance. Read-only full literal-path candidate rehash and per-slot original Material m_Shader resolved Shader48 property table type4/dim5 2DArray exact name; separately compare original source shader trace export pointer and actual ShaderLab name/dummy status. No Unity image, license, repeated native persistence, transfer, shader synthesis, or runtime claim. Unknown joins and shader schema are classified as unverified.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
