@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_FIVE_ORIGINAL_ARRAY_SHADER_STAGE_VARIANT_CENSUS",
+  "prior_actual_source_run": 47347876909,
+  "prior_actual_gpu_synthetic_run": 47349505226,
+  "module_blob": "facf483ea4ec9ae8d1c12d615ff005d899a81c4f",
+  "workflow_commit": "003ff2f4aee8bd48944e11048b42777acdbfbda3",
+  "new_source_free_controls_planned": 8,
+  "source_shader_objects": 5,
+  "source_array_slots": 28,
+  "scope": "Rejoin exact five Shader48 objects and all 28 source Material slots from one fresh authenticated same-instance export; inspect bounded pass/stage/permutation tables, exact D3D11 record index and stage, distinct linked programs and unique same-bucket serialized vertex/fragment signatures, classify missing, ambiguous or unlinked cases. Recheck full source/export inventory. No redundant literal path scan, Unity/native persistence rerun, program compilation, candidate admission or replacement.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
