@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_FLAGGED_RENDERER_ORIGINAL_CONTEXT_CLOSURE",
+  "parallel_draw_run": 47446004571,
+  "prior_material_route_run": 47435771195,
+  "prior_partial_draw_run": 47443107393,
+  "planned_source_pairs": 130,
+  "planned_renderer_slots": 630,
+  "planned_new_controls": 4,
+  "scope": "Independent source-only rejoin exact private renderer/GameObject/MeshFilter/material identities for 630 slots over 130 flagged mesh/material pairs; verify reciprocal local component membership, unique local transform, complete reciprocal parent hierarchy, finite original TRS and composed local-to-world matrix, activation, static batching, shadow and lightmap metadata. Partition unresolved or incomplete fields instead of inventing values. Counts only; no raw transforms, original IDs, source provider payload or scene recreation. No duplicate GPU draw, production, Android, XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
