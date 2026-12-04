@@ -132,7 +132,7 @@ jobs:
           test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
           test "$(git hash-object tools/gt_rank2_b46_complete_targets/audit.py)" = 39f6ab43301775e91b1af3560e0ad62f4f49dbd3
           python3 -B -m unittest tools.gt_full_b46_source_correction.audit.Controls -v
-          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 14aecac0a3e38159cf2e055101041c0f14d566b5
+          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 3470bbef69d984dbf86b28189133bd2fe9ed4ed7
           test "$(git hash-object tools/gt_full_b46_native_arrays/MipImportValidation.cs)" = 5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57
           test "$(git hash-object tools/gt_rank2_b46_array_editor/stage.py)" = 5cdddd611bf18c79320560ba677795eaffd948fe
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
@@ -331,6 +331,20 @@ jobs:
             echo 'GT_FULL_B46_ORIGINAL_EXPORT_INCONCLUSIVE'
             exit 2
           fi
+      - name: Capture exact pre-correction nine-array cohort without original identifier publication
+        run: |
+          set -euo pipefail
+          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.stage capture \
+            --original "$RUNNER_TEMP/b21-original" --manifest zip2-original/RAFT_FILE_MANIFEST.tsv \
+            --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
+            --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
+            --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
+            --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --private gt-mip-import-private --editor gt-full-array-editor-project \
+            --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
+            --state "$RUNNER_TEMP/gt-full-b46-native-state-private.json" \
+            --out "$RUNNER_TEMP/gt-full-b46-native-scope-safe.json"
       - name: Apply source-authenticated correction to full disposable export only on strict B46 pass
         run: |
           set -euo pipefail
@@ -363,6 +377,7 @@ jobs:
             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
             --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
             --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
             --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --private gt-mip-import-private --editor gt-full-array-editor-project \
             --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
@@ -403,6 +418,7 @@ jobs:
             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
             --w1 "$RUNNER_TEMP/b21-w1-private.json" --b02 "$RUNNER_TEMP/b21-b02-private.json" \
             --handoff "$RUNNER_TEMP/gt-full-b46-handoff-private.json" \
+            --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
             --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --private gt-mip-import-private --editor gt-full-array-editor-project \
             --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
@@ -416,6 +432,7 @@ jobs:
           path: |
             ${{ runner.temp }}/gt-full-b46-correction-safe.json
             ${{ runner.temp }}/gt-full-b46-handoff-safe.json
+            ${{ runner.temp }}/gt-full-b46-native-scope-safe.json
             ${{ runner.temp }}/gt-full-b46-native-stage-safe.json
             ${{ runner.temp }}/gt-full-b46-native-actual-safe.json
           retention-days: 14
@@ -426,6 +443,6 @@ jobs:
           sudo rm -rf -- gt-full-array-editor-project gt-mip-import-private
           docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
           rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
-          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-b46-native-state-private.json" "$RUNNER_TEMP/gt-full-b46-native-admit-private.log" "$RUNNER_TEMP/gt-full-b46-native-verify-private.log"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-b46-native-state-private.json" "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" "$RUNNER_TEMP/gt-full-b46-native-capture-private.log" "$RUNNER_TEMP/gt-full-b46-native-admit-private.log" "$RUNNER_TEMP/gt-full-b46-native-verify-private.log"
           rm -rf "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-private-export-b" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21" ar-host zip2-original
           rm -f "$RUNNER_TEMP/gt-shared-texture-plan-private.json" "$RUNNER_TEMP/gt-shared-texture-prepare-private.log" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/gt-b46-provenance-private.log" "$RUNNER_TEMP/gt-b46-recovery-private.log" "$RUNNER_TEMP/gt-b46-streaming-private.log" "$RUNNER_TEMP/gt-b46-streaming-parts-private.log" "$RUNNER_TEMP/gt-b46-provider-export-private.json" "$RUNNER_TEMP/gt-b46-provider-export-prepare-private.log" "$RUNNER_TEMP/gt-b46-provider-export-verify-private.log" "$RUNNER_TEMP/b21-original-export-b-private.log" "$RUNNER_TEMP/b21-w1-b-private.json" "$RUNNER_TEMP/b21-b02-b-private.json" "$RUNNER_TEMP/gt-renderer-b-private.json" "$RUNNER_TEMP/gt-b46-array-grid-private.log" "$RUNNER_TEMP/gt-b46-complete-targets-private.log" "$RUNNER_TEMP/gt-full-b46-source-safe.json" "$RUNNER_TEMP/gt-full-b46-handoff-private.json" "$RUNNER_TEMP/gt-full-b46-apply-private.log" "$RUNNER_TEMP/gt-full-b46-verify-private.log"

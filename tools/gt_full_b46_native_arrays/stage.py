@@ -19,7 +19,7 @@ def sampler(tree):
     need(isinstance(s,dict),"source_sampler")
     result={}
     for key,dest,limit in (("m_FilterMode","filter",2),("m_Aniso","aniso",16),("m_WrapU","wrapU",3),("m_WrapV","wrapV",3),("m_WrapW","wrapW",3)):
-        v=s.get(key);need(type(v) is int and 0<=v<=limit,"source_sampler_enum");result[dest]=v
+        v=s.get(key);need(type(v) is int and 0<=v<=limit,"source_sampler_"+dest);result[dest]=v
     bias=s.get("m_MipBias")
     need(type(bias) in (int,float) and math.isfinite(bias) and abs(bias)<=32,"source_sampler_bias")
     result["bias"]=float(bias)
@@ -27,6 +27,51 @@ def sampler(tree):
     need(type(name) is str and 0<len(name)<=1024 and "\x00" not in name,"source_name")
     result["name"]=name
     return result
+
+def repair_scope(refs,bad):
+    # Capture the actual failed pre-correction typed targets, not every valid array.
+    need(len(bad)==N and set(bad)<=set(refs),"repair_scope_population")
+    need(all(p[0]==18700000 and re.fullmatch(r"[0-9a-f]{32}",p[1]) and p[2] in (2,3)
+             and reason=="target_type_rejected" for p,reason in bad.items()),"repair_scope_type")
+    need(len({p[1] for p in bad})==N and sum(len(refs[p]) for p in bad)==28,"repair_scope_slots")
+    return sorted(bad)
+
+def capture(a,out):
+    h=old.load(HISTORY)
+    need(h["actual_run"]==47319544642 and h["conclusion"]=="success","prior_full_receipt")
+    w,b=old.load(a.w1),old.load(a.b02)
+    old.trace_indexes(w,b)
+    out["phase"]="precorrection_census"
+    _,refs,bad,_,counts=complete.scan(a.project)
+    need(complete.summary(refs,bad,counts)==h["correction"]["before"],"repair_scope_baseline")
+    targets=repair_scope(refs,bad)
+    write(a.scope,(json.dumps(dict(run=a.source_run,export_instance=w["export_instance"],
+        pointers=targets),separators=(",",":"))+"\n").encode())
+    out.update(status="PASS_FULL_B46_REPAIR_SCOPE_CAPTURE",phase="complete",repair_targets=N,
+        repair_slots=28,all_class187_targets=sum(p[0]==18700000 for p in refs),
+        all_class187_slots=sum(len(v) for p,v in refs.items() if p[0]==18700000))
+
+def selected_scope(a,w,refs):
+    packet=old.load(a.scope)
+    need(packet["run"]==a.source_run and packet["export_instance"]==w["export_instance"],"repair_scope_run")
+    rows=packet["pointers"]
+    need(type(rows) is list and len(rows)==N and all(type(p) is list and len(p)==3
+        and type(p[0]) is int and type(p[1]) is str and type(p[2]) is int for p in rows),"repair_scope_shape")
+    keys=[tuple(p) for p in rows]
+    need(len(set(keys))==N and set(keys)<=set(refs),"repair_scope_membership")
+    return repair_scope(refs,{p:"target_type_rejected" for p in keys})
+
+def safe_reason(exc):
+    # Only fixed authored reason codes are allowed in the public aggregate.
+    codes={"repair_scope_population","repair_scope_type","repair_scope_slots","repair_scope_baseline",
+        "repair_scope_run","repair_scope_shape","repair_scope_membership","source_join","source_target",
+        "corrected_grid","source_pixels","source_sampler","source_sampler_filter","source_sampler_aniso",
+        "source_sampler_wrapU","source_sampler_wrapV","source_sampler_wrapW","source_sampler_bias",
+        "source_name","nine_arrays","source_population","scope_drift","full_corrected_census",
+        "source_grid_geometry","source_grid_incomplete","array_payload_budget","array_inline_shape",
+        "array_inline_alias","array_stream_descriptor","array_inline_extent","array_stream_extent",
+        "array_provider_not_staged","array_atlas_extent","array_mip_extent","array_payload_extent"}
+    return str(exc) if type(exc) is ValueError and str(exc) in codes else "unclassified_private_failure"
 
 def retained(a):
     state=old.load(a.handoff);need(state["run"]==a.source_run,"handoff_run")
@@ -47,24 +92,41 @@ def admit(a,out):
     src=old.probe.Source(a)
     meta,refs,bad,_,counts=complete.scan(a.project)
     need(not bad and complete.summary(refs,bad,counts)==o["after"],"full_corrected_census")
-    out["phase"]="source_array_identity"
+    out["phase"]="repair_scope_membership"
+    targets=selected_scope(a,w,refs)
+    out.update(all_class187_targets=sum(p[0]==18700000 for p in refs),
+        all_class187_slots=sum(len(v) for p,v in refs.items() if p[0]==18700000),
+        selected_repair_targets=len(targets),selected_repair_slots=sum(len(refs[p]) for p in targets),
+        source_joined_targets=0,source_payload_targets=0,source_pixel_targets=0,source_sampler_targets=0)
     candidates=[];cache={}
-    for ptr,slots in sorted(refs.items()):
-        if ptr[0]!=18700000:continue
+    for ptr in targets:
+        slots=refs[ptr]
+        out["phase"]="source_join"
         status,t,exact=complete.source_join(src,a.project,slots,ptr,bp,bg,mats,cache)
         need(status=="exact_source_join" and exact==len(slots) and t["class_id"]==187,"source_join")
         key=old.row_source(t)
+        out["source_joined_targets"]+=1
+        out["phase"]="source_target"
         path,metadata,folder=meta[ptr[1]]
         need(not folder and path.suffix.lower()==".png" and old.reg.is_texture(path,metadata,ptr[0]),"source_target")
+        out["phase"]="source_payload"
         source,raw=grid.source_payload(a,src,key)
+        out["source_payload_targets"]+=1
+        out["phase"]="source_grid"
         atlas=grid.pixels.read_export_png(path)
         rows,cols=grid.geometry(source,atlas.size);f=grid.fields(metadata)
         need((f["flipbookRows"],f["flipbookColumns"])==(rows,cols),"corrected_grid")
+        out["phase"]="source_pixels"
         comparison=grid.compare_cells(source,raw,atlas,rows,cols)
         need(comparison["top_layers_exact"]==comparison["layers"] and comparison["wrong_orientation_exact"]<comparison["layers"]
              and (comparison["layers"]==1 or comparison["reversed_layers_exact"]<comparison["layers"]),"source_pixels")
+        out["source_pixel_targets"]+=1
+        out["phase"]="source_sampler"
         tree=src.obj(key,"Texture2DArray").read_typetree(check_read=False)
-        candidates.append((ptr,key,path,raw,source,rows,cols,sampler(tree),len(slots)))
+        samp=sampler(tree)
+        out["source_sampler_targets"]+=1
+        candidates.append((ptr,key,path,raw,source,rows,cols,samp,len(slots)))
+    out["phase"]="source_population"
     need(len(candidates)==N and len({x[1] for x in candidates})==N and len({x[0][1] for x in candidates})==N,"nine_arrays")
     need(sum(len(x[3]) for x in candidates)==TOTAL and sum(x[4]["depth"] for x in candidates)==LAYERS
         and sum(x[4]["depth"]*x[4]["mipcount"] for x in candidates)==MIPS and sum(x[-1] for x in candidates)==28,"source_population")
@@ -84,7 +146,7 @@ def admit(a,out):
             rawBytes=len(raw),rows=rows,columns=cols,**old_stage.expected(source),**samp))
     write(a.private/"input.json",(json.dumps(cfg,separators=(",",":"))+"\n").encode())
     pins["input.json"]=pin(a.private/"input.json")
-    write(a.state,(json.dumps(dict(run=a.run,pins=pins))+"\n").encode())
+    write(a.state,(json.dumps(dict(run=a.run,pins=pins,scope_pin=pin(a.scope)))+"\n").encode())
     need(retained(a)==state,"handoff_drift")
     out.update(status="PASS_FULL_B46_NATIVE_ARRAY_STAGE",phase="complete",arrays=N,source_layers=LAYERS,source_mip_extents=MIPS,
         original_payload_bytes=TOTAL,strict_B46=True,full_export_unchanged=True,source_unchanged=True,exact_source_sampler_rows=N)
@@ -112,6 +174,7 @@ def saved_native(path,meta,row,raw):
 def verify(a,out):
     state=old.load(a.state);need(state["run"]==a.run,"run")
     out["phase"]="private_integrity"
+    need(pin(a.scope)==state["scope_pin"],"scope_drift")
     need(all(pin(a.private/n)==p for n,p in state["pins"].items()),"input_drift")
     retained(a)
     need((a.private/"editor-output-private").read_text().strip()==a.run,"private_guard")
@@ -143,6 +206,23 @@ def verify(a,out):
             and r["reloadByteExactMips"]==binary_mips==MIPS and r["reloadByteExactBytes"]==binary_bytes==TOTAL)
 
 class Controls(unittest.TestCase):
+    def test_repair_scope_excludes_preexisting_valid_array(self):
+        targets=[(18700000,format(i,"032x"),3) for i in range(1,10)]
+        refs={p:[None]*(4 if i==0 else 3) for i,p in enumerate(targets)}
+        refs[(18700000,"f"*32,3)]=[None]*10
+        self.assertEqual(repair_scope(refs,{p:"target_type_rejected" for p in targets}),targets)
+    def test_repair_scope_rejects_slot_population(self):
+        targets=[(18700000,format(i,"032x"),3) for i in range(1,10)]
+        refs={p:[None]*3 for p in targets}
+        with self.assertRaises(ValueError):repair_scope(refs,{p:"target_type_rejected" for p in targets})
+    def test_repair_scope_rejects_wrong_type(self):
+        targets=[(2800000 if i==1 else 18700000,format(i,"032x"),3) for i in range(1,10)]
+        refs={p:[None]*(4 if i==0 else 3) for i,p in enumerate(targets)}
+        with self.assertRaises(ValueError):repair_scope(refs,{p:"target_type_rejected" for p in targets})
+    def test_safe_reason(self):
+        self.assertEqual(safe_reason(ValueError("source_sampler_wrapW")),"source_sampler_wrapW")
+        self.assertEqual(safe_reason(ValueError("PRIVATE_IDENTIFIER")),"unclassified_private_failure")
+        self.assertEqual(safe_reason(RuntimeError("source_join")),"unclassified_private_failure")
     def test_sampler(self):
         t={"m_Name":"Synthetic","m_TextureSettings":{"m_FilterMode":2,"m_Aniso":4,"m_WrapU":1,"m_WrapV":2,"m_WrapW":0,"m_MipBias":0.25}}
         self.assertEqual(sampler(t),dict(name="Synthetic",filter=2,aniso=4,wrapU=1,wrapV=2,wrapW=0,bias=0.25))
@@ -152,17 +232,17 @@ class Controls(unittest.TestCase):
         t={"m_Name":"Synthetic","m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":float("nan")}}
         with self.assertRaises(ValueError):sampler(t)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("phase",choices=("admit","verify"))
-    for n in ("original","manifest","project","w1","b02","handoff","private","editor","script","state","out"):p.add_argument("--"+n,type=Path,required=True)
+    p=argparse.ArgumentParser();p.add_argument("phase",choices=("capture","admit","verify"))
+    for n in ("original","manifest","project","w1","b02","handoff","scope","private","editor","script","state","out"):p.add_argument("--"+n,type=Path,required=True)
     p.add_argument("--run",required=True);p.add_argument("--source-run",required=True);a=p.parse_args()
     out=dict(status="INCONCLUSIVE_FULL_B46_NATIVE_ARRAYS",phase="start",production=False,device=False,XAPK=False,unity=False,
         native_persistent_asset_verified=False,material_runtime_binding_verified=False,gpu_pixel_parity_verified=False,
         original_identifiers_exported=False,original_payload_exported=False)
     try:
         with (a.out.parent/("gt-full-b46-native-"+a.phase+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
-            (admit if a.phase=="admit" else verify)(a,out)
-    except Exception:pass
+            {"capture":capture,"admit":admit,"verify":verify}[a.phase](a,out)
+    except Exception as e:out["rejection"]=safe_reason(e)
     write(a.out,(json.dumps(out,sort_keys=True,indent=2)+"\n").encode())
     print("GT_FULL_B46_NATIVE_ARRAYS "+json.dumps(out,sort_keys=True),flush=True)
-    return 0 if out["status"] in ("PASS_FULL_B46_NATIVE_ARRAY_STAGE","OBSERVED_FULL_B46_NATIVE_ARRAYS") else 2
+    return 0 if out["status"] in ("PASS_FULL_B46_REPAIR_SCOPE_CAPTURE","PASS_FULL_B46_NATIVE_ARRAY_STAGE","OBSERVED_FULL_B46_NATIVE_ARRAYS") else 2
 if __name__=="__main__":raise SystemExit(main())
