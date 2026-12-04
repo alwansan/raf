@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregates, producer receipt and artifact metadata verification; artifact ZIP unopened",
+  "checks": {
+    "gt_job": true,
+    "gt_controls": true,
+    "gt_producer": true,
+    "gt_artifact": true,
+    "source_population": true,
+    "pointer_partition": true,
+    "typed_scope": true,
+    "program_counts": true,
+    "route_partition": true,
+    "consumer_coverage": true,
+    "aggregate_agreement_not_identity": true,
+    "cleanup": true,
+    "gt_limits": true,
+    "wm_early_failure": true,
+    "wm_four_502": true,
+    "wm_limits": true,
+    "wm_invalid_definition": true
+  },
+  "gt": {
+    "run": 47360221991,
+    "job": 145135412883,
+    "head": "dcd86557317835b7254b4c8aae4fda773e56e476",
+    "producer_blob": "2d44a57d51a23c99af80798f4b17213790a6d3a7",
+    "artifact": {
+      "id": 15853348219,
+      "bytes": 886,
+      "digest": "sha256:5dea919a5ca064ba213b512ecf93eaec23a2176693b77a28853c1a32a9d09bf9"
+    },
+    "observation": {
+      "XAPK": false,
+      "assetripper_used": false,
+      "device": false,
+      "direct_array_materials": 24,
+      "direct_array_shader_targets": 5,
+      "direct_array_slots": 28,
+      "distinct_programs_attempted": 450,
+      "linked_source_passes": 20,
+      "linked_source_subshaders": 5,
+      "linked_stage_occurrences": 874,
+      "managed_providers_staged": 0,
+      "nuget_used": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "paired_variant_states": {
+        "both_roundtrip_valid": 401
+      },
+      "phase": "complete",
+      "prior_450_program_scope_equivalence_verified": false,
+      "prior_same_export_target_identity_verified": false,
+      "private_stage_cleanup": true,
+      "production": false,
+      "referenced_array_objects": 9,
+      "same_export_rejoin": false,
+      "shader_program_inventory_states": {
+        "exact_linked_stage_inventory": 5
+      },
+      "shader_translation_states": {
+        "all_roundtrip_valid": 5
+      },
+      "shaderlab_installed": false,
+      "source_array_objects": 9,
+      "source_array_shader_property_states": {
+        "exact_2darray": 28
+      },
+      "source_materials": 1556,
+      "source_objects": 1209137,
+      "source_owner_bytes": 819595355,
+      "source_owners": 82,
+      "source_texture_slots": 10246,
+      "staged_source_rehash_exact": true,
+      "status": "OBSERVED_DIRECT_SOURCE_ARRAY_CONSUMER_RECOVERY",
+      "streams_staged": 0,
+      "texture_pointer_states": {
+        "null": 5663,
+        "other_original_class": 4555,
+        "typed_array": 28
+      },
+      "translation_budget_exceeded": false,
+      "translation_status": "observed",
+      "unique_program_states": {
+        "roundtrip_vulkan11_valid": 450
+      },
+      "unity": false,
+      "unpaired_stage_counts": {
+        "vertex": 72
+      },
+      "weighted_exact_array_property_program_states": {
+        "exact_linked_stage_inventory": 28
+      },
+      "weighted_source_array_consumer_states": {
+        "all_roundtrip_valid": 28
+      },
+      "weighted_stage_states": {
+        "roundtrip_vulkan11_valid": 874
+      }
+    }
+  },
+  "wm": {
+    "run": 47358198713,
+    "job": 145128292762,
+    "head": "32d851b501e3f595aa805550aafbb3b167132773",
+    "producer_blob": "f8c0e2f2bc358925893584c5906f578b0fb640b5",
+    "observation": {
+      "feed": "https://nuget.samboy.dev/v3/index.json",
+      "attempts": 4,
+      "http_statuses": [
+        502,
+        502,
+        502,
+        502
+      ],
+      "feed_reachable": false,
+      "unity_player_prepared": false,
+      "original_assets_acquired": false,
+      "original_raster_executed": false,
+      "game_runtime": false,
+      "XAPK": false
+    },
+    "artifact": null,
+    "recovery_workflow_zero_jobs": 47360013918,
+    "definition_root_cause_confirmed": false
+  },
+  "comparison": {
+    "prior_run": 47353196505,
+    "aggregate_counts_agree": true,
+    "exact_identity_equivalence_proven": false,
+    "direct_source_materials": 1556,
+    "prior_export_material_documents": 1536,
+    "direct_source_texture_slots": 10246,
+    "prior_export_texture_slots": 10216,
+    "counts_differ_globally": true
+  },
+  "decision": "Proceed with independently authenticated exact identity rejoin and shader interstage/parameter ABI and runtime integration, not count-based admission. Keep original mesh measurement blocked until public-only pinned dependency recovery actually succeeds. No duplicate heavy original workflow.",
+  "limits": {
+    "original_shader_runtime": false,
+    "original_mesh_raster": false,
+    "numeric_equivalence": false,
+    "physical_phone": false,
+    "production": false,
+    "XAPK": false
+  }
+}
