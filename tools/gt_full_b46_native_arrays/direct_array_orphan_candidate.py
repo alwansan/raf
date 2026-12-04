@@ -6,13 +6,14 @@ for a private projected compilation. Test each new candidate through the
 already calibrated reversible binary location witness. Never relabel an
 original fragment record, install a wrapper, or export source identifiers.
 """
-import argparse,contextlib,json,tempfile,unittest
+import argparse,contextlib,hashlib,json,tempfile,unittest
 from collections import Counter
 from pathlib import Path
 from scripts import gt_zip2_payloads as zip2
 from scripts.gt_original_921_keyword_routes import keyword_routes
 from scripts.gt_original_921_semantics import verify_varyings
-from tools.gt_top_engine_orphan_routes.audit import inventory,references,PUBLIC_ENGINE_BITS
+from scripts.probe_original_compute_containers import scan_blob
+from scripts.run_original_dxbc_translation_probe import version_tokens
 from tools.gt_full_b46_native_arrays import direct_source_array_abi as abi
 from tools.gt_full_b46_native_arrays import direct_source_array_recovery as direct
 from tools.gt_full_b46_native_arrays import direct_array_shaderlab_candidate as candidate
@@ -23,6 +24,25 @@ from tools.gt_full_b46_native_arrays import candidate_packet_gate as gate
 need=gate.need
 BASE=Path("clients/GT/sessions/20261129-top-material-engine-context")
 PASS="OBSERVED_ORIGINAL_ARRAY_ORPHAN_CANDIDATE_WITNESS"
+
+# The historical eight-route inventory uses the same exact scanner and
+# version-token identity. Keep the source-only dependency boundary narrow.
+PUBLIC_ENGINE_BITS=frozenset(("DIRECTIONAL","LIGHTPROBE_SH","LIGHTMAP_ON","DIRLIGHTMAP_COMBINED","DYNAMICLIGHTMAP_ON","INSTANCING_ON","VERTEXLIGHT_ON","SHADOWS_SCREEN","SHADOWS_SHADOWMASK","LIGHTMAP_SHADOW_MIXING","FOG_LINEAR","FOG_EXP","FOG_EXP2"))
+def references(pairs,orphans):
+    variants=[p[r] for p in pairs for r in ("vs","fs")]+[o["variant"] for o in orphans]
+    return {v["original_variant_metadata"]["m_BlobIndex"] for v in variants}
+def inventory(table,referenced):
+    all_programs=set();unlinked=set();entries=Counter();unlinked_entries=Counter();mixed=0
+    for i,(_,raw) in enumerate(table):
+        hits=scan_blob(raw)["valid_dxbc_containers"]
+        if len(hits)>1:mixed+=1
+        for h in hits:
+            off=h["offset_in_original_object"];data=raw[off:off+h["bytes"]]
+            v=version_tokens(data);need(len(v)==1,"raw_program_stage")
+            stage=v[0]["shader_stage_code"];ident=(stage,hashlib.sha256(data).hexdigest())
+            all_programs.add(ident);entries[stage]+=1
+            if i not in referenced:unlinked.add(ident);unlinked_entries[stage]+=1
+    return all_programs,unlinked,dict(entries),dict(unlinked_entries),mixed
 
 def project(o,group,meta,names):
     om=meta(o);active=structure.indices(om)
