@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_SAMPLER_AB_AND_DEFERRED_MULTI_METADATA_AUDIT",
+  "scope": "qa/android-emulator; read-only cross-branch official aggregate audit plus authored CPU arithmetic, no new GPU execution",
+  "sources": [
+    {
+      "tag": "GT",
+      "run": 47402205870,
+      "job": 145283292517,
+      "head": "a4f8a19609c93d5cec8f0a5bc08549c316c50f74",
+      "producer_receipt": "clients/GT/sessions/20261129-top-material-engine-context/sampler-aniso-actual-47402205870.json",
+      "producer_receipt_blob": "62258c5c9d6edb6289c8d84f3f874f9820c1195d",
+      "artifact": {
+        "id": 15878012920,
+        "digest": "sha256:db61162ca1d63870751eebb886c727ac1aa6d7e0dd0f1a0fac8954fb6fee3760",
+        "size": 4882,
+        "expired": false
+      },
+      "checks": {
+        "receipt_matches_log": true,
+        "job_success": true,
+        "artifact_upload_api_match": true,
+        "receipt_head_matches": true,
+        "authored_test_count_in_log": true
+      }
+    },
+    {
+      "tag": "WM",
+      "run": 47401975969,
+      "job": 145282481034,
+      "head": "ebc7b221a8d3899b1f2e927da0ff27c9f6fc4785",
+      "producer_receipt": "clients/WHITE_MESH/actual-47401975969.json",
+      "producer_receipt_blob": "21306cbd551cb8f7fb518c18f2214eb8f441eb73",
+      "artifact": {
+        "id": 15878645477,
+        "digest": "sha256:ad3800b315363b31d63fbd04687dbfd8a9eeb280b065495110144df4179dcfaa",
+        "size": 1473,
+        "expired": false
+      },
+      "checks": {
+        "receipt_matches_log": true,
+        "job_success": true,
+        "artifact_upload_api_match": true,
+        "receipt_head_matches": true,
+        "authored_test_count_in_log": true
+      }
+    }
+  ],
+  "source_audit_blobs": {
+    "GT_editor": "9c93040aeb8083708693972a1903f5a2afd97e83",
+    "GT_shader": "dafedbcda3facf1d9adfd5b49f86d9eb065ef756",
+    "GT_audit": "9a44c8798ca9df6787bdf6f5b6af2bb282452955",
+    "WM_closure": "8332b21ba69b75d59fa24ec7ee31d04d90b1e391"
+  },
+  "gt": {
+    "prior_model_evidence": "qa/evidence/texture_sample_grid_cross_run_47400349564.json",
+    "prior_effective_axis": {
+      "0.25": 0.08780364857779598,
+      "0.375": 0.21182203955120502,
+      "0.625": 0.788177960448795,
+      "0.75": 0.912196351422204
+    },
+    "aniso_mode_channels": 256,
+    "max_previous_model_residual": 1.103878020103366e-7,
+    "ideal_mode_channels": 256,
+    "max_ideal_residual": 7.343292240946653e-8,
+    "analytic_reference_max_error": 1.1102230246251565e-16,
+    "exact_equal_channels_in_modes_3_4_7_vs_0": 192,
+    "max_reproduction_error": 0,
+    "point_channels": 160,
+    "mode_settings": [
+      {
+        "mode": 0,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 2
+        },
+        "matches": 0,
+        "max_error": 0.018438742995262145
+      },
+      {
+        "mode": 1,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 0
+        },
+        "matches": 64,
+        "max_error": 6.198883062413785e-8
+      },
+      {
+        "mode": 2,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 1
+        },
+        "matches": 64,
+        "max_error": 6.198883062413785e-8
+      },
+      {
+        "mode": 3,
+        "settings": {
+          "anisoA": 8,
+          "anisoB": 8,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 1
+        },
+        "matches": 0,
+        "max_error": 0.018438742995262145
+      },
+      {
+        "mode": 4,
+        "settings": {
+          "anisoA": 8,
+          "anisoB": 8,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 2
+        },
+        "matches": 0,
+        "max_error": 0.018438742995262145
+      },
+      {
+        "mode": 5,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 0,
+          "filterB": 0,
+          "quality": 0
+        },
+        "matches": 64,
+        "max_error": 6.198883062413785e-8
+      },
+      {
+        "mode": 6,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 0,
+          "filterB": 0,
+          "quality": 0
+        },
+        "matches": 64,
+        "max_error": 7.343292240946653e-8
+      },
+      {
+        "mode": 7,
+        "settings": {
+          "anisoA": 1,
+          "anisoB": 1,
+          "filterA": 1,
+          "filterB": 1,
+          "quality": 2
+        },
+        "matches": 0,
+        "max_error": 0.018438742995262145
+      }
+    ],
+    "limits": "Affine 2x2 inputs cannot identify unique taps or Vulkan VkSampler configuration. Controlled Unity settings and A/B/A isolate a dependency on anisotropy in this editor/backend, not a phone or original shader fault. Mode 5 inline linear sampler and mode 6 manual Load+lerp are diagnostics, not production changes."
+  },
+  "wm": {
+    "slot_triangles": [
+      2078,
+      32160,
+      1344
+    ],
+    "mesh_triangles": 35582,
+    "cohort_slot_fraction": 0.058400314765892865,
+    "additional_slot_fraction": 0.9415996852341071,
+    "additional_texture_descriptors": 5,
+    "additional_mips": 57,
+    "additional_payload_bytes_metadata_only": 9786816,
+    "additional_shader_pairs": 524,
+    "additional_shader_distinct_programs": 661,
+    "order_controls": [
+      {
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "coarse_preserved": true,
+        "exact_order": true
+      },
+      {
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "coarse_preserved": true,
+        "exact_order": false
+      },
+      {
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "coarse_preserved": true,
+        "exact_order": false
+      },
+      {
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "coarse_preserved": true,
+        "exact_order": false
+      },
+      {
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "coarse_preserved": true,
+        "exact_order": false
+      },
+      {
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "coarse_preserved": true,
+        "exact_order": false
+      }
+    ],
+    "limits": "One renderer source closure only; no new native payload acquisition, additional shader translation or actual ordered multi-slot draw; source metadata must remain paired to exact original order."
+  },
+  "checks": {
+    "gt_full_grid_128_unique_rows": true,
+    "gt_analytic_recomputed": true,
+    "gt_previous_model_256_heldout_channels": true,
+    "gt_ideal_256_channels": true,
+    "gt_aniso_arms_exact_reproduction": true,
+    "gt_point_160_exact": true,
+    "wm_triangle_partition": true,
+    "wm_exact_slot_graph": true,
+    "wm_unique_texture_partition": true,
+    "wm_metadata_only": true,
+    "wm_order_negative_controls": true,
+    "original_game_device_not_claimed": true
+  },
+  "checks_passed": 22,
+  "checks_total": 22,
+  "artifact_zip_independently_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
