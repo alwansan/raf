@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "scope": "Independent public safe aggregate assertions and artifact metadata/upload digests, ZIPs not opened; no new Unity or Android execution.",
+  "gt": {
+    "run": 47258876428,
+    "job": 144793059119,
+    "head": "0b1dd8e7f1d2460e43482d3aadb389cca33cd495",
+    "aggregate": {
+      "XAPK": false,
+      "consumer_scenes": 3,
+      "declared_direct_compute_typeref_candidates": 9,
+      "declared_field_name_counts": [
+        0,
+        0,
+        9
+      ],
+      "declared_field_type_verified": false,
+      "declared_managed_field_type_verified": false,
+      "destination_categories": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "device": false,
+      "diagnostic_distinct_exact_script_metadata": 1,
+      "diagnostic_only": true,
+      "diagnostic_original_monoscript_bytes_authenticated": true,
+      "diagnostic_original_monoscript_metadata_rows": 9,
+      "diagnostic_source_auth_categories": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "diagnostic_source_providers_rehashed": 1,
+      "dispatch_executed": false,
+      "distinct_diagnostic_sources": 1,
+      "distinct_exact_script_sources": 0,
+      "distinct_script_pointers": 1,
+      "engine_type_resolution_categories": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "engine_type_resolution_only": true,
+      "exact_export_script_path_matches_source_metadata": true,
+      "exact_source_declared_compute_type_rows": 9,
+      "field_shape_counts": [
+        9,
+        0,
+        0
+      ],
+      "full_dependency_closure": false,
+      "full_export_editor_import_verified": false,
+      "full_export_unchanged": true,
+      "generated_corrected_header_rows": 9,
+      "generated_exact_roundtrip_named_pointer_rows": 0,
+      "generated_layout_categories": [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "generated_managed_providers_rehashed": 151,
+      "generated_source_only": true,
+      "generated_uncorrected_header_exact_rows": 0,
+      "generated_version_groups": 1,
+      "managed_assembly_identity_matches": true,
+      "managed_join_category": "unique_typedef_census",
+      "managed_provider_manifest_authenticated": true,
+      "meta_files_scanned": 18368,
+      "nonexportable_detail_counts": [
+        0,
+        0,
+        9
+      ],
+      "original_assembly_rehash_verified": true,
+      "original_consumer_exact_named_pointer_rows": 0,
+      "original_consumer_join_categories": [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "original_consumer_named_field_categories": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_consumer_object_missing_or_invalid": 0,
+      "original_consumer_providers_rehashed": 3,
+      "original_consumer_script_header_categories": [
+        0,
+        0,
+        9
+      ],
+      "original_consumer_source_scope_only": true,
+      "original_exact_typedef_count": 1,
+      "original_managed_providers_rehashed": 2,
+      "original_monoscript_bytes_authenticated": false,
+      "original_resource_bindings_verified": false,
+      "original_runtime_binding_verified": false,
+      "original_runtime_indices_verified": false,
+      "original_scene_trace_rows": 64643,
+      "original_script_identity_verified": false,
+      "production": false,
+      "project_files": 41177,
+      "public_instance_serializable_shape_rows": 9,
+      "reference_rows": 9,
+      "runtime_binding_verified": false,
+      "scene_files_examined": 40,
+      "script_trace_categories": [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      "script_trace_rows": 3844,
+      "source_rehash_verified": true,
+      "status": "COMPLETE_GENERATED_ORIGINAL_SCENE_TYPETREE_CENSUS",
+      "target_meta_candidates": 1,
+      "unique_managed_plugin_candidate": false,
+      "unique_source_script_candidate": true,
+      "unity": false
+    },
+    "artifacts": [
+      {
+        "id": 15804489357,
+        "digest": "sha256:2d3a669de39899953396d7ed5496284b1f010f4a46ec10bdf84b10831249e498",
+        "size_in_bytes": 1031
+      }
+    ]
+  },
+  "wm01": {
+    "run": 47255783266,
+    "job": 144782603422,
+    "head": "ae2c3bae5c572038dd17f48387dbe4c17ffce3b1",
+    "stage": {
+      "D_fanout_input_extent_census": {
+        ".asset": {
+          "files": 5861,
+          "max_bytes": 10226486,
+          "over_existing_cap": 0
+        },
+        ".mat": {
+          "files": 950,
+          "max_bytes": 6561,
+          "over_existing_cap": 0
+        },
+        ".meta": {
+          "files": 14938,
+          "max_bytes": 2805,
+          "over_existing_cap": 0
+        },
+        ".prefab": {
+          "files": 869,
+          "max_bytes": 5137127,
+          "over_existing_cap": 0
+        },
+        ".shader": {
+          "files": 128,
+          "max_bytes": 5426,
+          "over_existing_cap": 0
+        },
+        ".unity": {
+          "files": 10,
+          "max_bytes": 142254040,
+          "over_existing_cap": 1
+        }
+      },
+      "D_full_scene_yaml_read_required": true,
+      "D_large_scene_exact_bytes_commitment_required": true,
+      "D_large_scene_matches_selected_renderer_trace": true,
+      "D_other_file_caps_unchanged": true,
+      "D_unique_large_scene_read_extent": 142254040,
+      "XAPK": false,
+      "android_device": false,
+      "distinct_textures": 10,
+      "engine_database_keys_exact": 2,
+      "engine_program_equivalence_verified": false,
+      "exact_ordered_material_edges": 3,
+      "full_scene_dependency_closure_verified": false,
+      "material_ordinal": 2,
+      "multi_draw_material_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 4,
+        "uniquely_traced_keys": 4
+      },
+      "multi_draw_renderer_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 7,
+        "uniquely_traced_keys": 7
+      },
+      "nonnull_slots": 10,
+      "null_slots": 17,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_source_export_unchanged": true,
+      "phase": "complete",
+      "previous_four_material_draws_not_repeated": true,
+      "production": false,
+      "saved_slots": 27,
+      "source_lod_memberships": 0,
+      "source_lod_target_level": -1,
+      "source_submeshes": 3,
+      "source_top_semantics": {
+        "RAW_MATCH": 6,
+        "SOURCE_DECLARED_UNPACK_MATCH": 4
+      },
+      "status": "PREPARED_WM01_D_LAST_MULTI_DRAW",
+      "submesh_pixel_attribution_verified": false
+    },
+    "verify": {
+      "XAPK": false,
+      "actual_capture_count": 72,
+      "android_device": false,
+      "changed_views": 8,
+      "chromatic_increase_views": 4,
+      "editor_exit": 0,
+      "editor_failure": null,
+      "editor_rows": 3,
+      "engine_program_equivalence_verified": false,
+      "engine_shader_runtime_name_and_property_layout_verified": 2,
+      "full_scene_dependency_closure_verified": false,
+      "new_original_renderer_diagnostic_draws": 1,
+      "original_asset_bytes_exact_after": true,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_ordered_three_materials_runtime_verified": true,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "previous_four_material_draws_not_repeated": true,
+      "production": false,
+      "runtime_dependency_observations": [
+        {
+          "captures": 24,
+          "engine_shaders_exact": 2,
+          "ordered_materials_exact": 3,
+          "shader_errors": 0,
+          "state": "A"
+        },
+        {
+          "captures": 24,
+          "engine_shaders_exact": 2,
+          "ordered_materials_exact": 3,
+          "shader_errors": 0,
+          "state": "B"
+        },
+        {
+          "captures": 24,
+          "engine_shaders_exact": 2,
+          "ordered_materials_exact": 3,
+          "shader_errors": 0,
+          "state": "A2"
+        }
+      ],
+      "status": "OBSERVED_WM01_D_LAST_MULTI_DRAW",
+      "submesh_pixel_attribution_verified": false,
+      "views": [
+        {
+          "A": {
+            "chromatic": 47,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 47,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 262,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 215,
+          "view": 0
+        },
+        {
+          "A": {
+            "chromatic": 144,
+            "contribution": 797,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 144,
+            "contribution": 797,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 779,
+            "contribution": 797,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 635,
+          "view": 1
+        },
+        {
+          "A": {
+            "chromatic": 33,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 33,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 250,
+            "contribution": 273,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 217,
+          "view": 2
+        },
+        {
+          "A": {
+            "chromatic": 129,
+            "contribution": 798,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 129,
+            "contribution": 798,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 766,
+            "contribution": 798,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 637,
+          "view": 3
+        },
+        {
+          "A": {
+            "chromatic": 2,
+            "contribution": 57,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 2,
+            "contribution": 57,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 2,
+            "contribution": 57,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 17,
+          "view": 4
+        },
+        {
+          "A": {
+            "chromatic": 6,
+            "contribution": 160,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 6,
+            "contribution": 160,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 6,
+            "contribution": 160,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 47,
+          "view": 5
+        },
+        {
+          "A": {
+            "chromatic": 5,
+            "contribution": 55,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 5,
+            "contribution": 55,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 5,
+            "contribution": 55,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 18,
+          "view": 6
+        },
+        {
+          "A": {
+            "chromatic": 24,
+            "contribution": 154,
+            "error_magenta_like": 0
+          },
+          "A2": {
+            "chromatic": 24,
+            "contribution": 154,
+            "error_magenta_like": 0
+          },
+          "B": {
+            "chromatic": 24,
+            "contribution": 154,
+            "error_magenta_like": 0
+          },
+          "clear_exact": true,
+          "exact_pixel_rollback": true,
+          "exact_repeat": true,
+          "shader_changed_pixels": 46,
+          "view": 7
+        }
+      ],
+      "visible_views": 8
+    },
+    "totals": {
+      "changed": 1832,
+      "a_chromatic": 390,
+      "b_chromatic": 2094,
+      "increase_views": 4,
+      "all_b_magenta": 0
+    },
+    "artifacts": [
+      {
+        "id": 15804988482,
+        "digest": "sha256:221ed130ef00bbc9e192b0c6d0f79536669d20553344cff9ed621852e4abbab3",
+        "size_in_bytes": 10457
+      }
+    ]
+  },
+  "verification": {
+    "public_assertions_passed": true,
+    "artifact_metadata_matches_upload": true,
+    "raw_zip_opened": false,
+    "selected_fifth_diagnostic_color_recovery": true,
+    "submesh_pixel_attribution_verified": false,
+    "original_game_runtime_verified": false,
+    "android_device": false,
+    "production": false,
+    "XAPK": false
+  }
+}
