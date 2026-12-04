@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "Actual local Python fixture test, transcribed functional excerpts from pinned record and variant helpers; reduced fixture-only budget constants, no original data or DXBC decoding",
+  "checker": "qa/check_shader_record_boundaries.py",
+  "checker_commit": "a917cebb8536b478a29ffb0aad67899340dcf391",
+  "checker_blob": "b2b95011e71c97d7a7c4d6cf7c71d0e400814ed5",
+  "repository_blob_matches_executed_local_file": true,
+  "pinned_source_blobs": {
+    "records": "fce7fe2ac6635f9e67e03ea4aa8ec7b462603352",
+    "variants": "087d655e618abb9a8a8e773968af877dd413a0fb",
+    "census": "facf483ea4ec9ae8d1c12d615ff005d899a81c4f"
+  },
+  "observations": {
+    "record_cases": 768,
+    "record_rejections": 7,
+    "same_segment_zero_payload": true,
+    "record_alias_and_partial_overlap_accepted": true,
+    "keyword_order_sensitive": true,
+    "missing_null_signature_equivalent": true,
+    "blob_index_excluded_from_signature": true,
+    "sparse_bucket_identity_preserved": true,
+    "mixed_table_rejected": true
+  },
+  "interpretation": "Range parser accepts overlapping and duplicate entries by design; these are not unique programs. Producer census already deduplicates by stage and code SHA256. Variant signature preserves index order and equates missing/null fields; unique same-bucket signature does not establish semantic shader keyword equality or pass/runtime parity.",
+  "active_gt": {
+    "run": 47353196505,
+    "job": 145110749549,
+    "passed": 10,
+    "stage": "Export all restored original graphics and canonical managed providers with same-instance traces",
+    "status": "in_progress"
+  },
+  "wm": "Live restore still reports authored isolated layer and host ACK retry pending; no new result independently admitted",
+  "limits": {
+    "dxbc_validation": false,
+    "actual_original_source": false,
+    "gpu": false,
+    "shader_program_parity": false,
+    "production": false,
+    "XAPK": false
+  }
+}
