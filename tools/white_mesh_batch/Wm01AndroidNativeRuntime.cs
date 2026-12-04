@@ -263,6 +263,13 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
    finally{if(pack!=null)pack.Unload(true);}
    try{if(Directory.Exists(root)&&!File.Exists(dest)&&!File.Exists(dest+".tmp")){File.WriteAllText(dest+".tmp",JsonUtility.ToJson(r));File.Move(dest+".tmp",dest);}}
    catch(Exception){}
+   // Keep authored file-transfer controls alive until the bounded host acknowledgement.
+   // Do not change the original bundle shutdown path or infer a clean exit.
+   if(r.transport_control&&!String.IsNullOrEmpty(r.authored_loaded_mesh_json)){
+     float pullDeadline=Time.realtimeSinceStartup+45;
+     string ack=Path.Combine(root,"authored-pull-ack");
+     while(!File.Exists(ack)&&Time.realtimeSinceStartup<pullDeadline)yield return null;
+   }
    Application.Quit(r.status=="OBSERVED"||r.status=="OBSERVED_TRANSPORT_ONLY"?0:2);
  }
 }

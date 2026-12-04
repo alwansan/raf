@@ -158,13 +158,18 @@ phase=receipt_observed
 if [[ "$mode" == control ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("authored_loaded_mesh_draw") is True else 1)' "$priv/input.json";then
   phase=authored_raster_pull
   test ! -e "$priv/authored-raster.rgba"
-  # Bound output before reading any bytes; fixed private path, no guest-controlled filename.
-  if timeout 20 adb exec-out run-as "$pkg" cat "$remote/authored-raster.rgba" 2>/dev/null | head -c 81921 >"$priv/authored-raster.tmp";then
-    test "$(wc -c <"$priv/authored-raster.tmp")" = 81920
-    mv "$priv/authored-raster.tmp" "$priv/authored-raster.rgba"
+  # Retain the authenticated receipt even if the capture is absent or truncated.
+  # The independent verifier still fails the raster gate; never call this a pass.
+  if timeout 20 adb exec-out run-as "$pkg" cat "$remote/authored-raster.rgba" 2>"$priv/authored-raster-pull-private.log" | head -c 81921 >"$priv/authored-raster.tmp";then
+    if [[ "$(wc -c <"$priv/authored-raster.tmp")" = 81920 ]];then
+      mv "$priv/authored-raster.tmp" "$priv/authored-raster.rgba"
+    fi
+  fi
+  rm -f "$priv/authored-raster.tmp"
+  if [[ -f "$priv/authored-raster.rgba" ]];then
+    echo WM01_AUTHORED_RASTER_PULL=EXACT_EXTENT
   else
-    rm -f "$priv/authored-raster.tmp"
-    exit 2
+    echo WM01_AUTHORED_RASTER_PULL=MISSING_OR_INVALID
   fi
   phase=receipt_observed
 fi
@@ -177,6 +182,11 @@ if [[ "$mode" == control ]] && python3 -c 'import json,sys;r=json.load(open(sys.
     fi
   fi
   rm -f "$priv/authored-stream-raster.tmp"
+  if [[ -f "$priv/authored-stream-raster.rgba" ]];then
+    echo WM01_AUTHORED_STREAM_RASTER_PULL=EXACT_EXTENT
+  else
+    echo WM01_AUTHORED_STREAM_RASTER_PULL=MISSING_OR_INVALID
+  fi
   phase=receipt_observed
 fi
 if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("mesh_raster_probe") is True else 1)' "$priv/input.json";then
@@ -210,6 +220,13 @@ if sys.argv[4]=="mesh":
         safe_mesh=dict(status=m.get("status") if m.get("status") in {"OBSERVED_MESH_READBACK_ONLY","OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS","INCONCLUSIVE"} else "UNKNOWN",phase=m.get("phase") if m.get("phase") in {"start","bundle_load","readback","unload","complete"} else "unknown",rows=len(m.get("rows",[])))
         print("WM01_ACTUAL_MESH_RECEIPT "+json.dumps(safe_mesh,sort_keys=True))
     except (TypeError,ValueError):pass
+if sys.argv[4]=="control":
+    out["authored_raster_pulled"]=(p/"authored-raster.rgba").is_file()
+    out["authored_stream_raster_pulled"]=(p/"authored-stream-raster.rgba").is_file()
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
+if [[ "$mode" == control ]];then
+  # Ack only after receipt and bounded pull attempts; no payload or guest path from input.
+  timeout 5 adb shell -T "run-as $pkg sh -c 'umask 077; printf ACK > $remote/authored-pull-ack'" >"$priv/authored-ack-private.log" 2>&1 || true
+fi
 phase=complete

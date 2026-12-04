@@ -111,7 +111,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
    var q=new WarmReceipt();GameObject root=null,cameraObject=null;MeshFilter filter=null;MeshRenderer renderer=null;Material mat=null;Camera cam=null;RenderTexture target=null;Texture2D cpu=null;
    string file=Path.Combine(privateRoot,"authored-stream-raster.rgba"),tmp=file+".tmp";
    try{
-     q.phase="setup";const int layer=30;
+     q.phase="setup";const int layer=29; // Separate from the existing authored quad layer (30).
      Need(mesh!=null&&mesh.vertexCount==32766&&!mesh.isReadable&&!File.Exists(file)&&!File.Exists(tmp));
      Need(!UnityEngine.Object.FindObjectsOfType<Renderer>().Any(x=>x.gameObject.layer==layer));
      var shader=Resources.Load<Shader>("Wm01AuthoredMeshDraw");Need(shader!=null&&shader.isSupported);
@@ -140,7 +140,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
        if(renderer!=null){renderer.enabled=false;renderer.sharedMaterials=new Material[0];}
        if(filter!=null)filter.sharedMesh=null;if(cam!=null)cam.targetTexture=null;
        if(target!=null){target.Release();Destroy(target);}if(cpu!=null)Destroy(cpu);
-       if(root!=null)Destroy(root);if(cameraObject!=null)Destroy(cameraObject);if(mat!=null)Destroy(mat);
+       if(root!=null){root.SetActive(false);Destroy(root);}if(cameraObject!=null){cameraObject.SetActive(false);Destroy(cameraObject);}if(mat!=null)Destroy(mat);
        q.targets_released=true;if(File.Exists(tmp))File.Delete(tmp);
      }catch(Exception e){if(String.IsNullOrEmpty(q.failure_category))q.failure_category=e.GetType().Name;}
    }

@@ -1,4 +1,4 @@
-name: WHITE MESH authored streamed mesh render and pre-post GPU discriminator
+name: WHITE MESH isolated authored render layers and bounded capture handshake
 on:
   push:
     branches: [experiment/white-mesh-batch]
