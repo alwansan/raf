@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_REMAINING_FLAGGED_MESH_PAYLOAD_COHORT",
+  "prior_actual_run": 47425924054,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-mesh-payload-actual-47425924054.json",
+  "prior_verified_samples": 3,
+  "descriptor_candidates": 130,
+  "remaining_meshes": 127,
+  "source_provider_budget": 3221225472,
+  "source_payload_budget": 268435456,
+  "planned_new_controls": 2,
+  "planned_controls": 77,
+  "prior_samples_replayed": false,
+  "diagnostic_only": true,
+  "dimension_flag_semantics_verified": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -295,6 +295,50 @@ def select_masked_meshes(records,known,providers,raw_bytes):
         if rel:providers.add(rel)
     return chosen,providers,raw_bytes
 
+def select_remaining_meshes(records,known,prior_keys):
+    # Reproducible bounded greedy selection. The prior representatives are
+    # excluded by exact source object identity, not by a layout approximation.
+    need(set(prior_keys)<=set(records),"prior_sample_identity")
+    remaining={k:v for k,v in records.items() if k not in prior_keys}
+    chosen=[];providers=set();raw_bytes=0;provider_bytes=0
+    while remaining:
+        ranked=[]
+        for key,rec in remaining.items():
+            rel=rec["provider"];extra=known[rel][1] if rel and rel not in providers else 0
+            size=rec["bytes"]+rec["indexBytes"]
+            if provider_bytes+extra>MAX_PROVIDER or raw_bytes+size>MAX_RAW:continue
+            if rel and rel not in providers and len(providers)>=32:continue
+            ranked.append((extra,size,key,rel))
+        if not ranked:break
+        extra,size,key,rel=min(ranked,key=lambda x:x[:3])
+        chosen.append(key);del remaining[key];raw_bytes+=size;provider_bytes+=extra
+        if rel:providers.add(rel)
+    return chosen,providers,raw_bytes,len(remaining)
+
+def verified_mesh_ranges(path,pin,ranges):
+    """Capture bounded exact ranges in the SAME sequential hash read.
+    Overlapping ranges count independently toward the aggregate budget.
+    """
+    need(type(pin) is tuple and len(pin)==2 and type(pin[0]) is int and 0<pin[0]<=pixels.MAX_BYTES and type(pin[1]) is str and re.fullmatch("[0-9a-f]{64}",pin[1]),"batch_provider_pin")
+    need(0<len(ranges)<=127 and len({k for k,_,_ in ranges})==len(ranges),"batch_range_count")
+    need(all(type(off) is int and type(size) is int and 0<=off and 0<size<=pixels.MAX_PAYLOAD and off+size<=pin[0] for _,off,size in ranges),"batch_range_extent")
+    need(sum(size for _,_,size in ranges)<=MAX_RAW,"batch_range_budget")
+    stream,size=pixels.regular_open(path)
+    h=hashlib.sha256();pos=0;chunks={k:bytearray() for k,_,_ in ranges}
+    with stream:
+        need(size==pin[0],"batch_provider_size")
+        while pos<size:
+            block=stream.read(min(pixels.CHUNK,size-pos))
+            need(bool(block),"batch_provider_truncated")
+            h.update(block);end=pos+len(block)
+            for k,off,length in ranges:
+                lo,hi=max(pos,off),min(end,off+length)
+                if lo<hi:chunks[k].extend(block[lo-pos:hi-pos])
+            pos=end
+        need(not stream.read(1) and pos==pin[0] and h.hexdigest()==pin[1],"batch_provider_sha")
+    need(all(len(chunks[k])==n for k,_,n in ranges),"batch_range_capture")
+    return chunks
+
 def inventory(a,out):
     pin()
     diagnosis=json.loads((BASE/"original-array-channel-diagnostic-actual-47424312825.json").read_text())
@@ -391,14 +435,21 @@ def inventory(a,out):
     out.update(channel_rejection_meshes=channel_diagnosed,channel_rejection_categories=dict(channel_diagnostics),helper_masked_stream_matches=helper_masked_matches,helper_masked_stream_mismatches=helper_masked_mismatches,channel_admission_relaxed=False,strict_failure_reasons=dict(strict_failures),expanded_failure_reasons=dict(expanded_failures),shader_groups=group_rows,prior_draw_array_texture_index=arr_index,prior_draw_array_rgb_response=prior["observed"]["texture_groups"][arr_index]["rgb_changed_views"]>0,stream_layout_runtime_verified=False)
     need(channel_diagnosed==130 and helper_masked_matches==130 and helper_masked_mismatches==0 and len(masked_infos)+sum(masked_failures.values())==130,"retained_channel_diagnosis")
     need(not selected,"prior_direct_group_scope")
-    # Only the new flagged geometry is read. No duplicate prior draw/texture replay.
-    masked_selected,providers,raw_bytes=select_masked_meshes(masked_infos,known,providers,raw_bytes)
+    # Rejoin the prior deterministic sample selection and its aggregate receipt.
+    prior_payload=json.loads((BASE/"original-array-flagged-mesh-payload-actual-47425924054.json").read_text())
+    old=prior_payload["observed"];old_final=prior_payload["finalize"]
+    need(prior_payload["actual_run"]==47425924054 and prior_payload["conclusion"]=="success" and old_final["masked_verified_meshes"]==3 and old_final["source_unchanged"],"prior_payload_receipt")
+    old_keys,old_providers,old_bytes=select_masked_meshes(masked_infos,known,set(),0)
+    need(len(masked_infos)==130 and not masked_failures and len({masked_layout_signature(v) for v in masked_infos.values()})==3 and len(old_keys)==old["masked_selected_meshes"]==3 and len(old_providers)==old["provider_count"] and sum(known[x][1] for x in old_providers)==old["provider_bytes"] and old_bytes==old["selected_payload_bytes"]==41964,"prior_sample_rejoin")
+    masked_selected,providers,raw_bytes,budget_excluded=select_remaining_meshes(masked_infos,known,old_keys)
+    need(len(masked_selected)+budget_excluded==127 and not set(masked_selected)&set(old_keys),"remaining_cohort_scope")
+    out.update(prior_sample_meshes=3,remaining_cohort_meshes=127,remaining_budget_excluded=budget_excluded,prior_samples_replayed=False)
     out.update(masked_descriptor_candidates=len(masked_infos),masked_descriptor_rejections=dict(masked_failures),masked_layout_signatures=len({masked_layout_signature(v) for v in masked_infos.values()}),masked_selected_meshes=len(masked_selected),masked_dimension_flags_semantics_verified=False)
     records={k:masked_infos[k] for k in masked_selected}
     for c in selected:
         records[c["mesh"]]=mesh_infos[c["mesh"]]
         for t in c["targets"]:records[t]=tex[t]
-    plan=dict(schema=3,selected=selected,masked_meshes=masked_selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
+    plan=dict(schema=4,selected=selected,prior_sample_meshes=3,budget_excluded=budget_excluded,masked_meshes=masked_selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
     (p/"candidate-plan.json").write_text(json.dumps(plan,sort_keys=True,separators=(",",":")))
     need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_unchanged")
     need(all(re.fullmatch(r"Raft_Data/[A-Za-z0-9_.-]+\.(resS|resource)",x) for x in providers),"provider_checkout_scope")
@@ -411,7 +462,7 @@ def inventory(a,out):
     out.update(status="INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",phase="complete",source_unchanged=True,descriptor_counts=dict(counts),source_mesh_material_pairs=len(pairs),source_texture_targets=len(texture_keys),eligible_pairs=len(cand),shader_groups_with_eligible_pairs=len({c["shader"] for c in cand}),selected_shader_groups=len(selected),selected_meshes=len({c["mesh"] for c in selected}),selected_materials=len({c["material"] for c in selected}),selected_textures=len({t for c in selected for t in c["targets"]}),selected_exact_diagnostic_routes=sum(c["exact_routes"] for c in selected),provider_count=len(providers),provider_bytes=sum(known[x][1] for x in providers),selected_payload_bytes=raw_bytes)
 def finalize(a,out):
     pin();p=a.private.resolve();root=p/"source-owners";known=zip2.manifest(a.zip2)
-    plan=json.loads((p/"candidate-plan.json").read_text());need(plan["schema"]==3 and not plan["selected"] and len(plan["masked_meshes"])<=4,"private_plan")
+    plan=json.loads((p/"candidate-plan.json").read_text());need(plan["schema"]==4 and not plan["selected"] and plan["prior_sample_meshes"]==3 and 0<=len(plan["masked_meshes"])<=127 and len(plan["masked_meshes"])+plan["budget_excluded"]==127,"private_plan")
     provider_keys=plan["providers"];proot=p/"source-providers";need(len(provider_keys)<=32,"provider_budget")
     out["phase"]="provider_stage"
     if provider_keys:
@@ -422,6 +473,15 @@ def finalize(a,out):
     index=defaultdict(dict)
     for k,r in rows.items():index[k[0]][k[1]]="Mesh" if r["kind"]=="mesh" else r["kind"]
     masked_keys={tuple(k) for k in plan["masked_meshes"]};need(len(masked_keys)==len(plan["masked_meshes"]) and masked_keys==set(rows) and all(v.get("masked_dimension_diagnostic") for v in rows.values()),"masked_plan_coverage")
+    need(sum(v["bytes"]+v["indexBytes"] for v in rows.values())<=MAX_RAW,"cohort_payload_budget")
+    provider_ranges=defaultdict(list)
+    for k,v in rows.items():
+        if v["provider"]:provider_ranges[v["provider"]].append((k,v["offset"],v["bytes"]))
+    need(set(provider_ranges)==set(provider_keys),"cohort_provider_scope")
+    captured={}
+    for rel,ranges in provider_ranges.items():
+        rec=known[rel]
+        captured.update(verified_mesh_ranges(proot/"Raft"/rel,(rec[1],rec[2]),ranges))
     counts=Counter();verified=set()
     out["phase"]="candidate_payloads"
     for key,t,ext in objects(root,known,set(rows),index):
@@ -431,7 +491,7 @@ def finalize(a,out):
         if kind=="mesh":inline=geo.source_byte_array(t["m_VertexData"]["m_DataSize"])
         else:inline=geo.source_byte_array(t.get("m_ImageData",t.get("image data")) or b"")
         if r["provider"]:
-            rec=known[r["provider"]];raw=pixels.verified_range(proot/"Raft"/r["provider"],(rec[1],rec[2]),r["offset"],r["bytes"])
+            raw=captured.pop(key)
             need(not inline or kind=="mesh" and raw==inline,"inline_stream_conflict")
         else:raw=inline;need(sha(raw)==r["inlineSha"],"inline_identity")
         need(len(raw)==r["bytes"],"raw_extent")
@@ -456,12 +516,12 @@ def finalize(a,out):
         else:
             counts["texture_payloads"]+=1;counts["texture_bytes"]+=len(raw);counts["texture_mip_extents"]+=r["mips"]*r["layers"];counts["array_payloads" if kind=="Texture2DArray" else "texture2d_payloads"]+=1
         verified.add(key)
-    need(verified==set(rows),"payload_coverage")
+    need(verified==set(rows) and not captured,"payload_coverage")
     need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_rehash")
     for rel in provider_keys:need(zip2.fingerprint(proot/"Raft"/rel)==(known[rel][1],known[rel][2]),"provider_rehash")
     n=sum(all(tuple(k) in verified for k in [c["mesh"],*c["targets"]]) for c in plan["selected"])
     need(n==len(plan["selected"]) and counts["masked_mesh_payloads"]==len(masked_keys),"selected_coverage")
-    out.update(status="OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",phase="complete",source_unchanged=True,selected_shader_groups=len(plan["selected"]),selected_complete_payload_groups=n,verified_payload_counts=dict(counts),masked_selected_meshes=len(masked_keys),masked_verified_meshes=counts["masked_mesh_payloads"],masked_dimension_flags_semantics_verified=False,channel_admission_relaxed=False,provider_count=len(provider_keys),original_shader_math_drawn=False,engine_route_verified=False)
+    out.update(status="OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",phase="complete",source_unchanged=True,selected_shader_groups=len(plan["selected"]),selected_complete_payload_groups=n,verified_payload_counts=dict(counts),masked_selected_meshes=len(masked_keys),masked_verified_meshes=counts["masked_mesh_payloads"],prior_sample_meshes=3,remaining_budget_excluded=plan["budget_excluded"],cumulative_masked_payload_meshes=3+counts["masked_mesh_payloads"],full_masked_cohort_payload_verified=3+counts["masked_mesh_payloads"]==130,prior_samples_replayed=False,masked_dimension_flags_semantics_verified=False,channel_admission_relaxed=False,provider_count=len(provider_keys),original_shader_math_drawn=False,engine_route_verified=False)
 class Controls(unittest.TestCase):
     def test_stream_alignment(self):
         ch=[(0,0,0,3),(1,0,0,3)]
@@ -508,6 +568,27 @@ class Controls(unittest.TestCase):
         self.assertEqual(providers,set())
         self.assertEqual(size,84)
         self.assertEqual(select_masked_meshes({("a",2):a},{},set(),MAX_RAW)[0],[])
+    def test_remaining_mesh_selection(self):
+        a=dict(provider=None,bytes=36,indexBytes=6)
+        b=dict(a,provider="x")
+        c=dict(a,provider="y")
+        records={("a",1):a,("a",2):a,("a",3):b,("a",4):b,("a",5):c}
+        known={"x":("plain",10,"x"),"y":("plain",MAX_PROVIDER,"y")}
+        keys,providers,size,excluded=select_remaining_meshes(records,known,{("a",1)})
+        self.assertEqual(keys,[("a",2),("a",3),("a",4)])
+        self.assertEqual((providers,size,excluded),({"x"},126,1))
+        with self.assertRaises(ValueError):select_remaining_meshes(records,known,{("missing",1)})
+    def test_batched_exact_ranges(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as d:
+            p=Path(d)/"provider";raw=b"0123456789";p.write_bytes(raw)
+            with patch.object(pixels,"CHUNK",3):
+                got=verified_mesh_ranges(p,(len(raw),sha(raw)),[("a",1,5),("b",4,4),("c",9,1)])
+            self.assertEqual(got,{"a":b"12345","b":b"4567","c":b"9"})
+            with self.assertRaises(ValueError):verified_mesh_ranges(p,(len(raw),"0"*64),[("a",1,5)])
+            with self.assertRaises(ValueError):verified_mesh_ranges(p,(len(raw),sha(raw)),[("a",9,2)])
+            with self.assertRaises(ValueError):verified_mesh_ranges(p,(len(raw),sha(raw)),[("a",1,2),("a",2,2)])
     def test_stream_gap(self):
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(1,4,0,3)],3,96)
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(2,0,0,3)],3,84)
