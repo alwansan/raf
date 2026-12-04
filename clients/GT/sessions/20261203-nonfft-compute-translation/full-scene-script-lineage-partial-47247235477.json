@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_SCRIPT_LINEAGE_PREFLIGHT_HELPER_COMPOSITION_ORDER",
+  "actual_run": 47247235477,
+  "actual_job": 144753498759,
+  "actual_head": "395993a5370dcf9a6bc867fb9cc9a4460602f036",
+  "plan_run": 47247235303,
+  "runner_run": 47247235313,
+  "conclusions": {
+    "actual": "failure",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 55,
+  "control_invocations_passed": 74,
+  "preflight_failed": "Pinned W1 helper changed; refusing Mesh trace composition",
+  "root_cause": "class115 mutation occurred before pristine-helper SHA pin inside add_mesh_lineage",
+  "actual_exit": 1,
+  "full_export_started": false,
+  "source_acquired": false,
+  "script_lineage_aggregate": false,
+  "prior_editor_success_retained": 47244581867,
+  "prior_structural_success_retained": 47241819299,
+  "unity": false,
+  "device": false,
+  "production": false,
+  "XAPK": false
+}

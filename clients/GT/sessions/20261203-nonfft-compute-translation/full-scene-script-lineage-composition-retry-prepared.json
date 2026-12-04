@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SCRIPT_LINEAGE_PINNED_COMPOSITION_RETRY",
+  "base_head": "395993a5370dcf9a6bc867fb9cc9a4460602f036",
+  "prior_failed_run": 47247235477,
+  "partial_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-partial-47247235477.json",
+  "workflow": ".github/workflows/raft-gt-full-nonfft-script-lineage.yml",
+  "workflow_blob": "1079b0082c2c23e279bb0f52cffde3c61208b5d6",
+  "composition_blob": "4afeec9812968fbf9e4d46e05ca40e4895fa1737",
+  "test_blob": "92ad22a72dda9c498f73a4577f2a83287de194bf",
+  "planned_unique_pins": 57,
+  "planned_test_invocations": 79,
+  "scope": "Authenticate pristine W1 helper, run existing pinned mesh composition then compute composition, insert exactly one class115 opt-in gate and declaration in primary capture, require byte-for-byte reversibility of both splices and unchanged mesh capture. Pass composed temporary helper to existing pinned exporter patch without repeating mesh composition. Preserve exporter source, YAML writer and native-array checks. Five new controls on actual tracked helper. Fresh full export and nine script joins remain unexecuted.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

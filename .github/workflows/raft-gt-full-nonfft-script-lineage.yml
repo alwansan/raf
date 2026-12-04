@@ -129,9 +129,12 @@ jobs:
           test "$(git hash-object scripts/gt_full_nonfft_projected_resource_keys.py)" = 3852a38a0299411f0f3301b319d224040db663d0
           test "$(git hash-object scripts/gt_full_nonfft_scene_script_lineage.py)" = 9ce8b58a6649b4b135eea60a853e75f4bbceccfe
           test "$(git hash-object tests/test_gt_full_nonfft_scene_script_lineage.py)" = 512a41919204b432ce27934a6334cc019b0959bc
-          test "$(git hash-object scripts/gt_patch_compute_script_lineage.py)" = 2b4c3d516ab54dd5e9515b51ca976b8075dd4aab
+          test "$(git hash-object scripts/gt_patch_compute_script_lineage.py)" = 4afeec9812968fbf9e4d46e05ca40e4895fa1737
           test "$(git hash-object scripts/gt_full_nonfft_scene_script_audit.py)" = 343eb24ee92c2f7990810e4d3cf66afdbc89fbee
           test "$(git hash-object tests/test_gt_full_nonfft_scene_script_audit.py)" = fdb006dbadef291c6b31f4d9a8286244357e0eaf
+          test "$(git hash-object tests/test_gt_patch_compute_script_lineage.py)" = 92ad22a72dda9c498f73a4577f2a83287de194bf
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-partial-47247235477.json)" = cd7291720f2487f8b8b251779b2d0d056b0043d7
+          python3 -m unittest discover -s tests -p test_gt_patch_compute_script_lineage.py -v
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_script_lineage.py -v
           python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_script_audit.py -v
           python3 - <<'PY'
@@ -140,10 +143,9 @@ jobs:
           from scripts.gt_full_nonfft_scene_script_audit import admit_editor
           from scripts.gt_full_nonfft_projected_resource_editor import admit_scene
           from scripts.gt_patch_compute_script_lineage import script_helper
-          from scripts.patch_export_lineage import add_mesh_lineage,add_compute_lineage
           admit_editor(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-editor-actual-47244581867.json").read_text()))
           admit_scene(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json").read_text()))
-          x=add_compute_lineage(add_mesh_lineage(script_helper(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes())))
+          x=script_helper(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes())
           assert x.count(b'includeScriptObjects && asset.ClassID == 115')==1
           assert x.count(b'includeComputeObjects && asset.ClassID == 72')==1
           PY
