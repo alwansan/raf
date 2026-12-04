@@ -1,0 +1,516 @@
+name: GT G4 generated scene bounded read and serialization phases (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-full-generated-scene-read-phases.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-script-lineage:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            config
+            android-port/Experiments/ExportLineage
+            tests
+            tools/gt_full_compute_case_editor
+            tools/gt_top_engine_mip_import/private-editor.sh
+            clients/GT/sessions/20261203-compute-same-export-identity
+            clients/GT/sessions/20261203-nonfft-compute-translation
+            Raft/Raft_Data/Managed
+      - name: Verify pinned tools and both independent receipts before full source checkout
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_install_original_compute_resources.py)" = 8beda8770c3148f0bb09ff845750ae8e63fdd66c
+          test "$(git hash-object tests/test_gt_install_original_compute_resources.py)" = 68d3e5e92cb76de0843307767f0307e875c5f78c
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-actual-47139467627.json)" = d2bd7e4689474c0f7e13281c76310dd758550f1a
+          test "$(git hash-object scripts/gt_compute_resource_layout.py)" = 33f63d6d7834ebf0f9de280d44045e2e393421db
+          test "$(git hash-object scripts/gt_compute_resource_relocation.py)" = d4e0fd074233438cb7754ef1a222fc460cd6e2d4
+          test "$(git hash-object scripts/gt_compute_resource_manager.py)" = b0da98f966de0e9fcd87cd652157fa9adc37a44b
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
+          test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object scripts/gt_scene_graphics_inventory.py)" = 6356943b8752736df58eb361838c2be23c4fd8bf
+          test "$(git hash-object scripts/b03_original_renderer_materials.py)" = 58f25940697add7de42c480c2e61bb30caad7fa8
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object scripts/verify_assetripper_script_import.py)" = abbeb5ff81eb4e17685a428a8a9082cb79009cc0
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-install-partial-47142129072.json)" = 54d89aaf026b0f96d73b9f66490c8b146b2f6c8f
+          test "$(git hash-object scripts/gt_full_compute_case_editor.py)" = 027252c583c7ba4c285b7eb272ac812bc757e6bb
+          test "$(git hash-object tests/test_gt_full_compute_case_editor.py)" = 7355410ef28ac1c2d1a48a7a7cc6dd77069e491b
+          test "$(git hash-object tools/gt_full_compute_case_editor/MipImportValidation.cs)" = 2a3c18925adc65a7eec649679bfbe51bab4875d0
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-only-actual-47145616425.json)" = 7f95c5a32eac0d3b2ecf9fc6f17db4356f07aba6
+          test "$(git hash-object scripts/gt_compute_resource_editor.py)" = a75ebcc3c204157726b1f9e9272c789ea1c5fa05
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_install_original_compute_resources.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_compute_case_editor.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-actual-47139467627.json").read_text())
+          assert r["actual_run"]==47139467627 and r["conclusion"]=="success"
+          a=r["aggregate"]
+          assert a["isolated_editor_resource_resolution_verified"] and a["fresh_editor_cleanup_counts"]==[6]*5
+          assert a["same_session_cleanup_counts"]==[0,6,6,6,6] and a["asset_meta_pairs_unchanged"]==6
+          assert r["independent_verifier_passed"] and r["private_cleanup_success"]
+          PY
+          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 7c8e455572f36b236854f1ae754f8e0cb0bc702f
+          test "$(git hash-object tests/test_gt_full_nonfft_consumer_census.py)" = 0507c4b2795fc068cb8a2ed491380ee8d9f9dbbf
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-actual-47228378735.json)" = a9d5037e0ba2fb239d86c4c543ec92a839d938b4
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-editor-actual-47148563344.json)" = 59a9f2983be828ae49f32b1a47fe913583e26656
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_consumer_census.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_consumer_census import admit
+          admit(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-actual-47228378735.json").read_text()),json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-editor-actual-47148563344.json").read_text()))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/gt-full-compute-safe"
+      - name: Require actual private transaction and verify structural regression controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object scripts/gt_full_nonfft_private_install.py)" = bb50e898cacd5bd65d7ec65d83f3a9725b6b1ffd
+          test "$(git hash-object tests/test_gt_full_nonfft_private_install.py)" = 6367ef13687cbe687ff73a129c97ee88e1080728
+          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 93dbd1bdd328e90f23b3132a91dee382dac050ac
+          test "$(git hash-object tests/test_gt_full_nonfft_scene_documents.py)" = f5aa7b7928f0c9ac5332b1bf4a0c412931d08e06
+          test "$(git hash-object scripts/gt_full_nonfft_scene_admission.py)" = 528eaa6d236bbd7afab5325bc396ede029172ee7
+          test "$(git hash-object tests/test_gt_full_nonfft_scene_admission.py)" = 0107a6f505a39ae280c1b041062e547b44cca630
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json)" = e09039aab8802e45d91e37904bc44131f0882e2a
+          test "$(git hash-object tests/test_gt_full_nonfft_stream_boundary_exhaustive.py)" = c16a3cc7662de1ef3777c8ca46b41d965f544606
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-partial-47237138787.json)" = 73d4bbb6dd3f9fe284db0047185ffdbde564fb75
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_private_install.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_stream_boundary_exhaustive.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_documents.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_admission.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_scene_admission import admit
+          admit(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json").read_text()))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/gt-full-scene-scratch"
+      - name: Require actual Unity and structural receipts and test script joins
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-editor-actual-47244581867.json)" = 6521b52e1260b6d1c93f2165b109813e31592af3
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json)" = 58de080be44e628f7f586b4c127bd7258ab19ac0
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor.py)" = 5ee82a74813cf688b6e63cccafbfd9ffde61846a
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor_query.py)" = 86e92a8d3060668e94d5ce5b083bebdd78614da5
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_keys.py)" = 3852a38a0299411f0f3301b319d224040db663d0
+          test "$(git hash-object scripts/gt_full_nonfft_scene_script_lineage.py)" = 9ce8b58a6649b4b135eea60a853e75f4bbceccfe
+          test "$(git hash-object tests/test_gt_full_nonfft_scene_script_lineage.py)" = 512a41919204b432ce27934a6334cc019b0959bc
+          test "$(git hash-object scripts/gt_patch_compute_script_lineage.py)" = 4afeec9812968fbf9e4d46e05ca40e4895fa1737
+          test "$(git hash-object scripts/gt_full_nonfft_scene_script_audit.py)" = 343eb24ee92c2f7990810e4d3cf66afdbc89fbee
+          test "$(git hash-object tests/test_gt_full_nonfft_scene_script_audit.py)" = fdb006dbadef291c6b31f4d9a8286244357e0eaf
+          test "$(git hash-object tests/test_gt_patch_compute_script_lineage.py)" = 92ad22a72dda9c498f73a4577f2a83287de194bf
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-partial-47247235477.json)" = cd7291720f2487f8b8b251779b2d0d056b0043d7
+          python3 -m unittest discover -s tests -p test_gt_patch_compute_script_lineage.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_script_lineage.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_scene_script_audit.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_scene_script_audit import admit_editor
+          from scripts.gt_full_nonfft_projected_resource_editor import admit_scene
+          from scripts.gt_patch_compute_script_lineage import script_helper
+          admit_editor(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-editor-actual-47244581867.json").read_text()))
+          admit_scene(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json").read_text()))
+          x=script_helper(Path("android-port/Experiments/ExportLineage/RaftExportLineage.cs").read_bytes())
+          assert x.count(b'includeScriptObjects && asset.ClassID == 115')==1
+          assert x.count(b'includeComputeObjects && asset.ClassID == 72')==1
+          PY
+      - name: Require actual blocked tuple census and test nonadmission diagnostic
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-actual-47248314777.json)" = d94fc40c2701df85f71e56aec1cbba201a29b9f7
+          test "$(git hash-object scripts/gt_nonfft_nonexportable_script.py)" = d255d78d921bde2afabdb865b2336ddf46de9607
+          test "$(git hash-object scripts/gt_full_nonfft_nonexportable_script_audit.py)" = 26e44a36fe0d523efe6907ab47d64941bf0ada51
+          test "$(git hash-object tests/test_gt_nonfft_nonexportable_script.py)" = 18b99ff5e207154fc3ea378b46aa74fe6b24eb7e
+          python3 -m unittest discover -s tests -p test_gt_nonfft_nonexportable_script.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-actual-47248314777.json").read_text())
+          assert r["actual_run"]==47248314777 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          assert r["observed"]["script_trace_categories"]==[0,0,0,9,0,0]
+          assert r["observed"]["original_script_identity_verified"] is False
+          PY
+      - name: Require actual source and synthetic destination receipts and verify new controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-nonfft-nonexportable-script-diagnostic-actual-47249807809.json)" = 4e0e3e2db1414e96fce53aea2befafc85029824f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/script-redirect-destination-controls-actual-47250852697.json)" = b9ee62cd1fdf3f04d8bf94b58193cab2d400fc1e
+          test "$(git hash-object scripts/gt_nonfft_original_script_declared_fields.py)" = 9b53ba62dce012c514ef34d9c63e03fb85096bb7
+          test "$(git hash-object tests/test_gt_nonfft_original_script_declared_fields.py)" = 0db0d5a7d75e85adfdf9e1e0d0b9ce3eeaa38c42
+          test "$(git hash-object scripts/gt_full_nonfft_script_redirect_audit.py)" = 99773128b032bc7f9878aa5ad849cb3609bb481a
+          test "$(git hash-object scripts/gt_nonfft_script_redirect_destination.py)" = 8ab0b21ad4ddb4a47135b2124175fce0fa701935
+          test "$(git hash-object tests/test_gt_nonfft_script_redirect_destination.py)" = 11e67e83cbb612b49b5aecb37e8ce8118130ff97
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/script-redirect-upstream-semantics-prepared.json)" = 272bfccc9b90d32c51aa918c29e9d61479c0ce07
+          python3 -m unittest discover -s tests -p test_gt_nonfft_script_redirect_destination.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_original_script_declared_fields.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-nonfft-nonexportable-script-diagnostic-actual-47249807809.json").read_text())
+          c=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/script-redirect-destination-controls-actual-47250852697.json").read_text())
+          assert s["actual_run"]==47249807809 and s["conclusions"]["actual"]=="success"
+          assert s["independent_verifier_passed"] and s["private_cleanup_commands_succeeded"]
+          a=s["observed"]
+          assert a["diagnostic_source_auth_categories"]==[0,0,0,0,0,9]
+          assert a["nonexportable_detail_counts"]==[0,0,9]
+          assert a["diagnostic_original_monoscript_bytes_authenticated"] is True
+          assert a["original_script_identity_verified"] is False
+          assert c["actual_run"]==47250852697 and c["conclusions"]["actual"]=="success"
+          assert c["control_invocations_passed"]==10 and c["synthetic_only"] is True
+          PY
+      - name: Require actual redirect and declaration result and verify new engine resolution controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_nonfft_script_engine_type_resolution.py)" = 33102045d3207a498fb3009d7604c1222932eccf
+          test "$(git hash-object tests/test_gt_nonfft_script_engine_type_resolution.py)" = 6fc0d1449920425e94c8b1e051ed5e4796e30c14
+          test "$(git hash-object scripts/gt_full_nonfft_script_engine_resolution_audit.py)" = c8e06be40dd02c925c69ad02e8db9ab325ccf996
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-script-redirect-managed-census-actual-47252372138.json)" = 88153339a2bca6aaec09af335130e4ba3f643e77
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/ledger-proactive-boundary-migration-actual-47253458585.json)" = f19a1c835151179cf230b55862f211599315e4d0
+          python3 -m unittest discover -s tests -p test_gt_nonfft_script_engine_type_resolution.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-script-redirect-managed-census-actual-47252372138.json").read_text())
+          assert r["actual_run"]==47252372138 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          a=r["observed"]
+          assert a["destination_categories"]==[0,0,1,0,0,0,0,0]
+          assert a["meta_files_scanned"]==18368 and a["original_exact_typedef_count"]==1
+          assert a["declared_field_name_counts"]==[0,0,9] and a["declared_direct_compute_typeref_candidates"]==9
+          assert a["original_script_identity_verified"] is False and a["declared_managed_field_type_verified"] is False
+          PY
+      - name: Require actual engine resolution result and verify original scene consumer controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-script-engine-type-resolution-actual-47255045919.json)" = 99582165a3ee9575508c0609b57064141af63c3c
+          test "$(git hash-object scripts/gt_patch_compute_scene_consumer_lineage.py)" = 78b87abcda04eb248fc6e04dbb7199fb9d8bac72
+          test "$(git hash-object scripts/gt_nonfft_original_scene_consumer.py)" = 2798e28b9098513bb4e0603c7a3a226112ba231c
+          test "$(git hash-object tests/test_gt_nonfft_original_scene_consumer.py)" = 5aea2341e7a155682e4090665e7320fae2284362
+          test "$(git hash-object scripts/gt_full_nonfft_original_scene_consumer_audit.py)" = 988cc2d1f3ac43c654efac876d3ad07c0b351124
+          python3 -m unittest discover -s tests -p test_gt_nonfft_original_scene_consumer.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-script-engine-type-resolution-actual-47255045919.json").read_text())
+          assert r["actual_run"]==47255045919 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          a=r["observed"]
+          assert a["engine_type_resolution_categories"]==[9,0,0,0,0,0,0,0]
+          assert a["exact_export_script_path_matches_source_metadata"] is True
+          assert a["public_instance_serializable_shape_rows"]==9
+          assert a["original_resource_bindings_verified"] is False and a["dispatch_executed"] is False
+          PY
+      - name: Require original source consumer result and install hash-pinned generated layout backend
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-original-scene-consumer-census-actual-47257437381.json)" = ca7aa99eec59495056554b5963584cec5e24f30f
+          test "$(git hash-object scripts/gt_nonfft_generated_scene_typetree.py)" = a2f276b8a263a114a6af0fad8b02bd2ce4cdef0b
+          test "$(git hash-object tests/test_gt_nonfft_generated_scene_typetree.py)" = 514c80439845353e66f11da8dcf0dbd8f25ec885
+          test "$(git hash-object scripts/gt_full_nonfft_generated_scene_typetree_audit.py)" = dd46585321b7138b0de4dc8f2f6c09bf53b58cc6
+          test "$(git hash-object tests/test_gt_nonfft_scene_consumer_tuple_controls.py)" = d73b6f80731fb406e82fc66d3645bfff31a3fc06
+          python3 -m unittest discover -s tests -p test_gt_nonfft_scene_consumer_tuple_controls.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_generated_scene_typetree.py -v
+          test "$(git hash-object scripts/gt_nonfft_generated_scene_field_diagnostic.py)" = 7b954275deb22326862eb19a252fb66452107a4e
+          test "$(git hash-object tests/test_gt_nonfft_generated_scene_field_diagnostic.py)" = 58b4c63431a99ce88025a8a6e13ad7b0dd5063a1
+          test "$(git hash-object scripts/gt_full_nonfft_generated_scene_field_diagnostic_audit.py)" = df8b87302e38e3babbc6264482bff4d507e2685a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-typetree-actual-47258876428.json)" = 76c228c01efb6076ba781f936dc305c32884606c
+          python3 -m unittest discover -s tests -p test_gt_nonfft_generated_scene_field_diagnostic.py -v
+          test "$(git hash-object scripts/gt_nonfft_generated_scene_read_phases.py)" = 4abaec181664c87524a72139308c9aee926e19de
+          test "$(git hash-object tests/test_gt_nonfft_generated_scene_read_phases.py)" = 73980fcf423db84732c959abda1f40704b19db20
+          test "$(git hash-object scripts/gt_full_nonfft_generated_scene_read_phases_audit.py)" = 645fd5ff9ef82213e88c1babffdd7a8d0e605cc4
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-field-diagnostic-actual-47261027841.json)" = a1d7c04f7a2bfb35a5519c4a9dac542a390100f3
+          python3 -m unittest discover -s tests -p test_gt_nonfft_generated_scene_read_phases.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-field-diagnostic-actual-47261027841.json").read_text())
+          assert r["actual_run"]==47261027841 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          o=r["observed"]
+          assert o["generated_field_shape_categories"]==[0,0,0,9,0,0,0,0,0]
+          assert o["assetstudio_generated_field_shape_categories"]==[0,0,0,0,0,0,0,0,9]
+          assert o["assetstudio_generated_layout_categories"]==[0,0,9,0,0,0,0]
+          assert o["assetstudio_generated_exact_roundtrip_named_pointer_rows"]==0
+          PY
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-typetree-actual-47258876428.json").read_text())
+          assert r["actual_run"]==47258876428 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          assert r["observed"]["generated_layout_categories"]==[0,9,0,0,0,0,0]
+          assert r["observed"]["generated_exact_roundtrip_named_pointer_rows"]==0
+          assert r["observed"]["generated_managed_providers_rehashed"]==151
+          PY
+          printf '%s\n' 'TypeTreeGeneratorAPI==0.0.10 --hash=sha256:c61b3986d49ccd69d62e5147795d1e82c1f6582cfdd3df169f95dd00cd605219' > "$RUNNER_TEMP/gt-generated-layout-requirements.txt"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/gt-generated-layout-requirements.txt"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-original-scene-consumer-census-actual-47257437381.json").read_text())
+          assert r["actual_run"]==47257437381 and r["conclusions"]["actual"]=="success"
+          assert r["independent_verifier_passed"] and r["private_cleanup_commands_succeeded"]
+          a=r["observed"]
+          assert a["original_consumer_join_categories"]==[0,0,0,0,9]
+          assert a["original_consumer_script_header_categories"]==[0,0,9]
+          assert a["original_consumer_named_field_categories"]==[9,0,0,0,0]
+          assert a["original_consumer_exact_named_pointer_rows"]==0
+          PY
+      - name: Check disk for full 7.53GB Raft source and actual AssetRipper export
+        run: |
+          df -h /
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable full Raft graphics ZIP2 checkout, never Git LFS
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage exact original managed providers for full AssetRipper import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers \
+            --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" \
+            --destination "$RUNNER_TEMP/gt-input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/gt-input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/gt-input/Raft_Data/Managed/PlayFab_o.dll"
+      - name: Restore complete 134 SHA-authentic original graphics and scenes to real exporter input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m scripts.gt_zip2_export_resources \
+            --zip2-checkout .gt-zip2 \
+            --input-root "$RUNNER_TEMP/gt-input/Raft_Data" \
+            --profile full \
+            --byte-budget 10000000000 \
+            --report "$RUNNER_TEMP/gt-export-original-restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-original-restore.json"
+          result=json.loads(p.read_text())
+          assert result["original_resources_verified"]==134
+          assert result["original_bytes_materialized_or_reused"]==7532909297
+          assert result["git_lfs_used"] is False
+          assert result["original_payload_sha256_and_size_verified"]
+          print("GT_REAL_EXPORT_INPUT_READY originalFiles=134 originalBytes=7532909297 managed=true LFS=false")
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          sparse-checkout: Source
+      - name: Instrument and publish exact native-pipeline AssetRipper for same-instance lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/IExportCollection.cs)" = 65c44b20e50db9b695075e9db8a4100c091ad273
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/SingleRedirectExportCollection.cs)" = 58ecf9e070ec09699e83215af024bf5b11df3664
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExporter.cs)" = 53db5d5159f370e0dfa0fd4636f09883b53d08a9
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollection.cs)" = ba74769787d88a1fa6e97c0aaee92e6a60a67f7a
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptHashing.cs)" = 1a6bc1bc9b08fddf5319ee977cd96035511ca75f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollectionBase.cs)" = 3a4a88455760f1a018f51f92e425f5669be2edae
+          test "$(git -C ar-host hash-object Source/AssetRipper.IO.Files/SpecialFileNames.cs)" = 9f77159308499d5dd620b914ac0a2f38d9da97f0
+          test "$(git -C ar-host hash-object Source/AssetRipper.Import/Structure/Assembly/MonoScriptExtensions.cs)" = 2880766ad4365f964373604b5d96fca9b708a06f
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Project/SceneExportCollection.cs)" = 798fc97810f49033d1eb9f671aa92179e3519a3f
+          python3 -m scripts.gt_patch_compute_scene_consumer_lineage \
+            --tool-source ar-host \
+            --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs
+          dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/gt-ar" \
+            > "$RUNNER_TEMP/gt-public-tool-build.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-public-tool-build.log"
+              exit 1
+            }
+          dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" --probe-tool \
+            > "$RUNNER_TEMP/gt-tool-smoke.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-tool-smoke.log"
+              exit 1
+            }
+      - name: Run genuine exporter on fully restored Raft scene/texture/mesh streams
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-private-export-lineage.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-private-mesh-export-lineage.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_SCRIPT_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_SCENE_CONSUMER_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 1200s dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" \
+            "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" --full-install \
+            > "$RUNNER_TEMP/gt-export-log.private.txt" 2>&1 || {
+              python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-log.private.txt"
+          s=p.read_text(errors="replace")
+          d={"export_completed":False,
+             "has_missing_assembly":"Could not load file or assembly" in s,
+             "loading_started":"Processing loaded assets" in s,
+             "export_started":"Starting export" in s,
+             "managed_assembly_initialization_failure":"Could not initialize assembly manager" in s,
+             "known_exception_types":len(set(re.findall(r'(?:System|AssetRipper)\.[a-zA-Z.]+Exception',s))),
+             "log_bytes":len(s.encode())}
+          (Path(os.environ["RUNNER_TEMP"])/"gt-export-failure-safe.json").write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
+          print("GT_EXPORTER_FAILED_AGGREGATE "+json.dumps(d,sort_keys=True))
+          PY
+              exit 1
+            }
+          test -s "$RUNNER_TEMP/gt-private-export-lineage.json"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/Assets"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import \
+            --log "$RUNNER_TEMP/gt-export-log.private.txt" > "$RUNNER_TEMP/gt-script-import.private.txt" 2>&1 || { echo GT_FULL_COMPUTE_EXPORT_SCRIPT_IMPORT_INCONCLUSIVE; exit 2; }
+          echo GT_FULL_COMPUTE_EXPORT_READY
+      - name: Verify generated original scene field layouts and whole-byte roundtrip
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m scripts.gt_full_nonfft_generated_scene_read_phases_audit \
+            --source "$RUNNER_TEMP/gt-input/Raft_Data" \
+            --project "$RUNNER_TEMP/gt-project/ExportedProject" \
+            --trace "$RUNNER_TEMP/gt-private-export-lineage.json" \
+            --zip2 .gt-zip2 \
+            --scratch "$RUNNER_TEMP/gt-full-scene-scratch" \
+            --scene "clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json" \
+            --editor "clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-editor-actual-47244581867.json" \
+            --output "$RUNNER_TEMP/gt-full-compute-safe/result.json" > "$RUNNER_TEMP/gt-generated-layout.private.log" 2>&1 || { echo GT_GENERATED_LAYOUT_PRIVATE_AUDIT_FAILED; exit 2; }
+      - name: Independently verify exact tuple and source partitions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-full-compute-safe/result.json").read_text())
+          assert r["status"]=="COMPLETE_GENERATED_ORIGINAL_SCENE_READ_PHASES"
+          assert [r[k] for k in ("reference_rows","scene_files_examined","consumer_scenes","project_files")]==[9,40,3,41177]
+          assert 0<r["script_trace_rows"]<=500000
+          assert r["script_trace_categories"]==[0,0,0,9,0,0] and r["field_shape_counts"]==[9,0,0]
+          assert r["nonexportable_detail_counts"]==[0,0,9]
+          assert r["diagnostic_source_auth_categories"]==[0,0,0,0,0,9]
+          assert r["diagnostic_original_monoscript_bytes_authenticated"] is True
+          assert r["distinct_script_pointers"]==r["distinct_diagnostic_sources"]==r["diagnostic_source_providers_rehashed"]==r["diagnostic_distinct_exact_script_metadata"]==1
+          assert r["distinct_exact_script_sources"]==0 and r["diagnostic_original_monoscript_metadata_rows"]==9
+          n=r["meta_files_scanned"];v=r["destination_categories"]
+          assert type(n) is int and 0<n<=41177 and len(v)==8 and all(type(x) is int and 0<=x<=n for x in v)
+          assert sum(v)==r["target_meta_candidates"]<=n
+          assert r["unique_source_script_candidate"] is (sum(v)==v[2]==1)
+          assert r["unique_managed_plugin_candidate"] is (sum(v)==v[3]==1)
+          assert r["managed_join_category"] in ("provider_absent","provider_digest_or_bound","assembly_identity","typedef_population","typedef_not_unique","field_population","metadata_unreadable","unique_typedef_census")
+          assert 0<=r["original_exact_typedef_count"]<=50000
+          f=r["declared_field_name_counts"];k=r["declared_direct_compute_typeref_candidates"]
+          assert len(f)==3 and all(type(x) is int and 0<=x<=9 for x in f) and sum(f)<=9 and 0<=k<=f[2]
+          if r["managed_join_category"]=="unique_typedef_census":
+              assert r["managed_provider_manifest_authenticated"] and r["managed_assembly_identity_matches"] and r["original_assembly_rehash_verified"]
+              assert r["original_exact_typedef_count"]==1 and sum(f)==9
+          assert r["diagnostic_only"] is True
+          assert r["full_export_unchanged"] is True and r["source_rehash_verified"] is True
+          assert all(r[k] is False for k in ("original_script_identity_verified","original_monoscript_bytes_authenticated","declared_field_type_verified","declared_managed_field_type_verified","runtime_binding_verified","original_runtime_indices_verified","original_resource_bindings_verified","full_dependency_closure","dispatch_executed","full_export_editor_import_verified","unity","production","device","XAPK"))
+          assert r["destination_categories"]==[0,0,1,0,0,0,0,0] and n==18368
+          assert r["original_exact_typedef_count"]==1 and f==[0,0,9] and k==9
+          e=r["engine_type_resolution_categories"]
+          assert len(e)==8 and all(type(x) is int and 0<=x<=9 for x in e) and sum(e)==9
+          assert r["exact_source_declared_compute_type_rows"]==sum(e[:2])
+          assert 0<=r["public_instance_serializable_shape_rows"]<=sum(e[:2])
+          assert 1<=r["original_managed_providers_rehashed"]<=3
+          assert type(r["exact_export_script_path_matches_source_metadata"]) is bool
+          assert r["engine_type_resolution_only"] is True and r["original_runtime_binding_verified"] is False
+          assert e==[9,0,0,0,0,0,0,0] and r["public_instance_serializable_shape_rows"]==9
+          assert r["exact_export_script_path_matches_source_metadata"] is True
+          z=r["original_scene_trace_rows"];j=r["original_consumer_join_categories"]
+          assert type(z) is int and 0<z<=500000
+          assert len(j)==5 and all(type(x) is int and 0<=x<=9 for x in j) and sum(j)==9
+          s=r["original_consumer_script_header_categories"];q=r["original_consumer_named_field_categories"]
+          assert len(s)==3 and len(q)==5 and all(type(x) is int and 0<=x<=9 for x in s+q)
+          assert r["original_consumer_object_missing_or_invalid"]+sum(s)==j[4] and sum(q)==s[2]
+          assert 0<=r["original_consumer_providers_rehashed"]<=min(3,j[4])
+          assert r["original_consumer_exact_named_pointer_rows"]==q[4]
+          assert r["original_consumer_source_scope_only"] is True
+          assert j==[0,0,0,0,9] and s==[0,0,9] and q==[9,0,0,0,0]
+          n=r["assetstudio_native_phase_counts"];b=r["assetstudio_bounded_phase_counts"]
+          ne=r["assetstudio_native_error_counts"];be=r["assetstudio_bounded_error_counts"]
+          assert len(n)==len(b)==11 and len(ne)==7 and len(be)==6
+          assert all(type(x) is int and 0<=x<=9 for x in n+b+ne+be)
+          assert sum(n)==sum(b)==9 and n[:3]==b[:3]
+          assert sum(ne)<=n[3]+n[4] and sum(be)==b[3]
+          assert 0<=r["assetstudio_both_exact_rows"]<=min(n[-1],b[-1])
+          assert r["assetstudio_phase_managed_providers_rehashed"]==151
+          assert r["assetstudio_phase_scene_providers_rehashed"]==3
+          assert r["assetstudio_phase_version_groups"]==1
+          assert r["assetstudio_phase_source_only"] is True and r["original_runtime_binding_verified"] is False
+          print("GT_NONFFT_GENERATED_SCENE_READ_PHASES_INDEPENDENT_PASS")
+          print("GT_NONFFT_GENERATED_SCENE_READ_PHASES "+json.dumps(r,sort_keys=True))
+          PY
+      - name: Scrub private originals, export, traces and logs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/gt-full-scene-scratch"
+          rm -rf -- .gt-zip2 "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" "$RUNNER_TEMP/gt-ar"
+          rm -f -- "$RUNNER_TEMP/gt-private-export-lineage.json" "$RUNNER_TEMP/gt-private-mesh-export-lineage.json" "$RUNNER_TEMP/gt-export-log.private.txt" "$RUNNER_TEMP/gt-script-import.private.txt" "$RUNNER_TEMP/gt-export-original-restore.json" "$RUNNER_TEMP/gt-export-failure-safe.json" "$RUNNER_TEMP/gt-public-tool-build.log" "$RUNNER_TEMP/gt-tool-smoke.log"
+          find "$RUNNER_TEMP/gt-full-compute-safe" -mindepth 1 -maxdepth 1 -type d -name 'gt-full-consumer-source-*' -exec rm -rf -- {} + 2>/dev/null || true
+          rm -f -- "$RUNNER_TEMP/gt-generated-layout.private.log" "$RUNNER_TEMP/gt-generated-layout-requirements.txt"
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-full-nonfft-generated-scene-read-phases
+          path: ${{ runner.temp }}/gt-full-compute-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

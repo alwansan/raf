@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_GENERATED_ORIGINAL_SCENE_READ_PHASES",
+  "base_head": "3cf42799058f582ebef412e8ec174ff1a144c8f9",
+  "prior_actual_run": 47261027841,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-field-diagnostic-actual-47261027841.json",
+  "workflow": ".github/workflows/raft-gt-full-generated-scene-read-phases.yml",
+  "workflow_blob": "d0bdc1a01f8ad5f9fc51246fdacb062343afa81d",
+  "planned_repo_pins": 92,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 152,
+  "phase_order": [
+    "layout_unavailable",
+    "field_shape",
+    "raw_shape",
+    "read_exception",
+    "consumption",
+    "tree_shape",
+    "header",
+    "write_exception",
+    "byte_mismatch",
+    "target",
+    "exact"
+  ],
+  "scope": "Fresh exact source join and canonical AssetStudio layout; explicit pointer width/level/alignment check; separate native full read, consumption, header, writer, raw bytes and original target phases. Independent bounded schema-driven reader for primitive/string/array/pair/class layouts with strict limits and rejection of unsupported nodes; exact whole-byte writer comparison; no guessed offsets, alias admission, source writes, or game-runtime claims. Fixed aggregate only.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
