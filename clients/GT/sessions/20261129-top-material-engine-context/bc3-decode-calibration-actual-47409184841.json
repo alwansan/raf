@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_AUTHORED_BC3_DECODE_CALIBRATION",
+  "actual_run": 47409184841,
+  "actual_job": 145307790821,
+  "actual_head": "fdd7624a763d01a85d67213cdbc51ce23adc464f",
+  "artifact_id": 15882630281,
+  "conclusion": "success",
+  "source_free_controls_passed": 5,
+  "observed": {
+    "XAPK": false,
+    "all_alpha_endpoint_pairs": 65536,
+    "all_selectors": true,
+    "color_endpoint_pair_coverage": {
+      "blue": 1024,
+      "green": 4096,
+      "red": 1024
+    },
+    "device": false,
+    "environment_verified": true,
+    "formats": [
+      {
+        "channels": 2097152,
+        "format": 101,
+        "models": {
+          "alpha": {
+            "floor": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843173251432523,
+                "rms": 0.0016252201430408135,
+                "within_0_0005": 326229,
+                "within_1e_5": 326229,
+                "within_prior_0_006": 393033
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843172550201394,
+                "rms": 0.0016282502981821666,
+                "within_0_0005": 108740,
+                "within_1e_5": 108740,
+                "within_prior_0_006": 130984
+              }
+            },
+            "fraction": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.0062744948443244075,
+                "rms": 0.0017909951601887374,
+                "within_0_0005": 167937,
+                "within_1e_5": 167937,
+                "within_prior_0_006": 392910
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.0062744948443244075,
+                "rms": 0.00175796447725577,
+                "within_0_0005": 56528,
+                "within_1e_5": 56528,
+                "within_prior_0_006": 131000
+              }
+            },
+            "nearest": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843122295304816,
+                "rms": 0.002049002401368574,
+                "within_0_0005": 286784,
+                "within_1e_5": 286784,
+                "within_prior_0_006": 392910
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843122295304816,
+                "rms": 0.0020206531058350003,
+                "within_0_0005": 96488,
+                "within_1e_5": 96488,
+                "within_prior_0_006": 131000
+              }
+            },
+            "pillow": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843173251432523,
+                "rms": 0.0016252201430408135,
+                "within_0_0005": 326229,
+                "within_1e_5": 326229,
+                "within_prior_0_006": 393033
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843172550201394,
+                "rms": 0.0016282502981821666,
+                "within_0_0005": 108740,
+                "within_1e_5": 108740,
+                "within_prior_0_006": 130984
+              }
+            }
+          },
+          "rgb": {
+            "floor_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.007843173017688831,
+                "rms": 0.0026081717437482555,
+                "within_0_0005": 664192,
+                "within_1e_5": 664192,
+                "within_prior_0_006": 1177536
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.007843173017688831,
+                "rms": 0.0026506900869964745,
+                "within_0_0005": 214720,
+                "within_1e_5": 214720,
+                "within_prior_0_006": 392832
+              }
+            },
+            "floor_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.005228793932721465,
+                "rms": 0.002349396835203746,
+                "within_0_0005": 448640,
+                "within_1e_5": 448640,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.005228793932721465,
+                "rms": 0.0024645769650712356,
+                "within_0_0005": 160640,
+                "within_1e_5": 160640,
+                "within_prior_0_006": 393216
+              }
+            },
+            "floor_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.003921642957949167,
+                "rms": 0.002507700890946644,
+                "within_0_0005": 697280,
+                "within_1e_5": 697280,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.003921642957949167,
+                "rms": 0.0025948555180120023,
+                "within_0_0005": 221056,
+                "within_1e_5": 221056,
+                "within_prior_0_006": 393216
+              }
+            },
+            "nearest_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.007843133339694913,
+                "rms": 0.0017422296112664974,
+                "within_0_0005": 947776,
+                "within_1e_5": 947776,
+                "within_prior_0_006": 1179328
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.007843132872207503,
+                "rms": 0.0019090388130072245,
+                "within_0_0005": 300992,
+                "within_1e_5": 300992,
+                "within_prior_0_006": 392896
+              }
+            },
+            "nearest_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.007843133339694913,
+                "rms": 0.0020985772489042903,
+                "within_0_0005": 594944,
+                "within_1e_5": 594944,
+                "within_prior_0_006": 1171136
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.007843132872207503,
+                "rms": 0.002147614086595183,
+                "within_0_0005": 223680,
+                "within_1e_5": 223680,
+                "within_prior_0_006": 389536
+              }
+            },
+            "nearest_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.007843133339694913,
+                "rms": 0.00230211754373321,
+                "within_0_0005": 798656,
+                "within_1e_5": 798656,
+                "within_prior_0_006": 1171136
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.007843133310476938,
+                "rms": 0.002292675953867855,
+                "within_0_0005": 269856,
+                "within_1e_5": 269856,
+                "within_prior_0_006": 389536
+              }
+            },
+            "normalized_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.006722663130078965,
+                "rms": 0.002033197937241401,
+                "within_0_0005": 218560,
+                "within_1e_5": 44928,
+                "within_prior_0_006": 1177312
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.006578080756689919,
+                "rms": 0.0020962943292457156,
+                "within_0_0005": 75392,
+                "within_1e_5": 15680,
+                "within_prior_0_006": 391872
+              }
+            },
+            "pillow": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.003921605792700067,
+                "rms": 0.001197941182335822,
+                "within_0_0005": 1069568,
+                "within_1e_5": 1069568,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.003921605792700067,
+                "rms": 0.0014586160347660926,
+                "within_0_0005": 338816,
+                "within_1e_5": 338816,
+                "within_prior_0_006": 393216
+              }
+            },
+            "replicate_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.003921605792700067,
+                "rms": 0.001197941182335822,
+                "within_0_0005": 1069568,
+                "within_1e_5": 1069568,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.003921605792700067,
+                "rms": 0.0014586160347660926,
+                "within_0_0005": 338816,
+                "within_1e_5": 338816,
+                "within_prior_0_006": 393216
+              }
+            },
+            "replicate_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.005228749872033089,
+                "rms": 0.0016823316910816865,
+                "within_0_0005": 678848,
+                "within_1e_5": 678848,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.005228749872033089,
+                "rms": 0.0017244032110185152,
+                "within_0_0005": 259840,
+                "within_1e_5": 259840,
+                "within_prior_0_006": 393216
+              }
+            },
+            "replicate_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.003921568163615816,
+                "rms": 0.001950531433552028,
+                "within_0_0005": 887808,
+                "within_1e_5": 887808,
+                "within_prior_0_006": 1179648
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.003921568163615816,
+                "rms": 0.0018879313536847868,
+                "within_0_0005": 302080,
+                "within_1e_5": 302080,
+                "within_prior_0_006": 393216
+              }
+            }
+          }
+        },
+        "pillow": {
+          "alpha": {
+            "channels": 524288,
+            "max_error": 0.007843173251432523,
+            "rms": 0.0016259782112290442,
+            "within_0_0005": 434969,
+            "within_1e_5": 434969,
+            "within_prior_0_006": 524017
+          },
+          "rgb": {
+            "channels": 1572864,
+            "max_error": 0.003921605792700067,
+            "rms": 0.001268143324499025,
+            "within_0_0005": 1408384,
+            "within_1e_5": 1408384,
+            "within_prior_0_006": 1572864
+          }
+        },
+        "pillow_endpoint": {
+          "alpha": {
+            "channels": 131072,
+            "max_error": 7.433049820093629e-8,
+            "rms": 3.7702395786273017e-8,
+            "within_0_0005": 131072,
+            "within_1e_5": 131072,
+            "within_prior_0_006": 131072
+          },
+          "rgb": {
+            "channels": 786432,
+            "max_error": 7.362926712772833e-8,
+            "rms": 3.639827293740527e-8,
+            "within_0_0005": 786432,
+            "within_1e_5": 786432,
+            "within_prior_0_006": 786432
+          }
+        },
+        "samples": 524288
+      },
+      {
+        "channels": 2097152,
+        "format": 100,
+        "models": {
+          "alpha": {
+            "floor": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843173251432523,
+                "rms": 0.0016252201430408135,
+                "within_0_0005": 326229,
+                "within_1e_5": 326229,
+                "within_prior_0_006": 393033
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843172550201394,
+                "rms": 0.0016282502981821666,
+                "within_0_0005": 108740,
+                "within_1e_5": 108740,
+                "within_prior_0_006": 130984
+              }
+            },
+            "fraction": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.0062744948443244075,
+                "rms": 0.0017909951601887374,
+                "within_0_0005": 167937,
+                "within_1e_5": 167937,
+                "within_prior_0_006": 392910
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.0062744948443244075,
+                "rms": 0.00175796447725577,
+                "within_0_0005": 56528,
+                "within_1e_5": 56528,
+                "within_prior_0_006": 131000
+              }
+            },
+            "nearest": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843122295304816,
+                "rms": 0.002049002401368574,
+                "within_0_0005": 286784,
+                "within_1e_5": 286784,
+                "within_prior_0_006": 392910
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843122295304816,
+                "rms": 0.0020206531058350003,
+                "within_0_0005": 96488,
+                "within_1e_5": 96488,
+                "within_prior_0_006": 131000
+              }
+            },
+            "pillow": {
+              "calibration": {
+                "channels": 393216,
+                "max_error": 0.007843173251432523,
+                "rms": 0.0016252201430408135,
+                "within_0_0005": 326229,
+                "within_1e_5": 326229,
+                "within_prior_0_006": 393033
+              },
+              "validation": {
+                "channels": 131072,
+                "max_error": 0.007843172550201394,
+                "rms": 0.0016282502981821666,
+                "within_0_0005": 108740,
+                "within_1e_5": 108740,
+                "within_prior_0_006": 130984
+              }
+            }
+          },
+          "rgb": {
+            "floor_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.00940045917829857,
+                "rms": 0.003340268838081116,
+                "within_0_0005": 361536,
+                "within_1e_5": 35392,
+                "within_prior_0_006": 1092064
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.00940045917829857,
+                "rms": 0.003364097802212496,
+                "within_0_0005": 117280,
+                "within_1e_5": 12160,
+                "within_prior_0_006": 363104
+              }
+            },
+            "floor_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.010327344279975725,
+                "rms": 0.0029752136890430505,
+                "within_0_0005": 338080,
+                "within_1e_5": 32608,
+                "within_prior_0_006": 1108096
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.01018834688934156,
+                "rms": 0.00311571520653944,
+                "within_0_0005": 110784,
+                "within_1e_5": 11712,
+                "within_prior_0_006": 366528
+              }
+            },
+            "floor_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0031205674175233595,
+                "within_0_0005": 364416,
+                "within_1e_5": 34336,
+                "within_prior_0_006": 1095808
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.009089882944463779,
+                "rms": 0.00322442155846083,
+                "within_0_0005": 117600,
+                "within_1e_5": 12032,
+                "within_prior_0_006": 363680
+              }
+            },
+            "nearest_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0018899697476077073,
+                "within_0_0005": 420512,
+                "within_1e_5": 35040,
+                "within_prior_0_006": 1150304
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0020818250689155996,
+                "within_0_0005": 134048,
+                "within_1e_5": 11872,
+                "within_prior_0_006": 380160
+              }
+            },
+            "nearest_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.010549422790207097,
+                "rms": 0.0022154632231275295,
+                "within_0_0005": 360064,
+                "within_1e_5": 31680,
+                "within_prior_0_006": 1138560
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.01018834688934156,
+                "rms": 0.0022683838640744918,
+                "within_0_0005": 119712,
+                "within_1e_5": 11264,
+                "within_prior_0_006": 377216
+              }
+            },
+            "nearest_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.0125385063819492,
+                "rms": 0.0024514759669684747,
+                "within_0_0005": 356480,
+                "within_1e_5": 32320,
+                "within_prior_0_006": 1115616
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.011657108108917236,
+                "rms": 0.0024165914129323607,
+                "within_0_0005": 120864,
+                "within_1e_5": 11488,
+                "within_prior_0_006": 372768
+              }
+            },
+            "normalized_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.011316178523834375,
+                "rms": 0.00199382667317972,
+                "within_0_0005": 365056,
+                "within_1e_5": 47136,
+                "within_prior_0_006": 1163616
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.01068862419838712,
+                "rms": 0.0020793900218235915,
+                "within_0_0005": 120032,
+                "within_1e_5": 16544,
+                "within_prior_0_006": 385376
+              }
+            },
+            "pillow": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0014651455855450909,
+                "within_0_0005": 481792,
+                "within_1e_5": 36064,
+                "within_prior_0_006": 1159712
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0017131048459156923,
+                "within_0_0005": 152928,
+                "within_1e_5": 12064,
+                "within_prior_0_006": 383104
+              }
+            },
+            "replicate_floor": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0014651455855450909,
+                "within_0_0005": 481792,
+                "within_1e_5": 36064,
+                "within_prior_0_006": 1159712
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0017131048459156923,
+                "within_0_0005": 152928,
+                "within_1e_5": 12064,
+                "within_prior_0_006": 383104
+              }
+            },
+            "replicate_fraction": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.010327344279975725,
+                "rms": 0.0020326115998681098,
+                "within_0_0005": 415040,
+                "within_1e_5": 31424,
+                "within_prior_0_006": 1143296
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.01018834688934156,
+                "rms": 0.0020327785459743663,
+                "within_0_0005": 139136,
+                "within_1e_5": 11200,
+                "within_prior_0_006": 379840
+              }
+            },
+            "replicate_nearest": {
+              "calibration": {
+                "channels": 1179648,
+                "max_error": 0.009089882944463779,
+                "rms": 0.0023125285124620124,
+                "within_0_0005": 404320,
+                "within_1e_5": 32960,
+                "within_prior_0_006": 1115488
+              },
+              "validation": {
+                "channels": 393216,
+                "max_error": 0.009089882944463779,
+                "rms": 0.002206178619566556,
+                "within_0_0005": 137280,
+                "within_1e_5": 11520,
+                "within_prior_0_006": 374144
+              }
+            }
+          }
+        },
+        "pillow": {
+          "alpha": {
+            "channels": 524288,
+            "max_error": 0.007843173251432523,
+            "rms": 0.0016259782112290442,
+            "within_0_0005": 434969,
+            "within_1e_5": 434969,
+            "within_prior_0_006": 524017
+          },
+          "rgb": {
+            "channels": 1572864,
+            "max_error": 0.009089882944463779,
+            "rms": 0.001530905203926235,
+            "within_0_0005": 634720,
+            "within_1e_5": 48128,
+            "within_prior_0_006": 1542816
+          }
+        },
+        "pillow_endpoint": {
+          "alpha": {
+            "channels": 131072,
+            "max_error": 7.433049820093629e-8,
+            "rms": 3.7702395786273017e-8,
+            "within_0_0005": 131072,
+            "within_1e_5": 131072,
+            "within_prior_0_006": 131072
+          },
+          "rgb": {
+            "channels": 786432,
+            "max_error": 0.001194206977563228,
+            "rms": 0.0006504011700011022,
+            "within_0_0005": 368640,
+            "within_1e_5": 40960,
+            "within_prior_0_006": 786432
+          }
+        },
+        "samples": 524288
+      }
+    ],
+    "original_payload_exported": false,
+    "original_pixels_reclassified": false,
+    "prior_original_tolerance_unchanged": true,
+    "prior_source_run": 47407807521,
+    "production": false,
+    "source_free": true,
+    "status": "OBSERVED_AUTHORED_BC3_DECODE_CALIBRATION"
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

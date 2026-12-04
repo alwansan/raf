@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_BC3_CONTEXT_CALIBRATED_READBACK",
+  "prior_actual_run": 47409184841,
+  "prior_original_run": 47407807521,
+  "source_free_calibration_receipt": "clients/GT/sessions/20261129-top-material-engine-context/bc3-decode-calibration-actual-47409184841.json",
+  "context_editor_blob": "1c8c6e3f386513d59da4b4c73f0ab85c7d1c66cd",
+  "original_editor_blob": "30899fac0e13168487e0b8c787e419b51ad6d07e",
+  "audit_blob": "eb4fa4a46a64b2901ab7b0f16baf6458fbeea522",
+  "workflow_blob": "9c763b3658abd02dbd2efcd6f4e6447e58a65ead",
+  "planned_authored_contexts": 2,
+  "planned_calibration_channels": 8388608,
+  "planned_original_samples": 20124,
+  "planned_original_channels": 80496,
+  "context_validation_threshold": 0.00001,
+  "lookup_threshold": 0.0005,
+  "unchanged_prior_pillow_threshold": 0.006,
+  "scope": "Use independent authored A and B with full channel endpoint and selector key coverage in both UNorm and sRGB. B permutes block positions and color endpoint context and selectors; derive lookup from A only and require A duplicate-key and B consistency at 1e-5. Reauthenticate same source and run native upload/reload and GPU Load, private-only raw values and exact BC3 block/selector keys, compare all original channels at fixed 0.0005 and individually count prior Pillow residuals; no adaptive correction or threshold relaxation. Report previous gate separately and require reproduced counts and held-out context validity to explain all 11. No source data published, no original shader math/device/production.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
