@@ -8,7 +8,6 @@ No original resources needed for these synthetic controls.
 import re
 import unittest
 from tools.gt_rank2_b46_provider_export import audit as prior
-from tools.gt_shader_fanout import audit as fanout
 import yaml
 
 need=prior.old.need
@@ -27,13 +26,26 @@ def verify_format(desc,row):
     need(actual==wanted,"saved_graphics_format_mismatch")
     return wanted
 
+class NativeMetaLoader(yaml.SafeLoader):
+    """Typed YAML scalars with the existing no-alias/unique-key constraints."""
+    def compose_node(self,parent,index):
+        need(not self.check_event(yaml.AliasEvent),"native_meta_alias")
+        return super().compose_node(parent,index)
+    def construct_mapping(self,node,deep=False):
+        result={}
+        for k,v in node.value:
+            key=self.construct_object(k,deep=deep)
+            need(type(key) is str and key not in result,"native_meta_duplicate_key")
+            result[key]=self.construct_object(v,deep=deep)
+        return result
+
 def verify_main_id(meta,row):
     """Require an exact parsed native-importer primary object ID, not a text mention."""
     g=row.get("guid");fid=row.get("fileId")
     need(type(g) is str and re.fullmatch("[0-9a-f]{32}",g) is not None
          and type(fid) is int and fid==18700000,"source_native_identity")
     need(type(meta) is str and len(meta)<=1024*1024 and "\x00" not in meta,"native_meta_extent")
-    data=yaml.load(meta,Loader=fanout.UniqueLoader)
+    data=yaml.load(meta,Loader=NativeMetaLoader)
     need(type(data) is dict and data.get("guid")==g,"native_meta_guid")
     importer=data.get("NativeFormatImporter")
     need(type(importer) is dict and "TextureImporter" not in data,"native_meta_importer")
@@ -73,6 +85,9 @@ class Controls(unittest.TestCase):
             verify_main_id(self.meta()+"  mainObjectFileID: 18700000\n",self.row())
         with self.assertRaisesRegex(ValueError,"native_meta_importer"):
             verify_main_id(self.meta().replace("NativeFormatImporter","TextureImporter"),self.row())
+    def test_alias_rejected(self):
+        with self.assertRaisesRegex(ValueError,"native_meta_alias"):
+            verify_main_id(self.meta()+"  extra: &a [*a]\n",self.row())
     def test_guid_mismatch(self):
         with self.assertRaisesRegex(ValueError,"native_meta_guid"):
             verify_main_id(self.meta().replace(self.G,"a"*32),self.row())

@@ -26,6 +26,10 @@ public static class MipImportValidation
         public bool guardVerified,privateAssetsRemoved;
         public string persistPhase,persistException;
         public bool occupiedBeforePersist,occupiedBeforeRebind,tempAssetExists,tempMetaExists,tempSidecarExists;
+        public int samplerAfterSetMask,samplerAfterCreateMask,samplerAfterReserializeMask,samplerAfterReloadMask;
+        public int formatAfterSet,formatAfterReload;
+        public bool primaryIdMatches;
+        public bool oldGuidMapped,oldGuidLive,oldPathAbsent;
         public int importAttempts,importedArrays,guidMatches,fileIdMatches,dimensionMatches,mipCountMatches,
             nativeAttempts,nativeArrays,nativeByteExactMips,nativeByteExactBytes,importerArrayShapeMatches,importerGridMatches,
             savedArrays,reloadArrays,reloadGuidMatches,reloadFileIdMatches,reloadSamplerMatches,reloadByteExactMips,reloadByteExactBytes;
@@ -50,7 +54,39 @@ public static class MipImportValidation
     {
         return checked(Math.Max(1,((Math.Max(1,w>>m)+3)/4))*Math.Max(1,((Math.Max(1,h>>m)+3)/4))*16);
     }
-    static void Persist(Row row,Texture2DArray arr,byte[] raw,Result r)
+    // Seven independent equality bits: name, filter, aniso, U, V, W, bias.
+    static int SamplerMask(Texture2DArray obj,Row row)
+    {
+        int mask=0;
+        if(obj.name==row.name)mask|=1;
+        if((int)obj.filterMode==row.filter)mask|=2;
+        if(obj.anisoLevel==row.aniso)mask|=4;
+        if((int)obj.wrapModeU==row.wrapU)mask|=8;
+        if((int)obj.wrapModeV==row.wrapV)mask|=16;
+        if((int)obj.wrapModeW==row.wrapW)mask|=32;
+        if(obj.mipMapBias==row.bias)mask|=64;
+        return mask;
+    }
+    static bool IsLiveAsset(string rel,string guid)
+    {
+        if(string.IsNullOrEmpty(rel))return false;
+        // A stale GUIDToAssetPath mapping is not sufficient evidence of a live asset.
+        return AssetDatabase.AssetPathToGUID(rel,AssetPathToGUIDOptions.OnlyExistingAssets)==guid
+            || AssetDatabase.LoadMainAssetAtPath(rel)!=null
+            || File.Exists(Path.Combine(Path.GetDirectoryName(Application.dataPath),rel))
+            || File.Exists(Path.Combine(Path.GetDirectoryName(Application.dataPath),rel)+".meta");
+    }
+    static bool CanRebind(string guid,Result r,bool permitTombstone)
+    {
+        string old=AssetDatabase.GUIDToAssetPath(guid);
+        if(string.IsNullOrEmpty(old))return true;
+        r.oldGuidMapped=true;r.oldGuidLive=IsLiveAsset(old,guid);
+        string full=Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Application.dataPath),old));
+        string root=Path.GetFullPath(Application.dataPath)+Path.DirectorySeparatorChar;
+        r.oldPathAbsent=full.StartsWith(root,StringComparison.Ordinal)&&!File.Exists(full)&&!File.Exists(full+".meta")&&!Directory.Exists(full);
+        return permitTombstone&&r.oldPathAbsent&&!r.oldGuidLive;
+    }
+    static void Persist(Row row,Texture2DArray arr,byte[] raw,Result r,bool permitTombstone,bool restoreName)
     {
         string stem="a"+row.index;
         string rel="Assets/"+stem+".asset",path=Path.Combine(Application.dataPath,stem+".asset"),mp=path+".meta";
@@ -62,21 +98,26 @@ public static class MipImportValidation
             Need(!File.Exists(path)&&!File.Exists(mp)&&!File.Exists(temp)&&!File.Exists(tm));
             r.persistPhase="guid_before_create";
             r.occupiedBeforePersist=!string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(row.guid));
-            Need(!r.occupiedBeforePersist);
+            Need(CanRebind(row.guid,r,permitTombstone));
             r.persistPhase="sampler_setters";
             arr.name=row.name;
             arr.filterMode=(FilterMode)row.filter;arr.anisoLevel=row.aniso;
             arr.wrapModeU=(TextureWrapMode)row.wrapU;arr.wrapModeV=(TextureWrapMode)row.wrapV;arr.wrapModeW=(TextureWrapMode)row.wrapW;
             arr.mipMapBias=row.bias;
+            r.samplerAfterSetMask=SamplerMask(arr,row);r.formatAfterSet=(int)arr.graphicsFormat;
             EditorSettings.serializationMode=SerializationMode.ForceBinary;
             r.persistPhase="create_asset";
             AssetDatabase.CreateAsset(arr,tempRel);
+            r.samplerAfterCreateMask=SamplerMask(arr,row);
+            // Creation may normalize the name; test setting it again on the persistent object.
+            if(restoreName){arr.name=row.name;EditorUtility.SetDirty(arr);}
             r.persistPhase="save_assets";
             AssetDatabase.SaveAssets();
             r.persistPhase="force_reserialize";
             AssetDatabase.ForceReserializeAssets(new[]{tempRel},ForceReserializeAssetsOptions.ReserializeAssetsAndMetadata);
             r.persistPhase="save_reserialized";
             AssetDatabase.SaveAssets();
+            r.samplerAfterReserializeMask=SamplerMask(arr,row);
             r.persistPhase="native_file_extent";
             r.tempAssetExists=File.Exists(temp);r.tempMetaExists=File.Exists(tm);
             r.tempSidecarExists=File.Exists(temp+".resS")||File.Exists(temp+".resource");
@@ -84,6 +125,7 @@ public static class MipImportValidation
             Need(new FileInfo(temp).Length<=128L*1024*1024);
             r.persistPhase="native_meta_shape";
             string originalMeta=File.ReadAllText(tm);
+            r.primaryIdMatches=Regex.IsMatch(originalMeta,@"(?m)^  mainObjectFileID: 18700000\r?$");
             var rx=new Regex(@"(?m)^guid: [0-9a-f]{32}\r?$");
             Need(rx.Matches(originalMeta).Count==1&&Regex.IsMatch(originalMeta,@"(?m)^NativeFormatImporter:\s*$"));
             string newMeta=rx.Replace(originalMeta,"guid: "+row.guid,1);
@@ -95,7 +137,7 @@ public static class MipImportValidation
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             r.persistPhase="guid_before_rebind";
             r.occupiedBeforeRebind=!string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(row.guid));
-            Need(!r.occupiedBeforeRebind);
+            Need(CanRebind(row.guid,r,permitTombstone));
             r.persistPhase="install_binary_meta";
             AssetDatabase.DisallowAutoRefresh();
             try { File.Copy(scratch,path,false);File.WriteAllText(mp,newMeta,new System.Text.UTF8Encoding(false)); }
@@ -117,9 +159,8 @@ public static class MipImportValidation
             if(AssetDatabase.AssetPathToGUID(rel)==row.guid&&AssetDatabase.GUIDToAssetPath(row.guid)==rel)r.reloadGuidMatches++;
             string g;long id;
             if(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(loaded,out g,out id)&&g==row.guid&&id==row.fileId)r.reloadFileIdMatches++;
-            if(loaded.name==row.name&&(int)loaded.filterMode==row.filter&&loaded.anisoLevel==row.aniso
-                &&(int)loaded.wrapModeU==row.wrapU&&(int)loaded.wrapModeV==row.wrapV&&(int)loaded.wrapModeW==row.wrapW
-                &&loaded.mipMapBias==row.bias)r.reloadSamplerMatches++;
+            r.samplerAfterReloadMask=SamplerMask(loaded,row);r.formatAfterReload=(int)loaded.graphicsFormat;
+            if(r.samplerAfterReloadMask==127)r.reloadSamplerMatches++;
             r.persistPhase="reload_bytes";
             int cursor=0,exact=0,bytes=0;
             for(int layer=0;layer<row.depth;layer++)
@@ -150,7 +191,7 @@ public static class MipImportValidation
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         }
     }
-    static void Native(Row row,Result r)
+    static void Native(Row row,Result r,bool permitTombstone,bool restoreName)
     {
         r.nativeAttempts++;
         Texture2DArray arr=null;
@@ -189,7 +230,7 @@ public static class MipImportValidation
                     cursor+=n;
                 }
             r.nativeByteExactMips+=exact;r.nativeByteExactBytes+=bytes;
-            if(exact==row.depth*row.mips&&bytes==raw.Length){r.nativeArrays++;Persist(row,arr,raw,r);}
+            if(exact==row.depth*row.mips&&bytes==raw.Length){r.nativeArrays++;Persist(row,arr,raw,r,permitTombstone,restoreName);}
         }
         catch(Exception) { /* Native unsupported/error stays unverified. */ }
         finally { if(arr!=null&&!EditorUtility.IsPersistent(arr))UnityEngine.Object.DestroyImmediate(arr); }
@@ -224,7 +265,7 @@ public static class MipImportValidation
     }
     public static void Run()
     {
-        var report=new ProbeReport{unityVersion=Application.unityVersion,phase="guard",cases=new ProbeCase[4]};
+        var report=new ProbeReport{unityVersion=Application.unityVersion,phase="guard",cases=new ProbeCase[6]};
         try
         {
             report.runId=Arg("-gtMipRunId");
@@ -232,11 +273,12 @@ public static class MipImportValidation
             Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==report.runId);
             report.guardVerified=true;report.phase="synthetic_observations";
             Directory.CreateDirectory(Path.Combine(Priv,"saved"));
-            for(int i=0;i<4;i++)
+            for(int i=0;i<6;i++)
             {
-                bool prior=i>=2,empty=(i%2)==1;
+                bool prior=i>=2,empty=(i%2)==1,permitTombstone=i>=4,restoreName=i>=2;
+                string prefix=i<2?"fresh_":i<4?"strict_prior_":"checked_prior_";
                 var result=new Result{phase="synthetic",persistPhase="not_entered"};
-                var item=new ProbeCase{caseLabel=(prior?"prior_png_":"fresh_")+(empty?"empty_name":"named"),result=result};
+                var item=new ProbeCase{caseLabel=prefix+(empty?"empty_name":"named"),result=result};
                 report.cases[i]=item;
                 string guid=prior?FormerPngGuid(i):Guid.NewGuid().ToString("N");
                 item.priorImportObserved=prior;
@@ -245,7 +287,7 @@ public static class MipImportValidation
                 var raw=new byte[224];for(int j=0;j<raw.Length;j++)raw[j]=(byte)((j*17+i*31)&255);
                 string p=Path.Combine(Priv,"a"+i+".bc3");
                 File.WriteAllBytes(p,raw);row.rawBytes=raw.Length;row.rawSha=Hash(p);
-                Native(row,result);
+                Native(row,result,permitTombstone,restoreName);
             }
             report.cleanup=!Directory.GetFiles(Application.dataPath,"*.asset",SearchOption.AllDirectories).Any()&&
                 !Directory.GetFiles(Application.dataPath,"*.asset.meta",SearchOption.AllDirectories).Any()&&

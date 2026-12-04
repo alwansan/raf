@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_CHECKED_GUID_TOMBSTONE_AND_SAMPLER_FIELD_ISOLATION",
+  "prior_run": 47330372771,
+  "probe_blob": "1b02a7baa5f1872fe8340ea97b784ef05c36c1b7",
+  "format_blob": "9a87be4e85717679de111781307bee3f9d4b144f",
+  "source_free_format_previous_run": 47330372769,
+  "previous_controls": "33/34; exact primary ID positive control failed because BaseLoader returns scalar strings",
+  "format_fix": "typed SafeLoader with no aliases/duplicate or non-string keys, retains strict numeric primary ID and quoted scalar rejection; one extra alias negative",
+  "case_count": 6,
+  "scope": "Compare fresh GUID, prior PNG strict rejection, and prior PNG checked absent path / no live AssetDatabase object / OnlyExistingAssets GUID mapping absent. Never allow live asset collision. Test setting original name again after CreateAsset and mark dirty; seven independent sampler equality bit masks, pre/post graphics format, native primary ID observation. Actual source still untested; no production guard changed.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
