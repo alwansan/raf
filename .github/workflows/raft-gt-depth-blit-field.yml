@@ -78,6 +78,18 @@ jobs:
             else
               echo 'GT_DEPTH_BLIT_FIELD_COMPILE_OTHER_OR_UNCLASSIFIED'
             fi
+            # Only the authored scanner exists at this stage. Emit bounded
+            # compiler error codes and authored source positions, never private logs.
+            python3 - "$RUNNER_TEMP/depth-blit-field-build.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          raw=Path(sys.argv[1]).read_text(errors='replace')
+          rows=sorted(set(re.findall(r'Program\.cs\((\d+),(\d+)\): error (CS\d{4})\b',raw)))
+          for line,col,code in rows[:16]:
+              print(f'GT_DEPTH_BLIT_FIELD_COMPILER_DIAGNOSTIC {code} {line}:{col}')
+          if not rows:
+              print('GT_DEPTH_BLIT_FIELD_COMPILER_NO_AUTHORED_POSITION')
+          PY
             echo 'GT_DEPTH_BLIT_FIELD_COMPILE_INCONCLUSIVE'
             exit 2
           }
