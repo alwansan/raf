@@ -76,3 +76,8 @@ GT [47241819299](https://github.com/alwansan/raf/actions/runs/47241819299) أث�
 ## نجاح Mip الأصلي وResources — 4 ديسمبر 2026
 
 [مراجعة حدود الدليل والرسم](WM01_NATIVE_MIP_DRAW_REVIEW_AR.md): WM01 [47242984990](https://github.com/alwansan/raf/actions/runs/47242984990) PASS 12/12 أصل native و134/134 mip و6524 نقطة ضمن tolerance 3/255، لا إعادة ربط بالمادة. GT [47244581867](https://github.com/alwansan/raf/actions/runs/47244581867) PASS 7 imports/10 kernels/5 source+export Resources joins في Editor مع 2 path-only؛ لا تنفيذ أصلي. D single draw [47245455498](https://github.com/alwansan/raf/actions/runs/47245455498) جارٍ؛ لا تجمع native mip proof مع PNG draw باعتبارهما إثبات ربط أو إصلاح. أوصيت بمقارنة SubMeshDescriptor داخل Editor بعد الاستيراد، ومعاملة native binding منفصلة بعد نتائج الرسم. [إيصال السجلات](qa/evidence/original_restore_mip_resource_47242984990_47244581867.json). لا مرشح لعبة مؤهل، لا تكرار اختبارات Cache ولا تغيير فروع المنتجين.
+
+
+## فشل تركيب Script Lineage في GT — 4 ديسمبر 2026
+
+[مراجعة السبب والتصحيح المقترح](GT_SCRIPT_LINEAGE_COMPOSITION_REVIEW_AR.md): [47247235477](https://github.com/alwansan/raf/actions/runs/47247235477) توقف قبل التصدير لأن wrapper يعدل W1 قبل حارس البصمة داخل add_mesh_lineage. ليس drift مثبتاً في W1 الأصلي. الفحص النصي المستقل يؤيد تركيب Mesh من الأصل المثبت ثم Compute ثم Script محصوراً في Capture الرئيسية؛ inverse دقيق، Mesh دون تغيير. لا يكفي تبديل ترتيب الدوال القديمة لأن helper يطلب بصمة الأصل وanchor واحداً بينما Mesh يضيف حلقة ثانية. لا repin ولا تعطيل حارس؛ اختبار wrapper الفعلي قبل التصدير. WM01 single draw ومراجعة تبعيات multi جاريان؛ لا مرشح تشغيل جديد أو تعديل فروع المنتجين.
