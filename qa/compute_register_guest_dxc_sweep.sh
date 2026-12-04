@@ -165,10 +165,22 @@ expected=$(sha256sum "$tmp/mec-generation" | cut -d ' ' -f1)
 actual=$(adb shell sha256sum "$remote" | tr -d '\r' | cut -d ' ' -f1)
 printf 'host=%s\nguest=%s\n' "$expected" "$actual" | tee evidence/mec-generation-executable.txt
 [[ "$expected" == "$actual" ]]
-timeout -k 5s 120s adb shell "$remote" 2>&1 | tr -d '\r' | tee evidence/mec-generation-runtime.txt
+for cap in baseline 32 33 40 44 48 64 128; do
+  if [[ "$cap" == baseline ]]; then dest=evidence/baseline; else dest="evidence/cap-$cap"; fi
+  mkdir -p "$dest"
+  phase="guest-$cap"
+  rc=0
+  timeout -k 3s 45s adb shell "DXCSWEEP_CAPACITY=$cap $remote" 2>&1 | tr -d '\r' | tee "$dest/mec-generation-runtime.txt" || rc=$?
+  echo "$rc" | tee "$dest/exit.txt"
+  echo "DXCSWEEP_PROCESS capacity=$cap exit=$rc"
+  if [[ "$cap" == baseline ]]; then
+    [[ "$rc" == 0 ]]
+    python3 -B qa/compute_register_guest_dxc_cache.py runtime "$dest" "$mode"
+  fi
+done
 adb shell rm -f "$remote"
 phase=validation
 python3 -B qa/compute_register_guest_dxc_sweep.py runtime evidence "$mode"
-sha256sum qa/compute_register_guest_dxc_sweep.{py,sh} qa/compute_register_guest_dxc_cache.py qa/compute_register_guest_dxc_generation.py "$tmp/dxc-sweep.c" "$tmp/compute_entry_spirv.h" "$tmp/mec-generation" evidence/*.spv evidence/mec-generation-runtime.txt evidence/dxc-cache-sweep.json evidence/dxc-cache-policy.json | tee evidence/dxc-sweep-sha256.txt
+sha256sum qa/compute_register_guest_dxc_sweep.{py,sh} qa/compute_register_guest_dxc_cache.py qa/compute_register_guest_dxc_generation.py "$tmp/dxc-sweep.c" "$tmp/compute_entry_spirv.h" "$tmp/mec-generation" evidence/*.spv evidence/baseline/mec-generation-runtime.txt evidence/cap-*/mec-generation-runtime.txt evidence/dxc-cache-sweep.json | tee evidence/dxc-sweep-sha256.txt
 echo "DXCSWEEP_JOB_PASS host=x86_64 guest=x86_64 backend=$mode admission=false game=false phone=false"
 phase=passed

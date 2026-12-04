@@ -1,0 +1,51 @@
+{
+  "run": 47233927609,
+  "commit": "95a28908147a63e6e3eb053dc6d281756ebad395",
+  "conclusion": "failure",
+  "scope": "authored cache capacity census timed out before first sample",
+  "jobs": {
+    "lavapipe": 144707909533,
+    "swiftshader": 144707910342
+  },
+  "artifacts": [
+    {
+      "id": 15788590848,
+      "size": 30314,
+      "sha256": "507b5396b1922b786f0c93b5f512e961e352856b23509e1ff637d408b4a3b0b2"
+    },
+    {
+      "id": 15788931077,
+      "size": 29924,
+      "sha256": "aa29cbd2f26ae55656531ebb87446d69c4ef41327f89d6767ed5dba8496745c6"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_host_guest_elf_sha256": "1cd50e13c4c27ad7846e9d0095f0584beb1b5f5493e9416ea7f9173ffeeaa0af",
+  "actual_baseline_exports": [
+    {
+      "backend": "lavapipe",
+      "requested": 32,
+      "returned": 20,
+      "raw": "2000000001000000050001000000000032362e32"
+    },
+    {
+      "backend": "swiftshader",
+      "requested": 32,
+      "returned": 32,
+      "raw": "2000000001000000e01a0000dec0000053776966745368616465725555494400"
+    }
+  ],
+  "both": {
+    "guest_exit": 124,
+    "timeout_seconds": 120,
+    "completed_sweep_samples": 0,
+    "completed_dispatches": 0
+  },
+  "first_configured_capacity": 0,
+  "first_call_entered_logged": false,
+  "precise_stall_cause": "unconfirmed",
+  "smoke": 47233927623,
+  "two_pass": 47233927603,
+  "game": false,
+  "admission": false
+}
