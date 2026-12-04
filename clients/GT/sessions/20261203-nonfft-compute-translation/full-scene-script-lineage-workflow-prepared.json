@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_NONFFT_SCRIPT_LINEAGE_CENSUS",
+  "base_head": "09aad8c4de372a8debc0106a64213f515a7f8a14",
+  "prior_structural_run": 47241819299,
+  "prior_editor_run": 47244581867,
+  "workflow": ".github/workflows/raft-gt-full-nonfft-script-lineage.yml",
+  "workflow_blob": "830e2e7b3ab3522987f594211904409a291aa9e1",
+  "adapter_blob": "343eb24ee92c2f7990810e4d3cf66afdbc89fbee",
+  "planned_unique_pins": 55,
+  "planned_test_invocations": 74,
+  "planned_scene_references": 9,
+  "scope": "Fresh authenticated full export with opt-in class115 trace in disposable pinned exporter; exact structural replay of nine class114 references; match script tuple GUID/signed localID/type across all captured classes. Independent source owner/pathID class115 and typed metadata verification against pinned ZIP2 manifest; record missing/ambiguous partitions rather than guessing. No declared managed field type, receiver binding, runtime, dispatch, production or XAPK.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
