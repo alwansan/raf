@@ -1088,9 +1088,11 @@ internal static class Program
         Check(BlitShape(Instruction.Create(OpCodes.Call,blit))==1);
         var directFieldIdentity=ExactMaterialField(mf,m);
         Check(directFieldIdentity.Kind==1&&directFieldIdentity.Field==mf);
-        var syntheticReference=new FieldReference(mf.Name,mf.FieldType,mf.DeclaringType);
-        Check(ExactMaterialField(syntheticReference,m).Kind==2&&ExactMaterialField(syntheticReference,m).Field==mf);
-        var missingField=new FieldReference("MissingSynthetic",mf.FieldType,mf.DeclaringType);
+        var plainOwner=new TypeDefinition("Synthetic","PlainFieldOwner",TypeAttributes.Public|TypeAttributes.Class,m.TypeSystem.Object);m.Types.Add(plainOwner);
+        var plainField=new FieldDefinition("PlainMaterial",FieldAttributes.Static|FieldAttributes.Public,mat);plainOwner.Fields.Add(plainField);
+        var syntheticReference=new FieldReference(plainField.Name,plainField.FieldType,plainOwner);
+        Check(ExactMaterialField(syntheticReference,m).Kind==2&&ExactMaterialField(syntheticReference,m).Field==plainField);
+        var missingField=new FieldReference("MissingSynthetic",plainField.FieldType,plainOwner);
         Check(ExactMaterialField(missingField,m).Kind==0);
         var externalOwner=new TypeReference(mf.DeclaringType.Namespace,mf.DeclaringType.Name,m,scope);
         Check(ExactMaterialField(new FieldReference(mf.Name,mf.FieldType,externalOwner),m).Kind==0);
