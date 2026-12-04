@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_B46_NEW_PROVIDER_PART_CAPTURE",
+  "actual_run": 47308882086,
+  "actual_job": 144958810346,
+  "actual_head": "b09a4dfaa2e5041d3e30f1096d6d3f8baa7fbb0b",
+  "artifact_id": 15828600631,
+  "artifact_digest": "sha256:7cb291a7a950d27cd97253a7af0ab3e6168f979ca96bbdd070d612cc0bed9818",
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "controls_passed": 36,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "all_selected_payloads_decoded": true,
+    "asset_install_performed": false,
+    "authenticated_payloads": 32,
+    "authenticated_providers": 1,
+    "baseline": {
+      "missing_distinct_guids": 287,
+      "missing_distinct_typed_targets": 287,
+      "missing_material_files": 172,
+      "missing_outside_selected_slots": 563,
+      "missing_selected_slots": 0,
+      "missing_slots": 563
+    },
+    "decoded_bc_chains": 32,
+    "decoded_consumer_slots": 150,
+    "decoded_mip_levels": 343,
+    "device": false,
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "missing_multiset_unchanged": true,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "provider_bytes_hashed": 388054288,
+    "provider_groups": 1,
+    "provider_mapping": [
+      {
+        "eligible_slots": 559,
+        "eligible_targets": 283,
+        "provider_bytes": 388054288,
+        "slots": 559,
+        "targets": 283
+      }
+    ],
+    "reconstructed_provider_written": false,
+    "same_export_trace_verified": true,
+    "selected_payload_bytes": 19049584,
+    "selected_provider_bytes": 388054288,
+    "selected_provider_checkout_removed": true,
+    "selected_slots": 150,
+    "selected_targets": 32,
+    "slot_categories": {
+      "decode_pixel_budget": 0,
+      "eligible": 559,
+      "provider_outside_budget": 0
+    },
+    "source_owners_rehashed": 2,
+    "source_unchanged": true,
+    "status": "OBSERVED_B46_NEW_PROVIDER_PART_CAPTURE",
+    "target_categories": {
+      "decode_pixel_budget": 0,
+      "eligible": 283,
+      "provider_outside_budget": 0
+    }
+  },
+  "interpretation": "All 283 exact original Texture2D targets /559 source-linked slots derive from one eligible 388054288-byte provider. Top and all lower BC mip levels decoded for first selected 32 targets /150 slots. 343 levels, 19049584 captured bytes. Source/missing-set unchanged. Private bytes were removed; no assets installed, no B46 admission. Remaining 251 class28 targets/409 slots, plus 4 other-class targets/slots.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
