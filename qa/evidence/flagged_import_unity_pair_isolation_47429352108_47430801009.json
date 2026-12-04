@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_AUTHORED_FLAGGED_MESH_IMPORT_AND_ORIGINAL_PAIR_UNITY_ISOLATION_AUDIT",
+  "scope": "qa/android-emulator; official producer receipt and source audit, authored JS model tests; no new lab GPU or original data acquisition",
+  "sources": [
+    {
+      "run": 47429352108,
+      "job": 145378235142,
+      "head": "423e8a3122321f4ecf504dfbfebdebc7dd5d8cbb",
+      "artifact": {
+        "id": 15893275916,
+        "digest": "sha256:f60ef3385b0f94156e642664effcc17436f5b392ae00a071df7166671953b80c",
+        "size": 510
+      },
+      "tests": 3,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47430801009,
+      "job": 145383263977,
+      "head": "f9a35baa502b880e113accc3254c7b4c1e898346",
+      "artifact": {
+        "id": 15892493964,
+        "digest": "sha256:f4de54c24ce5fb7e3e1c90e12de9ae3fa2a23bcffe9cc6c9f878b73988879251",
+        "size": 3336
+      },
+      "tests": 94,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_digest": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "423e8a3122321f4ecf504dfbfebdebc7dd5d8cbb",
+      "path": "tools/gt_full_b46_native_arrays/FlaggedMeshImportProbe.cs",
+      "blob": "f8c8d667d172eecffaaeb120238d882b7b30d9dc"
+    },
+    {
+      "ref": "423e8a3122321f4ecf504dfbfebdebc7dd5d8cbb",
+      "path": "tools/gt_full_b46_native_arrays/flagged_mesh_import_audit.py",
+      "blob": "6483e62c0a992b2ff6cdcee69b22d8dd9d10d70f"
+    },
+    {
+      "ref": "423e8a3122321f4ecf504dfbfebdebc7dd5d8cbb",
+      "path": ".github/workflows/raft-gt-flagged-mesh-unity-import.yml",
+      "blob": "8e5b256a40023544bf209a77c27d89eedbfb8e3b"
+    },
+    {
+      "ref": "f9a35baa502b880e113accc3254c7b4c1e898346",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_diagnostics.py",
+      "blob": "1c78b53cab0e5b1d737d900c6c82f99f114dc4c8"
+    },
+    {
+      "ref": "f9a35baa502b880e113accc3254c7b4c1e898346",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_sample.py",
+      "blob": "ad498ce66c9921e7bbea3cafc242fbc6bd0c8da2"
+    },
+    {
+      "ref": "071da6e49dbd42584134502b476f6a30466da3f6",
+      "path": "clients/WHITE_MESH/actual-47430801009.json",
+      "blob": "088b8952dd40fc7f583647f5b37134f3cc6537cc"
+    },
+    {
+      "ref": "071da6e49dbd42584134502b476f6a30466da3f6",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_detail.py",
+      "blob": "0a297fe309a1d1d1040f62e04de88800f24c2e44"
+    }
+  ],
+  "gt": {
+    "observation": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_authored_imports_exact": true,
+      "baseline_count": 4,
+      "by_dimension": [
+        {
+          "counts": {
+            "exact": 15
+          },
+          "dimension": 1
+        },
+        {
+          "counts": {
+            "exact": 15
+          },
+          "dimension": 2
+        },
+        {
+          "counts": {
+            "exact": 15
+          },
+          "dimension": 3
+        },
+        {
+          "counts": {
+            "exact": 15
+          },
+          "dimension": 4
+        }
+      ],
+      "child_success": true,
+      "classified_rows": 60,
+      "compiler_error_counts": {},
+      "counts": {
+        "exact": 60
+      },
+      "device": false,
+      "original_flag_semantics_verified": false,
+      "original_mesh_import_verified": false,
+      "production": false,
+      "result_present": true,
+      "source_free": true,
+      "status": "OBSERVED_AUTHORED_FLAGGED_MESH_IMPORT_MATRIX",
+      "wrapper_entered": true
+    },
+    "interpretation": "Actual source-free Unity 2021.3.45f2 Vulkan Editor native Mesh YAML import: all60 flag combinations (low dimension1–4, upper nibble1–15) exact, 4 unflagged baselines. Authored Float32 UV0 only, vertex count3, one stream, position+UV0, UInt16 triangle. Input file text unchanged after import; public API UV dimension/format/offset/stride and CPU-accessible MeshData vertex/index bytes exact. Not GPU readback, raster, original mesh import, semantics of higher bits across other channel/format contexts or production. No proof which original flag means what. Next private original native serialized/imported mesh representative for each of3 raw signatures; preserve original bytes and identity, actual attribute checks and GPU witness."
+  },
+  "wm": {
+    "observation": {
+      "XAPK": false,
+      "editor_exit_zero": false,
+      "editor_imported": true,
+      "editor_phase": "other",
+      "editor_property_count": 27,
+      "editor_shader_has_error": true,
+      "editor_vulkan_only": true,
+      "engine_routes_verified": false,
+      "full_compiler_diagnostics": {
+        "candidate_file_line_pass_counts": {
+          "unmapped": 1
+        },
+        "compiler_errors": 1,
+        "error_category_counts": {
+          "expected": 1,
+          "invalid": 1
+        },
+        "error_rows_truncated": false
+      },
+      "full_original_shader_recovered": false,
+      "full_sample_bundle_built": false,
+      "full_sample_compile_failed": true,
+      "game_runtime": false,
+      "isolation_bundles_built": 5,
+      "isolation_compiler_failures": 2,
+      "isolation_interstage_compatible": 5,
+      "isolation_measurement_complete": true,
+      "isolation_per_pass": [
+        {
+          "bundle_built": true,
+          "candidate_file_line_pass_counts": {},
+          "compiler_errors": 0,
+          "error_category_counts": {},
+          "error_rows_truncated": false,
+          "fragment_inputs_exact": true,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "imported": true,
+          "interstage_compatible": true,
+          "ordinal": 0,
+          "property_count": 27,
+          "shader_error": false,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": true,
+          "vertex_resource_names_types_exact": true
+        },
+        {
+          "bundle_built": true,
+          "candidate_file_line_pass_counts": {},
+          "compiler_errors": 0,
+          "error_category_counts": {},
+          "error_rows_truncated": false,
+          "fragment_inputs_exact": true,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "imported": true,
+          "interstage_compatible": true,
+          "ordinal": 1,
+          "property_count": 27,
+          "shader_error": false,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": true,
+          "vertex_resource_names_types_exact": true
+        },
+        {
+          "bundle_built": false,
+          "candidate_file_line_pass_counts": {
+            "unmapped": 1
+          },
+          "compiler_errors": 1,
+          "compiler_failure_observed": true,
+          "error_category_counts": {
+            "expected": 1,
+            "invalid": 1
+          },
+          "error_rows_truncated": false,
+          "imported": true,
+          "ordinal": 2,
+          "property_count": 27,
+          "shader_error": true
+        },
+        {
+          "bundle_built": true,
+          "candidate_file_line_pass_counts": {},
+          "compiler_errors": 0,
+          "error_category_counts": {},
+          "error_rows_truncated": false,
+          "fragment_inputs_exact": true,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "imported": true,
+          "interstage_compatible": true,
+          "ordinal": 3,
+          "property_count": 27,
+          "shader_error": false,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": true,
+          "vertex_resource_names_types_exact": true
+        },
+        {
+          "bundle_built": true,
+          "candidate_file_line_pass_counts": {},
+          "compiler_errors": 0,
+          "error_category_counts": {},
+          "error_rows_truncated": false,
+          "fragment_inputs_exact": true,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "imported": true,
+          "interstage_compatible": true,
+          "ordinal": 4,
+          "property_count": 27,
+          "shader_error": false,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": true,
+          "vertex_resource_names_types_exact": true
+        },
+        {
+          "bundle_built": true,
+          "candidate_file_line_pass_counts": {},
+          "compiler_errors": 0,
+          "error_category_counts": {},
+          "error_rows_truncated": false,
+          "fragment_inputs_exact": true,
+          "fragment_modules": 1,
+          "fragment_outputs_exact": true,
+          "fragment_resource_names_types_exact": false,
+          "imported": true,
+          "interstage_compatible": true,
+          "ordinal": 5,
+          "property_count": 27,
+          "shader_error": false,
+          "vertex_inputs_exact": true,
+          "vertex_modules": 1,
+          "vertex_outputs_exact": true,
+          "vertex_resource_names_types_exact": true
+        },
+        {
+          "bundle_built": false,
+          "candidate_file_line_pass_counts": {
+            "unmapped": 1
+          },
+          "compiler_errors": 1,
+          "compiler_failure_observed": true,
+          "error_category_counts": {
+            "expected": 1,
+            "invalid": 1
+          },
+          "error_rows_truncated": false,
+          "imported": true,
+          "ordinal": 6,
+          "property_count": 27,
+          "shader_error": true
+        }
+      ],
+      "isolation_production_authorized": false,
+      "isolation_required": true,
+      "original_pairs_requested": 7,
+      "original_payload_exported": false,
+      "sample_only": true,
+      "status": "OBSERVED_WM01_ADDITIONAL_SHADER_UNITY_FAILURE_ISOLATION"
+    },
+    "source_stage": {
+      "source_owners_rehashed": true,
+      "original_pairs": 7,
+      "offline_exact_pairs": 7
+    },
+    "interpretation": "Actual Unity Android Vulkan source-derived seven original pair sample (one per source pass, not verified runtime-selected routes). Full combined build fails; isolated lanes0,1,3,4,5 build, each decodes one distinct VS+FS, all IO location/type maps exact and compatible, VS resource name/type multiset exact, FS multiset mismatch all five. Lanes2/6 fail with one error each, broad invalid/expected categories, no mapped candidate source line; do not guess compiler cause. No full sample candidate, strict state/fog parity or rendering. Next compiler/resource-detail run47432370085 in progress at last check; raw data private. Resource spelling projection may explain some discrepancy but cannot prove binding equivalence; require exact type/array/identity and actual binding."
+  },
+  "authored_controls": {
+    "method": "Independent JS mirror of scoped YAML replacement, using authored synthetic five-row channel tables, LF/CRLF, trailing whitespace, dimensions1–4 and flags1–15; compare entire expected text. Separate illustrative resource multiset/prefix example; no claim actual Unity drift caused by spelling.",
+    "patch_cases": 240,
+    "patch_matches": 240,
+    "negative_cases": 3,
+    "negative_rejected": 3,
+    "resource_prefix_hypothesis": {
+      "exact": false,
+      "kind_type_array_exact": true,
+      "normalized_exact": true
+    }
+  },
+  "checks": {
+    "gt_actual_matrix": true,
+    "gt_actual_editor": true,
+    "gt_dimension_scope": true,
+    "gt_patch_model": true,
+    "gt_no_runtime": true,
+    "gt_classifier_contract": true,
+    "wm_receipt": true,
+    "wm_actual_stage": true,
+    "wm_full_failed": true,
+    "wm_good": true,
+    "wm_bad": true,
+    "wm_population": true,
+    "wm_module_contract": true,
+    "wm_resource_discriminator": true,
+    "wm_no_admission": true
+  },
+  "checks_passed": 23,
+  "checks_total": 23,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
