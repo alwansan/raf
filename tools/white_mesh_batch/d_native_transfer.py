@@ -11,10 +11,21 @@ from tools.white_mesh_batch import d_native_transfer_contract as tx
 d=binding.d;old=d.old;bundle=d.bundle;probe=d.probe;need=d.need
 PRE="PREPARED_WM01_D_NATIVE_TRANSFER"
 PASS="OBSERVED_WM01_D_NATIVE_TRANSFER_ABA"
-SAFE=set(binding.SAFE)|{"native_transfer_scope","native_transfer_run","native_transfer_preimage","native_transfer_editor_capture","native_transfer_stage_inventory","native_transfer_fanout","native_transfer_disk","native_transfer_admission","transfer_original_snapshot","transfer_meta_namespace","transfer_population","transfer_guid_shape","transfer_guid_collision","transfer_folder_commitment","transfer_png_target","transfer_native_commitment","transfer_native_meta","transfer_native_type","transfer_addition_scope","transfer_shader_identity","transfer_change_scope","transfer_change_commitment","transfer_material_delta","transfer_material_pointer","transfer_material_document","transfer_slot_population","transfer_selected_missing","transfer_missing_guid_collision","transfer_preexisting_guid_token","transfer_inventory_drift","transfer_missing_multiset","transfer_exact_rollback"}
+SAFE=set(binding.SAFE)|{"native_transfer_binding_history","native_transfer_scope","native_transfer_run","native_transfer_preimage","native_transfer_editor_capture","native_transfer_stage_inventory","native_transfer_fanout","native_transfer_disk","native_transfer_admission","transfer_original_snapshot","transfer_meta_namespace","transfer_population","transfer_guid_shape","transfer_guid_collision","transfer_folder_commitment","transfer_png_target","transfer_native_commitment","transfer_native_meta","transfer_native_type","transfer_addition_scope","transfer_shader_identity","transfer_change_scope","transfer_change_commitment","transfer_material_delta","transfer_material_pointer","transfer_material_document","transfer_slot_population","transfer_selected_missing","transfer_missing_guid_collision","transfer_preexisting_guid_token","transfer_inventory_drift","transfer_missing_multiset","transfer_exact_rollback"}
+
+def history():
+    h=old.load(Path("clients/WHITE_MESH/actual-47253455401.json"));r=h["binding_verify"];s=h["binding_stage"];v=h["D_verify"]
+    need(h["run"]==47253455401 and h["job"]==144774745506 and h["head"]=="4c2fa048447b5d5d8be3d0860e2cf13d94034a6a" and h["conclusion"]=="success"
+         and s["status"]==binding.PRE and s["planned_slot_counts"]=={"changed":29,"nonnull":29,"null":16} and s["completed_materials"]==5 and s["source_raw_bytes"]==17476520 and s["source_mip_levels"]==134
+         and r["status"]==binding.PASS and r["native_material_rebinding_verified"] and r["same_run_D_Android_shader_gate"] and r["native_source_targets"]==12 and r["source_mip_levels"]==134
+         and r["native_gpu_points"]==6524 and r["calibration_points"]==170 and r["native_gpu_mismatch_channels"]==r["calibration_mismatch_channels"]==0
+         and set(r["phase_observations"])=={"a","b","restored"} and all(x=={"accepted":5,"observed":5,"runtime_pointer_exact":29,"saved_pointer_exact":45,"saved_uv_exact":45} for x in r["phase_observations"].values())
+         and r["rollback_files_exact"] and r["native_clones_removed"] and r["original_pngs_preserved"] and v["same_run_distinct_android_bundle_admission_verified"]
+         and v["D_exact_shader_marker_delta"]=={"material_documents":5,"other_slots":0,"prefab_slots":0,"renderer_objects":1187,"renderer_slots":1187,"scene_slots":1187}
+         and r["original_game_runtime_verified"] is False,"native_transfer_binding_history")
 
 def stage(a,out):
-    binding.stage(a,out)
+    history();binding.stage(a,out)
     need(out["status"]==binding.PRE,"native_transfer_admission")
     out["phase"]="native_transfer_snapshot"
     cfg=old.load(a.private/"input.json");p=old.load(a.plan_private/"d-plan.json")
@@ -64,7 +75,7 @@ def payloads(a,cfg,r):
     return natives,fb,r["transfer_folder_meta_sha"]
 
 def verify(a,out):
-    out["phase"]="native_transfer_binding_admission";binding_result={}
+    history();out["phase"]="native_transfer_binding_admission";binding_result={}
     binding.verify(a,binding_result)
     out["binding_observation"]=binding_result
     need(binding_result["status"]==binding.PASS and binding_result["same_run_D_Android_shader_gate"] and binding_result["native_material_rebinding_verified"] and binding_result["native_source_targets"]==12 and binding_result["source_mip_levels"]==134,"native_transfer_admission")

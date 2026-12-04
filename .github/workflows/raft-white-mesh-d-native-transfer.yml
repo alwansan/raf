@@ -1,6 +1,10 @@
 name: WHITE MESH WM01 D actual private native transfer ABA
 on:
   workflow_dispatch:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-d-native-transfer.yml
 permissions:
   contents: read
 concurrency:

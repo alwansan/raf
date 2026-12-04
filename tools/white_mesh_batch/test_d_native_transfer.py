@@ -4,6 +4,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from tools.white_mesh_batch import d_native_transfer as m
 class Capture(unittest.TestCase):
+    def test_prior_actual_binding(self):
+        m.history()
     def test_commitment_and_no_extra_files(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)/"transfer-native";root.mkdir();fb=b"authored folder";(root/"folder.meta").write_bytes(fb)

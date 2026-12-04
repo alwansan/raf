@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "run": 47253455401,
+  "job": 144774745506,
+  "head": "4c2fa048447b5d5d8be3d0860e2cf13d94034a6a",
+  "conclusion": "success",
+  "evidence": "official job aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15805885285,
+    "bytes": 9924,
+    "digest": "sha256:fbbcfce15586e5437d55ed34b76776faff3169c5ca73c011f9ca61990a42ebe5"
+  },
+  "selection_controls_passed": 87,
+  "D_verify": {
+    "D_all_selected_ordered_renderer_material_edges_exact": true,
+    "D_all_texture_top_semantics_exact": true,
+    "D_exact_shader_marker_delta": {
+      "material_documents": 5,
+      "other_slots": 0,
+      "prefab_slots": 0,
+      "renderer_objects": 1187,
+      "renderer_slots": 1187,
+      "scene_slots": 1187
+    },
+    "D_five_original_material_shader_links_exact": true,
+    "D_full_asset_and_fanout_rollback_exact": true,
+    "D_same_shader_material_slot_closure_counts": {
+      "all_saved_slot_links_and_uv_typed": 5
+    },
+    "D_selected_graph_counts": {
+      "source_export_active_graph_exact": 5
+    },
+    "D_selected_multi_material_graphs": 1,
+    "D_source_top_pixel_observations": {
+      "RAW_MATCH": 6,
+      "SOURCE_DECLARED_UNPACK_MATCH": 6
+    },
+    "XAPK": false,
+    "android_device": false,
+    "guard_relaxed": false,
+    "new_batch_renderer_draw_verified": false,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_installed_in_production": false,
+    "phase": "complete",
+    "production": false,
+    "same_run_distinct_android_bundle_admission_verified": true,
+    "status": "OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA"
+  },
+  "binding_stage": {
+    "XAPK": false,
+    "android_device": false,
+    "binding_selected_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 6,
+      "uniquely_traced_keys": 6
+    },
+    "binding_texture_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 12,
+      "uniquely_traced_keys": 12
+    },
+    "completed_materials": 5,
+    "exact_material_pointer_only_delta": true,
+    "material_ordinal": 4,
+    "native_material_rebinding_verified": false,
+    "original_export_bytes_unchanged": true,
+    "original_export_unchanged": true,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_pngs_retained": true,
+    "phase": "complete",
+    "planned_materials": 5,
+    "planned_native_clones": 12,
+    "planned_nonnull_edges": 29,
+    "planned_null_edges": 16,
+    "planned_slot_counts": {
+      "changed": 29,
+      "nonnull": 29,
+      "null": 16
+    },
+    "production": false,
+    "source_chain_extent_exact": true,
+    "source_format_counts": {
+      "10": 5,
+      "12": 7
+    },
+    "source_mip_levels": 134,
+    "source_raw_bytes": 17476520,
+    "source_route_counts": {
+      "bc1_color": 5,
+      "bc3_color": 1,
+      "bc3_normal": 6
+    },
+    "source_sampler_descriptors_exact": true,
+    "source_stream_providers": 4,
+    "source_texture_targets": 12,
+    "status": "PREPARED_WM01_D_NATIVE_BINDING"
+  },
+  "binding_verify": {
+    "XAPK": false,
+    "android_device": false,
+    "calibration_mismatch_channels": 0,
+    "calibration_points": 170,
+    "editor_failure_category": null,
+    "editor_guard_present": true,
+    "editor_guard_run_matches": true,
+    "editor_phase": "complete",
+    "editor_receipt_present": true,
+    "input_present": true,
+    "native_clones_removed": true,
+    "native_gpu_mismatch_channels": 0,
+    "native_gpu_points": 6524,
+    "native_material_rebinding_verified": true,
+    "native_observed": 12,
+    "native_source_targets": 12,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_pngs_preserved": true,
+    "phase": "complete",
+    "phase_observations": {
+      "a": {
+        "accepted": 5,
+        "observed": 5,
+        "runtime_pointer_exact": 29,
+        "saved_pointer_exact": 45,
+        "saved_uv_exact": 45
+      },
+      "b": {
+        "accepted": 5,
+        "observed": 5,
+        "runtime_pointer_exact": 29,
+        "saved_pointer_exact": 45,
+        "saved_uv_exact": 45
+      },
+      "restored": {
+        "accepted": 5,
+        "observed": 5,
+        "runtime_pointer_exact": 29,
+        "saved_pointer_exact": 45,
+        "saved_uv_exact": 45
+      }
+    },
+    "production": false,
+    "receipt_readiness": "ready_for_receipt_validation",
+    "rollback_files_exact": true,
+    "same_run_D_Android_shader_gate": true,
+    "source_mip_levels": 134,
+    "status": "OBSERVED_WM01_D_NATIVE_BINDING_ABA"
+  }
+}
