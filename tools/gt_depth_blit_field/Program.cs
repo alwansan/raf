@@ -852,7 +852,7 @@ internal static class Program
             }
             for(int k=0;k<7;k++)localStoreKinds[k]+=d.StoreKinds[k];
         }
-        int fieldLoads=0,fieldWrites=0,fieldAddresses=0,unresolvedMaterialFieldRefs=0;
+        int fieldLoads=0,drawFieldWrites=0,fieldAddresses=0,unresolvedMaterialFieldRefs=0;
         var storeProducers=new int[10];var shaderProducers=new int[8];
         var writeMethodKinds=new int[3];var writeRefKinds=new int[3];
         if(drawFields.Count>64)throw new InvalidOperationException();
@@ -873,7 +873,7 @@ internal static class Program
                 if(staticOp!=identity.Field.IsStatic)throw new InvalidOperationException();
                 if(x.OpCode.Code is Code.Ldfld or Code.Ldsfld){fieldLoads++;continue;}
                 if(x.OpCode.Code is Code.Ldflda or Code.Ldsflda){fieldAddresses++;continue;}
-                fieldWrites++;writeRefKinds[identity.Kind]++;
+                drawFieldWrites++;writeRefKinds[identity.Kind]++;
                 writeMethodKinds[method.IsConstructor?(method.IsStatic?0:1):2]++;
                 var p=FieldStoreProducer(method,entries[method],i,returnMethods,fields,shaders);
                 storeProducers[p.Kind]++;
@@ -881,9 +881,9 @@ internal static class Program
             }
         }
         if(fieldIdentityKinds.Sum()!=distinctBlits.Count||fieldRefKinds.Sum()!=distinctBlits.Count||
-           fieldStaticKinds.Sum()!=drawFields.Count||storeProducers.Sum()!=fieldWrites||
-           shaderProducers.Sum()!=storeProducers[1]||writeMethodKinds.Sum()!=fieldWrites||
-           writeRefKinds.Sum()!=fieldWrites)throw new InvalidOperationException();
+           fieldStaticKinds.Sum()!=drawFields.Count||storeProducers.Sum()!=drawFieldWrites||
+           shaderProducers.Sum()!=storeProducers[1]||writeMethodKinds.Sum()!=drawFieldWrites||
+           writeRefKinds.Sum()!=drawFieldWrites)throw new InvalidOperationException();
         if(drawByBranchKind.Sum()!=regionDraw.Sum()||blitShapes.Sum()!=distinctBlits.Count||
            blitPassKinds.Sum()!=distinctBlits.Count||materialProducers.Sum()!=distinctBlits.Count||
            localKinds.Sum()!=distinctBlits.Count||blitPassLiterals.Sum()!=blitPassKinds[1])throw new InvalidOperationException();
@@ -894,7 +894,7 @@ internal static class Program
         return new {status="PASS_DEPTH_BLIT_FIELD_PROVENANCE",exact_find_seed_sites=exactFind,distinct_shader_field_seeds=shaders.Count,
             blit_field_identity_kinds=fieldIdentityKinds,blit_field_reference_kinds=fieldRefKinds,
             distinct_exact_draw_fields=drawFields.Count,draw_field_static_kinds=fieldStaticKinds,
-            exact_draw_field_load_sites=fieldLoads,exact_draw_field_write_sites=fieldWrites,
+            exact_draw_field_load_sites=fieldLoads,exact_draw_field_write_sites=drawFieldWrites,
             exact_draw_field_address_sites=fieldAddresses,unresolved_material_field_reference_sites=unresolvedMaterialFieldRefs,
             draw_field_write_producer_kinds=storeProducers,draw_field_constructor_shader_kinds=shaderProducers,
             draw_field_write_method_kinds=writeMethodKinds,draw_field_write_reference_kinds=writeRefKinds,
