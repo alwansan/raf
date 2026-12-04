@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-04",
+  "run": 47321505815,
+  "job": 145001885424,
+  "head": "215f66066b3d6ac3a0b719344f8d1e66c583da0e",
+  "conclusion": "failure",
+  "controls": 61,
+  "checks": {
+    "head": true,
+    "failure": true,
+    "artifact": true,
+    "source": true,
+    "correction": true,
+    "integrity": true,
+    "handoff": true,
+    "phase": true,
+    "scope": true,
+    "no_editor_success": true
+  },
+  "artifact": {
+    "id": 15834836567,
+    "bytes": 1607,
+    "digest": "sha256:390716e9a151de5732c1e4a425f8e85a930dec585cd0edee12b566e7bc95100c",
+    "zip_opened": false
+  },
+  "source": {
+    "asset_ripper_execution_proven": false,
+    "assetripper_input_ready_for_selected_scope": true,
+    "files_newly_materialized": 134,
+    "files_verified_and_reused": 0,
+    "git_lfs_used": false,
+    "original_bytes_materialized_or_reused": 7532909297,
+    "original_payload_sha256_and_size_verified": true,
+    "original_placeholder_pointers_replaced": 0,
+    "original_resources_verified": 134,
+    "profile": "full",
+    "schema": "GT_ZIP2_REAL_EXPORT_RESOURCE_RESTORATION_V1",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_file_content_exported_in_report": false,
+    "source_verified_bytes": 7532909297,
+    "unity_android_gpu_verified": false
+  },
+  "correction": {
+    "XAPK": false,
+    "admitted_array_slots": 28,
+    "admitted_array_targets": 9,
+    "after": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {},
+      "invalid_slots": 0,
+      "invalid_target_reasons": {},
+      "invalid_typed_targets": 0,
+      "material_documents": 1536
+    },
+    "after_guard": "PASS",
+    "all_other_asset_bytes_unchanged": true,
+    "authenticated_array_bytes": 72702656,
+    "before": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {
+        "target_type_rejected": 28
+      },
+      "invalid_slots": 28,
+      "invalid_target_reasons": {
+        "target_type_rejected": 9
+      },
+      "invalid_typed_targets": 9,
+      "material_documents": 1536
+    },
+    "before_guard": "reference_target_not_verified_texture",
+    "changed_meta_files": 9,
+    "corrected_export_retained": true,
+    "device": false,
+    "exact_source_joined_slots": 28,
+    "exact_top_layers": 52,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "invalid_source_classes": {
+      "187": 9
+    },
+    "material_bytes_unchanged": true,
+    "mip_byte_extents": 572,
+    "new_invalid_targets": 0,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "removed_invalid_targets": 9,
+    "repair_slot_categories": {
+      "source_grid_repair_admitted": 28
+    },
+    "repair_target_categories": {
+      "source_grid_repair_admitted": 9
+    },
+    "retained_invalid_targets": 0,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_CORRECTION",
+    "strict_resolved_slots": 4553,
+    "unity": false
+  },
+  "handoff": {
+    "XAPK": false,
+    "changed_meta_files": 9,
+    "device": false,
+    "external_resolved_slots": 4553,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "material_documents": 1536,
+    "original_graphics_files_verified": 134,
+    "original_identifiers_exported": false,
+    "original_managed_providers_verified": 151,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "retained_export_reverified": true,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+    "texture_slots": 10216,
+    "unity": false
+  },
+  "native_admission": {
+    "XAPK": false,
+    "device": false,
+    "gpu_pixel_parity_verified": false,
+    "material_runtime_binding_verified": false,
+    "native_persistent_asset_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "source_array_identity",
+    "production": false,
+    "status": "INCONCLUSIVE_FULL_B46_NATIVE_ARRAYS",
+    "unity": false
+  },
+  "source_review": {
+    "stage_blob": "14aecac0a3e38159cf2e055101041c0f14d566b5",
+    "handoff_blob": "e0ed03eaf1fbc6a9ef1ef4b4ba8353b6b4667b9a",
+    "finding": "Full correction's exact repaired plan identity is available during commit_candidate but persisted private handoff records only changed_metas count, current inventory/source/result. Native admit iterates all external references with fileID18700000 and assumes exact nine. This conflates repaired subset with all valid arrays; a previously valid array or distinct typed pointer could trigger join, payload, sampler or population rejection. The actual failed predicate was not published; no additional valid target or sampler drift established.",
+    "recommended": "Persist same-run private exact repair keys (typed pointer/source key, meta path, before and after byte pins, PNG pin, exact slots and payload extents); revalidate corrected inventory and source/PPtr joins and select repaired nine only. Separate safe stage markers and bounded exception categories for source_join/source_target/payload/grid/pixels/sampler/population. No guessed GUID or relaxation. Require previous format verification correction before claiming color-space parity."
+  },
+  "independent_model": {
+    "script": "qa/check_full_b46_repaired_array_cohort.mjs",
+    "commit": "7fb8d5b0aed34431ede0f2a796a140c431efc483",
+    "tests": 15,
+    "passed": 15,
+    "method": "Executed JS authored handoff identity model, 2 valid cases (9 repairs alone or plus one already-valid array),13 adversarial rejected. Legacy selection returns 10 with extra. No actual original identity count or GT Python execution."
+  },
+  "new_controls": {
+    "gt": {
+      "run": 47322823793,
+      "job": 145006373965,
+      "tests": 9,
+      "conclusion": "success",
+      "actual_consumer_census": false
+    },
+    "wm": {
+      "run": 47322770800,
+      "job": 145006187500,
+      "tests": 47,
+      "conclusion": "success",
+      "original_gpu_execution": false
+    }
+  },
+  "current_heads": {
+    "gt": "f030f814f78262702a95cbcebf5aaa6391f5ead2",
+    "wm": "122c00f01eb4e0277a9d61daa9b8dbd360fd4c67"
+  },
+  "limits": {
+    "actual_failed_predicate_known": false,
+    "unity_native_save_executed": false,
+    "full_private_export_B46_pass": true,
+    "native_persistent_asset_verified": false,
+    "original_gpu_mesh_readback_verified": false,
+    "game_repair_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
