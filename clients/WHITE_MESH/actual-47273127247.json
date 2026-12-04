@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "run": 47273127247,
+  "job": 144840316276,
+  "head": "389a41511a924bc8cf72f3bd44274a418cc69ca8",
+  "conclusion": "success",
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15812456937,
+    "bytes": 923,
+    "digest": "sha256:6181755dfa87636d47727253bbe2b8e55aa63fdcd09e0eda1c2020092789e0f4"
+  },
+  "manifest_modules": [
+    "com.unity.modules.assetbundle",
+    "com.unity.modules.jsonserialize"
+  ],
+  "observation": {
+    "address_matches": 5,
+    "bundle_bytes": 8607,
+    "bundle_files": 1,
+    "container_rows": 5,
+    "direct_assetbundle_count": 1,
+    "direct_class_ids": {
+      "21": 1,
+      "28": 2,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "environment_assetbundle_count": 1,
+    "environment_class_ids": {
+      "21": 1,
+      "28": 2,
+      "48": 1,
+      "142": 1,
+      "200": 1
+    },
+    "game_runtime": false,
+    "local_typed_addresses": 5,
+    "original_payload_exported": false,
+    "serialized_files": 1,
+    "source_assets_authored": true,
+    "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+    "unity_version": "2021.3.45f2",
+    "unityfs_header": true
+  }
+}

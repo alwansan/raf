@@ -24,10 +24,14 @@ def census(env):
     out=dict(serialized_files=len(files),bundle_files=len(bundles),direct_class_ids=dict(direct),environment_class_ids=dict(convenience),direct_assetbundle_count=direct.get("142",0),environment_assetbundle_count=convenience.get("142",0))
     return objects,out
 
-def verify(project,private,run):
+def verify(project,private,run,module_mode=None):
     p=project/"ProbeResults";b=p/"Private/wm01-layout";r=json.loads((p/"build-safe.json").read_text())
     assert r["run_id"]==run==(private/"editor-output-private").read_text().strip() and (private/"editor-exit-code").read_text().strip()=="0"
     assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==5 and r["manifest_bundles"]==1
+    if module_mode is not None:
+        expected_modules={} if module_mode=="empty" else {"com.unity.modules.assetbundle":"1.0.0"}
+        assert json.loads((private/"manifest-before.json").read_text())["dependencies"]==expected_modules
+        assert json.loads((project/"Packages/manifest.json").read_text())["dependencies"]==expected_modules
     raw=b.read_bytes();assert len(raw)==r["bundle_bytes"] and hashlib.sha256(raw).hexdigest()==r["bundle_sha256"]
     env=UnityPy.load(raw);objects,out=census(env)
     out.update(status="OBSERVED_AUTHORED_BUNDLE_LAYOUT",source_assets_authored=True,original_payload_exported=False,game_runtime=False,unity_version=r["unity_version"],bundle_bytes=len(raw),unityfs_header=raw.startswith(b"UnityFS\0"))
@@ -50,10 +54,13 @@ def verify(project,private,run):
             out["address_matches"]+=1
             pp=info["asset"];x=owner.assets_file.objects.get(pp["m_PathID"]) if pp["m_FileID"]==0 else None
             if x is not None and int(x.type)==expected[key]:out["local_typed_addresses"]+=1
+    out["exact_address_table_verified"]=len(matches)==1 and out["container_rows"]==out["address_matches"]==out["local_typed_addresses"]==5
+    out["module_mode"]=module_mode
+    out["manifest_preserved"]=module_mode is not None
     return out
 def main():
-    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");a=p.parse_args()
-    try:out=verify(a.project,a.private,a.run)
+    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle"));a=p.parse_args()
+    try:out=verify(a.project,a.private,a.run,a.module_mode)
     except Exception as e:out=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,source_assets_authored=True,game_runtime=False)
     (a.private/"layout-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT "+json.dumps(out,sort_keys=True))
