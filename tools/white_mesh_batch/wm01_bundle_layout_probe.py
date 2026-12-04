@@ -1,7 +1,7 @@
 """Compare pinned UnityPy convenience reader and actual serialized-file tables
 on one newly built, source-free Android bundle. No private source asset input.
 """
-import argparse,hashlib,json
+import argparse,hashlib,json,struct
 from collections import Counter
 from pathlib import Path
 import UnityPy
@@ -25,10 +25,10 @@ def census(env):
     out=dict(serialized_files=len(files),bundle_files=len(bundles),direct_class_ids=dict(direct),environment_class_ids=dict(convenience),direct_assetbundle_count=direct.get("142",0),environment_assetbundle_count=convenience.get("142",0))
     return objects,out
 
-def verify(project,private,run,module_mode=None,material_probe=False):
+def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=False):
     p=project/"ProbeResults";b=p/"Private/wm01-layout";r=json.loads((p/"build-safe.json").read_text())
     assert r["run_id"]==run==(private/"editor-output-private").read_text().strip() and (private/"editor-exit-code").read_text().strip()=="0"
-    assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==5 and r["manifest_bundles"]==1
+    assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==(6 if mesh_probe else 5) and r["manifest_bundles"]==1 and r.get("mesh_probe",False) is mesh_probe
     if module_mode is not None:
         expected_modules={} if module_mode=="empty" else {"com.unity.modules.assetbundle":"1.0.0"}
         assert json.loads((private/"manifest-before.json").read_text())["dependencies"]==expected_modules
@@ -37,6 +37,7 @@ def verify(project,private,run,module_mode=None,material_probe=False):
     env=UnityPy.load(raw);objects,out=census(env)
     out.update(status="OBSERVED_AUTHORED_BUNDLE_LAYOUT",source_assets_authored=True,original_payload_exported=False,game_runtime=False,unity_version=r["unity_version"],bundle_bytes=len(raw),unityfs_header=raw.startswith(b"UnityFS\0"))
     expected={"wm01_shader":48,"wm01_native0":28,"wm01_native1":28,"wm01_material0":21,"wm01_routes":200}
+    if mesh_probe:expected["wm01_mesh_fixture"]=43
     matches=[o for o in objects if int(o.type)==142]
     out["container_rows"]=0;out["address_matches"]=0;out["local_typed_addresses"]=0
     if len(matches)==1:
@@ -55,7 +56,7 @@ def verify(project,private,run,module_mode=None,material_probe=False):
             out["address_matches"]+=1
             pp=info["asset"];x=owner.assets_file.objects.get(pp["m_PathID"]) if pp["m_FileID"]==0 else None
             if x is not None and int(x.type)==expected[key]:out["local_typed_addresses"]+=1;resolved[key]=x
-    out["exact_address_table_verified"]=len(matches)==1 and out["container_rows"]==out["address_matches"]==out["local_typed_addresses"]==5
+    out["exact_address_table_verified"]=len(matches)==1 and out["container_rows"]==out["address_matches"]==out["local_typed_addresses"]==len(expected)
     if material_probe:
         assert out["exact_address_table_verified"]
         m=resolved["wm01_material0"];t=m.read_typetree()
@@ -69,12 +70,28 @@ def verify(project,private,run,module_mode=None,material_probe=False):
             negative_texture_path_ids=int(pp[1]<0),negative_shader_path_ids=int(shader[1]<0),
             negative_container_object_path_ids=sum(x.path_id<0 for x in resolved.values()),
             authored_uv_exact=True,material_probe=True)
+    if mesh_probe:
+        from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact
+        from UnityPy.helpers.ResourceReader import get_resource_data
+        assert out["exact_address_table_verified"] and out["direct_class_ids"]==out["environment_class_ids"] and out["direct_class_ids"].get("43")==1
+        raw_vertices=struct.pack("<15f",-1,0,0,0,0,1,0,0,1,0,0,1,0,0.5,1)
+        raw_indices=struct.pack("<3H",0,1,2)
+        expected_geometry=dict(vertex_count=3,vertex_bytes=60,vertex_stride=20,vertex_sha256=hashlib.sha256(raw_vertices).hexdigest(),
+            index_bytes=6,index_sha256=hashlib.sha256(raw_indices).hexdigest(),index_format=0,
+            attributes=[dict(attribute=0,stream=0,offset=0,format=0,dimension=3),dict(attribute=4,stream=0,offset=12,format=0,dimension=2)],
+            submeshes=[dict(index_start=0,index_count=3,topology=0,base_vertex=0,first_vertex=0,vertex_count=3)])
+        obj=resolved["wm01_mesh_fixture"];tree=obj.read_typetree(check_read=False)
+        out["mesh_probe"]=True
+        out["mesh_streamed"]=bool(tree["m_StreamData"]["size"])
+        g=exact(expected_geometry,tree,lambda name,off,size:get_resource_data(name,obj.assets_file,off,size))
+        out.update(authored_mesh_geometry_exact=True,mesh_vertex_bytes=g["vertex_bytes"],mesh_index_bytes=g["index_bytes"],
+            mesh_vertex_attributes=len(g["attributes"]),mesh_submeshes=len(g["submeshes"]),mesh_runtime_readback=False,mesh_draw_verified=False)
     out["module_mode"]=module_mode
     out["manifest_preserved"]=module_mode is not None
     return out
 def main():
-    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle"));p.add_argument("--material-probe",action="store_true");a=p.parse_args()
-    try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe)
+    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle"));p.add_argument("--material-probe",action="store_true");p.add_argument("--mesh-probe",action="store_true");a=p.parse_args()
+    try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe,a.mesh_probe)
     except Exception as e:out=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,source_assets_authored=True,game_runtime=False)
     (a.private/"layout-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT "+json.dumps(out,sort_keys=True))

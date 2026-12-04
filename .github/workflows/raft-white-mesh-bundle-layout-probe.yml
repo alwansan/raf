@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android bundle signed material pointer discriminator
+name: WHITE MESH authored Android Mesh binary layout and editor API discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -32,10 +32,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_bundle_material_refs -v
+          python3 -B -m unittest tools.white_mesh_batch.test_bundle_material_refs tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
           mkdir -m 700 wm01-layout-private
           mkdir -p wm01-layout-project/Assets/Editor wm01-layout-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01BundleLayoutProbe.cs wm01-layout-project/Assets/Editor/
+          cp tools/white_mesh_batch/Wm01BundleLayoutProbe.cs tools/white_mesh_batch/Wm01AndroidMeshBundleBuild.cs wm01-layout-project/Assets/Editor/
+          cp tools/white_mesh_batch/Wm01AndroidMeshReadback.cs wm01-layout-project/Assets/
           cp tools/white_mesh_batch/Wm01AuthoredLayout.shader wm01-layout-project/Assets/Wm01Authored.shader
           case "$WM01_MODULE_MODE" in
             empty) printf '%s\n' '{"dependencies":{}}' ;;
@@ -91,13 +92,13 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01MeshProbe
       - name: Compare actual object tables and asset bundle class counts
         if: always() && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-layout-project wm01-layout-private
-          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE" --material-probe
+          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE" --material-probe --mesh-probe
           test '${{ steps.unity.outcome }}' = success
       - name: Publish only authored aggregate observations
         if: always()
