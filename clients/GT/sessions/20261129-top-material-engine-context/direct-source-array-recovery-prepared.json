@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_INDEPENDENT_DIRECT_SOURCE_ARRAY_CONSUMER_RECOVERY",
+  "prior_failures": [
+    47356529620,
+    47358217752
+  ],
+  "module_blob": "30e90f42dbf7ebcb2d7e8648f0baa3f0678d6183",
+  "workflow_commit": "dcd86557317835b7254b4c8aae4fda773e56e476",
+  "run_id_at_check": 47360221991,
+  "run_status_at_check": "queued",
+  "new_controls_planned": 8,
+  "source_serialized_owners": 82,
+  "source_streams": 0,
+  "managed_providers": 0,
+  "scope": "Authenticate immutable ZIP2 manifest and every one of 82 serialized owners; direct Material21 texture PPtr to class187 and Material shader PPtr to class48, source declared type4/dim5 only. Count all source edges and unresolved references independently. For admitted exact source stages preserve bucket/ordinal/keyword pairing, deduplicate by stage+bytes and translate once up to 1024 programs/512MiB/32768 occurrences, otherwise classify budget block without arbitrary selection. Verify staged source rehash; no AssetRipper or NuGet, no same-export identity equivalence, no original raw assets or programs published.",
+  "actual_observed": false,
+  "prior_same_export_target_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
