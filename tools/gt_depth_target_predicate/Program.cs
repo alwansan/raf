@@ -1069,7 +1069,9 @@ internal static class Program
     // stack slot consumed by its immediately adjacent call and typed signature.
     private static (int Class,int Slots) FindCallConsumer(MethodDefinition m,HashSet<Instruction> e,int find)
     {
-        var il=m.Body.Instructions;int p=SkipNops(m,e,find+1);
+        var il=m.Body.Instructions;
+        if(find<0||find>=il.Count||!Find(il[find]))return (0,0);
+        int p=SkipNops(m,e,find+1);
         if(!Chain(m,e,find,p)||!Call(il[p])||il[p].Operand is not MethodReference call||
            call.Parameters.Count>32||call.CallingConvention==MethodCallingConvention.VarArg)return (0,0);
         var site=il[p];int slots=0,category=0;
