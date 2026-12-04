@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_SCENE_CONSUMER_CENSUS",
+  "base_head": "244add744cf3f673c9487c5022e9dcefdf90afc3",
+  "prior_actual_run": 47255045919,
+  "workflow": ".github/workflows/raft-gt-full-original-scene-consumer-census.yml",
+  "workflow_blob": "c5a6707f391d0da6e7feb3ba5bb3eaec4a3b3856",
+  "planned_repo_pins": 79,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 115,
+  "scope": "Fresh full export with opt-in private exact scene collection class114 trace, compose after pinned mesh/compute/script hooks. Join exact scene meta GUID/localID/type tuple to original scene owner/pathID (no generated IDs admitted), verify original scene SHA and class114, verify base m_Script PPtr to authenticated original MonoScript, independently read exact original named field PPtr with full typetree check_read=True and original target owner/PathID. Opaque custom fields, ambiguous trace, wrong owner and mismatch separately counted. No field offset guesses, no execution or production.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
