@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_AUTHORED_SCANNER_COMPILE",
+  "failed_run": 47285851974,
+  "failed_job": 144882213266,
+  "failed_head": "4b34f8ef77adf75a55aa470d9d1224dfc41ad9f5",
+  "failed_stage": "Compile and test retained controls plus seven field provenance controls",
+  "code_pins_passed": 4,
+  "compiler_exit": 2,
+  "compiler_category": "OTHER_OR_UNCLASSIFIED",
+  "original_checkout": "skipped",
+  "original_field_scan_observed": false,
+  "controls_observed": false,
+  "cleanup": "success",
+  "diagnostic_retry_commit": "4c387610f7000f7796e42238fde14ab7e8093429",
+  "diagnostic_retry_run": 47285986809,
+  "diagnostic_retry_status_at_observation": "in_progress",
+  "diagnostic_change": "Bounded compiler code and authored Program.cs position only, before source checkout. No original source or private log emitted. No fix claimed until exact cause observed.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
