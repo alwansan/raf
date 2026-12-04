@@ -1,0 +1,146 @@
+{
+  "status": "PASS_SHELL_MOCK_ONLY",
+  "date": "2026-12-04",
+  "producer": {
+    "ref": "e01386b616bedffd54e76b738c8bb841461dfe56",
+    "path": "tools/white_mesh_batch/wm01_actual_runtime_transport.sh",
+    "blob": "16a8b6976ee5d0b6799edf776a1dd574098e052e",
+    "exact_publish_block_bytes": 1653,
+    "exact_block_sha256": "714b1d3293c19f4213a8965765542c03398b4b1dbbe35f9167556af7c21b8c47",
+    "block_text_exact_against_fetched_source": true,
+    "full_blob_locally_rehashed": false
+  },
+  "producer_preflight": {
+    "run": 47303848243,
+    "job": 144941783135,
+    "conclusion": "success",
+    "authored_tests": 41,
+    "dual_bundle_tests": 4,
+    "log_observed": true,
+    "android_execution": false
+  },
+  "local_shell": {
+    "controls": 13,
+    "passed": 13,
+    "failed": 0,
+    "method": "Run exact publish() and invocation block in bash with set -euo pipefail; replace timeout and adb with local bash functions that implement file writes, readback, compare corruption and rename in a temporary directory. Use genuine sha256sum and cmp on authored binary files containing all 256 byte values. Assert exact ordered checkpoints, exact final bytes, committed file markers, and absence of input-published after every injected failure.",
+    "first_external_process_mock_attempt": "INCONCLUSIVE_TIMEOUT; superseded by Bash-function mock, not counted as pass",
+    "cases": [
+      {
+        "failure": null,
+        "rc": 0,
+        "committed": 3,
+        "checkpoints": 9,
+        "input_published": true
+      },
+      {
+        "failure": "bundle:write",
+        "rc": 13,
+        "committed": 0,
+        "checkpoints": 0,
+        "input_published": false
+      },
+      {
+        "failure": "bundle:readback",
+        "rc": 18,
+        "committed": 0,
+        "checkpoints": 1,
+        "input_published": false
+      },
+      {
+        "failure": "bundle:compare",
+        "rc": 1,
+        "committed": 0,
+        "checkpoints": 1,
+        "input_published": false
+      },
+      {
+        "failure": "bundle:rename",
+        "rc": 15,
+        "committed": 0,
+        "checkpoints": 2,
+        "input_published": false
+      },
+      {
+        "failure": "mesh-bundle:write",
+        "rc": 13,
+        "committed": 1,
+        "checkpoints": 3,
+        "input_published": false
+      },
+      {
+        "failure": "mesh-bundle:readback",
+        "rc": 18,
+        "committed": 1,
+        "checkpoints": 4,
+        "input_published": false
+      },
+      {
+        "failure": "mesh-bundle:compare",
+        "rc": 1,
+        "committed": 1,
+        "checkpoints": 4,
+        "input_published": false
+      },
+      {
+        "failure": "mesh-bundle:rename",
+        "rc": 15,
+        "committed": 1,
+        "checkpoints": 5,
+        "input_published": false
+      },
+      {
+        "failure": "input.json:write",
+        "rc": 13,
+        "committed": 2,
+        "checkpoints": 6,
+        "input_published": false
+      },
+      {
+        "failure": "input.json:readback",
+        "rc": 18,
+        "committed": 2,
+        "checkpoints": 7,
+        "input_published": false
+      },
+      {
+        "failure": "input.json:compare",
+        "rc": 1,
+        "committed": 2,
+        "checkpoints": 7,
+        "input_published": false
+      },
+      {
+        "failure": "input.json:rename",
+        "rc": 15,
+        "committed": 2,
+        "checkpoints": 8,
+        "input_published": false
+      }
+    ],
+    "android_execution": false,
+    "unity_execution": false,
+    "real_adb": false,
+    "timeout_enforcement_tested": false,
+    "original_payload": false
+  },
+  "static_review": {
+    "mesh_pack_numeric_type_strictness": "mesh_request uses ordinary Python equality for pack counts/class map/byte totals. Direct Python equality checks confirmed 4.0==4, False==0, {'Mesh':4.0}=={'Mesh':4}, 240.0==240; source-contract hardening opportunity only; no observed malformed producer pack. Recommend exact integer types or strict_equal in the same-run pack gate and authored negative controls.",
+    "transport_timing": "Three files each allow 90s write + 90s readback + 10s rename; full theoretical command budget 570s, not a measured transfer duration. Prior Unity ready wait 300s is a potential boundary; verify actual elapsed time and bounded failure, do not infer timeout on real guest."
+  },
+  "gt": {
+    "run": 47304488168,
+    "job": 144943924188,
+    "status": "in_progress",
+    "passed_steps": 22,
+    "active_step": "Replay exact original scene proof and stage authenticated script projection",
+    "actual_result_observed": false
+  },
+  "original_mesh_channel_failure_still_open": true,
+  "previous_original_texture_runtime_pass_preserved": true,
+  "native_arm64_deferred": true,
+  "game_runtime": false,
+  "physical_phone": false,
+  "production_changes": false,
+  "XAPK": false
+}
