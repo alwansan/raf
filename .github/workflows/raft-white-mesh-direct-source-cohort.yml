@@ -1,4 +1,4 @@
-name: WHITE MESH independent source cohort and mesh index discriminator
+name: WHITE MESH independent original vertex and UV source discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -80,12 +80,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Authenticate 82 serialized owners and independently rediscover source cohort
+      - name: Authenticate original cohort and bounded vertex stream providers
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-direct-safe"
-          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json"
+          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --vertex-probe
       - name: Publish only aggregate source cohort observation
         if: always()
         uses: actions/upload-artifact@v4

@@ -2,7 +2,7 @@
 Never assert source/export identity from population agreement. Original paths,
 IDs, shader bytes, mesh bytes and stream offsets stay runner-private.
 """
-import argparse,contextlib,gc,json,struct,tempfile
+import argparse,contextlib,gc,json,math,shutil,struct,subprocess,tempfile
 from collections import Counter,defaultdict
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,6 +12,10 @@ MAX_GROUPS=64
 MAX_TOPOLOGY_MATCHES=8
 MAX_PAYLOAD=64*1024**2
 PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_COHORT"
+VERTEX_PASS="OBSERVED_WM01_INDEPENDENT_SOURCE_VERTEX_BYTES"
+MAX_STREAM_TOTAL=2*1024**3
+MAX_VERTICES=500000
+MAX_TRIANGLES=1000000
 def need(ok,code):
     if not ok:raise ValueError(code)
 
@@ -52,7 +56,129 @@ def mesh_observation(tree,records):
         stream_manifest_extent_valid=True,inline_bytes_read=bool(raw),active_channels=len(active),active_streams=len({x["stream"] for x in active}),
         high_nibble_dimensions=sum(x["dimension"]>=16 for x in active),vertex_extent_divisible=extent%n==0)
 
+def history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47378826078.json").read_text());o=a["observation"]
+    need(a["run"]==47378826078 and a["job"]==145201064478 and a["head"]=="4a033ec01cc52a96caa3872eb6903a207d62c522" and a["conclusion"]=="success" and a["artifact"]["id"]==15861139193 and a["authored_controls"]==4
+        and o["status"]==PASS and o["all_selected_serialized_owners_authenticated"] is True and o["source_owners_rehashed"] is True
+        and o["matching_active_graph_populations"]==1 and o["meshes_observed"]==15 and o["meshes_with_stream_reference"]==10
+        and o["mesh_index_triangles"]==59531 and o["mesh_out_of_vertex_range_indices"]==o["mesh_repeated_index_triangles"]==0
+        and o["mesh_ordered_slot_submesh_count_exact"]==15 and o["mesh_stream_bytes_acquired"]==0
+        and all(o[k] is False for k in ("same_export_identity_verified","original_payload_exported","game_runtime","XAPK")),"source_cohort_history")
+
+def vertex_observation(n,channels,raw,fmt,indices,ranges):
+    """Read-only PC little-endian, single-stream float32-position hypothesis.
+    High-nibble channel dimensions are considered only as a layout hypothesis.
+    No source byte is changed. Unsupported layouts remain unobserved.
+    """
+    q=dict(position_layout_supported=False,position_vertices_examined=0,position_nonfinite=0,position_zero_vertices=0,
+        geometric_triangles_examined=0,zero_cross_product_triangles=0,uv0_layout_supported=False,uv0_vertices_examined=0,
+        uv0_nonfinite=0,uv0_constant=False,low_nibble_layout_hypothesis=False)
+    if not (type(n) is int and 0<n<=MAX_VERTICES and type(raw) is bytes and 0<len(raw)<=MAX_PAYLOAD and len(raw)%n==0):return q
+    stride=len(raw)//n
+    if not (0<stride<=2048 and type(channels) is list and 1<=len(channels)<=32):return q
+    widths=(4,2,1,1,2,2,1,1,2,2,4,4);intervals=[]
+    for c in channels:
+        if type(c) is not dict or not all(type(c.get(k)) is int and 0<=c[k]<=255 for k in ("stream","offset","format","dimension")):return q
+        d=c["dimension"]
+        if d==0:continue
+        d=d%16
+        if not (c["stream"]==0 and 1<=d<=4 and c["format"]<len(widths) and c["offset"]+d*widths[c["format"]]<=stride):return q
+        intervals.append((c["offset"],c["offset"]+d*widths[c["format"]]))
+    intervals.sort()
+    if any(a[1]>b[0] for a,b in zip(intervals,intervals[1:])):return q
+    q["low_nibble_layout_hypothesis"]=any(c["dimension"]>=16 for c in channels)
+    p=channels[0]
+    if p["format"]!=0 or p["dimension"]!=3:return q
+    q["position_layout_supported"]=True
+    points=[struct.unpack_from("<fff",raw,i*stride+p["offset"]) for i in range(n)]
+    valid=[all(math.isfinite(x) for x in v) for v in points]
+    q.update(position_vertices_examined=n,position_nonfinite=n-sum(valid),position_zero_vertices=sum(v==(0.,0.,0.) for v in points))
+    ix=index_observation(n,fmt,indices,ranges)
+    if ix["out_of_vertex_range_indices"]==0 and ix["triangles"]<=MAX_TRIANGLES:
+        width=(2,4)[fmt];f=struct.Struct("<HHH" if width==2 else "<III")
+        for first,count,_,base,_,_ in ranges:
+            for a,b,c in f.iter_unpack(memoryview(indices)[first:first+count*width]):
+                a+=base;b+=base;c+=base
+                if not(valid[a] and valid[b] and valid[c]):continue
+                x,y,z=points[a],points[b],points[c]
+                u=tuple(b-a for a,b in zip(x,y));v=tuple(b-a for a,b in zip(x,z))
+                cross=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+                q["geometric_triangles_examined"]+=1;q["zero_cross_product_triangles"]+=cross==(0.,0.,0.)
+    if len(channels)>4:
+        uv=channels[4];d=uv["dimension"]%16
+        if uv["format"] in (0,1) and 2<=d<=4:
+            f=struct.Struct("<ff" if uv["format"]==0 else "<ee")
+            q["uv0_layout_supported"]=True
+            first=f.unpack_from(raw,uv["offset"]);constant=True;bad=0
+            for i in range(n):
+                p=f.unpack_from(raw,i*stride+uv["offset"])
+                bad+=not all(math.isfinite(x) for x in p);constant&=p==first
+            q.update(uv0_vertices_examined=n,uv0_nonfinite=bad,uv0_constant=constant and bad==0)
+    return q
+
+def acquire_streams(a,root,records,names,out):
+    from scripts import gt_zip2_payloads as zip2
+    rels=["Raft_Data/"+n for n in sorted(names)]
+    need(0<len(rels)<=15 and all(r in records for r in rels),"source_stream_population")
+    total=sum(records[r][1] for r in rels)
+    out.update(stream_providers_planned=len(rels),stream_provider_bytes_planned=total)
+    need(0<total<=MAX_STREAM_TOTAL and shutil.disk_usage(root).free>=2*total+3*1024**3,"source_stream_budget")
+    patterns=["/Raft/"+r+("/*" if records[r][0]=="split" else "") for r in rels]
+    destination=root/"streams"
+    try:
+        cp=subprocess.run(["git","-C",str(a.manifest.parent),"sparse-checkout","set","--no-cone","--","/RAFT_FILE_MANIFEST.tsv",*patterns],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=900)
+        need(cp.returncode==0,"source_stream_sparse_stage")
+        result=zip2.stage(a.manifest.parent,destination,rels,byte_budget=MAX_STREAM_TOTAL)
+        need(result["files_selected"]==len(rels) and result["original_bytes_verified"]==total and result["file_sha256_and_size_verified"] and not result["git_lfs_used"],"source_stream_fingerprint")
+    finally:
+        cp=subprocess.run(["git","-C",str(a.manifest.parent),"sparse-checkout","set","--no-cone","--","/RAFT_FILE_MANIFEST.tsv"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=300)
+        need(cp.returncode==0,"source_stream_sparse_stage")
+    out.update(stream_providers_authenticated=len(rels),stream_provider_bytes_authenticated=total)
+    return destination/"Raft"/"Raft_Data"
+
+def probe_vertex_bytes(a,root,paths,records,meshkeys,out):
+    import UnityPy
+    from scripts import gt_verify_original_mesh_export as geo
+    from scripts.gt_zip2_payloads import fingerprint
+    names=set()
+    for key in meshkeys:
+        env=UnityPy.load(str(paths[key[0]]));f=env.file
+        obj=f.objects.get(key[1]);need(obj is not None and obj.type.name=="Mesh","source_mesh_type")
+        tree=obj.read_typetree();name,off,size=geo.source_stream_descriptor(tree["m_StreamData"])
+        if size:names.add(name)
+        del tree,obj,f,env;gc.collect()
+    out["phase"]="authenticate_bounded_stream_providers"
+    stream_root=acquire_streams(a,root,records,names,out)
+    out["phase"]="source_vertex_payload_and_geometry"
+    measures=[];stream_bytes=inline_bytes=0
+    for key in meshkeys:
+        env=UnityPy.load(str(paths[key[0]]));f=env.file
+        obj=f.objects.get(key[1]);need(obj is not None and obj.type.name=="Mesh","source_mesh_type")
+        tree=obj.read_typetree();v=tree["m_VertexData"];name,off,size=geo.source_stream_descriptor(tree["m_StreamData"])
+        raw=geo.source_byte_array(v["m_DataSize"]);index=geo.source_byte_array(tree["m_IndexBuffer"])
+        if size:
+            # Hash complete provider and read the range in the SAME sequential pass.
+            payload=geo.verified_range(stream_root/name,tuple(records["Raft_Data/"+name][1:]),off,size)
+            need(not raw or raw==payload,"source_stream_inline_conflict")
+            raw=payload;stream_bytes+=len(raw)
+        else:inline_bytes+=len(raw)
+        need(0<len(raw)<=MAX_PAYLOAD,"source_mesh_extent")
+        ranges=[tuple(x[k] for k in ("firstByte","indexCount","topology","baseVertex","firstVertex","vertexCount")) for x in tree["m_SubMeshes"]]
+        q=vertex_observation(v["m_VertexCount"],v["m_Channels"],raw,tree["m_IndexFormat"],index,ranges);measures.append(q)
+        del raw,tree,obj,f,env;gc.collect()
+    out.update(mesh_vertex_payloads_read=len(measures),mesh_stream_bytes_acquired=stream_bytes,mesh_inline_vertex_bytes_read=inline_bytes,
+        meshes_position_layout_supported=sum(x["position_layout_supported"] for x in measures),
+        position_vertices_examined=sum(x["position_vertices_examined"] for x in measures),position_nonfinite=sum(x["position_nonfinite"] for x in measures),
+        position_zero_vertices=sum(x["position_zero_vertices"] for x in measures),geometric_triangles_examined=sum(x["geometric_triangles_examined"] for x in measures),
+        zero_cross_product_triangles=sum(x["zero_cross_product_triangles"] for x in measures),
+        meshes_uv0_layout_supported=sum(x["uv0_layout_supported"] for x in measures),uv0_vertices_examined=sum(x["uv0_vertices_examined"] for x in measures),
+        uv0_nonfinite=sum(x["uv0_nonfinite"] for x in measures),meshes_constant_uv0=sum(x["uv0_constant"] for x in measures),
+        meshes_low_nibble_layout_hypothesis=sum(x["low_nibble_layout_hypothesis"] for x in measures))
+    need(all(fingerprint(stream_root/n)==tuple(records["Raft_Data/"+n][1:]) for n in names),"source_stream_rehash")
+    out["stream_providers_rehashed"]=True
+
 def run(a,out):
+    if a.vertex_probe:history()
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
     from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -128,11 +254,12 @@ def run(a,out):
             mesh_ordered_slot_submesh_count_exact=sum(x["ordered_slot_submesh_count_exact"] for x in measures),
             mesh_high_nibble_dimension_rows=sum(x["high_nibble_dimensions"] for x in measures),
             mesh_stream_manifest_extents_valid=all(x["stream_manifest_extent_valid"] for x in measures))
+        if a.vertex_probe:probe_vertex_bytes(a,root,paths,records,meshkeys,out)
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
-        out.update(source_owners_rehashed=True,status=PASS,phase="complete")
+        out.update(source_owners_rehashed=True,status=VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--vertex-probe",action="store_true");a=p.parse_args()
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False)
     try:
         with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
@@ -142,5 +269,5 @@ def main():
         out.update(failure_type=type(e).__name__)
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==PASS else 2
+    return 0 if out["status"]==(VERTEX_PASS if a.vertex_probe else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())

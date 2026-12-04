@@ -1,4 +1,5 @@
 import struct,unittest
+from tools.white_mesh_batch.wm01_direct_source_cohort import vertex_observation,history
 from tools.white_mesh_batch.wm01_direct_source_cohort import index_observation
 class DirectSourceCohort(unittest.TestCase):
     def test_uint16_and_repeat(self):
@@ -14,3 +15,20 @@ class DirectSourceCohort(unittest.TestCase):
     def test_invalid_types(self):
         with self.assertRaises(ValueError):index_observation(True,0,b"123456",[(0,3,0,0,0,4)])
         with self.assertRaises(ValueError):index_observation(4,False,b"123456",[(0,3,0,0,0,4)])
+
+    def test_prior_actual_history(self):
+        history()
+    def test_position_and_uv_geometry(self):
+        channels=[dict(stream=0,offset=0,format=0,dimension=3)]+[dict(stream=0,offset=0,format=0,dimension=0) for _ in range(3)]+[dict(stream=0,offset=12,format=1,dimension=18)]
+        raw=b"".join(struct.pack("<fffee",*p) for p in ((0,0,0,0,0),(1,0,0,1,0),(0,1,0,0,1),(2,0,0,1,1)))
+        q=vertex_observation(4,channels,raw,0,struct.pack("<6H",0,1,2,0,1,3),[(0,6,0,0,0,4)])
+        self.assertTrue(q["position_layout_supported"]);self.assertEqual(q["geometric_triangles_examined"],2)
+        self.assertEqual(q["zero_cross_product_triangles"],1);self.assertEqual(q["position_zero_vertices"],1)
+        self.assertTrue(q["uv0_layout_supported"]);self.assertFalse(q["uv0_constant"]);self.assertTrue(q["low_nibble_layout_hypothesis"])
+        channels[4]["stream"]=1
+        self.assertFalse(vertex_observation(4,channels,raw,0,struct.pack("<6H",0,1,2,0,1,3),[(0,6,0,0,0,4)])["position_layout_supported"])
+    def test_nonfinite_position_and_constant_uv(self):
+        channels=[dict(stream=0,offset=0,format=0,dimension=3)]+[dict(stream=0,offset=0,format=0,dimension=0) for _ in range(3)]+[dict(stream=0,offset=12,format=0,dimension=2)]
+        raw=b"".join(struct.pack("<5f",*p) for p in ((0,0,0,0,0),(1,0,0,0,0),(float("nan"),1,0,0,0)))
+        q=vertex_observation(3,channels,raw,0,struct.pack("<3H",0,1,2),[(0,3,0,0,0,3)])
+        self.assertEqual(q["position_nonfinite"],1);self.assertEqual(q["geometric_triangles_examined"],0);self.assertTrue(q["uv0_constant"])
