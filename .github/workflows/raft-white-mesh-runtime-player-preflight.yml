@@ -1,4 +1,4 @@
-name: WHITE MESH authored streamed mesh range discriminator (measurement only)
+name: WHITE MESH authored streamed mesh render and pre-post GPU discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]

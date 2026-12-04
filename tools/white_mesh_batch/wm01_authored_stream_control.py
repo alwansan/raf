@@ -82,10 +82,10 @@ def runtime_observation(r,serialized=None):
     serialized_gpu=serialized_meta and binding and q.get("vertex_read") is True and q.get("index_read") is True and strict_equal(g,serialized) and q.get("phase")=="complete" and all(x=="complete" for x in stages.values()) and not any(failures.values()) and all(q.get(k) is True for k in ("vertex_released","index_released"))
     return dict(authored_large_runtime_serialized_metadata_exact=serialized_meta,authored_large_gpu_serialized_exact=serialized_gpu,authored_large_gpu_exact=exact,authored_large_vertex_exact=vertex,authored_large_index_exact=index,authored_large_binding_exact=binding,authored_large_read_stages=stages,authored_large_failure_categories=failures,game_runtime=False)
 
-def range_observation(r,vertex,index):
+def range_observation(r,vertex,index,key="stream_range_json"):
     """Read status and exact byte hashes vs actual serialized fixture, not source format."""
     from tools.white_mesh_batch.wm01_transport_control import gpu_failure
-    loaded=json.loads(r["authored_loaded_mesh_json"]);q=json.loads(loaded.get("stream_range_json") or "{}")
+    loaded=json.loads(r["authored_loaded_mesh_json"]);q=json.loads(loaded.get(key) or "{}")
     raw=b"".join(struct.pack("<I",0x12345678^i) for i in range(len(vertex)//4))
     expected={"vertex":vertex,"index":index,"raw_control":raw}
     safe=[];complete=True
@@ -109,3 +109,23 @@ def range_observation(r,vertex,index):
             complete=complete and shape and consistent and not failure
             entry["trials"].append(dict(label=name,offset=offset,bytes=size,status_observed=status,done=t.get("done") is True,has_error=t.get("has_error") is True,bytes_exact=exact,failure_category=failure))
     return dict(authored_large_range_measurement_complete=bool(complete),authored_large_range_rows=safe)
+
+def warmup_observation(r,path):
+    from tools.white_mesh_batch.wm01_transport_control import gpu_failure
+    loaded=json.loads(r["authored_loaded_mesh_json"]);q=json.loads(loaded.get("stream_warmup_json") or "{}")
+    extent=256*64*4
+    rows=q.get("frames") if type(q) is dict else None
+    complete=type(rows) is list and len(rows)==4 and q.get("phase")=="complete" and not q.get("failure_category") and all(q.get(k) is True for k in ("bindings_exact","restored","targets_released"))
+    raw=path.read_bytes() if path.is_file() and not path.is_symlink() and path.stat().st_size==4*extent else b""
+    frames=[raw[i*extent:(i+1)*extent] for i in range(4)] if len(raw)==4*extent else []
+    counts=[];exact=False
+    if frames and complete:
+        exact=True
+        for f,row,label in zip(frames,rows,("empty0","draw","repeat","empty1"),strict=True):
+            count=sum(any(f[i:i+3]) for i in range(0,len(f),4));counts.append(count)
+            exact=exact and type(row) is dict and strict_equal([row.get("label"),row.get("bytes"),row.get("sha256"),row.get("nonblack")],[label,extent,sha(f),count])
+    black=bytes((0,0,0,255))*(256*64)
+    empty=bool(exact and frames[0]==black and frames[3]==black)
+    repeat=bool(exact and frames[1]==frames[2])
+    visible=bool(empty and repeat and counts[1]>0)
+    return dict(authored_large_warmup_capture_exact=bool(exact),authored_large_warmup_empty_exact=empty,authored_large_warmup_repeat_exact=repeat,authored_large_warmup_nonblack_pixels=counts,authored_large_warmup_visible=visible,authored_large_warmup_failure=gpu_failure(q.get("failure_category")),original_renderer_draw_verified=False,game_runtime=False)

@@ -125,3 +125,19 @@ class MeshCalibration(unittest.TestCase):
         self.assertTrue(o["authored_large_range_rows"][2]["trials"][3]["bytes_exact"])
         rows[0]["trials"][3]["status_observed"]=False
         self.assertFalse(verify()["authored_large_range_measurement_complete"])
+
+    def test_stream_warmup_visible_requires_private_bytes_and_repeat(self):
+        from tools.white_mesh_batch.wm01_authored_stream_control import warmup_observation
+        from pathlib import Path
+        import tempfile
+        black=bytes((0,0,0,255))*(256*64);draw=bytes((255,0,0,255))+black[4:]
+        frames=[black,draw,draw,black]
+        q=dict(phase="complete",bindings_exact=True,restored=True,targets_released=True,
+               frames=[dict(label=k,bytes=len(f),sha256=hashlib.sha256(f).hexdigest(),nonblack=0 if f==black else 1) for k,f in zip(("empty0","draw","repeat","empty1"),frames)])
+        r=dict(authored_loaded_mesh_json=json.dumps(dict(stream_warmup_json=json.dumps(q))))
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"capture";p.write_bytes(b"".join(frames))
+            self.assertTrue(warmup_observation(r,p)["authored_large_warmup_visible"])
+            p.write_bytes(black*4)
+            self.assertFalse(warmup_observation(r,p)["authored_large_warmup_visible"])
+            self.assertFalse(warmup_observation(r,p)["original_renderer_draw_verified"])

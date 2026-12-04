@@ -168,6 +168,17 @@ if [[ "$mode" == control ]] && python3 -c 'import json,sys;sys.exit(0 if json.lo
   fi
   phase=receipt_observed
 fi
+if [[ "$mode" == control ]] && python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));q=json.loads(r.get("authored_loaded_mesh_json") or "{}");sys.exit(0 if q.get("stream_warmup_json") else 1)' "$priv/receipt.json";then
+  phase=authored_stream_raster_pull
+  test ! -e "$priv/authored-stream-raster.rgba"
+  if timeout 20 adb exec-out run-as "$pkg" cat "$remote/authored-stream-raster.rgba" 2>/dev/null | head -c 262145 >"$priv/authored-stream-raster.tmp";then
+    if [[ "$(wc -c <"$priv/authored-stream-raster.tmp")" = 262144 ]];then
+      mv "$priv/authored-stream-raster.tmp" "$priv/authored-stream-raster.rgba"
+    fi
+  fi
+  rm -f "$priv/authored-stream-raster.tmp"
+  phase=receipt_observed
+fi
 if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("mesh_raster_probe") is True else 1)' "$priv/input.json";then
   phase=original_raster_pull
   test ! -e "$priv/raster-captures.rgba"

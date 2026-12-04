@@ -155,10 +155,13 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe
         observed.update(authored_draw_observation(r))
         observed.update(authored_draw_file_observation(p/"authored-raster.rgba"))
     if stream_bundle is not None:
-        from tools.white_mesh_batch.wm01_authored_stream_control import serialized_bundle,runtime_observation,range_observation
+        from tools.white_mesh_batch.wm01_authored_stream_control import serialized_bundle,runtime_observation,range_observation,warmup_observation
         assert draw_probe and loaded_sha==sha(stream_bundle.read_bytes())
         serial,descriptor,vertex,index=serialized_bundle(stream_bundle,private=True)
         observed.update(serial);observed.update(runtime_observation(r,descriptor));observed.update(range_observation(r,vertex,index))
+        observed.update(warmup_observation(r,p/"authored-stream-raster.rgba"))
+        post=range_observation(r,vertex,index,"stream_post_range_json")
+        observed.update(authored_large_post_range_measurement_complete=post["authored_large_range_measurement_complete"],authored_large_post_range_rows=post["authored_large_range_rows"])
     return observed
 def main():
     a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a.add_argument("--draw-probe",action="store_true");a.add_argument("--stream-probe",action="store_true");a.add_argument("--stream-range-probe",action="store_true");a=a.parse_args()
@@ -181,5 +184,5 @@ def main():
         if a.draw_probe and not (out["authored_strict_helper_exact"] and out["authored_loaded_draw_exact"] and out["authored_raster_private_bytes_exact"]):raise SystemExit(2)
         if a.stream_probe and not (out["authored_large_serialized_exact"] and out["authored_large_streamed"] and out["authored_large_gpu_exact"]):raise SystemExit(2)
         # The range-only run is a measurement, not admission. Original strict gates unchanged.
-        if a.stream_range_probe and not (out["authored_large_streamed"] and out["authored_large_range_measurement_complete"]):raise SystemExit(2)
+        if a.stream_range_probe and not (out["authored_large_streamed"] and out["authored_large_range_measurement_complete"] and out["authored_large_warmup_capture_exact"] and out["authored_large_post_range_measurement_complete"]):raise SystemExit(2)
 if __name__=="__main__":main()
