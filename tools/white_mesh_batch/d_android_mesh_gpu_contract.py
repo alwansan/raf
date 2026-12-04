@@ -77,3 +77,57 @@ def gpu_request(stage,stage_sha,pack,plan,plan_sha,run,mesh_sha,material_sha):
         and pack["device_runtime_verified"] is False and plan["original_gpu_mesh_readback_verified"] is False and plan["raw_serialization_exact_rows"]==2 and plan["observed_dimension_transform_rows"]==2
         and strict_equal([x["material_ordinal"] for x in staged_mesh_rows(stage)],ORDINALS) and strict_equal([x["material_ordinal"] for x in plan["rows"]],ORDINALS),"mesh_gpu_commitment")
     return dict(mesh_probe=True,mesh_gpu_probe=True,mesh_bundle_sha256=mesh_sha,mesh_ordinals=ORDINALS[:])
+
+
+def partial_observation(plan,run,material_sha,mesh_sha,input_sha,receipt):
+    """Bounded diagnostic only. Do not publish hashes, geometry or exception text.
+    A partially matching row never substitutes for the joint strict receipt.
+    """
+    out=dict(receipt_commitment_exact=False,environment_exact=False,observations_are_admission=False,
+        rows_observed=0,rows_identity_exact=0,rows_vertex_exact=0,rows_index_exact=0,rows_metadata_exact=0,
+        rows_complete_exact=0,rows=[],renderer_draw_verified=False,game_runtime=False)
+    if type(receipt) is not dict:return out
+    try:
+        commitment(run,material_sha,mesh_sha,input_sha,plan["stage_sha256"])
+        exact=(material_sha!=mesh_sha and plan["status"]==PLAN and plan["run_id"]==receipt.get("run_id")==run
+            and plan["mesh_bundle_sha256"]==receipt.get("mesh_bundle_sha256")==mesh_sha
+            and receipt.get("material_bundle_sha256")==material_sha and receipt.get("input_sha256")==input_sha)
+    except (KeyError,TypeError,ValueError):exact=False
+    out["receipt_commitment_exact"]=exact
+    if not exact:return out
+    out["environment_exact"]=(receipt.get("android_player") is True and receipt.get("backend")=="Vulkan"
+        and receipt.get("device_family")=="lavapipe" and receipt.get("unity_version")=="2021.3.45f2"
+        and type(receipt.get("guest_api")) is int and receipt["guest_api"]==30)
+    def category(x):
+        if type(x) is not str or not x:return None
+        return x if x in {"InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","NotSupportedException","ObjectDisposedException","MissingMethodException","EntryPointNotFoundException","TypeLoadException","ArgumentNullException","ArgumentOutOfRangeException","OverflowException","IndexOutOfRangeException","AccessViolationException"} else "other"
+    def phase(x,allowed):return x if type(x) is str and x in allowed else "unknown"
+    out["phase"]=phase(receipt.get("phase"),{"start","bundle_load","readback","unload","complete"})
+    out["failure_category"]=category(receipt.get("failure_category"))
+    out["bundle_unloaded"]=receipt.get("bundle_unloaded") is True
+    if not out["environment_exact"]:return out
+    expected,actual=plan.get("rows"),receipt.get("rows")
+    if type(expected) is not list or len(expected)!=4 or type(actual) is not list or len(actual)>4:return out
+    if not all(type(x) is dict for x in expected) or not strict_equal([x.get("material_ordinal") for x in expected],ORDINALS):return out
+    out["rows_observed"]=len(actual)
+    for e,o in zip(expected,actual):
+        q=dict(ordinal=e["material_ordinal"],identity_exact=False,vertex_exact=False,index_exact=False,metadata_exact=False,complete_exact=False)
+        out["rows"].append(q)
+        if type(o) is not dict or not strict_equal(o.get("material_ordinal"),e["material_ordinal"]):continue
+        q.update(phase=phase(o.get("phase"),{"entry","metadata","vertex_read","index_read","release","complete"}),
+            failure_category=category(o.get("failure_category")),readability_exact=o.get("readable") is False,
+            default_buffer_targets=o.get("default_buffer_targets") is True,single_stream=o.get("single_stream") is True,
+            binding_exact=o.get("mesh_material_binding_exact") is True,
+            vertex_released=o.get("vertex_released") is True,index_released=o.get("index_released") is True)
+        q["identity_exact"]=all(q[k] for k in ("readability_exact","default_buffer_targets","single_stream","binding_exact"))
+        if not q["identity_exact"]:continue
+        g,x=e.get("geometry"),o.get("geometry")
+        if type(g) is not dict or type(x) is not dict:continue
+        def fields(keys):return all(k in g and k in x and strict_equal(g[k],x[k]) for k in keys)
+        q["vertex_exact"]=o.get("vertex_read") is True and fields(("vertex_bytes","vertex_sha256"))
+        q["index_exact"]=o.get("index_read") is True and fields(("index_bytes","index_sha256"))
+        q["metadata_exact"]=fields(("vertex_count","vertex_stride","index_format","attributes","submeshes"))
+        q["complete_exact"]=all(q[k] for k in ("vertex_exact","index_exact","metadata_exact","vertex_released","index_released")) and q["phase"]=="complete" and not o.get("failure_category") and strict_equal(g,x)
+    for k in ("identity_exact","vertex_exact","index_exact","metadata_exact","complete_exact"):
+        out["rows_"+k]=sum(q[k] is True for q in out["rows"])
+    return out

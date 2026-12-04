@@ -57,6 +57,10 @@ def verify_files(a):
     guest=load(a.private/"guest-safe.json");build=load(a.build_receipt);r=load(a.private/"receipt.json")
     native.guest_gate(guest,build,a.run_id,mode="mesh")
     a.partial=native.partial_observation(cfg,a.run_id,ms,data,r,mesh_request=request)
+    if request.get("mesh_gpu_probe") is True and a.partial.get("receipt_commitment_exact") is True:
+        try:q=json.loads(r.get("mesh_receipt_json") or "{}")
+        except (TypeError,ValueError):q={}
+        a.mesh_partial=gpu.partial_observation(stage,a.run_id,ms,xs,native.bundle.digest(data),q)
     return verify_receipts(cfg,stage,a.run_id,ms,xs,request,data,r,guest,build)
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
@@ -66,6 +70,7 @@ def main():
     try:r=(stage_files if a.mode=="stage" else verify_files)(a)
     except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure",original_payload_exported=False,renderer_draw_verified=False,game_runtime=False,XAPK=False)
     if hasattr(a,"partial"):r["partial_native_observation"]=a.partial
+    if hasattr(a,"mesh_partial"):r["partial_mesh_observation"]=a.mesh_partial
     a.out.write_text(json.dumps(r,sort_keys=True)+"\n")
     print("WM01_ANDROID_DUAL_BUNDLE_"+a.mode.upper()+" "+json.dumps(r,sort_keys=True))
     return 0 if r["status"] in {PRE,PASS} else 2

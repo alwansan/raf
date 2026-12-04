@@ -1,6 +1,6 @@
 """Synthetic four-row GPU receipt gates; no original payload or Unity run."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_mesh_gpu_contract import make_plan,verify,loaded_gpu_history,gpu_request
+from tools.white_mesh_batch.d_android_mesh_gpu_contract import make_plan,verify,loaded_gpu_history,gpu_request,partial_observation
 from tools.white_mesh_batch.test_d_android_mesh_bundle_contract import tree,unused
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe_geometry
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor
@@ -57,3 +57,39 @@ class GpuContract(unittest.TestCase):
         self.assertNotIn("geometry",req)
         for k,bad in (("gpu_plan_sha256","f"*64),("mesh_rows_exact",4),("device_runtime_verified",True),("mesh_rows_readable",1)):
             with self.assertRaisesRegex(ValueError,"mesh_gpu_commitment"):gpu_request(s,"a"*64,pack|{k:bad},p,"e"*64,run,xs,ms)
+
+    def test_partial_gpu_rows_keep_only_authenticated_counts(self):
+        _,_,f=fixture();p,run,ms,xs,ins,r=f
+        q=partial_observation(*f)
+        self.assertEqual(q["rows_complete_exact"],4)
+        self.assertFalse(q["observations_are_admission"])
+        private="PRIVATE_TEST_ERROR_VALUE"
+        r["rows"][2]["geometry"]["vertex_sha256"]="f"*64
+        r["rows"][2]["failure_category"]=private
+        q=partial_observation(*f)
+        self.assertEqual(q["rows_vertex_exact"],3)
+        self.assertEqual(q["rows_index_exact"],4)
+        self.assertEqual(q["rows_metadata_exact"],4)
+        self.assertEqual(q["rows_complete_exact"],3)
+        self.assertEqual(q["rows"][2]["failure_category"],"other")
+        self.assertNotIn(private,str(q))
+        self.assertNotIn("f"*64,str(q))
+        self.assertNotIn("geometry",str(q))
+        with self.assertRaises(ValueError):verify(*f)
+        r["input_sha256"]="e"*64
+        q=partial_observation(*f)
+        self.assertFalse(q["receipt_commitment_exact"])
+        self.assertEqual(q["rows_observed"],0)
+    def test_partial_gpu_environment_and_prefix(self):
+        _,_,f=fixture();r=f[-1]
+        r["rows"]=r["rows"][:2]
+        q=partial_observation(*f)
+        self.assertEqual(q["rows_complete_exact"],2)
+        self.assertFalse(q["observations_are_admission"])
+        r["rows"][1]["material_ordinal"]=True
+        q=partial_observation(*f)
+        self.assertEqual(q["rows_identity_exact"],1)
+        r["guest_api"]=35
+        q=partial_observation(*f)
+        self.assertFalse(q["environment_exact"])
+        self.assertEqual(q["rows_observed"],0)
