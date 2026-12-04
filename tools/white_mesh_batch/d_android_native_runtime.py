@@ -9,6 +9,19 @@ from tools.white_mesh_batch import d_android_native_bundle as pack
 from tools.white_mesh_batch import d_native_binding as binding
 d=pack.d;bundle=d.bundle;need=d.need
 
+def authored_calibration():
+    """Independent deterministic BC1 linear / BC3 sRGB source-free oracle."""
+    out=[]
+    for label,fmt,srgb in (("authored_bc1",10,False),("authored_bc3",12,True)):
+        raw,row=binding.native.base.calibration(fmt,srgb)
+        row.update(label=label,raw_sha256=bundle.digest(raw),raw_hex=raw.hex())
+        out.append(row)
+    need(sum(len(l["points"]) for x in out for l in x["levels"])==170,"runtime_calibration_population")
+    return out
+
+def calibration_input(rows):
+    return [{k:x[k] for k in ("label","raw_sha256","raw_hex","width","height","mips","format","srgb")}|{"levels":[{k:l[k] for k in ("level","width","height","points")} for l in x["levels"]]} for x in rows]
+
 def make_input(cfg,run_id,bundle_sha):
     need(type(run_id) is str and bool(re.fullmatch(r"[0-9]+-[0-9]+",run_id)) and type(bundle_sha) is str and bool(re.fullmatch(r"[a-f0-9]{64}",bundle_sha)),"runtime_commitment")
     need(cfg["run_id"]==run_id and len(cfg["native_items"])==12 and len(cfg["materials"])==5,"runtime_input_population")
@@ -43,14 +56,22 @@ def make_input(cfg,run_id,bundle_sha):
         mats.append(dict(saved_keywords=keywords,slots=slots))
     need(used==labels,"runtime_material_identity")
     need(sum(not s["is_null"] for m in mats for s in m["slots"])==29 and sum(s["is_null"] for m in mats for s in m["slots"])==16,"runtime_input_population")
-    return dict(run_id=run_id,bundle_sha256=bundle_sha,items=rows,materials=mats)
+    return dict(run_id=run_id,bundle_sha256=bundle_sha,items=rows,materials=mats,calibration=calibration_input(authored_calibration()))
 
 def validate(cfg,run_id,bundle_sha,input_bytes,r):
     expected=bundle.packed(make_input(cfg,run_id,bundle_sha))
     need(input_bytes==expected and r["run_id"]==run_id and r["input_sha256"]==bundle.digest(expected) and r["bundle_sha256"]==bundle_sha,"runtime_commitment")
     need(r["android_player"] is True and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["linear"] is True and r["compute_supported"] is True,"runtime_environment")
+    need(r.get("device_family") in {"lavapipe","swiftshader","other_or_unknown"} and r.get("bc1_supported") is True and r.get("bc3_supported") is True,"runtime_environment")
     need(r["shader_supported"] is True and r["shader_passes"]==4 and r["shader_properties"]==16,"runtime_shader")
     need(type(r["textures"]) is list and type(r["materials"]) is list and len(r["textures"])==12 and len(r["materials"])==5,"runtime_population")
+    cal=authored_calibration()
+    need(type(r.get("calibration")) is list and len(r["calibration"])==2,"runtime_calibration_population")
+    cp=cb=0
+    for item,row in zip(cal,r["calibration"],strict=True):
+        need(all(row.get(k) is True for k in ("readable","device_format_supported")) and all(row.get(k)==item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb")),"runtime_calibration_identity")
+        p,b=binding.native.compare(item,row,False);cp+=p;cb+=b
+    need(cp==170 and cb==0,"runtime_calibration_oracle")
     points=bad=0
     for item,row in zip(cfg["native_items"],r["textures"],strict=True):
         need(all(row[k] is True for k in ("readable","device_format_supported","sampler_exact")) and all(row[k]==item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb")),"runtime_texture_identity")
@@ -64,5 +85,5 @@ def validate(cfg,run_id,bundle_sha,input_bytes,r):
         need(row["ordinal"]==i and row["shader_identity"] is True and row["keywords_exact"] is True and row["nonnull"]==row["declared_texture_slots"]==row["runtime_pointer_uv_exact"]==nn,"runtime_material_identity")
         n+=nn
     need(points==6524 and bad==0 and n==29 and r["status"]=="OBSERVED" and r["phase"]=="complete" and not r.get("failure_category"),"runtime_gpu_oracle")
-    return dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME",native_textures=12,mips=134,gpu_points=points,gpu_mismatch_channels=bad,original_materials=5,runtime_texture_uv_edges=n,
+    return dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME",native_textures=12,mips=134,gpu_points=points,gpu_mismatch_channels=bad,calibration_points=cp,calibration_mismatch_channels=cb,observed_device_family=r["device_family"],original_materials=5,runtime_texture_uv_edges=n,
                 device_runtime_verified=True,original_renderer_draw_verified=False,original_game_runtime_verified=False,production=False,XAPK=False,original_payload_exported=False)

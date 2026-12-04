@@ -1,6 +1,6 @@
 """Synthetic contract only, never original Android or texture evidence."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle
+from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration
 
 def fixture():
     # 134 valid mip levels, 6524 sampled points, twelve texture identities.
@@ -32,7 +32,12 @@ def fixture():
         for j in range((4,2,4,3,3)[i]):slots.append(dict(name="_N"+str(j),label="",is_null=True,uv_bits=[1065353216,1065353216,0,0]))
         cfg["materials"].append(dict(saved_keywords=[],slots=slots))
     payload=bundle.packed(make_input(cfg,run,sha))
-    receipt=dict(run_id=run,input_sha256=bundle.digest(payload),bundle_sha256=sha,android_player=True,backend="Vulkan",unity_version="2021.3.45f2",linear=True,compute_supported=True,shader_supported=True,shader_passes=4,shader_properties=16,status="OBSERVED",phase="complete",failure_category="",textures=[],materials=[])
+    receipt=dict(run_id=run,input_sha256=bundle.digest(payload),bundle_sha256=sha,android_player=True,backend="Vulkan",unity_version="2021.3.45f2",linear=True,compute_supported=True,device_family="lavapipe",bc1_supported=True,bc3_supported=True,shader_supported=True,shader_passes=4,shader_properties=16,status="OBSERVED",phase="complete",failure_category="",textures=[],materials=[],calibration=[])
+    def sample(v,srgb,channel):
+        x=v/255
+        return (x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) if srgb and channel!=3 else x
+    for item in authored_calibration():
+        receipt["calibration"].append({k:item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb")}|dict(readable=True,device_format_supported=True,levels=[{k:l[k] for k in ("level","width","height")}|dict(samples=[sample(v,item["srgb"],j%4) for j,v in enumerate(l["expected"])]) for l in item["levels"]]))
     for item in cfg["native_items"]:
         receipt["textures"].append({k:item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb")}|dict(readable=True,device_format_supported=True,sampler_exact=True,levels=[{k:l[k] for k in ("level","width","height")}|dict(samples=[v/255 for v in l["expected"]]) for l in item["levels"]]))
     for i,m in enumerate(cfg["materials"]):
@@ -69,3 +74,15 @@ class RuntimeContract(unittest.TestCase):
         with self.assertRaises(ValueError):make_input(c,r,s)
         c,r,s,p,v=fixture();c["materials"][0]["slots"][0]["label"]="UNKNOWN"
         with self.assertRaises(ValueError):make_input(c,r,s)
+
+    def test_calibration_required_and_independent(self):
+        c,r,s,p,v=fixture()
+        self.assertEqual(validate(c,r,s,p,v)["calibration_points"],170)
+        self.assertNotIn(b'"expected"',p)
+        for change in ("missing","pixel","raw","backend"):
+            c,r,s,p,v=fixture()
+            if change=="missing":v["calibration"].pop()
+            elif change=="pixel":v["calibration"][0]["levels"][0]["samples"][0]=0.5
+            elif change=="raw":v["calibration"][0]["raw_sha256"]="0"*64
+            else:v["bc3_supported"]=False
+            with self.assertRaises(ValueError):validate(c,r,s,p,v)
