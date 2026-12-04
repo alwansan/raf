@@ -1,4 +1,4 @@
-name: WHITE MESH authored API30 independent vertex index readback and handle release
+name: WHITE MESH authored loaded unreadable Android mesh GPU readback without target changes
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -93,7 +93,7 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }} -wm01GraphicsApi ${{ env.GT_PLAYER_GRAPHICS_API }} -wm01ProbeMode bundle
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }} -wm01GraphicsApi ${{ env.GT_PLAYER_GRAPHICS_API }} -wm01ProbeMode bundle -wm01AuthoredLoadedMesh
       - name: Verify actual player build and ABI boundary
         if: always() && (steps.player.outcome == 'success' || steps.player.outcome == 'failure')
         run: |
@@ -106,9 +106,9 @@ jobs:
         run: |
           set -euo pipefail
           p=wm01-runtime-private/guest
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh
           bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk "$p" "$GT_PLAYER_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json control
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh --loaded-mesh-bundle wm01-runtime-project/ProbeResults/AuthoredBundle/wm01-authored-mesh
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4

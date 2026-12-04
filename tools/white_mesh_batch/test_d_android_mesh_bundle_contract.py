@@ -1,5 +1,5 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history,authored_flag_receipt_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history,authored_flag_receipt_gate,original_transform_history,observed_single_stream_descriptor
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor,layout_diagnosis
 from pathlib import Path
 import json
@@ -102,3 +102,18 @@ class MeshBundle(unittest.TestCase):
         for k,bad in (("bundle_uv_dimension",2),("bundle_readable",False),("editor_uv_dimension",18)):
             x=copy.deepcopy(r);x["observation"]["flag_observations"][0][k]=bad
             with self.assertRaisesRegex(ValueError,"mesh_authored_flag_history"):authored_flag_receipt_gate(x)
+
+    def test_observed_original_transform_history(self):
+        original_transform_history()
+    def test_observed_transform_candidate_never_raw_pass(self):
+        t=tree();t["m_VertexData"]["m_Channels"][1]["dimension"]=18
+        g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        t["m_VertexData"]["m_Channels"][1]["dimension"]=2
+        o,_=compare_serialized(s,t,unused)
+        v=observed_single_stream_descriptor(s,o,2)
+        self.assertFalse(v["raw_serialization_exact"]);self.assertTrue(v["observed_dimension_transform"])
+        self.assertFalse(v["runtime_readback_verified"]);self.assertEqual(v["geometry"]["attributes"][1]["dimension"],2)
+        with self.assertRaisesRegex(ValueError,"mesh_observed_transform_scope"):observed_single_stream_descriptor(s,o,0)
+        q=copy.deepcopy(o);q["vertex_sha256"]="a"*64
+        with self.assertRaisesRegex(ValueError,"mesh_observed_transform_scope"):observed_single_stream_descriptor(s,q,2)
+        with self.assertRaisesRegex(ValueError,"mesh_observed_transform_scope"):observed_single_stream_descriptor(o,o,2)

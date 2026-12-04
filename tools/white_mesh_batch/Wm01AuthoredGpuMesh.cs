@@ -13,12 +13,14 @@ public sealed partial class Wm01AndroidNativeRuntime {
  }
  [Serializable] sealed class GpuMeshRow {
    public int ordinal,vertex_count,vertex_stride,vertex_bytes,index_bytes,index_format;
+   public bool default_buffer_targets;
    public bool readable,async_supported,vertex_buffer_read,index_buffer_read,vertex_release_ok,index_release_ok,index_attempted;
    public string vertex_failure,index_failure,vertex_release_failure,index_release_failure;
    public string vertex_sha256,index_sha256,phase="entry",failure_category;
  }
  [Serializable] sealed class GpuMeshObservation {
-   public string status="INCONCLUSIVE",phase="entry",failure_category;
+   public string status="INCONCLUSIVE",phase="entry",failure_category,bundle_sha256;
+   public bool loaded_from_bundle,distinct_meshes,bundle_unloaded;
    public List<GpuMeshRow> rows=new List<GpuMeshRow>();
  }
  static byte[] ReadGpuBytes(GraphicsBuffer buffer,int expectedBytes){
@@ -47,6 +49,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
    var q=new GpuMeshRow{ordinal=ordinal,readable=m.isReadable,async_supported=SystemInfo.supportsAsyncGPUReadback};
    try{
      q.phase="metadata";
+     q.default_buffer_targets=m.vertexBufferTarget==GraphicsBuffer.Target.Vertex&&m.indexBufferTarget==GraphicsBuffer.Target.Index;
      q.vertex_count=m.vertexCount;q.vertex_stride=m.GetVertexBufferStride(0);q.index_format=(int)m.indexFormat;
      Need(q.async_supported&&q.readable==(ordinal==0)&&q.vertex_count==4&&q.vertex_stride==20&&q.index_format==0&&m.vertexBufferCount==1&&m.subMeshCount==1&&m.GetIndexCount(0)==6);
 
@@ -87,5 +90,23 @@ public sealed partial class Wm01AndroidNativeRuntime {
    }catch(Exception e){q.failure_category=e.GetType().Name;}
    finally{if(m!=null)Destroy(m);}
    r.authored_gpu_mesh_json=JsonUtility.ToJson(q);
+ }
+ partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha){
+   var q=new GpuMeshObservation();AssetBundle pack=null;
+   try{
+     Need(r.android_player&&r.backend=="Vulkan"&&r.device_family=="lavapipe");
+     q.phase="resource";var resource=Resources.Load<TextAsset>("Wm01AuthoredMeshBundle");
+     Need(resource!=null&&resource.bytes.Length>0&&resource.bytes.Length<=1024*1024);
+     q.bundle_sha256=Hash(resource.bytes);Need(q.bundle_sha256==expectedSha);
+     q.phase="load";pack=AssetBundle.LoadFromMemory(resource.bytes);Need(pack!=null);q.loaded_from_bundle=true;
+     var a=pack.LoadAsset<Mesh>("wm01_authored_readable");var b=pack.LoadAsset<Mesh>("wm01_authored_unreadable");
+     Need(a!=null&&b!=null&&a!=b);q.distinct_meshes=true;
+     // No buffer-target modification, UploadMeshData, CPU conversion or mesh cloning.
+     q.phase="readback";q.rows.Add(ObserveGpuQuad(a,0));q.rows.Add(ObserveGpuQuad(b,1));
+     q.phase="unload";pack.Unload(true);pack=null;q.bundle_unloaded=true;
+     q.status="OBSERVED_AUTHORED_LOADED_GPU_MESH_ATTEMPTS";q.phase="complete";Mark("authored_loaded_mesh_complete");
+   }catch(Exception e){q.failure_category=e.GetType().Name;}
+   finally{if(pack!=null)try{pack.Unload(true);}catch(Exception){}}
+   r.authored_loaded_mesh_json=JsonUtility.ToJson(q);
  }
 }

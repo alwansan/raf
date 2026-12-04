@@ -3,7 +3,7 @@ import argparse,hashlib,json,re,struct
 from pathlib import Path
 N=5500000
 def sha(data):return hashlib.sha256(data).hexdigest()
-def fixture(run,mesh_calibration=False,gpu_mesh=False):
+def fixture(run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
     assert re.fullmatch(r"[0-9]+-[0-9]+",run)
     prefix=("WM01 authored transport "+run+"\n").encode()
     raw=(prefix+bytes(range(256))*((N-len(prefix)+255)//256))[:N]
@@ -11,6 +11,9 @@ def fixture(run,mesh_calibration=False,gpu_mesh=False):
     spec=dict(run_id=run,bundle_sha256=sha(raw),transport_control=True,transport_bytes=N,items=[],materials=[],calibration=[])
     if mesh_calibration:spec["authored_mesh_calibration"]=True
     if gpu_mesh:spec["authored_gpu_mesh"]=True
+    if loaded_sha is not None:
+        assert gpu_mesh and re.fullmatch(r"[0-9a-f]{64}",loaded_sha)
+        spec["authored_loaded_mesh_sha256"]=loaded_sha
     return raw,(json.dumps(spec,sort_keys=True,separators=(",",":"))+"\n").encode()
 def mesh_rows():
     pos=(-1,0,0,1,0,0,1,1,0,-1,1,0);uv=(0,0,1,0,1,1,0,1)
@@ -36,10 +39,12 @@ GPU_EXCEPTIONS={"InvalidOperationException","ArgumentException","UnityException"
 def gpu_failure(value):
     assert value is None or type(value) is str
     return value if value in GPU_EXCEPTIONS else ("other" if value else None)
-def gpu_mesh_observation(r):
+def gpu_mesh_observation(r,loaded_sha=None):
     from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
-    q=json.loads(r["authored_gpu_mesh_json"])
-    assert q["status"]=="OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS" and q["phase"]=="complete" and not q.get("failure_category")
+    q=json.loads(r["authored_loaded_mesh_json" if loaded_sha else "authored_gpu_mesh_json"])
+    assert q["status"]==("OBSERVED_AUTHORED_LOADED_GPU_MESH_ATTEMPTS" if loaded_sha else "OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS") and q["phase"]=="complete" and not q.get("failure_category")
+    if loaded_sha:
+        assert q["bundle_sha256"]==loaded_sha and all(q[k] is True for k in ("loaded_from_bundle","distinct_meshes","bundle_unloaded"))
     assert type(q["rows"]) is list and len(q["rows"])==2
     vertices=struct.pack("<20f",-1,0,0,0,0,1,0,0,1,0,1,1,0,1,1,-1,1,0,0,1)
     indices=struct.pack("<6H",0,1,2,0,2,3)
@@ -54,15 +59,18 @@ def gpu_mesh_observation(r):
         failures={k:gpu_failure(row.get(k)) for k in ("failure_category","vertex_failure","index_failure","vertex_release_failure","index_release_failure")}
         exact=meta and vertex and index and row["index_attempted"] and phase=="complete" and row["async_supported"] and not any(failures[k] for k in ("failure_category","vertex_failure","index_failure"))
         released=row["vertex_release_ok"] and row["index_release_ok"] and not any(failures[k] for k in ("vertex_release_failure","index_release_failure"))
+        if loaded_sha:exact=exact and row.get("default_buffer_targets") is True
         rows.append(dict(ordinal=i,readable=row["readable"],async_supported=row["async_supported"],metadata_exact=meta,vertex_bytes_exact=vertex,index_bytes_exact=index,phase=phase,
             index_attempted=row["index_attempted"],vertex_release_ok=row["vertex_release_ok"],index_release_ok=row["index_release_ok"],**failures,
             readback_exact=exact,handles_released=released,all_exact=exact and released))
+    if loaded_sha:
+        return dict(authored_loaded_gpu_mesh_rows=rows,authored_loaded_bundle_sha_exact=True,authored_loaded_bundle_gpu_mesh_exact=all(x["all_exact"] for x in rows),authored_loaded_default_targets_required=True,original_bundle_gpu_mesh_verified=False)
     return dict(authored_gpu_mesh_attempts_observed=True,gpu_mesh_rows=rows,authored_gpu_mesh_readback_exact=all(x["readback_exact"] for x in rows),
         unreadable_gpu_mesh_readback_exact=rows[1]["readback_exact"],gpu_mesh_handles_released=all(x["handles_released"] for x in rows),
         gpu_mesh_control_complete=all(x["all_exact"] for x in rows),original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
 
-def check(p,run,mesh_calibration=False,gpu_mesh=False):
-    raw,data=fixture(run,mesh_calibration,gpu_mesh)
+def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None):
+    raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha)
     assert (p/"bundle").read_bytes()==raw and (p/"input.json").read_bytes()==data
     r=json.loads((p/"receipt.json").read_bytes());g=json.loads((p/"guest-safe.json").read_bytes())
     assert g["mode"]=="control" and g["run_id"]==run and g["android_api"]==30 and g["bundle_guest_sha_exact"] is True and g["input_guest_sha_exact"] is True
@@ -74,16 +82,23 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False):
     else:assert not r.get("authored_mesh_receipt_json")
     if gpu_mesh:observed.update(gpu_mesh_observation(r))
     else:assert not r.get("authored_gpu_mesh_json")
+    if loaded_sha:observed.update(gpu_mesh_observation(r,loaded_sha))
+    else:assert not r.get("authored_loaded_mesh_json")
     return observed
 def main():
-    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a=a.parse_args()
+    loaded_sha=None
+    if a.loaded_mesh_bundle is not None:
+        assert a.loaded_mesh_bundle.is_file() and not a.loaded_mesh_bundle.is_symlink() and 0<a.loaded_mesh_bundle.stat().st_size<=1024*1024
+        loaded_sha=sha(a.loaded_mesh_bundle.read_bytes())
     if a.mode=="stage":
         a.private.mkdir(mode=0o700)
-        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh)
+        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha)
         (a.private/"bundle").write_bytes(raw);(a.private/"input.json").write_bytes(data)
     else:
-        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh)
+        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh,loaded_sha)
         (a.private/"transport-control-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
         if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
+        if loaded_sha and not out["authored_loaded_bundle_gpu_mesh_exact"]:raise SystemExit(2)
 if __name__=="__main__":main()

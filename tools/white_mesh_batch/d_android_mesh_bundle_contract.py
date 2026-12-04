@@ -142,3 +142,43 @@ def authored_flag_history():
     authored_flag_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47314854059.json").read_text()))
     r=json.loads(Path("clients/WHITE_MESH/actual-47312002970.json").read_text())
     need(r["run"]==47312002970 and r["job"]==144969428077 and r["head"]=="1ba5d5ae5b7aa05794c40127fd063a9ccc5e0598" and r["conclusion"]=="failure" and r["stage"]=={"status":"INCONCLUSIVE","phase":"mesh_stage_geometry","failure_type":"AttributeError","failure_reason":"private_failure","completed_meshes":0,"material_ordinal":0,"layout_observations":[]} and r["source_audit"]["mesh_identity_only_body_is_none"] is True and all(v is False for v in r["limits"].values()),"mesh_authored_flag_history")
+
+def original_channel_transform_gate(r):
+    s,m=r["stage"],r["mesh"];rows=m["mesh_observations"];layout=s["layout_observations"]
+    need(r["run"]==47316669921 and r["job"]==144985378533 and r["head"]=="73b49346873c123f996c613447ef17fbfa17e5e1" and r["conclusion"]=="failure" and r["artifact"]["id"]==15833875563
+        and r["D_status"]=="OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA" and s["status"]=="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE" and s["completed_meshes"]==4 and s["source_export_geometry_fields_exact"]==40 and s["ordered_material_edges_exact"]==4 and s["source_and_export_unchanged"] is True
+        and m["status"]=="INCONCLUSIVE" and m["failure_reason"]=="mesh_bundle_geometry_drift" and m["container_exact_address_matches"]==4 and m["container_local_classes"]=={"Mesh":4} and m["mesh_rows_compared"]==4 and m["mesh_rows_exact"]==2 and m["low_nibble_only_hypothesis_rows"]==2 and m["mesh_rows_readable"]==0 and len(rows)==len(layout)==4
+        and all(v is False for v in r["limits"].values()),"mesh_original_transform_history")
+    for x,y,i in zip(rows,layout,(0,1,2,4),strict=True):
+        changed=i in (2,4)
+        need(x["material_ordinal"]==y["material_ordinal"]==i and y["active_stream_count"]==1 and y["dimension_low_nibble_in_one_to_four"]==int(changed)
+            and all(x[k] is False for k in ("source_readable","export_readable","editor_import_readable","mesh_readable","runtime_single_stream_eligible"))
+            and x["geometry_exact"] is (not changed) and x["low_nibble_only_hypothesis"] is changed and x["streamed"] is changed
+            and x["low_nibble_only_changed_channel_rows"]==int(changed) and x["other_changed_channel_rows"]==x["submesh_rows_different"]==0
+            and set(x["fields_exact"])==set(SERIALIZED_FIELDS) and all(v is (not changed if k=="channels" else True) for k,v in x["fields_exact"].items()),"mesh_original_transform_history")
+def authored_gpu_readback_gate(r):
+    o,g,b=r["observation"],r["guest"],r["build"]
+    need(r["run"]==47319555295 and r["job"]==144995207919 and r["head"]=="e034fdcf21078215ca0fb0b32b3de26490da10e5" and r["conclusion"]=="success" and r["artifact"]["id"]==15833821595 and r["authored_controls"]==15
+        and o["status"]=="OBSERVED_AUTHORED_INTERNAL_TRANSPORT" and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+        and all(o[k] is True for k in ("authored_gpu_mesh_readback_exact","unreadable_gpu_mesh_readback_exact","gpu_mesh_handles_released","gpu_mesh_control_complete"))
+        and all(o[k] is False for k in ("original_bundle_gpu_mesh_verified","original_assets_loaded","mesh_draw_verified","game_runtime","physical_phone","XAPK"))
+        and g["apk_sha256"]==b["build"]["apk_sha256"] and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0 and b["child_exit"]==0 and len(o["gpu_mesh_rows"])==2,"mesh_authored_gpu_history")
+    for i,x in enumerate(o["gpu_mesh_rows"]):
+        need(x["ordinal"]==i and x["readable"] is (i==0) and x["phase"]=="complete" and all(x[k] is True for k in ("vertex_bytes_exact","index_bytes_exact","metadata_exact","index_attempted","vertex_release_ok","index_release_ok","all_exact")),"mesh_authored_gpu_history")
+def original_transform_history():
+    for name,gate in (("actual-47316669921.json",original_channel_transform_gate),("actual-47319555295.json",authored_gpu_readback_gate)):
+        gate(json.loads((Path("clients/WHITE_MESH")/name).read_text()))
+
+def observed_single_stream_descriptor(expected,observed,ordinal):
+    """Separate, narrowly bounded semantic GPU-layout candidate.
+    Never returns a raw-serialization pass and never grants runtime credit.
+    Re-observe the actual pair; do not mutate input or guess a missing channel.
+    """
+    need(type(ordinal) is int and ordinal in (0,1,2,4),"mesh_observed_transform_scope")
+    comparison=geometry_comparison(expected,observed)
+    changed=ordinal in (2,4)
+    need((comparison["low_nibble_only_hypothesis"] is True and comparison["low_nibble_only_changed_channel_rows"]==1 and comparison["other_changed_channel_rows"]==0) if changed else comparison["all_fields_exact"] is True,"mesh_observed_transform_scope")
+    g=dict(vertex_count=observed["vertex_count"],vertex_channels=observed["channels"],vertex_buffer=(observed["vertex_bytes"],observed["vertex_sha256"]),
+        index_buffer=(observed["index_bytes"],observed["index_sha256"]),index_format=observed["index_format"],submesh_ranges=observed["submesh_ranges"])
+    candidate=descriptor(g,g,[("shape",1)],[("shape",1)],0)
+    return dict(geometry=candidate,raw_serialization_exact=comparison["all_fields_exact"],observed_dimension_transform=changed,runtime_readback_verified=False)

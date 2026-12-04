@@ -3,6 +3,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Security.Cryptography;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -13,6 +15,38 @@ public static class Wm01RuntimePlayerBuild {
  [Serializable] class Receipt { public string status="INCONCLUSIVE",phase="entry",run_id,unity_version,failure_category,apk_sha256,graphics_api,probe_mode;public bool x86_64_enum,android_vulkan_only,android_gles3_only,linear,debuggable_requested;public long apk_bytes; }
  static void Need(bool v){if(!v)throw new InvalidOperationException("WM01 player preflight");}
  static string HashFile(string p){using(var s=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(s.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
+ [StructLayout(LayoutKind.Sequential)] struct LoadedVertex {
+   public float x,y,z,u,v;
+   public LoadedVertex(float x,float y,float z,float u,float v){this.x=x;this.y=y;this.z=z;this.u=u;this.v=v;}
+ }
+ static void AuthorLoadedMeshBundle(string output){
+   EditorSettings.serializationMode=SerializationMode.ForceText;
+   const string a="Assets/Wm01LoadedReadable.asset",b="Assets/Wm01LoadedUnreadable.asset";
+   var m=new Mesh{name="WM01 authored loaded quad"};
+   Need(m.vertexBufferTarget==GraphicsBuffer.Target.Vertex&&m.indexBufferTarget==GraphicsBuffer.Target.Index);
+   m.SetVertexBufferParams(4,new VertexAttributeDescriptor(VertexAttribute.Position,VertexAttributeFormat.Float32,3,0),new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2,0));
+   m.SetVertexBufferData(new[]{new LoadedVertex(-1,0,0,0,0),new LoadedVertex(1,0,0,1,0),new LoadedVertex(1,1,0,1,1),new LoadedVertex(-1,1,0,0,1)},0,0,4,0,MeshUpdateFlags.DontRecalculateBounds);
+   m.SetIndexBufferParams(6,IndexFormat.UInt16);m.SetIndexBufferData(new ushort[]{0,1,2,0,2,3},0,0,6,MeshUpdateFlags.DontRecalculateBounds);
+   var bounds=new Bounds(new Vector3(0,.5f,0),new Vector3(2,1,0));m.bounds=bounds;m.subMeshCount=1;
+   m.SetSubMesh(0,new SubMeshDescriptor(0,6,MeshTopology.Triangles){firstVertex=0,vertexCount=4,baseVertex=0,bounds=bounds},MeshUpdateFlags.DontRecalculateBounds);
+   AssetDatabase.CreateAsset(m,a);AssetDatabase.SaveAssets();
+   string raw=File.ReadAllText(a);var re=new Regex(@"(?m)^(  m_IsReadable: )1(\r?)$");
+   Need(raw.StartsWith("%YAML")&&re.Matches(raw).Count==1&&!File.Exists(b));
+   File.WriteAllText(b,re.Replace(raw,x=>x.Groups[1].Value+"0"+x.Groups[2].Value,1));
+   string shaA=HashFile(a),shaB=HashFile(b);
+   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+   var x0=AssetDatabase.LoadAssetAtPath<Mesh>(a);var x1=AssetDatabase.LoadAssetAtPath<Mesh>(b);
+   Need(x0!=null&&x1!=null&&x0!=x1&&x0.isReadable&&!x1.isReadable);
+   var dir=Path.Combine(output,"AuthoredBundle");Directory.CreateDirectory(dir);
+   var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName="wm01-authored-mesh",assetNames=new[]{a,b},addressableNames=new[]{"wm01_authored_readable","wm01_authored_unreadable"}}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
+   Need(manifest!=null&&manifest.GetAllAssetBundles().Length==1&&manifest.GetAllDependencies("wm01-authored-mesh").Length==0&&HashFile(a)==shaA&&HashFile(b)==shaB);
+   string bundle=Path.Combine(dir,"wm01-authored-mesh"),resource="Assets/Resources/Wm01AuthoredMeshBundle.bytes";
+   Need(new FileInfo(bundle).Length>0&&new FileInfo(bundle).Length<=1024*1024&&!File.Exists(resource));
+   File.Copy(bundle,resource,false);AssetDatabase.ImportAsset(resource,ImportAssetOptions.ForceSynchronousImport);
+   var asset=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);Need(asset!=null&&asset.bytes.SequenceEqual(File.ReadAllBytes(bundle)));
+   Need(AssetDatabase.DeleteAsset(a)&&AssetDatabase.DeleteAsset(b));
+   AssetDatabase.SaveAssets();
+ }
  public static void Build(){
    var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-gtMipRunId");
    string run=i>=0&&i+1<args.Length?args[i+1]:"";
@@ -54,6 +88,7 @@ public static class Wm01RuntimePlayerBuild {
        var bootInput=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);
        Need(bootInput!=null&&bootInput.bytes.SequenceEqual(File.ReadAllBytes(resource)));
      }else Need(AssetDatabase.LoadAssetAtPath<TextAsset>(resource)==null);
+     if(args.Contains("-wm01AuthoredLoadedMesh")){Need(mode=="bundle"&&requested=="Vulkan");r.phase="authored_mesh_bundle";AuthorLoadedMeshBundle(output);}
      r.phase="build";string apk=Path.Combine(output,"diagnostic.apk");Need(!File.Exists(apk));
      r.debuggable_requested=true;
      var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{"Assets/Wm01Boot.unity"},locationPathName=apk,target=BuildTarget.Android,options=BuildOptions.Development});
