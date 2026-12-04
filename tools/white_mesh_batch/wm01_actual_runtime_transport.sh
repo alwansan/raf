@@ -189,7 +189,7 @@ if [[ "$mode" == control ]] && python3 -c 'import json,sys;r=json.load(open(sys.
   fi
   phase=receipt_observed
 fi
-if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("mesh_raster_probe") is True else 1)' "$priv/input.json";then
+if [[ "$mode" == mesh ]] && python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));sys.exit(0 if r.get("mesh_raster_probe") is True or r.get("mesh_raster_measurement") is True else 1)' "$priv/input.json";then
   phase=original_raster_pull
   test ! -e "$priv/raster-captures.rgba"
   if timeout 30 adb exec-out run-as "$pkg" cat "$remote/raster-captures.rgba" 2>/dev/null | head -c 2097153 >"$priv/raster-captures.tmp";then
@@ -225,7 +225,7 @@ if sys.argv[4]=="control":
     out["authored_stream_raster_pulled"]=(p/"authored-stream-raster.rgba").is_file()
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
-if [[ "$mode" == control ]];then
+if [[ "$mode" == control || "$mode" == mesh ]];then
   # Ack only after receipt and bounded pull attempts; no payload or guest path from input.
   timeout 5 adb shell -T "run-as $pkg sh -c 'umask 077; printf ACK > $remote/authored-pull-ack'" >"$priv/authored-ack-private.log" 2>&1 || true
 fi

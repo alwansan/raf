@@ -19,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,mesh_raster_probe,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256,authored_loaded_mesh_sha256;public bool transport_control,mesh_probe,mesh_gpu_probe,mesh_raster_probe,mesh_raster_measurement,authored_mesh_calibration,authored_gpu_mesh,authored_loaded_mesh_draw;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -199,6 +199,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
      Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
      Need(!c.mesh_gpu_probe||c.mesh_probe);
      Need(!c.mesh_raster_probe||c.mesh_gpu_probe);
+     Need(!c.mesh_raster_measurement||(c.mesh_gpu_probe&&!c.mesh_raster_probe));
      Need(c.mesh_probe?(!c.transport_control&&c.mesh_ordinals!=null&&c.mesh_ordinals.Length==4&&!String.IsNullOrEmpty(c.mesh_bundle_sha256)):(String.IsNullOrEmpty(c.mesh_bundle_sha256)&&(c.mesh_ordinals==null||c.mesh_ordinals.Length==0)&&!File.Exists(Path.Combine(root,"mesh-bundle"))));
      Need((!c.authored_mesh_calibration&&!c.authored_gpu_mesh&&String.IsNullOrEmpty(c.authored_loaded_mesh_sha256))||c.transport_control);
      Need(String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)||c.authored_gpu_mesh);
@@ -264,8 +265,8 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
    try{if(Directory.Exists(root)&&!File.Exists(dest)&&!File.Exists(dest+".tmp")){File.WriteAllText(dest+".tmp",JsonUtility.ToJson(r));File.Move(dest+".tmp",dest);}}
    catch(Exception){}
    // Keep authored file-transfer controls alive until the bounded host acknowledgement.
-   // Do not change the original bundle shutdown path or infer a clean exit.
-   if(r.transport_control&&!String.IsNullOrEmpty(r.authored_loaded_mesh_json)){
+   // Original raster captures use the same bounded acknowledgement; non-raster shutdown unchanged.
+   if((r.transport_control&&!String.IsNullOrEmpty(r.authored_loaded_mesh_json))||!String.IsNullOrEmpty(r.raster_receipt_json)){
      float pullDeadline=Time.realtimeSinceStartup+45;
      string ack=Path.Combine(root,"authored-pull-ack");
      while(!File.Exists(ack)&&Time.realtimeSinceStartup<pullDeadline)yield return null;

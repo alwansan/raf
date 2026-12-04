@@ -80,3 +80,10 @@ class DualBundle(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"runtime_commitment"):exact_runtime_input(cfg,run,ms,req|{k:bad})
         req.pop("mesh_gpu_probe")
         with self.assertRaisesRegex(ValueError,"runtime_commitment"):exact_runtime_input(cfg,run,ms,req)
+
+    def test_measurement_flag_is_distinct_from_strict_raster(self):
+        cfg,run,ms,_,_=native_fixture()
+        req=dict(mesh_probe=True,mesh_gpu_probe=True,mesh_raster_measurement=True,mesh_bundle_sha256="c"*64,mesh_ordinals=[0,1,2,4])
+        self.assertIs(json.loads(exact_runtime_input(cfg,run,ms,req))["mesh_raster_measurement"],True)
+        for bad in (req|{"mesh_raster_probe":True},req|{"mesh_raster_measurement":1},req|{"mesh_gpu_probe":False}):
+            with self.assertRaisesRegex(ValueError,"runtime_commitment"):exact_runtime_input(cfg,run,ms,bad)

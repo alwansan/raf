@@ -61,6 +61,12 @@ def verify(joint,run,material_sha,mesh_sha,input_sha,receipt,captures):
     need(joint["status"]=="OBSERVED_WM01_ANDROID_DUAL_BUNDLE_READBACK" and n["status"]=="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME" and n["gpu_points"]==6524 and n["gpu_mismatch_channels"]==0 and n["calibration_points"]==170 and n["calibration_mismatch_channels"]==0
         and m["status"]=="OBSERVED_WM01_ORIGINAL_GPU_MESH_READBACK" and m["mesh_rows_exact"]==4 and m["original_gpu_mesh_readback_verified"] is True and m["all_four_raw_serialization_exact"] is False
         and joint["renderer_draw_verified"] is False and joint["game_runtime"] is False,"mesh_raster_joint_gate")
+    result=measure_receipt(run,material_sha,mesh_sha,input_sha,receipt,captures)
+    need(result["mesh_cases_visible"]==4,"mesh_raster_no_contribution")
+    return dict(result,status="OBSERVED_WM01_ANDROID_ISOLATED_ORIGINAL_ASSET_DRAW",isolated_original_asset_draw_verified=True)
+
+def measure_receipt(run,material_sha,mesh_sha,input_sha,receipt,captures):
+    commitment(run,material_sha,mesh_sha,input_sha)
     need(material_sha!=mesh_sha and receipt["run_id"]==run and receipt["material_bundle_sha256"]==material_sha and receipt["mesh_bundle_sha256"]==mesh_sha and receipt["input_sha256"]==input_sha,"mesh_raster_commitment")
     need(receipt["status"]=="OBSERVED_ORIGINAL_ISOLATED_DRAW_ATTEMPTS" and receipt["phase"]=="complete" and receipt["android_player"] is True and receipt["backend"]=="Vulkan" and receipt["device_family"]=="lavapipe" and receipt["unity_version"]=="2021.3.45f2" and strict_equal(receipt["guest_api"],30)
         and strict_equal([receipt["width"],receipt["height"]],[SIZE,SIZE]) and receipt["format"]=="RGBA8_LINEAR" and all(receipt[k] is True for k in ("isolated_layer","diagnostic_lighting_restored","targets_released")) and not receipt.get("failure_category"),"mesh_raster_environment")
@@ -82,11 +88,10 @@ def verify(joint,run,material_sha,mesh_sha,input_sha,receipt,captures):
                 raw[k]=b
             need(raw["empty0"]==raw["empty1"]==expected_clear and raw["draw"]==raw["repeat"],"mesh_raster_repeat_rollback")
             safe.append(dict(view=v,**measure(raw["empty0"],raw["draw"]),repeat_exact=True,empty_rollback_exact=True))
-        # No assumption that every genuine material is colorful.
-        need(any(v["contribution"]>0 for v in safe),"mesh_raster_no_contribution")
+        # Zero contribution is a valid diagnostic measurement, not an admission.
         result.append(dict(ordinal=i,visible_views=sum(v["contribution"]>0 for v in safe),chromatic_views=sum(v["chromatic"]>0 for v in safe),views=safe))
-    return dict(status="OBSERVED_WM01_ANDROID_ISOLATED_ORIGINAL_ASSET_DRAW",captures_compared=32,mesh_cases_visible=4,rows=result,
-        isolated_original_asset_draw_verified=True,original_scene_renderer_verified=False,white_mesh_repair_verified=False,original_game_runtime_verified=False,physical_phone=False,XAPK=False,original_payload_exported=False)
+    return dict(status="OBSERVED_WM01_ORIGINAL_RASTER_MEASUREMENT",captures_compared=32,mesh_cases_visible=sum(x["visible_views"]>0 for x in result),rows=result,
+        isolated_original_asset_draw_verified=False,original_scene_renderer_verified=False,white_mesh_repair_verified=False,original_game_runtime_verified=False,physical_phone=False,XAPK=False,original_payload_exported=False)
 
 CAPTURE_BYTES=32*SIZE*SIZE*4
 def read_capture_file(path):
@@ -100,3 +105,48 @@ def read_capture_file(path):
 
 def verify_capture_file(joint,run,material_sha,mesh_sha,input_sha,receipt,path):
     return verify(joint,run,material_sha,mesh_sha,input_sha,receipt,read_capture_file(path))
+
+def measurement_history():
+    """Require demonstrated drawing despite readback failure on a streamed authored mesh."""
+    raster_history()
+    a=json.loads(Path("clients/WHITE_MESH/actual-47351002288.json").read_text())
+    b=json.loads(Path("clients/WHITE_MESH/actual-47339471601.json").read_text())
+    o=a["observation"];g=a["guest"]
+    need(a["run"]==47351002288 and a["head"]=="4c09f5bc30ef9aa22e90375a16a9a0acffa92a85" and a["conclusion"]=="success" and a["artifact"]["id"]==15849813379
+         and o["authored_large_streamed"] is True and o["authored_large_warmup_capture_exact"] is True and o["authored_large_warmup_empty_exact"] is True
+         and o["authored_large_warmup_repeat_exact"] is True and o["authored_large_warmup_visible"] is True
+         and strict_equal(o["authored_large_warmup_nonblack_pixels"],[0,2452,2452,0]) and o["authored_large_gpu_serialized_exact"] is False
+         and o["authored_large_range_measurement_complete"] is True and o["authored_large_post_range_measurement_complete"] is True
+         and o["original_assets_loaded"] is False and o["game_runtime"] is False and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0,"mesh_raster_measurement_history")
+    for key in ("authored_large_range_rows","authored_large_post_range_rows"):
+        rows=o[key]
+        need([x["label"] for x in rows]==["vertex","index","raw_control"] and all(len(x["trials"])==4 and x["released"] is True and x["extent_exact"] is True for x in rows)
+             and all(t["done"] is True and t["has_error"] is True and t["bytes_exact"] is False for x in rows[:2] for t in x["trials"])
+             and all(t["bytes_exact"] is True and t["has_error"] is False for t in rows[2]["trials"]),"mesh_raster_measurement_history")
+    q=b["observation"]["partial_mesh_observation"]
+    need(b["run"]==47339471601 and b["head"]=="809aedd473de71db6f5d375cd4884fccac6b6f08" and b["conclusion"]=="failure"
+         and q["receipt_commitment_exact"] is True and q["environment_exact"] is True and q["rows_metadata_exact"]==4 and q["rows_identity_exact"]==4 and q["rows_complete_exact"]==2
+         and [x["ordinal"] for x in q["rows"] if not x["complete_exact"]]==[2,4]
+         and all(x["vertex_read_stage"]==x["index_read_stage"]=="readback_status" for x in q["rows"] if not x["complete_exact"]),"mesh_raster_measurement_history")
+
+def measurement_gate(n,partial,raw):
+    """Diagnostic-only admission for the measurement, never joint GPU admission."""
+    need(n["status"]=="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME" and n["gpu_points"]==6524 and n["gpu_mismatch_channels"]==0
+         and n["calibration_points"]==170 and n["calibration_mismatch_channels"]==0 and n["observed_device_family"]=="lavapipe","mesh_raster_measurement_gate")
+    need(raw.get("status")=="OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS" and all(raw.get(k) is True for k in ("distinct_mesh_objects","distinct_material_objects","bundle_unloaded"))
+         and partial.get("phase")=="complete" and not partial.get("failure_category") and all(partial.get(k) is True for k in ("receipt_commitment_exact","environment_exact","bundle_unloaded"))
+         and partial.get("observations_are_admission") is False and all(strict_equal(partial.get(k),4) for k in ("rows_observed","rows_identity_exact","rows_metadata_exact"))
+         and strict_equal([x.get("ordinal") for x in partial["rows"]],ORDINALS),"mesh_raster_measurement_gate")
+    for row in partial["rows"]:
+        need(all(row.get(k) is True for k in ("identity_exact","metadata_exact","vertex_released","index_released")),"mesh_raster_measurement_gate")
+        for p in ("vertex","index"):
+            # Completed reads must match the independent oracle; a hash mismatch
+            # or any unknown failure is not the specific status-only diagnosis.
+            need((row.get(p+"_exact") is True and row.get(p+"_read_stage")=="complete" and not row.get(p+"_failure_category"))
+                 or (row.get(p+"_exact") is False and row.get(p+"_read_stage")=="readback_status" and row.get(p+"_failure_category")=="InvalidOperationException"),"mesh_raster_measurement_gate")
+
+def verify_measurement(n,partial,raw,run,material_sha,mesh_sha,input_sha,receipt,path):
+    measurement_history()
+    measurement_gate(n,partial,raw)
+    o=measure_receipt(run,material_sha,mesh_sha,input_sha,receipt,read_capture_file(path))
+    return dict(o,measurement_only=True,original_gpu_mesh_readback_verified=False,joint_readback_admitted=False,renderer_draw_verified=False)

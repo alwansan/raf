@@ -83,7 +83,14 @@ public sealed partial class Wm01AndroidNativeRuntime {
             Need(q.rows.Count==4&&q.distinct_mesh_objects&&q.distinct_material_objects);
             // The host still independently verifies every hash before granting any
             // raster credit. A missing/failed optional draw must not erase GPU evidence.
-            if(c.mesh_raster_probe&&q.rows.All(x=>x.phase=="complete"&&String.IsNullOrEmpty(x.failure_category))){
+            bool strictReady=q.rows.All(x=>x.phase=="complete"&&String.IsNullOrEmpty(x.failure_category));
+            // Distinct opt-in measurement: metadata/binding and both handles must be
+            // observed, with either exact read completion or explicit readback_status
+            // failure. Never use this branch as strict GPU parity admission.
+            bool measurementReady=q.rows.All(x=>x.geometry!=null&&!x.readable&&x.single_stream&&x.default_buffer_targets&&x.mesh_material_binding_exact&&x.vertex_released&&x.index_released&&
+                (x.vertex_read&&x.vertex_read_stage=="complete"||!x.vertex_read&&x.vertex_read_stage=="readback_status"&&x.vertex_failure_category=="InvalidOperationException")&&
+                (x.index_read&&x.index_read_stage=="complete"||!x.index_read&&x.index_read_stage=="readback_status"&&x.index_failure_category=="InvalidOperationException"));
+            if((c.mesh_raster_probe&&strictReady)||(c.mesh_raster_measurement&&measurementReady)){
                 try{RunOriginalRaster(root,r,q.mesh_bundle_sha256,loadedMeshes.ToArray(),loadedMaterials.ToArray(),shader);}catch(Exception){}
             }
             q.phase="unload";meshes.Unload(true);meshes=null;q.bundle_unloaded=true;

@@ -64,3 +64,34 @@ class RasterContract(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"mesh_raster_capture_file"):read_capture_file(p)
             p.unlink();other=Path(d)/"other.rgba";other.write_bytes(raw);p.symlink_to(other)
             with self.assertRaisesRegex(ValueError,"mesh_raster_capture_file"):read_capture_file(p)
+
+    def test_diagnostic_measurement_preserves_strict_admission(self):
+        from tools.white_mesh_batch.d_android_mesh_raster_contract import measurement_gate,measure_receipt,measurement_history
+        measurement_history()
+        f=fixture();joint,run,ms,xs,ins,r,c=f
+        n=joint["native"]|{"observed_device_family":"lavapipe"}
+        raw=dict(status="OBSERVED_ORIGINAL_GPU_MESH_ATTEMPTS",distinct_mesh_objects=True,distinct_material_objects=True,bundle_unloaded=True)
+        rows=[]
+        for i in ORDINALS:
+            ok=i in (0,1)
+            row=dict(ordinal=i,identity_exact=True,metadata_exact=True,vertex_released=True,index_released=True)
+            for p in ("vertex","index"):
+                row.update({p+"_exact":ok,p+"_read_stage":"complete" if ok else "readback_status",p+"_failure_category":None if ok else "InvalidOperationException"})
+            rows.append(row)
+        partial=dict(phase="complete",receipt_commitment_exact=True,environment_exact=True,bundle_unloaded=True,observations_are_admission=False,rows_observed=4,rows_identity_exact=4,rows_metadata_exact=4,rows=rows)
+        measurement_gate(n,partial,raw)
+        o=measure_receipt(run,ms,xs,ins,r,c)
+        self.assertEqual(o["mesh_cases_visible"],4)
+        self.assertFalse(o["isolated_original_asset_draw_verified"])
+        self.assertFalse(o["white_mesh_repair_verified"])
+        joint["mesh"]["original_gpu_mesh_readback_verified"]=False
+        with self.assertRaisesRegex(ValueError,"mesh_raster_joint_gate"):verify(*f)
+        rows[2]["vertex_read_stage"]="extent_larger"
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_gate"):measurement_gate(n,partial,raw)
+        rows[2]["vertex_read_stage"]="complete"
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_gate"):measurement_gate(n,partial,raw)
+        b=bytes(CLEAR)*(SIZE*SIZE)
+        for v in (0,1):
+            for j,k in ((1,"draw"),(2,"repeat")):
+                c[0,v,k]=b;r["rows"][0]["views"][v]["frames"][j]["sha256"]=sha(b)
+        self.assertEqual(measure_receipt(run,ms,xs,ins,r,c)["mesh_cases_visible"],3)
