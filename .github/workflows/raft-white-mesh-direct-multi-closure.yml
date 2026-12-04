@@ -4,6 +4,7 @@ on:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-direct-multi-closure.yml
+      - tools/white_mesh_batch/test_wm01_direct_multi_layout_repair.py
   workflow_dispatch:
 permissions:
   contents: read

@@ -11,12 +11,12 @@ class MultiLayoutRepair(unittest.TestCase):
     def test_history(self):history()
     def test_normal_and_gamma_exact(self):
         p=prop(8,4);q=copy.deepcopy(p)
-        self.assertTrue(serialize_row({"m_KeywordNames":[]},p).startswith("[Normal] _Authored"))
+        self.assertTrue(serialize_row({"m_KeywordNames":[],"m_PropInfo":{"m_Props":[p]}},p).startswith("[Normal] _Authored"))
         self.assertEqual(p,q)
-        self.assertTrue(serialize_row({"m_KeywordNames":[]},prop(32,3)).startswith("[Gamma] _Authored"))
+        self.assertTrue(serialize_row({"m_KeywordNames":[],"m_PropInfo":{"m_Props":[prop(32,3)]}},prop(32,3)).startswith("[Gamma] _Authored"))
     def test_unknown_flag_or_type_rejected(self):
         for p in (prop(40,4),prop(8,3),prop(32,4)):
-            with self.assertRaises(ValueError):serialize_row({},p)
+            with self.assertRaises(ValueError):serialize_row({"m_KeywordNames":[],"m_PropInfo":{"m_Props":[p]}},p)
     def test_lod_relations_and_nonmutating_remainder(self):
         self.assertEqual([lod_relation(300,x) for x in (0,300,200)],["zero","equal_parent","different_parent"])
         source={"m_LOD":300,"other":42};prior=copy.deepcopy(source)
