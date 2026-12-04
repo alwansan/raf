@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SINGLE_PASS_RETRY_WITH_SOURCE_FREE_PREFLIGHT",
+  "prior_failure_run": 47416388524,
+  "prior_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-single-pass-failure-47416388524.json",
+  "editor_blob": "2e79e47c421b58bc847184cfcc7082d5f45a3fda",
+  "diagnostic_blob": "347c419a4e2127131b60d04260cc30f0589a63f2",
+  "workflow_blob": "f4185156b118dfd71da0cebe1cdef194b3a8d643",
+  "scope": "Replace inaccessible internal Unity 2021.3 Material.rawRenderQueue with public SerializedObject exact m_CustomRenderQueue and effective queue checks; typed index upload keeps original bytes. Actual licensed Unity Vulkan preflight on authored mesh/indices with same sizes, queue -1/2417/-1, six views/36 frames and same code paths, before original acquisition. Require run-bound result, clean authored assets, zero compiler errors and real draw controls; no source checkout if preflight fails. Safe compiler IDs/counts only if result missing, never original log text. After preflight reset private directory and rerun exact original candidate without altering source math, geometry or pixel threshold. Original result remains unobserved.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

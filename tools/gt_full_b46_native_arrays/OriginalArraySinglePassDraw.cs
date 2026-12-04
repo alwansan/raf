@@ -49,7 +49,13 @@ public static class MipImportValidation {
             m.SetVertexBufferData(vb,0,0,vb.Length,0,flags);
             int unit=g.indexFormat==0?2:4;Need(g.indexFormat==0||g.indexFormat==1);
             m.SetIndexBufferParams(ib.Length/unit,g.indexFormat==0?IndexFormat.UInt16:IndexFormat.UInt32);
-            m.SetIndexBufferData(ib,0,0,ib.Length,flags);
+            if(unit==2){
+                var data=new ushort[ib.Length/2];Buffer.BlockCopy(ib,0,data,0,ib.Length);
+                m.SetIndexBufferData(data,0,0,data.Length,flags);
+            }else{
+                var data=new uint[ib.Length/4];Buffer.BlockCopy(ib,0,data,0,ib.Length);
+                m.SetIndexBufferData(data,0,0,data.Length,flags);
+            }
             m.subMeshCount=1;
             var sub=new SubMeshDescriptor(g.firstByte/unit,g.indexCount,MeshTopology.Triangles){baseVertex=g.baseVertex,firstVertex=g.firstVertex,vertexCount=g.subVertexCount};
             m.SetSubMesh(0,sub,flags);m.RecalculateBounds();
@@ -88,8 +94,18 @@ public static class MipImportValidation {
         }catch{if(tex!=null)UnityEngine.Object.DestroyImmediate(tex);throw;}
     }
     static Vector4 Vec(float[] v){Need(v!=null&&v.Length==4&&v.All(Finite));return new Vector4(v[0],v[1],v[2],v[3]);}
+    static void CheckQueue(Material m,int value){
+        m.renderQueue=value;
+        // Unity 2021.3 rawRenderQueue is internal. The public editor
+        // SerializedObject observes the actual saved override, not just the
+        // effective queue returned by Material.renderQueue.
+        var serialized=new SerializedObject(m);serialized.Update();
+        var q=serialized.FindProperty("m_CustomRenderQueue");
+        Need(q!=null&&q.propertyType==SerializedPropertyType.Integer&&q.intValue==value);
+        Need(m.renderQueue==(value==-1?m.shader.renderQueue:value));
+    }
     static void Bind(Material m,Mat cfg,Texture[] tex,Report r){
-        m.renderQueue=cfg.renderQueue;Need(m.rawRenderQueue==cfg.renderQueue);
+        CheckQueue(m,cfg.renderQueue);
         foreach(var s in cfg.slots){
             Need(m.HasProperty(s.name)&&s.textureIndex>=-1&&s.textureIndex<tex.Length);var target=s.textureIndex<0?null:tex[s.textureIndex];var v=Vec(s.uv);
             m.SetTexture(s.name,target);m.SetTextureScale(s.name,new Vector2(v.x,v.y));m.SetTextureOffset(s.name,new Vector2(v.z,v.w));
@@ -135,7 +151,53 @@ public static class MipImportValidation {
             }
         }finally{if(go!=null)UnityEngine.Object.DestroyImmediate(go);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}if(read!=null)UnityEngine.Object.DestroyImmediate(read);}
     }
+    [Serializable] sealed class Preflight {
+        public string runId,phase="entry",unityVersion;
+        public bool guardVerified,vulkan,queueExact,meshExact,drawExact,cleanup;
+        public int frames,sourceDrawCalls,geometryViews,colorViews;
+    }
+    static void RunPreflight(){
+        var r=new Preflight{unityVersion=Application.unityVersion};
+        Dictionary<string,string> before=null;Material m=null;Mesh mesh=null;
+        string vp=Path.Combine(Priv,"mesh-v.bin"),ip=Path.Combine(Priv,"mesh-i.bin");
+        try{
+            r.runId=Arg("-gtMipRunId");
+            Need(Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")==Priv&&r.unityVersion=="2021.3.45f2");
+            Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId&&File.ReadAllText(Path.Combine(Priv,"preflight-request")).Trim()==r.runId);
+            r.guardVerified=true;r.phase="environment";
+            r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;
+            Need(r.vulkan&&PlayerSettings.colorSpace==ColorSpace.Linear&&QualitySettings.activeColorSpace==ColorSpace.Linear);
+            before=Snapshot();r.phase="queue";
+            var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalDrawWitness.shader");
+            Need(sh!=null&&sh.isSupported&&!ShaderUtil.ShaderHasError(sh));m=new Material(sh);Need(m.passCount==2);
+            CheckQueue(m,-1);CheckQueue(m,2417);CheckQueue(m,-1);r.queueExact=true;
+            r.phase="mesh";
+            // Fully authored triangle coordinates; same byte count and one
+            // stream stride as the selected original, no original data read.
+            var raw=new float[33*12];var tri=new[]{new Vector3(-.75f,-.5f,0),new Vector3(.75f,-.5f,0),new Vector3(0,.75f,0)};
+            for(int i=0;i<33;i++){var v=tri[i%3];raw[i*12]=v.x;raw[i*12+1]=v.y;raw[i*12+2]=v.z;raw[i*12+5]=1;raw[i*12+6]=1;raw[i*12+9]=1;}
+            var vb=new byte[1584];Buffer.BlockCopy(raw,0,vb,0,vb.Length);
+            var ix=Enumerable.Range(0,108).Select(i=>(ushort)(i%33)).ToArray();var ib=new byte[216];Buffer.BlockCopy(ix,0,ib,0,ib.Length);
+            File.WriteAllBytes(vp,vb);File.WriteAllBytes(ip,ib);
+            var g=new Geometry{vertices=33,stride=48,vertexBytes=1584,indexBytes=216,indexCount=108,firstByte=0,indexFormat=0,firstVertex=0,subVertexCount=33,baseVertex=0,vertexSha=Hash(vp),indexSha=Hash(ip),
+                channels=new[]{new Channel{attribute=0,stream=0,offset=0,format=0,dimension=3},new Channel{attribute=1,stream=0,offset=12,format=0,dimension=3},new Channel{attribute=2,stream=0,offset=24,format=0,dimension=4},new Channel{attribute=4,stream=0,offset=40,format=0,dimension=2}}};
+            mesh=CreateMesh(g);r.meshExact=true;
+            r.phase="draw";var report=new Report();Draw(report,mesh,m,m);
+            r.frames=report.views.Sum(v=>v.frames);r.sourceDrawCalls=report.sourceDrawCalls;
+            r.geometryViews=report.views.Count(v=>v.geometryPixels>=8);
+            r.colorViews=report.views.Count(v=>v.sourcePixels>=8);
+            r.drawExact=report.views.Count==6&&r.frames==36&&r.sourceDrawCalls==18&&r.geometryViews>0&&r.colorViews>0&&report.views.All(v=>v.complete&&v.repeatDifferences==0&&v.nonfiniteChannels==0&&v.repeatMaxError<=Tol);
+            Need(r.drawExact);r.phase="complete";
+        }catch(Exception){}finally{
+            if(m!=null)UnityEngine.Object.DestroyImmediate(m);if(mesh!=null)UnityEngine.Object.DestroyImmediate(mesh);
+            if(File.Exists(vp))File.Delete(vp);if(File.Exists(ip))File.Delete(ip);
+            if(before!=null)try{var after=Snapshot();r.cleanup=before.Count==after.Count&&before.All(kv=>after.ContainsKey(kv.Key)&&after[kv.Key]==kv.Value);}catch(Exception){r.cleanup=false;}
+            try{File.WriteAllText(Path.Combine(Priv,"preflight-result.json"),JsonUtility.ToJson(r,true));}
+            finally{EditorApplication.Exit(r.phase=="complete"&&r.cleanup?0:1);}
+        }
+    }
     public static void Run(){
+        if(File.Exists(Path.Combine(Priv,"preflight-request"))){RunPreflight();return;}
         var r=new Report{unityVersion=Application.unityVersion};Dictionary<string,string> before=null;Mesh mesh=null;Material m=null,control=null;var textures=new Texture[4];
         try{
             r.runId=Arg("-gtMipRunId");Need(Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")==Priv&&r.unityVersion=="2021.3.45f2");Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId);r.guardVerified=true;
