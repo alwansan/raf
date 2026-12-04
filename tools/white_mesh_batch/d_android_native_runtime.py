@@ -58,8 +58,18 @@ def make_input(cfg,run_id,bundle_sha):
     need(sum(not s["is_null"] for m in mats for s in m["slots"])==29 and sum(s["is_null"] for m in mats for s in m["slots"])==16,"runtime_input_population")
     return dict(run_id=run_id,bundle_sha256=bundle_sha,transport_control=False,transport_bytes=0,items=rows,materials=mats,calibration=calibration_input(authored_calibration()))
 
-def validate(cfg,run_id,bundle_sha,input_bytes,r):
-    expected=bundle.packed(make_input(cfg,run_id,bundle_sha))
+def exact_runtime_input(cfg,run,sha,mesh_request=None):
+    p=make_input(cfg,run,sha)
+    if mesh_request is not None:
+        need(type(mesh_request) is dict and set(mesh_request)=={"mesh_probe","mesh_bundle_sha256","mesh_ordinals"} and mesh_request["mesh_probe"] is True and type(mesh_request["mesh_bundle_sha256"]) is str and bool(re.fullmatch(r"[a-f0-9]{64}",mesh_request["mesh_bundle_sha256"])) and mesh_request["mesh_bundle_sha256"]!=sha,"runtime_commitment")
+        ids=mesh_request["mesh_ordinals"]
+        need(type(ids) is list and len(ids)==4 and all(type(i) is int and 0<=i<5 for i in ids) and ids==sorted(set(ids)),"runtime_commitment")
+        p.update(mesh_request)
+    return bundle.packed(p)
+
+def validate(cfg,run_id,bundle_sha,input_bytes,r,*,mesh_request=None):
+    expected=exact_runtime_input(cfg,run_id,bundle_sha,mesh_request)
+    need((not r.get("mesh_receipt_json")) if mesh_request is None else (type(r.get("mesh_receipt_json")) is str and bool(r["mesh_receipt_json"])),"runtime_commitment")
     need(input_bytes==expected and r["run_id"]==run_id and r["input_sha256"]==bundle.digest(expected) and r["bundle_sha256"]==bundle_sha,"runtime_commitment")
     need(r.get("transport_control") is False and type(r.get("transport_bytes")) is int and r["transport_bytes"]==0,"runtime_guest_boundary")
     need(r["android_player"] is True and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["linear"] is True and r["compute_supported"] is True,"runtime_environment")
@@ -112,10 +122,10 @@ def transport_history():
          and b["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and b["build"]["probe_mode"]=="bundle"
          and prior["checkpoints"]==[dict(file=f,step=s,status="PASS") for f in ("bundle","input") for s in ("write","byte_compare","atomic_rename")],"runtime_transport_history")
 
-def guest_gate(guest,build,run):
+def guest_gate(guest,build,run,*,mode="actual"):
     need(build["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and build["build"]["probe_mode"]=="bundle" and build["build"]["graphics_api"]=="Vulkan"
          and build["run_id"]==build["build"]["run_id"]==guest["run_id"]==run and build["build"]["apk_sha256"]==guest["apk_sha256"]
-         and guest["mode"]=="actual" and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe"
+         and mode in {"actual","mesh"} and guest["mode"]==mode and (guest.get("mesh_guest_sha_exact") is True if mode=="mesh" else not guest.get("mesh_guest_sha_exact")) and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe"
          and guest["bundle_guest_sha_exact"] is True and guest["input_guest_sha_exact"] is True,"runtime_guest_boundary")
 
 def pack_gate(v,run,sha):
@@ -137,7 +147,7 @@ def stage_files(a):
     (a.private/"input.json").write_bytes(data)
     return dict(status="PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME",original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False,calibration_points=170,original_points=6524,original_textures=12,original_materials=5)
 
-def partial_observation(cfg,run,sha,input_bytes,r):
+def partial_observation(cfg,run,sha,input_bytes,r,*,mesh_request=None):
     """Bounded observations of an authenticated receipt, not runtime admission.
     Never expose labels, values, hashes, private error messages or identifiers.
     Every count represents individually verified rows or levels only.
@@ -145,12 +155,12 @@ def partial_observation(cfg,run,sha,input_bytes,r):
     out=dict(receipt_commitment_exact=False,observations_are_admission=False)
     if type(r) is not dict:return out
     try:
-        expected=bundle.packed(make_input(cfg,run,sha))
+        expected=exact_runtime_input(cfg,run,sha,mesh_request)
         exact=input_bytes==expected and r.get("run_id")==run and r.get("input_sha256")==bundle.digest(expected) and r.get("bundle_sha256")==sha
     except Exception:exact=False
     out["receipt_commitment_exact"]=exact
     if not exact:return out
-    out["phase"]=r.get("phase") if r.get("phase") in {"start","input","environment","calibration","bundle_load","native_texture","materials","complete"} else "unknown"
+    out["phase"]=r.get("phase") if r.get("phase") in {"start","input","environment","calibration","bundle_load","native_texture","materials","mesh_readback","complete"} else "unknown"
     out["failure_category"]=r.get("failure_category") if r.get("failure_category") in {"InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException","IndexOutOfRangeException"} else None
     out["observed_vulkan_environment"]=all(r.get(k) is True for k in ("android_player","linear","compute_supported")) and r.get("backend")=="Vulkan" and r.get("unity_version")=="2021.3.45f2"
     out["observed_device_family"]=r.get("device_family") if r.get("device_family") in {"lavapipe","swiftshader","other_or_unknown"} else None
