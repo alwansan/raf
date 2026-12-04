@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_AGGREGATE_AND_AUTHORED_CAPTURE_REVIEW",
+  "checks": {
+    "jobs_success_head": true,
+    "digests_match": true,
+    "test_counts": true,
+    "b46_target_slot_partition": true,
+    "b46_single_provider_mapping": true,
+    "b46_provider_commitment": true,
+    "b46_selected_population": true,
+    "b46_budget": true,
+    "b46_no_reconstruction_or_install": true,
+    "b46_baseline_unchanged": true,
+    "player_build": true,
+    "player_commitment": true,
+    "transport_order": true,
+    "transport_actual_environment": true,
+    "receipt_control_only": true,
+    "mesh_runtime_totals": true,
+    "mesh_calibration_markers": true,
+    "no_draw_or_original": true,
+    "cleanup_limitation": true
+  },
+  "observed": [
+    {
+      "run": 47308882086,
+      "job": 144958810346,
+      "head": "b09a4dfaa2e5041d3e30f1096d6d3f8baa7fbb0b",
+      "markers": [
+        "GT_B46_STREAMING_PARTS"
+      ],
+      "head_verified": true,
+      "conclusion": "success",
+      "tests": 36,
+      "aggregates": {
+        "GT_B46_STREAMING_PARTS": {
+          "XAPK": false,
+          "all_selected_payloads_decoded": true,
+          "asset_install_performed": false,
+          "authenticated_payloads": 32,
+          "authenticated_providers": 1,
+          "baseline": {
+            "missing_distinct_guids": 287,
+            "missing_distinct_typed_targets": 287,
+            "missing_material_files": 172,
+            "missing_outside_selected_slots": 563,
+            "missing_selected_slots": 0,
+            "missing_slots": 563
+          },
+          "decoded_bc_chains": 32,
+          "decoded_consumer_slots": 150,
+          "decoded_mip_levels": 343,
+          "device": false,
+          "full_export_b46_pass": false,
+          "guard_relaxed": false,
+          "missing_multiset_unchanged": true,
+          "original_identifiers_exported": false,
+          "original_payload_exported": false,
+          "phase": "complete",
+          "production": false,
+          "provider_bytes_hashed": 388054288,
+          "provider_groups": 1,
+          "provider_mapping": [
+            {
+              "eligible_slots": 559,
+              "eligible_targets": 283,
+              "provider_bytes": 388054288,
+              "slots": 559,
+              "targets": 283
+            }
+          ],
+          "reconstructed_provider_written": false,
+          "same_export_trace_verified": true,
+          "selected_payload_bytes": 19049584,
+          "selected_provider_bytes": 388054288,
+          "selected_provider_checkout_removed": true,
+          "selected_slots": 150,
+          "selected_targets": 32,
+          "slot_categories": {
+            "decode_pixel_budget": 0,
+            "eligible": 559,
+            "provider_outside_budget": 0
+          },
+          "source_owners_rehashed": 2,
+          "source_unchanged": true,
+          "status": "OBSERVED_B46_NEW_PROVIDER_PART_CAPTURE",
+          "target_categories": {
+            "decode_pixel_budget": 0,
+            "eligible": 283,
+            "provider_outside_budget": 0
+          }
+        }
+      },
+      "artifact": {
+        "id": 15828600631,
+        "size": 1277,
+        "digest": "sha256:7cb291a7a950d27cd97253a7af0ab3e6168f979ca96bbdd070d612cc0bed9818",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "checkpoints": []
+    },
+    {
+      "run": 47308817207,
+      "job": 144958590446,
+      "head": "41d75a3a9b3d93d415217456a30ce2401d35cb4c",
+      "markers": [
+        "WM01_AUTHORED_PLAYER_BUILD_DIAGNOSTIC",
+        "WM01_ACTUAL_RUNTIME_RECEIPT",
+        "WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC",
+        "WM01_AUTHORED_INTERNAL_TRANSPORT"
+      ],
+      "head_verified": true,
+      "conclusion": "success",
+      "tests": 14,
+      "aggregates": {
+        "WM01_AUTHORED_PLAYER_BUILD_DIAGNOSTIC": {
+          "XAPK": false,
+          "apk_present": true,
+          "build": {
+            "android_gles3_only": false,
+            "android_vulkan_only": true,
+            "apk_bytes": 12511912,
+            "apk_sha256": "17f8e7fe22fa1a03e261ccb703610812a14b068e65a5e287fe4e5ab0938e8604",
+            "debuggable_requested": true,
+            "failure_category": "",
+            "graphics_api": "Vulkan",
+            "linear": true,
+            "phase": "complete",
+            "probe_mode": "bundle",
+            "run_id": "47308817207-1",
+            "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+            "unity_version": "2021.3.45f2",
+            "x86_64_enum": true
+          },
+          "build_receipt_present": true,
+          "categories": [],
+          "child_exit": 0,
+          "compiler_error_codes": [],
+          "compiler_errors": [],
+          "expected_graphics_api": "Vulkan",
+          "expected_probe_mode": "bundle",
+          "method_entered": true,
+          "original_assets_loaded": false,
+          "run_id": "47308817207-1",
+          "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+          "wrapper_guard_exact": true
+        },
+        "WM01_ACTUAL_RUNTIME_RECEIPT": {
+          "calibration_rows": 0,
+          "material_rows": 0,
+          "phase": "complete",
+          "status": "OBSERVED_TRANSPORT_ONLY",
+          "texture_rows": 0
+        },
+        "WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC": {
+          "activity_snapshot_observed": false,
+          "actual_runtime_receipt_pulled": true,
+          "apk_sha256": "17f8e7fe22fa1a03e261ccb703610812a14b068e65a5e287fe4e5ab0938e8604",
+          "app_exit_records": [],
+          "app_process_observed": true,
+          "app_scoped_log_lines": 288,
+          "autonomous_embedded_input_admitted": false,
+          "categories": [
+            "native_signal"
+          ],
+          "display_awake_observed": false,
+          "exit": 0,
+          "global_fatal_exception_seen": false,
+          "global_native_signal_seen": true,
+          "input_published": true,
+          "internal_awake_hash_verified": false,
+          "internal_before_scene_hash_verified": false,
+          "internal_first_frame_hash_verified": false,
+          "launcher_resolved": true,
+          "markers": [
+            "component_awake",
+            "start_enter",
+            "first_frame",
+            "ready_written",
+            "input_seen",
+            "authored_mesh_calibration",
+            "authored_mesh_calibration_complete",
+            "runtime_transport_control_exact"
+          ],
+          "observed_android_api": 30,
+          "original_assets_loaded": false,
+          "original_mesh_bundle_loaded": false,
+          "phase": "complete",
+          "power_snapshot_observed": false,
+          "process_alive": false,
+          "ready_pulled": true,
+          "receipt_pulled": true,
+          "requested_android_api": 30,
+          "requested_emulator_gpu": "lavapipe",
+          "run_as_admitted": true,
+          "surface_snapshot_observed": false,
+          "target_activity_resumed_observed": false,
+          "target_surface_observed": false,
+          "target_window_focus_observed": false,
+          "transport_mode": "control",
+          "vkjson_device_families": [],
+          "vkjson_device_name_fields": 0,
+          "vkjson_parsed": true,
+          "vulkan_level_feature": true,
+          "vulkan_version_feature": true,
+          "window_snapshot_observed": false
+        },
+        "WM01_AUTHORED_INTERNAL_TRANSPORT": {
+          "XAPK": false,
+          "actual_backend": "Vulkan",
+          "authored_mesh_data_exact": true,
+          "bundle_guest_bytes_exact": true,
+          "device_family": "lavapipe",
+          "distinct_payload_byte_values": 256,
+          "game_runtime": false,
+          "gpu_readback_verified": false,
+          "guest_abi": "x86_64",
+          "guest_api": 30,
+          "input_guest_bytes_exact": true,
+          "mesh_cases_exact": 2,
+          "mesh_draw_verified": false,
+          "mesh_index_bytes_exact": 18,
+          "mesh_streams_exact": 4,
+          "mesh_vertex_bytes_exact": 140,
+          "original_assets_loaded": false,
+          "payload_bytes": 5500000,
+          "physical_phone": false,
+          "serialized_to_runtime_verified": false,
+          "status": "OBSERVED_AUTHORED_INTERNAL_TRANSPORT",
+          "unity_final_hashes_exact": true
+        }
+      },
+      "artifact": {
+        "id": 15827358799,
+        "size": 2467,
+        "digest": "sha256:2392d50a19cca0bb5844510919ab50bbf3288568ced6997b6c39ad0cb92c5b09",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "checkpoints": [
+        [
+          "bundle",
+          "write",
+          "PASS"
+        ],
+        [
+          "bundle",
+          "byte_compare",
+          "PASS"
+        ],
+        [
+          "bundle",
+          "atomic_rename",
+          "PASS"
+        ],
+        [
+          "input",
+          "write",
+          "PASS"
+        ],
+        [
+          "input",
+          "byte_compare",
+          "PASS"
+        ],
+        [
+          "input",
+          "atomic_rename",
+          "PASS"
+        ]
+      ]
+    }
+  ],
+  "local": {
+    "status": "PASS_AUTHORED_FRAGMENT_CONTROLS",
+    "source_ref": "b09a4dfaa2e5041d3e30f1096d6d3f8baa7fbb0b",
+    "method": "Executed exact four Python function fragments with local standard-library filesystem, hashing and deterministic synthetic bytes. Dependency namespaces/constants and need are local stand-ins; reduced part size to 97 bytes for cross-boundary controls. Verified SHA-256 of each local fragment against independently fetched GitHub fragment (same bytes after final newline normalization). No whole-module, original source, actual 45MiB parts, sparse checkout or BC decoder test.",
+    "fragments": {
+      "capture_parts": {
+        "blob": "cc8243d0b3f1fa29648479ab614b7022dd19a3e2",
+        "bytes": 1589,
+        "sha256": "8fd572e698e53cb6968a408f52f0e3ac1c5b9558a994a8c67d622c5de12122a0"
+      },
+      "source_parts": {
+        "blob": "71e76236e5709e55c96251b60c050005c1be0515",
+        "bytes": 1245,
+        "sha256": "ba08676205b2b41c6e52b2a5ce3b190802523df7d3a11952f8aa4cd993790fc9"
+      },
+      "safe": {
+        "blob": "71e76236e5709e55c96251b60c050005c1be0515",
+        "bytes": 463,
+        "sha256": "f8b3962d2b4dcac7caa5318bda42b5102b5c784de6fe26325ce2986d5b8630f9"
+      },
+      "regular_open": {
+        "blob": "7cc1c8069cb76038ea40c7222719fcb2f8bc9537",
+        "bytes": 617,
+        "sha256": "b94f5204eb1e3cebad4f3b78126b9c2ea1c2009e0c2a3bb4cec4372e1b1bdb87"
+      }
+    },
+    "all_fragment_hashes_match": true,
+    "seed": 47308882086,
+    "positive_batches": 97,
+    "exact_range_comparisons": 1787,
+    "negative_cases": {
+      "wrong_full_digest": "logical_provider_SHA",
+      "bool_offset": "range_extent",
+      "float_size": "range_extent",
+      "range_past_end": "range_extent",
+      "too_many_ranges": "target_budget",
+      "empty_batch": "target_budget",
+      "bool_chunk": "chunk_budget",
+      "oversized_chunk": "chunk_budget",
+      "tamper_unrequested_part": "logical_provider_SHA",
+      "missing_part": "zip2_split_parts_missing_duplicate_or_extra",
+      "extra_part": "zip2_split_parts_missing_duplicate_or_extra",
+      "symlink_part": "symlinked_original_or_stage",
+      "hardlinked_part": "hardlinked_original_or_stage",
+      "short_part": "zip2_split_part_size_mismatch"
+    },
+    "negative_rejected": 14,
+    "failed": 0
+  },
+  "derived": {
+    "b46_texture_targets_remaining": 251,
+    "b46_texture_slots_remaining": 409,
+    "other_typed_targets_remaining": 4,
+    "other_slots_remaining": 4,
+    "installed_targets": 0,
+    "notes": "Remaining counts refer to not yet observed in this bounded source decode; none installed. 32 decoded targets represent 150 source consumer slots, not restored renderer slots."
+  },
+  "next": {
+    "b46": "Maintain exact provider identity and source/export commitments. Prepare deterministic nonoverlapping bounded batches with explicit previously observed target keys in private scope; avoid rerunning same top-coverage 32, do not install until full admission independently verified.",
+    "mesh": "Actual authored multi-stream CPU-visible MeshData calibration succeeds, not serialized-to-runtime. Use actual original layout observations before selecting descriptor conversion; no original GPU draw."
+  },
+  "limits": {
+    "artifact_zips_opened": false,
+    "original_provider_bytes_independently_recomputed": false,
+    "private_mesh_receipt_hashes_independently_recomputed": false,
+    "clean_shutdown_proven": false,
+    "native_arm64_deferred": true,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
