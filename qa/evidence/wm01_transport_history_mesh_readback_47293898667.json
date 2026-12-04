@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "Independent producer transport-history reconciliation and review of authored future MeshData gate, no new device proof.",
+  "transport_history": {
+    "producer_commit": "b6d46cdf4582717ccc1b36460e9d7041da928b4c",
+    "receipt_blob": "495dd8e1c345d020339fb18b4ebbcfb301486a92",
+    "prior_run": 47292492317,
+    "build_guest_receipt_observation_equal": true,
+    "all_six_checkpoints_equal": true,
+    "artifact_id_digest_equal": true
+  },
+  "actual_runtime": {
+    "run": 47293898667,
+    "head": "b6d46cdf4582717ccc1b36460e9d7041da928b4c",
+    "jobs": [
+      {
+        "job": 144908628369,
+        "status": "in_progress",
+        "conclusion": null,
+        "current": [
+          "Export D using all selected original scene and material texture dependencies"
+        ]
+      }
+    ]
+  },
+  "gt_owner_il": {
+    "run": 47294128887,
+    "jobs": [
+      {
+        "job": 144909394546,
+        "status": "in_progress",
+        "conclusion": null,
+        "current": [
+          "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
+        ]
+      }
+    ]
+  },
+  "preflight": {
+    "run": 47293898759,
+    "job": 144908627730,
+    "tests_passed": 36
+  },
+  "mesh_contract": {
+    "head": "cb603824f2900b39ea59772be1b71e70111d667e",
+    "run": 47295155334,
+    "job": 144912780442,
+    "tests_passed": 25,
+    "python_stage_syntax_checked": true,
+    "csharp_compiled": false,
+    "actual_mesh_bytes_read": false,
+    "caller_requirements": [
+      "Authenticate and hash actual stage and input bytes; verifier receives expected hashes as arguments, not proof of acquisition.",
+      "Prove canonical four mesh and four material bundle object identities and exact ordinals at the caller, not names or caller flags alone.",
+      "Verify actual 16/32-bit index payload against effective base-vertex and submesh ranges; descriptor/hash match alone does not independently decode index values.",
+      "MeshData CPU-visible raw bytes are not GPU vertex fetch, renderer draw or pixel proof; keep fifth multi-material mesh deferred."
+    ]
+  },
+  "verification": {
+    "new_original_runtime_verified": false,
+    "original_renderer_draw_verified": false,
+    "physical_phone": false,
+    "XAPK": false
+  }
+}
