@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D original Android dual bundle GPU mesh and native material readback
+name: WHITE MESH WM01 D prebuild diagnostic before original dual bundle GPU readback
 on:
   workflow_dispatch:
   push:
@@ -115,6 +115,58 @@ jobs:
             exit 2
           fi
           echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Build source-free player project before acquiring any original assets
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
+          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" >"$RUNNER_TEMP/wm01-runtime-base-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Build source-free Vulkan-only player for actual bundle
+        id: runtime_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-runtime:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
+      - name: Verify private player build and explicit bundle mode
+        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_BUNDLE_RUN_ID" --graphics-api Vulkan --probe-mode bundle
+          test '${{ steps.runtime_unity.outcome }}' = success
+          # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
+          find wm01-runtime-project -mindepth 1 -maxdepth 1 ! -name ProbeResults -exec rm -rf -- {} +
+          find wm01-runtime-project/ProbeResults -mindepth 1 -maxdepth 1 ! -name diagnostic.apk ! -name build-safe.json ! -name method-entered -exec rm -rf -- {} +
+          rm -f wm01-runtime-private/editor.log wm01-runtime-private/editor-stdout.log
+          docker image rm raft-wm01-android-runtime:local unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482 >/dev/null 2>&1 || true
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
@@ -710,56 +762,15 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" wm01-mesh-project wm01-mesh-private
           python3 -B -m tools.white_mesh_batch.d_android_mesh_bundle verify --private wm01-mesh-private --project wm01-mesh-project --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-mesh-bundle-verify-safe.json" --gpu-candidate
           test '${{ steps.mesh_unity.outcome }}' = success
-      - name: Prepare exact private integrated bundle and source-free player project
+      - name: Stage exact dual bundle inputs for already verified player
         run: |
           set -euo pipefail
           umask 077
-          mkdir -m 700 wm01-runtime-private
           python3 -B -m tools.white_mesh_batch.d_android_mesh_player stage \
             --config gt-mip-import-private/input.json --bundle gt-rank2-bundle-project/ProbeResults/Private/gt-rank2-bundle \
             --mesh-bundle wm01-mesh-project/ProbeResults/Private/wm01-meshes --mesh-stage wm01-mesh-private/meshes.json --mesh-pack-receipt "$RUNNER_TEMP/wm01-mesh-bundle-verify-safe.json" --gpu-plan wm01-mesh-private/gpu-plan.json \
             --pack-receipt "$RUNNER_TEMP/wm01-android-pack-verify-safe.json" --private wm01-runtime-private/guest \
             --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-runtime-stage-safe.json"
-          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs wm01-runtime-project/Assets/
-          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
-          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
-          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
-          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
-          base=raft-gt-rank2-android-bundle:local
-          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
-          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
-          printf '%s\n' "FROM $base" 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
-          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
-      - name: Build source-free Vulkan-only player for actual bundle
-        id: runtime_unity
-        continue-on-error: true
-        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: 2021.3.45f2
-          customImage: raft-wm01-android-runtime:local
-          projectPath: wm01-runtime-project
-          targetPlatform: Android
-          buildMethod: Wm01RuntimePlayerBuild.Build
-          manualExit: true
-          versioning: None
-          allowDirtyBuild: true
-          dockerMemoryLimit: 8g
-          dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
-      - name: Verify private player build and explicit bundle mode
-        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
-        run: |
-          set -euo pipefail
-          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
-          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_BUNDLE_RUN_ID" --graphics-api Vulkan --probe-mode bundle
-          test '${{ steps.runtime_unity.outcome }}' = success
-          docker image rm raft-wm01-android-runtime:local raft-gt-rank2-android-bundle:local >/dev/null 2>&1 || true
       - name: Run actual private bundle on API30 Lavapipe guest and compare source oracle
         run: |
           set -euo pipefail
@@ -802,7 +813,7 @@ jobs:
       - name: Remove all private originals, export and traces
         if: always()
         run: |
-          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-docker-build.log"
+          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-docker-build.log" "$RUNNER_TEMP/wm01-runtime-base-pull.log"
           docker image rm raft-wm01-android-runtime:local >/dev/null 2>&1 || true
           sudo rm -rf wm01-mesh-project wm01-mesh-private "$RUNNER_TEMP/wm01-mesh-docker" "$RUNNER_TEMP/wm01-mesh-docker-build.log"
           rm -f "$RUNNER_TEMP/wm01-android-mesh-stage-private.log" "$RUNNER_TEMP/wm01-mesh-bundle-stage-private.log" "$RUNNER_TEMP/wm01-mesh-bundle-verify-private.log"
