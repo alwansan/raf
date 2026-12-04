@@ -235,7 +235,7 @@ def verify(a,out):
         material_uv_slots_exact=sum(r["uv_exact"] for r in rows))
     need(len(rows)==5 and all(r["accepted"] for r in rows),"android_pack_material_checks")
     need((nonnull,null)==(29,16) and sum(x["mip_count"] for x in checks)==134 and sum(x["raw_bytes"] for x in checks)==17476520,"android_pack_material_slots")
-    out.update(status=PASS,phase="complete",android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
+    out.update(status=PASS,phase="complete",run_id=a.run_id,bundle_sha256=bundle.digest(data),android_bundle_original_materials=5,android_bundle_native_textures=12,compressed_mip_levels=sum(x["mip_count"] for x in checks),serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))

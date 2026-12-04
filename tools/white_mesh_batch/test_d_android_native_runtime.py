@@ -1,6 +1,6 @@
 """Synthetic contract only, never original Android or texture evidence."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration
+from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration,history,pack_gate
 
 def fixture():
     # 134 valid mip levels, 6524 sampled points, twelve texture identities.
@@ -86,3 +86,11 @@ class RuntimeContract(unittest.TestCase):
             elif change=="raw":v["calibration"][0]["raw_sha256"]="0"*64
             else:v["bc3_supported"]=False
             with self.assertRaises(ValueError):validate(c,r,s,p,v)
+
+    def test_actual_history_and_fresh_pack_gate(self):
+        history()
+        v=dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE",phase="complete",run_id="123-1",bundle_sha256="a"*64,material_rows_exact=5,material_uv_slots_exact=45,native_slots_exact=29,null_slots_exact=16,container_exact_address_matches=19,compressed_mip_levels=134,serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
+        pack_gate(v,"123-1","a"*64)
+        for field,bad in (("run_id","122-1"),("bundle_sha256","b"*64),("material_rows_exact",4),("native_slots_exact",28),("device_runtime_verified",True)):
+            x=dict(v);x[field]=bad
+            with self.assertRaises(ValueError):pack_gate(x,"123-1","a"*64)

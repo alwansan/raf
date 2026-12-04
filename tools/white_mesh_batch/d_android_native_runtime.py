@@ -4,7 +4,7 @@ private native binding config; expected sample values never enter player input.
 Host compares private receipt to independent source-chain oracle.
 """
 from pathlib import Path
-import json,re
+import json,re,shutil,hashlib,argparse
 from tools.white_mesh_batch import d_android_native_bundle as pack
 from tools.white_mesh_batch import d_native_binding as binding
 d=pack.d;bundle=d.bundle;need=d.need
@@ -87,3 +87,55 @@ def validate(cfg,run_id,bundle_sha,input_bytes,r):
     need(points==6524 and bad==0 and n==29 and r["status"]=="OBSERVED" and r["phase"]=="complete" and not r.get("failure_category"),"runtime_gpu_oracle")
     return dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME",native_textures=12,mips=134,gpu_points=points,gpu_mismatch_channels=bad,calibration_points=cp,calibration_mismatch_channels=cb,observed_device_family=r["device_family"],original_materials=5,runtime_texture_uv_edges=n,
                 device_runtime_verified=True,original_renderer_draw_verified=False,original_game_runtime_verified=False,production=False,XAPK=False,original_payload_exported=False)
+
+def history():
+    prior=json.loads(Path("clients/WHITE_MESH/actual-47283079532.json").read_text())
+    v=prior["verify"]
+    need(prior["run"]==47283079532 and prior["head"]=="9046dd6101a4e7abdfd4689eba092e5dc6a3f27b" and prior["conclusion"]=="success" and v["status"]==pack.PASS and v["material_rows_exact"]==5 and v["material_uv_slots_exact"]==45 and v["native_slots_exact"]==29 and v["null_slots_exact"]==16 and sum(r["negative_local_texture_path_ids"] for r in v["material_observations"])==14 and v["compressed_mip_levels"]==134 and v["device_runtime_verified"] is False,"runtime_pack_history")
+    prior=json.loads(Path("clients/WHITE_MESH/actual-47284412986.json").read_text())
+    b=prior["boot"];c=prior["comparison"]
+    need(prior["run"]==47284412986 and prior["head"]=="4735c4ccad00fd862cec8557991813fd216119a5" and prior["conclusion"]=="success" and b["android_api"]==30 and b["backend"]=="Vulkan" and b["observed_device_family"]=="lavapipe" and b["bc1_supported"] is True and b["bc3_supported"] is True and b["compute_readback_exact"] is True and b["original_assets_loaded"] is False and c["passed"]==1,"runtime_boot_history")
+
+def pack_gate(v,run,sha):
+    need(v.get("status")==pack.PASS and v.get("phase")=="complete" and v.get("run_id")==run and v.get("bundle_sha256")==sha and v.get("material_rows_exact")==5 and v.get("material_uv_slots_exact")==45 and v.get("native_slots_exact")==29 and v.get("null_slots_exact")==16 and v.get("container_exact_address_matches")==19 and v.get("compressed_mip_levels")==134 and v.get("serialized_shader_and_texture_pointers_exact") is True and v.get("material_numeric_value_equivalence_verified") is True and v.get("device_runtime_verified") is False,"runtime_pack_gate")
+
+def sha_file(p):
+    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+
+def stage_files(a):
+    history()
+    cfg=json.loads(a.config.read_text());v=json.loads(a.pack_receipt.read_text())
+    need(a.bundle.is_file() and not a.bundle.is_symlink() and 0<a.bundle.stat().st_size<=512*1024**2,"runtime_pack_gate")
+    sha=sha_file(a.bundle);pack_gate(v,a.run_id,sha)
+    a.private.mkdir(mode=0o700)
+    shutil.copyfile(a.bundle,a.private/"bundle")
+    need(sha_file(a.private/"bundle")==sha,"runtime_commitment")
+    data=bundle.packed(make_input(cfg,a.run_id,sha))
+    need(0<len(data)<=2*1024**2,"runtime_input_population")
+    (a.private/"input.json").write_bytes(data)
+    return dict(status="PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME",original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False,calibration_points=170,original_points=6524,original_textures=12,original_materials=5)
+
+def verify_files(a):
+    history()
+    cfg=json.loads(a.config.read_text());v=json.loads(a.pack_receipt.read_text())
+    sha=sha_file(a.private/"bundle");pack_gate(v,a.run_id,sha)
+    need(sha_file(a.bundle)==sha,"runtime_commitment")
+    guest=json.loads((a.private/"guest-safe.json").read_text())
+    build=json.loads(a.build_receipt.read_text())
+    need(build["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and build["build"]["probe_mode"]=="bundle" and build["build"]["graphics_api"]=="Vulkan" and build["run_id"]==a.run_id and build["build"]["apk_sha256"]==guest["apk_sha256"] and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe" and guest["bundle_guest_sha_exact"] is True and guest["input_guest_sha_exact"] is True,"runtime_guest_boundary")
+    r=json.loads((a.private/"receipt.json").read_text())
+    result=validate(cfg,a.run_id,sha,(a.private/"input.json").read_bytes(),r)
+    need(result["observed_device_family"]=="lavapipe","runtime_environment")
+    return result|{"guest_api":30,"guest_abi":"x86_64","emulator":True,"physical_phone":False}
+
+SAFE_RUNTIME={"runtime_pack_history","runtime_boot_history","runtime_pack_gate","runtime_commitment","runtime_input_population","runtime_texture_identity","runtime_material_identity","runtime_environment","runtime_shader","runtime_population","runtime_gpu_oracle","runtime_calibration_population","runtime_calibration_identity","runtime_calibration_oracle","runtime_guest_boundary","native_D_asset_identity","native_D_readback_population"}
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
+    for n in ("config","bundle","pack-receipt","private","out","build-receipt"):p.add_argument("--"+n,type=Path)
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    try:r=(stage_files if a.mode=="stage" else verify_files)(a)
+    except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in SAFE_RUNTIME else "private_failure",original_game_runtime_verified=False,original_payload_exported=False,XAPK=False)
+    a.out.write_text(json.dumps(r,sort_keys=True)+"\n")
+    print("WM01_D_ANDROID_RUNTIME_"+a.mode.upper()+" "+json.dumps(r,sort_keys=True))
+    return 0 if r["status"] in {"PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME","OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME"} else 2
+if __name__=="__main__":raise SystemExit(main())

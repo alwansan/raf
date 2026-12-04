@@ -160,10 +160,15 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      catch(Exception){Mark("autonomous_first_frame_failed");Application.Quit(2);yield break;}
      BootOnly(autonomousRoot,true);yield break;
    }
-   string root=Path.Combine(Application.persistentDataPath,"wm01-private");
+   string root=null;
    bool ready=false;
    try{
-     Directory.CreateDirectory(root);
+     using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+     using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
+     using(var dir=activity.Call<AndroidJavaObject>("getFilesDir")){
+       root=Path.Combine(dir.Call<string>("getAbsolutePath"),"wm01-private");
+     }
+     Need(!Directory.Exists(root));Directory.CreateDirectory(root);
      string f=Path.Combine(root,"ready");
      Need(!File.Exists(f)&&!File.Exists(f+".tmp")&&!File.Exists(Path.Combine(root,"boot-input.json"))&&!File.Exists(Path.Combine(root,"input.json")));
      File.WriteAllText(f+".tmp","WM01_READY_V1");File.Move(f+".tmp",f);
@@ -190,15 +195,15 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      r.bundle_sha256=HashFile(bundlePath);Need(r.bundle_sha256==c.bundle_sha256);
      r.phase="environment";Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
      Need(r.bc1_supported&&r.bc3_supported);
-     r.phase="calibration";Need(c.calibration!=null&&c.calibration.Length==2);
+     r.phase="calibration";Mark("runtime_calibration");Need(c.calibration!=null&&c.calibration.Length==2);
      var compute=Resources.Load<ComputeShader>("Wm01ReadMip");Need(compute!=null);
      for(int i=0;i<2;i++)r.calibration.Add(Calibrate(compute,c.calibration[i],i));
-     r.phase="bundle_load";pack=AssetBundle.LoadFromFile(bundlePath);Need(pack!=null);
+     r.phase="bundle_load";Mark("runtime_bundle_load");pack=AssetBundle.LoadFromFile(bundlePath);Need(pack!=null);
      var sh=pack.LoadAsset<Shader>("wm01_shader");Need(sh!=null);
      r.shader_supported=sh.isSupported;r.shader_passes=sh.passCount;r.shader_properties=sh.GetPropertyCount();
      Need(r.shader_supported&&r.shader_passes==4&&r.shader_properties==16);
      var byLabel=new Dictionary<string,Texture2D>();
-     r.phase="native_texture";
+     r.phase="native_texture";Mark("runtime_native_texture");
      for(int i=0;i<c.items.Length;i++){
        var x=c.items[i];Need(x.format==10||x.format==12);var t=pack.LoadAsset<Texture2D>("wm01_native"+i);Need(t!=null&&!byLabel.ContainsValue(t));byLabel.Add(x.label,t);
        var row=new TextureRow{label=x.label,width=t.width,height=t.height,mips=t.mipmapCount,format=(int)t.format,srgb=GraphicsFormatUtility.IsSRGBFormat(t.graphicsFormat),
@@ -208,7 +213,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
        row.raw_sha256=Hash(t.GetRawTextureData<byte>().ToArray());Need(row.raw_sha256==x.raw_sha256&&x.levels.Length==x.mips);
        foreach(var l in x.levels)row.levels.Add(new LevelRow{level=l.level,width=l.width,height=l.height,samples=ReadMip(compute,t,l)});
      }
-     r.phase="materials";
+     r.phase="materials";Mark("runtime_materials");
      var seen=new HashSet<Material>();
      for(int i=0;i<c.materials.Length;i++){
        var spec=c.materials[i];var m=pack.LoadAsset<Material>("wm01_material"+i);Need(m!=null&&seen.Add(m));
