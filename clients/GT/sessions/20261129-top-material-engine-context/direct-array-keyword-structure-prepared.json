@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_KEYWORD_STRUCTURE",
+  "prior_actual_unity_modules_run": 47382477521,
+  "prior_verified_routes": 401,
+  "prior_verified_modules": 802,
+  "prior_exact_locations": 3820,
+  "module_blob": "56f29d7aa2febdc7c41febd4bcb2b563f4c28922",
+  "workflow_commit": "af7ff8ad0160437156e0e3cbb018f479e6b105fc",
+  "run_id_at_check": 47384250883,
+  "run_status_at_check": "queued",
+  "new_controls_planned": 9,
+  "scope": "Source-only authenticated five shaders,20 passes,401 paired routes and72 original unpaired vertex records. Exact lossless Cartesian decomposition of paired and full vertex keyword relations, bounded15 variable names, anonymous independent/optional-exclusive/required-exclusive/correlated factors and fixed keyword counts; source flags census. One-bit strict-subset candidates for each orphan restricted to same pass/bucket/tier; original DXBC varying signature compatibility and exact vertex code+parameter blob identity; count distinct compatible fragment code+parameter groups. No inferred fragment association, no engine pragma or keyword scope proof, no emitted fallback, no repeated compiler/Unity run. Source rehash and private cleanup; aggregate-only.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
