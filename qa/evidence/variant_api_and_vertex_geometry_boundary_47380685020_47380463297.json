@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "scope": "official aggregate validation and authored CPU counterexamples only",
+  "gt": {
+    "run": 47380685020,
+    "job": 145207656110,
+    "head": "14ddee15e01cb5f5d399412df3e5f18bbd844151",
+    "artifact": {
+      "id": 15862383655,
+      "digest": "sha256:1915743ab92691e4c1d50ab94585093dfc6c87aa8880742b38ea1bfe573e14a8"
+    },
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "original_payload_exported": false,
+      "prior_actual_run": 47378923576,
+      "production": false,
+      "rows": [
+        {
+          "byteCount": 1774,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "bare_snippet_table",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 2,
+          "preprocessLength": 21993,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 0,
+          "target": 0,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 3976,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 1,
+          "preprocessLength": 21993,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 0,
+          "target": 0,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 0,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "empty",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 0,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 1,
+          "target": 0,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 3528,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 1,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 1,
+          "target": 0,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 1774,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "bare_snippet_table",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 2,
+          "preprocessLength": 21991,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 0,
+          "target": 0,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 3976,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 1,
+          "preprocessLength": 21991,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 0,
+          "target": 0,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 0,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "empty",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 0,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 1,
+          "target": 0,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 3528,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 1,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 1,
+          "target": 0,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 1715,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "bare_snippet_table",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 2,
+          "preprocessLength": 22741,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 0,
+          "target": 1,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 3696,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 1,
+          "preprocessLength": 22741,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 0,
+          "target": 1,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 0,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "empty",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 0,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 1,
+          "target": 1,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 3260,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 1,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 0,
+          "stage": 1,
+          "target": 1,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 1715,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "bare_snippet_table",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 2,
+          "preprocessLength": 22739,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 0,
+          "target": 1,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 3696,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 1,
+          "markerExact": true,
+          "module_count": 1,
+          "preprocessLength": 22739,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 0,
+          "target": 1,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 1
+        },
+        {
+          "byteCount": 0,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 0,
+          "format": "empty",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 0,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 1,
+          "target": 1,
+          "validated_fragment_modules": 0,
+          "validated_vertex_modules": 0
+        },
+        {
+          "byteCount": 3260,
+          "compileSuccess": true,
+          "decode_or_validation_failures": 0,
+          "errors": 0,
+          "exception": false,
+          "external": 1,
+          "format": "raw_spirv",
+          "markerCount": 0,
+          "markerExact": false,
+          "module_count": 1,
+          "preprocessLength": 0,
+          "preprocessSuccess": true,
+          "route": 1,
+          "stage": 1,
+          "target": 1,
+          "validated_fragment_modules": 1,
+          "validated_vertex_modules": 0
+        }
+      ],
+      "source_free": true,
+      "status": "OBSERVED_AUTHORED_UNITY_VARIANT_API"
+    }
+  },
+  "wm": {
+    "run": 47380463297,
+    "job": 145206860086,
+    "head": "4890156b54b1544a84a446847956c3dc1749c62e",
+    "artifact": {
+      "id": 15863743999,
+      "digest": "sha256:18ef2bfbc0bb8e5f5b4cc5e7b3a8104812d79276defa025ae5bd2338b65e361b"
+    },
+    "observed": {
+      "D_admitted_source_graphs_by_material_count": 5,
+      "D_anonymous_per_material_candidate_populations": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          11,
+          11,
+          0,
+          11
+        ],
+        [
+          121,
+          121,
+          0,
+          121
+        ],
+        [
+          545,
+          545,
+          0,
+          545
+        ],
+        [
+          1094,
+          1094,
+          0,
+          1094
+        ]
+      ],
+      "D_source_candidate_census": {
+        "active_multi": 1,
+        "active_single": 1771,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      "D_source_distinct_mesh_links": 15,
+      "D_source_matching_scene_owners": 23,
+      "XAPK": false,
+      "additional_serialized_bytes": 819595355,
+      "additional_serialized_owners": 82,
+      "all_selected_serialized_owners_authenticated": true,
+      "candidate_shader_unproved": 0,
+      "five_material_shader_groups": 4,
+      "game_runtime": false,
+      "geometric_triangles_examined": 59531,
+      "matching_active_graph_populations": 1,
+      "mesh_high_nibble_dimension_rows": 10,
+      "mesh_index_triangles": 59531,
+      "mesh_inline_vertex_bytes_read": 95664,
+      "mesh_ordered_slot_submesh_count_exact": 15,
+      "mesh_out_of_vertex_range_indices": 0,
+      "mesh_repeated_index_triangles": 0,
+      "mesh_stream_bytes_acquired": 1219680,
+      "mesh_stream_manifest_extents_valid": true,
+      "mesh_vertex_payloads_read": 15,
+      "meshes_constant_uv0": 0,
+      "meshes_low_nibble_layout_hypothesis": 10,
+      "meshes_observed": 15,
+      "meshes_position_layout_supported": 15,
+      "meshes_uv0_layout_supported": 15,
+      "meshes_with_stream_reference": 10,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "planned_resource_owners": 42,
+      "planned_scene_owners": 40,
+      "planned_serialized_bytes": 819595355,
+      "position_nonfinite": 0,
+      "position_vertices_examined": 40108,
+      "position_zero_vertices": 0,
+      "reused_original_owners": 0,
+      "same_export_identity_verified": false,
+      "source_material_census": {
+        "materials": 1556,
+        "owner_unproved": 16
+      },
+      "source_owners_rehashed": true,
+      "status": "OBSERVED_WM01_INDEPENDENT_SOURCE_VERTEX_BYTES",
+      "stream_provider_bytes_authenticated": 858596336,
+      "stream_provider_bytes_planned": 858596336,
+      "stream_providers_authenticated": 3,
+      "stream_providers_planned": 3,
+      "stream_providers_rehashed": true,
+      "topology_matching_groups": 1,
+      "uv0_nonfinite": 0,
+      "uv0_vertices_examined": 40108,
+      "zero_cross_product_triangles": 0
+    }
+  },
+  "checks": {
+    "gt_rows": true,
+    "gt_success": true,
+    "gt_combined": true,
+    "gt_empty_fragment": true,
+    "gt_external": true,
+    "gt_artifact": true,
+    "wm_layout": true,
+    "wm_finite": true,
+    "wm_geo": true,
+    "wm_stream": true,
+    "wm_artifact": true
+  },
+  "route_identity_model": {
+    "groups": [
+      {
+        "target": 0,
+        "stage": 0,
+        "external": 0,
+        "bytes": 1774
+      },
+      {
+        "target": 0,
+        "stage": 0,
+        "external": 1,
+        "bytes": 3976
+      },
+      {
+        "target": 0,
+        "stage": 1,
+        "external": 1,
+        "bytes": 3528
+      },
+      {
+        "target": 1,
+        "stage": 0,
+        "external": 0,
+        "bytes": 1715
+      },
+      {
+        "target": 1,
+        "stage": 0,
+        "external": 1,
+        "bytes": 3696
+      },
+      {
+        "target": 1,
+        "stage": 1,
+        "external": 1,
+        "bytes": 3260
+      }
+    ],
+    "assignments": 64,
+    "identity_exact": 1,
+    "explanation": "All 64 hypothesized swaps preserve published byte-length/format/execution-model aggregates; this does NOT establish actual module swapping or equal binaries. Preprocess marker remains independent. The authored shader functions predict distinct output for matched and mixed routes, so private exact binary identity or rendered discriminator can complement structural validation.",
+    "authored_expected_renders": [
+      {
+        "vs": 0,
+        "fs": 0,
+        "rgba": [
+          0.105,
+          0.27999999999999997,
+          0.455,
+          0.63
+        ]
+      },
+      {
+        "vs": 0,
+        "fs": 1,
+        "rgba": [
+          0.27249999999999996,
+          0.3225,
+          0.3725,
+          0.4225
+        ]
+      },
+      {
+        "vs": 1,
+        "fs": 0,
+        "rgba": [
+          0.6525,
+          0.5275000000000001,
+          0.4025,
+          0.27749999999999997
+        ]
+      },
+      {
+        "vs": 1,
+        "fs": 1,
+        "rgba": [
+          0.6375,
+          0.48750000000000004,
+          0.3375,
+          0.1875
+        ]
+      }
+    ],
+    "minimum_max_channel_separation": 0.08999999999999997
+  },
+  "geometry_model": {
+    "cases": [
+      {
+        "label": "valid",
+        "finite": true,
+        "uv_nonconstant": true,
+        "world_cross_z": 1,
+        "signed_uv_det": 1
+      },
+      {
+        "label": "collinear_uv",
+        "finite": true,
+        "uv_nonconstant": true,
+        "world_cross_z": 1,
+        "signed_uv_det": 0
+      },
+      {
+        "label": "mirrored_uv",
+        "finite": true,
+        "uv_nonconstant": true,
+        "world_cross_z": 1,
+        "signed_uv_det": -1
+      },
+      {
+        "label": "tiny_projected_area",
+        "finite": true,
+        "uv_nonconstant": true,
+        "world_cross_z": 9.999999998354668e-13,
+        "signed_uv_det": 1
+      }
+    ],
+    "limits": "Nonconstant UV per mesh does not rule out per-triangle collapsed UV, mirrored orientation, or very small nonzero projected area. These can be legitimate in original content; classify, do not reject or alter automatically. No original errors observed."
+  },
+  "artifact_zip_opened": false,
+  "actual_gpu_executed_by_lab": false
+}
