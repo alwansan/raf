@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android Unity player x86_64 boot preflight
+name: WHITE MESH authored Android Unity player x86_64 boot preflight (module dependencies)
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -37,7 +37,7 @@ jobs:
           cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs wm01-runtime-project/Assets/
           cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
           cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
-          printf '%s\n' '{"dependencies":{}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
           python3 - <<'PY'
           from pathlib import Path

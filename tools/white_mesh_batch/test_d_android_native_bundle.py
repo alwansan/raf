@@ -1,6 +1,6 @@
 import unittest
 from types import SimpleNamespace
-from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values
+from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values,serialized_container
 class Contract(unittest.TestCase):
     def test_actual_five_draws(self):history()
     def test_exact_local_not_name_or_external(self):
@@ -35,3 +35,17 @@ class Contract(unittest.TestCase):
         self.assertTrue(callable(PPtr.deref))
         self.assertTrue(callable(Texture2D.get_image_data))
         with self.assertRaises(ValueError):container_reader(object())
+
+    def test_direct_serialized_container_local_pointer_and_address(self):
+        file=SimpleNamespace(objects={});owner=SimpleNamespace(assets_file=file)
+        for i,t in ((3,"Shader"),(5,"Material")):file.objects[i]=SimpleNamespace(assets_file=file,path_id=i,type=SimpleNamespace(name=t))
+        def row(k,f,p):return [k,{"asset":{"m_FileID":f,"m_PathID":p},"preloadIndex":0,"preloadSize":1}]
+        tree={"m_Container":[row("WM01_SHADER",0,3),row("wm01_material0",0,5)]};expected={"wm01_shader":"Shader","wm01_material0":"Material"};out={}
+        self.assertEqual(serialized_container(owner,tree,expected,out)["wm01_shader"],file.objects[3])
+        self.assertEqual(out["container_exact_address_matches"],2)
+        tree["m_Container"][0]=row("wm01_shader",1,3)
+        with self.assertRaises(ValueError):serialized_container(owner,tree,expected,{})
+        tree["m_Container"][0]=row("assets/wm01_shader",0,3)
+        with self.assertRaises(ValueError):serialized_container(owner,tree,expected,{})
+        tree["m_Container"][0]=row("wm01_shader",0,5)
+        with self.assertRaises(ValueError):serialized_container(owner,tree,expected,{})

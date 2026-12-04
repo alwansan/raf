@@ -74,6 +74,34 @@ def container_reader(entry):
     need(isinstance(entry,ObjectReader) and entry.assets_file.objects.get(entry.path_id) is entry,"android_pack_bundle_container")
     return entry
 
+def serialized_container(owner,tree,expected,out):
+    """Use the compiled AssetBundle table itself, not UnityPy's aggregate
+    convenience container. Every expected address must map to one exact
+    local PPtr and object of the admitted class. No basename/name matching."""
+    rows=tree["m_Container"];need(type(rows) is list,"android_pack_bundle_container")
+    addresses={};classes={};external=0
+    for row in rows:
+        if isinstance(row,(tuple,list)) and len(row)==2:k,info=row
+        elif type(row) is dict and set(row)=={"first","second"}:k,info=row["first"],row["second"]
+        elif type(row) is dict and set(row)=={"m_First","m_Second"}:k,info=row["m_First"],row["m_Second"]
+        else:raise ValueError("android_pack_bundle_container")
+        need(type(k) is str and bool(k) and k.casefold() not in addresses and type(info) is dict,"android_pack_bundle_container")
+        pp=info["asset"];fid,pid=pp["m_FileID"],pp["m_PathID"]
+        need(type(fid) is int and type(pid) is int,"android_pack_bundle_container")
+        obj=owner.assets_file.objects.get(pid) if fid==0 and pid else None
+        addresses[k.casefold()]=obj
+        if obj is None:external+=1
+        else:classes[obj.type.name]=classes.get(obj.type.name,0)+1
+    out.update(container_entries=len(addresses),container_local_classes=classes,container_external_or_null=external,
+               container_expected_addresses=len(expected),container_exact_address_matches=len(set(expected)&set(addresses)))
+    need(set(expected)<=set(addresses),"android_pack_bundle_container")
+    result={}
+    for k,typ in expected.items():
+        x=addresses[k];need(x is not None and x.type.name==typ and x.assets_file is owner.assets_file and owner.assets_file.objects.get(x.path_id) is x,"android_pack_bundle_container")
+        result[k]=x
+    need(len({x.path_id for x in result.values()})==len(expected),"android_pack_population")
+    return result
+
 def numeric_values(tree,*,exported):
     """Preserve exact signed float32, integer and RGBA bits, with duplicate
     rejection. Normalize original YAML and built binary material independently."""
@@ -98,15 +126,13 @@ def verify(a,out):
     import UnityPy
     data=transfer.read(a.bundle_project/"ProbeResults/Private/gt-rank2-bundle",512*1024**2)
     env=UnityPy.load(data)
-    assets={}
-    for k,v in env.container.items():
-        need(type(k) is str and bool(k) and k.casefold() not in assets,"android_pack_bundle_container")
-        assets[k.casefold()]=container_reader(v)
-    need(set(assets)>={x["address"] for x in p["files"]}|{"wm01_routes"},"android_pack_bundle_container")
-    def get(addr,typ):
-        need(addr in assets and assets[addr].type.name==typ,"android_pack_bundle_container")
-        return assets[addr]
-    sh=get("wm01_shader","Shader");natives=[get(f"wm01_native{i}","Texture2D") for i in range(12)];materials=[get(f"wm01_material{i}","Material") for i in range(5)]
+    out["phase"]="android_pack_serialized_container"
+    owners=[o for o in env.objects if o.type.name=="AssetBundle"]
+    out["serialized_assetbundle_objects"]=len(owners);need(len(owners)==1,"android_pack_bundle_container")
+    expected={"wm01_shader":"Shader","wm01_routes":"ShaderVariantCollection"}|{f"wm01_native{i}":"Texture2D" for i in range(12)}|{f"wm01_material{i}":"Material" for i in range(5)}
+    need(set(expected)=={x["address"] for x in p["files"]}|{"wm01_routes"},"android_pack_input")
+    assets=serialized_container(owners[0],owners[0].read_typetree(),expected,out)
+    sh=assets["wm01_shader"];natives=[assets[f"wm01_native{i}"] for i in range(12)];materials=[assets[f"wm01_material{i}"] for i in range(5)]
     need(len({(id(x.assets_file),x.path_id) for x in [sh,*natives,*materials]})==18,"android_pack_population")
     need(sh.read_typetree()["m_ParsedForm"]["m_Name"]==distinct.exported_shader_identity((a.bundle_private/"candidate.shader").read_text()),"android_pack_shader_identity")
     out["phase"]="android_pack_texture_payload";checks=[];labels={}

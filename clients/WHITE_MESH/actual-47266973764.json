@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "run": 47266973764,
+  "job": 144819906440,
+  "head": "5bb25a66ca31f32e211273a561b252aedf1c68b9",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15808628755,
+    "bytes": 530,
+    "digest": "sha256:ea5a3a44b70934106580ae37340f52e1f7d029709730805d2497940cd3a174f5"
+  },
+  "diagnostic": {
+    "XAPK": false,
+    "apk_present": false,
+    "build_receipt_present": false,
+    "categories": [
+      "batch_abort",
+      "scripts_have_compiler_errors"
+    ],
+    "child_exit": 1,
+    "compiler_error_codes": [
+      "CS0103",
+      "CS1069"
+    ],
+    "compiler_errors": [
+      {
+        "code": "CS0103",
+        "column": 69,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 62
+      },
+      {
+        "code": "CS0103",
+        "column": 94,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 72
+      },
+      {
+        "code": "CS1069",
+        "column": 4,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 86
+      },
+      {
+        "code": "CS0103",
+        "column": 74,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 91
+      },
+      {
+        "code": "CS0103",
+        "column": 33,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 96
+      },
+      {
+        "code": "CS0103",
+        "column": 112,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 131
+      }
+    ],
+    "method_entered": false,
+    "original_assets_loaded": false,
+    "run_id": "47266973764-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not opened"
+}

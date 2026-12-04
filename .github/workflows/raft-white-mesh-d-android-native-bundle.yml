@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D actual Android native material bundle
+name: WHITE MESH WM01 D actual Android native material bundle (direct serialized table)
 on:
   workflow_dispatch:
   push:
