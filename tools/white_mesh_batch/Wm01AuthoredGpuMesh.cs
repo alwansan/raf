@@ -13,7 +13,8 @@ public sealed partial class Wm01AndroidNativeRuntime {
  }
  [Serializable] sealed class GpuMeshRow {
    public int ordinal,vertex_count,vertex_stride,vertex_bytes,index_bytes,index_format;
-   public bool readable,async_supported,vertex_buffer_read,index_buffer_read;
+   public bool readable,async_supported,vertex_buffer_read,index_buffer_read,vertex_release_ok,index_release_ok,index_attempted;
+   public string vertex_failure,index_failure,vertex_release_failure,index_release_failure;
    public string vertex_sha256,index_sha256,phase="entry",failure_category;
  }
  [Serializable] sealed class GpuMeshObservation {
@@ -48,13 +49,25 @@ public sealed partial class Wm01AndroidNativeRuntime {
      q.phase="metadata";
      q.vertex_count=m.vertexCount;q.vertex_stride=m.GetVertexBufferStride(0);q.index_format=(int)m.indexFormat;
      Need(q.async_supported&&q.readable==(ordinal==0)&&q.vertex_count==4&&q.vertex_stride==20&&q.index_format==0&&m.vertexBufferCount==1&&m.subMeshCount==1&&m.GetIndexCount(0)==6);
-     q.phase="vertex_gpu_read";
-     using(var buffer=m.GetVertexBuffer(0)){
-       var bytes=ReadGpuBytes(buffer,80);q.vertex_bytes=bytes.Length;q.vertex_sha256=Hash(bytes);q.vertex_buffer_read=true;
-     }
-     q.phase="index_gpu_read";
-     using(var buffer=m.GetIndexBuffer()){
-       var bytes=ReadGpuBytes(buffer,12);q.index_bytes=bytes.Length;q.index_sha256=Hash(bytes);q.index_buffer_read=true;
+
+     // Attempt the two reads independently before releasing either handle.
+     // A release exception must not erase a successful hash or skip the index read.
+     GraphicsBuffer vertex=null,index=null;
+     try{
+       q.phase="vertex_gpu_read";
+       try{
+         vertex=m.GetVertexBuffer(0);
+         var bytes=ReadGpuBytes(vertex,80);q.vertex_bytes=bytes.Length;q.vertex_sha256=Hash(bytes);q.vertex_buffer_read=true;
+       }catch(Exception e){q.vertex_failure=e.GetType().Name;}
+       q.phase="index_gpu_read";q.index_attempted=true;
+       try{
+         index=m.GetIndexBuffer();
+         var bytes=ReadGpuBytes(index,12);q.index_bytes=bytes.Length;q.index_sha256=Hash(bytes);q.index_buffer_read=true;
+       }catch(Exception e){q.index_failure=e.GetType().Name;}
+     }finally{
+       q.phase="release";
+       if(index!=null)try{index.Release();q.index_release_ok=true;}catch(Exception e){q.index_release_failure=e.GetType().Name;}
+       if(vertex!=null)try{vertex.Release();q.vertex_release_ok=true;}catch(Exception e){q.vertex_release_failure=e.GetType().Name;}
      }
      q.phase="complete";
    }catch(Exception e){q.failure_category=e.GetType().Name;}

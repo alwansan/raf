@@ -32,6 +32,10 @@ def check_mesh(r):
     assert strict_equal(q["rows"],expected)
     return dict(authored_mesh_data_exact=True,mesh_cases_exact=2,mesh_streams_exact=4,
         mesh_vertex_bytes_exact=sum(s["bytes"] for x in expected for s in x["streams"]),mesh_index_bytes_exact=sum(x["index_bytes"] for x in expected),mesh_draw_verified=False,serialized_to_runtime_verified=False)
+GPU_EXCEPTIONS={"InvalidOperationException","ArgumentException","UnityException","NotSupportedException","NullReferenceException","ObjectDisposedException","NotImplementedException","MissingMethodException","EntryPointNotFoundException","TypeLoadException","ArgumentNullException","ArgumentOutOfRangeException","InvalidCastException","IndexOutOfRangeException","AccessViolationException","ExternalException","SystemException"}
+def gpu_failure(value):
+    assert value is None or type(value) is str
+    return value if value in GPU_EXCEPTIONS else ("other" if value else None)
 def gpu_mesh_observation(r):
     from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
     q=json.loads(r["authored_gpu_mesh_json"])
@@ -42,16 +46,20 @@ def gpu_mesh_observation(r):
     rows=[]
     for i,row in enumerate(q["rows"]):
         assert type(row["ordinal"]) is int and row["ordinal"]==i and row["readable"] is (i==0)
-        assert all(type(row[k]) is bool for k in ("async_supported","vertex_buffer_read","index_buffer_read"))
+        assert all(type(row[k]) is bool for k in ("async_supported","vertex_buffer_read","index_buffer_read","index_attempted","vertex_release_ok","index_release_ok"))
         meta=strict_equal([row["vertex_count"],row["vertex_stride"],row["index_format"]],[4,20,0])
         vertex=row["vertex_buffer_read"] is True and type(row["vertex_bytes"]) is int and row["vertex_bytes"]==len(vertices) and row["vertex_sha256"]==sha(vertices)
         index=row["index_buffer_read"] is True and type(row["index_bytes"]) is int and row["index_bytes"]==len(indices) and row["index_sha256"]==sha(indices)
-        phase=row["phase"] if row["phase"] in ("entry","metadata","vertex_gpu_read","index_gpu_read","complete") else "unknown"
-        category=row.get("failure_category")
+        phase=row["phase"] if row["phase"] in ("entry","metadata","vertex_gpu_read","index_gpu_read","release","complete") else "unknown"
+        failures={k:gpu_failure(row.get(k)) for k in ("failure_category","vertex_failure","index_failure","vertex_release_failure","index_release_failure")}
+        exact=meta and vertex and index and row["index_attempted"] and phase=="complete" and row["async_supported"] and not any(failures[k] for k in ("failure_category","vertex_failure","index_failure"))
+        released=row["vertex_release_ok"] and row["index_release_ok"] and not any(failures[k] for k in ("vertex_release_failure","index_release_failure"))
         rows.append(dict(ordinal=i,readable=row["readable"],async_supported=row["async_supported"],metadata_exact=meta,vertex_bytes_exact=vertex,index_bytes_exact=index,phase=phase,
-            failure_category=category if category in ("InvalidOperationException","ArgumentException","UnityException","NotSupportedException","NullReferenceException") else ("other" if category else None),
-            all_exact=meta and vertex and index and phase=="complete" and not category and row["async_supported"] is True))
-    return dict(authored_gpu_mesh_attempts_observed=True,gpu_mesh_rows=rows,authored_gpu_mesh_readback_exact=all(x["all_exact"] for x in rows),unreadable_gpu_mesh_readback_exact=rows[1]["all_exact"],original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
+            index_attempted=row["index_attempted"],vertex_release_ok=row["vertex_release_ok"],index_release_ok=row["index_release_ok"],**failures,
+            readback_exact=exact,handles_released=released,all_exact=exact and released))
+    return dict(authored_gpu_mesh_attempts_observed=True,gpu_mesh_rows=rows,authored_gpu_mesh_readback_exact=all(x["readback_exact"] for x in rows),
+        unreadable_gpu_mesh_readback_exact=rows[1]["readback_exact"],gpu_mesh_handles_released=all(x["handles_released"] for x in rows),
+        gpu_mesh_control_complete=all(x["all_exact"] for x in rows),original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
 
 def check(p,run,mesh_calibration=False,gpu_mesh=False):
     raw,data=fixture(run,mesh_calibration,gpu_mesh)
@@ -77,5 +85,5 @@ def main():
         out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh)
         (a.private/"transport-control-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
-        if a.gpu_mesh and not out["authored_gpu_mesh_readback_exact"]:raise SystemExit(2)
+        if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
 if __name__=="__main__":main()

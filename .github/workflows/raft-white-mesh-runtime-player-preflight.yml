@@ -1,4 +1,4 @@
-name: WHITE MESH authored API30 unreadable mesh GPU buffer readback discriminator
+name: WHITE MESH authored API30 independent vertex index readback and handle release
 on:
   push:
     branches: [experiment/white-mesh-batch]

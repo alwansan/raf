@@ -20,11 +20,16 @@ class MeshCalibration(unittest.TestCase):
         a=struct.pack("<20f",-1,0,0,0,0,1,0,0,1,0,1,1,0,1,1,-1,1,0,0,1)
         b=struct.pack("<6H",0,1,2,0,2,3)
         rows=[dict(ordinal=i,readable=i==0,async_supported=True,vertex_count=4,vertex_stride=20,index_format=0,
-            vertex_buffer_read=True,index_buffer_read=True,vertex_bytes=80,index_bytes=12,vertex_sha256=hashlib.sha256(a).hexdigest(),index_sha256=hashlib.sha256(b).hexdigest(),phase="complete") for i in (0,1)]
+            vertex_buffer_read=True,index_buffer_read=True,index_attempted=True,vertex_release_ok=True,index_release_ok=True,vertex_bytes=80,index_bytes=12,vertex_sha256=hashlib.sha256(a).hexdigest(),index_sha256=hashlib.sha256(b).hexdigest(),phase="complete") for i in (0,1)]
         q=dict(status="OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS",phase="complete",rows=rows)
         def verify():return gpu_mesh_observation(dict(authored_gpu_mesh_json=json.dumps(q)))
         self.assertTrue(verify()["unreadable_gpu_mesh_readback_exact"])
         self.assertFalse(verify()["original_bundle_gpu_mesh_verified"])
+        self.assertTrue(verify()["gpu_mesh_control_complete"])
+        q["rows"][1]["vertex_release_ok"]=False;q["rows"][1]["vertex_release_failure"]="ObjectDisposedException"
+        self.assertTrue(verify()["unreadable_gpu_mesh_readback_exact"])
+        self.assertFalse(verify()["gpu_mesh_control_complete"])
+        self.assertEqual(verify()["gpu_mesh_rows"][1]["vertex_release_failure"],"ObjectDisposedException")
         q["rows"][1]["vertex_sha256"]="0"*64
         self.assertFalse(verify()["unreadable_gpu_mesh_readback_exact"])
         self.assertFalse(verify()["authored_gpu_mesh_readback_exact"])
