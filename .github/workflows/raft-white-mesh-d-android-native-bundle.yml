@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D prebuild diagnostic before original dual bundle GPU readback
+name: WHITE MESH WM01 D independent original vertex and index GPU readback
 on:
   workflow_dispatch:
   push:
@@ -98,6 +98,26 @@ jobs:
           python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
           python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_export_readability tools.white_mesh_batch.test_d_android_mesh_gpu_contract tools.white_mesh_batch.test_d_android_mesh_player -v
           python3 -B -c 'from tools.white_mesh_batch.d_android_mesh_gpu_contract import loaded_gpu_history; loaded_gpu_history()'
+          # Pin the actual source-free compile/transport control and prior original failure.
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("clients/WHITE_MESH")
+          a=json.loads((root/"actual-47337970847.json").read_text())
+          b=json.loads((root/"actual-47330228119.json").read_text())
+          o=a["observation"]; g=a["guest"]; build=a["build"]
+          assert a["run"]==47337970847 and a["head"]=="f7f7d6d297a083a7202c1c2c7a3fe356dbfdc77e" and a["conclusion"]=="success"
+          assert a["authored_controls"]==17 and a["artifact"]["id"]==15843835527
+          assert build["child_exit"]==0 and build["build"]["apk_sha256"]==g["apk_sha256"] and g["actual_runtime_receipt_pulled"] is True
+          assert o["guest_api"]==30 and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+          assert o["authored_loaded_bundle_gpu_mesh_exact"] is True and o["authored_raster_frames_exact"]==5 and o["authored_raster_private_bytes_exact"] is True
+          assert o["original_assets_loaded"] is False and o["game_runtime"] is False
+          assert b["run"]==47330228119 and b["head"]=="128a5afa2b8980793deb1acface0b7d89c48296c" and b["conclusion"]=="failure"
+          q=b["observation"]["partial_mesh_observation"]
+          assert q["receipt_commitment_exact"] is True and q["environment_exact"] is True and q["rows_complete_exact"]==2
+          assert [x["ordinal"] for x in q["rows"] if not x["complete_exact"]]==[2,4]
+          assert all(x["phase"]=="vertex_read" and x["failure_category"]=="InvalidOperationException" for x in q["rows"] if not x["complete_exact"])
+          PY
           python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,previous_mesh_stage_failure_gate,latest_mesh_history,authored_flag_history; layout_history(); original_runtime_history(); previous_mesh_stage_failure_gate(); latest_mesh_history(); authored_flag_history()"
           python3 -B -c "from tools.white_mesh_batch.d_android_native_runtime import transport_history; transport_history()"
           python3 -B -c "from tools.white_mesh_batch.active_scene_five_materials import history; history()"
@@ -122,7 +142,7 @@ jobs:
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
           mkdir -m 700 wm01-runtime-private
           mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs tools/white_mesh_batch/Wm01OriginalAssetRaster.cs wm01-runtime-project/Assets/
           cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
           cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
