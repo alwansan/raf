@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_MODULES",
+  "actual_run": 47382477521,
+  "actual_job": 145213955783,
+  "actual_head": "d90a4bbfc366815522def6e570cedecb50dd4753",
+  "artifact_id": 15866715832,
+  "conclusion": "success",
+  "source_free_controls_passed": 124,
+  "observed": {
+    "XAPK": false,
+    "all_original_unity_interfaces_exact": true,
+    "assets_unchanged": true,
+    "device": false,
+    "editor_vulkan": true,
+    "interface_counts": {
+      "actual_fragment_inputs": 1315,
+      "actual_fragment_locations_matched": 1315,
+      "actual_vertex_outputs": 2505,
+      "expected_fragment_inputs": 1315,
+      "expected_vertex_outputs": 2505,
+      "fragment_exact_location_types": 1315,
+      "fragment_extra_locations": 0,
+      "fragment_missing_locations": 0,
+      "fragment_type_drift": 0,
+      "validated_combined_modules": 802,
+      "vertex_exact_location_types": 2505,
+      "vertex_extra_locations": 0,
+      "vertex_missing_locations": 0,
+      "vertex_type_drift": 0
+    },
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "original_shader_runtime_verified": false,
+    "phase": "complete",
+    "private_binary_results_read": 401,
+    "private_diagnostic_selectors_only": true,
+    "production": false,
+    "route_module_states": {
+      "unity_pair_exact_source_interface": 401
+    },
+    "same_export_rejoin": false,
+    "shader_interface_states": {
+      "all_unity_source_interfaces_exact": 5
+    },
+    "source_scope": {
+      "expected_locations": 3820,
+      "passes": 20,
+      "routes": 401,
+      "shaders": 5,
+      "weighted_slots": 28
+    },
+    "source_wrapper_stage": {
+      "XAPK": false,
+      "cpu_expected_interface_locations": 3820,
+      "device": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "phase": "complete",
+      "private_original_source_pins": 3820,
+      "private_pass_count": 20,
+      "private_route_count": 401,
+      "private_source_cleanup": true,
+      "private_wrapper_count": 5,
+      "production": false,
+      "same_export_rejoin": false,
+      "source_unchanged": true,
+      "status": "STAGED_PRIVATE_ORIGINAL_ARRAY_BINARY_DIAGNOSTIC",
+      "unity": false,
+      "unpaired_vertex_records_preserved_during_generation": 72,
+      "weighted_array_slot_count": 28
+    },
+    "status": "OBSERVED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_MODULES",
+    "weighted_slot_interface_states": {
+      "all_unity_source_interfaces_exact": 28
+    },
+    "whole_program_equivalence_verified": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
