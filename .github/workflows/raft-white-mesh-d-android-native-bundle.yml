@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D isolated original raster measurement after GPU status discriminator
+name: WHITE MESH WM01 D isolated original raster measurement with bounded exact dependency restore
 on:
   workflow_dispatch:
   push:
@@ -136,6 +136,24 @@ jobs:
             exit 2
           fi
           echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Check required public package feed before costly player preparation
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/wm01-samboy-index.json"
+          ready=0
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
+              https://nuget.samboy.dev/v3/index.json -o "$p" &&
+              python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert type(d["resources"]) is list and any(type(r) is dict and str(r.get("@type","")).startswith("PackageBaseAddress/") for r in d["resources"])' "$p"; then
+              ready=1; break
+            fi
+            rm -f "$p"
+            if [ "$attempt" -lt 4 ]; then sleep "$((attempt*15))"; fi
+          done
+          rm -f "$p"
+          test "$ready" = 1
+          echo WM01_REQUIRED_PUBLIC_FEED_REACHABLE=true
       - name: Build source-free player project before acquiring any original assets
         run: |
           set -euo pipefail
@@ -209,13 +227,37 @@ jobs:
             --base-helper android-port/Experiments/ExportLineage/RaftExportLineage.cs \
             --destination "$RUNNER_TEMP/b21/RaftExportLineage.cs"
           python3 -m scripts.patch_export_lineage --tool-source ar-host --helper "$RUNNER_TEMP/b21/RaftExportLineage.cs"
-          timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
-            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
-            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
-            --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
-            > "$RUNNER_TEMP/b21-build-public-tool.log" 2>&1 || {
-              tail -60 "$RUNNER_TEMP/b21-build-public-tool.log"; exit 1;
-            }
+          build_log="$RUNNER_TEMP/b21-build-public-tool.log"
+          built=0
+          for attempt in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/b21-compiled"
+            if timeout 780s dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+              -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+              -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+              -p:WarningsAsErrors=NU1603 -p:RestoreIgnoreFailedSources=false \
+              --self-contained false -o "$RUNNER_TEMP/b21-compiled" \
+              > "$build_log" 2>&1; then
+              built=1; break
+            fi
+            # Retry only a diagnosed transient restore failure; never downgrade
+            # packages or mask compiler failures or unresolved dependencies.
+            if [ "$attempt" -ge 3 ] || ! grep -q 'error NU1301:' "$build_log" || ! grep -Eq '502 \(Bad Gateway\)|503 \(Service Unavailable\)|504 \(Gateway Timeout\)|[Tt]imed out|[Cc]onnection reset' "$build_log"; then
+              tail -60 "$build_log"; exit 1
+            fi
+            echo "WM01_PUBLIC_TOOL_RESTORE_RETRY=$attempt"
+            dotnet nuget locals http-cache --clear > /dev/null
+            sleep "$((attempt*20))"
+          done
+          test "$built" = 1
+          # Independently inspect the emitted dependency manifest. Do not
+          # accept an approximate version even if a future warning is suppressed.
+          python3 - "$RUNNER_TEMP/b21-compiled/ExportLineage.deps.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          matches=[k.casefold() for k in d["libraries"] if k.split("/")[0].casefold()=="samboy063.cpp2il.core"]
+          assert matches==["samboy063.cpp2il.core/2022.1.0-development.1374"]
+          print("WM01_PUBLIC_CPP2IL_VERSION_EXACT=true")
+          PY
           dotnet "$RUNNER_TEMP/b21-compiled/ExportLineage.dll" --probe-tool > /dev/null
       - name: Checkout immutable ZIP2 NINE SMALL original serialized providers (no LFS)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

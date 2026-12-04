@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "run": 47354694396,
+  "job": 145115982008,
+  "head": "ee883937e0b1399dd62a2c66ecf1eb161323a361",
+  "conclusion": "failure",
+  "failed_step": 10,
+  "artifact": {
+    "id": 15853321572,
+    "bytes": 655,
+    "digest": "sha256:07d3ae7e4ef8e8a8dab9f8ca3b676430d876c44940a1ddb7ccfd4bac83d5fdee"
+  },
+  "evidence": "official job logs and artifact metadata; ZIP not independently opened",
+  "observation": {
+    "public_tool_build": false,
+    "nuget_error": "NU1301",
+    "feed": "https://nuget.samboy.dev/v3/index.json",
+    "http_status": 502,
+    "package_resolution_warning": "NU1603",
+    "requested_package": "Samboy063.Cpp2IL.Core",
+    "requested_version": "2022.1.0-development.1374",
+    "fallback_version_observed": "2022.1.0-pre-release.13",
+    "fallback_build_admitted": false,
+    "original_raster_executed": false,
+    "game_runtime": false,
+    "XAPK": false
+  }
+}
