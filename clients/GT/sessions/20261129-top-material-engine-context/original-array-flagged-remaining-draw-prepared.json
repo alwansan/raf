@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_REMAINING_114_FLAGGED_ORIGINAL_MESH_MATERIAL_DRAWS",
+  "prior_actual_run": 47440312008,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json",
+  "prior_draw_run": 47439207743,
+  "prior_exact_representative_draws": 16,
+  "remaining_meshes": 114,
+  "remaining_vertex_bytes": 3971932,
+  "remaining_index_bytes": 778488,
+  "shared_texture_payloads": 49,
+  "shared_texture_bytes": 128102208,
+  "shared_material_configs": 16,
+  "planned_payload_bytes": 132852628,
+  "planned_views": 684,
+  "planned_source_draw_calls": 2052,
+  "scope": "Deterministically rejoin 16 prior layout/material representative keys and exclude them from the 130 exact original mesh/material pairs. Verify and stage remaining 114 original geometry buffers; exact original shader program pair and 49 shared native texture bytes. Bind the original material projection independently per mesh and validate six controlled editor Vulkan views. Classify the single saved Float row declared as a texture by checking exact same-name TexEnv and original pointer/config, no coercion or deletion. No game scene or device proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

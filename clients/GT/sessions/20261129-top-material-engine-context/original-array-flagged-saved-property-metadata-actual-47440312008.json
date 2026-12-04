@@ -1,0 +1,73 @@
+{
+  "status": "OBSERVED_FLAGGED_SAVED_PROPERTY_METADATA_PARTITION",
+  "actual_run": 47440312008,
+  "actual_job": 145416028585,
+  "actual_head": "660b7dd46ee54a2775f4e184485d5d50d618e968",
+  "artifact_id": 15898191601,
+  "conclusion": "success",
+  "controls_passed": 81,
+  "observed": {
+    "XAPK": false,
+    "authenticated_unique_parameter_blobs": 46,
+    "complete_original_material_restored": false,
+    "complete_scoped_metadata_name_census": true,
+    "declared_unprojected_type_codes": {
+      "4": 1
+    },
+    "device": false,
+    "distinct_saved_names": 37,
+    "materials": 16,
+    "metadata_distinct_name_classes": {
+      "absent_scoped_parameter_and_registry_names": 36,
+      "selected_pair_parameter_metadata": 1
+    },
+    "metadata_row_classes": {
+      "absent_scoped_parameter_and_registry_names": 387,
+      "selected_pair_parameter_metadata": 1
+    },
+    "metadata_rows_by_category": {
+      "color_vector_undeclared": {
+        "absent_scoped_parameter_and_registry_names": 36
+      },
+      "float_declared_type_unproved": {
+        "selected_pair_parameter_metadata": 1
+      },
+      "float_undeclared": {
+        "absent_scoped_parameter_and_registry_names": 351
+      }
+    },
+    "original_material_values_exported": false,
+    "original_names_exported": false,
+    "original_payload_exported": false,
+    "other_common_rows": 0,
+    "other_numeric_rows": 0,
+    "other_resource_rows": 0,
+    "phase": "complete",
+    "production": false,
+    "provider_acquired": false,
+    "runtime_unused_proven": false,
+    "selected_common_rows": 0,
+    "selected_numeric_rows": 0,
+    "selected_program_occurrences": 2,
+    "selected_resource_rows": 1,
+    "skipped_categories": {
+      "color_vector_undeclared": 36,
+      "float_declared_type_unproved": 1,
+      "float_undeclared": 351
+    },
+    "skipped_rows": 388,
+    "source_passes": 4,
+    "source_program_occurrences": 74,
+    "source_unchanged": true,
+    "stage_occurrences": {
+      "fragment": 33,
+      "vertex": 41
+    },
+    "status": "OBSERVED_FLAGGED_SAVED_PROPERTY_METADATA_CLASSIFICATION",
+    "unresolved_common_name_indices": 0
+  },
+  "cleanup": "success",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
