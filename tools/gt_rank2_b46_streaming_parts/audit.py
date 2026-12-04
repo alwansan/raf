@@ -135,7 +135,10 @@ def run(a,out):
             need(len(raw[i])==r["size"],"range_extent")
             try:
                 result=old.mip.observe(raw[i],r["layout"],r["fmt"])
-                need(result["decoded_mips"]==len(r["layout"]),"mip_decode_population")
+                need(result["mips"]==len(r["layout"]) and result["decoded_lower_mips"]==len(r["layout"])-1,"mip_decode_population")
+                w,h,off,n=r["layout"][0]
+                need(off==0,"top_mip_offset")
+                old.mip.decode_level(bytes(raw[i][:n]),w,h,r["fmt"])
                 decoded+=1;decoded_slots+=r["slots"];mips+=len(r["layout"])
             except Exception:pass
         del raw
