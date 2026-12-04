@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",
+  "prior_actual_run": 47419423989,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-texture-effect-actual-47419423989.json",
+  "source_blob": "46f8a2c4c785cd4c11b8e30faf9037481b25dc7c",
+  "workflow_blob": "c493cfb48614b9597cec40b6e950c9b3454d77a7",
+  "scope": "Reproduce old exact 50 admitted/130 unproved Mesh descriptors and 51 eligible original pairs. Report allowlisted first-rejection reason and typed renderer/material/mesh coverage per five anonymous shader groups. Attempt independent source multi-stream layout closure only for old rejected meshes, using contiguous channel offsets, 16-byte alignment, exact serialized payload extent and installed pinned UnityPy independent get_streams agreement with authored tests. No compressed, ambiguous, bone-weight or unknown channel admission; verify zero padding and exact original per-stream bytes/index bounds for selected candidates. Exclude already drawn shader group from new payload acquisitions; one representative per remaining eligible group under unchanged 3GiB provider/256MiB payload caps, including zero if none qualify. Rejoin prior selected array target ordinal and report whether it was one of two causally responsive textures. Source-only; no runtime stream admission, new draw, original engine route, game/device or production claim.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
