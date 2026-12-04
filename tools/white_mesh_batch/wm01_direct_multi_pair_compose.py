@@ -56,7 +56,7 @@ def resource_shape(reflection):
             c[(kind,row.get("name"),row.get("type"),tuple(row.get("array",[])))]+=1
     return c
 
-def combined_pair(task,dirs,temp,root):
+def combined_pair(task,dirs,temp,root,*,pinned_varyings=False):
     from scripts.gt_original_921_shaderlab import paired_uniform_layouts,unity_varying_semantics,unity_resource_bindings,combine_stages
     from scripts.gt_original_921_cb_hlsl import rebind_constant_buffers
     from scripts.gt_original_921_semantics import restore_vertex_inputs,pin_varying_locations
@@ -75,13 +75,18 @@ def combined_pair(task,dirs,temp,root):
             folder=temp/f'bound-{result["number"]:04d}'
             text=rebind_constant_buffers((folder/"resource-bound.hlsl").read_text(),layouts[i])
             if i==0:text,_=restore_vertex_inputs(text,(dirs[record["ident"]]/"source.dxbc").read_bytes())
-            text=unity_varying_semantics(pin_varying_locations(text,1-i))
+            text=pin_varying_locations(text,1-i)
+            if not pinned_varyings:text=unity_varying_semantics(text)
             text,n=re.subn(r"\bmain(?=\s*\()",f"gt_{label}_main",text)
             direct.need(n==1,"original_921_translated_entrypoint_missing_or_ambiguous")
             src.append(unity_resource_bindings(text,label))
             baselines.append(read_reflection(folder/"varying-bound.spv"))
         phase="combine_stages"
         merged=combine_stages(*src)
+        if pinned_varyings:
+            from tools.white_mesh_batch.wm01_direct_multi_pinned_varyings import location_population
+            direct.need(location_population(merged)==location_population(src[0])+location_population(src[1]),"multi_pair_compose_schema")
+            q["pinned_attribute_population_preserved"]=True
         direct.need(0<len(merged.encode())<=32*1024**2,"multi_pair_compose_schema")
         folder=root/f"pair-{ordinal:04d}";folder.mkdir(mode=0o700)
         path=folder/"combined.hlsl";path.write_text(merged);q["combined_hlsl"]=True
@@ -100,7 +105,9 @@ def combined_pair(task,dirs,temp,root):
             r=read_reflection(spv);actual.append(r)
             direct.need([x["name"] for x in r["entryPoints"]]==[f"gt_{label}_main"],"multi_pair_compose_entrypoint")
             q[stage+"_resource_names_types_exact"]=resource_shape(r)==resource_shape(baselines[i])
-            q[stage+"_io_locations_exact"]=all(shape(r,side)==shape(baselines[i],side) for side in ("inputs","outputs"))
+            for side in ("inputs","outputs"):
+                q[stage+"_"+side+"_locations_exact"]=shape(r,side)==shape(baselines[i],side)
+            q[stage+"_io_locations_exact"]=all(q[stage+"_"+side+"_locations_exact"] for side in ("inputs","outputs"))
         o=shape(actual[0],"outputs");inputs=shape(actual[1],"inputs")
         q["combined_pair_varying_locations_compatible"]=all(o.get(loc)==typ for loc,typ in inputs.items())
         # Entry point compile admission only; resource/interface drift and full
@@ -115,22 +122,26 @@ def summarize(rows):
             "combined_pair_varying_locations_compatible","accepted")
     return parameters.tally(rows,fields)
 
-def observe(parsed,route_rows,pair_tasks,stage_results,pair_results,dirs,temp,out):
+def observe(parsed,route_rows,pair_tasks,stage_results,pair_results,dirs,temp,out,*,pinned_varyings=False):
     direct.need(out["multi_parameter_bindings_all_exact"] is True and len(pair_tasks)==len(pair_results)==524
         and len(stage_results)==1435 and len(route_rows)==7,"multi_pair_compose_population")
     direct.need(all(x["accepted"] for x in pair_results) and all(x["accepted"] for x in stage_results),"multi_pair_compose_population")
     passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]]
     direct.need(len(passes)==7 and [i for i,p in enumerate(passes) if fog.name_value(p["m_State"]["fogColor"]) is None]==[1,5],"multi_pair_compose_schema")
-    out["phase"]="multi_pair_source_fog_symbol_census"
-    fog_rows=[{str(stage):{name:dict(Counter(fog_stage(r,temp)[name] for r in stage_results if r["pass_ordinal"]==i and r["stage"]==stage)) for name in FOG_SYMBOLS} for stage in (0,1)} for i in range(7)]
-    out.update(multi_pair_source_fog_tokens_by_pass=fog_rows,multi_pair_source_fog_token_measurement_only=True)
+    if not pinned_varyings:
+        out["phase"]="multi_pair_source_fog_symbol_census"
+        fog_rows=[{str(stage):{name:dict(Counter(fog_stage(r,temp)[name] for r in stage_results if r["pass_ordinal"]==i and r["stage"]==stage)) for name in FOG_SYMBOLS} for stage in (0,1)} for i in range(7)]
+        out.update(multi_pair_source_fog_tokens_by_pass=fog_rows,multi_pair_source_fog_token_measurement_only=True)
     out["phase"]="multi_pair_exact_combined_entrypoints"
     root=temp/"composed-pairs";root.mkdir(mode=0o700)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results=list(pool.map(lambda x:combined_pair(x,dirs,temp,root),enumerate(pair_tasks)))
+        results=list(pool.map(lambda x:combined_pair(x,dirs,temp,root,pinned_varyings=pinned_varyings),enumerate(pair_tasks)))
     direct.need(len(results)==524 and [sum(r["pass_ordinal"]==i for r in results) for i in range(7)]==[80,156,32,80,40,120,16],"multi_pair_compose_population")
     out.update(multi_pair_compose_measurement_complete=True,multi_pair_compose_summary=summarize(results),
         multi_pair_compose_by_pass=[summarize([r for r in results if r["pass_ordinal"]==i]) for i in range(7)],
         multi_pair_compose_all_entrypoints_valid=all(r["accepted"] for r in results),
         multi_pair_compose_orphans_paired=False,multi_pair_compose_actual_unity_verified=False,multi_pair_compose_full_numeric_parity_verified=False,
         multi_pair_compose_runtime_route_verified=False,multi_pair_compose_fog_equivalence_verified=False,multi_pair_compose_production_authorized=False)
+    if pinned_varyings:
+        from tools.white_mesh_batch.wm01_direct_multi_pinned_varyings import census
+        out.update(census(results))

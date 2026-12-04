@@ -90,7 +90,7 @@ def tally(rows,fields):
         if not x["accepted"]:fail[x["failure_phase"]+":"+x["failure_reason"]]+=1
     return dict(counts=dict(c),failures=dict(sorted(fail.items())))
 
-def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=False,pair_compose=False):
+def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=False,pair_compose=False,pinned_varyings=False):
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     import shutil
     direct.need(shutil.disk_usage(root).free>=4*1024**3,"multi_parameter_bound_extent")
@@ -146,4 +146,4 @@ def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=Fals
         observe_routes(parsed,route_rows,results,lookup,temp,out)
     if pair_compose:
         from tools.white_mesh_batch.wm01_direct_multi_pair_compose import observe
-        observe(parsed,route_rows,pair_tasks,results,pairs,dirs,temp,out)
+        observe(parsed,route_rows,pair_tasks,results,pairs,dirs,temp,out,pinned_varyings=pinned_varyings)
