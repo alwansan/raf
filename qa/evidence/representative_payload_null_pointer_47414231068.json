@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_REPRESENTATIVE_PAYLOAD_AND_NULL_POINTER_BOUNDARY",
+  "scope": "qa/android-emulator; official source-only producer receipt audit, source contract inspection and executed anonymous JS PPtr controls; no new lab GPU run",
+  "source": {
+    "run": 47414231068,
+    "job": 145325556353,
+    "head": "78634cee898dcb0a99a517875e26934b452b8503",
+    "artifact": {
+      "id": 15883865762,
+      "digest": "sha256:35d85aedc047ac4c6f79861ee7ebc73296852c063028c212f229b22efd40f45f",
+      "size": 1072
+    },
+    "source_blob": "abeeb19c0dc284018c34eb2d1c2a0153673044f5",
+    "prior_run": 47412687978,
+    "prior_receipt_blob": "d747b1e24eb25d54c5cc5f4c540aa11b18ff79dd",
+    "prior_census_blob": "f34bf0ed9ba4bb9cf7f01ae87e55856b5fd78e8d",
+    "pointer_resolver_blob": "20d76334132c01b389168fe65fbdae2553694489",
+    "geometry_blob": "77e6a626ac9542b6704ac1a46bc454ba7983e2bf"
+  },
+  "inventory": {
+    "descriptor_counts": {
+      "materials_descriptor_eligible": 19,
+      "mesh_descriptor_eligible": 50,
+      "mesh_descriptor_unproved": 130,
+      "texture_descriptor_eligible": 58
+    },
+    "source_texture_targets": 58,
+    "eligible_pairs": 51,
+    "shader_groups_with_eligible_pairs": 1,
+    "selected_exact_diagnostic_routes": 1
+  },
+  "verified_payload_counts": {
+    "array_payloads": 1,
+    "mesh_index_bytes": 216,
+    "mesh_payloads": 1,
+    "mesh_triangle_indices": 108,
+    "mesh_vertex_bytes": 1584,
+    "mesh_vertices": 33,
+    "texture2d_payloads": 3,
+    "texture_bytes": 6291576,
+    "texture_mip_extents": 55,
+    "texture_payloads": 4
+  },
+  "derived": {
+    "selected_mesh_vertex_stride": 48,
+    "triangle_count": 36,
+    "index_buffer_bytes_per_selected_index": 2,
+    "mesh_material_pair_count": 181,
+    "eligible_pair_count": 51,
+    "excluded_pair_count": 130,
+    "eligible_pair_fraction": 0.281767955801105,
+    "eligible_mesh_descriptor_fraction": 0.2777777777777778,
+    "selected_group_fraction": 0.2,
+    "unique_payload_byte_total": 6293376,
+    "provider_bytes": 1779131136,
+    "provider_budget_bytes": 3221225472,
+    "unique_payload_budget_bytes": 268435456,
+    "source_null_mesh_pptr_slots": 41
+  },
+  "pointer_controls": {
+    "method": "Independent JS mirror of source resolver and unique-filter return classification; authored values only, not execution of producer Python or original asset extraction.",
+    "cases": [
+      {
+        "file_id": 0,
+        "path_id": 0,
+        "external_count": 0,
+        "expected": "unique_null_mesh",
+        "actual": "unique_null_mesh",
+        "pass": true
+      },
+      {
+        "file_id": 1,
+        "path_id": 0,
+        "external_count": 1,
+        "expected": "unique_null_mesh",
+        "actual": "unique_null_mesh",
+        "pass": true
+      },
+      {
+        "file_id": 999,
+        "path_id": 0,
+        "external_count": 0,
+        "expected": "unique_null_mesh",
+        "actual": "unique_null_mesh",
+        "pass": true
+      },
+      {
+        "file_id": 0,
+        "path_id": 7,
+        "external_count": 0,
+        "expected": "unique_nonnull_mesh",
+        "actual": "unique_nonnull_mesh",
+        "pass": true
+      },
+      {
+        "file_id": 1,
+        "path_id": 7,
+        "external_count": 1,
+        "expected": "unique_nonnull_mesh",
+        "actual": "unique_nonnull_mesh",
+        "pass": true
+      },
+      {
+        "file_id": 1,
+        "path_id": 7,
+        "external_count": 0,
+        "expected": "reject",
+        "actual": "reject",
+        "pass": true
+      },
+      {
+        "file_id": -1,
+        "path_id": 0,
+        "external_count": 0,
+        "expected": "reject",
+        "actual": "reject",
+        "pass": true
+      },
+      {
+        "file_id": 1,
+        "path_id": 7,
+        "external_count": 1,
+        "expected": "reject",
+        "actual": "reject",
+        "pass": true
+      },
+      {
+        "file_id": 2,
+        "path_id": 7,
+        "external_count": 1,
+        "expected": "reject",
+        "actual": "reject",
+        "pass": true
+      },
+      {
+        "expected": "mesh_filter_missing",
+        "actual": "mesh_filter_missing",
+        "pass": true
+      },
+      {
+        "expected": "mesh_filter_ambiguous",
+        "actual": "mesh_filter_ambiguous",
+        "pass": true
+      }
+    ],
+    "passed": 11
+  },
+  "interpretation": [
+    "Earlier 41 null_or_unresolved_mesh slots can be narrowed to serialized m_Mesh PPtrs with m_PathID=0, conditional on exact audited census implementation: all selected renderer kinds are MeshRenderer, unique MeshFilter association for every row, only resolver return None is path_id zero. Invalid nonzero file index raises; nonzero pointers to unstaged or wrong-class owners are separately counted and absent. No source pointer values retrieved, and null does not prove an error or permanently absent mesh at runtime.",
+    "One complete source representative selected for one of five shader groups; 130 mesh descriptors not admitted by narrow source profile, not necessarily corrupt. 51 eligible pairs out of 181; four other shader groups lack eligible pair under current combined filters, not provider-budget rejections. Actual exact diagnostic route count one is not original engine route selection.",
+    "Selected vertex stride48, 36 triangle indices groups and 4 texture payloads authenticated; index bytes 216 for108 indices imply 2 bytes per counted index given validated bounds. No GPU upload, vertex semantic equivalence, sampled pixels, runtime material values or scene state proof. Next validate native vertex/index and texture uploads, original required semantics/CB state and exact diagnostic route with rollback. Keep remaining source groups and null meshes distinct."
+  ],
+  "checks": {
+    "job_success": true,
+    "exact_checkout": true,
+    "artifact_digest": true,
+    "authored_controls": true,
+    "prior_receipt_exact": true,
+    "source_receipt_phases": true,
+    "descriptor_population": true,
+    "selection_scope": true,
+    "texture_payload_partition": true,
+    "byte_reconciliation": true,
+    "provider_budget": true,
+    "source_pointer_contract": true,
+    "null_pptr_deduction": true,
+    "synthetic_pointer_controls": true,
+    "limits": true
+  },
+  "checks_passed": 15,
+  "checks_total": 15,
+  "artifact_zip_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
