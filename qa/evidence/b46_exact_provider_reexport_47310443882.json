@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_AGGREGATE_RECONCILIATION",
+  "run": 47310443882,
+  "job": 144964121949,
+  "head": "b3e4280692ec33b4d421e4b86cf1d1d8ab493b6f",
+  "checks": {
+    "head": true,
+    "job_success": true,
+    "tests": true,
+    "artifact": true,
+    "preparation": true,
+    "baseline": true,
+    "source_join": true,
+    "texture2d": true,
+    "other": true,
+    "guid_only": true,
+    "strict_rejected": true,
+    "no_install_or_pixels": true
+  },
+  "observed": [
+    {
+      "XAPK": false,
+      "added_provider_bytes": 388054288,
+      "added_providers": 1,
+      "all_previous_source_files_unchanged": true,
+      "baseline_other_slots": 4,
+      "baseline_source_slots": 563,
+      "baseline_texture2d_slots": 559,
+      "baseline_texture2d_targets": 283,
+      "device": false,
+      "full_export_b46_pass": false,
+      "guard_relaxed": false,
+      "native_mip_install_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "status": "PREPARED_B46_EXACT_PROVIDER_REEXPORT",
+      "texture_pixel_parity_verified": false,
+      "unity": false
+    },
+    {
+      "XAPK": false,
+      "after_missing": {
+        "missing_distinct_guids": 0,
+        "missing_distinct_typed_targets": 0,
+        "missing_material_files": 0,
+        "missing_outside_selected_slots": 0,
+        "missing_selected_slots": 0,
+        "missing_slots": 0
+      },
+      "all_texture2d_slots_restored": true,
+      "b46_error": "other_strict_guard_failure",
+      "device": false,
+      "distinct_export_instances": true,
+      "exact_fully_resolved_texture2d_targets": 283,
+      "exact_resolved_other_slots": 0,
+      "exact_resolved_texture2d_slots": 559,
+      "exact_resolved_texture2d_targets": 283,
+      "full_export_b46_pass": false,
+      "guard_relaxed": false,
+      "native_mip_install_verified": false,
+      "new_missing_source_slots": 0,
+      "no_new_missing_source_slots": true,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "removed_missing_source_slots": 563,
+      "retained_missing_source_slots": 0,
+      "source_slot_results_by_class": [
+        {
+          "class_id": 28,
+          "counts": {
+            "exact_source_slot_resolved": 559
+          }
+        },
+        {
+          "class_id": 187,
+          "counts": {
+            "target_type_unresolved": 4
+          }
+        }
+      ],
+      "source_unchanged": true,
+      "status": "OBSERVED_B46_EXACT_PROVIDER_REEXPORT",
+      "texture_pixel_parity_verified": false,
+      "unity": false
+    }
+  ],
+  "artifact": {
+    "id": 15829675529,
+    "digest": "sha256:59447e2cc5dd462572a4efb587209bb8aca54e42f7d696a250d782b52368e3ce",
+    "size": 1688,
+    "upload_metadata_match": true,
+    "zip_opened": false
+  },
+  "classifier": {
+    "path": "qa/classify_b46_array_png_header.mjs",
+    "commit": "57625d4caf1aa7c4225099b1f6aabc04c7983737",
+    "blob": "4305aedd6ea944cf67085b4bfeaa271dbbe8997c",
+    "authored_cases_passed": 22,
+    "authored_cases_total": 22,
+    "execution": "JS function and self-test executed in connector-side JS environment before writing exact source",
+    "scope": "PNG importer path only; not full asset validity, source array depth, payload, or admission. Actual four class187 storage types and failure reasons unknown.",
+    "reference_guard_blob": "26e2a4166fda46bbfee6d413376c0aa021589aa3"
+  },
+  "wm": {
+    "run": 47305585994,
+    "job": 144947627063,
+    "status": "completed",
+    "conclusion": "failure",
+    "steps_passed": 46,
+    "active": [],
+    "new_geometry_outcome_reconciled": false
+  },
+  "limits": {
+    "private_source_bytes_rehashed_independently": false,
+    "strict_b46_pass": false,
+    "game_runtime": false,
+    "native_arm64_deferred": true,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
