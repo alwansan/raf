@@ -23,3 +23,15 @@ class Contract(unittest.TestCase):
         binary["m_SavedProperties"]["m_Ints"]=[]
         del binary["m_SavedProperties"]["m_Colors"]
         with self.assertRaises(ValueError):numeric_values(binary,exported=False)
+
+    def test_pinned_reader_interface(self):
+        import importlib.metadata
+        from UnityPy.files.ObjectReader import ObjectReader
+        from UnityPy.classes.PPtr import PPtr
+        from UnityPy.classes import Texture2D
+        from tools.white_mesh_batch.d_android_native_bundle import container_reader
+        self.assertEqual(importlib.metadata.version("UnityPy"),"1.23.0")
+        self.assertTrue(callable(ObjectReader.read_typetree))
+        self.assertTrue(callable(PPtr.deref))
+        self.assertTrue(callable(Texture2D.get_image_data))
+        with self.assertRaises(ValueError):container_reader(object())
