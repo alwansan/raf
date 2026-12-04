@@ -1,0 +1,42 @@
+// Authored fixture, no original shader payload.
+Shader "Hidden/GT/SparseVarying@@INDEX@@" {
+    Properties { _First ("First", Vector) = (0,0,0,0) _Second ("Second", Vector) = (0,0,0,0) }
+    SubShader {
+        Cull Off ZWrite Off ZTest Always
+        Pass {
+            HLSLPROGRAM
+            #pragma target 5.0
+            #pragma only_renderers vulkan
+            #pragma use_dxc vulkan
+            #pragma vertex gt_vs_main
+            #pragma fragment gt_fs_main
+            #include "UnityCG.cginc"
+            float4 _First, _Second;
+            static float4 gt_vs_o0;
+            static float4 gt_vs_o3;
+            struct gt_vs_SPIRV_Cross_Output {
+                float4 pos : SV_POSITION;
+                @@VS0@@float4 gt_vs_o0 : TEXCOORD0;
+                @@VS3@@float4 gt_vs_o3 : TEXCOORD3;
+            };
+            gt_vs_SPIRV_Cross_Output gt_vs_main(appdata_img v) {
+                gt_vs_o0 = _First;
+                gt_vs_o3 = _Second;
+                gt_vs_SPIRV_Cross_Output o;
+                o.pos = UnityObjectToClipPos(v.vertex);
+                o.gt_vs_o0 = gt_vs_o0;
+                o.gt_vs_o3 = gt_vs_o3;
+                return o;
+            }
+            struct gt_fs_SPIRV_Cross_Input {
+                @@FS0@@
+                @@FS3@@float4 gt_fs_v3 : TEXCOORD3;
+            };
+            float4 gt_fs_main(gt_fs_SPIRV_Cross_Input i) : SV_Target {
+                return @@EXPRESSION@@;
+            }
+            ENDHLSL
+        }
+    }
+    Fallback Off
+}
