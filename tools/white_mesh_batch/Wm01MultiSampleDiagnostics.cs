@@ -109,15 +109,6 @@ public static class Wm01MultiSampleDiagnostics {
                     Need(AssetDatabase.DeleteAsset(laneAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
                 r.lanes=lanes.ToArray();
-                var one=new List<Lane>();r.phase="one-stage-isolation";
-                for(int lane=7;lane<=10;lane++){
-                    string sourceLane=Path.Combine(priv,"one-stage-"+lane+".shader");
-                    if(!File.Exists(sourceLane))continue;
-                    string laneAsset="Assets/Wm01OneStage"+lane+".shader";
-                    var l=Compile(root,sourceLane,laneAsset,Path.Combine(output,"OneStage",lane.ToString()),"wm01-one-stage-"+lane,lane,priv);
-                    one.Add(l);Need(AssetDatabase.DeleteAsset(laneAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                }
-                r.oneStageLanes=one.ToArray();Need(one.Count>0);
                 // Nonzero remains accurate for full sample compiler rejection.
                 r.phase="isolation-complete";
             }

@@ -63,39 +63,38 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     detail_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_stage_guard import history as guard_history,probe
     guard_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_one_stage import history as one_history,prepare_probes,stage_probes
-    one_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_fragment_coordinate import history as fragment_history,probe as fragment_probe
+    fragment_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
     root=temp/"unity-sample";root.mkdir(mode=0o700)
-    programs=[];expected=[];rows=[];guard_rows=[];one_probes=[];one_rows=[]
+    programs=[];expected=[];rows=[];guard_rows=[];fragment_rows=[]
     for j,t in select(tasks):
         q=compose.combined_pair((j,t),dirs,temp,root,pinned_varyings=True,stage_guard_probe=t[0] in (2,6));rows.append(q)
         direct.need(pinned.exact_interstage(q) and q["vertex_io_locations_exact"] and q["fragment_io_locations_exact"] and q["vertex_resource_names_types_exact"] and q["fragment_resource_names_types_exact"],"multi_unity_sample_stage")
         folder=root/f"pair-{j:04d}"
         text=(folder/"combined.hlsl").read_text()
         text,guard=probe(text,folder,t[0]);guard_rows.append(guard)
-        programs.append(program(text))
         if t[0] in (2,6):
-            direct.need(guard["applied"] is True and guard["mode"]=="bodies_and_fragment_resources","multi_unity_one_stage_prepare")
-            prepared,measured=prepare_probes(folder,t[0]);one_probes.extend(prepared);one_rows.extend(measured)
+            direct.need(guard["applied"] is True and guard["mode"]=="bodies_and_fragment_resources","multi_unity_fragment_coordinate_prepare")
+        text,measurement=fragment_probe(text,folder,t[0]);fragment_rows.append(measurement)
+        programs.append(program(text))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
     out.update(multi_unity_stage_guard_rows=guard_rows,multi_unity_stage_guard_applied_passes=[x["ordinal"] for x in guard_rows if x["applied"]],multi_unity_stage_guard_measurement_complete=True)
     direct.need(bool(out["multi_unity_stage_guard_applied_passes"]),"multi_unity_stage_guard_no_exact_candidate")
-    out.update(multi_unity_one_stage_offline_rows=one_rows,multi_unity_one_stage_offline_admitted=len(one_probes))
-    direct.need(bool(one_probes) and len(one_rows)==4,"multi_unity_one_stage_prepare")
+    out.update(multi_unity_fragment_coordinate_rows=fragment_rows,multi_unity_fragment_coordinate_applied_passes=[r["ordinal"] for r in fragment_rows if r["applied"]],multi_unity_fragment_coordinate_measurement_complete=True)
+    direct.need(bool(out["multi_unity_fragment_coordinate_applied_passes"]),"multi_unity_fragment_coordinate_no_exact_candidate")
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
     lanes=prepare(parsed,programs,PRIVATE)
-    one_lanes=stage_probes(PRIVATE,programs,one_probes)
-    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,one_stage_lanes=one_lanes)))
+    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes)))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_one_stage_staged=True,multi_unity_repair_noopt_passes=[])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_repair_noopt_passes=[])
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants

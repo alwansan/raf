@@ -78,16 +78,18 @@ def observe(a,out,packet,r,child,raw):
     from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import metadata_census
     from tools.white_mesh_batch.wm01_direct_multi_unity_stage_guard import history as guard_history,VERTEX_GUARD
     guard_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_one_stage import history as one_history,observe_probes
-    one_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_fragment_coordinate import history as fragment_history
+    fragment_history()
     direct.need(q_detail_stage(a.stage_receipt),"multi_unity_detail_receipt")
     stage=json.loads(layout.read(a.stage_receipt,1024**2))
     applied=stage["multi_unity_stage_guard_applied_passes"]
     direct.need(stage.get("multi_unity_stage_guard_staged") is True and bool(applied) and set(applied)<={2,6} and raw.count(VERTEX_GUARD.encode())==len(applied) and raw.count(b"#pragma skip_optimizations vulkan\n")==0,"multi_unity_diagnostic_receipt")
-    out.update(multi_unity_stage_guard_applied_passes=applied,multi_unity_stage_guard_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
+    fragment_applied=stage["multi_unity_fragment_coordinate_applied_passes"]
+    direct.need(stage.get("multi_unity_fragment_coordinate_staged") is True and bool(fragment_applied) and set(fragment_applied)<={2,6},"multi_unity_diagnostic_receipt")
+    out.update(multi_unity_fragment_coordinate_applied_passes=fragment_applied,multi_unity_fragment_coordinate_production_authorized=False,multi_unity_stage_guard_applied_passes=applied,multi_unity_stage_guard_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
     lanes=r["lanes"];direct.need(type(lanes) is list and len(lanes)==(0 if r["success"] else 7),"multi_unity_diagnostic_receipt")
     if r["success"]:
-        out.update(isolation_required=False,isolation_measurement_complete=False,multi_unity_one_stage_measurement_complete=False);return
+        out.update(isolation_required=False,isolation_measurement_complete=False);return
     direct.need(r["shaderError"] is True and r["errors"]>0,"multi_unity_diagnostic_receipt")
     results=[]
     for i,(lane,p) in enumerate(zip(lanes,packet["lanes"],strict=True)):
@@ -116,7 +118,6 @@ def observe(a,out,packet,r,child,raw):
         else:
             q["compiler_failure_observed"]=lane["shaderError"] is True and lane["errors"]>0
         results.append(q)
-    observe_probes(a,out,packet,r,stage)
     out.update(isolation_required=True,isolation_measurement_complete=True,isolation_per_pass=results,isolation_bundles_built=sum(x["bundle_built"] is True for x in results),
         isolation_compiler_failures=sum(x.get("compiler_failure_observed") is True for x in results),
         isolation_interstage_compatible=sum(x.get("interstage_compatible") is True for x in results),isolation_production_authorized=False,multi_unity_detail_measurement_complete=True)
