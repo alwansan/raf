@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_SYNTHETIC_HELPER_STRESS_PASS_REPOSITORY_IMPORT_PENDING",
+  "audited_head": "677ecbf7a5e649537422d3f5bccc5de2923e29d2",
+  "scanner_blob": "7c8e455572f36b236854f1ae754f8e0cb0bc702f",
+  "actual_census_run": 47231511243,
+  "method": "Executed a verbatim local copy of read_bounded_line and equivalent ValueError guard with two synthetic GUIDs; did not import the full repository module in that local environment. New standalone repository test imports the actual implementation and reproduces the checks; its execution is not yet observed.",
+  "observed_local": {
+    "small_chunk_target_positions": 7710,
+    "short_long_eof_and_following_line": 80,
+    "actual_8mib_limit_checks": 7,
+    "total_passed": 7797,
+    "actual_source_files": 0
+  },
+  "regression_test": "tests/test_gt_full_nonfft_stream_boundary_exhaustive.py",
+  "previous_full_export_observation": {
+    "run": 47145616425,
+    "files": 41177,
+    "dirs": 669,
+    "bytes": 7922252653,
+    "within_reduced_transaction_snapshot_100000_entries_and_8gib": true,
+    "current_export_snapshot_not_inferred": true
+  },
+  "scope": "No changes to the active scanner or pinned workflow, no new full-export run, no source or production mutation. Current actual census remains independent and must complete before full private install admission.",
+  "actual_full_export_admitted": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false,
+  "production": false
+}
