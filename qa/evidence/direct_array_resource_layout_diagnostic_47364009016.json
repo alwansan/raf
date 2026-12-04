@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate checks and source-free exact-slot identity oracle; artifact ZIP unopened",
+  "checks": {
+    "gt_job": true,
+    "gt_controls": true,
+    "artifact": true,
+    "strict_partition": true,
+    "texture_exact": true,
+    "sampler_partition": true,
+    "explicit_record_count": true,
+    "register_symbols": true,
+    "shader_slot_partition": true,
+    "layout_profiles": true,
+    "source_metadata": true,
+    "source_cleanup": true,
+    "limits": true,
+    "wm_original_attempt_three_502": true,
+    "wm_original_attempt_no_source": true,
+    "producer": true
+  },
+  "gt": {
+    "run": 47364009016,
+    "job": 145148785886,
+    "head": "fe8ae1247a05cdfd1c1fcae7699e87e1d5e0d178",
+    "artifact": {
+      "id": 15854703743,
+      "bytes": 1075,
+      "digest": "sha256:f84454883bc3ae0409c5255b817cbbc5274f5f47a25f0eb8306c1e8bb6568e43"
+    },
+    "producer_blob": "a00ae0d12b6c798a2e1d798c6f6fb29c6243041a",
+    "observation": {
+      "XAPK": false,
+      "assetripper_used": false,
+      "device": false,
+      "layout_counterfactuals_only": true,
+      "layout_profiles": {
+        "range_only": {
+          "layout_fragment_serialized": 1,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 4
+        },
+        "source_drawer_and_range": {
+          "layout_fragment_serialized": 1,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 4
+        },
+        "source_drawer_only": {
+          "layout_fragment_serialized": 1,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 4
+        },
+        "source_drawer_range_and_exact_flag_families": {
+          "layout_fragment_serialized": 5
+        },
+        "strict": {
+          "layout_fragment_serialized": 1,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 4
+        }
+      },
+      "nuget_used": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "private_cleanup": true,
+      "private_program_prerequisites_regenerated": 450,
+      "production": false,
+      "resource_diagnostic_states": {
+        "declarations_and_metadata_classified": 874
+      },
+      "resource_mapping_relaxed": false,
+      "resource_metadata_and_declaration_counts_by_strict_state": {
+        "original_texture_or_sampler_binding_ambiguous": {
+          "common_explicit_sampler_records": 16,
+          "common_texture_records": 32,
+          "original_symbol_strict": 5192,
+          "sampler_declarations": 2216,
+          "sampler_no_texture_reference": 744,
+          "sampler_unique_texture_reference": 1472,
+          "texture_declarations": 2976,
+          "texture_slot_exact_metadata": 2976,
+          "translated_register_renumbered": 5184,
+          "variant_explicit_sampler_records": 728,
+          "variant_texture_override_records": 0,
+          "variant_texture_records": 2944
+        },
+        "strict_mapping_accepted": {
+          "common_explicit_sampler_records": 0,
+          "common_texture_records": 4,
+          "original_symbol_strict": 404,
+          "sampler_declarations": 198,
+          "sampler_unique_texture_reference": 198,
+          "texture_declarations": 206,
+          "texture_slot_exact_metadata": 206,
+          "translated_register_renumbered": 404,
+          "variant_explicit_sampler_records": 0,
+          "variant_texture_override_records": 0,
+          "variant_texture_records": 202
+        }
+      },
+      "same_export_rejoin": false,
+      "shader_mapping_states": {
+        "all_strict_mappings_accepted": 1,
+        "strict_mapping_unproven": 4
+      },
+      "shaderlab_installed": false,
+      "source_property_flag_counts": {
+        "0": 63,
+        "1": 18,
+        "4": 12
+      },
+      "source_range_default_counts": {
+        "default_inside_range": 26
+      },
+      "source_texture_dimension_counts": {
+        "2": 37,
+        "5": 9
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_DIRECT_ARRAY_RESOURCE_LAYOUT_BLOCKERS",
+      "strict_mapping_states": {
+        "original_texture_or_sampler_binding_ambiguous": 576,
+        "strict_mapping_accepted": 298
+      },
+      "unity": false,
+      "weighted_array_slot_mapping_states": {
+        "all_strict_mappings_accepted": 20,
+        "strict_mapping_unproven": 8
+      },
+      "weighted_layout_profiles": {
+        "range_only": {
+          "layout_fragment_serialized": 20,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 8
+        },
+        "source_drawer_and_range": {
+          "layout_fragment_serialized": 20,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 8
+        },
+        "source_drawer_only": {
+          "layout_fragment_serialized": 20,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 8
+        },
+        "source_drawer_range_and_exact_flag_families": {
+          "layout_fragment_serialized": 28
+        },
+        "strict": {
+          "layout_fragment_serialized": 20,
+          "property_PROPERTY_FLAGS_OR_ATTRIBUTES": 8
+        }
+      }
+    }
+  },
+  "wm": {
+    "run": 47361708585,
+    "first_job": 145140691107,
+    "producer_blob": "c521c2ab295f20682fca6145d56de15691095a18",
+    "first_attempt": {
+      "feed": "https://nuget.samboy.dev/v3/index.json",
+      "attempts": 3,
+      "http_statuses": [
+        502,
+        502,
+        502
+      ],
+      "feed_reachable": false,
+      "public_tool_build": false,
+      "original_assets_acquired": false,
+      "original_raster_executed": false,
+      "game_runtime": false,
+      "XAPK": false
+    },
+    "latest_job_status": [
+      {
+        "id": 145153633684,
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "note": "Original recorded attempt failed; subsequent job is separate and must not overwrite first-attempt evidence."
+  },
+  "checker": {
+    "path": "qa/check_explicit_sampler_census_identity.mjs",
+    "commit": "7634e48842f307874c4115080d4d9c27e8300bdf",
+    "git_blob": "570d08416be5d1fc7f63f21869484ca00f139471",
+    "executed_cases": 25488,
+    "equal_count_cases": 2625,
+    "exact_slot_matches": 261,
+    "equal_count_but_nonidentical": 2364,
+    "duplicate_record_cases_among_equal_counts": 1872,
+    "explicit_examples": 6,
+    "actual_sampler_state_verified": false
+  },
+  "decision": "744 no-reference sampler declarations and 744 explicit metadata records are aggregate counts, not a one-to-one join. All 576 strict rejections have the ambiguity category; no shared-texture sampler count in the observed failed group. Require exact per-occurrence slot, lane and source state encoding validation before any repair. Layout profile is serialization counterfactual only. No original runtime or relaxed gate."
+}
