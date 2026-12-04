@@ -1,5 +1,5 @@
-import copy,json,unittest
-from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture
+import copy,json,unittest,struct,hashlib
+from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture,gpu_mesh_observation
 class MeshCalibration(unittest.TestCase):
     def test_exact(self):
         r=dict(authored_mesh_receipt_json=json.dumps(dict(status="OBSERVED_AUTHORED_MESH_DATA",phase="complete",rows=mesh_rows())))
@@ -15,3 +15,18 @@ class MeshCalibration(unittest.TestCase):
         _,a=fixture("123-1");_,b=fixture("123-1",True)
         self.assertNotIn("authored_mesh_calibration",json.loads(a))
         self.assertIs(json.loads(b)["authored_mesh_calibration"],True)
+
+    def test_gpu_readback_independent_hash_and_failure(self):
+        a=struct.pack("<20f",-1,0,0,0,0,1,0,0,1,0,1,1,0,1,1,-1,1,0,0,1)
+        b=struct.pack("<6H",0,1,2,0,2,3)
+        rows=[dict(ordinal=i,readable=i==0,async_supported=True,vertex_count=4,vertex_stride=20,index_format=0,
+            vertex_buffer_read=True,index_buffer_read=True,vertex_bytes=80,index_bytes=12,vertex_sha256=hashlib.sha256(a).hexdigest(),index_sha256=hashlib.sha256(b).hexdigest(),phase="complete") for i in (0,1)]
+        q=dict(status="OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS",phase="complete",rows=rows)
+        def verify():return gpu_mesh_observation(dict(authored_gpu_mesh_json=json.dumps(q)))
+        self.assertTrue(verify()["unreadable_gpu_mesh_readback_exact"])
+        self.assertFalse(verify()["original_bundle_gpu_mesh_verified"])
+        q["rows"][1]["vertex_sha256"]="0"*64
+        self.assertFalse(verify()["unreadable_gpu_mesh_readback_exact"])
+        self.assertFalse(verify()["authored_gpu_mesh_readback_exact"])
+        q["rows"][1]["readable"]=True
+        with self.assertRaises(AssertionError):verify()

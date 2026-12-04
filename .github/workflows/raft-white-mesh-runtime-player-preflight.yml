@@ -1,4 +1,4 @@
-name: WHITE MESH authored API30 two-stream MeshData and binary transport control
+name: WHITE MESH authored API30 unreadable mesh GPU buffer readback discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -37,14 +37,14 @@ jobs:
           set -euo pipefail
           mkdir -m 700 wm01-runtime-private
           mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
-          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AuthoredMeshCalibration.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AuthoredMeshCalibration.cs tools/white_mesh_batch/Wm01AuthoredGpuMesh.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs wm01-runtime-project/Assets/
           cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
           cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
           python3 - <<'PY'
           from pathlib import Path
-          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==5
+          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==6
           PY
       - name: Validate Android editor image and prepare private log wrapper before source acquisition
         run: |
@@ -106,9 +106,9 @@ jobs:
         run: |
           set -euo pipefail
           p=wm01-runtime-private/guest
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh
           bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk "$p" "$GT_PLAYER_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json control
-          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID" --mesh-calibration --gpu-mesh
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4

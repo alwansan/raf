@@ -3,13 +3,14 @@ import argparse,hashlib,json,re,struct
 from pathlib import Path
 N=5500000
 def sha(data):return hashlib.sha256(data).hexdigest()
-def fixture(run,mesh_calibration=False):
+def fixture(run,mesh_calibration=False,gpu_mesh=False):
     assert re.fullmatch(r"[0-9]+-[0-9]+",run)
     prefix=("WM01 authored transport "+run+"\n").encode()
     raw=(prefix+bytes(range(256))*((N-len(prefix)+255)//256))[:N]
     assert len(raw)==N and len(set(raw))==256
     spec=dict(run_id=run,bundle_sha256=sha(raw),transport_control=True,transport_bytes=N,items=[],materials=[],calibration=[])
     if mesh_calibration:spec["authored_mesh_calibration"]=True
+    if gpu_mesh:spec["authored_gpu_mesh"]=True
     return raw,(json.dumps(spec,sort_keys=True,separators=(",",":"))+"\n").encode()
 def mesh_rows():
     pos=(-1,0,0,1,0,0,1,1,0,-1,1,0);uv=(0,0,1,0,1,1,0,1)
@@ -31,8 +32,29 @@ def check_mesh(r):
     assert strict_equal(q["rows"],expected)
     return dict(authored_mesh_data_exact=True,mesh_cases_exact=2,mesh_streams_exact=4,
         mesh_vertex_bytes_exact=sum(s["bytes"] for x in expected for s in x["streams"]),mesh_index_bytes_exact=sum(x["index_bytes"] for x in expected),mesh_draw_verified=False,serialized_to_runtime_verified=False)
-def check(p,run,mesh_calibration=False):
-    raw,data=fixture(run,mesh_calibration)
+def gpu_mesh_observation(r):
+    from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
+    q=json.loads(r["authored_gpu_mesh_json"])
+    assert q["status"]=="OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS" and q["phase"]=="complete" and not q.get("failure_category")
+    assert type(q["rows"]) is list and len(q["rows"])==2
+    vertices=struct.pack("<20f",-1,0,0,0,0,1,0,0,1,0,1,1,0,1,1,-1,1,0,0,1)
+    indices=struct.pack("<6H",0,1,2,0,2,3)
+    rows=[]
+    for i,row in enumerate(q["rows"]):
+        assert type(row["ordinal"]) is int and row["ordinal"]==i and row["readable"] is (i==0)
+        assert all(type(row[k]) is bool for k in ("async_supported","vertex_buffer_read","index_buffer_read"))
+        meta=strict_equal([row["vertex_count"],row["vertex_stride"],row["index_format"]],[4,20,0])
+        vertex=row["vertex_buffer_read"] is True and type(row["vertex_bytes"]) is int and row["vertex_bytes"]==len(vertices) and row["vertex_sha256"]==sha(vertices)
+        index=row["index_buffer_read"] is True and type(row["index_bytes"]) is int and row["index_bytes"]==len(indices) and row["index_sha256"]==sha(indices)
+        phase=row["phase"] if row["phase"] in ("entry","metadata","vertex_gpu_read","index_gpu_read","complete") else "unknown"
+        category=row.get("failure_category")
+        rows.append(dict(ordinal=i,readable=row["readable"],async_supported=row["async_supported"],metadata_exact=meta,vertex_bytes_exact=vertex,index_bytes_exact=index,phase=phase,
+            failure_category=category if category in ("InvalidOperationException","ArgumentException","UnityException","NotSupportedException","NullReferenceException") else ("other" if category else None),
+            all_exact=meta and vertex and index and phase=="complete" and not category and row["async_supported"] is True))
+    return dict(authored_gpu_mesh_attempts_observed=True,gpu_mesh_rows=rows,authored_gpu_mesh_readback_exact=all(x["all_exact"] for x in rows),unreadable_gpu_mesh_readback_exact=rows[1]["all_exact"],original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
+
+def check(p,run,mesh_calibration=False,gpu_mesh=False):
+    raw,data=fixture(run,mesh_calibration,gpu_mesh)
     assert (p/"bundle").read_bytes()==raw and (p/"input.json").read_bytes()==data
     r=json.loads((p/"receipt.json").read_bytes());g=json.loads((p/"guest-safe.json").read_bytes())
     assert g["mode"]=="control" and g["run_id"]==run and g["android_api"]==30 and g["bundle_guest_sha_exact"] is True and g["input_guest_sha_exact"] is True
@@ -42,15 +64,18 @@ def check(p,run,mesh_calibration=False):
     observed=dict(status="OBSERVED_AUTHORED_INTERNAL_TRANSPORT",guest_api=30,guest_abi="x86_64",payload_bytes=N,distinct_payload_byte_values=256,bundle_guest_bytes_exact=True,input_guest_bytes_exact=True,unity_final_hashes_exact=True,actual_backend=r["backend"],device_family=r["device_family"],original_assets_loaded=False,gpu_readback_verified=False,game_runtime=False,physical_phone=False,XAPK=False)
     if mesh_calibration:observed.update(check_mesh(r))
     else:assert not r.get("authored_mesh_receipt_json")
+    if gpu_mesh:observed.update(gpu_mesh_observation(r))
+    else:assert not r.get("authored_gpu_mesh_json")
     return observed
 def main():
-    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a=a.parse_args()
     if a.mode=="stage":
         a.private.mkdir(mode=0o700)
-        raw,data=fixture(a.run,a.mesh_calibration)
+        raw,data=fixture(a.run,a.mesh_calibration,a.gpu_mesh)
         (a.private/"bundle").write_bytes(raw);(a.private/"input.json").write_bytes(data)
     else:
-        out=check(a.private,a.run,a.mesh_calibration)
+        out=check(a.private,a.run,a.mesh_calibration,a.gpu_mesh)
         (a.private/"transport-control-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
+        if a.gpu_mesh and not out["authored_gpu_mesh_readback_exact"]:raise SystemExit(2)
 if __name__=="__main__":main()

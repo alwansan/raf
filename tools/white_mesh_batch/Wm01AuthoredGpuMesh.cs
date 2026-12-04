@@ -1,0 +1,78 @@
+// Authored-only GPU buffer discriminator. No draw or original asset input.
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public sealed partial class Wm01AndroidNativeRuntime {
+ [StructLayout(LayoutKind.Sequential)] struct GpuVertex {
+   public float x,y,z,u,v;
+   public GpuVertex(float x,float y,float z,float u,float v){this.x=x;this.y=y;this.z=z;this.u=u;this.v=v;}
+ }
+ [Serializable] sealed class GpuMeshRow {
+   public int ordinal,vertex_count,vertex_stride,vertex_bytes,index_bytes,index_format;
+   public bool readable,async_supported,vertex_buffer_read,index_buffer_read;
+   public string vertex_sha256,index_sha256,phase="entry",failure_category;
+ }
+ [Serializable] sealed class GpuMeshObservation {
+   public string status="INCONCLUSIVE",phase="entry",failure_category;
+   public List<GpuMeshRow> rows=new List<GpuMeshRow>();
+ }
+ static byte[] ReadGpuBytes(GraphicsBuffer buffer,int expectedBytes){
+   Need(buffer!=null&&buffer.IsValid()&&expectedBytes>0&&expectedBytes<=1024);
+   var req=AsyncGPUReadback.Request(buffer,expectedBytes,0);
+   req.WaitForCompletion();
+   Need(req.done&&!req.hasError);
+   var b=req.GetData<byte>().ToArray();Need(b.Length==expectedBytes);return b;
+ }
+ static Mesh NewGpuQuad(){
+   var m=new Mesh{name="WM01 Authored GPU quad"};
+   try{
+     // Set targets before allocating or discarding CPU copies.
+     m.vertexBufferTarget|=GraphicsBuffer.Target.Raw;
+     m.indexBufferTarget|=GraphicsBuffer.Target.Raw;
+     m.SetVertexBufferParams(4,new VertexAttributeDescriptor(VertexAttribute.Position,VertexAttributeFormat.Float32,3,0),new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2,0));
+     var v=new[]{new GpuVertex(-1,0,0,0,0),new GpuVertex(1,0,0,1,0),new GpuVertex(1,1,0,1,1),new GpuVertex(-1,1,0,0,1)};
+     m.SetVertexBufferData(v,0,0,4,0,MeshUpdateFlags.DontRecalculateBounds);
+     m.SetIndexBufferParams(6,IndexFormat.UInt16);m.SetIndexBufferData(new ushort[]{0,1,2,0,2,3},0,0,6,MeshUpdateFlags.DontRecalculateBounds);
+     m.subMeshCount=1;var bounds=new Bounds(new Vector3(0,.5f,0),new Vector3(2,1,0));m.bounds=bounds;
+     m.SetSubMesh(0,new SubMeshDescriptor(0,6,MeshTopology.Triangles){firstVertex=0,vertexCount=4,baseVertex=0,bounds=bounds},MeshUpdateFlags.DontRecalculateBounds);
+     return m;
+   }catch{Destroy(m);throw;}
+ }
+ static GpuMeshRow ObserveGpuQuad(Mesh m,int ordinal){
+   var q=new GpuMeshRow{ordinal=ordinal,readable=m.isReadable,async_supported=SystemInfo.supportsAsyncGPUReadback};
+   try{
+     q.phase="metadata";
+     q.vertex_count=m.vertexCount;q.vertex_stride=m.GetVertexBufferStride(0);q.index_format=(int)m.indexFormat;
+     Need(q.async_supported&&q.readable==(ordinal==0)&&q.vertex_count==4&&q.vertex_stride==20&&q.index_format==0&&m.vertexBufferCount==1&&m.subMeshCount==1&&m.GetIndexCount(0)==6);
+     q.phase="vertex_gpu_read";
+     using(var buffer=m.GetVertexBuffer(0)){
+       var bytes=ReadGpuBytes(buffer,80);q.vertex_bytes=bytes.Length;q.vertex_sha256=Hash(bytes);q.vertex_buffer_read=true;
+     }
+     q.phase="index_gpu_read";
+     using(var buffer=m.GetIndexBuffer()){
+       var bytes=ReadGpuBytes(buffer,12);q.index_bytes=bytes.Length;q.index_sha256=Hash(bytes);q.index_buffer_read=true;
+     }
+     q.phase="complete";
+   }catch(Exception e){q.failure_category=e.GetType().Name;}
+   return q;
+ }
+ partial void RunAuthoredGpuMesh(Receipt r){
+   var q=new GpuMeshObservation();
+   Mesh m=null;
+   try{
+     Need(r.android_player&&r.backend=="Vulkan"&&r.device_family=="lavapipe");
+     q.phase="create";m=NewGpuQuad();
+     q.phase="readable";m.UploadMeshData(false);q.rows.Add(ObserveGpuQuad(m,0));
+     q.phase="unreadable";m.UploadMeshData(true);q.rows.Add(ObserveGpuQuad(m,1));
+     // The host must compare independent byte oracles. Receipt completion
+     // merely records both attempted states, not admission or draw parity.
+     Need(q.rows.Count==2);q.status="OBSERVED_AUTHORED_GPU_MESH_ATTEMPTS";q.phase="complete";Mark("authored_gpu_mesh_complete");
+   }catch(Exception e){q.failure_category=e.GetType().Name;}
+   finally{if(m!=null)Destroy(m);}
+   r.authored_gpu_mesh_json=JsonUtility.ToJson(q);
+ }
+}
