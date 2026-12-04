@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_B46_COMPLETE_TARGET_TRANSACTION",
+  "actual_run": 47313381368,
+  "actual_job": 144974144743,
+  "actual_head": "dfccf718f05c012cdcda876dd588836dc4bd2e2d",
+  "artifact_id": 15830068663,
+  "artifact_digest": "sha256:e437b550a0e1d4288f5a3ef442887de836335e5ff9bd06b37ed7211424924d54",
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "controls_passed": 57,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "additional_admitted_array_slots": 20,
+    "additional_admitted_array_targets": 1,
+    "admitted_array_slots": 24,
+    "admitted_array_targets": 5,
+    "after": {
+      "all_slots": 4263,
+      "external_slots": 2121,
+      "external_typed_targets": 1425,
+      "invalid_slot_reasons": {},
+      "invalid_slots": 0,
+      "invalid_target_reasons": {},
+      "invalid_typed_targets": 0,
+      "material_documents": 731
+    },
+    "after_guard": "PASS",
+    "b46_resolved_slots": 2121,
+    "before": {
+      "all_slots": 4263,
+      "external_slots": 2121,
+      "external_typed_targets": 1425,
+      "invalid_slot_reasons": {
+        "target_type_rejected": 24
+      },
+      "invalid_slots": 24,
+      "invalid_target_reasons": {
+        "target_type_rejected": 5
+      },
+      "invalid_typed_targets": 5,
+      "material_documents": 731
+    },
+    "before_guard": "reference_target_not_verified_texture",
+    "device": false,
+    "exact_source_joined_slots": 24,
+    "exact_top_layers": 30,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "known_four_resolved": true,
+    "lower_mip_pixel_parity_verified": false,
+    "material_bytes_and_references_unchanged": true,
+    "mip_byte_extents": 330,
+    "native_mip_install_verified": false,
+    "new_invalid_targets": 0,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "remaining_source_class_slots": {},
+    "remaining_source_classes": {},
+    "removed_invalid_targets": 5,
+    "repair_slot_categories": {
+      "source_grid_repair_admitted": 24
+    },
+    "repair_target_categories": {
+      "source_grid_repair_admitted": 5
+    },
+    "retained_invalid_targets": 0,
+    "rollback_verified": true,
+    "source_class_slots": {
+      "187": 24
+    },
+    "source_classes": {
+      "187": 5
+    },
+    "source_join_slots": {
+      "exact_source_join": 24
+    },
+    "source_join_targets": {
+      "exact_source_join": 5
+    },
+    "source_payload_bytes": 41943840,
+    "source_unchanged": true,
+    "status": "OBSERVED_B46_COMPLETE_TARGET_TRANSACTION",
+    "unity": false
+  },
+  "interpretation": "Corrected bounded export: 731 Material docs/4263 slots/2121 external slots/1425 distinct typed external targets. Five class187 targets/24 slots admitted after exact source PPtr and all 30 top-layer pixel comparisons, 330 mip byte extents. All invalid targets eliminated; unchanged strict B46 PASS; no Material bytes changed; rollback verified. This is not full game export or production integration, Unity import, native mip or device proof. Next: reusable deterministic source-grid correction with exact identity, verified source staging, strict final guard and durable private output, then actual Unity import and native mip tests.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
