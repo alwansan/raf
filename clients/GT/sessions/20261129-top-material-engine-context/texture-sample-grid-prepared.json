@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_TEXTURE_SAMPLE_GRID",
+  "prior_actual_run": 47398482657,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/named-resource-draw-actual-47398482657.json",
+  "shader_blob": "a427b87224277a17b0ec02c774a26b7f8c2cd04f",
+  "editor_blob": "34b07773dff59618726f78beacab51f562b57744",
+  "audit_blob": "03d8632e6b3791fb4bc697e9659aa7491eca2d34",
+  "workflow_blob": "be8d537a8d28985a7e9a89bb985a3369e73ed92e",
+  "planned_draws": 42,
+  "planned_channels": 168,
+  "planned_cpu_upload_channels": 64,
+  "planned_load_channels": 32,
+  "planned_point_channels": 64,
+  "planned_linear_channels": 72,
+  "planned_new_controls": 5,
+  "source_free": true,
+  "scope": "Independent same-authored-2x2 RGBAFloat texture witness without explicit constant buffers. CPU GetPixels, integer Load at every texel, point and linear sample at centers/quarter coordinates/asymmetric UVs, midpoint both-linear. Compare exact raw safe synthetic values and analytic model in each VS/FS lane, nearest/linear/filter swaps/UV flips/axis swaps as counterfactuals, same unchanged tolerance 0.0005. No diagnosis inferred before observed, no original source or production/device.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
