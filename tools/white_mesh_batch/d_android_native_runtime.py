@@ -151,7 +151,7 @@ def stage_files(a):
     (a.private/"input.json").write_bytes(data)
     return dict(status="PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME",original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False,calibration_points=170,original_points=6524,original_textures=12,original_materials=5)
 
-def partial_observation(cfg,run,sha,input_bytes,r,*,mesh_request=None):
+def partial_observation(cfg,run,sha,input_bytes,r,*,mesh_request=None,direct_request=None):
     """Bounded observations of an authenticated receipt, not runtime admission.
     Never expose labels, values, hashes, private error messages or identifiers.
     Every count represents individually verified rows or levels only.
@@ -159,12 +159,12 @@ def partial_observation(cfg,run,sha,input_bytes,r,*,mesh_request=None):
     out=dict(receipt_commitment_exact=False,observations_are_admission=False)
     if type(r) is not dict:return out
     try:
-        expected=exact_runtime_input(cfg,run,sha,mesh_request)
+        expected=exact_runtime_input(cfg,run,sha,mesh_request,direct_request=direct_request)
         exact=input_bytes==expected and r.get("run_id")==run and r.get("input_sha256")==bundle.digest(expected) and r.get("bundle_sha256")==sha
     except Exception:exact=False
     out["receipt_commitment_exact"]=exact
     if not exact:return out
-    out["phase"]=r.get("phase") if r.get("phase") in {"start","input","environment","calibration","bundle_load","native_texture","materials","mesh_readback","complete"} else "unknown"
+    out["phase"]=r.get("phase") if r.get("phase") in {"start","input","environment","calibration","bundle_load","native_texture","materials","mesh_readback","direct_raster","complete"} else "unknown"
     out["failure_category"]=r.get("failure_category") if r.get("failure_category") in {"InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException","IndexOutOfRangeException"} else None
     out["observed_vulkan_environment"]=all(r.get(k) is True for k in ("android_player","linear","compute_supported")) and r.get("backend")=="Vulkan" and r.get("unity_version")=="2021.3.45f2"
     out["observed_device_family"]=r.get("device_family") if r.get("device_family") in {"lavapipe","swiftshader","other_or_unknown"} else None

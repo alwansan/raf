@@ -89,13 +89,14 @@ def main():
                 g=load(a.guest/"guest-safe.json");b=load(a.build_receipt);r=load(a.guest/"receipt.json");boot=load(a.guest/"boot-diagnostic-safe.json")
                 native.guest_gate(g,b,a.run_id,mode="actual")
                 direct.need(boot["observed_android_api"]==30 and boot["actual_runtime_receipt_pulled"] is True and boot["exit"]==0
-                    and boot["apk_sha256"]==b["build"]["apk_sha256"] and g["direct_raster_private_capture_pulled"] is True
+                    and boot["apk_sha256"]==b["build"]["apk_sha256"]
                     and packed.sha(a.guest/"bundle")==sha and (a.guest/"input.json").read_bytes()==data,"direct_raster_transport")
+                out["native_partial"]=native.partial_observation(cfg,a.run_id,sha,data,r,direct_request=request)
                 out["phase"]="native_runtime_oracle"
                 out["native"]=native.validate(cfg,a.run_id,sha,data,r,direct_request=request)
                 out["phase"]="direct_raster_measurement"
                 path=a.guest/"direct-raster-captures.rgba"
-                direct.need(path.stat().st_size==CAPTURE_BYTES,"direct_raster_extent")
+                direct.need(g.get("direct_raster_private_capture_pulled") is True and path.is_file() and path.stat().st_size==CAPTURE_BYTES,"direct_raster_extent")
                 out["raster"]=measure_receipt(a.run_id,sha,hashlib.sha256(data).hexdigest(),json.loads(r["direct_raster_receipt_json"]),path.read_bytes(),request)
                 out.update(status=PASS,phase="complete",android_api=30,device_family=r["device_family"],measurement_only=True)
     except Exception as e:
