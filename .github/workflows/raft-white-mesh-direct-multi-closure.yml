@@ -1,4 +1,4 @@
-name: WHITE MESH additional shader named resource and parameter binding census
+name: WHITE MESH additional shader exact keyword collision and render state layout census
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout -v
       - name: Install bounded original DXBC SPIR-V translation tools
         run: |
           set -euo pipefail
@@ -88,12 +88,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Verify all additional shader source parameter occurrences and paired interfaces
+      - name: Measure source-bound keyword collisions and strict render-state layout
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
-          timeout 7800s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-programs --multi-parameters
+          timeout 7800s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-programs --multi-parameters --multi-route-layout
       - name: Publish aggregate only
         if: always()
         uses: actions/upload-artifact@v4

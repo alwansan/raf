@@ -88,7 +88,7 @@ def tally(rows,fields):
         if not x["accepted"]:fail[x["failure_phase"]+":"+x["failure_reason"]]+=1
     return dict(counts=dict(c),failures=dict(sorted(fail.items())))
 
-def observe_parameters(parsed,table,route_rows,dirs,root,out):
+def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=False):
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     import shutil
     direct.need(shutil.disk_usage(root).free>=4*1024**3,"multi_parameter_bound_extent")
@@ -138,3 +138,7 @@ def observe_parameters(parsed,table,route_rows,dirs,root,out):
     # A complete census can report partial or zero admission. The older strict
     # translation gate remains unchanged; no stage with any failed predicate
     # may be used as a named binding candidate.
+
+    if route_layout:
+        from tools.white_mesh_batch.wm01_direct_multi_route_layout import observe_routes
+        observe_routes(parsed,route_rows,results,lookup,temp,out)

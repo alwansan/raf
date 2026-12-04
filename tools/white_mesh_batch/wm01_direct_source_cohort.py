@@ -408,7 +408,10 @@ def probe_shader(a,root,paths,records,shader,out):
     del raw,tree,obj,env;gc.collect()
 
 def run(a,out):
-    if a.multi_parameters:
+    if a.multi_route_layout:
+        from tools.white_mesh_batch.wm01_direct_multi_route_layout import history as multi_route_history
+        multi_route_history()
+    elif a.multi_parameters:
         from tools.white_mesh_batch.wm01_direct_multi_parameters import history as multi_parameter_history
         multi_parameter_history()
     elif a.multi_programs:
@@ -517,7 +520,7 @@ def run(a,out):
                 probe(a,root,paths,records,rows,materials,shader,out)
             if a.multi_programs:
                 from tools.white_mesh_batch.wm01_direct_multi_programs import probe_programs
-                probe_programs(root,paths,records,rows,materials,shader,out,parameter_probe=a.multi_parameters)
+                probe_programs(root,paths,records,rows,materials,shader,out,parameter_probe=a.multi_parameters,route_layout=a.multi_route_layout)
         elif a.vertex_probe:probe_vertex_bytes(a,root,paths,records,meshkeys,out)
         elif a.texture_probe:probe_textures(a,root,paths,records,shader,materials,out)
         elif a.shader_probe:
@@ -532,9 +535,10 @@ def run(a,out):
                     stage_bindings(Path("gt-rank2-bundle-private"),rows,sorted(materials),meshkeys,a.shader_bundle_run_id,out)
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
-        out.update(source_owners_rehashed=True,status=MULTI_PARAMETER_PASS if a.multi_parameters else MULTI_PROGRAM_PASS if a.multi_programs else MULTI_PAYLOAD_PASS if a.multi_payload else MULTI_PASS if a.multi_probe else SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
+        out.update(source_owners_rehashed=True,status="OBSERVED_WM01_ADDITIONAL_SHADER_ROUTE_LAYOUT_CENSUS" if a.multi_route_layout else MULTI_PARAMETER_PASS if a.multi_parameters else MULTI_PROGRAM_PASS if a.multi_programs else MULTI_PAYLOAD_PASS if a.multi_payload else MULTI_PASS if a.multi_probe else SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");mode.add_argument("--multi-probe",action="store_true");p.add_argument("--multi-payload",action="store_true");p.add_argument("--multi-programs",action="store_true");p.add_argument("--multi-parameters",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");p.add_argument("--mesh-bundle",action="store_true");p.add_argument("--binding-bundle",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");mode.add_argument("--multi-probe",action="store_true");p.add_argument("--multi-payload",action="store_true");p.add_argument("--multi-programs",action="store_true");p.add_argument("--multi-parameters",action="store_true");p.add_argument("--multi-route-layout",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");p.add_argument("--mesh-bundle",action="store_true");p.add_argument("--binding-bundle",action="store_true");a=p.parse_args()
+    if a.multi_route_layout and not a.multi_parameters:p.error("--multi-route-layout requires --multi-parameters")
     if a.multi_parameters and not a.multi_programs:p.error("--multi-parameters requires --multi-programs")
     if a.multi_programs and (not a.multi_probe or a.multi_payload):p.error("--multi-programs requires --multi-probe without --multi-payload")
     if a.multi_payload and not a.multi_probe:p.error("--multi-payload requires --multi-probe")
@@ -549,9 +553,9 @@ def main():
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        safe={"multi_parameter_history","multi_parameter_population","multi_parameter_bound_extent","multi_program_history","multi_program_identity","multi_program_topology","multi_program_schema","multi_program_budget","multi_program_parameter_index","multi_program_translation","multi_program_translation_incomplete","multi_payload_history","multi_payload_population","multi_payload_extent","multi_payload_provider","multi_route_schema","multi_route_counts","multi_population","multi_ordered_slots","multi_source_mesh","multi_history","direct_binding_graph","direct_binding_packet","direct_binding_history","direct_mesh_fresh","direct_mesh_layout","direct_mesh_extent","direct_mesh_packet","direct_mesh_bounds","direct_material_history","direct_material_packet","direct_material_source_schema","direct_native_history","source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        safe={"multi_route_layout_history","multi_route_layout_population","multi_route_layout_bound_stage","multi_route_layout_keyword","multi_parameter_history","multi_parameter_population","multi_parameter_bound_extent","multi_program_history","multi_program_identity","multi_program_topology","multi_program_schema","multi_program_budget","multi_program_parameter_index","multi_program_translation","multi_program_translation_incomplete","multi_payload_history","multi_payload_population","multi_payload_extent","multi_payload_provider","multi_route_schema","multi_route_counts","multi_population","multi_ordered_slots","multi_source_mesh","multi_history","direct_binding_graph","direct_binding_packet","direct_binding_history","direct_mesh_fresh","direct_mesh_layout","direct_mesh_extent","direct_mesh_packet","direct_mesh_bounds","direct_material_history","direct_material_packet","direct_material_source_schema","direct_native_history","source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
         out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==(MULTI_PARAMETER_PASS if a.multi_parameters else MULTI_PROGRAM_PASS if a.multi_programs else MULTI_PAYLOAD_PASS if a.multi_payload else MULTI_PASS if a.multi_probe else SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
+    return 0 if out["status"]==("OBSERVED_WM01_ADDITIONAL_SHADER_ROUTE_LAYOUT_CENSUS" if a.multi_route_layout else MULTI_PARAMETER_PASS if a.multi_parameters else MULTI_PROGRAM_PASS if a.multi_programs else MULTI_PAYLOAD_PASS if a.multi_payload else MULTI_PASS if a.multi_probe else SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())
