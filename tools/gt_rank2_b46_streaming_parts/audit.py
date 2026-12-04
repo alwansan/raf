@@ -77,6 +77,14 @@ def acquire(a,name,rec,batch):
         need(p.returncode==0,"sparse_cleanup")
         need(not (root/"Raft"/rel).exists(),"selected_provider_not_removed")
 
+def decode_chain(raw,layout,fmt):
+    result=old.mip.observe(raw,layout,fmt)
+    need(result["mips"]==len(layout) and result["decoded_lower_mips"]==len(layout)-1,"mip_decode_population")
+    w,h,off,n=layout[0]
+    need(off==0,"top_mip_offset")
+    old.mip.decode_level(bytes(raw[:n]),w,h,fmt)
+    return len(layout)
+
 def run(a,out):
     old.history()
     h=old.load(HISTORY);o=h["observed"]
@@ -134,12 +142,8 @@ def run(a,out):
         for i,r in enumerate(batch):
             need(len(raw[i])==r["size"],"range_extent")
             try:
-                result=old.mip.observe(raw[i],r["layout"],r["fmt"])
-                need(result["mips"]==len(r["layout"]) and result["decoded_lower_mips"]==len(r["layout"])-1,"mip_decode_population")
-                w,h,off,n=r["layout"][0]
-                need(off==0,"top_mip_offset")
-                old.mip.decode_level(bytes(raw[i][:n]),w,h,r["fmt"])
-                decoded+=1;decoded_slots+=r["slots"];mips+=len(r["layout"])
+                levels=decode_chain(raw[i],r["layout"],r["fmt"])
+                decoded+=1;decoded_slots+=r["slots"];mips+=levels
             except Exception:pass
         del raw
         out.update(decoded_bc_chains=decoded,decoded_consumer_slots=decoded_slots,decoded_mip_levels=mips,
@@ -193,6 +197,12 @@ class Controls(unittest.TestCase):
         rows={"a.resS":[dict(key=("a",1),size=8,slots=2)],"b.resS":[dict(key=("b",2),size=8,slots=3)]}
         self.assertEqual(choose_group(rows,rec)[0],"b.resS")
         self.assertIsNone(choose_group({},rec))
+    def test_decode_chain(self):
+        layout=old.mip.layout(4,4,3,10)
+        self.assertEqual(decode_chain(bytes(sum(r[3] for r in layout)),layout,10),3)
+    def test_decode_truncated(self):
+        layout=old.mip.layout(4,4,3,10)
+        with self.assertRaises(ValueError):decode_chain(bytes(8),layout,10)
     def test_no_reconstruction(self):
         with tempfile.TemporaryDirectory() as td,patch.object(zip2,"PART_SIZE",16):
             root=Path(td);p,rec=self.fixture(root,bytes(range(37)))
