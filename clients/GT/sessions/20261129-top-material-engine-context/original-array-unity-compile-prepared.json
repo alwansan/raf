@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_COMPILER",
+  "prior_actual_binary_run": 47374904650,
+  "prior_authored_unity_pin_run": 47376791649,
+  "generator_blob": "006ca1c8f880756af26cb93b773e9f40897b1b3d",
+  "editor_blob": "2bbf5b34a974668c360ffb9a64c8bae60afdfbd3",
+  "workflow_commit": "a4c17661789cadb53f54df78f0fc328402f74b20",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_controls_planned": 4,
+  "scope": "Regenerate five exact source private ShaderLab wrappers, 20 passes, 401 paired routes, 3820 original pins, preserve 72 unpaired records during staging; 28 source array slots. Original properties/render states retained, use previously verified explicit pins and diagnostic one-of-N selectors, add unused authored preprocessing marker per route, no fallback substitution. Authenticate wrapper bytes, isolated Unity2021.3.45f2 Vulkan/Linear editor; use public ShaderData.Pass.PreprocessVariant and CompileVariant API (UnityCsReference 2021.3 ShaderUtil.cs blob 01a92257a91288bbcd5ccab4dbdbfb0d4fd6c1f7), Android build target/Vulkan compiler, both stages, exact marker, success/no error/nonempty compiled bytes; 802 stage attempts planned. Separate import/scope/preprocess/compile/bytecode observations, no actual Unity SPIR-V ABI parity, engine keyword selection, game runtime or production admission. Delete private source and wrappers; publish aggregates only.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
