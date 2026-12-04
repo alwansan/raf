@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_UNITY_VARIANT_API",
+  "prior_actual_run": 47378923576,
+  "prior_compile_success": 802,
+  "prior_marker_exact": 401,
+  "prior_nonempty_results": 401,
+  "editor_blob": "99f9d91578325c335478b60f472892946acc32c8",
+  "shader_blob": "9ac2b0269fe7cf521ebe3d4167581cc71313570e",
+  "audit_blob": "4c48cceb8c56ff6a96e63418f0d59c6f5a148a14",
+  "workflow_commit": "14ddee15e01cb5f5d399412df3e5f18bbd844151",
+  "run_id_at_check": 47380685020,
+  "run_status_at_check": "in_progress",
+  "new_controls_planned": 6,
+  "scope": "Source-free Unity2021.3.45f2 isolated Vulkan editor, two authored distinguishable routes, Android and Linux Vulkan, Vertex and Fragment requests, forExternalTool false and true, sixteen rows. Separate preprocess success/marker/length, compiler success/errors, returned byte population; private raw blobs classify only exact bounded raw SPIR-V, SMOL-V, known serialized wrapper, or bare snippet-table format, otherwise unknown. Pinned public SMOL-V decoder and spirv-val; count actual execution models. No repeated original source acquisition or unsupported claims about missing stage, no production admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
