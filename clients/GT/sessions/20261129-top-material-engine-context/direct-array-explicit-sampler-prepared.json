@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXACT_EXPLICIT_ARRAY_SAMPLER_RECOVERY",
+  "prior_actual_diagnostic_run": 47364009016,
+  "prior_strict_stage_rejection": 576,
+  "prior_unassociated_sampler_declarations": 744,
+  "module_blob": "9999cf802c7e5657823ba6f10ef786b1dd30eaa0",
+  "workflow_commit": "8e2d4bc04631a4b7546a6ea5e14eb257e43fa128",
+  "run_id_at_check": 47365914427,
+  "run_status_at_check": "in_progress",
+  "new_controls_planned": 10,
+  "pinned_public_decoder": {
+    "repository": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "read_parameters": "4fb4dac44833fd327ccf5e895f50a85366578d8b",
+    "sampler_parameter": "b54368909c217cca2e82f47a4ee2fdc3fa3ddb3d",
+    "binding_chunk": "02f48b456f51cf9bef1f16031dcc755817010891",
+    "filter_enum": "b8496dec553631f4c47927cf98cbdc678a4e17af",
+    "wrap_enum": "ad20f18b606fc51adb3b089317de03bd16e6caa8"
+  },
+  "scope": "Exact common and variant explicit sampler bindpoint and packed state join. Reject duplicate, collision, missing, unknown state bits and comparison type mismatch. Original register symbols remain exact; inline name encodes supported filter/wrap/compare fields and original slot; validate rename by exact nondebug SPIR-V equality, then affected CB offsets, vertex inputs and formerly blocked varying pairs with only necessary strict companion stages. Re-emit exact original flags 0/1/4 on private layout fragment; no shader install or runtime state proof. Public decoder source only, no NuGet or exporter build.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
