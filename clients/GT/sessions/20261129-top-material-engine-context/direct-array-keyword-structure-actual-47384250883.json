@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_ORIGINAL_ARRAY_KEYWORD_STRUCTURE",
+  "actual_run": 47384250883,
+  "actual_job": 145220243391,
+  "actual_head": "af7ff8ad0160437156e0e3cbb018f479e6b105fc",
+  "artifact_id": 15867220571,
+  "conclusion": "success",
+  "source_free_controls_passed": 55,
+  "new_controls_passed": 9,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "full_vertex_relation_counts": {
+      "correlated_dimension_unproved_pragma": 5,
+      "exclusive_required_dimension": 5,
+      "factor_dimensions": 70,
+      "fixed_keywords": 6,
+      "independent_binary_dimension": 60,
+      "lossless_factorized_passes": 20,
+      "passes_with_correlated_dimension": 5,
+      "routes": 473
+    },
+    "keyword_scope_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_selection_verified": false,
+    "orphan_projection_counts": {
+      "compatible_fragment_code_parameter_groups": 72,
+      "compatible_fragment_identity_unique": 72,
+      "compatible_unique": 72,
+      "exact_vertex_code_and_parameter_candidates": 36,
+      "exact_vertex_none": 36,
+      "exact_vertex_unique": 36,
+      "one_bit_subset_candidates": 72,
+      "one_bit_unique": 72,
+      "signature_compatible_candidates": 72,
+      "unique_exact_vertex_projection": 36
+    },
+    "orphan_route_synthesized": false,
+    "paired_relation_counts": {
+      "correlated_dimension_unproved_pragma": 5,
+      "exclusive_required_dimension": 5,
+      "factor_dimensions": 65,
+      "fixed_keywords": 6,
+      "independent_binary_dimension": 55,
+      "lossless_factorized_passes": 20,
+      "passes_with_correlated_dimension": 5,
+      "routes": 401
+    },
+    "pass_orphan_counts": {
+      "passes_with_orphans": 5,
+      "passes_without_orphans": 15
+    },
+    "phase": "complete",
+    "pragma_grouping_verified": false,
+    "private_cleanup": true,
+    "production": false,
+    "source_keyword_flag_byte_counts": {
+      "0": 105,
+      "1": 16
+    },
+    "source_keyword_names_exported": false,
+    "source_scope": {
+      "paired_routes": 401,
+      "passes": 20,
+      "shaders": 5,
+      "unpaired_vertex": 72,
+      "weighted_slots": 28
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_ARRAY_KEYWORD_STRUCTURE",
+    "unity": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
