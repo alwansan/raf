@@ -1,0 +1,15 @@
+{
+  "status": "CANCELLED_BEFORE_JOB",
+  "actual_run": 47447531303,
+  "actual_head": "a4c04cecd00b5cacf7860b2a62af2c0e3313177f",
+  "conclusion": "cancelled",
+  "job_count": 0,
+  "created_at": "2026-12-04T23:32:16Z",
+  "updated_at": "2026-12-04T23:41:08Z",
+  "actual_observed": false,
+  "likely_cause": "Shared workflow concurrency group with one pending slot; later null-mesh workflow entered while active Unity draw held the group. Exact cancellation actor not established.",
+  "repair": "Isolate the read-only renderer-context workflow in its own concurrency group; no duplicate null-mesh trigger, no cancellation of ongoing Unity draw, same pinned source and no production or license use.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

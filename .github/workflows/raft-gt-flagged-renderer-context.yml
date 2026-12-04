@@ -7,7 +7,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gt-original-zip2-real-export-${{ github.ref }}
+  # Source-only private census: no Unity license or shared export workspace.
+  group: gt-original-flagged-renderer-context-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   direct-source:
