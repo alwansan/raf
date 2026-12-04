@@ -1,0 +1,11 @@
+// Authored diagnostic only. Explicit mip and slice; no original shader.
+#pragma kernel ReadArray
+Texture2DArray<float4> _Input;
+StructuredBuffer<int4> _Points;
+RWStructuredBuffer<float4> _Output;
+int _Count;
+[numthreads(64,1,1)]
+void ReadArray(uint3 tid:SV_DispatchThreadID) {
+    if (tid.x >= (uint)_Count) return;
+    _Output[tid.x] = _Input.Load(_Points[tid.x]);
+}

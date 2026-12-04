@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SYNTHETIC_PERSISTED_BC3_ARRAY_VULKAN_READBACK",
+  "active_source_run": 47347876909,
+  "prior_actual_persistence": 47336551524,
+  "prior_actual_transfer": 47343291126,
+  "editor_blob": "c7900d76e0c055ba9c02a075010f12a0ea6c4a59",
+  "compute_blob": "4ebb8122127b5137ab27764274bc83209573db73",
+  "scope": "Two authored saved and reloaded 8x8x2 BC3 arrays, explicit layer/mip Texture2DArray.Load, 340 pixels and 1360 channels, independent analytic endpoint color/sRGB and alpha reference, absolute tolerance 0.006, counterfactual gamma distinction, byte equality 16 extents 448 bytes, actual Vulkan Linear, exact baseline file snapshot cleanup. No original resources, no real game shader, no device proof. Source shader/path census remains active independently.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
