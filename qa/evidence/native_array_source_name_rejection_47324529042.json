@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-04",
+  "run": 47324529042,
+  "job": 145012162913,
+  "head": "2aa682d3d9fa85559b5489da014af56f0a562f3e",
+  "conclusion": "failure",
+  "controls": 65,
+  "steps_passed": 22,
+  "checks": {
+    "provenance": true,
+    "artifact": true,
+    "source": true,
+    "capture": true,
+    "correction": true,
+    "handoff": true,
+    "selected": true,
+    "first_array_progress": true,
+    "failure": true,
+    "scope": true,
+    "cleanup": true
+  },
+  "artifact": {
+    "id": 15834929296,
+    "bytes": 2081,
+    "digest": "sha256:c63eb2fc73ec9489c5348221371650f84ca246c4d693e681137b9303151210b2",
+    "zip_opened": false
+  },
+  "source": {
+    "asset_ripper_execution_proven": false,
+    "assetripper_input_ready_for_selected_scope": true,
+    "files_newly_materialized": 134,
+    "files_verified_and_reused": 0,
+    "git_lfs_used": false,
+    "original_bytes_materialized_or_reused": 7532909297,
+    "original_payload_sha256_and_size_verified": true,
+    "original_placeholder_pointers_replaced": 0,
+    "original_resources_verified": 134,
+    "profile": "full",
+    "schema": "GT_ZIP2_REAL_EXPORT_RESOURCE_RESTORATION_V1",
+    "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+    "source_file_content_exported_in_report": false,
+    "source_verified_bytes": 7532909297,
+    "unity_android_gpu_verified": false
+  },
+  "repair_scope": {
+    "XAPK": false,
+    "all_class187_slots": 28,
+    "all_class187_targets": 9,
+    "device": false,
+    "gpu_pixel_parity_verified": false,
+    "material_runtime_binding_verified": false,
+    "native_persistent_asset_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "repair_slots": 28,
+    "repair_targets": 9,
+    "status": "PASS_FULL_B46_REPAIR_SCOPE_CAPTURE",
+    "unity": false
+  },
+  "correction": {
+    "XAPK": false,
+    "admitted_array_slots": 28,
+    "admitted_array_targets": 9,
+    "after": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {},
+      "invalid_slots": 0,
+      "invalid_target_reasons": {},
+      "invalid_typed_targets": 0,
+      "material_documents": 1536
+    },
+    "after_guard": "PASS",
+    "all_other_asset_bytes_unchanged": true,
+    "authenticated_array_bytes": 72702656,
+    "before": {
+      "all_slots": 10216,
+      "external_slots": 4553,
+      "external_typed_targets": 3357,
+      "invalid_slot_reasons": {
+        "target_type_rejected": 28
+      },
+      "invalid_slots": 28,
+      "invalid_target_reasons": {
+        "target_type_rejected": 9
+      },
+      "invalid_typed_targets": 9,
+      "material_documents": 1536
+    },
+    "before_guard": "reference_target_not_verified_texture",
+    "changed_meta_files": 9,
+    "corrected_export_retained": true,
+    "device": false,
+    "exact_source_joined_slots": 28,
+    "exact_top_layers": 52,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "invalid_source_classes": {
+      "187": 9
+    },
+    "material_bytes_unchanged": true,
+    "mip_byte_extents": 572,
+    "new_invalid_targets": 0,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "removed_invalid_targets": 9,
+    "repair_slot_categories": {
+      "source_grid_repair_admitted": 28
+    },
+    "repair_target_categories": {
+      "source_grid_repair_admitted": 9
+    },
+    "retained_invalid_targets": 0,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_CORRECTION",
+    "strict_resolved_slots": 4553,
+    "unity": false
+  },
+  "handoff": {
+    "XAPK": false,
+    "changed_meta_files": 9,
+    "device": false,
+    "external_resolved_slots": 4553,
+    "full_export_asset_files": 41158,
+    "full_export_b46_pass": true,
+    "guard_relaxed": false,
+    "material_documents": 1536,
+    "original_graphics_files_verified": 134,
+    "original_identifiers_exported": false,
+    "original_managed_providers_verified": 151,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "retained_export_reverified": true,
+    "source_unchanged": true,
+    "status": "PASS_FULL_PRIVATE_EXPORT_B46_HANDOFF",
+    "texture_slots": 10216,
+    "unity": false
+  },
+  "admission": {
+    "XAPK": false,
+    "all_class187_slots": 28,
+    "all_class187_targets": 9,
+    "device": false,
+    "gpu_pixel_parity_verified": false,
+    "material_runtime_binding_verified": false,
+    "native_persistent_asset_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "source_sampler",
+    "production": false,
+    "rejection": "source_name",
+    "selected_repair_slots": 28,
+    "selected_repair_targets": 9,
+    "source_joined_targets": 1,
+    "source_payload_targets": 1,
+    "source_pixel_targets": 1,
+    "source_sampler_targets": 0,
+    "status": "INCONCLUSIVE_FULL_B46_NATIVE_ARRAYS",
+    "unity": false
+  },
+  "diagnosis": {
+    "stage_blob": "3470bbef69d984dbf86b28189133bd2fe9ed4ed7",
+    "predicate": "type(name) is str and 0<len(name)<=1024 and \"\\\\x00\" not in name",
+    "observed": "all sampler enum and finite bias predicates passed for the first array; name predicate rejected; actual original name type/length or content not disclosed. Extra-array scope hypothesis excluded for this observed full material cohort.",
+    "recommended": "Distinguish missing, non-string, empty, overlength and NUL categories without revealing any name. Explicit empty string is a valid separate case for a test; preserve exact source name, do not synthesize one from GUID/path. Verify actual native save and reload preserve the exact name; if Unity replaces it, report discrepancy rather than silently admit. Keep all sampler/identity/format gates; independently check source graphics format.",
+    "regression": {
+      "path": "qa/check_native_array_source_name.py",
+      "commit": "fc97995519c0be815f118397ef60e9a5a7bf995f",
+      "local_fragment_sha256": "3c4074daa6985bc787494f18b419054e7b09e09e564e38dafab347f5eb754b61",
+      "tests": 17,
+      "passed": 17,
+      "method": "Actual local Python execution of exact transcribed sampler function and narrow proposed predicate; authored fixtures only. Explicit empty string newly accepted and preserved; missing/null/other types/NUL/overlong and malformed sampler inputs remain rejected. No original name decoded or Unity executed."
+    }
+  },
+  "current": {
+    "gt_head": "6a1dca752857bcb8d373d5d152de27c42c363577",
+    "gt_message": "GT: preserve explicit original array names and observe same-export incoming consumers",
+    "wm_head": "071fb8566ab5b60ecdda376058144cacd2709dbd",
+    "wm_message": "WHITE MESH: preserve bounded authenticated partial GPU mesh observations",
+    "wm_original": [
+      {
+        "id": 145011601024,
+        "status": "in_progress",
+        "conclusion": null,
+        "passed": 25,
+        "active": [
+          "Validate Android editor image and prepare private log wrapper before source acquisition"
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "actual_name_subcategory_known": false,
+    "original_name_empty_verified": false,
+    "unity_native_save_executed": false,
+    "original_gpu_mesh_readback_verified": false,
+    "game_repair_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
