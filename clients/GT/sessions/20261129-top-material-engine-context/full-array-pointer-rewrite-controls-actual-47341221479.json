@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_FREE_POINTER_REWRITE_CONTROLS",
+  "actual_run": 47341221479,
+  "actual_job": 145069274077,
+  "actual_head": "75ab83e42ece51a8d80fa7a0b9cae9668cfb020e",
+  "conclusion": "success",
+  "controls_passed": 72,
+  "original_source": false,
+  "transfer_admitted": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
