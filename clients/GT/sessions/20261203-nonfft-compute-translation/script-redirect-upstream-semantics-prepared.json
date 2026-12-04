@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_UPSTREAM_REDIRECT_SEMANTICS_VERIFIED_DIAGNOSTIC_PREPARED",
+  "base_head": "aa63c4a9d54597c23bd20a65afa77a545284782a",
+  "actual_blocked_run": 47248314777,
+  "source_auth_run": 47249807809,
+  "source_auth_run_observed": "in_progress",
+  "upstream": {
+    "repository": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "blobs": {
+      "Source/AssetRipper.Export.UnityProjects/IExportCollection.cs": "65c44b20e50db9b695075e9db8a4100c091ad273",
+      "Source/AssetRipper.Export.UnityProjects/SingleRedirectExportCollection.cs": "58ecf9e070ec09699e83215af024bf5b11df3664",
+      "Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExporter.cs": "53db5d5159f370e0dfa0fd4636f09883b53d08a9",
+      "Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollection.cs": "ba74769787d88a1fa6e97c0aaee92e6a60a67f7a",
+      "Source/AssetRipper.Export.UnityProjects/Scripts/ScriptHashing.cs": "1a6bc1bc9b08fddf5319ee977cd96035511ca75f"
+    }
+  },
+  "observations": [
+    "IExportCollection.Exportable is a collection-level file-writing flag, not a script-existence predicate.",
+    "Subsequent MonoScript collections are SingleRedirectExportCollection; return the exact existing pointer but Exportable=false.",
+    "CreateExportPointer separately selects decompile, reference-assembly skip, or saved assembly. A nonexportable row alone cannot select the actual branch or prove destination exists."
+  ],
+  "next_scope": "After source-auth diagnostic, examine exact source-authenticated pointer and same-export metadata candidate population, distinguishing .cs MonoImporter and .dll PluginImporter with signed fileID. Never admit from GUID or importer alone; require independent source class115 metadata and exact managed TypeDef, including assembly/provider provenance. No rerun of full export while existing diagnostic is active.",
+  "helper_blob": "8ab0b21ad4ddb4a47135b2124175fce0fa701935",
+  "test_blob": "11e67e83cbb612b49b5aecb37e8ce8118130ff97",
+  "planned_synthetic_tests": 10,
+  "actual_test_observed": false,
+  "actual_redirect_collection_type_verified": false,
+  "original_script_identity_verified": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

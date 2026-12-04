@@ -1,0 +1,36 @@
+name: GT G4 script redirect destination controls (SYNTHETIC ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-script-redirect-destination-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Verify pinned synthetic helper and upstream source receipt
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_nonfft_script_redirect_destination.py)" = 8ab0b21ad4ddb4a47135b2124175fce0fa701935
+          test "$(git hash-object tests/test_gt_nonfft_script_redirect_destination.py)" = 11e67e83cbb612b49b5aecb37e8ce8118130ff97
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/script-redirect-upstream-semantics-prepared.json)" = 272bfccc9b90d32c51aa918c29e9d61479c0ce07
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_nonfft_script_redirect_destination.py -v
+          echo GT_SCRIPT_REDIRECT_DESTINATION_SYNTHETIC_ONLY
