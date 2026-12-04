@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_MATERIAL_PROPERTY_GPU_PROBE",
+  "prior_actual_run": 47402205870,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/sampler-aniso-actual-47402205870.json",
+  "plan_blob": "8e2a0ecbb3a548ebf9e024e6f718fc2639f5d210",
+  "stage_blob": "20342b7be71efbc7ff35e19798dd2be5d8c428c8",
+  "editor_blob": "8fb4ba5543186326a568391aff3affe557052139",
+  "audit_blob": "e8bc22a0b162a47248391cbb3a141f8c9318d824",
+  "workflow_blob": "8fcff567439e4e78b8f8fc8cc1ed39683a8865e8",
+  "planned_source_shaders": 5,
+  "planned_source_materials": 24,
+  "planned_source_arrays": 9,
+  "planned_source_slots": 28,
+  "planned_draws": 168,
+  "planned_channels": 672,
+  "scope": "Recreate previously verified private original wrappers 401 exact/72 diagnostic projected routes, independently authenticate original material-to-shader and Texture2DArray pointer/property joins. Import exact source property name/dimension in Unity. Use 9 distinguishable authored float arrays with 2 slices. Bind all slots in new transient materials; check per-edge A/B/A named binding and unchanged other slots, draw via independent same-property-name probe shader, not original shader math, 6 draws per edge. Point and temporary disable anisotropy restored; no original texels exported, no production admission, no Android runtime parity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
