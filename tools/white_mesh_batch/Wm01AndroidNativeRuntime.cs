@@ -17,6 +17,8 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Item { public string label,raw_sha256;public int width,height,mips,format;public bool srgb;public Sampler source_sampler;public Level[] levels; }
  [Serializable] public class Slot { public string name,label;public bool is_null;public int[] uv_bits; }
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
+ [Serializable] public class BootInput { public string run_id; }
+ [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",run_id,input_sha256,unity_version,backend,failure_category;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
  [Serializable] public class Input { public string run_id,bundle_sha256;public Item[] items;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
@@ -49,6 +51,27 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      return result;
    }finally{coords.Release();output.Release();}
  }
+ static void BootOnly(string root){
+   var r=new BootReceipt{unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),
+      android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,compute_supported=SystemInfo.supportsComputeShaders,
+      bc1_supported=SystemInfo.SupportsTextureFormat(TextureFormat.DXT1),bc3_supported=SystemInfo.SupportsTextureFormat(TextureFormat.DXT5)};
+   string target=Path.Combine(root,"boot-receipt.json");Texture2D t=null;
+   try{
+     Need(!File.Exists(target)&&!File.Exists(target+".tmp")&&!File.Exists(Path.Combine(root,"input.json"))&&!File.Exists(Path.Combine(root,"bundle")));
+     var path=Path.Combine(root,"boot-input.json");Need(new FileInfo(path).Length<=1024);
+     var raw=File.ReadAllBytes(path);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<BootInput>(System.Text.Encoding.UTF8.GetString(raw));Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
+     Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
+     var compute=Resources.Load<ComputeShader>("Wm01ReadMip");Need(compute!=null);
+     t=new Texture2D(2,2,TextureFormat.RGBA32,false,true);
+     t.SetPixels32(new[]{new Color32(255,0,0,255),new Color32(0,255,0,255),new Color32(0,0,255,255),new Color32(255,255,255,255)});t.Apply(false,false);
+     var result=ReadMip(compute,t,new Level{level=0,width=2,height=2,points=new[]{new Point{x=0,y=0},new Point{x=1,y=0},new Point{x=0,y=1},new Point{x=1,y=1}}});
+     var expected=new float[]{1,0,0,1,0,1,0,1,0,0,1,1,1,1,1,1};r.readback_exact=result.SequenceEqual(expected);Need(r.readback_exact);
+     r.status="OBSERVED_BOOT_ONLY";
+   }catch(Exception e){r.failure_category=e.GetType().Name;}
+   finally{if(t!=null)Destroy(t);}
+   try{if(!File.Exists(target)&&!File.Exists(target+".tmp")){File.WriteAllText(target+".tmp",JsonUtility.ToJson(r));File.Move(target+".tmp",target);}}catch(Exception){}
+   Application.Quit(r.status=="OBSERVED_BOOT_ONLY"?0:2);
+ }
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Launch(){
    var go=new GameObject("WM01 private diagnostic");DontDestroyOnLoad(go);go.AddComponent<Wm01AndroidNativeRuntime>();
@@ -57,6 +80,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    // Wait only for a frame so the graphics device is initialized.
    yield return null;
    string root=Path.Combine(Application.persistentDataPath,"wm01-private");
+   if(File.Exists(Path.Combine(root,"boot-input.json"))){BootOnly(root);yield break;}
    string dest=Path.Combine(root,"receipt.json");var r=new Receipt{unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),
      android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,compute_supported=SystemInfo.supportsComputeShaders};
    AssetBundle pack=null;

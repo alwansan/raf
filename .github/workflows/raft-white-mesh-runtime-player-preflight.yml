@@ -1,0 +1,127 @@
+name: WHITE MESH authored Android Unity player x86_64 boot preflight
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-runtime-player-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-white-mesh-runtime-player-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  player:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_PLAYER_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+            tools/gt_top_engine_mip_import
+      - name: Stage only authored player and readback kernel
+        run: |
+          set -euo pipefail
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
+          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
+          printf '%s\n' '{"dependencies":{}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==3
+          PY
+      - name: Validate Android editor image and prepare private log wrapper before source acquisition
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/rank2-bundle-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/wm01-player-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-player-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm01-player-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm01-android-player:local "$RUNNER_TEMP/wm01-player-docker" > "$RUNNER_TEMP/rank2-bundle-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm01-android-player:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Build private authored Android x86_64 Unity player
+        id: player
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-player:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }}
+      - name: Verify actual player build and ABI boundary
+        if: always() && (steps.player.outcome == 'success' || steps.player.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          p=Path("wm01-runtime-project/ProbeResults");q=Path("wm01-runtime-private")
+          r=json.loads((p/"build-safe.json").read_text())
+          assert r["run_id"]==os.environ["GT_PLAYER_RUN_ID"]==(q/"editor-output-private").read_text().strip()
+          print("WM01_AUTHORED_PLAYER_BUILD "+json.dumps(r,sort_keys=True))
+          assert r["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and r["x86_64_enum"] and r["android_vulkan_only"] and r["linear"]
+          assert (q/"editor-exit-code").read_text().strip()=="0"
+          apk=p/"diagnostic.apk"
+          assert apk.stat().st_size==r["apk_bytes"] and hashlib.file_digest(apk.open("rb"),"sha256").hexdigest()==r["apk_sha256"]
+          PY
+          test '${{ steps.player.outcome }}' = success
+          docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
+      - name: Boot authored Unity player on actual x86_64 guest
+        run: bash tools/white_mesh_batch/wm01_runtime_boot.sh wm01-runtime-project/ProbeResults/diagnostic.apk wm01-runtime-private "$GT_PLAYER_RUN_ID"
+      - name: Publish only aggregate authored build and boot receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-authored-player-preflight-safe
+          path: |
+            wm01-runtime-project/ProbeResults/build-safe.json
+            wm01-runtime-private/boot-safe.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Remove private player and diagnostics
+        if: always()
+        run: |
+          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-player-docker"
+          docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
