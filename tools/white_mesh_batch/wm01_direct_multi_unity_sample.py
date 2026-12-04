@@ -61,19 +61,23 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     diagnostic_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history
     detail_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import history as repair_history,optimization_probe
-    repair_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_coordinate_probe import history as coordinate_history,probe
+    coordinate_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
     root=temp/"unity-sample";root.mkdir(mode=0o700)
-    programs=[];expected=[];rows=[]
+    programs=[];expected=[];rows=[];coordinate_rows=[]
     for j,t in select(tasks):
         q=compose.combined_pair((j,t),dirs,temp,root,pinned_varyings=True);rows.append(q)
         direct.need(pinned.exact_interstage(q) and q["vertex_io_locations_exact"] and q["fragment_io_locations_exact"] and q["vertex_resource_names_types_exact"] and q["fragment_resource_names_types_exact"],"multi_unity_sample_stage")
         folder=root/f"pair-{j:04d}"
-        programs.append(optimization_probe(program((folder/"combined.hlsl").read_text()),t[0]))
+        text=(folder/"combined.hlsl").read_text()
+        text,coordinate=probe(text,folder,t[0]);coordinate_rows.append(coordinate)
+        programs.append(program(text))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
+    out.update(multi_unity_coordinate_probe_rows=coordinate_rows,multi_unity_coordinate_probe_applied_passes=[x["ordinal"] for x in coordinate_rows if x["applied"]],multi_unity_coordinate_probe_measurement_complete=True)
+    direct.need(bool(out["multi_unity_coordinate_probe_applied_passes"]),"multi_unity_coordinate_no_exact_candidate")
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
@@ -83,7 +87,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_repair_probe_staged=True,multi_unity_repair_noopt_passes=[2,6])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_coordinate_probe_staged=True,multi_unity_repair_noopt_passes=[])
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants
@@ -165,7 +169,7 @@ def verify(a,out):
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1
             rows.append(dict(module_measurement_failed=True))
     counts={k:sum(x.get(k) is True for x in rows) for k in ("vertex_inputs_exact","vertex_outputs_exact","fragment_inputs_exact","fragment_outputs_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact","interstage_compatible")}
-    out.update(status=OBSERVED,multi_unity_sample_per_pass=rows,multi_unity_sample_counts=counts,multi_unity_sample_module_failures=dict(fail),multi_unity_sample_measurement_complete=True,multi_unity_repair_probe_full_bundle_built=True,multi_unity_repair_noopt_passes=[2,6],multi_unity_repair_production_authorized=False,private_bundle_bytes=len(bundle))
+    out.update(status=OBSERVED,multi_unity_sample_per_pass=rows,multi_unity_sample_counts=counts,multi_unity_sample_module_failures=dict(fail),multi_unity_sample_measurement_complete=True,multi_unity_repair_probe_full_bundle_built=True,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,private_bundle_bytes=len(bundle))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--stage-receipt",type=Path,required=True);p.add_argument("--decoder",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--run-id",required=True);a=p.parse_args()
