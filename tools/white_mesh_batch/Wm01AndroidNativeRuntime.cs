@@ -1,0 +1,111 @@
+// Runtime-only diagnostic; the input and bundle are private same-job files.
+// Never emit original identifiers, sample values or asset bytes to logcat.
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
+
+public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
+ [Serializable] public class Point { public int x,y; }
+ [Serializable] public class Level { public int level,width,height;public Point[] points; }
+ [Serializable] public class Sampler { public int filter_mode,aniso,mip_bias_bits,wrap_u,wrap_v,wrap_w; }
+ [Serializable] public class Item { public string label,raw_sha256;public int width,height,mips,format;public bool srgb;public Sampler source_sampler;public Level[] levels; }
+ [Serializable] public class Slot { public string name,label;public bool is_null;public int[] uv_bits; }
+ [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
+ [Serializable] public class Input { public string run_id,bundle_sha256;public Item[] items;public Mat[] materials; }
+ [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
+ [Serializable] public class TextureRow {
+   public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
+   public List<LevelRow> levels=new List<LevelRow>();
+ }
+ [Serializable] public class MatRow {public int ordinal,nonnull,declared_texture_slots,runtime_pointer_uv_exact;public bool shader_identity,keywords_exact;}
+ [Serializable] public class Receipt {
+   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category;
+   public bool android_player,linear,compute_supported,shader_supported;public int shader_passes,shader_properties;
+   public List<TextureRow> textures=new List<TextureRow>();public List<MatRow> materials=new List<MatRow>();
+ }
+ static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 runtime gate");}
+ static string Hash(byte[] data){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
+ static string HashFile(string p){using(var h=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
+ static int Bits(float x){return BitConverter.ToInt32(BitConverter.GetBytes(x),0);}
+ static bool SamplerExact(Texture2D t,Sampler s){return s!=null&&(int)t.filterMode==s.filter_mode&&t.anisoLevel==s.aniso&&Bits(t.mipMapBias)==s.mip_bias_bits&&(int)t.wrapModeU==s.wrap_u&&(int)t.wrapModeV==s.wrap_v&&(int)t.wrapModeW==s.wrap_w;}
+ static float[] ReadMip(ComputeShader s,Texture2D t,Level l){
+   Need(l.points!=null&&l.points.Length>0&&l.points.Length<=64);
+   var ps=l.points.Select(p=>new Vector2Int(p.x,p.y)).ToArray();
+   Need(ps.All(p=>p.x>=0&&p.y>=0&&p.x<l.width&&p.y<l.height));
+   var coords=new ComputeBuffer(ps.Length,8);var output=new ComputeBuffer(ps.Length,16);
+   try{
+     coords.SetData(ps);output.SetData(Enumerable.Repeat(new Vector4(-10,-10,-10,-10),ps.Length).ToArray());
+     int k=s.FindKernel("ReadMip");s.SetTexture(k,"_Input",t);s.SetBuffer(k,"_Points",coords);s.SetBuffer(k,"_Output",output);
+     s.SetInt("_Level",l.level);s.SetInt("_Count",ps.Length);s.Dispatch(k,(ps.Length+63)/64,1,1);
+     var v=new Vector4[ps.Length];output.GetData(v);var result=new float[v.Length*4];
+     for(int i=0;i<v.Length;i++){result[i*4]=v[i].x;result[i*4+1]=v[i].y;result[i*4+2]=v[i].z;result[i*4+3]=v[i].w;}
+     Need(result.All(x=>!Single.IsNaN(x)&&!Single.IsInfinity(x)&&x>=0&&x<=1.0001f));
+     return result;
+   }finally{coords.Release();output.Release();}
+ }
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+ static void Launch(){
+   var go=new GameObject("WM01 private diagnostic");DontDestroyOnLoad(go);go.AddComponent<Wm01AndroidNativeRuntime>();
+ }
+ IEnumerator Start(){
+   // Wait only for a frame so the graphics device is initialized.
+   yield return null;
+   string root=Path.Combine(Application.persistentDataPath,"wm01-private");
+   string dest=Path.Combine(root,"receipt.json");var r=new Receipt{unity_version=Application.unityVersion,backend=SystemInfo.graphicsDeviceType.ToString(),
+     android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,compute_supported=SystemInfo.supportsComputeShaders};
+   AssetBundle pack=null;
+   try{
+     Need(Directory.Exists(root)&&!File.Exists(dest)&&!File.Exists(dest+".tmp"));
+     r.phase="input";var inputPath=Path.Combine(root,"input.json");var bundlePath=Path.Combine(root,"bundle");
+     var info=new FileInfo(inputPath);Need(info.Exists&&info.Length>0&&info.Length<=2*1024*1024);
+     var raw=File.ReadAllBytes(inputPath);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<Input>(System.Text.Encoding.UTF8.GetString(raw));
+     Need(c!=null&&!String.IsNullOrEmpty(c.run_id)&&c.items.Length==12&&c.materials.Length==5&&c.items.Select(x=>x.label).Distinct().Count()==12);r.run_id=c.run_id;
+     var bi=new FileInfo(bundlePath);Need(bi.Exists&&bi.Length>0&&bi.Length<=512L*1024*1024);
+     r.bundle_sha256=HashFile(bundlePath);Need(r.bundle_sha256==c.bundle_sha256);
+     r.phase="environment";Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
+     r.phase="bundle_load";pack=AssetBundle.LoadFromFile(bundlePath);Need(pack!=null);
+     var sh=pack.LoadAsset<Shader>("wm01_shader");Need(sh!=null);
+     r.shader_supported=sh.isSupported;r.shader_passes=sh.passCount;r.shader_properties=sh.GetPropertyCount();
+     Need(r.shader_supported&&r.shader_passes==4&&r.shader_properties==16);
+     var compute=Resources.Load<ComputeShader>("Wm01ReadMip");Need(compute!=null);
+     var byLabel=new Dictionary<string,Texture2D>();
+     r.phase="native_texture";
+     for(int i=0;i<c.items.Length;i++){
+       var x=c.items[i];Need(x.format==10||x.format==12);var t=pack.LoadAsset<Texture2D>("wm01_native"+i);Need(t!=null&&!byLabel.ContainsValue(t));byLabel.Add(x.label,t);
+       var row=new TextureRow{label=x.label,width=t.width,height=t.height,mips=t.mipmapCount,format=(int)t.format,srgb=GraphicsFormatUtility.IsSRGBFormat(t.graphicsFormat),
+         readable=t.isReadable,device_format_supported=SystemInfo.SupportsTextureFormat((TextureFormat)x.format),sampler_exact=SamplerExact(t,x.source_sampler)};
+       r.textures.Add(row);
+       Need(row.device_format_supported&&row.readable&&row.width==x.width&&row.height==x.height&&row.mips==x.mips&&row.format==x.format&&row.srgb==x.srgb&&row.sampler_exact);
+       row.raw_sha256=Hash(t.GetRawTextureData<byte>().ToArray());Need(row.raw_sha256==x.raw_sha256&&x.levels.Length==x.mips);
+       foreach(var l in x.levels)row.levels.Add(new LevelRow{level=l.level,width=l.width,height=l.height,samples=ReadMip(compute,t,l)});
+     }
+     r.phase="materials";
+     var seen=new HashSet<Material>();
+     for(int i=0;i<c.materials.Length;i++){
+       var spec=c.materials[i];var m=pack.LoadAsset<Material>("wm01_material"+i);Need(m!=null&&seen.Add(m));
+       var row=new MatRow{ordinal=i,shader_identity=m.shader==sh,keywords_exact=m.shaderKeywords.OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(spec.saved_keywords)};
+       r.materials.Add(row);Need(row.shader_identity&&row.keywords_exact);
+       foreach(var slot in spec.slots){
+         if(slot.is_null)continue; // Runtime defaults are not proof of saved null PPtr.
+         row.nonnull++;int p=sh.FindPropertyIndex(slot.name);
+         Need(p>=0&&sh.GetPropertyType(p)==ShaderPropertyType.Texture);row.declared_texture_slots++;
+         var scale=m.GetTextureScale(slot.name);var offset=m.GetTextureOffset(slot.name);
+         Need(slot.uv_bits.Length==4&&m.GetTexture(slot.name)==byLabel[slot.label]&&Bits(scale.x)==slot.uv_bits[0]&&Bits(scale.y)==slot.uv_bits[1]&&Bits(offset.x)==slot.uv_bits[2]&&Bits(offset.y)==slot.uv_bits[3]);
+         row.runtime_pointer_uv_exact++;
+       }
+     }
+     Need(r.textures.Count==12&&r.materials.Count==5&&r.materials.Sum(x=>x.runtime_pointer_uv_exact)==29);
+     r.phase="complete";r.status="OBSERVED";
+   }catch(Exception e){r.failure_category=e.GetType().Name;}
+   finally{if(pack!=null)pack.Unload(true);}
+   try{if(Directory.Exists(root)&&!File.Exists(dest)&&!File.Exists(dest+".tmp")){File.WriteAllText(dest+".tmp",JsonUtility.ToJson(r));File.Move(dest+".tmp",dest);}}
+   catch(Exception){}
+   Application.Quit(r.status=="OBSERVED"?0:2);
+ }
+}
