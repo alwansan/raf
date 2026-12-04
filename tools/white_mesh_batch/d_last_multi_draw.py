@@ -15,10 +15,14 @@ d=prior.d;old=d.old;bundle=d.bundle;graph=d.graph;probe=d.probe;need=d.need
 PRE="PREPARED_WM01_D_LAST_MULTI_DRAW"
 PASS="OBSERVED_WM01_D_LAST_MULTI_DRAW"
 HISTORY=Path("clients/WHITE_MESH/actual-47249686160.json")
-SAFE=set(prior.SAFE)|set(vis.SAFE)|set(engine.SAFE)|{"last_visibility_history","last_draw_engine_key","last_draw_stage_scope","last_draw_mesh","last_draw_material","last_draw_texture","last_draw_runtime_dependencies","last_draw_visible_delta","last_draw_rollback","last_draw_phase"}
+SAFE=set(prior.SAFE)|set(vis.SAFE)|set(engine.SAFE)|{"last_engine_database_history","last_visibility_history","last_draw_engine_key","last_draw_stage_scope","last_draw_mesh","last_draw_material","last_draw_texture","last_draw_runtime_dependencies","last_draw_visible_delta","last_draw_rollback","last_draw_phase"}
 
 def history():
     vis.history();engine.engine_history()
+    e=old.load(Path("clients/WHITE_MESH/actual-47253455354.json"));s=e["shader"]
+    need(e["run"]==47253455354 and e["job"]==144774745396 and e["head"]=="4c2fa048447b5d5d8be3d0860e2cf13d94034a6a" and e["conclusion"]=="success"
+         and s["status"]=="OBSERVED_WM01_D_MULTI_ENGINE_DATABASE_IDENTITY" and s["engine_database_exact_records"]==196 and s["engine_database_pins_verified"] and s["exact_engine_database_key_and_pointer_count"]==s["exact_source_material_shader_trace_count"]==2
+         and s["original_source_export_inventory_exact"] and s["unrelated_shader_executable_verified"] is False and all(x["trace_observation"]=="exact_engine_redirect_trace" and x["engine_database_identity"]=="exact_engine_database_key_and_pointer" and x["source_object_authenticated"] for x in s["unrelated_shader_observations"]),"last_engine_database_history")
     h=old.load(HISTORY);r=h["verify"];s=h["stage"]
     need(h["run"]==47249686160 and h["job"]==144761926034 and h["head"]=="292c4acc1cab9c2a6c91641db6e92850e8af0842" and h["conclusion"]=="success" and r["status"]==vis.PASS and r["actual_capture_count"]==72
          and r["new_chromatic_increases"]==1 and r["source_lod_target_level"]==1 and not r["native_lod_forced"] and r["source_group_and_quality_unchanged"] and r["original_asset_bytes_exact_after"] and r["visible_views"]==r["color_recovery_views"]==4
@@ -36,7 +40,7 @@ def engine_spec(table,src,k,mk,original,link,w):
 def stage(a,out):
     history();r=old.load(a.D_receipt);p=old.load(a.plan_private/"d-plan.json");st=old.load(a.bundle_private/"wm01-D-stage.json");c=old.load(a.bundle_private/"wm01-stage.json")
     raw=(a.bundle_private/"candidate.shader").read_bytes()
-    need(r["status"]==d.CHECKED and r["D_all_texture_top_semantics_exact"] and r["D_full_asset_and_fanout_rollback_exact"] and p["run_id"]==st["run_id"]==c["run_id"]==a.run_id and st["report_sha"]==bundle.digest(bundle.packed(r)) and st["shader_sha"]==p["candidate_sha"]==c["shader_sha"]==bundle.digest(raw),"D_draw_source_commitment")
+    need(r["status"]==d.CHECKED and r["D_same_shader_material_texture_slot_census"]=={"extra_export_slots":0,"null_exact":16,"source_pointer_uv_typed":29} and r["D_all_texture_top_semantics_exact"] and r["D_full_asset_and_fanout_rollback_exact"] and p["run_id"]==st["run_id"]==c["run_id"]==a.run_id and st["report_sha"]==bundle.digest(bundle.packed(r)) and st["shader_sha"]==p["candidate_sha"]==c["shader_sha"]==bundle.digest(raw),"D_draw_source_commitment")
     table=engine.exact_table(old.load(a.engine_db),old.load(a.engine_reader));need(sum(map(len,table.values()))==196,"last_draw_engine_key")
     src=d.candidate.Frozen(a);inv=d.large.stage_inventory(a,src);before=d.batch.inventory.inventory(a.project)
     need(inv==dict(p["before"],**p["additions"]),"D_source_inventory")
@@ -102,6 +106,7 @@ def stage(a,out):
             slots.append(s)
         nn=sum(not z["is_null"] for z in slots);materials.append(dict(material=blob(path,mk,"Material%d"%i,".mat"),target=i==slot,saved_keywords=saved,slots=slots,nonnull_slots=nn,**extra))
     need(len(materials)==3 and sum(x["nonnull_slots"] for x in materials if not x["target"])==5 and counts["null"]+counts["nonnull"]==27,"last_draw_material")
+    out.update(phase="last_draw_lod",saved_slots=27,nonnull_slots=counts["nonnull"],null_slots=counts["null"])
     spec.update(materials=materials,textures=list(textures.values()),nonnull_slots=counts["nonnull"]);(priv/"scene.json").write_bytes(bundle.packed(spec));(priv/"candidate.shader").write_bytes(raw)
     lod=vis.contract(a,q,src,t,priv)
     (a.private/"cases.json").write_bytes(bundle.packed(dict(run_id=a.run_id,folders=["multi"],D_report_sha=st["report_sha"])))

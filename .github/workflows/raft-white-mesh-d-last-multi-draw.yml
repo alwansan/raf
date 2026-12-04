@@ -1,6 +1,10 @@
 name: WHITE MESH WM01 D last original multi-material draw
 on:
   workflow_dispatch:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-d-last-multi-draw.yml
 permissions:
   contents: read
 concurrency:
