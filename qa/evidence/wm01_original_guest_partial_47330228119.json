@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Independent lab reconciliation of official aggregate log, producer safe receipt and artifact metadata; ZIP unopened; no raw original payload",
+  "run": 47330228119,
+  "job": 145031709700,
+  "head": "128a5afa2b8980793deb1acface0b7d89c48296c",
+  "producer_receipt_blob": "d9ceccfd8701eb7fe6a6e1c5953ebc1db8e7994e",
+  "artifact": {
+    "id": 15841083962,
+    "bytes": 19099,
+    "digest": "sha256:c17313b657120e674f805e98b232cdebb86465ed96c8bdebafd4f681d7172563"
+  },
+  "checks": {
+    "official_unique_marker": true,
+    "receipt_matches_official": true,
+    "job_failed_at_guest": true,
+    "artifact_head_digest_match": true,
+    "partial_only": true,
+    "environment": true,
+    "texture_rows": true,
+    "calibration": true,
+    "material_rows": true,
+    "mesh_identity": true,
+    "mesh_success": true,
+    "mesh_failure": true,
+    "cleanup_and_process_boundary": true
+  },
+  "texture": {
+    "rows": 12,
+    "mips": 134,
+    "points": 6524,
+    "mismatch_channels": 0,
+    "calibration_points": 170
+  },
+  "materials": {
+    "rows": 5,
+    "edges": 29
+  },
+  "mesh": {
+    "observed": 4,
+    "complete": 2,
+    "failed_ordinals": [
+      2,
+      4
+    ],
+    "phase": "vertex_read",
+    "category": "InvalidOperationException",
+    "index_not_established": [
+      2,
+      4
+    ]
+  },
+  "boundary": {
+    "joint_admitted": false,
+    "draw_verified": false,
+    "clean_shutdown_established": false,
+    "game_runtime": false,
+    "native_arm64": false,
+    "XAPK": false
+  },
+  "gt_status": [
+    {
+      "id": 145053285069,
+      "status": "in_progress",
+      "conclusion": null,
+      "passed": 22,
+      "active": [
+        "Post Immutable full Raft graphics ZIP2 checkout, never Git LFS"
+      ],
+      "failed": []
+    }
+  ],
+  "recommendation": "Independent bounded vertex allocation/extent/request/wait/copy diagnostic and index read even after vertex failure. Do not weaken exact byte or extent gates. Preserve native partial evidence; no duplicate heavy original run before source-free preflight."
+}
