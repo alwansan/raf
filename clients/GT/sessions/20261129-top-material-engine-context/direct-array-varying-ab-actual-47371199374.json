@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_COMBINED_ORIGINAL_VARYING_AB",
+  "actual_run": 47371199374,
+  "actual_job": 145174238253,
+  "actual_head": "45b16021a69b816135451aa327515513a8e09b7a",
+  "artifact_id": 15860321973,
+  "conclusion": "success",
+  "source_free_controls_passed": 83,
+  "new_controls_passed": 9,
+  "observed": {
+    "XAPK": false,
+    "all_combined_pinned_pairs_exact": false,
+    "assetripper_used": false,
+    "authored_pin_calibration": true,
+    "device": false,
+    "legacy_reproduced": {
+      "legacy_type_location_pass": 159,
+      "legacy_type_location_unproven": 242
+    },
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "pinned_location_counts": {
+      "fragment_inputs": 1315,
+      "unidentified_fragment_inputs": 1315,
+      "unidentified_vertex_outputs": 2505,
+      "vertex_outputs": 2505
+    },
+    "pinned_location_states": {
+      "member_identity_or_location_unproven": 401
+    },
+    "private_cleanup": true,
+    "private_program_prerequisites_regenerated": 450,
+    "production": false,
+    "same_export_rejoin": false,
+    "semantic_only_counts": {
+      "fragment_inputs": 1315,
+      "unidentified_fragment_inputs": 1315,
+      "unidentified_vertex_outputs": 2505,
+      "vertex_outputs": 2505
+    },
+    "semantic_only_iomap_counts": {
+      "fragment_inputs": 1315,
+      "unidentified_fragment_inputs": 1315,
+      "unidentified_vertex_outputs": 2505,
+      "vertex_outputs": 2505
+    },
+    "semantic_only_iomap_states": {
+      "member_identity_or_location_unproven": 401
+    },
+    "semantic_only_states": {
+      "member_identity_or_location_unproven": 401
+    },
+    "semantic_to_pinned_partition": {
+      "member_identity_or_location_unproven__member_identity_or_location_unproven": 401
+    },
+    "shader_pinned_states": {
+      "combined_pinned_locations_unproven": 5
+    },
+    "shaderlab_installed": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_COMBINED_ORIGINAL_VARYING_AB",
+    "unity": false,
+    "unity_varying_support_verified": false,
+    "weighted_array_slot_pinned_states": {
+      "combined_pinned_locations_unproven": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
