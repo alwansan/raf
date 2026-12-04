@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_GENERATED_ORIGINAL_SCENE_CONSUMPTION_GAP",
+  "base_head": "c779593766b8417974c1455639ef07838a448a46",
+  "prior_actual_run": 47263315591,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-read-phases-actual-47263315591.json",
+  "workflow": ".github/workflows/raft-gt-full-generated-scene-consumption-gap.yml",
+  "workflow_blob": "ba25ec05ef4ec9e7292b473001119d0149b11970",
+  "planned_repo_pins": 96,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 161,
+  "scope": "Replay exact original managed and scene joins. Observe actual native and bounded byte counts; histograms of raw/header/consumed/remaining size, header and generated prefix roundtrip/target diagnostics, zero-tail count, embedded layout availability. Compare exact private custom field order/sets to genuine scene YAML and alternate AssetsTools schema with fixed diagnostic normalization. No raw values, names, offsets, guesses, admission based on prefix, file writes or runtime claims. All nine full roundtrips remain unadmitted.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
