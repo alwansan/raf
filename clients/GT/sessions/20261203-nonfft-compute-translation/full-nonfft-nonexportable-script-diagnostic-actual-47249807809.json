@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NONEXPORTABLE_SCRIPT_SOURCE_DIAGNOSTIC",
+  "actual_run": 47249807809,
+  "actual_job": 144762344879,
+  "actual_head": "aa63c4a9d54597c23bd20a65afa77a545284782a",
+  "plan_run": 47249807701,
+  "runner_run": 47249807842,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 61,
+  "control_invocations_passed": 85,
+  "original_files_verified": 134,
+  "original_bytes_verified": 7532909297,
+  "observed": {
+    "XAPK": false,
+    "consumer_scenes": 3,
+    "declared_managed_field_type_verified": false,
+    "device": false,
+    "diagnostic_distinct_exact_script_metadata": 1,
+    "diagnostic_only": true,
+    "diagnostic_original_monoscript_bytes_authenticated": true,
+    "diagnostic_original_monoscript_metadata_rows": 9,
+    "diagnostic_source_auth_categories": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+    ],
+    "diagnostic_source_providers_rehashed": 1,
+    "dispatch_executed": false,
+    "distinct_diagnostic_sources": 1,
+    "distinct_exact_script_sources": 0,
+    "distinct_script_pointers": 1,
+    "field_shape_counts": [
+      9,
+      0,
+      0
+    ],
+    "full_dependency_closure": false,
+    "full_export_editor_import_verified": false,
+    "full_export_unchanged": true,
+    "nonexportable_detail_counts": [
+      0,
+      0,
+      9
+    ],
+    "original_monoscript_bytes_authenticated": false,
+    "original_resource_bindings_verified": false,
+    "original_runtime_indices_verified": false,
+    "original_script_identity_verified": false,
+    "production": false,
+    "project_files": 41177,
+    "reference_rows": 9,
+    "scene_files_examined": 40,
+    "script_trace_categories": [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    "script_trace_rows": 3844,
+    "source_rehash_verified": true,
+    "status": "COMPLETE_NONEXPORTABLE_SCRIPT_SOURCE_DIAGNOSTIC",
+    "unity": false
+  },
+  "artifact_id": 15800400624,
+  "independent_verifier_passed": true,
+  "private_cleanup_commands_succeeded": true,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

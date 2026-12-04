@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SYNTHETIC_SCRIPT_REDIRECT_DESTINATION_CONTROLS",
+  "actual_run": 47250852697,
+  "actual_job": 144765881505,
+  "actual_head": "a433a061a7debdb594a75c892233a785b87daacb",
+  "plan_run": 47250852564,
+  "runner_run": 47250852685,
+  "conclusions": {
+    "actual": "success",
+    "plan": "success",
+    "runner": "success"
+  },
+  "pins_verified": 5,
+  "control_invocations_passed": 10,
+  "synthetic_only": true,
+  "original_data_tested": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

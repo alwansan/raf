@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_SCRIPT_REDIRECT_DESTINATION_AND_MANAGED_DECLARATION_CENSUS",
+  "base_head": "a433a061a7debdb594a75c892233a785b87daacb",
+  "prior_source_run": 47249807809,
+  "prior_controls_run": 47250852697,
+  "workflow": ".github/workflows/raft-gt-full-script-redirect-managed-census.yml",
+  "workflow_blob": "4a018a90ea045acc076ce2ef51d04fa66c8963b5",
+  "planned_unique_repo_pins": 69,
+  "planned_upstream_pins": 5,
+  "planned_test_invocations": 102,
+  "scope": "One fresh full authenticated export; replay nine unique original class115 source matches, scan all Assets meta candidates against same export pointer, classify source-script vs managed DLL candidates; verify staged original assembly using ZIP2 manifest and exact CLR assembly/namespace/class, exact direct field name and class TypeRef signature candidate. No inferred inherited fields, resolved engine assembly closure or runtime binding. Aggregate only.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
