@@ -95,6 +95,94 @@ def classify(log):
         package_error_observed=any(x in lower for x in ("error resolving packages","failed to resolve packages","an error occurred while resolving packages")),
         license_error_observed=any(x in lower for x in ("no valid unity editor license","license activation failed","failed to activate license")),
         compilation_failed_observed=any(x in lower for x in ("scripts have compiler errors","compilation failed","compilation errors")))
+
+# CS0246 is a simple-name clue, not a resolved reference. Keep all names private.
+CS0246=re.compile(r"\berror\s+CS0246:\s*The type or namespace name ['\u2018]([A-Za-z_][A-Za-z0-9_]{0,255})['\u2019] could not be found\b",re.I)
+def missing_symbols(log):
+    lines=[l for l in log.splitlines() if re.search(r"\berror\s+CS0246\b",l,re.I)]
+    need(len(lines)<=100000,"compiler_line_bound")
+    names=set();unparsed=0
+    for line in lines:
+        match=CS0246.search(line)
+        if match:names.add(match.group(1))
+        else:unparsed+=1
+    need(len(names)<=10000,"compiler_symbol_bound")
+    return names,len(lines),unparsed
+
+def original_metadata_pins(managed,records):
+    paths=sorted(managed.glob("*.dll"))
+    need(len(paths)==151,"diagnostic_provider_population")
+    result={};total=0
+    for p in paths:
+        safe(p);key="Raft_Data/Managed/"+p.name
+        need(key in records and p.is_file(),"diagnostic_provider_manifest")
+        _,size,sha=records[key];total+=size
+        need(0<size<=128*1024*1024 and total<=512*1024*1024 and fingerprint(p)==(size,sha),"diagnostic_provider_digest")
+        result[p.name]=[size,sha]
+    return result
+
+def symbol_categories(names,exact,other,target,inputs,staged):
+    # 0 none; 1 unique target path present; 2 target path not established;
+    # 3 staged DLL; 4 external provider; 5 outside closure; 6 multiple
+    # exact TypeDefs; 7 generic/namespace-only clues; 8 exact + other clues.
+    counts=[0]*9
+    for name in names:
+        hits=exact.get(name,[])
+        if not hits:
+            counts[7 if other.get(name,False) else 0]+=1
+        elif len(hits)!=1:
+            counts[6]+=1
+        elif other.get(name,False):
+            counts[8]+=1
+        else:
+            asm,ns,cls=hits[0]
+            if asm==target:
+                path=expected_path((asm,ns,cls))
+                counts[1 if path and path in inputs else 2]+=1
+            elif asm in staged:counts[3]+=1
+            elif provided(asm):counts[4]+=1
+            else:counts[5]+=1
+    return counts
+
+def missing_type_diagnosis(log,managed,s):
+    import dnfile
+    names,line_count,unparsed=missing_symbols(log)
+    exact={};other={};readable=0;unreadable=0;checked=0
+    if names:
+        pins=s["diagnostic_managed_pins"]
+        paths=sorted(managed.glob("*.dll"))
+        need(len(pins)==151 and set(pins)=={p.name for p in paths},"diagnostic_provider_population")
+        for p in paths:
+            safe(p);pin=tuple(pins[p.name]);need(fingerprint(p)==pin,"diagnostic_provider_digest")
+            checked+=1;pe=None
+            try:
+                with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                    pe=dnfile.dnPE(str(p))
+                    t=pe.net.mdtables if pe.net else None
+                    need(t is not None and t.Assembly is not None and len(t.Assembly.rows)==1 and str(t.Assembly.rows[0].Name)==p.stem,"diagnostic_assembly")
+                    rows=t.TypeDef.rows if t.TypeDef else []
+                    need(0<len(rows)<=50000,"diagnostic_typedef_bound")
+                    local=[];clues=set()
+                    for r in rows:
+                        cls=str(r.TypeName);ns=str(r.TypeNamespace or "")
+                        if cls in names:local.append((cls,(p.stem,ns,cls)))
+                        if "\x60" in cls and cls.split("\x60",1)[0] in names:clues.add(cls.split("\x60",1)[0])
+                        clues.update(set(ns.split("."))&names)
+                    for n,value in local:exact.setdefault(n,[]).append(value)
+                    for n in clues:other[n]=True
+                    readable+=1
+            except Exception:
+                unreadable+=1
+            finally:
+                if pe is not None:pe.close()
+                need(fingerprint(p)==pin,"diagnostic_provider_digest")
+    cats=symbol_categories(names,exact,other,s["target_assembly"],s["inputs"],set(s["managed_pins"])-{s["target_assembly"]})
+    need(sum(cats)==len(names) and readable+unreadable==checked,"diagnostic_partition")
+    return dict(cs0246_log_lines=line_count,cs0246_unparsed_lines=unparsed,cs0246_distinct_simple_names=len(names),
+        cs0246_candidate_categories=cats,cs0246_original_providers_rehashed=checked,
+        cs0246_metadata_readable_providers=readable,cs0246_metadata_unreadable_providers=unreadable,
+        cs0246_simple_name_candidates_only=True,cs0246_full_provider_census=checked==readable==151)
+
 def prepare(project,before,source,records,rows,metadata,stage,private,run,probe):
     need(RUN.fullmatch(run) and not stage.exists() and not private.exists(),"stage_scope")
     for p in (project,source,stage,private,probe):safe(p)
@@ -108,6 +196,7 @@ def prepare(project,before,source,records,rows,metadata,stage,private,run,probe)
     names=[r["field"] for r in rows];need(all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,255}",n) for n in names),"field_names")
     with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
         pins,external=dependency_plan(target,source/"Managed",records)
+        diagnostic_pins=original_metadata_pins(source/"Managed",records)
     private.mkdir(mode=0o700);stage.mkdir(mode=0o700)
     (stage/"Assets/Editor").mkdir(parents=True);(stage/"Packages").mkdir();(stage/"ProjectSettings").mkdir()
     inputs={};csharp=[]
@@ -148,6 +237,7 @@ def prepare(project,before,source,records,rows,metadata,stage,private,run,probe)
     write_json(private/"query.json",query)
     state=dict(run=run,export_digest=digest(before),export_files=len(before[0]),inputs=inputs,
                managed_pins={k:list(v) for k,v in pins.items()},query_pin=list(fingerprint(private/"query.json")),
+               diagnostic_managed_pins=diagnostic_pins,target_assembly=target,
                source_files=len(csharp),source_metas=sum(n.endswith(".cs.meta") for n in inputs),
                dependency_dlls=len(pins)-1,external_dependencies=len(external),
                projection_asmdef=target not in PREDEFINED,target_rel=rel)
@@ -184,6 +274,7 @@ def verify(source,project,stage,private,run,outcome,output):
             safe(p);need(p.stat().st_size<=64*1024*1024,"editor_log_bound")
             log+=p.read_text(errors="replace")
     diagnosis=classify(log)
+    diagnosis.update(missing_type_diagnosis(log,source/"Managed",s))
     exact=bool(outcome=="success" and guard_ok and r is not None and r["phase"]=="complete" and
                all(r[k] for k in FLAGS) and all(r[k]==9 for k in COUNTS) and code_drift==0)
     result=dict(status="PASS_ORIGINAL_SCRIPT_EDITOR_IDENTITY" if exact else "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",

@@ -1,6 +1,6 @@
 import tempfile,unittest
 from pathlib import Path
-from scripts.gt_original_script_editor_projection import assembly_name,assembly_root,dependency_plan,classify,copy_exact
+from scripts.gt_original_script_editor_projection import assembly_name,assembly_root,dependency_plan,classify,copy_exact,missing_symbols,symbol_categories
 from scripts.gt_zip2_payloads import fingerprint
 class Controls(unittest.TestCase):
     def test_assembly(self):
@@ -35,3 +35,17 @@ class Controls(unittest.TestCase):
         r=classify("private/file.cs(1,2): error CS0246: private type\nerror CS9999\nFailed to resolve packages")
         self.assertEqual(r["compiler_error_categories"][0],1);self.assertEqual(r["other_compiler_code_count"],1);self.assertTrue(r["package_error_observed"]);self.assertNotIn("private",str(r))
     def test_empty_log(self):self.assertFalse(classify("")["compiler_error_observed"])
+
+    def test_cs0246_private_unique_and_unparsed(self):
+        log="private.cs(1,2): error CS0246: The type or namespace name 'SecretType' could not be found (are you missing a using directive or an assembly reference?)\n"
+        names,total,unparsed=missing_symbols(log+log+"error CS0246: unknown\nerror CS0234: ignored")
+        self.assertEqual((names,total,unparsed),({"SecretType"},3,1))
+    def test_cs0246_ambiguous_partition(self):
+        names=set("A B C D E F G H I".split())
+        exact={"B":[("Target","Ns","B")],"C":[("Target","Ns","C")],
+               "D":[("Plugin","Ns","D")],"E":[("UnityEngine.CoreModule","UnityEngine","E")],
+               "F":[("Outside","Ns","F")],"G":[("Plugin","Ns","G"),("Other","Ns","G")],
+               "I":[("Plugin","Ns","I")]}
+        self.assertEqual(symbol_categories(names,exact,{"H":True,"I":True},"Target",{"Assets/Scripts/Target/Ns/B.cs":True},{"Plugin"}),[1]*9)
+    def test_cs0246_case_sensitive_candidates(self):
+        self.assertEqual(symbol_categories({"Foo"},{"foo":[("Plugin","","foo")]},{},"Target",{},{"Plugin"}),[1,0,0,0,0,0,0,0,0])

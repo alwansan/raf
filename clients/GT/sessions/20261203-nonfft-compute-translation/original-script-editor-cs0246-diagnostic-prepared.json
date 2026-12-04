@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_SCRIPT_EDITOR_CS0246_CANDIDATE_DIAGNOSIS",
+  "base_head": "03d80af47f69c65049a60b552c5d0788df8375ea",
+  "prior_actual": 47269824571,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-identity-actual-47269824571.json",
+  "synthetic_transition_actual": 47270764112,
+  "workflow": ".github/workflows/raft-gt-full-original-script-editor.yml",
+  "workflow_blob": "02fdd56385b0d27e1b999c82887209b0e9534fc1",
+  "blobs": {
+    "scripts/gt_original_script_editor_projection.py": "09130159f32e4c5fe533479a6ceceb9d1a5d3cd9",
+    "tests/test_gt_original_script_editor_projection.py": "e9d72024cb5108575a260d714c4011c8d8bddb32",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-identity-actual-47269824571.json": "0be98095890138987119d79b0f131abc584d02de",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-transition-controls-actual-47270764112.json": "4919a8dceeb8ca25629a8eabe753161f011812ec"
+  },
+  "planned_new_controls": 3,
+  "planned_repo_pins": 109,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 182,
+  "scope": "Fresh actual original source named pointer proof and unmodified script compilation. On CS0246 parse only bounded conventional simple names privately; rehash 151 same-instance manifest-pinned managed DLLs before and after metadata read; partition exact TypeDef simple-name candidates versus generic or namespace clues; distinguish target export file presence, staged DLL, externally supplied provider, outside closure, ambiguity, and unparsed. Census reports incomplete provider metadata separately. Candidate matches never prove CLR resolution or an actual fix. Publish only aggregate counts, keep original code/meta unchanged and scrub private data. No synthetic substitute or runtime/scene/device/XAPK claim.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -270,8 +270,10 @@ jobs:
           test "$(git hash-object scripts/gt_full_nonfft_generated_scene_assets_tools_full_audit.py)" = 241ef1a035a4fb2c0999811ad7b5864b4e80760f
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-consumption-gap-actual-47264682859.json)" = 3c8de284a7ae5faa03d92a540e9db7577a2448ca
           python3 -m unittest discover -s tests -p test_gt_nonfft_generated_scene_assets_tools_full.py -v
-          test "$(git hash-object scripts/gt_original_script_editor_projection.py)" = fcb0d9938f4c19e9658397490c8b02bfc77bd429
-          test "$(git hash-object tests/test_gt_original_script_editor_projection.py)" = 8e0d44572993768052aa1e27b0bb6c08bb32e50a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-identity-actual-47269824571.json)" = 0be98095890138987119d79b0f131abc584d02de
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-transition-controls-actual-47270764112.json)" = 4919a8dceeb8ca25629a8eabe753161f011812ec
+          test "$(git hash-object scripts/gt_original_script_editor_projection.py)" = 09130159f32e4c5fe533479a6ceceb9d1a5d3cd9
+          test "$(git hash-object tests/test_gt_original_script_editor_projection.py)" = e9d72024cb5108575a260d714c4011c8d8bddb32
           test "$(git hash-object scripts/gt_full_nonfft_original_script_editor_audit.py)" = b2bb693d007c7c2900e741ce6aa18b7924e5ef59
           test "$(git hash-object tools/gt_nonfft_original_script_editor/private-editor.sh)" = 6caacb29709f76c4f27b3eef4bd75e76e2dd8705
           test "$(git hash-object tools/gt_nonfft_original_script_editor/OriginalScriptIdentityValidation.cs)" = 27459d9cc6ae03a035d3d91088db1f11f25684fa
@@ -638,6 +640,15 @@ jobs:
               assert all(r["editor_flags"]) and r["editor_counts"]==[9]*4 and r["projected_code_drift_files"]==0
           assert r["projected_editor_only"] is True
           assert not any(r[k] for k in ("full_export_editor_import_verified","scene_loaded","dispatch_executed","original_runtime_binding_verified","production","device","XAPK"))
+          c=r["cs0246_candidate_categories"]
+          assert len(c)==9 and all(type(x) is int and x>=0 for x in c)
+          assert sum(c)==r["cs0246_distinct_simple_names"]
+          assert 0<=r["cs0246_unparsed_lines"]<=r["cs0246_log_lines"]<=100000
+          assert r["cs0246_distinct_simple_names"]<=r["cs0246_log_lines"]-r["cs0246_unparsed_lines"]
+          assert r["cs0246_original_providers_rehashed"]==(151 if sum(c)>0 else 0)
+          assert r["cs0246_metadata_readable_providers"]+r["cs0246_metadata_unreadable_providers"]==r["cs0246_original_providers_rehashed"]
+          assert r["cs0246_full_provider_census"] is (r["cs0246_metadata_readable_providers"]==151)
+          assert r["cs0246_simple_name_candidates_only"] is True
           print("GT_ORIGINAL_SCRIPT_EDITOR_FIXED_AGGREGATE_VERIFIED")
           PY
       - name: Scrub private originals, export, traces and logs

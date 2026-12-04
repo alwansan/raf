@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_SCENE_BINDING_TRANSITION_SYNTHETIC_CONTROLS",
+  "actual_run": 47270764112,
+  "job_id": 144832512034,
+  "head_sha": "03d80af47f69c65049a60b552c5d0788df8375ea",
+  "plan_run": 47270763619,
+  "runner_run": 47270763611,
+  "synthetic_tests_passed": 9,
+  "original_source_acquired": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
