@@ -109,7 +109,7 @@ def stage_one(a,q,src,w,ptr,guid,mats,rt,mt,scene_read,priv,raw,shader):
     (priv/"scene.json").write_bytes(bundle.packed(spec))
     return {"saved_slots":len(slots),"nonnull_slots":len(nonnull),"distinct_textures":len(textures),"source_top_semantics":dict(observations)}
 
-def stage(a,out):
+def stage(a,out,*,case_filter=None,case_hook=None,editor_name="Wm01DSingleMaterialDraw.cs"):
     native.history()
     r=old.load(a.D_receipt);p=old.load(a.plan_private/"d-plan.json");c=old.load(a.plan_private/"c-plan.json")
     st=old.load(a.bundle_private/"wm01-D-stage.json");sh=old.load(a.bundle_private/"wm01-stage.json")
@@ -134,9 +134,11 @@ def stage(a,out):
     a.private.mkdir(mode=0o700);ed=a.unity_project/"Assets/Editor";ed.mkdir(parents=True)
     folders=[];rows=[];out["stage_cases"]=rows
     for i,q in enumerate(targets):
+        if case_filter is not None and i not in case_filter:continue
         name=f"case{i}";priv=a.private/name;priv.mkdir(mode=0o700)
         try:
             x=stage_one(a,q,src,w,ptr,guid,mats,rt,mt,read,priv,raw,shader)
+            if case_hook is not None:x.update(case_hook(a,q,src,t,priv))
             rows.append(dict(case=i,status="ADMITTED",**x));folders.append(name)
         except Exception as exc:
             rows.append(dict(case=i,status="BLOCKED",reason=reason(exc),failure_type=type(exc).__name__))
@@ -146,7 +148,7 @@ def stage(a,out):
     out["original_source_and_export_unchanged"]=True
     need(bool(folders),"D_draw_no_admitted_cases")
     (a.private/"cases.json").write_bytes(bundle.packed(dict(run_id=a.run_id,folders=folders,D_report_sha=st["report_sha"])))
-    (ed/"MipImportValidation.cs").write_bytes(Path(__file__).with_name("Wm01DSingleMaterialDraw.cs").read_bytes())
+    (ed/"MipImportValidation.cs").write_bytes(Path(__file__).with_name(editor_name).read_bytes())
     for rel,data in {"Packages/manifest.json":b'{"dependencies":{}}\n',"ProjectSettings/ProjectVersion.txt":b"m_EditorVersion: 2021.3.45f2\n","ProjectSettings/ProjectSettings.asset":b"%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 26\n  companyName: WM01\n  productName: DDraw\n  m_ActiveColorSpace: 1\n"}.items():
         dest=a.unity_project/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
     out.update(status=PRE,phase="complete")
