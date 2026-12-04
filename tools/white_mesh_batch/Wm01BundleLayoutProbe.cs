@@ -23,7 +23,7 @@ public static class Wm01BundleLayoutProbe {
        var t=new Texture2D(4,4,TextureFormat.RGBA32,false,true);t.name="AuthoredTexture"+n;t.SetPixels32(Enumerable.Repeat(n==0?new Color32(255,0,0,255):new Color32(0,255,0,255),16).ToArray());t.Apply(false,false);
        AssetDatabase.CreateAsset(t,"Assets/Native"+n+".asset");
      }
-     var m=new Material(sh);m.SetTexture("_MainTex",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Native0.asset"));AssetDatabase.CreateAsset(m,"Assets/Authored.mat");
+     var m=new Material(sh);m.SetTexture("_MainTex",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Native0.asset"));m.SetTextureScale("_MainTex",new Vector2(2f,0.5f));m.SetTextureOffset("_MainTex",new Vector2(-0.25f,0f));AssetDatabase.CreateAsset(m,"Assets/Authored.mat");
      var c=new ShaderVariantCollection();Need(c.Add(new ShaderVariantCollection.ShaderVariant(sh,PassType.Normal,new string[0])));AssetDatabase.CreateAsset(c,"Assets/AuthoredRoutes.shadervariants");AssetDatabase.SaveAssets();
      var paths=new[]{"Assets/Wm01Authored.shader","Assets/Native0.asset","Assets/Native1.asset","Assets/Authored.mat","Assets/AuthoredRoutes.shadervariants"};
      var addresses=new[]{"wm01_shader","wm01_native0","wm01_native1","wm01_material0","wm01_routes"};r.names=addresses.Length;

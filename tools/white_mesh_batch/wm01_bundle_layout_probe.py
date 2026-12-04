@@ -7,6 +7,7 @@ from pathlib import Path
 import UnityPy
 from UnityPy.files.SerializedFile import SerializedFile
 from UnityPy.files.BundleFile import BundleFile
+from tools.white_mesh_batch.bundle_material_refs import bundle_texenvs,signed_pptr,exact_local,uv_bits
 
 def census(env):
     files=[];bundles=[];seen=set()
@@ -24,7 +25,7 @@ def census(env):
     out=dict(serialized_files=len(files),bundle_files=len(bundles),direct_class_ids=dict(direct),environment_class_ids=dict(convenience),direct_assetbundle_count=direct.get("142",0),environment_assetbundle_count=convenience.get("142",0))
     return objects,out
 
-def verify(project,private,run,module_mode=None):
+def verify(project,private,run,module_mode=None,material_probe=False):
     p=project/"ProbeResults";b=p/"Private/wm01-layout";r=json.loads((p/"build-safe.json").read_text())
     assert r["run_id"]==run==(private/"editor-output-private").read_text().strip() and (private/"editor-exit-code").read_text().strip()=="0"
     assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==5 and r["manifest_bundles"]==1
@@ -41,7 +42,7 @@ def verify(project,private,run,module_mode=None):
     if len(matches)==1:
         owner=matches[0];t=owner.read_typetree();rows=t.get("m_Container",[])
         out["container_rows"]=len(rows)
-        seen=set()
+        seen=set();resolved={}
         for row in rows:
             if isinstance(row,(list,tuple)) and len(row)==2:key,info=row
             elif isinstance(row,dict) and set(row)=={"first","second"}:key,info=row["first"],row["second"]
@@ -53,14 +54,27 @@ def verify(project,private,run,module_mode=None):
             if key not in expected:continue
             out["address_matches"]+=1
             pp=info["asset"];x=owner.assets_file.objects.get(pp["m_PathID"]) if pp["m_FileID"]==0 else None
-            if x is not None and int(x.type)==expected[key]:out["local_typed_addresses"]+=1
+            if x is not None and int(x.type)==expected[key]:out["local_typed_addresses"]+=1;resolved[key]=x
     out["exact_address_table_verified"]=len(matches)==1 and out["container_rows"]==out["address_matches"]==out["local_typed_addresses"]==5
+    if material_probe:
+        assert out["exact_address_table_verified"]
+        m=resolved["wm01_material0"];t=m.read_typetree()
+        saved=bundle_texenvs(t["m_SavedProperties"]["m_TexEnvs"])
+        assert set(saved)=={"_MainTex"}
+        pp,uv=saved["_MainTex"]
+        shader=signed_pptr(t["m_Shader"])
+        assert exact_local(m,pp,resolved["wm01_native0"]) and exact_local(m,shader,resolved["wm01_shader"])
+        assert uv_bits(uv)==uv_bits((2,0.5,-0.25,0))
+        out.update(material_signed_parser_exact=True,material_texture_edges=1,material_shader_edges=1,
+            negative_texture_path_ids=int(pp[1]<0),negative_shader_path_ids=int(shader[1]<0),
+            negative_container_object_path_ids=sum(x.path_id<0 for x in resolved.values()),
+            authored_uv_exact=True,material_probe=True)
     out["module_mode"]=module_mode
     out["manifest_preserved"]=module_mode is not None
     return out
 def main():
-    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle"));a=p.parse_args()
-    try:out=verify(a.project,a.private,a.run,a.module_mode)
+    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle"));p.add_argument("--material-probe",action="store_true");a=p.parse_args()
+    try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe)
     except Exception as e:out=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,source_assets_authored=True,game_runtime=False)
     (a.private/"layout-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT "+json.dumps(out,sort_keys=True))

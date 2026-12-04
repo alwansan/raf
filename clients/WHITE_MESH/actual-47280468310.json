@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "run": 47280468310,
+  "job": 144864548266,
+  "head": "f138bd3bd7659e466a42e09d068ef256c48d7f31",
+  "conclusion": "success",
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15816306672,
+    "bytes": 2646,
+    "digest": "sha256:5095f5a4264d0b8b5263011ca05a5072822a6fb84d42064df8bf3887f49cd5fa"
+  },
+  "build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_gles3_only": true,
+      "android_vulkan_only": false,
+      "apk_bytes": 12326522,
+      "apk_sha256": "0df46fc5b80b776cab1846986a58d3fa835108ab30968ad9c77a6679b65a00a7",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "graphics_api": "OpenGLES3",
+      "linear": true,
+      "phase": "complete",
+      "run_id": "47280468310-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "OpenGLES3",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47280468310-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "boot": {
+    "XAPK": false,
+    "autonomous_embedded_input": true,
+    "backend": "OpenGLES3",
+    "bc1_supported": false,
+    "bc3_supported": false,
+    "compute_readback_exact": false,
+    "expected_graphics_api": "OpenGLES3",
+    "game_runtime": false,
+    "guest_abi": "x86_64",
+    "internal_storage_awake_and_frame_verified": true,
+    "observed_device_family": "swiftshader",
+    "original_assets_loaded": false,
+    "physical_phone": false,
+    "requested_emulator_gpu": "lavapipe",
+    "status": "OBSERVED_AUTHORED_GLES3_LIFECYCLE_ONLY",
+    "unity_version": "2021.3.45f2",
+    "vulkan_runtime_verified": false
+  },
+  "guest": {
+    "activity_snapshot_observed": true,
+    "app_exit_records": [
+      {
+        "reason": 2,
+        "status": 9,
+        "subreason": 0
+      }
+    ],
+    "app_process_observed": true,
+    "app_scoped_log_lines": 543,
+    "autonomous_embedded_input_admitted": true,
+    "categories": [
+      "process_death"
+    ],
+    "display_awake_observed": true,
+    "exit": 0,
+    "global_fatal_exception_seen": false,
+    "global_native_signal_seen": false,
+    "input_published": false,
+    "internal_awake_hash_verified": true,
+    "internal_first_frame_hash_verified": true,
+    "launcher_resolved": true,
+    "markers": [
+      "component_awake",
+      "autonomous_selected",
+      "autonomous_awake_written",
+      "start_enter",
+      "first_frame",
+      "autonomous_first_frame_written",
+      "boot_enter",
+      "boot_input",
+      "boot_receipt_written"
+    ],
+    "original_assets_loaded": false,
+    "phase": "complete",
+    "power_snapshot_observed": true,
+    "process_alive": false,
+    "ready_pulled": false,
+    "receipt_pulled": true,
+    "requested_emulator_gpu": "lavapipe",
+    "run_as_admitted": true,
+    "surface_snapshot_observed": true,
+    "target_activity_resumed_observed": true,
+    "target_surface_observed": true,
+    "target_window_focus_observed": false,
+    "window_snapshot_observed": true
+  }
+}

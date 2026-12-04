@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android bundle module layout A/B
+name: WHITE MESH authored Android bundle signed material pointer discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module_mode: [empty, assetbundle]
+        module_mode: [assetbundle]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -32,6 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check UnityPy==1.23.0
+          python3 -B -m unittest tools.white_mesh_batch.test_bundle_material_refs -v
           mkdir -m 700 wm01-layout-private
           mkdir -p wm01-layout-project/Assets/Editor wm01-layout-project/{Packages,ProjectSettings}
           cp tools/white_mesh_batch/Wm01BundleLayoutProbe.cs wm01-layout-project/Assets/Editor/
@@ -96,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-layout-project wm01-layout-private
-          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE"
+          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE" --material-probe
           test '${{ steps.unity.outcome }}' = success
       - name: Publish only authored aggregate observations
         if: always()
