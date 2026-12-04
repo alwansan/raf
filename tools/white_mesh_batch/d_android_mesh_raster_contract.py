@@ -122,9 +122,22 @@ def read_capture_file(path):
 def verify_capture_file(joint,run,material_sha,mesh_sha,input_sha,receipt,path):
     return verify(joint,run,material_sha,mesh_sha,input_sha,receipt,read_capture_file(path))
 
+def original_helper_history_gate(a):
+    """Pin the actual source-free execution of the same 32-frame helper."""
+    o,b,g=a["observation"],a["build"],a["guest"]
+    expected=[dict(ordinal=i,view=v,color_pixels=5744,color_exact=True,center_exact=True,corners_exact=True,coverage_bounded=True) for i in ORDINALS for v in (0,1)]
+    need(a["run"]==47369276012 and a["job"]==145167460905 and a["head"]=="f2ea096ec027fa05f1cdc21b2a357aa2fba3c3fd" and a["conclusion"]=="success" and a["authored_controls"]==24
+         and a["artifact"]["id"]==15857169782 and o["authored_original_helper_exact"] is True and strict_equal(o["authored_original_helper_frames"],32)
+         and strict_equal(o["authored_original_helper_rows"],expected) and o["authored_original_helper_failure"] is None
+         and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+         and all(o[k] is False for k in ("original_assets_loaded","original_renderer_draw_verified","game_runtime","physical_phone","XAPK"))
+         and b["child_exit"]==0 and b["build"]["apk_sha256"]==g["apk_sha256"] and g["actual_runtime_receipt_pulled"] is True and g["exit"]==0,
+         "mesh_raster_measurement_history")
+
 def measurement_history():
-    """Require demonstrated drawing despite readback failure on a streamed authored mesh."""
+    """Require demonstrated drawing despite readback failure and exact helper control."""
     raster_history()
+    original_helper_history_gate(json.loads(Path("clients/WHITE_MESH/actual-47369276012.json").read_text()))
     a=json.loads(Path("clients/WHITE_MESH/actual-47351002288.json").read_text())
     b=json.loads(Path("clients/WHITE_MESH/actual-47339471601.json").read_text())
     o=a["observation"];g=a["guest"]

@@ -116,3 +116,13 @@ class RasterContract(unittest.TestCase):
         self.assertEqual(q["rgb_unchanged"],SIZE*SIZE-8)
         self.assertEqual(q["near_white_per_mille"],250)
         self.assertIsNone(measure(blank,blank)["near_white_per_mille"])
+
+    def test_actual_original_helper_history_and_tamper(self):
+        import json
+        from tools.white_mesh_batch.d_android_mesh_raster_contract import original_helper_history_gate
+        r=json.loads(Path("clients/WHITE_MESH/actual-47369276012.json").read_text())
+        original_helper_history_gate(r)
+        bad=copy.deepcopy(r);bad["observation"]["authored_original_helper_rows"][0]["color_pixels"]-=1
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):original_helper_history_gate(bad)
+        bad=copy.deepcopy(r);bad["observation"]["original_assets_loaded"]=True
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):original_helper_history_gate(bad)
