@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_EXPANDED_INPUT_RETRY_PINNED_UNITYPY_API",
+  "prior_failure_run": 47421253399,
+  "prior_failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-expanded-inputs-failure-47421253399.json",
+  "source_blob": "aff3adfd3bc7d81c7ea5d0aad13f92a016abd7b9",
+  "workflow_blob": "db1796251f55a3b89ecf5c68bae5dd7e9ee06342",
+  "source_free_controls": "Original 68 plus one matrix control, 192 independent authored layout cases across 12 formats, 4 dimensions, 4 vertex counts. Verify actual 1.23.0 MeshHandler and source stream offsets/strides without changing admission, source scope or provider caps.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

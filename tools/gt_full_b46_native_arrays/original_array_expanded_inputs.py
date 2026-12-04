@@ -179,8 +179,13 @@ def stream_layout(ch,n,vb):
     return result
 def independent_streams(ch,n):
     from types import SimpleNamespace
-    from UnityPy.helpers.MeshHelper import MeshHelper
-    helper=object.__new__(MeshHelper);helper.version=(2021,3,45,0)
+    from importlib.metadata import version
+    from UnityPy.helpers.MeshHelper import MeshHandler
+    # UnityPy==1.23.0 (published source commit
+    # 7b887a07afacf0a6cb910603df0bab3e890f3932) exposes MeshHandler.
+    # Do not silently substitute the class from a newer release.
+    need(version("UnityPy")=="1.23.0","expanded_schema")
+    helper=MeshHandler(None,version=(2021,3,45,0))
     rows=helper.get_streams([SimpleNamespace(stream=s,offset=o,format=f,dimension=d) for s,o,f,d in ch],n)
     return [(r.offset,r.stride) for r in rows if r.stride]
 def expanded_record(t,known):
@@ -381,6 +386,18 @@ class Controls(unittest.TestCase):
         self.assertEqual(stream_layout(ch,3,96)[1]["offset"],48)
         self.assertEqual(independent_streams(ch,3),[(0,12),(48,12)])
         with self.assertRaises(ValueError):stream_layout(ch,3,85)
+    def test_independent_stream_format_matrix(self):
+        # Verify component widths and 16-byte stream offsets against the
+        # actual pinned package on independent authored layouts, including
+        # nonfloat vertex attributes and varied vertex counts.
+        for n in (1,3,7,16):
+            for fmt,width in enumerate(WIDTHS):
+                for dim in (1,2,3,4):
+                    ch=[(0,0,0,3),(1,0,fmt,dim)]
+                    start=(n*12+15)&~15
+                    expected=[(0,12),(start,width*dim)]
+                    self.assertEqual(independent_streams(ch,n),expected)
+                    self.assertEqual([(r["offset"],r["stride"]) for r in stream_layout(ch,n,start+n*width*dim)],expected)
     def test_stream_gap(self):
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(1,4,0,3)],3,96)
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(2,0,0,3)],3,84)
