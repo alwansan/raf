@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_FLAGGED_MESH_SOURCE_LAYOUT_AND_PAYLOAD_DIAGNOSTIC",
+  "prior_actual_run": 47424312825,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-channel-diagnostic-actual-47424312825.json",
+  "prior_high_dimension_bit_only_meshes": 130,
+  "prior_raw_and_masked_helper_matches": 130,
+  "prior_other_groups_direct_renderer_slots": 0,
+  "prior_strict_meshes": 50,
+  "prior_eligible_pairs": 51,
+  "planned_new_controls": 3,
+  "planned_controls": 75,
+  "scope": "retain original raw dimension fields, low nibble only for independently matched stream layout, keep prior strict and expanded admission unchanged; classify all 130 at subsequent checks, select at most four distinct raw channel layouts under existing source budgets, mesh-only original byte and index checks",
+  "masked_dimension_flags_semantics_verified": false,
+  "channel_admission_relaxed": false,
+  "original_payload_exported": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

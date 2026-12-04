@@ -210,12 +210,19 @@ def independent_streams(ch,n):
     helper=MeshHandler(None,version=(2021,3,45,0))
     rows=helper.get_streams([SimpleNamespace(stream=s,offset=o,format=f,dimension=d) for s,o,f,d in ch],n)
     return [(r.offset,r.stride) for r in rows if r.stride]
-def expanded_record(t,known):
+def masked_dimension_channels(ch,n):
+    need(channel_diagnostic(ch)=={"dimension_high_bits_valid_low_nibble","only_high_dimension_bits"},"masked_channel_contract")
+    masked=[(s,o,f,d&15) for s,o,f,d in ch]
+    need(independent_streams(ch,n)==independent_streams(masked,n),"masked_helper_disagrees")
+    return masked
+
+def expanded_record(t,known,*,diagnostic_mask=False):
     vd=t["m_VertexData"];n=vd["m_VertexCount"];ch=vd["m_Channels"];subs=t["m_SubMeshes"];fmt=t["m_IndexFormat"]
     need(type(n) is int and 0<n<=2000000 and type(ch) is list and 0<len(ch)<=14 and type(subs) is list and len(subs)==1,"expanded_shape")
     need(type(fmt) is int and fmt in (0,1),"expanded_index_format")
     channels=[tuple(c[k] for k in geo.CHANNEL_FIELDS) for c in ch]
-    need(all(all(type(x) is int for x in c) and 0<=c[0]<=3 and 0<=c[1]<=255 and 0<=c[2]<=11 and 0<=c[3]<=4 for c in channels),"expanded_channel")
+    layout_channels=masked_dimension_channels(channels,n) if diagnostic_mask else channels
+    need(all(all(type(x) is int for x in c) and 0<=c[0]<=3 and 0<=c[1]<=255 and 0<=c[2]<=11 and 0<=c[3]<=4 for c in layout_channels),"expanded_channel")
     cm=t["m_CompressedMesh"]
     need(t.get("m_MeshCompression",0)==0 and type(cm) is dict and cm.get("m_UVInfo")==0 and all(v.get("m_NumItems")==0 and v.get("m_Data") in (None,[],b"","") for v in cm.values() if isinstance(v,dict)),"expanded_compressed")
     need(not t["m_BindPose"] and not t["m_BoneNameHashes"] and not t["m_VariableBoneCountWeights"]["m_Data"],"expanded_bone_data")
@@ -223,11 +230,14 @@ def expanded_record(t,known):
     name,off,size=geo.source_stream_descriptor(t["m_StreamData"]);rel=provider(known,name,off,size)
     vb=size if rel else len(inline)
     need(0<len(idx)<=pixels.MAX_PAYLOAD and (not inline or not rel or len(inline)==size),"expanded_vertex_storage")
-    streams=stream_layout(channels,n,vb)
+    streams=stream_layout(layout_channels,n,vb)
     need(independent_streams(channels,n)==[(x["offset"],x["stride"]) for x in streams],"expanded_helper_disagrees")
     sub=tuple(subs[0][k] for k in geo.SUBMESH_FIELDS);first,count,topology,base_v,first_v,vcount=sub;unit=2 if fmt==0 else 4
     need(all(type(x) is int and x>=0 for x in sub) and topology==0 and count>0 and count%3==0 and first%unit==0 and first+count*unit<=len(idx) and first_v+vcount<=n,"expanded_submesh_extent")
-    return dict(kind="mesh",provider=rel,offset=off,bytes=vb,indexBytes=len(idx),indexSha=sha(idx),inlineSha=sha(inline) if inline else None,vertices=n,streams=streams,channels=channels,submesh=sub,indexFormat=fmt,expanded=True)
+    rec=dict(kind="mesh",provider=rel,offset=off,bytes=vb,indexBytes=len(idx),indexSha=sha(idx),inlineSha=sha(inline) if inline else None,vertices=n,streams=streams,channels=channels,submesh=sub,indexFormat=fmt,expanded=True)
+    if diagnostic_mask:
+        rec.update(masked_dimension_diagnostic=True,layout_channels=layout_channels,dimension_flag_semantics_verified=False)
+    return rec
 def mesh_record(t,known):
     try:return strict_mesh_record(t,known)
     except (ValueError,KeyError,TypeError):return expanded_record(t,known)
@@ -262,8 +272,34 @@ def choose(candidates,known):
         if not choices:continue
         cost,extra,_,_,c=min(choices,key=lambda x:x[:4]);selected.append(c);providers.update(c["providers"]);raw_keys.update(k for k,n in c["raw"]);raw_bytes+=extra
     return selected,providers,raw_bytes
+def masked_layout_signature(rec):
+    # Include original flags as well as index format; never collapse unknown
+    # flags into one equivalence class merely because the strides match.
+    return (tuple(tuple(x) for x in rec["channels"]),rec["indexFormat"])
+
+def select_masked_meshes(records,known,providers,raw_bytes):
+    chosen=[];covered=set();providers=set(providers)
+    while len(chosen)<4:
+        ranked=[]
+        for key,rec in records.items():
+            sig=masked_layout_signature(rec)
+            if sig in covered:continue
+            rel=rec["provider"];extra=known[rel][1] if rel and rel not in providers else 0
+            size=rec["bytes"]+rec["indexBytes"]
+            if sum(known[x][1] for x in providers)+extra>MAX_PROVIDER or raw_bytes+size>MAX_RAW:continue
+            if rel and rel not in providers and len(providers)>=32:continue
+            ranked.append((extra,size,key,sig,rel))
+        if not ranked:break
+        _,size,key,sig,rel=min(ranked,key=lambda x:x[:3])
+        chosen.append(key);covered.add(sig);raw_bytes+=size
+        if rel:providers.add(rel)
+    return chosen,providers,raw_bytes
+
 def inventory(a,out):
     pin()
+    diagnosis=json.loads((BASE/"original-array-channel-diagnostic-actual-47424312825.json").read_text())
+    dq=diagnosis["observed"]
+    need(diagnosis["actual_run"]==47424312825 and diagnosis["conclusion"]=="success" and dq["channel_rejection_categories"]=={"dimension_high_bits_valid_low_nibble":130,"only_high_dimension_bits":130} and dq["helper_masked_stream_matches"]==130 and dq["helper_masked_stream_mismatches"]==0,"prior_channel_diagnosis")
     prior=json.loads((BASE/"original-array-texture-effect-actual-47419423989.json").read_text())
     need(prior["actual_run"]==47419423989 and prior["conclusion"]=="success" and prior["observed"]["baseline_and_restoration_verified"] and prior["observed"]["source_pixel_categories"]["chromaticPixels"]==5174,"prior_color")
     p=a.private.resolve();root=p/"source-owners";known=zip2.manifest(a.zip2)
@@ -281,7 +317,7 @@ def inventory(a,out):
     capture=[];group_evidence=defaultdict(Counter);q=read_renderers(root,known,index,mat,info,capture,group_evidence)
     need(len(capture)==825 and len({m for m,t in capture})==180 and len({t for m,t in capture})==19,"renderer_scope")
     pairs=sorted(set(capture));need(len(pairs)<=825,"mesh_material_pairs")
-    out["phase"]="source_descriptors";materials_info={};texture_keys=set();mesh_infos={};counts=Counter();strict_meshes=set();strict_failures=Counter();expanded_failures=Counter();mesh_failure_by_key={};channel_diagnostics=Counter();channel_diagnosed=0;helper_masked_matches=0;helper_masked_mismatches=0
+    out["phase"]="source_descriptors";materials_info={};texture_keys=set();mesh_infos={};counts=Counter();strict_meshes=set();strict_failures=Counter();expanded_failures=Counter();mesh_failure_by_key={};channel_diagnostics=Counter();channel_diagnosed=0;helper_masked_matches=0;helper_masked_mismatches=0;masked_infos={};masked_failures=Counter()
     for key,t,ext in objects(root,known,{v for _,v in pairs},index):
         saved=normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]);state,k,invalid=material_keywords(t)
         parsed,packet=info[mat[key]];props={v["m_Name"]:v for v in parsed["m_PropInfo"]["m_Props"]}
@@ -316,6 +352,9 @@ def inventory(a,out):
                     masked=[(s,o,f,d&15) for s,o,f,d in ch]
                     if independent_streams(ch,vd["m_VertexCount"])==independent_streams(masked,vd["m_VertexCount"]):
                         helper_masked_matches+=1
+                        try:masked_infos[key]=expanded_record(t,known,diagnostic_mask=True)
+                        except (ValueError,KeyError,TypeError) as exc:
+                            masked_failures[reason(exc,NEW_REASONS|OLD_REASONS|{"masked_channel_contract","masked_helper_disagrees"})]+=1
                     else:helper_masked_mismatches+=1
     need(len(strict_meshes)==50 and sum(strict_failures.values())==130 and len(mesh_infos)+sum(expanded_failures.values())==180,"retained_mesh_scope")
     tex={}
@@ -350,11 +389,16 @@ def inventory(a,out):
         group_rows[k]["direct_renderer_slot_evidence"]=dict(group_evidence[shader])
         group_rows[k]["direct_renderer_slots"]=group_evidence[shader]["direct_slots"]
     out.update(channel_rejection_meshes=channel_diagnosed,channel_rejection_categories=dict(channel_diagnostics),helper_masked_stream_matches=helper_masked_matches,helper_masked_stream_mismatches=helper_masked_mismatches,channel_admission_relaxed=False,strict_failure_reasons=dict(strict_failures),expanded_failure_reasons=dict(expanded_failures),shader_groups=group_rows,prior_draw_array_texture_index=arr_index,prior_draw_array_rgb_response=prior["observed"]["texture_groups"][arr_index]["rgb_changed_views"]>0,stream_layout_runtime_verified=False)
-    records={}
+    need(channel_diagnosed==130 and helper_masked_matches==130 and helper_masked_mismatches==0 and len(masked_infos)+sum(masked_failures.values())==130,"retained_channel_diagnosis")
+    need(not selected,"prior_direct_group_scope")
+    # Only the new flagged geometry is read. No duplicate prior draw/texture replay.
+    masked_selected,providers,raw_bytes=select_masked_meshes(masked_infos,known,providers,raw_bytes)
+    out.update(masked_descriptor_candidates=len(masked_infos),masked_descriptor_rejections=dict(masked_failures),masked_layout_signatures=len({masked_layout_signature(v) for v in masked_infos.values()}),masked_selected_meshes=len(masked_selected),masked_dimension_flags_semantics_verified=False)
+    records={k:masked_infos[k] for k in masked_selected}
     for c in selected:
         records[c["mesh"]]=mesh_infos[c["mesh"]]
         for t in c["targets"]:records[t]=tex[t]
-    plan=dict(schema=2,selected=selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
+    plan=dict(schema=3,selected=selected,masked_meshes=masked_selected,records=[dict(key=list(k),**r) for k,r in sorted(records.items())],providers=sorted(providers))
     (p/"candidate-plan.json").write_text(json.dumps(plan,sort_keys=True,separators=(",",":")))
     need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_unchanged")
     need(all(re.fullmatch(r"Raft_Data/[A-Za-z0-9_.-]+\.(resS|resource)",x) for x in providers),"provider_checkout_scope")
@@ -367,7 +411,7 @@ def inventory(a,out):
     out.update(status="INVENTORIED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATES",phase="complete",source_unchanged=True,descriptor_counts=dict(counts),source_mesh_material_pairs=len(pairs),source_texture_targets=len(texture_keys),eligible_pairs=len(cand),shader_groups_with_eligible_pairs=len({c["shader"] for c in cand}),selected_shader_groups=len(selected),selected_meshes=len({c["mesh"] for c in selected}),selected_materials=len({c["material"] for c in selected}),selected_textures=len({t for c in selected for t in c["targets"]}),selected_exact_diagnostic_routes=sum(c["exact_routes"] for c in selected),provider_count=len(providers),provider_bytes=sum(known[x][1] for x in providers),selected_payload_bytes=raw_bytes)
 def finalize(a,out):
     pin();p=a.private.resolve();root=p/"source-owners";known=zip2.manifest(a.zip2)
-    plan=json.loads((p/"candidate-plan.json").read_text());need(plan["schema"]==2 and len(plan["selected"])<=4,"private_plan")
+    plan=json.loads((p/"candidate-plan.json").read_text());need(plan["schema"]==3 and not plan["selected"] and len(plan["masked_meshes"])<=4,"private_plan")
     provider_keys=plan["providers"];proot=p/"source-providers";need(len(provider_keys)<=32,"provider_budget")
     out["phase"]="provider_stage"
     if provider_keys:
@@ -377,11 +421,12 @@ def finalize(a,out):
     # Re-read exact source objects after provider checkout, not staged descriptors alone.
     index=defaultdict(dict)
     for k,r in rows.items():index[k[0]][k[1]]="Mesh" if r["kind"]=="mesh" else r["kind"]
+    masked_keys={tuple(k) for k in plan["masked_meshes"]};need(len(masked_keys)==len(plan["masked_meshes"]) and masked_keys==set(rows) and all(v.get("masked_dimension_diagnostic") for v in rows.values()),"masked_plan_coverage")
     counts=Counter();verified=set()
     out["phase"]="candidate_payloads"
     for key,t,ext in objects(root,known,set(rows),index):
         r=rows[key];kind=r["kind"]
-        now=mesh_record(t,known) if kind=="mesh" else texture_record(t,kind,known)
+        now=expanded_record(t,known,diagnostic_mask=True) if key in masked_keys else mesh_record(t,known) if kind=="mesh" else texture_record(t,kind,known)
         need(json.loads(json.dumps(now))==r,"descriptor_rejoin")
         if kind=="mesh":inline=geo.source_byte_array(t["m_VertexData"]["m_DataSize"])
         else:inline=geo.source_byte_array(t.get("m_ImageData",t.get("image data")) or b"")
@@ -392,7 +437,7 @@ def finalize(a,out):
         need(len(raw)==r["bytes"],"raw_extent")
         if kind=="mesh":
             ix=geo.source_byte_array(t["m_IndexBuffer"]);need(sha(ix)==r["indexSha"],"index_identity")
-            g=geo.geometry(t,raw,ix);need(g["vertex_count"]==r["vertices"] and g["vertex_buffer"][0]==len(raw) and g["index_buffer"][0]==len(ix),"geometry_identity")
+            g=geo.geometry(t,raw,ix);need(g["vertex_count"]==r["vertices"] and g["vertex_buffer"][0]==len(raw) and g["index_buffer"][0]==len(ix) and g["vertex_channels"]==tuple(tuple(c) for c in r["channels"]),"geometry_identity")
             first,count,top,bv,fv,vc=r["submesh"];unit=2 if r["indexFormat"]==0 else 4
             # Actual index values, no clamping or reinterpretation.
             import struct
@@ -406,6 +451,7 @@ def finalize(a,out):
                     cursor=st["offset"]+len(piece);counts["expanded_streams"]+=1;counts["expanded_stream_payload_bytes"]+=len(piece)
                 need(len(raw)-cursor<16 and all(v==0 for v in raw[cursor:]),"expanded_trailing_padding")
                 counts["expanded_mesh_payloads"]+=1
+            if key in masked_keys:counts["masked_mesh_payloads"]+=1
             counts["mesh_payloads"]+=1;counts["mesh_vertex_bytes"]+=len(raw);counts["mesh_index_bytes"]+=len(ix);counts["mesh_vertices"]+=r["vertices"];counts["mesh_triangle_indices"]+=count
         else:
             counts["texture_payloads"]+=1;counts["texture_bytes"]+=len(raw);counts["texture_mip_extents"]+=r["mips"]*r["layers"];counts["array_payloads" if kind=="Texture2DArray" else "texture2d_payloads"]+=1
@@ -414,8 +460,8 @@ def finalize(a,out):
     need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"source_rehash")
     for rel in provider_keys:need(zip2.fingerprint(proot/"Raft"/rel)==(known[rel][1],known[rel][2]),"provider_rehash")
     n=sum(all(tuple(k) in verified for k in [c["mesh"],*c["targets"]]) for c in plan["selected"])
-    need(n==len(plan["selected"]),"selected_coverage")
-    out.update(status="OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",phase="complete",source_unchanged=True,selected_shader_groups=len(plan["selected"]),selected_complete_payload_groups=n,verified_payload_counts=dict(counts),provider_count=len(provider_keys),original_shader_math_drawn=False,engine_route_verified=False)
+    need(n==len(plan["selected"]) and counts["masked_mesh_payloads"]==len(masked_keys),"selected_coverage")
+    out.update(status="OBSERVED_EXPANDED_ORIGINAL_ARRAY_DRAW_CANDIDATE_INPUTS",phase="complete",source_unchanged=True,selected_shader_groups=len(plan["selected"]),selected_complete_payload_groups=n,verified_payload_counts=dict(counts),masked_selected_meshes=len(masked_keys),masked_verified_meshes=counts["masked_mesh_payloads"],masked_dimension_flags_semantics_verified=False,channel_admission_relaxed=False,provider_count=len(provider_keys),original_shader_math_drawn=False,engine_route_verified=False)
 class Controls(unittest.TestCase):
     def test_stream_alignment(self):
         ch=[(0,0,0,3),(1,0,0,3)]
@@ -444,6 +490,24 @@ class Controls(unittest.TestCase):
         self.assertEqual(channel_diagnostic([(0,0,0,0x10),(0,0,0,5),(0,0,0,True)]),{"dimension_high_bits_zero_low_nibble","dimension_other_invalid","invalid_channel_row"})
         self.assertEqual(channel_diagnostic([(0,0,0,3)]),{"no_channel_contract_violation"})
         self.assertEqual(channel_diagnostic([]),{"invalid_channel_table"})
+    def test_masked_geometry_preserves_raw_flags(self):
+        raw=[(0,0,0,3),(1,0,2,0x14)]
+        masked=masked_dimension_channels(raw,3)
+        self.assertEqual(raw[1][-1],0x14)
+        self.assertEqual(masked,[(0,0,0,3),(1,0,2,4)])
+        self.assertEqual(stream_layout(masked,3,60),[dict(stream=0,offset=0,stride=12,bytes=36),dict(stream=1,offset=48,stride=4,bytes=12)])
+    def test_masked_geometry_rejects_other_violations(self):
+        for ch in ([(0,0,0,3)],[(0,0,0,0x10)],[(4,0,0,0x14)],[(0,0,12,0x14)],[(0,0,0,0x15)]):
+            with self.assertRaises(ValueError):masked_dimension_channels(ch,3)
+    def test_masked_mesh_selection(self):
+        a=dict(channels=[(0,0,0,0x13)],indexFormat=0,provider=None,bytes=36,indexBytes=6)
+        b=dict(a,provider="x")
+        c=dict(a,channels=[(0,0,0,0x23)])
+        selected,providers,size=select_masked_meshes({("a",1):b,("a",2):a,("a",3):c},{"x":("plain",MAX_PROVIDER+1,"x")},set(),0)
+        self.assertEqual(selected,[("a",2),("a",3)])
+        self.assertEqual(providers,set())
+        self.assertEqual(size,84)
+        self.assertEqual(select_masked_meshes({("a",2):a},{},set(),MAX_RAW)[0],[])
     def test_stream_gap(self):
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(1,4,0,3)],3,96)
         with self.assertRaises(ValueError):stream_layout([(0,0,0,3),(2,0,0,3)],3,84)
