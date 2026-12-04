@@ -1,0 +1,183 @@
+name: GT G4 Depth predicate exact provider and literal writes (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-depth-target-provider.yml
+permissions:
+  contents: read
+jobs:
+  depth-provider:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_depth_target_provider/Program.cs
+            /tools/gt_depth_target_predicate/DepthTargetPredicate.csproj
+            /clients/GT/sessions/20261202-depth-copy-evidence/target-predicate-actual-47295426054.json
+      - name: Verify exact authored tool and prior result
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_depth_target_provider/Program.cs)" = 3dce07c5b92afff77655605cb22af0d526a7cc3b
+          test "$(git hash-object tools/gt_depth_target_predicate/DepthTargetPredicate.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/target-predicate-actual-47295426054.json)" = 058ede9a4da3d428e7347637d42c0d4b664990b1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-depth-copy-evidence/target-predicate-actual-47295426054.json').read_text())
+          assert r['actual_run']==47295426054 and r['controls_passed']==93 and r['conclusions']['actual']=='success'
+          assert r['independent_verifier_passed'] and r['private_cleanup_success']
+          o=r['observed']
+          assert o['predicate_field_type_kinds']==[0,0,0,1,0] and o['predicate_field_writes']==4
+          assert o['predicate_field_address_sites']==o['predicate_field_unresolved_references']==0
+          assert o['predicate_runtime_value_verified'] is False
+          print('GT_DEPTH_PROVIDER_PINNED_INPUTS=3')
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and verify retained and new source-free controls
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gt-depth-provider-build"
+          cp tools/gt_depth_target_provider/Program.cs "$RUNNER_TEMP/gt-depth-provider-build/Program.cs"
+          cp tools/gt_depth_target_predicate/DepthTargetPredicate.csproj "$RUNNER_TEMP/gt-depth-provider-build/DepthTargetPredicate.csproj"
+          timeout 240s dotnet publish "$RUNNER_TEMP/gt-depth-provider-build/DepthTargetPredicate.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-depth-provider-bin" > "$RUNNER_TEMP/gt-depth-provider-build.log" 2>&1 || {
+            python3 - "$RUNNER_TEMP/gt-depth-provider-build.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          raw=Path(sys.argv[1]).read_text(errors='replace')
+          for row in sorted(set(re.findall(r'Program\.cs\((\d+),(\d+)\): error (CS\d{4})\b',raw)))[:16]:
+              print('GT_DEPTH_PROVIDER_COMPILER_DIAGNOSTIC',*row)
+          for code in sorted(set(re.findall(r'\b(?:error|warning)\s+((?:CS|MSB|NETSDK|NU)\d{4,5})\b',raw)))[:24]:
+              print('GT_DEPTH_PROVIDER_BUILD_CODE',code)
+          PY
+            echo GT_DEPTH_PROVIDER_COMPILE_INCONCLUSIVE
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/gt-depth-provider-bin/DepthTargetPredicate.dll" --selftest
+      - name: Obtain pinned original source manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-depth-provider-manifest
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /RAFT_FILE_MANIFEST.tsv
+      - name: Obtain candidate original managed providers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: ${{ github.sha }}
+          path: gt-depth-provider-managed
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/Managed/
+      - name: Authenticate 151 providers and perform exact static census
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-depth-provider-manifest rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-depth-provider-manifest hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          test "$(git -C gt-depth-provider-managed rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/gt-depth-provider-safe"
+          cat > "$RUNNER_TEMP/gt-depth-provider-auth.py" <<'PY'
+          import csv,hashlib,os,re,sys
+          from pathlib import Path
+          def verify():
+              root=Path('gt-depth-provider-managed/Raft/Raft_Data/Managed')
+              for p in [root,*root.parents]:
+                  assert not p.is_symlink()
+              manifest=Path('gt-depth-provider-manifest/RAFT_FILE_MANIFEST.tsv')
+              with manifest.open(encoding='utf-8-sig',newline='') as stream:
+                  rows=list(csv.DictReader(stream,delimiter='\t'))
+              records={}
+              for row in rows:
+                  k=row['relative_path_under_Raft']
+                  assert k not in records
+                  records[k]=row
+              paths=sorted(root.glob('*.dll'))
+              assert len(paths)==151 and len({p.name.casefold() for p in paths})==151
+              total=0
+              for p in paths:
+                  assert not p.is_symlink() and p.is_file()
+                  row=records['Raft_Data/Managed/'+p.name]
+                  size=int(row['bytes']);digest=row['sha256']
+                  assert row['kind']=='plain' and 0<size<=128*1024*1024 and re.fullmatch('[a-f0-9]{64}',digest)
+                  assert p.stat().st_size==size
+                  total+=size
+                  assert total<=512*1024*1024
+                  with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+              main=root/'Assembly-CSharp.dll'
+              assert main.stat().st_size==3211776
+              with main.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e'
+          try:
+              verify()
+              print('GT_DEPTH_PROVIDER_AUTHENTICATED=151')
+          except Exception:
+              print('GT_DEPTH_PROVIDER_AUTHENTICATION_INCONCLUSIVE')
+              sys.exit(2)
+          PY
+          python3 "$RUNNER_TEMP/gt-depth-provider-auth.py"
+          root=gt-depth-provider-managed/Raft/Raft_Data/Managed
+          timeout 180s dotnet "$RUNNER_TEMP/gt-depth-provider-bin/DepthTargetPredicate.dll" "$root/Assembly-CSharp.dll" "$RUNNER_TEMP/gt-depth-provider-safe/retained.json" "$root" "$RUNNER_TEMP/gt-depth-provider-safe/provider.json" > "$RUNNER_TEMP/gt-depth-provider-private.log" 2>&1 || { echo GT_DEPTH_PROVIDER_CENSUS_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-depth-provider-auth.py"
+      - name: Independently verify retained aggregate equality and new fixed schema
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])/'gt-depth-provider-safe'
+          prior=json.loads(Path('clients/GT/sessions/20261202-depth-copy-evidence/target-predicate-actual-47295426054.json').read_text())['observed']
+          r=json.loads((base/'retained.json').read_text())
+          assert r==prior,'retained aggregate drift'
+          e=json.loads((base/'provider.json').read_text())
+          arrays={'type_resolution':8,'definition_kinds':3,'write_classes':3,'write_relations':3}
+          counts={'providers_read','fields','enum_members','enum_matching_members','writes','distinct_literal_values'}
+          false={'external_forwarding_resolved','runtime_value_verified','production','device','XAPK'}
+          assert set(e)=={'status'}|set(arrays)|counts|false
+          assert e['status']=='PASS_DEPTH_EXACT_PROVIDER_AND_WRITE_CENSUS'
+          assert all(e[k] is False for k in false)
+          assert all(type(e[k]) is int and 0<=e[k]<=500000 for k in counts)
+          for k,n in arrays.items():
+              assert len(e[k])==n and all(type(x) is int and 0<=x<=500000 for x in e[k])
+          assert e['providers_read']==151 and e['fields']==1 and e['writes']==prior['predicate_field_writes']==4
+          assert sum(e['type_resolution'])==sum(e['definition_kinds'])==1
+          assert sum(e['write_classes'])==sum(e['write_relations'])==e['writes']
+          assert e['write_relations'][0]==sum(e['write_classes'][:2])
+          assert e['enum_matching_members']<=e['enum_members'] and e['distinct_literal_values']<=e['write_classes'][2]
+          assert e['definition_kinds'][0]==sum(e['type_resolution'][i] for i in (0,2,3,4,5,6))
+          if e['definition_kinds'][1]==0: assert e['enum_members']==e['enum_matching_members']==0
+          (base/'retained.json').unlink()
+          print('GT_DEPTH_PROVIDER_VERIFIED '+json.dumps(e,separators=(',',':'),sort_keys=True))
+          PY
+      - name: Remove private managed inputs and build logs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-depth-provider-managed gt-depth-provider-manifest "$RUNNER_TEMP/gt-depth-provider-build" "$RUNNER_TEMP/gt-depth-provider-bin" "$RUNNER_TEMP/gt-depth-provider-build.log" "$RUNNER_TEMP/gt-depth-provider-private.log" "$RUNNER_TEMP/gt-depth-provider-auth.py"
+          test ! -e gt-depth-provider-managed && test ! -e gt-depth-provider-manifest
+          echo GT_DEPTH_PROVIDER_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gt-depth-predicate-provider-safe
+          path: ${{ runner.temp }}/gt-depth-provider-safe/provider.json
+          if-no-files-found: error
+          retention-days: 7
