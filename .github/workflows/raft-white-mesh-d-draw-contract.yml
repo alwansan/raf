@@ -17,6 +17,9 @@ on:
       - tools/white_mesh_batch/d_android_mesh_bundle.py
       - tools/white_mesh_batch/d_android_mesh_bundle_contract.py
       - tools/white_mesh_batch/test_d_android_mesh_bundle_contract.py
+      - tools/white_mesh_batch/d_android_mesh_gpu_contract.py
+      - tools/white_mesh_batch/test_d_android_mesh_gpu_contract.py
+      - tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs
 permissions:
   contents: read
 jobs:
@@ -36,6 +39,6 @@ jobs:
             clients/WHITE_MESH
       - name: Verify authored ordered-slot and shader-only ABA contracts
         run: |
-          python3 -B -m unittest tools.white_mesh_batch.test_d_draw_slot_contract tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
+          python3 -B -m unittest tools.white_mesh_batch.test_d_draw_slot_contract tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract tools.white_mesh_batch.test_d_android_mesh_gpu_contract -v
           bash -n tools/white_mesh_batch/wm01_mesh_private_editor.sh
           python3 -B -c 'from pathlib import Path; [compile(Path("tools/white_mesh_batch/"+f).read_text(), f, "exec") for f in ("d_android_mesh_stage.py", "d_android_mesh_bundle.py")]'
