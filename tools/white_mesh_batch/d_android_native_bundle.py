@@ -11,10 +11,21 @@ from tools.white_mesh_batch import d_native_binding as binding
 d=transfer.d;old=d.old;bundle=d.bundle;need=d.need
 PRE="PREPARED_WM01_D_ANDROID_NATIVE_BUNDLE"
 PASS="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE"
-SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values"}
+SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"android_pack_actual_transfer_history","android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values"}
 
 def history():
-    transfer.history();h=old.load(Path("clients/WHITE_MESH/actual-47255783266.json"));s=h["stage"];r=h["verify"]
+    transfer.history()
+    t=old.load(Path("clients/WHITE_MESH/actual-47258322532.json"));v=t["verify"];s=t["stage"];o=v["transfer_observation"];b=v["binding_observation"]
+    need(t["run"]==47258322532 and t["job"]==144791202944 and t["head"]=="ad780bf12ef3e7ffd17dfb5bed2422d230a3b649" and t["conclusion"]=="success"
+         and s["status"]==transfer.PRE and s["source_mip_levels"]==134 and s["source_raw_bytes"]==17476520 and s["protected_original_files"]==29932
+         and v["status"]==transfer.PASS and v["actual_private_export_install_observed"] and v["full_export_fanout_rollback_exact"] and v["actual_native_serialized_assets"]==12 and v["actual_material_pointer_changes"]==29
+         and v["protected_original_files"]==29932 and v["original_pngs_preserved"]
+         and o["selected_materials"]==5 and o["native_targets"]==12 and o["selected_native_slots"]==29 and o["preserved_null_slots"]==16 and o["added_native_and_folder_files"]==25 and o["changed_original_files"]==6
+         and o["exact_rollback"] and o["original_png_files_unchanged"] and o["outside_selected_files_unchanged"] and o["missing_material_identity_multiset_unchanged"]
+         and o["observer_result"]["exact_shader_marker_delta"]=={"material_documents":5,"other_slots":0,"prefab_slots":0,"renderer_objects":1187,"renderer_slots":1187,"scene_slots":1187} and o["observer_result"]["unrelated_dummy_shader_groups_unchanged"]
+         and b["status"]==binding.PASS and b["native_gpu_points"]==6524 and b["native_gpu_mismatch_channels"]==0 and b["same_run_D_Android_shader_gate"]
+         and v["original_game_runtime_verified"] is False and t["D_verify"]["same_run_distinct_android_bundle_admission_verified"],"android_pack_actual_transfer_history")
+    h=old.load(Path("clients/WHITE_MESH/actual-47255783266.json"));s=h["stage"];r=h["verify"]
     need(h["run"]==47255783266 and h["job"]==144782603422 and h["head"]=="ae2c3bae5c572038dd17f48387dbe4c17ffce3b1" and h["conclusion"]=="success"
          and s["exact_ordered_material_edges"]==s["source_submeshes"]==3 and s["engine_database_keys_exact"]==2 and s["saved_slots"]==27 and s["nonnull_slots"]==10
          and r["status"]=="OBSERVED_WM01_D_LAST_MULTI_DRAW" and r["actual_capture_count"]==72 and r["visible_views"]==r["changed_views"]==8 and r["chromatic_increase_views"]==4 and r["original_ordered_three_materials_runtime_verified"] and r["engine_shader_runtime_name_and_property_layout_verified"]==2

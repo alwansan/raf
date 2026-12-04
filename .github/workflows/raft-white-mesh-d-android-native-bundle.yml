@@ -1,6 +1,10 @@
 name: WHITE MESH WM01 D actual Android native material bundle
 on:
   workflow_dispatch:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-d-android-native-bundle.yml
 permissions:
   contents: read
 concurrency:
