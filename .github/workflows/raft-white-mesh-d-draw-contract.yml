@@ -1,0 +1,26 @@
+name: WHITE MESH D ordered draw contract controls
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-d-draw-contract.yml
+      - tools/white_mesh_batch/d_draw_slot_contract.py
+      - tools/white_mesh_batch/test_d_draw_slot_contract.py
+permissions:
+  contents: read
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+      - name: Verify authored ordered-slot and shader-only ABA contracts
+        run: python3 -B -m unittest tools.white_mesh_batch.test_d_draw_slot_contract -v
