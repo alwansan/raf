@@ -1,4 +1,4 @@
-name: WHITE MESH authored Vulkan player API30 versus API35 same-APK startup
+name: WHITE MESH authored API30 app-internal binary transport control
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -29,7 +29,9 @@ jobs:
             tools/white_mesh_batch
             tools/gt_top_engine_mip_import
       - name: Verify authored diagnostic classifier
-        run: python3 -B -m unittest tools.white_mesh_batch.test_wm01_runtime_preflight_diagnostics tools.white_mesh_batch.test_wm01_guest_exit_diag -v
+        run: |
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_runtime_preflight_diagnostics tools.white_mesh_batch.test_wm01_guest_exit_diag -v
+          bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
       - name: Stage only authored player and readback kernel
         run: |
           set -euo pipefail
@@ -91,37 +93,29 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }} -wm01GraphicsApi ${{ env.GT_PLAYER_GRAPHICS_API }}
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }} -wm01GraphicsApi ${{ env.GT_PLAYER_GRAPHICS_API }} -wm01ProbeMode bundle
       - name: Verify actual player build and ABI boundary
         if: always() && (steps.player.outcome == 'success' || steps.player.outcome == 'failure')
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
-          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API"
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API" --probe-mode bundle
           test '${{ steps.player.outcome }}' = success
           docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
-      - name: Compare same private Vulkan APK on two Android guest API levels
+      - name: Verify exact source-free binary transport to ready Vulkan app
         run: |
           set -euo pipefail
-          p=wm01-runtime-private
-          apk=wm01-runtime-project/ProbeResults/diagnostic.apk
-          input=wm01-runtime-project/Assets/Resources/Wm01BootInput.json
-          for level in 35 30; do
-            mkdir -m 700 "$p/api$level"
-            set +e
-            bash tools/white_mesh_batch/wm01_runtime_boot.sh "$apk" "$p/api$level" "$GT_PLAYER_RUN_ID" lavapipe "$input" Vulkan "$level"
-            rc=$?
-            set -e
-            printf '%s\n' "$rc" >"$p/api$level/host-exit"
-          done
-          python3 -B -m tools.white_mesh_batch.wm01_api_boot_comparison "$p"
+          p=wm01-runtime-private/guest
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control stage "$p" "$GT_PLAYER_RUN_ID"
+          bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk "$p" "$GT_PLAYER_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json control
+          python3 -B -m tools.white_mesh_batch.wm01_transport_control verify "$p" "$GT_PLAYER_RUN_ID"
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wm01-authored-player-preflight-safe
           path: |
-            wm01-runtime-private/api-comparison-safe.json
+            wm01-runtime-private/guest/transport-control-safe.json
             wm01-runtime-private/build-diagnostic-safe.json
             wm01-runtime-project/ProbeResults/build-safe.json
             wm01-runtime-private/*/boot-safe.json

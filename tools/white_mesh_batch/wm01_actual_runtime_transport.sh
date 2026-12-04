@@ -5,8 +5,17 @@ set -euo pipefail
 umask 077
 apk="$(realpath "${1:?APK}")";priv="$(realpath "${2:?private input}")";run="${3:?run}";build="$(realpath "${4:?build receipt}")"
 gpu=lavapipe;android_api=30;pkg=org.raft.qa.wm01native;remote=files/wm01-private;phase=setup
+mode="${5:-actual}";[[ "$mode" == actual || "$mode" == control ]]
+printf '%s\n' "$android_api" >"$priv/requested-android-api"
 test -f "$priv/bundle" && test -f "$priv/input.json" && test ! -e "$priv/receipt.json"
 apk_sha=$(sha256sum "$apk"|cut -d ' ' -f1)
+printf '%s\n' "$apk_sha" >"$priv/apk-sha256"
+python3 - "$priv/input.json" "$mode" <<'PY'
+import json,sys
+from pathlib import Path
+r=json.loads(Path(sys.argv[1]).read_text())
+assert (r.get("transport_control") is True)==(sys.argv[2]=="control")
+PY
 python3 - "$build" "$run" "$apk_sha" <<'PY'
 import json,sys
 from pathlib import Path
@@ -100,17 +109,30 @@ done
 test -f "$priv/ready"
 phase=input_publish
 publish(){
-  local name="$1" local_hash guest_hash
+  local name="$1" tag="$2" local_hash guest_hash
   [[ "$name" == bundle || "$name" == input.json ]]
+  [[ "$tag" == bundle || "$tag" == input ]]
   local_hash=$(sha256sum "$priv/$name"|cut -d ' ' -f1)
-  # All streams scoped to the debuggable app's internal storage.
-  timeout 60 adb exec-in "run-as $pkg sh -c 'cat > $remote/$name.tmp'" <"$priv/$name" >"$priv/push-$name.log" 2>&1
-  guest_hash=$(timeout 30 adb exec-out run-as "$pkg" sha256sum "$remote/$name.tmp" | tr -d '\r' | cut -d ' ' -f1)
-  [[ "$guest_hash" == "$local_hash" ]]
-  timeout 10 adb shell run-as "$pkg" mv "$remote/$name.tmp" "$remote/$name" >/dev/null
+  # Do not depend on exec-in support or guest sha256sum formatting. Disable
+  # PTY for arbitrary binary data, check the remote shell exit, then stream
+  # back the exact temporary file and compare independently on the host.
+  phase="publish_${tag}_write"
+  timeout 90 adb shell -T "run-as $pkg sh -c 'umask 077; test ! -e $remote/$name.tmp && test ! -e $remote/$name && cat > $remote/$name.tmp'" <"$priv/$name" >"$priv/push-$name.log" 2>&1
+  printf 'WM01_TRANSPORT_CHECKPOINT file=%s step=write status=PASS\n' "$tag"
+  phase="publish_${tag}_readback"
+  timeout 90 adb exec-out run-as "$pkg" cat "$remote/$name.tmp" >"$priv/readback-$tag.private" 2>"$priv/readback-$tag.log"
+  guest_hash=$(sha256sum "$priv/readback-$tag.private"|cut -d ' ' -f1)
+  phase="publish_${tag}_compare"
+  [[ "$guest_hash" == "$local_hash" ]] && cmp -s "$priv/$name" "$priv/readback-$tag.private"
+  printf 'WM01_TRANSPORT_CHECKPOINT file=%s step=byte_compare status=PASS\n' "$tag"
+  phase="publish_${tag}_rename"
+  timeout 10 adb shell -T "run-as $pkg sh -c 'test ! -e $remote/$name && mv $remote/$name.tmp $remote/$name'" >"$priv/rename-$tag.log" 2>&1
+  touch "$priv/$tag-guest-exact"
+  rm -f "$priv/readback-$tag.private"
+  printf 'WM01_TRANSPORT_CHECKPOINT file=%s step=atomic_rename status=PASS\n' "$tag"
 }
-publish bundle
-publish input.json
+publish bundle bundle
+publish input.json input
 touch "$priv/input-published"
 phase=receipt_wait
 deadline=$((SECONDS+180))
@@ -130,16 +152,17 @@ PY
 done
 test -f "$priv/receipt.json"
 phase=receipt_observed
-python3 - "$priv" "$apk_sha" "$run" <<'PY'
+python3 - "$priv" "$apk_sha" "$run" "$mode" <<'PY'
 import json,sys,hashlib
 from pathlib import Path
 p=Path(sys.argv[1]);r=json.loads((p/"receipt.json").read_bytes())
 # Report only bounded counts/status; host independently validates raw samples.
-allowed_phases={"start","input","environment","calibration","bundle_load","native_texture","materials","complete"}
+allowed_phases={"start","input","environment","transport_control","calibration","bundle_load","native_texture","materials","complete"}
 phase=r.get("phase");status=r.get("status")
-safe=dict(status=status if status in {"OBSERVED","INCONCLUSIVE"} else "UNKNOWN",phase=phase if phase in allowed_phases else "unknown",calibration_rows=len(r.get("calibration",[])),texture_rows=len(r.get("textures",[])),material_rows=len(r.get("materials",[])))
+safe=dict(status=status if status in {"OBSERVED","INCONCLUSIVE","OBSERVED_TRANSPORT_ONLY"} else "UNKNOWN",phase=phase if phase in allowed_phases else "unknown",calibration_rows=len(r.get("calibration",[])),texture_rows=len(r.get("textures",[])),material_rows=len(r.get("materials",[])))
 print("WM01_ACTUAL_RUNTIME_RECEIPT "+json.dumps(safe,sort_keys=True))
-out=dict(apk_sha256=sys.argv[2],android_api=30,requested_gpu="lavapipe",bundle_guest_sha_exact=True,input_guest_sha_exact=True,run_id=sys.argv[3])
+out=dict(apk_sha256=sys.argv[2],android_api=30,requested_gpu="lavapipe",bundle_guest_sha_exact=(p/"bundle-guest-exact").is_file(),input_guest_sha_exact=(p/"input-guest-exact").is_file(),run_id=sys.argv[3],mode=sys.argv[4])
+assert out["bundle_guest_sha_exact"] and out["input_guest_sha_exact"]
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
 phase=complete
