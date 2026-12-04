@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_COMBINED_ORIGINAL_VARYING_AB",
+  "prior_actual_run": 47369373258,
+  "prior_combined_entrypoints_valid": 401,
+  "prior_legacy_location_type_match": 159,
+  "prior_legacy_location_type_unproven": 242,
+  "module_blob": "6c54d08c294bf668f63a39b8832f2176ef07472d",
+  "workflow_commit": "45b16021a69b816135451aa327515513a8e09b7a",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_controls_planned": 9,
+  "scope": "Source-derived A baseline identical to earlier combined candidate; B differs solely by retaining exact source register-coded Vulkan location attributes; C same A with glslang --hlsl-iomap for unresolved original locations. Validate reflected original member identity, type, pair location and exact original register location, not mere type/location match. Synthetic sparse interface calibration and equal-type false-positive negative; classify all401 pairs and28 consumer slots, preserve source and clean private payload. CPU compiler only, Unity support for attributes and actual game runtime unproven.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
