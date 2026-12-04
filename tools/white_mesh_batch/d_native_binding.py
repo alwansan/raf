@@ -16,7 +16,7 @@ d=native.d;old=d.old;probe=d.probe;graph=d.graph;bundle=d.bundle
 need=d.need
 PRE="PREPARED_WM01_D_NATIVE_BINDING"
 PASS="OBSERVED_WM01_D_NATIVE_BINDING_ABA"
-SAFE=set(native.SAFE)|set(multi.SAFE)|{"binding_target_population","binding_source_join","binding_pointer_shape","binding_pointer_occurrences","binding_pointer_delta","binding_material_identity","binding_uv_drift","binding_shader_identity","binding_png_identity","binding_editor_anchor","binding_rollback","binding_phase_population","binding_phase_row","binding_candidate_commitment","binding_source_inventory","binding_gpu_oracle","binding_native_population","binding_guid_collision"}
+SAFE=set(native.SAFE)|set(multi.SAFE)|{"binding_previous_trace_failure","binding_target_population","binding_source_join","binding_pointer_shape","binding_pointer_occurrences","binding_pointer_delta","binding_material_identity","binding_uv_drift","binding_shader_identity","binding_png_identity","binding_editor_anchor","binding_rollback","binding_phase_population","binding_phase_row","binding_candidate_commitment","binding_source_inventory","binding_gpu_oracle","binding_native_population","binding_guid_collision"}
 
 def patch(raw,mapping):
     """Only exact Texture2D importer PPtr lines may change; preserve all other bytes."""
@@ -46,8 +46,21 @@ def patch(raw,mapping):
     need(rev==raw,"binding_pointer_delta")
     return fixed,sum(pointers.values())
 
+def texture_trace(w,b,targets,out):
+    """W1 contains the exportable flag. B02 deliberately has only exportable
+    Texture2D lineage and can omit that flag. First verify exact same-instance
+    cross-trace population and typed pointers, then select from W1 only."""
+    old.trace_indexes(w,b)
+    return d.selected_trace(w,{(28,*k) for k in targets},w1=True,out=out,label="binding_texture_trace")
+
+def failed_history():
+    h=old.load(Path("clients/WHITE_MESH/actual-47248292778.json"));r=h["binding_stage"]
+    need(h["run"]==47248292778 and h["head"]=="fe37dd284cd7e890f82c5a7170da28e9bdf69660" and h["conclusion"]=="failure"
+         and r["failure_type"]=="KeyError" and r["binding_selected_trace"]["uniquely_traced_keys"]==6
+         and r["source_texture_targets"]==12 and r["source_mip_levels"]==134 and r["source_chain_extent_exact"],"binding_previous_trace_failure")
+
 def stage(a,out):
-    multi.history();before=d.batch.inventory.inventory(a.project)
+    multi.history();failed_history();before=d.batch.inventory.inventory(a.project)
     native.stage(a,out)
     cfg=old.load(a.private/"input.json");p=old.load(a.plan_private/"d-plan.json");src=d.candidate.Frozen(a)
     inv=d.large.stage_inventory(a,src);need(inv==dict(p["before"],**p["additions"]),"binding_source_inventory")
@@ -55,7 +68,9 @@ def stage(a,out):
     targets=sorted({tuple(k) for k in p["textures"]});materials=sorted({tuple(k) for k in p["materials"]})
     shader=tuple(p["shader"]);need(len(targets)==12 and len(materials)==5,"binding_target_population")
     mt=d.selected_trace(w,{(21,*k) for k in materials}|{(48,*shader)},w1=True,out=out,label="binding_selected_trace")
-    tx=d.selected_trace(old.load(a.b02),{(28,*k) for k in targets},w1=True,out=out,label="binding_texture_trace");mt.update(tx)
+    out["phase"]="binding_texture_trace";tx=texture_trace(w,old.load(a.b02),targets,out);mt.update(tx)
+    need(len(set(mt.values()))==len(mt),"binding_target_population")
+    out["phase"]="binding_png_stage"
     sk=mt[(48,*shader)];ix=probe.file_index(a.project,{v[0] for v in mt.values()})
     need(len(ix)==18,"binding_target_population")
     occupied=set()
@@ -76,11 +91,11 @@ def stage(a,out):
         by_guid[g]=(i,k)
     need(len(by_guid)==12,"binding_target_population")
     cfg["native_items"]=[dict(x,guid=new[i],asset_path=f"Assets/GTNative/{i}.png") for i,x in enumerate(cfg["items"])]
-    sp=ix[sk[0]][0];raw=(a.bundle_private/"candidate.shader").read_bytes();c=old.load(a.bundle_private/"wm01-stage.json")
+    out["phase"]="binding_shader_stage";sp=ix[sk[0]][0];raw=(a.bundle_private/"candidate.shader").read_bytes();c=old.load(a.bundle_private/"wm01-stage.json")
     need(sk[1]==4800000 and sp.suffix==".shader" and c["run_id"]==a.run_id and bundle.digest(raw)==c["shader_sha"]==p["candidate_sha"]
          and "DummyShaderTextExporter" in sp.read_text() and clones.exported_shader_identity(raw.decode())==clones.exported_shader_identity(sp.read_text()) is not None,"binding_shader_identity")
     cfg["shader"]=adm.blob(a.private,sp,"Assets/GTLink/Shader/source.shader",sk[0],sk[1],"candidate",raw)
-    cfg["materials"]=[];cfg["fixed_files"]=[];used=set();counts=Counter()
+    out["phase"]="binding_material_stage";cfg["materials"]=[];cfg["fixed_files"]=[];used=set();counts=Counter()
     for i,k in enumerate(materials):
         mk=mt[(21,*k)];path=ix[mk[0]][0];data=path.read_bytes();fid,doc=clones.material_body(data)
         need(path.suffix==".mat" and fid==mk[1] and graph.actual_key(doc["m_Shader"],mk[0])==sk,"binding_material_identity")
@@ -108,7 +123,7 @@ def stage(a,out):
         fn=f"material{i}.fixed.bytes";(a.private/fn).write_bytes(fixed)
         cfg["fixed_files"].append(fn);cfg["materials"].append(dict(run_id=a.run_id,material=b,fixed_sha256=bundle.digest(fixed),saved_keywords=sorted(graph.keywords(doc)),slots=slots))
     need(counts=={"nonnull":29,"null":16,"changed":29} and used==set(range(12)),"binding_target_population")
-    ed=a.unity_project/"Assets/Editor"
+    out["phase"]="binding_editor_stage";ed=a.unity_project/"Assets/Editor"
     b=(ed/"MipImportValidation.cs").read_text();anchor="public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;"
     need(b.count(anchor)==1,"binding_editor_anchor")
     (ed/"MipImportValidation.cs").write_text(b.replace(anchor,anchor[:-1]+",png_sha256,meta_sha256;"))
@@ -119,7 +134,7 @@ def stage(a,out):
     out.update(status=PRE,phase="complete",planned_materials=5,planned_native_clones=12,planned_nonnull_edges=29,planned_null_edges=16,exact_material_pointer_only_delta=True,original_pngs_retained=True,original_export_unchanged=True)
 
 def verify(a,out):
-    multi.history();v=old.load(a.D_verify);cfg=old.load(a.private/"input.json");c=old.load(a.bundle_private/"wm01-D-stage.json")
+    multi.history();failed_history();v=old.load(a.D_verify);cfg=old.load(a.private/"input.json");c=old.load(a.bundle_private/"wm01-D-stage.json")
     shader=old.load(a.bundle_private/"wm01-stage.json")
     need(v["status"]==d.PASS and v["same_run_distinct_android_bundle_admission_verified"] and cfg["run_id"]==c["run_id"]==shader["run_id"]==a.run_id and cfg["D_report_sha"]==c["report_sha"] and cfg["shader"]["sha256"]==shader["shader_sha"],"binding_candidate_commitment")
     state=native.base.private_receipt_state(a.private,a.run_id);out.update(state)
