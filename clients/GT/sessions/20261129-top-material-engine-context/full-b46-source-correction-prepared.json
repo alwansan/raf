@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_PRIVATE_EXPORT_B46_CORRECTION",
+  "prior_bounded_B46_run": 47313381368,
+  "prior_array_editor_run": 47315386561,
+  "prior_texture_pixel_run": 47316656618,
+  "tool_commit": "e894a9af51504a66a5972aea58c460cff8abc40d",
+  "tool_blob": "e0ed03eaf1fbc6a9ef1ef4b4ba8353b6b4667b9a",
+  "workflow_commit": "596f12f9f545e7019e0ec0378df037446ec7b528",
+  "workflow_blob": "040cdf7e76434a0ed9d0334034872c2988e07f4f",
+  "planned_new_controls": 2,
+  "planned_retained_controls": 57,
+  "runs": [
+    {
+      "id": 47318272599,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47318272444,
+      "name": "GT full 134-source export B46 correction and private handoff (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Use established full 134 graphics input (7532909297 bytes) plus 151 canonical authenticated managed providers and genuine full-install AssetRipper same-instance all texture and Material traces. Do not assume bounded export counts. Enumerate full strict external target census, join source PPtr/property/UV, plan only authenticated class187 grids (64 targets,256MiB cap), exact before/after asset inventory and unchanged original source. Retain private corrected export only if unmodified B46 PASS, independently verify same-run handoff, otherwise rollback and record remaining failures. Delete private source/export/state in workflow cleanup; no source assets published, no player, production wiring, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
