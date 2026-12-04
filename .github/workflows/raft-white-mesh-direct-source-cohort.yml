@@ -1,4 +1,4 @@
-name: WHITE MESH source-derived Android single-slot renderer binding bundle
+name: WHITE MESH actual Android source-derived isolated raster measurement
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -15,7 +15,7 @@ jobs:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
     environment: UNITY_LICENSE
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       GT_BUNDLE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -93,6 +93,58 @@ jobs:
             exit 2
           fi
           echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Build source-free player project before acquiring any original assets
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01DirectSourceRaster.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
+          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" >"$RUNNER_TEMP/wm01-runtime-base-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Build source-free Vulkan-only player for actual bundle
+        id: runtime_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-runtime:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_BUNDLE_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode bundle
+      - name: Verify private player build and explicit bundle mode
+        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_BUNDLE_RUN_ID" --graphics-api Vulkan --probe-mode bundle
+          test '${{ steps.runtime_unity.outcome }}' = success
+          # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
+          find wm01-runtime-project -mindepth 1 -maxdepth 1 ! -name ProbeResults -exec rm -rf -- {} +
+          find wm01-runtime-project/ProbeResults -mindepth 1 -maxdepth 1 ! -name diagnostic.apk ! -name build-safe.json ! -name method-entered -exec rm -rf -- {} +
+          rm -f wm01-runtime-private/editor.log wm01-runtime-private/editor-stdout.log
+          docker image rm raft-wm01-android-runtime:local unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482 >/dev/null 2>&1 || true
       - name: Validate Android editor image and prepare private log wrapper before source acquisition
         run: |
           set -euo pipefail
@@ -179,6 +231,24 @@ jobs:
             --decoder "$RUNNER_TEMP/rank2-bundle-smolv/decode" --run-id "$GT_BUNDLE_RUN_ID" \
             --out "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json" --native-bundle --material-bundle --mesh-bundle --binding-bundle
           test '${{ steps.unity.outcome }}' = success
+      - name: Stage source-derived runtime input and independent texture oracle
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -B -m tools.white_mesh_batch.wm01_direct_raster stage \
+          --private gt-rank2-bundle-private --bundle gt-rank2-bundle-project/ProbeResults/Private/gt-rank2-bundle \
+          --stage-receipt "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --pack-receipt "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json" \
+          --guest wm01-runtime-private/guest --build-receipt wm01-runtime-private/build-diagnostic-safe.json --run-id "$GT_BUNDLE_RUN_ID" \
+          --out "$RUNNER_TEMP/wm01-direct-safe/runtime-stage.json"
+      - name: Run actual Android Vulkan isolated source-derived draw measurement
+        run: |
+          set -euo pipefail
+          bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk wm01-runtime-private/guest "$GT_BUNDLE_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json actual
+          python3 -B -m tools.white_mesh_batch.wm01_direct_raster verify \
+          --private gt-rank2-bundle-private --bundle gt-rank2-bundle-project/ProbeResults/Private/gt-rank2-bundle \
+          --stage-receipt "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --pack-receipt "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json" \
+          --guest wm01-runtime-private/guest --build-receipt wm01-runtime-private/build-diagnostic-safe.json --run-id "$GT_BUNDLE_RUN_ID" \
+          --out "$RUNNER_TEMP/wm01-direct-safe/runtime-verify.json"
       - name: Publish only aggregate source cohort observation
         if: always()
         uses: actions/upload-artifact@v4
@@ -187,10 +257,16 @@ jobs:
           path: |
             ${{ runner.temp }}/wm01-direct-safe/aggregate.json
             ${{ runner.temp }}/wm01-direct-safe/android-shader-bundle.json
+            ${{ runner.temp }}/wm01-direct-safe/runtime-stage.json
+            ${{ runner.temp }}/wm01-direct-safe/runtime-verify.json
+            wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-private/guest/boot-diagnostic-safe.json
           retention-days: 7
           if-no-files-found: warn
       - name: Remove all private serialized owners and staging
         if: always()
         run: |
+          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-docker-build.log" "$RUNNER_TEMP/wm01-runtime-base-pull.log"
+          docker image rm raft-wm01-android-runtime:local >/dev/null 2>&1 || true
           sudo rm -rf zip2-original gt-rank2-bundle-private gt-rank2-bundle-project "$RUNNER_TEMP/wm01-direct-safe" "$RUNNER_TEMP/rank2-bundle-docker" "$RUNNER_TEMP/rank2-bundle-smolv"
           docker image rm raft-gt-rank2-android-bundle:local >/dev/null 2>&1 || true

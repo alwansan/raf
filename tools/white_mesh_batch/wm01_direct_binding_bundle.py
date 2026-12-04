@@ -98,3 +98,17 @@ def verify_bindings(a,stage,out,assets):
         source_scene_transform_equivalence_verified=False,source_scene_renderer_state_equivalence_verified=False)
     direct.need(len(checks)==len(rows) and all(x["accepted"] for x in checks),"direct_binding_drift")
     out["source_derived_single_slot_binding_bundle_verified"]=True
+
+def binding_history():
+    mesh_history()
+    from tools.white_mesh_batch.wm01_direct_shader_bundle import stage_gate
+    a=json.loads(Path("clients/WHITE_MESH/actual-47395294814.json").read_text());o=a["observation"];s=a["stage"]
+    direct.need(a["run"]==47395294814 and a["job"]==145259109795 and a["head"]=="5e4158fbaba5d5287b18fdeb39daab52a92833e5" and a["conclusion"]=="success" and a["authored_controls"]==24 and a["artifact"]["id"]==15872299600
+        and o["status"]=="OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_BINDING_BUNDLE" and o["source_derived_single_slot_binding_bundle_verified"] is True
+        and o["source_binding_pairs_exact"]==o["source_binding_pairs_observed"]==s["source_binding_pair_count"]==17
+        and o["source_binding_instances_covered"]==1771 and o["source_binding_multi_instances_deferred"]==1
+        and s["source_binding_distinct_meshes"]==14 and s["source_binding_distinct_materials"]==4
+        and len(o["source_binding_observations"])==17 and all(x["accepted"] is True for x in o["source_binding_observations"])
+        and o["source_mesh_normalized_geometry_exact"]==15 and o["source_material_rows_exact"]==5 and o["native_texture_rows_exact"]==12
+        and all(o[k] is False for k in ("same_export_identity_verified","source_scene_transform_equivalence_verified","source_scene_renderer_state_equivalence_verified","android_runtime_draw_verified","game_runtime","XAPK")),"direct_raster_history")
+    stage_gate(s,"47395294814-1")

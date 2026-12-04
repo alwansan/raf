@@ -58,7 +58,7 @@ def make_input(cfg,run_id,bundle_sha):
     need(sum(not s["is_null"] for m in mats for s in m["slots"])==29 and sum(s["is_null"] for m in mats for s in m["slots"])==16,"runtime_input_population")
     return dict(run_id=run_id,bundle_sha256=bundle_sha,transport_control=False,transport_bytes=0,items=rows,materials=mats,calibration=calibration_input(authored_calibration()))
 
-def exact_runtime_input(cfg,run,sha,mesh_request=None):
+def exact_runtime_input(cfg,run,sha,mesh_request=None,*,direct_request=None):
     p=make_input(cfg,run,sha)
     if mesh_request is not None:
         need(type(mesh_request) is dict and (set(mesh_request)=={"mesh_probe","mesh_bundle_sha256","mesh_ordinals"} or (set(mesh_request) in ({"mesh_probe","mesh_gpu_probe","mesh_bundle_sha256","mesh_ordinals"},{"mesh_probe","mesh_gpu_probe","mesh_raster_probe","mesh_bundle_sha256","mesh_ordinals"},{"mesh_probe","mesh_gpu_probe","mesh_raster_measurement","mesh_bundle_sha256","mesh_ordinals"}) and mesh_request["mesh_gpu_probe"] is True and all(k not in mesh_request or mesh_request[k] is True for k in ("mesh_raster_probe","mesh_raster_measurement")))) and mesh_request["mesh_probe"] is True and type(mesh_request["mesh_bundle_sha256"]) is str and bool(re.fullmatch(r"[a-f0-9]{64}",mesh_request["mesh_bundle_sha256"])) and mesh_request["mesh_bundle_sha256"]!=sha,"runtime_commitment")
@@ -66,10 +66,13 @@ def exact_runtime_input(cfg,run,sha,mesh_request=None):
         need(type(ids) is list and len(ids)==4 and all(type(i) is int and 0<=i<5 for i in ids) and ids==sorted(set(ids)),"runtime_commitment")
         if mesh_request.get("mesh_gpu_probe"):need(ids==[0,1,2,4],"runtime_commitment")
         p.update(mesh_request)
+    if direct_request is not None:
+        from tools.white_mesh_batch.wm01_direct_raster import request_gate
+        need(mesh_request is None,"runtime_commitment");request_gate(direct_request);p.update(direct_request)
     return bundle.packed(p)
 
-def validate(cfg,run_id,bundle_sha,input_bytes,r,*,mesh_request=None):
-    expected=exact_runtime_input(cfg,run_id,bundle_sha,mesh_request)
+def validate(cfg,run_id,bundle_sha,input_bytes,r,*,mesh_request=None,direct_request=None):
+    expected=exact_runtime_input(cfg,run_id,bundle_sha,mesh_request,direct_request=direct_request)
     need((not r.get("mesh_receipt_json")) if mesh_request is None else (type(r.get("mesh_receipt_json")) is str and bool(r["mesh_receipt_json"])),"runtime_commitment")
     need(input_bytes==expected and r["run_id"]==run_id and r["input_sha256"]==bundle.digest(expected) and r["bundle_sha256"]==bundle_sha,"runtime_commitment")
     need(r.get("transport_control") is False and type(r.get("transport_bytes")) is int and r["transport_bytes"]==0,"runtime_guest_boundary")

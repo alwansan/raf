@@ -131,3 +131,15 @@ class DirectSourceCohort(unittest.TestCase):
         packet_gate(q,"123-1","a"*64)
         q["bindings"][3]["material"]=0
         with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)
+
+    def test_actual_binding_bundle_history(self):
+        from tools.white_mesh_batch.wm01_direct_binding_bundle import binding_history
+        binding_history()
+    def test_direct_raster_request(self):
+        from tools.white_mesh_batch.wm01_direct_raster import request_gate,CAPTURE_BYTES
+        self.assertEqual(CAPTURE_BYTES,8912896)
+        rows=[dict(mesh=i,material=0,source_instances=1) for i in range(14)]+[dict(mesh=i,material=i+1,source_instances=1) for i in range(3)]
+        rows.sort(key=lambda x:(x["mesh"],x["material"]));rows[-1]["source_instances"]+=1754
+        q=dict(direct_source_raster=True,direct_bindings=rows);request_gate(q)
+        rows[-1]["source_instances"]-=1
+        with self.assertRaises(ValueError):request_gate(q)

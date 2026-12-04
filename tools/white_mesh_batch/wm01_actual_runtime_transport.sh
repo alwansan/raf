@@ -155,6 +155,17 @@ PY
 done
 test -f "$priv/receipt.json"
 phase=receipt_observed
+if [[ "$mode" == actual ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("direct_source_raster") is True else 1)' "$priv/input.json";then
+  phase=direct_raster_pull
+  test ! -e "$priv/direct-raster-captures.rgba"
+  if timeout 40 adb exec-out run-as "$pkg" cat "$remote/direct-raster-captures.rgba" 2>/dev/null | head -c 8912897 >"$priv/direct-raster-captures.tmp";then
+    if [[ "$(wc -c <"$priv/direct-raster-captures.tmp")" = 8912896 ]];then
+      mv "$priv/direct-raster-captures.tmp" "$priv/direct-raster-captures.rgba"
+    fi
+  fi
+  rm -f "$priv/direct-raster-captures.tmp"
+  phase=receipt_observed
+fi
 if [[ "$mode" == control ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("authored_loaded_mesh_draw") is True else 1)' "$priv/input.json";then
   phase=authored_raster_pull
   test ! -e "$priv/authored-raster.rgba"
@@ -225,9 +236,11 @@ if sys.argv[4]=="control":
     out["authored_raster_pulled"]=(p/"authored-raster.rgba").is_file()
     out["authored_stream_raster_pulled"]=(p/"authored-stream-raster.rgba").is_file()
     out["authored_original_helper_raster_pulled"]=(p/"raster-captures.rgba").is_file()
+if sys.argv[4]=="actual" and json.loads((p/"input.json").read_text()).get("direct_source_raster") is True:
+    out["direct_raster_private_capture_pulled"]=(p/"direct-raster-captures.rgba").is_file()
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
-if [[ "$mode" == control || "$mode" == mesh ]];then
+if [[ "$mode" == control || "$mode" == mesh || -f "$priv/direct-raster-captures.rgba" ]];then
   # Ack only after receipt and bounded pull attempts; no payload or guest path from input.
   timeout 5 adb shell -T "run-as $pkg sh -c 'umask 077; printf ACK > $remote/authored-pull-ack'" >"$priv/authored-ack-private.log" 2>&1 || true
 fi
