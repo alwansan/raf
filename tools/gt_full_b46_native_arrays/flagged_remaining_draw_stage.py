@@ -1,7 +1,7 @@
 """Original flagged mesh/material/texture route closure after exact Unity geometry import.
 No payload provider acquisition, exported identities, or runtime route admission.
 """
-import argparse,contextlib,copy,gc,json,os,re,tempfile,unittest
+import argparse,contextlib,copy,gc,hashlib,json,os,re,tempfile,unittest
 from pathlib import Path
 from collections import Counter,defaultdict
 from tools.gt_full_b46_native_arrays.original_array_expanded_inputs import (
@@ -209,10 +209,37 @@ def typed_texture_conflict(t,parsed,owner,ext,targets):
             need(k in targets,"conflict_typed_texture_identity");counts["same_name_typed_texenv_resolved"]+=1
     return counts
 
+def verified_remaining_ranges(path,pin,ranges):
+    """Capture only the bounded remaining cohort, in one full SHA-checked read.
+    The earlier mesh-only 127-range helper is intentionally unchanged.
+    Overlapping ranges count independently toward the aggregate budget.
+    """
+    need(type(pin) is tuple and len(pin)==2 and type(pin[0]) is int and 0<pin[0]<=expanded.pixels.MAX_BYTES and type(pin[1]) is str and re.fullmatch("[0-9a-f]{64}",pin[1]),"batch_provider_pin")
+    need(0<len(ranges)<=163 and len({k for k,_,_ in ranges})==len(ranges),"batch_range_count")
+    need(all(type(off) is int and type(size) is int and 0<=off and 0<size<=expanded.pixels.MAX_PAYLOAD and off+size<=pin[0] for _,off,size in ranges),"batch_range_extent")
+    need(sum(size for _,_,size in ranges)<=MAX_RAW,"batch_range_budget")
+    stream,size=expanded.pixels.regular_open(path)
+    h=hashlib.sha256();pos=0;chunks={k:bytearray() for k,_,_ in ranges}
+    with stream:
+        need(size==pin[0],"batch_provider_size")
+        while pos<size:
+            block=stream.read(min(expanded.pixels.CHUNK,size-pos))
+            need(bool(block),"batch_provider_truncated")
+            h.update(block);end=pos+len(block)
+            for k,off,length in ranges:
+                lo,hi=max(pos,off),min(end,off+length)
+                if lo<hi:chunks[k].extend(block[lo-pos:hi-pos])
+            pos=end
+        need(not stream.read(1) and pos==pin[0] and h.hexdigest()==pin[1],"batch_provider_sha")
+    need(all(len(chunks[k])==n for k,_,n in ranges),"batch_range_capture")
+    return chunks
+
 def finalize(a,out):
+    out["phase"]="prior_receipt"
     receipt=json.loads((BASE/"original-array-flagged-material-payload-actual-47437357691.json").read_text())
     q0=receipt["observed"]
     need(receipt["actual_run"]==47437357691 and receipt["conclusion"]=="success" and q0["material_draw_candidate_states"]["diagnostic_draw_input_candidate"]==16 and q0["verified_payload_counts"]["texture_mip_extents"]==566 and q0["source_unchanged"],"prior_payload_receipt")
+    out["phase"]="private_plan"
     p=a.private.resolve();root=p/"source-owners";proot=p/"source-providers";known=zip2.manifest(a.zip2)
     plan=json.loads((p/"flagged-payload-plan.json").read_text())
     need(plan["schema"]==3 and len(plan["selected"])==16 and len(plan["remaining"])==114 and len(plan["providers"])==1 and len(plan["records"])==163,"private_plan")
@@ -221,17 +248,24 @@ def finalize(a,out):
     meshes={tuple(c["mesh"]) for c in remaining};mats={tuple(c["material"]):c for c in selected};textures={tuple(t) for c in selected for t in c["targets"]}
     need(len(meshes)==114 and len(mats)==16 and len(textures)==49 and len(meshes|textures)==163 and set(rows)==meshes|textures and not meshes&{tuple(c["mesh"]) for c in selected},"payload_plan_scope")
     need(sum(v["bytes"]+v.get("indexBytes",0) for v in rows.values())==132852628,"payload_budget")
+    out["phase"]="provider_manifest"
     need(zip2.manifest(a.providers)==known,"provider_manifest")
     provider_keys=plan["providers"]
+    out["phase"]="provider_stage"
     z=zip2.stage(a.providers,proot,provider_keys,byte_budget=MAX_PROVIDER)
     need(z["files_selected"]==1 and z["original_bytes_verified"]==1779131136,"provider_stage")
     ranges=defaultdict(list)
     for k,v in rows.items():
         if v["provider"]:ranges[v["provider"]].append((k,v["offset"],v["bytes"]))
     need(set(ranges)==set(provider_keys),"exact_provider_scope")
+    out["phase"]="provider_range_capture"
+    out["provider_range_count"]=sum(map(len,ranges.values()))
+    out["legacy_range_limit_would_reject"]=any(len(rs)>127 for rs in ranges.values())
+    need(0<out["provider_range_count"]<=163,"remaining_range_scope")
     captures={}
     for rel,rs in ranges.items():
-        rec=known[rel];captures.update(expanded.verified_mesh_ranges(proot/"Raft"/rel,(rec[1],rec[2]),rs))
+        rec=known[rel];captures.update(verified_remaining_ranges(proot/"Raft"/rel,(rec[1],rec[2]),rs))
+    need(len(captures)==out["provider_range_count"],"remaining_range_capture_count")
     out["phase"]="private_payload_rejoin"
     cohort,codes=abi.load_cohort(root,known)
     shader_ids={c["shader"] for c in selected};need(len(shader_ids)==1,"single_source_shader")
@@ -346,6 +380,26 @@ class Controls(unittest.TestCase):
         classes,chosen,p,b=class_representatives([c],r,{"x":("plain",MAX_PROVIDER+1,"")})
         self.assertEqual(len(classes),1);self.assertEqual((chosen,p,b),([],set(),0))
 
+    def test_remaining_range_capacity(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"provider";raw=bytes(range(200));p.write_bytes(raw);pin=(len(raw),expanded.sha(raw))
+            for n in (128,163):
+                rs=[(str(i),i,2) for i in range(n)]
+                with self.assertRaises(ValueError):expanded.verified_mesh_ranges(p,pin,rs)
+                with patch.object(expanded.pixels,"CHUNK",7):
+                    got=verified_remaining_ranges(p,pin,rs)
+                self.assertEqual(got,{str(i):raw[i:i+2] for i in range(n)})
+            with self.assertRaises(ValueError):verified_remaining_ranges(p,pin,[(str(i),i,1) for i in range(164)])
+    def test_remaining_range_retains_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"provider";raw=b"0123456789";p.write_bytes(raw);pin=(len(raw),expanded.sha(raw))
+            for invalid in ([("a",1,2),("a",2,2)],[("a",9,2)],[("a",-1,2)],[("a",0,0)]):
+                with self.assertRaises(ValueError):verified_remaining_ranges(p,pin,invalid)
+            with self.assertRaises(ValueError):verified_remaining_ranges(p,(len(raw),"0"*64),[("a",0,1)])
+            from unittest.mock import patch
+            with patch(__name__+".MAX_RAW",3):
+                with self.assertRaises(ValueError):verified_remaining_ranges(p,pin,[("a",0,2),("b",1,2)])
     def test_remaining_excludes_exact_keys(self):
         a=dict(mesh=("a",1),material=("b",1));b=dict(mesh=("a",2),material=("b",1));c=dict(mesh=("a",3),material=("b",2))
         self.assertEqual(remaining_candidates([c,a,b],[a]),[b,c])
@@ -377,6 +431,9 @@ def main():
     a=p.parse_args();out=dict(status="INCONCLUSIVE_FLAGGED_MATERIAL_ROUTE_CENSUS",phase="start",original_payload_exported=False,original_mesh_identifiers_exported=False,original_material_values_exported=False,production=False,device=False,XAPK=False)
     try:
         with (a.private/("payload-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):(inventory if a.mode=="inventory" else finalize)(a,out)
-    except Exception:out["rejection"]="private_source_contract"
+    except Exception as exc:
+        allowed={"prior_payload_receipt","private_plan","payload_plan_scope","payload_budget","provider_manifest","provider_stage","exact_provider_scope","remaining_range_scope","remaining_range_capture_count","batch_provider_pin","batch_range_count","batch_range_extent","batch_range_budget","batch_provider_size","batch_provider_truncated","batch_provider_sha","batch_range_capture","unique_rejoin","original_material_shader","original_saved_keyword_route","descriptor_rejoin","storage_identity","raw_extent","raw_channel_identity","private_geometry_sha","complete_rejoin","complete_payload_extent","material_classification","draw_candidate_partition","source_rehash","provider_rehash","all_materials_same_exact_source_pair","prior_input_totals","program_translation","original_source_pins","original_interface","original_pass_scope","shader_destination","one_typed_conflict"}
+        out["rejection"]=str(exc) if type(exc) is ValueError and str(exc) in allowed else "private_source_contract"
+        out["exception_class"]=type(exc).__name__ if type(exc).__name__ in {"ValueError","KeyError","TypeError","OSError","RuntimeError","FileNotFoundError","MemoryError"} else "other"
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_REMAINING_DRAW_STAGE "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())
