@@ -1,4 +1,4 @@
-name: WHITE MESH independent original material links and native texture chains
+name: WHITE MESH sequential authenticated source texture provider decoding
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -80,7 +80,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Authenticate original cohort and exact texture stream providers
+      - name: Authenticate and decode original texture providers sequentially
         run: |
           set -euo pipefail
           umask 077

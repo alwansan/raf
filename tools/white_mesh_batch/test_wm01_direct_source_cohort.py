@@ -51,3 +51,15 @@ class DirectSourceCohort(unittest.TestCase):
         q=texture_chain_observation(red+green+red,levels,10)
         self.assertEqual(q,dict(mips=2,decoded_mips=2,nonconstant_mips=1,top_nonconstant=True))
         with self.assertRaises(ValueError):texture_chain_observation(red+green,levels,10)
+
+    def test_actual_texture_budget_history(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import texture_budget_history
+        texture_budget_history()
+    def test_sequential_provider_budget(self):
+        from tools.white_mesh_batch.wm01_direct_source_cohort import texture_provider_plan,TEXTURE_PROVIDER_TOTAL,MAX_STREAM_TOTAL
+        sizes=[600000000,600000000,600000000,TEXTURE_PROVIDER_TOTAL-1800000000]
+        q=texture_provider_plan(sizes)
+        self.assertEqual(q["stream_provider_bytes_planned"],TEXTURE_PROVIDER_TOTAL)
+        self.assertTrue(q["sequential_provider_staging"])
+        for bad in (sizes[:-1],sizes[:-1]+[sizes[-1]+1],[MAX_STREAM_TOTAL+1,1,1,TEXTURE_PROVIDER_TOTAL-MAX_STREAM_TOTAL-3],[True,*sizes[1:]]):
+            with self.assertRaises(ValueError):texture_provider_plan(bad)

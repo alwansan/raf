@@ -202,6 +202,29 @@ def texture_chain_observation(raw,levels,fmt):
     top=mip.decode_level(raw[:size],w,h,fmt)
     return dict(mips=q["mips"],decoded_mips=q["decoded_lower_mips"]+1,nonconstant_mips=q["nonconstant_lower_mips"]+int(top),top_nonconstant=top)
 
+# Exact cumulative budget measured by the failed all-at-once plan. Keep the
+# earlier 2 GiB cap per single provider, and never stage multiple providers.
+TEXTURE_PROVIDER_COUNT=4
+TEXTURE_PROVIDER_TOTAL=2480045424
+
+def texture_budget_history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47382270996.json").read_text());o=a["observation"]
+    need(a["run"]==47382270996 and a["job"]==145213258438 and a["head"]=="667c23c741f8bbab5241badff33c95eb531e59a5" and a["conclusion"]=="failure" and a["failed_step"]==5
+         and a["authored_controls"]==10 and a["artifact"]["id"]==15862854450 and o["status"]=="INCONCLUSIVE"
+         and o["phase"]=="authenticate_source_texture_providers" and o["failure_type"]=="ValueError"
+         and o["stream_providers_planned"]==TEXTURE_PROVIDER_COUNT and o["stream_provider_bytes_planned"]==TEXTURE_PROVIDER_TOTAL
+         and o["source_materials_observed"]==5 and o["source_distinct_texture_targets"]==12
+         and o["source_texture_route_counts"]=={"bc1_color":5,"bc3_color":1,"bc3_normal":6}
+         and o["source_texture_slot_census"]=={"declared_texture_property":45,"identity_uv":45,"negative_scale":0,"nonnull_declared_texture_property":29,"null_slots":16,"saved_slots":45,"typed_nonnull_slots":29,"zero_scale":0}
+         and "stream_providers_authenticated" not in o and "source_mips_decoded" not in o
+         and o["same_export_identity_verified"] is False and o["original_payload_exported"] is False,"source_texture_budget_history")
+
+def texture_provider_plan(sizes):
+    need(type(sizes) is list and len(sizes)==TEXTURE_PROVIDER_COUNT and all(type(x) is int and 0<x<=MAX_STREAM_TOTAL for x in sizes)
+         and sum(sizes)==TEXTURE_PROVIDER_TOTAL,"source_texture_provider_budget")
+    return dict(stream_providers_planned=len(sizes),stream_provider_bytes_planned=sum(sizes),stream_largest_provider_bytes=max(sizes),
+        sequential_provider_staging=True)
+
 def probe_textures(a,root,paths,records,shader,materials,out):
     import UnityPy
     from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
@@ -248,26 +271,40 @@ def probe_textures(a,root,paths,records,shader,materials,out):
     out.update(source_texture_route_counts=dict(routes),source_texture_format_counts=dict(formats))
     cache.clear();gc.collect()
     out["phase"]="authenticate_source_texture_providers"
-    stream_root=acquire_streams(a,root,records,set(requests),out)
-    out["phase"]="source_texture_full_chain_decode"
-    total=0;rows=[]
+    out.update(texture_provider_plan([records["Raft_Data/"+name][1] for name in sorted(requests)]))
+    total=0;rows=[];authenticated=0;provider_bytes=0
     for name,req in sorted(requests.items()):
-        pin=tuple(records["Raft_Data/"+name][1:]);data=mip.capture(stream_root/name,pin,req)
-        for i,_,size in req:
-            raw=bytes(data.pop(i));item=items[i]
-            need(len(raw)==size,"source_texture_chain_extent")
-            levels=mip.layout(item["width"],item["height"],item["mips"],item["format"])
-            rows.append(texture_chain_observation(raw,levels,item["format"]));total+=len(raw)
+        out["phase"]="authenticate_source_texture_providers"
+        # Per-provider sparse checkout, complete authenticated stage, same-read
+        # digest and range capture, independent final rehash, immediate cleanup.
+        # The provider's filenames and per-target hashes remain private.
+        with tempfile.TemporaryDirectory(prefix="texture-provider-",dir=root) as d:
+            progress={}
+            stream_root=acquire_streams(a,Path(d),records,{name},progress)
+            pin=tuple(records["Raft_Data/"+name][1:])
+            need(progress["stream_providers_authenticated"]==1 and progress["stream_provider_bytes_authenticated"]==pin[0],"source_texture_provider_authentication")
+            out["phase"]="source_texture_full_chain_decode"
+            data=mip.capture(stream_root/name,pin,req)
+            for i,_,size in req:
+                raw=bytes(data.pop(i));item=items[i]
+                need(len(raw)==size,"source_texture_chain_extent")
+                levels=mip.layout(item["width"],item["height"],item["mips"],item["format"])
+                rows.append(texture_chain_observation(raw,levels,item["format"]));total+=len(raw)
+            need(not data and fingerprint(stream_root/name)==pin,"source_stream_rehash")
+            del raw,data
+        authenticated+=1;provider_bytes+=pin[0]
+        out.update(stream_providers_authenticated=authenticated,stream_provider_bytes_authenticated=provider_bytes,
+            stream_providers_rehashed_count=authenticated,source_texture_chains_completed=len(rows))
+    need(authenticated==TEXTURE_PROVIDER_COUNT and provider_bytes==TEXTURE_PROVIDER_TOTAL,"source_texture_provider_authentication")
     need(len(rows)==12,"source_texture_population")
     out.update(source_texture_chains_read=len(rows),source_texture_bytes_read=total,
         source_mips_observed=sum(x["mips"] for x in rows),source_mips_decoded=sum(x["decoded_mips"] for x in rows),
         source_nonconstant_mips=sum(x["nonconstant_mips"] for x in rows),source_nonconstant_top_mips=sum(x["top_nonconstant"] for x in rows),
         source_texture_sampler_descriptors_observed=len(items))
-    need(all(fingerprint(stream_root/n)==tuple(records["Raft_Data/"+n][1:]) for n in requests),"source_stream_rehash")
     out["stream_providers_rehashed"]=True
 
 def run(a,out):
-    if a.texture_probe:vertex_history()
+    if a.texture_probe:vertex_history();texture_budget_history()
     elif a.vertex_probe:history()
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
@@ -357,7 +394,8 @@ def main():
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        out.update(failure_type=type(e).__name__)
+        safe={"source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]==(TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS) else 2
