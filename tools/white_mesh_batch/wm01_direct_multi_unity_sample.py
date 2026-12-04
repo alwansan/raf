@@ -61,25 +61,23 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     diagnostic_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history
     detail_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_coordinate_probe import scanner_history as coordinate_history,probe
-    coordinate_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_stage_guard import history as guard_history,probe
+    guard_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
     root=temp/"unity-sample";root.mkdir(mode=0o700)
-    programs=[];expected=[];rows=[];coordinate_rows=[]
+    programs=[];expected=[];rows=[];guard_rows=[]
     for j,t in select(tasks):
-        q=compose.combined_pair((j,t),dirs,temp,root,pinned_varyings=True);rows.append(q)
+        q=compose.combined_pair((j,t),dirs,temp,root,pinned_varyings=True,stage_guard_probe=t[0] in (2,6));rows.append(q)
         direct.need(pinned.exact_interstage(q) and q["vertex_io_locations_exact"] and q["fragment_io_locations_exact"] and q["vertex_resource_names_types_exact"] and q["fragment_resource_names_types_exact"],"multi_unity_sample_stage")
         folder=root/f"pair-{j:04d}"
         text=(folder/"combined.hlsl").read_text()
-        text,coordinate=probe(text,folder,t[0]);coordinate_rows.append(coordinate)
+        text,guard=probe(text,folder,t[0]);guard_rows.append(guard)
         programs.append(program(text))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
-    out.update(multi_unity_coordinate_probe_rows=coordinate_rows,multi_unity_coordinate_probe_applied_passes=[x["ordinal"] for x in coordinate_rows if x["applied"]],multi_unity_coordinate_probe_measurement_complete=True)
-    # If the scanner found no exact change, use the unchanged source only
-    # for the new validator diagnostic class. Do not admit a guessed repair.
-    out["multi_unity_coordinate_unchanged_diagnostic"]=not bool(out["multi_unity_coordinate_probe_applied_passes"])
+    out.update(multi_unity_stage_guard_rows=guard_rows,multi_unity_stage_guard_applied_passes=[x["ordinal"] for x in guard_rows if x["applied"]],multi_unity_stage_guard_measurement_complete=True)
+    direct.need(bool(out["multi_unity_stage_guard_applied_passes"]),"multi_unity_stage_guard_no_exact_candidate")
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
@@ -89,7 +87,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_coordinate_probe_staged=True,multi_unity_repair_noopt_passes=[])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_repair_noopt_passes=[])
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants

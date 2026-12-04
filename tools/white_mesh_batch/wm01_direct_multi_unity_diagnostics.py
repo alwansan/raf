@@ -76,13 +76,13 @@ def observe(a,out,packet,r,child,raw):
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history,compiler_details,resource_details
     detail_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import metadata_census
-    from tools.white_mesh_batch.wm01_direct_multi_unity_coordinate_probe import scanner_history as coordinate_history
-    coordinate_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_stage_guard import history as guard_history,VERTEX_GUARD
+    guard_history()
     direct.need(q_detail_stage(a.stage_receipt),"multi_unity_detail_receipt")
     stage=json.loads(layout.read(a.stage_receipt,1024**2))
-    applied=stage["multi_unity_coordinate_probe_applied_passes"]
-    direct.need(stage.get("multi_unity_coordinate_probe_staged") is True and type(applied) is list and set(applied)<={2,6} and stage["multi_unity_coordinate_unchanged_diagnostic"]==(not applied) and raw.count(b"#pragma skip_optimizations vulkan\n")==0,"multi_unity_diagnostic_receipt")
-    out.update(multi_unity_coordinate_probe_applied_passes=applied,multi_unity_coordinate_unchanged_diagnostic=not applied,multi_unity_coordinate_probe_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
+    applied=stage["multi_unity_stage_guard_applied_passes"]
+    direct.need(stage.get("multi_unity_stage_guard_staged") is True and bool(applied) and set(applied)<={2,6} and raw.count(VERTEX_GUARD.encode())==len(applied) and raw.count(b"#pragma skip_optimizations vulkan\n")==0,"multi_unity_diagnostic_receipt")
+    out.update(multi_unity_stage_guard_applied_passes=applied,multi_unity_stage_guard_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
     lanes=r["lanes"];direct.need(type(lanes) is list and len(lanes)==(0 if r["success"] else 7),"multi_unity_diagnostic_receipt")
     if r["success"]:
         out.update(isolation_required=False,isolation_measurement_complete=False);return

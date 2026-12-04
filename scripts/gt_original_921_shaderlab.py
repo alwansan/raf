@@ -134,7 +134,7 @@ def ordered_buffer(definition):
     return "\n".join([lines[0], *(line for _, line in sorted(members)), lines[-1]])
 
 
-def combine_stages(vertex, fragment):
+def combine_stages(vertex, fragment, *, stage_sections=False):
     """Keep both entries visible to Unity's DXC and share exact uniform declarations."""
     common = {}
     members = {}
@@ -207,7 +207,10 @@ def combine_stages(vertex, fragment):
         if value.startswith("cbuffer ") else value
         for value in common.values()
     ]
-    return "\n".join([*type_declarations, *buffer_declarations, *globals_.values(), vertex, fragment])
+    shared = [*type_declarations, *buffer_declarations, *globals_.values()]
+    if stage_sections:
+        return shared, vertex, fragment
+    return "\n".join([*shared, vertex, fragment])
 
 
 def engine_route_keys(row, pass_index, pass_modes=PASS_MODES):

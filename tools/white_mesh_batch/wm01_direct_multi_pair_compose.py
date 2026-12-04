@@ -56,7 +56,7 @@ def resource_shape(reflection):
             c[(kind,row.get("name"),row.get("type"),tuple(row.get("array",[])))]+=1
     return c
 
-def combined_pair(task,dirs,temp,root,*,pinned_varyings=False):
+def combined_pair(task,dirs,temp,root,*,pinned_varyings=False,stage_guard_probe=False):
     from scripts.gt_original_921_shaderlab import paired_uniform_layouts,unity_varying_semantics,unity_resource_bindings,combine_stages
     from scripts.gt_original_921_cb_hlsl import rebind_constant_buffers
     from scripts.gt_original_921_semantics import restore_vertex_inputs,pin_varying_locations
@@ -83,6 +83,9 @@ def combined_pair(task,dirs,temp,root,*,pinned_varyings=False):
             baselines.append(read_reflection(folder/"varying-bound.spv"))
         phase="combine_stages"
         merged=combine_stages(*src)
+        if stage_guard_probe:
+            sections=combine_stages(*src,stage_sections=True)
+            direct.need(merged=="\n".join([*sections[0],*sections[1:]]),"multi_pair_compose_schema")
         if pinned_varyings:
             from tools.white_mesh_batch.wm01_direct_multi_pinned_varyings import location_population
             direct.need(location_population(merged)==location_population(src[0])+location_population(src[1]),"multi_pair_compose_schema")
@@ -90,6 +93,9 @@ def combined_pair(task,dirs,temp,root,*,pinned_varyings=False):
         direct.need(0<len(merged.encode())<=32*1024**2,"multi_pair_compose_schema")
         folder=root/f"pair-{ordinal:04d}";folder.mkdir(mode=0o700)
         path=folder/"combined.hlsl";path.write_text(merged);q["combined_hlsl"]=True
+        if stage_guard_probe:
+            import json
+            (folder/"stage-sections.json").write_text(json.dumps(sections))
         actual=[]
         for i,(stage,suffix,label,macro) in enumerate((("vertex","vert","vs","VERTEX"),("fragment","frag","fs","FRAGMENT"))):
             phase=stage+"_compile"
