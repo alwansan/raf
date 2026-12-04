@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_GENERATED_ORIGINAL_SCENE_FIELD_DIAGNOSTIC",
+  "base_head": "0b1dd8e7f1d2460e43482d3aadb389cca33cd495",
+  "prior_actual_run": 47258876428,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/generated-original-scene-typetree-actual-47258876428.json",
+  "workflow": ".github/workflows/raft-gt-full-generated-scene-field-diagnostic.yml",
+  "workflow_blob": "88c85596e743381bfd634f6a400273155a0d902c",
+  "planned_repo_pins": 88,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 140,
+  "external_generator": {
+    "version": "0.0.10",
+    "wheel_sha256": "c61b3986d49ccd69d62e5147795d1e82c1f6582cfdd3df169f95dd00cd605219",
+    "publisher_commit": "df79bd6a786d4ba52ed4a7b3d40047ecf578256b",
+    "source": "https://github.com/UnityPy-Org/TypeTreeGeneratorAPI/blob/df79bd6a786d4ba52ed4a7b3d40047ecf578256b/bindings/python/TypeTreeGeneratorAPI/TypeTreeGenerator.py"
+  },
+  "field_shape_order": [
+    "absent",
+    "ambiguous",
+    "generic_pointer",
+    "qualified_compute_pointer",
+    "other_pointer",
+    "nonpointer",
+    "child_names",
+    "nonleaf",
+    "exact"
+  ],
+  "scope": "Reproduce AssetsTools 9/9 field layout rejection, classify exact direct field shape without publishing names, compare AssetStudio backend on same SHA-authenticated original managed providers and scene objects. Preserve strict canonical field gate, full read consumption, exact byte roundtrip and named pointer target. No aliases admitted, no guessed offsets or source writes; aggregate only.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
