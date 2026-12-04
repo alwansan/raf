@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Independent source and workflow review, no new original device execution.",
+  "actual_runtime": {
+    "run": 47293898667,
+    "jobs": [
+      {
+        "job": 144908628369,
+        "status": "in_progress",
+        "conclusion": null,
+        "completed": 32,
+        "current": [
+          "Verify all material saved and runtime references, native GPU oracle and rollback"
+        ]
+      }
+    ]
+  },
+  "mesh_bundle": {
+    "run": 47296698270,
+    "job": 144917893841,
+    "head": "9e5761790b322bb10cb00151da3f8bace5051906",
+    "authored_controls_passed": 30,
+    "contract_blob": "95731b7981b32648c4d96212d892890c8b2a5bde",
+    "verifier_blob": "fec3a5bab9f880a02d2088999e36a063df0db183",
+    "builder_blob": "5c47f311ba1b8dfab0031403c04071b5ad507034",
+    "actual_bundle_built": false,
+    "actual_mesh_bytes_read": false,
+    "review": [
+      "Four exact source-stage ordinals and private YAML/meta SHA commitments; strict container class/address and source descriptor/byte SHA equality.",
+      "Streamed vertex bytes must match exact declared size and any inline bytes; resource reader is delegated to UnityPy with serialized owner. Independently pin unique in-bundle resource resolution and stream extent when actual data is available.",
+      "Descriptor/hash equality does not decode effective index values. Existing qa/audit_draw_indices.mjs can check actual private bytes after authenticated source/export join.",
+      "Mesh-only bundle does not demonstrate runtime material binding or GPU draw."
+    ]
+  },
+  "qualified_trial": {
+    "run": 47297159300,
+    "job": 144919421672,
+    "head": "132d1b0719185ad54d6779a4b1f47fb99ec625df",
+    "conclusion": "failure",
+    "failed_phase": "Roslyn syntax tool dotnet publish before original checkout",
+    "observed_marker": "GT_QUALIFIED_TRIAL_SYNTAX_COMPILE_INCONCLUSIVE",
+    "public_cs_error_codes": [],
+    "sdk_installed": "9.0.321",
+    "project_blob": "746456c4ae30dd109471aa514e3be58cbb8719a8",
+    "original_checkout_skipped": true,
+    "alternate_export_observed": false,
+    "unity_compile_observed": false,
+    "artifact_count": 0,
+    "cleanup_succeeded": true,
+    "recommended_next": "Run source-free pinned Roslyn tool publish/selftest first and expose allowlisted MSBuild/SDK/NuGet diagnostic codes as well as C# errors; record effective dotnet SDK and reference assembly identities. No full source export until preflight passes.",
+    "cause_verified": false
+  },
+  "verification": {
+    "assertions_passed": true,
+    "original_renderer_draw_verified": false,
+    "original_game_runtime": false,
+    "XAPK": false
+  }
+}
