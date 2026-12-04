@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_DIRECT_SOURCE_ARRAY_CONSUMER_RECOVERY",
+  "actual_run": 47360221991,
+  "actual_job": 145135412883,
+  "actual_head": "dcd86557317835b7254b4c8aae4fda773e56e476",
+  "artifact_id": 15853348219,
+  "conclusion": "success",
+  "source_free_controls_passed": 38,
+  "new_controls_passed": 8,
+  "cleanup_step": "success",
+  "observed": {
+    "XAPK": false,
+    "assetripper_used": false,
+    "device": false,
+    "direct_array_materials": 24,
+    "direct_array_shader_targets": 5,
+    "direct_array_slots": 28,
+    "distinct_programs_attempted": 450,
+    "linked_source_passes": 20,
+    "linked_source_subshaders": 5,
+    "linked_stage_occurrences": 874,
+    "managed_providers_staged": 0,
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "paired_variant_states": {
+      "both_roundtrip_valid": 401
+    },
+    "phase": "complete",
+    "prior_450_program_scope_equivalence_verified": false,
+    "prior_same_export_target_identity_verified": false,
+    "private_stage_cleanup": true,
+    "production": false,
+    "referenced_array_objects": 9,
+    "same_export_rejoin": false,
+    "shader_program_inventory_states": {
+      "exact_linked_stage_inventory": 5
+    },
+    "shader_translation_states": {
+      "all_roundtrip_valid": 5
+    },
+    "shaderlab_installed": false,
+    "source_array_objects": 9,
+    "source_array_shader_property_states": {
+      "exact_2darray": 28
+    },
+    "source_materials": 1556,
+    "source_objects": 1209137,
+    "source_owner_bytes": 819595355,
+    "source_owners": 82,
+    "source_texture_slots": 10246,
+    "staged_source_rehash_exact": true,
+    "status": "OBSERVED_DIRECT_SOURCE_ARRAY_CONSUMER_RECOVERY",
+    "streams_staged": 0,
+    "texture_pointer_states": {
+      "null": 5663,
+      "other_original_class": 4555,
+      "typed_array": 28
+    },
+    "translation_budget_exceeded": false,
+    "translation_status": "observed",
+    "unique_program_states": {
+      "roundtrip_vulkan11_valid": 450
+    },
+    "unity": false,
+    "unpaired_stage_counts": {
+      "vertex": 72
+    },
+    "weighted_exact_array_property_program_states": {
+      "exact_linked_stage_inventory": 28
+    },
+    "weighted_source_array_consumer_states": {
+      "all_roundtrip_valid": 28
+    },
+    "weighted_stage_states": {
+      "roundtrip_vulkan11_valid": 874
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
