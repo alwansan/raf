@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_EXACT_PROVIDER_AND_LITERAL_WRITE_CENSUS",
+  "prior_actual_run": 47295426054,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/target-predicate-actual-47295426054.json",
+  "prior_controls": 93,
+  "prior_predicate_field_type_kinds": [
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "prior_writes": 4,
+  "prior_unresolved_field_references": 0,
+  "scanner_commit": "b30b4a7ab35235877ffe9d96bb576ad51e254b6b",
+  "scanner_blob": "3dce07c5b92afff77655605cb22af0d526a7cc3b",
+  "workflow_commit": "f210768f0684a92fdb697fc9c1b849f87ceca81e",
+  "workflow_blob": "95b9fe300065ee6caf2e7606ce2afb0856f7238b",
+  "planned_controls": 101,
+  "planned_providers": 151,
+  "planned_type_resolution_categories": [
+    "unsupported_type_shape",
+    "unique_exact_local_definition",
+    "local_absent_or_ambiguous",
+    "unsupported_scope",
+    "exact_assembly_identity_absent",
+    "exact_assembly_identity_ambiguous",
+    "provider_type_absent_or_ambiguous",
+    "unique_exact_provider_definition"
+  ],
+  "planned_definition_categories": [
+    "unresolved",
+    "enum",
+    "non_enum"
+  ],
+  "planned_write_classes": [
+    "not_unique_structural_root",
+    "unique_non_integer_root",
+    "unique_integer_literal_root"
+  ],
+  "planned_write_relations": [
+    "unresolved",
+    "equals_selector_literal",
+    "not_equal_selector_literal"
+  ],
+  "scope": "Exact assembly FullName and type FullName; no automatic resolver or forwarding, no raw metadata identity output. Verify 151 managed providers against pinned ZIP2 manifest before and after static scan, require exact equality of retained aggregate and fixed new schema, private cleanup before safe artifact. Eight new synthetic controls; actual provider and controls unobserved. No inference of runtime value or pass execution.",
+  "actual_run": 47299870388,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
