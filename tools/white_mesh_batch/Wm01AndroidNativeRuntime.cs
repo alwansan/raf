@@ -204,12 +204,13 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
        r.transport_control=true;r.transport_bytes=c.transport_bytes;
        r.status="OBSERVED_TRANSPORT_ONLY";r.phase="complete";Mark("runtime_transport_control_exact");
      }else{
+     Need(c.transport_bytes==0);
      Need(c.items!=null&&c.items.Length==12&&c.materials!=null&&c.materials.Length==5&&c.items.Select(x=>x.label).Distinct().Count()==12);
      Need(r.bc1_supported&&r.bc3_supported);
      r.phase="calibration";Mark("runtime_calibration");Need(c.calibration!=null&&c.calibration.Length==2);
      var compute=Resources.Load<ComputeShader>("Wm01ReadMip");Need(compute!=null);
      for(int i=0;i<2;i++)r.calibration.Add(Calibrate(compute,c.calibration[i],i));
-     r.phase="bundle_load";Mark("runtime_bundle_load");pack=AssetBundle.LoadFromFile(bundlePath);Need(pack!=null);
+     r.phase="bundle_load";Mark("runtime_bundle_load");pack=AssetBundle.LoadFromFile(bundlePath);Need(pack!=null);Mark("runtime_bundle_loaded");
      var sh=pack.LoadAsset<Shader>("wm01_shader");Need(sh!=null);
      r.shader_supported=sh.isSupported;r.shader_passes=sh.passCount;r.shader_properties=sh.GetPropertyCount();
      Need(r.shader_supported&&r.shader_passes==4&&r.shader_properties==16);

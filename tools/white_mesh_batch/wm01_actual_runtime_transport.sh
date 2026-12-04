@@ -14,7 +14,7 @@ python3 - "$priv/input.json" "$mode" <<'PY'
 import json,sys
 from pathlib import Path
 r=json.loads(Path(sys.argv[1]).read_text())
-assert (r.get("transport_control") is True)==(sys.argv[2]=="control")
+assert r.get("transport_control") is (sys.argv[2]=="control")
 PY
 python3 - "$build" "$run" "$apk_sha" <<'PY'
 import json,sys
@@ -28,7 +28,7 @@ cleanup(){
     timeout 15 adb logcat -b all -d -v threadtime -t 20000 >"$priv/guest-private.log" 2>&1 || true
     timeout 10 adb shell dumpsys activity exit-info "$pkg" >"$priv/exit-info-private.log" 2>&1 || true
     timeout 5 adb shell pidof "$pkg" >"$priv/pid-private.log" 2>&1 || true
-    python3 -B -m tools.white_mesh_batch.wm01_guest_exit_diag "$priv" "$phase" "$rc" "$gpu" || true
+    python3 -B -m tools.white_mesh_batch.wm01_guest_exit_diag "$priv" "$phase" "$rc" "$gpu" --mode "$mode" || true
     timeout 10 adb uninstall "$pkg" >/dev/null 2>&1 || true
     kill "$emu_pid" 2>/dev/null || true;wait "$emu_pid" 2>/dev/null || true
   fi
@@ -123,7 +123,8 @@ publish(){
   timeout 90 adb exec-out run-as "$pkg" cat "$remote/$name.tmp" >"$priv/readback-$tag.private" 2>"$priv/readback-$tag.log"
   guest_hash=$(sha256sum "$priv/readback-$tag.private"|cut -d ' ' -f1)
   phase="publish_${tag}_compare"
-  [[ "$guest_hash" == "$local_hash" ]] && cmp -s "$priv/$name" "$priv/readback-$tag.private"
+  [[ "$guest_hash" == "$local_hash" ]] || return 1
+  cmp -s "$priv/$name" "$priv/readback-$tag.private" || return 1
   printf 'WM01_TRANSPORT_CHECKPOINT file=%s step=byte_compare status=PASS\n' "$tag"
   phase="publish_${tag}_rename"
   timeout 10 adb shell -T "run-as $pkg sh -c 'test ! -e $remote/$name && mv $remote/$name.tmp $remote/$name'" >"$priv/rename-$tag.log" 2>&1

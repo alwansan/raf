@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "run": 47292492317,
+  "job": 144903988233,
+  "head": "9ff1c4d6e05c564d4377ad6b64a477c642b975e1",
+  "conclusion": "success",
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15820322597,
+    "bytes": 2360,
+    "digest": "sha256:b6affa8c51c53fe05ff6a84ccb3d6f59aac93cb858f7f41a417b3bfa831c879e"
+  },
+  "build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 12446136,
+      "apk_sha256": "03d6b4ceb5dfa2dc1d688d4520d9ef5b6f3bf0405997f6d0bd352405220a4212",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "complete",
+      "probe_mode": "bundle",
+      "run_id": "47292492317-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47292492317-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "guest": {
+    "activity_snapshot_observed": false,
+    "apk_sha256": "03d6b4ceb5dfa2dc1d688d4520d9ef5b6f3bf0405997f6d0bd352405220a4212",
+    "app_exit_records": [],
+    "app_process_observed": true,
+    "app_scoped_log_lines": 280,
+    "autonomous_embedded_input_admitted": false,
+    "categories": [
+      "native_signal",
+      "process_death"
+    ],
+    "display_awake_observed": false,
+    "exit": 0,
+    "global_fatal_exception_seen": false,
+    "global_native_signal_seen": true,
+    "input_published": true,
+    "internal_awake_hash_verified": false,
+    "internal_before_scene_hash_verified": false,
+    "internal_first_frame_hash_verified": false,
+    "launcher_resolved": true,
+    "markers": [
+      "component_awake",
+      "start_enter",
+      "first_frame",
+      "ready_written",
+      "input_seen",
+      "runtime_transport_control_exact"
+    ],
+    "observed_android_api": 30,
+    "original_assets_loaded": false,
+    "phase": "complete",
+    "power_snapshot_observed": false,
+    "process_alive": false,
+    "ready_pulled": true,
+    "receipt_pulled": false,
+    "requested_android_api": 30,
+    "requested_emulator_gpu": "lavapipe",
+    "run_as_admitted": true,
+    "surface_snapshot_observed": false,
+    "target_activity_resumed_observed": false,
+    "target_surface_observed": false,
+    "target_window_focus_observed": false,
+    "vkjson_device_families": [],
+    "vkjson_device_name_fields": 0,
+    "vkjson_parsed": true,
+    "vulkan_level_feature": true,
+    "vulkan_version_feature": true,
+    "window_snapshot_observed": false
+  },
+  "receipt": {
+    "calibration_rows": 0,
+    "material_rows": 0,
+    "phase": "complete",
+    "status": "OBSERVED_TRANSPORT_ONLY",
+    "texture_rows": 0
+  },
+  "checkpoints": [
+    {
+      "file": "bundle",
+      "step": "write",
+      "status": "PASS"
+    },
+    {
+      "file": "bundle",
+      "step": "byte_compare",
+      "status": "PASS"
+    },
+    {
+      "file": "bundle",
+      "step": "atomic_rename",
+      "status": "PASS"
+    },
+    {
+      "file": "input",
+      "step": "write",
+      "status": "PASS"
+    },
+    {
+      "file": "input",
+      "step": "byte_compare",
+      "status": "PASS"
+    },
+    {
+      "file": "input",
+      "step": "atomic_rename",
+      "status": "PASS"
+    }
+  ],
+  "observation": {
+    "XAPK": false,
+    "actual_backend": "Vulkan",
+    "bundle_guest_bytes_exact": true,
+    "device_family": "lavapipe",
+    "distinct_payload_byte_values": 256,
+    "game_runtime": false,
+    "gpu_readback_verified": false,
+    "guest_abi": "x86_64",
+    "guest_api": 30,
+    "input_guest_bytes_exact": true,
+    "original_assets_loaded": false,
+    "payload_bytes": 5500000,
+    "physical_phone": false,
+    "status": "OBSERVED_AUTHORED_INTERNAL_TRANSPORT",
+    "unity_final_hashes_exact": true
+  },
+  "limitations": {
+    "previous_transport_failed_subcommand_unknown": true,
+    "clean_exit_not_verified": true,
+    "legacy_diagnostic_receipt_flag_checks_boot_only": true
+  }
+}

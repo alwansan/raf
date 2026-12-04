@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D actual Android native material runtime (API30 Vulkan)
+name: WHITE MESH WM01 D actual Android native material runtime (verified internal transport)
 on:
   workflow_dispatch:
   push:
@@ -92,6 +92,9 @@ jobs:
           test "$(git hash-object tools/white_mesh_batch/array_flipbook_repair.py)" = 19668f702b607b166fc6ae065a2236c3175497f7
           test "$(git hash-object tools/white_mesh_batch/whole_export_meta_repair.py)" = e9b803075606bef2167803def3db7cd8d2dce54e
           python3 -B -m unittest tools.white_mesh_batch.test_whole_export_meta_repair tools.white_mesh_batch.test_inline_array_meta_repair tools.white_mesh_batch.test_android_texture_import tools.white_mesh_batch.test_android_material_binding tools.white_mesh_batch.test_renderer_census tools.white_mesh_batch.test_all_owner_census tools.white_mesh_batch.test_active_scene_export tools.white_mesh_batch.test_active_scene_source_route tools.white_mesh_batch.test_active_scene_admitted_shader tools.white_mesh_batch.test_active_scene_distinct_shader tools.white_mesh_batch.test_active_scene_shader_draw tools.white_mesh_batch.test_active_scene_shader_batch tools.white_mesh_batch.test_active_scene_five_materials tools.white_mesh_batch.test_active_scene_native_mip tools.white_mesh_batch.test_d_native_binding tools.white_mesh_batch.test_d_native_transfer_contract tools.white_mesh_batch.test_d_native_transfer tools.white_mesh_batch.test_d_android_native_bundle -v
+          python3 -B -m unittest tools.white_mesh_batch.test_d_android_native_runtime tools.white_mesh_batch.test_wm01_guest_exit_diag -v
+          bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
+          python3 -B -c "from tools.white_mesh_batch.d_android_native_runtime import transport_history; transport_history()"
           python3 -B -c "from tools.white_mesh_batch.active_scene_five_materials import history; history()"
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:

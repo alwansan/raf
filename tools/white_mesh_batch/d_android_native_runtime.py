@@ -56,11 +56,12 @@ def make_input(cfg,run_id,bundle_sha):
         mats.append(dict(saved_keywords=keywords,slots=slots))
     need(used==labels,"runtime_material_identity")
     need(sum(not s["is_null"] for m in mats for s in m["slots"])==29 and sum(s["is_null"] for m in mats for s in m["slots"])==16,"runtime_input_population")
-    return dict(run_id=run_id,bundle_sha256=bundle_sha,items=rows,materials=mats,calibration=calibration_input(authored_calibration()))
+    return dict(run_id=run_id,bundle_sha256=bundle_sha,transport_control=False,transport_bytes=0,items=rows,materials=mats,calibration=calibration_input(authored_calibration()))
 
 def validate(cfg,run_id,bundle_sha,input_bytes,r):
     expected=bundle.packed(make_input(cfg,run_id,bundle_sha))
     need(input_bytes==expected and r["run_id"]==run_id and r["input_sha256"]==bundle.digest(expected) and r["bundle_sha256"]==bundle_sha,"runtime_commitment")
+    need(r.get("transport_control") is False and type(r.get("transport_bytes")) is int and r["transport_bytes"]==0,"runtime_guest_boundary")
     need(r["android_player"] is True and r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["linear"] is True and r["compute_supported"] is True,"runtime_environment")
     need(r.get("device_family") in {"lavapipe","swiftshader","other_or_unknown"} and r.get("bc1_supported") is True and r.get("bc3_supported") is True,"runtime_environment")
     need(r["shader_supported"] is True and r["shader_passes"]==4 and r["shader_properties"]==16,"runtime_shader")
@@ -96,6 +97,27 @@ def history():
     b=prior["boot"];c=prior["comparison"]
     need(prior["run"]==47284412986 and prior["head"]=="4735c4ccad00fd862cec8557991813fd216119a5" and prior["conclusion"]=="success" and b["android_api"]==30 and b["backend"]=="Vulkan" and b["observed_device_family"]=="lavapipe" and b["bc1_supported"] is True and b["bc3_supported"] is True and b["compute_readback_exact"] is True and b["original_assets_loaded"] is False and c["passed"]==1,"runtime_boot_history")
 
+def transport_history():
+    previous=json.loads(Path("clients/WHITE_MESH/actual-47287070595.json").read_text())
+    g=previous["guest"];v=previous["pack"];b=previous["build"]
+    need(previous["run"]==47287070595 and previous["head"]=="457c37854777ca5f361b572036b99fd5b507c53d" and previous["conclusion"]=="failure" and v["status"]==pack.PASS and v["material_rows_exact"]==5 and v["material_uv_slots_exact"]==45 and b["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and g["observed_android_api"]==30 and g["ready_pulled"] is True and g["phase"]=="input_publish" and g["input_published"] is False,"runtime_transport_history")
+    prior=json.loads(Path("clients/WHITE_MESH/actual-47292492317.json").read_text())
+    o=prior["observation"];r=prior["receipt"];b=prior["build"]
+    need(prior["run"]==47292492317 and prior["job"]==144903988233 and prior["head"]=="9ff1c4d6e05c564d4377ad6b64a477c642b975e1" and prior["conclusion"]=="success"
+         and prior["artifact"]["id"]==15820322597 and o["status"]=="OBSERVED_AUTHORED_INTERNAL_TRANSPORT" and o["guest_api"]==30 and o["guest_abi"]=="x86_64"
+         and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe" and o["payload_bytes"]==5500000 and o["distinct_payload_byte_values"]==256
+         and all(o[k] is True for k in ("bundle_guest_bytes_exact","input_guest_bytes_exact","unity_final_hashes_exact"))
+         and all(o[k] is False for k in ("original_assets_loaded","gpu_readback_verified","game_runtime","physical_phone","XAPK"))
+         and r==dict(calibration_rows=0,material_rows=0,phase="complete",status="OBSERVED_TRANSPORT_ONLY",texture_rows=0)
+         and b["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and b["build"]["probe_mode"]=="bundle"
+         and prior["checkpoints"]==[dict(file=f,step=s,status="PASS") for f in ("bundle","input") for s in ("write","byte_compare","atomic_rename")],"runtime_transport_history")
+
+def guest_gate(guest,build,run):
+    need(build["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and build["build"]["probe_mode"]=="bundle" and build["build"]["graphics_api"]=="Vulkan"
+         and build["run_id"]==build["build"]["run_id"]==guest["run_id"]==run and build["build"]["apk_sha256"]==guest["apk_sha256"]
+         and guest["mode"]=="actual" and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe"
+         and guest["bundle_guest_sha_exact"] is True and guest["input_guest_sha_exact"] is True,"runtime_guest_boundary")
+
 def pack_gate(v,run,sha):
     need(v.get("status")==pack.PASS and v.get("phase")=="complete" and v.get("run_id")==run and v.get("bundle_sha256")==sha and v.get("material_rows_exact")==5 and v.get("material_uv_slots_exact")==45 and v.get("native_slots_exact")==29 and v.get("null_slots_exact")==16 and v.get("container_exact_address_matches")==19 and v.get("compressed_mip_levels")==134 and v.get("serialized_shader_and_texture_pointers_exact") is True and v.get("material_numeric_value_equivalence_verified") is True and v.get("device_runtime_verified") is False,"runtime_pack_gate")
 
@@ -103,7 +125,7 @@ def sha_file(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 
 def stage_files(a):
-    history()
+    history();transport_history()
     cfg=json.loads(a.config.read_text());v=json.loads(a.pack_receipt.read_text())
     need(a.bundle.is_file() and not a.bundle.is_symlink() and 0<a.bundle.stat().st_size<=512*1024**2,"runtime_pack_gate")
     sha=sha_file(a.bundle);pack_gate(v,a.run_id,sha)
@@ -175,13 +197,13 @@ def partial_observation(cfg,run,sha,input_bytes,r):
     return out
 
 def verify_files(a):
-    history()
+    history();transport_history()
     cfg=json.loads(a.config.read_text());v=json.loads(a.pack_receipt.read_text())
     sha=sha_file(a.private/"bundle");pack_gate(v,a.run_id,sha)
     need(sha_file(a.bundle)==sha,"runtime_commitment")
     guest=json.loads((a.private/"guest-safe.json").read_text())
     build=json.loads(a.build_receipt.read_text())
-    need(build["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and build["build"]["probe_mode"]=="bundle" and build["build"]["graphics_api"]=="Vulkan" and build["run_id"]==a.run_id and build["build"]["apk_sha256"]==guest["apk_sha256"] and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe" and guest["bundle_guest_sha_exact"] is True and guest["input_guest_sha_exact"] is True,"runtime_guest_boundary")
+    guest_gate(guest,build,a.run_id)
     r=json.loads((a.private/"receipt.json").read_text())
     data=(a.private/"input.json").read_bytes()
     observed=partial_observation(cfg,a.run_id,sha,data,r)
@@ -193,7 +215,7 @@ def verify_files(a):
     need(result["observed_device_family"]=="lavapipe","runtime_environment")
     return result|{"guest_api":30,"guest_abi":"x86_64","emulator":True,"physical_phone":False}
 
-SAFE_RUNTIME={"runtime_pack_history","runtime_boot_history","runtime_pack_gate","runtime_commitment","runtime_input_population","runtime_texture_identity","runtime_material_identity","runtime_environment","runtime_shader","runtime_population","runtime_gpu_oracle","runtime_calibration_population","runtime_calibration_identity","runtime_calibration_oracle","runtime_guest_boundary","native_D_asset_identity","native_D_readback_population"}
+SAFE_RUNTIME={"runtime_transport_history","runtime_pack_history","runtime_boot_history","runtime_pack_gate","runtime_commitment","runtime_input_population","runtime_texture_identity","runtime_material_identity","runtime_environment","runtime_shader","runtime_population","runtime_gpu_oracle","runtime_calibration_population","runtime_calibration_identity","runtime_calibration_oracle","runtime_guest_boundary","native_D_asset_identity","native_D_readback_population"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
     for n in ("config","bundle","pack-receipt","private","out","build-receipt"):p.add_argument("--"+n,type=Path)

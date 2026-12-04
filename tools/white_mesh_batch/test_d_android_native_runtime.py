@@ -1,6 +1,6 @@
 """Synthetic contract only, never original Android or texture evidence."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration,history,pack_gate,partial_observation
+from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration,history,pack_gate,partial_observation,transport_history,guest_gate
 
 def fixture():
     # 134 valid mip levels, 6524 sampled points, twelve texture identities.
@@ -32,7 +32,7 @@ def fixture():
         for j in range((4,2,4,3,3)[i]):slots.append(dict(name="_N"+str(j),label="",is_null=True,uv_bits=[1065353216,1065353216,0,0]))
         cfg["materials"].append(dict(saved_keywords=[],slots=slots))
     payload=bundle.packed(make_input(cfg,run,sha))
-    receipt=dict(run_id=run,input_sha256=bundle.digest(payload),bundle_sha256=sha,android_player=True,backend="Vulkan",unity_version="2021.3.45f2",linear=True,compute_supported=True,device_family="lavapipe",bc1_supported=True,bc3_supported=True,shader_supported=True,shader_passes=4,shader_properties=16,status="OBSERVED",phase="complete",failure_category="",textures=[],materials=[],calibration=[])
+    receipt=dict(run_id=run,input_sha256=bundle.digest(payload),bundle_sha256=sha,android_player=True,backend="Vulkan",unity_version="2021.3.45f2",linear=True,compute_supported=True,device_family="lavapipe",transport_control=False,transport_bytes=0,bc1_supported=True,bc3_supported=True,shader_supported=True,shader_passes=4,shader_properties=16,status="OBSERVED",phase="complete",failure_category="",textures=[],materials=[],calibration=[])
     def sample(v,srgb,channel):
         x=v/255
         return (x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) if srgb and channel!=3 else x
@@ -88,7 +88,7 @@ class RuntimeContract(unittest.TestCase):
             with self.assertRaises(ValueError):validate(c,r,s,p,v)
 
     def test_actual_history_and_fresh_pack_gate(self):
-        history()
+        history();transport_history()
         v=dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE",phase="complete",run_id="123-1",bundle_sha256="a"*64,material_rows_exact=5,material_uv_slots_exact=45,native_slots_exact=29,null_slots_exact=16,container_exact_address_matches=19,compressed_mip_levels=134,serialized_shader_and_texture_pointers_exact=True,material_numeric_value_equivalence_verified=True,device_runtime_verified=False)
         pack_gate(v,"123-1","a"*64)
         for field,bad in (("run_id","122-1"),("bundle_sha256","b"*64),("material_rows_exact",4),("native_slots_exact",28),("device_runtime_verified",True)):
@@ -116,3 +116,14 @@ class RuntimeContract(unittest.TestCase):
         self.assertEqual(o["textures"]["rows_complete_exact"],0)
         v["run_id"]="old"
         self.assertEqual(partial_observation(c,r,s,p,v),dict(receipt_commitment_exact=False,observations_are_admission=False))
+
+    def test_control_mode_never_admits_original(self):
+        c,r,s,p,v=fixture()
+        for k,bad in (("transport_control",True),("transport_bytes",5500000)):
+            q=copy.deepcopy(v);q[k]=bad
+            with self.assertRaisesRegex(ValueError,"runtime_guest_boundary"):validate(c,r,s,p,q)
+        g=dict(mode="actual",run_id=r,apk_sha256=s,android_api=30,requested_gpu="lavapipe",bundle_guest_sha_exact=True,input_guest_sha_exact=True)
+        b=dict(status="OBSERVED_AUTHORED_PLAYER_BUILD",run_id=r,build=dict(run_id=r,probe_mode="bundle",graphics_api="Vulkan",apk_sha256=s))
+        guest_gate(g,b,r)
+        for k,bad in (("mode","control"),("run_id","124-1"),("bundle_guest_sha_exact",False),("input_guest_sha_exact",False)):
+            with self.assertRaisesRegex(ValueError,"runtime_guest_boundary"):guest_gate(g|{k:bad},b,r)

@@ -1,5 +1,5 @@
 import unittest
-from tools.white_mesh_batch.wm01_guest_exit_diag import classify,classify_lifecycle,guest_vulkan_report
+from tools.white_mesh_batch.wm01_guest_exit_diag import classify,classify_lifecycle,guest_vulkan_report,transport_scope
 class GuestDiag(unittest.TestCase):
     def test_scope_pid_and_exit_info(self):
         s="12-04 01:02:03.123  55  56 I am_proc_start: [0,321,10001,org.raft.qa.wm01native,activity,component]\n12-04 01:02:03.125 321 322 E Unity: Vulkan failed\n12-04 01:02:03.127 999 999 E AndroidRuntime: FATAL EXCEPTION\n"
@@ -40,3 +40,13 @@ class GuestDiag(unittest.TestCase):
         self.assertTrue(r["vulkan_version_feature"])
         self.assertNotIn("secret",str(r))
         self.assertFalse(guest_vulkan_report("","not supported")["vkjson_parsed"])
+
+    def test_actual_transport_receipt_is_not_boot_receipt(self):
+        r=transport_scope("control",["runtime_transport_control_exact"],True,False,True)
+        self.assertTrue(r["receipt_pulled"])
+        self.assertTrue(r["actual_runtime_receipt_pulled"])
+        self.assertFalse(r["original_assets_loaded"])
+        self.assertIsNone(transport_scope("actual",["runtime_bundle_load"],True,False,False)["original_assets_loaded"])
+        self.assertTrue(transport_scope("actual",["runtime_bundle_loaded"],True,False,True)["original_assets_loaded"])
+        self.assertFalse(transport_scope("actual",[],False,False,False)["original_assets_loaded"])
+        self.assertTrue(transport_scope("boot",[],False,True,False)["receipt_pulled"])

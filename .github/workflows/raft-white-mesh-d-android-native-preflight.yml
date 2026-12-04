@@ -71,5 +71,6 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_d_native_transfer_contract tools.white_mesh_batch.test_d_native_transfer tools.white_mesh_batch.test_d_android_native_bundle tools.white_mesh_batch.test_d_android_native_runtime tools.white_mesh_batch.test_bundle_material_refs -v
+          python3 -B -m unittest tools.white_mesh_batch.test_d_native_transfer_contract tools.white_mesh_batch.test_d_native_transfer tools.white_mesh_batch.test_d_android_native_bundle tools.white_mesh_batch.test_d_android_native_runtime tools.white_mesh_batch.test_bundle_material_refs tools.white_mesh_batch.test_wm01_guest_exit_diag -v
+          bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
           echo 'WM01_ANDROID_NATIVE_PREFLIGHT_AUTHORED_ONLY=true'

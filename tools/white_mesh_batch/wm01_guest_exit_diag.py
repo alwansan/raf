@@ -5,7 +5,7 @@ Absence of an event is not proof of absence of a failure.
 import re,json,argparse
 from pathlib import Path
 PKG="org.raft.qa.wm01native"
-MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed","autonomous_before_scene","autonomous_before_scene_written","autonomous_before_scene_failed","gles3_lifecycle_observed","runtime_calibration","runtime_bundle_load","runtime_native_texture","runtime_materials","runtime_transport_control_exact"}
+MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed","autonomous_before_scene","autonomous_before_scene_written","autonomous_before_scene_failed","gles3_lifecycle_observed","runtime_calibration","runtime_bundle_load","runtime_bundle_loaded","runtime_native_texture","runtime_materials","runtime_transport_control_exact"}
 def classify(log,exitinfo,pidtext):
     pids={int(x) for x in pidtext.split() if x.isdecimal() and int(x)>0}
     pkg=re.escape(PKG)
@@ -70,8 +70,15 @@ def guest_vulkan_report(features,vkjson):
     return dict(vulkan_version_feature="feature:android.hardware.vulkan.version" in fields,
         vulkan_level_feature="feature:android.hardware.vulkan.level" in fields,
         vkjson_parsed=valid,vkjson_device_name_fields=devices,vkjson_device_families=sorted(families))
+def transport_scope(mode,markers,input_published,boot_receipt,actual_receipt):
+    """A missing marker is unknown after input publication, not a negative proof."""
+    if mode not in {"boot","control","actual"}:raise ValueError("unknown transport mode")
+    loaded=False if mode!="actual" or not input_published else (True if "runtime_bundle_loaded" in markers else None)
+    return dict(transport_mode=mode,receipt_pulled=boot_receipt if mode=="boot" else actual_receipt,
+                actual_runtime_receipt_pulled=actual_receipt if mode in {"control","actual"} else False,
+                original_assets_loaded=loaded)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));p.add_argument("--mode",choices=("boot","control","actual"),default="boot");a=p.parse_args()
     def read(name):
         f=a.private/name
         return f.read_text(errors="replace")[-8*1024*1024:] if f.is_file() else ""
@@ -88,7 +95,8 @@ def main():
         internal_awake_hash_verified=(a.private/"awake-verified").is_file(),internal_first_frame_hash_verified=(a.private/"first-frame-verified").is_file(),
         process_alive=bool(re.fullmatch(r"\s*\d+(?:\s+\d+)*\s*",read("pid-private.log"))),
         launcher_resolved=(a.private/"launcher-resolved").is_file(),ready_pulled=(a.private/"ready").is_file(),
-        input_published=(a.private/"input-published").is_file(),receipt_pulled=(a.private/"boot-receipt.json").is_file(),original_assets_loaded=False)
+        input_published=(a.private/"input-published").is_file())
+    r.update(transport_scope(a.mode,r["markers"],r["input_published"],(a.private/"boot-receipt.json").is_file(),(a.private/"receipt.json").is_file()))
     (a.private/"boot-diagnostic-safe.json").write_text(json.dumps(r,sort_keys=True)+"\n")
     print("WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC "+json.dumps(r,sort_keys=True))
 if __name__=="__main__":main()
