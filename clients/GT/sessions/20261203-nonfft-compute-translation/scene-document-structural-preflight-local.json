@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_STRUCTURAL_SCENE_CONSUMER_AUDIT_LOCAL_SYNTHETIC_PASS",
+  "base_head": "d3be3dac0391994b978cac598d495a63235cdab9",
+  "prior_census_run": 47231511243,
+  "pending_private_transaction_run": 47234257058,
+  "module": "scripts/gt_full_nonfft_scene_documents.py",
+  "module_blob": "28f022620ed9291bb7d5a6dbed2ebd38b961dc59",
+  "test": "tests/test_gt_full_nonfft_scene_documents.py",
+  "test_blob": "38928effb968f8f294f4c65e85dbe889f9a56582",
+  "local_tests_passed": 9,
+  "local_test_scope": "Exact module tested in local Python with synthetic Unity YAML fixtures; repository test differs only in import path. No original data or Unity editor involved.",
+  "scope": "For the three observed scene consumers, parse bounded target documents, require lexical/structural GUID count parity and canonical fileID/type; private class/local object/field path identity across A/B, optional MonoBehaviour script pointer shape only. Reject long target lines and over-bound target documents, comments, quoted strings, duplicate keys/doc IDs and noncanonical pointers. Keep fields, GUIDs and paths private. No source typed field, script identity, runtime or dispatch proof. Integrate only after private transaction result.",
+  "actual_observed": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
