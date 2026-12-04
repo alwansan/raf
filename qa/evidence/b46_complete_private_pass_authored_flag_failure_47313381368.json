@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_RECONCILIATION_OF_PRIVATE_B46",
+  "checks": {
+    "jobs_and_heads": true,
+    "artifact_metadata": true,
+    "controls": true,
+    "census": true,
+    "invalid_delta": true,
+    "exact_source": true,
+    "additional_array": true,
+    "strict_pass": true,
+    "rollback": true,
+    "scope": true,
+    "authored_failure": true
+  },
+  "observed": [
+    {
+      "run": 47313381368,
+      "job": 144974144743,
+      "head": "dfccf718f05c012cdcda876dd588836dc4bd2e2d",
+      "marker": "GT_B46_COMPLETE_TARGETS",
+      "head_verified": true,
+      "conclusion": "success",
+      "tests": 57,
+      "aggregate": {
+        "XAPK": false,
+        "additional_admitted_array_slots": 20,
+        "additional_admitted_array_targets": 1,
+        "admitted_array_slots": 24,
+        "admitted_array_targets": 5,
+        "after": {
+          "all_slots": 4263,
+          "external_slots": 2121,
+          "external_typed_targets": 1425,
+          "invalid_slot_reasons": {},
+          "invalid_slots": 0,
+          "invalid_target_reasons": {},
+          "invalid_typed_targets": 0,
+          "material_documents": 731
+        },
+        "after_guard": "PASS",
+        "b46_resolved_slots": 2121,
+        "before": {
+          "all_slots": 4263,
+          "external_slots": 2121,
+          "external_typed_targets": 1425,
+          "invalid_slot_reasons": {
+            "target_type_rejected": 24
+          },
+          "invalid_slots": 24,
+          "invalid_target_reasons": {
+            "target_type_rejected": 5
+          },
+          "invalid_typed_targets": 5,
+          "material_documents": 731
+        },
+        "before_guard": "reference_target_not_verified_texture",
+        "device": false,
+        "exact_source_joined_slots": 24,
+        "exact_top_layers": 30,
+        "full_export_b46_pass": true,
+        "guard_relaxed": false,
+        "known_four_resolved": true,
+        "lower_mip_pixel_parity_verified": false,
+        "material_bytes_and_references_unchanged": true,
+        "mip_byte_extents": 330,
+        "native_mip_install_verified": false,
+        "new_invalid_targets": 0,
+        "original_identifiers_exported": false,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "production": false,
+        "remaining_source_class_slots": {},
+        "remaining_source_classes": {},
+        "removed_invalid_targets": 5,
+        "repair_slot_categories": {
+          "source_grid_repair_admitted": 24
+        },
+        "repair_target_categories": {
+          "source_grid_repair_admitted": 5
+        },
+        "retained_invalid_targets": 0,
+        "rollback_verified": true,
+        "source_class_slots": {
+          "187": 24
+        },
+        "source_classes": {
+          "187": 5
+        },
+        "source_join_slots": {
+          "exact_source_join": 24
+        },
+        "source_join_targets": {
+          "exact_source_join": 5
+        },
+        "source_payload_bytes": 41943840,
+        "source_unchanged": true,
+        "status": "OBSERVED_B46_COMPLETE_TARGET_TRANSACTION",
+        "unity": false
+      },
+      "artifact": {
+        "id": 15830068663,
+        "bytes": 2501,
+        "digest": "sha256:e437b550a0e1d4288f5a3ef442887de836335e5ff9bd06b37ed7211424924d54",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "failed_steps": []
+    },
+    {
+      "run": 47313243618,
+      "job": 144973675613,
+      "head": "244b9edb1b45d955862222df573caa0aaa472d31",
+      "marker": "WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT",
+      "head_verified": true,
+      "conclusion": "failure",
+      "tests": 17,
+      "aggregate": {
+        "failure_type": "FileNotFoundError",
+        "game_runtime": false,
+        "source_assets_authored": true,
+        "status": "INCONCLUSIVE"
+      },
+      "artifact": {
+        "id": 15829689442,
+        "bytes": 294,
+        "digest": "sha256:eaae970eb52d82914a064b7d457f65807c285fef254c1fc11591360c73f51560",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "failed_steps": [
+        "Compare actual object tables and asset bundle class counts"
+      ]
+    }
+  ],
+  "local_gate": {
+    "path": "qa/check_b46_complete_private_pass.mjs",
+    "blob": "e5afe83f59d0c27269e8fd25243afbdee3c4cce8",
+    "commit": "42d4d98351d3f654301961a82e43018122e9ffa1",
+    "method": "Executed authored JavaScript validator on exact official aggregate; 1 positive and 28 one-mutation negative cases in connector JS environment",
+    "tests": 29,
+    "passed": 29,
+    "negative_rejected": 28,
+    "scope": "Specific run's aggregate only; not asset or device proof"
+  },
+  "authored_fix": {
+    "head": "b71079ddbbb3bf05f1cc1957f99bf0836669e168",
+    "blob": "81e8a20ca587e84ecc1fad13cedbebec1f2b5ca5",
+    "match_evaluator_source_verified": true,
+    "run": 47314854059,
+    "actual_fixed_unity_result_verified": false,
+    "prior_failure": "FileNotFoundError in verifier. Earlier C# source defect independently established, exact compiler code not public."
+  },
+  "limits": {
+    "private_export_restored_after_transaction": true,
+    "private_original_data_independently_recomputed": false,
+    "production_changes": false,
+    "game_repair_verified": false,
+    "actual_android_render_verified": false,
+    "native_arm64_deferred": true,
+    "XAPK": false
+  }
+}
