@@ -60,6 +60,21 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    Need(!File.Exists(path)&&!File.Exists(path+".tmp"));
    File.WriteAllText(path+".tmp",text);File.Move(path+".tmp",path);
  }
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+ static void AuthoredBeforeScene(){
+   var input=Resources.Load<TextAsset>("Wm01BootInput");
+   if(input==null)return; // No source-free input in actual bundle mode.
+   Mark("autonomous_before_scene");
+   try{
+     Need(Application.platform==RuntimePlatform.Android&&input.bytes.Length>0&&input.bytes.Length<=1024);
+     using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+     using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
+     using(var dir=activity.Call<AndroidJavaObject>("getFilesDir")){
+       AtomicText(Path.Combine(dir.Call<string>("getAbsolutePath"),"wm01-before-scene"),Hash(input.bytes));
+     }
+     Mark("autonomous_before_scene_written");
+   }catch(Exception){Mark("autonomous_before_scene_failed");}
+ }
  void Awake(){
    Mark("component_awake");
    var input=Resources.Load<TextAsset>("Wm01BootInput");

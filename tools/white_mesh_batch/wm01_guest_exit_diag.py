@@ -5,7 +5,7 @@ Absence of an event is not proof of absence of a failure.
 import re,json,argparse
 from pathlib import Path
 PKG="org.raft.qa.wm01native"
-MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed"}
+MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed","autonomous_before_scene","autonomous_before_scene_written","autonomous_before_scene_failed","gles3_lifecycle_observed"}
 def classify(log,exitinfo,pidtext):
     pids={int(x) for x in pidtext.split() if x.isdecimal() and int(x)>0}
     pkg=re.escape(PKG)
@@ -46,6 +46,30 @@ def classify_lifecycle(activity,window,surface,power):
         target_window_focus_observed=scoped_lines(window,r"mCurrentFocus\s*[:=]"),
         target_surface_observed=scoped_lines(surface,r"SurfaceView|BLAST|Surface"),
         display_awake_observed=bool(re.search(r"mWakefulness\s*=\s*Awake\b|Display Power: state=ON\b",power)))
+def guest_vulkan_report(features,vkjson):
+    # Feature flags and device names from Android's reports, not a Unity GPU receipt.
+    fields=set(l.strip().split("=")[0] for l in features.splitlines())
+    families=set();valid=False;devices=0
+    try:
+        root=json.loads(vkjson)
+        valid=isinstance(root,(dict,list))
+        def walk(x):
+            nonlocal devices
+            if type(x) is dict:
+                name=x.get("deviceName")
+                if type(name) is str and name:
+                    devices+=1
+                    if "swiftshader" in name.lower():families.add("swiftshader")
+                    elif "llvmpipe" in name.lower() or "lavapipe" in name.lower():families.add("lavapipe")
+                    else:families.add("other")
+                for v in x.values():walk(v)
+            elif type(x) is list:
+                for v in x:walk(v)
+        walk(root)
+    except (ValueError,RecursionError):valid=False;devices=0;families=set()
+    return dict(vulkan_version_feature="feature:android.hardware.vulkan.version" in fields,
+        vulkan_level_feature="feature:android.hardware.vulkan.level" in fields,
+        vkjson_parsed=valid,vkjson_device_name_fields=devices,vkjson_device_families=sorted(families))
 def main():
     p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));a=p.parse_args()
     def read(name):
@@ -53,7 +77,13 @@ def main():
         return f.read_text(errors="replace")[-8*1024*1024:] if f.is_file() else ""
     r=classify(read("guest-private.log"),read("exit-info-private.log"),read("pid-history-private.log")+" "+read("pid-private.log"))
     r.update(classify_lifecycle(read("activity-private.log"),read("window-private.log"),read("surface-private.log"),read("power-private.log")))
+    r.update(guest_vulkan_report(read("features-private.log"),read("vkjson-private.log")))
+    api=lambda s:int(s.strip()) if s.strip() in {"30","35"} else None
+    sha=read("apk-sha256").strip()
     r.update(phase=a.phase,exit=a.exit,requested_emulator_gpu=a.gpu,
+        requested_android_api=api(read("requested-android-api")),observed_android_api=api(read("observed-android-api")),
+        apk_sha256=sha if re.fullmatch(r"[0-9a-f]{64}",sha) else None,
+        internal_before_scene_hash_verified=(a.private/"before-scene-verified").is_file(),
         autonomous_embedded_input_admitted=(a.private/"autonomous-input-admitted").is_file(),run_as_admitted=(a.private/"run-as-admitted").is_file(),
         internal_awake_hash_verified=(a.private/"awake-verified").is_file(),internal_first_frame_hash_verified=(a.private/"first-frame-verified").is_file(),
         process_alive=bool(re.fullmatch(r"\s*\d+(?:\s+\d+)*\s*",read("pid-private.log"))),

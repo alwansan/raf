@@ -1,5 +1,5 @@
 import unittest
-from tools.white_mesh_batch.wm01_guest_exit_diag import classify,classify_lifecycle
+from tools.white_mesh_batch.wm01_guest_exit_diag import classify,classify_lifecycle,guest_vulkan_report
 class GuestDiag(unittest.TestCase):
     def test_scope_pid_and_exit_info(self):
         s="12-04 01:02:03.123  55  56 I am_proc_start: [0,321,10001,org.raft.qa.wm01native,activity,component]\n12-04 01:02:03.125 321 322 E Unity: Vulkan failed\n12-04 01:02:03.127 999 999 E AndroidRuntime: FATAL EXCEPTION\n"
@@ -31,3 +31,12 @@ class GuestDiag(unittest.TestCase):
     def test_autonomous_markers_allowlisted(self):
         r=classify("12-04 01:02:03.123 123 124 I Unity: WM01_PHASE:autonomous_awake_written\n12-04 01:02:03.124 123 124 I Unity: WM01_PHASE:autonomous_first_frame_written","","123")
         self.assertEqual(r["markers"],["autonomous_awake_written","autonomous_first_frame_written"])
+
+    def test_capabilities_do_not_claim_execution(self):
+        r=guest_vulkan_report("feature:android.hardware.vulkan.version=4198400\nfeature:android.hardware.vulkan.level=1","{\"devices\":[{\"properties\":{\"deviceName\":\"llvmpipe internal detail\"}},{\"deviceName\":\"SwiftShader secret\"}]}")
+        self.assertTrue(r["vkjson_parsed"])
+        self.assertEqual(r["vkjson_device_families"],["lavapipe","swiftshader"])
+        self.assertEqual(r["vkjson_device_name_fields"],2)
+        self.assertTrue(r["vulkan_version_feature"])
+        self.assertNotIn("secret",str(r))
+        self.assertFalse(guest_vulkan_report("","not supported")["vkjson_parsed"])

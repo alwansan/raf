@@ -13,6 +13,10 @@ remote="files/wm01-boot-autonomous"
 expected_input="$(realpath "${5:?embedded authored input}")"
 expected_api="${6:-Vulkan}"
 [[ "$expected_api" == Vulkan || "$expected_api" == OpenGLES3 ]]
+android_api="${7:-35}"
+[[ "$android_api" == 30 || "$android_api" == 35 ]]
+printf '%s\n' "$android_api" >"$priv/requested-android-api"
+sha256sum "$apk" | cut -d ' ' -f1 >"$priv/apk-sha256"
 input_hash=$(sha256sum "$expected_input"|cut -d ' ' -f1)
 python3 - "$expected_input" "$run" "$expected_api" <<'PY'
 import json,sys
@@ -28,6 +32,9 @@ snapshot(){
 }
 collect_markers(){
   local name
+  if timeout 5 adb exec-out run-as "$pkg" cat files/wm01-before-scene >"$priv/before-scene.private" 2>/dev/null && [[ "$(cat "$priv/before-scene.private")" == "$input_hash" ]];then
+    touch "$priv/before-scene-verified"
+  fi
   for name in awake first-frame;do
     if timeout 5 adb exec-out run-as "$pkg" cat "$remote/$name" >"$priv/$name.private" 2>/dev/null && [[ "$(cat "$priv/$name.private")" == "$input_hash" ]];then
       touch "$priv/$name-verified"
@@ -48,6 +55,7 @@ cleanup(){
     timeout 10 adb uninstall "$pkg" >/dev/null 2>&1 || true;kill "$emu_pid" 2>/dev/null || true;wait "$emu_pid" 2>/dev/null || true
   fi
   if [[ -n "${avd_root:-}" ]];then rm -rf "$avd_root";fi
+  printf '%s\n' "$rc" >"$priv/boot-exit-code"
   printf 'WM01_AUTHORED_PLAYER_BOOT_EXIT phase=%s rc=%s\n' "$phase" "$rc"
 }
 trap cleanup EXIT
@@ -55,7 +63,7 @@ root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
 export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
 export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
 phase=sdk
-image='system-images;android-35;google_apis;x86_64'
+image="system-images;android-$android_api;google_apis;x86_64"
 bash tools/white_mesh_batch/wm01_sdkmanager_retry.sh "$priv/sdk" "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator >"$priv/sdk-private.log" 2>&1
 qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64";test -x "$qemu"
 if ldd "$qemu" | grep -Fq 'libpulse.so.0 => not found';then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libpulse0;fi
@@ -90,6 +98,12 @@ while ((SECONDS<deadline));do
 done
 [[ "$(timeout 8 adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
 [[ "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" == x86_64 ]]
+phase=guest_api
+adb shell getprop ro.build.version.sdk | tr -d '\r' >"$priv/observed-android-api"
+[[ "$(cat "$priv/observed-android-api")" == "$android_api" ]]
+# Feature listings and vkjson are capability reports, not device execution.
+timeout 15 adb shell pm list features >"$priv/features-private.log" 2>&1 || true
+timeout 20 adb shell cmd gpu vkjson >"$priv/vkjson-private.log" 2>&1 || true
 phase=install
 timeout 120 adb install "$apk" >"$priv/install.log" 2>&1
 grep -Fx Success "$priv/install.log" >/dev/null
@@ -133,7 +147,7 @@ PY
 done
 test -f "$priv/boot-receipt.json"
 collect_markers
-test -f "$priv/awake-verified" && test -f "$priv/first-frame-verified"
+test -f "$priv/before-scene-verified" && test -f "$priv/awake-verified" && test -f "$priv/first-frame-verified"
 phase=receipt_verify
 python3 - "$priv" "$run" "$gpu" "$expected_input" "$expected_api" <<'PY'
 import hashlib,json,sys
@@ -153,7 +167,7 @@ if api=="Vulkan":
 else:
     assert api=="OpenGLES3" and r["status"]=="OBSERVED_GLES3_LIFECYCLE_ONLY" and r["readback_exact"] is False
     status="OBSERVED_AUTHORED_GLES3_LIFECYCLE_ONLY"
-out=dict(status=status,guest_abi="x86_64",autonomous_embedded_input=True,internal_storage_awake_and_frame_verified=True,requested_emulator_gpu=sys.argv[3],expected_graphics_api=api,observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=api=="Vulkan",vulkan_runtime_verified=api=="Vulkan",bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
+out=dict(status=status,guest_abi="x86_64",android_api=int((p/"observed-android-api").read_text().strip()),apk_sha256=(p/"apk-sha256").read_text().strip(),before_scene_hash_verified=True,autonomous_embedded_input=True,internal_storage_awake_and_frame_verified=True,requested_emulator_gpu=sys.argv[3],expected_graphics_api=api,observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=api=="Vulkan",vulkan_runtime_verified=api=="Vulkan",bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
 (p/"boot-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 print("WM01_AUTHORED_PLAYER_BOOT "+json.dumps(out,sort_keys=True))
 PY

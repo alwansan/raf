@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android GLES3 lifecycle control (not Vulkan)
+name: WHITE MESH authored Vulkan player API30 versus API35 same-APK startup
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -19,7 +19,7 @@ jobs:
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       GT_PLAYER_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
-      GT_PLAYER_GRAPHICS_API: OpenGLES3
+      GT_PLAYER_GRAPHICS_API: Vulkan
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -100,20 +100,28 @@ jobs:
           python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API"
           test '${{ steps.player.outcome }}' = success
           docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
-      - name: Boot GLES3-only authored APK; observe managed lifecycle without Vulkan credit
+      - name: Compare same private Vulkan APK on two Android guest API levels
         run: |
           set -euo pipefail
           p=wm01-runtime-private
-          mkdir -m 700 "$p/lavapipe"
-          bash tools/white_mesh_batch/wm01_runtime_boot.sh \
-            wm01-runtime-project/ProbeResults/diagnostic.apk "$p/lavapipe" "$GT_PLAYER_RUN_ID" lavapipe \
-            wm01-runtime-project/Assets/Resources/Wm01BootInput.json "$GT_PLAYER_GRAPHICS_API"
+          apk=wm01-runtime-project/ProbeResults/diagnostic.apk
+          input=wm01-runtime-project/Assets/Resources/Wm01BootInput.json
+          for level in 35 30; do
+            mkdir -m 700 "$p/api$level"
+            set +e
+            bash tools/white_mesh_batch/wm01_runtime_boot.sh "$apk" "$p/api$level" "$GT_PLAYER_RUN_ID" lavapipe "$input" Vulkan "$level"
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" >"$p/api$level/host-exit"
+          done
+          python3 -B -m tools.white_mesh_batch.wm01_api_boot_comparison "$p"
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wm01-authored-player-preflight-safe
           path: |
+            wm01-runtime-private/api-comparison-safe.json
             wm01-runtime-private/build-diagnostic-safe.json
             wm01-runtime-project/ProbeResults/build-safe.json
             wm01-runtime-private/*/boot-safe.json
