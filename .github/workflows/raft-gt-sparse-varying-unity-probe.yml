@@ -1,0 +1,249 @@
+name: GT authored sparse varying explicit Vulkan location Unity A-B (NO ORIGINAL SOURCE)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-sparse-varying-unity-probe.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-sparse-varying-unity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  provenance:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - name: Checkout only authored diagnostic and private launcher
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_full_b46_native_arrays
+            tools/gt_top_engine_mip_import
+            clients/GT/sessions/20261129-top-material-engine-context
+      - name: Verify source-free diagnostic and isolated project
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/SparseVaryingProbe.cs)" = 4e37ab2c5c8c71b1523a7b0079bf74400b49146d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/SparseVaryingProbe.shader.template)" = 5e26bf1dfcfbee7fd6319ed85fbf372ca7e248c5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/direct-array-combined-pin-actual-47374904650.json)" = 7a9f39ae49c31b36833e678655240136da599066
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/direct-array-combined-pin-actual-47374904650.json").read_text())
+          q=p["observed"]
+          assert p["actual_run"]==47374904650 and p["conclusion"]=="success"
+          assert q["all_binary_pairs_verified"] is True
+          assert q["binary_witness_counts"]["source_location_operands_verified"]==3820
+          assert q["binary_witness_counts"]["inverse_non_debug_binary_equal_stages"]==802
+          assert q["unity_varying_support_verified"] is False
+          PY
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          mkdir -p gt-sparse-varying-project/Assets/Editor gt-sparse-varying-project/Packages gt-sparse-varying-project/ProjectSettings
+          mkdir -m 700 gt-mip-import-private
+          cp tools/gt_full_b46_native_arrays/SparseVaryingProbe.cs gt-sparse-varying-project/Assets/Editor/MipImportValidation.cs
+          python3 - <<'PY'
+          from pathlib import Path
+          t=Path("tools/gt_full_b46_native_arrays/SparseVaryingProbe.shader.template").read_text()
+          for i in range(4):
+              pin=i>=2
+              d={"INDEX":str(i),"VS0":"[[vk::location(0)]] " if pin else "",
+                 "VS3":"[[vk::location(3)]] " if pin else "",
+                 "FS0":"float4 gt_fs_v0 : TEXCOORD0;" if i==0 else "",
+                 "FS3":("[[vk::location(%d)]] "%(0 if i==3 else 3)) if pin else "",
+                 "EXPRESSION":"0.25*i.gt_fs_v0+0.75*i.gt_fs_v3" if i==0 else "i.gt_fs_v3"}
+              s=t
+              for k,v in d.items():
+                  assert s.count("@@"+k+"@@")==1
+                  s=s.replace("@@"+k+"@@",v)
+              assert "@@" not in s and s.count("[[vk::location(")==(3 if pin else 0)
+              Path("gt-sparse-varying-project/Assets/SparseVarying%d.shader"%i).write_text(s)
+          PY
+          printf '%s\n' '{"dependencies":{}}' > gt-sparse-varying-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-sparse-varying-project/ProjectSettings/ProjectVersion.txt
+          cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-sparse-varying-project/ProjectSettings/ProjectSettings.asset
+          test "$(grep -c '^  m_ActiveColorSpace: 1$' gt-sparse-varying-project/ProjectSettings/ProjectSettings.asset)" = 1
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Render dense and sparse original-style varying A-B and swapped pin discriminator
+        id: array_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-sparse-varying-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Classify bounded authored sparse varying Vulkan numerical observations
+        if: always() && steps.array_unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-sparse-varying-project gt-mip-import-private
+          python3 - <<'PY'
+          import json,os,math
+          from pathlib import Path
+          r=json.loads(Path("gt-mip-import-private/gpu-result.json").read_text())
+          assert r["runId"]==os.environ["GT_MIP_RUN_ID"] and r["unityVersion"]=="2021.3.45f2" and r["guardVerified"] is True
+          assert r["phase"] in ("environment","observations","complete")
+          flags=("vulkan","cleanup")
+          counts=("addedFiles","missingFiles","changedFiles")
+          assert all(type(r[k]) is bool for k in flags)
+          assert all(type(r[k]) is int and 0<=r[k]<=128 for k in counts)
+          assert r["projectColorSpace"] in (0,1) and r["activeColorSpace"] in (0,1) and len(r["rows"])==4
+          rows=[]
+          fields={"mode":3,"passes":1,"compileErrors":1,"samples":16,"channels":64,"mismatchChannels":64,"otherDistinguished":16,"alternateMatches":16}
+          for i,q in enumerate(r["rows"]):
+              assert q["phase"] in ("not_entered","import","draw_readback","complete")
+              assert all(type(q[k]) is int and 0<=q[k]<=n for k,n in fields.items())
+              assert q["mode"]==i and all(type(q[k]) is bool for k in ("shaderFound","supported","finite","complete"))
+              assert type(q["maxError"]) in (int,float) and math.isfinite(q["maxError"]) and 0<=q["maxError"]<=128
+              rows.append({**{k:q[k] for k in fields},**{k:q[k] for k in ("phase","shaderFound","supported","finite","complete","maxError")}})
+          def matched(q):
+              return q["phase"]=="complete" and q["shaderFound"] and q["supported"] and q["complete"] and q["finite"] and q["compileErrors"]==0 and q["passes"]==1 and q["samples"]==16 and q["channels"]==64 and q["mismatchChannels"]==0 and q["otherDistinguished"]==16 and q["maxError"]<=0.0005
+          env=r["phase"]=="complete" and all(r[k] for k in flags) and all(r[k]==0 for k in counts) and r["projectColorSpace"]==r["activeColorSpace"]==1
+          dense=env and matched(rows[0])
+          ordinary=dense and matched(rows[1])
+          pinned=dense and matched(rows[2])
+          swap=dense and matched(rows[3])
+          out=dict(status="OBSERVED_AUTHORED_SPARSE_VARYING_AB" if dense else "INCONCLUSIVE_AUTHORED_SPARSE_VARYING_AB",phase=r["phase"],rows=rows,project_color_space=r["projectColorSpace"],active_color_space=r["activeColorSpace"],**{k:r[k] for k in flags+counts},dense_control_passed=dense,semantic_only_sparse_passed=ordinary,explicit_sparse_passed=pinned,explicit_swap_discriminator_passed=swap,explicit_location_effect_witness=pinned and swap,prior_actual_binary_run=47374904650,original_source=False,original_shader_runtime_verified=False,production=False,device=False,XAPK=False)
+          Path(os.environ["RUNNER_TEMP"],"gt-sparse-varying-unity-safe.json").write_text(json.dumps(out,indent=2)+"\n")
+          print("GT_SPARSE_VARYING_UNITY "+json.dumps(out,sort_keys=True))
+          if not dense:raise SystemExit(2)
+          PY
+      - name: Publish safe synthetic receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-sparse-varying-unity-safe
+          path: ${{ runner.temp }}/gt-sparse-varying-unity-safe.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove temporary synthetic assets and editor logs
+        if: always()
+        run: |
+          sudo rm -rf -- gt-sparse-varying-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
