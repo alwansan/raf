@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_PARAMETER_BINDINGS_AND_BC3_READBACK_PRECISION_BOUNDARY",
+  "scope": "qa/android-emulator; official aggregate audit plus local authored CPU DDS decode and numerical controls; no new lab GPU run",
+  "sources": [
+    {
+      "run": 47407261779,
+      "job": 145301026991,
+      "head": "fc04e35ae26689ecfc14a17bedb14a1aa544160e",
+      "artifact": {
+        "id": 15880625559,
+        "digest": "sha256:c213703072bedc3123c50f703c73a7b52335a1ca49ccdb61c995ef77608c57cf",
+        "size": 2523
+      },
+      "marker": "WM01_INDEPENDENT_SOURCE_COHORT",
+      "tests": 45,
+      "checks": {
+        "job_success": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47407807521,
+      "job": 145302931224,
+      "head": "06fff18ddc245211e503d7c40413ddb0201b9962",
+      "artifact": {
+        "id": 15880731280,
+        "digest": "sha256:aa9c46daf3cbcb7a7067f4cdac8383102da039d488a4aae6a9b44678bf611ded",
+        "size": 1914
+      },
+      "marker": "GT_ORIGINAL_ARRAY_GPU_READBACK",
+      "tests": 14,
+      "checks": {
+        "job_success": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_blobs": {
+    "wm_parameters": "e66d970ee8c7fb34f93ebaddf601215b919f5d9a",
+    "gt_editor": "a0186b3e27dbba1e440200bd84c9c85b55c4bde7",
+    "gt_compute": "4ebb8122127b5137ab27764274bc83209573db73",
+    "gt_audit": "f13eae500fe9c7602e2cc0f599a664733794029c",
+    "gt_source": "9709cbb0fb290d4b39f436bab52b436c7f9a31bd",
+    "dds_decoder": "74c305ead87b75586afc8e689912a0b34795a055"
+  },
+  "wm": {
+    "parameter_blobs": 381,
+    "stage_occurrences": 1435,
+    "exact_paired_interfaces": 524,
+    "unpaired_vs": 184,
+    "unpaired_fs": 203,
+    "stage_totals": {
+      "reflected_offsets": 17855,
+      "sampler_bindings": 3452,
+      "texture_bindings": 3642,
+      "vertex_semantics_restored": 3047
+    },
+    "original_varyings": 3612,
+    "vulkan_varyings": 2820,
+    "static_binding_census_pass": true,
+    "runtime_upload_verified": false,
+    "scope": "Original named resource/CB layout and independently validated stage interfaces. Different original-signature and Vulkan-location counters have distinct semantics; not compared as equal cardinalities. No fabricated orphan counterpart or runtime proof."
+  },
+  "gt": {
+    "arrays": 9,
+    "layers": 52,
+    "extents": 572,
+    "passed_extents": 563,
+    "raw_bytes": 72702656,
+    "samples": 20124,
+    "total_channels": 80496,
+    "matched_channels": 80485,
+    "rgb_mismatches": 8,
+    "alpha_mismatches": 3,
+    "max_error": 0.00791323184967041,
+    "by_format": [
+      {
+        "format": 100,
+        "arrays": 5,
+        "samples": 10449,
+        "channels": 41796,
+        "matched": 41785,
+        "rgb_mismatches": 8,
+        "alpha_mismatches": 3,
+        "covered_extents": 297,
+        "passed_extents": 288,
+        "max_error": 0.00791323184967041
+      },
+      {
+        "format": 101,
+        "arrays": 4,
+        "samples": 9675,
+        "channels": 38700,
+        "matched": 38700,
+        "rgb_mismatches": 0,
+        "alpha_mismatches": 0,
+        "covered_extents": 275,
+        "passed_extents": 275,
+        "max_error": 0.003921627998352051
+      }
+    ],
+    "failed_rows": [
+      {
+        "index": 0,
+        "rgb_mismatches": 4,
+        "alpha_mismatches": 3,
+        "failed_extents": 5,
+        "max_error": 0.00791323184967041
+      },
+      {
+        "index": 7,
+        "rgb_mismatches": 4,
+        "alpha_mismatches": 0,
+        "failed_extents": 4,
+        "max_error": 0.006447970867156982
+      }
+    ],
+    "source_bytes_exact": true,
+    "sampled_gpu_parity": false,
+    "scope": "Compute uses Load at explicit layer/mip, no original shader. Public aggregate lacks signed per-channel residuals, compressed block selectors and coordinates; cannot diagnose the actual discrepancy or infer alpha-specific maximum."
+  },
+  "authored_cpu_precision_controls": {
+    "pillow_version": "12.3.0",
+    "method": "Actual local CPU Pillow DDS/DXT5 decode of a wholly authored 1024x1024 BC3 image containing one block for each ordered pair of alpha endpoints; selectors 0..7 each observed once per block. Compare exact rational alpha interpolation and floor/nearest alternatives. Not producer Pillow version verification or GPU execution.",
+    "endpoint_pairs": 65536,
+    "alpha_selector_observations": 524288,
+    "pillow_minus_floor_histogram": {
+      "0": 524288
+    },
+    "pillow_minus_nearest_histogram": {
+      "0": 387602,
+      "-1": 136686
+    },
+    "max_error_vs_exact_rational_alpha_code": 0.8571428571428612,
+    "max_error_vs_exact_rational_alpha_normalized": 0.003361344537815142,
+    "adjacent_encoded_rgb_pairs": 255,
+    "linear_unorm_one_code_delta": 0.00392156862745098,
+    "srgb_one_code_max_linear_delta": 0.008897902886170206,
+    "srgb_one_code_pairs_over_0_006": 66,
+    "first_pair_over_0_006": 189,
+    "srgb_one_code_pairs_over_observed_max": 22,
+    "linear_alpha_two_code_delta": 0.00784313725490196
+  },
+  "interpretation": "One encoded RGB code step can exceed .006 after sRGB conversion; this is a plausible magnitude, not actual cause. Ordinary floor vs nearest rational alpha interpolation differs by at most one 8-bit code, insufficient by itself for alpha mismatches >.006. Preserve strict tolerance, compare exact authored and private failing blocks under BC3 UNorm/sRGB with matched coordinates, CPU rational vs Pillow, uncompressed RGBA8 control and independent backend; do not attribute to original data corruption or change production.",
+  "checks": {
+    "wm_381_parameter_blobs": true,
+    "wm_exact_per_pass": true,
+    "wm_all_stage_bindings": true,
+    "wm_all_pairs": true,
+    "wm_orphan_stage_boundaries": true,
+    "wm_scope_flags": true,
+    "gt_source_inventory": true,
+    "gt_exact_native_byte_reload": true,
+    "gt_all_observations_reconcile": true,
+    "gt_mismatch_is_not_pass": true,
+    "synthetic_gamma_bound": true,
+    "synthetic_alpha_floor_controls": true,
+    "limits_retained": true
+  },
+  "checks_passed": 21,
+  "checks_total": 21,
+  "artifact_zips_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
