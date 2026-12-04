@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "scope": "Independent safe aggregate assertions from public Actions job logs and artifact metadata; ZIPs unopened. Authored probes only.",
+  "layout": {
+    "run": 47274262064,
+    "head": "3c2d4d11f6441541e64715277cd0d54d44c14266",
+    "jobs": [
+      {
+        "job": 144844089965,
+        "aggregate": {
+          "address_matches": 0,
+          "bundle_bytes": 8197,
+          "bundle_files": 1,
+          "container_rows": 0,
+          "direct_assetbundle_count": 0,
+          "direct_class_ids": {
+            "21": 1,
+            "28": 2,
+            "48": 1,
+            "200": 1
+          },
+          "environment_assetbundle_count": 0,
+          "environment_class_ids": {
+            "21": 1,
+            "28": 2,
+            "48": 1,
+            "200": 1
+          },
+          "exact_address_table_verified": false,
+          "game_runtime": false,
+          "local_typed_addresses": 0,
+          "manifest_preserved": true,
+          "module_mode": "empty",
+          "original_payload_exported": false,
+          "serialized_files": 1,
+          "source_assets_authored": true,
+          "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+          "unity_version": "2021.3.45f2",
+          "unityfs_header": true
+        }
+      },
+      {
+        "job": 144844090385,
+        "aggregate": {
+          "address_matches": 5,
+          "bundle_bytes": 8171,
+          "bundle_files": 1,
+          "container_rows": 5,
+          "direct_assetbundle_count": 1,
+          "direct_class_ids": {
+            "21": 1,
+            "28": 2,
+            "48": 1,
+            "142": 1,
+            "200": 1
+          },
+          "environment_assetbundle_count": 1,
+          "environment_class_ids": {
+            "21": 1,
+            "28": 2,
+            "48": 1,
+            "142": 1,
+            "200": 1
+          },
+          "exact_address_table_verified": true,
+          "game_runtime": false,
+          "local_typed_addresses": 5,
+          "manifest_preserved": true,
+          "module_mode": "assetbundle",
+          "original_payload_exported": false,
+          "serialized_files": 1,
+          "source_assets_authored": true,
+          "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+          "unity_version": "2021.3.45f2",
+          "unityfs_header": true
+        }
+      }
+    ]
+  },
+  "player": {
+    "run": 47273127258,
+    "head": "389a41511a924bc8cf72f3bd44274a418cc69ca8",
+    "job": 144840317155,
+    "build": {
+      "XAPK": false,
+      "apk_present": true,
+      "build": {
+        "android_vulkan_only": true,
+        "apk_bytes": 12438104,
+        "apk_sha256": "8fbd0508da5bce393b67015ac2494e796aca5eaf0d5e11d76067ee57c3f785bc",
+        "debuggable_requested": true,
+        "failure_category": "",
+        "linear": true,
+        "phase": "complete",
+        "run_id": "47273127258-1",
+        "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+        "unity_version": "2021.3.45f2",
+        "x86_64_enum": true
+      },
+      "build_receipt_present": true,
+      "categories": [],
+      "child_exit": 0,
+      "compiler_error_codes": [],
+      "compiler_errors": [],
+      "method_entered": true,
+      "original_assets_loaded": false,
+      "run_id": "47273127258-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "wrapper_guard_exact": true
+    },
+    "boot": [
+      {
+        "app_exit_records": [],
+        "app_process_observed": true,
+        "app_scoped_log_lines": 17,
+        "categories": [],
+        "exit": 1,
+        "global_fatal_exception_seen": false,
+        "global_native_signal_seen": false,
+        "input_published": false,
+        "launcher_resolved": true,
+        "markers": [],
+        "original_assets_loaded": false,
+        "phase": "app_ready",
+        "process_alive": true,
+        "ready_pulled": false,
+        "receipt_pulled": false,
+        "requested_emulator_gpu": "lavapipe"
+      },
+      {
+        "app_exit_records": [],
+        "app_process_observed": true,
+        "app_scoped_log_lines": 7,
+        "categories": [],
+        "exit": 1,
+        "global_fatal_exception_seen": false,
+        "global_native_signal_seen": false,
+        "input_published": false,
+        "launcher_resolved": true,
+        "markers": [],
+        "original_assets_loaded": false,
+        "phase": "app_ready",
+        "process_alive": true,
+        "ready_pulled": false,
+        "receipt_pulled": false,
+        "requested_emulator_gpu": "swiftshader"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15812474064,
+      "name": "wm01-authored-bundle-layout-safe-empty",
+      "digest": "sha256:a522ccbd5d546b2389ab7f561950f21182d506fe3c511a674f82915156d2ceb7",
+      "head": "3c2d4d11f6441541e64715277cd0d54d44c14266",
+      "run": 47274262064,
+      "size_in_bytes": 961
+    },
+    {
+      "id": 15812013323,
+      "name": "wm01-authored-bundle-layout-safe-assetbundle",
+      "digest": "sha256:c5bbb92d4fa443b3cc2feedc0c6c14c277a5859c61832ab4ebec2fca88ff8c91",
+      "head": "3c2d4d11f6441541e64715277cd0d54d44c14266",
+      "run": 47274262064,
+      "size_in_bytes": 963
+    },
+    {
+      "id": 15813055762,
+      "name": "wm01-authored-player-preflight-safe",
+      "digest": "sha256:7e1a210fbcbc290cac0ed77f90330bfdc7032059538ae5c442d3f24dcd6b7da0",
+      "head": "389a41511a924bc8cf72f3bd44274a418cc69ca8",
+      "run": 47273127258,
+      "size_in_bytes": 1904
+    }
+  ],
+  "verification": {
+    "aggregate_assertions_passed": true,
+    "artifact_metadata_matches_upload": true,
+    "zip_opened": false,
+    "authored_module_ab_class142_and_address_delta": true,
+    "actual_integrated_bundle_admitted": false,
+    "same_authored_apk_both_requested_backends": true,
+    "unity_runtime_entry_verified": false,
+    "concrete_vulkan_device_observed": false,
+    "original_game_runtime": false,
+    "physical_phone": false,
+    "XAPK": false
+  },
+  "next": "Producer may enable assetbundle in integrated export and rerun original exact gates; no admission based on source-free result. For startup distinguish resumed activity/window/surface, continuously captured scoped Unity/native lifecycle, before-scene runtime marker, app-owned actual external-files directory, and exact APK ELF/signature/install identity; keep runtime/readback gates independent."
+}
