@@ -1,10 +1,10 @@
-name: WHITE MESH explicit original varying location discriminator for composed pairs
+name: WHITE MESH authored Unity Android explicit varying location compiler discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-direct-multi-closure.yml
-      - tools/white_mesh_batch/test_wm01_direct_multi_pinned_varyings.py
+      - tools/white_mesh_batch/test_wm01_unity_varying_discriminator.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,9 +15,16 @@ jobs:
   direct:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    environment: UNITY_LICENSE
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [semantic, pinned]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_VARYING_MODE: ${{ matrix.mode }}
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -69,40 +76,105 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings -v
-      - name: Install bounded original DXBC SPIR-V translation tools
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_unity_varying_discriminator -v
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Validate Android editor image and prepare private log wrapper before source acquisition
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm01-varying-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/wm01-varying-docker"
+          cp tools/white_mesh_batch/wm01_varying_private_editor.sh "$RUNNER_TEMP/wm01-varying-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm01-varying-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm01-varying:local "$RUNNER_TEMP/wm01-varying-docker" > "$RUNNER_TEMP/wm01-varying-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm01-varying:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Install bounded reflection tools and pinned SMOL-V decoder
         run: |
           set -euo pipefail
           if test -f /etc/apt/sources.list.d/ubuntu.sources; then
             sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
           fi
           timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler spirv-tools spirv-cross glslang-tools
-      - name: Checkout exact immutable ZIP2 manifest only
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: alwansan/raf
-          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
-          path: zip2-original
-          persist-credentials: false
-          lfs: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /RAFT_FILE_MANIFEST.tsv
-      - name: Compile exact composed pairs retaining original explicit Vulkan varying locations
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install spirv-tools spirv-cross
+          mkdir "$RUNNER_TEMP/wm01-varying-smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$RUNNER_TEMP/wm01-varying-smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$RUNNER_TEMP/wm01-varying-smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$RUNNER_TEMP/wm01-varying-smolv" scripts/gt_decode_smolv.cpp "$RUNNER_TEMP/wm01-varying-smolv/smolv.cpp" -o "$RUNNER_TEMP/wm01-varying-smolv/decode"
+      - name: Stage authored shader only, no original asset access
+        id: stage
         run: |
           set -euo pipefail
           umask 077
-          mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
-          timeout 7800s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-programs --multi-parameters --multi-pair-compose --multi-pinned-varyings
+          mkdir -m 700 "$RUNNER_TEMP/wm01-varying-safe"
+          python3 -B -m tools.white_mesh_batch.wm01_unity_varying_discriminator stage --mode "$WM01_VARYING_MODE" --project wm01-varying-project --private wm01-varying-private --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-varying-safe/stage.json"
+      - name: Compile authored Vulkan shader in actual Unity
+        id: unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-varying:local
+          projectPath: wm01-varying-project
+          targetPlatform: Android
+          buildMethod: Wm01UnityVaryingProbe.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Observe compiler rejection or exact decoded interstage locations
+        if: always() && steps.stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-varying-project wm01-varying-private
+          python3 -B -m tools.white_mesh_batch.wm01_unity_varying_discriminator verify --mode "$WM01_VARYING_MODE" --project wm01-varying-project --private wm01-varying-private --run-id "$WM01_LAYOUT_RUN_ID" --decoder "$RUNNER_TEMP/wm01-varying-smolv/decode" --out "$RUNNER_TEMP/wm01-varying-safe/verify.json"
       - name: Publish aggregate only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wm01-multi-source-aggregate-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/wm01-multi-safe/aggregate.json
+          name: wm01-authored-varying-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wm01-varying-safe/*.json
           if-no-files-found: ignore
           retention-days: 7
-      - name: Remove private source staging
+      - name: Remove diagnostic staging
         if: always()
-        run: rm -rf zip2-original "$RUNNER_TEMP/wm01-multi-safe"
+        run: |
+          sudo rm -rf wm01-varying-private wm01-varying-project "$RUNNER_TEMP/wm01-varying-safe" "$RUNNER_TEMP/wm01-varying-docker" "$RUNNER_TEMP/wm01-varying-smolv" "$RUNNER_TEMP/wm01-varying-image-pull.log" "$RUNNER_TEMP/wm01-varying-image-build.log"
+          docker image rm raft-wm01-varying:local >/dev/null 2>&1 || true
