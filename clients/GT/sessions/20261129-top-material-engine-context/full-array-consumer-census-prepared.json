@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_ARRAY_CONSUMER_CENSUS",
+  "prior_full_b46_run": 47319544642,
+  "active_native_arrays_run": 47321505815,
+  "source_arrays": 9,
+  "known_material_slots": 28,
+  "tool_commit": "603da7d429aac84d1524f1487a06d44cec92c9d9",
+  "tool_blob": "253532a791be20d5abd7b716cd6d689b880a9c67",
+  "workflow_commit": "6d5433757a61471f2d87a5d336b79fe8eed79a7d",
+  "workflow_blob": "821ac693f2c6a191c942dff2507e3945e371b206",
+  "planned_controls": 9,
+  "runs": [
+    {
+      "id": 47322823793,
+      "name": "GT full array consumer census source-free controls (NO PLAYER)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47322823739,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Source-free tests only while full native persistence is active. Future same-run full handoff and private nine-array identity config required for actual census. SHA-authenticate every export file as it is scanned. Partition ASCII GUID occurrences into root meta identity, exact Material TexEnv, other typed 18700000 pointers, differing/malformed pointer or unclassified mentions; conservative common binary GUID byte order candidate scans, not semantic binary or string-path closure. Bound text parsing, stream overlap and file inventory. Require known nine owner metas and 28 Material slots, unchanged full B46 and exact export inventory. No transfer admitted; actual source result unobserved.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
