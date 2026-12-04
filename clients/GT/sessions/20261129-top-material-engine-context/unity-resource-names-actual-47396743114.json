@@ -1,0 +1,971 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_AUTHORED_UNITY_RESOURCE_NAME_RETENTION",
+  "actual_run": 47396743114,
+  "actual_job": 145264174134,
+  "actual_head": "b1651e254e5f38863f59d2a2e81e1b62cf12fb4e",
+  "artifact_id": 15874456387,
+  "conclusion": "success",
+  "source_free_controls_passed": 18,
+  "decoded_modules": 16,
+  "zero_debug_names_modules": 16,
+  "ordinary_external_pairs_exact": 8,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "ordinary_vs_external": [
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 7,
+          "cpu_ubos_resources": 3,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 7,
+          "exact_name_named_layout_match": 7,
+          "exact_name_shape_match": 7,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 3,
+          "ubos_unique_exact_name_matches": 3,
+          "unique_exact_name_matches": 7,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 7,
+          "unity_ubos_resources": 3,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 0,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 0,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 0
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 6,
+          "cpu_ubos_resources": 2,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 6,
+          "exact_name_named_layout_match": 6,
+          "exact_name_shape_match": 6,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 2,
+          "ubos_unique_exact_name_matches": 2,
+          "unique_exact_name_matches": 6,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 6,
+          "unity_ubos_resources": 2,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 4,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 0,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 0
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 7,
+          "cpu_ubos_resources": 3,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 7,
+          "exact_name_named_layout_match": 7,
+          "exact_name_shape_match": 7,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 3,
+          "ubos_unique_exact_name_matches": 3,
+          "unique_exact_name_matches": 7,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 7,
+          "unity_ubos_resources": 3,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 0,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 1,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 0
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 6,
+          "cpu_ubos_resources": 2,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 6,
+          "exact_name_named_layout_match": 6,
+          "exact_name_shape_match": 6,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 2,
+          "ubos_unique_exact_name_matches": 2,
+          "unique_exact_name_matches": 6,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 6,
+          "unity_ubos_resources": 2,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 4,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 1,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 0
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 7,
+          "cpu_ubos_resources": 3,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 7,
+          "exact_name_named_layout_match": 7,
+          "exact_name_shape_match": 7,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 3,
+          "ubos_unique_exact_name_matches": 3,
+          "unique_exact_name_matches": 7,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 7,
+          "unity_ubos_resources": 3,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 0,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 0,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 1
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 6,
+          "cpu_ubos_resources": 2,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 6,
+          "exact_name_named_layout_match": 6,
+          "exact_name_shape_match": 6,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 2,
+          "ubos_unique_exact_name_matches": 2,
+          "unique_exact_name_matches": 6,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 6,
+          "unity_ubos_resources": 2,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 4,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 0,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 1
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 7,
+          "cpu_ubos_resources": 3,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 7,
+          "exact_name_named_layout_match": 7,
+          "exact_name_shape_match": 7,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 3,
+          "ubos_unique_exact_name_matches": 3,
+          "unique_exact_name_matches": 7,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 7,
+          "unity_ubos_resources": 3,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 0,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 1,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 1
+      },
+      {
+        "comparison": {
+          "cpu_duplicate_named_rows": 0,
+          "cpu_only_unique_names": 0,
+          "cpu_separate_images_resources": 2,
+          "cpu_separate_samplers_resources": 2,
+          "cpu_total_resources": 6,
+          "cpu_ubos_resources": 2,
+          "cpu_unnamed_rows": 0,
+          "cpu_unsupported_reflection_groups": 0,
+          "exact_name_descriptor_position_match": 6,
+          "exact_name_named_layout_match": 6,
+          "exact_name_shape_match": 6,
+          "separate_images_exact_name_shape_match": 2,
+          "separate_images_unique_exact_name_matches": 2,
+          "separate_samplers_exact_name_shape_match": 2,
+          "separate_samplers_unique_exact_name_matches": 2,
+          "shape_multiset_cpu_only": 0,
+          "shape_multiset_unity_only": 0,
+          "ubos_exact_name_shape_match": 2,
+          "ubos_unique_exact_name_matches": 2,
+          "unique_exact_name_matches": 6,
+          "unity_duplicate_named_rows": 0,
+          "unity_only_unique_names": 0,
+          "unity_separate_images_resources": 2,
+          "unity_separate_samplers_resources": 2,
+          "unity_total_resources": 6,
+          "unity_ubos_resources": 2,
+          "unity_unnamed_rows": 0,
+          "unity_unsupported_reflection_groups": 0
+        },
+        "execution_model": 4,
+        "external_authored_names": 0,
+        "external_explicit_names": 0,
+        "ordinary_authored_names": 0,
+        "ordinary_explicit_names": 0,
+        "route": 1,
+        "state": "exact_named_layout_and_descriptor_position",
+        "target": 1
+      }
+    ],
+    "original_payload_exported": false,
+    "original_resource_binding_verified": false,
+    "original_runtime_keyword_selection_verified": false,
+    "prior_actual_run": 47393217299,
+    "production": false,
+    "rows": [
+      {
+        "external": 0,
+        "format": "bare_snippet_table",
+        "modules": [
+          {
+            "encoding": "SMOLV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          },
+          {
+            "encoding": "SMOLV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 0,
+        "target": 0
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 0,
+        "target": 0
+      },
+      {
+        "external": 0,
+        "format": "empty",
+        "modules": [],
+        "route": 0,
+        "stage": 1,
+        "target": 0
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 1,
+        "target": 0
+      },
+      {
+        "external": 0,
+        "format": "bare_snippet_table",
+        "modules": [
+          {
+            "encoding": "SMOLV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          },
+          {
+            "encoding": "SMOLV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 0,
+        "target": 0
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 0,
+        "target": 0
+      },
+      {
+        "external": 0,
+        "format": "empty",
+        "modules": [],
+        "route": 1,
+        "stage": 1,
+        "target": 0
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 1,
+        "target": 0
+      },
+      {
+        "external": 0,
+        "format": "bare_snippet_table",
+        "modules": [
+          {
+            "encoding": "SMOLV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          },
+          {
+            "encoding": "SMOLV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 0,
+        "target": 1
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 0,
+        "target": 1
+      },
+      {
+        "external": 0,
+        "format": "empty",
+        "modules": [],
+        "route": 0,
+        "stage": 1,
+        "target": 1
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 0,
+        "stage": 1,
+        "target": 1
+      },
+      {
+        "external": 0,
+        "format": "bare_snippet_table",
+        "modules": [
+          {
+            "encoding": "SMOLV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          },
+          {
+            "encoding": "SMOLV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 0,
+        "target": 1
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 0,
+            "observed": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 7,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 7,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 0,
+        "target": 1
+      },
+      {
+        "external": 0,
+        "format": "empty",
+        "modules": [],
+        "route": 1,
+        "stage": 1,
+        "target": 1
+      },
+      {
+        "external": 1,
+        "format": "raw_spirv",
+        "modules": [
+          {
+            "encoding": "SPIRV",
+            "execution_model": 4,
+            "observed": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            },
+            "strip_debug_negative": {
+              "descriptor_variables": 6,
+              "exact_authored_names": 0,
+              "explicit_descriptor_member_names": 0,
+              "explicit_descriptor_pointee_type_names": 0,
+              "explicit_descriptor_variable_names": 0,
+              "op_member_names": 0,
+              "op_names": 0,
+              "reflected_exact_authored_resource_names": 0,
+              "reflection_resources": 6,
+              "reflection_unsupported_groups": 0,
+              "reflection_unsupported_rows": 0
+            }
+          }
+        ],
+        "route": 1,
+        "stage": 1,
+        "target": 1
+      }
+    ],
+    "source_free": true,
+    "status": "OBSERVED_AUTHORED_UNITY_RESOURCE_NAME_RETENTION"
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

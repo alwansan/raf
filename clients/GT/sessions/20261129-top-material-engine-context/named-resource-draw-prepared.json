@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_AUTHORED_NAMED_RESOURCE_DRAW",
+  "prior_actual_run": 47396743114,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/unity-resource-names-actual-47396743114.json",
+  "shader_blob": "aca2dcfe0264f24168f6c9bb970c069d9b91930d",
+  "editor_blob": "fe09ff9ce57145e072948dad7af94a317b581aa3",
+  "audit_blob": "940201f7e4dee09ed24635b26f295dc93bd18e3f",
+  "workflow_blob": "0933951a76a872e391173e1888b84c38fac824bd",
+  "planned_draws": 48,
+  "planned_samples_per_arm": 8,
+  "planned_channels": 192,
+  "planned_new_controls": 4,
+  "source_free": true,
+  "scope": "Six authored GPU arms: baseline, same-shape texture swap, independent constant-buffer swap, combined swap, sampler filter reversal, restored baseline. Exact named Unity Material.SetTexture and SetConstantBuffer, distinct RGBAFloat 2x2 textures and independent vector buffers, vertex and fragment channels, analytic point/bilinear expectations and discriminators, finite readback and unchanged assets. Linux software Vulkan editor runtime, not Android device, original source or original binding parity.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
