@@ -9,6 +9,9 @@ on:
       - tools/white_mesh_batch/d_android_mesh_contract.py
       - tools/white_mesh_batch/test_d_android_mesh_contract.py
       - tools/white_mesh_batch/d_android_mesh_stage.py
+      - tools/white_mesh_batch/d_android_mesh_runtime.py
+      - tools/white_mesh_batch/test_d_android_mesh_runtime.py
+      - tools/white_mesh_batch/Wm01AndroidMeshReadback.cs
 permissions:
   contents: read
 jobs:
@@ -27,5 +30,5 @@ jobs:
             tools/white_mesh_batch
       - name: Verify authored ordered-slot and shader-only ABA contracts
         run: |
-          python3 -B -m unittest tools.white_mesh_batch.test_d_draw_slot_contract tools.white_mesh_batch.test_d_android_mesh_contract -v
+          python3 -B -m unittest tools.white_mesh_batch.test_d_draw_slot_contract tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime -v
           python3 -B -c 'from pathlib import Path; compile(Path("tools/white_mesh_batch/d_android_mesh_stage.py").read_text(), "d_android_mesh_stage.py", "exec")'
