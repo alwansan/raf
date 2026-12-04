@@ -153,7 +153,10 @@ def probe_vertex_bytes(a,root,paths,records,meshkeys,out):
     out["phase"]="authenticate_bounded_stream_providers"
     stream_root=acquire_streams(a,root,records,names,out)
     out["phase"]="source_vertex_payload_and_geometry"
-    measures=[];stream_bytes=inline_bytes=0
+    measures=[];stream_bytes=inline_bytes=0;mesh_items=[];mesh_dir=None
+    if a.mesh_bundle:
+        mesh_dir=Path('gt-rank2-bundle-private/direct-mesh');need(mesh_dir.parent.is_dir() and not mesh_dir.exists(),'direct_mesh_fresh');mesh_dir.mkdir(mode=0o700)
+        from tools.white_mesh_batch import wm01_direct_mesh_bundle as direct_mesh
     for key in meshkeys:
         env=UnityPy.load(str(paths[key[0]]));f=env.file
         obj=f.objects.get(key[1]);need(obj is not None and obj.type.name=="Mesh","source_mesh_type")
@@ -168,6 +171,7 @@ def probe_vertex_bytes(a,root,paths,records,meshkeys,out):
         need(0<len(raw)<=MAX_PAYLOAD,"source_mesh_extent")
         ranges=[tuple(x[k] for k in ("firstByte","indexCount","topology","baseVertex","firstVertex","vertexCount")) for x in tree["m_SubMeshes"]]
         q=vertex_observation(v["m_VertexCount"],v["m_Channels"],raw,tree["m_IndexFormat"],index,ranges);measures.append(q)
+        if mesh_dir is not None:mesh_items.append(direct_mesh.capture_mesh(mesh_dir,len(mesh_items),tree,raw,index))
         del raw,tree,obj,f,env;gc.collect()
     out.update(mesh_vertex_payloads_read=len(measures),mesh_stream_bytes_acquired=stream_bytes,mesh_inline_vertex_bytes_read=inline_bytes,
         meshes_position_layout_supported=sum(x["position_layout_supported"] for x in measures),
@@ -179,6 +183,8 @@ def probe_vertex_bytes(a,root,paths,records,meshkeys,out):
         meshes_low_nibble_layout_hypothesis=sum(x["low_nibble_layout_hypothesis"] for x in measures))
     need(all(fingerprint(stream_root/n)==tuple(records["Raft_Data/"+n][1:]) for n in names),"source_stream_rehash")
     out["stream_providers_rehashed"]=True
+    if mesh_dir is not None:
+        direct_mesh.stage_meshes(mesh_dir,mesh_items,a.shader_bundle_run_id,out)
 
 def vertex_history():
     history()
@@ -395,7 +401,10 @@ def probe_shader(a,root,paths,records,shader,out):
     del raw,tree,obj,env;gc.collect()
 
 def run(a,out):
-    if a.material_bundle:
+    if a.mesh_bundle:
+        from tools.white_mesh_batch.wm01_direct_mesh_bundle import material_history
+        material_history()
+    elif a.material_bundle:
         from tools.white_mesh_batch.wm01_direct_material_bundle import native_history
         native_history()
     elif a.native_bundle:android_shader_history()
@@ -483,11 +492,16 @@ def run(a,out):
         elif a.shader_probe:
             probe_shader(a,root,paths,records,shader,out)
             if a.native_bundle:probe_textures(a,root,paths,records,shader,materials,out)
+            if a.mesh_bundle:
+                # Preserve separate aggregate provider accounting for texture and geometry passes.
+                mesh_out={};probe_vertex_bytes(a,root,paths,records,meshkeys,mesh_out)
+                out["source_mesh_stage"]=mesh_out
         out["phase"]="source_rehash"
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
         out.update(source_owners_rehashed=True,status=SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");p.add_argument("--mesh-bundle",action="store_true");a=p.parse_args()
+    if a.mesh_bundle and not a.material_bundle:p.error("--mesh-bundle requires --material-bundle")
     if a.material_bundle and not a.native_bundle:p.error("--material-bundle requires --native-bundle")
     if a.native_bundle and not a.shader_bundle_run_id:p.error("--native-bundle requires --shader-bundle-run-id")
     if a.shader_bundle_run_id and not a.shader_probe:p.error("--shader-bundle-run-id requires --shader-probe")
@@ -497,7 +511,7 @@ def main():
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        safe={"direct_material_packet","direct_material_source_schema","direct_native_history","source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        safe={"direct_mesh_fresh","direct_mesh_layout","direct_mesh_extent","direct_mesh_packet","direct_mesh_bounds","direct_material_history","direct_material_packet","direct_material_source_schema","direct_native_history","source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
         out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))

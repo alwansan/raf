@@ -111,3 +111,13 @@ class DirectSourceCohort(unittest.TestCase):
         packet_gate(q,"123-1","a"*64)
         q["materials"][4]["slots"][0]["texture"]=12
         with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)
+
+    def test_actual_material_bundle_history(self):
+        from tools.white_mesh_batch.wm01_direct_mesh_bundle import material_history
+        material_history()
+    def test_direct_mesh_layout_candidate(self):
+        from tools.white_mesh_batch.wm01_direct_mesh_bundle import layout
+        a,stride=layout([[0,0,0,3],[0,12,0,18]],4,80)
+        self.assertEqual(stride,20);self.assertEqual(a[1]["dimension"],2)
+        for ch in ([[0,0,0,3],[1,12,0,2]],[[0,0,0,3],[0,16,0,2]],[[0,0,0,3],[0,12,0,16]]):
+            with self.assertRaises(ValueError):layout(ch,4,80)
