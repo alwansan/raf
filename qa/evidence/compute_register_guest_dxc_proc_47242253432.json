@@ -1,0 +1,493 @@
+{
+  "run": 47242253432,
+  "commit": "c258773023a66b591b97ba093a4943045fdd0b5a",
+  "conclusion": "success",
+  "scope": "shader-free linked loader versus device-proc entrypoint comparison, exact mapped ICD function owner observed",
+  "jobs": {
+    "lavapipe": 144735791843,
+    "swiftshader": 144735791216
+  },
+  "artifacts": [
+    {
+      "id": 15792420156,
+      "size": 85310,
+      "sha256": "1a8876c2c359e18cde8a76d57f57f88db87971c9ecb55975de8726c1e6a3ccf2"
+    },
+    {
+      "id": 15791981571,
+      "size": 48229,
+      "sha256": "23ab3e4e2a6d43ff743df79daa7ff81b21590aefb6b80ab199fee78a5dcf60b4"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "actual_receipts": [
+    {
+      "admission": false,
+      "backend": "lavapipe",
+      "dispatches": 0,
+      "game": false,
+      "pipelines": 0,
+      "reloads": 0,
+      "results": {
+        "guest": {
+          "observations_identical": true,
+          "routes": {
+            "device": {
+              "module_path": "/vendor/lib64/hw/vulkan.ranchu.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 20,
+                "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e32a5a5a5a5a5a5a5a5a5a5a5a5",
+                    "result": 0,
+                    "returned": 20
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e325a5a5a5a5a5a5a5a5a5a5a5a",
+                    "result": 0,
+                    "returned": 20
+                  }
+                ],
+                "stable_first32_prefix": 20,
+                "uuid": "32362e322e302d646576656c61616161"
+              }
+            },
+            "linked": {
+              "module_path": "/system/lib64/libvulkan.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 20,
+                "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e32a5a5a5a5a5a5a5a5a5a5a5a5",
+                    "result": 0,
+                    "returned": 20
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e325a5a5a5a5a5a5a5a5a5a5a5a",
+                    "result": 0,
+                    "returned": 20
+                  }
+                ],
+                "stable_first32_prefix": 20,
+                "uuid": "32362e322e302d646576656c61616161"
+              }
+            }
+          }
+        },
+        "mapped-linux": {
+          "observations_identical": true,
+          "routes": {
+            "device": {
+              "function_address_in_exact_mapped_icd": true,
+              "module_path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan_lvp.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 20,
+                "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 12,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+                    "result": 0,
+                    "returned": 20
+                  },
+                  {
+                    "after_return_changes": 12,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+                    "result": 0,
+                    "returned": 20
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "32362e322e302d646576656c61616161"
+              }
+            },
+            "linked": {
+              "function_address_in_exact_mapped_icd": false,
+              "module_path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so.1",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 20,
+                "device": "llvmpipe (LLVM 21.1.8, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 12,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+                    "result": 0,
+                    "returned": 20
+                  },
+                  {
+                    "after_return_changes": 12,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032362e322e302d646576656c61616161",
+                    "result": 0,
+                    "returned": 20
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "32362e322e302d646576656c61616161"
+              }
+            }
+          }
+        },
+        "system-linux": {
+          "observations_identical": true,
+          "routes": {
+            "device": {
+              "module_path": "/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 32,
+                "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+                    "result": 0,
+                    "returned": 32
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+                    "result": 0,
+                    "returned": 32
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "32352e322e382d307562756e7475302e"
+              }
+            },
+            "linked": {
+              "module_path": "/lib/x86_64-linux-gnu/libvulkan.so.1",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 32,
+                "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+                    "result": 0,
+                    "returned": 32
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+                    "result": 0,
+                    "returned": 32
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "32352e322e382d307562756e7475302e"
+              }
+            }
+          }
+        }
+      },
+      "shader_modules": 0
+    },
+    {
+      "admission": false,
+      "backend": "swiftshader",
+      "dispatches": 0,
+      "game": false,
+      "pipelines": 0,
+      "reloads": 0,
+      "results": {
+        "guest": {
+          "observations_identical": true,
+          "routes": {
+            "device": {
+              "module_path": "/vendor/lib64/hw/vulkan.ranchu.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 32,
+                "device": "SwiftShader Device (Subzero)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+                    "result": 0,
+                    "returned": 32
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+                    "result": 0,
+                    "returned": 32
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "53776966745368616465725555494400"
+              }
+            },
+            "linked": {
+              "module_path": "/system/lib64/libvulkan.so",
+              "module_resolved": true,
+              "observed": {
+                "compiled_cache_export_bytes": 32,
+                "device": "SwiftShader Device (Subzero)",
+                "requested": 32,
+                "samples": [
+                  {
+                    "after_return_changes": 0,
+                    "fill": "a5",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+                    "result": 0,
+                    "returned": 32
+                  },
+                  {
+                    "after_return_changes": 0,
+                    "fill": "5a",
+                    "guard_changes": 0,
+                    "raw_first32": "2000000001000000e01a0000dec0000053776966745368616465725555494400",
+                    "result": 0,
+                    "returned": 32
+                  }
+                ],
+                "stable_first32_prefix": 32,
+                "uuid": "53776966745368616465725555494400"
+              }
+            }
+          }
+        }
+      },
+      "shader_modules": 0
+    }
+  ],
+  "independent_log_comparison": {
+    "compiled_rows": 396,
+    "compiled_words": 7920,
+    "all_equal_to_historical": true,
+    "shader_free_routes": 8,
+    "shader_free_samples": 16,
+    "raw_observations_checked": true
+  },
+  "actual_rows_per_process": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000001410000014b000001550000015faaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": 47242253379,
+  "two_pass": {
+    "run": 47242253341,
+    "status_at_initial_observation": "in_progress"
+  },
+  "gt_readonly": {
+    "run": 47241819299,
+    "commit": "472112109d2f4c0b3e7e9f97f01484284045461e",
+    "job": 144734515268,
+    "actual_structural_summary": {
+      "XAPK": false,
+      "admitted_targets": 7,
+      "all_original_scene_bytes_unchanged": true,
+      "authenticated_source_objects": 9,
+      "class114_reference_rows": 9,
+      "consumer_scenes": 3,
+      "declared_managed_field_type_verified": false,
+      "device": false,
+      "dispatch_executed": false,
+      "distinct_field_paths": 9,
+      "distinct_scene_documents": 9,
+      "distinct_target_guids": 1,
+      "exact_patched_copy_hashes": 3,
+      "full_dependency_closure": false,
+      "full_export_editor_import_verified": false,
+      "full_export_unchanged": true,
+      "header_census": [
+        {
+          "duplicate_class_conflict_headers": 0,
+          "duplicate_headers": 0,
+          "duplicate_ids": 0,
+          "first_legacy_rejection": "none",
+          "headers": 70558,
+          "stripped_headers": 0,
+          "target_duplicate_ids": 0,
+          "target_headers": 3,
+          "target_rows": 3,
+          "unique_ids": 70558
+        },
+        {
+          "duplicate_class_conflict_headers": 0,
+          "duplicate_headers": 0,
+          "duplicate_ids": 0,
+          "first_legacy_rejection": "none",
+          "headers": 144979,
+          "stripped_headers": 0,
+          "target_duplicate_ids": 0,
+          "target_headers": 3,
+          "target_rows": 3,
+          "unique_ids": 144979
+        },
+        {
+          "duplicate_class_conflict_headers": 0,
+          "duplicate_headers": 0,
+          "duplicate_ids": 0,
+          "first_legacy_rejection": "population",
+          "headers": 253309,
+          "stripped_headers": 0,
+          "target_duplicate_ids": 0,
+          "target_headers": 3,
+          "target_rows": 3,
+          "unique_ids": 253309
+        }
+      ],
+      "header_census_complete": true,
+      "monobehaviour_script_pointer_shape_rows": 9,
+      "original_resource_bindings_verified": false,
+      "original_runtime_indices_verified": false,
+      "original_script_identity_verified": false,
+      "other_class_reference_rows": 0,
+      "oversized_scene_reference_rows": 6,
+      "production": false,
+      "project_files": 41177,
+      "reference_rows_per_scene_sorted": [
+        3,
+        3,
+        3
+      ],
+      "scene_files_examined": 40,
+      "source_owners_rehashed": 5,
+      "source_rehash_verified": true,
+      "status": "COMPLETE_FULL_NONFFT_STRUCTURAL_SCENE_AB",
+      "structural_AB_identical_rows": 9,
+      "structural_admission": true,
+      "structural_export_pointer_verified": true,
+      "structural_reference_rows": 9,
+      "structural_rejection": "none",
+      "unity": false
+    }
+  },
+  "game": false,
+  "admission": false
+}
