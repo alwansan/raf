@@ -1,0 +1,182 @@
+{
+  "status": "OBSERVED_REMAINING_DRAW_PARTIAL_16_OF_114",
+  "actual_run": 47443107393,
+  "actual_job": 145425662158,
+  "actual_head": "ccdb9bc218e1618cdba75757e241543ce7fb21cd",
+  "artifact_id": 15896884944,
+  "conclusion": "success",
+  "controls_passed": 89,
+  "inventory": {
+    "XAPK": false,
+    "budget_excluded_classes": 0,
+    "budget_selected_classes": 16,
+    "budget_selected_materials": 16,
+    "budget_selected_meshes": 16,
+    "budget_selected_textures": 49,
+    "device": false,
+    "eligible_flagged_arrays": 1,
+    "eligible_flagged_exact_paired_routes": 130,
+    "eligible_flagged_materials": 16,
+    "eligible_flagged_meshes": 130,
+    "eligible_flagged_pairs": 130,
+    "eligible_flagged_textures": 49,
+    "eligible_layout_material_classes": 16,
+    "engine_route_verified": false,
+    "flagged_distinct_layouts": 3,
+    "flagged_distinct_materials": 16,
+    "flagged_meshes": 130,
+    "flagged_pair_states": {
+      "exact_descriptor_route_candidate": 130
+    },
+    "flagged_pairs": 130,
+    "flagged_slot_states": {
+      "exact_descriptor_route_candidate": 630
+    },
+    "flagged_slots": 630,
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "planned_payload_bytes": 128634882,
+    "planned_provider_bytes": 1779131136,
+    "planned_provider_count": 1,
+    "prior_draw_representatives_excluded": 16,
+    "production": false,
+    "provider_acquired": false,
+    "remaining_meshes": 114,
+    "remaining_payload_bytes": 132852628,
+    "source_pairs": 181,
+    "source_unchanged": true,
+    "status": "REJOINED_FLAGGED_REMAINING_DRAW_PLAN",
+    "strict_eligible_pairs": 51,
+    "typed_slots": 825,
+    "unresolved_direct_slots": 41
+  },
+  "stage": {
+    "XAPK": false,
+    "device": false,
+    "engine_route_verified": false,
+    "legacy_range_limit_would_reject": true,
+    "material_draw_candidate_states": {
+      "candidate_with_skipped_saved_rows": 16,
+      "diagnostic_draw_input_candidate": 16
+    },
+    "native_texture_config_states": {
+      "native_draw_config_supported": 49
+    },
+    "original_material_values_exported": false,
+    "original_mesh_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "prior_draw_representatives_excluded": 16,
+    "production": false,
+    "provider_count": 1,
+    "provider_range_count": 162,
+    "remaining_draw_binding_counts": {
+      "saved_color_vector_rows": 570,
+      "saved_float_rows": 2736,
+      "saved_texture_rows": 684,
+      "skipped_saved_rows": 2956
+    },
+    "shared_exact_source_pair": true,
+    "skipped_saved_categories": {
+      "color_vector_undeclared": 36,
+      "float_declared_type_unproved": 1,
+      "float_undeclared": 351
+    },
+    "source_interface_locations": 9,
+    "source_unchanged": true,
+    "status": "STAGED_FLAGGED_REMAINING_VULKAN_DRAW",
+    "typed_texture_conflict_states": {
+      "same_name_typed_texenv_null": 1
+    },
+    "verified_payload_counts": {
+      "array_textures": 1,
+      "empty_saved_keyword_materials": 16,
+      "exact_source_program_pair": 16,
+      "material_projection_supported": 16,
+      "materials": 16,
+      "materials_with_skipped_saved_rows": 16,
+      "mesh_index_bytes": 778488,
+      "mesh_vertex_bytes": 3971932,
+      "meshes": 114,
+      "saved_color_vector_rows": 80,
+      "saved_float_rows": 384,
+      "saved_texture_rows": 96,
+      "skipped_saved_rows": 388,
+      "texture_bytes": 128102208,
+      "texture_mip_extents": 566,
+      "texture_payloads_with_native_draw_config": 49,
+      "textures": 49
+    }
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_observed": true,
+    "all_draws_complete": false,
+    "all_supported_material_bindings_exact": true,
+    "case_count": 114,
+    "case_counts": {
+      "chromatic_contribution": 16,
+      "draw_complete": 16,
+      "geometry_control": 16,
+      "material_exact": 114,
+      "mesh_exact": 114,
+      "repeat_exact": 16,
+      "rgb_contribution": 16
+    },
+    "case_phase_counts": {
+      "complete": 16,
+      "draw": 98
+    },
+    "child_success": true,
+    "compiler_error_counts": {},
+    "complete_original_material_restored": false,
+    "cumulative_chromatic_contribution": 32,
+    "cumulative_geometry_draw_complete": 32,
+    "device": false,
+    "environment_verified": true,
+    "full_cohort_chromatic_contribution": false,
+    "full_cohort_draws_complete": false,
+    "mip_extents": 566,
+    "original_engine_keyword_route_verified": false,
+    "original_game_pixel_parity_verified": false,
+    "original_payload_exported": false,
+    "original_scene_lighting_verified": false,
+    "prior_draw_representatives": 16,
+    "production": false,
+    "result_present": true,
+    "shared_texture_readback_exact": true,
+    "skipped_saved_categories": {
+      "color_vector_undeclared": 36,
+      "float_declared_type_unproved": 1,
+      "float_undeclared": 351
+    },
+    "status": "OBSERVED_FLAGGED_ORIGINAL_MATERIAL_DRAW",
+    "texture_bytes": 128102208,
+    "texture_count": 49,
+    "totals": {
+      "chromaticChangedPixels": 103491,
+      "colorMatches": 570,
+      "floatMatches": 2736,
+      "nonfiniteChannels": 0,
+      "rgbChangedPixels": 103642,
+      "skippedSavedRows": 2956,
+      "slotMatches": 684,
+      "sourceDrawCalls": 288
+    },
+    "typed_texture_conflict_states": {
+      "same_name_typed_texenv_null": 1
+    },
+    "wrapper_entered": true
+  },
+  "cleanup": "success",
+  "legacy_range_limit_confirmed": true,
+  "remaining_draws_not_complete": 98,
+  "root_cause_of_draw_phase_failures_proven": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -3,6 +3,22 @@ import argparse,json,math,os,re,unittest
 from pathlib import Path
 from collections import Counter
 PIX=96*96
+DRAW_STEPS={"not_started","frame_command_create","geometry_control_submit","original_submit","depth_control_submit","camera_attach","camera_render","pixel_readback","camera_setup","target_setup","camera_bounds","view_setup","pixel_classification","views_complete","shader_check","complete"}
+FAILURE_KINDS={"none","missing_reference","null_reference","argument","invalid_operation","unity_exception","out_of_memory","other"}
+def lifetime_diagnostics(rows):
+    steps=Counter();errors=Counter();alive_before=0;alive_after=0;prefix=0;first_incomplete=None
+    for row in rows:
+        q=row["result"];step=q["drawStep"];kind=q["failureKind"]
+        need(step in DRAW_STEPS and kind in FAILURE_KINDS and type(q["sharedAliveBefore"]) is bool and type(q["sharedAliveAfter"]) is bool)
+        alive_before+=int(q["sharedAliveBefore"]);alive_after+=int(q["sharedAliveAfter"])
+        if q["phase"]=="complete":
+            need(kind=="none" and step=="complete" and q["sharedAliveBefore"] and q["sharedAliveAfter"])
+            if first_incomplete is None:prefix+=1
+        else:
+            need(kind!="none")
+            steps[step]+=1;errors[kind]+=1
+            if first_incomplete is None:first_incomplete=row["ordinal"]
+    return dict(shared_alive_before_cases=alive_before,shared_alive_after_cases=alive_after,completed_prefix_cases=prefix,first_incomplete_diagnostic_ordinal=first_incomplete,incomplete_draw_step_counts=dict(steps),incomplete_exception_category_counts=dict(errors),periodic_unused_asset_unload_removed=True)
 def need(b):
     if not b:raise ValueError("flagged_draw_receipt")
 def classify(s,r,run,wrapper,child):
@@ -15,9 +31,10 @@ def classify(s,r,run,wrapper,child):
         env=wrapper and child and r["phase"]=="complete" and all(r[k] for k in flags) and r["projectColorSpace"]==r["activeColorSpace"]==1 and all(r[k]==0 for k in ("addedFiles","missingFiles","changedFiles"))
         shared=r["textureCount"]==r["samplerExact"]==49 and r["textureBytes"]==128102208 and r["mipExtents"]==566
         rows=r["cases"];need(type(rows) is list and len(rows)<=114 and [x["ordinal"] for x in rows]==list(range(len(rows))))
+        diag=lifetime_diagnostics(rows)
         counts=Counter();phases=Counter();totals=Counter()
         for row in rows:
-            q=row["result"];need(q["phase"] in ("mesh","material","draw","complete") and type(q["meshExact"]) is bool and type(q["materialExact"]) is bool)
+            q=row["result"];need(q["phase"] in ("shared_resources","mesh","material","draw","complete") and type(q["meshExact"]) is bool and type(q["materialExact"]) is bool)
             phases[q["phase"]]+=1
             views=q["views"];need(type(views) is list and len(views)<=6)
             complete=q["phase"]=="complete" and q["meshExact"] and q["materialExact"] and len(views)==6 and q["sourceDrawCalls"]==18
@@ -40,9 +57,19 @@ def classify(s,r,run,wrapper,child):
         all_bound=ok and counts["mesh_exact"]==counts["material_exact"]==114 and all(totals[k]==s["remaining_draw_binding_counts"][v] for k,v in (("slotMatches","saved_texture_rows"),("floatMatches","saved_float_rows"),("colorMatches","saved_color_vector_rows"),("skippedSavedRows","skipped_saved_rows")))
         o.update(status="OBSERVED_FLAGGED_ORIGINAL_MATERIAL_DRAW" if ok else o["status"],actual_observed=bool(ok),environment_verified=bool(env),shared_texture_readback_exact=shared,texture_count=r["textureCount"],texture_bytes=r["textureBytes"],mip_extents=r["mipExtents"],case_count=len(rows),case_phase_counts=dict(phases),case_counts=dict(counts),totals=dict(totals),all_supported_material_bindings_exact=bool(all_bound),all_draws_complete=bool(all_bound and counts["draw_complete"]==114 and totals["sourceDrawCalls"]==2052),skipped_saved_categories=s["skipped_saved_categories"],complete_original_material_restored=False)
         o.update(prior_draw_representatives=16,cumulative_geometry_draw_complete=16+counts["draw_complete"] if ok else None,cumulative_chromatic_contribution=16+counts["chromatic_contribution"] if ok else None,full_cohort_draws_complete=bool(o["all_draws_complete"]),full_cohort_chromatic_contribution=bool(o["all_draws_complete"] and counts["chromatic_contribution"]==114),typed_texture_conflict_states=s["typed_texture_conflict_states"])
-        return o,bool(ok)
+        o.update(diag)
+        o["all_shared_resources_retained"]=bool(ok and diag["shared_alive_before_cases"]==diag["shared_alive_after_cases"]==114)
+        return o,bool(o["all_draws_complete"] and o["all_shared_resources_retained"])
     except (KeyError,TypeError,ValueError,AttributeError):return o,False
 class Controls(unittest.TestCase):
+    def test_lifetime_diagnostics(self):
+        rows=[dict(ordinal=0,result=dict(phase="complete",drawStep="complete",failureKind="none",sharedAliveBefore=True,sharedAliveAfter=True)),dict(ordinal=1,result=dict(phase="draw",drawStep="geometry_control_submit",failureKind="missing_reference",sharedAliveBefore=True,sharedAliveAfter=False)),dict(ordinal=2,result=dict(phase="shared_resources",drawStep="not_started",failureKind="invalid_operation",sharedAliveBefore=False,sharedAliveAfter=False))]
+        d=lifetime_diagnostics(rows)
+        self.assertEqual((d["shared_alive_before_cases"],d["shared_alive_after_cases"],d["completed_prefix_cases"],d["first_incomplete_diagnostic_ordinal"]),(2,1,1,1))
+        self.assertEqual(d["incomplete_draw_step_counts"],{"geometry_control_submit":1,"not_started":1})
+        self.assertEqual(d["incomplete_exception_category_counts"],{"missing_reference":1,"invalid_operation":1})
+    def test_lifetime_diagnostics_rejects_unbounded_error(self):
+        with self.assertRaises(ValueError):lifetime_diagnostics([dict(ordinal=0,result=dict(phase="draw",drawStep="camera_render",failureKind="untrusted text",sharedAliveBefore=True,sharedAliveAfter=True))])
     def test_reject_empty(self):
         self.assertFalse(classify({},{},"x",True,True)[1])
 def main():

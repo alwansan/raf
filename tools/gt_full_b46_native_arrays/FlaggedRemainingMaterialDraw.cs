@@ -25,8 +25,8 @@ public static class MipImportValidation {
     [Serializable] sealed class Plan {public int schema;public string shaderSha;public Case[] cases;public Tex[] textures;}
     [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,rgbChangedPixels,chromaticChangedPixels,repeatDifferences,depthControlPixels,depthWitnessPixels,nonfiniteChannels;public bool complete;public float repeatMaxError;}
     [Serializable] sealed class Report {
-        public string runId,unityVersion,phase="guard";
-        public bool guardVerified,vulkan,cleanup,planUnchanged,shaderImported,markerExact,compileSuccess,meshExact,materialExact;
+        public string runId,unityVersion,phase="guard",drawStep="not_started",failureKind="none";
+        public bool guardVerified,vulkan,cleanup,planUnchanged,shaderImported,markerExact,compileSuccess,meshExact,materialExact,sharedAliveBefore,sharedAliveAfter;
         public int projectColorSpace,activeColorSpace,addedFiles,missingFiles,changedFiles,textureCount,textureBytes,mipExtents,samplerExact,slotMatches,floatMatches,colorMatches,sourceDrawCalls,skippedSavedRows;
         public List<View> views=new List<View>();
     }
@@ -119,29 +119,31 @@ public static class MipImportValidation {
         r.skippedSavedRows=cfg.skippedSavedRows;r.materialExact=true;
     }
     static Color[] Frame(Camera camera,Mesh mesh,Material original,Material control,int mode,Texture2D read,Report r){
+        r.drawStep="frame_command_create";
         var cb=new CommandBuffer{name="GT private diagnostic draw"};
         var old=RenderTexture.active;
         try{
-            if(mode==1)cb.DrawMesh(mesh,Matrix4x4.identity,control,0,0);
-            if(mode==2||mode==3||mode==5){cb.DrawMesh(mesh,Matrix4x4.identity,original,0,0);r.sourceDrawCalls++;}
-            if(mode==4||mode==5)cb.DrawMesh(mesh,Matrix4x4.identity,control,0,1);
-            camera.AddCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);camera.Render();RenderTexture.active=camera.targetTexture;
-            read.ReadPixels(new Rect(0,0,Side,Side),0,0,false);read.Apply(false,false);return read.GetPixels();
+            if(mode==1){r.drawStep="geometry_control_submit";cb.DrawMesh(mesh,Matrix4x4.identity,control,0,0);}
+            if(mode==2||mode==3||mode==5){r.drawStep="original_submit";cb.DrawMesh(mesh,Matrix4x4.identity,original,0,0);r.sourceDrawCalls++;}
+            if(mode==4||mode==5){r.drawStep="depth_control_submit";cb.DrawMesh(mesh,Matrix4x4.identity,control,0,1);}
+            r.drawStep="camera_attach";camera.AddCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);
+            r.drawStep="camera_render";camera.Render();RenderTexture.active=camera.targetTexture;
+            r.drawStep="pixel_readback";read.ReadPixels(new Rect(0,0,Side,Side),0,0,false);read.Apply(false,false);return read.GetPixels();
         }finally{camera.RemoveCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);cb.Release();RenderTexture.active=old;}
     }
     static bool Diff(Color a,Color b){return !Equal((Vector4)a,(Vector4)b);}
     static void Draw(Report r,Mesh mesh,Material m,Material control){
         GameObject go=null;RenderTexture rt=null;Texture2D read=null;
         try{
-            go=new GameObject("GT private diagnostic camera");var cam=go.AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.125f,.25f,.375f,.5f);cam.orthographic=true;cam.allowHDR=true;cam.allowMSAA=false;
-            rt=new RenderTexture(Side,Side,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());cam.targetTexture=rt;read=new Texture2D(Side,Side,TextureFormat.RGBAFloat,false,true);
-            var b=mesh.bounds;float radius=b.extents.magnitude;cam.orthographicSize=radius*1.2f;cam.nearClipPlane=Math.Max(.001f,radius*.05f);cam.farClipPlane=radius*8+cam.nearClipPlane;
+            r.drawStep="camera_setup";go=new GameObject("GT private diagnostic camera");var cam=go.AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.125f,.25f,.375f,.5f);cam.orthographic=true;cam.allowHDR=true;cam.allowMSAA=false;
+            r.drawStep="target_setup";rt=new RenderTexture(Side,Side,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());cam.targetTexture=rt;read=new Texture2D(Side,Side,TextureFormat.RGBAFloat,false,true);
+            r.drawStep="camera_bounds";var b=mesh.bounds;float radius=b.extents.magnitude;cam.orthographicSize=radius*1.2f;cam.nearClipPlane=Math.Max(.001f,radius*.05f);cam.farClipPlane=radius*8+cam.nearClipPlane;
             var dirs=new[]{Vector3.forward,Vector3.back,Vector3.right,Vector3.left,Vector3.up,Vector3.down};
             for(int i=0;i<dirs.Length;i++){
-                var dir=dirs[i];cam.transform.position=b.center+dir*radius*3;cam.transform.rotation=Quaternion.LookRotation(-dir,Math.Abs(dir.y)>.9f?Vector3.forward:Vector3.up);
+                r.drawStep="view_setup";var dir=dirs[i];cam.transform.position=b.center+dir*radius*3;cam.transform.rotation=Quaternion.LookRotation(-dir,Math.Abs(dir.y)>.9f?Vector3.forward:Vector3.up);
                 var q=new View{view=i};r.views.Add(q);var f=new Color[6][];
                 for(int j=0;j<6;j++){f[j]=Frame(cam,mesh,m,control,j,read,r);Need(f[j].Length==Side*Side);q.frames++;}
-                for(int j=0;j<Side*Side;j++){
+                r.drawStep="pixel_classification";for(int j=0;j<Side*Side;j++){
                     bool finite=true;for(int a=0;a<6;a++)for(int c=0;c<4;c++)if(!Finite(f[a][j][c])){q.nonfiniteChannels++;finite=false;}
                     if(!finite)continue;
                     if(Diff(f[1][j],f[0][j]))q.geometryPixels++;
@@ -155,6 +157,7 @@ public static class MipImportValidation {
                     if(!Diff(f[4][j],f[0][j])&&Diff(f[5][j],f[2][j]))q.depthWitnessPixels++;
                 }q.complete=true;
             }
+            r.drawStep="views_complete";
         }finally{if(go!=null)UnityEngine.Object.DestroyImmediate(go);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}if(read!=null)UnityEngine.Object.DestroyImmediate(read);}
     }
     [Serializable] sealed class Preflight {
@@ -209,6 +212,18 @@ public static class MipImportValidation {
         public int textureCount,textureBytes,mipExtents,samplerExact,addedFiles,missingFiles,changedFiles,projectColorSpace,activeColorSpace;
         public List<CaseReport> cases=new List<CaseReport>();
     }
+    static bool SharedAlive(Shader sh,Shader witness,Material control,Texture[] textures){
+        return sh!=null&&witness!=null&&control!=null&&control.shader==witness&&textures.Length==49&&textures.All(t=>t!=null);
+    }
+    static string SafeFailure(Exception ex){
+        if(ex is MissingReferenceException)return "missing_reference";
+        if(ex is NullReferenceException)return "null_reference";
+        if(ex is ArgumentException)return "argument";
+        if(ex is InvalidOperationException)return "invalid_operation";
+        if(ex is UnityException)return "unity_exception";
+        if(ex is OutOfMemoryException)return "out_of_memory";
+        return "other";
+    }
     static void Save(BatchReport r){File.WriteAllText(Path.Combine(Priv,"flagged-draw-result.json"),JsonUtility.ToJson(r,true));}
     public static void Run(){
         var r=new BatchReport{unityVersion=Application.unityVersion};Dictionary<string,string> before=null;var textures=new Texture[49];Material control=null;int rc=2;
@@ -231,9 +246,18 @@ public static class MipImportValidation {
             foreach(var x in p.cases){
                 r.phase="cases";var q=new Report{phase="mesh"};r.cases.Add(new CaseReport{ordinal=x.ordinal,result=q});Save(r);Mesh mesh=null;Material m=null;
                 try{
-                    mesh=CreateMesh(x.mesh,x.ordinal);q.meshExact=true;q.phase="material";m=new Material(sh);Need(m.passCount==1);Bind(m,x.material,textures,q);
-                    q.phase="draw";Draw(q,mesh,m,control);Need(!ShaderUtil.ShaderHasError(sh)&&!ShaderUtil.ShaderHasError(witness));q.phase="complete";
-                }catch(Exception){}finally{if(m!=null)UnityEngine.Object.DestroyImmediate(m);if(mesh!=null)UnityEngine.Object.DestroyImmediate(mesh);if((x.ordinal+1)%16==0)EditorUtility.UnloadUnusedAssetsImmediate();Save(r);}
+                    q.phase="shared_resources";q.sharedAliveBefore=SharedAlive(sh,witness,control,textures);Need(q.sharedAliveBefore);
+                    q.phase="mesh";mesh=CreateMesh(x.mesh,x.ordinal);q.meshExact=true;q.phase="material";m=new Material(sh);Need(m.passCount==1);Bind(m,x.material,textures,q);
+                    q.phase="draw";Draw(q,mesh,m,control);q.drawStep="shader_check";Need(!ShaderUtil.ShaderHasError(sh)&&!ShaderUtil.ShaderHasError(witness));q.drawStep="complete";q.phase="complete";
+                }catch(Exception ex){q.failureKind=SafeFailure(ex);}
+                finally{
+                    if(m!=null)UnityEngine.Object.DestroyImmediate(m);
+                    if(mesh!=null)UnityEngine.Object.DestroyImmediate(mesh);
+                    // Do not unload unused assets mid-batch: shared resources are
+                    // intentionally live across cases, while per-case objects are destroyed.
+                    q.sharedAliveAfter=SharedAlive(sh,witness,control,textures);
+                    Save(r);
+                }
             }
             r.planUnchanged=Hash(pp)==planHash&&Hash(Path.Combine(Application.dataPath,"OriginalPrivateDraw.shader"))==p.shaderSha&&p.cases.All(x=>Hash(Path.Combine(Priv,"mesh-"+x.ordinal.ToString("D2")+"-v.bin"))==x.mesh.vertexSha&&Hash(Path.Combine(Priv,"mesh-"+x.ordinal.ToString("D2")+"-i.bin"))==x.mesh.indexSha)&&p.textures.All(t=>Hash(Path.Combine(Priv,"texture-"+t.index.ToString("D2")+".raw"))==t.rawSha);
             Need(r.planUnchanged&&r.cases.Count==114);r.phase="complete";rc=0;

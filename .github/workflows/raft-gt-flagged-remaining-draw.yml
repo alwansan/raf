@@ -139,14 +139,16 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_stage.py)" = fe4946569f72b9913e95dcc71ac4885b47edc6b2
           test "$(git hash-object tools/gt_full_b46_native_arrays/OriginalDrawWitness.shader)" = 4f3bf8ba49ec8e2ab81bbaa0e4dd8c679b4eeea9
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_remaining_draw_stage.py)" = 1a5262c4942fcc932f6d7eea02b5e369f72c43da
-          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedRemainingMaterialDraw.cs)" = 981a1923cc3c0ce2ec2115c004b70cac09dc3521
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_remaining_draw_audit.py)" = b84fd8a2e677cab50a55dfea630577bd5ac26748
+          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedRemainingMaterialDraw.cs)" = 84aaf3bac166cd4fbd3a52e88583bb62509d60dc
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_remaining_draw_audit.py)" = 51524c4d1b75d0561dba0bde9ffe4f6d2a5fe68a
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-payload-actual-47437357691.json)" = b5127da9fd35228b6fcd039c884a8d761a588409
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-draw-prepared.json)" = 35ba73711dafb9146941ab8b92a102912b4c4603
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json)" = 9a7b1a8895b470900a09463ff7ea59d82fc1a69a
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-prepared.json)" = db4ec074ca840395888ca73d0dfbb19d2ca86e4f
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-draw-actual-47439207743.json)" = 4ca0a0a6a98d7410a94a57517a3941eaa6a5e0d4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-failure-47441800883.json)" = cb584d7b65b6aef2fd94bf70ebd83fc8bd18670a
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47443107393.json)" = e0486727e2fe20fb9bda552a66ecbdfe17881ec2
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-lifetime-repair-prepared.json)" = 726bf5f300d73a05e7bbdbf48f252bafc97cde60
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_remaining_draw_stage.Controls tools.gt_full_b46_native_arrays.flagged_remaining_draw_audit.Controls
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.direct_source_array_recovery.Controls tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_program_census.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls tools.gt_full_b46_native_arrays.direct_source_array_abi.Controls tools.gt_full_b46_native_arrays.direct_array_keyword_structure.Controls tools.gt_full_b46_native_arrays.original_array_draw_input_census.Controls tools.gt_full_b46_native_arrays.original_array_candidate_inputs.Controls tools.gt_full_b46_native_arrays.original_array_expanded_inputs.Controls
       - name: Obtain only public pinned sampler decoder source (no build or NuGet)

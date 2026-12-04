@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_REMAINING_DRAW_RESOURCE_LIFETIME_REPAIR",
+  "prior_actual_run": 47443107393,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47443107393.json",
+  "prior_case_counts": {
+    "chromatic_contribution": 16,
+    "draw_complete": 16,
+    "geometry_control": 16,
+    "material_exact": 114,
+    "mesh_exact": 114,
+    "repeat_exact": 16,
+    "rgb_contribution": 16
+  },
+  "prior_case_phase_counts": {
+    "complete": 16,
+    "draw": 98
+  },
+  "prior_draw_calls": 288,
+  "prior_original_representatives_excluded": 16,
+  "planned_cases": 114,
+  "planned_source_draw_calls": 2052,
+  "suspected_obstruction": "Periodic EditorUtility.UnloadUnusedAssetsImmediate after each 16 cases may invalidate shared assets reachable only through local variables; exact cutoff and exception type not reported by previous aggregate-only receipt. Not a proven cause.",
+  "repair": "Remove periodic unload, retain explicit per-case destruction, preserve shared shader/material/texture objects for full batch, verify object liveness before/after each case, record safe fixed draw subphase and exception category. Rerun 114 because previous 16 successful case ordinals not exported; do not count same cases twice. Existing first 16 representative draws remain excluded. Fail workflow for incomplete draw or binding while still publishing safe partial evidence.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
