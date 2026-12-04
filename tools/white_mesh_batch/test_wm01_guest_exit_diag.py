@@ -50,3 +50,11 @@ class GuestDiag(unittest.TestCase):
         self.assertTrue(transport_scope("actual",["runtime_bundle_loaded"],True,False,True)["original_assets_loaded"])
         self.assertFalse(transport_scope("actual",[],False,False,False)["original_assets_loaded"])
         self.assertTrue(transport_scope("boot",[],False,True,False)["receipt_pulled"])
+
+    def test_dual_bundle_diagnostic_separates_mesh_load(self):
+        r=transport_scope("mesh",["runtime_bundle_loaded"],True,False,True)
+        self.assertTrue(r["original_assets_loaded"])
+        self.assertIsNone(r["original_mesh_bundle_loaded"])
+        self.assertTrue(r["actual_runtime_receipt_pulled"])
+        self.assertTrue(transport_scope("mesh",["runtime_mesh_bundle_loaded"],True,False,True)["original_mesh_bundle_loaded"])
+        self.assertFalse(transport_scope("actual",["runtime_mesh_bundle_loaded"],True,False,True)["original_mesh_bundle_loaded"])

@@ -9,6 +9,10 @@ on:
       - tools/white_mesh_batch/Wm01DAndroidNativeBundle.cs
       - tools/white_mesh_batch/d_android_native_runtime.py
       - tools/white_mesh_batch/test_d_android_native_runtime.py
+      - tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs
+      - tools/white_mesh_batch/wm01_actual_runtime_transport.sh
+      - tools/white_mesh_batch/wm01_guest_exit_diag.py
+      - tools/white_mesh_batch/test_wm01_guest_exit_diag.py
   workflow_dispatch:
 permissions:
   contents: read

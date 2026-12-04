@@ -5,9 +5,10 @@ set -euo pipefail
 umask 077
 apk="$(realpath "${1:?APK}")";priv="$(realpath "${2:?private input}")";run="${3:?run}";build="$(realpath "${4:?build receipt}")"
 gpu=lavapipe;android_api=30;pkg=org.raft.qa.wm01native;remote=files/wm01-private;phase=setup
-mode="${5:-actual}";[[ "$mode" == actual || "$mode" == control ]]
+mode="${5:-actual}";[[ "$mode" == actual || "$mode" == control || "$mode" == mesh ]]
 printf '%s\n' "$android_api" >"$priv/requested-android-api"
 test -f "$priv/bundle" && test -f "$priv/input.json" && test ! -e "$priv/receipt.json"
+if [[ "$mode" == mesh ]];then test -f "$priv/mesh-bundle";else test ! -e "$priv/mesh-bundle";fi
 apk_sha=$(sha256sum "$apk"|cut -d ' ' -f1)
 printf '%s\n' "$apk_sha" >"$priv/apk-sha256"
 python3 - "$priv/input.json" "$mode" <<'PY'
@@ -15,6 +16,7 @@ import json,sys
 from pathlib import Path
 r=json.loads(Path(sys.argv[1]).read_text())
 assert r.get("transport_control") is (sys.argv[2]=="control")
+assert r.get("mesh_probe",False) is (sys.argv[2]=="mesh")
 PY
 python3 - "$build" "$run" "$apk_sha" <<'PY'
 import json,sys
@@ -110,8 +112,7 @@ test -f "$priv/ready"
 phase=input_publish
 publish(){
   local name="$1" tag="$2" local_hash guest_hash
-  [[ "$name" == bundle || "$name" == input.json ]]
-  [[ "$tag" == bundle || "$tag" == input ]]
+  case "$name:$tag" in bundle:bundle|input.json:input|mesh-bundle:mesh) ;; *) return 1;; esac
   local_hash=$(sha256sum "$priv/$name"|cut -d ' ' -f1)
   # Do not depend on exec-in support or guest sha256sum formatting. Disable
   # PTY for arbitrary binary data, check the remote shell exit, then stream
@@ -133,6 +134,7 @@ publish(){
   printf 'WM01_TRANSPORT_CHECKPOINT file=%s step=atomic_rename status=PASS\n' "$tag"
 }
 publish bundle bundle
+if [[ "$mode" == mesh ]];then publish mesh-bundle mesh;fi
 publish input.json input
 touch "$priv/input-published"
 phase=receipt_wait
@@ -158,12 +160,20 @@ import json,sys,hashlib
 from pathlib import Path
 p=Path(sys.argv[1]);r=json.loads((p/"receipt.json").read_bytes())
 # Report only bounded counts/status; host independently validates raw samples.
-allowed_phases={"start","input","environment","transport_control","calibration","bundle_load","native_texture","materials","complete"}
+allowed_phases={"start","input","environment","transport_control","calibration","bundle_load","native_texture","materials","mesh_readback","complete"}
 phase=r.get("phase");status=r.get("status")
 safe=dict(status=status if status in {"OBSERVED","INCONCLUSIVE","OBSERVED_TRANSPORT_ONLY"} else "UNKNOWN",phase=phase if phase in allowed_phases else "unknown",calibration_rows=len(r.get("calibration",[])),texture_rows=len(r.get("textures",[])),material_rows=len(r.get("materials",[])))
 print("WM01_ACTUAL_RUNTIME_RECEIPT "+json.dumps(safe,sort_keys=True))
 out=dict(apk_sha256=sys.argv[2],android_api=30,requested_gpu="lavapipe",bundle_guest_sha_exact=(p/"bundle-guest-exact").is_file(),input_guest_sha_exact=(p/"input-guest-exact").is_file(),run_id=sys.argv[3],mode=sys.argv[4])
 assert out["bundle_guest_sha_exact"] and out["input_guest_sha_exact"]
+if sys.argv[4]=="mesh":
+    out["mesh_guest_sha_exact"]=(p/"mesh-guest-exact").is_file()
+    assert out["mesh_guest_sha_exact"]
+    try:
+        m=json.loads(r.get("mesh_receipt_json") or "{}")
+        safe_mesh=dict(status=m.get("status") if m.get("status") in {"OBSERVED_MESH_READBACK_ONLY","INCONCLUSIVE"} else "UNKNOWN",phase=m.get("phase") if m.get("phase") in {"start","bundle_load","readback","complete"} else "unknown",rows=len(m.get("rows",[])))
+        print("WM01_ACTUAL_MESH_RECEIPT "+json.dumps(safe_mesh,sort_keys=True))
+    except (TypeError,ValueError):pass
 (p/"guest-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 PY
 phase=complete

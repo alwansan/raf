@@ -5,7 +5,7 @@ Absence of an event is not proof of absence of a failure.
 import re,json,argparse
 from pathlib import Path
 PKG="org.raft.qa.wm01native"
-MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed","autonomous_before_scene","autonomous_before_scene_written","autonomous_before_scene_failed","gles3_lifecycle_observed","runtime_calibration","runtime_bundle_load","runtime_bundle_loaded","runtime_native_texture","runtime_materials","runtime_transport_control_exact"}
+MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed","autonomous_before_scene","autonomous_before_scene_written","autonomous_before_scene_failed","gles3_lifecycle_observed","runtime_calibration","runtime_bundle_load","runtime_bundle_loaded","runtime_native_texture","runtime_materials","runtime_transport_control_exact","runtime_mesh_readback","runtime_mesh_bundle_loaded","runtime_mesh_readback_complete"}
 def classify(log,exitinfo,pidtext):
     pids={int(x) for x in pidtext.split() if x.isdecimal() and int(x)>0}
     pkg=re.escape(PKG)
@@ -72,13 +72,13 @@ def guest_vulkan_report(features,vkjson):
         vkjson_parsed=valid,vkjson_device_name_fields=devices,vkjson_device_families=sorted(families))
 def transport_scope(mode,markers,input_published,boot_receipt,actual_receipt):
     """A missing marker is unknown after input publication, not a negative proof."""
-    if mode not in {"boot","control","actual"}:raise ValueError("unknown transport mode")
-    loaded=False if mode!="actual" or not input_published else (True if "runtime_bundle_loaded" in markers else None)
+    if mode not in {"boot","control","actual","mesh"}:raise ValueError("unknown transport mode")
+    loaded=False if mode not in {"actual","mesh"} or not input_published else (True if "runtime_bundle_loaded" in markers else None)
     return dict(transport_mode=mode,receipt_pulled=boot_receipt if mode=="boot" else actual_receipt,
-                actual_runtime_receipt_pulled=actual_receipt if mode in {"control","actual"} else False,
-                original_assets_loaded=loaded)
+                actual_runtime_receipt_pulled=actual_receipt if mode in {"control","actual","mesh"} else False,
+                original_assets_loaded=loaded,original_mesh_bundle_loaded=(False if mode!="mesh" or not input_published else (True if "runtime_mesh_bundle_loaded" in markers else None)))
 def main():
-    p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));p.add_argument("--mode",choices=("boot","control","actual"),default="boot");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));p.add_argument("--mode",choices=("boot","control","actual","mesh"),default="boot");a=p.parse_args()
     def read(name):
         f=a.private/name
         return f.read_text(errors="replace")[-8*1024*1024:] if f.is_file() else ""

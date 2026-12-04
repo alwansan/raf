@@ -56,7 +56,7 @@ def verify(a,out):
         g=exact(x["geometry"],obj.read_typetree(check_read=False),
                 lambda name,offset,size:get_resource_data(name,obj.assets_file,offset,size))
         rows.append(dict(material_ordinal=x["material_ordinal"],geometry_exact=True,vertex_bytes=g["vertex_bytes"],index_bytes=g["index_bytes"]))
-    out.update(status=PASS,phase="complete",run_id=a.run_id,bundle_sha256=report["bundle_sha256"],mesh_rows_exact=len(rows),vertex_bytes_exact=sum(x["vertex_bytes"] for x in rows),index_bytes_exact=sum(x["index_bytes"] for x in rows),device_runtime_verified=False)
+    out.update(status=PASS,phase="complete",run_id=a.run_id,bundle_sha256=report["bundle_sha256"],stage_sha256=report["input_sha256"],material_ordinals=[x["material_ordinal"] for x in rows],mesh_rows_exact=len(rows),vertex_bytes_exact=sum(x["vertex_bytes"] for x in rows),index_bytes_exact=sum(x["index_bytes"] for x in rows),device_runtime_verified=False)
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
     for k in ("private","project","out"):p.add_argument("--"+k,type=Path,required=True)

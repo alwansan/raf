@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Experimental.Rendering;
 
-public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
+public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Point { public int x,y; }
  [Serializable] public class Level { public int level,width,height;public Point[] points; }
  [Serializable] public class Sampler { public int filter_mode,aniso,mip_bias_bits,wrap_u,wrap_v,wrap_w; }
@@ -19,7 +19,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] public class Mat { public string[] saved_keywords;public Slot[] slots; }
  [Serializable] public class BootInput { public string run_id,expected_backend; }
  [Serializable] public class BootReceipt { public string status="INCONCLUSIVE",phase="entry",run_id,input_sha256,unity_version,backend,failure_category,device_family;public bool android_player,linear,compute_supported,bc1_supported,bc3_supported,readback_exact; }
- [Serializable] public class Input { public string run_id,bundle_sha256;public bool transport_control;public int transport_bytes;public Item[] items,calibration;public Mat[] materials; }
+ [Serializable] public class Input { public string run_id,bundle_sha256,mesh_bundle_sha256;public bool transport_control,mesh_probe;public int transport_bytes;public int[] mesh_ordinals;public Item[] items,calibration;public Mat[] materials; }
  [Serializable] public class LevelRow { public int level,width,height;public float[] samples; }
  [Serializable] public class TextureRow {
    public string label,raw_sha256;public int width,height,mips,format;public bool srgb,readable,device_format_supported,sampler_exact;
@@ -27,10 +27,12 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  }
  [Serializable] public class MatRow {public int ordinal,nonnull,declared_texture_slots,runtime_pointer_uv_exact;public bool shader_identity,keywords_exact;}
  [Serializable] public class Receipt {
-   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family;
+   public string status="INCONCLUSIVE",phase="start",run_id,input_sha256,bundle_sha256,unity_version,backend,failure_category,device_family,mesh_receipt_json;
    public bool android_player,linear,compute_supported,shader_supported,bc1_supported,bc3_supported,transport_control;public int shader_passes,shader_properties,transport_bytes;
    public List<TextureRow> textures=new List<TextureRow>(),calibration=new List<TextureRow>();public List<MatRow> materials=new List<MatRow>();
  }
+ // Missing partial implementation is fail-closed: mesh_receipt_json stays empty.
+ partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials);
  static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 runtime gate");}
  static string Hash(byte[] data){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
  static string HashFile(string p){using(var h=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
@@ -191,6 +193,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
      var info=new FileInfo(inputPath);Need(info.Exists&&info.Length>0&&info.Length<=2*1024*1024);
      var raw=File.ReadAllBytes(inputPath);r.input_sha256=Hash(raw);var c=JsonUtility.FromJson<Input>(System.Text.Encoding.UTF8.GetString(raw));
      Need(c!=null&&!String.IsNullOrEmpty(c.run_id));r.run_id=c.run_id;
+     Need(c.mesh_probe?(!c.transport_control&&c.mesh_ordinals!=null&&c.mesh_ordinals.Length==4&&!String.IsNullOrEmpty(c.mesh_bundle_sha256)):(String.IsNullOrEmpty(c.mesh_bundle_sha256)&&(c.mesh_ordinals==null||c.mesh_ordinals.Length==0)&&!File.Exists(Path.Combine(root,"mesh-bundle"))));
      var bi=new FileInfo(bundlePath);Need(bi.Exists&&bi.Length>0&&bi.Length<=512L*1024*1024);
      r.bundle_sha256=HashFile(bundlePath);Need(r.bundle_sha256==c.bundle_sha256);
      r.phase="environment";Need(r.android_player&&r.unity_version=="2021.3.45f2"&&r.backend=="Vulkan"&&r.linear&&r.compute_supported);
@@ -226,9 +229,9 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
        foreach(var l in x.levels)row.levels.Add(new LevelRow{level=l.level,width=l.width,height=l.height,samples=ReadMip(compute,t,l)});
      }
      r.phase="materials";Mark("runtime_materials");
-     var seen=new HashSet<Material>();
+     var seen=new HashSet<Material>();var admittedMaterials=new Material[c.materials.Length];
      for(int i=0;i<c.materials.Length;i++){
-       var spec=c.materials[i];var m=pack.LoadAsset<Material>("wm01_material"+i);Need(m!=null&&seen.Add(m));
+       var spec=c.materials[i];var m=pack.LoadAsset<Material>("wm01_material"+i);Need(m!=null&&seen.Add(m));admittedMaterials[i]=m;
        var row=new MatRow{ordinal=i,shader_identity=m.shader==sh,keywords_exact=m.shaderKeywords.OrderBy(x=>x,StringComparer.Ordinal).SequenceEqual(spec.saved_keywords)};
        r.materials.Add(row);Need(row.shader_identity&&row.keywords_exact);
        foreach(var slot in spec.slots){
@@ -241,6 +244,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
        }
      }
      Need(r.textures.Count==12&&r.materials.Count==5&&r.materials.Sum(x=>x.runtime_pointer_uv_exact)==29);
+     if(c.mesh_probe){r.phase="mesh_readback";Mark("runtime_mesh_readback");RunMeshProbe(root,c,r,admittedMaterials);Need(!String.IsNullOrEmpty(r.mesh_receipt_json));}
      r.phase="complete";r.status="OBSERVED";
      }
    }catch(Exception e){r.failure_category=e.GetType().Name;}
