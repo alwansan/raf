@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_REMAINING_DRAW_RANGE_AND_FRAGMENT_COORDINATE_AUDIT",
+  "scope": "Lab only, official logs and authored model; no new GPU run",
+  "sources": [
+    {
+      "run": 47441800883,
+      "job": 145421154135,
+      "head": "6cf734c0a2860a9fc35846f07dc943077829310c",
+      "artifact": {
+        "id": 15897717240,
+        "digest": "sha256:77b9ab2cd3d12592db0cd292bdd82273b5a3a8fa4dc0d4685c8287b3dcb17820",
+        "size": 1049
+      },
+      "tests": 87,
+      "checks": {
+        "completed": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47441635227,
+      "job": 145420592195,
+      "head": "2bd87fd115a3eac6e143b2f3ec4274f9669e33b8",
+      "artifact": {
+        "id": 15898136937,
+        "digest": "sha256:c0a20e9c9ef2c636736f8e5feb122572183862e0a353f52d99b12d7d8b6b92e8",
+        "size": 4730
+      },
+      "tests": 128,
+      "checks": {
+        "completed": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-failure-47441800883.json",
+      "blob": "cb584d7b65b6aef2fd94bf70ebd83fc8bd18670a"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47441635227.json",
+      "blob": "80594b0bef56aa8b4178f7e9aef37d4bc21e2396"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "6cf734c0a2860a9fc35846f07dc943077829310c",
+      "path": "tools/gt_full_b46_native_arrays/flagged_remaining_draw_stage.py",
+      "blob": "9eba2fcd1148b485b52a44a382e609e9688f81dc"
+    },
+    {
+      "ref": "6cf734c0a2860a9fc35846f07dc943077829310c",
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "84e4e930ae952f02d7b50eb8cd976942be0cec4c"
+    },
+    {
+      "ref": "feature/android-native-port",
+      "path": "tools/gt_full_b46_native_arrays/flagged_remaining_draw_stage.py",
+      "blob": "1a5262c4942fcc932f6d7eea02b5e369f72c43da"
+    },
+    {
+      "ref": "2bd87fd115a3eac6e143b2f3ec4274f9669e33b8",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_fragment_coordinate.py",
+      "blob": "0db3e935cef8480afabcffdc7ce3695f180acb64"
+    }
+  ],
+  "gt": {
+    "inventory": {
+      "XAPK": false,
+      "budget_excluded_classes": 0,
+      "budget_selected_classes": 16,
+      "budget_selected_materials": 16,
+      "budget_selected_meshes": 16,
+      "budget_selected_textures": 49,
+      "device": false,
+      "eligible_flagged_arrays": 1,
+      "eligible_flagged_exact_paired_routes": 130,
+      "eligible_flagged_materials": 16,
+      "eligible_flagged_meshes": 130,
+      "eligible_flagged_pairs": 130,
+      "eligible_flagged_textures": 49,
+      "eligible_layout_material_classes": 16,
+      "engine_route_verified": false,
+      "flagged_distinct_layouts": 3,
+      "flagged_distinct_materials": 16,
+      "flagged_meshes": 130,
+      "flagged_pair_states": {
+        "exact_descriptor_route_candidate": 130
+      },
+      "flagged_pairs": 130,
+      "flagged_slot_states": {
+        "exact_descriptor_route_candidate": 630
+      },
+      "flagged_slots": 630,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "planned_payload_bytes": 128634882,
+      "planned_provider_bytes": 1779131136,
+      "planned_provider_count": 1,
+      "prior_draw_representatives_excluded": 16,
+      "production": false,
+      "provider_acquired": false,
+      "remaining_meshes": 114,
+      "remaining_payload_bytes": 132852628,
+      "source_pairs": 181,
+      "source_unchanged": true,
+      "status": "REJOINED_FLAGGED_REMAINING_DRAW_PLAN",
+      "strict_eligible_pairs": 51,
+      "typed_slots": 825,
+      "unresolved_direct_slots": 41
+    },
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "start",
+      "production": false,
+      "rejection": "private_source_contract",
+      "status": "INCONCLUSIVE_FLAGGED_MATERIAL_ROUTE_CENSUS"
+    },
+    "interpretation": "The 114 remaining cases were selected but no Unity draw happened; exact phase is old start because code only advanced after provider capture. Plan has 163 records, not necessarily 163 provider ranges: inline payloads do not enter provider ranges. The old 127 cap is a plausible blocker, not proven actual cause. New helper differs in cap and expanded.pixels namespace; exact same pin, extent, budget, single sequential hash and output capture checks by textual comparison; authored regression source present, actual repair run not yet verified. No direct game/device claim. Prior 16 draws remain valid."
+  },
+  "wm": {
+    "rows": [
+      {
+        "applied": true,
+        "attempts": [
+          {
+            "accepted": true,
+            "casts": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "all",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "casts": 2,
+        "coordinate_dimensions": {
+          "2": 1,
+          "3": 1
+        },
+        "coordinate_type_token_counts": {
+          "unclassified_expression": 2
+        },
+        "fragment_load_calls": 0,
+        "fragment_sampling_calls": 2,
+        "mode": "all",
+        "offline_binary_identity": true,
+        "ordinal": 2,
+        "original_fragment_image_opcodes": {
+          "OpImageSampleImplicitLod": 2,
+          "OpSampledImage": 2
+        },
+        "sampling_method_counts": {
+          "Sample": 2
+        },
+        "unknown_texture_calls": 0
+      },
+      {
+        "applied": true,
+        "attempts": [
+          {
+            "accepted": true,
+            "casts": 1,
+            "frag_normalized_binary_exact": true,
+            "mode": "all",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "casts": 1,
+        "coordinate_dimensions": {
+          "2": 1
+        },
+        "coordinate_type_token_counts": {
+          "unclassified_expression": 1
+        },
+        "fragment_load_calls": 0,
+        "fragment_sampling_calls": 1,
+        "mode": "all",
+        "offline_binary_identity": true,
+        "ordinal": 6,
+        "original_fragment_image_opcodes": {
+          "OpImageSampleImplicitLod": 1,
+          "OpSampledImage": 1
+        },
+        "sampling_method_counts": {
+          "Sample": 1
+        },
+        "unknown_texture_calls": 0
+      }
+    ],
+    "compiled_passes": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "failed_passes": [
+      2,
+      6
+    ],
+    "interpretation": "Three explicit float coordinate casts in original FS samples, dimension2/3/2, both normalized independent modules byte identical, Unity still rejects both. No Load or unknown calls in measured rows. No exact failing instruction identified. Next scoped compiler directive switch with exact revert and actual decoded interfaces; default backend identity not presumed."
+  },
+  "authored_controls": {
+    "chunk_capture": {
+      "cases": 672,
+      "matches": 672
+    },
+    "invalid_ranges": 7,
+    "capacity_boundary": true,
+    "scope": "Synthetic data only; no independent provider SHA execution; inspected unchanged SHA code."
+  },
+  "checks": {
+    "gt_inventory": true,
+    "gt_failure": true,
+    "gt_failure_steps": true,
+    "gt_scope": true,
+    "gt_old_limit": true,
+    "gt_new_limit": true,
+    "gt_scope_preserved": true,
+    "gt_repair_tests": true,
+    "wm_stage": true,
+    "wm_verify": true,
+    "wm_artifact": true,
+    "wm_applied": true,
+    "wm_calls": true,
+    "wm_failure": true,
+    "wm_success": true,
+    "wm_scope": true,
+    "authored_capture": true,
+    "authored_rejections": true,
+    "authored_capacity": true
+  },
+  "checks_passed": 27,
+  "checks_total": 27,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
