@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-04",
+  "status": "VERIFIED_SOURCE_FREE_RUNNER_DEPENDENCY_FAILURE_AND_FIX_SOURCE",
+  "checks": {
+    "actual_failure": true,
+    "two_loader_errors": true,
+    "pillow_error": true,
+    "test_population": true,
+    "fixed_pins": true,
+    "fixed_direct_paths": true,
+    "fixed_test_suites": true,
+    "safe_checkout": true
+  },
+  "failed": {
+    "run": 47324365594,
+    "job": 145011600406,
+    "head": "9027a7e2a31f72a9dc5a999e970a17041460b129",
+    "conclusion": "failure",
+    "discovered_tests": 50,
+    "loader_errors": 2,
+    "exception": "ModuleNotFoundError: No module named 'PIL'",
+    "workflow_blob": "697320da1db8991249fd8ca1568e76f340ae619a",
+    "no_actual_geometry_failure": true
+  },
+  "full_preflight": {
+    "run": 47324365606,
+    "head": "9027a7e2a31f72a9dc5a999e970a17041460b129",
+    "workflow_blob": "37ec027acbab856c6ef0f947bf8217de513f44ed",
+    "jobs": [
+      {
+        "id": 145011601024,
+        "status": "in_progress",
+        "conclusion": null,
+        "passed": 20,
+        "active": [
+          "Export D using all selected original scene and material texture dependencies"
+        ]
+      }
+    ],
+    "note": "full pre-source gate already passed with package pins and broader source-only checkout"
+  },
+  "fix": {
+    "head": "38c9ce4d544aec02e3f3fc95b71f87021c5b7379",
+    "blob": "03508ef923bc383e28c7b343fd56b298ccfcd3e0",
+    "run": 47325822449,
+    "source_verified": true,
+    "actual_retry_success_verified": false,
+    "note": "matches pinned packages and required direct repo imports; omits android-port/Experiments/ExportLineage compared with full workflow, no evidence it is needed by lightweight suite"
+  },
+  "independent_static_controls": {
+    "path": "qa/check_wm_ordered_workflow_dependencies.mjs",
+    "commit": "be0e099abbbda5ec79fbcf63e52476d933841c9b",
+    "blob": "68a9f7ffccd43331d1c078756e204de492ea6fd7",
+    "tests": 11,
+    "passed": 11,
+    "method": "executed JS static extraction/comparison of exact source and modeled dependency setup; no actual dependency install or Python suite execution"
+  },
+  "gt": {
+    "run": 47324529042,
+    "head": "2aa682d3d9fa85559b5489da014af56f0a562f3e",
+    "stage_blob": "3470bbef69d984dbf86b28189133bd2fe9ed4ed7",
+    "jobs": [
+      {
+        "id": 145012162913,
+        "status": "in_progress",
+        "conclusion": null,
+        "passed": 14,
+        "active": [
+          "Apply source-authenticated correction to full disposable export only on strict B46 pass"
+        ]
+      }
+    ],
+    "note": "pre-correction exact nine rejected pointer scope captured in code, same-run export binding and safe progress labels; actual save/reload outcome pending; exact GraphicsFormat check still absent in pinned persistence reader"
+  },
+  "new_consumer_controls": {
+    "head": "21e91a9d297a990066b44b875dd97660818b6798",
+    "run": 47325807616,
+    "status_at_inspection": "in_progress",
+    "planned": 15,
+    "actual_census": false
+  },
+  "limits": {
+    "original_gpu_readback_verified": false,
+    "native_persistent_array_verified": false,
+    "actual_game_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
