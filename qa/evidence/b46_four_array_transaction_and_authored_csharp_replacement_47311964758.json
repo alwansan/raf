@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_ARRAY_TRANSACTION_RECONCILIATION_AND_AUTHORED_SOURCE_REVIEW",
+  "run": 47311964758,
+  "job": 144969295468,
+  "head": "7fc97cec6bd361da432bc876d476e5f05d1b175d",
+  "checks": {
+    "head_and_success": true,
+    "tests": true,
+    "artifact": true,
+    "reexport_texture2d": true,
+    "exact_four_arrays": true,
+    "source_array_extents": true,
+    "missing_guid_zero": true,
+    "strict_guard_unchanged": true,
+    "rollback": true,
+    "no_runtime_claim": true
+  },
+  "observed": {
+    "XAPK": false,
+    "admitted_array_targets": 4,
+    "after_b46": "reference_target_not_verified_texture",
+    "array_categories": {
+      "source_grid_repair_admitted": 4
+    },
+    "before_b46": "reference_target_not_verified_texture",
+    "device": false,
+    "exact_array_slots_resolved": 4,
+    "full_export_b46_pass": false,
+    "guard_relaxed": false,
+    "layers_exact": 28,
+    "lower_mip_pixel_parity_verified": false,
+    "mip_byte_extents": 308,
+    "native_mip_install_verified": false,
+    "no_missing_guids_after": true,
+    "original_array_png_and_meta_restored": true,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "rollback_verified": true,
+    "source_payload_bytes": 39147584,
+    "source_unchanged": true,
+    "status": "OBSERVED_B46_ARRAY_GRID_TRANSACTION",
+    "unity": false
+  },
+  "artifact": {
+    "id": 15828958549,
+    "bytes": 2245,
+    "digest": "sha256:9ab34e6172a54d46f0400a0a16e68029d1634c2b5c7fba16367b697f385ff185",
+    "upload_metadata_match": true,
+    "zip_opened": false
+  },
+  "gt_next": {
+    "head": "ea463c6aa8130f866275b6077461f85019b37cc4",
+    "run": 47313381368,
+    "scope": "exhaustive strict external target census and source-authoritative array repair, no new result verified"
+  },
+  "mesh_probe_review": {
+    "source_ref": "244b9edb1b45d955862222df573caa0aaa472d31",
+    "source_blob": "d728f0c90db196b0d63d989dc2268490df54005b",
+    "source_path": "tools/white_mesh_batch/Wm01BundleLayoutProbe.cs",
+    "authored_run": 47313243618,
+    "defects": [
+      {
+        "line": 72,
+        "actual": "\\118\\2",
+        "literal_codepoints": [
+          92,
+          49,
+          49,
+          56,
+          92,
+          50
+        ],
+        "proposed": "${1}18${2}"
+      },
+      {
+        "line": 73,
+        "actual": "\\10\\2",
+        "literal_codepoints": [
+          92,
+          49,
+          48,
+          92,
+          50
+        ],
+        "proposed": "${1}0${2}"
+      }
+    ],
+    "interpretation": "Single backslash numeric sequences in ordinary C# literals are invalid escapes. Even if double-escaped, .NET Regex.Replace replacement references use dollar groups, not backslash digits. Expected compile blocker (CS1009), not observed yet. No original geometry semantics inferred.",
+    "reference": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/substitutions-in-regular-expressions",
+    "test_script": "qa/check_authored_mesh_yaml_replacement.mjs",
+    "test_blob": "06ce9d41bd89918c72d4c3965ad069211fa743ec",
+    "script_commit": "af28dfbe5d5d6f7d98823165e686bce4a84e95ec",
+    "authored_model_cases": 16,
+    "passed": 16,
+    "scope": "JS model of braced numbered groups and one-match guard; LF/CRLF, four A/B cases, missing/duplicate fields. No .NET/Unity installed locally, no actual compiler run or asset import.",
+    "recommendation": "In WM producer, use braced group replacements as above or MatchEvaluator. Prefer horizontal whitespace for indentation, assert changed exact field and unchanged bytes elsewhere. Check compile logs before scheduling duplicate jobs; do not interpret this fixture failure as original Mesh43."
+  },
+  "limits": {
+    "actual_csharp_compile_observed": false,
+    "original_array_data_independently_recomputed": false,
+    "full_b46_pass": false,
+    "game_runtime": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
