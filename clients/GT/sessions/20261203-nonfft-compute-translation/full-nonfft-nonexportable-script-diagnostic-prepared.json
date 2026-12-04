@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_NONEXPORTABLE_SCRIPT_SOURCE_DIAGNOSTIC",
+  "base_head": "fed5cc0eec7fc42842feb783aac6c0e4659c01d0",
+  "prior_run": 47248314777,
+  "actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/full-scene-script-lineage-actual-47248314777.json",
+  "workflow": ".github/workflows/raft-gt-full-nonfft-nonexportable-script.yml",
+  "workflow_blob": "77211ac0d8a2f01e623a31e16984bb72339bc415",
+  "planned_unique_pins": 61,
+  "planned_test_invocations": 85,
+  "scope": "Require prior nine exact class115 nonexportable tuple rows. Fresh full export; preserve prior tuple rejection, distinguish explicit false flag and invalid source shape, authenticate only diagnostic provider via ZIP2 manifest and original class115 pathID/metadata. Publish aggregate only, no identity admission or runtime claims.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
