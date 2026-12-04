@@ -64,7 +64,8 @@ def admit(a,out):
             need(zip2.fingerprint(a.private/names[0])==p["png_pin"],"png_copy")
             for name in names:pins[name]=pin(a.private/name)
             cfg["arrays"].append(dict(index=i,guid=ptr[1],fileId=ptr[0],pngSha=pins[names[0]]["sha"],
-                metaSha=pins[names[1]]["sha"],rawSha=pins[names[2]]["sha"],rawBytes=len(raw),**expected(source)))
+                metaSha=pins[names[1]]["sha"],rawSha=pins[names[2]]["sha"],rawBytes=len(raw),rows=grid.fields(p["patched"].decode("utf-8-sig").replace("\r\n","\n"))["flipbookRows"],
+                columns=grid.fields(p["patched"].decode("utf-8-sig").replace("\r\n","\n"))["flipbookColumns"],**expected(source)))
         _,rr,bb,mm,cc=complete.scan(a.project)
         need(rr==refs and not bb and mm==materials and cc==counts,"corrected_graph")
         need(complete.summary(rr,bb,cc)==o["after"] and grid.guard(a.project)[0]=="PASS","unchanged_B46")
