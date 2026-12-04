@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_SCRIPT_QUALIFIED_DECOMPILER_AB",
+  "prior_actual_run": 47294128887,
+  "prior_owner_il_counts": [
+    8,
+    62,
+    60,
+    2443
+  ],
+  "prior_exact_or_arity_matches": 0,
+  "workflow_commit": "132d1b0719185ad54d6779a4b1f47fb99ec625df",
+  "workflow_blob": "74dacbca4ffbd9d16e5d91abc255b7be078875b7",
+  "public_exporter_original_blob": "b9b324a7dd71756a92d8ec5569a57664db764528",
+  "patch_blob": "29df5fb22014ae2ef0837aeaed92941442fb31a0",
+  "comparison_blob": "89f49347e1524391b2aaa74322ed47da76e3d654",
+  "syntax_tool_blob": "5454594a3957ceb5e8fcda857bb59211e32fac92",
+  "planned_new_controls": 13,
+  "scope": "A/B same original assembly manager and exporter version; baseline unchanged, alternative private whole project for predefined script assembly names only with AlwaysUseGlobal=true and UsingDeclarations=false. Require exact cohort paths and authenticated baseline site bytes; compare Roslyn exact token syntax and alternate occurrence counts. No semantic or Unity compile claim for alternate; no production patch or raw source publication. If alternate does not explain compiler sites, do not repeat unchanged export.",
+  "actual_observed": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
