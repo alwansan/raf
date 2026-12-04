@@ -4,7 +4,7 @@ Observe the actual binary mesh independently; never repack to force a match.
 from hashlib import sha256
 from pathlib import Path
 import json
-from tools.white_mesh_batch.d_android_mesh_contract import descriptor
+from tools.white_mesh_batch.d_android_mesh_contract import descriptor,serialized_descriptor
 from tools.white_mesh_batch.d_android_mesh_runtime import strict_equal
 from tools.white_mesh_batch.d_draw_slot_contract import need
 FIELDS=("stream","offset","format","dimension")
@@ -15,8 +15,7 @@ def payload(x):
     if type(x) in (list,tuple):
         need(all(type(v) is int and 0<=v<=255 for v in x),"mesh_bundle_byte_type")
     return bytes(x)
-def observe(tree,read_stream):
-    need(tree.get("m_IsReadable") is True,"mesh_bundle_not_readable")
+def observe_geometry(tree,read_stream):
     vertex=tree["m_VertexData"];raw=payload(vertex["m_DataSize"]);index=payload(tree["m_IndexBuffer"])
     stream=tree["m_StreamData"]
     off,size,path=stream["offset"],stream["size"],stream["path"]
@@ -30,11 +29,22 @@ def observe(tree,read_stream):
     g=dict(vertex_count=vertex["m_VertexCount"],vertex_channels=tuple(tuple(a[k] for k in FIELDS) for a in vertex["m_Channels"]),
         vertex_buffer=(len(raw),sha256(raw).hexdigest()),index_format=tree["m_IndexFormat"],
         index_buffer=(len(index),sha256(index).hexdigest()),submesh_ranges=tuple(tuple(a[k] for k in SUB) for a in tree["m_SubMeshes"]))
+    return g
+
+def observe(tree,read_stream):
+    need(tree.get("m_IsReadable") is True,"mesh_bundle_not_readable")
+    g=observe_geometry(tree,read_stream)
     # The only accepted layout is the source-admitted single material slot.
     # This placeholder is local to the descriptor shape, not an asset identity.
     return descriptor(g,g,[("shape",1)],[("shape",1)],0)
 def exact(expected,tree,read_stream):
     observed=observe(tree,read_stream)
+    need(strict_equal(expected,observed),"mesh_bundle_geometry_drift")
+    return observed
+
+def exact_serialized(expected,tree,read_stream):
+    g=observe_geometry(tree,read_stream)
+    observed=serialized_descriptor(g,g,[("shape",1)],[("shape",1)],0)
     need(strict_equal(expected,observed),"mesh_bundle_geometry_drift")
     return observed
 
@@ -62,3 +72,10 @@ def original_runtime_receipt_gate(r):
          and d["distinct_mesh_geometry_exact"]==5 and d["multi_material_graphs"]==1 and d["selected_graph_counts"]=={"source_export_active_graph_exact":5} and d["ordered_material_edges_exact"] is True and d["rollback_exact"] is True,"mesh_original_runtime_history")
 def original_runtime_history():
     original_runtime_receipt_gate(json.loads(Path("clients/WHITE_MESH/actual-47293898667.json").read_text()))
+
+def previous_mesh_stage_failure_gate():
+    r=json.loads(Path("clients/WHITE_MESH/actual-47301127948.json").read_text())
+    need(r["run"]==47301127948 and r["job"]==144932649793 and r["head"]=="24e818cc7d07a64da28c5a2ac702c93d95c1c1fa" and r["conclusion"]=="failure"
+        and r["D_graph"]["distinct_mesh_geometry_exact"]==5 and r["D_graph"]["mesh_geometry"]=={"mesh_geometry_exact":5}
+        and r["mesh_stage"]=={"status":"INCONCLUSIVE","phase":"mesh_stage_descriptor","failure_reason":"mesh_channel_layout","failure_type":"ValueError","completed_meshes":2,"material_ordinal":2}
+        and r["secondary_verify"]["failure_reason"]=="trace_extent" and all(v is False for v in r["limits"].values()),"mesh_previous_stage_failure")

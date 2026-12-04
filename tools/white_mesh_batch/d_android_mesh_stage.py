@@ -7,11 +7,11 @@ from collections import defaultdict
 from pathlib import Path
 from tools.white_mesh_batch import active_scene_five_materials as d
 from tools.white_mesh_batch import d_single_draw as prior
-from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor
+from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor,serialized_descriptor,layout_diagnosis,RUNTIME_LAYOUT_LIMITS
 from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history
 old,probe,graph,bundle,need=d.old,d.probe,d.graph,d.bundle,d.need
 PRE="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE"
-SAFE={"mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
+SAFE={"mesh_serialized_channel_shape","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
 def stage(a,out):
     layout_history();original_runtime_history()
     out["phase"]="mesh_stage_commitment"
@@ -57,7 +57,7 @@ def stage(a,out):
     ix=probe.file_index(a.project,{xk[0] for _,_,_,xk,_,_ in joins})
     source_by_export={mt[(21,*c["material"])]:c["material"] for c in cases}
     a.private.mkdir(mode=0o700)
-    rows=[]
+    rows=[];observations=[];out["layout_observations"]=observations
     for c,rk,fk,xk,mk,sk in joins:
         out.update(phase="mesh_stage_source_graph",material_ordinal=c["material_ordinal"],completed_meshes=len(rows))
         q=c["source"];i=c["material_ordinal"];refs=d.source_graph(src,q)
@@ -78,16 +78,23 @@ def stage(a,out):
         need(all(x in source_by_export for x in actual_edges),"mesh_stage_export_join")
         export_refs=[source_by_export[x] for x in actual_edges]
         out["phase"]="mesh_stage_descriptor"
-        spec=descriptor(geo,exported,refs,export_refs,q["material_slot"])
+        serialized=serialized_descriptor(geo,exported,refs,export_refs,q["material_slot"])
+        spec=None;limit=None
+        try:spec=descriptor(geo,exported,refs,export_refs,q["material_slot"])
+        except ValueError as e:
+            if str(e) not in RUNTIME_LAYOUT_LIMITS:raise
+            limit=str(e)
+        observations.append(dict(material_ordinal=i,source_export_exact=True,serialized_descriptor_exact=True,
+            runtime_single_stream_eligible=spec is not None,runtime_layout_limit=limit,**layout_diagnosis(serialized)))
         # Source mesh is copied verbatim, with its exact meta and fileID.
         # Renderer/world context remains private; this is not scene recreation.
         label=f"mesh{i}"
         mesh=prior.draw.private_blob(a.private,path,f"Assets/WM01Mesh/{label}.asset",xk[0],xk[1],label,64*1024**2)
-        rows.append(dict(material_ordinal=i,mesh=mesh,descriptor=spec))
+        rows.append(dict(material_ordinal=i,mesh=mesh,serialized_descriptor=serialized,descriptor=spec,runtime_layout_limit=limit))
     need(len(rows)==4 and len({x["mesh"]["guid"] for x in rows})==4,"mesh_stage_population")
     need(d.batch.inventory.inventory(a.project)==before and d.large.stage_inventory(a,src)==inv,"mesh_stage_inventory")
     (a.private/"meshes.json").write_bytes(bundle.packed(dict(run_id=a.run_id,D_report_sha=commit["report_sha"],candidate_sha=commit["shader_sha"],rows=rows)))
-    out.update(status=PRE,phase="complete",single_material_meshes=4,source_export_geometry_fields_exact=40,ordered_material_edges_exact=4,multi_material_mesh_deferred=1,source_and_export_unchanged=True)
+    out.update(status=PRE,phase="complete",single_material_meshes=4,source_export_geometry_fields_exact=40,runtime_single_stream_eligible=sum(x["descriptor"] is not None for x in rows),runtime_single_stream_deferred=sum(x["descriptor"] is None for x in rows),ordered_material_edges_exact=4,multi_material_mesh_deferred=1,source_and_export_unchanged=True)
 def main():
     p=argparse.ArgumentParser()
     for n in ("original","manifest","project","w1","b02","renderer-trace","plan-private","native-private","bundle-private","D-receipt","private","out"):p.add_argument("--"+n,type=Path,required=True)

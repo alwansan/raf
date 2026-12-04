@@ -1,5 +1,6 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate
+from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor,layout_diagnosis
 from pathlib import Path
 import json
 def tree():
@@ -45,3 +46,22 @@ class MeshBundle(unittest.TestCase):
         for k,v in (("gpu_mismatch_channels",1),("gpu_points",6523),("original_renderer_draw_verified",True),("runtime_texture_uv_edges",28)):
             x=copy.deepcopy(r);x["runtime"][k]=v
             with self.assertRaisesRegex(ValueError,"mesh_original_runtime_history"):original_runtime_receipt_gate(x)
+
+    def test_serialized_multistream_not_runtime_admission(self):
+        t=tree();t["m_VertexData"]["m_Channels"][1]["stream"]=1;t["m_VertexData"]["m_Channels"][1]["offset"]=0
+        g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        self.assertEqual(layout_diagnosis(s)["active_stream_count"],2)
+        self.assertEqual(exact_serialized(s,t,unused),s)
+        with self.assertRaisesRegex(ValueError,"mesh_channel_layout"):descriptor(g,g,[("o",1)],[("o",1)],0)
+        t["m_VertexData"]["m_Channels"][1]["offset"]=4
+        with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact_serialized(s,t,unused)
+    def test_serialized_flags_and_padding_never_normalized(self):
+        t=tree();t["m_VertexData"]["m_Channels"][1]["dimension"]=18;t["m_VertexData"]["m_DataSize"].append(0)
+        g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        o=layout_diagnosis(s);self.assertEqual(o["dimensions_outside_one_to_four"],1);self.assertFalse(o["vertex_extent_divisible"])
+        self.assertEqual(exact_serialized(s,t,unused),s)
+        with self.assertRaises(ValueError):descriptor(g,g,[("o",1)],[("o",1)],0)
+        t["m_VertexData"]["m_DataSize"][-1]=1
+        with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact_serialized(s,t,unused)
+    def test_previous_failure_history(self):
+        previous_mesh_stage_failure_gate()

@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D four original Android mesh assets and native material bundle
+name: WHITE MESH WM01 D exact serialized mesh layout with separate runtime eligibility
 on:
   workflow_dispatch:
   push:
@@ -96,7 +96,7 @@ jobs:
           bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
           bash -n tools/white_mesh_batch/wm01_mesh_private_editor.sh
           python3 -B -m unittest tools.white_mesh_batch.test_d_android_mesh_contract tools.white_mesh_batch.test_d_android_mesh_runtime tools.white_mesh_batch.test_d_android_mesh_bundle_contract -v
-          python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history; layout_history(); original_runtime_history()"
+          python3 -B -c "from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,previous_mesh_stage_failure_gate; layout_history(); original_runtime_history(); previous_mesh_stage_failure_gate()"
           python3 -B -c "from tools.white_mesh_batch.d_android_native_runtime import transport_history; transport_history()"
           python3 -B -c "from tools.white_mesh_batch.active_scene_five_materials import history; history()"
       - name: Require existing scoped Unity activation inputs before source or editor preparation
@@ -395,6 +395,7 @@ jobs:
             --private gt-mip-import-private --unity-project gt-mip-import-project \
             --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-native-stage-safe.json"
       - name: Stage exact four original single-material Mesh assets before source cleanup
+        id: mesh_stage
         run: |
           set -euo pipefail
           umask 077
@@ -476,7 +477,7 @@ jobs:
             --out "$RUNNER_TEMP/wm01-distinct-bundle-safe.json"
           test '${{ steps.unity.outcome }}' = success
       - name: Bind five-material D export ABA report to same-run freshly admitted distinct Android candidate
-        if: always() && steps.D_stage.outcome == 'success'
+        if: always() && steps.D_stage.outcome == 'success' && steps.mesh_stage.outcome == 'success' && steps.unity.outcome == 'success'
         run: |
           set -euo pipefail
           python3 -B -m tools.white_mesh_batch.active_scene_five_materials verify \
