@@ -1,0 +1,342 @@
+{
+  "run": 47238402899,
+  "commit": "49c19a845c71e07382fced3a3c61c6f055bb4f90",
+  "conclusion": "success",
+  "scope": "mapped emulator ICD native execution reproduces truncated guest cache header; not isolated to Android transport",
+  "jobs": {
+    "lavapipe": 144723300154,
+    "swiftshader": 144723300372
+  },
+  "artifacts": [
+    {
+      "id": 15789508376,
+      "size": 69763,
+      "sha256": "c2756ffa704afc9ef821ff06c3e92b104329dd4bf073f80ce40dd11712723fb1"
+    },
+    {
+      "id": 15791050350,
+      "size": 44890,
+      "sha256": "e96c46ebea4e5d52e696f4167ee138772b4b5968600319dbd153edb247e3ca93"
+    }
+  ],
+  "zip_bytes_checked": false,
+  "logged_android_host_guest_elf_sha256": "7a5477222ac59374003c52b515060819ca37a0f18aa322caabaa0192919203ce",
+  "mapped_icd_discovery": {
+    "candidate_count": 1,
+    "mapped_sdk_libraries": [
+      {
+        "icd_export": true,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/gles_angle/libvk_swiftshader.so",
+        "sha256": "9490e93f308615aa9fb5731f4c4889439cbec012041eddaead1b956e968301c3"
+      },
+      {
+        "icd_export": false,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/gles_angle/libvulkan.so",
+        "sha256": "c137499ef642212970b94f332d1b8a172f815952c2d6cbe227c6811453c5d1d1"
+      },
+      {
+        "icd_export": false,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/libgfxstream_backend.so",
+        "sha256": "65fa3ed2d439fc28ac725eb6bd60f24716d0c2aeef637e0499fcd629b24f4ace"
+      },
+      {
+        "icd_export": false,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libLLVM.so",
+        "sha256": "97c44845a9d5adba4af74e8660c1f3c696b542cd65ee363a6aebd95634723373"
+      },
+      {
+        "icd_export": false,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so",
+        "sha256": "c137499ef642212970b94f332d1b8a172f815952c2d6cbe227c6811453c5d1d1"
+      },
+      {
+        "icd_export": true,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan_lvp.so",
+        "sha256": "99f212eb5d048e688d1d6d13fd60a244158f5172095baff7afe6415705fe30a1"
+      },
+      {
+        "icd_export": false,
+        "mapped_pids": [
+          4299
+        ],
+        "path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libxcb-aemu.so",
+        "sha256": "b08eb66b993c56ca42bafd13bf33d53c89da9d11e51a76a1d2305724dd7b00e3"
+      }
+    ],
+    "readable_emulator_processes": [
+      4299,
+      4388,
+      5575,
+      5660,
+      5662,
+      5669,
+      5678,
+      5713,
+      5751,
+      5773,
+      5790,
+      5826
+    ],
+    "selected": {
+      "icd_export": true,
+      "mapped_pids": [
+        4299
+      ],
+      "path": "/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan_lvp.so",
+      "sha256": "99f212eb5d048e688d1d6d13fd60a244158f5172095baff7afe6415705fe30a1"
+    },
+    "status": "candidate"
+  },
+  "mapped_icd_result": {
+    "admission": false,
+    "direct_native_status": "verified",
+    "discovery_status": "candidate",
+    "game": false,
+    "guest_policy": {
+      "admission": false,
+      "backend": "lavapipe",
+      "dispatches": 6,
+      "expected_device": 0,
+      "expected_uuid": "32362e322e302d646576656c61616161",
+      "expected_vendor": 65541,
+      "export_bytes": 20,
+      "header_controls": 6,
+      "mismatch_mask": 1,
+      "payload_bytes": null,
+      "raw_header": "2000000001000000050001000000000032362e32",
+      "reloaded_bytes": 0,
+      "route": "cold_fallback",
+      "words": 360
+    },
+    "guest_transport_cause_proven": false,
+    "guest_uuid_matches": true,
+    "mapped_driver_execution_verified": true,
+    "native_dispatches": 18,
+    "native_policy": {
+      "admission": false,
+      "backend": "lavapipe",
+      "dispatches": 6,
+      "expected_device": 0,
+      "expected_uuid": "32362e322e302d646576656c61616161",
+      "expected_vendor": 65541,
+      "export_bytes": 20,
+      "header_controls": 6,
+      "mismatch_mask": 1,
+      "payload_bytes": null,
+      "raw_header": "2000000001000000050001000000000032362e32",
+      "reloaded_bytes": 0,
+      "route": "cold_fallback",
+      "words": 360
+    },
+    "native_words": 1080,
+    "process_exits": {
+      "baseline": 0,
+      "cap-32": 0,
+      "cap-64": 0
+    },
+    "selected_library_init_observed": true
+  },
+  "system_mesa_comparison": {
+    "comparison": [
+      {
+        "android_results": [
+          0,
+          0
+        ],
+        "android_returned": [
+          20,
+          20
+        ],
+        "android_stable_prefix": 20,
+        "capacity": 32,
+        "linux_results": [
+          0,
+          0
+        ],
+        "linux_returned": [
+          32,
+          32
+        ],
+        "linux_stable_prefix": 32
+      },
+      {
+        "android_results": [
+          0,
+          0
+        ],
+        "android_returned": [
+          20,
+          20
+        ],
+        "android_stable_prefix": 20,
+        "capacity": 64,
+        "linux_results": [
+          0,
+          0
+        ],
+        "linux_returned": [
+          64,
+          64
+        ],
+        "linux_stable_prefix": 32
+      }
+    ],
+    "guest_policy": {
+      "admission": false,
+      "backend": "lavapipe",
+      "dispatches": 6,
+      "expected_device": 0,
+      "expected_uuid": "32362e322e302d646576656c61616161",
+      "expected_vendor": 65541,
+      "export_bytes": 20,
+      "header_controls": 6,
+      "mismatch_mask": 1,
+      "payload_bytes": null,
+      "raw_header": "2000000001000000050001000000000032362e32",
+      "reloaded_bytes": 0,
+      "route": "cold_fallback",
+      "words": 360
+    },
+    "native_policy": {
+      "admission": false,
+      "backend": "lavapipe",
+      "dispatches": 6,
+      "expected_device": 0,
+      "expected_uuid": "32352e322e382d307562756e7475302e",
+      "expected_vendor": 65541,
+      "export_bytes": 32,
+      "header_controls": 6,
+      "mismatch_mask": 0,
+      "payload_bytes": 0,
+      "raw_header": "2000000001000000050001000000000032352e322e382d307562756e7475302e",
+      "reloaded_bytes": 32,
+      "route": "reload",
+      "words": 360
+    }
+  },
+  "independent_log_comparison": {
+    "raw_rows": 396,
+    "words": 7920,
+    "all_equal_to_historical": true
+  },
+  "actual_rows_per_process": [
+    {
+      "case": 0,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 0,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 1,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 1,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 2,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical0",
+      "bits": "000001410000014b000001550000015faaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 2,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 3,
+      "buffer": "input",
+      "bits": "000000070000000a0000000d000000100000001300000016000000190000001c0000001f0000002200000025000000280000002bccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical0",
+      "bits": "00000079000000830000008d00000097aaa00004aaa00005aaa00006aaa00007aaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 3,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 4,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 4,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    },
+    {
+      "case": 5,
+      "buffer": "input",
+      "bits": "000000300000003300000036000000390000003c0000003f0000004200000045000000480000004b0000004e0000005100000054ccc0000dccc0000eccc0000fccc00010ccc00011ccc00012ccc00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical0",
+      "bits": "000001b8000001c9000001da000001eb000001fc0000020d0000021e0000022faaa00008aaa00009aaa0000aaaa0000baaa0000caaa0000daaa0000eaaa0000faaa00010aaa00011aaa00012aaa00013"
+    },
+    {
+      "case": 5,
+      "buffer": "physical1",
+      "bits": "bbb00000bbb00001bbb00002bbb00003bbb00004bbb00005bbb00006bbb00007bbb00008bbb00009bbb0000abbb0000bbbb0000cbbb0000dbbb0000ebbb0000fbbb00010bbb00011bbb00012bbb00013"
+    }
+  ],
+  "smoke": {
+    "run": 47238402977,
+    "status_at_first_observation": "in_progress"
+  },
+  "two_pass": {
+    "run": 47238402990,
+    "status_at_first_observation": "in_progress"
+  },
+  "game": false,
+  "admission": false
+}
