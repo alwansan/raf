@@ -38,6 +38,7 @@ jobs:
             tools/gt_top_engine_mip_import/private-editor.sh
             tools/gt_nonfft_original_script_editor
             tools/gt_original_script_owner_il
+            tools/gt_qualified_trial_syntax
             clients/GT/sessions/20261203-compute-same-export-identity
             clients/GT/sessions/20261203-nonfft-compute-translation
             Raft/Raft_Data/Managed
@@ -276,7 +277,24 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-actual-47272115212.json)" = b33c555be2275765de3c14533916a2ab5b668b87
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-global-identity-actual-47273165289.json)" = a8da294892c7a56ca4b68bebdc59f1e144c21bcf
           test "$(git hash-object scripts/gt_original_script_editor_projection.py)" = 62c54445bbb3930d84776cd2aaeaa6c9f05937eb
-          test "$(git hash-object scripts/gt_original_script_error_owner.py)" = b0b710009345ef18ce37783f36cdf7840dcc7bfb
+          test "$(git hash-object scripts/gt_original_script_error_owner.py)" = dc4b4339c535344afbcfa3592e344955c0c62f8d
+          test "$(git hash-object scripts/gt_patch_script_qualified_trial.py)" = 29df5fb22014ae2ef0837aeaed92941442fb31a0
+          test "$(git hash-object scripts/gt_original_script_qualified_trial.py)" = 89f49347e1524391b2aaa74322ed47da76e3d654
+          test "$(git hash-object tests/test_gt_original_script_qualified_trial.py)" = bb2b5235e518dd236893a9439322749fe348678b
+          test "$(git hash-object tools/gt_qualified_trial_syntax/Program.cs)" = 5454594a3957ceb5e8fcda857bb59211e32fac92
+          test "$(git hash-object tools/gt_qualified_trial_syntax/QualifiedTrialSyntax.csproj)" = 746456c4ae30dd109471aa514e3be58cbb8719a8
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-owner-il-actual-47294128887.json)" = a59bbc017e99afe3a57947de2dd10c0ad7382701
+          python3 -m unittest discover -s tests -p test_gt_original_script_qualified_trial.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-owner-il-actual-47294128887.json").read_text())
+          assert r["actual_run"]==47294128887 and r["conclusions"]["actual"]=="success" and r["conclusions"]["editor"]=="failure"
+          o=r["observed"];a=o["cs0246_owner_il_aggregate"]
+          assert o["cs0246_owner_il_scan_performed"] and o["cs0246_owner_il_queries"]==1
+          assert [a[k] for k in ("types","methods","bodies","instructions")]==[8,62,60,2443]
+          assert a["exact_name_occurrences"]==a["arity_name_occurrences"]==[0]*10
+          PY
           test "$(git hash-object tools/gt_original_script_owner_il/Program.cs)" = e705a39af118edb489b15f81ca3efb82eb60b9aa
           test "$(git hash-object tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
           test "$(git hash-object tests/test_gt_original_script_owner_il.py)" = 7df96b9ebfaa098f43793eb062dacbf00aab40cd
@@ -386,6 +404,21 @@ jobs:
             exit 2
           }
           dotnet "$RUNNER_TEMP/gt-owner-il-tool/OriginalScriptOwnerIL.dll" --selftest
+      - name: Compile and test private Roslyn syntax comparison before original checkout
+        run: |
+          set -euo pipefail
+          timeout 180s dotnet publish tools/gt_qualified_trial_syntax/QualifiedTrialSyntax.csproj -c Release --self-contained false -o "$RUNNER_TEMP/gt-qualified-trial-tool" > "$RUNNER_TEMP/gt-qualified-trial-build.log" 2>&1 || {
+            python3 - "$RUNNER_TEMP/gt-qualified-trial-build.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          raw=Path(sys.argv[1]).read_text(errors="replace")
+          for line,col,code in sorted(set(re.findall(r"Program\.cs\((\d+),(\d+)\): error (CS\d{4})\b",raw)))[:16]:
+              print(f"GT_QUALIFIED_TRIAL_SYNTAX_COMPILER_DIAGNOSTIC {code} {line}:{col}")
+          PY
+            echo GT_QUALIFIED_TRIAL_SYNTAX_COMPILE_INCONCLUSIVE
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/gt-qualified-trial-tool/QualifiedTrialSyntax.dll" --selftest
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -482,6 +515,8 @@ jobs:
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/IExportCollection.cs)" = 65c44b20e50db9b695075e9db8a4100c091ad273
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/SingleRedirectExportCollection.cs)" = 58ecf9e070ec09699e83215af024bf5b11df3664
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExporter.cs)" = 53db5d5159f370e0dfa0fd4636f09883b53d08a9
+          test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptDecompiler.cs)" = b9b324a7dd71756a92d8ec5569a57664db764528
+          python3 -m scripts.gt_patch_script_qualified_trial --tool-source ar-host
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollection.cs)" = ba74769787d88a1fa6e97c0aaee92e6a60a67f7a
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptHashing.cs)" = 1a6bc1bc9b08fddf5319ee977cd96035511ca75f
           test "$(git -C ar-host hash-object Source/AssetRipper.Export.UnityProjects/Scripts/ScriptExportCollectionBase.cs)" = 3a4a88455760f1a018f51f92e425f5669be2edae
@@ -512,6 +547,7 @@ jobs:
           RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
           RAFT_PRIVATE_EXPORT_SCRIPT_LINEAGE: '1'
           RAFT_PRIVATE_EXPORT_SCENE_CONSUMER_LINEAGE: '1'
+          GT_QUALIFIED_TRIAL_ROOT: ${{ runner.temp }}/gt-qualified-trial-private
           DOTNET_PROCESSOR_COUNT: '2'
         shell: bash
         run: |
@@ -656,6 +692,8 @@ jobs:
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" gt-compute-editor-project gt-mip-import-private
           export GT_ORIGINAL_SCRIPT_OWNER_IL_TOOL="$RUNNER_TEMP/gt-owner-il-tool/OriginalScriptOwnerIL.dll"
+          export GT_QUALIFIED_TRIAL_ROOT="$RUNNER_TEMP/gt-qualified-trial-private"
+          export GT_QUALIFIED_TRIAL_SYNTAX_TOOL="$RUNNER_TEMP/gt-qualified-trial-tool/QualifiedTrialSyntax.dll"
           python3 -B -m scripts.gt_original_script_editor_projection \
             --source "$RUNNER_TEMP/gt-input/Raft_Data" \
             --project "$RUNNER_TEMP/gt-project/ExportedProject" \
@@ -740,6 +778,25 @@ jobs:
           else:
               assert queries==0 and not any(il[k] for k in counts)
               assert not any(v for k in arrays for v in il[k])
+          q=r["cs0246_qualified_trial"]
+          assert set(q)=={"attempted","complete","cohort_counts","compared_queries","baseline_site_roles","baseline_roles","alternate_roles","baseline_parse_errors","alternate_parse_errors","baseline_missing_sites","owner_file_changed_count","token_count_relation","semantic_binding_verified"}
+          assert type(q["attempted"]) is bool and type(q["complete"]) is bool and q["semantic_binding_verified"] is False
+          assert q["attempted"] is (r["cs0246_owner_authenticated_token_sites"]>0)
+          for k,n0 in (("cohort_counts",4),("baseline_site_roles",13),("baseline_roles",13),("alternate_roles",13),("token_count_relation",3)):
+              assert len(q[k])==n0 and all(type(v) is int and 0<=v<=32*8*1024*1024 for v in q[k])
+          for k in ("compared_queries","baseline_parse_errors","alternate_parse_errors","baseline_missing_sites","owner_file_changed_count"):
+              assert type(q[k]) is int and 0<=q[k]<=32*8*1024*1024
+          b,a,shared,changed=q["cohort_counts"]
+          assert 0<=changed<=shared<=min(b,a)<=10000
+          if q["complete"]:
+              assert q["attempted"] and b==a==shared and b>0
+              assert 1<=q["compared_queries"]<=min(r["cs0246_owner_authenticated_token_sites"],32)
+              assert sum(q["baseline_site_roles"])+q["baseline_missing_sites"]==r["cs0246_owner_authenticated_token_sites"]
+              assert sum(q["token_count_relation"])==q["compared_queries"] and q["owner_file_changed_count"]<=q["compared_queries"]
+          else:
+              assert q["compared_queries"]==0 and q["owner_file_changed_count"]==0
+              assert not any(q[k] for k in ("baseline_parse_errors","alternate_parse_errors","baseline_missing_sites"))
+              assert not any(v for k in ("baseline_site_roles","baseline_roles","alternate_roles","token_count_relation") for v in q[k])
           print("GT_ORIGINAL_SCRIPT_EDITOR_FIXED_AGGREGATE_VERIFIED")
           PY
       - name: Scrub private originals, export, traces and logs
@@ -749,7 +806,8 @@ jobs:
           sudo rm -rf -- gt-compute-editor-project gt-mip-import-private builds
           docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
           rm -rf -- "$RUNNER_TEMP/gt-script-identity-docker" "$RUNNER_TEMP/gt-full-scene-scratch" "$RUNNER_TEMP/gt-owner-il-tool"
-          rm -f -- "$RUNNER_TEMP/gt-owner-il-build.log"
+          rm -f -- "$RUNNER_TEMP/gt-owner-il-build.log" "$RUNNER_TEMP/gt-qualified-trial-build.log"
+          rm -rf -- "$RUNNER_TEMP/gt-qualified-trial-tool" "$RUNNER_TEMP/gt-qualified-trial-private"
           rm -f -- "$RUNNER_TEMP/gt-script-image.private.log" "$RUNNER_TEMP/gt-full-compute-safe/projection.json"
           rm -rf -- .gt-zip2 "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" "$RUNNER_TEMP/gt-ar"
           rm -f -- "$RUNNER_TEMP/gt-private-export-lineage.json" "$RUNNER_TEMP/gt-private-mesh-export-lineage.json" "$RUNNER_TEMP/gt-export-log.private.txt" "$RUNNER_TEMP/gt-script-import.private.txt" "$RUNNER_TEMP/gt-export-original-restore.json" "$RUNNER_TEMP/gt-export-failure-safe.json" "$RUNNER_TEMP/gt-public-tool-build.log" "$RUNNER_TEMP/gt-tool-smoke.log"
