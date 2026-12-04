@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "Official job failure comparison; actual local Python execution with mocked external compiler commands only",
+  "run": 47356529620,
+  "job": 145122429813,
+  "head": "fbacc2f9b17d5136a6fbe2681e11322faa5e9c1e",
+  "checks": {
+    "failed_at_exporter_compile": true,
+    "preflight_and_tools": true,
+    "nuget_502": true,
+    "prior_same_publish": true,
+    "source_skipped": true,
+    "translation_skipped": true,
+    "no_actual_marker": true,
+    "no_artifact": true,
+    "cleanup": true
+  },
+  "observed": {
+    "nu1301_error_lines": 56,
+    "http_502_lines": 28,
+    "nu1900_warning_lines": 2,
+    "feed": "https://nuget.samboy.dev/v3/index.json",
+    "prior_successful_exporter_run": 47353196505,
+    "original_source_acquired": false,
+    "translation_attempted": false,
+    "artifacts": 0
+  },
+  "checker": {
+    "path": "qa/check_stage_translation_fail_closed.py",
+    "commit": "559075956168c67ccf6d9caba520828d1336bfd1",
+    "git_blob": "1a352dca00e306a5ef87d4d682bd924bf9084df1",
+    "exact_published_executed_blob": true,
+    "python": "3.13.5",
+    "cases": 640,
+    "stale_output_controls": 320,
+    "invalid_receipts_rejected": 6,
+    "state_counts": {
+      "hlsl_roundtrip_unproven": 24,
+      "roundtrip_vulkan11_valid": 8,
+      "spirv_translation_or_validation_unproven": 480,
+      "spirv_valid_hlsl_unproven": 128,
+      "tool_or_receipt_unproven": 0
+    },
+    "real_compiler": false
+  },
+  "decision": "A bounded retry after authenticated NuGet feed availability/preflight is appropriate; do not change pinned packages, bypass verification or duplicate producer retry. The current job never reached source or translation. External compiler tools unavailable in local environment; command doubles only. WM original measurement not yet confirmed in restore.",
+  "limits": {
+    "original_translation": false,
+    "numeric_equivalence": false,
+    "actual_gpu": false,
+    "original_render": false,
+    "production": false,
+    "XAPK": false
+  }
+}
