@@ -1,0 +1,163 @@
+// Private original single-pass mesh draw. No image or source data leaves CI.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.Rendering;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
+public static class MipImportValidation {
+    const string Priv="/github/workspace/gt-mip-import-private";
+    const int Side=96;
+    const float Tol=0.00001f;
+    [Serializable] sealed class Channel {public int attribute,stream,offset,format,dimension;}
+    [Serializable] sealed class Geometry {public int vertices,stride,firstByte,indexCount,baseVertex,firstVertex,subVertexCount,indexFormat,vertexBytes,indexBytes;public string vertexSha,indexSha;public Channel[] channels;}
+    [Serializable] sealed class Tex {public int index,width,height,depth,mips,format,rawBytes,filter,aniso,wrapU,wrapV,wrapW;public bool srgb,isArray;public float bias;public string rawSha;}
+    [Serializable] sealed class Slot {public string name;public int textureIndex;public float[] uv;}
+    [Serializable] sealed class FloatRow {public string name;public float value;}
+    [Serializable] sealed class ColorRow {public string name;public float[] value;public bool isColor;}
+    [Serializable] sealed class Mat {public Slot[] slots;public FloatRow[] floats;public ColorRow[] colors;public int skippedSavedRows,renderQueue;}
+    [Serializable] sealed class Plan {public int schema;public string shaderSha;public Geometry mesh;public Mat material;public Tex[] textures;}
+    [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,repeatDifferences,depthControlPixels,depthWitnessPixels,nonfiniteChannels;public bool complete;public float repeatMaxError;}
+    [Serializable] sealed class Report {
+        public string runId,unityVersion,phase="guard";
+        public bool guardVerified,vulkan,cleanup,planUnchanged,shaderImported,markerExact,compileSuccess,meshExact,materialExact;
+        public int projectColorSpace,activeColorSpace,addedFiles,missingFiles,changedFiles,textureCount,textureBytes,mipExtents,samplerExact,slotMatches,floatMatches,colorMatches,sourceDrawCalls,skippedSavedRows;
+        public List<View> views=new List<View>();
+    }
+    static void Need(bool b){if(!b)throw new InvalidOperationException("GT_private_original_draw_gate");}
+    static string Arg(string k){var a=Environment.GetCommandLineArgs();var i=Array.IndexOf(a,k);Need(i>=0&&i+1<a.Length&&a.Count(x=>x==k)==1);return a[i+1];}
+    static string Hash(string path){var f=new FileInfo(path);Need(f.Exists&&f.Length<=64L*1024*1024);using(var sha=SHA256.Create())using(var s=File.OpenRead(path))return BitConverter.ToString(sha.ComputeHash(s)).Replace("-","").ToLowerInvariant();}
+    static byte[] Input(string name,string pin,int size){var p=Path.Combine(Priv,name);Need(Regex.IsMatch(pin,@"^[0-9a-f]{64}$")&&Hash(p)==pin);var b=File.ReadAllBytes(p);Need(b.Length==size);return b;}
+    static Dictionary<string,string> Snapshot(){var files=Directory.GetFiles(Application.dataPath,"*",SearchOption.AllDirectories);Need(files.Length<=128);return files.ToDictionary(x=>x,Hash,StringComparer.Ordinal);}
+    static bool Finite(float f){return !float.IsNaN(f)&&!float.IsInfinity(f);}
+    static bool Equal(float a,float b){return Finite(a)&&Finite(b)&&Math.Abs(a-b)<=Tol;}
+    static bool Equal(Vector4 a,Vector4 b){return Enumerable.Range(0,4).All(i=>Equal(a[i],b[i]));}
+    static Mesh CreateMesh(Geometry g){
+        var vb=Input("mesh-v.bin",g.vertexSha,g.vertexBytes);var ib=Input("mesh-i.bin",g.indexSha,g.indexBytes);
+        Need(g.vertices==33&&g.vertexBytes==1584&&g.indexBytes==216&&g.indexCount==108&&g.stride*g.vertices==vb.Length);
+        Need(g.channels.Length>0&&g.channels.All(c=>c.stream==0&&c.attribute>=0&&c.attribute<14&&c.format>=0&&c.format<=11&&c.dimension>=1&&c.dimension<=4));
+        var m=new Mesh();try{
+            m.SetVertexBufferParams(g.vertices,g.channels.Select(c=>new VertexAttributeDescriptor((VertexAttribute)c.attribute,(VertexAttributeFormat)c.format,c.dimension,c.stream)).ToArray());
+            Need(m.vertexBufferCount==1&&m.GetVertexBufferStride(0)==g.stride);
+            foreach(var c in g.channels)Need(m.GetVertexAttributeOffset((VertexAttribute)c.attribute)==c.offset&&m.GetVertexAttributeFormat((VertexAttribute)c.attribute)==(VertexAttributeFormat)c.format&&m.GetVertexAttributeDimension((VertexAttribute)c.attribute)==c.dimension);
+            var flags=MeshUpdateFlags.DontRecalculateBounds|MeshUpdateFlags.DontValidateIndices;
+            m.SetVertexBufferData(vb,0,0,vb.Length,0,flags);
+            int unit=g.indexFormat==0?2:4;Need(g.indexFormat==0||g.indexFormat==1);
+            m.SetIndexBufferParams(ib.Length/unit,g.indexFormat==0?IndexFormat.UInt16:IndexFormat.UInt32);
+            m.SetIndexBufferData(ib,0,0,ib.Length,flags);
+            m.subMeshCount=1;
+            var sub=new SubMeshDescriptor(g.firstByte/unit,g.indexCount,MeshTopology.Triangles){baseVertex=g.baseVertex,firstVertex=g.firstVertex,vertexCount=g.subVertexCount};
+            m.SetSubMesh(0,sub,flags);m.RecalculateBounds();
+            using(var data=Mesh.AcquireReadOnlyMeshData(m)){
+                var v=data[0].GetVertexData<byte>(0);Need(v.Length==vb.Length);
+                for(int i=0;i<vb.Length;i++)Need(v[i]==vb[i]);
+                if(unit==2){var b=data[0].GetIndexData<ushort>();Need(b.Length*2==ib.Length);for(int i=0;i<b.Length;i++)Need(b[i]==BitConverter.ToUInt16(ib,2*i));}
+                else{var b=data[0].GetIndexData<uint>();Need(b.Length*4==ib.Length);for(int i=0;i<b.Length;i++)Need(b[i]==BitConverter.ToUInt32(ib,4*i));}
+            }
+            var actual=m.GetSubMesh(0);Need(actual.indexStart==sub.indexStart&&actual.indexCount==sub.indexCount&&actual.baseVertex==sub.baseVertex&&actual.firstVertex==sub.firstVertex&&actual.vertexCount==sub.vertexCount);
+            Need(Finite(m.bounds.center.x)&&Finite(m.bounds.center.y)&&Finite(m.bounds.center.z)&&Finite(m.bounds.extents.magnitude)&&m.bounds.extents.magnitude>0);
+            return m;
+        }catch{UnityEngine.Object.DestroyImmediate(m);throw;}
+    }
+    static int Bytes(Tex a,int mip){int w=Math.Max(1,a.width>>mip),h=Math.Max(1,a.height>>mip);return checked(((w+3)/4)*((h+3)/4)*(a.format==10?8:16));}
+    static Texture MakeTex(Tex a,Report r){
+        var raw=Input("texture-"+a.index.ToString("D2")+".raw",a.rawSha,a.rawBytes);Texture tex=null;int cursor=0,ext=0;
+        try{
+            if(a.isArray){
+                var fmt=a.srgb?GraphicsFormat.RGBA_DXT5_SRGB:GraphicsFormat.RGBA_DXT5_UNorm;Need((int)fmt==a.format);
+                var t=new Texture2DArray(a.width,a.height,a.depth,fmt,TextureCreationFlags.MipChain,a.mips);tex=t;
+                Need(t.graphicsFormat==fmt&&t.depth==a.depth&&t.mipmapCount==a.mips);
+                for(int l=0;l<a.depth;l++)for(int m=0;m<a.mips;m++){int n=Bytes(a,m);Need(cursor+n<=raw.Length);t.SetPixelData(raw,m,l,cursor);cursor+=n;}
+                Need(cursor==raw.Length);t.Apply(false,false);cursor=0;
+                for(int l=0;l<a.depth;l++)for(int m=0;m<a.mips;m++){int n=Bytes(a,m);var z=t.GetPixelData<byte>(m,l);Need(z.Length==n);for(int j=0;j<n;j++)Need(z[j]==raw[cursor+j]);cursor+=n;ext++;}
+            }else{
+                Need(a.depth==1&&(a.format==10||a.format==12));var fmt=a.format==10?TextureFormat.DXT1:TextureFormat.DXT5;
+                var t=new Texture2D(a.width,a.height,fmt,a.mips,!a.srgb);tex=t;Need(t.format==fmt&&t.mipmapCount==a.mips&&GraphicsFormatUtility.IsSRGBFormat(t.graphicsFormat)==a.srgb);
+                t.LoadRawTextureData(raw);t.Apply(false,false);
+                for(int m=0;m<a.mips;m++){int n=Bytes(a,m);var z=t.GetPixelData<byte>(m);Need(z.Length==n&&cursor+n<=raw.Length);for(int j=0;j<n;j++)Need(z[j]==raw[cursor+j]);cursor+=n;ext++;}
+            }
+            Need(cursor==raw.Length&&tex.width==a.width&&tex.height==a.height);
+            tex.filterMode=(FilterMode)a.filter;tex.anisoLevel=a.aniso;tex.wrapModeU=(TextureWrapMode)a.wrapU;tex.wrapModeV=(TextureWrapMode)a.wrapV;tex.wrapModeW=(TextureWrapMode)a.wrapW;tex.mipMapBias=a.bias;
+            Need((int)tex.filterMode==a.filter&&tex.anisoLevel==a.aniso&&(int)tex.wrapModeU==a.wrapU&&(int)tex.wrapModeV==a.wrapV&&(int)tex.wrapModeW==a.wrapW&&Equal(tex.mipMapBias,a.bias));
+            r.textureCount++;r.textureBytes+=raw.Length;r.mipExtents+=ext;r.samplerExact++;return tex;
+        }catch{if(tex!=null)UnityEngine.Object.DestroyImmediate(tex);throw;}
+    }
+    static Vector4 Vec(float[] v){Need(v!=null&&v.Length==4&&v.All(Finite));return new Vector4(v[0],v[1],v[2],v[3]);}
+    static void Bind(Material m,Mat cfg,Texture[] tex,Report r){
+        m.renderQueue=cfg.renderQueue;Need(m.rawRenderQueue==cfg.renderQueue);
+        foreach(var s in cfg.slots){
+            Need(m.HasProperty(s.name)&&s.textureIndex>=-1&&s.textureIndex<tex.Length);var target=s.textureIndex<0?null:tex[s.textureIndex];var v=Vec(s.uv);
+            m.SetTexture(s.name,target);m.SetTextureScale(s.name,new Vector2(v.x,v.y));m.SetTextureOffset(s.name,new Vector2(v.z,v.w));
+            Need(m.GetTexture(s.name)==target&&Equal(m.GetTextureScale(s.name).x,v.x)&&Equal(m.GetTextureScale(s.name).y,v.y)&&Equal(m.GetTextureOffset(s.name).x,v.z)&&Equal(m.GetTextureOffset(s.name).y,v.w));r.slotMatches++;
+        }
+        foreach(var f in cfg.floats){Need(m.HasProperty(f.name)&&Finite(f.value));m.SetFloat(f.name,f.value);Need(Equal(m.GetFloat(f.name),f.value));r.floatMatches++;}
+        foreach(var c in cfg.colors){Need(m.HasProperty(c.name));var v=Vec(c.value);if(c.isColor){m.SetColor(c.name,(Color)v);Need(Equal((Vector4)m.GetColor(c.name),v));}else{m.SetVector(c.name,v);Need(Equal(m.GetVector(c.name),v));}r.colorMatches++;}
+        r.skippedSavedRows=cfg.skippedSavedRows;r.materialExact=true;
+    }
+    static Color[] Frame(Camera camera,Mesh mesh,Material original,Material control,int mode,Texture2D read,Report r){
+        var cb=new CommandBuffer{name="GT private diagnostic draw"};
+        var old=RenderTexture.active;
+        try{
+            if(mode==1)cb.DrawMesh(mesh,Matrix4x4.identity,control,0,0);
+            if(mode==2||mode==3||mode==5){cb.DrawMesh(mesh,Matrix4x4.identity,original,0,0);r.sourceDrawCalls++;}
+            if(mode==4||mode==5)cb.DrawMesh(mesh,Matrix4x4.identity,control,0,1);
+            camera.AddCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);camera.Render();RenderTexture.active=camera.targetTexture;
+            read.ReadPixels(new Rect(0,0,Side,Side),0,0,false);read.Apply(false,false);return read.GetPixels();
+        }finally{camera.RemoveCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);cb.Release();RenderTexture.active=old;}
+    }
+    static bool Diff(Color a,Color b){return !Equal((Vector4)a,(Vector4)b);}
+    static void Draw(Report r,Mesh mesh,Material m,Material control){
+        GameObject go=null;RenderTexture rt=null;Texture2D read=null;
+        try{
+            go=new GameObject("GT private diagnostic camera");var cam=go.AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.125f,.25f,.375f,.5f);cam.orthographic=true;cam.allowHDR=true;cam.allowMSAA=false;
+            rt=new RenderTexture(Side,Side,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());cam.targetTexture=rt;read=new Texture2D(Side,Side,TextureFormat.RGBAFloat,false,true);
+            var b=mesh.bounds;float radius=b.extents.magnitude;cam.orthographicSize=radius*1.2f;cam.nearClipPlane=Math.Max(.001f,radius*.05f);cam.farClipPlane=radius*8+cam.nearClipPlane;
+            var dirs=new[]{Vector3.forward,Vector3.back,Vector3.right,Vector3.left,Vector3.up,Vector3.down};
+            for(int i=0;i<dirs.Length;i++){
+                var dir=dirs[i];cam.transform.position=b.center+dir*radius*3;cam.transform.rotation=Quaternion.LookRotation(-dir,Math.Abs(dir.y)>.9f?Vector3.forward:Vector3.up);
+                var q=new View{view=i};r.views.Add(q);var f=new Color[6][];
+                for(int j=0;j<6;j++){f[j]=Frame(cam,mesh,m,control,j,read,r);Need(f[j].Length==Side*Side);q.frames++;}
+                for(int j=0;j<Side*Side;j++){
+                    bool finite=true;for(int a=0;a<6;a++)for(int c=0;c<4;c++)if(!Finite(f[a][j][c])){q.nonfiniteChannels++;finite=false;}
+                    if(!finite)continue;
+                    if(Diff(f[1][j],f[0][j]))q.geometryPixels++;
+                    if(Diff(f[2][j],f[0][j]))q.sourcePixels++;
+                    if(Diff(f[2][j],f[3][j]))q.repeatDifferences++;
+                    for(int c=0;c<4;c++)q.repeatMaxError=Math.Max(q.repeatMaxError,Math.Abs(f[2][j][c]-f[3][j][c]));
+                    if(Diff(f[4][j],f[0][j]))q.depthControlPixels++;
+                    if(!Diff(f[4][j],f[0][j])&&Diff(f[5][j],f[2][j]))q.depthWitnessPixels++;
+                }q.complete=true;
+            }
+        }finally{if(go!=null)UnityEngine.Object.DestroyImmediate(go);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}if(read!=null)UnityEngine.Object.DestroyImmediate(read);}
+    }
+    public static void Run(){
+        var r=new Report{unityVersion=Application.unityVersion};Dictionary<string,string> before=null;Mesh mesh=null;Material m=null,control=null;var textures=new Texture[4];
+        try{
+            r.runId=Arg("-gtMipRunId");Need(Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")==Priv&&r.unityVersion=="2021.3.45f2");Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId);r.guardVerified=true;
+            r.phase="environment";r.projectColorSpace=(int)PlayerSettings.colorSpace;r.activeColorSpace=(int)QualitySettings.activeColorSpace;r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;Need(r.vulkan&&r.projectColorSpace==1&&r.activeColorSpace==1);
+            before=Snapshot();var pp=Path.Combine(Priv,"original-draw-plan.json");var planHash=Hash(pp);var p=JsonUtility.FromJson<Plan>(File.ReadAllText(pp));Need(p!=null&&p.schema==1&&p.textures.Length==4&&p.textures.Select(x=>x.index).SequenceEqual(Enumerable.Range(0,4))&&p.textures.Count(x=>x.isArray)==1&&p.textures.Sum(x=>x.rawBytes)==6291576&&p.textures.Sum(x=>x.depth*x.mips)==55);
+            r.phase="shader";Need(Hash(Path.Combine(Application.dataPath,"OriginalPrivateDraw.shader"))==p.shaderSha);
+            var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalPrivateDraw.shader");Need(sh!=null&&sh.isSupported&&!ShaderUtil.ShaderHasError(sh));r.shaderImported=true;
+            var data=ShaderUtil.GetShaderData(sh);Need(data!=null&&data.SerializedSubshaderCount==1);var sub=data.GetSerializedSubshader(0);Need(sub.PassCount==1);var pass=sub.GetPass(0);
+            var pre=pass.PreprocessVariant(ShaderType.Vertex,new string[0],ShaderCompilerPlatform.Vulkan,BuildTarget.StandaloneLinux64,true);
+            var markers=Regex.Matches(pre.PreprocessedCode??"",@"\bgt_array_diag_marker_p\d+_v\d+\b").Cast<Match>().Select(x=>x.Value).Distinct().ToArray();
+            r.markerExact=pre.Success&&markers.Length==1&&markers[0]=="gt_array_diag_marker_p0_v0";Need(r.markerExact);
+            var compiled=pass.CompileVariant(ShaderType.Vertex,new string[0],ShaderCompilerPlatform.Vulkan,BuildTarget.StandaloneLinux64,false);r.compileSuccess=compiled.Success&&compiled.ShaderData!=null&&compiled.ShaderData.Length>0&&(compiled.Messages==null||!compiled.Messages.Any(x=>x.severity==ShaderCompilerMessageSeverity.Error));Need(r.compileSuccess);
+            r.phase="mesh";mesh=CreateMesh(p.mesh);r.meshExact=true;
+            r.phase="textures";foreach(var t in p.textures)textures[t.index]=MakeTex(t,r);
+            r.phase="material";m=new Material(sh);Need(m.passCount==1);Bind(m,p.material,textures,r);
+            var witness=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalDrawWitness.shader");Need(witness!=null&&witness.isSupported&&!ShaderUtil.ShaderHasError(witness));control=new Material(witness);Need(control.passCount==2);
+            r.phase="draw";Draw(r,mesh,m,control);Need(!ShaderUtil.ShaderHasError(sh)&&!ShaderUtil.ShaderHasError(witness));
+            r.planUnchanged=Hash(pp)==planHash&&Hash(Path.Combine(Priv,"mesh-v.bin"))==p.mesh.vertexSha&&Hash(Path.Combine(Priv,"mesh-i.bin"))==p.mesh.indexSha&&p.textures.All(t=>Hash(Path.Combine(Priv,"texture-"+t.index.ToString("D2")+".raw"))==t.rawSha);Need(r.planUnchanged);r.phase="complete";
+        }catch(Exception){}finally{
+            if(m!=null)UnityEngine.Object.DestroyImmediate(m);if(control!=null)UnityEngine.Object.DestroyImmediate(control);if(mesh!=null)UnityEngine.Object.DestroyImmediate(mesh);foreach(var t in textures)if(t!=null)UnityEngine.Object.DestroyImmediate(t);
+            if(before!=null)try{var after=Snapshot();r.addedFiles=after.Keys.Count(p=>!before.ContainsKey(p));r.missingFiles=before.Keys.Count(p=>!after.ContainsKey(p));r.changedFiles=before.Keys.Count(p=>after.ContainsKey(p)&&after[p]!=before[p]);r.cleanup=r.addedFiles==0&&r.missingFiles==0&&r.changedFiles==0;}catch(Exception){r.cleanup=false;}
+            try{File.WriteAllText(Path.Combine(Priv,"gpu-result.json"),JsonUtility.ToJson(r,true));}finally{EditorApplication.Exit(r.phase=="complete"&&r.cleanup&&r.planUnchanged?0:1);}
+        }
+    }
+}

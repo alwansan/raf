@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PRIVATE_ORIGINAL_ARRAY_SINGLE_PASS_DRAW",
+  "prior_actual_run": 47414231068,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-candidate-inputs-actual-47414231068.json",
+  "source_blob": "7b88c8bc80888949cefc3e1fedd37233f930bfe8",
+  "editor_blob": "3cafdb85633927f8e3b35b0bb3bf5d6fea82b554",
+  "witness_blob": "4f3bf8ba49ec8e2ab81bbaa0e4dd8c679b4eeea9",
+  "audit_blob": "838c4f26f6edeb4da9744f6515efd4fd8845ffbf",
+  "workflow_blob": "4037fbc6efe66d2e035c81e309f1890e018fb73b",
+  "scope": "Reproduce the single exact source candidate under the same provider cap; authenticate mesh 33 vertices/108 indices and four texture native chains (55 layer mips), bind exact declared saved material rows and report skipped undeclared/unproved rows. Translate only the original paired stages corresponding to the one exact saved keyword projection, preserve selected serialized pass state and all original properties; exact CPU interface pins, private one-pass ShaderLab, actual Unity Linux Vulkan preprocess/compile marker. Exact mesh vertex/index bytes and texture mip bytes in Unity, original sampler fields and declared material values. Six diagnostic orthographic directions, six frames per direction: clear, authored geometry control, original draw, repeat, authored depth control alone, source followed by Equal-depth geometry witness. Counts only; do not claim actual game route or visual equivalence, color/depth contribution distinguished, no production or Android.",
+  "planned_frames": 36,
+  "planned_source_draw_calls": 18,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
