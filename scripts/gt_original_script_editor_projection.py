@@ -356,6 +356,8 @@ def verify(source,project,stage,private,run,outcome,output):
     diagnosis=classify(log)
     diagnosis.update(missing_type_diagnosis(log,source/"Managed",s))
     diagnosis.update(location_diagnosis(log,stage,project,s))
+    from scripts.gt_original_script_error_owner import diagnose as owner_diagnose
+    diagnosis.update(owner_diagnose(log,stage,project,source/"Managed",s,error_locations,token_at))
     exact=bool(outcome=="success" and guard_ok and r is not None and r["phase"]=="complete" and
                all(r[k] for k in FLAGS) and all(r[k]==9 for k in COUNTS) and code_drift==0)
     result=dict(status="PASS_ORIGINAL_SCRIPT_EDITOR_IDENTITY" if exact else "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
