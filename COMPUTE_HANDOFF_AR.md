@@ -71,3 +71,8 @@ GT [47241819299](https://github.com/alwansan/raf/actions/runs/47241819299) أث�
 ## مراجعة عقد رسم WM01 D — 4 ديسمبر 2026
 
 [مراجعة العقد وإعادة الإنتاج](WM01_D_DRAW_CONTRACT_REVIEW_AR.md): الضوابط الأصلية [47244047183](https://github.com/alwansan/raf/actions/runs/47244047183) ناجحة، لكن عُزلت حالة حارس تفرد الهدف عند تمثيل الهوية نفسها مرة كقائمة ومرة كـtuple. جُرّب المنطق المنقول من المصدر محلياً: قبول مكرر مختلط ورفض مكرر متجانس. لا دليل أن الأصل يحتوي هذه الحالة أو أن بقية حراس A/B/A تقبلها. التصحيح في فرع العامل بتوحيد تمثيل الهوية بعد التحقق الصارم من النوع وإضافة ضوابط التكرار. GT Resources Editor [47244581867](https://github.com/alwansan/raf/actions/runs/47244581867) وWM01 native mip [47242984990](https://github.com/alwansan/raf/actions/runs/47242984990) جاريان عند الرصد؛ لا مرشح لعبة مؤهل. لا إعادة لاختبارات Cache أو تعديل الفروع المرجعية.
+
+
+## نجاح Mip الأصلي وResources — 4 ديسمبر 2026
+
+[مراجعة حدود الدليل والرسم](WM01_NATIVE_MIP_DRAW_REVIEW_AR.md): WM01 [47242984990](https://github.com/alwansan/raf/actions/runs/47242984990) PASS 12/12 أصل native و134/134 mip و6524 نقطة ضمن tolerance 3/255، لا إعادة ربط بالمادة. GT [47244581867](https://github.com/alwansan/raf/actions/runs/47244581867) PASS 7 imports/10 kernels/5 source+export Resources joins في Editor مع 2 path-only؛ لا تنفيذ أصلي. D single draw [47245455498](https://github.com/alwansan/raf/actions/runs/47245455498) جارٍ؛ لا تجمع native mip proof مع PNG draw باعتبارهما إثبات ربط أو إصلاح. أوصيت بمقارنة SubMeshDescriptor داخل Editor بعد الاستيراد، ومعاملة native binding منفصلة بعد نتائج الرسم. [إيصال السجلات](qa/evidence/original_restore_mip_resource_47242984990_47244581867.json). لا مرشح لعبة مؤهل، لا تكرار اختبارات Cache ولا تغيير فروع المنتجين.

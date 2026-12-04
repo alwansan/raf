@@ -1,0 +1,221 @@
+{
+  "scope": "read-only producer workflow aggregate and source audit; no private artifact or frame retrieval",
+  "wm01": {
+    "run": 47242984990,
+    "job": 144738085692,
+    "commit": "18fb652410b7f390c920a005181b94c09af7707c",
+    "conclusion": "success",
+    "actual_native_stage": {
+      "XAPK": false,
+      "android_device": false,
+      "material_native_rebinding_verified": false,
+      "original_export_bytes_unchanged": true,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "production": false,
+      "source_chain_extent_exact": true,
+      "source_format_counts": {
+        "10": 5,
+        "12": 7
+      },
+      "source_mip_levels": 134,
+      "source_raw_bytes": 17476520,
+      "source_route_counts": {
+        "bc1_color": 5,
+        "bc3_color": 1,
+        "bc3_normal": 6
+      },
+      "source_sampler_descriptors_exact": true,
+      "source_stream_providers": 4,
+      "source_texture_targets": 12,
+      "status": "PREPARED_WM01_D_ALL_MIP_NATIVE"
+    },
+    "actual_native_verify": {
+      "XAPK": false,
+      "all_native_mip_gpu_sample_oracles_exact": true,
+      "android_device": false,
+      "calibration_mismatch_channels": 0,
+      "calibration_observed": 2,
+      "calibration_points": 170,
+      "editor_failure_category": null,
+      "editor_guard_present": true,
+      "editor_guard_run_matches": true,
+      "editor_phase": "complete",
+      "editor_receipt_present": true,
+      "input_present": true,
+      "material_native_rebinding_verified": false,
+      "native_assets_removed": true,
+      "native_attempted": 12,
+      "native_attempted_formats": {
+        "10": 5,
+        "12": 7
+      },
+      "native_cleanup_exact_count": 12,
+      "native_completed": 12,
+      "native_deleted_guid_lookup_counts": {
+        "cached_deleted_path": 12
+      },
+      "native_failure_phase_counts": {},
+      "native_gpu_levels": 134,
+      "native_gpu_mismatch_channels": 0,
+      "native_gpu_sample_points": 6524,
+      "native_observed": 12,
+      "native_partial_gpu_mismatch_channels": 0,
+      "native_partial_gpu_sample_points": 6524,
+      "native_partial_verified_levels": 134,
+      "native_phase_counts": {
+        "complete": 12
+      },
+      "native_sampler_mismatch_fields": {},
+      "native_saved_assets_exact": 12,
+      "native_source_raw_and_sampler_exact": 12,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "production": false,
+      "receipt_readiness": "ready_for_receipt_validation",
+      "same_run_D_Android_shader_gate": true,
+      "status": "OBSERVED_WM01_D_NATIVE_ALL_MIP_VULKAN"
+    },
+    "actual_D_verify": {
+      "D_all_selected_ordered_renderer_material_edges_exact": true,
+      "D_all_texture_top_semantics_exact": true,
+      "D_exact_shader_marker_delta": {
+        "material_documents": 5,
+        "other_slots": 0,
+        "prefab_slots": 0,
+        "renderer_objects": 1187,
+        "renderer_slots": 1187,
+        "scene_slots": 1187
+      },
+      "D_five_original_material_shader_links_exact": true,
+      "D_full_asset_and_fanout_rollback_exact": true,
+      "D_same_shader_material_slot_closure_counts": {
+        "all_saved_slot_links_and_uv_typed": 5
+      },
+      "D_selected_graph_counts": {
+        "source_export_active_graph_exact": 5
+      },
+      "D_selected_multi_material_graphs": 1,
+      "D_source_top_pixel_observations": {
+        "RAW_MATCH": 6,
+        "SOURCE_DECLARED_UNPACK_MATCH": 6
+      },
+      "XAPK": false,
+      "android_device": false,
+      "guard_relaxed": false,
+      "new_batch_renderer_draw_verified": false,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_installed_in_production": false,
+      "phase": "complete",
+      "production": false,
+      "same_run_distinct_android_bundle_admission_verified": true,
+      "status": "OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA"
+    },
+    "artifacts": [
+      {
+        "id": 15794496656,
+        "size": 9844,
+        "digest": "sha256:d0d62c33f6000427b9a5bd61f685d1d95f07472462549e84406ffef74f547043",
+        "name": "white-mesh-wm01-active-scene-five-materials-safe",
+        "upload_log_digest_matches": true,
+        "zip_bytes_checked": false
+      }
+    ],
+    "oracle_tolerance_per_channel": "3/255 (sRGB conversion for RGB when applicable)",
+    "source_oracle_path": "tools/gt_top_engine_mip_import/audit.py",
+    "raw_private_samples_recomputed": false
+  },
+  "gt": {
+    "run": 47244581867,
+    "job": 144744422545,
+    "commit": "bf60ab4e4fc6187daa66f917ad53f3d220ad6a4b",
+    "conclusion": "success",
+    "actual_editor_summary": {
+      "XAPK": false,
+      "baselineExportNull": 5,
+      "baselineSourceNull": 5,
+      "declared_managed_field_type_verified": false,
+      "device": false,
+      "dispatch_executed": false,
+      "entries": 10,
+      "excluded_conflict_key_joins": 1,
+      "exportKeyLoads": 5,
+      "fresh_editor_cleanup_counts": [
+        7,
+        7,
+        7,
+        5,
+        5
+      ],
+      "full_dependency_closure": false,
+      "full_export_dirs": 669,
+      "full_export_editor_import_verified": false,
+      "full_export_files": 41177,
+      "full_export_unchanged": true,
+      "guidMatches": 7,
+      "hasKernel": 10,
+      "importedObjects": 7,
+      "importerMatches": 7,
+      "indexExact": 10,
+      "isolated_editor_resource_resolution_verified": true,
+      "joinedObjects": 5,
+      "localFileIdMatches": 7,
+      "metaByteMatches": 7,
+      "multiExact": 6,
+      "objects": 7,
+      "originalNameMatches": 7,
+      "original_game_resource_resolution_verified": false,
+      "original_resource_bindings_verified": false,
+      "original_resource_key_joins": 5,
+      "original_runtime_indices_verified": false,
+      "path_only_objects": 2,
+      "private_inputs_unchanged": true,
+      "production": false,
+      "projected_index_exact": true,
+      "sameImportedObject": 5,
+      "singletonExact": 4,
+      "sourceKeyLoads": 5,
+      "sourceUnchanged": 7,
+      "source_rehash_verified": true,
+      "status": "PASS_FULL_NONFFT_PROJECTED_RESOURCE_EDITOR_ABA",
+      "unity": true,
+      "workgroupExact": 10,
+      "workgroupReturned": 10
+    },
+    "artifacts": [
+      {
+        "id": 15793637224,
+        "size": 676,
+        "digest": "sha256:21ddd244ee3ef98caa12427a45ec58e0be6a009ce82d5624d17415e5d23dd3c1",
+        "name": "gt-full-nonfft-projected-resource-editor-aggregate",
+        "upload_log_digest_matches": true,
+        "zip_bytes_checked": false
+      }
+    ]
+  },
+  "emulator": {
+    "run": 47242253341,
+    "conclusion": "cancelled",
+    "translated_arm64_job": 144735790908,
+    "translated_arm64_conclusion": "success",
+    "x86_64_job": 144735791197,
+    "x86_64_conclusion": "cancelled",
+    "previous_two_pass_success": 47240506778,
+    "smoke_success": 47242253379
+  },
+  "pending": {
+    "wm01_single_material_draw": 47245455498,
+    "commit": "af4249a4340530e24cad1269f27e3642bb70cb10",
+    "status": "in_progress_at_observation"
+  },
+  "game": false,
+  "admission": false
+}
