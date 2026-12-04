@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "run": 47305585994,
+  "job": 144947627063,
+  "head": "e8521a5842921b67cfb778f6b209293de767dd33",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15828329084,
+    "bytes": 15695,
+    "digest": "sha256:1d1f357ca4a54a07dcda993d9030690585ba07ccffb71f72b091f104f22f57b9"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "stage": {
+    "status": "PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE",
+    "phase": "complete",
+    "single_material_meshes": 4,
+    "source_export_geometry_fields_exact": 40,
+    "ordered_material_edges_exact": 4,
+    "source_and_export_unchanged": true,
+    "runtime_single_stream_eligible": 2,
+    "runtime_single_stream_deferred": 2,
+    "layout_observations": [
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 0,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 0,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": true,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 0,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 1,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": true,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 1,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 2,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": "mesh_channel_layout",
+        "runtime_single_stream_eligible": false,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      },
+      {
+        "active_channel_count": 4,
+        "active_stream_count": 1,
+        "channel_count": 14,
+        "dimensions_outside_one_to_four": 1,
+        "formats_outside_known_widths": 0,
+        "material_ordinal": 4,
+        "nonzero_stream_channels": 0,
+        "position_channel_active": true,
+        "runtime_layout_limit": "mesh_channel_layout",
+        "runtime_single_stream_eligible": false,
+        "serialized_descriptor_exact": true,
+        "single_stream_extent_violations": 0,
+        "source_export_exact": true,
+        "vertex_extent_divisible": true
+      }
+    ]
+  },
+  "D_status": "OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA",
+  "native_transfer_status": "OBSERVED_WM01_D_NATIVE_TRANSFER_ABA",
+  "pack": {
+    "status": "OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE",
+    "material_rows_exact": 5,
+    "compressed_mip_levels": 134,
+    "native_slots_exact": 29,
+    "null_slots_exact": 16,
+    "container_exact_address_matches": 19
+  },
+  "mesh": {
+    "XAPK": false,
+    "container_entries": 4,
+    "container_exact_address_matches": 4,
+    "container_expected_addresses": 4,
+    "container_external_or_null": 0,
+    "container_local_classes": {
+      "Mesh": 4
+    },
+    "failure_reason": "mesh_bundle_geometry_drift",
+    "failure_type": "ValueError",
+    "mesh_observations": [
+      {
+        "geometry_exact": true,
+        "index_bytes": 1584,
+        "material_ordinal": 0,
+        "mesh_readable": false,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": false,
+        "vertex_bytes": 7776
+      },
+      {
+        "geometry_exact": true,
+        "index_bytes": 3096,
+        "material_ordinal": 1,
+        "mesh_readable": false,
+        "runtime_layout_limit": null,
+        "runtime_single_stream_eligible": false,
+        "vertex_bytes": 14208
+      }
+    ],
+    "original_game_runtime_verified": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "phase": "mesh_bundle_geometry",
+    "status": "INCONCLUSIVE"
+  },
+  "limits": {
+    "exact_dimension_encoding_cause_observed": false,
+    "all_four_serialized_geometry_exact": false,
+    "mesh_runtime_verified": false,
+    "game_runtime_verified": false,
+    "XAPK": false
+  }
+}

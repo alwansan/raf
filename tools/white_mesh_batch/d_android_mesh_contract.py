@@ -83,6 +83,7 @@ def layout_diagnosis(g):
     return dict(channel_count=len(cs),active_channel_count=len(active),active_stream_count=len(streams),
         nonzero_stream_channels=sum(c[0]!=0 for c in active),dimensions_outside_one_to_four=bad_dimension,
         formats_outside_known_widths=bad_format,single_stream_extent_violations=bad_extent,
+        dimension_high_nibble_nonzero=sum(c[3]>=16 for c in active),dimension_low_nibble_in_one_to_four=sum(c[3]>=16 and 1<=c[3]%16<=4 for c in active),
         vertex_extent_divisible=vb%n==0,position_channel_active=bool(cs[0][3]))
 
 def staged_mesh_rows(stage):

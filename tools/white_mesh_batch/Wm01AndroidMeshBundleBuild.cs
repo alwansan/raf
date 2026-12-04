@@ -3,6 +3,7 @@
 #if UNITY_EDITOR
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using UnityEditor;
@@ -21,11 +22,13 @@ public static class Wm01AndroidMeshBundleBuild {
         public string run_id,D_report_sha,candidate_sha;
         public Item[] rows;
     }
+    [Serializable] public sealed class ImportObservation {public int material_ordinal,vertex_streams;public bool readable;}
     [Serializable] public sealed class Receipt {
         public string status="INCONCLUSIVE",phase="entry",run_id,unity_version,input_sha256,bundle_sha256,failure_category;
         public int imported_meshes,addresses,manifest_bundles,external_bundle_dependencies;
         public long bundle_bytes;
         public bool android_vulkan,original_mesh_files_exact;
+        public List<ImportObservation> import_observations=new List<ImportObservation>();
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 mesh bundle gate");}
     static string Sha(string file){
@@ -72,6 +75,7 @@ public static class Wm01AndroidMeshBundleBuild {
                 var b=x.mesh;var mesh=AssetDatabase.LoadMainAssetAtPath(b.asset_path) as Mesh;
                 Need(mesh!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(mesh,out string guid,out long id)&&guid==b.guid&&id==b.file_id);
                 Exact(root,priv,b,true);r.imported_meshes++;
+                r.import_observations.Add(new ImportObservation{material_ordinal=x.material_ordinal,vertex_streams=mesh.vertexBufferCount,readable=mesh.isReadable});
             }
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});

@@ -50,7 +50,19 @@ def geometry_comparison(expected,observed):
     flags={k:strict_equal(expected[k],observed[k]) for k in SERIALIZED_FIELDS}
     for key in ("channels","submesh_ranges"):
         need(type(expected[key]) is list and type(observed[key]) is list and len(expected[key])<=32 and len(observed[key])<=32,"mesh_bundle_descriptor_schema")
+    a,b=expected["channels"],observed["channels"]
+    # Discriminator only: the low-nibble hypothesis earns no admission.
+    # Preserve the exact original byte and do not infer Unity flag semantics.
+    low_only=0;other=0
+    for x,y in zip(a,b):
+        if strict_equal(x,y):continue
+        if (type(x) is list and type(y) is list and len(x)==len(y)==4
+            and all(type(k) is int and 0<=k<=255 for k in x+y) and x[:3]==y[:3]
+            and x[3]>=16 and 1<=x[3]%16<=4 and y[3]==x[3]%16):low_only+=1
+        else:other+=1
     return dict(fields_exact=flags,all_fields_exact=all(flags.values()),
+        low_nibble_only_changed_channel_rows=low_only,other_changed_channel_rows=other,
+        low_nibble_only_hypothesis=(len(a)==len(b) and low_only>0 and other==0 and all(v for k,v in flags.items() if k!="channels")),
         channel_rows_different=abs(len(expected["channels"])-len(observed["channels"]))+sum(not strict_equal(x,y) for x,y in zip(expected["channels"],observed["channels"])),
         submesh_rows_different=abs(len(expected["submesh_ranges"])-len(observed["submesh_ranges"]))+sum(not strict_equal(x,y) for x,y in zip(expected["submesh_ranges"],observed["submesh_ranges"])))
 def compare_serialized(expected,tree,read_stream):
@@ -93,3 +105,24 @@ def previous_mesh_stage_failure_gate():
         and r["D_graph"]["distinct_mesh_geometry_exact"]==5 and r["D_graph"]["mesh_geometry"]=={"mesh_geometry_exact":5}
         and r["mesh_stage"]=={"status":"INCONCLUSIVE","phase":"mesh_stage_descriptor","failure_reason":"mesh_channel_layout","failure_type":"ValueError","completed_meshes":2,"material_ordinal":2}
         and r["secondary_verify"]["failure_reason"]=="trace_extent" and all(v is False for v in r["limits"].values()),"mesh_previous_stage_failure")
+
+def actual_mesh_drift_receipt_gate(r):
+    s=r["stage"];m=r["mesh"];p=r["pack"]
+    need(r["run"]==47305585994 and r["job"]==144947627063 and r["head"]=="e8521a5842921b67cfb778f6b209293de767dd33" and r["conclusion"]=="failure" and r["artifact"]["id"]==15828329084
+        and s["status"]=="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE" and s["single_material_meshes"]==4 and s["source_export_geometry_fields_exact"]==40 and s["ordered_material_edges_exact"]==4 and s["source_and_export_unchanged"] is True
+        and s["runtime_single_stream_eligible"]==s["runtime_single_stream_deferred"]==2
+        and [(x["material_ordinal"],x["active_stream_count"],x["dimensions_outside_one_to_four"]) for x in s["layout_observations"]]==[(0,1,0),(1,1,0),(2,1,1),(4,1,1)]
+        and m["status"]=="INCONCLUSIVE" and m["failure_reason"]=="mesh_bundle_geometry_drift" and m["container_exact_address_matches"]==4 and m["container_local_classes"]=={"Mesh":4}
+        and [(x["material_ordinal"],x["geometry_exact"],x["mesh_readable"]) for x in m["mesh_observations"]]==[(0,True,False),(1,True,False)]
+        and p["status"]=="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE" and p["material_rows_exact"]==5 and p["compressed_mip_levels"]==134 and p["native_slots_exact"]==29 and p["null_slots_exact"]==16
+        and r["native_transfer_status"]=="OBSERVED_WM01_D_NATIVE_TRANSFER_ABA" and all(v is False for v in r["limits"].values()),"mesh_actual_drift_history")
+def authored_meshdata_receipt_gate(r):
+    o=r["observation"];b=r["build"];g=r["guest"]
+    need(r["run"]==47308817207 and r["job"]==144958590446 and r["head"]=="41d75a3a9b3d93d415217456a30ce2401d35cb4c" and r["conclusion"]=="success" and r["artifact"]["id"]==15827358799 and r["authored_controls"]==14
+        and o["status"]=="OBSERVED_AUTHORED_INTERNAL_TRANSPORT" and o["guest_api"]==30 and o["guest_abi"]=="x86_64" and o["actual_backend"]=="Vulkan" and o["device_family"]=="lavapipe"
+        and o["mesh_cases_exact"]==2 and o["mesh_streams_exact"]==4 and o["mesh_vertex_bytes_exact"]==140 and o["mesh_index_bytes_exact"]==18 and o["payload_bytes"]==5500000 and o["distinct_payload_byte_values"]==256
+        and all(o[k] is True for k in ("authored_mesh_data_exact","bundle_guest_bytes_exact","input_guest_bytes_exact","unity_final_hashes_exact")) and all(o[k] is False for k in ("original_assets_loaded","serialized_to_runtime_verified","mesh_draw_verified","game_runtime","physical_phone","XAPK","gpu_readback_verified"))
+        and b["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and b["child_exit"]==0 and b["compiler_error_codes"]==[] and b["build"]["apk_sha256"]==g["apk_sha256"] and g["transport_mode"]=="control" and g["exit"]==0 and g["actual_runtime_receipt_pulled"] is True and "authored_mesh_calibration_complete" in g["markers"],"mesh_authored_runtime_history")
+def latest_mesh_history():
+    for name,gate in (("actual-47305585994.json",actual_mesh_drift_receipt_gate),("actual-47308817207.json",authored_meshdata_receipt_gate)):
+        gate(json.loads((Path("clients/WHITE_MESH")/name).read_text()))

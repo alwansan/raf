@@ -1,5 +1,5 @@
 import unittest,copy,hashlib
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe,exact,exact_serialized,compare_serialized,geometry_comparison,observe_geometry,layout_history,layout_receipt_gate,original_runtime_history,original_runtime_receipt_gate,previous_mesh_stage_failure_gate,latest_mesh_history
 from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor,descriptor,layout_diagnosis
 from pathlib import Path
 import json
@@ -81,3 +81,17 @@ class MeshBundle(unittest.TestCase):
         t=tree();g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
         q=copy.deepcopy(s);q["channels"][0][0]=False
         self.assertFalse(geometry_comparison(s,q)["fields_exact"]["channels"])
+
+    def test_low_nibble_only_is_discriminator_not_admission(self):
+        t=tree();t["m_VertexData"]["m_Channels"][1]["dimension"]=18
+        g=observe_geometry(t,unused);s=serialized_descriptor(g,g,[("o",1)],[("o",1)],0)
+        self.assertEqual(layout_diagnosis(s)["dimension_low_nibble_in_one_to_four"],1)
+        t["m_VertexData"]["m_Channels"][1]["dimension"]=2
+        _,r=compare_serialized(s,t,unused)
+        self.assertTrue(r["low_nibble_only_hypothesis"]);self.assertFalse(r["all_fields_exact"])
+        self.assertEqual(r["low_nibble_only_changed_channel_rows"],1)
+        with self.assertRaisesRegex(ValueError,"mesh_bundle_geometry_drift"):exact_serialized(s,t,unused)
+        t["m_VertexData"]["m_DataSize"][0]=9
+        _,r=compare_serialized(s,t,unused);self.assertFalse(r["low_nibble_only_hypothesis"])
+    def test_latest_actual_mesh_histories(self):
+        latest_mesh_history()

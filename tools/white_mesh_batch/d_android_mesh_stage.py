@@ -8,12 +8,12 @@ from pathlib import Path
 from tools.white_mesh_batch import active_scene_five_materials as d
 from tools.white_mesh_batch import d_single_draw as prior
 from tools.white_mesh_batch.d_android_mesh_contract import select_cases,descriptor,serialized_descriptor,layout_diagnosis,RUNTIME_LAYOUT_LIMITS
-from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import layout_history,original_runtime_history,latest_mesh_history
 old,probe,graph,bundle,need=d.old,d.probe,d.graph,d.bundle,d.need
 PRE="PREPARED_WM01_ANDROID_SINGLE_MESH_STAGE"
-SAFE={"mesh_serialized_channel_shape","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
+SAFE={"mesh_actual_drift_history","mesh_authored_runtime_history","mesh_serialized_channel_shape","mesh_original_runtime_history","mesh_bundle_layout_history","mesh_case_population","mesh_case_identity","mesh_source_identity","mesh_descriptor_drift","mesh_buffer_extent","mesh_channel_layout","mesh_channel_overlap","mesh_single_material_scope","mesh_stage_commitment","mesh_stage_export_join","mesh_stage_geometry","mesh_stage_inventory","mesh_stage_population"}|prior.SAFE
 def stage(a,out):
-    layout_history();original_runtime_history()
+    layout_history();original_runtime_history();latest_mesh_history()
     out["phase"]="mesh_stage_commitment"
     plan=old.load(a.plan_private/"d-plan.json");cfg=old.load(a.native_private/"input.json")
     receipt=old.load(a.D_receipt);commit=old.load(a.bundle_private/"wm01-D-stage.json")
@@ -71,7 +71,10 @@ def stage(a,out):
         path=ix[xk[0]][0]
         need(path.suffix==".asset","mesh_stage_export_join")
         out["phase"]="mesh_stage_geometry"
-        geo=d.geo.source_geometry(src.obj(c["mesh"],"Mesh").read_typetree(),a.original/"Raft_Data",src.records,set())
+        source_tree=src.obj(c["mesh"],"Mesh").read_typetree()
+        geo=d.geo.source_geometry(source_tree,a.original/"Raft_Data",src.records,set())
+        source_readable=source_tree.get("m_IsReadable") is True
+        export_readable=docs[xk][1].get("m_IsReadable") in (True,1)
         exported=d.geo.export_geometry(path,xk[1]);diff,_=d.geo.compare_geometry(geo,exported)
         need(not diff and len(geo)==10,"mesh_stage_geometry")
         actual_edges=[graph.actual_key(p,rk[0]) for p in rd["m_Materials"]]
@@ -85,12 +88,12 @@ def stage(a,out):
             if str(e) not in RUNTIME_LAYOUT_LIMITS:raise
             limit=str(e)
         observations.append(dict(material_ordinal=i,source_export_exact=True,serialized_descriptor_exact=True,
-            runtime_single_stream_eligible=spec is not None,runtime_layout_limit=limit,**layout_diagnosis(serialized)))
+            runtime_single_stream_eligible=spec is not None,runtime_layout_limit=limit,source_readable=source_readable,export_readable=export_readable,**layout_diagnosis(serialized)))
         # Source mesh is copied verbatim, with its exact meta and fileID.
         # Renderer/world context remains private; this is not scene recreation.
         label=f"mesh{i}"
         mesh=prior.draw.private_blob(a.private,path,f"Assets/WM01Mesh/{label}.asset",xk[0],xk[1],label,64*1024**2)
-        rows.append(dict(material_ordinal=i,mesh=mesh,serialized_descriptor=serialized,descriptor=spec,runtime_layout_limit=limit))
+        rows.append(dict(material_ordinal=i,mesh=mesh,serialized_descriptor=serialized,descriptor=spec,runtime_layout_limit=limit,source_readable=source_readable,export_readable=export_readable))
     need(len(rows)==4 and len({x["mesh"]["guid"] for x in rows})==4,"mesh_stage_population")
     need(d.batch.inventory.inventory(a.project)==before and d.large.stage_inventory(a,src)==inv,"mesh_stage_inventory")
     (a.private/"meshes.json").write_bytes(bundle.packed(dict(run_id=a.run_id,D_report_sha=commit["report_sha"],candidate_sha=commit["shader_sha"],rows=rows)))
