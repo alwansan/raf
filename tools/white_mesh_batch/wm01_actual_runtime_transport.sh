@@ -155,6 +155,19 @@ PY
 done
 test -f "$priv/receipt.json"
 phase=receipt_observed
+if [[ "$mode" == control ]] && python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("authored_loaded_mesh_draw") is True else 1)' "$priv/input.json";then
+  phase=authored_raster_pull
+  test ! -e "$priv/authored-raster.rgba"
+  # Bound output before reading any bytes; fixed private path, no guest-controlled filename.
+  if timeout 20 adb exec-out run-as "$pkg" cat "$remote/authored-raster.rgba" 2>/dev/null | head -c 81921 >"$priv/authored-raster.tmp";then
+    test "$(wc -c <"$priv/authored-raster.tmp")" = 81920
+    mv "$priv/authored-raster.tmp" "$priv/authored-raster.rgba"
+  else
+    rm -f "$priv/authored-raster.tmp"
+    exit 2
+  fi
+  phase=receipt_observed
+fi
 python3 - "$priv" "$apk_sha" "$run" "$mode" <<'PY'
 import json,sys,hashlib
 from pathlib import Path

@@ -2,6 +2,7 @@
 // Never calls UploadMeshData, changes buffer targets, repacks or clones a mesh.
 using System;
 using System.Linq;
+using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,7 +19,7 @@ public sealed partial class Wm01AndroidNativeRuntime {
    public List<AuthoredDrawFrame> frames=new List<AuthoredDrawFrame>();
  }
  static string PixelHex(Color32 c){return c.r.ToString("x2")+c.g.ToString("x2")+c.b.ToString("x2")+c.a.ToString("x2");}
- static AuthoredDrawFrame CaptureAuthoredFrame(Camera cam,RenderTexture target,Texture2D cpu,string label){
+ static AuthoredDrawFrame CaptureAuthoredFrame(Camera cam,RenderTexture target,Texture2D cpu,string label,List<byte[]> captures){
    cam.Render();var previous=RenderTexture.active;
    try{
      RenderTexture.active=target;cpu.ReadPixels(new Rect(0,0,64,64),0,0,false);cpu.Apply(false,false);
@@ -35,13 +36,13 @@ public sealed partial class Wm01AndroidNativeRuntime {
        else if(c.r==0&&c.g==255&&c.b==255)q.cyan++;
        else q.other++;
      }
-     q.sha256=Hash(raw);
+     q.sha256=Hash(raw);captures.Add(raw);
      q.samples=new[]{PixelHex(pixels[8*64+16]),PixelHex(pixels[24*64+16]),PixelHex(pixels[24*64+48]),PixelHex(pixels[40*64+16]),PixelHex(pixels[40*64+48]),PixelHex(pixels[56*64+48])};
      return q;
    }finally{RenderTexture.active=previous;}
  }
- static AuthoredDrawReceipt DrawAuthoredLoadedMeshes(Mesh a,Mesh b){
-   var q=new AuthoredDrawReceipt{width=64,height=64};
+ static AuthoredDrawReceipt DrawAuthoredLoadedMeshes(Mesh a,Mesh b,string privateRoot){
+   var q=new AuthoredDrawReceipt{width=64,height=64};var captures=new List<byte[]>();
    GameObject root=null,cameraObject=null;Material mat=null;RenderTexture target=null;Texture2D cpu=null;Camera cam=null;MeshFilter filter=null;MeshRenderer renderer=null;
    try{
      q.phase="setup";
@@ -64,16 +65,16 @@ public sealed partial class Wm01AndroidNativeRuntime {
      cpu=new Texture2D(64,64,TextureFormat.RGBA32,false,true);
      q.phase="capture";
      filter.sharedMesh=a;renderer.enabled=false;
-     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"empty0"));
+     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"empty0",captures));
      renderer.enabled=true;Need(filter.sharedMesh==a&&renderer.sharedMaterial==mat);
-     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"A"));
+     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"A",captures));
      filter.sharedMesh=b;Need(filter.sharedMesh==b&&renderer.sharedMaterial==mat&&!b.isReadable);
-     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"B"));
+     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"B",captures));
      filter.sharedMesh=a;Need(filter.sharedMesh==a&&renderer.sharedMaterial==mat&&a.isReadable);
-     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"A2"));
+     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"A2",captures));
      q.bindings_exact=true;
      renderer.enabled=false;
-     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"empty1"));
+     q.frames.Add(CaptureAuthoredFrame(cam,target,cpu,"empty1",captures));
      Need(filter.sharedMesh==a&&renderer.sharedMaterial==mat&&!renderer.enabled);
      q.restored=true;q.phase="release";
    }catch(Exception e){q.failure_category=e.GetType().Name;}
@@ -89,7 +90,12 @@ public sealed partial class Wm01AndroidNativeRuntime {
      }catch(Exception e){if(String.IsNullOrEmpty(q.failure_category))q.failure_category=e.GetType().Name;}
    }
    if(q.frames.Count==5&&q.bindings_exact&&q.restored&&q.targets_released&&String.IsNullOrEmpty(q.failure_category)){
-     q.status="OBSERVED_AUTHORED_LOADED_MESH_DRAW_ATTEMPTS";q.phase="complete";
+     try{
+       var raw=captures.SelectMany(x=>x).ToArray();Need(raw.Length==5*64*64*4);
+       var path=Path.Combine(privateRoot,"authored-raster.rgba");Need(!File.Exists(path)&&!File.Exists(path+".tmp"));
+       File.WriteAllBytes(path+".tmp",raw);File.Move(path+".tmp",path);
+       q.status="OBSERVED_AUTHORED_LOADED_MESH_DRAW_ATTEMPTS";q.phase="complete";
+     }catch(Exception e){q.failure_category=e.GetType().Name;}
    }
    return q;
  }

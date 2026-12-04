@@ -35,7 +35,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
  partial void RunMeshProbe(string root,Input c,Receipt r,Material[] materials);
  partial void RunAuthoredMeshCalibration(Receipt r);
  partial void RunAuthoredGpuMesh(Receipt r);
- partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe);
+ partial void RunAuthoredLoadedMesh(Receipt r,string expectedSha,bool drawProbe,string privateRoot);
  static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 runtime gate");}
  static string Hash(byte[] data){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(data)).Replace("-","").ToLowerInvariant();}
  static string HashFile(string p){using(var h=SHA256.Create())using(var f=File.OpenRead(p))return BitConverter.ToString(h.ComputeHash(f)).Replace("-","").ToLowerInvariant();}
@@ -214,7 +214,7 @@ public sealed partial class Wm01AndroidNativeRuntime : MonoBehaviour {
        r.transport_control=true;r.transport_bytes=c.transport_bytes;
        if(c.authored_mesh_calibration){r.phase="authored_mesh_calibration";Mark("authored_mesh_calibration");RunAuthoredMeshCalibration(r);Need(!String.IsNullOrEmpty(r.authored_mesh_receipt_json));}
        if(c.authored_gpu_mesh){r.phase="authored_gpu_mesh";Mark("authored_gpu_mesh");RunAuthoredGpuMesh(r);Need(!String.IsNullOrEmpty(r.authored_gpu_mesh_json));}
-       if(!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)){r.phase="authored_loaded_mesh";Mark("authored_loaded_mesh");RunAuthoredLoadedMesh(r,c.authored_loaded_mesh_sha256,c.authored_loaded_mesh_draw);Need(!String.IsNullOrEmpty(r.authored_loaded_mesh_json));}
+       if(!String.IsNullOrEmpty(c.authored_loaded_mesh_sha256)){r.phase="authored_loaded_mesh";Mark("authored_loaded_mesh");RunAuthoredLoadedMesh(r,c.authored_loaded_mesh_sha256,c.authored_loaded_mesh_draw,root);Need(!String.IsNullOrEmpty(r.authored_loaded_mesh_json));}
        r.status="OBSERVED_TRANSPORT_ONLY";r.phase="complete";Mark("runtime_transport_control_exact");
      }else{
      Need(c.transport_bytes==0);

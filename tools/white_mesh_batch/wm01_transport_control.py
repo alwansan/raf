@@ -72,13 +72,17 @@ def gpu_mesh_observation(r,loaded_sha=None):
         unreadable_gpu_mesh_readback_exact=rows[1]["readback_exact"],gpu_mesh_handles_released=all(x["handles_released"] for x in rows),
         gpu_mesh_control_complete=all(x["all_exact"] for x in rows),original_bundle_gpu_mesh_verified=False,mesh_draw_verified=False)
 
-def expected_draw_frame(label):
+def expected_draw_bytes(label):
     empty=label in ("empty0","empty1")
     raw=bytearray()
     for y in range(64):
         for x in range(64):
             c=(0,0,0,255) if empty or not 16<=y<48 else (255 if x<32 else 0,0 if x<32 else 255,255 if y>=32 else 0,255)
             raw.extend(c)
+    return bytes(raw)
+def expected_draw_frame(label):
+    empty=label in ("empty0","empty1")
+    raw=expected_draw_bytes(label)
     return dict(label=label,sha256=sha(raw),pixels=4096,black=4096 if empty else 2048,
         red=0 if empty else 512,green=0 if empty else 512,magenta=0 if empty else 512,cyan=0 if empty else 512,other=0,
         samples=[raw[4*(y*64+x):4*(y*64+x)+4].hex() for x,y in ((16,8),(16,24),(48,24),(16,40),(48,40),(48,56))])
@@ -98,6 +102,15 @@ def authored_draw_observation(r):
     return dict(authored_loaded_draw_exact=complete and len(safe)==5 and all(x["all_exact"] for x in safe),authored_draw_rows=safe,
         authored_draw_receipt_complete=complete,authored_draw_failure_category=gpu_failure(q.get("failure_category")),original_renderer_draw_verified=False,game_runtime=False)
 
+def authored_draw_file_observation(path):
+    labels=("empty0","A","B","A2","empty1")
+    extent=64*64*4
+    exact=False;count=0
+    if path.is_file() and not path.is_symlink() and path.stat().st_size==5*extent:
+        with path.open("rb") as fp:
+            count=sum(fp.read(extent)==expected_draw_bytes(k) for k in labels)
+            exact=count==5 and not fp.read(1)
+    return dict(authored_raster_private_bytes_exact=exact,authored_raster_frames_exact=count,authored_raster_payload_exported=False)
 def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe=False):
     raw,data=fixture(run,mesh_calibration,gpu_mesh,loaded_sha,draw_probe)
     assert (p/"bundle").read_bytes()==raw and (p/"input.json").read_bytes()==data
@@ -113,7 +126,9 @@ def check(p,run,mesh_calibration=False,gpu_mesh=False,loaded_sha=None,draw_probe
     else:assert not r.get("authored_gpu_mesh_json")
     if loaded_sha:observed.update(gpu_mesh_observation(r,loaded_sha))
     else:assert not r.get("authored_loaded_mesh_json")
-    if draw_probe:observed.update(authored_draw_observation(r))
+    if draw_probe:
+        observed.update(authored_draw_observation(r))
+        observed.update(authored_draw_file_observation(p/"authored-raster.rgba"))
     return observed
 def main():
     a=argparse.ArgumentParser();a.add_argument("mode",choices=("stage","verify"));a.add_argument("private",type=Path);a.add_argument("run");a.add_argument("--mesh-calibration",action="store_true");a.add_argument("--gpu-mesh",action="store_true");a.add_argument("--loaded-mesh-bundle",type=Path);a.add_argument("--draw-probe",action="store_true");a=a.parse_args()
@@ -131,5 +146,5 @@ def main():
         print("WM01_AUTHORED_INTERNAL_TRANSPORT "+json.dumps(out,sort_keys=True))
         if a.gpu_mesh and not out["gpu_mesh_control_complete"]:raise SystemExit(2)
         if loaded_sha and not out["authored_loaded_bundle_gpu_mesh_exact"]:raise SystemExit(2)
-        if a.draw_probe and not out["authored_loaded_draw_exact"]:raise SystemExit(2)
+        if a.draw_probe and not (out["authored_loaded_draw_exact"] and out["authored_raster_private_bytes_exact"]):raise SystemExit(2)
 if __name__=="__main__":main()

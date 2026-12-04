@@ -1,5 +1,5 @@
 import copy,json,unittest,struct,hashlib
-from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture,gpu_mesh_observation,expected_draw_frame,authored_draw_observation
+from tools.white_mesh_batch.wm01_transport_control import check_mesh,mesh_rows,fixture,gpu_mesh_observation,expected_draw_frame,authored_draw_observation,expected_draw_bytes,authored_draw_file_observation
 class MeshCalibration(unittest.TestCase):
     def test_exact(self):
         r=dict(authored_mesh_receipt_json=json.dumps(dict(status="OBSERVED_AUTHORED_MESH_DATA",phase="complete",rows=mesh_rows())))
@@ -50,3 +50,18 @@ class MeshCalibration(unittest.TestCase):
         self.assertNotIn("a"*64,str(verify()))
         q["frames"][2]=expected_draw_frame("B");q["restored"]=False
         self.assertFalse(verify()["authored_loaded_draw_exact"])
+
+    def test_actual_private_raster_payload_oracle(self):
+        from pathlib import Path
+        import tempfile
+        raw=b"".join(expected_draw_bytes(k) for k in ("empty0","A","B","A2","empty1"))
+        self.assertEqual(len(raw),81920)
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"authored-raster.rgba";p.write_bytes(raw)
+            self.assertTrue(authored_draw_file_observation(p)["authored_raster_private_bytes_exact"])
+            p.write_bytes(raw[:16384]+b"\xff"+raw[16385:])
+            o=authored_draw_file_observation(p)
+            self.assertFalse(o["authored_raster_private_bytes_exact"])
+            self.assertEqual(o["authored_raster_frames_exact"],4)
+            p.write_bytes(raw[:-1])
+            self.assertFalse(authored_draw_file_observation(p)["authored_raster_private_bytes_exact"])
