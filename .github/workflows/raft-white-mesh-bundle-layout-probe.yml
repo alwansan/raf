@@ -1,4 +1,4 @@
-name: WHITE MESH authored mesh dimension flag and CPU readability discriminator
+name: WHITE MESH authored mesh flag and readability discriminator with bounded compiler receipt
 on:
   push:
     branches: [experiment/white-mesh-batch]

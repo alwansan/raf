@@ -56,25 +56,27 @@ public static class Wm01BundleLayoutProbe {
  static string ReplaceOne(string source,string pattern,string value){
    var rx=new Regex(pattern,RegexOptions.Multiline);
    Need(rx.Matches(source).Count==1);
-   return rx.Replace(source,value,1);
+   return rx.Replace(source,m=>m.Groups[1].Value+value+m.Groups[2].Value,1);
  }
  static string[] AuthorFlagFixtures(Row r){
    // Authored triangle is the unmodified readable control. Only edit copies of
    // its authored YAML, never game assets. 0x12 is a hypothesis, not a claim
    // about the original serialized channel values.
    string text=File.ReadAllText("Assets/AuthoredMesh.asset");
-   Need(text.StartsWith("%YAML")&&Regex.Matches(text,@"(?m)^\s+dimension: 2\r?$").Count==1&&
+   Need(text.StartsWith("%YAML")&&Regex.Matches(text,@"(?m)^[ \t]+dimension: 2\r?$").Count==1&&
         Regex.Matches(text,@"(?m)^  m_IsReadable: 1\r?$").Count==1);
+   r.phase="flag_stage";
    var paths=new[]{"Assets/AuthoredFlagOnly.asset","Assets/AuthoredUnreadableOnly.asset","Assets/AuthoredFlagUnreadable.asset"};
    var hashes=new string[paths.Length];
    for(int i=0;i<paths.Length;i++){
      bool flag=i!=1,readable=i==0;string s=text;
-     if(flag)s=ReplaceOne(s,@"(?m)^(\s+dimension: )2(\r?)$","\118\2");
-     if(!readable)s=ReplaceOne(s,@"(?m)^(  m_IsReadable: )1(\r?)$","\10\2");
+     if(flag)s=ReplaceOne(s,@"(?m)^([ \t]+dimension: )2(\r?)$","18");
+     if(!readable)s=ReplaceOne(s,@"(?m)^(  m_IsReadable: )1(\r?)$","0");
      Need(s!=text&&!File.Exists(paths[i]));
      File.WriteAllText(paths[i],s);hashes[i]=HashFile(paths[i]);
    }
-   AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+   r.phase="flag_import_refresh";AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+   r.phase="flag_import_observe";
    for(int i=0;i<paths.Length;i++){
      var m=AssetDatabase.LoadAssetAtPath<Mesh>(paths[i]);Need(m!=null);
      r.flag_rows.Add(new FlagRow{ordinal=i,input_dimension_high=i!=1,input_readable=i==0,editor_readable=m.isReadable,

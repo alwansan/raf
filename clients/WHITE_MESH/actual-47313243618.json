@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "run": 47313243618,
+  "job": 144973675613,
+  "head": "244b9edb1b45d955862222df573caa0aaa472d31",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15829689442,
+    "bytes": 294,
+    "digest": "sha256:eaae970eb52d82914a064b7d457f65807c285fef254c1fc11591360c73f51560"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP not independently opened",
+  "authored_controls": 17,
+  "unity_action_exit": 1,
+  "observation": {
+    "status": "INCONCLUSIVE",
+    "failure_type": "FileNotFoundError",
+    "game_runtime": false,
+    "source_assets_authored": true
+  },
+  "source_audit": {
+    "invalid_csharp_replacement_escape": true,
+    "exact_compiler_diagnostic_observed": false,
+    "original_flag_or_readability_result": false
+  }
+}

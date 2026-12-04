@@ -1,7 +1,7 @@
 """Compare pinned UnityPy convenience reader and actual serialized-file tables
 on one newly built, source-free Android bundle. No private source asset input.
 """
-import argparse,hashlib,json,struct
+import argparse,hashlib,json,struct,re
 from collections import Counter
 from pathlib import Path
 import UnityPy
@@ -146,10 +146,38 @@ def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=
     out["module_mode"]=module_mode
     out["manifest_preserved"]=module_mode is not None
     return out
+def failure_observation(project,private,run,error):
+    from tools.white_mesh_batch.wm01_runtime_preflight_diagnostics import classify,readlog
+    logs=[readlog(private/"editor.log"),readlog(private/"editor-stdout.log")]
+    c=classify(logs)
+    compiler=set()
+    pattern=r"(?P<file>Wm01BundleLayoutProbe\.cs|Wm01AndroidMeshBundleBuild\.cs|Wm01AndroidMeshRuntime\.cs|Wm01AndroidMeshReadback\.cs)\((?P<line>\d+),(?P<column>\d+)\):\s*error\s+(?P<code>CS\d{4})\b"
+    for s in logs:
+        for m in re.finditer(pattern,s):
+            compiler.add((m["file"],int(m["line"]),int(m["column"]),m["code"]))
+    guard=private/"editor-output-private";child=private/"editor-exit-code";report=project/"ProbeResults/build-safe.json"
+    code=child.read_text().strip() if child.is_file() else ""
+    out=dict(status="INCONCLUSIVE",failure_type=type(error).__name__,source_assets_authored=True,game_runtime=False,
+        wrapper_guard_exact=guard.is_file() and guard.read_text().strip()==run,
+        child_exit=int(code) if code.isdecimal() and int(code)<=255 else None,
+        build_receipt_present=report.is_file(),bundle_present=(project/"ProbeResults/Private/wm01-layout").is_file(),
+        compiler_error_codes=c["compiler_error_codes"],categories=c["categories"],
+        compiler_errors=[dict(file=f,line=l,column=n,code=k) for f,l,n,k in sorted(compiler)])
+    if report.is_file():
+        try:
+            r=json.loads(report.read_text())
+            phase=r.get("phase")
+            out["editor_phase"]=phase if phase in {"entry","author","flag_import","flag_stage","flag_import_refresh","flag_import_observe","build","complete"} else "unknown"
+            out["editor_run_exact"]=r.get("run_id")==run
+            out["editor_flag_rows_observed"]=min(3,len(r.get("flag_rows",[])))
+            category=r.get("failure_category")
+            out["editor_failure_category"]=category if category in {"InvalidOperationException","IOException","ArgumentException","FileNotFoundException","NullReferenceException","UnityException"} else "other_or_empty"
+        except (ValueError,TypeError,OSError):out["editor_receipt_parse_failed"]=True
+    return out
 def main():
     p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle","runtime_modules"));p.add_argument("--material-probe",action="store_true");p.add_argument("--mesh-probe",action="store_true");p.add_argument("--multistream-probe",action="store_true");p.add_argument("--flag-probe",action="store_true");a=p.parse_args()
     try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe,a.mesh_probe,a.multistream_probe,a.flag_probe)
-    except Exception as e:out=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,source_assets_authored=True,game_runtime=False)
+    except Exception as e:out=failure_observation(a.project,a.private,a.run,e)
     (a.private/"layout-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]=="OBSERVED_AUTHORED_BUNDLE_LAYOUT" else 2
