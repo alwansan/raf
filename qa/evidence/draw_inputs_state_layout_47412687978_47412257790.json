@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_DRAW_INPUT_AND_STRICT_LAYOUT_GATE_AUDIT",
+  "scope": "qa/android-emulator; read-only producer log/API and source-code contract reconciliation, no new GPU run",
+  "sources": [
+    {
+      "run": 47412257790,
+      "job": 145318602604,
+      "head": "baf67fcf226a747ada7dce24ffa0914595b1fdc7",
+      "artifact": {
+        "id": 15880774678,
+        "digest": "sha256:6714d0ddbe5ff5377c30ea82c03651042048697261ca87cf4b8bba8e8e28a223",
+        "size": 1814
+      },
+      "marker": "WM01_INDEPENDENT_SOURCE_COHORT",
+      "tests": 53,
+      "checks": {
+        "job_success": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47412687978,
+      "job": 145320132724,
+      "head": "38f0a534dc3d300e40db396e261d21eadf82f943",
+      "artifact": {
+        "id": 15881044043,
+        "digest": "sha256:f70613a6af15511f8be9dba2a5e93b290a7a1075db56a0995643c546d0032ff3",
+        "size": 948
+      },
+      "marker": "GT_ORIGINAL_ARRAY_DRAW_INPUT_CENSUS",
+      "tests": 60,
+      "checks": {
+        "job_success": true,
+        "exact_commit_run_and_checkout": true,
+        "artifact_upload_digest_match": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_blobs": {
+    "gt_census": "f34bf0ed9ba4bb9cf7f01ae87e55856b5fd78e8d",
+    "wm_layout": "4fc33f567dd05a8f044281e0c51509f4d9f29244",
+    "property_serializer": "0eeba8c40ff5a3ff77cd5c4ee625b5ecf307f8d1",
+    "render_state_serializer": "10a6efbeea001607934973974182a3fe29a78429",
+    "layout_serializer": "1672c7e9ad6698c2703d57dc30c760f4bd4a41af"
+  },
+  "wm": {
+    "property_profiles": {
+      "drawer_exact": {
+        "full_layout_exact": false,
+        "full_layout_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "full_table_exact": false,
+        "full_table_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "properties_admitted": 24,
+        "property_failures": {
+          "PROPERTY_FLAGS_OR_ATTRIBUTES": 3
+        }
+      },
+      "drawer_hdr_range_exact": {
+        "full_layout_exact": false,
+        "full_layout_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "full_table_exact": false,
+        "full_table_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "properties_admitted": 24,
+        "property_failures": {
+          "PROPERTY_FLAGS_OR_ATTRIBUTES": 3
+        }
+      },
+      "drawer_range_exact": {
+        "full_layout_exact": false,
+        "full_layout_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "full_table_exact": false,
+        "full_table_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "properties_admitted": 24,
+        "property_failures": {
+          "PROPERTY_FLAGS_OR_ATTRIBUTES": 3
+        }
+      },
+      "range_exact": {
+        "full_layout_exact": false,
+        "full_layout_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "full_table_exact": false,
+        "full_table_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "properties_admitted": 20,
+        "property_failures": {
+          "PROPERTY_FLAGS_OR_ATTRIBUTES": 7
+        }
+      },
+      "strict": {
+        "full_layout_exact": false,
+        "full_layout_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "full_table_exact": false,
+        "full_table_failure": "PROPERTY_FLAGS_OR_ATTRIBUTES",
+        "properties_admitted": 20,
+        "property_failures": {
+          "PROPERTY_FLAGS_OR_ATTRIBUTES": 7
+        }
+      }
+    },
+    "flag_audit": {
+      "total": 27,
+      "unsupported_flag_rows_strict": 3,
+      "unsupported_flag_rows_drawer": 3,
+      "unsupported_flag_rows_drawer_hdr": 3,
+      "unsupported_flags": [
+        {
+          "flag": 32,
+          "type": 3,
+          "n": 1
+        },
+        {
+          "flag": 8,
+          "type": 4,
+          "n": 2
+        }
+      ],
+      "drawer_profile_gain": 4,
+      "one_attribute_rows": 4,
+      "pass_guard": "Nonzero pass-local m_LOD rejected before other state fields are checked. Actual values and subsequent predicates not observed."
+    },
+    "strict_pass_state_count": 0,
+    "pass_count": 7,
+    "scope": "All three remaining property rows use bits 8 or 32, which the existing profile does not accept; additional flags need an exact-source narrowly scoped implementation and Unity import/readback validation. Four drawer-related rows admitted under existing drawer profile. All seven pass states rejected at first m_LOD guard; subsequent render-state predicates unobserved. Do not erase LOD or assume no later failure. No fresh translation replay in this measurement; historical program gate remains."
+  },
+  "gt": {
+    "renderer_counts": {
+      "mesh_filter_unique": 866,
+      "mesh_filters_scanned": 176345,
+      "null_or_unresolved_mesh_renderers": 41,
+      "null_or_unresolved_mesh_slots": 41,
+      "renderer_objects_scanned": 184954,
+      "renderer_without_material_list": 5907,
+      "selected_enabled": 866,
+      "selected_mesh_renderer": 866,
+      "selected_renderers": 866,
+      "selected_slots": 866,
+      "typed_mesh_renderers": 825,
+      "typed_mesh_slots": 825
+    },
+    "mesh_counts": {
+      "distinct_exact_submesh_materials": 19,
+      "distinct_renderer_materials": 19,
+      "distinct_typed_meshes": 180,
+      "exact_material_submesh_count_renderers": 825,
+      "exact_material_submesh_count_slots": 825,
+      "mesh_submesh_tables_verified": 180,
+      "submeshes": 180
+    },
+    "material_property_counts": {
+      "array_edges": 28,
+      "color_declared_type_exact": 110,
+      "color_saved": 156,
+      "color_undeclared": 46,
+      "float_declared_type_exact": 488,
+      "float_declared_type_unproved": 1,
+      "float_saved": 922,
+      "float_undeclared": 433,
+      "tex_declared_type_exact": 160,
+      "tex_saved": 160,
+      "tex_target_Texture2D": 64,
+      "tex_target_Texture2DArray": 28,
+      "tex_target_null": 68,
+      "tex_uv_exact": 160
+    },
+    "material_keyword_states": {
+      "invalid_keyword_occurrences": 23,
+      "serialized_valid": 24
+    },
+    "material_pass_candidate_counts": {
+      "compatible_orphan_candidates": 224,
+      "compatible_paired_candidates": 1028,
+      "compatible_paired_multiple": 96,
+      "compatible_total_multiple": 96,
+      "exact_paired_keyword_set": 24,
+      "material_keywords_in_shader_universe": 0,
+      "material_keywords_outside_shader_universe": 0,
+      "material_passes": 96,
+      "no_exact_keyword_set": 72,
+      "passes_with_nonmaterial_required_candidates": 96,
+      "passes_with_saved_keywords_outside_pass": 0
+    },
+    "derived": {
+      "exact_slot_fraction": 0.9526558891454965,
+      "unresolved_slot_fraction": 0.04734411085450346,
+      "selected_materials_without_observed_renderer_slot": 5,
+      "average_compatible_paired_candidates_per_material_pass": 10.708333333333334,
+      "average_compatible_orphan_candidates_per_material_pass": 2.3333333333333335,
+      "minimum_max_paired_candidates_per_pass": 11,
+      "declared_exact_float_and_color_rows": 598,
+      "undeclared_float_and_color_rows": 479
+    },
+    "scope": "Renderer enabled flag not proof of active scene or drawn object. Unique MeshFilter can resolve null; source class and slot count do not authenticate mesh stream contents, vertex attributes or actual rendering. Five selected materials have no observed renderer slot in census, not proof of being unused in game. All 96 material-pass relations ambiguous even if 24 have exact empty saved-keyword set. Do not use invalid keywords as active or treat absent engine-owned keywords as disabled."
+  },
+  "next": "Preserve typed source PPtr and exact slot mapping; diagnose null versus unresolved MeshFilter pointers separately, then authenticate mesh payload and required vertex semantics, original material values and runtime keyword providers. WM exact flag and LOD semantics before composition. No substitution or loosening existing gates.",
+  "checks": {
+    "wm_identity": true,
+    "wm_property_counts": true,
+    "wm_all_profile_counts": true,
+    "wm_exact_flag_gate": true,
+    "wm_lod_boundary": true,
+    "wm_no_admission": true,
+    "gt_scope": true,
+    "gt_renderer_partition": true,
+    "gt_typed_mesh_scope": true,
+    "gt_texture_partition": true,
+    "gt_numeric_partition": true,
+    "gt_keyword_partition": true,
+    "limits": true
+  },
+  "checks_passed": 21,
+  "checks_total": 21,
+  "artifact_zips_opened": false,
+  "original_gpu_draw_by_lab": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
