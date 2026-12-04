@@ -100,3 +100,14 @@ class DirectSourceCohort(unittest.TestCase):
         packet_gate(q,"123-1","a"*64)
         q["items"][0]["raw_file"]="other.raw"
         with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)
+
+    def test_actual_native_bundle_history(self):
+        from tools.white_mesh_batch.wm01_direct_material_bundle import native_history
+        native_history()
+    def test_direct_material_packet_rejects_bad_edges(self):
+        from tools.white_mesh_batch.wm01_direct_material_bundle import packet_gate
+        flat=[-1]*16+list(range(12))+[0]*17
+        q=dict(run_id="123-1",candidate_sha256="a"*64,materials=[dict(slots=[dict(name="s"+str(j),texture=flat[i*9+j],uv_bits=[1065353216,1065353216,0,0]) for j in range(9)],colors=[],floats=[],ints=[],keywords=[]) for i in range(5)])
+        packet_gate(q,"123-1","a"*64)
+        q["materials"][4]["slots"][0]["texture"]=12
+        with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)

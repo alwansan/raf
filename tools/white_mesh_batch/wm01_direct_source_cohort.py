@@ -244,12 +244,15 @@ def probe_textures(a,root,paths,records,shader,materials,out):
     props=obj.read_typetree()["m_ParsedForm"]["m_PropInfo"]["m_Props"]
     need(len(props)==16 and len({p["m_Name"] for p in props})==16,"source_shader_properties")
     declared={p["m_Name"]:p for p in props}
-    targets=set();stats=Counter();used=set()
+    targets=set();stats=Counter();used=set();source_material_rows=[]
     for key in sorted(materials):
         f=file(key[0]);mat=f.objects.get(key[1]);need(mat is not None and mat.type.name=="Material","source_material_type")
         t=mat.read_typetree();ext=[x.path for x in f.externals]
         need(resolve_pointer(key[0],ext,t["m_Shader"])==shader,"source_material_shader")
         slots=normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"])
+        if a.material_bundle:
+            from tools.white_mesh_batch import wm01_direct_material_bundle as direct_material
+            source_material_rows.append(direct_material.source_row(t,key[0],ext,slots))
         for name,((fid,pid),uv) in slots.items():
             stats["saved_slots"]+=1;v=uv_observation(uv)
             stats["identity_uv"]+=v["identity"];stats["zero_scale"]+=v["zero_scale"];stats["negative_scale"]+=v["negative_scale"]
@@ -316,6 +319,8 @@ def probe_textures(a,root,paths,records,shader,materials,out):
     if native_dir is not None:
         from tools.white_mesh_batch import wm01_direct_native_bundle as direct_native
         direct_native.stage_native(native_dir,items,a.shader_bundle_run_id,out)
+        if a.material_bundle:
+            direct_material.stage_materials(native_dir,source_material_rows,sorted(targets),a.shader_bundle_run_id,out)
 
 def texture_history():
     vertex_history();texture_budget_history()
@@ -390,7 +395,10 @@ def probe_shader(a,root,paths,records,shader,out):
     del raw,tree,obj,env;gc.collect()
 
 def run(a,out):
-    if a.native_bundle:android_shader_history()
+    if a.material_bundle:
+        from tools.white_mesh_batch.wm01_direct_material_bundle import native_history
+        native_history()
+    elif a.native_bundle:android_shader_history()
     elif a.shader_bundle_run_id:shader_history()
     elif a.shader_probe:texture_history()
     elif a.texture_probe:vertex_history();texture_budget_history()
@@ -479,7 +487,8 @@ def run(a,out):
         need(all(fingerprint(p)==tuple(records["Raft_Data/"+n][1:]) for n,p in paths.items()),"source_owner_rehash")
         out.update(source_owners_rehashed=True,status=SHADER_STAGE if a.shader_bundle_run_id else SHADER_PASS if a.shader_probe else TEXTURE_PASS if a.texture_probe else VERTEX_PASS if a.vertex_probe else PASS,phase="complete")
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--manifest",type=Path,required=True);p.add_argument("--out",type=Path,required=True);mode=p.add_mutually_exclusive_group();mode.add_argument("--vertex-probe",action="store_true");mode.add_argument("--texture-probe",action="store_true");mode.add_argument("--shader-probe",action="store_true");p.add_argument("--shader-bundle-run-id");p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");a=p.parse_args()
+    if a.material_bundle and not a.native_bundle:p.error("--material-bundle requires --native-bundle")
     if a.native_bundle and not a.shader_bundle_run_id:p.error("--native-bundle requires --shader-bundle-run-id")
     if a.shader_bundle_run_id and not a.shader_probe:p.error("--shader-bundle-run-id requires --shader-probe")
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False)
@@ -488,7 +497,7 @@ def main():
             run(a,out)
     except Exception as e:
         # Never report private exception strings, filenames or serialized IDs.
-        safe={"source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
+        safe={"direct_material_packet","direct_material_source_schema","direct_native_history","source_android_shader_history","direct_native_fresh","direct_native_packet","source_shader_history","source_shader_bundle_run","fresh_bundle_stage","source_texture_history","source_shader_recovery_gate","source_shader_candidate","source_shader_pin","source_shader_type","source_translation_incomplete","source_topology","source_parameter_population","source_route_population","source_candidate_identity","candidate_pass_coverage","source_texture_budget_history","source_texture_provider_budget","source_texture_provider_authentication","source_stream_budget","source_stream_sparse_stage","source_stream_fingerprint","source_stream_rehash","source_texture_chain_extent","source_texture_chain_budget"}
         out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in safe else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_INDEPENDENT_SOURCE_COHORT "+json.dumps(out,sort_keys=True))

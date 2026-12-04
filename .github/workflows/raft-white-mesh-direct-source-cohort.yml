@@ -1,4 +1,4 @@
-name: WHITE MESH source-derived Android shader and native compressed textures
+name: WHITE MESH source-derived Android shader textures and material bindings
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -146,8 +146,8 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-direct-safe"
-          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --shader-probe --shader-bundle-run-id "$GT_BUNDLE_RUN_ID" --native-bundle
-      - name: Build private Android Vulkan shader and twelve native textures
+          timeout 2700s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" --shader-probe --shader-bundle-run-id "$GT_BUNDLE_RUN_ID" --native-bundle --material-bundle
+      - name: Build private Android Vulkan shader textures and five source-derived materials
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -177,7 +177,7 @@ jobs:
             --stage-receipt "$RUNNER_TEMP/wm01-direct-safe/aggregate.json" \
             --bundle-private gt-rank2-bundle-private --bundle-project gt-rank2-bundle-project \
             --decoder "$RUNNER_TEMP/rank2-bundle-smolv/decode" --run-id "$GT_BUNDLE_RUN_ID" \
-            --out "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json" --native-bundle
+            --out "$RUNNER_TEMP/wm01-direct-safe/android-shader-bundle.json" --native-bundle --material-bundle
           test '${{ steps.unity.outcome }}' = success
       - name: Publish only aggregate source cohort observation
         if: always()

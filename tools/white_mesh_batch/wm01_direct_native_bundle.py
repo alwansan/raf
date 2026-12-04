@@ -47,6 +47,7 @@ def verify_native(a,stage,out):
     env=UnityPy.load(data);owners=[x for x in env.objects if x.type.name=="AssetBundle"]
     direct.need(len(owners)==1,"direct_native_container")
     expected={"wm01_shader":"Shader","wm01_routes":"ShaderVariantCollection","wm01_authored_material":"Material"}|{f"wm01_native{i}":"Texture2D" for i in range(12)}
+    if getattr(a,"material_bundle",False):expected.update({f"wm01_material{i}":"Material" for i in range(5)})
     assets=pack.serialized_container(owners[0],owners[0].read_typetree(),expected,out)
     rows=[];out["native_texture_observations"]=rows
     for i,x in enumerate(packet["items"]):
@@ -59,3 +60,7 @@ def verify_native(a,stage,out):
         and sum(x["mip_count"] for x in rows)==134 and sum(x["raw_bytes"] for x in rows)==17476520,"direct_native_payload")
     out.update(source_native_texture_bundle_verified=True,native_texture_rows_exact=12,compressed_mip_levels_exact=134,native_raw_bytes_exact=17476520,
         original_material_bundle_verified=False,original_mesh_bundle_verified=False,android_runtime_draw_verified=False)
+
+    if getattr(a,"material_bundle",False):
+        from tools.white_mesh_batch.wm01_direct_material_bundle import verify_materials
+        verify_materials(a,stage,out,assets)

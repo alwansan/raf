@@ -19,11 +19,15 @@ def stage_gate(q,run):
 def main():
     p=argparse.ArgumentParser()
     for name in ("stage-receipt","bundle-private","bundle-project","decoder","out"):p.add_argument("--"+name,type=Path,required=True)
-    p.add_argument("--run-id",required=True);p.add_argument("--native-bundle",action="store_true");a=p.parse_args()
+    p.add_argument("--run-id",required=True);p.add_argument("--native-bundle",action="store_true");p.add_argument("--material-bundle",action="store_true");a=p.parse_args()
+    if a.material_bundle and not a.native_bundle:p.error("--material-bundle requires --native-bundle")
     out=dict(status="INCONCLUSIVE",phase="start",same_export_identity_verified=False,original_payload_exported=False,original_identifiers_exported=False,original_renderer_draw_verified=False,game_runtime=False,physical_phone=False,XAPK=False)
     try:
         with (a.bundle_private/"direct-verify-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
-            if a.native_bundle:direct.android_shader_history()
+            if a.material_bundle:
+                from tools.white_mesh_batch.wm01_direct_material_bundle import native_history
+                native_history()
+            elif a.native_bundle:direct.android_shader_history()
             else:direct.shader_history()
             stage=json.loads(a.stage_receipt.read_text());stage_gate(stage,a.run_id)
             out["phase"]="direct_shader_serialized_routes"
@@ -34,10 +38,10 @@ def main():
             if a.native_bundle:
                 from tools.white_mesh_batch.wm01_direct_native_bundle import verify_native
                 out["phase"]="direct_native_serialized_payload";verify_native(a,stage,out)
-            out.update(status="OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_NATIVE_BUNDLE" if a.native_bundle else PASS,phase="complete",source_only_stage_gate_exact=True,android_shader_bundle_verified=True)
+            out.update(status="OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_MATERIAL_BUNDLE" if a.material_bundle else "OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_NATIVE_BUNDLE" if a.native_bundle else PASS,phase="complete",source_only_stage_gate_exact=True,android_shader_bundle_verified=True)
     except Exception as exc:
-        out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__,failure_reason=str(exc) if str(exc) in distinct.SAFE|{"direct_shader_stage_gate","direct_shader_bundle_gate","source_shader_history","source_android_shader_history","direct_native_packet","direct_native_stage_gate","direct_native_bundle_extent","direct_native_container","direct_native_payload"} else "private_failure")
+        out.update(status="INCONCLUSIVE",failure_type=type(exc).__name__,failure_reason=str(exc) if str(exc) in distinct.SAFE|{"direct_shader_stage_gate","direct_shader_bundle_gate","source_shader_history","source_android_shader_history","direct_native_packet","direct_native_stage_gate","direct_native_bundle_extent","direct_native_container","direct_native_payload","direct_material_packet","direct_material_stage","direct_material_bundle","direct_material_source_schema","direct_native_history"} else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_DIRECT_SHADER_BUNDLE "+json.dumps(out,sort_keys=True))
-    return 0 if out["status"]==("OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_NATIVE_BUNDLE" if a.native_bundle else PASS) else 2
+    return 0 if out["status"]==("OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_MATERIAL_BUNDLE" if a.material_bundle else "OBSERVED_WM01_INDEPENDENT_SOURCE_ANDROID_NATIVE_BUNDLE" if a.native_bundle else PASS) else 2
 if __name__=="__main__":raise SystemExit(main())
