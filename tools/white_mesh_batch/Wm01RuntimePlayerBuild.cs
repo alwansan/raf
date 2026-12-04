@@ -19,7 +19,28 @@ public static class Wm01RuntimePlayerBuild {
    public float x,y,z,u,v;
    public LoadedVertex(float x,float y,float z,float u,float v){this.x=x;this.y=y;this.z=z;this.u=u;this.v=v;}
  }
- static void AuthorLoadedMeshBundle(string output){
+ static void AuthorStreamMesh(string a){
+   const int n=32766;
+   var m=new Mesh{name="WM01 authored large loaded mesh"};
+   Need(m.vertexBufferTarget==GraphicsBuffer.Target.Vertex&&m.indexBufferTarget==GraphicsBuffer.Target.Index);
+   var v=new LoadedVertex[n];var ix=new ushort[n];
+   for(int i=0;i<n;i++){v[i]=new LoadedVertex(i%128,(i/128)%128,i%7,i%2,(i/2)%2);ix[i]=(ushort)i;}
+   m.SetVertexBufferParams(n,new VertexAttributeDescriptor(VertexAttribute.Position,VertexAttributeFormat.Float32,3,0),new VertexAttributeDescriptor(VertexAttribute.TexCoord0,VertexAttributeFormat.Float32,2,0));
+   m.SetVertexBufferData(v,0,0,n,0,MeshUpdateFlags.DontRecalculateBounds);
+   m.SetIndexBufferParams(n,IndexFormat.UInt16);m.SetIndexBufferData(ix,0,0,n,MeshUpdateFlags.DontRecalculateBounds);
+   var bounds=new Bounds(new Vector3(63.5f,63.5f,3),new Vector3(127,127,6));m.bounds=bounds;m.subMeshCount=1;
+   m.SetSubMesh(0,new SubMeshDescriptor(0,n,MeshTopology.Triangles){firstVertex=0,vertexCount=n,baseVertex=0,bounds=bounds},MeshUpdateFlags.DontRecalculateBounds);
+   const string source="Assets/Wm01LargeReadable.asset";
+   AssetDatabase.CreateAsset(m,source);AssetDatabase.SaveAssets();
+   string raw=File.ReadAllText(source);var re=new Regex(@"(?m)^(  m_IsReadable: )1(\r?)$");
+   Need(raw.StartsWith("%YAML")&&re.Matches(raw).Count==1&&!File.Exists(a));
+   File.WriteAllText(a,re.Replace(raw,x=>x.Groups[1].Value+"0"+x.Groups[2].Value,1));
+   string original=HashFile(source);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+   var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(a);
+   Need(mesh!=null&&!mesh.isReadable&&mesh.vertexCount==n&&mesh.vertexBufferCount==1&&mesh.GetVertexBufferStride(0)==20&&mesh.GetIndexCount(0)==n&&HashFile(source)==original);
+   Need(AssetDatabase.DeleteAsset(source));AssetDatabase.SaveAssets();
+ }
+ static void AuthorLoadedMeshBundle(string output,bool streamProbe){
    EditorSettings.serializationMode=SerializationMode.ForceText;
    const string a="Assets/Wm01LoadedReadable.asset",b="Assets/Wm01LoadedUnreadable.asset";
    var m=new Mesh{name="WM01 authored loaded quad"};
@@ -37,14 +58,17 @@ public static class Wm01RuntimePlayerBuild {
    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
    var x0=AssetDatabase.LoadAssetAtPath<Mesh>(a);var x1=AssetDatabase.LoadAssetAtPath<Mesh>(b);
    Need(x0!=null&&x1!=null&&x0!=x1&&x0.isReadable&&!x1.isReadable);
+   const string c="Assets/Wm01LargeUnreadable.asset";
+   if(streamProbe)AuthorStreamMesh(c);
+   string shaC=streamProbe?HashFile(c):null;
    var dir=Path.Combine(output,"AuthoredBundle");Directory.CreateDirectory(dir);
-   var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName="wm01-authored-mesh",assetNames=new[]{a,b},addressableNames=new[]{"wm01_authored_readable","wm01_authored_unreadable"}}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
-   Need(manifest!=null&&manifest.GetAllAssetBundles().Length==1&&manifest.GetAllDependencies("wm01-authored-mesh").Length==0&&HashFile(a)==shaA&&HashFile(b)==shaB);
+   var manifest=BuildPipeline.BuildAssetBundles(dir,new[]{new AssetBundleBuild{assetBundleName="wm01-authored-mesh",assetNames=streamProbe?new[]{a,b,c}:new[]{a,b},addressableNames=streamProbe?new[]{"wm01_authored_readable","wm01_authored_unreadable","wm01_authored_large"}:new[]{"wm01_authored_readable","wm01_authored_unreadable"}}},BuildAssetBundleOptions.StrictMode|BuildAssetBundleOptions.ForceRebuildAssetBundle,BuildTarget.Android);
+   Need(manifest!=null&&manifest.GetAllAssetBundles().Length==1&&manifest.GetAllDependencies("wm01-authored-mesh").Length==0&&HashFile(a)==shaA&&HashFile(b)==shaB&&(!streamProbe||HashFile(c)==shaC));
    string bundle=Path.Combine(dir,"wm01-authored-mesh"),resource="Assets/Resources/Wm01AuthoredMeshBundle.bytes";
    Need(new FileInfo(bundle).Length>0&&new FileInfo(bundle).Length<=1024*1024&&!File.Exists(resource));
    File.Copy(bundle,resource,false);AssetDatabase.ImportAsset(resource,ImportAssetOptions.ForceSynchronousImport);
    var asset=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);Need(asset!=null&&asset.bytes.SequenceEqual(File.ReadAllBytes(bundle)));
-   Need(AssetDatabase.DeleteAsset(a)&&AssetDatabase.DeleteAsset(b));
+   Need(AssetDatabase.DeleteAsset(a)&&AssetDatabase.DeleteAsset(b));if(streamProbe)Need(AssetDatabase.DeleteAsset(c));
    AssetDatabase.SaveAssets();
  }
  public static void Build(){
@@ -88,7 +112,7 @@ public static class Wm01RuntimePlayerBuild {
        var bootInput=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);
        Need(bootInput!=null&&bootInput.bytes.SequenceEqual(File.ReadAllBytes(resource)));
      }else Need(AssetDatabase.LoadAssetAtPath<TextAsset>(resource)==null);
-     if(args.Contains("-wm01AuthoredLoadedMesh")){Need(mode=="bundle"&&requested=="Vulkan");r.phase="authored_mesh_bundle";AuthorLoadedMeshBundle(output);}
+     if(args.Contains("-wm01AuthoredLoadedMesh")){Need(mode=="bundle"&&requested=="Vulkan");r.phase="authored_mesh_bundle";AuthorLoadedMeshBundle(output,args.Contains("-wm01AuthoredStreamMesh"));}
      r.phase="build";string apk=Path.Combine(output,"diagnostic.apk");Need(!File.Exists(apk));
      r.debuggable_requested=true;
      var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{"Assets/Wm01Boot.unity"},locationPathName=apk,target=BuildTarget.Android,options=BuildOptions.Development});

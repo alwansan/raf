@@ -82,3 +82,28 @@ class MeshCalibration(unittest.TestCase):
         self.assertTrue(result["authored_strict_helper_index_exact"])
         q["vertex_read_stage"]="PRIVATE_STAGE";q["vertex_failure_category"]="PRIVATE_ERROR"
         self.assertNotIn("PRIVATE_",str(verify()))
+
+    def test_authored_large_stream_receipt_is_distinct_from_inline(self):
+        from tools.white_mesh_batch.wm01_authored_stream_control import expected_geometry,runtime_observation,serialized_observation,N
+        g=expected_geometry()
+        q=dict(material_ordinal=2,readable=False,single_stream=True,mesh_material_binding_exact=True,default_buffer_targets=True,
+               vertex_read=True,index_read=True,vertex_released=True,index_released=True,phase="complete",
+               vertex_read_stage="complete",index_read_stage="complete",geometry=g)
+        def verify():return runtime_observation(dict(authored_loaded_mesh_json=json.dumps(dict(stream_helper_json=json.dumps(q)))))
+        self.assertTrue(verify()["authored_large_gpu_exact"])
+        q["vertex_read_stage"]="extent_larger";q["vertex_read"]=False
+        self.assertFalse(verify()["authored_large_gpu_exact"])
+        self.assertTrue(verify()["authored_large_index_exact"])
+        raw=b"".join(struct.pack("<5f",i%128,(i//128)%128,i%7,i%2,(i//2)%2) for i in range(N))
+        ix=struct.pack("<"+"H"*N,*range(N))
+        channels=[dict(stream=0,offset=0,format=0,dimension=0) for _ in range(5)]
+        channels[0]["dimension"]=3;channels[4].update(offset=12,dimension=2)
+        tree=dict(m_IsReadable=False,m_IndexFormat=0,m_IndexBuffer=ix,
+            m_VertexData=dict(m_DataSize=b"",m_VertexCount=N,m_Channels=channels),
+            m_StreamData=dict(offset=16,size=len(raw),path="authored-resource"),
+            m_SubMeshes=[dict(firstByte=0,indexCount=N,topology=0,baseVertex=0,firstVertex=0,vertexCount=N)])
+        o=serialized_observation(tree,lambda p,off,size:raw)
+        self.assertTrue(o["authored_large_serialized_exact"]);self.assertTrue(o["authored_large_streamed"])
+        tree["m_VertexData"]["m_DataSize"]=raw;tree["m_StreamData"]=dict(offset=0,size=0,path="")
+        o=serialized_observation(tree,lambda *x:None)
+        self.assertTrue(o["authored_large_serialized_exact"]);self.assertFalse(o["authored_large_streamed"])
