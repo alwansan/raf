@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_ALL_RESTORED_TEXTURE2D_PIXELS",
+  "prior_actual_run": 47313381368,
+  "prior_source_provider_run": 47310443882,
+  "prior_exact_targets": 283,
+  "prior_exact_slots": 559,
+  "provider_bytes": 388054288,
+  "tool_commit": "012f8a8e6bca1f5dc2c7dfa28393b0e92a9c4152",
+  "tool_blob": "87ec8dd6e0c905134376bdd6af24552c15cee16b",
+  "workflow_commit": "3d3f6d861f9df2dfe50b1dd815cb597476c135d6",
+  "workflow_blob": "a6529f62166f8c34597fdf7aafd69d576fde1555",
+  "planned_new_controls": 5,
+  "planned_retained_controls": 57,
+  "runs": [
+    {
+      "id": 47316656596,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47316656618,
+      "name": "GT B46 all 283 restored Texture2D source chains and export pixel comparison (CPU ONLY)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Independent CPU lane while five-array Unity run47315386561 active. Reestablish exact corrected export and all original 283 class28/559 source-linked slots. Bind every target to original immutable source stream and actual export pointer. Capture complete original BC1/BC3 chains in batches <=32 targets/128MiB, <=1GiB cumulative capture, entire source provider SHA256 checked on every same-read capture. Decode all original mip levels and compare original top mip to exact same-export PNG coordinate RGBA or only source-declared DXT5nm transform. Report exact/mismatch/unproven and consumer counts; verify all566 resource files/metas, materials, reference census, original source unchanged. No claim of lower-mip export pixel parity, persistent native installation, production, Unity, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
