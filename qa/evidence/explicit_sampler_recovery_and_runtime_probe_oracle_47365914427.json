@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate verification and ideal CPU sampler discrimination oracle; artifact ZIP unopened",
+  "checks": {
+    "job": true,
+    "controls": true,
+    "artifact": true,
+    "prior_partition": true,
+    "recovered": true,
+    "sampler_slots": true,
+    "state_words": true,
+    "affected_vertex": true,
+    "cb_offsets": true,
+    "paired": true,
+    "coverage": true,
+    "layout": true,
+    "cleanup": true,
+    "limits": true,
+    "wm_retry": true,
+    "wm_no_artifact": true,
+    "producer": true
+  },
+  "gt": {
+    "run": 47365914427,
+    "job": 145155514989,
+    "head": "8e2d4bc04631a4b7546a6ea5e14eb257e43fa128",
+    "artifact": {
+      "id": 15858075366,
+      "bytes": 862,
+      "digest": "sha256:8d325853854932b8d81b75ac92bab4dd08d9434ae2ad892a18c7940b913d884b"
+    },
+    "producer_blob": "b40f6b36fad7132ccd9053fa23496b505f2e11c0",
+    "observation": {
+      "XAPK": false,
+      "affected_shader_states": {
+        "affected_stages_complete": 5
+      },
+      "affected_stage_progress": {
+        "common_explicit_sampler_bindings": 16,
+        "constant_buffer_layout_mapped": 576,
+        "constant_buffer_offsets_verified": 576,
+        "explicit_sampler_bindings": 744,
+        "explicit_sampler_mapping_passed": 576,
+        "new_vulkan_varying_locations": 1160,
+        "reflected_cb_offsets": 8008,
+        "resource_spirv_equal": 576,
+        "texture_associated_sampler_bindings": 1472,
+        "texture_bindings": 2976,
+        "variant_explicit_sampler_bindings": 728,
+        "vertex_input_semantics": 432,
+        "vertex_input_verified": 216
+      },
+      "affected_stage_states": {
+        "complete": 576
+      },
+      "all_affected_stages_verified": true,
+      "all_pairs_verified": true,
+      "assetripper_used": false,
+      "companion_stage_states": {
+        "complete": 184
+      },
+      "device": false,
+      "explicit_packed_sampler_state_word_counts": {
+        "84": 168,
+        "85": 576
+      },
+      "nuget_used": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_runtime_sampler_state_verified": false,
+      "pair_states": {
+        "new_vulkan_pair_verified": 364,
+        "prior_strict_pair_retained_not_replayed": 37
+      },
+      "phase": "complete",
+      "prior_strict_stage_states": {
+        "strict_accepted": 298,
+        "strict_rejected": 576
+      },
+      "private_cleanup": true,
+      "private_program_prerequisites_regenerated": 450,
+      "production": false,
+      "same_export_rejoin": false,
+      "shaderlab_installed": false,
+      "shaderlab_layout_fragment_states": {
+        "exact_source_layout_fragment_serialized": 5
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_EXACT_EXPLICIT_ARRAY_SAMPLER_RECOVERY",
+      "unity": false,
+      "weighted_array_slot_stage_states": {
+        "affected_stages_complete": 28
+      },
+      "weighted_shaderlab_layout_fragment_states": {
+        "exact_source_layout_fragment_serialized": 28
+      }
+    }
+  },
+  "wm": {
+    "run": 47361708585,
+    "retry_job": 145153633684,
+    "conclusion": "failure",
+    "http_status": 522,
+    "feed_gate_failed": true,
+    "original_source_or_raster": false
+  },
+  "checker": {
+    "path": "qa/check_point_linear_clamp_probe.mjs",
+    "commit": "882d77ddef73d806a6d3f418f0092696dd5381ae",
+    "git_blob": "0fdfba753bb628cd4b9bd6b8c8d884f39284a2a8",
+    "executed_cases": 16900,
+    "max_error": 0,
+    "state_words": {
+      "84": "Point Clamp",
+      "85": "Linear Clamp"
+    },
+    "probe_count": 8,
+    "min_mode_max_sample_distance": 0.12610294117647058,
+    "min_orientation_max_sample_distance": 0.15465686274509804,
+    "actual_gpu": false
+  },
+  "decision": "Exactly 576 affected occurrences closed in CPU ABI checks and 364 newly verified pairs, 37 prior pairs retained. Do not conflate SPIR-V rename equality with Unity inline sampler recognition or actual runtime state. Next use independent authored Vulkan sampler probe for words84/85 with distinct texel centers/between-centers/outside-domain samples and point/linear/repeat discriminators, then exact same-export identity and original shader admission. No duplicate WM heavy jobs.",
+  "limits": {
+    "original_sampler_runtime": false,
+    "installed_shader": false,
+    "game_runtime": false,
+    "production": false,
+    "physical_phone": false,
+    "XAPK": false
+  }
+}
