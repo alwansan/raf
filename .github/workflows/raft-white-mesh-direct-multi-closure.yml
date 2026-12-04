@@ -1,10 +1,10 @@
-name: WHITE MESH actual Unity Android seven original pair sample
+name: WHITE MESH isolate actual Unity original pair compiler failures
 on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-direct-multi-closure.yml
-      - tools/white_mesh_batch/test_wm01_direct_multi_unity_sample.py
+      - tools/white_mesh_batch/test_wm01_direct_multi_unity_diagnostics.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample tools.white_mesh_batch.test_wm01_direct_multi_unity_diagnostics -v
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -96,7 +96,7 @@ jobs:
           test "$pinned" = "$base"
           echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
           mkdir "$RUNNER_TEMP/wm01-multi-layout-docker"
-          cp tools/white_mesh_batch/wm01_multi_layout_private_editor.sh "$RUNNER_TEMP/wm01-multi-layout-docker/private-editor.sh"
+          cp tools/white_mesh_batch/wm01_multi_sample_private_editor.sh "$RUNNER_TEMP/wm01-multi-layout-docker/private-editor.sh"
           cat > "$RUNNER_TEMP/wm01-multi-layout-docker/Dockerfile" <<EOF
           FROM $pinned
           USER root
@@ -144,7 +144,7 @@ jobs:
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
           timeout 3600s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-programs --multi-parameters --multi-unity-sample-run-id "$WM01_LAYOUT_RUN_ID"
-      - name: Import and build actual Vulkan-only source pair sample bundle
+      - name: Build full original pair sample and isolate compiler errors per pass on failure
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -158,20 +158,21 @@ jobs:
           customImage: raft-wm01-multi-layout:local
           projectPath: wm01-multi-layout-project
           targetPlatform: Android
-          buildMethod: Wm01MultiLayoutImport.Build
+          buildMethod: Wm01MultiSampleDiagnostics.Build
           manualExit: true
           versioning: None
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Independently decode sample Vulkan modules and compare original interfaces
+      - name: Verify full or isolated source pair compiler diagnostics and decoded Vulkan modules
         if: always() && steps.stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-multi-layout-project wm01-multi-layout-private
           python3 -B -m tools.white_mesh_batch.wm01_direct_multi_unity_sample --decoder "$RUNNER_TEMP/wm01-sample-smolv/decode" --stage-receipt "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-multi-safe/verify.json"
-          test '${{ steps.unity.outcome }}' = success
+          # The verifier distinguishes full build success from a measured compiler failure.
+          # Unity returns nonzero for the latter; never label isolation as full admission.
       - name: Publish aggregate only
         if: always()
         uses: actions/upload-artifact@v4

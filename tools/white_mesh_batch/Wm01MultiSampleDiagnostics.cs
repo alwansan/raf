@@ -1,0 +1,98 @@
+// Private seven-pass source-pair compile diagnostic. Only fixed categories
+// and aggregate metadata enter the receipt. Never emit raw compiler messages.
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public static class Wm01MultiSampleDiagnostics {
+    [Serializable] public class ErrorRow { public string categories=""; public int line,count; }
+    [Serializable] public class Lane {
+        public int ordinal,propertyCount,errors;
+        public string sourceSha="",assetSha="",bundleSha="";
+        public bool imported,shaderError,bundleBuilt,errorsTruncated;
+        public ErrorRow[] errorRows=new ErrorRow[0];
+    }
+    [Serializable] public class Receipt {
+        public string runId="",candidateSha="",packetSha="",bundleSha="",fullAssetSha="",phase="start";
+        public bool imported,shaderError=true,vulkanOnly,success,errorsTruncated;
+        public int propertyCount,errors;
+        public ErrorRow[] errorRows=new ErrorRow[0];
+        public Lane[] lanes=new Lane[0];
+    }
+    static void Need(bool x){if(!x)throw new InvalidOperationException("SampleDiagnosticGate");}
+    static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return String.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
+    static readonly string[] Categories={"undeclared identifier","redefinition","already defined","no matching","cannot convert","cannot map","invalid semantic","duplicate","unsupported","unexpected token","syntax error","unrecognized","out of bounds","overlapping","failed to compile","packoffset","constant buffer","cbuffer","overlap","not supported","not allowed","invalid","expected","missing","unimplemented","conflict","sampler","resource","register","binding","spirv","vk::location","internal error"};
+    static string Classify(string message){
+        var found=Categories.Where(x=>message.IndexOf(x,StringComparison.OrdinalIgnoreCase)>=0)
+            .Select(x=>x.Replace(" ","_").Replace("vk::location","vk_location")).ToArray();
+        return found.Length==0?"other":String.Join(",",found);
+    }
+    static void Diagnose(Shader shader,Lane l){
+        if(shader==null)return;
+        var errors=ShaderUtil.GetShaderMessages(shader).Where(m=>m.severity.ToString()=="Error").ToArray();
+        l.errors=errors.Length;l.shaderError=ShaderUtil.ShaderHasError(shader)||l.errors>0;
+        var rows=errors.GroupBy(m=>new{category=Classify(m.message),line=m.line})
+            .OrderByDescending(g=>g.Count()).ThenBy(g=>g.Key.line).ThenBy(g=>g.Key.category)
+            .Select(g=>new ErrorRow{categories=g.Key.category,line=g.Key.line,count=g.Count()}).ToArray();
+        l.errorsTruncated=rows.Length>256;l.errorRows=rows.Take(256).ToArray();
+    }
+    static Lane Compile(string root,string source,string asset,string dir,string bundle,int ordinal){
+        var l=new Lane{ordinal=ordinal};Shader shader=null;
+        try {
+            l.sourceSha=Sha(source);string absolute=Path.Combine(root,asset);Need(!File.Exists(absolute));
+            File.Copy(source,absolute);l.assetSha=Sha(absolute);Need(l.assetSha==l.sourceSha);
+            AssetDatabase.ImportAsset(asset,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+            shader=AssetDatabase.LoadAssetAtPath<Shader>(asset);l.imported=shader!=null;Need(l.imported);
+            l.propertyCount=shader.GetPropertyCount();Diagnose(shader,l);
+            Need(l.propertyCount==27&&!l.shaderError);
+            Directory.CreateDirectory(dir);
+            var b=new AssetBundleBuild{assetBundleName=bundle,assetNames=new[]{asset},addressableNames=new[]{"layout-probe"}};
+            var m=BuildPipeline.BuildAssetBundles(dir,new[]{b},BuildAssetBundleOptions.ForceRebuildAssetBundle|BuildAssetBundleOptions.StrictMode,BuildTarget.Android);
+            Diagnose(shader,l);
+            Need(m!=null&&!l.shaderError&&Sha(absolute)==l.sourceSha);
+            l.bundleSha=Sha(Path.Combine(dir,bundle));l.bundleBuilt=true;
+        } catch(Exception) {
+            // Unity may throw from BuildAssetBundles. Capture diagnostics
+            // even in that case, before deleting the imported shader.
+            Diagnose(shader,l);
+        }
+        return l;
+    }
+    public static void Build(){
+        var r=new Receipt();int rc=2;
+        var root=Directory.GetParent(Application.dataPath).FullName;
+        var priv=Path.Combine(Directory.GetParent(root).FullName,"wm01-multi-layout-private");
+        var output=Path.Combine(root,"ProbeResults");Directory.CreateDirectory(output);
+        try {
+            var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-gtMipRunId");Need(i>=0&&i+1<args.Length);r.runId=args[i+1];
+            Need(Application.unityVersion=="2021.3.45f2"&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android&&File.ReadAllText(Path.Combine(priv,"editor-output-private")).Trim()==r.runId);
+            var source=Path.Combine(priv,"candidate.shader");r.candidateSha=Sha(source);r.packetSha=Sha(Path.Combine(priv,"packet.json"));
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{GraphicsDeviceType.Vulkan});
+            r.vulkanOnly=PlayerSettings.GetGraphicsAPIs(BuildTarget.Android).SequenceEqual(new[]{GraphicsDeviceType.Vulkan});Need(r.vulkanOnly);
+            const string asset="Assets/Wm01LayoutProbe.shader";r.phase="bundle";
+            var full=Compile(root,source,asset,Path.Combine(output,"Private"),"wm01-multi-layout",-1);
+            r.fullAssetSha=full.assetSha;r.imported=full.imported;r.propertyCount=full.propertyCount;r.shaderError=full.shaderError;r.errors=full.errors;r.errorRows=full.errorRows;r.errorsTruncated=full.errorsTruncated;r.bundleSha=full.bundleSha;r.success=full.bundleBuilt;
+            if(r.success){r.phase="complete";rc=0;}
+            else {
+                Need(r.imported&&r.propertyCount==27&&r.shaderError&&r.errors>0);
+                Need(AssetDatabase.DeleteAsset(asset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                var lanes=new List<Lane>();r.phase="isolation";
+                for(int pass=0;pass<7;pass++){
+                    string laneAsset="Assets/Wm01Isolation"+pass+".shader";
+                    var l=Compile(root,Path.Combine(priv,"lane-"+pass+".shader"),laneAsset,Path.Combine(output,"Isolation",pass.ToString()),"wm01-isolation-"+pass,pass);
+                    lanes.Add(l);
+                    Need(AssetDatabase.DeleteAsset(laneAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                }
+                r.lanes=lanes.ToArray();
+                // Nonzero remains accurate for full sample compiler rejection.
+                r.phase="isolation-complete";
+            }
+        } catch(Exception) {}
+        File.WriteAllText(Path.Combine(output,"build-safe.json"),JsonUtility.ToJson(r,true)+"\n");EditorApplication.Exit(rc);
+    }
+}
