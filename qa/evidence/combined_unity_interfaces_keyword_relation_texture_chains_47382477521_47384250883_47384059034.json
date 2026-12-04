@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "scope": "Independent lab official receipt checks and authored exhaustive relation model",
+  "gt_modules": {
+    "run": 47382477521,
+    "job": 145213955783,
+    "artifact": {
+      "id": 15866715832,
+      "digest": "sha256:b02c58650713af6085a57e288e985981c26f6bc218a67b4d2a3ce5d2e9f69230",
+      "bytes": 1416
+    },
+    "observed": {
+      "XAPK": false,
+      "all_original_unity_interfaces_exact": true,
+      "assets_unchanged": true,
+      "device": false,
+      "editor_vulkan": true,
+      "interface_counts": {
+        "actual_fragment_inputs": 1315,
+        "actual_fragment_locations_matched": 1315,
+        "actual_vertex_outputs": 2505,
+        "expected_fragment_inputs": 1315,
+        "expected_vertex_outputs": 2505,
+        "fragment_exact_location_types": 1315,
+        "fragment_extra_locations": 0,
+        "fragment_missing_locations": 0,
+        "fragment_type_drift": 0,
+        "validated_combined_modules": 802,
+        "vertex_exact_location_types": 2505,
+        "vertex_extra_locations": 0,
+        "vertex_missing_locations": 0,
+        "vertex_type_drift": 0
+      },
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "original_shader_runtime_verified": false,
+      "phase": "complete",
+      "private_binary_results_read": 401,
+      "private_diagnostic_selectors_only": true,
+      "production": false,
+      "route_module_states": {
+        "unity_pair_exact_source_interface": 401
+      },
+      "same_export_rejoin": false,
+      "shader_interface_states": {
+        "all_unity_source_interfaces_exact": 5
+      },
+      "source_scope": {
+        "expected_locations": 3820,
+        "passes": 20,
+        "routes": 401,
+        "shaders": 5,
+        "weighted_slots": 28
+      },
+      "source_wrapper_stage": {
+        "XAPK": false,
+        "cpu_expected_interface_locations": 3820,
+        "device": false,
+        "original_payload_exported": false,
+        "original_runtime_keyword_selection_verified": false,
+        "phase": "complete",
+        "private_original_source_pins": 3820,
+        "private_pass_count": 20,
+        "private_route_count": 401,
+        "private_source_cleanup": true,
+        "private_wrapper_count": 5,
+        "production": false,
+        "same_export_rejoin": false,
+        "source_unchanged": true,
+        "status": "STAGED_PRIVATE_ORIGINAL_ARRAY_BINARY_DIAGNOSTIC",
+        "unity": false,
+        "unpaired_vertex_records_preserved_during_generation": 72,
+        "weighted_array_slot_count": 28
+      },
+      "status": "OBSERVED_ORIGINAL_ARRAY_UNITY_ANDROID_VULKAN_MODULES",
+      "weighted_slot_interface_states": {
+        "all_unity_source_interfaces_exact": 28
+      },
+      "whole_program_equivalence_verified": false
+    }
+  },
+  "gt_keyword_structure": {
+    "run": 47384250883,
+    "job": 145220243391,
+    "artifact": {
+      "id": 15867220571,
+      "digest": "sha256:43e6602148d43a2d154c392cb1d39995553ed90ebf94aa23d59b9d43b489d0ba",
+      "bytes": 802
+    },
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "full_vertex_relation_counts": {
+        "correlated_dimension_unproved_pragma": 5,
+        "exclusive_required_dimension": 5,
+        "factor_dimensions": 70,
+        "fixed_keywords": 6,
+        "independent_binary_dimension": 60,
+        "lossless_factorized_passes": 20,
+        "passes_with_correlated_dimension": 5,
+        "routes": 473
+      },
+      "keyword_scope_verified": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "orphan_projection_counts": {
+        "compatible_fragment_code_parameter_groups": 72,
+        "compatible_fragment_identity_unique": 72,
+        "compatible_unique": 72,
+        "exact_vertex_code_and_parameter_candidates": 36,
+        "exact_vertex_none": 36,
+        "exact_vertex_unique": 36,
+        "one_bit_subset_candidates": 72,
+        "one_bit_unique": 72,
+        "signature_compatible_candidates": 72,
+        "unique_exact_vertex_projection": 36
+      },
+      "orphan_route_synthesized": false,
+      "paired_relation_counts": {
+        "correlated_dimension_unproved_pragma": 5,
+        "exclusive_required_dimension": 5,
+        "factor_dimensions": 65,
+        "fixed_keywords": 6,
+        "independent_binary_dimension": 55,
+        "lossless_factorized_passes": 20,
+        "passes_with_correlated_dimension": 5,
+        "routes": 401
+      },
+      "pass_orphan_counts": {
+        "passes_with_orphans": 5,
+        "passes_without_orphans": 15
+      },
+      "phase": "complete",
+      "pragma_grouping_verified": false,
+      "private_cleanup": true,
+      "production": false,
+      "source_keyword_flag_byte_counts": {
+        "0": 105,
+        "1": 16
+      },
+      "source_keyword_names_exported": false,
+      "source_scope": {
+        "paired_routes": 401,
+        "passes": 20,
+        "shaders": 5,
+        "unpaired_vertex": 72,
+        "weighted_slots": 28
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_ORIGINAL_ARRAY_KEYWORD_STRUCTURE",
+      "unity": false
+    }
+  },
+  "wm_texture_chains": {
+    "run": 47384059034,
+    "job": 145219562973,
+    "artifact": {
+      "id": 15865486411,
+      "digest": "sha256:59e98267fa5d035cb85dbbcb9fe78d786d3d5042189ea43d8be2b94731b5af13",
+      "bytes": 1140
+    },
+    "observed": {
+      "D_admitted_source_graphs_by_material_count": 5,
+      "D_anonymous_per_material_candidate_populations": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          11,
+          11,
+          0,
+          11
+        ],
+        [
+          121,
+          121,
+          0,
+          121
+        ],
+        [
+          545,
+          545,
+          0,
+          545
+        ],
+        [
+          1094,
+          1094,
+          0,
+          1094
+        ]
+      ],
+      "D_source_candidate_census": {
+        "active_multi": 1,
+        "active_single": 1771,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      "D_source_distinct_mesh_links": 15,
+      "D_source_matching_scene_owners": 23,
+      "XAPK": false,
+      "additional_serialized_bytes": 819595355,
+      "additional_serialized_owners": 82,
+      "all_selected_serialized_owners_authenticated": true,
+      "candidate_shader_unproved": 0,
+      "five_material_shader_groups": 4,
+      "game_runtime": false,
+      "matching_active_graph_populations": 1,
+      "mesh_high_nibble_dimension_rows": 10,
+      "mesh_index_triangles": 59531,
+      "mesh_ordered_slot_submesh_count_exact": 15,
+      "mesh_out_of_vertex_range_indices": 0,
+      "mesh_repeated_index_triangles": 0,
+      "mesh_stream_bytes_acquired": 0,
+      "mesh_stream_manifest_extents_valid": true,
+      "meshes_observed": 15,
+      "meshes_with_stream_reference": 10,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "planned_resource_owners": 42,
+      "planned_scene_owners": 40,
+      "planned_serialized_bytes": 819595355,
+      "reused_original_owners": 0,
+      "same_export_identity_verified": false,
+      "sequential_provider_staging": true,
+      "source_distinct_texture_targets": 12,
+      "source_material_census": {
+        "materials": 1556,
+        "owner_unproved": 16
+      },
+      "source_materials_observed": 5,
+      "source_mips_decoded": 134,
+      "source_mips_observed": 134,
+      "source_nonconstant_mips": 106,
+      "source_nonconstant_top_mips": 11,
+      "source_nonnull_property_names_count": 7,
+      "source_owners_rehashed": true,
+      "source_texture_bytes_read": 17476520,
+      "source_texture_chains_completed": 12,
+      "source_texture_chains_read": 12,
+      "source_texture_format_counts": {
+        "10": 5,
+        "12": 7
+      },
+      "source_texture_route_counts": {
+        "bc1_color": 5,
+        "bc3_color": 1,
+        "bc3_normal": 6
+      },
+      "source_texture_sampler_descriptors_observed": 12,
+      "source_texture_slot_census": {
+        "declared_texture_property": 45,
+        "identity_uv": 45,
+        "negative_scale": 0,
+        "nonnull_declared_texture_property": 29,
+        "null_slots": 16,
+        "saved_slots": 45,
+        "typed_nonnull_slots": 29,
+        "zero_scale": 0
+      },
+      "status": "OBSERVED_WM01_INDEPENDENT_SOURCE_TEXTURE_CHAINS",
+      "stream_largest_provider_bytes": 1779131136,
+      "stream_provider_bytes_authenticated": 2480045424,
+      "stream_provider_bytes_planned": 2480045424,
+      "stream_providers_authenticated": 4,
+      "stream_providers_planned": 4,
+      "stream_providers_rehashed": true,
+      "stream_providers_rehashed_count": 4,
+      "topology_matching_groups": 1
+    }
+  },
+  "checks": {
+    "gt_interface": true,
+    "gt_zero_drift": true,
+    "gt_coverage": true,
+    "gt_limits": true,
+    "k_relation": true,
+    "k_orphans": true,
+    "k_limits": true,
+    "w_budget": true,
+    "w_mips": true,
+    "w_limit": true
+  },
+  "source_free_relation_model": {
+    "relations_tested": 65535,
+    "exact_reconstructions": 65535,
+    "naive_independent_expansion_overproduces": 65454,
+    "max_extra_routes_in_four_keyword_model": 14,
+    "notes": "All nonempty subsets of 16 possible states for four synthetic Boolean keywords. Exact mathematical relation reconstruction does not establish Unity pragma grouping or global/local scope. No original keyword names used; no synthetic orphan admitted."
+  },
+  "budget": {
+    "aggregate_bytes": 2480045424,
+    "largest_provider_bytes": 1779131136,
+    "per_provider_cap": 2147483648,
+    "peak_provider_payload_reduction_bytes": 700914288,
+    "required_free_bytes_at_largest_for_current_disk_guard": 6779487744,
+    "texture_payload_bytes": 17476520,
+    "nonconstant_mips": 106,
+    "constant_mips": 28,
+    "constant_top_mips": 1,
+    "note": "Peak staged provider payload bound is not measured total runner disk consumption; aggregate counts cannot assign constant mips to particular texture routes or infer missing pixels."
+  },
+  "artifact_zips_opened": false,
+  "actual_gpu_executed_by_lab": false
+}
