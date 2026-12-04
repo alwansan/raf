@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_DIRECT_SOURCE_ARRAY_PARAMETER_ABI",
+  "actual_run": 47362160078,
+  "actual_job": 145142296526,
+  "actual_head": "b3ab2ca2b70cb78b05ff3f121827898b174c8fff",
+  "artifact_id": 15854542341,
+  "conclusion": "success",
+  "source_free_controls_passed": 46,
+  "new_controls_passed": 8,
+  "cleanup_step": "success",
+  "observed": {
+    "XAPK": false,
+    "aggregate_semantic_counts": {
+      "mapped_constant_buffers": 1115,
+      "mapped_sampler_declarations": 198,
+      "mapped_texture_declarations": 206,
+      "original_varying_semantics": 2507,
+      "verified_reflected_offsets": 2901,
+      "verified_vertex_input_semantics": 853,
+      "verified_vulkan_varying_locations": 155
+    },
+    "all_stage_abi_checks_passed": false,
+    "assetripper_used": false,
+    "device": false,
+    "distinct_shader_local_parameter_blobs_decoded": 458,
+    "nuget_used": false,
+    "original_dxbc_pair_states": {
+      "original_dxbc_varying_match": 401
+    },
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "prior_same_export_target_identity_verified": false,
+    "private_cleanup": true,
+    "private_stage_roundtrip_regenerated": 450,
+    "production": false,
+    "same_export_rejoin": false,
+    "shader_abi_states": {
+      "abi_or_interface_unproven": 4,
+      "all_occurrences_and_vulkan_pairs_verified": 1
+    },
+    "shaderlab_installed": false,
+    "source_array_slots": 28,
+    "source_keyword_route_states": {
+      "exact_keyword_routes_serializable": 5
+    },
+    "source_layout_states": {
+      "strict_shaderlab_layout_serializable": 1,
+      "strict_shaderlab_layout_unproven": 4
+    },
+    "source_owner_bytes": 819595355,
+    "source_owners": 82,
+    "source_paired_variants": 401,
+    "source_shaders": 5,
+    "source_stage_slots": 874,
+    "source_unchanged": true,
+    "source_unpaired_vertex_variants": 72,
+    "stage_step_pass_counts": {
+      "common_name_registry_verified": 874,
+      "constant_buffer_layout_mapped": 298,
+      "mesh_inputs_verified": 257,
+      "named_cb_offsets_verified": 298,
+      "parameter_blob_decoded": 874,
+      "resource_rebound_spirv_equal": 298,
+      "texture_sampler_names_mapped": 298
+    },
+    "stage_terminal_states": {
+      "complete": 298,
+      "texture_sampler_names_unproven": 576
+    },
+    "status": "OBSERVED_DIRECT_SOURCE_ARRAY_PARAMETER_ABI",
+    "unity": false,
+    "vulkan_pair_states": {
+      "stage_abi_prerequisite_unproven": 364,
+      "vulkan_varying_locations_verified": 37
+    },
+    "weighted_array_consumer_abi_states": {
+      "abi_or_interface_unproven": 8,
+      "all_occurrences_and_vulkan_pairs_verified": 20
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
