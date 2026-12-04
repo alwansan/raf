@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_REMAINING_ORIGINAL_FLAGGED_GEOMETRY_IMPORT_COHORT",
+  "prior_actual_run": 47432675092,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-original-import-actual-47432675092.json",
+  "prior_flagged_geometry_imports_exact": 3,
+  "planned_remaining_meshes": 127,
+  "planned_vertices": 135946,
+  "planned_vertex_bytes": 4378240,
+  "planned_index_bytes": 862890,
+  "prior_representatives_replayed": false,
+  "scope": "same immutable source owners and provider, deterministic prior three exclusion, 127 separate in-memory baseline, native YAML copy, exact active raw dimension flag reconstruction and readback; delete private temporary assets per row; classify all outcomes. Not complete original serialized Mesh or scene integration.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
