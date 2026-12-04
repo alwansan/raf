@@ -126,3 +126,13 @@ class RasterContract(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):original_helper_history_gate(bad)
         bad=copy.deepcopy(r);bad["observation"]["original_assets_loaded"]=True
         with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):original_helper_history_gate(bad)
+
+    def test_actual_native_texture_route_history_and_tamper(self):
+        import json
+        from tools.white_mesh_batch.d_android_mesh_raster_contract import authored_texture_route_history_gate
+        r=json.loads(Path("clients/WHITE_MESH/actual-47372981783.json").read_text())
+        authored_texture_route_history_gate(r)
+        bad=copy.deepcopy(r);bad["observation"]["authored_original_texture_route_exact"]=False
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):authored_texture_route_history_gate(bad)
+        bad=copy.deepcopy(r);bad["observation"]["authored_original_helper_rows"][4]["color_exact"]=False
+        with self.assertRaisesRegex(ValueError,"mesh_raster_measurement_history"):authored_texture_route_history_gate(bad)
