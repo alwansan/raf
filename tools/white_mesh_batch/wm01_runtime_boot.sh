@@ -4,26 +4,22 @@
 set -euo pipefail
 [[ "$GITHUB_REPOSITORY" == alwansan/raf && "$GITHUB_REF" == refs/heads/experiment/white-mesh-batch ]]
 [[ "$(uname -m)" == x86_64 ]]
-apk="$(realpath "${1:?apk}")";priv="$(realpath "${2:?private}")";run="${3:?run id}"
+apk="$(realpath "${1:?apk}")";priv="$(realpath "${2:?private}")";run="${3:?run id}";gpu="${4:?gpu}"
+[[ "$gpu" == lavapipe || "$gpu" == swiftshader ]]
+umask 077
 pkg=org.raft.qa.wm01native
 phase=setup
 remote="/sdcard/Android/data/$pkg/files/wm01-private"
 cleanup(){
   rc=$?
   if [[ -n "${emu_pid:-}" ]]; then
-    timeout 10 adb logcat -d -s Unity AndroidRuntime libc ActivityManager >"$priv/guest-private.log" 2>&1 || true
+    # Capture all buffers including linker, debuggerd, events and ActivityManager.
+    # All text is private; export only app-scoped classifications.
+    timeout 15 adb logcat -b all -d -v threadtime -t 20000 >"$priv/guest-private.log" 2>&1 || true
+    timeout 10 adb shell dumpsys activity exit-info "$pkg" >"$priv/exit-info-private.log" 2>&1 || true
     timeout 5 adb shell pidof "$pkg" >"$priv/pid-private.log" 2>&1 || true
     timeout 5 adb shell ls -ld "$remote" "$remote/ready" "$remote/boot-input.json" "$remote/boot-receipt.json" >"$priv/files-private.log" 2>&1 || true
-    python3 - "$priv" "$phase" "$rc" <<'PY'
-import json,re,sys
-from pathlib import Path
-p=Path(sys.argv[1]);log=(p/"guest-private.log").read_text(errors="replace")
-allowed={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed"}
-markers=[x for x in re.findall(r"WM01_PHASE:([a-z_]+)",log) if x in allowed]
-out=dict(phase=sys.argv[2],exit=int(sys.argv[3]),markers=markers,android_fatal_exception=bool(re.search(r"FATAL EXCEPTION",log)),native_fatal_signal=bool(re.search(r"Fatal signal",log)),process_alive=bool(re.fullmatch(r"\s*\d+(?:\s+\d+)*\s*", (p/"pid-private.log").read_text(errors="replace"))),ready_pulled=(p/"ready").is_file(),input_published=(p/"input-published").is_file(),receipt_pulled=(p/"boot-receipt.json").is_file(),original_assets_loaded=False)
-(p/"boot-diagnostic-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
-print("WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC "+json.dumps(out,sort_keys=True))
-PY
+    python3 -B -m tools.white_mesh_batch.wm01_guest_exit_diag "$priv" "$phase" "$rc" "$gpu" || true
     timeout 10 adb uninstall "$pkg" >/dev/null 2>&1 || true;kill "$emu_pid" 2>/dev/null || true;wait "$emu_pid" 2>/dev/null || true
   fi
   if [[ -n "${avd_root:-}" ]];then rm -rf "$avd_root";fi
@@ -52,14 +48,14 @@ if [[ ! -r /dev/kvm || ! -w /dev/kvm ]];then sudo setfacl -m "u:$(id -un):rw" /d
 test -r /dev/kvm && test -w /dev/kvm
 emulator -accel-check >"$priv/kvm.log" 2>&1
 emulator -help-gpu >"$priv/gpu-help.log" 2>&1
-grep -iw lavapipe "$priv/gpu-help.log" >/dev/null
+grep -iw "$gpu" "$priv/gpu-help.log" >/dev/null
 avd_root=$(mktemp -d)
 export ANDROID_USER_HOME="$avd_root/.android" ANDROID_SDK_HOME="$avd_root"
 export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME" ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
 mkdir -p "$ANDROID_AVD_HOME"
 printf 'no\n' | avdmanager create avd -n wm01 -k "$image" -p "$ANDROID_AVD_HOME/wm01.avd" --force >"$priv/avd.log" 2>&1
 phase=boot
-emulator -avd wm01 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -accel on >"$priv/emulator.log" 2>&1 &
+emulator -avd wm01 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$gpu" -accel on >"$priv/emulator.log" 2>&1 &
 emu_pid=$!;export ANDROID_SERIAL=emulator-5554
 deadline=$((SECONDS+420))
 while ((SECONDS<deadline));do
@@ -72,15 +68,20 @@ done
 phase=install
 timeout 120 adb install "$apk" >"$priv/install.log" 2>&1
 grep -Fx Success "$priv/install.log" >/dev/null
+phase=resolve_launcher
+adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" >"$priv/resolve-private.log" 2>&1
+grep -Fx "$pkg/com.unity3d.player.UnityPlayerActivity" "$priv/resolve-private.log" >/dev/null
+touch "$priv/launcher-resolved"
 phase=launch
-adb logcat -c
+adb logcat -b all -c
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-timeout 30 adb shell am start -W -n "$pkg/com.unity3d.player.UnityPlayerActivity" >"$priv/launch.log" 2>&1
+timeout 30 adb shell am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/com.unity3d.player.UnityPlayerActivity" >"$priv/launch.log" 2>&1
 grep -qi '^Status: ok' "$priv/launch.log"
 phase=app_ready
 deadline=$((SECONDS+90))
 while ((SECONDS<deadline));do
+  timeout 5 adb shell pidof "$pkg" >>"$priv/pid-history-private.log" 2>/dev/null || true
   if timeout 5 adb shell test -f "$remote/ready" >/dev/null 2>&1;then break;fi
   sleep 2
 done
@@ -107,7 +108,7 @@ done
 phase=receipt_pull
 timeout 15 adb pull "$remote/boot-receipt.json" "$priv/boot-receipt.json" >"$priv/pull.log" 2>&1
 phase=receipt_verify
-python3 - "$priv" "$run" <<'PY'
+python3 - "$priv" "$run" "$gpu" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
 p=Path(sys.argv[1]);r=json.loads((p/"boot-receipt.json").read_text())
@@ -118,7 +119,7 @@ safe=dict(status=r.get("status"),phase=r.get("phase"),failure_category=r.get("fa
 assert r["status"]=="OBSERVED_BOOT_ONLY" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["backend"]=="Vulkan"
 assert all(r[k] is True for k in ("android_player","linear","compute_supported","readback_exact"))
 assert type(r["bc1_supported"]) is bool and type(r["bc3_supported"]) is bool
-out=dict(status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT",guest_abi="x86_64",requested_emulator_gpu="lavapipe",observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=True,bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
+out=dict(status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT",guest_abi="x86_64",requested_emulator_gpu=sys.argv[3],observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=True,bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
 (p/"boot-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 print("WM01_AUTHORED_PLAYER_BOOT "+json.dumps(out,sort_keys=True))
 PY

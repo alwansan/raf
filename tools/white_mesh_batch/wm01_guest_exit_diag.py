@@ -1,0 +1,48 @@
+"""Allowlisted app lifecycle diagnostics for authored-only Unity guest.
+Do not export raw system logs, PID values, paths or exit descriptions.
+Absence of an event is not proof of absence of a failure.
+"""
+import re,json,argparse
+from pathlib import Path
+PKG="org.raft.qa.wm01native"
+MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed"}
+def classify(log,exitinfo,pidtext):
+    pids={int(x) for x in pidtext.split() if x.isdecimal() and int(x)>0}
+    pkg=re.escape(PKG)
+    # am_proc_start event: [user,pid,uid,processName,hostingType,...]
+    for m in re.finditer(r"am_proc_start\s*:\s*\[\d+,(\d+),\d+,"+pkg+r"(?:,[^\n]*)?\]",log):
+        pids.add(int(m[1]))
+    reasons=[]
+    for m in re.finditer(r"\bprocess="+pkg+r"(?=\s).*?\breason=(\d+).*?\bsubreason=(\d+).*?\bstatus=(-?\d+)",exitinfo,re.S):
+        vals=tuple(int(x) for x in m.groups())
+        if vals not in reasons and all(abs(x)<1000000 for x in vals):reasons.append(vals)
+    scoped=[]
+    for line in log.splitlines():
+        p=re.match(r"^\s*\d\d-\d\d\s+\S+\s+(\d+)\s+\d+\s+",line)
+        if (p and int(p[1]) in pids) or PKG in line:scoped.append(line)
+    text="\n".join(scoped)
+    patterns={"java_fatal":r"FATAL EXCEPTION|AndroidRuntime.*(?:Exception|Error):",
+              "native_signal":r"Fatal signal \d+|signal \d+ \(SIG",
+              "native_loader":r"UnsatisfiedLinkError|dlopen failed|couldn't find .*\.so",
+              "vulkan_init":r"(?:Vulkan|vkCreateInstance|vkCreateDevice).*(?:failed|unsupported|error|incompatible)",
+              "unity_graphics_init":r"(?:graphics device|GfxDevice|graphics API).*(?:failed|unsupported|error|unable)",
+              "unity_activity_finish":r"am_finish_activity|Finishing activity",
+              "process_death":r"am_proc_died|Process .* has died",
+              "anr":r"am_anr|ANR in"}
+    return dict(markers=[m for m in re.findall(r"WM01_PHASE:([a-z_]+)",text) if m in MARKERS],
+        app_process_observed=bool(pids),app_exit_records=[dict(reason=a,subreason=b,status=c) for a,b,c in reasons],
+        app_scoped_log_lines=len(scoped),categories=sorted(k for k,v in patterns.items() if re.search(v,text,re.I)),
+        global_fatal_exception_seen=bool(re.search(r"FATAL EXCEPTION",log)),global_native_signal_seen=bool(re.search(r"Fatal signal",log)))
+def main():
+    p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));a=p.parse_args()
+    def read(name):
+        f=a.private/name
+        return f.read_text(errors="replace")[-8*1024*1024:] if f.is_file() else ""
+    r=classify(read("guest-private.log"),read("exit-info-private.log"),read("pid-history-private.log")+" "+read("pid-private.log"))
+    r.update(phase=a.phase,exit=a.exit,requested_emulator_gpu=a.gpu,
+        process_alive=bool(re.fullmatch(r"\s*\d+(?:\s+\d+)*\s*",read("pid-private.log"))),
+        launcher_resolved=(a.private/"launcher-resolved").is_file(),ready_pulled=(a.private/"ready").is_file(),
+        input_published=(a.private/"input-published").is_file(),receipt_pulled=(a.private/"boot-receipt.json").is_file(),original_assets_loaded=False)
+    (a.private/"boot-diagnostic-safe.json").write_text(json.dumps(r,sort_keys=True)+"\n")
+    print("WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC "+json.dumps(r,sort_keys=True))
+if __name__=="__main__":main()
