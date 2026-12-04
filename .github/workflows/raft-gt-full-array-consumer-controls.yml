@@ -86,5 +86,5 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/persistent_format.py)" = fa4a1ceffb505eeea25bf885c42847a3791e11e9
           test "$(git hash-object scripts/gt_bc3_array_layout.py)" = b3b0f47748604e095b13013c5c6354f088d87ff1
           python3 -m py_compile tools/gt_full_b46_native_arrays/persistent_format.py
-          python3 -B -m unittest tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls -v tools.gt_full_b46_native_arrays.persistent_format.Controls
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls
           echo 'GT_FULL_ARRAY_CONSUMER_CONTROLS=PASS original_source=false transfer=false'
