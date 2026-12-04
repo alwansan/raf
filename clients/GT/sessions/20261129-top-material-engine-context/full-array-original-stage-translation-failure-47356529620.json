@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "actual_run": 47356529620,
+  "actual_job": 145122429813,
+  "actual_head": "fbacc2f9b17d5136a6fbe2681e11322faa5e9c1e",
+  "conclusion": "failure",
+  "failure_stage": "public_AssetRipper_dotnet_publish_dependency_restore",
+  "observed_error_code": "NU1301",
+  "observed_http_status": 502,
+  "observed_feed": "https://nuget.samboy.dev/v3/index.json",
+  "error_lines": 56,
+  "new_and_independent_controls_passed": 22,
+  "retained_array_controls_passed": 98,
+  "translation_tools_installed": true,
+  "private_source_checkout": "skipped",
+  "original_shader_program_translation": "not_started",
+  "cleanup_step": "success",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
