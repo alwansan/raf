@@ -49,6 +49,7 @@ def verify_native(a,stage,out):
     expected={"wm01_shader":"Shader","wm01_routes":"ShaderVariantCollection","wm01_authored_material":"Material"}|{f"wm01_native{i}":"Texture2D" for i in range(12)}
     if getattr(a,"material_bundle",False):expected.update({f"wm01_material{i}":"Material" for i in range(5)})
     if getattr(a,"mesh_bundle",False):expected.update({f"wm01_mesh{i}":"Mesh" for i in range(15)})
+    if getattr(a,"binding_bundle",False):expected.update({f"wm01_binding{i}":"GameObject" for i in range(stage["source_binding_pair_count"])})
     assets=pack.serialized_container(owners[0],owners[0].read_typetree(),expected,out)
     rows=[];out["native_texture_observations"]=rows
     for i,x in enumerate(packet["items"]):
@@ -69,3 +70,7 @@ def verify_native(a,stage,out):
     if getattr(a,"mesh_bundle",False):
         from tools.white_mesh_batch.wm01_direct_mesh_bundle import verify_meshes
         verify_meshes(a,stage,out,assets)
+
+    if getattr(a,"binding_bundle",False):
+        from tools.white_mesh_batch.wm01_direct_binding_bundle import verify_bindings
+        verify_bindings(a,stage,out,assets)

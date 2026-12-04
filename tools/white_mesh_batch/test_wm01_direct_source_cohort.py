@@ -121,3 +121,13 @@ class DirectSourceCohort(unittest.TestCase):
         self.assertEqual(stride,20);self.assertEqual(a[1]["dimension"],2)
         for ch in ([[0,0,0,3],[1,12,0,2]],[[0,0,0,3],[0,16,0,2]],[[0,0,0,3],[0,12,0,16]]):
             with self.assertRaises(ValueError):layout(ch,4,80)
+
+    def test_actual_mesh_bundle_history(self):
+        from tools.white_mesh_batch.wm01_direct_binding_bundle import mesh_history
+        mesh_history()
+    def test_direct_binding_packet_gate(self):
+        from tools.white_mesh_batch.wm01_direct_binding_bundle import packet_gate
+        q=dict(run_id="123-1",candidate_sha256="a"*64,bindings=[dict(mesh=i,material=i,source_instances=c) for i,c in enumerate([11,121,545,1094])])
+        packet_gate(q,"123-1","a"*64)
+        q["bindings"][3]["material"]=0
+        with self.assertRaises(ValueError):packet_gate(q,"123-1","a"*64)
