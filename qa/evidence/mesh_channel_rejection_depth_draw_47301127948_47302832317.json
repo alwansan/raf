@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "scope": "Independent mesh rejection boundary, original Depth explicit editor draw, authored diagnostic classification. No raw original bytes or independent visual parity.",
+  "mesh": {
+    "run": 47301127948,
+    "job": 144932649793,
+    "artifact": {
+      "id": 15825043847,
+      "head": "24e818cc7d07a64da28c5a2ac702c93d95c1c1fa",
+      "digest": "sha256:4f866a0073614a4903ed2f91dce9ad528a2efb90c6b8fa5c9719dcf7cf6edb1f",
+      "size_in_bytes": 8562
+    },
+    "D_export": {
+      "D_all_selected_ordered_renderer_material_edges_exact": true,
+      "D_all_texture_top_semantics_exact": true,
+      "D_distinct_selected_mesh_geometry_exact": 5,
+      "D_exact_shader_marker_delta": {
+        "material_documents": 5,
+        "other_slots": 0,
+        "prefab_slots": 0,
+        "renderer_objects": 1187,
+        "renderer_slots": 1187,
+        "scene_slots": 1187
+      },
+      "D_fanout_input_extent_census": {
+        ".asset": {
+          "files": 5861,
+          "max_bytes": 10226486,
+          "over_existing_cap": 0
+        },
+        ".mat": {
+          "files": 950,
+          "max_bytes": 6561,
+          "over_existing_cap": 0
+        },
+        ".meta": {
+          "files": 14938,
+          "max_bytes": 2805,
+          "over_existing_cap": 0
+        },
+        ".prefab": {
+          "files": 869,
+          "max_bytes": 5137127,
+          "over_existing_cap": 0
+        },
+        ".shader": {
+          "files": 128,
+          "max_bytes": 5426,
+          "over_existing_cap": 0
+        },
+        ".unity": {
+          "files": 10,
+          "max_bytes": 142254040,
+          "over_existing_cap": 1
+        }
+      },
+      "D_five_original_material_shader_links_exact": true,
+      "D_full_asset_and_fanout_rollback_exact": true,
+      "D_full_fanout_scan_passed": true,
+      "D_full_scene_yaml_read_required": true,
+      "D_large_scene_bytes_exact_through_full_ABA": true,
+      "D_large_scene_exact_bytes_commitment_required": true,
+      "D_large_scene_matches_selected_renderer_trace": true,
+      "D_nontexture_material_value_results": {
+        "MATCH": 15
+      },
+      "D_other_file_caps_unchanged": true,
+      "D_private_trace_file_sizes": {
+        "b02": 392017,
+        "renderer": 29280770,
+        "w1": 1268660
+      },
+      "D_same_shader_material_slot_closure_counts": {
+        "all_saved_slot_links_and_uv_typed": 5
+      },
+      "D_same_shader_material_texture_slot_census": {
+        "extra_export_slots": 0,
+        "null_exact": 16,
+        "source_pointer_uv_typed": 29
+      },
+      "D_selected_graph_counts": {
+        "source_export_active_graph_exact": 5
+      },
+      "D_selected_material_shader_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 8,
+        "uniquely_traced_keys": 8
+      },
+      "D_selected_mesh_geometry_results": {
+        "mesh_geometry_exact": 5
+      },
+      "D_selected_multi_material_graphs": 1,
+      "D_selected_renderer_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 15,
+        "uniquely_traced_keys": 15
+      },
+      "D_source_bytes_reverified": true,
+      "D_source_material_join_counts": {
+        "exact_original_and_C_shader_links": 5
+      },
+      "D_source_top_pixel_observations": {
+        "RAW_MATCH": 6,
+        "SOURCE_DECLARED_UNPACK_MATCH": 6
+      },
+      "D_unique_large_scene_read_extent": 142254040,
+      "D_unrelated_material_dependency_closure_verified": false,
+      "XAPK": false,
+      "android_device": false,
+      "every_D_dummy_material_in_target_group_source_identity_exact": true,
+      "guard_relaxed": false,
+      "marker_delta_is_not_visual_equivalence": true,
+      "new_batch_renderer_draw_verified": false,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_guid_and_meta_exact": true,
+      "original_shader_installed_in_production": false,
+      "other_asset_files_protected": 29931,
+      "phase": "complete",
+      "production": false,
+      "shader_only_change_verified": true,
+      "status": "OBSERVED_WM01_FIVE_MATERIAL_D_EXPORT",
+      "unrelated_dummy_group_links_exact": true
+    },
+    "stage": {
+      "D_fanout_input_extent_census": {
+        ".asset": {
+          "files": 5861,
+          "max_bytes": 10226486,
+          "over_existing_cap": 0
+        },
+        ".mat": {
+          "files": 950,
+          "max_bytes": 6561,
+          "over_existing_cap": 0
+        },
+        ".meta": {
+          "files": 14938,
+          "max_bytes": 2805,
+          "over_existing_cap": 0
+        },
+        ".prefab": {
+          "files": 869,
+          "max_bytes": 5137127,
+          "over_existing_cap": 0
+        },
+        ".shader": {
+          "files": 128,
+          "max_bytes": 5426,
+          "over_existing_cap": 0
+        },
+        ".unity": {
+          "files": 10,
+          "max_bytes": 142254040,
+          "over_existing_cap": 1
+        }
+      },
+      "D_full_scene_yaml_read_required": true,
+      "D_large_scene_exact_bytes_commitment_required": true,
+      "D_large_scene_matches_selected_renderer_trace": true,
+      "D_other_file_caps_unchanged": true,
+      "D_unique_large_scene_read_extent": 142254040,
+      "XAPK": false,
+      "android_draw_verified": false,
+      "android_mesh_full_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 15,
+        "uniquely_traced_keys": 15
+      },
+      "android_mesh_material_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 5,
+        "uniquely_traced_keys": 5
+      },
+      "android_mesh_renderer_trace": {
+        "ambiguous_selected_keys": 0,
+        "missing_selected_keys": 0,
+        "required_keys": 12,
+        "uniquely_traced_keys": 12
+      },
+      "completed_meshes": 2,
+      "failure_reason": "mesh_channel_layout",
+      "failure_type": "ValueError",
+      "material_ordinal": 2,
+      "original_game_runtime_verified": false,
+      "original_payload_exported": false,
+      "phase": "mesh_stage_descriptor",
+      "status": "INCONCLUSIVE"
+    },
+    "secondary_verifier": {
+      "XAPK": false,
+      "android_device": false,
+      "failure_reason": "trace_extent",
+      "failure_type": "ValueError",
+      "guard_relaxed": false,
+      "new_batch_renderer_draw_verified": false,
+      "original_game_runtime_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_installed_in_production": false,
+      "phase": "start",
+      "production": false,
+      "status": "INCONCLUSIVE"
+    },
+    "job_steps": [
+      {
+        "name": "Stage exact four original single-material Mesh assets before source cleanup",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Remove original source and compiler before Unity; keep only private D export on runner",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Bind five-material D export ABA report to same-run freshly admitted distinct Android candidate",
+        "conclusion": "failure"
+      }
+    ],
+    "interpretation": "Two meshes staged before ordinal2 single-stream descriptor rejected. Exact subcondition unknown; no proof of multiple streams. Later always-gated D verifier failed trace_extent after upstream stop, separate failure, no demonstrated causal relation."
+  },
+  "depth": {
+    "run": 47302832317,
+    "job": 144938374694,
+    "artifact": {
+      "id": 15824469292,
+      "head": "4392f9211513f0fcb00f76307dff5eec68cb97a8",
+      "digest": "sha256:2814db96715ef4de0dcaf448db65b3595228926cfc0ef45dde43b01396cf8b66",
+      "size_in_bytes": 1850
+    },
+    "draw": {
+      "XAPK": false,
+      "all_passes_rendered": false,
+      "android_selection_verified": false,
+      "calibration_passed": 2,
+      "device": false,
+      "finite_cases": 12,
+      "nonclear_cases": [
+        6,
+        6
+      ],
+      "production": false,
+      "selected_passes": [
+        2,
+        5
+      ],
+      "source_runtime_binding_verified": false,
+      "status": "PASS_DEPTH_EXPLICIT_UNITY_DRAW",
+      "texture_response_cases": [
+        4,
+        4
+      ]
+    },
+    "import": {
+      "XAPK": false,
+      "all_passes_rendered": false,
+      "compiler_errors": 0,
+      "device": false,
+      "editor_target_removed": true,
+      "export_rollback_verified": true,
+      "export_shader_and_meta_unchanged": true,
+      "full_dependency_closure_proven": false,
+      "private_input_pair_unchanged": true,
+      "production_integration": false,
+      "same_export_guid_verified": true,
+      "serialized_subshader_pass_counts": [
+        6,
+        3
+      ],
+      "shader_documents_observed": 96,
+      "source_unchanged": true,
+      "status": "PASS_DEPTH_ISOLATED_UNITY_IMPORT",
+      "unity": true
+    },
+    "request": {
+      "private_names_disclosed": false,
+      "source_passes": 3,
+      "status": "PASS_DEPTH_DRAW_REQUEST_ADMISSION",
+      "texture_slots": 6
+    },
+    "producer_receipt_exact": true
+  },
+  "joint_preflight": {
+    "run": 47303848243,
+    "job": 144941783135,
+    "test_log_counts": [
+      "Ran 41 tests in 1.445s",
+      "OK"
+    ]
+  },
+  "diagnostic": {
+    "path": "qa/classify_mesh_channel_layout.mjs",
+    "commit": "e121e783cb4364cce7253db91a241b9829c7d549",
+    "blob": "aacc351d685ecfc8183bc77cf84a561366db0bc4",
+    "authored_tests_passed": 13,
+    "actual_original_mesh_data": false
+  },
+  "producer_head_at_observation": "e01386b616bedffd54e76b738c8bb841461dfe56",
+  "verification": {
+    "aggregate_checks_passed": true,
+    "artifact_metadata_matches_upload": true,
+    "zip_opened": false,
+    "actual_mesh_bundle_verified": false,
+    "original_mesh_runtime_verified": false,
+    "depth_isolated_editor_draw_verified": true,
+    "android_depth_draw_verified": false,
+    "original_game_runtime": false,
+    "XAPK": false
+  }
+}
