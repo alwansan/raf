@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_AUTHORED_CONSUMER_CHUNK_BOUNDARY_REGRESSION",
+  "source_blob": "36d7aadd9d960bd9e6b2bdac047bceef99fddff9",
+  "source_fragments": [
+    "patterns",
+    "count_window",
+    "read_matches"
+  ],
+  "fragment_sha256": "e1e774c9651897786e62f6b096e047fa2880536e8a1c59580a764401f4b143de",
+  "test": {
+    "path": "qa/check_array_consumer_chunk_boundaries.py",
+    "commit": "a7c2ba013c24d5e572d721138f56ebb2219d7f4f",
+    "blob": "25e830b3aadf5b488891ddaa8e267db1e6e8a5b0",
+    "local_execution": "Python on exact transcribed functions with authored bytes, standard file-open stub, independent exhaustive substring oracle; no actual GT module import or original files. Published script simplifies a skipped invalid-population fixture entry without changing executed cases.",
+    "positive": 6912,
+    "negative": 7,
+    "total": 6919,
+    "occurrences": 158976,
+    "chunk_range": [
+      1,
+      96
+    ],
+    "lead_range": [
+      0,
+      35
+    ],
+    "max_extent": 306,
+    "binary_patterns": 7,
+    "all_passed": true
+  },
+  "controls": {
+    "wm_ordered": {
+      "run": 47327147652,
+      "job": 145021117392,
+      "head": "071fb8566ab5b60ecdda376058144cacd2709dbd",
+      "tests": 64,
+      "conclusion": "success"
+    },
+    "wm_integrated": {
+      "run": 47327147756,
+      "job": 145021118481,
+      "tests": 42,
+      "conclusion": "success"
+    }
+  },
+  "current": {
+    "gt": {
+      "head": "14778598431eeef1e24f1f5662404e55e327a3fa",
+      "message": "GT: prepare exact persisted BC3 color-space and native primary identity controls",
+      "run": 47327230200,
+      "jobs": [
+        {
+          "id": 145021414231,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": 13,
+          "active": [
+            "Capture exact pre-correction nine-array cohort without original identifier publication"
+          ],
+          "failed": []
+        }
+      ]
+    },
+    "wm": {
+      "head": "071fb8566ab5b60ecdda376058144cacd2709dbd",
+      "message": "WHITE MESH: preserve bounded authenticated partial GPU mesh observations",
+      "run": 47324365606,
+      "jobs": [
+        {
+          "id": 145011601024,
+          "status": "in_progress",
+          "conclusion": null,
+          "steps": 33,
+          "active": [
+            "Verify all material saved and runtime references, native GPU oracle and rollback"
+          ],
+          "failed": []
+        }
+      ]
+    }
+  },
+  "limits": {
+    "actual_full_consumer_census_verified": false,
+    "binary_semantic_reference_closure_verified": false,
+    "runtime_string_path_closure_verified": false,
+    "original_gpu_readback_verified": false,
+    "original_native_persistence_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
