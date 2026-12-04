@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PROJECTED_RESOURCE_EDITOR_QUERY_AND_EDITOR_SOURCE",
+  "base_head": "127a76cce11890ecdc7fa91cd17a31e6287a3186",
+  "active_structural_run": 47241819299,
+  "prior_private_install_run": 47234257058,
+  "prior_reduced_importer_run": 47228378735,
+  "prior_case_editor_run": 47148563344,
+  "projected_key_prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-key-join-prepared.json",
+  "files": [
+    {
+      "path": "tools/gt_full_nonfft_projected_resource_editor/MipImportValidation.cs",
+      "blob": "1b58326c2112026fa20274390a9a4edb80061d2b"
+    },
+    {
+      "path": "scripts/gt_full_nonfft_projected_resource_editor_query.py",
+      "blob": "86e92a8d3060668e94d5ce5b083bebdd78614da5"
+    },
+    {
+      "path": "tests/test_gt_full_nonfft_projected_resource_editor_query.py",
+      "blob": "3dc27de835712ac5671fdc8a49c4ce070f3de0c0"
+    }
+  ],
+  "planned_new_query_controls": 5,
+  "planned_projected_key_controls": 7,
+  "planned_editor_imports": 7,
+  "planned_original_resource_key_loads": 5,
+  "planned_export_spelling_loads": 5,
+  "planned_exact_kernels": 10,
+  "planned_fresh_editor_cleanup_counts": [
+    7,
+    7,
+    7,
+    5,
+    5
+  ],
+  "scope": "Source-only preparation: private query join maps exact full-export .compute pairs to five authenticated original keys, two path-only imports without invented keys. Existing guarded Unity importer plus source/export spelling identity, SHA/meta/localID/name/entry checks; fresh process cleanup verifies no stale GUID or Resources lookups. No workflow or editor invoked here; next scoped stage must pin all files, authenticate full source, stage candidates with existing assembly pipeline and independently verify exact aggregates.",
+  "tests_executed": false,
+  "unity_executed": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
