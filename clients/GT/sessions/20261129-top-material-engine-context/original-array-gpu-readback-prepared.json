@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_GPU_READBACK",
+  "prior_actual_run": 47404026833,
+  "prior_persistence_run": 47336551524,
+  "source_blob": "9709cbb0fb290d4b39f436bab52b436c7f9a31bd",
+  "editor_blob": "a0186b3e27dbba1e440200bd84c9c85b55c4bde7",
+  "audit_blob": "f13eae500fe9c7602e2cc0f599a664733794029c",
+  "compute_blob": "4ebb8122127b5137ab27764274bc83209573db73",
+  "workflow_blob": "e7d312402661a8365f847e77cadf3b3b7bb175ff",
+  "scope": "Authenticate 82 owners and exact 9 typed original arrays, 52 layers/572 mip extents/72702656 bytes, 5 sRGB/4 UNorm; fetch only source-declared stream providers, same-read range SHA and inline pin; independently decode DDS BC3 and create bounded unique coordinates on every layer/mip (up to49 per extent); save/reload native arrays in disposable Unity project, exact native/reload compressed bytes, actual software Vulkan compute Load and sampled RGBA tolerance0.006, separate RGB/alpha, gamma counterfactual, cleanup. No original shader math or game/device, no exporter or production changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
