@@ -115,6 +115,65 @@ def stage_files(a):
     (a.private/"input.json").write_bytes(data)
     return dict(status="PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME",original_payload_exported=False,game_runtime=False,physical_phone=False,XAPK=False,calibration_points=170,original_points=6524,original_textures=12,original_materials=5)
 
+def partial_observation(cfg,run,sha,input_bytes,r):
+    """Bounded observations of an authenticated receipt, not runtime admission.
+    Never expose labels, values, hashes, private error messages or identifiers.
+    Every count represents individually verified rows or levels only.
+    """
+    out=dict(receipt_commitment_exact=False,observations_are_admission=False)
+    if type(r) is not dict:return out
+    try:
+        expected=bundle.packed(make_input(cfg,run,sha))
+        exact=input_bytes==expected and r.get("run_id")==run and r.get("input_sha256")==bundle.digest(expected) and r.get("bundle_sha256")==sha
+    except Exception:exact=False
+    out["receipt_commitment_exact"]=exact
+    if not exact:return out
+    out["phase"]=r.get("phase") if r.get("phase") in {"start","input","environment","calibration","bundle_load","native_texture","materials","complete"} else "unknown"
+    out["failure_category"]=r.get("failure_category") if r.get("failure_category") in {"InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException","IndexOutOfRangeException"} else None
+    out["observed_vulkan_environment"]=all(r.get(k) is True for k in ("android_player","linear","compute_supported")) and r.get("backend")=="Vulkan" and r.get("unity_version")=="2021.3.45f2"
+    out["observed_device_family"]=r.get("device_family") if r.get("device_family") in {"lavapipe","swiftshader","other_or_unknown"} else None
+    out["bc1_supported"]=r.get("bc1_supported") is True
+    out["bc3_supported"]=r.get("bc3_supported") is True
+    out["shader_supported_layout_exact"]=r.get("shader_supported") is True and r.get("shader_passes")==4 and r.get("shader_properties")==16
+    def texture_rows(specs,rows,require_sampler):
+        result=dict(rows_observed=0,identity_exact=0,levels_exact=0,points_compared=0,mismatch_channels=0,rows_complete_exact=0,invalid_levels=0,rows=[])
+        if type(rows) is not list or len(rows)>len(specs):return result
+        result["rows_observed"]=len(rows)
+        for i,(item,row) in enumerate(zip(specs,rows)):
+            q=dict(ordinal=i,identity_exact=False,levels_observed=0,levels_exact=0,points_compared=0,mismatch_channels=0,invalid_levels=0,complete_exact=False);result["rows"].append(q)
+            if type(row) is not dict:continue
+            flags=("readable","device_format_supported","sampler_exact") if require_sampler else ("readable","device_format_supported")
+            q["identity_exact"]=all(row.get(k) is True for k in flags) and all(row.get(k)==item[k] for k in ("label","raw_sha256","width","height","mips","format","srgb"))
+            if not q["identity_exact"]:continue
+            result["identity_exact"]+=1
+            levels=row.get("levels")
+            if type(levels) is not list or len(levels)>len(item["levels"]):continue
+            q["levels_observed"]=len(levels)
+            for source,observed in zip(item["levels"],levels):
+                try:
+                    need(type(observed) is dict and all(observed.get(k)==source[k] for k in ("level","width","height")) and type(observed.get("samples")) is list and len(observed["samples"])==4*len(source["points"]),"runtime_gpu_oracle")
+                    bad=sum(binding.native.base.raw_match(observed["samples"],source["expected"],item["srgb"]))
+                    q["points_compared"]+=len(source["points"]);q["mismatch_channels"]+=bad
+                    if bad==0:q["levels_exact"]+=1
+                except Exception:q["invalid_levels"]+=1
+            q["complete_exact"]=q["levels_exact"]==len(item["levels"]) and q["invalid_levels"]==q["mismatch_channels"]==0
+            for k in ("levels_exact","points_compared","mismatch_channels","invalid_levels"):result[k]+=q[k]
+            result["rows_complete_exact"]+=q["complete_exact"]
+        return result
+    out["calibration"]=texture_rows(authored_calibration(),r.get("calibration"),False)
+    out["textures"]=texture_rows(cfg["native_items"],r.get("textures"),True)
+    rows=r.get("materials")
+    mat=dict(rows_observed=0,rows_exact=0,runtime_edges_exact=0,rows=[])
+    if type(rows) is list and len(rows)<=len(cfg["materials"]):
+        mat["rows_observed"]=len(rows)
+        for i,(m,row) in enumerate(zip(cfg["materials"],rows)):
+            nn=sum(not s["is_null"] for s in m["slots"])
+            exact=type(row) is dict and row.get("ordinal")==i and row.get("shader_identity") is True and row.get("keywords_exact") is True and all(type(row.get(k)) is int and row[k]==nn for k in ("nonnull","declared_texture_slots","runtime_pointer_uv_exact"))
+            mat["rows"].append(dict(ordinal=i,complete_exact=exact))
+            if exact:mat["rows_exact"]+=1;mat["runtime_edges_exact"]+=nn
+    out["materials"]=mat
+    return out
+
 def verify_files(a):
     history()
     cfg=json.loads(a.config.read_text());v=json.loads(a.pack_receipt.read_text())
@@ -124,7 +183,13 @@ def verify_files(a):
     build=json.loads(a.build_receipt.read_text())
     need(build["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and build["build"]["probe_mode"]=="bundle" and build["build"]["graphics_api"]=="Vulkan" and build["run_id"]==a.run_id and build["build"]["apk_sha256"]==guest["apk_sha256"] and guest["android_api"]==30 and guest["requested_gpu"]=="lavapipe" and guest["bundle_guest_sha_exact"] is True and guest["input_guest_sha_exact"] is True,"runtime_guest_boundary")
     r=json.loads((a.private/"receipt.json").read_text())
-    result=validate(cfg,a.run_id,sha,(a.private/"input.json").read_bytes(),r)
+    data=(a.private/"input.json").read_bytes()
+    observed=partial_observation(cfg,a.run_id,sha,data,r)
+    # Published before strict admission so an incomplete receipt cannot hide
+    # verified partial GPU work or masquerade as full runtime success.
+    a.partial=observed
+    print("WM01_D_ANDROID_RUNTIME_PARTIAL "+json.dumps(observed,sort_keys=True))
+    result=validate(cfg,a.run_id,sha,data,r)
     need(result["observed_device_family"]=="lavapipe","runtime_environment")
     return result|{"guest_api":30,"guest_abi":"x86_64","emulator":True,"physical_phone":False}
 
@@ -135,6 +200,7 @@ def main():
     p.add_argument("--run-id",required=True);a=p.parse_args()
     try:r=(stage_files if a.mode=="stage" else verify_files)(a)
     except Exception as e:r=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,failure_reason=str(e) if str(e) in SAFE_RUNTIME else "private_failure",original_game_runtime_verified=False,original_payload_exported=False,XAPK=False)
+    if hasattr(a,"partial"):r["partial_observation"]=a.partial
     a.out.write_text(json.dumps(r,sort_keys=True)+"\n")
     print("WM01_D_ANDROID_RUNTIME_"+a.mode.upper()+" "+json.dumps(r,sort_keys=True))
     return 0 if r["status"] in {"PREPARED_WM01_D_ANDROID_NATIVE_RUNTIME","OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME"} else 2

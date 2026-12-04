@@ -1,6 +1,6 @@
 """Synthetic contract only, never original Android or texture evidence."""
 import copy,unittest
-from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration,history,pack_gate
+from tools.white_mesh_batch.d_android_native_runtime import make_input,validate,bundle,authored_calibration,history,pack_gate,partial_observation
 
 def fixture():
     # 134 valid mip levels, 6524 sampled points, twelve texture identities.
@@ -94,3 +94,25 @@ class RuntimeContract(unittest.TestCase):
         for field,bad in (("run_id","122-1"),("bundle_sha256","b"*64),("material_rows_exact",4),("native_slots_exact",28),("device_runtime_verified",True)):
             x=dict(v);x[field]=bad
             with self.assertRaises(ValueError):pack_gate(x,"123-1","a"*64)
+
+    def test_partial_receipt_never_admits_runtime(self):
+        c,r,s,p,v=fixture()
+        v["phase"]="native_texture";v["status"]="INCONCLUSIVE"
+        v["textures"]=v["textures"][:2];v["textures"][1]["levels"]=v["textures"][1]["levels"][:2];v["materials"]=[]
+        o=partial_observation(c,r,s,p,v)
+        self.assertTrue(o["receipt_commitment_exact"])
+        self.assertFalse(o["observations_are_admission"])
+        self.assertEqual(o["calibration"]["points_compared"],170)
+        self.assertEqual(o["textures"]["rows_complete_exact"],1)
+        self.assertEqual(o["textures"]["levels_exact"],c["native_items"][0]["mips"]+2)
+        self.assertEqual(o["materials"]["rows_exact"],0)
+        self.assertNotIn("raw_sha256",str(o))
+        with self.assertRaises(ValueError):validate(c,r,s,p,v)
+        v["textures"][0]["levels"][0]["samples"][0]=1.0
+        v["textures"][1]["levels"][0]["samples"]=[]
+        o=partial_observation(c,r,s,p,v)
+        self.assertEqual(o["textures"]["mismatch_channels"],1)
+        self.assertEqual(o["textures"]["invalid_levels"],1)
+        self.assertEqual(o["textures"]["rows_complete_exact"],0)
+        v["run_id"]="old"
+        self.assertEqual(partial_observation(c,r,s,p,v),dict(receipt_commitment_exact=False,observations_are_admission=False))
