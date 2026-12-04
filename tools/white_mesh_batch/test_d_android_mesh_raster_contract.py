@@ -1,0 +1,49 @@
+"""Synthetic raster frame comparisons only; no original pixels."""
+import copy,unittest
+from tools.white_mesh_batch.d_android_mesh_raster_contract import SIZE,FRAMES,CLEAR,ORDINALS,sha,verify,raster_history
+
+def fixture():
+    run="123-1";ms="a"*64;xs="b"*64;ins="c"*64
+    joint=dict(status="OBSERVED_WM01_ANDROID_DUAL_BUNDLE_READBACK",native=dict(status="OBSERVED_WM01_D_ANDROID_NATIVE_RUNTIME",gpu_points=6524,gpu_mismatch_channels=0,calibration_points=170,calibration_mismatch_channels=0),
+        mesh=dict(status="OBSERVED_WM01_ORIGINAL_GPU_MESH_READBACK",mesh_rows_exact=4,original_gpu_mesh_readback_verified=True,all_four_raw_serialization_exact=False),renderer_draw_verified=False,game_runtime=False)
+    r=dict(run_id=run,material_bundle_sha256=ms,mesh_bundle_sha256=xs,input_sha256=ins,status="OBSERVED_ORIGINAL_ISOLATED_DRAW_ATTEMPTS",phase="complete",android_player=True,backend="Vulkan",device_family="lavapipe",unity_version="2021.3.45f2",guest_api=30,width=SIZE,height=SIZE,format="RGBA8_LINEAR",isolated_layer=True,diagnostic_lighting_restored=True,targets_released=True,rows=[])
+    captures={};blank=bytes(CLEAR)*(SIZE*SIZE)
+    for i in ORDINALS:
+        row=dict(material_ordinal=i,canonical_mesh=True,canonical_material=True,canonical_shader=True,single_ordered_slot=True,unreadable=True,binding_unchanged=True,renderer_restored=True,forward_path=True,views=[])
+        r["rows"].append(row)
+        for v in (0,1):
+            q=dict(view=v,frames=[]);row["views"].append(q)
+            draw=(bytes((255,0,0,255)) if i!=2 else bytes((128,128,128,255)))+blank[4:]
+            for k in FRAMES:
+                b=draw if k in ("draw","repeat") else blank
+                captures[i,v,k]=b;q["frames"].append(dict(label=k,bytes=len(b),sha256=sha(b)))
+    return joint,run,ms,xs,ins,r,captures
+class RasterContract(unittest.TestCase):
+    def test_actual_authored_gate(self):raster_history()
+    def test_visible_original_asset_not_game_proof(self):
+        f=fixture();out=verify(*f)
+        self.assertEqual(out["captures_compared"],32)
+        self.assertEqual(out["mesh_cases_visible"],4)
+        self.assertEqual(out["rows"][2]["chromatic_views"],0)
+        self.assertFalse(out["white_mesh_repair_verified"])
+        self.assertFalse(out["original_scene_renderer_verified"])
+        self.assertFalse(out["original_game_runtime_verified"])
+    def test_capture_and_repeat_fail_closed(self):
+        f=fixture();r,c=f[-2:];b=bytes(CLEAR)*(SIZE*SIZE)
+        c[0,0,"repeat"]=b
+        with self.assertRaisesRegex(ValueError,"mesh_raster_capture"):verify(*f)
+        r["rows"][0]["views"][0]["frames"][2]["sha256"]=sha(b)
+        with self.assertRaisesRegex(ValueError,"mesh_raster_repeat_rollback"):verify(*f)
+    def test_no_visible_contribution(self):
+        f=fixture();r,c=f[-2:];b=bytes(CLEAR)*(SIZE*SIZE)
+        for v in (0,1):
+            for j,k in ((1,"draw"),(2,"repeat")):
+                c[0,v,k]=b;r["rows"][0]["views"][v]["frames"][j]["sha256"]=sha(b)
+        with self.assertRaisesRegex(ValueError,"mesh_raster_no_contribution"):verify(*f)
+    def test_joint_and_identity(self):
+        f=fixture();f[0]["mesh"]["original_gpu_mesh_readback_verified"]=False
+        with self.assertRaisesRegex(ValueError,"mesh_raster_joint_gate"):verify(*f)
+        f=fixture();f[-2]["rows"][1]["canonical_material"]=False
+        with self.assertRaisesRegex(ValueError,"mesh_raster_binding"):verify(*f)
+        f=fixture();f[-2]["input_sha256"]="f"*64
+        with self.assertRaisesRegex(ValueError,"mesh_raster_commitment"):verify(*f)
