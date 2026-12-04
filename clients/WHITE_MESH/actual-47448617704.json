@@ -1,0 +1,645 @@
+{
+  "schema": 1,
+  "run": 47448617704,
+  "job": 145444365295,
+  "head": "d2f80100e967cf4c1fcd7670a7b163706d8d7489",
+  "conclusion": "success",
+  "authored_controls": 148,
+  "artifact": {
+    "id": 15900917438,
+    "bytes": 1128,
+    "digest": "sha256:b04745027c974de7ac5c8e73509f53c245a9562d3e085af85b06a257c7b1f098"
+  },
+  "evidence": "official aggregate stage and verification logs, artifact metadata; ZIP not independently opened",
+  "stage": {
+    "XAPK": false,
+    "authored_only": true,
+    "game_runtime": false,
+    "lanes": 4,
+    "original_source_acquired": false,
+    "status": "PREPARED_AUTHORED_WM01_DESCRIPTOR_CENSUS"
+  },
+  "verify": {
+    "XAPK": false,
+    "authored_measurement_complete": true,
+    "authored_only": true,
+    "by_mode": {
+      "default": {
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      },
+      "dxc": {
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      }
+    },
+    "editor_exit_zero": true,
+    "game_runtime": false,
+    "lanes": [
+      {
+        "authored_rows": [
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 2
+          }
+        ],
+        "bundle_built": true,
+        "case": "base",
+        "compiler_errors": 0,
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "measurement_complete": true,
+        "mode": "dxc",
+        "ordinal": 11,
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      },
+      {
+        "authored_rows": [
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 2
+          }
+        ],
+        "bundle_built": true,
+        "case": "base",
+        "compiler_errors": 0,
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "measurement_complete": true,
+        "mode": "default",
+        "ordinal": 12,
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      },
+      {
+        "authored_rows": [
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 5,
+            "sampler_index": 134217733,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 2,
+            "image_index": 134217730,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 3,
+            "sampler_index": 134217731,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 0,
+            "image_index": 134217728,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 2
+          }
+        ],
+        "bundle_built": true,
+        "case": "reversed_cb",
+        "compiler_errors": 0,
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "measurement_complete": true,
+        "mode": "dxc",
+        "ordinal": 13,
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      },
+      {
+        "authored_rows": [
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 0
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 0
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 1
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 1
+          },
+          {
+            "authored_property": "_Cal2D",
+            "image_binding": 5,
+            "image_index": 134217733,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 2,
+            "sampler_index": 134217730,
+            "sampler_set": 0,
+            "texture_type": "texture2D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_Cal3D",
+            "image_binding": 4,
+            "image_index": 134217732,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 1,
+            "sampler_index": 134217729,
+            "sampler_set": 0,
+            "texture_type": "texture3D",
+            "variant": 2
+          },
+          {
+            "authored_property": "_CalCube",
+            "image_binding": 3,
+            "image_index": 134217731,
+            "image_set": 0,
+            "module": 0,
+            "sampler_binding": 0,
+            "sampler_index": 134217728,
+            "sampler_set": 0,
+            "texture_type": "textureCube",
+            "variant": 2
+          }
+        ],
+        "bundle_built": true,
+        "case": "reversed_cb",
+        "compiler_errors": 0,
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "measurement_complete": true,
+        "mode": "default",
+        "ordinal": 14,
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      }
+    ],
+    "original_source_acquired": false,
+    "production_authorized": false,
+    "runtime_binding_verified": false,
+    "status": "OBSERVED_AUTHORED_WM01_DESCRIPTOR_CENSUS"
+  }
+}

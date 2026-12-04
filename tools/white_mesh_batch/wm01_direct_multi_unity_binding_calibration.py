@@ -13,7 +13,7 @@ from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import texture_
 
 MODES=("dxc","default")
 AUTHORED={"_Cal2D":"texture2D","_Cal3D":"texture3D","_CalCube":"textureCube"}
-FORMATS=("binding","set8_binding","set16_binding","set24_binding","binding8_set","binding16_set","binding24_set")
+FORMATS=("binding","set8_binding","set16_binding","set24_binding","binding8_set","binding16_set","binding24_set","tag08_set0_low8")
 def history():
     prior.history()
     a=json.loads(Path("clients/WHITE_MESH/actual-47445906314.json").read_text());s=a["stage"];q=a["verify"]
@@ -108,6 +108,8 @@ def encode(mode,coord):
     s,b=coord
     direct.need(type(s) is int and type(b) is int and 0<=s<256 and 0<=b<65536,"multi_unity_binding_calibration_prepare")
     if mode=="binding":return b
+    if mode=="tag08_set0_low8":
+        return 0x08000000+b if s==0 and b<256 else None
     left,right=mode.split("_");shift=int("".join(c for c in left if c.isdigit()))
     a,z=(s,b) if left.startswith("set") else (b,s)
     if z>=1<<shift or a>=1<<(32-shift):return None
