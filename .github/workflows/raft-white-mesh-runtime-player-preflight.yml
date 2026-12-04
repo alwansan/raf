@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android Unity player x86_64 boot preflight (Gradle diagnostics and guest lifecycle)
+name: WHITE MESH authored Android Unity autonomous boot and internal storage discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -37,7 +37,7 @@ jobs:
           cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs wm01-runtime-project/Assets/
           cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
           cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
-          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
           python3 - <<'PY'
           from pathlib import Path
@@ -99,24 +99,14 @@ jobs:
           python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID"
           test '${{ steps.player.outcome }}' = success
           docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
-      - name: Boot same authored APK on lavapipe with bounded SwiftShader discriminator
+      - name: Boot authored APK autonomously; verify internal awake and frame markers
         run: |
           set -euo pipefail
           p=wm01-runtime-private
-          mkdir -m 700 "$p/lavapipe" "$p/swiftshader"
-          apk=wm01-runtime-project/ProbeResults/diagnostic.apk
-          if bash tools/white_mesh_batch/wm01_runtime_boot.sh "$apk" "$p/lavapipe" "$GT_PLAYER_RUN_ID" lavapipe; then
-            exit 0
-          fi
-          # Alternate graphics backend only after a real installed/launched app
-          # failed. Do not retry infrastructure, install, signature or ABI errors.
-          python3 - "$p/lavapipe/boot-diagnostic-safe.json" <<'PY'
-          import json,sys
-          from pathlib import Path
-          r=json.loads(Path(sys.argv[1]).read_text())
-          assert r["launcher_resolved"] and r["phase"] in {"app_ready","input_publish","receipt_wait","receipt_pull","receipt_verify"} and r["exit"]!=0
-          PY
-          bash tools/white_mesh_batch/wm01_runtime_boot.sh "$apk" "$p/swiftshader" "$GT_PLAYER_RUN_ID" swiftshader
+          mkdir -m 700 "$p/lavapipe"
+          bash tools/white_mesh_batch/wm01_runtime_boot.sh \
+            wm01-runtime-project/ProbeResults/diagnostic.apk "$p/lavapipe" "$GT_PLAYER_RUN_ID" lavapipe \
+            wm01-runtime-project/Assets/Resources/Wm01BootInput.json
       - name: Publish only aggregate authored build and boot receipts
         if: always()
         uses: actions/upload-artifact@v4

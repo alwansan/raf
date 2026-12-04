@@ -39,6 +39,12 @@ public static class Wm01RuntimePlayerBuild {
      Need(EditorSceneManager.SaveScene(scene,"Assets/Wm01Boot.unity"));
      Need(UnityEngine.Object.FindObjectsOfType<Wm01AndroidNativeRuntime>().Length==1);
      Need(AssetDatabase.FindAssets("t:Texture2D",new[]{"Assets"}).Length==0&&AssetDatabase.FindAssets("t:Material",new[]{"Assets"}).Length==0);
+     r.phase="authored_boot_input";
+     string resource="Assets/Resources/Wm01BootInput.json";Need(!File.Exists(resource));
+     File.WriteAllText(resource,JsonUtility.ToJson(new Wm01AndroidNativeRuntime.BootInput{run_id=run}));
+     AssetDatabase.ImportAsset(resource,ImportAssetOptions.ForceSynchronousImport);
+     var bootInput=AssetDatabase.LoadAssetAtPath<TextAsset>(resource);
+     Need(bootInput!=null&&bootInput.bytes.SequenceEqual(File.ReadAllBytes(resource)));
      r.phase="build";string apk=Path.Combine(output,"diagnostic.apk");Need(!File.Exists(apk));
      r.debuggable_requested=true;
      var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{"Assets/Wm01Boot.unity"},locationPathName=apk,target=BuildTarget.Android,options=BuildOptions.Development});

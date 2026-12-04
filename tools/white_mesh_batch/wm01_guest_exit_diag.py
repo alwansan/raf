@@ -5,7 +5,7 @@ Absence of an event is not proof of absence of a failure.
 import re,json,argparse
 from pathlib import Path
 PKG="org.raft.qa.wm01native"
-MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed"}
+MARKERS={"component_awake","start_enter","first_frame","ready_written","ready_write_failed","input_seen","input_missing_or_ambiguous","boot_enter","boot_input","boot_compute","boot_compute_exact","boot_receipt_written","boot_receipt_write_failed","autonomous_selected","autonomous_awake_written","autonomous_awake_failed","autonomous_first_frame_written","autonomous_first_frame_failed"}
 def classify(log,exitinfo,pidtext):
     pids={int(x) for x in pidtext.split() if x.isdecimal() and int(x)>0}
     pkg=re.escape(PKG)
@@ -33,13 +33,29 @@ def classify(log,exitinfo,pidtext):
         app_process_observed=bool(pids),app_exit_records=[dict(reason=a,subreason=b,status=c) for a,b,c in reasons],
         app_scoped_log_lines=len(scoped),categories=sorted(k for k,v in patterns.items() if re.search(v,text,re.I)),
         global_fatal_exception_seen=bool(re.search(r"FATAL EXCEPTION",log)),global_native_signal_seen=bool(re.search(r"Fatal signal",log)))
+def classify_lifecycle(activity,window,surface,power):
+    pkg=re.escape(PKG)
+    exact_pkg=rf"(?<![A-Za-z0-9_.]){pkg}(?![A-Za-z0-9_.])"
+    def scoped_lines(source,pattern):
+        return any(re.search(pattern,l,re.I) and re.search(exact_pkg,l) for l in source.splitlines())
+    return dict(activity_snapshot_observed=bool(re.search(r"ActivityRecord|ResumedActivity",activity)),
+        window_snapshot_observed=bool(re.search(r"mCurrentFocus|mFocusedApp|Window #",window)),
+        surface_snapshot_observed=bool(re.search(r"Surface|Layer|Display",surface)),
+        power_snapshot_observed=bool(re.search(r"mWakefulness|Display Power",power)),
+        target_activity_resumed_observed=scoped_lines(activity,r"(?:topResumedActivity|mResumedActivity|ResumedActivity)\s*[:=]"),
+        target_window_focus_observed=scoped_lines(window,r"mCurrentFocus\s*[:=]"),
+        target_surface_observed=scoped_lines(surface,r"SurfaceView|BLAST|Surface"),
+        display_awake_observed=bool(re.search(r"mWakefulness\s*=\s*Awake\b|Display Power: state=ON\b",power)))
 def main():
     p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("phase");p.add_argument("exit",type=int);p.add_argument("gpu",choices=("lavapipe","swiftshader"));a=p.parse_args()
     def read(name):
         f=a.private/name
         return f.read_text(errors="replace")[-8*1024*1024:] if f.is_file() else ""
     r=classify(read("guest-private.log"),read("exit-info-private.log"),read("pid-history-private.log")+" "+read("pid-private.log"))
+    r.update(classify_lifecycle(read("activity-private.log"),read("window-private.log"),read("surface-private.log"),read("power-private.log")))
     r.update(phase=a.phase,exit=a.exit,requested_emulator_gpu=a.gpu,
+        autonomous_embedded_input_admitted=(a.private/"autonomous-input-admitted").is_file(),run_as_admitted=(a.private/"run-as-admitted").is_file(),
+        internal_awake_hash_verified=(a.private/"awake-verified").is_file(),internal_first_frame_hash_verified=(a.private/"first-frame-verified").is_file(),
         process_alive=bool(re.fullmatch(r"\s*\d+(?:\s+\d+)*\s*",read("pid-private.log"))),
         launcher_resolved=(a.private/"launcher-resolved").is_file(),ready_pulled=(a.private/"ready").is_file(),
         input_published=(a.private/"input-published").is_file(),receipt_pulled=(a.private/"boot-receipt.json").is_file(),original_assets_loaded=False)

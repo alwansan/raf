@@ -52,7 +52,35 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    }finally{coords.Release();output.Release();}
  }
  static void Mark(string s){Debug.Log("WM01_PHASE:"+s);}
- void Awake(){Mark("component_awake");}
+ // Only the source-free preflight builder includes this TextAsset.
+ // Original bundle mode has no embedded boot input and retains its host handshake.
+ bool autonomousRequested;
+ string autonomousRoot,autonomousInputHash;
+ static void AtomicText(string path,string text){
+   Need(!File.Exists(path)&&!File.Exists(path+".tmp"));
+   File.WriteAllText(path+".tmp",text);File.Move(path+".tmp",path);
+ }
+ void Awake(){
+   Mark("component_awake");
+   var input=Resources.Load<TextAsset>("Wm01BootInput");
+   if(input==null)return;
+   autonomousRequested=true;Mark("autonomous_selected");
+   try{
+     Need(Application.platform==RuntimePlatform.Android&&input.bytes.Length>0&&input.bytes.Length<=1024);
+     using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+     using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
+     using(var dir=activity.Call<AndroidJavaObject>("getFilesDir")){
+       autonomousRoot=Path.Combine(dir.Call<string>("getAbsolutePath"),"wm01-boot-autonomous");
+     }
+     Need(!Directory.Exists(autonomousRoot));Directory.CreateDirectory(autonomousRoot);
+     var raw=input.bytes;autonomousInputHash=Hash(raw);
+     var spec=JsonUtility.FromJson<BootInput>(System.Text.Encoding.UTF8.GetString(raw));
+     Need(spec!=null&&!String.IsNullOrEmpty(spec.run_id));
+     File.WriteAllBytes(Path.Combine(autonomousRoot,"boot-input.json"),raw);
+     AtomicText(Path.Combine(autonomousRoot,"awake"),autonomousInputHash);
+     Mark("autonomous_awake_written");
+   }catch(Exception){autonomousRoot=null;Mark("autonomous_awake_failed");}
+ }
  static string DeviceFamily(){
    var n=SystemInfo.graphicsDeviceName??"";
    if(n.IndexOf("SwiftShader",StringComparison.OrdinalIgnoreCase)>=0)return "swiftshader";
@@ -85,6 +113,12 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    Mark("start_enter");Application.runInBackground=true;
    yield return null;
    Mark("first_frame");
+   if(autonomousRequested){
+     if(String.IsNullOrEmpty(autonomousRoot)){Application.Quit(2);yield break;}
+     try{AtomicText(Path.Combine(autonomousRoot,"first-frame"),autonomousInputHash);Mark("autonomous_first_frame_written");}
+     catch(Exception){Mark("autonomous_first_frame_failed");Application.Quit(2);yield break;}
+     BootOnly(autonomousRoot);yield break;
+   }
    string root=Path.Combine(Application.persistentDataPath,"wm01-private");
    bool ready=false;
    try{

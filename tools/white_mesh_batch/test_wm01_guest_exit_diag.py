@@ -1,5 +1,5 @@
 import unittest
-from tools.white_mesh_batch.wm01_guest_exit_diag import classify
+from tools.white_mesh_batch.wm01_guest_exit_diag import classify,classify_lifecycle
 class GuestDiag(unittest.TestCase):
     def test_scope_pid_and_exit_info(self):
         s="12-04 01:02:03.123  55  56 I am_proc_start: [0,321,10001,org.raft.qa.wm01native,activity,component]\n12-04 01:02:03.125 321 322 E Unity: Vulkan failed\n12-04 01:02:03.127 999 999 E AndroidRuntime: FATAL EXCEPTION\n"
@@ -17,3 +17,17 @@ class GuestDiag(unittest.TestCase):
     def test_allowlisted_managed_phase(self):
         r=classify("12-04 01:02:03.123 123 124 I Unity: WM01_PHASE:component_awake\n12-04 01:02:03.124 123 124 I Unity: WM01_PHASE:unknown_secret","", "123")
         self.assertEqual(r["markers"],["component_awake"])
+
+    def test_lifecycle_exact_target_and_absence(self):
+        target="org.raft.qa.wm01native"
+        r=classify_lifecycle("topResumedActivity=ActivityRecord{42 u0 "+target+"/.UnityPlayerActivity}","mCurrentFocus=Window{42 u0 "+target+"/.UnityPlayerActivity}","SurfaceView["+target+"/.UnityPlayerActivity]","mWakefulness=Awake")
+        self.assertTrue(all(r.values()))
+        other=classify_lifecycle("topResumedActivity=ActivityRecord{42 u0 "+target+".other/.Activity}","mCurrentFocus=Window{42 u0 other/.Activity}","SurfaceView[other/.Activity]","mWakefulness=Asleep")
+        self.assertFalse(other["target_activity_resumed_observed"])
+        self.assertFalse(other["target_window_focus_observed"])
+        self.assertFalse(other["target_surface_observed"])
+        self.assertFalse(other["display_awake_observed"])
+        self.assertFalse(any(classify_lifecycle("","","","").values()))
+    def test_autonomous_markers_allowlisted(self):
+        r=classify("12-04 01:02:03.123 123 124 I Unity: WM01_PHASE:autonomous_awake_written\n12-04 01:02:03.124 123 124 I Unity: WM01_PHASE:autonomous_first_frame_written","","123")
+        self.assertEqual(r["markers"],["autonomous_awake_written","autonomous_first_frame_written"])

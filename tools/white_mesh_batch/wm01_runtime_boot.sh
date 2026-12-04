@@ -9,7 +9,29 @@ apk="$(realpath "${1:?apk}")";priv="$(realpath "${2:?private}")";run="${3:?run i
 umask 077
 pkg=org.raft.qa.wm01native
 phase=setup
-remote="/sdcard/Android/data/$pkg/files/wm01-private"
+remote="files/wm01-boot-autonomous"
+expected_input="$(realpath "${5:?embedded authored input}")"
+input_hash=$(sha256sum "$expected_input"|cut -d ' ' -f1)
+python3 - "$expected_input" "$run" <<'PY'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1]);assert 0<p.stat().st_size<=1024 and json.loads(p.read_text())=={"run_id":sys.argv[2]}
+PY
+touch "$priv/autonomous-input-admitted"
+snapshot(){
+  timeout 8 adb shell dumpsys activity activities >>"$priv/activity-private.log" 2>&1 || true
+  timeout 8 adb shell dumpsys window windows >>"$priv/window-private.log" 2>&1 || true
+  timeout 8 adb shell dumpsys SurfaceFlinger --list >>"$priv/surface-private.log" 2>&1 || true
+  timeout 8 adb shell dumpsys power >>"$priv/power-private.log" 2>&1 || true
+}
+collect_markers(){
+  local name
+  for name in awake first-frame;do
+    if timeout 5 adb exec-out run-as "$pkg" cat "$remote/$name" >"$priv/$name.private" 2>/dev/null && [[ "$(cat "$priv/$name.private")" == "$input_hash" ]];then
+      touch "$priv/$name-verified"
+    fi
+  done
+}
 cleanup(){
   rc=$?
   if [[ -n "${emu_pid:-}" ]]; then
@@ -18,7 +40,8 @@ cleanup(){
     timeout 15 adb logcat -b all -d -v threadtime -t 20000 >"$priv/guest-private.log" 2>&1 || true
     timeout 10 adb shell dumpsys activity exit-info "$pkg" >"$priv/exit-info-private.log" 2>&1 || true
     timeout 5 adb shell pidof "$pkg" >"$priv/pid-private.log" 2>&1 || true
-    timeout 5 adb shell ls -ld "$remote" "$remote/ready" "$remote/boot-input.json" "$remote/boot-receipt.json" >"$priv/files-private.log" 2>&1 || true
+    snapshot;collect_markers
+    timeout 5 adb shell run-as "$pkg" ls -ld "$remote" "$remote/awake" "$remote/first-frame" "$remote/boot-receipt.json" >"$priv/files-private.log" 2>&1 || true
     python3 -B -m tools.white_mesh_batch.wm01_guest_exit_diag "$priv" "$phase" "$rc" "$gpu" || true
     timeout 10 adb uninstall "$pkg" >/dev/null 2>&1 || true;kill "$emu_pid" 2>/dev/null || true;wait "$emu_pid" 2>/dev/null || true
   fi
@@ -68,6 +91,9 @@ done
 phase=install
 timeout 120 adb install "$apk" >"$priv/install.log" 2>&1
 grep -Fx Success "$priv/install.log" >/dev/null
+phase=app_private_access
+timeout 10 adb shell run-as "$pkg" id >"$priv/run-as-private.log" 2>&1
+touch "$priv/run-as-admitted"
 phase=resolve_launcher
 adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" >"$priv/resolve-private.log" 2>&1
 grep -Fx "$pkg/com.unity3d.player.UnityPlayerActivity" "$priv/resolve-private.log" >/dev/null
@@ -78,48 +104,47 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 timeout 30 adb shell am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/com.unity3d.player.UnityPlayerActivity" >"$priv/launch.log" 2>&1
 grep -qi '^Status: ok' "$priv/launch.log"
-phase=app_ready
-deadline=$((SECONDS+90))
+phase=autonomous_receipt_wait
+snapshot
+deadline=$((SECONDS+120))
+next_snapshot=$((SECONDS+15))
 while ((SECONDS<deadline));do
   timeout 5 adb shell pidof "$pkg" >>"$priv/pid-history-private.log" 2>/dev/null || true
-  if timeout 5 adb shell test -f "$remote/ready" >/dev/null 2>&1;then break;fi
-  sleep 2
-done
-timeout 15 adb pull "$remote/ready" "$priv/ready" >"$priv/ready-pull.log" 2>&1
-test "$(cat "$priv/ready")" = WM01_READY_V1
-phase=input_publish
-python3 - "$priv/boot-input.json" "$run" <<'PY'
+  collect_markers
+  if timeout 5 adb exec-out run-as "$pkg" cat "$remote/boot-receipt.json" >"$priv/receipt-candidate.private" 2>/dev/null;then
+    # Atomic app rename means a valid JSON object is the completed receipt.
+    if python3 - "$priv/receipt-candidate.private" <<'PY'
 import json,sys
 from pathlib import Path
-Path(sys.argv[1]).write_text(json.dumps({"run_id":sys.argv[2]},sort_keys=True,separators=(",",":"))+"\n")
+try:
+    p=Path(sys.argv[1]);assert 0<p.stat().st_size<=16384 and isinstance(json.loads(p.read_bytes()),dict)
+except (ValueError,AssertionError,UnicodeError):
+    raise SystemExit(1)
 PY
-adb push "$priv/boot-input.json" "$remote/boot-input.json.tmp" >"$priv/push.log" 2>&1
-local_hash=$(sha256sum "$priv/boot-input.json"|cut -d ' ' -f1)
-guest_hash=$(adb shell sha256sum "$remote/boot-input.json.tmp"|tr -d '\r'|cut -d ' ' -f1)
-test "$guest_hash" = "$local_hash"
-adb shell mv "$remote/boot-input.json.tmp" "$remote/boot-input.json"
-touch "$priv/input-published"
-phase=receipt_wait
-deadline=$((SECONDS+150))
-while ((SECONDS<deadline));do
-  if timeout 5 adb shell test -f "$remote/boot-receipt.json" >/dev/null 2>&1;then break;fi
+    then
+      mv "$priv/receipt-candidate.private" "$priv/boot-receipt.json"
+      break
+    fi
+  fi
+  if ((SECONDS>=next_snapshot));then snapshot;next_snapshot=$((SECONDS+15));fi
   sleep 2
 done
-phase=receipt_pull
-timeout 15 adb pull "$remote/boot-receipt.json" "$priv/boot-receipt.json" >"$priv/pull.log" 2>&1
+test -f "$priv/boot-receipt.json"
+collect_markers
+test -f "$priv/awake-verified" && test -f "$priv/first-frame-verified"
 phase=receipt_verify
-python3 - "$priv" "$run" "$gpu" <<'PY'
+python3 - "$priv" "$run" "$gpu" "$expected_input" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
 p=Path(sys.argv[1]);r=json.loads((p/"boot-receipt.json").read_text())
-assert r["run_id"]==sys.argv[2] and r["input_sha256"]==hashlib.sha256((p/"boot-input.json").read_bytes()).hexdigest()
+assert r["run_id"]==sys.argv[2] and r["input_sha256"]==hashlib.sha256(Path(sys.argv[4]).read_bytes()).hexdigest()
 # Preserve safe actual failed receipt phase and capabilities before enforcing pass.
 safe=dict(status=r.get("status"),phase=r.get("phase"),failure_category=r.get("failure_category"),device_family=r.get("device_family"),android_player=r.get("android_player"),linear=r.get("linear"),compute_supported=r.get("compute_supported"),bc1_supported=r.get("bc1_supported"),bc3_supported=r.get("bc3_supported"),readback_exact=r.get("readback_exact"),backend=r.get("backend"))
 (p/"boot-observed-safe.json").write_text(json.dumps(safe,sort_keys=True)+"\n")
 assert r["status"]=="OBSERVED_BOOT_ONLY" and r["phase"]=="complete" and r["unity_version"]=="2021.3.45f2" and r["backend"]=="Vulkan"
 assert all(r[k] is True for k in ("android_player","linear","compute_supported","readback_exact"))
 assert type(r["bc1_supported"]) is bool and type(r["bc3_supported"]) is bool
-out=dict(status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT",guest_abi="x86_64",requested_emulator_gpu=sys.argv[3],observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=True,bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
+out=dict(status="OBSERVED_AUTHORED_ANDROID_PLAYER_BOOT",guest_abi="x86_64",autonomous_embedded_input=True,internal_storage_awake_and_frame_verified=True,requested_emulator_gpu=sys.argv[3],observed_device_family=r["device_family"],unity_version=r["unity_version"],backend=r["backend"],compute_readback_exact=True,bc1_supported=r["bc1_supported"],bc3_supported=r["bc3_supported"],original_assets_loaded=False,game_runtime=False,physical_phone=False,XAPK=False)
 (p/"boot-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
 print("WM01_AUTHORED_PLAYER_BOOT "+json.dumps(out,sort_keys=True))
 PY
