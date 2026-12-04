@@ -1,4 +1,6 @@
-import unittest
+import unittest,tempfile
+from pathlib import Path
+from unittest.mock import patch
 from tools.white_mesh_batch import active_scene_five_materials as r
 class Controls(unittest.TestCase):
     def test_history(self):r.history()
@@ -53,4 +55,21 @@ class Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"D_selected_trace_target_alias"):r.selected_trace(trace,{(21,"a",1),(21,"a",2)},w1=True,out={},label="counts")
     def test_canonical_export_enabled(self):
         self.assertTrue(r.scene_enabled("1"));self.assertTrue(r.scene_enabled("true"));self.assertFalse(r.scene_enabled("0"));self.assertFalse(r.scene_enabled("false"))
+    def test_exact_scene_reader_scope_and_same_size_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"selected.unity";other=Path(d)/"other.unity"
+            p.write_bytes(b"12345678");other.write_bytes(b"12345678")
+            with patch.object(r,"EXPECTED_SCENE_BYTES",8),patch.object(r.fanout,"MAX_FILE",4):
+                read=r.exact_large_scene_reader(p,8)
+                self.assertEqual(read(p,4),b"12345678")
+                with self.assertRaisesRegex(ValueError,"bounded_regular_input"):read(other,4)
+                p.write_bytes(b"abcdefgh")
+                with self.assertRaisesRegex(ValueError,"D_scene_extent_drift"):read(p,4)
+    def test_scene_reader_refuses_wrong_suffix_or_extent(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"a.asset";p.write_bytes(b"12345678")
+            with patch.object(r,"EXPECTED_SCENE_BYTES",8),patch.object(r.fanout,"MAX_FILE",4):
+                with self.assertRaisesRegex(ValueError,"D_scene_extent_scope"):r.exact_large_scene_reader(p,8)
+                q=Path(d)/"a.unity";q.write_bytes(b"1234")
+                with self.assertRaisesRegex(ValueError,"D_scene_extent_scope"):r.exact_large_scene_reader(q,8)
 if __name__=="__main__":unittest.main()

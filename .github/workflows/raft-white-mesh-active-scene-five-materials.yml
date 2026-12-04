@@ -366,7 +366,7 @@ jobs:
             echo WHITE_MESH_WM01_D_EXPORT_FAILED
             exit 2
           fi
-      - name: Join exact selected D traces and full fanout with explicit verifier phase and input extent receipts
+      - name: Read the unique size-pinned selected large scene completely and verify exact D fanout and shader ABA
         id: D_stage
         run: |
           set -euo pipefail

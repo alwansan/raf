@@ -55,3 +55,6 @@
 
 ## D actual export reached
 [47227871251](https://github.com/alwansan/raf/actions/runs/47227871251) exact full large mesh provider545736336 bytes/range841920, total3.96GB, five selected source graphs and successful D export. Verifier failed at generic pre-join ValueError. Narrow exact selected trace map plus explicit phases/full fanout cap census; no Android build or new draw in failed run.
+
+## D selected trace admission
+[47230987563](https://github.com/alwansan/raf/actions/runs/47230987563) D export SUCCESS; selected lineage 15/15 renderer/filter/mesh +8/8 material/shader exact, no ambiguity. Fanout rejected sole 142254040-byte .unity >128MiB. Narrow exact selected-scene full-read SHA/size exception; other limits unchanged. No new Android bundle or visual evidence yet.

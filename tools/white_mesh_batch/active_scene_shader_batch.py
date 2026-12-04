@@ -79,7 +79,7 @@ def collect_materials(paths,records,shader,out):
     need(c["owners_scanned"]==82 and len(keys)==c["exact_source_shader_materials"]>0,"batch_source_material_population")
     return keys
 
-def material_join(a,out,src,w,keys,sk,groups,shader):
+def material_join(a,out,src,w,keys,sk,groups,shader,*,scene_snapshot=None):
     # Match actual C YAML shader edges and original owner/path identity.
     mt=defaultdict(list)
     for row in w["objects"]:
@@ -93,7 +93,7 @@ def material_join(a,out,src,w,keys,sk,groups,shader):
         except ValueError:counts["unexportable_C_pointer"]+=1;continue
         need(mk not in mapping,"batch_material_export_links")
         mapping[mk]=k;wanted[mk[0]].add(mk[1])
-    docs=graph.actual_docs(a.project,wanted)
+    docs=graph.actual_docs(a.project,wanted,scene_snapshot=scene_snapshot)
     proved={}
     for mk,k in mapping.items():
         if mk not in docs or docs[mk][0]!=21:
@@ -158,7 +158,7 @@ def slot_census(a,out,src,proved,ptr,guid,mats):
     out["C_same_shader_material_texture_slot_census"]=dict(summary)
     out["C_same_shader_material_slot_closure_counts"]=dict(materials)
 
-def transaction(a,out,sk,raw,pre,groups,root):
+def transaction(a,out,sk,raw,pre,groups,root,*,scene_snapshot=None):
     idx=probe.file_index(a.project,{sk[0]});target,meta=idx[sk[0]]
     need(sk[1]==4800000 and target.suffix==".shader","shader_transaction_target")
     oldraw=target.read_bytes();text=oldraw.decode("utf-8-sig")
@@ -171,14 +171,14 @@ def transaction(a,out,sk,raw,pre,groups,root):
         replace.replace_exact(target,new)
         after=inventory.inventory(a.project)
         need(aba.exact_other_assets(before,after,rel) and target.read_bytes()==raw,"shader_transaction_inventory")
-        post,pg=fanout.scan(a.project)
+        post,pg=fanout.scan(a.project,scene_snapshot=scene_snapshot)
         out["C_exact_shader_marker_delta"]=aba.validate_delta(pre,groups,post,pg,sk[0])
         out.update(shader_only_change_verified=True,original_shader_guid_and_meta_exact=True,
                    other_asset_files_protected=len(before[0])-1,unrelated_dummy_group_links_exact=True)
     finally:
         if target.read_bytes()!=oldraw:replace.replace_exact(target,backup)
         need(inventory.inventory(a.project)==before,"shader_transaction_rollback")
-        end,eg=fanout.scan(a.project)
+        end,eg=fanout.scan(a.project,scene_snapshot=scene_snapshot)
         need(end==pre and eg==groups,"shader_transaction_rollback")
         out["C_full_asset_and_fanout_rollback_exact"]=True
 

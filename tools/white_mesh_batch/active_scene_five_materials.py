@@ -4,7 +4,7 @@ serialized owners and referenced mesh/texture providers. Never infer that all
 1772 consumers draw correctly. Same-run Android candidate proof remains
 required. No production modification or private asset output.
 """
-import argparse,contextlib,gc,json,shutil,subprocess,tempfile
+import argparse,contextlib,gc,hashlib,json,shutil,subprocess,tempfile
 from collections import Counter,defaultdict
 from pathlib import Path
 from tools.white_mesh_batch import active_scene_shader_batch as batch
@@ -33,6 +33,8 @@ HISTORY=Path("clients/WHITE_MESH/actual-47218156076.json")
 FAILED=Path("clients/WHITE_MESH/actual-47221653661.json")
 FAILED_PROVIDER=Path("clients/WHITE_MESH/actual-47224802865.json")
 FAILED_VERIFY=Path("clients/WHITE_MESH/actual-47227871251.json")
+FAILED_SCENE_EXTENT=Path("clients/WHITE_MESH/actual-47230987563.json")
+EXPECTED_SCENE_BYTES=142254040
 MAX_EXTRA=2*1024**3
 MAX_PROVIDER=1024**3
 MAX_TOTAL=6*1024**3
@@ -42,7 +44,7 @@ PASS="OBSERVED_WM01_FIVE_MATERIAL_D_ANDROID_ADMITTED_ABA"
 SAFE=set(batch.SAFE)|{"five_material_receipt","D_plan_identity","D_material_population","D_source_budget",
  "D_source_acquisition","D_scene_selection","D_export_instance","D_graph_identity","D_material_join",
  "D_mesh_geometry","D_candidate_commitment","D_source_inventory","D_rollback","D_source_descriptor",
- "D_previous_selection_failure","D_source_population_drift","D_no_exact_graph_for_material","D_ordered_material_edges","D_extra_material_owner","D_previous_provider_failure","D_large_mesh_provider_extent","D_large_mesh_scope","D_previous_export_verifier_failure","D_selected_trace_unique","D_selected_trace_target_alias","D_selected_trace_class",
+ "D_previous_selection_failure","D_source_population_drift","D_no_exact_graph_for_material","D_ordered_material_edges","D_extra_material_owner","D_previous_provider_failure","D_large_mesh_provider_extent","D_large_mesh_scope","D_previous_export_verifier_failure","D_previous_scene_extent_failure","D_scene_extent_scope","D_scene_extent_drift","D_selected_trace_unique","D_selected_trace_target_alias","D_selected_trace_class",
     "bounded_regular_input","unstable_input","missing_or_excessive_yaml_documents","missing_candidate_meta","noncanonical_meta_suffix","duplicate_or_reserved_meta_guid","invalid_meta_target","shader_importer_meta_required","missing_shader_identity","non_yaml_material","malformed_yaml_document_header","duplicate_or_zero_yaml_anchor","typed_native_shader_root","typed_document_root","yaml_alias_unsupported","duplicate_or_invalid_yaml_key","missing_or_excessive_material_slots","missing_materials_or_renderer_population","fanout_accounting","pointer_shape","pointer_guid","ambiguous_null_pointer","invalid_local_pointer_type","unsafe_or_excessive_export","unreadable_export","trace_extent","trace_population","trace_row_shape","b02_exportable_28_drift","Malformed private source/export trace","Different exporter instances cannot be compared","Missing native Material21 same-instance lineage","W1 trace contains unexpected asset classes","Texture trace lacks real Texture2D28 lineage","duplicate_trace_source","Null or malformed trace export pointer","Invalid trace source identity","Invalid trace identity values","Invalid trace pointer types","Invalid trace pointer","nonlocal_or_missing_document_edge","invalid_actual_yaml_header","duplicate_actual_anchor","actual_typed_yaml_root","invalid_actual_mesh_document","ambiguous_actual_target_meta","invalid_or_duplicate_export_meta","stream_not_prepared","draw_material_values"}
 
 def need(ok,reason):
@@ -86,6 +88,15 @@ def history():
          and p["selected_source_scene_graphs"]==5 and p["D_selected_non_target_material_edges"]==2
          and f["D_verify"]["phase"]=="start" and f["D_verify"]["failure_reason"]=="private_failure",
          "D_previous_export_verifier_failure")
+    f=old.load(FAILED_SCENE_EXTENT);v=f["D_verify"]
+    need(f["run"]==47230987563 and f["job"]==144697703864 and f["head"]=="085d85da1ebfa47945a392acb246feaa2fbd9579"
+         and f["conclusion"]=="failure" and f["cleanup_success"] and f["D_export_step"]=="success" and f["android_build"]=="skipped"
+         and v["phase"]=="D_full_fanout_scan" and v["failure_reason"]=="bounded_regular_input"
+         and v["D_selected_renderer_trace"]=={"ambiguous_selected_keys":0,"missing_selected_keys":0,"required_keys":15,"uniquely_traced_keys":15}
+         and v["D_selected_material_shader_trace"]=={"ambiguous_selected_keys":0,"missing_selected_keys":0,"required_keys":8,"uniquely_traced_keys":8}
+         and v["D_fanout_input_extent_census"][".unity"]=={"files":10,"max_bytes":EXPECTED_SCENE_BYTES,"over_existing_cap":1}
+         and all(x["over_existing_cap"]==0 for k,x in v["D_fanout_input_extent_census"].items() if k!=".unity"),
+         "D_previous_scene_extent_failure")
 
 def collect_exact(paths,keys,out):
     """Separate source census, graph admission and complete ordered slot lists.
@@ -356,15 +367,50 @@ def selected_trace(trace,keys,*,w1,out,label):
 
 def fanout_preflight(a,out):
     paths,_=reg.physical_entries(a.project/"Assets")
-    sizes=defaultdict(list)
+    sizes=defaultdict(list);oversized=[]
     for p in paths:
         ext=p.suffix.lower()
         if ext not in fanout.SUFFIXES|{".shader",".meta"}:continue
         n=p.stat().st_size
         limit=4*1024**2 if ext==".meta" else 8*1024**2 if ext==".shader" else fanout.MAX_FILE
         sizes[ext].append((n,n>limit))
+        if n>limit:oversized.append((p,n))
     out["D_fanout_input_extent_census"]={k:dict(files=len(v),max_bytes=max(n for n,_ in v),over_existing_cap=sum(x for _,x in v)) for k,v in sorted(sizes.items())}
-    # Existing full fanout scanner retains all original limits.
+    return oversized
+
+def exact_large_scene_reader(path,expected_bytes):
+    """One physical .unity path, exact observed byte extent and first-read SHA.
+    The reader rejects change on every scan; all other paths retain old caps.
+    No truncated or partial YAML, no skip, no persistent limit mutation.
+    """
+    path=Path(path).absolute()
+    need(path.suffix.lower()==".unity" and expected_bytes==EXPECTED_SCENE_BYTES
+         and fanout.MAX_FILE<expected_bytes<=160*1024**2,"D_scene_extent_scope")
+    need(path.is_file() and not any(p.is_symlink() for p in (path,*path.parents))
+         and path.stat().st_size==expected_bytes,"D_scene_extent_scope")
+    digest=imp.digest(path)
+    def snapshot(p,limit):
+        p=Path(p).absolute()
+        if p!=path:return fanout.snapshot(p,limit)
+        raw=fanout.snapshot(p,expected_bytes)
+        need(len(raw)==expected_bytes and hashlib.sha256(raw).hexdigest()==digest,"D_scene_extent_drift")
+        return raw
+    return snapshot
+
+def admitted_scene_reader(a,out,rt,oversized):
+    need(len(oversized)==1 and oversized[0][1]==EXPECTED_SCENE_BYTES
+         and oversized[0][0].suffix.lower()==".unity","D_scene_extent_scope")
+    p,n=oversized[0]
+    # The oversized path must be an actual traced selected scene, not an
+    # arbitrary oversized asset. Rebind by typed metadata and exact GUID.
+    scene_guids={v[0] for k,v in rt.items() if k[0]==23}
+    ix=probe.file_index(a.project,scene_guids)
+    need(sum(v[0].absolute()==p.absolute() for v in ix.values())==1,"D_scene_extent_scope")
+    read=exact_large_scene_reader(p,n)
+    out.update(D_unique_large_scene_read_extent=n,D_large_scene_matches_selected_renderer_trace=True,
+               D_large_scene_exact_bytes_commitment_required=True,D_other_file_caps_unchanged=True,
+               D_full_scene_yaml_read_required=True)
+    return read
 
 def verify_export(a,out):
     out["phase"]="D_receipt_and_plan"
@@ -389,12 +435,14 @@ def verify_export(a,out):
     mt=selected_trace(w,mkeys,w1=True,out=out,label="D_selected_material_shader_trace")
     sk=mt[(48,*shader)]
     out["phase"]="D_full_fanout_preflight"
-    fanout_preflight(a,out)
+    oversized=fanout_preflight(a,out)
+    out["phase"]="D_unique_scene_extent_admission"
+    scene_read=admitted_scene_reader(a,out,rt,oversized)
     out["phase"]="D_full_fanout_scan"
-    pre,groups=fanout.scan(a.project)
+    pre,groups=fanout.scan(a.project,scene_snapshot=scene_read)
     out["D_full_fanout_scan_passed"]=True
     out["phase"]="D_exact_material_join"
-    proved=batch.material_join(a,out,src,w,keys,sk,groups,shader)
+    proved=batch.material_join(a,out,src,w,keys,sk,groups,shader,scene_snapshot=scene_read)
     need(set(proved.values())==keys and len(proved)==5,"D_material_join")
     by_source={v:k for k,v in proved.items()};need(len(p["selected"])==5,"D_scene_selection")
     wanted=defaultdict(set);joins=[]
@@ -411,7 +459,7 @@ def verify_export(a,out):
             if k is not None:wanted[k[0]].add(k[1])
         joins.append((q,rk,fk,xk,mk,exp_refs))
     out["phase"]="D_actual_document_read"
-    docs=graph.actual_docs(a.project,wanted);ix=probe.file_index(a.project,set(wanted))
+    docs=graph.actual_docs(a.project,wanted,scene_snapshot=scene_read);ix=probe.file_index(a.project,set(wanted))
     counts=Counter();mesh_checked=set();values=Counter()
     out["phase"]="D_selected_source_geometry"
     for q,rk,fk,xk,mk,exp_refs in joins:
@@ -464,14 +512,14 @@ def verify_export(a,out):
     out["D_all_texture_top_semantics_exact"]=pixels["RAW_MATCH"]+pixels["SOURCE_DECLARED_UNPACK_MATCH"]==len(targets)
     out["phase"]="D_shader_only_transaction"
     with tempfile.TemporaryDirectory(prefix="wm01-D-ABA-private-",dir=a.out.parent) as d:
-        batch.transaction(a,out,sk,raw,pre,groups,Path(d))
+        batch.transaction(a,out,sk,raw,pre,groups,Path(d),scene_snapshot=scene_read)
     # Distinguish reused helper field labels from the previous C export.
     for k in tuple(out):
         if k.startswith("C_"):out["D_"+k[2:]]=out.pop(k)
         elif k=="every_C_dummy_material_in_target_group_source_identity_exact":out["every_D_dummy_material_in_target_group_source_identity_exact"]=out.pop(k)
     need(large.stage_inventory(a,src)==dict(p["before"],**p["additions"]),"D_source_inventory")
     out.update(status=CHECKED,phase="complete",D_five_original_material_shader_links_exact=True,
-        D_source_bytes_reverified=True,marker_delta_is_not_visual_equivalence=True)
+        D_source_bytes_reverified=True,D_large_scene_bytes_exact_through_full_ABA=True,marker_delta_is_not_visual_equivalence=True)
     (a.bundle_private/"wm01-D-stage.json").write_bytes(bundle.packed(dict(run_id=a.run_id,shader_sha=c["shader_sha"],report_sha=bundle.digest(bundle.packed(out)))))
 
 def verify(a,out):
@@ -480,7 +528,8 @@ def verify(a,out):
         and r["status"]==CHECKED and r["D_five_original_material_shader_links_exact"] is True
         and r["D_selected_graph_counts"]=={"source_export_active_graph_exact":5}
         and r["D_all_selected_ordered_renderer_material_edges_exact"] is True
-        and r["D_full_asset_and_fanout_rollback_exact"] is True and r["D_source_bytes_reverified"] is True,"D_candidate_commitment")
+        and r["D_full_asset_and_fanout_rollback_exact"] is True and r["D_source_bytes_reverified"] is True
+        and r["D_large_scene_bytes_exact_through_full_ABA"] is True,"D_candidate_commitment")
     out.update(status=PASS,phase="complete",D_five_original_material_shader_links_exact=True,
         D_selected_graph_counts=r["D_selected_graph_counts"],D_exact_shader_marker_delta=r["D_exact_shader_marker_delta"],
         D_all_selected_ordered_renderer_material_edges_exact=True,D_selected_multi_material_graphs=r["D_selected_multi_material_graphs"],

@@ -90,7 +90,7 @@ def pointer(p,owner):
     if t==3:return "importer",(g,fid)
     return "unsupported",None
 
-def scan(project):
+def scan(project, *, scene_snapshot=None):
     root=Path(project).absolute()
     need(not any(p.is_symlink() for p in (root,*root.parents)),"unsafe_project")
     assets=root/"Assets"
@@ -100,7 +100,7 @@ def scan(project):
     committed=0
     def read(path,limit):
         nonlocal committed
-        raw=snapshot(path,limit)
+        raw=scene_snapshot(path,limit) if scene_snapshot is not None and path.suffix.lower()=='.unity' else snapshot(path,limit)
         # Private relative path and exact-byte digest enter only the combined
         # scope commitment, not individual public identifiers or per-edge hashes.
         digest.update(canonical([path.relative_to(assets).as_posix(),len(raw),hashlib.sha256(raw).hexdigest()])+b"\n")

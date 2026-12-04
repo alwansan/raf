@@ -88,7 +88,7 @@ def check_links(renderer, filt, mat, rg, fg, mg, shader_key, mesh_key):
     need(actual_key(filt["m_Mesh"], fg) == mesh_key, "meshfilter_mesh_pointer_drift")
     need(actual_key(mat["m_Shader"], mg[0]) == shader_key, "material_shader_pointer_drift")
 
-def actual_docs(project, wanted):
+def actual_docs(project, wanted, *, scene_snapshot=None):
     assets = project/"Assets"
     paths, _ = audit.registry.physical_entries(assets)
     by_guid = {}
@@ -103,7 +103,7 @@ def actual_docs(project, wanted):
         by_guid[guid] = path.with_name(path.name[:-5])
     docs = {}
     for guid, path in by_guid.items():
-        raw = audit.snapshot(path, audit.MAX_FILE)
+        raw = scene_snapshot(path, audit.MAX_FILE) if scene_snapshot is not None and path.suffix.lower()=='.unity' else audit.snapshot(path, audit.MAX_FILE)
         if not raw.lstrip(b"\xef\xbb\xbf").startswith(b"%YAML"):
             continue
         text = raw.decode("utf-8-sig").replace("\r\n","\n")
