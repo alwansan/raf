@@ -37,7 +37,7 @@ def layout_snapshot(parsed):
         subshaders=[dict(lod=s["m_LOD"],tags=s["m_Tags"],passes=[dict(type=p["m_Type"],state=p["m_State"]) for p in s["m_Passes"]]) for s in parsed["m_SubShaders"]],
         fallback=parsed.get("m_FallbackName",""),custom_editor=parsed.get("m_CustomEditorName",""))
 
-def make_probe(parsed):
+def make_probe(parsed,*,program=PROGRAM):
     from scripts.w1_depth_shaderlab import quoted,tags,render_state
     before=packed(layout_snapshot(parsed))
     props=parsed["m_PropInfo"]["m_Props"]
@@ -53,7 +53,7 @@ def make_probe(parsed):
             candidate=copy.deepcopy(state);candidate["m_LOD"]=0
             # ShaderLab supports SubShader LOD. Test actual compiler-emitted
             # pass-local LOD on the resulting serialized shader, not assumed.
-            lines.extend(["Pass {",render_state(candidate,allow_selective_color_mask=True),PROGRAM,"}"]);n+=1
+            lines.extend(["Pass {",render_state(candidate,allow_selective_color_mask=True),program,"}"]);n+=1
         lines.append("}")
     for field,directive in (("m_FallbackName","Fallback"),("m_CustomEditorName","CustomEditor")):
         if parsed.get(field):lines.append(directive+" "+quoted(parsed[field]))
@@ -62,18 +62,22 @@ def make_probe(parsed):
     direct.need(n==7 and 0<len(raw)<=2*1024**2 and packed(layout_snapshot(parsed))==before,"multi_layout_import_stage")
     return raw,json.loads(before)
 
-def stage(parsed,run,out):
+def stage(parsed,run,out,*,fog_probe=False):
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_layout_repair_property_table_representable"] is True and out["multi_layout_repair_pass_lod_relations"]=={"equal_parent":7}
         and out["multi_layout_repair_remaining_states_serializable"]==7,"multi_layout_import_stage")
-    raw,expected=make_probe(parsed)
+    program=PROGRAM
+    if fog_probe:
+        from tools.white_mesh_batch.wm01_direct_multi_fog_probe import history as fog_history,cg_program
+        fog_history();program=cg_program(PROGRAM)
+    raw,expected=make_probe(parsed,program=program)
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
-    (PRIVATE/"packet.json").write_bytes(packed(dict(schema=1,run=run,candidate_sha=digest(raw),expected=expected)))
+    (PRIVATE/"packet.json").write_bytes(packed(dict(schema=1,run=run,candidate_sha=digest(raw),expected=expected,program_mode="CGPROGRAM" if fog_probe else "HLSLPROGRAM")))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm01MultiLayoutImport.cs").write_bytes(Path(__file__).with_name("Wm01MultiLayoutImport.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_layout_import_stage_ready=True,multi_layout_import_run_id=run,multi_layout_import_authored_programs_only=True)
+    out.update(multi_layout_import_stage_ready=True,multi_layout_import_run_id=run,multi_layout_import_authored_programs_only=True,multi_layout_import_program_mode="CGPROGRAM" if fog_probe else "HLSLPROGRAM")
 
 def stage_gate(q,run):
     direct.need(q["status"]==STAGED and q["phase"]=="complete" and q["source_owners_rehashed"] is True and q["multi_state_layout_shader_owner_rehashed"] is True
@@ -107,6 +111,8 @@ def verify(a,out):
     history();q=json.loads(read(a.stage_receipt,1024**2));stage_gate(q,a.run_id)
     raw=read(a.private/"candidate.shader",2*1024**2);packet_bytes=read(a.private/"packet.json",8*1024**2);packet=json.loads(packet_bytes)
     direct.need(packet["schema"]==1 and packet["run"]==a.run_id and packet["candidate_sha"]==digest(raw),"multi_layout_import_stage")
+    mode="CGPROGRAM" if a.fog_probe else "HLSLPROGRAM"
+    direct.need(packet.get("program_mode")==q.get("multi_layout_import_program_mode")==mode,"multi_layout_import_stage")
     direct.need(read(a.private/"editor-output-private",128).decode().strip()==a.run_id,"multi_layout_import_stage")
     child=read(a.private/"editor-exit-code",32).decode().strip();out["editor_exit_zero"]=child=="0"
     receipt=json.loads(read(a.project/"ProbeResults/build-safe.json",65536))
@@ -129,18 +135,22 @@ def verify(a,out):
         from tools.white_mesh_batch.wm01_direct_multi_state_diff import history as diff_history,census
         diff_history()
         out.update(census(expected,actual))
+    if a.fog_probe:
+        from tools.white_mesh_batch.wm01_direct_multi_fog_probe import history as fog_history,census as fog_census
+        fog_history();out.update(fog_census(expected,actual))
     out.update(status=OBSERVED,phase="complete",private_bundle_bytes=len(bundle),actual_vulkan_serialization_observed=True,
         pass_lod_serialized_equivalence_verified=out["exact_pass_lod_rows"]==7 and out["pass_topology_exact"],full_original_shader_recovered=False)
 
 def main():
     p=argparse.ArgumentParser()
     for k in ("private","project","stage-receipt","out"):p.add_argument("--"+k,type=Path,required=True)
-    p.add_argument("--run-id",required=True);p.add_argument("--diff-census",action="store_true");a=p.parse_args()
+    p.add_argument("--run-id",required=True);p.add_argument("--diff-census",action="store_true");p.add_argument("--fog-probe",action="store_true");a=p.parse_args()
+    if a.fog_probe and not a.diff_census:p.error("--fog-probe requires --diff-census")
     out=dict(status="INCONCLUSIVE",phase="start",authored_diagnostic_programs_only=True,original_payload_exported=False,game_runtime=False,XAPK=False,full_original_shader_recovered=False)
     try:
         with (a.private/"verify-private.log").open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):verify(a,out)
     except Exception as e:
-        out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_layout_import_history","multi_layout_import_stage","multi_layout_import_editor","multi_layout_import_platform","multi_state_diff_history","multi_state_diff_topology","multi_state_diff_population"} else "private_failure")
+        out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in {"multi_layout_import_history","multi_layout_import_stage","multi_layout_import_editor","multi_layout_import_platform","multi_state_diff_history","multi_state_diff_topology","multi_state_diff_population","multi_fog_probe_history","multi_fog_probe_schema"} else "private_failure")
     a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_MULTI_LAYOUT_IMPORT "+json.dumps(out,sort_keys=True))
     return 0 if out["status"]==OBSERVED else 2

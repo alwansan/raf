@@ -84,7 +84,7 @@ def census(parsed):
         multi_state_layout_property_attribute_count_histogram=dict(Counter(str(len(p["m_Attributes"])) for p in props)),
         multi_state_layout_measurement_complete=True,multi_state_layout_production_authorized=False,multi_state_layout_shaderlab_composed=False)
 
-def probe(paths,records,rows,materials,shader,groups,out,*,repair=False,import_run_id=None):
+def probe(paths,records,rows,materials,shader,groups,out,*,repair=False,import_run_id=None,fog_probe=False):
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
     from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -114,4 +114,4 @@ def probe(paths,records,rows,materials,shader,groups,out,*,repair=False,import_r
     out["multi_state_layout_shader_owner_rehashed"]=True
     if import_run_id:
         from tools.white_mesh_batch.wm01_direct_multi_layout_import import stage
-        stage(parsed,import_run_id,out)
+        stage(parsed,import_run_id,out,fog_probe=fog_probe)
