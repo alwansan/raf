@@ -1,0 +1,69 @@
+"""Private stage and verifier for exact four original Android Mesh assets.
+Invoke only in a future same-run D job; no original identifiers or bytes in logs.
+"""
+import argparse,contextlib,json,hashlib
+from pathlib import Path
+from tools.white_mesh_batch.d_android_mesh_runtime import spec_rows,strict_equal
+from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact
+from tools.white_mesh_batch.d_draw_slot_contract import need
+MANIFEST=b'{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
+PRE="PREPARED_WM01_ANDROID_MESH_BUNDLE"
+PASS="OBSERVED_WM01_ANDROID_MESH_BUNDLE"
+SAFE={"mesh_bundle_stage","mesh_bundle_manifest","mesh_bundle_build","mesh_bundle_container","mesh_bundle_geometry_drift","mesh_bundle_not_readable","mesh_bundle_byte_extent","mesh_bundle_byte_type","mesh_bundle_stream_extent","mesh_bundle_stream_drift","mesh_bundle_source_files","mesh_runtime_population"}
+def sha(p):
+    with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def load(p):return json.loads(p.read_text())
+def stage_input(a):
+    p=load(a.private/"meshes.json");spec=spec_rows(p)
+    need(p["run_id"]==a.run_id,"mesh_bundle_stage")
+    for r in p["rows"]:
+        b=r["mesh"];label=f'mesh{r["material_ordinal"]}'
+        need(b["asset_path"]==f"Assets/WM01Mesh/{label}.asset" and b["blob"]==label+".bytes" and b["meta_blob"]==label+".meta.bytes","mesh_bundle_stage")
+        for n,k,cap in (("blob","sha256",64*1024**2),("meta_blob","meta_sha256",256*1024)):
+            f=a.private/b[n]
+            need(f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=cap and sha(f)==b[k],"mesh_bundle_source_files")
+    return p,spec
+def stage(a,out):
+    p,spec=stage_input(a)
+    need(not a.project.exists(),"mesh_bundle_stage")
+    ed=a.project/"Assets/Editor";ed.mkdir(parents=True)
+    (ed/"Wm01AndroidMeshBundleBuild.cs").write_bytes(Path(__file__).with_name("Wm01AndroidMeshBundleBuild.cs").read_bytes())
+    for rel,data in (("Packages/manifest.json",MANIFEST),("ProjectSettings/ProjectVersion.txt",b"m_EditorVersion: 2021.3.45f2\n")):
+        f=a.project/rel;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(data)
+    out.update(status=PRE,phase="complete",mesh_targets=len(spec))
+def verify(a,out):
+    p,spec=stage_input(a)
+    need((a.project/"Packages/manifest.json").read_bytes()==MANIFEST,"mesh_bundle_manifest")
+    report=load(a.project/"ProbeResults/build-safe.json")
+    f=a.project/"ProbeResults/Private/wm01-meshes"
+    need((a.private/"editor-output-private").read_text().strip()==a.run_id and (a.private/"editor-exit-code").read_text().strip()=="0" and report["run_id"]==a.run_id and report["status"]=="OBSERVED_ANDROID_MESH_BUNDLE_BUILD" and report["phase"]=="complete" and report["unity_version"]=="2021.3.45f2" and report["input_sha256"]==sha(a.private/"meshes.json") and report["imported_meshes"]==report["addresses"]==4 and report["manifest_bundles"]==1 and report["external_bundle_dependencies"]==0 and report["android_vulkan"] is True and report["original_mesh_files_exact"] is True and f.is_file() and 0<f.stat().st_size==report["bundle_bytes"]<=512*1024**2 and sha(f)==report["bundle_sha256"],"mesh_bundle_build")
+    for r in p["rows"]:
+        b=r["mesh"];file=a.project/b["asset_path"]
+        need(sha(file)==b["sha256"] and sha(Path(str(file)+".meta"))==b["meta_sha256"],"mesh_bundle_source_files")
+    import UnityPy
+    from UnityPy.helpers.ResourceReader import get_resource_data
+    from tools.white_mesh_batch.d_android_native_bundle import serialized_container
+    env=UnityPy.load(f.read_bytes());owners=[x for x in env.objects if x.type.name=="AssetBundle"]
+    need(len(owners)==1,"mesh_bundle_container")
+    expected={f'wm01_mesh{x["material_ordinal"]}':"Mesh" for x in spec}
+    assets=serialized_container(owners[0],owners[0].read_typetree(),expected,out)
+    need(out["container_entries"]==out["container_exact_address_matches"]==4 and out["container_external_or_null"]==0 and out["container_local_classes"]=={"Mesh":4},"mesh_bundle_container")
+    out["phase"]="mesh_bundle_geometry";rows=[];out["mesh_observations"]=rows
+    for x in spec:
+        obj=assets[f'wm01_mesh{x["material_ordinal"]}']
+        # UnityPy resolves only the stream associated with this exact serialized file.
+        g=exact(x["geometry"],obj.read_typetree(check_read=False),
+                lambda name,offset,size:get_resource_data(name,obj.assets_file,offset,size))
+        rows.append(dict(material_ordinal=x["material_ordinal"],geometry_exact=True,vertex_bytes=g["vertex_bytes"],index_bytes=g["index_bytes"]))
+    out.update(status=PASS,phase="complete",run_id=a.run_id,bundle_sha256=report["bundle_sha256"],mesh_rows_exact=len(rows),vertex_bytes_exact=sum(x["vertex_bytes"] for x in rows),index_bytes_exact=sum(x["index_bytes"] for x in rows),device_runtime_verified=False)
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"));p.add_argument("--run-id",required=True)
+    for k in ("private","project","out"):p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args();out=dict(status="INCONCLUSIVE",phase="entry",original_payload_exported=False,original_game_runtime_verified=False,original_renderer_draw_verified=False,XAPK=False)
+    try:
+        with (a.out.parent/("wm01-mesh-bundle-"+a.mode+"-private.log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):(stage if a.mode=="stage" else verify)(a,out)
+    except Exception as e:out.update(failure_type=type(e).__name__,failure_reason=str(e) if str(e) in SAFE else "private_failure")
+    a.out.write_text(json.dumps(out,sort_keys=True)+"\n")
+    print("WM01_ANDROID_MESH_BUNDLE_"+a.mode.upper()+" "+json.dumps(out,sort_keys=True))
+    return 0 if out["status"]==(PRE if a.mode=="stage" else PASS) else 2
+if __name__=="__main__":raise SystemExit(main())
