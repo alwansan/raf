@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_EXACT_EXPLICIT_ARRAY_SAMPLER_RECOVERY",
+  "actual_run": 47365914427,
+  "actual_job": 145155514989,
+  "actual_head": "8e2d4bc04631a4b7546a6ea5e14eb257e43fa128",
+  "artifact_id": 15858075366,
+  "conclusion": "success",
+  "source_free_controls_passed": 65,
+  "new_controls_passed": 10,
+  "cleanup_step": "success",
+  "observed": {
+    "XAPK": false,
+    "affected_shader_states": {
+      "affected_stages_complete": 5
+    },
+    "affected_stage_progress": {
+      "common_explicit_sampler_bindings": 16,
+      "constant_buffer_layout_mapped": 576,
+      "constant_buffer_offsets_verified": 576,
+      "explicit_sampler_bindings": 744,
+      "explicit_sampler_mapping_passed": 576,
+      "new_vulkan_varying_locations": 1160,
+      "reflected_cb_offsets": 8008,
+      "resource_spirv_equal": 576,
+      "texture_associated_sampler_bindings": 1472,
+      "texture_bindings": 2976,
+      "variant_explicit_sampler_bindings": 728,
+      "vertex_input_semantics": 432,
+      "vertex_input_verified": 216
+    },
+    "affected_stage_states": {
+      "complete": 576
+    },
+    "all_affected_stages_verified": true,
+    "all_pairs_verified": true,
+    "assetripper_used": false,
+    "companion_stage_states": {
+      "complete": 184
+    },
+    "device": false,
+    "explicit_packed_sampler_state_word_counts": {
+      "84": 168,
+      "85": 576
+    },
+    "nuget_used": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_sampler_state_verified": false,
+    "pair_states": {
+      "new_vulkan_pair_verified": 364,
+      "prior_strict_pair_retained_not_replayed": 37
+    },
+    "phase": "complete",
+    "prior_strict_stage_states": {
+      "strict_accepted": 298,
+      "strict_rejected": 576
+    },
+    "private_cleanup": true,
+    "private_program_prerequisites_regenerated": 450,
+    "production": false,
+    "same_export_rejoin": false,
+    "shaderlab_installed": false,
+    "shaderlab_layout_fragment_states": {
+      "exact_source_layout_fragment_serialized": 5
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_EXACT_EXPLICIT_ARRAY_SAMPLER_RECOVERY",
+    "unity": false,
+    "weighted_array_slot_stage_states": {
+      "affected_stages_complete": 28
+    },
+    "weighted_shaderlab_layout_fragment_states": {
+      "exact_source_layout_fragment_serialized": 28
+    }
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
