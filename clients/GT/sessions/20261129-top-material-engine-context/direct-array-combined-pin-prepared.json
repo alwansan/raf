@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_COMBINED_PIN_BINARY_WITNESS",
+  "prior_actual_run": 47373169216,
+  "prior_blocker": "source_pin_population",
+  "prior_blocked_pairs": 401,
+  "module_blob": "86e10b0505fe6593895c4fabc7a51da421fb266b",
+  "workflow_commit": "1f69cb73ed19921d993b7eb3c31388744c9cc685",
+  "run_id_at_check": null,
+  "run_status_at_check": "not_yet_observed",
+  "new_controls_planned": 12,
+  "scope": "Original pin observer blocked all401 before compilation; combiner source explicitly prefixes static globals and matching fields. Match only exact gt_vs_SPIRV_Cross_Output and gt_fs_SPIRV_Cross_Input structs with expected stage prefix or unprefixed original member, exact register=semantic=location and complete source pin population. Authored fixture uses actual combine_stages with static oN/vN globals, source-free real compiler calibration BEFORE original checkout. Reverse only numeric location operands, require byte-exact nondebug SPIR-V and original pair reflection compatibility. No name guessing or Unity/runtime admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
