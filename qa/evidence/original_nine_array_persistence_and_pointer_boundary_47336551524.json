@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate reconciliation; artifacts not opened; no original payload",
+  "run": 47336551524,
+  "job": 145053285069,
+  "head": "846aacd543e27b7eb049f732358ca5dbe32f29bd",
+  "producer_blob": "74ab60b7dbbe21fb9d3f752846359d2fe83129cf",
+  "artifact": {
+    "id": 15843646164,
+    "digest": "sha256:cd1f527ff36851de7681e5db3a90a1c75327af1ca1ecd6750aff86b05fbe4d85",
+    "bytes": 3530
+  },
+  "checks": {
+    "official_success": true,
+    "artifact_integrity": true,
+    "control_count": true,
+    "scope": true,
+    "source": true,
+    "consumer": true,
+    "linear": true,
+    "identity": true,
+    "persistence": true,
+    "all_bytes": true,
+    "cleanup": true,
+    "limits": true,
+    "synthetic_type_observation": true,
+    "transfer_controls": true
+  },
+  "observed": {
+    "arrays": 9,
+    "layers": 52,
+    "mips": 572,
+    "bytes": 72702656,
+    "srgb": 5,
+    "unorm": 4,
+    "empty_names": 8,
+    "consumers": {
+      "owners": 9,
+      "slots": 28
+    },
+    "independent_saved": 9
+  },
+  "binding_probe": {
+    "run": 47338313831,
+    "job": 145059292036,
+    "head": "be96b0f9ea733e63419d345885f95141ee5ef86c",
+    "conclusion": "failure",
+    "artifact": {
+      "id": 15842697441,
+      "digest": "sha256:a9c26d7725ad106a47a11451b38ab54e1dda66fde388a3c4c1c73ec6f8f1c449"
+    },
+    "rows": 2,
+    "type2_bound": 2,
+    "type3_bound": 0,
+    "wrong_guid_rejected": 2,
+    "wrong_fileid_rejected": 2,
+    "internal_cleanup": false,
+    "scope": "authored only; cleanup failure prevents complete probe admission"
+  },
+  "transfer_controls": {
+    "run": 47339509646,
+    "job": 145063425809,
+    "count": 63,
+    "source_free": true
+  },
+  "limits": {
+    "transfer_admitted": false,
+    "original_material_binding_verified": false,
+    "gpu_pixel_parity_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "recommendation": "Fix/observe synthetic cleanup independently before complete probe acceptance; determine exact source pointer kinds per slot and private narrowly scoped reference transition, preserving other file bytes and strict identity checks. No broad type3-to-type2 rewrite or guard bypass."
+}
