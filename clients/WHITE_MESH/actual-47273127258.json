@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "run": 47273127258,
+  "job": 144840317155,
+  "head": "389a41511a924bc8cf72f3bd44274a418cc69ca8",
+  "conclusion": "failure",
+  "evidence": "official job aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15813055762,
+    "bytes": 1904,
+    "digest": "sha256:7e1a210fbcbc290cac0ed77f90330bfdc7032059538ae5c442d3f24dcd6b7da0"
+  },
+  "build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_vulkan_only": true,
+      "apk_bytes": 12438104,
+      "apk_sha256": "8fbd0508da5bce393b67015ac2494e796aca5eaf0d5e11d76067ee57c3f785bc",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "linear": true,
+      "phase": "complete",
+      "run_id": "47273127258-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47273127258-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "guest_observations": [
+    {
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 17,
+      "categories": [],
+      "exit": 1,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": false,
+      "launcher_resolved": true,
+      "markers": [],
+      "original_assets_loaded": false,
+      "phase": "app_ready",
+      "process_alive": true,
+      "ready_pulled": false,
+      "receipt_pulled": false,
+      "requested_emulator_gpu": "lavapipe"
+    },
+    {
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 7,
+      "categories": [],
+      "exit": 1,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": false,
+      "launcher_resolved": true,
+      "markers": [],
+      "original_assets_loaded": false,
+      "phase": "app_ready",
+      "process_alive": true,
+      "ready_pulled": false,
+      "receipt_pulled": false,
+      "requested_emulator_gpu": "swiftshader"
+    }
+  ]
+}

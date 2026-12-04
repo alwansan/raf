@@ -11,9 +11,28 @@ from tools.white_mesh_batch import d_native_binding as binding
 d=transfer.d;old=d.old;bundle=d.bundle;need=d.need
 PRE="PREPARED_WM01_D_ANDROID_NATIVE_BUNDLE"
 PASS="OBSERVED_WM01_D_ANDROID_NATIVE_BUNDLE"
+# The source-free A/B on Unity 2021.3.45f2 proved that this single
+# built-in module is needed to serialize Class142 and address rows.
+INTEGRATED_MANIFEST='{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}\n'
 SAFE=set(transfer.SAFE)|set(distinct.SAFE)|{"android_pack_actual_transfer_history","android_pack_last_draw_history","android_pack_transfer_gate","android_pack_population","android_pack_input","android_pack_bundle_container","android_pack_texture_geometry","android_pack_texture_payload","android_pack_texture_sampler","android_pack_material_pointer","android_pack_material_slots","android_pack_material_uv","android_pack_shader_identity","android_pack_material_values"}
 
+def module_layout_history():
+    r=old.load(Path("clients/WHITE_MESH/actual-47274262064.json"))
+    need(r["run"]==47274262064 and r["head"]=="3c2d4d11f6441541e64715277cd0d54d44c14266" and r["conclusion"]=="success" and set(r["cases"])=={"empty","assetbundle"},"android_pack_input")
+    base={"21":1,"28":2,"48":1,"200":1}
+    for mode,job,artifact,n in (("empty",144844089965,15812474064,0),("assetbundle",144844090385,15812013323,1)):
+        c=r["cases"][mode];o=c["observation"];classes=base|({"142":1} if n else {})
+        need(c["job"]==job and c["artifact"]["id"]==artifact and o["module_mode"]==mode and o["unity_version"]=="2021.3.45f2"
+             and o["manifest_preserved"] is True and o["source_assets_authored"] is True and o["original_payload_exported"] is False and o["game_runtime"] is False
+             and o["direct_class_ids"]==o["environment_class_ids"]==classes and o["direct_assetbundle_count"]==o["environment_assetbundle_count"]==n
+             and o["container_rows"]==o["address_matches"]==o["local_typed_addresses"]==5*n and o["exact_address_table_verified"] is bool(n)
+             and o["bundle_files"]==o["serialized_files"]==1 and o["unityfs_header"] is True,"android_pack_input")
+
+def exact_module_manifest(project):
+    need((project/"Packages/manifest.json").read_bytes()==INTEGRATED_MANIFEST.encode("utf-8"),"android_pack_input")
+
 def history():
+    module_layout_history()
     transfer.history()
     t=old.load(Path("clients/WHITE_MESH/actual-47258322532.json"));v=t["verify"];s=t["stage"];o=v["transfer_observation"];b=v["binding_observation"]
     need(t["run"]==47258322532 and t["job"]==144791202944 and t["head"]=="ad780bf12ef3e7ffd17dfb5bed2422d230a3b649" and t["conclusion"]=="success"
@@ -56,8 +75,10 @@ def stage(a,out):
     ed=a.bundle_project/"Assets/Editor";ed.mkdir(parents=True)
     (ed/"Rank2BundleShaderValidation.cs").write_bytes(Path(__file__).with_name("Wm01DAndroidNativeBundle.cs").read_bytes())
     (ed/"Rank2BundleCompilerFilter.cs").write_bytes((bundle.HERE/"Rank2BundleCompilerFilter.cs").read_bytes())
-    for rel,data in {"Packages/manifest.json":'{"dependencies":{}}\n',"ProjectSettings/ProjectVersion.txt":"m_EditorVersion: 2021.3.45f2\n"}.items():
+    for rel,data in {"Packages/manifest.json":INTEGRATED_MANIFEST,"ProjectSettings/ProjectVersion.txt":"m_EditorVersion: 2021.3.45f2\n"}.items():
         p=a.bundle_project/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(data)
+    exact_module_manifest(a.bundle_project)
+    out["assetbundle_module_manifest_exact"]=True
     # The already verified shader-only editor receipt must not admit this run.
     for name in ("editor-output-private","editor-exit-code","editor.log","editor-stdout.log"):
         p=a.bundle_private/name
@@ -120,6 +141,8 @@ def verify(a,out):
     need(p["runId"]==cfg["run_id"]==a.run_id and len(p["files"])==18 and p["candidateSha"]==cfg["shader"]["sha256"],"android_pack_input")
     for x in p["files"]:
         need(d.imp.digest(q/x["file"])==d.imp.digest(a.bundle_project/x["path"])==x["sha256"] and d.imp.digest(q/x["metaFile"])==d.imp.digest(Path(str(a.bundle_project/x["path"])+".meta"))==x["metaSha256"],"android_pack_input")
+    exact_module_manifest(a.bundle_project)
+    out["assetbundle_module_manifest_exact"]=True
     out["phase"]="android_pack_shader_routes";shader={}
     distinct.verify(a,shader);out["shader_observation"]=shader
     need(shader["status"]==distinct.PASS and shader["exact_compiled_serialized_route_sets_verified"],"android_pack_shader_identity")

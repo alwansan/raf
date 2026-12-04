@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "run": 47274262064,
+  "head": "3c2d4d11f6441541e64715277cd0d54d44c14266",
+  "conclusion": "success",
+  "evidence": "official job aggregate logs and artifact metadata; ZIP archives not independently opened",
+  "cases": {
+    "empty": {
+      "job": 144844089965,
+      "artifact": {
+        "id": 15812474064,
+        "bytes": 961,
+        "digest": "sha256:a522ccbd5d546b2389ab7f561950f21182d506fe3c511a674f82915156d2ceb7"
+      },
+      "observation": {
+        "address_matches": 0,
+        "bundle_bytes": 8197,
+        "bundle_files": 1,
+        "container_rows": 0,
+        "direct_assetbundle_count": 0,
+        "direct_class_ids": {
+          "21": 1,
+          "28": 2,
+          "48": 1,
+          "200": 1
+        },
+        "environment_assetbundle_count": 0,
+        "environment_class_ids": {
+          "21": 1,
+          "28": 2,
+          "48": 1,
+          "200": 1
+        },
+        "exact_address_table_verified": false,
+        "game_runtime": false,
+        "local_typed_addresses": 0,
+        "manifest_preserved": true,
+        "module_mode": "empty",
+        "original_payload_exported": false,
+        "serialized_files": 1,
+        "source_assets_authored": true,
+        "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+        "unity_version": "2021.3.45f2",
+        "unityfs_header": true
+      }
+    },
+    "assetbundle": {
+      "job": 144844090385,
+      "artifact": {
+        "id": 15812013323,
+        "bytes": 963,
+        "digest": "sha256:c5bbb92d4fa443b3cc2feedc0c6c14c277a5859c61832ab4ebec2fca88ff8c91"
+      },
+      "observation": {
+        "address_matches": 5,
+        "bundle_bytes": 8171,
+        "bundle_files": 1,
+        "container_rows": 5,
+        "direct_assetbundle_count": 1,
+        "direct_class_ids": {
+          "21": 1,
+          "28": 2,
+          "48": 1,
+          "142": 1,
+          "200": 1
+        },
+        "environment_assetbundle_count": 1,
+        "environment_class_ids": {
+          "21": 1,
+          "28": 2,
+          "48": 1,
+          "142": 1,
+          "200": 1
+        },
+        "exact_address_table_verified": true,
+        "game_runtime": false,
+        "local_typed_addresses": 5,
+        "manifest_preserved": true,
+        "module_mode": "assetbundle",
+        "original_payload_exported": false,
+        "serialized_files": 1,
+        "source_assets_authored": true,
+        "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+        "unity_version": "2021.3.45f2",
+        "unityfs_header": true
+      }
+    }
+  }
+}

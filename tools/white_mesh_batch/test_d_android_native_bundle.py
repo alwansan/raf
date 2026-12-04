@@ -1,8 +1,17 @@
 import unittest
 from types import SimpleNamespace
-from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values,serialized_container
+from tools.white_mesh_batch.d_android_native_bundle import history,local_pointer,numeric_values,serialized_container,exact_module_manifest,INTEGRATED_MANIFEST
 class Contract(unittest.TestCase):
     def test_actual_five_draws(self):history()
+    def test_only_proved_module_manifest_and_tamper(self):
+        import json,tempfile
+        from pathlib import Path
+        self.assertEqual(json.loads(INTEGRATED_MANIFEST),{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}})
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t);(p/"Packages").mkdir();f=p/"Packages/manifest.json"
+            f.write_text(INTEGRATED_MANIFEST);exact_module_manifest(p)
+            f.write_text('{"dependencies":{}}\n')
+            with self.assertRaises(ValueError):exact_module_manifest(p)
     def test_exact_local_not_name_or_external(self):
         file=SimpleNamespace(objects={});owner=SimpleNamespace(assets_file=file);x=SimpleNamespace(assets_file=file,path_id=12);file.objects[12]=x
         self.assertTrue(local_pointer(owner,(0,12),x))
