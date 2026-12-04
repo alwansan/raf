@@ -647,7 +647,7 @@ internal static class Program
         {
             if(shape==prefix+"0")return 0;
             var parts=shape.Split('_');
-            if(parts.Length>4||parts.Any(p=>!p.StartsWith(prefix,StringComparison.Ordinal)||p==prefix+"All"||p==prefix+"0"))return -1;
+            if(parts.Length>4||parts.Any(p=>!p.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)||p.Equals(prefix+"All",StringComparison.OrdinalIgnoreCase)||p.Equals(prefix+"0",StringComparison.OrdinalIgnoreCase)))return -1;
             return parts.Length;
         }
         int pops=Count(x.OpCode.StackBehaviourPop.ToString(),"Pop");
