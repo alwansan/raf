@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SYNTHETIC_LINEAR_CONTEXT_EXACT_PERSISTENCE_BOTH_BC3_FORMATS",
+  "actual_run": 47334823689,
+  "actual_job": 145047414992,
+  "actual_head": "380d5612e61e954673ba17e511bf16f7488e8b24",
+  "artifact_id": 15841985006,
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "observed_from": "safe aggregate job log",
+  "active_project_color_space": 1,
+  "cases": 4,
+  "requested_and_saved_binary_formats": [
+    101,
+    100,
+    101,
+    100
+  ],
+  "exact_format_cases": 4,
+  "saved_reload_guid_fileid_sampler_native_mips_bytes_exact_cases": 4,
+  "independent_binary_name_bytes_fileid_exact_cases": 4,
+  "original_source": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

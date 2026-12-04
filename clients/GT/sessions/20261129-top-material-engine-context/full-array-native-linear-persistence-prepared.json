@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_NINE_NATIVE_PERSISTENCE_LINEAR_EXACT_GATES",
+  "prior_full_native_run": 47327230200,
+  "synthetic_linear_pass_run": 47334823689,
+  "stage_blob": "61ea48bbb5cb0648f52aec18ed81d80ff6fbad67",
+  "editor_blob": "6c3b9f41aed0e52b5560bb791a61ac0c0176f627",
+  "scope": "Reproduce full original authenticated export and strict B46 correction/consumer census, re-authenticate original globalgamemanagers via B04 size SHA typed Linear version/gamut; configure isolated project Linear and require actual active/project match; checked exact former private PNG tombstone only, no live resource or unexpected paths, reassign source name after CreateAsset; explicit BC3 format with exact mip count, require native and reload graphicsFormat; independent binary primary localID and exact format plus original GUID/name/sampler/geometry/bytes; bounded phase histogram and source format counts. Full persistence evidence remains unobserved. Do not admit transfer yet.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

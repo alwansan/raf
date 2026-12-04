@@ -4,6 +4,8 @@ Private assets never leave the runner. Only exact source-linked targets may ente
 import argparse,contextlib,json,math,re,shutil,unittest
 from pathlib import Path
 from scripts import gt_zip2_payloads as zip2
+from scripts import b04_restore_original_color_settings as colors
+from tools.gt_full_b46_native_arrays import persistent_format
 from tools.gt_full_b46_source_correction import audit as full
 from tools.gt_rank2_b46_complete_targets import audit as complete
 from tools.gt_rank2_b46_array_grid import audit as grid
@@ -12,6 +14,10 @@ from tools.gt_rank2_b46_array_editor import stage as old_stage
 old=prior.old;need=old.need
 HISTORY=Path("clients/GT/sessions/20261129-top-material-engine-context/full-b46-source-correction-actual-47319544642.json")
 TOTAL=72702656;LAYERS=52;MIPS=572;N=9
+LINEAR_SETTINGS=Path("tools/gt_full_b46_native_arrays/LinearProjectSettings.asset")
+PERSIST_PHASES=("fresh_paths","former_guid_before_create","sampler_setters","create_asset","save_assets",
+    "reserialize","native_extent","native_meta","copy_temp","delete_temp","former_guid_before_rebind",
+    "install_binary_meta","import_binary","unload_reload","reload_bytes","copy_saved","complete")
 pin=old_stage.pin;write=old_stage.write
 
 def sampler(tree):
@@ -78,7 +84,11 @@ def safe_reason(exc):
         "source_name","source_name_missing","source_name_type","source_name_extent","source_name_encoding","nine_arrays","source_population","scope_drift","full_corrected_census",
         "source_grid_geometry","source_grid_incomplete","array_payload_budget","array_inline_shape",
         "array_inline_alias","array_stream_descriptor","array_inline_extent","array_stream_extent",
-        "array_provider_not_staged","array_atlas_extent","array_mip_extent","array_payload_extent"}
+        "array_provider_not_staged","array_atlas_extent","array_mip_extent","array_payload_extent",
+        "original_color_space","linear_template","editor_color_space","persist_phase_counts",
+        "saved_graphics_format_unknown","saved_graphics_format_mismatch","native_meta_primary_id",
+        "native_meta_guid","native_meta_importer","saved_extent","saved_meta","saved_class_id","saved_geometry",
+        "saved_inline_extent","saved_stream","saved_native_bytes","saved_sampler"}
     return str(exc) if type(exc) is ValueError and str(exc) in codes else "unclassified_private_failure"
 
 def retained(a):
@@ -143,6 +153,18 @@ def admit(a,out):
     a.private.mkdir();a.editor.mkdir()
     (a.editor/"Assets/Editor").mkdir(parents=True);(a.editor/"Packages").mkdir();(a.editor/"ProjectSettings").mkdir()
     shutil.copyfile(a.script,a.editor/"Assets/Editor/MipImportValidation.cs")
+    # Re-authenticate the original global owner in this exact source acquisition.
+    out["phase"]="source_project_color_space"
+    try:
+        source_color=colors.original_color_space(a.original/"Raft_Data"/"globalgamemanagers")
+    except Exception:
+        raise ValueError("original_color_space") from None
+    need(source_color==1,"original_color_space")
+    settings=LINEAR_SETTINGS.read_bytes()
+    checked,seen=colors.patch_settings_bytes(settings,source_color)
+    need(seen==source_color and checked==settings,"linear_template")
+    write(a.editor/"ProjectSettings/ProjectSettings.asset",settings)
+    out["original_project_color_space"]=source_color
     write(a.editor/"Packages/manifest.json",b'{"dependencies":{}}\n')
     write(a.editor/"ProjectSettings/ProjectVersion.txt",b'm_EditorVersion: 2021.3.45f2\n')
     cfg=dict(runId=a.run,arrays=[]);pins={}
@@ -155,7 +177,9 @@ def admit(a,out):
             rawBytes=len(raw),rows=rows,columns=cols,**old_stage.expected(source),**samp))
     write(a.private/"input.json",(json.dumps(cfg,separators=(",",":"))+"\n").encode())
     pins["input.json"]=pin(a.private/"input.json")
-    write(a.state,(json.dumps(dict(run=a.run,pins=pins,scope_pin=pin(a.scope)))+"\n").encode())
+    out["source_srgb_arrays"]=sum(not row["linear"] for row in cfg["arrays"])
+    out["source_unorm_arrays"]=sum(row["linear"] for row in cfg["arrays"])
+    write(a.state,(json.dumps(dict(run=a.run,pins=pins,scope_pin=pin(a.scope),original_project_color_space=source_color))+"\n").encode())
     need(retained(a)==state,"handoff_drift")
     out.update(status="PASS_FULL_B46_NATIVE_ARRAY_STAGE",phase="complete",arrays=N,source_layers=LAYERS,source_mip_extents=MIPS,
         original_payload_bytes=TOTAL,strict_B46=True,full_export_unchanged=True,source_unchanged=True,exact_source_sampler_rows=N)
@@ -166,10 +190,12 @@ def saved_native(path,meta,row,raw):
     need(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=128*1024**2,"saved_extent")
     data=old.reg.read(meta);g,folder=old.reg.meta_identity(data)
     need(g==row["guid"] and not folder and len(re.findall(r"(?m)^NativeFormatImporter:[ \t]*$",data))==1,"saved_meta")
+    persistent_format.verify_main_id(data,row)
     obj=[o for o in UnityPy.load(str(path)).objects if o.type.name=="Texture2DArray"]
     need(len(obj)==1 and obj[0].path_id==row["fileId"],"saved_class_id")
     tree=obj[0].read_typetree(check_read=False)
     desc=grid.obs.array_source(tree)
+    persistent_format.verify_format(desc,row)
     need((desc["width"],desc["height"],desc["depth"],desc["mipcount"])==(row["width"],row["height"],row["depth"],row["mips"]),"saved_geometry")
     payload=tree.get("m_ImageData",tree.get("image data"))
     need(isinstance(payload,(bytes,bytearray,list,tuple)) and len(payload)==len(raw),"saved_inline_extent")
@@ -189,12 +215,20 @@ def verify(a,out):
     need((a.private/"editor-output-private").read_text().strip()==a.run,"private_guard")
     need(not list((a.editor/"Assets").rglob("*.png")) and not list((a.editor/"Assets").rglob("*.asset")),"editor_cleanup")
     r=old.load(a.private/"result.json")
-    need(r["runId"]==a.run and r["unityVersion"]=="2021.3.45f2" and r["guardVerified"] and r["privateAssetsRemoved"] and r["phase"]=="complete","editor_result")
+    need(r["runId"]==a.run and r["unityVersion"]=="2021.3.45f2" and r["guardVerified"],"editor_result")
+    out["phase"]="editor_color_space"
+    need(state["original_project_color_space"]==r["projectColorSpace"]==r["activeColorSpace"]==1,"editor_color_space")
+    out.update(project_color_space=1,active_color_space=1,original_project_color_space=1)
+    need(r["privateAssetsRemoved"] and r["phase"]=="complete","editor_result")
     fields=("importAttempts","importedArrays","guidMatches","fileIdMatches","dimensionMatches","mipCountMatches","importerArrayShapeMatches","importerGridMatches",
         "nativeAttempts","nativeArrays","nativeByteExactMips","nativeByteExactBytes","savedArrays","reloadArrays","reloadGuidMatches","reloadFileIdMatches",
-        "reloadSamplerMatches","reloadByteExactMips","reloadByteExactBytes")
+        "reloadSamplerMatches","reloadByteExactMips","reloadByteExactBytes","nativeFormatMatches","reloadFormatMatches","persistAttempts","checkedFormerGuidRebinds")
     need(all(type(r[k]) is int and 0<=r[k]<=(MIPS if k.endswith("Mips") else TOTAL if k.endswith("Bytes") else N) for k in fields),"result_bounds")
     need(r["importAttempts"]==r["nativeAttempts"]==N,"attempt_population")
+    phases=r["persistPhaseCounts"]
+    need(type(phases) is list and len(phases)==len(PERSIST_PHASES) and all(type(n) is int and 0<=n<=N for n in phases)
+        and sum(phases)==r["persistAttempts"]==r["nativeArrays"],"persist_phase_counts")
+    out["persist_phase_counts"]=dict(zip(PERSIST_PHASES,phases))
     cfg=old.load(a.private/"input.json")
     need(cfg["runId"]==a.run and len(cfg["arrays"])==N,"config")
     binary_count=0;binary_mips=0;binary_bytes=0;reasons={}
@@ -206,13 +240,15 @@ def verify(a,out):
         try:
             m,n=saved_native(path,meta,row,(a.private/f"a{i}.bc3").read_bytes())
             binary_count+=1;binary_mips+=m;binary_bytes+=n
-        except Exception:
-            reasons["independent_binary_unverified"]=reasons.get("independent_binary_unverified",0)+1
+        except Exception as e:
+            reason=safe_reason(e)
+            reasons[reason]=reasons.get(reason,0)+1
     out.update({k:r[k] for k in fields},status="OBSERVED_FULL_B46_NATIVE_ARRAYS",phase="complete",unity=True,private_inputs_unchanged=True,
         full_export_unchanged=True,source_unchanged=True,private_assets_removed=True,independent_saved_arrays=binary_count,
         independent_saved_mip_extents=binary_mips,independent_saved_bytes=binary_bytes,independent_saved_rejections=reasons,
-        native_persistent_asset_verified=r["reloadArrays"]==r["reloadGuidMatches"]==r["reloadFileIdMatches"]==r["reloadSamplerMatches"]==binary_count==N
-            and r["reloadByteExactMips"]==binary_mips==MIPS and r["reloadByteExactBytes"]==binary_bytes==TOTAL)
+        independent_saved_format_matches=binary_count,independent_saved_primary_id_matches=binary_count,
+        native_persistent_asset_verified=r["reloadArrays"]==r["reloadGuidMatches"]==r["reloadFileIdMatches"]==r["reloadSamplerMatches"]==r["nativeFormatMatches"]==r["reloadFormatMatches"]==binary_count==N
+            and phases[-1]==N and r["reloadByteExactMips"]==binary_mips==MIPS and r["reloadByteExactBytes"]==binary_bytes==TOTAL)
 
 class Controls(unittest.TestCase):
     def test_repair_scope_excludes_preexisting_valid_array(self):
@@ -252,6 +288,14 @@ class Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"source_name_extent"):sampler(t)
         t["m_Name"]="\ud800"
         with self.assertRaisesRegex(ValueError,"source_name_encoding"):sampler(t)
+    def test_linear_project_template(self):
+        data=LINEAR_SETTINGS.read_bytes()
+        checked,seen=colors.patch_settings_bytes(data,1)
+        self.assertEqual(seen,1)
+        self.assertEqual(checked,data)
+    def test_safe_persistent_reason(self):
+        self.assertEqual(safe_reason(ValueError("saved_graphics_format_mismatch")),"saved_graphics_format_mismatch")
+        self.assertEqual(safe_reason(ValueError("PRIVATE_NAME")),"unclassified_private_failure")
     def test_nonfinite(self):
         t={"m_Name":"Synthetic","m_TextureSettings":{"m_FilterMode":1,"m_Aniso":1,"m_WrapU":0,"m_WrapV":0,"m_WrapW":0,"m_MipBias":float("nan")}}
         with self.assertRaises(ValueError):sampler(t)

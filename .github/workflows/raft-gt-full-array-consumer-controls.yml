@@ -82,9 +82,11 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_source_correction/audit.py)" = e0ed03eaf1fbc6a9ef1ef4b4ba8353b6b4667b9a
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
           python3 -m py_compile tools/gt_full_b46_native_arrays/consumers.py
-          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = af94d6ad992e879765faee2fb6213cbe3adf60fd
+          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 61ea48bbb5cb0648f52aec18ed81d80ff6fbad67
           test "$(git hash-object tools/gt_full_b46_native_arrays/persistent_format.py)" = 9a87be4e85717679de111781307bee3f9d4b144f
           test "$(git hash-object scripts/gt_bc3_array_layout.py)" = b3b0f47748604e095b13013c5c6354f088d87ff1
           python3 -m py_compile tools/gt_full_b46_native_arrays/persistent_format.py
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings
           echo 'GT_FULL_ARRAY_CONSUMER_CONTROLS=PASS original_source=false transfer=false'

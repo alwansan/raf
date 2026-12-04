@@ -132,8 +132,12 @@ jobs:
           test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
           test "$(git hash-object tools/gt_rank2_b46_complete_targets/audit.py)" = 39f6ab43301775e91b1af3560e0ad62f4f49dbd3
           python3 -B -m unittest tools.gt_full_b46_source_correction.audit.Controls -v
-          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = af94d6ad992e879765faee2fb6213cbe3adf60fd
-          test "$(git hash-object tools/gt_full_b46_native_arrays/MipImportValidation.cs)" = 5b7ecb29a35a31be3eb0ff83c9852de7d0ec3b57
+          test "$(git hash-object tools/gt_full_b46_native_arrays/stage.py)" = 61ea48bbb5cb0648f52aec18ed81d80ff6fbad67
+          test "$(git hash-object tools/gt_full_b46_native_arrays/NativePersistValidation.cs)" = 6c3b9f41aed0e52b5560bb791a61ac0c0176f627
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object tools/gt_full_b46_native_arrays/persistent_format.py)" = 9a87be4e85717679de111781307bee3f9d4b144f
+          test "$(git hash-object scripts/b04_restore_original_color_settings.py)" = ada921dc53b667f531e6787f38ae6bc97ea4171f
+          test "$(git hash-object scripts/probe_w2_color_space_settings.py)" = 417193c4ca05c33331ceeb81009c328777e3b783
           test "$(git hash-object tools/gt_rank2_b46_array_editor/stage.py)" = 5cdddd611bf18c79320560ba677795eaffd948fe
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-b46-source-correction-actual-47319544642.json)" = 6eaf2996cd0dcc484b2a656c5bfc0d45db53739c
@@ -141,7 +145,7 @@ jobs:
           test "$(git hash-object tools/gt_shader_fanout/audit.py)" = f85a0f3a4e92d382065d10dfb84e7d96dde3a43e
           test "$(git hash-object tools/gt_distinct_rank_extra_texture_refs/audit.py)" = 1c91a9e2dd606093eb3d98280c3bba255053bca9
           python3 -m py_compile tools/gt_full_b46_native_arrays/stage.py tools/gt_full_b46_native_arrays/consumers.py
-          python3 -B -m unittest tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.consumers.Controls -v
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.stage.Controls tools.gt_full_b46_native_arrays.consumers.Controls tools.gt_full_b46_native_arrays.persistent_format.Controls tests.test_b04_restore_original_color_settings
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -346,7 +350,7 @@ jobs:
             --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
             --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --private gt-mip-import-private --editor gt-full-array-editor-project \
-            --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
+            --script tools/gt_full_b46_native_arrays/NativePersistValidation.cs \
             --state "$RUNNER_TEMP/gt-full-b46-native-state-private.json" \
             --out "$RUNNER_TEMP/gt-full-b46-native-scope-safe.json"
       - name: Apply source-authenticated correction to full disposable export only on strict B46 pass
@@ -396,7 +400,7 @@ jobs:
             --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
             --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --private gt-mip-import-private --editor gt-full-array-editor-project \
-            --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
+            --script tools/gt_full_b46_native_arrays/NativePersistValidation.cs \
             --state "$RUNNER_TEMP/gt-full-b46-native-state-private.json" \
             --out "$RUNNER_TEMP/gt-full-b46-native-stage-safe.json"
       - name: Save and reload all nine native arrays under guarded Unity with original GUID and sampler
@@ -437,7 +441,7 @@ jobs:
             --scope "$RUNNER_TEMP/gt-full-b46-native-scope-private.json" \
             --run "$GT_MIP_RUN_ID" --source-run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --private gt-mip-import-private --editor gt-full-array-editor-project \
-            --script tools/gt_full_b46_native_arrays/MipImportValidation.cs \
+            --script tools/gt_full_b46_native_arrays/NativePersistValidation.cs \
             --state "$RUNNER_TEMP/gt-full-b46-native-state-private.json" \
             --out "$RUNNER_TEMP/gt-full-b46-native-actual-safe.json"
       - name: Publish only safe aggregate observations
