@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "scope": "Independent official aggregate receipt and metadata reconciliation; artifact ZIP unopened",
+  "checks": {
+    "official_success": true,
+    "artifact_identity": true,
+    "full_producer_receipt": true,
+    "new_original_receipt": true,
+    "environment": true,
+    "half_uv": true,
+    "metadata": true,
+    "range_coordinates": true,
+    "range_status": true,
+    "strict_not_admitted": true,
+    "small_controls": true,
+    "process_boundary": true,
+    "limits": true,
+    "gt_controls": true
+  },
+  "run": 47346066418,
+  "job": 145085935785,
+  "head": "02e7248a94d96a582110a72c6c7516ea32ab834d",
+  "artifact": {
+    "id": 15847368715,
+    "bytes": 3336,
+    "digest": "sha256:041499169426b7d5f0e63820a9f8c89695915bd1da404e83a355b3a60574c78e"
+  },
+  "producer_blob": "ffe88bd19e89abbc1f63034128672a7844092102",
+  "original_receipt_late_reconciliation": {
+    "run": 47339471601,
+    "blob": "d37874868d07b17a0547f2eac87889e60ae7280d",
+    "official_observation_exact": true
+  },
+  "authored": {
+    "vertices": 32766,
+    "vertex_extent": 524256,
+    "index_extent": 65532,
+    "serialized_stride": 16,
+    "half_uv_exact": true,
+    "source_original_encoding_exact": false,
+    "runtime_serialized_metadata_exact": true,
+    "mesh_vertex_success": 0,
+    "mesh_index_success": 0,
+    "raw_success": 4,
+    "range_rows": [
+      {
+        "extent_exact": true,
+        "failure_category": null,
+        "label": "vertex",
+        "released": true,
+        "trials": [
+          {
+            "bytes": 4,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "head4",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4096,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "head4096",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "tail4",
+            "offset": 524252,
+            "status_observed": true
+          },
+          {
+            "bytes": 524256,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "full",
+            "offset": 0,
+            "status_observed": true
+          }
+        ]
+      },
+      {
+        "extent_exact": true,
+        "failure_category": null,
+        "label": "index",
+        "released": true,
+        "trials": [
+          {
+            "bytes": 4,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "head4",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4096,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "head4096",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "tail4",
+            "offset": 65528,
+            "status_observed": true
+          },
+          {
+            "bytes": 65532,
+            "bytes_exact": false,
+            "done": true,
+            "failure_category": null,
+            "has_error": true,
+            "label": "full",
+            "offset": 0,
+            "status_observed": true
+          }
+        ]
+      },
+      {
+        "extent_exact": true,
+        "failure_category": null,
+        "label": "raw_control",
+        "released": true,
+        "trials": [
+          {
+            "bytes": 4,
+            "bytes_exact": true,
+            "done": true,
+            "failure_category": null,
+            "has_error": false,
+            "label": "head4",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4096,
+            "bytes_exact": true,
+            "done": true,
+            "failure_category": null,
+            "has_error": false,
+            "label": "head4096",
+            "offset": 0,
+            "status_observed": true
+          },
+          {
+            "bytes": 4,
+            "bytes_exact": true,
+            "done": true,
+            "failure_category": null,
+            "has_error": false,
+            "label": "tail4",
+            "offset": 524252,
+            "status_observed": true
+          },
+          {
+            "bytes": 524256,
+            "bytes_exact": true,
+            "done": true,
+            "failure_category": null,
+            "has_error": false,
+            "label": "full",
+            "offset": 0,
+            "status_observed": true
+          }
+        ]
+      }
+    ]
+  },
+  "interpretation": "Request size alone insufficient; 4-byte mesh requests also return has_error while independent equal-vertex-extent Raw succeeds. Mesh buffer target/lifetime/streaming/backend interactions are not distinguished. No original geometry or renderer repair established.",
+  "decision": "Keep original heavy retry stopped. Compare same loaded authored mesh before and after isolated draw without modifying targets or CPU reupload; independently measure raster evidence and range evidence. Separate strict original byte parity from authored half-UV conversion.",
+  "limits": {
+    "original_runtime": false,
+    "physical_phone": false,
+    "clean_shutdown": false,
+    "production": false,
+    "XAPK": false
+  }
+}
