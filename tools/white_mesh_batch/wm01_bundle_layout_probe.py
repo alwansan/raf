@@ -25,10 +25,10 @@ def census(env):
     out=dict(serialized_files=len(files),bundle_files=len(bundles),direct_class_ids=dict(direct),environment_class_ids=dict(convenience),direct_assetbundle_count=direct.get("142",0),environment_assetbundle_count=convenience.get("142",0))
     return objects,out
 
-def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=False,multistream_probe=False):
+def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=False,multistream_probe=False,flag_probe=False):
     p=project/"ProbeResults";b=p/"Private/wm01-layout";r=json.loads((p/"build-safe.json").read_text())
     assert r["run_id"]==run==(private/"editor-output-private").read_text().strip() and (private/"editor-exit-code").read_text().strip()=="0"
-    assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==5+int(mesh_probe)+int(multistream_probe) and r["manifest_bundles"]==1 and r.get("mesh_probe",False) is mesh_probe and r.get("multistream_probe",False) is multistream_probe and (not multistream_probe or mesh_probe)
+    assert r["status"]=="OBSERVED_AUTHORED_ANDROID_BUNDLE" and r["android_vulkan"] and r["names"]==5+int(mesh_probe)+int(multistream_probe)+3*int(flag_probe) and r["manifest_bundles"]==1 and r.get("mesh_probe",False) is mesh_probe and r.get("multistream_probe",False) is multistream_probe and r.get("flag_probe",False) is flag_probe and (not multistream_probe or mesh_probe) and (not flag_probe or mesh_probe)
     if module_mode is not None:
         expected_modules={} if module_mode=="empty" else {"com.unity.modules.assetbundle":"1.0.0"}
         if module_mode=="runtime_modules":expected_modules.update({"com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"})
@@ -40,6 +40,7 @@ def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=
     expected={"wm01_shader":48,"wm01_native0":28,"wm01_native1":28,"wm01_material0":21,"wm01_routes":200}
     if mesh_probe:expected["wm01_mesh_fixture"]=43
     if multistream_probe:expected["wm01_mesh_multi_fixture"]=43
+    if flag_probe:expected.update({f"wm01_flag_fixture{i}":43 for i in range(3)})
     matches=[o for o in objects if int(o.type)==142]
     out["container_rows"]=0;out["address_matches"]=0;out["local_typed_addresses"]=0
     if len(matches)==1:
@@ -75,7 +76,7 @@ def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=
     if mesh_probe:
         from tools.white_mesh_batch.d_android_mesh_bundle_contract import exact
         from UnityPy.helpers.ResourceReader import get_resource_data
-        assert out["exact_address_table_verified"] and out["direct_class_ids"]==out["environment_class_ids"] and out["direct_class_ids"].get("43")==1+int(multistream_probe)
+        assert out["exact_address_table_verified"] and out["direct_class_ids"]==out["environment_class_ids"] and out["direct_class_ids"].get("43")==1+int(multistream_probe)+3*int(flag_probe)
         raw_vertices=struct.pack("<15f",-1,0,0,0,0,1,0,0,1,0,0,1,0,0.5,1)
         raw_indices=struct.pack("<3H",0,1,2)
         expected_geometry=dict(vertex_count=3,vertex_bytes=60,vertex_stride=20,vertex_sha256=hashlib.sha256(raw_vertices).hexdigest(),
@@ -116,12 +117,38 @@ def verify(project,private,run,module_mode=None,material_probe=False,mesh_probe=
             multistream_authored_exact=raw_exact and index_exact and channels_exact and submesh_exact,
             dual_player_sources_compiled=(module_mode=="runtime_modules"),dual_player_executed=False)
         if not out["multistream_authored_exact"] or runtime_eligible:out["status"]="INCONCLUSIVE_AUTHORED_MULTISTREAM_LAYOUT"
+    if flag_probe:
+        from tools.white_mesh_batch.d_android_mesh_bundle_contract import observe_geometry,geometry_comparison
+        from tools.white_mesh_batch.d_android_mesh_contract import serialized_descriptor
+        baseline=resolved["wm01_mesh_fixture"]
+        def read_descriptor(obj):
+            tree=obj.read_typetree(check_read=False)
+            raw=observe_geometry(tree,lambda name,off,size:get_resource_data(name,obj.assets_file,off,size))
+            return serialized_descriptor(raw,raw,[("fixture",1)],[("fixture",1)],0),tree.get("m_IsReadable") is True
+        source,readable=read_descriptor(baseline)
+        assert readable and source["channels"][4]==[0,12,0,2]
+        assert len(r["flag_rows"])==3
+        out["flag_observations"]=[]
+        for i,imp in enumerate(r["flag_rows"]):
+            assert imp["ordinal"]==i and imp["input_dimension_high"] is (i!=1) and imp["input_readable"] is (i==0)
+            assert all(type(imp[k]) is bool for k in ("editor_readable","editor_geometry_metadata_exact","staged_bytes_preserved"))
+            assert type(imp["editor_uv_dimension"]) is int and 0<=imp["editor_uv_dimension"]<=255
+            expected=__import__("copy").deepcopy(source)
+            if i!=1:expected["channels"][4][3]=18
+            actual,readable=read_descriptor(resolved[f"wm01_flag_fixture{i}"])
+            compared=geometry_comparison(expected,actual)
+            row=dict(imp,bundle_readable=readable,bundle_uv_dimension=actual["channels"][4][3],
+                geometry_vs_input=compared,geometry_vs_baseline=geometry_comparison(source,actual),
+                readability_exact=readable is (i==0))
+            out["flag_observations"].append(row)
+        out.update(flag_probe=True,flag_rows_observed=len(out["flag_observations"]),
+            hypothesis_discriminator_only=True,original_flag_encoding_verified=False,original_readability_change_authorized=False)
     out["module_mode"]=module_mode
     out["manifest_preserved"]=module_mode is not None
     return out
 def main():
-    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle","runtime_modules"));p.add_argument("--material-probe",action="store_true");p.add_argument("--mesh-probe",action="store_true");p.add_argument("--multistream-probe",action="store_true");a=p.parse_args()
-    try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe,a.mesh_probe,a.multistream_probe)
+    p=argparse.ArgumentParser();p.add_argument("project",type=Path);p.add_argument("private",type=Path);p.add_argument("run");p.add_argument("--module-mode",choices=("empty","assetbundle","runtime_modules"));p.add_argument("--material-probe",action="store_true");p.add_argument("--mesh-probe",action="store_true");p.add_argument("--multistream-probe",action="store_true");p.add_argument("--flag-probe",action="store_true");a=p.parse_args()
+    try:out=verify(a.project,a.private,a.run,a.module_mode,a.material_probe,a.mesh_probe,a.multistream_probe,a.flag_probe)
     except Exception as e:out=dict(status="INCONCLUSIVE",failure_type=type(e).__name__,source_assets_authored=True,game_runtime=False)
     (a.private/"layout-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
     print("WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT "+json.dumps(out,sort_keys=True))
