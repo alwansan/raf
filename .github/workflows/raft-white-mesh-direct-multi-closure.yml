@@ -1,4 +1,4 @@
-name: WHITE MESH deferred multi-material native payload and source keyword projection
+name: WHITE MESH exact additional shader native stage translation
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -14,7 +14,7 @@ jobs:
   direct:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 90
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
     steps:
@@ -68,7 +68,15 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs -v
+      - name: Install bounded original DXBC SPIR-V translation tools
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler spirv-tools spirv-cross glslang-tools
       - name: Checkout exact immutable ZIP2 manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,12 +88,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Authenticate and decode five additional original texture chains and classify source routes
+      - name: Translate exact additional original D3D11 stages with independent Vulkan validation
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
-          timeout 2100s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-payload
+          timeout 4200s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-programs
       - name: Publish aggregate only
         if: always()
         uses: actions/upload-artifact@v4

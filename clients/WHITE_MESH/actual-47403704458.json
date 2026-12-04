@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "run": 47403704458,
+  "job": 145288589178,
+  "head": "c25344bd6754dcaac7df02428642aa5c1c887d6f",
+  "conclusion": "success",
+  "authored_controls": 37,
+  "artifact": {
+    "id": 15879670686,
+    "bytes": 2085,
+    "digest": "sha256:b3477d505155a134ab68312e5a3aa21e30bf85836ee04244bf228b184502a8ed"
+  },
+  "evidence": "official aggregate log and artifact metadata; ZIP not independently opened",
+  "observation": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_extra_mip_chains_decoded": 5,
+    "multi_extra_native_formats": {
+      "10": 2,
+      "12": 3
+    },
+    "multi_extra_native_mips_decoded": 57,
+    "multi_extra_native_routes": {
+      "bc1_color": 2,
+      "bc3_color": 1,
+      "bc3_normal": 2
+    },
+    "multi_extra_nonconstant_mips": 48,
+    "multi_extra_nonconstant_top_mips": 5,
+    "multi_extra_saved_numeric_counts": {
+      "colors": 4,
+      "floats": 32,
+      "ints": 0
+    },
+    "multi_extra_selected_scalar_state_observed": 2,
+    "multi_extra_shader_route_census": {
+      "actual_runtime_keyword_selection_verified": false,
+      "explicit_global_local_stage_records": 0,
+      "per_pass": [
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 16,
+              "orphan_vs_saved_projection_matches": 24,
+              "paired_same_bucket_matches": 24,
+              "paired_saved_projection_matches": 24
+            },
+            {
+              "orphan_fs_saved_projection_matches": 8,
+              "orphan_vs_saved_projection_matches": 16,
+              "paired_same_bucket_matches": 16,
+              "paired_saved_projection_matches": 16
+            }
+          ],
+          "orphan_fs": 72,
+          "orphan_vs": 112,
+          "paired": 80
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 39,
+              "paired_saved_projection_matches": 39
+            },
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 26,
+              "paired_saved_projection_matches": 26
+            }
+          ],
+          "orphan_fs": 13,
+          "orphan_vs": 0,
+          "paired": 156
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 0,
+              "paired_saved_projection_matches": 0
+            },
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 0,
+              "paired_saved_projection_matches": 0
+            }
+          ],
+          "orphan_fs": 0,
+          "orphan_vs": 0,
+          "paired": 32
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 16,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 24,
+              "paired_saved_projection_matches": 24
+            },
+            {
+              "orphan_fs_saved_projection_matches": 8,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 16,
+              "paired_saved_projection_matches": 16
+            }
+          ],
+          "orphan_fs": 72,
+          "orphan_vs": 16,
+          "paired": 80
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 8,
+              "orphan_vs_saved_projection_matches": 12,
+              "paired_same_bucket_matches": 12,
+              "paired_saved_projection_matches": 12
+            },
+            {
+              "orphan_fs_saved_projection_matches": 4,
+              "orphan_vs_saved_projection_matches": 8,
+              "paired_same_bucket_matches": 8,
+              "paired_saved_projection_matches": 8
+            }
+          ],
+          "orphan_fs": 36,
+          "orphan_vs": 56,
+          "paired": 40
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 30,
+              "paired_saved_projection_matches": 30
+            },
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 20,
+              "paired_saved_projection_matches": 20
+            }
+          ],
+          "orphan_fs": 10,
+          "orphan_vs": 0,
+          "paired": 120
+        },
+        {
+          "materials": [
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 0,
+              "paired_saved_projection_matches": 0
+            },
+            {
+              "orphan_fs_saved_projection_matches": 0,
+              "orphan_vs_saved_projection_matches": 0,
+              "paired_same_bucket_matches": 0,
+              "paired_saved_projection_matches": 0
+            }
+          ],
+          "orphan_fs": 0,
+          "orphan_vs": 0,
+          "paired": 16
+        }
+      ],
+      "saved_keyword_counts": [
+        2,
+        1
+      ],
+      "saved_keyword_projection_legacy_only": true,
+      "saved_keywords_outside_source_table": [
+        0,
+        0
+      ],
+      "source_keyword_flag_population": {
+        "0": 27,
+        "1": 10
+      },
+      "source_keyword_table_count": 37
+    },
+    "multi_extra_texture_bytes_read": 9786816,
+    "multi_extra_texture_overlap_with_full_cohort": 0,
+    "multi_instances_observed": 1,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_texture_largest_provider": 1779131136,
+    "multi_texture_payload_acquired": true,
+    "multi_texture_provider_bytes_authenticated": 2324867472,
+    "multi_texture_provider_bytes_planned": 2324867472,
+    "multi_texture_providers_completed": 2,
+    "multi_texture_providers_planned": 2,
+    "multi_texture_providers_rehashed": true,
+    "multi_texture_providers_sequential": true,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "same_export_identity_verified": false,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_WM01_DEFERRED_MULTI_MATERIAL_TEXTURE_CHAINS_AND_ROUTE_CENSUS",
+    "topology_matching_groups": 1
+  }
+}
