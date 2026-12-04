@@ -1,0 +1,115 @@
+name: QA authored app-private ADB transport API30
+on:
+  push:
+    branches: [qa/android-emulator]
+    paths: ['.github/workflows/raft-qa-private-transport.yml', 'qa/adb_private_transport_probe.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-qa-private-transport
+  cancel-in-progress: false
+jobs:
+  transport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qa/adb_private_transport_probe.py
+            /qa/sdkmanager_retry.sh
+      - name: Verify source-free transport controls
+        run: python3 qa/adb_private_transport_probe.py --self-test
+      - name: Compare binary transfer into debuggable fixture on Android 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(uname -m)" = x86_64
+          mkdir -p evidence
+          tmp=$(mktemp -d)
+          phase=setup
+          cleanup() {
+            rc=$?
+            if [[ -n "${emu_pid:-}" ]]; then
+              timeout 10 adb uninstall org.raft.qa.transport >/dev/null 2>&1 || true
+              kill "$emu_pid" 2>/dev/null || true
+              wait "$emu_pid" 2>/dev/null || true
+            fi
+            rm -rf "$tmp"
+            printf 'QA_TRANSPORT_EXIT phase=%s rc=%s\n' "$phase" "$rc"
+          }
+          trap cleanup EXIT
+          root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
+          export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
+          export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
+          phase=sdk
+          image='system-images;android-30;google_apis;x86_64'
+          bash qa/sdkmanager_retry.sh "$tmp/sdk" "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator >"$tmp/sdk.log" 2>&1
+          qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+          test -x "$qemu"
+          if ldd "$qemu" | grep -Fq 'libpulse.so.0 => not found'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libpulse0
+          fi
+          phase=kvm
+          test -c /dev/kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          emulator -accel-check >"$tmp/kvm.log" 2>&1
+          emulator -help-gpu >"$tmp/gpu.log" 2>&1
+          grep -iw lavapipe "$tmp/gpu.log" >/dev/null
+          phase=fixture
+          bt="$root/build-tools/35.0.0"
+          cat > "$tmp/AndroidManifest.xml" <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.raft.qa.transport">
+            <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="30"/>
+            <application android:debuggable="true" android:hasCode="false" android:label="Authored QA transport"/>
+          </manifest>
+          EOF
+          "$bt/aapt2" link -o "$tmp/unsigned.apk" -I "$root/platforms/android-35/android.jar" --manifest "$tmp/AndroidManifest.xml"
+          "$bt/zipalign" -f 4 "$tmp/unsigned.apk" "$tmp/aligned.apk"
+          keytool -genkeypair -keystore "$tmp/fixture.jks" -storepass android -keypass android -alias fixture -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Ephemeral QA Fixture' >/dev/null 2>&1
+          "$bt/apksigner" sign --ks "$tmp/fixture.jks" --ks-pass pass:android --out "$tmp/fixture.apk" "$tmp/aligned.apk"
+          "$bt/apksigner" verify "$tmp/fixture.apk" >/dev/null
+          phase=avd
+          export ANDROID_USER_HOME="$tmp/.android" ANDROID_SDK_HOME="$tmp"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME" ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd -n qa-transport -k "$image" -p "$ANDROID_AVD_HOME/qa-transport.avd" --force >"$tmp/avd.log" 2>&1
+          phase=boot
+          emulator -avd qa-transport -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu lavapipe -accel on >"$tmp/emulator.log" 2>&1 &
+          emu_pid=$!
+          export ANDROID_SERIAL=emulator-5554
+          deadline=$((SECONDS+420))
+          until [[ "$(timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; do
+            kill -0 "$emu_pid"
+            (( SECONDS < deadline )) || exit 2
+            sleep 2
+          done
+          [[ "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" == x86_64 ]]
+          [[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == 30 ]]
+          echo QA_GUEST_API30_X86_64=true
+          adb version
+          phase=install
+          timeout 120 adb install "$tmp/fixture.apk" >"$tmp/install.log" 2>&1
+          grep -Fx Success "$tmp/install.log" >/dev/null
+          timeout 10 adb shell run-as org.raft.qa.transport id >"$tmp/run-as.log" 2>&1
+          echo QA_FIXTURE_RUN_AS_ADMITTED=true
+          phase=transport
+          python3 qa/adb_private_transport_probe.py --out evidence/transport-safe.json
+          phase=complete
+      - name: Publish aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-authored-private-transport
+          path: evidence/transport-safe.json
+          if-no-files-found: warn
+          retention-days: 7
