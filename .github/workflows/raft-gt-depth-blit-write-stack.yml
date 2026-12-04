@@ -1,0 +1,254 @@
+name: GT G4 Depth Copy original Blit write stack origins (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-depth-blit-write-stack.yml
+permissions:
+  contents: read
+jobs:
+  depth-blit-write-stack:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout bounded authored scanner and prior actual evidence
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_depth_blit_write_stack/Program.cs
+            /tools/gt_depth_blit_write_stack/DepthBlitWriteStack.csproj
+            /tools/gt_depth_blit_field/Program.cs
+            /clients/GT/sessions/20261202-depth-copy-evidence/blit-field-actual-47286131600.json
+      - name: Require retained exact source admission and authored pins
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object tools/gt_depth_blit_write_stack/Program.cs)" = 7be794c8341b574ce4429a4577356533e25706fe
+          test "$(git hash-object tools/gt_depth_blit_write_stack/DepthBlitWriteStack.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object tools/gt_depth_blit_field/Program.cs)" = 28c9f005478bf67f75036ebd4723f7c5685075d0
+          test "$(git hash-object clients/GT/sessions/20261202-depth-copy-evidence/blit-field-actual-47286131600.json)" = 28e9413bf0b4f5f8b9d28f909b5736175ab03de2
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('clients/GT/sessions/20261202-depth-copy-evidence/blit-field-actual-47286131600.json').read_text())
+          assert r['actual_run']==47286131600 and r['conclusions']['actual']=='success'
+          assert r['independent_verifier_passed'] is True and r['private_cleanup_success'] is True
+          o=r['observed']
+          assert [o[k] for k in ('exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds')]==[2,1,1,1]
+          assert [o[k] for k in ('distinct_candidate_material_fields','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_argument_calls')]==[1,4,2,2,3]
+          assert o['read_argument_call_classes']==[0,1,0,0,0,0,2,0]
+          assert o['read_argument_dispatch_shapes']==[0,0,1,0,2,0,0]
+          assert o['read_declared_parameter_shapes']==[0,3,0,0,0,0,0,0]
+          assert o['object_call_classes']==[1,0,2,0,0,0,0,0,0,0,0]
+          assert o['object_parameter_call_classes']==[0,0,0,0,1,0,0,0,0,0,0]
+          assert o['read_receiver_calls']==1 and o['read_stop_buckets'][4]==1
+          assert o['read_receiver_signature_classes']==[0,0,0,1,0,0,0,0,0,0]
+          assert o['read_unsupported_opcode_classes']==[1,0,0,0,0,0,0,0,0,0,0]
+          assert o['read_receiver_seed_classes']==o['read_unsupported_seed_classes']==[0,1]
+          assert o['count_branch_kinds']==[0,0,1,0]
+          assert o['count_branch_constant_buckets']==[0,0,0,0,1,0,0,0,0,0,0,0]
+          assert o['distinct_region_branches']==o['complete_structural_regions']==2
+          assert o['overlapping_count_and_stop_branch_sites']==0
+          assert o['branch_region_draw_call_counts']==[0,0,0,0,1,0]
+          assert o['count_branch_relation_classes']==[0,0,0,1,0,0,0,0,0,0]
+          assert o['blit_signature_shapes']==[0,0,0,1,0]
+          assert o['blit_pass_literal_buckets']==[0,1,0,0,0,0,0,0,0,0,0,0]
+          assert o['blit_material_producer_kinds']==[0,0,0,0,0,1,0]
+          assert o['distinct_region_blit_sites']==1
+          assert o['blit_field_identity_kinds']==[0,0,0,1]
+          assert o['blit_field_reference_kinds']==[0,1,0]
+          assert o['draw_field_static_kinds']==[0,1]
+          assert [o[k] for k in ('distinct_exact_draw_fields','exact_draw_field_load_sites','exact_draw_field_write_sites','exact_draw_field_address_sites','unresolved_material_field_reference_sites')]==[1,1,1,0,0]
+          assert o['draw_field_write_producer_kinds']==[1,0,0,0,0,0,0,0,0,0]
+          assert o['draw_field_write_method_kinds']==[0,0,1]
+          assert o['actual_runtime_binding_verified'] is False
+          PY
+          echo 'GT_DEPTH_BLIT_WRITE_STACK_PINS=4'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile and test retained controls plus seven reverse stack controls
+        run: |
+          set -euo pipefail
+          timeout 240s dotnet publish tools/gt_depth_blit_write_stack/DepthBlitWriteStack.csproj -c Release --self-contained false -o "$RUNNER_TEMP/depth-blit-write-stack-tool" > "$RUNNER_TEMP/depth-blit-write-stack-build.log" 2>&1 || {
+            if grep -qE 'error CS0136:' "$RUNNER_TEMP/depth-blit-write-stack-build.log"; then
+              echo 'GT_DEPTH_BLIT_WRITE_STACK_COMPILE_CS0136'
+            else
+              echo 'GT_DEPTH_BLIT_WRITE_STACK_COMPILE_OTHER_OR_UNCLASSIFIED'
+            fi
+            # Only the authored scanner exists at this stage. Emit bounded
+            # compiler error codes and authored source positions, never private logs.
+            python3 - "$RUNNER_TEMP/depth-blit-write-stack-build.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          raw=Path(sys.argv[1]).read_text(errors='replace')
+          rows=sorted(set(re.findall(r'Program\.cs\((\d+),(\d+)\): error (CS\d{4})\b',raw)))
+          for line,col,code in rows[:16]:
+              print(f'GT_DEPTH_BLIT_WRITE_STACK_COMPILER_DIAGNOSTIC {code} {line}:{col}')
+          if not rows:
+              print('GT_DEPTH_BLIT_WRITE_STACK_COMPILER_NO_AUTHORED_POSITION')
+          PY
+            echo 'GT_DEPTH_BLIT_WRITE_STACK_COMPILE_INCONCLUSIVE'
+            exit 2
+          }
+          dotnet "$RUNNER_TEMP/depth-blit-write-stack-tool/DepthBlitWriteStack.dll" --selftest
+      - name: Obtain only previously authenticated original managed assembly
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-depth-blit-write-stack-zip2
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/Managed/Assembly-CSharp.dll
+      - name: Census bounded structural stack origins for exact draw field write
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-depth-blit-write-stack-zip2 rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-depth-blit-write-stack-zip2 hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          p=gt-depth-blit-write-stack-zip2/Raft/Raft_Data/Managed/Assembly-CSharp.dll
+          test "$(stat -c '%s' "$p")" = 3211776
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+          mkdir "$RUNNER_TEMP/depth-blit-write-stack-safe"
+          timeout 120s dotnet "$RUNNER_TEMP/depth-blit-write-stack-tool/DepthBlitWriteStack.dll" "$p" "$RUNNER_TEMP/depth-blit-write-stack-safe/result.json"
+          test "$(sha256sum "$p" | cut -d ' ' -f 1)" = 0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e
+      - name: Verify strict fixed aggregate schema and partition totals
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ['RUNNER_TEMP'])/'depth-blit-write-stack-safe/result.json').read_text())
+          arrays={'seed_stop_buckets':6,'read_stop_buckets':6,'constructor_pass_buckets':9,'read_pass_buckets':9,'read_argument_call_classes':8,'additional_field_write_predecessor_classes':6,'one_hop_stop_buckets':6,'one_hop_pass_buckets':9,'one_hop_argument_classes':8,'read_argument_dispatch_shapes':7,'read_declared_parameter_shapes':8,'read_method_generic_argument_shapes':10,'object_call_classes':11,'object_parameter_stop_buckets':6,'object_parameter_call_classes':11,'read_receiver_signature_classes':10,'read_receiver_seed_classes':2,'read_unsupported_opcode_classes':11,'read_unsupported_seed_classes':2,'count_branch_kinds':4,'count_branch_constant_buckets':12,'branch_region_instruction_counts':3,'branch_region_draw_call_counts':6,'branch_region_candidate_return_calls':3,'branch_region_candidate_field_reads':3,'count_branch_relation_classes':10,'branch_kind_draw_call_counts':18,'blit_signature_shapes':5,'blit_pass_argument_kinds':4,'blit_pass_literal_buckets':12,'blit_material_producer_kinds':7,'blit_material_local_kinds':5,'blit_material_reaching_store_producer_kinds':7,'blit_field_identity_kinds':4,'blit_field_reference_kinds':3,'draw_field_static_kinds':2,'draw_field_write_producer_kinds':10,'draw_field_constructor_shader_kinds':8,'draw_field_write_method_kinds':3,'draw_field_write_reference_kinds':3,'draw_write_stack_origin_kinds':3,'draw_write_stack_stop_kinds':6,'draw_write_stack_producer_kinds':13,'draw_write_local_definition_kinds':3,'draw_write_local_store_origin_producers':13,'draw_write_receiver_origin_kinds':4,'draw_write_receiver_stop_kinds':6,'draw_write_receiver_producer_kinds':13}
+          counts={'exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds','constructor_material_field_store_sites','distinct_candidate_material_fields','constructor_local_store_sites','constructor_receiver_calls','constructor_argument_calls','constructor_return_sites','candidate_return_methods','constructor_blit_observations','constructor_setpass_observations','constructor_unsupported_escapes','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_blit_observations','read_setpass_observations','read_receiver_calls','read_argument_calls','read_unsupported_escapes','one_hop_exact_parameter_targets','one_hop_parameter_load_sites','one_hop_blit_observations','one_hop_setpass_observations','one_hop_receiver_calls','one_hop_argument_calls','one_hop_return_sites','one_hop_field_store_sites','read_marked_argument_observations','object_direct_parameter_targets','object_parameter_load_sites','object_parameter_argument_calls','object_parameter_receiver_calls','object_parameter_unsupported_escapes','distinct_count_branch_sites','distinct_stop_branch_sites','same_seed_count_and_stop_branch_observations','overlapping_count_and_stop_branch_sites','distinct_region_branches','complete_structural_regions','distinct_region_blit_sites','distinct_exact_draw_fields','exact_draw_field_load_sites','exact_draw_field_write_sites','exact_draw_field_address_sites','unresolved_material_field_reference_sites','draw_write_stack_origin_observations','draw_write_receiver_origin_observations'}
+          false={'all_writes_and_return_paths_proven','heap_identity_verified','actual_runtime_binding_verified','subshader_selection_verified','production_integration','unity','device','XAPK','object_lifetime_verified','unsupported_propagation_extended','branch_feasibility_verified','branch_material_identity_verified','draw_argument_heap_identity_verified','draw_field_reaching_write_verified','reverse_stack_complete_clr_verification'}
+          assert set(r)=={'status','static_block_suffix_only','observations_may_overlap','generic_substitution_is_candidate_only','object_parameter_static_suffix_only','structural_reachability_only','structural_local_definitions_only','field_write_census_only','reverse_stack_structural_only'}|set(arrays)|counts|false
+          assert r['status']=='PASS_DEPTH_BLIT_WRITE_STACK_ORIGINS' and r['static_block_suffix_only'] is True and r['observations_may_overlap'] is True
+          assert all(r[k] is False for k in false)
+          assert all(type(r[k]) is int and 0<=r[k]<=5000000 for k in counts)
+          for k,n in arrays.items():
+              assert len(r[k])==n and all(type(x) is int and 0<=x<=5000000 for x in r[k])
+          assert [r[k] for k in ('exact_find_seed_sites','distinct_shader_field_seeds','constructor_seeds','dup_seeds')]==[2,1,1,1]
+          assert sum(r['seed_stop_buckets'])==1
+          assert r['distinct_candidate_material_fields']<=r['constructor_material_field_store_sites']<=r['all_declared_material_field_store_sites']
+          assert r['candidate_return_methods']<=r['constructor_return_sites']
+          assert sum(r['read_stop_buckets'])==r['declared_material_field_load_sites']+r['direct_candidate_return_calls']
+          assert sum(r['constructor_pass_buckets'])==r['constructor_blit_observations']+r['constructor_setpass_observations']
+          assert sum(r['read_pass_buckets'])==r['read_blit_observations']+r['read_setpass_observations']
+          assert [r[k] for k in ('distinct_candidate_material_fields','declared_material_field_load_sites','all_declared_material_field_store_sites','direct_candidate_return_calls','read_argument_calls')]==[1,4,2,2,3]
+          assert r['read_argument_call_classes']==[0,1,0,0,0,0,2,0]
+          assert r['generic_substitution_is_candidate_only'] is True
+          assert sum(r['read_argument_dispatch_shapes'])==r['read_argument_calls']
+          assert r['read_argument_calls']<=r['read_marked_argument_observations']<=32*r['read_argument_calls']
+          assert sum(r['read_declared_parameter_shapes'])==sum(r['read_method_generic_argument_shapes'])==r['read_marked_argument_observations']
+          assert sum(r['read_method_generic_argument_shapes'][1:])==r['read_declared_parameter_shapes'][3]
+          assert r['read_argument_dispatch_shapes']==[0,0,1,0,2,0,0]
+          assert r['read_declared_parameter_shapes']==[0,3,0,0,0,0,0,0]
+          assert r['object_parameter_static_suffix_only'] is True
+          assert sum(r['object_call_classes'])==r['read_argument_calls']
+          assert r['object_call_classes'][10]==0
+          assert r['object_direct_parameter_targets']<=r['object_call_classes'][0]
+          assert sum(r['object_parameter_stop_buckets'])==r['object_parameter_load_sites']
+          assert sum(r['object_parameter_call_classes'])==r['object_parameter_argument_calls']
+          assert r['object_call_classes']==[1,0,2,0,0,0,0,0,0,0,0]
+          assert r['object_parameter_call_classes']==[0,0,0,0,1,0,0,0,0,0,0]
+          assert r['read_receiver_calls']==1 and r['read_stop_buckets'][4]==1
+          assert sum(r['read_receiver_signature_classes'])==sum(r['read_receiver_seed_classes'])==1
+          assert sum(r['read_unsupported_opcode_classes'])==sum(r['read_unsupported_seed_classes'])==1
+          assert r['read_receiver_signature_classes']==[0,0,0,1,0,0,0,0,0,0]
+          assert r['read_unsupported_opcode_classes']==[1,0,0,0,0,0,0,0,0,0,0]
+          assert r['read_receiver_seed_classes']==r['read_unsupported_seed_classes']==[0,1]
+          assert r['structural_reachability_only'] is True
+          assert sum(r['count_branch_kinds'])==1
+          assert sum(r['count_branch_constant_buckets'])==sum(r['count_branch_kinds'][1:])
+          assert r['count_branch_constant_buckets'][11]==r['count_branch_kinds'][1]
+          assert r['distinct_count_branch_sites']<=sum(r['count_branch_kinds'][1:])
+          assert r['distinct_stop_branch_sites']==1
+          assert r['same_seed_count_and_stop_branch_observations']<=r['distinct_count_branch_sites']
+          assert r['same_seed_count_and_stop_branch_observations']<=r['overlapping_count_and_stop_branch_sites']
+          assert r['overlapping_count_and_stop_branch_sites']<=min(r['distinct_count_branch_sites'],r['distinct_stop_branch_sites'])
+          assert r['distinct_region_branches']==r['distinct_count_branch_sites']+r['distinct_stop_branch_sites']-r['overlapping_count_and_stop_branch_sites']
+          assert r['complete_structural_regions']<=r['distinct_region_branches']<=2
+          assert sum(r['branch_region_instruction_counts'])<=8192*r['complete_structural_regions']
+          for k,n in enumerate(r['branch_region_instruction_counts']):
+              assert sum(r['branch_region_draw_call_counts'][2*k:2*k+2])<=n
+              assert r['branch_region_candidate_return_calls'][k]<=n and r['branch_region_candidate_field_reads'][k]<=n
+          assert r['count_branch_kinds']==[0,0,1,0]
+          assert r['count_branch_constant_buckets']==[0,0,0,0,1,0,0,0,0,0,0,0]
+          assert r['distinct_region_branches']==r['complete_structural_regions']==2
+          assert r['overlapping_count_and_stop_branch_sites']==0
+          assert r['branch_region_draw_call_counts']==[0,0,0,0,1,0]
+          assert r['structural_local_definitions_only'] is True
+          assert sum(r['count_branch_relation_classes'])==1
+          assert sum(r['branch_kind_draw_call_counts'])==sum(r['branch_region_draw_call_counts'])
+          assert all(sum(r['branch_kind_draw_call_counts'][i::6])==n for i,n in enumerate(r['branch_region_draw_call_counts']))
+          n=r['distinct_region_blit_sites']
+          assert n==1
+          for k in ('blit_signature_shapes','blit_pass_argument_kinds','blit_material_producer_kinds','blit_material_local_kinds'):
+              assert sum(r[k])==n
+          assert sum(r['blit_pass_literal_buckets'])==r['blit_pass_argument_kinds'][1]
+          assert sum(r['blit_material_local_kinds'][1:])==r['blit_material_producer_kinds'][4]
+          assert r['count_branch_relation_classes']==[0,0,0,1,0,0,0,0,0,0]
+          assert r['blit_signature_shapes']==[0,0,0,1,0]
+          assert r['blit_pass_literal_buckets']==[0,1,0,0,0,0,0,0,0,0,0,0]
+          assert r['blit_material_producer_kinds']==[0,0,0,0,0,1,0]
+          assert r['distinct_region_blit_sites']==1
+          assert r['field_write_census_only'] is True
+          assert sum(r['blit_field_identity_kinds'])==sum(r['blit_field_reference_kinds'])==n
+          assert sum(r['blit_field_identity_kinds'][2:])==sum(r['blit_field_reference_kinds'][1:])
+          assert sum(r['draw_field_static_kinds'])==r['distinct_exact_draw_fields']<=sum(r['blit_field_identity_kinds'][2:])
+          assert r['exact_draw_field_load_sites']>=r['distinct_exact_draw_fields']
+          assert sum(r['draw_field_write_producer_kinds'])==sum(r['draw_field_write_method_kinds'])==sum(r['draw_field_write_reference_kinds'])==r['exact_draw_field_write_sites']
+          assert r['draw_field_write_reference_kinds'][0]==0
+          assert sum(r['draw_field_constructor_shader_kinds'])==r['draw_field_write_producer_kinds'][1]
+          if r['distinct_exact_draw_fields']==0:
+              assert all(r[k]==0 for k in ('exact_draw_field_load_sites','exact_draw_field_write_sites','exact_draw_field_address_sites','unresolved_material_field_reference_sites'))
+          assert r['blit_field_identity_kinds']==[0,0,0,1]
+          assert r['blit_field_reference_kinds']==[0,1,0]
+          assert r['draw_field_static_kinds']==[0,1]
+          assert [r[k] for k in ('distinct_exact_draw_fields','exact_draw_field_load_sites','exact_draw_field_write_sites','exact_draw_field_address_sites','unresolved_material_field_reference_sites')]==[1,1,1,0,0]
+          assert r['draw_field_write_producer_kinds']==[1,0,0,0,0,0,0,0,0,0]
+          assert r['draw_field_write_method_kinds']==[0,0,1]
+          assert r['reverse_stack_structural_only'] is True
+          assert sum(r['draw_write_stack_origin_kinds'])==sum(r['draw_write_receiver_origin_kinds'])==r['exact_draw_field_write_sites']
+          assert sum(r['draw_write_stack_producer_kinds'])==r['draw_write_stack_origin_observations']
+          assert sum(r['draw_write_receiver_producer_kinds'])==r['draw_write_receiver_origin_observations']
+          assert sum(r['draw_write_local_definition_kinds'])==r['draw_write_stack_producer_kinds'][5]
+          assert r['draw_write_receiver_origin_kinds'][3]==0
+          if r['draw_write_stack_origin_kinds'][2]:
+              assert sum(r['draw_write_stack_stop_kinds'])==0 and r['draw_write_stack_origin_observations']>0
+          if r['draw_write_receiver_origin_kinds'][2]:
+              assert sum(r['draw_write_receiver_stop_kinds'])==0 and r['draw_write_receiver_origin_observations']>0
+          assert sum(r['additional_field_write_predecessor_classes'])==1
+          assert r['one_hop_exact_parameter_targets']<=r['read_argument_call_classes'][0]
+          assert sum(r['one_hop_stop_buckets'])==r['one_hop_parameter_load_sites']
+          assert sum(r['one_hop_pass_buckets'])==r['one_hop_blit_observations']+r['one_hop_setpass_observations']
+          assert sum(r['one_hop_argument_classes'])==r['one_hop_argument_calls']
+          print('GT_DEPTH_BLIT_WRITE_STACK_PARTITIONS_AND_SOURCE_REHASH_PASS')
+          PY
+      - name: Scrub original assembly and temporary tools
+        if: always()
+        run: |
+          rm -rf -- gt-depth-blit-write-stack-zip2 "$RUNNER_TEMP/depth-blit-write-stack-tool"
+          rm -f -- "$RUNNER_TEMP/depth-blit-write-stack-build.log"
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-depth-blit-write-stack-aggregate
+          path: ${{ runner.temp }}/depth-blit-write-stack-safe/result.json
+          retention-days: 14
+          if-no-files-found: error
