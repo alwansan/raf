@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Official job and artifact metadata reconciliation; ZIP unopened; independent authored ASCII JavaScript retry policy fixtures",
+  "checks": {
+    "gt_failed": true,
+    "gt_retry": true,
+    "gt_source_skipped": true,
+    "gt_no_actual": true,
+    "gt_cleanup": true,
+    "wm_failed": true,
+    "wm_source_skipped": true,
+    "wm_feed": true,
+    "wm_fallback": true,
+    "wm_build": true,
+    "wm_receipt": true,
+    "wm_no_actual": true
+  },
+  "gt": {
+    "run": 47358217752,
+    "job": 145128362396,
+    "head": "824ac45d99273ae6af444b745edbb6d949c1d6cd",
+    "retry_eligible_marker": true,
+    "nu1301_lines": 34,
+    "http502_lines": 17,
+    "source_acquired": false,
+    "translation_attempted": false,
+    "artifact_count": 0
+  },
+  "wm": {
+    "run": 47354694396,
+    "job": 145115982008,
+    "head": "ee883937e0b1399dd62a2c66ecf1eb161323a361",
+    "artifact": {
+      "id": 15853321572,
+      "bytes": 655,
+      "digest": "sha256:07d3ae7e4ef8e8a8dab9f8ca3b676430d876c44940a1ddb7ccfd4bac83d5fdee"
+    },
+    "producer_blob": "f398858328eead601f327e03df5f10044fe84a61",
+    "nu1301_lines": 52,
+    "http502_lines": 22,
+    "pinned_cpp2il": "2022.1.0-development.1374",
+    "fallback_observed": "2022.1.0-pre-release.13",
+    "fallback_admitted": false,
+    "source_acquired": false,
+    "original_raster_executed": false
+  },
+  "checker": {
+    "path": "qa/check_public_restore_retry_boundaries.mjs",
+    "commit": "160b8d57c8b091ced40f05f294c6f1eb48be5832",
+    "git_blob": "3005c88ee243b0abeaee1e1ae35c48bc7c7acaa0",
+    "reference_blob": "2802d6cc9a2c215fc3246dd5d38c162610795d1c",
+    "authored_fixture_count": 17,
+    "passed": 17,
+    "broad_retry_boundaries": [
+      "split_project",
+      "unbalanced",
+      "version_fallback",
+      "uncoded_build_error",
+      "extra_index_text",
+      "extra_gateway_text"
+    ],
+    "actual_restore": false,
+    "production_classifier_modified": false
+  },
+  "decision": "Stop identical heavy replay after repeated 502; no alternate feed or package version. Verify exact package resolution before source. A retry-only classifier is not an admission gate; proposed stricter diagnostic requires validation against full real log grammar before use. Source-only independent work may proceed without claiming same-export identity.",
+  "limits": {
+    "original_translation": false,
+    "original_raster": false,
+    "production": false,
+    "game_runtime": false,
+    "physical_phone": false,
+    "XAPK": false
+  }
+}
