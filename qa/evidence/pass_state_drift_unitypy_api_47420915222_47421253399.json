@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_PASS_STATE_DRIFT_AND_PINNED_UNITYPY_API_AUDIT",
+  "scope": "qa/android-emulator; read-only official run and source verification, independently executed authored JS stream-layout models; no new lab GPU execution",
+  "sources": [
+    {
+      "run": 47421253399,
+      "job": 145350059754,
+      "head": "176bfb289bd303df176c7456a816fbd187bf38c1",
+      "conclusion": "failure",
+      "tests": 68,
+      "artifact": null,
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_status": true,
+        "authored_tests": true
+      }
+    },
+    {
+      "run": 47420915222,
+      "job": 145348897756,
+      "head": "b7e4bf19b116a9d741a755f5d0fdded244eaff11",
+      "conclusion": "success",
+      "tests": 67,
+      "artifact": {
+        "id": 15886896567,
+        "digest": "sha256:92aa62332b5238f73f848b4a0982a4c4e466a0bef3e1633106bd27ada5469ffa",
+        "size": 2544
+      },
+      "checks": {
+        "conclusion": true,
+        "exact_commit_checkout": true,
+        "artifact_status": true,
+        "authored_tests": true
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "repo": "alwansan/raf",
+      "ref": "176bfb289bd303df176c7456a816fbd187bf38c1",
+      "path": "tools/gt_full_b46_native_arrays/original_array_expanded_inputs.py",
+      "blob": "46f8a2c4c785cd4c11b8e30faf9037481b25dc7c"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "176bfb289bd303df176c7456a816fbd187bf38c1",
+      "path": ".github/workflows/raft-gt-original-array-expanded-inputs.yml",
+      "blob": "c493cfb48614b9597cec40b6e950c9b3454d77a7"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "b7e4bf19b116a9d741a755f5d0fdded244eaff11",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_state_diff.py",
+      "blob": "ca728c6d2f9043466dbb535d7e2b93051ec6d1c6"
+    },
+    {
+      "repo": "alwansan/raf",
+      "ref": "b7e4bf19b116a9d741a755f5d0fdded244eaff11",
+      "path": "scripts/w1_depth_shaderlab.py",
+      "blob": "10a6efbeea001607934973974182a3fe29a78429"
+    },
+    {
+      "repo": "K0lb3/UnityPy",
+      "ref": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+      "path": "UnityPy/helpers/MeshHelper.py",
+      "blob": "4f55c45ac11a0bde381d9c14aedc97d3fc3c19da"
+    },
+    {
+      "repo": "K0lb3/UnityPy",
+      "ref": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+      "path": "UnityPy/enums/VertexFormat.py",
+      "blob": "ea3350a1a44b849f4da180b59cd672a29977a3fa"
+    },
+    {
+      "repo": "K0lb3/UnityPy",
+      "ref": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+      "path": "UnityPy/__init__.py",
+      "blob": "d578d59f7a0365d0819082747d75b19ecce6b830"
+    }
+  ],
+  "gt": {
+    "status": "FAILED_BEFORE_ORIGINAL_ACQUISITION",
+    "authored_controls_run": 68,
+    "errors": 1,
+    "artifact": null,
+    "dependency": "UnityPy==1.23.0",
+    "upstream_release_commit": "7b887a07afacf0a6cb910603df0bab3e890f3932",
+    "wrong_import": "from UnityPy.helpers.MeshHelper import MeshHelper",
+    "correct_class_in_release_source": "MeshHandler",
+    "candidate_fix": "Use MeshHandler from the same module; retain exact version, get_streams comparison, fail-closed checks and preflight. Re-run official controls before source acquisition.",
+    "local_package_execution": false,
+    "local_dependency_unavailable": true,
+    "authored_models": {
+      "method": "Independent JS models of exact pinned upstream get_streams and producer strict layout. Widths derived from upstream enum and struct type table, tested contiguous layouts for 12 formats, dimensions1-4, 1-4 streams, vertex counts1-17 and exact or final aligned extent. Not imported package execution.",
+      "positive": 5636,
+      "positive_matches": 5636,
+      "invalids": [
+        {
+          "kind": "offset_gap",
+          "rejected": true
+        },
+        {
+          "kind": "missing_stream",
+          "rejected": true
+        },
+        {
+          "kind": "overlap",
+          "rejected": true
+        },
+        {
+          "kind": "bad_extent",
+          "rejected": true
+        },
+        {
+          "kind": "high_dimension_flag",
+          "rejected": true
+        }
+      ],
+      "widths": [
+        4,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        4,
+        4
+      ]
+    },
+    "scope": "No new original mesh admission or draw. Actual pinned package ImportError and exact release code independently identify class mismatch. Local pip download unavailable; only source and model verified, not producer retry."
+  },
+  "wm": {
+    "status": "OBSERVED_SERIALIZED_LAYOUT_DRIFT",
+    "root_totals": {
+      "fogColor": 2,
+      "gpuProgramID": 7
+    },
+    "leaf_totals": {
+      "fogColor.name:name_activity_changed": 2,
+      "gpuProgramID:numeric_value_changed": 7
+    },
+    "per_pass": [
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "fogColor.name:name_activity_changed": 1,
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "fogColor": 1,
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [
+            "Color"
+          ],
+          "comparable": true,
+          "exact": false
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "fogColor.name:name_activity_changed": 1,
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "fogColor": 1,
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [
+            "Color"
+          ],
+          "comparable": true,
+          "exact": false
+        }
+      },
+      {
+        "different_leaf_categories": {
+          "gpuProgramID:numeric_value_changed": 1
+        },
+        "different_root_fields": {
+          "gpuProgramID": 1
+        },
+        "pass_type_exact": true,
+        "shaderlab_directives": {
+          "changed_directive_groups": [],
+          "comparable": true,
+          "exact": true
+        }
+      }
+    ],
+    "property_exact": 27,
+    "lod_exact": 7,
+    "directive_exact": 5,
+    "non_lod_state_exact": 0,
+    "scope": "All seven pass type fields exact. All seven differ in gpuProgramID numeric values with authored diagnostic programs; cannot assume original GPU program association preserved, nor assert that ignoring IDs is authorized. Only additional observed leaf difference is fogColor.name activity classification at zero-based passes1 and5; exact values and direction not disclosed. Five passes render identical reconstructed state directives; two differ in Color. Exact runtime state parity remains false. Next private literal/property-driven Fog Color A/B serialization/readback and original program identity join, without relaxing raw comparator or guessing original identifiers."
+  },
+  "checks": {
+    "gt_failure": true,
+    "gt_exact_dependency": true,
+    "gt_width_table": true,
+    "gt_alignment_contract": true,
+    "gt_authored_positive": true,
+    "gt_authored_negative": true,
+    "wm_prior_layout": true,
+    "wm_root_leaf_census": true,
+    "wm_directives": true,
+    "wm_fog_boundary": true,
+    "wm_strict_gate": true
+  },
+  "checks_passed": 19,
+  "checks_total": 19,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
