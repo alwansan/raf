@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_ARRAY_DRAW_INPUT_CENSUS",
+  "prior_actual_run": 47410892914,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/bc3-context-readback-actual-47410892914.json",
+  "source_blob": "f34bf0ed9ba4bb9cf7f01ae87e55856b5fd78e8d",
+  "workflow_blob": "7f4f964ffbb10e5bbd011b3586f1b6a8ff1cb2cd",
+  "scope": "Authenticate exact 82 serialized owners; rejoin 24 source materials and 28 array edges on five source Shader48s, census all saved property schemas and texture pointer types/UV, saved valid/legacy/invalid keyword sets, per-pass exact paired/orphan sets and compatible extensions without guessing engine keyword state. Enumerate renderer material slots, MeshFilter/GameObject or SkinnedMeshRenderer direct PPtr, typed Mesh and exact material/submesh cardinality joins; report safe aggregate counts only. Source-only, no export, translation replay, Unity, renderer draw, production or device. Five new source-free controls.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
