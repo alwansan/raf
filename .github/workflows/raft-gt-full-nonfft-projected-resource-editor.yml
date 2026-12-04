@@ -1,0 +1,695 @@
+name: GT G4 full-export seven nonFFT original Resources editor ABA (NO PLAYER)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-full-nonfft-projected-resource-editor.yml
+permissions:
+  contents: read
+concurrency:
+  group: gt-original-zip2-real-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  projected-resource-editor:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 120
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            config
+            android-port/Experiments/ExportLineage
+            tests
+            tools
+            clients/GT/sessions/20261203-compute-typed-census
+            clients/GT/sessions/20261203-compute-same-export-identity
+            clients/GT/sessions/20261203-nonfft-compute-translation
+            Raft/Raft_Data/Managed
+      - name: Verify pinned tools and both independent receipts before full source checkout
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_install_original_compute_resources.py)" = 8beda8770c3148f0bb09ff845750ae8e63fdd66c
+          test "$(git hash-object tests/test_gt_install_original_compute_resources.py)" = 68d3e5e92cb76de0843307767f0307e875c5f78c
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-actual-47139467627.json)" = d2bd7e4689474c0f7e13281c76310dd758550f1a
+          test "$(git hash-object scripts/gt_compute_resource_layout.py)" = 33f63d6d7834ebf0f9de280d44045e2e393421db
+          test "$(git hash-object scripts/gt_compute_resource_relocation.py)" = d4e0fd074233438cb7754ef1a222fc460cd6e2d4
+          test "$(git hash-object scripts/gt_compute_resource_manager.py)" = b0da98f966de0e9fcd87cd652157fa9adc37a44b
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/gt_zip2_export_resources.py)" = 3b1f047b99686d6fe1c12f506c071f2d45d344e9
+          test "$(git hash-object scripts/gt_stage_serialized_owners.py)" = 76db7a879bed01ab1cbcaa96161d22715f0fc8b2
+          test "$(git hash-object scripts/gt_scene_graphics_inventory.py)" = 6356943b8752736df58eb361838c2be23c4fd8bf
+          test "$(git hash-object scripts/b03_original_renderer_materials.py)" = 58f25940697add7de42c480c2e61bb30caad7fa8
+          test "$(git hash-object scripts/b21_scene_lightmap_links.py)" = 5d8ae71825a16e41962e23dfc3e98b122a2cf001
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object scripts/verify_assetripper_script_import.py)" = abbeb5ff81eb4e17685a428a8a9082cb79009cc0
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-install-partial-47142129072.json)" = 54d89aaf026b0f96d73b9f66490c8b146b2f6c8f
+          test "$(git hash-object scripts/gt_full_compute_case_editor.py)" = 027252c583c7ba4c285b7eb272ac812bc757e6bb
+          test "$(git hash-object tests/test_gt_full_compute_case_editor.py)" = 7355410ef28ac1c2d1a48a7a7cc6dd77069e491b
+          test "$(git hash-object tools/gt_full_compute_case_editor/MipImportValidation.cs)" = 2a3c18925adc65a7eec649679bfbe51bab4875d0
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-only-actual-47145616425.json)" = 7f95c5a32eac0d3b2ecf9fc6f17db4356f07aba6
+          test "$(git hash-object scripts/gt_compute_resource_editor.py)" = a75ebcc3c204157726b1f9e9272c789ea1c5fa05
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3
+          python3 -m unittest discover -s tests -p test_gt_install_original_compute_resources.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_compute_case_editor.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/resource-editor-restart-actual-47139467627.json").read_text())
+          assert r["actual_run"]==47139467627 and r["conclusion"]=="success"
+          a=r["aggregate"]
+          assert a["isolated_editor_resource_resolution_verified"] and a["fresh_editor_cleanup_counts"]==[6]*5
+          assert a["same_session_cleanup_counts"]==[0,6,6,6,6] and a["asset_meta_pairs_unchanged"]==6
+          assert r["independent_verifier_passed"] and r["private_cleanup_success"]
+          PY
+          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 7c8e455572f36b236854f1ae754f8e0cb0bc702f
+          test "$(git hash-object tests/test_gt_full_nonfft_consumer_census.py)" = 0507c4b2795fc068cb8a2ed491380ee8d9f9dbbf
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-actual-47228378735.json)" = a9d5037e0ba2fb239d86c4c543ec92a839d938b4
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-editor-actual-47148563344.json)" = 59a9f2983be828ae49f32b1a47fe913583e26656
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_consumer_census.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_consumer_census import admit
+          admit(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/same-export-importer-actual-47228378735.json").read_text()),json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/full-resource-case-editor-actual-47148563344.json").read_text()))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/gt-full-compute-safe"
+      - name: Require prior exact program joins, diagnostic receipt and pinned authored files
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_nonfft_compute_translation.py)" = e43088e5bc4c36822e0183ae612fe4cc7d907894
+          test "$(git hash-object tests/test_gt_nonfft_compute_translation.py)" = 9d9d7f55831e5029e45cf4d219b64e039f67bb1f
+          test "$(git hash-object scripts/gt_compute_typed_program_census.py)" = d9651d0972d6db12f4c2e9eecd8f77576c1a9906
+          test "$(git hash-object scripts/gt_zip2_payloads.py)" = 71e76236e5709e55c96251b60c050005c1be0515
+          test "$(git hash-object scripts/probe_directx_shader_bridge.py)" = 558e3316ebcb0f80ac2151c0ff76cafdc3ab0d69
+          test "$(git hash-object scripts/probe_original_compute_containers.py)" = a80f85582732efe479981ea2efb8f634fa0a1bd3
+          test "$(git hash-object scripts/mesh_source_files.py)" = edcdd489151faf5aaa9f5d953248c881e96dbe3b
+          test "$(git hash-object scripts/run_original_dxbc_translation_probe.py)" = 8640f32ab2835b542f70fc7e583096db499ec127
+          test "$(git hash-object clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json)" = 08922411d7af95817c00483c92ba76105b53add5
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-typed-census/actual-47104868363.json").read_text())
+          assert r["actual_run"]==47104868363 and r["conclusions"]["actual"]=="success"
+          assert r["source_rehash_and_partitions_passed"] and r["private_cleanup_success"]
+          o=r["observed"]
+          assert [o[k] for k in ("historical_objects_verified","other_compiled_entries","typed_executable_entries","raw_executable_containers","digest_multiset_matches","typed_unmatched","raw_unmatched")]==[9,22,22,22,22,0,0]
+          assert o["program_classes"]==[22,0,0,0,0] and o["triplet_classes"]==[22,0,0,0]
+          PY
+          test "$(git hash-object scripts/gt_nonfft_resource_names.py)" = d21b18a3a637fb5a2d2b47638de3452ab94db3bb
+          test "$(git hash-object tests/test_gt_nonfft_resource_names.py)" = 870ad24840c78ed82c173ebedb7bfdb61ca87097
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json)" = 207f44f29141f210745622a2c7aabfdf032d23b7
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/singleton-diagnostic-actual-47159737024.json").read_text())
+          assert r["actual_run"]==47159737024 and r["conclusions"]["actual"]=="success"
+          assert r["observed"]["exact_workgroup"]==3 and r["observed"]["nonexact_workgroup"]==1
+          assert not r["observed"]["compiler_diagnostic_isolation_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_compute_translation.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_resource_names.py -v
+          test "$(git hash-object scripts/gt_nonfft_resource_index_fields.py)" = 0a07f39920d2eae0b383d28d36c95c28b389c612
+          test "$(git hash-object tests/test_gt_nonfft_resource_index_fields.py)" = 45a9aef1280645535e1b934ba5b73e7e5433fbe6
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json)" = dc35e4a7bcd356deb74885f3d13117df4a3855ae
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/resource-names-actual-47161384047.json").read_text())
+          assert r["actual_run"]==47161384047 and r["conclusions"]["actual"]=="success"
+          assert r["private_cleanup_success"] and r["observed"]["source_rehash_verified"]
+          assert r["observed"]["structural_roundtrip_match"]==22
+          c=r["observed"]["name_category_counts"]
+          assert [[sum(row) for row in cohort] for cohort in c]==[[4,0,7,6,0],[12,6,18,20,0]]
+          assert all(sum(row[2:])==0 for cohort in c for row in cohort)
+          assert not r["observed"]["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_resource_index_fields.py -v
+          test "$(git hash-object scripts/gt_nonfft_dxbc_descriptor_scan.c)" = 5d273de18f750d781ebf93a2790368c5344cba97
+          test "$(git hash-object scripts/gt_nonfft_dxbc_descriptors.py)" = ca55958dfb9ce13024eb0db75122c9229c376fed
+          test "$(git hash-object tests/test_gt_nonfft_dxbc_descriptors.py)" = 56356b09937d5a64cb5ee992ee7f3d064eee096b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/resource-index-fields-actual-47163376220.json)" = 45626d23f80cfa861dc1914755ad757cd6fb43e5
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/resource-index-fields-actual-47163376220.json").read_text())
+          assert r["actual_run"]==47163376220 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"]
+          assert o["rdef_counts"]==[[4,0,0],[18,0,0]]
+          assert o["resource_rows"]==[[4,0,7,6,0],[12,6,18,20,0]]
+          for i,cohort in enumerate(o["resource_rows"]):
+              for j,n in enumerate(cohort):
+                  assert o["field_counts"][i][j][0]==[0,n,0,0,0]
+          assert not o["resource_register_mapping_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_dxbc_descriptors.py -v
+          test "$(git hash-object scripts/gt_nonfft_texture_samplers.py)" = c71aff478c11013a3f7fd9d5d77fe0c69e2aa434
+          test "$(git hash-object tests/test_gt_nonfft_texture_samplers.py)" = 6b7eeb4b86d27d1b251ca9be1749b515c48ac47f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-descriptors-actual-47165213865.json)" = e810fdfabcf1fc4efb73be7fd76803c25480eaea
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-descriptors-actual-47165213865.json").read_text())
+          assert r["actual_run"]==47165213865 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"]
+          assert o["scan_status_counts"]==[[4,0],[18,0]]
+          for i,n in enumerate([3,4]):
+              a,b=o["source_category_counts"][i],o["descriptor_category_counts"][i]
+              assert all(sum(row[1:])==0 for row in a)
+              assert all(sum(row[1:])==0 for j,row in enumerate(b) if j!=4)
+              assert b[4]==[0,0,n,0]
+          assert not o["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_texture_samplers.py -v
+          test "$(git hash-object scripts/gt_nonfft_explicit_binding_compile.c)" = 812bc3321719dd381a95bcad107a3deef01a6047
+          test "$(git hash-object scripts/gt_nonfft_explicit_bindings.py)" = 64da294c4109beb57d881bc6e2881ef509d07184
+          test "$(git hash-object tests/test_gt_nonfft_explicit_bindings.py)" = ca383a4d4be271f427b74a4a81f8a920fcb9f9cd
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/texture-samplers-actual-47167043200.json)" = 3cc011dba63a78ad697f29b42db35233310eecb1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/texture-samplers-actual-47167043200.json").read_text())
+          assert r["actual_run"]==47167043200 and r["conclusions"]["actual"]=="success"
+          o=r["observed"]
+          assert r["private_cleanup_success"] and o["source_rehash_verified"] and o["prior_declaration_gate_verified"]
+          assert [g[0] for g in o["forward_counts"]]==[[0,4,0,3,0,0],[0,14,0,4,0,0]]
+          assert [g[0] for g in o["reverse_counts"]]==[[0,3,0],[0,4,0]]
+          assert not o["original_resource_bindings_verified"]
+          PY
+          python3 -m unittest discover -s tests -p test_gt_nonfft_explicit_bindings.py -v
+          test "$(git hash-object scripts/gt_nonfft_constant_buffer_layout.py)" = 46c354f92bd38e816d9f17e2b52b5e3a9adbfbd1
+          test "$(git hash-object tests/test_gt_nonfft_constant_buffer_layout.py)" = 1ac66e67f384843fa10ef15a8d76f433e85c2472
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/explicit-bindings-actual-47168989443.json)" = 4e60d225f1e7960a42fa7115a8e4f9e227effe5a
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-register-ab-actual-47191515445.json)" = 31c26d5adb709e9cee48aec75ffae0dda6df8488
+          test "$(git hash-object scripts/gt_nonfft_singleton_editor.py)" = db2d76f7770170159424c4d6fcf6e6b19178186c
+          python3 -m unittest discover -s tests -p test_gt_nonfft_constant_buffer_layout.py -v
+          test "$(git hash-object scripts/gt_nonfft_dxbc_cb_extent.py)" = 2adfdda707cdf986927a401cd33b5a378c1524bc
+          test "$(git hash-object tests/test_gt_nonfft_dxbc_cb_extent.py)" = f833e25b84df5aed40bfddeb18605d44745070de
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/constant-buffer-layout-actual-47193324917.json)" = d575e3007aef7cd14b16bfd122f02c0a06daf34d
+          python3 -m unittest discover -s tests -p test_gt_nonfft_dxbc_cb_extent.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_type_format.py)" = 72b4b949ad8dcec1b8de687fc7e01c68b28e05e3
+          test "$(git hash-object tests/test_gt_nonfft_image_type_format.py)" = c068af954497f419a7a4aa373d35e63977ea5a3e
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxbc-cb-extent-actual-47194976616.json)" = d07e2bbbd70fbf82510f01427ad844c577c458ae
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/auto-register-ab-actual-47196937486.json)" = 325fff1ea8148ee7d0a0e5b838269add031f1113
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_type_format.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_format_restore.py)" = 9d260c98b38d5c2276c420c4e2401f145f36303a
+          test "$(git hash-object tests/test_gt_nonfft_image_format_restore.py)" = f3676f8672877e757bbb95477080ae4d32a12de3
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-type-format-actual-47198702070.json)" = 38a517085c8c5efb2e489f9e2f103bca01ede2a7
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_restore.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_format_capability_ab.py)" = 321f1841a45963824422f7ab404612941438002f
+          test "$(git hash-object tests/test_gt_nonfft_image_format_capability_ab.py)" = ec269d3db7e9d789e2a997ed90978f387725e836
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-format-restore-actual-47202227317.json)" = c703ac59fb0a05a294f493e0df78ff102fb0a2a4
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_capability_ab.py -v
+          test "$(git hash-object scripts/gt_nonfft_image_format_compiler_ab.py)" = f0022a1e116fa20068f8ccd64712f5be081192d8
+          test "$(git hash-object tests/test_gt_nonfft_image_format_compiler_ab.py)" = 8fc3835b35bb559da4c91cbf22d1771d0b08162c
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-format-capability-ab-actual-47203994554.json)" = 667752524aa355f46c2badae296c5bdea955cb90
+          python3 -m unittest discover -s tests -p test_gt_nonfft_image_format_compiler_ab.py -v
+          test "$(git hash-object scripts/gt_nonfft_joint_reconstruction.py)" = bb23dfd5298392ce4410841021554b61974d9637
+          test "$(git hash-object tests/test_gt_nonfft_joint_reconstruction.py)" = df9731edf0ae11aa6f20ddb567c6819ec301b9d5
+          test "$(git hash-object scripts/gt_nonfft_original_names.py)" = cb1349aacc9a6fb3e78a1be7db449753f605b065
+          test "$(git hash-object scripts/gt_nonfft_sampler_name_ab.py)" = a83457a16e72f8c687da843e59749352ec610ebe
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/image-format-compiler-ab-actual-47205973579.json)" = 69e057a6d311247f48897857689c3539a33cb4ab
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-names-actual-47171020838.json)" = 2b16911c712b990190eef3d58a0acfbd8aeeabaa
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/sampler-name-ab-actual-47182660735.json)" = b2159e96ea58fa64a889f1d11c83b3f2b3519672
+          python3 -m unittest discover -s tests -p test_gt_nonfft_joint_reconstruction.py -v
+          test "$(git hash-object scripts/gt_nonfft_joint_residual_ab.py)" = 03969735f8f926a85827ff7f4a5e867aadecf338
+          test "$(git hash-object tests/test_gt_nonfft_joint_residual_ab.py)" = 77e767a9b09abb0ee324d3d279235e1fe35d9a03
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/joint-reconstruction-actual-47207599103.json)" = 77c0f997f604c92de34129d450bf2f03c6819356
+          python3 -m unittest discover -s tests -p test_gt_nonfft_joint_residual_ab.py -v
+          test "$(git hash-object scripts/gt_nonfft_joint_capability_necessity_ab.py)" = 5677dbbbe3bd0ad63d6b05138c7628f5702905ce
+          test "$(git hash-object tests/test_gt_nonfft_joint_capability_necessity_ab.py)" = 88eb2b85c3d7ca8bf1218f2295f6601d2e08aab2
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/joint-residual-ab-actual-47209291564.json)" = 6aed7ec0717bb41c3b3dddbaa8573ec427a97cc7
+          python3 -m unittest discover -s tests -p test_gt_nonfft_joint_capability_necessity_ab.py -v
+          test "$(git hash-object tools/gt_nonfft_singleton_editor/MipImportValidation.cs)" = e3188d13d27da15f02a88b18af14224a00486dea
+          test "$(git hash-object tests/test_gt_nonfft_singleton_editor.py)" = afb4ffff363adf7ba531387a4e736523864ee8fa
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/kernel-editor-actual-47155635689.json)" = fe9f7bfd6c8477b7a01fc461c06cb4f3f0973f42
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          test "$(git hash-object scripts/gt_nonfft_named_singleton_editor.py)" = 4a1e1e9eaf94c7bd1537179b0de2760467d881e7
+          test "$(git hash-object tests/test_gt_nonfft_named_singleton_editor.py)" = 373d0ceb833a9432fce683c71e8763a37aa5d4f7
+          test "$(git hash-object scripts/gt_nonfft_named_multi_editor.py)" = d3943700c2a726613ccc6ef85968c90edcb4bcc5
+          test "$(git hash-object tools/gt_nonfft_named_multi_editor/MipImportValidation.cs)" = 52d48c946c479d9a2acca66a4d3ce14e585653f7
+          test "$(git hash-object tests/test_gt_nonfft_named_multi_editor.py)" = a5265cc8e594add4ff089b96efba73243f0410d7
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/named-singleton-editor-actual-47173191300.json)" = dcff2facdd761db877814a8e75fe5f5afacf07e3
+          python3 -m unittest discover -s tests -p test_gt_nonfft_singleton_editor.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_named_singleton_editor.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_named_multi_editor.py -v
+          test "$(git hash-object scripts/gt_nonfft_joint_editor.py)" = 2a05bf173e165894bf7c0ec0fa1e5047e0c500ac
+          test "$(git hash-object tests/test_gt_nonfft_joint_editor.py)" = 61ccea5f02fdd8330cb7b800f17037d34a571607
+          test "$(git hash-object tools/gt_nonfft_joint_editor/MipImportValidation.cs)" = 24ba22a736bb98688d0e309953cb6d42352be597
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/joint-capability-necessity-ab-actual-47211094738.json)" = a56bf3ff31c5760723adf5c3a52264d3c3815d08
+          python3 -m unittest discover -s tests -p test_gt_nonfft_joint_editor.py -v
+          test "$(git hash-object scripts/gt_nonfft_dxc_directive_ab.py)" = ce0d21024e3760a7e5b3082abc2ddf90c3dd0b94
+          test "$(git hash-object tests/test_gt_nonfft_dxc_directive_ab.py)" = fc9a50036906a18cf14f5f894a49af336c7d6393
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/dxc-directive-ab-actual-47214930851.json)" = 8700a033f341a2ecc92a6d27e71a0661a75b218d
+          test "$(git hash-object scripts/gt_nonfft_selected_directive_editor.py)" = 7647c91045d3f8388c0c0a85ea29324d10f73349
+          test "$(git hash-object tests/test_gt_nonfft_selected_directive_editor.py)" = 88a7798ab6c0a1715c3c0bc6ee1b58db941ec0c1
+          python3 -m unittest discover -s tests -p test_gt_nonfft_dxc_directive_ab.py -v
+          python3 -m unittest discover -s tests -p test_gt_nonfft_selected_directive_editor.py -v
+          test "$(git hash-object scripts/gt_nonfft_distinct_object_editor.py)" = 16e8eb9e06bc651b01c0b758d3d4b9729536995a
+          test "$(git hash-object tests/test_gt_nonfft_distinct_object_editor.py)" = 94bf5b47042cb247629b0ffef46abd6e8a9951c4
+          test "$(git hash-object tools/gt_nonfft_distinct_object_editor/MipImportValidation.cs)" = 864745f1e9e271c104f4d293673e3d9957dc409e
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-selector-census-actual-47219898726.json)" = a22039ebe6d541fccae9e70345904a4816bbbc21
+          python3 -m unittest discover -s tests -p test_gt_nonfft_distinct_object_editor.py -v
+          python3 -m pip install --disable-pip-version-check -q PyYAML==6.0.3
+          test "$(git hash-object scripts/gt_compute_same_export_identity.py)" = fe108a0fd5fdcf0e8cb25c12b0e54b80f22b5752
+          test "$(git hash-object tests/test_gt_compute_same_export_identity.py)" = 54c2cbd9810c4e98e7a407b34e79eb31fe7a85df
+          test "$(git hash-object scripts/patch_export_lineage.py)" = 25de1a42b918d0a3c1d0b5ebe17ec17b7744cd38
+          test "$(git hash-object scripts/b02_stage_texture_lineage.py)" = a9d678ba03f44b86b6f18149b787e06c8dd1535f
+          test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
+          test "$(git hash-object android-port/Experiments/ExportLineage/Program.cs)" = aed1e144574b12dd4ddf0fdc71a3cf28ee9d878d
+          test "$(git hash-object android-port/Experiments/ExportLineage/ExportLineage.csproj)" = 7e3fd92ce4f1b093780266c619c46b7871513f66
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/actual-47106538204.json)" = 550691bc258152754290797d334c6594ddbdd643
+          test "$(git hash-object clients/GT/sessions/20261203-compute-same-export-identity/actual-47113135754.json)" = 33b2cc2ee5fef080beb862bc9979b671d0ddb0d2
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/distinct-object-editor-actual-47221754686.json)" = 285f5f43416092bc120d4401ce9f5cf976087c7e
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json)" = df81c53d117a4f15e6a213e61f8944ef85825d7d
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object tests/test_gt_nonfft_same_export_importer.py)" = 36f2b6843245c97c960cb88f255d8ba8790d84e1
+          test "$(git hash-object tools/gt_nonfft_same_export_importer/MipImportValidation.cs)" = 057cf2a8726b10fa78ca8e2e36aff365925f4a87
+          python3 -m unittest discover -s tests -p test_gt_compute_same_export_identity.py -v
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json)" = 1f6e7ee02b9dc4ce80ecd4dff56218e231e55084
+          python3 -m unittest discover -s tests -p test_gt_nonfft_same_export_importer.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_nonfft_same_export_importer import admit_diagnostic
+          admit_diagnostic(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json").read_text()))
+          PY
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("clients/GT/sessions/20261203-nonfft-compute-translation")
+          r=json.loads((p/"distinct-object-editor-actual-47221754686.json").read_text())
+          assert r["actual_run"]==47221754686 and r["conclusions"]["actual"]=="success"
+          assert r["observed"]["isolated_distinct_object_assembly_exact"] is True and r["observed"]["workgroupExact"]==10 and r["observed"]["collateral_directive_entries"]==0
+          r=json.loads(Path("clients/GT/sessions/20261203-compute-same-export-identity/actual-47113135754.json").read_text())
+          assert r["actual_run"]==47113135754 and r["conclusion"]=="success" and r["private_cleanup_success"]
+          assert r["aggregate"]["exact_original_guid_document_names"]==9 and r["aggregate"]["trace_unadmitted_rows"]==4 and r["aggregate"]["candidate_guids_shared_with_unadmitted_rows"]==0
+          PY
+      - name: Require actual full census and test bounded mapped byte transaction
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_full_nonfft_private_install.py)" = bb50e898cacd5bd65d7ec65d83f3a9725b6b1ffd
+          test "$(git hash-object tests/test_gt_full_nonfft_private_install.py)" = 6367ef13687cbe687ff73a129c97ee88e1080728
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-consumer-census-actual-47231511243.json)" = 059acbc4f1419db15afe4d763094b5194617052b
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_private_install.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_private_install import admit_full
+          admit_full(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-consumer-census-actual-47231511243.json").read_text()))
+          PY
+          mkdir -m 700 "$RUNNER_TEMP/gt-full-install-scratch"
+      - name: Require structural scene PASS and projected Resources query controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json)" = 58de080be44e628f7f586b4c127bd7258ab19ac0
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json)" = e09039aab8802e45d91e37904bc44131f0882e2a
+          test "$(git hash-object scripts/gt_full_nonfft_scene_admission.py)" = 528eaa6d236bbd7afab5325bc396ede029172ee7
+          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 93dbd1bdd328e90f23b3132a91dee382dac050ac
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_keys.py)" = 3852a38a0299411f0f3301b319d224040db663d0
+          test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_keys.py)" = 3c6a122b744562225466220131835ce7c8b7e5ae
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor_query.py)" = 86e92a8d3060668e94d5ce5b083bebdd78614da5
+          test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_editor_query.py)" = 3dc27de835712ac5671fdc8a49c4ce070f3de0c0
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor.py)" = 5ee82a74813cf688b6e63cccafbfd9ffde61846a
+          test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_editor.py)" = 2ca5723d228baabfa207acaa578eb0eb01dffa89
+          test "$(git hash-object tools/gt_full_nonfft_projected_resource_editor/MipImportValidation.cs)" = 1b58326c2112026fa20274390a9a4edb80061d2b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/projected-resource-key-join-prepared.json)" = b60f926a1f09f57ef204efda9a1ac6a9f9d8f423
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_projected_resource_keys.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_projected_resource_editor_query.py -v
+          python3 -m unittest discover -s tests -p test_gt_full_nonfft_projected_resource_editor.py -v
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.gt_full_nonfft_projected_resource_editor import admit_scene,admit_install
+          admit_scene(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json").read_text()))
+          admit_install(json.loads(Path("clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json").read_text()))
+          PY
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Install official translation tools before original acquisition
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools libvkd3d-dev pkg-config gcc
+          dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4
+          cc -std=c11 -Wall -Wextra -Werror scripts/gt_nonfft_dxbc_descriptor_scan.c $(pkg-config --cflags --libs libvkd3d-shader) -o "$RUNNER_TEMP/gt-dxbc-descriptor-scan"
+          cc -std=c11 -Wall -Wextra -Werror scripts/gt_nonfft_explicit_binding_compile.c $(pkg-config --cflags --libs libvkd3d-shader) -o "$RUNNER_TEMP/gt-explicit-binding-compile"
+      - name: Check disk for full 7.53GB Raft source and actual AssetRipper export
+        run: |
+          df -h /
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 47185920
+      - name: Immutable full Raft graphics ZIP2 checkout, never Git LFS
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: .gt-zip2
+          filter: blob:none
+          lfs: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+            /Raft/Raft_Data/**
+      - name: Stage exact original managed providers for full AssetRipper import
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          python3 -m scripts.stage_export_managed_providers \
+            --source "$GITHUB_WORKSPACE/Raft/Raft_Data/Managed" \
+            --destination "$RUNNER_TEMP/gt-input/Raft_Data/Managed"
+          test -s "$RUNNER_TEMP/gt-input/Raft_Data/Managed/Assembly-CSharp.dll"
+          test ! -e "$RUNNER_TEMP/gt-input/Raft_Data/Managed/PlayFab_o.dll"
+      - name: Restore complete 134 SHA-authentic original graphics and scenes to real exporter input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m scripts.gt_zip2_export_resources \
+            --zip2-checkout .gt-zip2 \
+            --input-root "$RUNNER_TEMP/gt-input/Raft_Data" \
+            --profile full \
+            --byte-budget 10000000000 \
+            --report "$RUNNER_TEMP/gt-export-original-restore.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-original-restore.json"
+          result=json.loads(p.read_text())
+          assert result["original_resources_verified"]==134
+          assert result["original_bytes_materialized_or_reused"]==7532909297
+          assert result["git_lfs_used"] is False
+          assert result["original_payload_sha256_and_size_verified"]
+          print("GT_REAL_EXPORT_INPUT_READY originalFiles=134 originalBytes=7532909297 managed=true LFS=false")
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nowl-it/AssetRipperCLI
+          ref: 036098ab525a3f9f693dc101edeb21faad4d32d8
+          path: ar-host
+          persist-credentials: false
+          sparse-checkout: Source
+      - name: Instrument and publish exact native-pipeline AssetRipper for same-instance lineage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ar-host rev-parse HEAD)" = 036098ab525a3f9f693dc101edeb21faad4d32d8
+          python3 -m scripts.patch_export_lineage \
+            --tool-source ar-host \
+            --helper android-port/Experiments/ExportLineage/RaftExportLineage.cs --mesh-lineage --native-texture-arrays --compute-lineage
+          dotnet publish android-port/Experiments/ExportLineage/ExportLineage.csproj \
+            -c Release -p:PublishAot=false -p:PublishTrimmed=false \
+            -p:EnableTrimAnalyzer=false -p:EnableAotAnalyzer=false \
+            --self-contained false -o "$RUNNER_TEMP/gt-ar" \
+            > "$RUNNER_TEMP/gt-public-tool-build.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-public-tool-build.log"
+              exit 1
+            }
+          dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" --probe-tool \
+            > "$RUNNER_TEMP/gt-tool-smoke.log" 2>&1 || {
+              tail -30 "$RUNNER_TEMP/gt-tool-smoke.log"
+              exit 1
+            }
+      - name: Run genuine exporter on fully restored Raft scene/texture/mesh streams
+        env:
+          RAFT_PRIVATE_EXPORT_LINEAGE: ${{ runner.temp }}/gt-private-export-lineage.json
+          RAFT_PRIVATE_EXPORT_MESH_LINEAGE: ${{ runner.temp }}/gt-private-mesh-export-lineage.json
+          RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE: '1'
+          RAFT_PRIVATE_EXPORT_COMPUTE_LINEAGE: '1'
+          DOTNET_PROCESSOR_COUNT: '2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 1200s dotnet "$RUNNER_TEMP/gt-ar/ExportLineage.dll" \
+            "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" --full-install \
+            > "$RUNNER_TEMP/gt-export-log.private.txt" 2>&1 || {
+              python3 - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"gt-export-log.private.txt"
+          s=p.read_text(errors="replace")
+          d={"export_completed":False,
+             "has_missing_assembly":"Could not load file or assembly" in s,
+             "loading_started":"Processing loaded assets" in s,
+             "export_started":"Starting export" in s,
+             "managed_assembly_initialization_failure":"Could not initialize assembly manager" in s,
+             "known_exception_types":len(set(re.findall(r'(?:System|AssetRipper)\.[a-zA-Z.]+Exception',s))),
+             "log_bytes":len(s.encode())}
+          (Path(os.environ["RUNNER_TEMP"])/"gt-export-failure-safe.json").write_text(json.dumps(d,sort_keys=True,indent=2)+"\n")
+          print("GT_EXPORTER_FAILED_AGGREGATE "+json.dumps(d,sort_keys=True))
+          PY
+              exit 1
+            }
+          test -s "$RUNNER_TEMP/gt-private-export-lineage.json"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/Assets"
+          test -d "$RUNNER_TEMP/gt-project/ExportedProject/ProjectSettings"
+          python3 -m scripts.verify_assetripper_script_import \
+            --log "$RUNNER_TEMP/gt-export-log.private.txt" > "$RUNNER_TEMP/gt-script-import.private.txt" 2>&1 || { echo GT_FULL_COMPUTE_EXPORT_SCRIPT_IMPORT_INCONCLUSIVE; exit 2; }
+          echo GT_FULL_COMPUTE_EXPORT_READY
+      - name: Stage exact seven translated importer pairs and five authenticated source keys
+        id: mip_stage
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/gt-full-compute-safe"
+          test ! -e gt-compute-editor-project && test ! -e gt-mip-import-private
+          python3 -B -m scripts.gt_full_nonfft_projected_resource_editor prepare \
+            --source "$RUNNER_TEMP/gt-input/Raft_Data" \
+            --project "$RUNNER_TEMP/gt-project/ExportedProject" \
+            --trace "$RUNNER_TEMP/gt-private-export-lineage.json" \
+            --scene "clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json" \
+            --install "clients/GT/sessions/20261203-nonfft-compute-translation/full-private-install-actual-47234257058.json" \
+            --managed "clients/GT/sessions/20261203-nonfft-compute-translation/managed-kernel-call-actual-47223420188.json" \
+            --diagnostic "clients/GT/sessions/20261203-nonfft-compute-translation/importer-join-diagnostic-actual-47226488302.json" \
+            --prior "clients/GT/sessions/20261203-nonfft-compute-translation/original-selector-census-actual-47219898726.json" \
+            --helper "$RUNNER_TEMP/gt-dxbc-descriptor-scan" \
+            --compiler "$RUNNER_TEMP/gt-explicit-binding-compile" \
+            --scratch "$RUNNER_TEMP/gt-full-install-scratch" \
+            --private gt-mip-import-private --state "$p/editor-state.json" --run "$GT_MIP_RUN_ID"
+          mkdir -p gt-compute-editor-project/Assets/Editor gt-compute-editor-project/Packages gt-compute-editor-project/ProjectSettings
+          cp tools/gt_full_nonfft_projected_resource_editor/MipImportValidation.cs gt-compute-editor-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{}}' > gt-compute-editor-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-compute-editor-project/ProjectSettings/ProjectVersion.txt
+          test -z "$(find gt-compute-editor-project/Assets -name '*.compute' -o -name '*.compute.meta')"
+      - name: Load seven reconstructed ComputeShaders and five exact Resources keys under unchanged private guard
+        id: mip_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-compute-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Reopen same cleaned project in a fresh guarded Unity editor process
+        id: mip_restart
+        if: steps.mip_unity.outcome == 'success'
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-compute-editor-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+            -gtCleanupCheck true
+      - name: Independently verify fixed editor receipt and protected private inputs
+        if: always() && steps.mip_stage.outcome == 'success'
+        env:
+          UNITY_OUTCOME: ${{ steps.mip_unity.outcome }}
+          RESTART_OUTCOME: ${{ steps.mip_restart.outcome }}
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-compute-editor-project gt-mip-import-private
+          p="$RUNNER_TEMP/gt-full-compute-safe"
+          python3 -B -m scripts.gt_full_nonfft_projected_resource_editor verify --source "$RUNNER_TEMP/gt-input/Raft_Data" --project "$RUNNER_TEMP/gt-project/ExportedProject" --private gt-mip-import-private --state "$p/editor-state.json" --editor gt-compute-editor-project --run "$GT_MIP_RUN_ID" --outcome "$UNITY_OUTCOME" --restart-outcome "$RESTART_OUTCOME" --output "$p/result.json"
+      - name: Independently verify fixed aggregate and exact editor scope
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-full-compute-safe/result.json").read_text())
+          assert r["status"]=="PASS_FULL_NONFFT_PROJECTED_RESOURCE_EDITOR_ABA"
+          assert all(r[k]==7 for k in ("objects","importedObjects","importerMatches","guidMatches","localFileIdMatches","metaByteMatches","originalNameMatches","sourceUnchanged"))
+          assert all(r[k]==10 for k in ("entries","hasKernel","indexExact","workgroupReturned","workgroupExact"))
+          assert all(r[k]==5 for k in ("joinedObjects","sourceKeyLoads","exportKeyLoads","sameImportedObject","baselineSourceNull","baselineExportNull","original_resource_key_joins"))
+          assert r["path_only_objects"]==2 and r["excluded_conflict_key_joins"]==1 and r["singletonExact"]==4 and r["multiExact"]==6
+          assert r["fresh_editor_cleanup_counts"]==[7,7,7,5,5] and r["full_export_files"]==41177 and r["full_export_dirs"]==669
+          assert all(r[k] is True for k in ("full_export_unchanged","source_rehash_verified","private_inputs_unchanged","projected_index_exact","isolated_editor_resource_resolution_verified","unity"))
+          assert all(r[k] is False for k in ("full_export_editor_import_verified","original_game_resource_resolution_verified","original_resource_bindings_verified","original_runtime_indices_verified","declared_managed_field_type_verified","full_dependency_closure","dispatch_executed","production","device","XAPK"))
+          print("GT_PROJECTED_RESOURCE_EDITOR_INDEPENDENT_PASS")
+          PY
+      - name: Scrub private originals, export, traces and logs
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo rm -rf -- gt-compute-editor-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log" "$RUNNER_TEMP/gt-full-compute-safe/editor-state.json"
+          rm -rf -- "$RUNNER_TEMP/gt-full-install-scratch"
+          rm -f -- "$RUNNER_TEMP/gt-dxbc-descriptor-scan" "$RUNNER_TEMP/gt-explicit-binding-compile"
+          rm -rf -- .gt-zip2 "$RUNNER_TEMP/gt-input" "$RUNNER_TEMP/gt-project" "$RUNNER_TEMP/gt-ar"
+          rm -f -- "$RUNNER_TEMP/gt-private-export-lineage.json" "$RUNNER_TEMP/gt-private-mesh-export-lineage.json" "$RUNNER_TEMP/gt-export-log.private.txt" "$RUNNER_TEMP/gt-script-import.private.txt" "$RUNNER_TEMP/gt-export-original-restore.json" "$RUNNER_TEMP/gt-export-failure-safe.json" "$RUNNER_TEMP/gt-public-tool-build.log" "$RUNNER_TEMP/gt-tool-smoke.log"
+          find "$RUNNER_TEMP/gt-full-compute-safe" -mindepth 1 -maxdepth 1 -type d -name 'gt-full-consumer-source-*' -exec rm -rf -- {} + 2>/dev/null || true
+      - name: Publish only fixed aggregate
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-full-nonfft-projected-resource-editor-aggregate
+          path: ${{ runner.temp }}/gt-full-compute-safe/result.json
+          if-no-files-found: error
+          retention-days: 14

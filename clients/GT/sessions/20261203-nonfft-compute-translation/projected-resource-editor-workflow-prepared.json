@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_FULL_NONFFT_PROJECTED_RESOURCE_EDITOR_ABA",
+  "base_head": "f1e720271be54b86392fa96a7cbaffc990567fe8",
+  "prior_structural_run": 47241819299,
+  "prior_private_install_run": 47234257058,
+  "prior_structural_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/full-structural-scene-actual-47241819299.json",
+  "workflow": ".github/workflows/raft-gt-full-nonfft-projected-resource-editor.yml",
+  "workflow_blob": "3117831399315ba74274ea5dfd166d2546d0fa1a",
+  "adapter_blob": "5ee82a74813cf688b6e63cccafbfd9ffde61846a",
+  "editor_blob": "1b58326c2112026fa20274390a9a4edb80061d2b",
+  "planned_unique_pins": 136,
+  "planned_test_invocations": 242,
+  "planned_objects": 7,
+  "planned_entries": 10,
+  "planned_original_key_joins": 5,
+  "planned_path_only_objects": 2,
+  "planned_cleanup_counts": [
+    7,
+    7,
+    7,
+    5,
+    5
+  ],
+  "scope": "Full authenticated same-instance export and translation replay to stage seven exact original GUID/local-ID/meta importer pairs in a clean guarded Unity 2021.3.45f2 software Vulkan editor; five original source and export spelling keys must resolve same object, two path-only, ten exact kernel queries. Fresh editor process proves cleanup. Prior structural nine scene PPtrs and CPU transaction remain separate evidence. No full project editor import, original managed bindings, dispatch, player, production or XAPK.",
+  "protected_environment": "UNITY_LICENSE",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
