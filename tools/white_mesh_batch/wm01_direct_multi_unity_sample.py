@@ -39,7 +39,8 @@ def signature(r):
     # Private packet only. No source resource names or locations in receipt.
     def io(side):return {str(k):v for k,v in compose.shape(r,side).items()}
     resources=sorted(([kind,name,typ,list(arr),n] for (kind,name,typ,arr),n in compose.resource_shape(r).items()),key=repr)
-    return dict(inputs=io("inputs"),outputs=io("outputs"),resources=resources)
+    descriptors=[dict(kind=k,name=x.get("name"),type=x.get("type"),array=x.get("array",[]),binding=x.get("binding"),set=x.get("set")) for k in ("separate_images","separate_samplers") for x in r.get(k,[])]
+    return dict(inputs=io("inputs"),outputs=io("outputs"),resources=resources,descriptors=descriptors)
 
 def program(hlsl):
     direct.need("gt_vs_main(" in hlsl and "gt_fs_main(" in hlsl and "#pragma" not in hlsl and "ENDHLSL" not in hlsl,"multi_unity_sample_stage")
@@ -60,6 +61,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     diagnostic_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history
     detail_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import history as repair_history,optimization_probe
+    repair_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -69,7 +72,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
         q=compose.combined_pair((j,t),dirs,temp,root,pinned_varyings=True);rows.append(q)
         direct.need(pinned.exact_interstage(q) and q["vertex_io_locations_exact"] and q["fragment_io_locations_exact"] and q["vertex_resource_names_types_exact"] and q["fragment_resource_names_types_exact"],"multi_unity_sample_stage")
         folder=root/f"pair-{j:04d}"
-        programs.append(program((folder/"combined.hlsl").read_text()))
+        programs.append(optimization_probe(program((folder/"combined.hlsl").read_text()),t[0]))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
@@ -80,7 +83,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True)
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_repair_probe_staged=True,multi_unity_repair_noopt_passes=[2,6])
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants
@@ -150,12 +153,19 @@ def verify(a,out):
     rows=[];fail=Counter()
     for i,p in enumerate(passes):
         tmp=PRIVATE/f"spv-{i}";tmp.mkdir(mode=0o700)
-        try:rows.append(compare_modules(packet["modules"][i],pass_modules(p,entries,a.decoder,tmp)))
+        try:
+            from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import metadata_census
+            from tools.white_mesh_batch.wm01_direct_multi_unity_detail import resource_details
+            actual_modules=pass_modules(p,entries,a.decoder,tmp)
+            row=compare_modules(packet["modules"][i],actual_modules)
+            row["resource_detail"]=resource_details(packet["modules"][i],actual_modules)
+            row["serialized_resource_metadata"]=metadata_census(p,entries,packet["modules"][i],actual_modules)
+            rows.append(row)
         except Exception as e:
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1
             rows.append(dict(module_measurement_failed=True))
     counts={k:sum(x.get(k) is True for x in rows) for k in ("vertex_inputs_exact","vertex_outputs_exact","fragment_inputs_exact","fragment_outputs_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact","interstage_compatible")}
-    out.update(status=OBSERVED,multi_unity_sample_per_pass=rows,multi_unity_sample_counts=counts,multi_unity_sample_module_failures=dict(fail),multi_unity_sample_measurement_complete=True,private_bundle_bytes=len(bundle))
+    out.update(status=OBSERVED,multi_unity_sample_per_pass=rows,multi_unity_sample_counts=counts,multi_unity_sample_module_failures=dict(fail),multi_unity_sample_measurement_complete=True,multi_unity_repair_probe_full_bundle_built=True,multi_unity_repair_noopt_passes=[2,6],multi_unity_repair_production_authorized=False,private_bundle_bytes=len(bundle))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--stage-receipt",type=Path,required=True);p.add_argument("--decoder",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--run-id",required=True);a=p.parse_args()

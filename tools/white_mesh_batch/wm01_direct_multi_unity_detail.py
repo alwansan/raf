@@ -63,7 +63,8 @@ def compiler_details(private,ordinal,receipt,raw):
     for m in data["messages"]:
         direct.need(type(m["message"]) is str and type(m["details"]) is str and len(m["message"])<=16384 and len(m["details"])<=16384 and type(m["line"]) is int,"multi_unity_detail_receipt")
         combined=m["message"]+"\n"+m["details"];low=combined.lower()
-        rows.append(dict(phrases=[p for p in PHRASES if p in low],message_vocabulary=vocabulary(m["message"]),detail_vocabulary=vocabulary(m["details"]),
+        from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import public_opcodes
+        rows.append(dict(phrases=[p for p in PHRASES if p in low],spirv_opcode_categories=public_opcodes(combined),message_vocabulary=vocabulary(m["message"]),detail_vocabulary=vocabulary(m["details"]),
                          candidate_line_correspondence=next((i for i,(lo,hi) in enumerate(ranges) if lo<=m["line"]<=hi),None),
                          message_detail_present=bool(m["details"])))
     return dict(observed_errors=data["count"],detail_records=rows,detail_truncated=data["truncated"],raw_messages_exported=False)

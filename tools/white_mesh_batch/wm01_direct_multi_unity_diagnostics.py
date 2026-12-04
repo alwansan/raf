@@ -75,8 +75,11 @@ def observe(a,out,packet,r,child,raw):
     direct.need(len(packet["lanes"])==7 and len(line_ranges(raw))==7,"multi_unity_diagnostic_receipt")
     from tools.white_mesh_batch.wm01_direct_multi_unity_detail import history as detail_history,compiler_details,resource_details
     detail_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_repair_probe import history as repair_history,metadata_census
+    repair_history()
     direct.need(q_detail_stage(a.stage_receipt),"multi_unity_detail_receipt")
-    out.update(full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
+    direct.need(json.loads(layout.read(a.stage_receipt,1024**2)).get("multi_unity_repair_probe_staged") is True and raw.count(b"#pragma skip_optimizations vulkan\n")==2,"multi_unity_diagnostic_receipt")
+    out.update(multi_unity_repair_noopt_passes=[2,6],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
     lanes=r["lanes"];direct.need(type(lanes) is list and len(lanes)==(0 if r["success"] else 7),"multi_unity_diagnostic_receipt")
     if r["success"]:
         out.update(isolation_required=False,isolation_measurement_complete=False);return
@@ -103,6 +106,7 @@ def observe(a,out,packet,r,child,raw):
                 actual=sample.pass_modules(passes[0],records(segments),a.decoder,tmp)
                 q.update(sample.compare_modules(packet["modules"][i],actual))
                 q["resource_detail"]=resource_details(packet["modules"][i],actual)
+                q["serialized_resource_metadata"]=metadata_census(passes[0],records(segments),packet["modules"][i],actual)
             except Exception as e:q["module_measurement_failure"]=type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"
         else:
             q["compiler_failure_observed"]=lane["shaderError"] is True and lane["errors"]>0
