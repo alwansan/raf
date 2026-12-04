@@ -30,6 +30,19 @@ class Contract(unittest.TestCase):
                               ([self.edges[1],*self.edges[1:]], "draw_target_slot_not_unique")):
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
                 plan(edges, edges, 1, self.ranges, self.ranges, 0, 18, 9)
+    def test_mixed_sequence_duplicate_target_rejected(self):
+        for edges in ([["b", 2], ("b", 2), ("c", 3)],
+                      [("b", 2), ["b", 2], ("c", 3)]):
+            with self.subTest(edges=edges), self.assertRaisesRegex(ValueError, "draw_target_slot_not_unique"):
+                plan(edges, edges, 1, self.ranges, self.ranges, 0, 18, 9)
+    def test_exported_identity_types_validated_independently(self):
+        for malformed in ([("a", True), ("b", 2), ("c", 3)],
+                          [("a", 1.0), ("b", 2), ("c", 3)]):
+            with self.subTest(malformed=malformed), self.assertRaisesRegex(ValueError, "draw_null_or_untyped_edge"):
+                plan(self.edges, malformed, 1, self.ranges, self.ranges, 0, 18, 9)
+    def test_same_typed_identities_different_sequence_representation(self):
+        exported = [list(k) for k in self.edges]
+        self.assertEqual(plan(self.edges, exported, 1, self.ranges, self.ranges, 0, 18, 9), self.p)
     def test_extra_slots_and_submeshes_rejected(self):
         for ranges in (self.ranges[:2], self.ranges+[self.ranges[0]]):
             with self.assertRaisesRegex(ValueError, "draw_slot_submesh_count"):

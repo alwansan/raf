@@ -24,13 +24,20 @@ def plan(source_edges, exported_source_edges, target_slot, source_ranges,
     # joins, NOT filenames, GUID similarity, names, or ordinal guessing.
     need(type(source_edges) in (tuple, list) and
          type(exported_source_edges) in (tuple, list) and
-         1 <= len(source_edges) <= MAX_SLOTS and
-         list(source_edges) == list(exported_source_edges), "draw_ordered_edges")
-    need(all(type(k) in (tuple, list) and len(k) == 2 and
-             type(k[0]) is str and k[0] and integer(k[1]) and k[1] != 0
-             for k in source_edges), "draw_null_or_untyped_edge")
+         1 <= len(source_edges) == len(exported_source_edges) <= MAX_SLOTS,
+         "draw_ordered_edges")
+    # Validate both sides before equality: bool/int equality in Python must
+    # never let a malformed exported identity through. Canonicalize only
+    # sequence representation, not owner names, IDs or slot order.
+    def exact_edges(edges):
+        need(all(type(k) in (tuple, list) and len(k) == 2 and
+                 type(k[0]) is str and k[0] and integer(k[1]) and k[1] != 0
+                 for k in edges), "draw_null_or_untyped_edge")
+        return tuple(tuple(k) for k in edges)
+    source_edges, exported_source_edges = exact_edges(source_edges), exact_edges(exported_source_edges)
+    need(source_edges == exported_source_edges, "draw_ordered_edges")
     need(integer(target_slot) and 0 <= target_slot < len(source_edges) and
-         sum(k == source_edges[target_slot] for k in source_edges) == 1,
+         source_edges.count(source_edges[target_slot]) == 1,
          "draw_target_slot_not_unique")
     need(type(source_ranges) in (tuple, list) and
          type(export_ranges) in (tuple, list) and
