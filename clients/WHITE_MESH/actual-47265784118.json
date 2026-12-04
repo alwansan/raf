@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "run": 47265784118,
+  "job": 144815935982,
+  "head": "2912ff952fdced2d2cae73dcbd4958b96567d117",
+  "conclusion": "failure",
+  "evidence": "official job steps and aggregate logs",
+  "editor_build_child_exit_observed_in_game_ci": 1,
+  "build_receipt_present": false,
+  "artifact_count": 0,
+  "emulator_boot_step": "skipped",
+  "x86_64_unsupported_verified": false,
+  "compiler_cause_verified": false,
+  "game_runtime": false
+}

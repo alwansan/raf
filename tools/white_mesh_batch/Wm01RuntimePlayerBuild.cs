@@ -20,6 +20,7 @@ public static class Wm01RuntimePlayerBuild {
    var root=Directory.GetParent(Application.dataPath).FullName;var output=Path.Combine(root,"ProbeResults");Directory.CreateDirectory(output);
    int code=2;
    try{
+     File.WriteAllText(Path.Combine(output,"method-entered"),run);
      Need(!String.IsNullOrEmpty(run)&&Application.isBatchMode&&r.unity_version=="2021.3.45f2"&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android);
      r.phase="architecture";r.x86_64_enum=Enum.GetNames(typeof(AndroidArchitecture)).Contains("X86_64");
      Need(r.x86_64_enum);PlayerSettings.Android.targetArchitectures=(AndroidArchitecture)Enum.Parse(typeof(AndroidArchitecture),"X86_64");

@@ -27,6 +27,8 @@ jobs:
           sparse-checkout: |
             tools/white_mesh_batch
             tools/gt_top_engine_mip_import
+      - name: Verify authored diagnostic classifier
+        run: python3 -B -m unittest tools.white_mesh_batch.test_wm01_runtime_preflight_diagnostics -v
       - name: Stage only authored player and readback kernel
         run: |
           set -euo pipefail
@@ -94,18 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
-          python3 - <<'PY'
-          import json,os,hashlib
-          from pathlib import Path
-          p=Path("wm01-runtime-project/ProbeResults");q=Path("wm01-runtime-private")
-          r=json.loads((p/"build-safe.json").read_text())
-          assert r["run_id"]==os.environ["GT_PLAYER_RUN_ID"]==(q/"editor-output-private").read_text().strip()
-          print("WM01_AUTHORED_PLAYER_BUILD "+json.dumps(r,sort_keys=True))
-          assert r["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and r["x86_64_enum"] and r["android_vulkan_only"] and r["linear"]
-          assert (q/"editor-exit-code").read_text().strip()=="0"
-          apk=p/"diagnostic.apk"
-          assert apk.stat().st_size==r["apk_bytes"] and hashlib.file_digest(apk.open("rb"),"sha256").hexdigest()==r["apk_sha256"]
-          PY
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID"
           test '${{ steps.player.outcome }}' = success
           docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
       - name: Boot authored Unity player on actual x86_64 guest
@@ -116,6 +107,7 @@ jobs:
         with:
           name: wm01-authored-player-preflight-safe
           path: |
+            wm01-runtime-private/build-diagnostic-safe.json
             wm01-runtime-project/ProbeResults/build-safe.json
             wm01-runtime-private/boot-safe.json
           retention-days: 7
