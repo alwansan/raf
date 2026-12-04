@@ -65,6 +65,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     guard_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_fragment_coordinate import history as fragment_history,probe as fragment_probe
     fragment_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_compiler_switch import history as switch_history,compiler_switch
+    switch_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -79,12 +81,15 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
         if t[0] in (2,6):
             direct.need(guard["applied"] is True and guard["mode"]=="bodies_and_fragment_resources","multi_unity_fragment_coordinate_prepare")
         text,measurement=fragment_probe(text,folder,t[0]);fragment_rows.append(measurement)
-        programs.append(program(text))
+        if t[0] in (2,6):
+            direct.need(measurement["applied"] is True and measurement["offline_binary_identity"] is True and measurement["mode"]=="all","multi_unity_compiler_switch_prepare")
+        programs.append(compiler_switch(program(text),t[0]))
         expected.append({str(model):signature(read_reflection(folder/(suffix+".spv"))) for model,suffix in ((0,"vert"),(4,"frag"))})
     out.update(multi_unity_stage_guard_rows=guard_rows,multi_unity_stage_guard_applied_passes=[x["ordinal"] for x in guard_rows if x["applied"]],multi_unity_stage_guard_measurement_complete=True)
     direct.need(bool(out["multi_unity_stage_guard_applied_passes"]),"multi_unity_stage_guard_no_exact_candidate")
     out.update(multi_unity_fragment_coordinate_rows=fragment_rows,multi_unity_fragment_coordinate_applied_passes=[r["ordinal"] for r in fragment_rows if r["applied"]],multi_unity_fragment_coordinate_measurement_complete=True)
-    direct.need(bool(out["multi_unity_fragment_coordinate_applied_passes"]),"multi_unity_fragment_coordinate_no_exact_candidate")
+    direct.need(out["multi_unity_fragment_coordinate_applied_passes"]==[2,6],"multi_unity_fragment_coordinate_no_exact_candidate")
+    out.update(multi_unity_compiler_switch_default_passes=[2,6],multi_unity_compiler_switch_explicit_dxc_passes=[0,1,3,4,5])
     base,snapshot=layout.make_probe(parsed);raw=assemble(base,programs)
     direct.need(0<len(raw)<=32*1024**2,"multi_unity_sample_stage")
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
@@ -94,7 +99,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_repair_noopt_passes=[])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_compiler_switch_staged=True,multi_unity_repair_noopt_passes=[])
 
 def pass_modules(p,entries,decoder,tmp):
     from scripts.w1_recover_depth_passes import stage_variants

@@ -80,13 +80,17 @@ def observe(a,out,packet,r,child,raw):
     guard_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_fragment_coordinate import history as fragment_history
     fragment_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_compiler_switch import history as switch_history,check_program_modes
+    switch_history()
     direct.need(q_detail_stage(a.stage_receipt),"multi_unity_detail_receipt")
     stage=json.loads(layout.read(a.stage_receipt,1024**2))
     applied=stage["multi_unity_stage_guard_applied_passes"]
     direct.need(stage.get("multi_unity_stage_guard_staged") is True and bool(applied) and set(applied)<={2,6} and raw.count(VERTEX_GUARD.encode())==len(applied) and raw.count(b"#pragma skip_optimizations vulkan\n")==0,"multi_unity_diagnostic_receipt")
     fragment_applied=stage["multi_unity_fragment_coordinate_applied_passes"]
     direct.need(stage.get("multi_unity_fragment_coordinate_staged") is True and bool(fragment_applied) and set(fragment_applied)<={2,6},"multi_unity_diagnostic_receipt")
-    out.update(multi_unity_fragment_coordinate_applied_passes=fragment_applied,multi_unity_fragment_coordinate_production_authorized=False,multi_unity_stage_guard_applied_passes=applied,multi_unity_stage_guard_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
+    direct.need(stage.get("multi_unity_compiler_switch_staged") is True and stage["multi_unity_compiler_switch_default_passes"]==[2,6] and stage["multi_unity_compiler_switch_explicit_dxc_passes"]==[0,1,3,4,5],"multi_unity_diagnostic_receipt")
+    check_program_modes(raw)
+    out.update(multi_unity_compiler_switch_default_passes=[2,6],multi_unity_compiler_switch_explicit_dxc_passes=[0,1,3,4,5],multi_unity_compiler_switch_actual_backend_verified=False,multi_unity_compiler_switch_production_authorized=False,multi_unity_fragment_coordinate_applied_passes=fragment_applied,multi_unity_fragment_coordinate_production_authorized=False,multi_unity_stage_guard_applied_passes=applied,multi_unity_stage_guard_production_authorized=False,multi_unity_repair_noopt_passes=[],multi_unity_repair_production_authorized=False,full_compiler_diagnostics=errors(r,raw),full_sample_bundle_built=r["success"],full_sample_compile_failed=not r["success"],full_compiler_detail=compiler_details(sample.PRIVATE,-1,r,raw))
     lanes=r["lanes"];direct.need(type(lanes) is list and len(lanes)==(0 if r["success"] else 7),"multi_unity_diagnostic_receipt")
     if r["success"]:
         out.update(isolation_required=False,isolation_measurement_complete=False);return
