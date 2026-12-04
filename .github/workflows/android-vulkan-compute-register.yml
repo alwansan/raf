@@ -1,4 +1,4 @@
-name: RAFT isolated Android DXC pipeline cache capacity census
+name: RAFT isolated Android DXC Android cache and Linux Mesa control
 on:
   push:
     branches: ['qa/android-emulator']
@@ -28,15 +28,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Measure actual cache capacity and reported bytes with guard controls
+      - name: Compare Android cache with native Linux Mesa control
         env:
           BACKEND: ${{ matrix.backend }}
-        run: bash qa/compute_register_guest_dxc_sweep.sh "$BACKEND"
+        run: bash qa/compute_register_guest_dxc_host.sh "$BACKEND"
       - name: Upload authored diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: raft-vulkan-compute-register-dxc-sweep-${{ matrix.backend }}-x86_64
+          name: raft-vulkan-compute-register-dxc-host-${{ matrix.backend }}-x86_64
           path: evidence/
           retention-days: 7
           if-no-files-found: error
