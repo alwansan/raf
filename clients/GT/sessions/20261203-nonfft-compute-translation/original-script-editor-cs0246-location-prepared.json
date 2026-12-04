@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_CS0246_EXACT_SOURCE_LOCATION_AND_METADATA_CLUES",
+  "base_head": "164d3bc004a4f8bea4945692542838fd2201f8a0",
+  "prior_actual_run": 47272115212,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-actual-47272115212.json",
+  "prior_missing_simple_names": 1,
+  "prior_exact_typedef_candidates": 0,
+  "prior_metadata_readable_providers": 151,
+  "prior_synthetic_run": 47273165289,
+  "prior_synthetic_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-global-identity-actual-47273165289.json",
+  "prior_synthetic_controls": 14,
+  "planned_new_controls": 4,
+  "planned_repo_pins": 111,
+  "planned_upstream_pins": 9,
+  "planned_test_invocations": 186,
+  "workflow": ".github/workflows/raft-gt-full-original-script-editor.yml",
+  "workflow_blob": "a8cef22a7b9a3d850a49efaf6895ba6f954bce4c",
+  "blobs": {
+    "scripts/gt_original_script_editor_projection.py": "91817a9034d9d764875ecc1f8728fd8853244581",
+    "tests/test_gt_original_script_editor_projection.py": "c2074b010d30fe6e53769eae9ab4a08ab862ef45",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-actual-47272115212.json": "b33c555be2275765de3c14533916a2ab5b668b87",
+    "clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-global-identity-actual-47273165289.json": "a8da294892c7a56ca4b68bebdc59f1e144c21bcf"
+  },
+  "scope": "Same authentic source projection, no source edits. Privately join Roslyn CS0246 exact Assets path/line/UTF16 column to unchanged staged and full export fingerprints; separate target script, other emitted source, authored editor input, unknown or drift. No basename/fuzzy matches. Token-at-column and using/attribute line clues, original TypeRef/ExportedType and Attribute-suffix TypeDef candidates across all151 authenticated providers; no name-only resolution or generated replacement. Publish only bounded aggregate. No scene, runtime, production, device or XAPK.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

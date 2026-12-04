@@ -1,6 +1,6 @@
 import tempfile,unittest
 from pathlib import Path
-from scripts.gt_original_script_editor_projection import assembly_name,assembly_root,dependency_plan,classify,copy_exact,missing_symbols,symbol_categories
+from scripts.gt_original_script_editor_projection import assembly_name,assembly_root,dependency_plan,classify,copy_exact,missing_symbols,symbol_categories,error_locations,token_at,location_diagnosis,metadata_clues
 from scripts.gt_zip2_payloads import fingerprint
 class Controls(unittest.TestCase):
     def test_assembly(self):
@@ -49,3 +49,32 @@ class Controls(unittest.TestCase):
         self.assertEqual(symbol_categories(names,exact,{"H":True,"I":True},"Target",{"Assets/Scripts/Target/Ns/B.cs":True},{"Plugin"}),[1]*9)
     def test_cs0246_case_sensitive_candidates(self):
         self.assertEqual(symbol_categories({"Foo"},{"foo":[("Plugin","","foo")]},{},"Target",{},{"Plugin"}),[1,0,0,0,0,0,0,0,0])
+
+    def test_exact_compiler_location_and_dedup(self):
+        err=": error CS0246: The type or namespace name 'Missing' could not be found\n"
+        line="Assets/Scripts/Target/Test.cs(2,3)"+err
+        sites,parsed,unlocated=error_locations(line+"/github/workspace/gt-compute-editor-project/"+line+"/untrusted/"+line+"Assets/../Test.cs(2,3)"+err)
+        self.assertEqual(sites,{("Assets/Scripts/Target/Test.cs",2,3,"Missing")})
+        self.assertEqual((parsed,unlocated),(4,2))
+    def test_utf16_column_and_token_boundary(self):
+        self.assertTrue(token_at("  Missing value;",3,"Missing"))
+        self.assertTrue(token_at("\U0001f600 Missing;",4,"Missing"))
+        self.assertFalse(token_at("  MissingOther;",3,"Missing"))
+        self.assertFalse(token_at("  preMissing;",6,"Missing"))
+        self.assertFalse(token_at("  Missing;",2,"Missing"))
+        self.assertFalse(token_at("\U0001f600 Missing;",2,"Missing"))
+    def test_source_location_exact_and_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);stage=p/"stage";project=p/"export";rel="Assets/Scripts/Target/Test.cs"
+            for root in (stage,project):
+                q=root/rel;q.parent.mkdir(parents=True);q.write_bytes(b"using Missing;\n")
+            s=dict(inputs={rel:list(fingerprint(stage/rel))},target_rel=rel,target_assembly="Target")
+            log=rel+"(1,7): error CS0246: The type or namespace name 'Missing' could not be found"
+            r=location_diagnosis(log,stage,project,s)
+            self.assertEqual(r["cs0246_location_categories"],[0,0,0,1,0,0])
+            self.assertEqual(r["cs0246_exact_column_token_rows"],1)
+            self.assertEqual(r["cs0246_using_line_clue_rows"],1)
+            (project/rel).write_bytes(b"changed")
+            self.assertEqual(location_diagnosis(log,stage,project,s)["cs0246_location_categories"],[0,0,1,0,0,0])
+    def test_metadata_clues_are_distinct_not_resolution(self):
+        self.assertEqual(metadata_clues({"A","B","C"},{"AAttribute","B"},{"B"},{"C"}),({"A"},{"B"},{"C"}))

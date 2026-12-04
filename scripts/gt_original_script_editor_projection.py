@@ -109,6 +109,76 @@ def missing_symbols(log):
     need(len(names)<=10000,"compiler_symbol_bound")
     return names,len(lines),unparsed
 
+
+# Exact compiler locations are private; never accept a basename or fuzzy path.
+LOCATION=re.compile(r"(?<![A-Za-z0-9_./\\])((?:/github/workspace/gt-compute-editor-project/)?Assets/[^:\r\n()\\]{1,1024}\.cs)\(([1-9][0-9]{0,6}),([1-9][0-9]{0,6})\):\s*$")
+def error_locations(log):
+    sites=set();unlocated=0;parsed=0
+    for line in log.splitlines():
+        m=CS0246.search(line)
+        if not m:continue
+        parsed+=1
+        loc=LOCATION.search(line[:m.start()])
+        if loc is None:
+            unlocated+=1;continue
+        path=loc[1].removeprefix("/github/workspace/gt-compute-editor-project/")
+        if any(x in ("",".","..") for x in path.split("/")):
+            unlocated+=1;continue
+        sites.add((path,int(loc[2]),int(loc[3]),m[1]))
+    need(parsed<=100000 and len(sites)<=10000,"compiler_location_bound")
+    return sites,parsed,unlocated
+
+def token_at(source_line,column,name):
+    # Roslyn reports a 1-based UTF-16 column. Do not search nearby text.
+    raw=source_line.encode("utf-16-le")
+    start=(column-1)*2
+    if start<0 or start>=len(raw):return False
+    try:
+        prefix=raw[:start].decode("utf-16-le")
+        rest=raw[start:].decode("utf-16-le")
+    except UnicodeError:return False
+    if prefix and (prefix[-1].isalnum() or prefix[-1]=="_"):return False
+    return re.match(r"@?"+re.escape(name)+r"(?![\w])",rest) is not None
+
+def location_diagnosis(log,stage,project,s):
+    sites,parsed,unlocated=error_locations(log)
+    counts=[0]*6
+    tokens=0;using_clues=0;attribute_clues=0
+    root=assembly_root(s["target_assembly"])+"/"
+    for path,line,col,name in sites:
+        pin=s["inputs"].get(path)
+        if pin is None:
+            counts[0]+=1;continue
+        src=stage/path;safe(src)
+        if not src.is_file() or fingerprint(src)!=tuple(pin):
+            counts[1]+=1;continue
+        if path.startswith(root):
+            orig=project/path;safe(orig)
+            if not orig.is_file() or fingerprint(orig)!=tuple(pin):
+                counts[2]+=1;continue
+            counts[3 if path==s["target_rel"] else 4]+=1
+        else:
+            counts[5]+=1
+        need(0<pin[0]<=8*1024*1024,"compiler_source_bound")
+        try:lines=src.read_text(encoding="utf-8-sig").splitlines()
+        except UnicodeError:continue
+        if line>len(lines):continue
+        row=lines[line-1]
+        if not token_at(row,col,name):continue
+        tokens+=1
+        if re.match(r"^\s*(?:global\s+)?using\b",row):using_clues+=1
+        if re.match(r"^\s*\[",row):attribute_clues+=1
+    need(sum(counts)==len(sites) and tokens<=sum(counts[3:]),"compiler_location_partition")
+    return dict(cs0246_location_parsed_log_lines=parsed-unlocated,cs0246_location_unparsed_log_lines=unlocated,
+        cs0246_distinct_location_rows=len(sites),cs0246_location_categories=counts,
+        cs0246_exact_column_token_rows=tokens,cs0246_using_line_clue_rows=using_clues,
+        cs0246_attribute_line_clue_rows=attribute_clues,cs0246_location_scope_only=True)
+
+def metadata_clues(names,typedefs,typerefs,exported):
+    # Attribute suffix is a candidate only, not an admitted C# binding.
+    return ({n for n in names if n+"Attribute" in typedefs},
+            names & typerefs,names & exported)
+
 def original_metadata_pins(managed,records):
     paths=sorted(managed.glob("*.dll"))
     need(len(paths)==151,"diagnostic_provider_population")
@@ -148,6 +218,7 @@ def missing_type_diagnosis(log,managed,s):
     import dnfile
     names,line_count,unparsed=missing_symbols(log)
     exact={};other={};readable=0;unreadable=0;checked=0
+    attrs=set();refs=set();target_refs=set();forwarded=set()
     if names:
         pins=s["diagnostic_managed_pins"]
         paths=sorted(managed.glob("*.dll"))
@@ -163,6 +234,11 @@ def missing_type_diagnosis(log,managed,s):
                     rows=t.TypeDef.rows if t.TypeDef else []
                     need(0<len(rows)<=50000,"diagnostic_typedef_bound")
                     local=[];clues=set()
+                    tr=t.TypeRef.rows if t.TypeRef else []
+                    et=t.ExportedType.rows if t.ExportedType else []
+                    need(len(tr)<=100000 and len(et)<=50000,"diagnostic_metadata_bound")
+                    aa,rr,ee=metadata_clues(names,{str(r.TypeName) for r in rows},
+                        {str(r.TypeName) for r in tr},{str(r.TypeName) for r in et})
                     for r in rows:
                         cls=str(r.TypeName);ns=str(r.TypeNamespace or "")
                         if cls in names:local.append((cls,(p.stem,ns,cls)))
@@ -170,6 +246,8 @@ def missing_type_diagnosis(log,managed,s):
                         clues.update(set(ns.split("."))&names)
                     for n,value in local:exact.setdefault(n,[]).append(value)
                     for n in clues:other[n]=True
+                    attrs.update(aa);refs.update(rr);forwarded.update(ee)
+                    if p.stem==s["target_assembly"]:target_refs.update(rr)
                     readable+=1
             except Exception:
                 unreadable+=1
@@ -181,7 +259,9 @@ def missing_type_diagnosis(log,managed,s):
     return dict(cs0246_log_lines=line_count,cs0246_unparsed_lines=unparsed,cs0246_distinct_simple_names=len(names),
         cs0246_candidate_categories=cats,cs0246_original_providers_rehashed=checked,
         cs0246_metadata_readable_providers=readable,cs0246_metadata_unreadable_providers=unreadable,
-        cs0246_simple_name_candidates_only=True,cs0246_full_provider_census=checked==readable==151)
+        cs0246_simple_name_candidates_only=True,cs0246_full_provider_census=checked==readable==151,
+        cs0246_attribute_suffix_candidate_names=len(attrs),cs0246_typeref_candidate_names=len(refs),
+        cs0246_target_assembly_typeref_candidate_names=len(target_refs),cs0246_exported_type_candidate_names=len(forwarded))
 
 def prepare(project,before,source,records,rows,metadata,stage,private,run,probe):
     need(RUN.fullmatch(run) and not stage.exists() and not private.exists(),"stage_scope")
@@ -275,6 +355,7 @@ def verify(source,project,stage,private,run,outcome,output):
             log+=p.read_text(errors="replace")
     diagnosis=classify(log)
     diagnosis.update(missing_type_diagnosis(log,source/"Managed",s))
+    diagnosis.update(location_diagnosis(log,stage,project,s))
     exact=bool(outcome=="success" and guard_ok and r is not None and r["phase"]=="complete" and
                all(r[k] for k in FLAGS) and all(r[k]==9 for k in COUNTS) and code_drift==0)
     result=dict(status="PASS_ORIGINAL_SCRIPT_EDITOR_IDENTITY" if exact else "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",

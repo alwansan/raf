@@ -272,8 +272,10 @@ jobs:
           python3 -m unittest discover -s tests -p test_gt_nonfft_generated_scene_assets_tools_full.py -v
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-identity-actual-47269824571.json)" = 0be98095890138987119d79b0f131abc584d02de
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-transition-controls-actual-47270764112.json)" = 4919a8dceeb8ca25629a8eabe753161f011812ec
-          test "$(git hash-object scripts/gt_original_script_editor_projection.py)" = 09130159f32e4c5fe533479a6ceceb9d1a5d3cd9
-          test "$(git hash-object tests/test_gt_original_script_editor_projection.py)" = e9d72024cb5108575a260d714c4011c8d8bddb32
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-editor-cs0246-actual-47272115212.json)" = b33c555be2275765de3c14533916a2ab5b668b87
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-scene-binding-global-identity-actual-47273165289.json)" = a8da294892c7a56ca4b68bebdc59f1e144c21bcf
+          test "$(git hash-object scripts/gt_original_script_editor_projection.py)" = 91817a9034d9d764875ecc1f8728fd8853244581
+          test "$(git hash-object tests/test_gt_original_script_editor_projection.py)" = c2074b010d30fe6e53769eae9ab4a08ab862ef45
           test "$(git hash-object scripts/gt_full_nonfft_original_script_editor_audit.py)" = b2bb693d007c7c2900e741ce6aa18b7924e5ef59
           test "$(git hash-object tools/gt_nonfft_original_script_editor/private-editor.sh)" = 6caacb29709f76c4f27b3eef4bd75e76e2dd8705
           test "$(git hash-object tools/gt_nonfft_original_script_editor/OriginalScriptIdentityValidation.cs)" = 27459d9cc6ae03a035d3d91088db1f11f25684fa
@@ -649,6 +651,17 @@ jobs:
           assert r["cs0246_metadata_readable_providers"]+r["cs0246_metadata_unreadable_providers"]==r["cs0246_original_providers_rehashed"]
           assert r["cs0246_full_provider_census"] is (r["cs0246_metadata_readable_providers"]==151)
           assert r["cs0246_simple_name_candidates_only"] is True
+          loc=r["cs0246_location_categories"]
+          assert len(loc)==6 and all(type(v) is int and v>=0 for v in loc)
+          assert sum(loc)==r["cs0246_distinct_location_rows"]<=r["cs0246_location_parsed_log_lines"]
+          assert r["cs0246_location_parsed_log_lines"]+r["cs0246_location_unparsed_log_lines"]==r["cs0246_log_lines"]-r["cs0246_unparsed_lines"]
+          assert 0<=r["cs0246_exact_column_token_rows"]<=sum(loc[3:])
+          assert 0<=r["cs0246_using_line_clue_rows"]<=r["cs0246_exact_column_token_rows"]
+          assert 0<=r["cs0246_attribute_line_clue_rows"]<=r["cs0246_exact_column_token_rows"]
+          assert r["cs0246_location_scope_only"] is True
+          for key in ("cs0246_attribute_suffix_candidate_names","cs0246_typeref_candidate_names","cs0246_target_assembly_typeref_candidate_names","cs0246_exported_type_candidate_names"):
+              assert 0<=r[key]<=r["cs0246_distinct_simple_names"]
+          assert r["cs0246_target_assembly_typeref_candidate_names"]<=r["cs0246_typeref_candidate_names"]
           print("GT_ORIGINAL_SCRIPT_EDITOR_FIXED_AGGREGATE_VERIFIED")
           PY
       - name: Scrub private originals, export, traces and logs

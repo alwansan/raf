@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "PASS_STATIC_SCENE_BINDING_GLOBAL_GUID_AND_CASEFOLD_SYNTHETIC_CONTROLS",
+  "actual_run": 47273165289,
+  "job_id": 144840441098,
+  "head_sha": "164d3bc004a4f8bea4945692542838fd2201f8a0",
+  "plan_run": 47273165285,
+  "runner_run": 47273165295,
+  "synthetic_tests_passed": 14,
+  "original_source_acquired": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
