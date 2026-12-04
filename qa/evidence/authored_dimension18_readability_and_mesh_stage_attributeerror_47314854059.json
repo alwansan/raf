@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_RECONCILIATION",
+  "checks": {
+    "heads_jobs": true,
+    "artifacts": true,
+    "controls": true,
+    "authored_addresses": true,
+    "flag_3_rows": true,
+    "authored_dimension": true,
+    "authored_readability": true,
+    "geometry_exact": true,
+    "only_baseline_channel_diff": true,
+    "authored_scope": true,
+    "original_failure": true
+  },
+  "observed": [
+    {
+      "run": 47314854059,
+      "job": 144979161179,
+      "head": "b71079ddbbb3bf05f1cc1957f99bf0836669e168",
+      "marker": "WM01_AUTHORED_ANDROID_BUNDLE_LAYOUT",
+      "head_verified": true,
+      "conclusion": "success",
+      "tests": 17,
+      "aggregate": {
+        "address_matches": 10,
+        "authored_mesh_geometry_exact": true,
+        "authored_uv_exact": true,
+        "bundle_bytes": 9568,
+        "bundle_files": 1,
+        "container_rows": 10,
+        "direct_assetbundle_count": 1,
+        "direct_class_ids": {
+          "21": 1,
+          "28": 2,
+          "43": 5,
+          "48": 1,
+          "142": 1,
+          "200": 1
+        },
+        "dual_player_executed": false,
+        "dual_player_sources_compiled": true,
+        "environment_assetbundle_count": 1,
+        "environment_class_ids": {
+          "21": 1,
+          "28": 2,
+          "43": 5,
+          "48": 1,
+          "142": 1,
+          "200": 1
+        },
+        "exact_address_table_verified": true,
+        "flag_observations": [
+          {
+            "bundle_readable": true,
+            "bundle_uv_dimension": 18,
+            "editor_geometry_metadata_exact": true,
+            "editor_readable": true,
+            "editor_uv_dimension": 2,
+            "geometry_vs_baseline": {
+              "all_fields_exact": false,
+              "channel_rows_different": 1,
+              "fields_exact": {
+                "channels": false,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 1,
+              "submesh_rows_different": 0
+            },
+            "geometry_vs_input": {
+              "all_fields_exact": true,
+              "channel_rows_different": 0,
+              "fields_exact": {
+                "channels": true,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 0,
+              "submesh_rows_different": 0
+            },
+            "input_dimension_high": true,
+            "input_readable": true,
+            "ordinal": 0,
+            "readability_exact": true,
+            "staged_bytes_preserved": true
+          },
+          {
+            "bundle_readable": false,
+            "bundle_uv_dimension": 2,
+            "editor_geometry_metadata_exact": true,
+            "editor_readable": false,
+            "editor_uv_dimension": 2,
+            "geometry_vs_baseline": {
+              "all_fields_exact": true,
+              "channel_rows_different": 0,
+              "fields_exact": {
+                "channels": true,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 0,
+              "submesh_rows_different": 0
+            },
+            "geometry_vs_input": {
+              "all_fields_exact": true,
+              "channel_rows_different": 0,
+              "fields_exact": {
+                "channels": true,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 0,
+              "submesh_rows_different": 0
+            },
+            "input_dimension_high": false,
+            "input_readable": false,
+            "ordinal": 1,
+            "readability_exact": true,
+            "staged_bytes_preserved": true
+          },
+          {
+            "bundle_readable": false,
+            "bundle_uv_dimension": 18,
+            "editor_geometry_metadata_exact": true,
+            "editor_readable": false,
+            "editor_uv_dimension": 2,
+            "geometry_vs_baseline": {
+              "all_fields_exact": false,
+              "channel_rows_different": 1,
+              "fields_exact": {
+                "channels": false,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 1,
+              "submesh_rows_different": 0
+            },
+            "geometry_vs_input": {
+              "all_fields_exact": true,
+              "channel_rows_different": 0,
+              "fields_exact": {
+                "channels": true,
+                "index_bytes": true,
+                "index_format": true,
+                "index_sha256": true,
+                "submesh_ranges": true,
+                "vertex_bytes": true,
+                "vertex_count": true,
+                "vertex_sha256": true
+              },
+              "low_nibble_only_changed_channel_rows": 0,
+              "low_nibble_only_hypothesis": false,
+              "other_changed_channel_rows": 0,
+              "submesh_rows_different": 0
+            },
+            "input_dimension_high": true,
+            "input_readable": false,
+            "ordinal": 2,
+            "readability_exact": true,
+            "staged_bytes_preserved": true
+          }
+        ],
+        "flag_probe": true,
+        "flag_rows_observed": 3,
+        "game_runtime": false,
+        "hypothesis_discriminator_only": true,
+        "local_typed_addresses": 10,
+        "manifest_preserved": true,
+        "material_probe": true,
+        "material_shader_edges": 1,
+        "material_signed_parser_exact": true,
+        "material_texture_edges": 1,
+        "mesh_draw_verified": false,
+        "mesh_index_bytes": 6,
+        "mesh_probe": true,
+        "mesh_runtime_readback": false,
+        "mesh_streamed": false,
+        "mesh_submeshes": 1,
+        "mesh_vertex_attributes": 2,
+        "mesh_vertex_bytes": 60,
+        "module_mode": "runtime_modules",
+        "multistream_active_channels_exact": true,
+        "multistream_authored_exact": true,
+        "multistream_index_bytes": 12,
+        "multistream_indices_exact": true,
+        "multistream_layout": {
+          "active_channel_count": 2,
+          "active_stream_count": 2,
+          "channel_count": 14,
+          "dimension_high_nibble_nonzero": 0,
+          "dimension_low_nibble_in_one_to_four": 0,
+          "dimensions_outside_one_to_four": 0,
+          "formats_outside_known_widths": 0,
+          "nonzero_stream_channels": 1,
+          "position_channel_active": true,
+          "single_stream_extent_violations": 0,
+          "vertex_extent_divisible": true
+        },
+        "multistream_probe": true,
+        "multistream_single_stream_eligible": false,
+        "multistream_streamed": false,
+        "multistream_submesh_exact": true,
+        "multistream_vertex_bytes": 80,
+        "multistream_vertices_exact": true,
+        "negative_container_object_path_ids": 3,
+        "negative_shader_path_ids": 0,
+        "negative_texture_path_ids": 0,
+        "original_flag_encoding_verified": false,
+        "original_payload_exported": false,
+        "original_readability_change_authorized": false,
+        "serialized_files": 1,
+        "source_assets_authored": true,
+        "status": "OBSERVED_AUTHORED_BUNDLE_LAYOUT",
+        "unity_version": "2021.3.45f2",
+        "unityfs_header": true
+      },
+      "artifact": {
+        "id": 15829184488,
+        "bytes": 1875,
+        "digest": "sha256:e7915dce759eaddc4b012375a10ca0bbdf81ee36bdcb7a3f73cd092fcdf45417",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "failed_steps": []
+    },
+    {
+      "run": 47312002970,
+      "job": 144969428077,
+      "head": "1ba5d5ae5b7aa05794c40127fd063a9ccc5e0598",
+      "marker": "WM01_ANDROID_SINGLE_MESH_STAGE",
+      "head_verified": true,
+      "conclusion": "failure",
+      "tests": 148,
+      "aggregate": {
+        "D_fanout_input_extent_census": {
+          ".asset": {
+            "files": 5861,
+            "max_bytes": 10226486,
+            "over_existing_cap": 0
+          },
+          ".mat": {
+            "files": 950,
+            "max_bytes": 6561,
+            "over_existing_cap": 0
+          },
+          ".meta": {
+            "files": 14938,
+            "max_bytes": 2805,
+            "over_existing_cap": 0
+          },
+          ".prefab": {
+            "files": 869,
+            "max_bytes": 5137127,
+            "over_existing_cap": 0
+          },
+          ".shader": {
+            "files": 128,
+            "max_bytes": 5426,
+            "over_existing_cap": 0
+          },
+          ".unity": {
+            "files": 10,
+            "max_bytes": 142254040,
+            "over_existing_cap": 1
+          }
+        },
+        "D_full_scene_yaml_read_required": true,
+        "D_large_scene_exact_bytes_commitment_required": true,
+        "D_large_scene_matches_selected_renderer_trace": true,
+        "D_other_file_caps_unchanged": true,
+        "D_unique_large_scene_read_extent": 142254040,
+        "XAPK": false,
+        "android_draw_verified": false,
+        "android_mesh_full_trace": {
+          "ambiguous_selected_keys": 0,
+          "missing_selected_keys": 0,
+          "required_keys": 15,
+          "uniquely_traced_keys": 15
+        },
+        "android_mesh_material_trace": {
+          "ambiguous_selected_keys": 0,
+          "missing_selected_keys": 0,
+          "required_keys": 5,
+          "uniquely_traced_keys": 5
+        },
+        "android_mesh_renderer_trace": {
+          "ambiguous_selected_keys": 0,
+          "missing_selected_keys": 0,
+          "required_keys": 12,
+          "uniquely_traced_keys": 12
+        },
+        "completed_meshes": 0,
+        "failure_reason": "private_failure",
+        "failure_type": "AttributeError",
+        "layout_observations": [],
+        "material_ordinal": 0,
+        "original_game_runtime_verified": false,
+        "original_payload_exported": false,
+        "phase": "mesh_stage_geometry",
+        "status": "INCONCLUSIVE"
+      },
+      "artifact": {
+        "id": 15831591885,
+        "bytes": 8214,
+        "digest": "sha256:32f4bb390eeb81afb8f86f4b730da8e6ca92a2bfdb8b8e792cab622b7869d412",
+        "upload_match": true,
+        "zip_opened": false
+      },
+      "failed_steps": [
+        "Stage exact four original single-material Mesh assets before source cleanup"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "source_contract_verified": true,
+    "stage_blob": "122bbd56d7dc61de366c99c4d3a39eac7e407a1f",
+    "graph_blob": "1b8db5ce3ea6bb833369d2c570be90f7826aab41",
+    "actual_exception": "AttributeError",
+    "stage_expression": "docs[xk][1].get(\"m_IsReadable\")",
+    "graph_value": "(43, None)",
+    "interpretation": "Given the exact class43 result, identity-only Mesh docs intentionally have no parsed body. The expression is guaranteed to raise AttributeError on that result. Actual private traceback was not published; this is a source-proven defect consistent with observed stage/ordinal and exception, not a new original geometry result.",
+    "recommendation": "Use exact existing single-document Mesh43 signed-fileID validator and duplicate-key rejecting YAML loader to read m_IsReadable from the same bound export document as geometry; require bool or integer 0/1, reject missing or malformed. Prefer one bounded read for both geometry and flag, preserve bytes and file identity. No modification to production or original asset readability."
+  },
+  "local_control": {
+    "path": "qa/check_mesh_readability_contract.py",
+    "blob": "d5bd3ce59cb739b386e066bf34ca8e6f14bd47a2",
+    "commit": "5cc36720cc37fce99faaf171de272edc308b28f6",
+    "method": "Local Python3/PyYAML6.0.3 on copied pinned parser function excerpts and authored minimal YAML; exact failing expression reproduced with (43,None). Published script embeds exact GitHub function excerpts; local excerpts lengths match. Full module and production integration not executed.",
+    "local_fragment_sha256": {
+      "full_mesh_document_body": "4d467f3a52364bfe17fc9f9c1e0cb01a9623d6bdfdddc8a4e0f67f93b1da38c0",
+      "load_mesh_yaml": "3541bf7d2696008c56c5e26c175fdff4dfd3589bd2f910a9e35aa794344fcd34"
+    },
+    "tests": 17,
+    "passed": 17,
+    "positive": 4,
+    "negative": 13,
+    "old_attributeerror_reproduced": true
+  },
+  "limits": {
+    "authored_dimension_high_raw_preserved": true,
+    "authored_editor_dimension_two": true,
+    "original_dimension_encoding_verified": false,
+    "original_serialized_geometry_drift_resolved": false,
+    "actual_android_mesh_runtime_verified": false,
+    "game_repair_verified": false,
+    "private_traceback_available": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
