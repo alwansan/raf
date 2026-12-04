@@ -1,6 +1,7 @@
 """Synthetic raster frame comparisons only; no original pixels."""
-import copy,unittest
-from tools.white_mesh_batch.d_android_mesh_raster_contract import SIZE,FRAMES,CLEAR,ORDINALS,sha,verify,raster_history
+import copy,unittest,tempfile
+from pathlib import Path
+from tools.white_mesh_batch.d_android_mesh_raster_contract import SIZE,FRAMES,CLEAR,ORDINALS,sha,verify,raster_history,read_capture_file,verify_capture_file,CAPTURE_BYTES
 
 def fixture():
     run="123-1";ms="a"*64;xs="b"*64;ins="c"*64
@@ -47,3 +48,19 @@ class RasterContract(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mesh_raster_binding"):verify(*f)
         f=fixture();f[-2]["input_sha256"]="f"*64
         with self.assertRaisesRegex(ValueError,"mesh_raster_commitment"):verify(*f)
+
+    def test_private_binary_capture_order_and_extent(self):
+        f=fixture();captures=f[-1]
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"raster-captures.rgba"
+            raw=b"".join(captures[i,v,k] for i in ORDINALS for v in (0,1) for k in FRAMES)
+            self.assertEqual(len(raw),CAPTURE_BYTES)
+            p.write_bytes(raw)
+            self.assertEqual(read_capture_file(p),captures)
+            self.assertEqual(verify_capture_file(*f[:-1],p)["captures_compared"],32)
+            p.write_bytes(raw[:-1])
+            with self.assertRaisesRegex(ValueError,"mesh_raster_capture_file"):read_capture_file(p)
+            p.write_bytes(raw+b"x")
+            with self.assertRaisesRegex(ValueError,"mesh_raster_capture_file"):read_capture_file(p)
+            p.unlink();other=Path(d)/"other.rgba";other.write_bytes(raw);p.symlink_to(other)
+            with self.assertRaisesRegex(ValueError,"mesh_raster_capture_file"):read_capture_file(p)

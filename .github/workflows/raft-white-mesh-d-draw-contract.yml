@@ -21,6 +21,7 @@ on:
       - tools/white_mesh_batch/test_d_android_mesh_gpu_contract.py
       - tools/white_mesh_batch/d_android_mesh_raster_contract.py
       - tools/white_mesh_batch/test_d_android_mesh_raster_contract.py
+      - tools/white_mesh_batch/Wm01OriginalAssetRaster.cs
       - tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs
       - tools/white_mesh_batch/d_android_mesh_player.py
       - tools/white_mesh_batch/test_d_android_mesh_player.py

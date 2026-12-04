@@ -79,3 +79,16 @@ def verify(joint,run,material_sha,mesh_sha,input_sha,receipt,captures):
         result.append(dict(ordinal=i,visible_views=sum(v["contribution"]>0 for v in safe),chromatic_views=sum(v["chromatic"]>0 for v in safe),views=safe))
     return dict(status="OBSERVED_WM01_ANDROID_ISOLATED_ORIGINAL_ASSET_DRAW",captures_compared=32,mesh_cases_visible=4,rows=result,
         isolated_original_asset_draw_verified=True,original_scene_renderer_verified=False,white_mesh_repair_verified=False,original_game_runtime_verified=False,physical_phone=False,XAPK=False,original_payload_exported=False)
+
+CAPTURE_BYTES=32*SIZE*SIZE*4
+def read_capture_file(path):
+    """Fixed ordinal/view/frame order, private only; never interpret guest paths."""
+    need(isinstance(path,Path) and path.is_file() and not path.is_symlink() and path.name=="raster-captures.rgba" and path.stat().st_size==CAPTURE_BYTES,"mesh_raster_capture_file")
+    keys=[(i,v,k) for i in ORDINALS for v in (0,1) for k in FRAMES]
+    with path.open("rb") as fp:
+        data={k:fp.read(SIZE*SIZE*4) for k in keys}
+        need(all(len(b)==SIZE*SIZE*4 for b in data.values()) and not fp.read(1),"mesh_raster_capture_file")
+    return data
+
+def verify_capture_file(joint,run,material_sha,mesh_sha,input_sha,receipt,path):
+    return verify(joint,run,material_sha,mesh_sha,input_sha,receipt,read_capture_file(path))
