@@ -84,7 +84,7 @@ def census(parsed):
         multi_state_layout_property_attribute_count_histogram=dict(Counter(str(len(p["m_Attributes"])) for p in props)),
         multi_state_layout_measurement_complete=True,multi_state_layout_production_authorized=False,multi_state_layout_shaderlab_composed=False)
 
-def probe(paths,records,rows,materials,shader,groups,out):
+def probe(paths,records,rows,materials,shader,groups,out,*,repair=False):
     import UnityPy
     from scripts.gt_zip2_payloads import fingerprint
     from scripts.w1_probe_original_shader_links import resolve_pointer
@@ -105,6 +105,10 @@ def probe(paths,records,rows,materials,shader,groups,out):
     summary,_=closure.shader_summary(obj)
     direct.need((summary["properties"],summary["passes"],summary["pairs"],summary["unmatched_vs"],summary["unmatched_fs"],summary["distinct_programs"])==(27,7,524,184,203,661),"multi_state_layout_identity")
     out["phase"]="multi_state_layout_isolate"
-    out.update(census(obj.read_typetree()["m_ParsedForm"]))
+    parsed=obj.read_typetree()["m_ParsedForm"]
+    if repair:
+        from tools.white_mesh_batch.wm01_direct_multi_layout_repair import census as repair_census
+        out.update(repair_census(parsed))
+    else:out.update(census(parsed))
     direct.need(fingerprint(paths[k[0]])==tuple(records["Raft_Data/"+k[0]][1:]),"multi_state_layout_identity")
     out["multi_state_layout_shader_owner_rehashed"]=True

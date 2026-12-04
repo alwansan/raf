@@ -1,4 +1,4 @@
-name: WHITE MESH isolate additional shader property and render-state layout rejection
+name: WHITE MESH repair exact Normal Gamma flags and isolate pass LOD
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair -v
       - name: Checkout exact immutable ZIP2 manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -80,12 +80,12 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Isolate exact source property and render-state layout
+      - name: Verify exact property flag repair and separate pass LOD from remaining render states
         run: |
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/wm01-multi-safe"
-          timeout 7800s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-state-layout
+          timeout 7800s python3 -B -m tools.white_mesh_batch.wm01_direct_source_cohort --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --out "$RUNNER_TEMP/wm01-multi-safe/aggregate.json" --multi-probe --multi-layout-repair
       - name: Publish aggregate only
         if: always()
         uses: actions/upload-artifact@v4
