@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_ORIGINAL_VARYING_BINARY_WITNESS",
+  "prior_actual_run": 47371199374,
+  "prior_unidentified_fragment_inputs": 1315,
+  "prior_unidentified_vertex_outputs": 2505,
+  "module_blob": "85d705295ca1b86eea4853287e3d01b814a526d2",
+  "workflow_commit": "dd3729c8f824fc3a63fd7b06e3b89967902d8b4a",
+  "run_id_at_check": 47373169216,
+  "run_status_at_check": "queued",
+  "new_controls_planned": 9,
+  "scope": "Rejoin all 401 exact source paired routes, retain original source-derived register location attributes, source-only reversible bijective location permutation within 0..31. Compile both variants for each stage, independently parse SPIR-V entrypoint and storage-class-specific OpDecorate Location operand positions, join reflection and reverse precisely those operands, require byte-exact normalized binaries and matching original pair locations/types. Report absent reflected declarations separately. Authored sparse real CPU calibration, negative controls, no dependence on debug names or guessed aliases, no Unity or production admission.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
