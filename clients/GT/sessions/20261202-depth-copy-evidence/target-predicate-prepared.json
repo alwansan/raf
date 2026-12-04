@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_TARGET_PREDICATE_AND_FIND_CONSUMER",
+  "prior_actual_run": 47292526928,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/target-selector-actual-47292526928.json",
+  "prior_equal_branch_sites": 1,
+  "prior_pass_taken": 5,
+  "prior_pass_fallthrough": 2,
+  "diagnostic_commit": "ddd3285031f49d0d7e13d1059d70f100f4c09651",
+  "workflow": ".github/workflows/raft-gt-depth-target-predicate.yml",
+  "workflow_blob": "78b87f4e39b85239734f513288dde1fad0b59e2f",
+  "scanner": "tools/gt_depth_target_predicate/Program.cs",
+  "scanner_blob": "8bdbe31713e4b9f50e833b75c0bd1f8dc46b29d0",
+  "planned_controls": 93,
+  "planned_new_controls": 8,
+  "predicate_field_type_kinds": [
+    "bool",
+    "int32",
+    "exact_local_enum",
+    "other_value_type",
+    "other"
+  ],
+  "second_find_call_classes": [
+    "unadmitted",
+    "exact_Shader_get_isSupported",
+    "other_Shader_receiver",
+    "Object_receiver",
+    "other_receiver",
+    "Object_op_Implicit",
+    "Object_equality_or_inequality",
+    "other_Object_bool_call",
+    "Shader_argument",
+    "Object_argument",
+    "other_argument"
+  ],
+  "scope": "Require one exact bounded equality predicate field/literal pair, classify exact local enum declarations and matching value counts, direct declared field writes, structural origins and address/unresolved references. Classify exact adjacent second Shader.Find consumer by unique stack-slot and scoped signature; no external type resolution, private names, inferred dynamic field value or actual draw. Retain historical topology join and original DLL digest. Independent full MonoScript run47294128887 passed scanner compilation and full source rehash, reached projection at observation; no duplicate run.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "predicate_runtime_value_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
