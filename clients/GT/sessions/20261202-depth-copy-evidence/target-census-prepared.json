@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_TARGET_CONSTRUCTOR_CONSUMER_CENSUS",
+  "prior_actual_run": 47288454638,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/blit-shader-source-actual-47288454638.json",
+  "prior_false_positive_blit_shader_name_literal": 1,
+  "diagnostic_commit": "1d8ea06f5df0e402978440a806cb41e7543eebdf",
+  "workflow": ".github/workflows/raft-gt-depth-target-census.yml",
+  "workflow_blob": "579ac64384f0561bb41e916354489d242c93dd37",
+  "scanner": "tools/gt_depth_target_census/Program.cs",
+  "scanner_blob": "fe684ff8a8dc5269cf67687160495acf6a3a638b",
+  "planned_controls": 73,
+  "planned_new_controls": 7,
+  "constructor_classes": [
+    "only_exact_target_literal",
+    "target_with_other_null_or_stop",
+    "other_literal_only",
+    "null_or_mixed_non_target_literals",
+    "unresolved"
+  ],
+  "consumer_classes": [
+    "Material_SetPass",
+    "other_Material_receiver",
+    "typed_Blit",
+    "Graphics_or_CommandBuffer_named_draw_with_typed_Material",
+    "other_Graphics_or_CommandBuffer_Material_argument",
+    "other_Material_argument",
+    "Object_argument",
+    "other"
+  ],
+  "consumer_origin_classes": [
+    "only_candidate_origin",
+    "candidate_mixed",
+    "no_candidate_in_bounded_origins",
+    "unresolved_without_candidate"
+  ],
+  "scope": "All scoped original Material(Shader) constructor sites up to 512; exact target literal coverage, including both original adjacent Find seeds, via bounded structural shader source graph. Candidate methods from exact Material field reads/returns and target-name constructor candidates, up to 128; enumerate scoped Material receiver and Material/Object argument slots up to 4096, reverse through bounded local stores and casts. No inference of runtime identity, full call graph, other material constructors, all rendering paths or visual parity. False-positive Blit remains excluded as positive target proof.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "typed_consumer_runtime_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
