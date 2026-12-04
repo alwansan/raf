@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_EXACT_NEW_PROVIDER_PART_CAPTURE",
+  "prior_actual_run": 47307240128,
+  "prior_outside_staged_targets": 283,
+  "prior_outside_staged_slots": 559,
+  "manifest_blob": "4201fda426d80caba36c275ceaddb440b05c5b4e",
+  "manifest_oversize_provider_sizes": [
+    295782704,
+    301743760,
+    388054288,
+    445291168,
+    538497440,
+    545736336,
+    679414848,
+    731390320,
+    1779131136
+  ],
+  "all_nine_within_2GiB": true,
+  "tool_commit": "711f22109c9a0c37a90ec0f396d4e08c82eaad0b",
+  "tool_blob": "cc8243d0b3f1fa29648479ab614b7022dd19a3e2",
+  "workflow_commit": "b09a4dfaa2e5041d3e30f1096d6d3f8baa7fbb0b",
+  "workflow_blob": "e521c261f05dd4bdbffc716f83bd684c0238eee5",
+  "planned_new_controls": 11,
+  "planned_retained_controls": 25,
+  "runs": [
+    {
+      "id": 47308882086,
+      "name": "GT B46 exact new provider split-part mip recovery (CPU ONLY)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47308881944,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "maximum_new_providers": 1,
+  "provider_cap_bytes": 2147483648,
+  "batch_targets": 32,
+  "batch_payload_bytes": 134217728,
+  "individual_payload_bytes": 33554432,
+  "read_chunk_bytes": 2097152,
+  "scope": "Recreate authenticated same-instance missing-set and actual source-linked descriptor mapping. Require exact known prior outside-stage partition, group by manifest provider, choose one maximizing bounded consumer coverage, exact sparse checkout and full logical SHA256 over ordered numbered original parts with same-read range capture. No full reconstruction, no provider chosen merely by size. Decode explicit top and all lower BC mips, remove sparse provider and verify source owner/missing-set invariants. No legacy limit or B46 guard change, no installation, no production.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
