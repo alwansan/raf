@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "PASS_AUTHORED_ARRAY_CONSUMER_CENSUS_CONTROLS",
+  "actual_run": 47322823793,
+  "actual_job": 145006373965,
+  "actual_head": "6d5433757a61471f2d87a5d336b79fe8eed79a7d",
+  "conclusion": "success",
+  "controls_passed": 9,
+  "original_source_acquired": false,
+  "actual_full_consumer_census": false,
+  "transfer_admitted": false,
+  "production": false,
+  "unity": false,
+  "device": false,
+  "XAPK": false
+}
