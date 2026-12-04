@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-04",
+  "status": "PASS_INDEPENDENT_RECONCILIATION_OF_TWO_FAILED_JOBS",
+  "checks": {
+    "run_heads": true,
+    "build": true,
+    "transport": true,
+    "mesh_calibration": true,
+    "vertex_partial": true,
+    "scope": true,
+    "boot_native_signal": true,
+    "gt_stage": true,
+    "gt_failure": true,
+    "tests": true,
+    "artifact": true
+  },
+  "runs": [
+    {
+      "run": 47318013766,
+      "job": 144989937154,
+      "head": "006d0c89c84a849fdb4798c28963f0cba3c14d0f",
+      "conclusion": "failure",
+      "head_verified": true,
+      "steps_passed": 11,
+      "failed_steps": [
+        "Verify exact source-free binary transport to ready Vulkan app"
+      ],
+      "tests": 15,
+      "aggregate": {
+        "WM01_AUTHORED_PLAYER_BUILD_DIAGNOSTIC": {
+          "XAPK": false,
+          "apk_present": true,
+          "build": {
+            "android_gles3_only": false,
+            "android_vulkan_only": true,
+            "apk_bytes": 12525604,
+            "apk_sha256": "4a966afb31a60040dd17f7b2345d75f13a589978d5defdf43ce32a09e0eadb04",
+            "debuggable_requested": true,
+            "failure_category": "",
+            "graphics_api": "Vulkan",
+            "linear": true,
+            "phase": "complete",
+            "probe_mode": "bundle",
+            "run_id": "47318013766-1",
+            "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+            "unity_version": "2021.3.45f2",
+            "x86_64_enum": true
+          },
+          "build_receipt_present": true,
+          "categories": [],
+          "child_exit": 0,
+          "compiler_error_codes": [],
+          "compiler_errors": [],
+          "expected_graphics_api": "Vulkan",
+          "expected_probe_mode": "bundle",
+          "method_entered": true,
+          "original_assets_loaded": false,
+          "run_id": "47318013766-1",
+          "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+          "wrapper_guard_exact": true
+        },
+        "WM01_AUTHORED_PLAYER_BOOT_DIAGNOSTIC": {
+          "activity_snapshot_observed": false,
+          "actual_runtime_receipt_pulled": true,
+          "apk_sha256": "4a966afb31a60040dd17f7b2345d75f13a589978d5defdf43ce32a09e0eadb04",
+          "app_exit_records": [],
+          "app_process_observed": true,
+          "app_scoped_log_lines": 287,
+          "autonomous_embedded_input_admitted": false,
+          "categories": [
+            "native_signal"
+          ],
+          "display_awake_observed": false,
+          "exit": 0,
+          "global_fatal_exception_seen": false,
+          "global_native_signal_seen": true,
+          "input_published": true,
+          "internal_awake_hash_verified": false,
+          "internal_before_scene_hash_verified": false,
+          "internal_first_frame_hash_verified": false,
+          "launcher_resolved": true,
+          "markers": [
+            "component_awake",
+            "start_enter",
+            "first_frame",
+            "ready_written",
+            "input_seen",
+            "authored_mesh_calibration",
+            "authored_mesh_calibration_complete",
+            "authored_gpu_mesh",
+            "authored_gpu_mesh_complete",
+            "runtime_transport_control_exact"
+          ],
+          "observed_android_api": 30,
+          "original_assets_loaded": false,
+          "original_mesh_bundle_loaded": false,
+          "phase": "complete",
+          "power_snapshot_observed": false,
+          "process_alive": false,
+          "ready_pulled": true,
+          "receipt_pulled": true,
+          "requested_android_api": 30,
+          "requested_emulator_gpu": "lavapipe",
+          "run_as_admitted": true,
+          "surface_snapshot_observed": false,
+          "target_activity_resumed_observed": false,
+          "target_surface_observed": false,
+          "target_window_focus_observed": false,
+          "transport_mode": "control",
+          "vkjson_device_families": [],
+          "vkjson_device_name_fields": 0,
+          "vkjson_parsed": true,
+          "vulkan_level_feature": true,
+          "vulkan_version_feature": true,
+          "window_snapshot_observed": false
+        },
+        "WM01_AUTHORED_INTERNAL_TRANSPORT": {
+          "XAPK": false,
+          "actual_backend": "Vulkan",
+          "authored_gpu_mesh_attempts_observed": true,
+          "authored_gpu_mesh_readback_exact": false,
+          "authored_mesh_data_exact": true,
+          "bundle_guest_bytes_exact": true,
+          "device_family": "lavapipe",
+          "distinct_payload_byte_values": 256,
+          "game_runtime": false,
+          "gpu_mesh_rows": [
+            {
+              "all_exact": false,
+              "async_supported": true,
+              "failure_category": "other",
+              "index_bytes_exact": false,
+              "metadata_exact": true,
+              "ordinal": 0,
+              "phase": "vertex_gpu_read",
+              "readable": true,
+              "vertex_bytes_exact": true
+            },
+            {
+              "all_exact": false,
+              "async_supported": true,
+              "failure_category": "other",
+              "index_bytes_exact": false,
+              "metadata_exact": true,
+              "ordinal": 1,
+              "phase": "vertex_gpu_read",
+              "readable": false,
+              "vertex_bytes_exact": true
+            }
+          ],
+          "gpu_readback_verified": false,
+          "guest_abi": "x86_64",
+          "guest_api": 30,
+          "input_guest_bytes_exact": true,
+          "mesh_cases_exact": 2,
+          "mesh_draw_verified": false,
+          "mesh_index_bytes_exact": 18,
+          "mesh_streams_exact": 4,
+          "mesh_vertex_bytes_exact": 140,
+          "original_assets_loaded": false,
+          "original_bundle_gpu_mesh_verified": false,
+          "payload_bytes": 5500000,
+          "physical_phone": false,
+          "serialized_to_runtime_verified": false,
+          "status": "OBSERVED_AUTHORED_INTERNAL_TRANSPORT",
+          "unity_final_hashes_exact": true,
+          "unreadable_gpu_mesh_readback_exact": false
+        }
+      },
+      "missing_report": false,
+      "artifacts": [
+        {
+          "id": 15833395000,
+          "bytes": 2621,
+          "digest": "sha256:e69bf30854c1d598baf216ee89a597bfc4f0cf464b67f3abf2ab33342758de96",
+          "upload_match": true,
+          "zip_opened": false
+        }
+      ]
+    },
+    {
+      "run": 47318272444,
+      "job": 144990819534,
+      "head": "596f12f9f545e7019e0ec0378df037446ec7b528",
+      "conclusion": "failure",
+      "head_verified": true,
+      "steps_passed": 15,
+      "failed_steps": [
+        "Restore complete 134 SHA-authentic original graphics and scenes to real exporter input"
+      ],
+      "tests": 59,
+      "aggregate": {
+        "GT_ZIP2_EXPORT_INPUT_RESOURCES": {
+          "asset_ripper_execution_proven": false,
+          "assetripper_input_ready_for_selected_scope": true,
+          "files_newly_materialized": 134,
+          "files_verified_and_reused": 0,
+          "git_lfs_used": false,
+          "original_bytes_materialized_or_reused": 7532909297,
+          "original_payload_sha256_and_size_verified": true,
+          "original_placeholder_pointers_replaced": 0,
+          "original_resources_verified": 134,
+          "profile": "full",
+          "schema": "GT_ZIP2_REAL_EXPORT_RESOURCE_RESTORATION_V1",
+          "source_commit": "15964ea8f246b6e076ce26b60931ee2e1a9a2385",
+          "source_file_content_exported_in_report": false,
+          "source_verified_bytes": 7532909297,
+          "unity_android_gpu_verified": false
+        }
+      },
+      "missing_report": true,
+      "artifacts": []
+    }
+  ],
+  "report_path_diagnosis": {
+    "workflow_blob": "040cdf7e76434a0ed9d0334034872c2988e07f4f",
+    "producer": "$RUNNER_TEMP/gt-full-b46-source-safe.json",
+    "consumer": "$RUNNER_TEMP/gt-export-original-restore.json",
+    "recommended": "read exact producer path; include source aggregate in safe upload; never accept stale report",
+    "regression": {
+      "path": "qa/check_full_b46_report_path.py",
+      "commit": "16b2e11ad3299290662d41cb734d5adca88a4294",
+      "blob": "51e11dad0fd77b0d8d74301d8e7d140a5a4eb397",
+      "local_sha256": "fcc109cb7b7e0190a90a13926a33d2747cc048e13d72b5dcf9bb9671e0da127f",
+      "tests": 11,
+      "passed": 11,
+      "method": "actual local Bash/Python run, shell step transcribed with equivalent heredoc delimiter; stub original resource restorer writes authored JSON. Reproduced missing path and old stale report acceptance; corrected path rejects wrong count/extent/LFS/SHA/missing/malformed/producer exit and ignores stale old report. No original data or real exporter tested."
+    }
+  },
+  "gpu_source_review": {
+    "blob": "86f2e48d41052f3702e9bb9f9b42bb232463cb7d",
+    "host_blob": "0a5a02dd0f43d67096a678af9c976e632bb6827a",
+    "finding": "Both vertex_buffer_read and exact 80-byte hash established by host. Phase stays vertex_gpu_read and index not established. After vertex flag assignment, C# using scope disposal precedes phase index_gpu_read. Boundary consistent with vertex GraphicsBuffer disposal exception; actual exception name unavailable (other) and exact cause unproven. Separate phase before Dispose, preserve both state results, capture allowlisted exception category, do not swallow failure, independent index attempt with cleanup; no assumption that indices or GPU mesh complete."
+  },
+  "current": {
+    "gt_head": "d2bf896c0dcd53d088669d63cc8d7f7e2b736500",
+    "wm_head": "e034fdcf21078215ca0fb0b32b3de26490da10e5",
+    "original_retry": [
+      {
+        "id": 144985378533,
+        "status": "in_progress",
+        "conclusion": null,
+        "steps_passed": 22,
+        "active": [
+          "Stage twelve native clones and five original material pointer-only changes"
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "full_export_executed": false,
+    "full_source_B46_verified": false,
+    "original_mesh_gpu_verified": false,
+    "index_readback_verified": false,
+    "actual_game_repair_verified": false,
+    "production_changes": false,
+    "XAPK": false
+  }
+}
