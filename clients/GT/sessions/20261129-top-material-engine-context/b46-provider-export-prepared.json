@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_B46_EXACT_PROVIDER_REEXPORT",
+  "prior_actual_run": 47308882086,
+  "prior_authenticated_payloads": 32,
+  "prior_decoded_mips": 343,
+  "prior_source_texture2d_targets": 283,
+  "prior_source_texture2d_slots": 559,
+  "prior_other_slots": 4,
+  "provider_bytes": 388054288,
+  "tool_commit": "3034f881437445ff6347b3e62bfe92beac4bfd37",
+  "tool_blob": "2c04d146aa86d955c31e5153c848a155ac13068c",
+  "workflow_commit": "b3e4280692ec33b4d421e4b86cf1d1d8ab493b6f",
+  "workflow_blob": "8dff4b3caba4b529960781743045a58def7dd9c4",
+  "planned_new_controls": 7,
+  "planned_retained_controls": 36,
+  "runs": [
+    {
+      "id": 47310443882,
+      "name": "GT B46 exact original provider exporter A-B correction (CPU ONLY)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 47310443858,
+      "name": "Raft CI runner compatibility guard (Ubuntu 26.04 transition)",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "scope": "Actual A/B same source exporter correction. A exact 287 missing typed targets /563 original slots; authenticate exact 283 Texture2D source links and one provider; add only manifest verified provider and confirm all other staged originals unchanged. B different exporter instance; join by original material owner/pathID, property and original typed texture owner/pathID, verify exact UV and physical typed target. Compare missing source-slot sets and run unmodified B46. No guessed GUID, no claim of native mip installation/pixel parity, no production or player. Private A and B artifacts removed; only aggregate receipts.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
