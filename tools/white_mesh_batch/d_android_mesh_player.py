@@ -10,10 +10,11 @@ from tools.white_mesh_batch.d_draw_slot_contract import need
 PRE="PREPARED_WM01_ANDROID_DUAL_BUNDLE_READBACK"
 PASS="OBSERVED_WM01_ANDROID_DUAL_BUNDLE_READBACK"
 def mesh_request(stage,stage_sha,pack,run,sha,material_sha):
+    need(pack.get("all_four_runtime_single_stream_eligible") is True and type(pack.get("runtime_single_stream_eligible")) is int and pack["runtime_single_stream_eligible"]==4,"mesh_dual_bundle_commitment")
     rows=mesh.spec_rows(stage);ids=[x["material_ordinal"] for x in rows]
     need(stage["run_id"]==run and sha!=material_sha and pack["status"]=="OBSERVED_WM01_ANDROID_MESH_BUNDLE" and pack["phase"]=="complete"
          and pack["run_id"]==run and pack["bundle_sha256"]==sha and pack["stage_sha256"]==stage_sha and mesh.strict_equal(pack["material_ordinals"],ids)
-         and pack["mesh_rows_exact"]==4 and pack["container_entries"]==pack["container_exact_address_matches"]==4 and pack["container_external_or_null"]==0
+         and type(pack["mesh_rows_exact"]) is int and pack["mesh_rows_exact"]==4 and pack["container_entries"]==pack["container_exact_address_matches"]==4 and pack["container_external_or_null"]==0
          and pack["container_local_classes"]=={"Mesh":4} and pack["device_runtime_verified"] is False
          and pack["vertex_bytes_exact"]==sum(x["geometry"]["vertex_bytes"] for x in rows)
          and pack["index_bytes_exact"]==sum(x["geometry"]["index_bytes"] for x in rows),"mesh_dual_bundle_commitment")

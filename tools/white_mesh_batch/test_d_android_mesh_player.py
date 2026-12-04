@@ -8,7 +8,7 @@ def fixture():
     cfg,run,mat_sha,_,r=native_fixture()
     stage,_,_,mesh_sha,_,m=mesh_fixture()
     stage_sha="c"*64
-    pack=dict(status="OBSERVED_WM01_ANDROID_MESH_BUNDLE",phase="complete",run_id=run,bundle_sha256=mesh_sha,stage_sha256=stage_sha,material_ordinals=[0,1,3,4],mesh_rows_exact=4,container_entries=4,container_exact_address_matches=4,container_external_or_null=0,container_local_classes={"Mesh":4},device_runtime_verified=False,vertex_bytes_exact=240,index_bytes_exact=24)
+    pack=dict(status="OBSERVED_WM01_ANDROID_MESH_BUNDLE",phase="complete",run_id=run,bundle_sha256=mesh_sha,stage_sha256=stage_sha,material_ordinals=[0,1,3,4],mesh_rows_exact=4,all_four_runtime_single_stream_eligible=True,runtime_single_stream_eligible=4,container_entries=4,container_exact_address_matches=4,container_external_or_null=0,container_local_classes={"Mesh":4},device_runtime_verified=False,vertex_bytes_exact=240,index_bytes_exact=24)
     req=mesh_request(stage,stage_sha,pack,run,mesh_sha,mat_sha)
     data=exact_runtime_input(cfg,run,mat_sha,req);sha=bundle.digest(data)
     r["input_sha256"]=sha;m["input_sha256"]=sha
@@ -25,7 +25,7 @@ class DualBundle(unittest.TestCase):
         self.assertNotIn(b'"expected"',f[6]);self.assertNotIn(b'"vertex_sha256"',f[6])
     def test_wrong_mesh_pack(self):
         f,ss,p=fixture();_,stage,run,ms,xs,*_=f
-        for k,bad in (("stage_sha256","stale"),("run_id","124-1"),("mesh_rows_exact",3),("material_ordinals",[0,1,2,4]),("vertex_bytes_exact",239),("device_runtime_verified",True)):
+        for k,bad in (("stage_sha256","stale"),("run_id","124-1"),("mesh_rows_exact",3),("all_four_runtime_single_stream_eligible",False),("runtime_single_stream_eligible",3),("material_ordinals",[0,1,2,4]),("vertex_bytes_exact",239),("device_runtime_verified",True)):
             with self.assertRaisesRegex(ValueError,"mesh_dual_bundle_commitment"):mesh_request(stage,ss,p|{k:bad},run,xs,ms)
     def test_native_or_mesh_failure_not_admitted(self):
         f,_,_=fixture();f[7]["textures"][0]["levels"][0]["samples"][0]=1

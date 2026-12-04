@@ -1,4 +1,4 @@
-name: WHITE MESH authored Android Mesh binary layout and editor API discriminator
+name: WHITE MESH authored two-stream Android mesh layout and joint player compile
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module_mode: [assetbundle]
+        module_mode: [runtime_modules]
     env:
       GIT_LFS_SKIP_SMUDGE: '1'
       WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
@@ -28,6 +28,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             tools/white_mesh_batch
+            clients/WHITE_MESH
       - name: Stage authored shader and bundle layout builder only
         run: |
           set -euo pipefail
@@ -36,11 +37,13 @@ jobs:
           mkdir -m 700 wm01-layout-private
           mkdir -p wm01-layout-project/Assets/Editor wm01-layout-project/{Packages,ProjectSettings}
           cp tools/white_mesh_batch/Wm01BundleLayoutProbe.cs tools/white_mesh_batch/Wm01AndroidMeshBundleBuild.cs wm01-layout-project/Assets/Editor/
-          cp tools/white_mesh_batch/Wm01AndroidMeshReadback.cs wm01-layout-project/Assets/
+          cp tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs wm01-layout-project/Assets/
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-layout-project/Assets/Editor/
           cp tools/white_mesh_batch/Wm01AuthoredLayout.shader wm01-layout-project/Assets/Wm01Authored.shader
           case "$WM01_MODULE_MODE" in
             empty) printf '%s\n' '{"dependencies":{}}' ;;
             assetbundle) printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' ;;
+            runtime_modules) printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' ;;
             *) exit 2 ;;
           esac > wm01-layout-project/Packages/manifest.json
           cp wm01-layout-project/Packages/manifest.json wm01-layout-private/manifest-before.json
@@ -92,13 +95,13 @@ jobs:
           allowDirtyBuild: true
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
-          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01MeshProbe
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01MeshProbe -wm01MultiStreamProbe
       - name: Compare actual object tables and asset bundle class counts
         if: always() && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-layout-project wm01-layout-private
-          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE" --material-probe --mesh-probe
+          python3 -B -m tools.white_mesh_batch.wm01_bundle_layout_probe wm01-layout-project wm01-layout-private "$WM01_LAYOUT_RUN_ID" --module-mode "$WM01_MODULE_MODE" --material-probe --mesh-probe --multistream-probe
           test '${{ steps.unity.outcome }}' = success
       - name: Publish only authored aggregate observations
         if: always()
