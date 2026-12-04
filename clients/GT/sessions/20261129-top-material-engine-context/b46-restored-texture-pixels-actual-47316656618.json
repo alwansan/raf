@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "OBSERVED_B46_RESTORED_TEXTURE_PIXELS",
+  "actual_run": 47316656618,
+  "actual_job": 144985333276,
+  "actual_head": "3d3f6d861f9df2dfe50b1dd815cb597476c135d6",
+  "artifact_id": 15832190941,
+  "artifact_digest": "sha256:ec35faaa071ce7b200480b8c349e1d220e091aa8d2136820810925f9206d9f2b",
+  "artifact_downloaded": false,
+  "conclusion": "success",
+  "controls_passed": 62,
+  "private_cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "all_export_top_mips_semantically_exact": true,
+    "all_source_mip_chains_decoded": true,
+    "batch_count": 9,
+    "declared_mip_levels": 3018,
+    "device": false,
+    "exact_source_slots": 559,
+    "export_lower_mip_pixel_parity_verified": false,
+    "export_unchanged": true,
+    "format_classifications": {
+      "10_raw_rgba_exact": 172,
+      "12_declared_dxt5nm_exact": 53,
+      "12_raw_rgba_exact": 58
+    },
+    "format_counts": {
+      "10": 172,
+      "12": 111
+    },
+    "metrics": {
+      "all_source_transparency_lost": 53,
+      "authenticated_batches": 9,
+      "authenticated_payload_bytes": 258244320,
+      "authenticated_payloads": 283,
+      "decoded_mip_levels": 3018,
+      "pixel_coordinates": 291377152,
+      "provider_bytes_hashed": 3492488592,
+      "raw_alpha_mismatch": 64601992,
+      "raw_rgb_mismatch": 64618496
+    },
+    "native_mip_install_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "planned_source_bytes": 258244320,
+    "production": false,
+    "source_chain_classifications": {
+      "decoded": 283
+    },
+    "source_linked_texture2d_targets": 283,
+    "source_unchanged": true,
+    "status": "OBSERVED_B46_RESTORED_TEXTURE_PIXELS",
+    "top_mip_consumer_slot_classifications": {
+      "declared_dxt5nm_exact": 146,
+      "raw_rgba_exact": 413
+    },
+    "top_mip_target_classifications": {
+      "declared_dxt5nm_exact": 53,
+      "raw_rgba_exact": 230
+    },
+    "unity": false
+  },
+  "interpretation": "All 283 original BC1/BC3 texture chains authenticated and decoded, 3018 levels, 258244320 bytes. Top mip pixel semantic parity 230 raw RGBA, 53 exact source-declared normal unpack; latter deliberately changed raw channels and alpha, not ordinary RGBA parity. 559 exact consumer slots, no unproven/mismatch. Exported lower mips and Unity persistent native installation remain unverified.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
