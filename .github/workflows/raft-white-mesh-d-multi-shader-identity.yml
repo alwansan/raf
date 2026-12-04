@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D unrelated shader identity and engine redirects
+name: WHITE MESH WM01 D exact embedded engine database shader identities
 on:
   workflow_dispatch:
   push:
@@ -26,6 +26,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             android-port/Experiments/ExportLineage
+            android-port/Experiments/W1EngineDatabase
             scripts
             tests
             config
@@ -351,7 +352,11 @@ jobs:
             echo WHITE_MESH_WM01_D_EXPORT_FAILED
             exit 2
           fi
-      - name: Rejoin only two unrelated shader edges including engine redirects and canonical source bytes
+      - name: Generate exact pinned private Unity engine database from the public host source
+        run: |
+          set -euo pipefail
+          timeout 600s dotnet run --project android-port/Experiments/W1EngineDatabase/W1EngineDatabase.csproj -c Release -- "$RUNNER_TEMP/wm01-engine-db-private.json" "$RUNNER_TEMP/wm01-engine-reader-private.json" > "$RUNNER_TEMP/wm01-engine-db-build-private.log" 2>&1
+      - name: Rejoin two original shader keys and exact engine database pointer identities
         run: |
           set -euo pipefail
           timeout 1800s python3 -B -m tools.white_mesh_batch.d_multi_shader_identity \
@@ -359,7 +364,8 @@ jobs:
             --project "$RUNNER_TEMP/b21-private-export/ExportedProject" \
             --w1 "$RUNNER_TEMP/wm01-d-w1-private.json" --b02 "$RUNNER_TEMP/wm01-d-b02-private.json" \
             --renderer-trace "$RUNNER_TEMP/wm01-d-renderer-private.json" --private wm01-unity-private \
-            --bundle-private gt-rank2-bundle-private --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-D-multi-shader-safe.json"
+            --bundle-private gt-rank2-bundle-private --engine-db "$RUNNER_TEMP/wm01-engine-db-private.json" \
+            --engine-reader "$RUNNER_TEMP/wm01-engine-reader-private.json" --run-id "$GT_BUNDLE_RUN_ID" --out "$RUNNER_TEMP/wm01-D-multi-shader-safe.json"
       - name: Publish only safe aggregate observations
         if: always()
         uses: actions/upload-artifact@v4
@@ -385,4 +391,4 @@ jobs:
           rm -rf wm01-unity-project wm01-unity-private "$RUNNER_TEMP/b21-original" "$RUNNER_TEMP/b21-private-export" "$RUNNER_TEMP/b21-compiled" "$RUNNER_TEMP/gt-top-private-streams" "$RUNNER_TEMP/b21" ar-host zip2-original
           rm -f "$RUNNER_TEMP/gt-shared-texture-plan-private.json" "$RUNNER_TEMP/gt-shared-texture-prepare-private.log" "$RUNNER_TEMP/b21-w1-private.json" "$RUNNER_TEMP/b21-b02-private.json" "$RUNNER_TEMP/gt-renderer-private.json" "$RUNNER_TEMP/b21-original-export-private.log" "$RUNNER_TEMP/b21-build-public-tool.log" "$RUNNER_TEMP/gt-b46-provenance-private.log"
           rm -f "$RUNNER_TEMP/wm01-plan-private.json" "$RUNNER_TEMP/wm01-prepare-private.log" "$RUNNER_TEMP/wm01-verify-private.log" "$RUNNER_TEMP/wm01-b-w1-private.json" "$RUNNER_TEMP/wm01-b-b02-private.json" "$RUNNER_TEMP/wm01-b-renderer-private.json" "$RUNNER_TEMP/wm01-b-export-private.log" "$RUNNER_TEMP/wm01-whole-meta-private.log" "$RUNNER_TEMP/wm01-renderer-census-private.log" "$RUNNER_TEMP/wm01-all-owner-census-private.log" "$RUNNER_TEMP/wm01-scene-stage-private.log" "$RUNNER_TEMP/wm01-scene-verify-private.log" "$RUNNER_TEMP/wm01-source-route-private.log" "$RUNNER_TEMP/wm01-admitted-shader-private.log" "$RUNNER_TEMP/wm01-distinct-shader-stage-private.log" "$RUNNER_TEMP/wm01-distinct-shader-verify-private.log" "$RUNNER_TEMP/wm01-D-prepare-private.log" "$RUNNER_TEMP/wm01-D-export-private.log" "$RUNNER_TEMP/wm01-D-verify-private.log" "$RUNNER_TEMP/wm01-d-w1-private.json" "$RUNNER_TEMP/wm01-d-b02-private.json" "$RUNNER_TEMP/wm01-d-renderer-private.json" "$RUNNER_TEMP/wm01-d-export-private.log" "$RUNNER_TEMP/rank2-bundle-image-pull.log" "$RUNNER_TEMP/rank2-bundle-image-build.log"
-          rm -f "$RUNNER_TEMP/wm01-D-multi-shader-private.log" "$RUNNER_TEMP/wm01-c-w1-private.json" "$RUNNER_TEMP/wm01-c-b02-private.json" "$RUNNER_TEMP/wm01-c-renderer-private.json" "$RUNNER_TEMP/wm01-c-export-private.log"
+          rm -f "$RUNNER_TEMP/wm01-engine-db-private.json" "$RUNNER_TEMP/wm01-engine-reader-private.json" "$RUNNER_TEMP/wm01-engine-db-build-private.log" "$RUNNER_TEMP/wm01-D-multi-shader-private.log" "$RUNNER_TEMP/wm01-c-w1-private.json" "$RUNNER_TEMP/wm01-c-b02-private.json" "$RUNNER_TEMP/wm01-c-renderer-private.json" "$RUNNER_TEMP/wm01-c-export-private.log"

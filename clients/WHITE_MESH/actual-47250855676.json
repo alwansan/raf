@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "run": 47250855676,
+  "job": 144765892814,
+  "head": "b76a05441c1e02291c15e8e4d4f9f9cb5553e206",
+  "conclusion": "success",
+  "evidence": "official job aggregate logs and artifact metadata; ZIP not independently opened",
+  "artifact": {
+    "id": 15801716248,
+    "bytes": 5948,
+    "digest": "sha256:c3569ccefe68cca29b5748eadf674c6d88defa19baff7250989b1b31c2367f1d"
+  },
+  "selection_controls_passed": 82,
+  "shader": {
+    "XAPK": false,
+    "android_device": false,
+    "canonical_source_bytes": 936628,
+    "canonical_source_providers": 1,
+    "exact_source_material_shader_trace_count": 2,
+    "original_game_runtime_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_shader_program_equivalence_verified": false,
+    "original_source_export_inventory_exact": true,
+    "phase": "complete",
+    "production": false,
+    "shader_identity_status_counts": {
+      "canonical_shader_object_unproved": 2
+    },
+    "status": "OBSERVED_WM01_D_MULTI_SHADER_IDENTITY",
+    "unrelated_dependency_closure_verified": false,
+    "unrelated_material_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 2,
+      "uniquely_traced_keys": 2
+    },
+    "unrelated_shader_executable_verified": false,
+    "unrelated_shader_observations": [
+      {
+        "android_engine_program_verified": false,
+        "canonical_object_authenticated": false,
+        "canonical_pointer_exact": false,
+        "export_pointer_kind": "engine",
+        "identity_status": "canonical_shader_object_unproved",
+        "original_program_equivalence_verified": false,
+        "parsed_identity_exact": false,
+        "source_object_authenticated": true,
+        "source_owner_kind": "serialized_game_owner",
+        "trace_observation": "exact_engine_redirect_trace"
+      },
+      {
+        "android_engine_program_verified": false,
+        "canonical_object_authenticated": false,
+        "canonical_pointer_exact": false,
+        "export_pointer_kind": "engine",
+        "identity_status": "canonical_shader_object_unproved",
+        "original_program_equivalence_verified": false,
+        "parsed_identity_exact": false,
+        "source_object_authenticated": true,
+        "source_owner_kind": "serialized_game_owner",
+        "trace_observation": "exact_engine_redirect_trace"
+      }
+    ]
+  }
+}

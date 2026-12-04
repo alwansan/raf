@@ -1,4 +1,4 @@
-name: WHITE MESH WM01 D native clone binding ABA (same-instance W1/B02 fix)
+name: WHITE MESH WM01 D native clone binding ABA (typed material reader fix)
 on:
   workflow_dispatch:
   push:

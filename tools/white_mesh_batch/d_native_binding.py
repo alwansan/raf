@@ -16,7 +16,7 @@ d=native.d;old=d.old;probe=d.probe;graph=d.graph;bundle=d.bundle
 need=d.need
 PRE="PREPARED_WM01_D_NATIVE_BINDING"
 PASS="OBSERVED_WM01_D_NATIVE_BINDING_ABA"
-SAFE=set(native.SAFE)|set(multi.SAFE)|{"binding_previous_trace_failure","binding_target_population","binding_source_join","binding_pointer_shape","binding_pointer_occurrences","binding_pointer_delta","binding_material_identity","binding_uv_drift","binding_shader_identity","binding_png_identity","binding_editor_anchor","binding_rollback","binding_phase_population","binding_phase_row","binding_candidate_commitment","binding_source_inventory","binding_gpu_oracle","binding_native_population","binding_guid_collision"}
+SAFE=set(native.SAFE)|set(multi.SAFE)|{"binding_previous_material_failure","binding_material_document","pointer_integer","pointer_shape","pointer_guid","saved_keyword_schema_unobserved","selected_material_storage","material_slot_order_drift","material_doc_identity","material_meta_identity","typed_material_root","local_document_duplicate_or_invalid_key","material_saved_properties","binding_previous_trace_failure","binding_target_population","binding_source_join","binding_pointer_shape","binding_pointer_occurrences","binding_pointer_delta","binding_material_identity","binding_uv_drift","binding_shader_identity","binding_png_identity","binding_editor_anchor","binding_rollback","binding_phase_population","binding_phase_row","binding_candidate_commitment","binding_source_inventory","binding_gpu_oracle","binding_native_population","binding_guid_collision"}
 
 def patch(raw,mapping):
     """Only exact Texture2D importer PPtr lines may change; preserve all other bytes."""
@@ -59,8 +59,22 @@ def failed_history():
          and r["failure_type"]=="KeyError" and r["binding_selected_trace"]["uniquely_traced_keys"]==6
          and r["source_texture_targets"]==12 and r["source_mip_levels"]==134 and r["source_chain_extent_exact"],"binding_previous_trace_failure")
 
+def failed_material_history():
+    h=old.load(Path("clients/WHITE_MESH/actual-47250855437.json"));r=h["binding_stage"]
+    need(h["run"]==47250855437 and h["job"]==144765891141 and h["head"]=="b76a05441c1e02291c15e8e4d4f9f9cb5553e206" and h["conclusion"]=="failure"
+         and r["phase"]=="binding_material_stage" and r["failure_type"]=="ValueError" and r["binding_selected_trace"]["uniquely_traced_keys"]==6
+         and r["binding_texture_trace"]["uniquely_traced_keys"]==12 and r["source_mip_levels"]==134,"binding_previous_material_failure")
+
+def material_documents(path,mk,project):
+    """The graph reader uses BaseLoader strings; typed value/UV parser uses
+    SafeLoader numeric scalars. Never pass typed integer PPtr to graph.actual_key."""
+    fid,typed=clones.material_body(path.read_bytes())
+    docs=graph.actual_docs(project,{mk[0]:{mk[1]}})
+    need(fid==mk[1] and mk in docs and docs[mk][0]==21,"binding_material_document")
+    return typed,docs[mk][1]
+
 def stage(a,out):
-    multi.history();failed_history();before=d.batch.inventory.inventory(a.project)
+    multi.history();failed_history();failed_material_history();before=d.batch.inventory.inventory(a.project)
     native.stage(a,out)
     cfg=old.load(a.private/"input.json");p=old.load(a.plan_private/"d-plan.json");src=d.candidate.Frozen(a)
     inv=d.large.stage_inventory(a,src);need(inv==dict(p["before"],**p["additions"]),"binding_source_inventory")
@@ -97,10 +111,13 @@ def stage(a,out):
     cfg["shader"]=adm.blob(a.private,sp,"Assets/GTLink/Shader/source.shader",sk[0],sk[1],"candidate",raw)
     out["phase"]="binding_material_stage";cfg["materials"]=[];cfg["fixed_files"]=[];used=set();counts=Counter()
     for i,k in enumerate(materials):
-        mk=mt[(21,*k)];path=ix[mk[0]][0];data=path.read_bytes();fid,doc=clones.material_body(data)
-        need(path.suffix==".mat" and fid==mk[1] and graph.actual_key(doc["m_Shader"],mk[0])==sk,"binding_material_identity")
+        out.update(phase="binding_material_document",material_ordinal=i,completed_materials=len(cfg["materials"]))
+        mk=mt[(21,*k)];path=ix[mk[0]][0];data=path.read_bytes();doc,link=material_documents(path,mk,a.project);fid=mk[1]
+        need(path.suffix==".mat" and graph.actual_key(link["m_Shader"],mk[0])==sk,"binding_material_identity")
+        out["phase"]="binding_material_values"
         original=src.obj(k,"Material").read_typetree()
-        need(src.resolve(k[0],original["m_Shader"])==shader and sorted(graph.keywords(original))==sorted(graph.keywords(doc)) and all(x["status"]=="MATCH" for x in d.candidate.value_observations(original,doc).values()),"binding_material_identity")
+        need(src.resolve(k[0],original["m_Shader"])==shader and sorted(graph.keywords(original))==sorted(graph.keywords(link)) and all(x["status"]=="MATCH" for x in d.candidate.value_observations(original,doc).values()),"binding_material_identity")
+        out["phase"]="binding_material_slots"
         ds=[x for x in old.material_slots(a.project,path.relative_to(a.project)) if x[:2]==(mk[1],mk[0])]
         need(len(ds)==1,"binding_material_identity");md=ds[0]
         orig=d.normalize_texenvs(original["m_SavedProperties"]["m_TexEnvs"])
@@ -118,10 +135,11 @@ def stage(a,out):
                 need(tr is not None and tr["exportable"] and tr["class_id"]==28 and old.row_source(tr)==tk and old.prove_slot(src,mats,md,j,tr,pp),"binding_source_join")
                 mapping[g]=new[ix0];used.add(ix0)
                 slots.append(dict(name=name,label=cfg["items"][ix0]["label"],is_null=False,uv_bits=adm.uv_bits(uv)));counts["nonnull"]+=1
-        fixed,n=patch(data,mapping);counts["changed"]+=n
+        out["phase"]="binding_material_patch";fixed,n=patch(data,mapping);counts["changed"]+=n
         b=adm.blob(a.private,path,f"Assets/GTLink/Material/{i}/material.mat",mk[0],fid,f"material{i}")
         fn=f"material{i}.fixed.bytes";(a.private/fn).write_bytes(fixed)
-        cfg["fixed_files"].append(fn);cfg["materials"].append(dict(run_id=a.run_id,material=b,fixed_sha256=bundle.digest(fixed),saved_keywords=sorted(graph.keywords(doc)),slots=slots))
+        cfg["fixed_files"].append(fn);cfg["materials"].append(dict(run_id=a.run_id,material=b,fixed_sha256=bundle.digest(fixed),saved_keywords=sorted(graph.keywords(link)),slots=slots))
+    out.update(completed_materials=len(cfg["materials"]),planned_slot_counts=dict(counts))
     need(counts=={"nonnull":29,"null":16,"changed":29} and used==set(range(12)),"binding_target_population")
     out["phase"]="binding_editor_stage";ed=a.unity_project/"Assets/Editor"
     b=(ed/"MipImportValidation.cs").read_text();anchor="public string label,raw_file,raw_sha256,png_file,meta_file,asset_path,guid;"
@@ -134,7 +152,7 @@ def stage(a,out):
     out.update(status=PRE,phase="complete",planned_materials=5,planned_native_clones=12,planned_nonnull_edges=29,planned_null_edges=16,exact_material_pointer_only_delta=True,original_pngs_retained=True,original_export_unchanged=True)
 
 def verify(a,out):
-    multi.history();failed_history();v=old.load(a.D_verify);cfg=old.load(a.private/"input.json");c=old.load(a.bundle_private/"wm01-D-stage.json")
+    multi.history();failed_history();failed_material_history();v=old.load(a.D_verify);cfg=old.load(a.private/"input.json");c=old.load(a.bundle_private/"wm01-D-stage.json")
     shader=old.load(a.bundle_private/"wm01-stage.json")
     need(v["status"]==d.PASS and v["same_run_distinct_android_bundle_admission_verified"] and cfg["run_id"]==c["run_id"]==shader["run_id"]==a.run_id and cfg["D_report_sha"]==c["report_sha"] and cfg["shader"]["sha256"]==shader["shader_sha"],"binding_candidate_commitment")
     state=native.base.private_receipt_state(a.private,a.run_id);out.update(state)
