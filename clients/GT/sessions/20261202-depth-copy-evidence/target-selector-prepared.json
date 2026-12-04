@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_DEPTH_TARGET_PASS_SELECTOR_AND_TOPOLOGY_JOIN",
+  "prior_actual_run": 47291195661,
+  "prior_actual_receipt": "clients/GT/sessions/20261202-depth-copy-evidence/target-draw-actual-47291195661.json",
+  "prior_draw_signature": "CommandBuffer.DrawMesh",
+  "prior_candidate_pass_literals": [
+    2,
+    5
+  ],
+  "prior_submesh_literal": 0,
+  "prior_candidate_material_return_origins": 1,
+  "diagnostic_commit": "b06fb6a104c26896253a216b1f0f9a8cabb776fa",
+  "workflow": ".github/workflows/raft-gt-depth-target-selector.yml",
+  "workflow_blob": "1b2e509d14ac34f6ccce5adeb9cdc20975594236",
+  "scanner": "tools/gt_depth_target_selector/Program.cs",
+  "scanner_blob": "14ff36b0cf9953803865b3b20902c31dbecf878d",
+  "historical_receipt_blob": "8fb46190a45a95f02db44bd393a9d924c70bf79b",
+  "isolated_unity_receipt_blob": "6f55a6161d66b1e659908e00100757d35fa01575",
+  "planned_controls": 85,
+  "planned_new_controls": 5,
+  "predicate_origin_kinds": [
+    "unresolved",
+    "Material_get_passCount",
+    "integer_literal",
+    "local",
+    "bool_field",
+    "int_field",
+    "other_field",
+    "argument",
+    "comparison",
+    "other_call",
+    "other"
+  ],
+  "scope": "Exact positive draw slot and two structural literal origins. Find conditional branch with distinct exclusive literal occurrences whose two successor regions reach the draw; classify branch orientation and predicate root stack producers, overlap with prior exact passCount and unsupported-stop branches. Independent static topology join: preserve three source occurrences for indices 2/5 across serialized SubShaders 6+3; distinguish repeated stage pair at pass2 with different render state; never admit pass5 for second SubShader. No new Unity/device execution, path feasibility, runtime selection or production change.",
+  "actual_observed": false,
+  "controls_observed": false,
+  "pass_selector_feasibility_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
