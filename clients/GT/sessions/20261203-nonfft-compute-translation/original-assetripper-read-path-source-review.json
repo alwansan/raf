@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_ONLY_ORIGINAL_ASSSET_READER_PATH_REVIEWED",
+  "base_head": "f10a0e4f50cd8cad325a2244a35fb034cdef64b0",
+  "active_run": 47264682859,
+  "active_job": 144812306602,
+  "prior_actual_run": 47263315591,
+  "upstream": {
+    "repo": "nowl-it/AssetRipperCLI",
+    "commit": "036098ab525a3f9f693dc101edeb21faad4d32d8",
+    "files": [
+      {
+        "path": "Source/AssetRipper.Import/AssetCreation/GameAssetFactory.cs",
+        "blob": "fa095c8dbd4cddc59f2deac798db4ebd167bd3b7",
+        "finding": "ReadMonoBehaviour reads the generated native header first. Embedded OldType tree route builds SerializableTreeType and calls TryRead on the original reader. Otherwise UnloadedStructure receives assetData.Slice(reader.Position)."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/Serializable/UnloadedStructure.cs",
+        "blob": "7cdc87d8840a8bc891cc12328f7be4aaa7f8e4e1",
+        "finding": "Lazy managed route resolves the original MonoScript behaviour type via AssemblyManager, reads the sliced StructureData with collection endian and assigns structure only after TryRead succeeds. Failure sets Structure=null."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/Serializable/SerializableStructure.cs",
+        "blob": "3fc29b8d9cbcd169888c67eed29c7153372dd751",
+        "finding": "TryRead returns true only if Read succeeds and reader.Position equals reader.Length. Read, Write, WalkEditor and FetchDependencies use Type.Fields in order with IsAvailable checks."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/TypeTrees/SerializableTreeType.cs",
+        "blob": "7fa2dc2711f58a3c1bd7462d7006fa441c625fec",
+        "finding": "Embedded tree MonoBehaviour custom fields begin after the later of m_Name and m_EditorClassIdentifier. PPtr nodes use shared pointer type, so structure type alone is not direct managed ComputeShader type proof."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/TypeTrees/TypeTreeNodeStruct.cs",
+        "blob": "7b10317eb5686799c0e019176397baa2eafaebd2",
+        "finding": "Source explicitly notes dollar prefix after PPtr< in custom MonoBehaviour fields. PPtr recognition checks exact child names/leaf structure. Do not mistake backend spelling difference for binary-layout failure."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/Serializable/SerializableValue.cs",
+        "blob": "53da561e23b7a3c635d7174f1cfc19c77b298eda",
+        "finding": "Read uses actual field array depth, primitive/complex type, collection flags and field alignment. AsPPtr exposes IPPtr; writer follows field metadata and alignment."
+      },
+      {
+        "path": "Source/AssetRipper.Import/Structure/Assembly/Serializable/SerializableTypeExtensions.cs",
+        "blob": "5e2f1df9b186ea90a6f5af8733f78547718d1b5b",
+        "finding": "Engine pointers use PPtr_Object.Create(version)."
+      },
+      {
+        "path": "Source/AssetRipper.Assets/Metadata/IPPtr.cs",
+        "blob": "9e2c256e1403e0a6283fb942221915482ffa07c6",
+        "finding": "FileID int, PathID long; file ID 0 denotes local, path ID 0 null."
+      }
+    ]
+  },
+  "decision": "Do not duplicate full export while current gap run is active. Prefer direct original AssetRipper import instrumentation over additional speculative generated layouts if current result remains blocked. Preserve prior gate.",
+  "conditional_next": {
+    "trigger": "Gap run confirms unresolved full consumption",
+    "route": [
+      "Hash-pin both native factory and lazy reader sources. Observe original object owner/path, reader start/length/end, route (embedded versus managed) and authenticated original script identity privately before any processing or export conversion.",
+      "Use original TryRead success only; never accept partial reader results. On matched original objects, compare direct unique field metadata and actual typed PPtr values to exact original compute target and same-instance YAML; use prior managed type evidence separately because shared PPtr type is not ComputeShader declaration proof.",
+      "Validate independently that raw authenticated object length equals native header plus custom consumed length on lazy route, or native absolute position equals full length on embedded route. Test negative controls for missing, duplicate, wrong class/source/target, failed read, generic declaration and route mismatch. Require full in-memory byte comparison or explain remaining gap; no admission from prefix observations alone.",
+      "Keep original names, IDs, values, raw bytes and private trace on runner; publish only fixed bounded aggregates. Trace output failure must fail the audit, not silently change original parser/export behavior. Scrub all private artifacts; no XAPK."
+    ]
+  },
+  "actual_original_read_route_verified": false,
+  "actual_full_consumption_verified": false,
+  "actual_named_pointer_verified": false,
+  "runtime": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
