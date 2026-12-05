@@ -1,0 +1,60 @@
+{
+  "run_id": 47502769209,
+  "run_attempt": 1,
+  "job_id": 145620278465,
+  "head_sha": "b965429bd497cc7b109cbd2b744ae469f74514df",
+  "conclusion": "failure",
+  "exact_api30_reference_staged": true,
+  "authored_controls": "success",
+  "maven_probes": [
+    {
+      "repository": "google_maven",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "maven_central",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "gradle_plugin_portal",
+      "curl_exit": 0,
+      "http_status": 200
+    }
+  ],
+  "gradle_network_error_context_count": 0,
+  "apk": {
+    "built": true,
+    "bytes": 12332178,
+    "sha256": "0526ac18d133a057bb94b2d5b4fcf6ca154857cc5769613a18f29cab18ba4137",
+    "child_exit": 0
+  },
+  "android_layer_built": true,
+  "guest_api_observed": 34,
+  "transport": {
+    "phase": "launch_baseline",
+    "exit_code": 1,
+    "receipt_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "receipt_verified": false,
+    "layer_enabled_observation": false,
+    "process_exit_observed": null
+  },
+  "verifier": {
+    "status": "INCONCLUSIVE",
+    "failure_type": "ValueError",
+    "failure_reason": "android_layer_contract"
+  },
+  "artifact": {
+    "id": 15925987119,
+    "sha256": "a26eeaaeda9cafc4f40e181e852331564aeb8125010e30a115e05a37a82cbcc7",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Distinguish missing startup receipt, process death, foreground activity/window/surface, and transport failure using bounded lifecycle markers and non-PTY receipt read. No new teardown conclusion.",
+  "next_workflow_commit": "9ea28178e6c36fe88f9316984c68f4b20bc63c61",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
