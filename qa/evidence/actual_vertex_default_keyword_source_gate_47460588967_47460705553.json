@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_ACTUAL_AUTHORED_VERTEX_DEFAULT_AND_KEYWORD_SOURCE_GATE_AUDIT",
+  "wm": {
+    "run": 47460588967,
+    "job": 145484889940,
+    "head": "e768a0685f1536b853c8c68681951e87fe8f4716",
+    "artifact": {
+      "id": 15905614980,
+      "bytes": 2525,
+      "digest": "sha256:b233694210805a7280cb2eabf1289e592fe399fd2d03c0254feb3f7ae6fdc392",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 12,
+    "build": {
+      "XAPK": false,
+      "apk_present": true,
+      "build": {
+        "android_gles3_only": false,
+        "android_vulkan_only": true,
+        "apk_bytes": 12655386,
+        "apk_sha256": "3651ca9e18ea19380291485b5566990c32bcf3a6ecc42910b30ad9ab58e02c45",
+        "debuggable_requested": true,
+        "failure_category": "",
+        "graphics_api": "Vulkan",
+        "linear": true,
+        "phase": "complete",
+        "probe_mode": "bundle",
+        "run_id": "47460588967-1",
+        "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+        "unity_version": "2021.3.45f2",
+        "x86_64_enum": true
+      },
+      "build_receipt_present": true,
+      "categories": [],
+      "child_exit": 0,
+      "compiler_error_codes": [],
+      "compiler_errors": [],
+      "expected_graphics_api": "Vulkan",
+      "expected_probe_mode": "bundle",
+      "gradle_failure_repository_families": [],
+      "gradle_other_repository_seen": false,
+      "gradle_request_failure_signals": [],
+      "method_entered": true,
+      "original_assets_loaded": false,
+      "run_id": "47460588967-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "vertex_default_csharp_errors": [],
+      "vertex_default_shader_error_seen": false,
+      "wrapper_guard_exact": true
+    },
+    "boot": {
+      "activity_snapshot_observed": false,
+      "actual_runtime_receipt_pulled": true,
+      "apk_sha256": "3651ca9e18ea19380291485b5566990c32bcf3a6ecc42910b30ad9ab58e02c45",
+      "app_exit_records": [],
+      "app_process_observed": true,
+      "app_scoped_log_lines": 218,
+      "autonomous_embedded_input_admitted": false,
+      "categories": [],
+      "display_awake_observed": false,
+      "exit": 0,
+      "global_fatal_exception_seen": false,
+      "global_native_signal_seen": false,
+      "input_published": true,
+      "internal_awake_hash_verified": false,
+      "internal_before_scene_hash_verified": false,
+      "internal_first_frame_hash_verified": false,
+      "launcher_resolved": true,
+      "markers": [
+        "component_awake",
+        "start_enter",
+        "first_frame",
+        "ready_written",
+        "input_seen",
+        "runtime_transport_control_exact"
+      ],
+      "observed_android_api": 30,
+      "original_assets_loaded": false,
+      "original_mesh_bundle_loaded": false,
+      "phase": "complete",
+      "power_snapshot_observed": false,
+      "process_alive": true,
+      "ready_pulled": true,
+      "receipt_pulled": true,
+      "requested_android_api": 30,
+      "requested_emulator_gpu": "lavapipe",
+      "run_as_admitted": true,
+      "surface_snapshot_observed": false,
+      "target_activity_resumed_observed": false,
+      "target_surface_observed": false,
+      "target_window_focus_observed": false,
+      "transport_mode": "control",
+      "vkjson_device_families": [],
+      "vkjson_device_name_fields": 0,
+      "vkjson_parsed": true,
+      "vulkan_level_feature": true,
+      "vulkan_version_feature": true,
+      "window_snapshot_observed": false
+    },
+    "readback": {
+      "XAPK": false,
+      "a": {
+        "coverage_exact": true,
+        "finite": true,
+        "guard_exact": true,
+        "observed": [
+          1,
+          0.25,
+          0.75
+        ],
+        "uniform": true
+      },
+      "a2": {
+        "coverage_exact": true,
+        "finite": true,
+        "guard_exact": true,
+        "observed": [
+          1,
+          0.25,
+          0.75
+        ],
+        "uniform": true
+      },
+      "aba_repeat_exact": true,
+      "authored_default_admitted": true,
+      "authored_payload_only": true,
+      "b": {
+        "coverage_exact": true,
+        "finite": true,
+        "guard_exact": true,
+        "observed": [
+          1,
+          0.375,
+          -0.625
+        ],
+        "uniform": true
+      },
+      "backend": "Vulkan",
+      "clear_exact": true,
+      "device_family": "lavapipe",
+      "explicit_uv1_control_exact": true,
+      "failure_category": null,
+      "game_runtime": false,
+      "guest_api": 30,
+      "layout_exact": true,
+      "measurement_complete": true,
+      "original_vertex_fetch_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "production_repair_authorized": false,
+      "run_id": "47460588967-1"
+    },
+    "fixture_blobs": {
+      "cs": "8bd2cc2df40e95ab28e267648204010a771b5d4f",
+      "shader": "da908ff3f37297f9426d12506323a0ddb4257ddf",
+      "host": "6bdd27a8e4f955030d2ca9eb8754383cbe50fae2"
+    },
+    "scope": "Actual Unity 2021.3.45f2 authored player on x86_64 emulator API30, software lavapipe; raw frames not independently downloaded, aggregate verified from job log. A absent UV1 matches authored UV0 at one value; not proof of a general copy rule, actual original vertex fetch or a hardware Vulkan default. Both A and B use float3 POSITION; no explicit W intervention."
+  },
+  "gt": {
+    "run": 47460705553,
+    "job": 145485266956,
+    "head": "a765cad24cf038c3fe2b56fc172b427d41134c4e",
+    "artifact": {
+      "id": 15906239911,
+      "bytes": 2050,
+      "digest": "sha256:7de8186b7a8ac76cfcc71f6856ad3342be240aed73e4cd0b94d9a6c040341b63",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 101,
+    "baseline_counts": {
+      "exact_nonnull": 64,
+      "exact_null": 32,
+      "exact_saved_color_rows": 116,
+      "exact_saved_float_rows": 736,
+      "exact_saved_int_rows": 0,
+      "export_texenv_rows": 96,
+      "extra_texenv_rows": 0,
+      "material_keyword_drift": 9,
+      "materials_all_numeric_exact": 16,
+      "materials_all_texenv_exact": 16,
+      "materials_empty_keywords_exact": 7,
+      "missing_texenv_rows": 0,
+      "source_texenv_rows": 96,
+      "source_texture2d_targets": 48,
+      "source_texture_array_targets": 1,
+      "texture_targets_linked_exact": 49,
+      "texture_targets_with_export_file_meta": 49,
+      "typed_material_documents": 16
+    },
+    "phase": "private_empty_keyword_repair",
+    "rejection": "keyword_repair_source",
+    "source_repair_admitted": false,
+    "scope": "Reproduced prior 630 exact scoped graphs and numeric/TexEnv closure, failed source gate before any admitted private keyword write. Repair gate checks object type and all present representations empty; exact failure subpredicate unreported. Previous closure predicate compares keywords(source)==keywords(export)==empty, so its drift category includes equal nonempty sets and source nonempty. Nine drift categories do not prove nine export-only keyword additions or all16 source sets empty."
+  },
+  "independent_models": {
+    "keyword_empty_predicate": {
+      "cases": 256,
+      "exact_empty": 1,
+      "equal_nonempty_classified_drift": 15,
+      "source_empty_export_nonempty": 15,
+      "source_nonempty_export_empty": 15,
+      "unequal_nonempty": 210
+    },
+    "uv_default_candidates": [
+      {
+        "name": "copy_uv0",
+        "a": [
+          0.25,
+          0.75
+        ],
+        "alternative": [
+          -0.5,
+          0.125
+        ]
+      },
+      {
+        "name": "constant_coincides",
+        "a": [
+          0.25,
+          0.75
+        ],
+        "alternative": [
+          0.25,
+          0.75
+        ]
+      }
+    ],
+    "scope": "Synthetic logical counterexamples, not actual source keyword sets or second GPU experiment."
+  },
+  "next": "GT first count typed source and export keyword schemas and compare exact sets independently of emptiness; preserve nonempty source sets and fail closed on conflicting representations. WM vary UV0 while leaving UV1 absent and add explicit float4 position W control if claiming generalized missing attribute behavior; original mesh and actual engine upload remain separate.",
+  "prior_lab_blob": "4129dc5d583821b59e50a9e7f66aa69ca81e76df",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_prior_exact": true,
+    "gt_graph": true,
+    "gt_rejected": true,
+    "gt_no_post_repair": true,
+    "gt_limits": true,
+    "keyword_partition": true,
+    "keyword_model": true,
+    "build_success": true,
+    "build_scope": true,
+    "apk_join": true,
+    "transport_ready": true,
+    "transport_scope": true,
+    "guest_identity": true,
+    "actual_readback": true,
+    "clear_layout": true,
+    "all_frames": true,
+    "a_readback": true,
+    "b_readback": true,
+    "uv_hypotheses": true,
+    "runtime_limits": true,
+    "fixture_hash_review": true
+  },
+  "checks_passed": 25,
+  "checks_total": 25,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "producer_authored_android_gpu_run": true,
+  "physical_phone": false,
+  "game_runtime": false,
+  "XAPK": false
+}
