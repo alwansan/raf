@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_FLAGGED_SAME_EXPORT_GRAPH_GATE_CONTROLS",
+  "prior_source_context_run": 47449854867,
+  "active_draw_run": 47446004571,
+  "pending_null_mesh_run": 47448698046,
+  "pending_scene_assembly_run": 47451430977,
+  "scope": "Reusable same-instance typed source-to-native export graph admission gate; exact 630 renderer/filter slots, 130 meshes, 16 materials and 1 shader, explicit trace collisions, missing documents, pointer drift. Actual source rows must be independently rejoined from pinned original graph; private export must carry same-instance original W1/renderer traces. Not a claim of actual export or asset payload parity.",
+  "planned_source_free_controls": 9,
+  "actual_observed": false,
+  "source_acquisition": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
