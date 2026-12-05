@@ -33,12 +33,14 @@ jobs:
             /tools/gt_full_b46_native_arrays/LinearProjectSettings.asset
             /tools/gt_top_engine_mip_import/private-editor.sh
             /clients/GT/sessions/20261129-top-material-engine-context/native-texture-usage-mode-probe-prepared.json
+            /clients/GT/sessions/20261129-top-material-engine-context/native-texture-usage-mode-readback-retry-prepared.json
       - name: Authenticate source-free diagnostic inputs
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/NativeTextureUsageModeProbe.cs)" = 7a326ff4acccce3e612bbb69d0b7c5d58ecb855b
+          test "$(git hash-object tools/gt_full_b46_native_arrays/NativeTextureUsageModeProbe.cs)" = 303c37f96854b16493ef28075d20b8e01892e016
           test "$(git hash-object tools/gt_full_b46_native_arrays/NativeTextureUsageModeProbe.shader)" = d259c7996ceb27e256d8c9e41f641d93c2183fb1
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-texture-usage-mode-probe-prepared.json)" = dbb86af5e5a335b362f42e7946b88117a2d761b4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-texture-usage-mode-readback-retry-prepared.json)" = 604a108a756b9b7eb64166e357f841b252a5d9be
           test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
       - name: Require existing scoped Unity activation inputs before source or editor preparation
@@ -177,9 +179,20 @@ jobs:
           set -euo pipefail
           sudo chown -hR "$(id -u):$(id -g)" gt-mip-import-private
           python3 - <<'PY'
-          import json,os
+          import json,os,re
           from pathlib import Path
           p=Path("gt-mip-import-private/usage-mode-result.json")
+          if not p.is_file():
+              folder=p.parent
+              codes=set()
+              for name in ("editor.log","editor-stdout.log"):
+                  f=folder/name
+                  if f.is_file() and f.stat().st_size<=32*1024**2:
+                      codes.update(re.findall(r"\berror (CS[0-9]{4})\b",f.read_text(errors="replace")))
+              r=dict(phase="editor_result_missing",compiler_codes=sorted(codes)[:32],private_guard_marker_present=(folder/"editor-output-private").is_file(),source_free=True,production=False,device=False,XAPK=False)
+              Path(os.environ["RUNNER_TEMP"],"gt-native-usage-mode-safe.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+              print("GT_NATIVE_TEXTURE_USAGE_MODE "+json.dumps(r,sort_keys=True))
+              raise SystemExit(2)
           q=json.loads(p.read_text())
           assert q["runId"]==os.environ["GT_MIP_RUN_ID"] and q["unityVersion"]=="2021.3.45f2"
           assert q["phase"] in ("guard","create_baseline","serialized_property","force_text","yaml_usage_only","persisted_readback","gpu_ab","complete","blocked")
@@ -191,7 +204,11 @@ jobs:
           assert all(type(q[k]) is int and -1<=q[k]<=255 for k in modes)
           assert all(type(q[k]) is int and -1<=q[k]<=64 for k in gpu)
           assert q["rawBytesPerTexture"]==112 and q["mipExtentsPerTexture"]==4
-          r={k:q[k] for k in flags+modes+gpu}
+          canary="canaryCreated canaryImported canaryLoadedImmediate canaryGuidPathImmediate canaryIdentityImmediate canaryOriginalNameImmediate canaryFilenameNameImmediate canaryMipImmediate canarySamplerImmediate canaryLoadedRefreshed canaryIdentityRefreshed canaryOriginalNameRefreshed canaryFilenameNameRefreshed canaryMipRefreshed canarySamplerRefreshed canaryFailures".split()
+          names="canaryObserved initialBaselineOriginalName initialCandidateOriginalName finalBaselineOriginalName finalCandidateOriginalName".split()
+          assert all(type(q[k]) is int and 0<=q[k]<=2 for k in canary)
+          assert all(type(q[k]) is bool for k in names)
+          r={k:q[k] for k in flags+modes+gpu+canary+names}
           r.update(phase=q["phase"],source_free=True,raw_bytes_per_texture=112,mip_extents_per_texture=4,actual_original_texture_usage_equivalence_verified=False,production=False,device=False,XAPK=False)
           Path(os.environ["RUNNER_TEMP"],"gt-native-usage-mode-safe.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
           print("GT_NATIVE_TEXTURE_USAGE_MODE "+json.dumps(r,sort_keys=True))

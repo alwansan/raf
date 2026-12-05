@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_SOURCE_FREE_USAGE_MODE_EDITOR_RESULT_MISSING",
+  "actual_run": 47487569099,
+  "actual_job": 145572642025,
+  "actual_head": "cf58c3ccc67c32482d478d6ccf1c619afdf539c0",
+  "editor_image_ready": true,
+  "editor_action_failed": true,
+  "receipt_present": false,
+  "cleanup_passed": true,
+  "compiler_cause_unproved": true,
+  "possible_definite_assignment_issue_in_authored_source": true,
+  "original_source_acquired": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PREPARED_SOURCE_FREE_SEQUENTIAL_TEXTURE_READBACK_AND_USAGE_RETRY",
+  "prior_usage_run": 47487569099,
+  "prior_native_run": 47486790046,
+  "scope": "Fix authored short-circuit out variable definite assignment risk without claiming compiler root cause. Two synthetic donor GUID rejoin canaries using same sequential path, differing/matching final filename, separate actual load, GUID path, identity, name, mip and sampler counters before and after synchronous Refresh. Usage A/B retains authored mode and source-free GPU sample checks; separate original name observation from sampler. On absent receipt report fixed compiler codes and guard marker only. No duplicate original export, no original data, no inferred root cause.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

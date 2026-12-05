@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_PRIORITY_SHADER_RECOVERY",
+  "prior_actual_run": 47486790046,
+  "scope": "Fresh private identity rejoin only because prior source identities cleaned; source 8 exact dummy shaders /9090 source renderer slots. Exclude prior baseline Shader48 if present; deterministic descending source slot weight, at most 4 complete source pass cohorts within 256 distinct programs/512 stage rows/96MiB; fallback exact paired routes only if no entire pass fits. Translate original DXBC to Vulkan/HLSL roundtrip and recover exact resource names/CB layout/vertex interface per stage, original varying pairs, up to eight CPU combined exact source pairs with location pins. No fabricated pairing or runtime keyword equivalence, no production/game/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
