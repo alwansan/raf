@@ -111,6 +111,8 @@ def probe(a,root,paths,records,rows,materials,shader,out):
     from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
     from tools.white_mesh_batch.wm01_direct_material_bundle import source_row
     history();direct.need(out["multi_metadata_closure_complete"] is True,"multi_draw_inputs_schema")
+    from tools.white_mesh_batch.wm01_direct_multi_vertex_contract import history as vertex_history,channel_rows,signature_rows,aggregate
+    previous=vertex_history()
     row=closure.select_multi(rows,materials);refs=[tuple(x) for x in row["material_refs"]];mesh=tuple(row["mesh"])
     direct.need(len(refs)==len(set(refs))==3 and row["material_slot"]==0,"multi_draw_inputs_schema")
     cache={}
@@ -121,20 +123,23 @@ def probe(a,root,paths,records,rows,materials,shader,out):
         v,why=closure.typed_key(file,paths,k,typ);direct.need(why=="typed","multi_draw_inputs_schema");return v
     out["phase"]="multi_draw_exact_mesh_payload"
     tree=obj(mesh,"Mesh").read_typetree();v=tree["m_VertexData"];channels=v["m_Channels"];count=v["m_VertexCount"]
-    raw=geo.source_byte_array(v["m_DataSize"]);indices=geo.source_byte_array(tree["m_IndexBuffer"])
-    name,off,size=geo.source_stream_descriptor(tree["m_StreamData"]);stream={}
-    if size:
-        stream_root=direct.acquire_streams(a,root,records,{name},stream)
-        pin=tuple(records["Raft_Data/"+name][1:]);payload=geo.verified_range(stream_root/name,pin,off,size)
-        direct.need(not raw or raw==payload,"multi_draw_inputs_mesh");raw=payload
-        direct.need(fingerprint(stream_root/name)==pin,"source_stream_rehash");stream["stream_providers_rehashed"]=True
+    # The previous official run already authenticated the exact complete
+    # vertex provider. Re-read immutable serialized mesh metadata and index
+    # extent, match the pinned channel schema, without re-downloading that
+    # 545736336-byte provider. Do not claim fresh vertex byte validation.
+    indices=geo.source_byte_array(tree["m_IndexBuffer"])
+    name,off,size=geo.source_stream_descriptor(tree["m_StreamData"])
     ranges=[tuple(x[k] for k in ("firstByte","indexCount","topology","baseVertex","firstVertex","vertexCount")) for x in tree["m_SubMeshes"]]
-    direct.need(count==26310 and len(ranges)==3 and [r[1]//3 for r in ranges]==[2078,32160,1344] and 0<len(raw)<=direct.MAX_PAYLOAD,"multi_draw_inputs_mesh")
+    mesh_prior=previous["multi_draw_input_mesh"]
+    direct.need(count==mesh_prior["vertices"]==26310 and len(ranges)==3 and [r[1]//3 for r in ranges]==mesh_prior["triangles_by_ordered_slot"]==[2078,32160,1344]
+        and len(indices)==mesh_prior["index_bytes"] and size==mesh_prior["vertex_bytes"] and mesh_prior["source_stream_payload"] is True,"multi_draw_inputs_mesh")
     ix=direct.index_observation(count,tree["m_IndexFormat"],indices,ranges)
-    direct.need(ix["out_of_vertex_range_indices"]==ix["repeated_index_triangles"]==0,"multi_draw_inputs_mesh")
-    geometry=direct.vertex_observation(count,channels,raw,tree["m_IndexFormat"],indices,ranges)
-    out.update(multi_draw_input_mesh=dict(vertices=count,triangles_by_ordered_slot=[r[1]//3 for r in ranges],vertex_bytes=len(raw),index_bytes=len(indices),source_stream_payload=bool(size),source_stream=stream,geometry=geometry,raw_vertex_payload_authenticated=True),
-        multi_draw_input_mesh_channels=[dict(attribute=i,stream=c["stream"],format=c["format"],dimension_low_nibble=c["dimension"]%16,high_nibble_present=c["dimension"]>=16) for i,c in enumerate(channels) if c["dimension"]])
+    direct.need(ix["out_of_vertex_range_indices"]==ix["repeated_index_triangles"]==0 and records["Raft_Data/"+name][1]==mesh_prior["source_stream"]["stream_provider_bytes_authenticated"] and 0<=off<=off+size<=records["Raft_Data/"+name][1],"multi_draw_inputs_mesh")
+    observed_channels=channel_rows(channels)
+    direct.need([{k:v for k,v in c.items() if k!="offset"} for c in observed_channels]==previous["multi_draw_input_mesh_channels"],"multi_vertex_contract_schema")
+    out.update(multi_vertex_contract_prior_payload_receipt=47457236082,multi_vertex_contract_prior_payload_authenticated=True,
+        multi_vertex_contract_fresh_vertex_payload_acquired=False,multi_vertex_contract_mesh_channels=observed_channels,
+        multi_vertex_contract_index_extent_exact=True,multi_vertex_contract_stride=size//count)
     out["phase"]="multi_draw_material_saved_inputs"
     matrows=[];shaderkeys=[]
     for k in refs[1:]:
@@ -154,17 +159,22 @@ def probe(a,root,paths,records,rows,materials,shader,out):
     tasks=[(pi,v[k],f[k]) for pi,(v,f,ps,ov,of) in enumerate(routes) for k in sorted(ps,key=repr)]
     props=parsed["m_PropInfo"]["m_Props"];dt={x["m_Name"] for x in props if x["m_Type"]==4};dn={x["m_Name"] for x in props if x["m_Type"]!=4}
     direct.need(len(dt|dn)==27 and len(selected)==215,"multi_draw_inputs_schema")
-    passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]];decoded={};observations=[]
+    passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]];decoded={};observations=[];contracts=[]
     out["phase"]="multi_draw_projected_stage_input_coverage"
     for pi,mi,j in selected:
         pp,vv,ff=tasks[j];direct.need(pi==pp,"multi_draw_inputs_schema")
         q=classify_pair(vv,ff,passes[pi],table,decoded,src,channels,matrows[mi],(dt,dn))
         observations.append((pi,mi,q))
+        from scripts.t3_original_921_dxbc_semantic_join import read_original_dxbc_signatures
+        contracts.append((pi,mi,signature_rows(read_original_dxbc_signatures(src[vv["ident"]])["input"],channels)))
     def tally(group):
         result={k:Counter() for k in ("vertex","textures","numeric")}
         for q in group:
             for k in result:result[k].update(q[k])
         return dict(pairs=len(group),**{k:dict(sorted(c.items())) for k,c in result.items()},struct_declarations=sum(q["struct_declarations"] for q in group))
+    measured=aggregate(contracts)
+    direct.need(measured["totals"]["pairs"]==215 and measured["totals"]["missing_channel_records"]==previous["multi_draw_inputs_totals"]["vertex"]["missing_channel_records"] and measured["totals"]["component_fill_required_records"]==previous["multi_draw_inputs_totals"]["vertex"]["component_fill_required_records"],"multi_vertex_contract_schema")
+    out.update(multi_vertex_contract=measured,multi_vertex_contract_measurement_complete=True,multi_vertex_contract_runtime_default_verified=False,multi_vertex_contract_repair_authorized=False)
     out.update(multi_draw_inputs_measurement_complete=len(observations)==215,multi_draw_inputs_projection_counts=observed,
         multi_draw_inputs_totals=tally([q for _,_,q in observations]),
         multi_draw_inputs_by_pass_material=[[tally([q for p,m,q in observations if (p,m)==(pi,mi)]) for mi in range(2)] for pi in range(7)],

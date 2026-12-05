@@ -1,11 +1,11 @@
-name: WHITE MESH authenticate ordered multi-mesh payload and projected material draw inputs
+name: WHITE MESH resolve exact original missing vertex attribute and component masks
 on:
   push:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-multi-draw-inputs.yml
       - tools/white_mesh_batch/wm01_direct_multi_draw_inputs.py
-      - tools/white_mesh_batch/test_wm01_direct_multi_draw_inputs.py
+      - tools/white_mesh_batch/test_wm01_direct_multi_vertex_contract.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
-          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample tools.white_mesh_batch.test_wm01_direct_multi_unity_diagnostics tools.white_mesh_batch.test_wm01_direct_multi_unity_detail tools.white_mesh_batch.test_wm01_direct_multi_unity_repair_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_coordinate_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_stage_guard tools.white_mesh_batch.test_wm01_direct_multi_unity_one_stage tools.white_mesh_batch.test_wm01_direct_multi_unity_fragment_coordinate tools.white_mesh_batch.test_wm01_direct_multi_unity_compiler_switch tools.white_mesh_batch.test_wm01_direct_multi_unity_semantic_default tools.white_mesh_batch.test_wm01_direct_multi_unity_binding_calibration tools.white_mesh_batch.test_wm01_authored_descriptor_census tools.white_mesh_batch.test_wm01_direct_multi_unity_tagged_binding tools.white_mesh_batch.test_wm01_direct_multi_unity_samplerless tools.white_mesh_batch.test_wm01_direct_multi_unity_shared_sampler tools.white_mesh_batch.test_wm01_direct_multi_unity_material_routes tools.white_mesh_batch.test_wm01_direct_multi_unity_material_population tools.white_mesh_batch.test_wm01_direct_multi_draw_inputs -v
+          python3 -B -m unittest tools.white_mesh_batch.test_wm01_direct_source_cohort tools.white_mesh_batch.test_wm01_direct_multi_closure tools.white_mesh_batch.test_wm01_direct_export_bridge tools.white_mesh_batch.test_wm01_direct_multi_payload tools.white_mesh_batch.test_wm01_direct_multi_programs tools.white_mesh_batch.test_wm01_direct_multi_parameters tools.white_mesh_batch.test_wm01_direct_multi_route_layout tools.white_mesh_batch.test_wm01_direct_multi_state_layout tools.white_mesh_batch.test_wm01_direct_multi_layout_repair tools.white_mesh_batch.test_wm01_direct_multi_layout_import tools.white_mesh_batch.test_wm01_direct_multi_state_diff tools.white_mesh_batch.test_wm01_direct_multi_fog_probe tools.white_mesh_batch.test_wm01_direct_multi_pair_compose tools.white_mesh_batch.test_wm01_direct_multi_pinned_varyings tools.white_mesh_batch.test_wm01_unity_varying_discriminator tools.white_mesh_batch.test_wm01_direct_multi_unity_sample tools.white_mesh_batch.test_wm01_direct_multi_unity_diagnostics tools.white_mesh_batch.test_wm01_direct_multi_unity_detail tools.white_mesh_batch.test_wm01_direct_multi_unity_repair_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_coordinate_probe tools.white_mesh_batch.test_wm01_direct_multi_unity_stage_guard tools.white_mesh_batch.test_wm01_direct_multi_unity_one_stage tools.white_mesh_batch.test_wm01_direct_multi_unity_fragment_coordinate tools.white_mesh_batch.test_wm01_direct_multi_unity_compiler_switch tools.white_mesh_batch.test_wm01_direct_multi_unity_semantic_default tools.white_mesh_batch.test_wm01_direct_multi_unity_binding_calibration tools.white_mesh_batch.test_wm01_authored_descriptor_census tools.white_mesh_batch.test_wm01_direct_multi_unity_tagged_binding tools.white_mesh_batch.test_wm01_direct_multi_unity_samplerless tools.white_mesh_batch.test_wm01_direct_multi_unity_shared_sampler tools.white_mesh_batch.test_wm01_direct_multi_unity_material_routes tools.white_mesh_batch.test_wm01_direct_multi_unity_material_population tools.white_mesh_batch.test_wm01_direct_multi_draw_inputs tools.white_mesh_batch.test_wm01_direct_multi_vertex_contract -v
       - name: Checkout exact immutable ZIP2 manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -83,7 +83,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /RAFT_FILE_MANIFEST.tsv
-      - name: Authenticate multi-mesh vertex payload and classify saved material inputs
+      - name: Compare exact missing vertex attributes against authenticated source mesh metadata
         id: stage
         run: |
           set -euo pipefail
