@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_AUTHORED_DEFAULT_CAST_ARGUMENT_METADATA_CONTROLS",
+  "run": 47554194011,
+  "job": 145780553016,
+  "head": "b616133724c657dff2fd939911ca1a9a689ed6d8",
+  "observed_status": "in_progress",
+  "actual_observed": false,
+  "prior_actual_run": 47552145928,
+  "prior_authenticated_sites": 2,
+  "prior_immediate_shape": "cast_operand",
+  "prior_outer_shape": "positional_argument",
+  "source_free": true,
+  "new_controls": 12,
+  "existing_owner_controls": 13,
+  "code_commit": "35b8f4d15cb01d00b6cd74436e026da1451c47e3",
+  "stage_commit": "678bb94b808835ca35eb276640fada6587266f79",
+  "scope": "Pinned prior owner code staged separately; inspect direct positional cast argument this/base/object/invocation shape, lexical cast target/metadata parameter relation, candidate counts and distinct signatures, conversion operator and type operand counts, adjacent predecessor categories and last-argument scope, never infer stack provenance or exact binding. Actual original replay only after controls pass.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "semantic_binding_verified": false
+}
