@@ -1,0 +1,724 @@
+{
+  "run_id": 47515658915,
+  "run_attempt": 1,
+  "job_id": 145660510835,
+  "head_sha": "73bf4a1faa53c32da88739345ae424c594e30a75",
+  "conclusion": "success",
+  "authored_controls": 29,
+  "exact_reference_staged": true,
+  "maven_probes": [
+    {
+      "repository": "google_maven",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "maven_central",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "gradle_plugin_portal",
+      "curl_exit": 0,
+      "http_status": 200
+    }
+  ],
+  "gradle_network_error_context_count": 0,
+  "apk": {
+    "android_gles3_only": false,
+    "android_vulkan_only": true,
+    "apk_bytes": 12462682,
+    "apk_sha256": "9635a1c5fc18ac022b225f99b417c58cb39906e8b3c4056ea8dec38a35d3250e",
+    "debuggable_requested": true,
+    "failure_category": "",
+    "graphics_api": "Vulkan",
+    "linear": true,
+    "phase": "complete",
+    "probe_mode": "bundle",
+    "run_id": "47515658915-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "unity_version": "2021.3.45f2",
+    "x86_64_enum": true
+  },
+  "threading_build": {
+    "after": false,
+    "before": true,
+    "graphics_jobs": false,
+    "requested": false,
+    "run_id": "47515658915-1"
+  },
+  "same_run_integrated_524_verified": true,
+  "fixed_bundle_verified": true,
+  "arms": [
+    {
+      "arm": "baseline",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "java_fatal_count": 0,
+      "layer_configuration_exact": true,
+      "matched_process_records": 0,
+      "process_exit_observed": true
+    },
+    {
+      "arm": "observed",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "java_fatal_count": 0,
+      "layer_configuration_exact": true,
+      "matched_process_records": 0,
+      "process_exit_observed": true
+    }
+  ],
+  "raster": {
+    "XAPK": false,
+    "android_api": 30,
+    "baseline_chromatic_slots": 3,
+    "baseline_visible_slots": 3,
+    "captures_compared": 56,
+    "device_family": "lavapipe",
+    "diagnostic_fixed_routes": true,
+    "engine_routes_verified": false,
+    "full_integrated_chromatic_views": 2,
+    "full_integrated_visible_views": 2,
+    "game_runtime": false,
+    "guest_failure_category": null,
+    "guest_phase": "complete",
+    "integrated_active_subshader_pass_count": 4,
+    "integrated_chromatic_slots": 3,
+    "integrated_material_rows": 2,
+    "integrated_visible_slots": 3,
+    "measurement_only": true,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_scene_identity_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "receipt_commitment_exact": true,
+    "rows": [
+      {
+        "baseline_chromatic_views": 2,
+        "baseline_visible_views": 2,
+        "integrated_chromatic_views": 2,
+        "integrated_visible_views": 2,
+        "ordinal": 0,
+        "scope": "isolated_slot",
+        "views": [
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 230,
+              "contribution": 230,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16154
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 0,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 230,
+              "contribution": 230,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16154
+            },
+            "integrated_repeat_exact": true,
+            "view": 0
+          },
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 233,
+              "contribution": 233,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16151
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 0,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 233,
+              "contribution": 233,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16151
+            },
+            "integrated_repeat_exact": true,
+            "view": 1
+          }
+        ]
+      },
+      {
+        "baseline_chromatic_views": 2,
+        "baseline_visible_views": 2,
+        "integrated_chromatic_views": 2,
+        "integrated_visible_views": 2,
+        "ordinal": 1,
+        "scope": "isolated_slot",
+        "views": [
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 16,
+              "contribution": 49,
+              "exact_white": 1,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 40,
+              "neutral_bright": 4,
+              "neutral_dark": 3,
+              "neutral_mid": 24,
+              "rgb_unchanged": 16335
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 48,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 17,
+              "contribution": 56,
+              "exact_white": 1,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 35,
+              "neutral_bright": 4,
+              "neutral_dark": 10,
+              "neutral_mid": 23,
+              "rgb_unchanged": 16328
+            },
+            "integrated_repeat_exact": true,
+            "view": 0
+          },
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 12,
+              "contribution": 39,
+              "exact_white": 2,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 51,
+              "neutral_bright": 0,
+              "neutral_dark": 3,
+              "neutral_mid": 22,
+              "rgb_unchanged": 16345
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 51,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 12,
+              "contribution": 53,
+              "exact_white": 2,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 37,
+              "neutral_bright": 0,
+              "neutral_dark": 17,
+              "neutral_mid": 22,
+              "rgb_unchanged": 16331
+            },
+            "integrated_repeat_exact": true,
+            "view": 1
+          }
+        ]
+      },
+      {
+        "baseline_chromatic_views": 2,
+        "baseline_visible_views": 2,
+        "integrated_chromatic_views": 2,
+        "integrated_visible_views": 2,
+        "ordinal": 2,
+        "scope": "isolated_slot",
+        "views": [
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 24,
+              "contribution": 24,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16360
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 16,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 24,
+              "contribution": 24,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16360
+            },
+            "integrated_repeat_exact": true,
+            "view": 0
+          },
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 22,
+              "contribution": 22,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16362
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 11,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 22,
+              "contribution": 22,
+              "exact_white": 0,
+              "magenta_like": 0,
+              "near_white": 0,
+              "near_white_per_mille": 0,
+              "neutral_bright": 0,
+              "neutral_dark": 0,
+              "neutral_mid": 0,
+              "rgb_unchanged": 16362
+            },
+            "integrated_repeat_exact": true,
+            "view": 1
+          }
+        ]
+      },
+      {
+        "baseline_chromatic_views": 2,
+        "baseline_visible_views": 2,
+        "integrated_chromatic_views": 2,
+        "integrated_visible_views": 2,
+        "ordinal": 3,
+        "scope": "full_renderer",
+        "views": [
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 240,
+              "contribution": 268,
+              "exact_white": 1,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 7,
+              "neutral_bright": 4,
+              "neutral_dark": 0,
+              "neutral_mid": 22,
+              "rgb_unchanged": 16116
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 47,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 241,
+              "contribution": 273,
+              "exact_white": 1,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 7,
+              "neutral_bright": 4,
+              "neutral_dark": 5,
+              "neutral_mid": 21,
+              "rgb_unchanged": 16111
+            },
+            "integrated_repeat_exact": true,
+            "view": 0
+          },
+          {
+            "baseline": {
+              "alpha_only": 0,
+              "chromatic": 239,
+              "contribution": 264,
+              "exact_white": 2,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 7,
+              "neutral_bright": 0,
+              "neutral_dark": 3,
+              "neutral_mid": 20,
+              "rgb_unchanged": 16120
+            },
+            "baseline_repeat_rollback_exact": true,
+            "changed_pixels": 49,
+            "empty_rollback_exact": true,
+            "integrated": {
+              "alpha_only": 0,
+              "chromatic": 239,
+              "contribution": 273,
+              "exact_white": 2,
+              "magenta_like": 0,
+              "near_white": 2,
+              "near_white_per_mille": 7,
+              "neutral_bright": 0,
+              "neutral_dark": 12,
+              "neutral_mid": 20,
+              "rgb_unchanged": 16111
+            },
+            "integrated_repeat_exact": true,
+            "view": 1
+          }
+        ]
+      }
+    ],
+    "runtime_material_rows": 3,
+    "runtime_mesh_bytes_exact": true,
+    "runtime_ordered_prefab_exact": true,
+    "runtime_texture_rows": 10,
+    "runtime_uv_rows": 27,
+    "slot0_unchanged": true,
+    "status": "OBSERVED_INTEGRATED_ANDROID_RASTER",
+    "white_mesh_repair_verified": false
+  },
+  "route": {
+    "XAPK": false,
+    "active_subshader": 0,
+    "all_observed_draws": 72,
+    "both_clean_exit": true,
+    "complete_contexts": 12,
+    "contexts": 12,
+    "diagnostic_routes_all_unique": true,
+    "expected_target_draws": 36,
+    "fixed_exact_contexts": 12,
+    "graphics_multi_threaded": false,
+    "integrated_catalog_pairs": 524,
+    "integrated_distinct_module_pairs": 436,
+    "integrated_exact_contexts": 8,
+    "integrated_unique_contexts": 8,
+    "isolated_full_comparisons": [
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 0,
+        "view": 0
+      },
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 1,
+        "view": 0
+      },
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 2,
+        "view": 0
+      },
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 0,
+        "view": 1
+      },
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 1,
+        "view": 1
+      },
+      {
+        "all_three_pairs_exact": true,
+        "comparable": true,
+        "slot": 2,
+        "view": 1
+      }
+    ],
+    "isolated_full_exact_contexts": 6,
+    "layer_off_on_frames_exact": 56,
+    "markers_with_target_draws": 24,
+    "observed_target_draws": 36,
+    "original_engine_routes_verified": false,
+    "original_game_runtime": false,
+    "original_payload_exported": false,
+    "original_scene_identity_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "receipt_pair_exact": true,
+    "rollback_exact_contexts": 12,
+    "rows": [
+      {
+        "a_rollback_pair_exact": true,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": false,
+        "fixed_pair_exact": true,
+        "scope": 0,
+        "slot": 0,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 6234,
+        "untouched_slot0_pair_exact": true,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": false,
+        "fixed_pair_exact": true,
+        "scope": 0,
+        "slot": 0,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 6234,
+        "untouched_slot0_pair_exact": true,
+        "view": 1
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 20,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 1,
+        "slot": 1,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 96480,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 20,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 1,
+        "slot": 1,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 96480,
+        "view": 1
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 21,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 2,
+        "slot": 2,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 4032,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 21,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 2,
+        "slot": 2,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 4032,
+        "view": 1
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": false,
+        "fixed_pair_exact": true,
+        "scope": 3,
+        "slot": 0,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 6234,
+        "untouched_slot0_pair_exact": true,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 20,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 3,
+        "slot": 1,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 96480,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 21,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 3,
+        "slot": 2,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 4032,
+        "view": 0
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": false,
+        "fixed_pair_exact": true,
+        "scope": 3,
+        "slot": 0,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 6234,
+        "untouched_slot0_pair_exact": true,
+        "view": 1
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 20,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 3,
+        "slot": 1,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 96480,
+        "view": 1
+      },
+      {
+        "a_rollback_pair_exact": true,
+        "active_key_ordinal": 21,
+        "active_lane_ordinal": 0,
+        "active_subshader_candidates": 1,
+        "all_markers_unique": true,
+        "b_pair_differs_from_fixed": true,
+        "fixed_pair_exact": true,
+        "integrated_exact_pair_candidates": 1,
+        "integrated_pair_exact": true,
+        "route_unique": true,
+        "scope": 3,
+        "slot": 2,
+        "target_draw_counts": [
+          1,
+          1,
+          1
+        ],
+        "target_index_count": 4032,
+        "view": 1
+      }
+    ],
+    "scope": "all_diagnostic_slots_full_renderer_two_views",
+    "status": "OBSERVED_FULL_DIAGNOSTIC_MODULE_PAIRS",
+    "unexpected_target_draws": 0,
+    "untouched_slot0_exact_contexts": 4,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15931043436,
+    "sha256": "dbcc7542ec328759dcefb608b211e9149491fee88445b097bb114267a795f953",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Stop repeating this established full diagnostic route measurement. Next close source scene identity and persistent production material/shader binding before claiming repair. Preserve existing raw metadata, shadow IO and fog state blockers."
+}
