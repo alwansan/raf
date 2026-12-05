@@ -23,6 +23,49 @@ BASE=Path("clients/GT/sessions/20261129-top-material-engine-context")
 need=gate.need
 def identity(v):
     return dict(guid=v[0],fileId=v[1])
+def source_pass_descriptors(p):
+    result=[]
+    for sub in p["m_SubShaders"]:
+        rows=[]
+        for x in sub["m_Passes"]:
+            need(x["m_Type"]==0,"builtin_pass_descriptor_type")
+            state=x["m_State"]
+            names=[v for k,v in state["m_Tags"].get("tags",[]) if k.casefold()=="lightmode"]
+            name=state["m_Name"]
+            need(type(name) is str and len(name)<=1024 and len(names)<=1 and all(type(v) is str and len(v)<=1024 for v in names),"builtin_pass_descriptor_schema")
+            rows.append(dict(name=name,hasLightMode=bool(names),lightMode=names[0] if names else ""))
+        result.append(dict(rows=rows))
+    return result
+
+def descriptor(row,fold=False):
+    need(type(row) is dict and type(row["name"]) is str and len(row["name"])<=1024 and type(row["hasLightMode"]) is bool and type(row["lightMode"]) is str and len(row["lightMode"])<=1024 and (row["hasLightMode"] or row["lightMode"]==""),"builtin_pass_descriptor_schema")
+    return (row["name"].casefold() if fold else row["name"],row["hasLightMode"],row["lightMode"].casefold() if fold else row["lightMode"])
+
+def mode_bucket(row):
+    if not row["hasLightMode"]:return "absent"
+    value=row["lightMode"].casefold()
+    return value if value in ("forwardbase","forwardadd","shadowcaster","deferred","meta","motionvectors","depthonly","depthnormals","always","vertex","vertexlm","vertexlmrgbm","prepassbase","prepassfinal") else "other"
+
+def align_passes(source,actual):
+    a=[descriptor(x) for x in source];b=[descriptor(x) for x in actual]
+    af=[descriptor(x,True) for x in source];bf=[descriptor(x,True) for x in actual]
+    q=dict(source_count=len(a),actual_count=len(b),exact_candidates=0,casefold_candidates=0,state="count_difference_not_one")
+    if len(a)==len(b):
+        q["state"]="ordered_exact_descriptors" if a==b else "ordered_casefold_only_descriptors" if af==bf else "ordered_descriptor_difference"
+        return q
+    if len(b)!=len(a)+1:return q
+    exact=[i for i in range(len(b)) if b[:i]+b[i+1:]==a]
+    folded=[i for i in range(len(b)) if bf[:i]+bf[i+1:]==af]
+    q.update(exact_candidates=len(exact),casefold_candidates=len(folded))
+    if len(exact)==1:
+        i=exact[0];q.update(state="unique_exact_single_insertion",extra_ordinal=i,extra_light_mode_class=mode_bucket(actual[i]),extra_name_empty=actual[i]["name"]=="")
+    elif len(exact)>1:q["state"]="ambiguous_exact_single_insertion"
+    elif len(folded)==1:
+        i=folded[0];q.update(state="unique_casefold_only_single_insertion",extra_ordinal=i,extra_light_mode_class=mode_bucket(actual[i]),extra_name_empty=actual[i]["name"]=="")
+    elif len(folded)>1:q["state"]="ambiguous_casefold_single_insertion"
+    else:q["state"]="no_single_insertion_alignment"
+    return q
+
 def shader_contract(t):
     p=t["m_ParsedForm"]
     q,passes=closure.source_profile(p)
@@ -47,7 +90,9 @@ def shader_contract(t):
         need(n==sum(passes) and 2*len(pairs)<=len(stage_rows),"builtin_program_scope")
         program.update(strict_inventory_observed=True,strict_stage_rows=len(stage_rows),strict_exact_pairs=len(pairs),strict_unpaired_rows=len(stage_rows)-2*len(pairs),strict_distinct_programs=len(codes))
     except (ValueError,KeyError,TypeError,OverflowError,RuntimeError,NotImplementedError):pass
-    return dict(name=p["m_Name"],passCounts=passes,normalPassCounts=normal,sourcePassTypeCounts=dict(types),sourceProgramCensus=program,properties=rows)
+    descriptors=source_pass_descriptors(p)
+    need([len(x["rows"]) for x in descriptors]==passes,"builtin_pass_descriptor_scope")
+    return dict(name=p["m_Name"],passCounts=passes,normalPassCounts=normal,sourcePassTypeCounts=dict(types),sourceProgramCensus=program,passDescriptors=descriptors,properties=rows)
 def material_contract(t,owner,ext,maps,built):
     n=normalize(t);_,_,valid,invalid=keyword_state(t)
     def vals(field):
@@ -61,6 +106,9 @@ def material_contract(t,owner,ext,maps,built):
 def stage(a,out):
     actual=json.loads((BASE/"original-builtin-resource-admission-actual-47519334627.json").read_text())
     need(actual["actual_run"]==47519334627 and actual["identity_gate_pass"] is True and actual["full_gate_pass"] is False and actual["observed"]["all_five_exact_builtin_resource_identities"] is True and actual["observed"]["all_five_builtin_metadata_exact"] is False,"builtin_prior_actual")
+    diff=json.loads((BASE/"original-builtin-metadata-difference-actual-47521027149.json").read_text())
+    dr=diff["observed"]["rows"]["shaders"]
+    need(diff["actual_run"]==47521027149 and diff["observed"]["all_five_exact_builtin_resource_identities"] is True and [x["source_pass_counts"] for x in dr]==[[4,3],[4,4],[7,7]] and [x["actual_serialized_pass_counts"] for x in dr]==[[5,4],[5,5],[8,8]] and all(x["topology_read"] and not x["topology_exception"] for x in dr),"builtin_prior_topology")
     old=json.loads((BASE/"flagged-expanded-texture-builtin-audit-actual-47485128417.json").read_text())
     need(old["actual_run"]==47485128417 and old["builtin_material_trace_exact"]==2 and old["builtin_shader_trace_exact"]==3 and old["builtin_renderer_links_exact"]==4 and old["builtin_shader_links_exact"]==148 and old["builtin_payload_equivalence"] is False,"builtin_prior")
     p,known,plan,_,(owners,providers,extra,newowners,size)=link.read(a)
@@ -142,12 +190,42 @@ def audit(a,out):
                 expected=plan[k][i];label=pass_diagnosis(q,expected)
                 need(q["topologyExact"]==(label=="serialized_topology_exact"),"builtin_topology_gate")
                 row.update(topology_state=label,source_pass_counts=expected["passCounts"],source_normal_pass_counts=expected["normalPassCounts"],actual_serialized_pass_counts=q["actualPassCounts"],active_pass_count=q["activePassCount"],topology_read=q["topologyRead"],topology_exception=q["topologyException"],source_program_census=expected["sourceProgramCensus"])
+                need(type(q["passDescriptorRead"]) is bool and type(q["passDescriptorException"]) is bool,"builtin_pass_descriptor_flags")
+                actual=q["actualPassDescriptors"]
+                row.update(pass_descriptor_read=q["passDescriptorRead"],pass_descriptor_exception=q["passDescriptorException"],pass_descriptor_alignment=[])
+                if q["passDescriptorRead"]:
+                    need(q["topologyRead"] and not q["passDescriptorException"] and [len(x["rows"]) for x in actual]==q["actualPassCounts"],"builtin_pass_descriptor_scope")
+                    if len(actual)==len(expected["passDescriptors"]):
+                        row["pass_descriptor_alignment"]=[align_passes(a["rows"],b["rows"]) for a,b in zip(expected["passDescriptors"],actual)]
+                    else:row["pass_descriptor_subshader_count_difference"]=True
+                else:need(not actual,"builtin_pass_descriptor_scope")
             row["metadata_exact"]=all(q[f] for f in fields[k] if f!="exception") and not q["exception"]
             c["metadata_exact"]+=int(row["metadata_exact"]);rows[k].append(row)
         counts[k]=dict(c)
     complete=r["phase"]=="complete" and r["referenceAssetReopened"] is True and r["serializedPointersExact"] is True and r["settingsRestored"] is True and len(r["materials"])==2 and len(r["shaders"])==3
     out.update(status="OBSERVED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",phase="complete",actual_observed=complete,source_unchanged=True,reference_asset_reopened=r["referenceAssetReopened"],serialized_pointers_exact=r["serializedPointersExact"],settings_restored=r["settingsRestored"],counts=counts,rows=rows,all_five_exact_builtin_resource_identities=complete and counts["materials"].get("identity")==2 and counts["shaders"].get("identity")==3,all_five_builtin_metadata_exact=complete and counts["materials"].get("metadata_exact")==2 and counts["shaders"].get("metadata_exact")==3,builtin_shader_program_equivalence_verified=False,original_runtime_rendering_verified=False)
 class Controls(unittest.TestCase):
+    @staticmethod
+    def pass_row(name,mode=None):
+        return dict(name=name,hasLightMode=mode is not None,lightMode=mode or "")
+    def test_single_insertion_alignment(self):
+        a=[self.pass_row("A","ForwardBase"),self.pass_row("B","ShadowCaster")]
+        q=align_passes(a,[a[0],self.pass_row("X","Meta"),a[1]])
+        self.assertEqual((q["state"],q["extra_ordinal"],q["extra_light_mode_class"]),("unique_exact_single_insertion",1,"meta"))
+        self.assertNotIn("X",json.dumps(q))
+    def test_ambiguous_and_drift(self):
+        a=self.pass_row("A","ForwardBase");b=self.pass_row("B","Meta")
+        self.assertEqual(align_passes([a],[a,a])["state"],"ambiguous_exact_single_insertion")
+        self.assertEqual(align_passes([a],[b,b])["state"],"no_single_insertion_alignment")
+        self.assertEqual(align_passes([a],[b])["state"],"ordered_descriptor_difference")
+    def test_casefold_not_exact_and_unknown_mode(self):
+        a=self.pass_row("A","ForwardBase");b=self.pass_row("a","FORWARDBASE")
+        q=align_passes([a],[b,self.pass_row("X","PrivateOther")])
+        self.assertEqual((q["state"],q["extra_light_mode_class"]),("unique_casefold_only_single_insertion","other"))
+        self.assertNotIn("PrivateOther",json.dumps(q))
+    def test_absent_mode_distinct_and_invalid(self):
+        self.assertNotEqual(descriptor(self.pass_row("A")),descriptor(self.pass_row("A","")))
+        with self.assertRaises(ValueError):descriptor(dict(name="A",hasLightMode=False,lightMode="Meta"))
     def test_field_difference_partition(self):
         d=dict(readable=True,source=3,actual=4,exact=1,missing=1,extra=2,drift=1,unreadable=0)
         self.assertFalse(checked_diff(d,3));d["extra"]=1

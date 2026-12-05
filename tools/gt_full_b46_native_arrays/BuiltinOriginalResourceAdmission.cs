@@ -27,9 +27,13 @@ public static class MipImportValidation {
         public int index;public bool resolved,identity,nameExact,shaderKnown,shaderIdentity,queueExact,savedColorsExact,savedFloatsExact,savedIntsExact,savedTexenvExact,savedKeywordsExact,exception;
         public FieldDiff colorDiff=new FieldDiff(),floatDiff=new FieldDiff(),intDiff=new FieldDiff(),textureDiff=new FieldDiff();
     }
+    [Serializable] sealed class PassDescriptor {public string name,lightMode;public bool hasLightMode;}
+    [Serializable] sealed class SubshaderDescriptors {public PassDescriptor[] rows;}
     [Serializable] sealed class ShaderResult {
         public int index,activePassCount=-1;public bool resolved,identity,nameExact,supported,noErrors,topologyExact,propertyNamesTypesExact,propertyFlagsExact,propertyDefaultsExact,exception,topologyRead,topologyException;
         public int[] actualPassCounts=new int[0];
+        public bool passDescriptorRead,passDescriptorException;
+        public SubshaderDescriptors[] actualPassDescriptors=new SubshaderDescriptors[0];
     }
     [Serializable] sealed class Receipt {
         public string runId,unityVersion,phase="guard",planSha;
@@ -144,6 +148,23 @@ public static class MipImportValidation {
             Need(counts.All(x=>x>=0&&x<=4096));q.actualPassCounts=counts;q.topologyRead=true;q.topologyExact=counts.SequenceEqual(p.passCounts);
         }catch(Exception){q.topologyException=true;}
         try{q.activePassCount=s.passCount;}catch(Exception){}
+        if(q.topologyRead)try{
+            var data=ShaderUtil.GetShaderData(s);Need(data!=null&&data.SerializedSubshaderCount==q.actualPassCounts.Length);
+            var subs=new List<SubshaderDescriptors>();
+            for(int i=0;i<q.actualPassCounts.Length;i++){
+                var sub=data.GetSerializedSubshader(i);Need(sub!=null&&sub.PassCount==q.actualPassCounts[i]);
+                var passes=new List<PassDescriptor>();
+                for(int j=0;j<sub.PassCount;j++){
+                    var pass=sub.GetPass(j);Need(pass!=null);
+                    string name=pass.Name;var tag=pass.FindTagValue(new ShaderTagId("LightMode"));
+                    bool has=tag!=ShaderTagId.none;string mode=has?tag.name:"";
+                    Need(name!=null&&name.Length<=1024&&mode!=null&&mode.Length<=1024);
+                    passes.Add(new PassDescriptor{name=name,hasLightMode=has,lightMode=mode});
+                }
+                subs.Add(new SubshaderDescriptors{rows=passes.ToArray()});
+            }
+            q.actualPassDescriptors=subs.ToArray();q.passDescriptorRead=true;
+        }catch(Exception){q.passDescriptorException=true;}
         var by=new Dictionary<string,int>(StringComparer.Ordinal);
         for(int i=0;i<s.GetPropertyCount();i++)by.Add(s.GetPropertyName(i),i);
         q.propertyNamesTypesExact=by.Count==p.properties.Length&&p.properties.All(x=>by.ContainsKey(x.name)&&(int)s.GetPropertyType(by[x.name])==x.kind);

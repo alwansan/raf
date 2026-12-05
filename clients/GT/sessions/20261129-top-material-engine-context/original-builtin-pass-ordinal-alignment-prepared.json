@@ -1,0 +1,40 @@
+{
+  "status": "PREPARED_ORIGINAL_BUILTIN_PASS_ORDINAL_ALIGNMENT",
+  "prior_actual_run": 47521027149,
+  "prior_actual_head": "a1e34019e7d2208f749f0d46028e0abc6e7f3399",
+  "source_pass_counts": [
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "actual_pass_counts": [
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      8,
+      8
+    ]
+  ],
+  "source_shader_renderer_slot_weight": 8177,
+  "method": "Private source m_State pass names and LightMode presence/value vs ShaderUtil.GetShaderData serialized subshader GetPass().Name and FindTagValue, same authenticated builtin pointers. Compare ordered sequences by removing each single actual pass; classify exact unique, exact ambiguous, casefold-only unique/ambiguous, no alignment or other count. Report only bounded counts/ordinals and allowlisted extra LightMode class, never raw names. Do not infer program equivalence or original runtime. Keep all previous identity and full metadata gates.",
+  "planned_new_controls": 4,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
