@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_SOURCE_FREE_NATIVE_TEXTURE_USAGE_MODE_PROBE",
+  "active_prior_run": 47486790046,
+  "scope": "Independent synthetic Unity 2021.3.45f2 Vulkan native BC3 A/B, 2 textures with identical 112 authored bytes/4 mip extents, source-declared NormalmapDXT5nm enum 3 versus baseline 0. Observe SerializedObject m_LightmapFormat, save/reimport, ForceText, only if needed exact single YAML field patch on authored assets, reimport and reserialize; verify persisted mode, raw mip bytes, name/sampler, actual GUID/fileID and meta unchanged. Optional authored raw vs UnpackNormal GPU readback A/B, separate counts not original game shader evidence. Queue under existing serialized Unity license group; do not duplicate active source export. No original resources acquired, no production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
