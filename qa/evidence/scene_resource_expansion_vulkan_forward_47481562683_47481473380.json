@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_TYPED_SCENE_RESOURCE_EXPANSION_AND_VULKAN_FORWARD_ROUTER_AUDIT",
+  "lab_base": "4b1bde7a604896bebdbefc474056397ace73f671",
+  "gt": {
+    "run": 47481562683,
+    "job": 145553486096,
+    "head": "de8f2e4dd0389e58e6f6f08044c6a60e8043ccc5",
+    "conclusion": "success",
+    "controls": 155,
+    "artifact": {
+      "id": 15916642599,
+      "bytes": 4775,
+      "digest": "sha256:d062e776da214bb5869b0ee8e0e6098d5671ce9e08ca9180b3d9559edaf8dbb0",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "source_slot_ordinal_join_occurrences": 34358,
+    "typed_targets": 839,
+    "typed_owners": 7,
+    "mesh": {
+      "requested": 636,
+      "typed": 636,
+      "storage_metadata_exact": 636,
+      "inline_geometry_parsed": 383,
+      "streamed": 253,
+      "declared_stream_bytes": 13717276,
+      "inline_vertex_bytes": 11124424,
+      "index_bytes": 3408954
+    },
+    "materials": {
+      "requested": 203,
+      "typed": 203,
+      "saved_properties_parsed": 203,
+      "shader_nonnull": 203,
+      "texture_nonnull": 602,
+      "texture_null": 836
+    },
+    "direct_dependencies": {
+      "unique": 519,
+      "shader_typed_present_occurrences": 202,
+      "shader_owner_absent_manifest_occurrences": 1,
+      "texture_typed_present_occurrences": 602,
+      "shader_typed_present_unique": 11,
+      "shader_owner_absent_manifest_unique": 1,
+      "texture_typed_present_unique": 507,
+      "texture_streamed_unique": 507,
+      "texture_declared_stream_bytes": 699028728,
+      "verified_direct_dependency_owners": 7
+    },
+    "expansion": {
+      "new_serialized_owners": 7,
+      "new_serialized_owner_bytes": 192328272,
+      "new_stream_providers": 7,
+      "new_stream_provider_bytes": 1611402512,
+      "total_candidate_owner_bytes": 326217220,
+      "total_candidate_provider_bytes": 3390533648,
+      "candidate_within_prior_3gib_budget": false,
+      "derived_total_bytes": 3716750868,
+      "prior_budget_bytes": 3221225472,
+      "derived_excess_bytes": 495525396,
+      "derived_candidate_gib": 3.4614939875900745,
+      "derived_new_bytes": 1803730784
+    },
+    "typed_source_metadata_only": true,
+    "stream_payloads_acquired_and_verified": false,
+    "full_transitive_dependency_closure_verified": false,
+    "original_scene_import_verified": false,
+    "source_unchanged": true,
+    "limits": "Verified typed metadata and declared stream requirements, not acquired stream payloads or actual scene rebind. One direct shader owner absent from manifest. Prior 3 GiB input cap exceeded; no cap override."
+  },
+  "wm": {
+    "run": 47481473380,
+    "job": 145553217637,
+    "head": "cd9eee655c5e6d3a72961ad5b5cd0ca36e345b55",
+    "conclusion": "success",
+    "controls": 4,
+    "artifact": {
+      "id": 15916317562,
+      "bytes": 4230,
+      "digest": "sha256:d1d6a8e31cfeea04cc53476e12140253d0a56b826d53610d96b0605c29cd8b04",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "source_passes": [
+      0,
+      4
+    ],
+    "source_pairs_per_pass": [
+      80,
+      40
+    ],
+    "source_bundles_built": 2,
+    "source_decoded_pairs": 120,
+    "source_exact_io_pairs": 120,
+    "source_named_graph_exact_pairs": 120,
+    "source_interstage_compatible_pairs": 120,
+    "source_compiler_errors": 0,
+    "source_decode_failures": 0,
+    "source_vertex_incoming": 192,
+    "source_vertex_kept": 120,
+    "source_vertex_removed_extras": 72,
+    "source_vertex_removed_original": 0,
+    "source_vertex_and_fragment_key_flags_exact": true,
+    "source_lightmode_casefold_exact": 2,
+    "source_lightmode_raw_exact": 0,
+    "source_properties_lod_pass_type_exact": 2,
+    "authored_controls_built": 2,
+    "authored_control_decoded_pairs": 120,
+    "calibration_sampled_edges_complete": true,
+    "shared_sampler_sentinel_calibrated": true,
+    "svc_used": false,
+    "source_svc_registered": 0,
+    "independent_fragment_callback": false,
+    "full_original_shader_recovered": false,
+    "engine_routes_verified": false,
+    "limits": "Vulkan-only translated source routers built and serialized interfaces/named graphs match; no runtime engine selection or real renderer draw. Both renderer restriction and SVC removal changed from prior failed combined router, so cannot independently attribute effect solely to either factor. Original remaining pass domains not admitted."
+  },
+  "verification": {
+    "checks_passed": 23,
+    "checks_total": 23,
+    "by_run": {
+      "47481562683": 11,
+      "47481473380": 12
+    },
+    "method": "Independent checks of aggregate logs, per-pass predicate and budget arithmetic, job/run/head state and upload/API artifact digest; pinned producer source confirms budget calculation and Vulkan-only pragma. No ZIP opened; no lab runtime rerun."
+  },
+  "next": [
+    "GT: preserve budget boundary and seek bounded/split input plan with authenticated stream extents, resolve missing shader owner and rebind ordinal-specific references; no global missing GUID replacement.",
+    "WM: recover remaining pass domains using Vulkan-only source routers, retain exact key and resource predicates, then verify full integrated original shader state, material binding and runtime engine-selected draw; live keyword recurrence remains open."
+  ],
+  "scope": "Lab only, no other branch edits, new lab GPU execution, native ARM64, game or XAPK."
+}
