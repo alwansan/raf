@@ -25,6 +25,13 @@ def history():
         need(r["bundle_built"] is True and r["compiler_errors"]==r["editor_keyword_scope_mismatches"]==r["editor_keyword_space_missing"]==0 and r["registered"]==[0,32,32,0,16,16,2,2][i])
         need(r["vertex"]["exact_matches"]==[16,16,32,16,16,16,2,2][i])
     need(all(q["rows"][i]["exact_declaration_metadata"] is True for i in (2,5)) and q["rows"][2]["instanced_material"] is True and q["original_shader_programs_installed"] is False)
+def failed_history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47468952443.json").read_text());q=a["observation"];s=a["stage"]
+    need(a["run"]==47468952443 and a["job"]==145512571653 and a["head"]=="844833ef2f815173ab49c33c13c9cf3676f74b7e" and a["conclusion"]=="failure" and a["authored_controls"]==4 and a["artifact"]["id"]==15910697068)
+    need(s["source_owners_rehashed"] is True and s["shadow_original_programs_translated"]==18 and s["shadow_original_parameter_blobs"]==11 and s["shadow_exact_original_pairs_staged"]==s["shadow_pairs_bound_exact"]==s["shadow_offline_pairs_exact"]==48 and s["shadow_stage_census"]["counts"]["accepted"]==96)
+    need(q["measurement_complete"] is True and q["original_shadow_registered"]==48 and q["original_shadow_decoded_stage_pairs"]==0 and q["engine_routes_verified"] is False)
+    for i,r in enumerate(q["rows"]):
+        need(r["registered"]==r["requested"]==[32,16][i] and r["compiler_errors"]==1 and r["bundle_built"] is False and r["compiler_callback_census"][0]["exact_matches"]==r["requested"])
 def routed_program(names,flags,entries):
     keys={k for k,_ in entries};need(len(keys)==len(entries))
     active=sorted(set().union(*keys));decl=[]
@@ -37,6 +44,11 @@ def routed_program(names,flags,entries):
         lines += [("#if " if j==0 else "#elif ")+condition,code]
     lines+=["#else","#error Unmapped_original_shadow_keyword_set","#endif","ENDHLSL"]
     return "\n".join(lines)
+def authored_route_body(i):
+    # Unique constants avoid identical program bodies; never admitted as source.
+    return ("struct WM01ProbeV {float4 p:SV_Position;};\n"
+            "WM01ProbeV gt_vs_main(float4 p:POSITION){WM01ProbeV o;o.p=p+float4("+str(i)+".0e-6,0,0,0);return o;}\n"
+            "float4 gt_fs_main(WM01ProbeV i):SV_Target{return float4("+str(i)+".0/64.0,0.25,0.5,1);}")
 def capture(parsed,table,distinct,routes,root,measurements,out):
     from scripts.w1_recover_graphics_programs import translate
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
@@ -87,10 +99,19 @@ def capture(parsed,table,distinct,routes,root,measurements,out):
         i=len(lanes);raw,name,snapshot=materials.single_shader(parsed,pi,i,program)
         (P/f"probe{i}.shader").write_bytes(raw)
         lanes.append(dict(ordinal=i,source_pass=pi,name=name,sha256=sha(raw),shadow=True,mode="recovered_shadow",instanced=True,keywords=[dict(name=names[j],flag=flags[j]) for j in sorted(active)],variants=variants,expected=snapshot))
+        # Same source pass layout, exact declarations and complete guard; only
+        # replace programs in this separate authored control lane. 
+        control_entries=[(k,authored_route_body(j+1)) for j,(k,_) in enumerate(entries)]
+        ci=i+2;control_program=routed_program(names,flags,control_entries)
+        cr,cn,cs=materials.single_shader(parsed,pi,ci,control_program)
+        (P/f"probe{ci}.shader").write_bytes(cr)
+        (P/f"control{ci}.json").write_text(json.dumps(dict(ordinal=ci,source_pass=pi,name=cn,sha256=sha(cr),shadow=True,mode="authored_router_control",instanced=True,keywords=[dict(name=names[j],flag=flags[j]) for j in sorted(active)],variants=[dict(keywords=sorted(names[j] for j in k)) for k,_ in control_entries],expected=cs),sort_keys=True)+"\n")
+    lanes.extend(json.loads((P/f"control{i}.json").read_text()) for i in (2,3))
+    need(len(lanes)==4 and [len(x["variants"]) for x in lanes]==[32,16,32,16])
     (P/"input.json").write_text(json.dumps(dict(lanes=lanes),sort_keys=True)+"\n")
-    out.update(shadow_source_program_packet_ready=True,shadow_exact_original_pairs_staged=48,shadow_pass_counts=[32,16],shadow_offline_pairs_exact=48,shadow_runtime_route_verified=False)
+    out.update(shadow_router_controls_staged=2,shadow_source_program_packet_ready=True,shadow_exact_original_pairs_staged=48,shadow_pass_counts=[32,16],shadow_offline_pairs_exact=48,shadow_runtime_route_verified=False)
 def stage(manifest,out,run):
-    history();need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PROJECT.exists())
+    history();failed_history();need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PROJECT.exists())
     a=SimpleNamespace(manifest=manifest,out=out,multi_probe=True,multi_unity_sample_run_id=None,multi_pinned_varyings=False,multi_pair_compose=False,multi_layout_fog_probe=False,multi_layout_import_run_id=None,multi_layout_repair=False,multi_state_layout=False,multi_route_layout=False,multi_parameters=False,multi_programs=False,multi_payload=False,multi_draw_inputs=False,binding_bundle=False,mesh_bundle=False,material_bundle=False,native_bundle=False,shader_bundle_run_id=None,shader_probe=False,texture_probe=False,vertex_probe=False)
     o=dict(status="INCONCLUSIVE",phase="start",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False)
     try:
@@ -127,6 +148,21 @@ def decode(indices,entries,decoder,tmp,cache):
             need(bool(records));cache[ix]=records
         for model,digest,sig in cache[ix]:result[model][digest]=sig
     return {k:list(v.values()) for k,v in result.items()}
+ERROR_TERMS=("unmapped_original_shadow_keyword_set","undeclared identifier","redefinition","already defined","no matching","cannot convert","cannot map","invalid semantic","duplicate","unsupported","unexpected token","syntax error","unrecognized","out of bounds","overlapping","failed to compile","packoffset","constant buffer","cbuffer","overlap","not supported","not allowed","invalid","expected","missing","unimplemented","conflict","sampler","resource","register","binding","spirv","vk::location","internal error","preprocessor","entry point","error directive","not implemented","unroll")
+PLATFORMS={"vulkan","d3d11","d3d12","gles3","gles","metal","glcore","unknown"}
+def diagnostic(messages,source):
+    lines=source.splitlines();rows=[]
+    for r in messages:
+        msg=(r.get("message") or "").casefold();details=(r.get("details") or "").casefold();line=r.get("line",0)
+        text=msg+" "+details
+        categories=[term for term in ERROR_TERMS if term in text]
+        platform=(r.get("platform") or "").casefold()
+        kind="outside_source"
+        if type(line) is int and 1<=line<=len(lines):
+            code=lines[line-1].strip()
+            kind="unmapped_guard" if code.startswith("#error") else "keyword_condition" if code.startswith(("#if","#elif","#else","#endif")) else "pragma" if code.startswith("#pragma") else "program_or_layout"
+        rows.append(dict(categories=categories or ["other"],platform=platform if platform in PLATFORMS else "other",line=line if type(line) is int and 0<=line<=200000 else None,line_category=kind))
+    return rows
 def verify(stage_path,out,run,decoder):
     o=dict(status="INCONCLUSIVE",phase="verify",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,authored_shader_bodies=False,full_original_shader_recovered=False,engine_routes_verified=False,original_material_binding_verified=False,original_renderer_draw_verified=False)
     try:
@@ -135,15 +171,19 @@ def verify(stage_path,out,run,decoder):
         from scripts.w1_recover_graphics_programs import decoded_platforms,records
         from scripts.w1_recover_depth_passes import stage_variants
         s=json.loads(stage_path.read_text());need(s["status"]=="PREPARED_ORIGINAL_SHADOW_PROGRAM_ROUTES" and s["source_owners_rehashed"] is True and s["shadow_exact_original_pairs_staged"]==48)
-        pkt=json.loads((P/"input.json").read_text());need(pkt["run_id"]==run and len(pkt["lanes"])==2)
+        pkt=json.loads((P/"input.json").read_text());need(pkt["run_id"]==run and len(pkt["lanes"])==4)
         need((P/"editor-output-private").read_text().strip()==run and (P/"editor-exit-code").read_text().strip()=="0")
-        r=json.loads((P/"build.json").read_text());need(r["run_id"]==run and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and len(r["rows"])==2 and r["input_sha256"]==sha((P/"input.json").read_bytes()))
+        r=json.loads((P/"build.json").read_text());need(r["run_id"]==run and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and len(r["rows"])==4 and r["input_sha256"]==sha((P/"input.json").read_bytes()))
         rows=[];o["rows"]=rows
         for i,(x,b) in enumerate(zip(pkt["lanes"],r["rows"],strict=True)):
-            need(x["ordinal"]==b["ordinal"]==i and b["requested"]==len(x["variants"])==[32,16][i] and x["sha256"]==sha((P/f"probe{i}.shader").read_bytes()))
-            row=dict(ordinal=i,source_pass=x["source_pass"],requested=b["requested"],registered=b["registered"],registration_rejected=b["rejected"],compiler_errors=b["compiler_errors"],bundle_built=b["built"],phase=b["phase"]);rows.append(row)
+            need(x["ordinal"]==b["ordinal"]==i and b["requested"]==len(x["variants"])==[32,16,32,16][i] and x["sha256"]==sha((P/f"probe{i}.shader").read_bytes()))
+            row=dict(ordinal=i,source_pass=x["source_pass"],authored_control=i>=2,requested=b["requested"],registered=b["registered"],registration_rejected=b["rejected"],compiler_errors=b["compiler_errors"],bundle_built=b["built"],phase=b["phase"]);rows.append(row)
             row["registration_error_categories"]=dict(Counter(prior.reason(m) for m in b.get("registration_errors") or []))
             row["compiler_callback_census"]=prior.compiler_census(x,b.get("compiler_rows") or [])
+            row["compiler_diagnostics"]=diagnostic(b.get("compiler_messages") or [],(P/f"probe{i}.shader").read_text())
+            row["prebuild_diagnostics"]=diagnostic(b.get("prebuild_messages") or [],(P/f"probe{i}.shader").read_text())
+            row["compiler_messages_truncated"]=b.get("compiler_messages_truncated") is True
+            row["failure_category"]=b.get("failure_category") if b.get("failure_category") in ("InvalidOperationException","ArgumentException","Exception","IOException") else "none_or_other"
             if not b["built"]:continue
             data=(P/f"bundle{i}"/"wm01-keyword-probe").read_bytes();need(0<len(data)<=128*1024**2 and sha(data)==b["bundle_sha256"])
             env=UnityPy.load(data);owners=[z for z in env.objects if z.type.name=="AssetBundle"];need(len(owners)==1)
@@ -157,6 +197,7 @@ def verify(stage_path,out,run,decoder):
             v=lookup(stage_variants(passes[0]["progVertex"]),names,entries);f=lookup(stage_variants(passes[0]["progFragment"]),names,entries)
             if not f:f=v
             row["vertex_keys"]=prior.compare(x,set(v),flags);row["fragment_keys"]=prior.compare(x,set(f),flags)
+            if i>=2:continue
             tmp=P/f"decoded{i}";tmp.mkdir(mode=0o700);cache={};counts=Counter()
             for y in x["variants"]:
                 k=frozenset(y["keywords"])
@@ -172,20 +213,28 @@ def verify(stage_path,out,run,decoder):
                     if c["vertex_resource_names_types_exact"] and c["fragment_resource_names_types_exact"]:counts["direct_resource_names_types_exact"]+=1
                 except Exception:counts["module_measurement_failure"]+=1
             row["module_census"]=dict(counts)
-        o.update(measurement_complete=len(rows)==2,original_shadow_registered=sum(x["registered"] for x in rows),original_shadow_exact_key_pairs=sum(min(x.get("vertex_keys",{}).get("exact_matches",0),x.get("fragment_keys",{}).get("exact_matches",0)) for x in rows),original_shadow_decoded_stage_pairs=sum(x.get("module_census",{}).get("both_stages_valid",0) for x in rows),original_shadow_io_exact=sum(x.get("module_census",{}).get("all_io_exact",0) for x in rows))
-        need(all(x["bundle_built"] and x["registered"]==x["requested"] and x["compiler_errors"]==0 and x["property_count_exact"] and x["lod_exact"] and all(x[k]["missing"]==x[k]["unexpected"]==x[k]["flag_mismatches"]==x[k]["missing_declared_flags"]==0 for k in ("vertex_keys","fragment_keys")) and x["module_census"].get("all_io_exact",0)==x["requested"] for x in rows))
+        o.update(measurement_complete=len(rows)==4,original_shadow_registered=sum(x["registered"] for x in rows[:2]),original_shadow_exact_key_pairs=sum(min(x.get("vertex_keys",{}).get("exact_matches",0),x.get("fragment_keys",{}).get("exact_matches",0)) for x in rows[:2]),original_shadow_decoded_stage_pairs=sum(x.get("module_census",{}).get("both_stages_valid",0) for x in rows[:2]),original_shadow_io_exact=sum(x.get("module_census",{}).get("all_io_exact",0) for x in rows[:2]),authored_guard_control_bundles=sum(x["bundle_built"] for x in rows[2:]),compiler_diagnostics_complete=all(not x["compiler_messages_truncated"] and len(x["compiler_diagnostics"])==x["compiler_errors"] for x in rows))
+        need(all(x["bundle_built"] and x["registered"]==x["requested"] and x["compiler_errors"]==0 and x["property_count_exact"] and x["lod_exact"] and all(x[k]["missing"]==x[k]["unexpected"]==x[k]["flag_mismatches"]==x[k]["missing_declared_flags"]==0 for k in ("vertex_keys","fragment_keys")) and x["module_census"].get("all_io_exact",0)==x["requested"] for x in rows[:2]))
         o.update(status="OBSERVED_ORIGINAL_SHADOW_PROGRAM_ROUTE_BUNDLES",phase="complete")
     except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="multi_keyword_domain_contract" if str(e)=="multi_keyword_domain_contract" else "private_failure")
     out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_SHADOW_PROGRAM_VERIFY "+json.dumps(o,sort_keys=True))
     return 0 if o["status"]=="OBSERVED_ORIGINAL_SHADOW_PROGRAM_ROUTE_BUNDLES" else 2
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):history();failed_history()
     def test_router(self):
         body="float4 gt_vs_main(){return 0;} float4 gt_fs_main(){return 0;}"
         r=routed_program(["A"],[1],[(frozenset(),body),(frozenset({0}),body)])
         self.assertIn("#pragma multi_compile_local __ A",r);self.assertIn("#if !defined(A)",r);self.assertIn("#elif defined(A)",r);self.assertIn("#error Unmapped_original_shadow_keyword_set",r);self.assertNotIn("only_renderers",r)
     def test_duplicate_keys(self):
         with self.assertRaises(ValueError):routed_program(["A"],[1],[(frozenset(),""),(frozenset(),"")])
+    def test_guard_classification(self):
+        q=diagnostic([dict(message="private Unmapped_original_shadow_keyword_set",platform="Vulkan",line=2)],"body\n#error marker")
+        self.assertEqual(q,[dict(categories=["unmapped_original_shadow_keyword_set"],platform="vulkan",line=2,line_category="unmapped_guard")])
+    def test_private_message(self):
+        q=diagnostic([dict(message="unrecognized private identifier",platform="private",line=3)],"one")
+        self.assertEqual(q,[dict(categories=["unrecognized"],platform="other",line=3,line_category="outside_source")])
+    def test_authored_body(self):
+        self.assertNotEqual(authored_route_body(1),authored_route_body(2));self.assertIn("gt_vs_main(",authored_route_body(1))
     def test_lookup(self):
         self.assertEqual(lookup([(0,0,{"m_KeywordIndices":[0],"m_BlobIndex":0})],["A"],[(0,b"x")]),{frozenset({"A"}):{0}})
 def main():
