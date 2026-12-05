@@ -34,6 +34,7 @@ jobs:
           python3 -B -m tools.white_mesh_batch.wm01_layer_swiftshader_stage "$RUNNER_TEMP/wm01-swift-control"
           bash -n "$RUNNER_TEMP/wm01-swift-control/wm01_android_layer_canary_transport.sh"
           PYTHONPATH="$RUNNER_TEMP/wm01-swift-control" python3 -B -m unittest wm01_android_layer_canary_swift -v
+          python3 -B -m unittest tools.white_mesh_batch.wm01_gradle_network_census -v
       - name: Require existing scoped Unity activation inputs before source or editor preparation
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -67,6 +68,24 @@ jobs:
           cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
           printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
           timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Bound public Maven connectivity census inside the exact build image
+        run: |
+          set -euo pipefail
+          # No user-provided URLs, credentials, response content or proxy details are emitted.
+          docker run --rm --entrypoint /bin/bash raft-wm01-android-runtime:local -c '
+            set -u
+            if ! command -v curl >/dev/null;then echo WM01_MAVEN_PROBE=UNAVAILABLE;exit 0;fi
+            probe(){
+              local label="$1" url="$2" code rc
+              code=$(curl -s -L --max-redirs 3 --proto "=https" --proto-redir "=https" --connect-timeout 8 --max-time 20 -o /dev/null -w "%{http_code}" "$url" 2>/dev/null)
+              rc=$?
+              [[ "$code" =~ ^[0-9]{3}$ ]] || code=000
+              printf "WM01_MAVEN_PROBE repository=%s curl_exit=%s http_status=%s\n" "$label" "$rc" "$code"
+            }
+            probe google_maven https://dl.google.com/dl/android/maven2/master-index.xml
+            probe maven_central https://repo.maven.apache.org/maven2/
+            probe gradle_plugin_portal https://plugins.gradle.org/m2/
+          '
       - name: Build source-free Vulkan-only two-variant player
         id: runtime_unity
         continue-on-error: true
@@ -93,6 +112,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_gradle_network_census --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID"
           python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID" --graphics-api Vulkan --probe-mode boot
           test '${{ steps.runtime_unity.outcome }}' = success
           # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
@@ -158,6 +178,7 @@ jobs:
           name: wm01-android-layer-swiftshader-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-private/gradle-network-safe.json
             wm01-runtime-private/layer-safe.json
           if-no-files-found: ignore
           retention-days: 7
