@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_PRIVATE_SOURCE_TRS_ROUNDTRIP_REPAIR",
+  "prior_run": 47465917488,
+  "scope": "Classify signed-zero, quaternion sign, ULP and absolute delta bins; distinguish root/nonroot and physical file types. Admit private repair only when all630 chains have exact reciprocal topology, 1280 one-to-one mappings, same source/native class, active/layer/scale exact, 138 active. Patch only exact matched Transform position/rotation top-level YAML fields to roundtrip original float32, no source or production edit, preserve nonchanged bytes and semantic fields. Reaudit complete hierarchy and exact graph plus original input SHA. Two new controls; actual pending. Relative node mapping is not independent ancestor identity or complete scene proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -178,9 +178,16 @@ def verify(a,out):
     c=q["texture_closure_counts"]
     need(c.get("texture2d_semantic_raw_match",0)+c.get("texture2d_semantic_source_declared_transform_match",0)==48 and c.get("array_top_layers_exact")==2 and (c.get("private_array_grid_repaired")==1 or c.get("array_importer_grid_exact")==1),"prior_texture_semantic_drift")
     out["phase"]="same_export_relative_scene_context"
-    q=scene_context.audit(dest,plan,rt,p/"export-project"/"ExportedProject")
+    q=scene_context.audit(dest,plan,rt,p/"export-project"/"ExportedProject",repair=True)
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_SCENE_CONTEXT")
+    out["phase"]="post_scene_trs_repair"
+    post=scene_context.audit(dest,plan,rt,p/"export-project"/"ExportedProject")
+    postgraph=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
+    need(postgraph==q_graph_before,"scene_repair_graph_drift")
     need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_scene_context")
-    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_SCENE_CONTEXT",phase="complete",source_unchanged=True)
+    out.update(private_scene_post_repair_context=post,private_scene_post_repair_graph_unchanged=True)
+    need(post["all_selected_relative_scene_chains_exact"],"scene_repair_postcondition")
+    out.update(status="OBSERVED_FLAGGED_PRIVATE_SCENE_TRS_REPAIR",phase="complete",source_unchanged=True)
 
 # Only exact, authored static rejection labels can leave the private gate.
 GRAPH_REJECTIONS=frozenset((
@@ -202,6 +209,7 @@ GRAPH_REJECTIONS=frozenset((
     "prior_mesh_closure_drift","texture_export_trace_scope","texture_export_scope","texture_export_source_class","texture_export_provider","texture_export_source_population","texture_export_source_extent","source_rehash_after_texture_closure",
     "array_grid_edit_scope","array_grid_meta_snapshot","array_grid_readback","array_grid_png_drift","array_grid_post_graph_drift",
     "prior_texture_semantic_drift","scene_trace_scope","scene_source_scope","scene_source_membership","scene_result_partition","source_rehash_after_scene_context",
+    "scene_repair_mapping_precondition","scene_repair_document_scope","scene_repair_nonfinite","scene_repair_root","scene_repair_precondition","scene_repair_lexical_scope","scene_repair_unrelated_drift","scene_repair_readback","scene_repair_yaml","scene_repair_class","scene_repair_file","scene_repair_budget","scene_repair_no_change","scene_repair_prewrite_drift","scene_repair_graph_drift","scene_repair_postcondition",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
@@ -235,6 +243,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
-        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage","same_export_relative_scene_context"):out["graph_rejection_code"]=safe_graph_rejection(ex)
+        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage","same_export_relative_scene_context","post_scene_trs_repair"):out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())
