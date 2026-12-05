@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_NATIVE_TEXTURE_READBACK_FAILURE_AND_WEIGHTED_SHADER_CENSUS",
+  "lab_base": "ea5e52dcc1641d85c922b80710bc560ff61443d4",
+  "gt": {
+    "run": 47486790046,
+    "job": 145570171978,
+    "head": "955974b2167e3ba37a1012aca9120f9a9ef020fc",
+    "conclusion": "success",
+    "source_free_controls": 172,
+    "artifact": {
+      "id": 15918867636,
+      "bytes": 8181,
+      "digest": "sha256:52ac8e084f42c4791f73173bd3fec7d549363cd75bc4c13d7c7050d80d43d180",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "texture": {
+      "source_count": 507,
+      "candidate_count": 506,
+      "candidate_bytes": 697630600,
+      "candidate_mip_extents": 5468,
+      "exceptional_source_count": 1,
+      "exceptional_declared_bytes": 1398128,
+      "exceptional_descriptor": {
+        "width": 1024,
+        "height": 1024,
+        "mips": 11,
+        "format": 25,
+        "lightmap_format": 3,
+        "colorspace": 0,
+        "dimension": 2,
+        "images": 1,
+        "mips_stripped": 0
+      },
+      "exceptional_top_mip_state": "png_tex2d_transform_not_admitted",
+      "attempted": 506,
+      "assets_created": 506,
+      "create_failures": 0,
+      "import_failures": 0,
+      "readback_failures": 506,
+      "fully_admitted_readbacks": 0,
+      "admitted_bytes": 0,
+      "admitted_mip_extents": 0,
+      "admitted_sampler_identity_name_readbacks": 0,
+      "source_packet_unchanged": true,
+      "all_507_admitted": false,
+      "limits": "Actual isolated editor native creation succeeded, but the aggregate gate fails every item after ImportAsset returns. Counters accumulate only after full identity/name/sampler/format/mip byte checks. No evidence which individual predicate failed; zero admitted bytes does not mean zero bytes existed. Need phase-specific counters and source-free exact replay before original re-acquisition."
+    },
+    "shader": {
+      "typed_source_shaders": 11,
+      "dummy_shaderlab_exports": 8,
+      "builtin_trace_identity_only": 3,
+      "material_weights": {
+        "dummy": 53,
+        "builtin": 149,
+        "outside_typed_scope": 1,
+        "total": 203
+      },
+      "renderer_material_slot_weights": {
+        "dummy": 9090,
+        "builtin": 8177,
+        "outside_typed_scope": 1,
+        "total": 17268
+      },
+      "source_stage_rows": 4397,
+      "vertex_rows": 2349,
+      "fragment_rows": 2048,
+      "strict_paired_routes": 1213,
+      "unpaired_permutations": 1971,
+      "distinct_linked_stage_programs": 2559,
+      "strict_collected_bytes": 11342668,
+      "source_passes_for_8_dummy_exports": 29,
+      "actual_export_passes": 8,
+      "exact_pass_topology": 0,
+      "exact_property_names_types": 2,
+      "exact_property_defaults": 2,
+      "program_equivalence_verified": false,
+      "engine_route_verified": false,
+      "limits": "Weights apply only to selected 17268 material slots, not all game renderers. 9090 dummy-linked slots are evidence of substantial export shader deficit, not a count of visually white objects. Source DXBC inventory is not recovered Vulkan module admission."
+    }
+  },
+  "usage_probe": {
+    "run": 47487569099,
+    "job": 145572642025,
+    "head": "cf58c3ccc67c32482d478d6ccf1c619afdf539c0",
+    "conclusion": "failure",
+    "synthetic_only": true,
+    "child_exit": 1,
+    "expected_receipt_missing": true,
+    "artifact": null,
+    "usage_mode_persistence_verified": false,
+    "root_cause_proven": false,
+    "limits": "Public aggregate log establishes editor failure and missing usage-mode-result.json only; no successful BC3 metadata or GPU differential test."
+  },
+  "wm": {
+    "run": 47487602587,
+    "job": 145572751805,
+    "head": "7191d8288583b90d7bff25bc27bac2f02a6adde0",
+    "conclusion": "failure",
+    "source_free_controls": 9,
+    "artifact": {
+      "id": 15919600317,
+      "bytes": 530,
+      "digest": "sha256:2632bee6f53fb89f7332b0dfbd94fba4c093a7ac623420b56a065783eaad8b81",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "compiler_code": "CS0136",
+    "reported_file": "Wm01AndroidNativeRuntime.cs",
+    "reported_line": 104,
+    "child_exit": 1,
+    "apk_present": false,
+    "build_method_entered": false,
+    "original_assets_loaded": false,
+    "original_bundle_test_not_reached": true,
+    "correction": {
+      "commit": "9974aba61c68aea3b067378ce226adabe534b620",
+      "path": "tools/white_mesh_batch/Wm01IntegratedRaster.cs",
+      "change": "Rename nested local b to alternate, avoid local-scope collision; pinned corrective diff inspected. Public generated compilation file label differs from edited source path; corrected run still needed to prove resolution.",
+      "run": 47488297023,
+      "job": 145574964041,
+      "head": "2399902305c0f744a3cef432c969340a10d95e22",
+      "status_at_check": "in_progress"
+    },
+    "actual_raster_verified": false
+  },
+  "verification": {
+    "passed": 20,
+    "total": 20,
+    "by_lane": {
+      "gt": 13,
+      "wm": 5,
+      "usage": 2
+    },
+    "method": "Independent actual aggregate arithmetic/scope checks, pinned C# phase/counter semantics and corrective diff review, API artifact and upload digest agreement; ZIPs unopened."
+  },
+  "next": [
+    "GT isolate native readback gate into identity, name, metadata/sampler, format, mip extents and exact bytes; use source-free create/reload fixtures before new original payload run.",
+    "Recover original source programs for weighted dummy shader families; prioritize by 9090 affected slots, retain builtin semantics as separate evidence.",
+    "WM verify corrected source-free player build before acquisition; then require scoped actual 56-frame A/B/A readbacks and original material binding."
+  ],
+  "scope": "Only lab evidence update; no other branch modification, duplicate dispatch, physical/native ARM64, game or XAPK."
+}
