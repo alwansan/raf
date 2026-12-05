@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_MATERIAL_POINTER_DIAGNOSTIC",
+  "prior_run": 47471820587,
+  "scope": "Separate same-instance native asset import. Preserve source TexEnv pointer type in private plan; generate authentic ForceText Material canaries against all 49 exact native texture identities, check API readback for 64 nonnull slots and derive canonical PPtr types from exact m_Texture rows. Reproduce unchanged original import under prior ForceBinary mode and classify null/wrong/identity and SerializedObject independently. Only when proven canonical type differs, validate full expected nonnull target/type multiset for all 16 source materials, change exactly the differing type digits with no other bytes changed in disposable copies, remove baseline private assets and import corrected copies with same original metas. Read back identity, shader, 64 nonnull,32 null,96 UV and metadata. No correction if no proven difference or unsupported YAML; no claim of full post-import numeric/keyword equivalence or runtime route. Added one source-free pointer-type control; C# controls measured in Editor only.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
