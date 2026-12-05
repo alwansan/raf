@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_DEFAULT_EXPRESSION_ARGUMENT_METADATA_AUTHORED_CONTROLS",
+  "prior_actual_run": 47304488168,
+  "prior_authenticated_sites": 2,
+  "prior_unique_methods_with_body": 2,
+  "prior_initobj_candidates": 0,
+  "prior_destination_links_verified": 0,
+  "code_commit": "f7b2756f81d0f772f7154c2408a8a1066ac223e9",
+  "code_blob": "345e41c8c865cca24e6577ae4d6bc60165276eda",
+  "workflow_head": "b87e44b07844203d004dbcf6cc5ee8d43652a7bc",
+  "run": 47547272723,
+  "planned_authored_controls": 13,
+  "observed_status": "in_progress",
+  "actual_observed": false,
+  "scope": "Independent authored Roslyn/Mono.Cecil controls. Authenticated default(T) exact token context, positional this/base constructor initializer, simple object constructor/invocation, field initializer shape, candidate original member parameter/field types, immediately adjacent null/zero/local/other predecessor census only. No stack provenance, exact source instruction, inferred missing type or binding. No original acquisition or Unity; integrate into authenticated adapter only after tests.",
+  "original_source_acquired": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
