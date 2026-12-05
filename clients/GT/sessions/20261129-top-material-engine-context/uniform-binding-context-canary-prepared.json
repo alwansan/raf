@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_AUTHORED_UNIFORM_BINDING_CONTEXT_CANARY",
+  "prior_actual_run": 47518552359,
+  "prior_zero_chroma": true,
+  "scope": "Source-free 2021.3.45f2 software Vulkan; two authored Pass tag modes (ForwardBase/untagged), two drawing contexts (CommandBuffer with camera cullingMask=0 / camera-visible MeshRenderer), two declaration arms (canonical Unity includes vs authored sparse named/packoffset blocks patterned on recovery), authored A/B/A vectors, camera/object positions and directional light settings. Both vertex and fragment stages; 48 draws + 48 clear controls, 7 x 16 interior pixels per draw. Constant lane exact; independent authored material/global/camera/object expected values; light response/return and same-context comparisons, no inference from unchanged zeros. No original shader layout or game color parity proof.",
+  "planned_controls": 3,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
