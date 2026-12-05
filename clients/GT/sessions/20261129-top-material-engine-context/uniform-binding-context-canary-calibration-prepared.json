@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_AUTHORED_UNIFORM_BINDING_ROW_REJECTION_AND_CLEAR_CALIBRATION",
+  "prior_actual_run": 47521906053,
+  "prior_valid_rows": 0,
+  "prior_valid_regions": 0,
+  "scope": "Repeat source-free diagnostic only with new bounded per-gate rejection counters, legacy clear RGB/alpha/uniform calibration and exact opaque black clear/corner guard using prior successful authored camera canary convention. Keep all configuration, keyword, constant, finite/uniform, A/B/A and original layout restrictions; separate legacy clear failure from actual opaque control and do not assume prior root cause. No original export, no original shader changes.",
+  "planned_new_controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

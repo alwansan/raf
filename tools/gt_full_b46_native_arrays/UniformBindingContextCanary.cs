@@ -25,6 +25,8 @@ public static class MipImportValidation {
     [Serializable] sealed class Row {
         public int tag,context,arm,caseIndex,stage;
         public bool completed,exception,configExact,forward,keywordsExact,clearExact,cornerClear;
+        public bool legacyClearObserved,legacyClearRgbExact,legacyClearAlphaExact,legacyClearAlphaOne,legacyClearUniform;
+        public bool opaqueClearObserved,opaqueClearRgbExact,opaqueClearAlphaExact;
         public Region[] regions=new Region[0];
     }
     [Serializable] sealed class Receipt {
@@ -37,6 +39,8 @@ public static class MipImportValidation {
     static void Save(Receipt r){File.WriteAllText(Path.Combine(Priv,"uniform-context-result.json"),JsonUtility.ToJson(r,true));}
     static bool Finite(float x){return !float.IsNaN(x)&&!float.IsInfinity(x);}
     static bool Eq(Color a,Color b){return Enumerable.Range(0,4).All(i=>Finite(a[i])&&Finite(b[i])&&Math.Abs(a[i]-b[i])<=Tol);}
+    static bool RgbEq(Color a,Color b){return Enumerable.Range(0,3).All(i=>Finite(a[i])&&Finite(b[i])&&Math.Abs(a[i]-b[i])<=Tol);}
+    static bool AlphaEq(Color a,float b){return Finite(a.a)&&Math.Abs(a.a-b)<=Tol;}
     static Region ReadRegion(Color[] p,int lane){
         var q=new Region{lane=lane};int center=8+8*lane;Color v=p[32*Side+center];
         if(Enumerable.Range(0,4).All(k=>Finite(v[k])))q.value=new[]{v.r,v.g,v.b,v.a};
@@ -104,7 +108,21 @@ public static class MipImportValidation {
                     q.keywordsExact=mat.IsKeywordEnabled("GT_PACKED_BINDINGS")== (arm==1)&&mat.IsKeywordEnabled("GT_READ_VERTEX")== (stage==0);
                     q.configExact=cam.transform.position==CameraPositions[value]&&renderer.transform.position==ObjectPositions[value]&&mat.GetVector("_GTMaterialVector")==MaterialValues[value]&&Shader.GetGlobalVector("_GTGlobalVector")==GlobalValues[value]&&sun.enabled&&sun.type==LightType.Directional&&RenderSettings.sun==sun;
                     var matrix=Matrix4x4.TRS(ObjectPositions[value],Quaternion.identity,Vector3.one);
+                    // Independently characterize the previous nonopaque clear; it is not an admission guard for the new opaque draw.
+                    var legacy=new Color(.03125f,.0625f,.09375f,.25f);
+                    cam.backgroundColor=legacy;
+                    var legacyPixels=Draw(cam,renderer,mesh,null,context,matrix,cpu);
+                    q.legacyClearObserved=true;
+                    q.legacyClearRgbExact=legacyPixels.All(x=>RgbEq(x,legacy));
+                    q.legacyClearAlphaExact=legacyPixels.All(x=>AlphaEq(x,legacy.a));
+                    q.legacyClearAlphaOne=legacyPixels.All(x=>AlphaEq(x,1));
+                    q.legacyClearUniform=legacyPixels.All(x=>Eq(x,legacyPixels[0]));
+                    // Exact opaque black, as in the successful source-free ForwardBase camera canary.
+                    cam.backgroundColor=new Color(0,0,0,1);
                     var clear=Draw(cam,renderer,mesh,null,context,matrix,cpu);
+                    q.opaqueClearObserved=true;
+                    q.opaqueClearRgbExact=clear.All(x=>RgbEq(x,cam.backgroundColor));
+                    q.opaqueClearAlphaExact=clear.All(x=>AlphaEq(x,cam.backgroundColor.a));
                     q.clearExact=clear.All(x=>Eq(x,cam.backgroundColor));
                     var pixels=Draw(cam,renderer,mesh,mat,context,matrix,cpu);
                     q.forward=cam.actualRenderingPath==RenderingPath.Forward;q.cornerClear=Corner(pixels,cam.backgroundColor);

@@ -1,0 +1,714 @@
+{
+  "status": "INCONCLUSIVE_AUTHORED_UNIFORM_BINDING_CONTEXT_ZERO_VALID_ROWS",
+  "actual_run": 47521906053,
+  "actual_job": 145679904198,
+  "actual_head": "72dd2e53342d387f119b241404321109e49c61f9",
+  "artifact_id": 15934975195,
+  "job_conclusion": "success",
+  "host_controls_passed": 3,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "actual_observed": false,
+    "arm_comparison_states": {
+      "unproved": 56
+    },
+    "context_comparisons": [
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 0
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 0
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 0
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 0
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 1
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 1
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 1
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "unproved",
+            "lane": "constant"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "unproved",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 1
+      }
+    ],
+    "device": false,
+    "original_scene_lighting_verified": false,
+    "original_shader_uniform_layout_verified": false,
+    "per_lane": [
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "forward_base"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "forward_base"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "forward_base"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "forward_base"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "untagged"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "untagged"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "untagged"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "unproved",
+            "lane": "constant",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "material_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "global_vector",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "camera_position",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "object_translation",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_color",
+            "packed": "unproved",
+            "reference": "unproved"
+          },
+          {
+            "arm_comparison": "unproved",
+            "lane": "light_direction",
+            "packed": "unproved",
+            "reference": "unproved"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "untagged"
+      }
+    ],
+    "phase": "complete",
+    "production": false,
+    "public_keywords_unchanged": true,
+    "regions_expected": 336,
+    "response_states": {
+      "packed_unproved": 56,
+      "reference_unproved": 56
+    },
+    "rows_expected": 48,
+    "settings_restored": true,
+    "shader_no_errors": true,
+    "source_free": true,
+    "status": "OBSERVED_AUTHORED_UNIFORM_BINDING_CONTEXT",
+    "valid_regions": 0,
+    "valid_rows": 0
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

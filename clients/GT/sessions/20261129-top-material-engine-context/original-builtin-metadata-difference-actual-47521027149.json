@@ -1,0 +1,353 @@
+{
+  "status": "OBSERVED_ORIGINAL_BUILTIN_METADATA_DIFFERENCES",
+  "actual_run": 47521027149,
+  "actual_job": 145677196551,
+  "actual_head": "a1e34019e7d2208f749f0d46028e0abc6e7f3399",
+  "artifact_id": 15934630707,
+  "job_conclusion": "success",
+  "host_controls_passed": 58,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "actual_observed": true,
+    "all_five_builtin_metadata_exact": false,
+    "all_five_exact_builtin_resource_identities": true,
+    "builtin_shader_program_equivalence_verified": false,
+    "counts": {
+      "materials": {
+        "identity": 2,
+        "metadata_exact": 0,
+        "nameExact": 2,
+        "queueExact": 2,
+        "resolved": 2,
+        "savedColorsExact": 2,
+        "savedFloatsExact": 1,
+        "savedIntsExact": 2,
+        "savedKeywordsExact": 2,
+        "shaderIdentity": 1,
+        "shaderKnown": 1
+      },
+      "shaders": {
+        "identity": 3,
+        "metadata_exact": 0,
+        "nameExact": 3,
+        "noErrors": 3,
+        "propertyDefaultsExact": 3,
+        "propertyFlagsExact": 3,
+        "propertyNamesTypesExact": 3,
+        "resolved": 3,
+        "supported": 3
+      }
+    },
+    "device": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_rendering_verified": false,
+    "phase": "complete",
+    "production": false,
+    "reference_asset_reopened": true,
+    "rows": {
+      "materials": [
+        {
+          "exception": false,
+          "field_differences": {
+            "colorDiff": {
+              "actual": 4,
+              "drift": 0,
+              "exact": 4,
+              "extra": 0,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 4,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "floatDiff": {
+              "actual": 14,
+              "drift": 0,
+              "exact": 14,
+              "extra": 0,
+              "missing": 5,
+              "nonnull": 0,
+              "readable": true,
+              "source": 19,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "intDiff": {
+              "actual": 0,
+              "drift": 0,
+              "exact": 0,
+              "extra": 0,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 0,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "textureDiff": {
+              "actual": 11,
+              "drift": 0,
+              "exact": 9,
+              "extra": 2,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 9,
+              "unreadable": 0,
+              "uvDrift": 0
+            }
+          },
+          "identity": true,
+          "metadata_exact": false,
+          "nameExact": true,
+          "ordinal": 0,
+          "queueExact": true,
+          "renderer_slot_weight": 3,
+          "resolved": true,
+          "savedColorsExact": true,
+          "savedFloatsExact": false,
+          "savedIntsExact": true,
+          "savedKeywordsExact": true,
+          "savedTexenvExact": false,
+          "shaderIdentity": true,
+          "shaderKnown": true
+        },
+        {
+          "exception": false,
+          "field_differences": {
+            "colorDiff": {
+              "actual": 1,
+              "drift": 0,
+              "exact": 1,
+              "extra": 0,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 1,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "floatDiff": {
+              "actual": 0,
+              "drift": 0,
+              "exact": 0,
+              "extra": 0,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 0,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "intDiff": {
+              "actual": 0,
+              "drift": 0,
+              "exact": 0,
+              "extra": 0,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 0,
+              "unreadable": 0,
+              "uvDrift": 0
+            },
+            "textureDiff": {
+              "actual": 2,
+              "drift": 0,
+              "exact": 1,
+              "extra": 1,
+              "missing": 0,
+              "nonnull": 0,
+              "readable": true,
+              "source": 1,
+              "unreadable": 0,
+              "uvDrift": 0
+            }
+          },
+          "identity": true,
+          "metadata_exact": false,
+          "nameExact": true,
+          "ordinal": 1,
+          "queueExact": true,
+          "renderer_slot_weight": 1,
+          "resolved": true,
+          "savedColorsExact": true,
+          "savedFloatsExact": true,
+          "savedIntsExact": true,
+          "savedKeywordsExact": true,
+          "savedTexenvExact": false,
+          "shaderIdentity": false,
+          "shaderKnown": false
+        }
+      ],
+      "shaders": [
+        {
+          "active_pass_count": 5,
+          "actual_serialized_pass_counts": [
+            5,
+            4
+          ],
+          "exception": false,
+          "identity": true,
+          "metadata_exact": false,
+          "nameExact": true,
+          "noErrors": true,
+          "ordinal": 0,
+          "propertyDefaultsExact": true,
+          "propertyFlagsExact": true,
+          "propertyNamesTypesExact": true,
+          "renderer_slot_weight": 6816,
+          "resolved": true,
+          "source_normal_pass_counts": [
+            4,
+            3
+          ],
+          "source_pass_counts": [
+            4,
+            3
+          ],
+          "source_program_census": {
+            "census_observed": true,
+            "distinct_linked_programs": 661,
+            "link_states": {
+              "linked_exact_stage_dxbc": 1435
+            },
+            "route_states": {
+              "unique_linked_vertex_fragment": 524,
+              "unpaired_permutation": 387
+            },
+            "stage_counts": {
+              "progFragment": 727,
+              "progVertex": 708
+            },
+            "strict_distinct_programs": 661,
+            "strict_exact_pairs": 524,
+            "strict_inventory_observed": true,
+            "strict_stage_rows": 1435,
+            "strict_unpaired_rows": 387,
+            "table_state": "d3d11_table_observed"
+          },
+          "supported": true,
+          "topologyExact": false,
+          "topology_exception": false,
+          "topology_read": true,
+          "topology_state": "serialized_pass_count_difference"
+        },
+        {
+          "active_pass_count": 5,
+          "actual_serialized_pass_counts": [
+            5,
+            5
+          ],
+          "exception": false,
+          "identity": true,
+          "metadata_exact": false,
+          "nameExact": true,
+          "noErrors": true,
+          "ordinal": 1,
+          "propertyDefaultsExact": true,
+          "propertyFlagsExact": true,
+          "propertyNamesTypesExact": true,
+          "renderer_slot_weight": 1306,
+          "resolved": true,
+          "source_normal_pass_counts": [
+            4,
+            4
+          ],
+          "source_pass_counts": [
+            4,
+            4
+          ],
+          "source_program_census": {
+            "census_observed": true,
+            "distinct_linked_programs": 776,
+            "link_states": {
+              "linked_exact_stage_dxbc": 1262
+            },
+            "route_states": {
+              "unique_linked_vertex_fragment": 250,
+              "unpaired_permutation": 762
+            },
+            "stage_counts": {
+              "progFragment": 545,
+              "progVertex": 717
+            },
+            "strict_distinct_programs": 776,
+            "strict_exact_pairs": 250,
+            "strict_inventory_observed": true,
+            "strict_stage_rows": 1262,
+            "strict_unpaired_rows": 762,
+            "table_state": "d3d11_table_observed"
+          },
+          "supported": true,
+          "topologyExact": false,
+          "topology_exception": false,
+          "topology_read": true,
+          "topology_state": "serialized_pass_count_difference"
+        },
+        {
+          "active_pass_count": 8,
+          "actual_serialized_pass_counts": [
+            8,
+            8
+          ],
+          "exception": false,
+          "identity": true,
+          "metadata_exact": false,
+          "nameExact": true,
+          "noErrors": true,
+          "ordinal": 2,
+          "propertyDefaultsExact": true,
+          "propertyFlagsExact": true,
+          "propertyNamesTypesExact": true,
+          "renderer_slot_weight": 55,
+          "resolved": true,
+          "source_normal_pass_counts": [
+            7,
+            7
+          ],
+          "source_pass_counts": [
+            7,
+            7
+          ],
+          "source_program_census": {
+            "census_observed": true,
+            "distinct_linked_programs": 761,
+            "link_states": {
+              "linked_exact_stage_dxbc": 1212
+            },
+            "route_states": {
+              "unique_linked_vertex_fragment": 221,
+              "unpaired_permutation": 770
+            },
+            "stage_counts": {
+              "progFragment": 558,
+              "progVertex": 654
+            },
+            "strict_distinct_programs": 761,
+            "strict_exact_pairs": 221,
+            "strict_inventory_observed": true,
+            "strict_stage_rows": 1212,
+            "strict_unpaired_rows": 770,
+            "table_state": "d3d11_table_observed"
+          },
+          "supported": true,
+          "topologyExact": false,
+          "topology_exception": false,
+          "topology_read": true,
+          "topology_state": "serialized_pass_count_difference"
+        }
+      ]
+    },
+    "serialized_pointers_exact": true,
+    "settings_restored": true,
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION"
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -29,26 +29,39 @@ def classify(a,b,c,lane):
         return "authored_values_exact" if eq(a,x) and eq(b,y) else "authored_value_mismatch"
     return "changes_and_returns" if not eq(a,b) else "unchanged_and_returns"
 
+FLAGS=("completed","exception","configExact","forward","keywordsExact","clearExact","cornerClear")
+CALIBRATION=("legacyClearObserved","legacyClearRgbExact","legacyClearAlphaExact","legacyClearAlphaOne","legacyClearUniform","opaqueClearObserved","opaqueClearRgbExact","opaqueClearAlphaExact")
+def row_rejections(row,values):
+    rejected=[f for f in FLAGS if (row[f] if f=="exception" else not row[f])]
+    if len(values)!=7:rejected.append("region_cardinality")
+    elif values[0] is None:rejected.append("constant_nonuniform_or_nonfinite")
+    elif not eq(values[0],EXPECTED[0][0]):rejected.append("constant_mismatch")
+    if not row["opaqueClearObserved"]:rejected.append("opaque_clear_unobserved")
+    if not row["opaqueClearRgbExact"]:rejected.append("opaque_clear_rgb_mismatch")
+    if not row["opaqueClearAlphaExact"]:rejected.append("opaque_clear_alpha_mismatch")
+    return rejected
+
 def audit(raw,run_id):
     need(raw["runId"]==run_id and re.fullmatch(r"[0-9]+-[0-9]+-[0-9a-f]{40}",run_id) and raw["unityVersion"]=="2021.3.45f2","guard")
     for k in ("sourceFree","guardVerified","vulkan","linear","shaderImportsExact","shaderNoErrors","settingsRestored","publicKeywordsUnchanged"):
         need(type(raw[k]) is bool,"guard")
     need(raw["sourceFree"] and raw["guardVerified"] and raw["vulkan"] and raw["linear"],"guard")
     rows=raw["rows"];need(len(rows)<=len(KEYS),"row_scope")
-    obs={};counts=Counter()
+    obs={};counts=Counter();rejections=Counter();calibration=Counter()
     for expected,row in zip(KEYS,rows):
         k=tuple(row[f] for f in ("tag","context","arm","caseIndex","stage"))
         need(k==expected and all(type(v) is int for v in k),"row_scope")
-        flags=("completed","exception","configExact","forward","keywordsExact","clearExact","cornerClear")
-        need(all(type(row[f]) is bool for f in flags),"row_flags")
+        need(all(type(row[f]) is bool for f in FLAGS+CALIBRATION),"row_flags")
+        for f in CALIBRATION:calibration[f]+=int(row[f])
         regions=row["regions"];need(len(regions) in (0,7),"regions")
-        ok=all(row[f] for f in flags if f!="exception") and not row["exception"] and len(regions)==7
         values=[]
         for lane,r in enumerate(regions):
             need(r["lane"]==lane and all(type(r[f]) is int and 0<=r[f]<=16 for f in ("finitePixels","uniformPixels")) and r["uniformPixels"]<=r["finitePixels"],"region_counts")
             value=r["value"];need(value==[] or vector(value),"region_vector")
             values.append(value if r["finitePixels"]==r["uniformPixels"]==16 and vector(value) else None)
-        valid=ok and len(values)==7 and values[0] is not None and eq(values[0],EXPECTED[0][0])
+        rejected=row_rejections(row,values)
+        rejections.update(rejected)
+        valid=not rejected
         counts["valid_rows"]+=int(valid)
         counts["valid_regions"]+=sum(v is not None for v in values) if valid else 0
         if valid:obs[k]=values
@@ -77,9 +90,25 @@ def audit(raw,run_id):
             values.append(dict(lane=name,comparison=result))
         contexts.append(dict(tag=tag,arm=arm,stage=stage,lanes=values))
     complete=raw["phase"]=="complete" and raw["shaderImportsExact"] and raw["shaderNoErrors"] and raw["settingsRestored"] and raw["publicKeywordsUnchanged"] and counts["valid_rows"]==48 and counts["valid_regions"]==336
-    return dict(status="OBSERVED_AUTHORED_UNIFORM_BINDING_CONTEXT",source_free=True,phase="complete",actual_observed=complete,valid_rows=counts["valid_rows"],valid_regions=counts["valid_regions"],rows_expected=48,regions_expected=336,shader_no_errors=raw["shaderNoErrors"],settings_restored=raw["settingsRestored"],public_keywords_unchanged=raw["publicKeywordsUnchanged"],response_states=dict(states),arm_comparison_states=dict(cross),per_lane=report,context_comparisons=contexts,original_shader_uniform_layout_verified=False,original_scene_lighting_verified=False,production=False,device=False,XAPK=False)
+    return dict(status="OBSERVED_AUTHORED_UNIFORM_BINDING_CONTEXT" if complete else "INCONCLUSIVE_AUTHORED_UNIFORM_BINDING_CONTEXT",source_free=True,phase="complete",actual_observed=complete,valid_rows=counts["valid_rows"],valid_regions=counts["valid_regions"],rows_expected=48,regions_expected=336,observed_rows=len(rows),missing_rows=48-len(rows),row_rejection_counts=dict(sorted(rejections.items())),clear_calibration_counts=dict(sorted(calibration.items())),shader_no_errors=raw["shaderNoErrors"],settings_restored=raw["settingsRestored"],public_keywords_unchanged=raw["publicKeywordsUnchanged"],response_states=dict(states),arm_comparison_states=dict(cross),per_lane=report,context_comparisons=contexts,original_shader_uniform_layout_verified=False,original_scene_lighting_verified=False,production=False,device=False,XAPK=False)
 
 class Controls(unittest.TestCase):
+    def test_rejection_flags_and_constant(self):
+        row={f:f!="exception" for f in FLAGS+CALIBRATION}
+        values=[list(EXPECTED[0][0])]*7
+        self.assertEqual(row_rejections(row,values),[])
+        row["clearExact"]=False;row["opaqueClearAlphaExact"]=False
+        self.assertEqual(row_rejections(row,values),["clearExact","opaque_clear_alpha_mismatch"])
+        row["exception"]=True
+        self.assertIn("exception",row_rejections(row,[None]*7))
+        self.assertIn("constant_nonuniform_or_nonfinite",row_rejections(row,[None]*7))
+    def test_legacy_clear_does_not_admit_or_reject_opaque_draw(self):
+        row={f:f!="exception" for f in FLAGS+CALIBRATION}
+        row["legacyClearAlphaExact"]=False
+        row["legacyClearRgbExact"]=False
+        self.assertEqual(row_rejections(row,[list(EXPECTED[0][0])]*7),[])
+        self.assertIn("constant_mismatch",row_rejections(row,[[0,0,0,1]]*7))
+        self.assertIn("region_cardinality",row_rejections(row,[]))
     def test_authored_exact(self):
         a,b=EXPECTED[1]
         self.assertEqual(classify(a,b,a,1),"authored_values_exact")

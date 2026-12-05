@@ -33,6 +33,8 @@ jobs:
             /tools/gt_full_b46_native_arrays/UniformBindingContextCanary.cs
             /tools/gt_full_b46_native_arrays/audit_uniform_binding_context.py
             /clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-prepared.json
+            /clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-actual-47521906053.json
+            /clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-calibration-prepared.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-native-explicit-draw-actual-47518552359.json
             /clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json
             /tools/gt_full_b46_native_arrays/LinearProjectSettings.asset
@@ -42,9 +44,11 @@ jobs:
           set -euo pipefail
           test "$(git hash-object tools/gt_full_b46_native_arrays/UniformBindingContextForward.shader)" = 8e18fda97ce529bb3f8fe07ab1c270c17340285a
           test "$(git hash-object tools/gt_full_b46_native_arrays/UniformBindingContextUntagged.shader)" = 6b7564962aee431a8165692f645e861dc0689c4b
-          test "$(git hash-object tools/gt_full_b46_native_arrays/UniformBindingContextCanary.cs)" = 5b32c54bf17ff96a0524cb4d90dc1c8950ed9fce
-          test "$(git hash-object tools/gt_full_b46_native_arrays/audit_uniform_binding_context.py)" = 88f2851c8161bb1fbb16066e3fccc072046357be
+          test "$(git hash-object tools/gt_full_b46_native_arrays/UniformBindingContextCanary.cs)" = 0c067f57140a21f723b47086a66f9ab44b52ebf9
+          test "$(git hash-object tools/gt_full_b46_native_arrays/audit_uniform_binding_context.py)" = 8c501d51ca4311db631910e028b3b608cf9c7ff1
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-prepared.json)" = 1874ee296cf3fc28578d02df8b74a18eef1d1bac
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-actual-47521906053.json)" = bb63debe27f36d39ba56d5493ca4111f58f262c6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-calibration-prepared.json)" = aaaf4e3b7ad84e2fcd3b5d6a00ae86bda03dd899
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-explicit-draw-actual-47518552359.json)" = cd6e2329cb930a417e1cedf90be5205d5bb4ca37
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
           test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
