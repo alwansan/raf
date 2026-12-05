@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "run": 47463771779,
+  "job": 145495390169,
+  "head": "eb2c1ea1eada0e1f731f2aa3d62c13ee9f386388",
+  "conclusion": "failure",
+  "authored_controls": 11,
+  "artifact": {
+    "id": 15908782110,
+    "bytes": 2319,
+    "digest": "sha256:8a662c84b34758e3877b774761e6dac64d30b8f62229328bbd9e87c427b0a4ee"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP unopened",
+  "stage": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_geometry_ordered_triangles": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_geometry_packet_ready": true,
+    "multi_geometry_provider_rehashed": true,
+    "multi_geometry_source_index_bytes": 213492,
+    "multi_geometry_source_readable": false,
+    "multi_geometry_source_vertex_bytes": 841920,
+    "multi_geometry_source_vertices": 26310,
+    "multi_instances_observed": 1,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_texture_payload_acquired": false,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "PREPARED_ORIGINAL_MULTI_GEOMETRY",
+    "stream_provider_bytes_authenticated": 545736336,
+    "stream_provider_bytes_planned": 545736336,
+    "stream_providers_authenticated": 1,
+    "stream_providers_planned": 1,
+    "topology_matching_groups": 1
+  },
+  "observation": {
+    "XAPK": false,
+    "bundle_bytes": 1316465,
+    "container_entries": 4,
+    "container_exact_address_matches": 4,
+    "container_expected_addresses": 4,
+    "container_external_or_null": 0,
+    "container_local_classes": {
+      "Mesh": 4
+    },
+    "editor_rows_exact": 4,
+    "full_original_mesh_serialization_exact": false,
+    "game_runtime": false,
+    "isolated_geometry_and_readability_exact": false,
+    "isolated_repeat_observation_exact": true,
+    "isolation_measurement_complete": true,
+    "joint_controls_exact": true,
+    "original_geometry_and_readability_exact": false,
+    "original_material_binding_verified": false,
+    "original_payload_exported": false,
+    "original_renderer_draw_verified": false,
+    "original_vertex_fetch_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "rows": [
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [],
+          "exact": true,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": true,
+        "flag_requested": false,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "ordinal": 0,
+        "raw_channel_rows_exact": false,
+        "readability_exact": true,
+        "readable_requested": true,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      },
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [],
+          "exact": true,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": true,
+        "flag_requested": true,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "ordinal": 1,
+        "raw_channel_rows_exact": true,
+        "readability_exact": true,
+        "readable_requested": true,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      },
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [],
+          "exact": true,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": true,
+        "flag_requested": false,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "ordinal": 2,
+        "raw_channel_rows_exact": false,
+        "readability_exact": true,
+        "readable_requested": false,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      },
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [
+            {
+              "attribute": 1,
+              "category": "high_nibble_removed",
+              "field": "dimension"
+            }
+          ],
+          "exact": false,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": false,
+        "flag_requested": true,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "ordinal": 3,
+        "raw_channel_rows_exact": false,
+        "readability_exact": true,
+        "readable_requested": false,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      }
+    ],
+    "solo_rows": [
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [
+            {
+              "attribute": 1,
+              "category": "high_nibble_removed",
+              "field": "dimension"
+            }
+          ],
+          "exact": false,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": false,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "order": "solo-first",
+        "raw_channel_rows_exact": false,
+        "readability_exact": true,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      },
+      {
+        "bounds_exact": true,
+        "channel_delta": {
+          "actual_rows": 14,
+          "differences": [
+            {
+              "attribute": 1,
+              "category": "high_nibble_removed",
+              "field": "dimension"
+            }
+          ],
+          "exact": false,
+          "expected_rows": 14
+        },
+        "channel_variant_exact": false,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "order": "solo-last",
+        "raw_channel_rows_exact": false,
+        "readability_exact": true,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      }
+    ],
+    "staged_copies_unchanged": true,
+    "status": "OBSERVED_GEOMETRY_METADATA_DRIFT"
+  }
+}
