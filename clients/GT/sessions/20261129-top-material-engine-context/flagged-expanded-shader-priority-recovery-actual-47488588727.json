@@ -1,0 +1,68 @@
+{
+  "status": "OBSERVED_EXPANDED_PRIORITY_SHADER_RECOVERY",
+  "actual_run": 47488588727,
+  "actual_job": 145575874402,
+  "actual_head": "258acaf40d9921405f9427b0332d033c8ab102e8",
+  "artifact_id": 15919961969,
+  "observed": {
+    "XAPK": false,
+    "abi_step_counts": {
+      "common_name_registry_verified": 74,
+      "constant_buffer_layout_mapped": 74,
+      "mapped_constant_buffers": 425,
+      "mapped_sampler_declarations": 169,
+      "mapped_texture_declarations": 177,
+      "mesh_inputs_verified": 41,
+      "named_cb_offsets_verified": 74,
+      "parameter_blob_decoded": 74,
+      "resource_rebound_spirv_equal": 74,
+      "texture_sampler_names_mapped": 74,
+      "verified_reflected_offsets": 1607,
+      "verified_vertex_input_semantics": 205
+    },
+    "actual_unity_import_verified": false,
+    "combined_pair_counts": {
+      "attempted": 8,
+      "exact_pair_cpu_vulkan_interface": 8
+    },
+    "complete_selected_pass_abi_count": 4,
+    "device": false,
+    "dummy_renderer_links": 9090,
+    "dummy_source_shaders": 8,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "prior_baseline_shader_excluded": 0,
+    "production": false,
+    "selected_program_bytes": 249164,
+    "selected_programs": 58,
+    "selected_shaders": 1,
+    "selected_stage_rows": 74,
+    "selected_whole_source_passes": 4,
+    "selection_mode": "whole_source_passes",
+    "source_pair_states": {
+      "original_varying_match": 33
+    },
+    "source_shader_renderer_weight": 5883,
+    "source_shader_scope_counts": {
+      "dummy": 8,
+      "non_native_trace": 3
+    },
+    "source_unchanged": true,
+    "stage_abi_states": {
+      "complete": 74
+    },
+    "stage_translation_states": {
+      "roundtrip_vulkan11_valid": 74
+    },
+    "status": "OBSERVED_EXPANDED_PRIORITY_SHADER_RECOVERY",
+    "unique_program_states": {
+      "roundtrip_vulkan11_valid": 58
+    }
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

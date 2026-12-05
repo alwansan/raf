@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_EXPANDED_NATIVE_TEXTURE_INDEPENDENT_READBACK_RETRY",
+  "prior_actual_run": 47486790046,
+  "synthetic_actual_run": 47488588682,
+  "prior_shader_actual_run": 47488588727,
+  "scope": "Fresh same-instance original source rejoin because prior private packets cleaned. All 506 qualified original Texture2D, unchanged identity and 768MiB/5468 extent limits. Observe name after CreateAsset, restore exact source name on authored private native copy if changed before SaveAssets; independently count LoadAssetAtPath, GUID path, GUID/fileID, name, raw mip bytes and sampler. Strict admission remains their intersection; never accept an original-name mismatch as complete. No unsupported format25 conversion or original usage equivalence claim. Prior shader result preserved; no game build.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
