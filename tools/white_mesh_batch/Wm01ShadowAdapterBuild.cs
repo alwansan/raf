@@ -52,7 +52,7 @@ public static class Wm01ShadowAdapterBuild {
      for(int i=0;i<input.lanes.Length;i++){
        var x=input.lanes[i];var r=new Row{ordinal=i,requested=x.variants.Length};q.rows[i]=r;Shader shader=null;
        try{
-         Need(x.ordinal==i&&x.shadow&&(x.source_pass==2||x.source_pass==6)&&(!x.instanced&&r.requested==1&&x.mode=="adapted_default_restricted")));
+         Need(x.ordinal==i&&x.shadow&&(x.source_pass==2||x.source_pass==6)&&(!x.instanced&&r.requested==1&&x.mode=="adapted_default_restricted"));
          string asset="Assets/KeywordProbe"+i+".shader", collection="Assets/KeywordProbe"+i+".shadervariants";
          r.phase="import";Need(!File.Exists(asset));File.Copy(Path.Combine(root,"probe"+i+".shader"),asset);Need(HashFile(asset)==x.sha256);
          AssetDatabase.ImportAsset(asset,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
