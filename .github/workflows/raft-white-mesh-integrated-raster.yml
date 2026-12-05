@@ -4,6 +4,9 @@ on:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-integrated-raster.yml
+      - tools/white_mesh_batch/Wm01IntegratedRaster.cs
+      - tools/white_mesh_batch/wm01_integrated_raster.py
+      - tools/white_mesh_batch/wm01_integrated_raster_transport.sh
   workflow_dispatch:
 permissions:
   contents: read
