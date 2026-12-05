@@ -1,0 +1,303 @@
+{
+  "run": 47549393692,
+  "job": 145765347424,
+  "head": "6edbe3ba55df74181935f5d21201ff7fcfa9634e",
+  "artifact_id": 15943999315,
+  "artifact_sha256": "2ef93e886d32af55c2faf6b0a6bcc2eeda5e8dae54db122f904a793610d6d999",
+  "observed_status": "completed",
+  "conclusion": "success",
+  "host_controls_passed": 6,
+  "actual": {
+    "XAPK": false,
+    "device": false,
+    "exact_gpu_groups": 4,
+    "groups": [
+      {
+        "exact_authored_sh_gpu_inputs": true,
+        "frames": [
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 0,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 0
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 1,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 1
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 2,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": 0,
+            "right": 400,
+            "step": 2
+          }
+        ],
+        "instancing_requested": false,
+        "masks": [
+          3,
+          3,
+          3
+        ],
+        "method": "vectors",
+        "prior_paired_mask_reproduced": true
+      },
+      {
+        "exact_authored_sh_gpu_inputs": true,
+        "frames": [
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 3,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 0
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 4,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 1
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 5,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 0,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": 0,
+            "right": 400,
+            "step": 2
+          }
+        ],
+        "instancing_requested": true,
+        "masks": [
+          19,
+          19,
+          19
+        ],
+        "method": "vectors",
+        "prior_paired_mask_reproduced": true
+      },
+      {
+        "exact_authored_sh_gpu_inputs": true,
+        "frames": [
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 6,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 0
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 7,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 1
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 8,
+            "instancing": false,
+            "invalid": 0,
+            "left": 400,
+            "mask": 3,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": 0,
+            "right": 400,
+            "step": 2
+          }
+        ],
+        "instancing_requested": false,
+        "masks": [
+          3,
+          3,
+          3
+        ],
+        "method": "arrays",
+        "prior_paired_mask_reproduced": true
+      },
+      {
+        "exact_authored_sh_gpu_inputs": true,
+        "frames": [
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 9,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 0
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 10,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": -1,
+            "right": 400,
+            "step": 1
+          },
+          {
+            "configurationExact": true,
+            "finite": true,
+            "forward": true,
+            "index": 11,
+            "instancing": true,
+            "invalid": 0,
+            "left": 400,
+            "mask": 19,
+            "method": 1,
+            "outside": 0,
+            "propertyBlocksExact": true,
+            "repeatDelta": 0,
+            "restoreDelta": 0,
+            "right": 400,
+            "step": 2
+          }
+        ],
+        "instancing_requested": true,
+        "masks": [
+          19,
+          19,
+          19
+        ],
+        "method": "arrays",
+        "prior_paired_mask_reproduced": true
+      }
+    ],
+    "original_runtime_keyword_route_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_sh_inputs_verified": false,
+    "production": false,
+    "source_free": true,
+    "status": "OBSERVED_AUTHORED_RENDERER_SH_INPUTS",
+    "trusted": true,
+    "usable_paired_cases": [
+      {
+        "instancing_requested": false,
+        "mask": 3,
+        "method": "vectors"
+      },
+      {
+        "instancing_requested": true,
+        "mask": 19,
+        "method": "vectors"
+      },
+      {
+        "instancing_requested": false,
+        "mask": 3,
+        "method": "arrays"
+      },
+      {
+        "instancing_requested": true,
+        "mask": 19,
+        "method": "arrays"
+      }
+    ]
+  },
+  "scope": "Authored isolated renderer-provided SH transport only; both vectors and arrays reproduce exact masks3/19. No original geometry or original scene coefficient proof."
+}
