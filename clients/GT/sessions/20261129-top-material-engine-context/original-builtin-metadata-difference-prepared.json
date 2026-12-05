@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_ORIGINAL_BUILTIN_METADATA_DIFFERENCE_DIAGNOSIS",
+  "prior_actual_run": 47519334627,
+  "identity_verified": 5,
+  "shader_properties_exact": 3,
+  "shader_topology_exact": 0,
+  "builtin_material_metadata_exact": 0,
+  "source_shader_renderer_slot_weight": 8177,
+  "scope": "Re-authenticate exact five source-native builtin identities. For the two materials compare every saved scalar/color/int/texenv slot, count missing/extra/exact/value drift/unsupported read and nonnull or UV differences separately. For three shaders record complete serialized subshader pass-count vectors, active pass counts, API failure vs actual mismatch; compare source all-pass and normal-only counts without equating equal counts to original program equivalence. Independently inspect original source D3D11 program census and strict exact paired inventory per shader. No mutation of builtin resources or publication of original names, IDs, values, or code. Use this to decide whether original shader recovery or platform-aware topology investigation is required.",
+  "planned_new_controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

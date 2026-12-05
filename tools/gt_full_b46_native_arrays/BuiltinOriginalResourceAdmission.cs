@@ -22,11 +22,14 @@ public static class MipImportValidation {
         public bool shaderKnown;public Value[] colors,floats,ints;public string[] valid,invalid;public Slot[] slots;
     }
     [Serializable] sealed class Plan {public int schema;public MaterialRow[] materials;public ShaderRow[] shaders;}
+    [Serializable] sealed class FieldDiff {public bool readable;public int source,actual,exact,missing,extra,drift,unreadable,nonnull,uvDrift;}
     [Serializable] sealed class MaterialResult {
         public int index;public bool resolved,identity,nameExact,shaderKnown,shaderIdentity,queueExact,savedColorsExact,savedFloatsExact,savedIntsExact,savedTexenvExact,savedKeywordsExact,exception;
+        public FieldDiff colorDiff=new FieldDiff(),floatDiff=new FieldDiff(),intDiff=new FieldDiff(),textureDiff=new FieldDiff();
     }
     [Serializable] sealed class ShaderResult {
-        public int index;public bool resolved,identity,nameExact,supported,noErrors,topologyExact,propertyNamesTypesExact,propertyFlagsExact,propertyDefaultsExact,exception;
+        public int index,activePassCount=-1;public bool resolved,identity,nameExact,supported,noErrors,topologyExact,propertyNamesTypesExact,propertyFlagsExact,propertyDefaultsExact,exception,topologyRead,topologyException;
+        public int[] actualPassCounts=new int[0];
     }
     [Serializable] sealed class Receipt {
         public string runId,unityVersion,phase="guard",planSha;
@@ -64,27 +67,55 @@ public static class MipImportValidation {
         }
         return result;
     }
-    static bool Values(SerializedObject o,string field,Value[] want){
-        var got=Saved(o,field);if(want==null||got.Count!=want.Length||want.Select(x=>x.name).Distinct().Count()!=want.Length)return false;
-        foreach(var v in want){
-            SerializedProperty x;if(!got.TryGetValue(v.name,out x))return false;
-            if(field=="m_Colors"){
-                if(x.propertyType==SerializedPropertyType.Color){var c=x.colorValue;if(!Same(v.values,c.r,c.g,c.b,c.a))return false;}
-                else if(x.propertyType==SerializedPropertyType.Vector4){var c=x.vector4Value;if(!Same(v.values,c.x,c.y,c.z,c.w))return false;}
-                else return false;
-            }else if(field=="m_Floats"){
-                if(x.propertyType!=SerializedPropertyType.Float||!Same(v.values,x.floatValue))return false;
-            }else if(x.propertyType!=SerializedPropertyType.Integer||v.values.Length!=1||v.values[0]!=x.intValue)return false;
-        }return true;
+    static bool Exact(FieldDiff q){return q.readable&&q.source==q.actual&&q.exact==q.source;}
+    static FieldDiff Values(SerializedObject o,string field,Value[] want){
+        var q=new FieldDiff{source=want==null?0:want.Length};
+        try{
+            var got=Saved(o,field);
+            Need(want!=null&&want.Select(x=>x.name).Distinct().Count()==want.Length);
+            q.actual=got.Count;q.extra=got.Keys.Except(want.Select(x=>x.name)).Count();
+            foreach(var v in want){
+                SerializedProperty x;if(!got.TryGetValue(v.name,out x)){q.missing++;continue;}
+                try{
+                    bool equal;
+                    if(field=="m_Colors"){
+                        if(x.propertyType==SerializedPropertyType.Color){var p=x.colorValue;equal=Same(v.values,p.r,p.g,p.b,p.a);}
+                        else if(x.propertyType==SerializedPropertyType.Vector4){var p=x.vector4Value;equal=Same(v.values,p.x,p.y,p.z,p.w);}
+                        else {q.unreadable++;continue;}
+                    }else if(field=="m_Floats"){
+                        if(x.propertyType!=SerializedPropertyType.Float){q.unreadable++;continue;}
+                        equal=Same(v.values,x.floatValue);
+                    }else{
+                        if(x.propertyType!=SerializedPropertyType.Integer||v.values==null||v.values.Length!=1){q.unreadable++;continue;}
+                        equal=v.values[0]==x.intValue;
+                    }
+                    if(equal)q.exact++;else q.drift++;
+                }catch(Exception){q.unreadable++;}
+            }
+            q.readable=true;
+        }catch(Exception){}
+        return q;
     }
-    static bool Texenv(SerializedObject o,Slot[] want){
-        var got=Saved(o,"m_TexEnvs");if(want==null||got.Count!=want.Length)return false;
-        foreach(var v in want){
-            SerializedProperty x;if(!got.TryGetValue(v.name,out x))return false;
-            var t=x.FindPropertyRelative("m_Texture");var s=x.FindPropertyRelative("m_Scale");var f=x.FindPropertyRelative("m_Offset");
-            if(t==null||s==null||f==null||t.propertyType!=SerializedPropertyType.ObjectReference||t.objectReferenceValue!=null||t.objectReferenceInstanceIDValue!=0||s.propertyType!=SerializedPropertyType.Vector2||f.propertyType!=SerializedPropertyType.Vector2)return false;
-            var a=s.vector2Value;var b=f.vector2Value;if(!Same(v.uv,a.x,a.y,b.x,b.y))return false;
-        }return true;
+    static FieldDiff Texenv(SerializedObject o,Slot[] want){
+        var q=new FieldDiff{source=want==null?0:want.Length};
+        try{
+            var got=Saved(o,"m_TexEnvs");
+            Need(want!=null&&want.Select(x=>x.name).Distinct().Count()==want.Length);
+            q.actual=got.Count;q.extra=got.Keys.Except(want.Select(x=>x.name)).Count();
+            foreach(var v in want){
+                SerializedProperty x;if(!got.TryGetValue(v.name,out x)){q.missing++;continue;}
+                try{
+                    var t=x.FindPropertyRelative("m_Texture");var s=x.FindPropertyRelative("m_Scale");var f=x.FindPropertyRelative("m_Offset");
+                    if(t==null||s==null||f==null||t.propertyType!=SerializedPropertyType.ObjectReference||s.propertyType!=SerializedPropertyType.Vector2||f.propertyType!=SerializedPropertyType.Vector2){q.unreadable++;continue;}
+                    bool ptr=t.objectReferenceValue==null&&t.objectReferenceInstanceIDValue==0;
+                    var u=s.vector2Value;var w=f.vector2Value;bool uv=Same(v.uv,u.x,u.y,w.x,w.y);
+                    if(!ptr)q.nonnull++;if(!uv)q.uvDrift++;
+                    if(ptr&&uv)q.exact++;else q.drift++;
+                }catch(Exception){q.unreadable++;}
+            }
+            q.readable=true;
+        }catch(Exception){}
+        return q;
     }
     static bool Keywords(SerializedObject o,string field,string[] want){
         var p=o.FindProperty(field);if(p==null||!p.isArray||want==null||p.arraySize!=want.Length)return false;
@@ -93,22 +124,26 @@ public static class MipImportValidation {
         return v.Distinct().Count()==v.Count&&new HashSet<string>(v).SetEquals(want);
     }
     static void ObserveMaterial(Material m,MaterialRow p,MaterialResult q){
+        q.colorDiff.source=p.colors.Length;q.floatDiff.source=p.floats.Length;q.intDiff.source=p.ints.Length;q.textureDiff.source=p.slots.Length;
         q.resolved=m!=null;q.shaderKnown=p.shaderKnown;if(!q.resolved)return;
         q.identity=Identity(m,p.guid,p.fileId);q.nameExact=m.name==p.name;q.shaderIdentity=p.shaderKnown&&Identity(m.shader,p.shaderGuid,p.shaderFileId);
         var so=new SerializedObject(m);var queue=so.FindProperty("m_CustomRenderQueue");q.queueExact=queue!=null&&queue.propertyType==SerializedPropertyType.Integer&&queue.intValue==p.queue;
         // Observe independently so an unsupported field does not erase other evidence.
-        try{q.savedColorsExact=Values(so,"m_Colors",p.colors);}catch(Exception){}
-        try{q.savedFloatsExact=Values(so,"m_Floats",p.floats);}catch(Exception){}
-        try{q.savedIntsExact=Values(so,"m_Ints",p.ints);}catch(Exception){}
-        try{q.savedTexenvExact=Texenv(so,p.slots);}catch(Exception){}
+        q.colorDiff=Values(so,"m_Colors",p.colors);q.savedColorsExact=Exact(q.colorDiff);
+        q.floatDiff=Values(so,"m_Floats",p.floats);q.savedFloatsExact=Exact(q.floatDiff);
+        q.intDiff=Values(so,"m_Ints",p.ints);q.savedIntsExact=Exact(q.intDiff);
+        q.textureDiff=Texenv(so,p.slots);q.savedTexenvExact=Exact(q.textureDiff);
         try{q.savedKeywordsExact=Keywords(so,"m_ValidKeywords",p.valid)&&Keywords(so,"m_InvalidKeywords",p.invalid);}catch(Exception){}
     }
     static void ObserveShader(Shader s,ShaderRow p,ShaderResult q){
         q.resolved=s!=null;if(!q.resolved)return;
         q.identity=Identity(s,p.guid,p.fileId);q.nameExact=s.name==p.name;q.supported=s.isSupported;q.noErrors=!ShaderUtil.ShaderHasError(s);
         try{
-            var data=ShaderUtil.GetShaderData(s);q.topologyExact=data.SerializedSubshaderCount==p.passCounts.Length&&Enumerable.Range(0,data.SerializedSubshaderCount).All(i=>data.GetSerializedSubshader(i).PassCount==p.passCounts[i]);
-        }catch(Exception){}
+            var data=ShaderUtil.GetShaderData(s);Need(data!=null&&data.SerializedSubshaderCount>=0&&data.SerializedSubshaderCount<=128);
+            var counts=Enumerable.Range(0,data.SerializedSubshaderCount).Select(i=>data.GetSerializedSubshader(i).PassCount).ToArray();
+            Need(counts.All(x=>x>=0&&x<=4096));q.actualPassCounts=counts;q.topologyRead=true;q.topologyExact=counts.SequenceEqual(p.passCounts);
+        }catch(Exception){q.topologyException=true;}
+        try{q.activePassCount=s.passCount;}catch(Exception){}
         var by=new Dictionary<string,int>(StringComparer.Ordinal);
         for(int i=0;i<s.GetPropertyCount();i++)by.Add(s.GetPropertyName(i),i);
         q.propertyNamesTypesExact=by.Count==p.properties.Length&&p.properties.All(x=>by.ContainsKey(x.name)&&(int)s.GetPropertyType(by[x.name])==x.kind);

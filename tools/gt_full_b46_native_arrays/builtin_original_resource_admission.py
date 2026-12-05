@@ -16,6 +16,8 @@ from tools.gt_full_b46_native_arrays import flagged_expanded_texture_builtin_run
 from tools.gt_full_b46_native_arrays import flagged_expanded_shader_audit as shader
 from tools.gt_full_b46_native_arrays import flagged_same_export_graph_gate as gate
 from tools.gt_full_b46_native_arrays import flagged_export_shader_closure as closure
+from tools.gt_full_b46_native_arrays import shader_program_census as census
+from tools.gt_full_b46_native_arrays import direct_source_array_recovery as direct
 
 BASE=Path("clients/GT/sessions/20261129-top-material-engine-context")
 need=gate.need
@@ -30,7 +32,22 @@ def shader_contract(t):
         need(type(name) is str and bool(name) and len(name)<=1024 and type(typ) is int and type(flags) is int,"builtin_property_schema")
         rows.append(dict(name=name,kind=typ,flags=flags,defaults=[_float_bits(x["m_DefValue[%d]"%i]) for i in range(4)],textureDimension=tex["m_TexDim"],textureDefault=tex["m_DefaultName"]))
     need(len({x["name"] for x in rows})==len(rows) and len(rows)==q["source_authored_property_count"],"builtin_property_schema")
-    return dict(name=p["m_Name"],passCounts=passes,properties=rows)
+    normal=[sum(x["m_Type"]==0 for x in sub["m_Passes"]) for sub in p["m_SubShaders"]]
+    types=Counter(str(x["m_Type"]) for sub in p["m_SubShaders"] for x in sub["m_Passes"])
+    need(sum(types.values())==sum(passes) and sum(normal)==q["source_normal_pass_count"],"builtin_source_topology")
+    # Read source code inventories independently of the editor's serialized topology.
+    # Inventory errors never imply that source bytes are absent.
+    program=dict(census_observed=False,strict_inventory_observed=False)
+    try:
+        obs,unique=census.observe(t)
+        program.update(census_observed=True,stage_counts=obs["stage_counts"],link_states=obs["link_states"],route_states=obs["route_states"],table_state=obs["table_state"],distinct_linked_programs=len(unique))
+    except (ValueError,KeyError,TypeError,OverflowError,RuntimeError,NotImplementedError):pass
+    try:
+        _,n,stage_rows,codes,pairs=direct.program_inventory(t)
+        need(n==sum(passes) and 2*len(pairs)<=len(stage_rows),"builtin_program_scope")
+        program.update(strict_inventory_observed=True,strict_stage_rows=len(stage_rows),strict_exact_pairs=len(pairs),strict_unpaired_rows=len(stage_rows)-2*len(pairs),strict_distinct_programs=len(codes))
+    except (ValueError,KeyError,TypeError,OverflowError,RuntimeError,NotImplementedError):pass
+    return dict(name=p["m_Name"],passCounts=passes,normalPassCounts=normal,sourcePassTypeCounts=dict(types),sourceProgramCensus=program,properties=rows)
 def material_contract(t,owner,ext,maps,built):
     n=normalize(t);_,_,valid,invalid=keyword_state(t)
     def vals(field):
@@ -42,6 +59,8 @@ def material_contract(t,owner,ext,maps,built):
     return dict(name=t["m_Name"],queue=t["m_CustomRenderQueue"],shaderKnown=actual is not None,shaderGuid=actual[0] if actual else "",shaderFileId=actual[1] if actual else 0,colors=vals("m_Colors"),floats=vals("m_Floats"),ints=vals("m_Ints"),valid=sorted(valid),invalid=sorted(invalid),slots=[dict(name=k,uv=[_float_bits(x) for x in uv]) for k,(_,uv) in sorted(slots.items())])
 
 def stage(a,out):
+    actual=json.loads((BASE/"original-builtin-resource-admission-actual-47519334627.json").read_text())
+    need(actual["actual_run"]==47519334627 and actual["identity_gate_pass"] is True and actual["full_gate_pass"] is False and actual["observed"]["all_five_exact_builtin_resource_identities"] is True and actual["observed"]["all_five_builtin_metadata_exact"] is False,"builtin_prior_actual")
     old=json.loads((BASE/"flagged-expanded-texture-builtin-audit-actual-47485128417.json").read_text())
     need(old["actual_run"]==47485128417 and old["builtin_material_trace_exact"]==2 and old["builtin_shader_trace_exact"]==3 and old["builtin_renderer_links_exact"]==4 and old["builtin_shader_links_exact"]==148 and old["builtin_payload_equivalence"] is False,"builtin_prior")
     p,known,plan,_,(owners,providers,extra,newowners,size)=link.read(a)
@@ -74,11 +93,30 @@ def stage(a,out):
         records[k]=r
     need(set(records)==set(built),"builtin_source_tree")
     materials=[records[k] for k in sorted(records) if k[0]==21];shaders=[records[k] for k in sorted(records) if k[0]==48]
-    need(sum(r["weight"] for r in materials)==4 and sum(len(r["slots"]) for r in materials)==10,"builtin_material_scope")
+    need(sum(r["weight"] for r in materials)==4 and sum(len(r["slots"]) for r in materials)==10 and sum(r["weight"] for r in shaders)==8177 and sum(sum(r["passCounts"]) for r in shaders)==29,"builtin_material_scope")
     need(all(zip2.fingerprint(root/x)==(known[x][1],known[x][2]) for x in owners|providers),"builtin_source_hash")
     dest=a.private/"builtin-resource-private";need(not dest.exists(),"builtin_destination");dest.mkdir(mode=0o700)
     (dest/"builtin-plan.json").write_text(json.dumps(dict(schema=1,materials=materials,shaders=shaders),allow_nan=False,separators=(",",":")),encoding="utf8")
-    out.update(status="STAGED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",phase="complete",source_unchanged=True,material_count=2,shader_count=3,material_renderer_slots=4,shader_native_material_links=148,shader_renderer_slot_weight=sum(r["weight"] for r in shaders),source_material_slots=10,source_shader_properties=sum(len(r["properties"]) for r in shaders),source_shader_passes=sum(sum(r["passCounts"]) for r in shaders),source_material_shader_known=sum(r["shaderKnown"] for r in materials),actual_unity=False)
+    out.update(status="STAGED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",phase="complete",source_unchanged=True,material_count=2,shader_count=3,material_renderer_slots=4,shader_native_material_links=148,shader_renderer_slot_weight=sum(r["weight"] for r in shaders),source_material_slots=10,source_shader_properties=sum(len(r["properties"]) for r in shaders),source_shader_passes=sum(sum(r["passCounts"]) for r in shaders),source_material_shader_known=sum(r["shaderKnown"] for r in materials),source_program_census=[dict(ordinal=i,renderer_slot_weight=x["weight"],source_pass_counts=x["passCounts"],source_normal_pass_counts=x["normalPassCounts"],source_pass_type_counts=x["sourcePassTypeCounts"],program=x["sourceProgramCensus"]) for i,x in enumerate(shaders)],actual_unity=False)
+def checked_diff(d,expected,texture=False):
+    fields=("source","actual","exact","missing","extra","drift","unreadable")
+    need(type(d) is dict and type(d["readable"]) is bool and all(type(d[k]) is int and 0<=d[k]<=4096 for k in fields) and d["source"]==expected,"builtin_field_partition")
+    if d["readable"]:
+        need(d["source"]==d["missing"]+d["exact"]+d["drift"]+d["unreadable"] and d["actual"]==d["extra"]+d["exact"]+d["drift"]+d["unreadable"],"builtin_field_partition")
+        if texture:
+            need(all(type(d[k]) is int and 0<=d[k]<=d["drift"] for k in ("nonnull","uvDrift")),"builtin_field_partition")
+    return d["readable"] and d["exact"]==expected==d["actual"]
+
+def pass_diagnosis(q,p):
+    need(type(q["topologyRead"]) is bool and type(q["topologyException"]) is bool and type(q["activePassCount"]) is int and -1<=q["activePassCount"]<=4096,"builtin_topology_count")
+    counts=q["actualPassCounts"];need(type(counts) is list and len(counts)<=128 and all(type(x) is int and 0<=x<=4096 for x in counts),"builtin_topology_count")
+    if not q["topologyRead"]:return "serialized_topology_api_unproved"
+    if counts==p["passCounts"]:return "serialized_topology_exact"
+    if counts==p["normalPassCounts"]:return "normal_only_count_match_not_equivalence"
+    if not counts:return "serialized_topology_empty"
+    if len(counts)!=len(p["passCounts"]):return "serialized_subshader_count_difference"
+    return "serialized_pass_count_difference"
+
 def audit(a,out):
     st=json.loads(a.receipt.read_text());need(st["status"]=="STAGED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION" and st["source_unchanged"] is True,"builtin_stage")
     p=a.private/"builtin-resource-private";plan=json.loads((p/"builtin-plan.json").read_text());r=json.loads((a.private/"builtin-resource-result.json").read_text())
@@ -93,13 +131,33 @@ def audit(a,out):
             c.update(f for f in fields[k] if q[f])
             row={f:q[f] for f in fields[k]};row["ordinal"]=i
             row["renderer_slot_weight"]=plan[k][i]["weight"]
-            if k=="materials":row["metadata_exact"]=all(q[f] for f in fields[k] if f!="exception") and not q["exception"]
-            else:row["metadata_exact"]=all(q[f] for f in fields[k] if f!="exception") and not q["exception"]
+            if k=="materials":
+                expected=plan[k][i]
+                details={}
+                for field,source,flag in (("colorDiff","colors","savedColorsExact"),("floatDiff","floats","savedFloatsExact"),("intDiff","ints","savedIntsExact"),("textureDiff","slots","savedTexenvExact")):
+                    d=q[field];need(checked_diff(d,len(expected[source]),source=="slots")==q[flag],"builtin_field_gate")
+                    details[field]=d
+                row["field_differences"]=details
+            else:
+                expected=plan[k][i];label=pass_diagnosis(q,expected)
+                need(q["topologyExact"]==(label=="serialized_topology_exact"),"builtin_topology_gate")
+                row.update(topology_state=label,source_pass_counts=expected["passCounts"],source_normal_pass_counts=expected["normalPassCounts"],actual_serialized_pass_counts=q["actualPassCounts"],active_pass_count=q["activePassCount"],topology_read=q["topologyRead"],topology_exception=q["topologyException"],source_program_census=expected["sourceProgramCensus"])
+            row["metadata_exact"]=all(q[f] for f in fields[k] if f!="exception") and not q["exception"]
             c["metadata_exact"]+=int(row["metadata_exact"]);rows[k].append(row)
         counts[k]=dict(c)
     complete=r["phase"]=="complete" and r["referenceAssetReopened"] is True and r["serializedPointersExact"] is True and r["settingsRestored"] is True and len(r["materials"])==2 and len(r["shaders"])==3
     out.update(status="OBSERVED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",phase="complete",actual_observed=complete,source_unchanged=True,reference_asset_reopened=r["referenceAssetReopened"],serialized_pointers_exact=r["serializedPointersExact"],settings_restored=r["settingsRestored"],counts=counts,rows=rows,all_five_exact_builtin_resource_identities=complete and counts["materials"].get("identity")==2 and counts["shaders"].get("identity")==3,all_five_builtin_metadata_exact=complete and counts["materials"].get("metadata_exact")==2 and counts["shaders"].get("metadata_exact")==3,builtin_shader_program_equivalence_verified=False,original_runtime_rendering_verified=False)
 class Controls(unittest.TestCase):
+    def test_field_difference_partition(self):
+        d=dict(readable=True,source=3,actual=4,exact=1,missing=1,extra=2,drift=1,unreadable=0)
+        self.assertFalse(checked_diff(d,3));d["extra"]=1
+        with self.assertRaises(ValueError):checked_diff(d,3)
+    def test_topology_not_inferred(self):
+        p=dict(passCounts=[4,3],normalPassCounts=[3,2]);q=dict(topologyRead=False,topologyException=True,activePassCount=3,actualPassCounts=[])
+        self.assertEqual(pass_diagnosis(q,p),"serialized_topology_api_unproved")
+        q.update(topologyRead=True,topologyException=False,actualPassCounts=[3,2])
+        self.assertEqual(pass_diagnosis(q,p),"normal_only_count_match_not_equivalence")
+        q["actualPassCounts"]=[4,3];self.assertEqual(pass_diagnosis(q,p),"serialized_topology_exact")
     def test_identity(self):
         self.assertEqual(identity(("a"*32,7,0)),dict(guid="a"*32,fileId=7))
     def test_numeric_bits(self):
