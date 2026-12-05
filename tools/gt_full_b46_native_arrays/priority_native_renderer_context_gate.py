@@ -5,6 +5,7 @@ from pathlib import Path
 from tools.gt_full_b46_native_arrays import priority_native_explicit_draw_gate as explicit
 from tools.gt_full_b46_native_arrays import priority_native_color_effect_gate as color
 from tools.gt_full_b46_native_arrays import priority_native_engine_camera_gate as engine_camera
+from tools.gt_full_b46_native_arrays import priority_native_translated_marker_camera as translated_marker
 
 need=explicit.need
 HEADER=re.compile(r'(?m)^Shader "(?:[^"\\\r\n]|\\["\\])*" \{')
@@ -100,6 +101,8 @@ def stage(a,out):
     need(controls["actual_run"]==47531127025 and controls["source_free_controls_passed"]==7 and controls["job_conclusion"]=="success","context_engine_prior_controls")
     engine_camera.stage_engine_arms(a,out)
     plan["engineCameraPlanSha"]=explicit.digest(dp/"engine-camera-plan.json")
+    plan["translatedMarkerPlanSha"]=translated_marker.stage(dp)
+    out.update(translated_marker_camera_prepared=True,translated_marker_arms=2,translated_marker_routes=16)
     pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
     out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=18,full_wrapper_contexts_expected=6,lit_texture_slots_expected=8,context_math_unchanged=True)
 def dual_prior():
@@ -138,7 +141,10 @@ def audit(a,out):
     need([x["file"] for x in ep["arms"]]==["engine-explicit.shader","engine-automatic.shader"] and all(explicit.digest(dp/x["file"])==x["sha256"] for x in ep["arms"]),"context_engine_wrapper_hash")
     routes=ep["routes"]
     need(len(routes)==16 and {x["mask"] for x in routes}==engine_camera.MASKS and all(x["ordinal"]==i and x["partition"]==("paired" if x["mask"] in engine_camera.PAIRED else "projected_candidate") for i,x in enumerate(routes)),"context_engine_routes")
-    counts=Counter();full=Counter();effects=Counter();engine_counts=Counter();dual_counts=Counter();rows=[]
+    tp=json.loads((dp/"translated-marker-camera-plan.json").read_text())
+    need(st["translated_marker_camera_prepared"] is True and tp["schema"]==1 and plan["translatedMarkerPlanSha"]==raw["translatedMarkerPlanSha"]==explicit.digest(dp/"translated-marker-camera-plan.json"),"context_translated_marker_plan")
+    need(tp["routes"]==routes and [x["file"] for x in tp["arms"]]==["marker-explicit.shader","marker-automatic.shader"] and all(explicit.digest(dp/x["file"])==x["sha256"] for x in tp["arms"]),"context_translated_marker_hash")
+    counts=Counter();full=Counter();effects=Counter();engine_counts=Counter();dual_counts=Counter();marker_counts=Counter();rows=[]
     for i,q in enumerate(raw["rows"]):
         need(q["index"]==i and type(q["contextMeshExact"]) is bool and type(q["contextShadersExact"]) is bool,"context_row")
         counts["mesh_exact"]+=int(q["contextMeshExact"]);counts["shaders_exact"]+=int(q["contextShadersExact"])
@@ -189,16 +195,18 @@ def audit(a,out):
         engine_counts["complete_witnesses"]+=int(result["all_candidate_comparisons_complete"])
         engine_counts["valid_candidates"]+=result["valid_candidates"] if trusted else 0
         dual=dual_state(q["dualInstancing"],bool(trusted and q["contextMeshExact"] and q["contextShadersExact"]));dual_counts[dual["state"]]+=1
-        rows.append(dict(dual_instancing=dual,witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er,engine_camera_comparison=dict(result,baseline_controls_exact=trusted,attempted=ec["attempted"],engine=ec["engine"],candidates=ec["candidates"])))
+        marker=translated_marker.observe(q["dualInstancing"],routes,dual["native_automatic_dual_coverage_verified"]);marker_counts[marker["state"]]+=1;marker_counts["explicit_calibrations"]+=marker["explicit_calibrated"]
+        rows.append(dict(translated_route_marker=marker,dual_instancing=dual,witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er,engine_camera_comparison=dict(result,baseline_controls_exact=trusted,attempted=ec["attempted"],engine=ec["engine"],candidates=ec["candidates"])))
     counts["not_visited"]+=4*(3-len(raw["rows"]))
     full["not_visited"]+=2*(3-len(raw["rows"]))
     engine_counts["not_visited"]+=3-len(raw["rows"])
     dual_counts["not_visited"]+=3-len(raw["rows"])
+    marker_counts["not_visited"]+=3-len(raw["rows"])
     effects["not_visited"]+=sum(len(m["probeSlots"]) for m in plan["meshes"][len(raw["rows"]):])
     need(sum(effects.values())==8,"context_lit_partition")
     valid_effects=sum(effects[k] for k in ("different_authored_rgb_inputs_change_output","replacement_effect_without_rgb_separation","no_rgb_effect_observed"))
     complete=out["all_three_isolated_explicit_math_draw_witnesses_exact"] and counts["mesh_exact"]==counts["shaders_exact"]==counts["original_direct_isolation_exact"]==3 and counts["valid_contexts"]==12
-    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,dual_instancing_counts=dict(dual_counts),actual_native_shader_variant_marker_observed=False,engine_camera_counts=dict(engine_counts),engine_camera_comparisons_complete=complete and engine_counts["complete_witnesses"]==3 and engine_counts["valid_candidates"]==48,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,dual_instancing_counts=dict(dual_counts),translated_route_marker_counts=dict(marker_counts),instrumented_translated_automatic_route_all_witnesses=complete and marker_counts["instrumented_automatic_route_observed"]==3,actual_native_shader_variant_marker_observed=False,engine_camera_counts=dict(engine_counts),engine_camera_comparisons_complete=complete and engine_counts["complete_witnesses"]==3 and engine_counts["valid_candidates"]==48,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
 class Controls(unittest.TestCase):
     def test_dual_prior(self):dual_prior()
     def test_dual_marker_and_native_partition(self):
