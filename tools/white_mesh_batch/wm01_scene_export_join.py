@@ -18,7 +18,7 @@ def need(x):
     if not x:raise ValueError("scene_export_join_contract")
 def history():
     prior.history()
-    a=prior.load(Path("clients/WHITE_MESH/actual-47517363179.json"));q=a["observation"]
+    a=json.loads(Path("clients/WHITE_MESH/actual-47517363179.json").read_text());q=a["observation"]
     need(a["run_id"]==47517363179 and a["head_sha"]=="5a8a3150965e1391e6105d02f800986b8d67a201" and a["job_id"]==145665798829 and a["conclusion"]=="success")
     need(q["status"]=="OBSERVED_ORIGINAL_SOURCE_SCENE_CONTEXT" and q["original_source_scene_anchor_exact"] is True and q["ordered_material_edges_exact"]==3 and q["source_world"]["chain_depth"]==5 and q["source_world"]["nondegenerate"] is True and q["source_scene_settings_pointer_census"]["RenderSettings"][0]["pointers"]["counts"]["owner_unavailable"]==1)
 def basename(s):
@@ -68,7 +68,7 @@ def physical_texture_trace(w,keys):
         except Exception:continue
         result[k]=ptr
     return result
-def material_measure(src,exp,owner,guid,resolve,trace,physical):
+def material_measure(src,exp,typed_exp,owner,guid,resolve,trace,physical):
     from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
     from tools.gt_top_resource_closure import probe as resources
     from tools.gt_distinct_rank_candidate import audit as candidate
@@ -85,7 +85,7 @@ def material_measure(src,exp,owner,guid,resolve,trace,physical):
         except ValueError as e:
             code=str(e)
             counts[code if code in {"texture_UV_transform_drift","null_texture_pointer_drift","texture_source_trace_unavailable","local_texture_pointer_drift","texture_pointer_drift"} else "slot_unproved"]+=1
-    return dict(slot_counts=dict(counts),saved_keywords_exact=sorted(graph.keywords(src))==sorted(graph.keywords(exp)),numeric_container_status={k:v["status"] for k,v in candidate.value_observations(src,exp).items()})
+    return dict(slot_counts=dict(counts),saved_keywords_exact=sorted(graph.keywords(src))==sorted(graph.keywords(exp)),numeric_container_status={k:v["status"] for k,v in candidate.value_observations(src,typed_exp).items()})
 def capture(a,root,paths,records,rows,materials,shader,out):
     import UnityPy
     from scripts import gt_zip2_payloads as zip2
@@ -200,7 +200,8 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     # No source texture pixel claim: only trace, physical presence, UV and saved scalar identity.
     out["texture_targets_traced"]=len(tx)
     out["texture_targets_physical"]=sum(v[1] in ix for v in tx.values())
-    out["material_rows"]=[material_measure(t,docs[k][1],source[0],k[0],resolve,tx,ix) for t,k,source in zip(mats,materials_export,refs,strict=True)]
+    from tools.gt_distinct_rank_candidate import audit as candidate
+    out["material_rows"]=[material_measure(t,docs[k][1],candidate.typed_material(resources.document(ix[k[0]][0],k[1],21)),source[0],k[0],resolve,tx,ix) for t,k,source in zip(mats,materials_export,refs,strict=True)]
     out.update(source_export_identity_join_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
 def main():
     p=argparse.ArgumentParser()
