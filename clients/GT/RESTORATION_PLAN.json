@@ -1,4 +1,91 @@
 {
+  "latest_g4_base_direct_forward_controls_checkpoint": {
+    "status": "PREPARED_AUTHORED_DIRECT_BASE_ARGUMENT_FORWARDING_CONTROLS",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_actual_run": 47561008398,
+    "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-actual-47561008398.json",
+    "prior_exact_generic_slots": 2,
+    "prior_ldarg_family_sites": 2,
+    "planned_new_controls": 11,
+    "source_free": true,
+    "code_blob": "1bf468d7394027daf88e9ec3d0f340545b5e5542",
+    "stage_blob": "48634c7ff2697637f624311039af35129e19e048",
+    "workflow_blob": "e34925ed6b612b5e60a4e0e1be51b4af4aa1bf1f",
+    "workflow": ".github/workflows/raft-gt-original-script-base-forward-controls.yml",
+    "scope": "Strict source-free candidate proof for direct base argument forwarding. Match prior exact instantiated base slot, decode CLI ldarg index, reject this/byref/out/in/name or syntax mismatch, verify original parameter type identity and all prefix argument types, only nop/ldarg straight-line entry prefix with exact stack height, no EH or branch target into prefix/call. Unsupported prefixes remain unproved. No mutation, general stack solver, semantic binding, exact original source-to-IL mapping or production repair.",
+    "actual_observed": false,
+    "original_forwarding_verified": false,
+    "semantic_binding_verified": false,
+    "exact_instruction_mapping_verified": false,
+    "stack_provenance_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "parallel_sh": {
+      "run": 47562137962,
+      "job": 145805605604,
+      "head": "900be4fa31cbc0790ff8afcc2e167bf401247a4d",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Assemble exact source-declared bounded export inputs"
+      ],
+      "pre_acquisition_controls_passed": true
+    },
+    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-controls-prepared.json",
+    "next": "Verify authored controls, then authenticate same current original owner/shape/cast/generic aggregate and bounded forwarding proof. If both sites admitted, prepare private exact edit and second editor compile without modifying original export. SH independent."
+  },
+  "latest_g4_original_base_generic_slot_actual_checkpoint": {
+    "status": "ACTUAL_AUTHENTICATED_BASE_GENERIC_SLOT_SUBSTITUTION_BOTH_SITES",
+    "as_of": "2026-12-05 Baghdad",
+    "run": 47561008398,
+    "job": 145802033833,
+    "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
+    "artifact": 15950397193,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-actual-47561008398.json",
+    "conclusion": "success",
+    "new_python_controls_passed": 13,
+    "new_generic_controls_passed": 10,
+    "previous_cast_controls_passed": 12,
+    "previous_owner_controls_passed": 13,
+    "authenticated_sites": 2,
+    "admitted_slots": 2,
+    "exact_scope_owner_position_sites": 2,
+    "substituted_categories": [
+      6,
+      10
+    ],
+    "lexical_target_relations": [
+      2,
+      3
+    ],
+    "direct_adjacent_ldarg_family_sites": 2,
+    "adjacent_call_control_flow_boundary_sites": 0,
+    "cs0246_metadata_readable_providers": 151,
+    "cs0246_distinct_simple_names": 1,
+    "cs0246_distinct_location_rows": 2,
+    "original_destination_identity_verified": false,
+    "semantic_binding_verified": false,
+    "exact_instruction_mapping_verified": false,
+    "stack_provenance_verified": false,
+    "actual_observed": true,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Prove direct unmodified original parameter forwarding via strict supported prefix stack and source parameter identity; no source mutation until the proof and subsequent isolated compiler trial."
+  },
+  "latest_g2_g3_g6_native_sh_pass0_run_observed_20261205": {
+    "run": 47562137962,
+    "job": 145805605604,
+    "head": "900be4fa31cbc0790ff8afcc2e167bf401247a4d",
+    "status": "in_progress",
+    "conclusion": null,
+    "active_steps": [
+      "Assemble exact source-declared bounded export inputs"
+    ],
+    "pre_acquisition_controls_passed": true
+  },
   "latest_g2_g3_g6_native_sh_pass0_scope_checkpoint": {
     "status": "PREPARED_NATIVE_SH_FULL_WRAPPER_VERSUS_EXACT_PASS0_SCOPE",
     "as_of": "2026-12-05 Baghdad",
@@ -84,12 +171,9 @@
     "run": 47561008398,
     "job": 145802033833,
     "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
-    "status": "in_progress",
-    "conclusion": null,
-    "active_steps": [
-      "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
-    ],
-    "pre_acquisition_controls_passed": true
+    "status": "completed",
+    "conclusion": "success",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-actual-47561008398.json"
   },
   "latest_g4_original_base_generic_slot_replay_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_ORIGINAL_BASE_GENERIC_SLOT_METADATA_REPLAY",

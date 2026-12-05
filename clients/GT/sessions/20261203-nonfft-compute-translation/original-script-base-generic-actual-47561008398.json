@@ -1,0 +1,202 @@
+{
+  "status": "ACTUAL_AUTHENTICATED_BASE_GENERIC_SLOT_SUBSTITUTION_BOTH_SITES",
+  "as_of": "2026-12-05 Baghdad",
+  "run": 47561008398,
+  "job": 145802033833,
+  "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
+  "artifact": 15950397193,
+  "artifact_sha256": "3db8f99312fc9d3b632c693e89ff9a8859f07931bddf454f62020155261fd8df",
+  "observed_from": "successful completed job fixed aggregate logs and artifact listing; archive not downloaded",
+  "conclusion": "success",
+  "new_python_controls_passed": 13,
+  "new_generic_controls_passed": 10,
+  "previous_cast_controls_passed": 12,
+  "previous_owner_controls_passed": 13,
+  "actual": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "device": false,
+    "exact_cross_run_site_identity_verified": false,
+    "observed": {
+      "admitted_slots": 2,
+      "exact_instruction_mapping_verified": false,
+      "rows": [
+        {
+          "cast": {
+            "call_adjacent_predecessors": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "call_candidates": 1,
+            "call_parameter_kinds": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "call_target_relations": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "conversion_input_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conversion_missing_name_input_matches": 0,
+            "conversion_operator_candidates": 0,
+            "conversion_return_relations": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "distinct_call_signatures": 1,
+            "kind": 2,
+            "last_argument_candidates": 1,
+            "missing_name_parameter_matches": 0,
+            "numeric_conversion_instructions": 0,
+            "target_kind": 1,
+            "type_conversion_missing_name_matches": 0,
+            "type_conversion_operands": 0,
+            "type_conversion_target_relations": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "generic": {
+            "adjacent_opcode_category": 5,
+            "adjacent_or_call_control_flow_boundary": false,
+            "base_arity": 1,
+            "base_identity_exact": true,
+            "candidate_count": 1,
+            "last_argument": true,
+            "raw_parameter_kind": 0,
+            "slot_owner_exact": true,
+            "slot_position": 0,
+            "status": 5,
+            "substituted_kind": 5,
+            "substituted_name_matches_missing": false,
+            "substituted_owner_parameter": false,
+            "substituted_target_relation": 2,
+            "substituted_type_category": 6
+          }
+        },
+        {
+          "cast": {
+            "call_adjacent_predecessors": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "call_candidates": 1,
+            "call_parameter_kinds": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "call_target_relations": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "conversion_input_kinds": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conversion_missing_name_input_matches": 0,
+            "conversion_operator_candidates": 0,
+            "conversion_return_relations": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "distinct_call_signatures": 1,
+            "kind": 2,
+            "last_argument_candidates": 1,
+            "missing_name_parameter_matches": 0,
+            "numeric_conversion_instructions": 0,
+            "target_kind": 2,
+            "type_conversion_missing_name_matches": 0,
+            "type_conversion_operands": 0,
+            "type_conversion_target_relations": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "generic": {
+            "adjacent_opcode_category": 5,
+            "adjacent_or_call_control_flow_boundary": false,
+            "base_arity": 1,
+            "base_identity_exact": true,
+            "candidate_count": 1,
+            "last_argument": true,
+            "raw_parameter_kind": 0,
+            "slot_owner_exact": true,
+            "slot_position": 0,
+            "status": 5,
+            "substituted_kind": 5,
+            "substituted_name_matches_missing": false,
+            "substituted_owner_parameter": false,
+            "substituted_target_relation": 3,
+            "substituted_type_category": 10
+          }
+        }
+      ],
+      "semantic_binding_verified": false,
+      "sites": 2,
+      "stack_provenance_verified": false,
+      "unique_methods_with_body": 2
+    },
+    "original_destination_identity_verified": false,
+    "prior_cast_aggregate_reproduced": true,
+    "prior_shape_aggregate_reproduced": true,
+    "production": false,
+    "status": "OBSERVED_AUTHENTICATED_CS0246_BASE_GENERIC_SLOT_METADATA"
+  },
+  "editor_identity": {
+    "status": "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
+    "compilation_failed_observed": true,
+    "cs0246_distinct_location_rows": 2,
+    "cs0246_distinct_simple_names": 1,
+    "cs0246_metadata_readable_providers": 151,
+    "cs0246_owner_authenticated_token_sites": 2,
+    "original_destination_script_identity_verified": false
+  },
+  "interpretation": "Both exact current base constructor call candidates admit type-slot substitution, same assembly scope and exact owner, arity1/slot0; one concrete floating-point category and primitive cast lexical agreement, one value-type category and simple-name lexical agreement. Both preceding instructions are ldarg-family without adjacent/call control-flow target or EH boundary; no source semantic binding or argument provenance yet. No missing-name match.",
+  "next": "Authenticate direct argument load and exact source parameter relation; require straight-line constructor prefix stack shape with no branch/EH/unsupported opcode. Only then consider a private surgical source trial and editor verification, not an inferred production fix.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
