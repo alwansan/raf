@@ -10,7 +10,7 @@ Shader "WM01/VertexDefault" {
  #pragma use_dxc
  #include "UnityCG.cginc"
  struct Input { float4 p:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; float2 uv1:TEXCOORD1; };
- struct Vary { float4 pos:SV_POSITION; float4 observed:TEXCOORD0; };
+ struct Vary { float4 pos:SV_POSITION; nointerpolation float4 observed:TEXCOORD0; };
  Vary vert(Input v) {
    Vary o; o.pos=UnityObjectToClipPos(float4(v.p.xyz,1));
    float ok=all(v.n==float3(0,0,1))&&all(v.t==float4(0,1,0,-1))&&all(v.uv==float2(.25,.75))?1.0:-2.0;
