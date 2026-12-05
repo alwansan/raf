@@ -1,4 +1,54 @@
 {
+  "latest_g6_original_managed_light_focus_signature_difference_checkpoint": {
+    "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_DIFFERENCE",
+    "as_of": "2026-12-06 Baghdad",
+    "prior_run": 47578216128,
+    "prior_head": "4359e214126756456a5e2bccf8be963f68423a42",
+    "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json",
+    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-signature-difference.yml",
+    "scanner": "tools/gt_original_light_provider_signature_difference/Program.cs",
+    "prior_controls": [
+      16,
+      14
+    ],
+    "planned_new_controls": 16,
+    "planned_focus_sites": 11,
+    "prior_exact_signature_matches": 0,
+    "diagnosis_partition": [
+      "no_same_name",
+      "multiple_same_name",
+      "unique_unsupported",
+      "unique_exact",
+      "unique_mismatch"
+    ],
+    "mismatch_dimension_order": [
+      "owner_name",
+      "owner_scope",
+      "return_name",
+      "return_scope",
+      "has_this",
+      "explicit_this",
+      "calling_convention",
+      "parameter_count",
+      "parameter_names_equal_arity_only",
+      "parameter_scopes_equal_arity_only"
+    ],
+    "same_name_property_partition": [
+      "not_verified_property_setter",
+      "verified_property_setter"
+    ],
+    "prior_replay_required": true,
+    "original_strict_gate_unchanged": true,
+    "actual_observed": false,
+    "method_signature_resolution_verified": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-prepared.json",
+    "next": "Observe source-free 16 controls and exact authenticated replay of all prior aggregates; classify unique same-name metadata differences without selecting overloads, publishing signatures, changing strict matching or inferring runtime values."
+  },
   "latest_g2_g3_g6_sh_layout_multiset_checkpoint": {
     "status": "PREPARED_SH_DESCRIPTOR_INDEPENDENT_FULL_LAYOUT_MULTISET",
     "as_of": "2026-12-06 Baghdad",
