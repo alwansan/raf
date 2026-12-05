@@ -1,0 +1,9 @@
+{
+  "status": "PREPARED_REMAINING_SEVEN_SHADER_UNITY_ANDROID_VULKAN_MODULES",
+  "prior_actual_run": 47497802312,
+  "scope": "Exclude verified 33 pairs/4 passes/74 rows. Replay authenticated 7 remaining source shaders, 414 stage occurrences, 25 passes, 185 exact pairs, 44 unpaired occurrences, 3207 source renderer slots. Preserve multi-subshader topology, original properties and source pin layout. Independently stage each complete source wrapper; retain count-only blocked phases and exact coverage of all expected rows; no fabricated pairs or pass programs. Unity Android Vulkan compiler and private binary module interface checks, exact markers, no original runtime route. Shared licensed editor queue. No actual game, device, production or XAPK proof.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
