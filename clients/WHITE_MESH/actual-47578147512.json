@@ -1,0 +1,719 @@
+{
+  "run_id": 47578147512,
+  "run_attempt": 1,
+  "job_id": 145856191028,
+  "head_sha": "7b390890157587a57a7d809240909e066970cbb2",
+  "conclusion": "success",
+  "authored_controls": 67,
+  "route": {
+    "XAPK": false,
+    "actual_selected_module_pairs_verified": true,
+    "all_observed_draws": 8,
+    "both_clean_exit": true,
+    "case_index": 2,
+    "catalog_exact_markers": 8,
+    "catalog_pairs": 524,
+    "distinct_module_pairs": 436,
+    "four_inputs_exact": true,
+    "game_runtime": false,
+    "layer_off_on_frames_exact": 64,
+    "markers": [
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "etc_v0",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "etc_v1",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "packed_v0",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "packed_v1",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "unpacked_v0",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "unpacked_v1",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "etc_rollback_v0",
+        "target_draw_count": 1,
+        "target_unique": true
+      },
+      {
+        "catalog_key_candidates": 1,
+        "catalog_key_unique": true,
+        "catalog_pair_exact": true,
+        "key_ordinal": 20,
+        "lane_ordinal": 0,
+        "marker": "etc_rollback_v1",
+        "target_draw_count": 1,
+        "target_unique": true
+      }
+    ],
+    "original_game_route_verified": false,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "original_shader_sampling_semantics_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "receipt_pair_exact": true,
+    "status": "OBSERVED_CASE2_SELECTED_VULKAN_MODULE_PAIRS",
+    "unique_catalog_key_markers": 8,
+    "unique_target_markers": 8,
+    "views": [
+      {
+        "all_four_comparable": true,
+        "all_four_pair_exact": true,
+        "etc_rollback_pair_exact": true,
+        "packed_unpacked_pair_exact": true,
+        "view": 0
+      },
+      {
+        "all_four_comparable": true,
+        "all_four_pair_exact": true,
+        "etc_rollback_pair_exact": true,
+        "packed_unpacked_pair_exact": true,
+        "view": 1
+      }
+    ],
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_sample_execution_verified": false,
+    "case_index": 2,
+    "channel_consumption_verified": false,
+    "exact_route_markers": 8,
+    "game_runtime": false,
+    "layer_off_on_frames_exact": 64,
+    "observation": {
+      "XAPK": false,
+      "channel_consumption_verified": false,
+      "exact_markers": 8,
+      "executed_samples_verified": false,
+      "game_runtime": false,
+      "markers": [
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "etc_rollback_v0",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "etc_rollback_v1",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "etc_v0",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "etc_v1",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "packed_v0",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "packed_v1",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "unpacked_v0",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        },
+        {
+          "all_named_graphs_exact": true,
+          "candidate_keys": 1,
+          "complete": true,
+          "marker": "unpacked_v1",
+          "metadata_rows": 3,
+          "state": "exact_named_texture2D",
+          "target_site_kinds": {
+            "implicit_lod": 1
+          },
+          "target_static_sites": 1
+        }
+      ],
+      "runtime_binding_verified": false,
+      "source_signature_census": {
+        "XAPK": false,
+        "actual_sample_execution_verified": false,
+        "channel_consumption_verified": false,
+        "exact_markers": 8,
+        "game_runtime": false,
+        "markers": [
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "etc_rollback_v0",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "etc_rollback_v1",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "etc_v0",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "etc_v1",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "packed_v0",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "packed_v1",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "unpacked_v0",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          },
+          {
+            "actual_sample_execution_verified": false,
+            "candidate_keys": 1,
+            "channel_consumption_verified": false,
+            "marker": "unpacked_v1",
+            "runtime_binding_verified": false,
+            "stages": {
+              "fragment": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  1,
+                  1
+                ],
+                "state": "named_pair",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 1,
+                  "not_named": 0,
+                  "unknown": 0
+                }
+              },
+              "vertex": {
+                "complete": true,
+                "direct_accesses_range": [
+                  0,
+                  0
+                ],
+                "pair_constructions_range": [
+                  0,
+                  0
+                ],
+                "state": "not_named",
+                "states": {
+                  "named_both": 0,
+                  "named_direct_access": 0,
+                  "named_no_observed_access": 0,
+                  "named_pair": 0,
+                  "not_named": 1,
+                  "unknown": 0
+                }
+              }
+            }
+          }
+        ],
+        "runtime_binding_verified": false,
+        "static_only": true,
+        "status": "STATIC_NAMED_RESOURCE_CENSUS",
+        "white_mesh_repair_verified": false
+      },
+      "static_only": true,
+      "status": "OBSERVED_STATIC_SELECTED_FRAGMENT_SAMPLE_SITES",
+      "white_mesh_repair_verified": false
+    },
+    "original_payload_exported": false,
+    "original_shader_sampling_semantics_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "prior_selected_route_reproduced": true,
+    "status": "OBSERVED_CASE2_STATIC_SELECTED_FRAGMENT_SITES",
+    "white_mesh_repair_verified": false
+  },
+  "transport": [
+    {
+      "android_api": 30,
+      "apk_sha256": "30c347f313058a41020a28b3271943df3614755b39c876ff2e1753fe47e13e05",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "baseline",
+      "layer_disabled_exact": true,
+      "layer_enabled_exact": false,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47578147512-1"
+    },
+    {
+      "android_api": 30,
+      "apk_sha256": "30c347f313058a41020a28b3271943df3614755b39c876ff2e1753fe47e13e05",
+      "clean_exit": true,
+      "fatal_signal_count": 0,
+      "four_input_byte_comparisons": true,
+      "java_fatal_count": 0,
+      "layer_arm": "observed",
+      "layer_disabled_exact": false,
+      "layer_enabled_exact": true,
+      "matched_process_records": 0,
+      "process_exit_observed": true,
+      "raster_pulled": true,
+      "requested_gpu": "lavapipe",
+      "run_id": "47578147512-1"
+    }
+  ],
+  "integrated_observation": {
+    "status": "OBSERVED_INTEGRATED_ORIGINAL_ROUTES",
+    "decoded_pairs": 524,
+    "source_named_graph_exact_pairs": 524,
+    "source_exact_io_pairs": 484,
+    "source_compatible_pairs": 524
+  },
+  "bundle_observation": {
+    "status": "OBSERVED_FOUR_TRACED_ANDROID_SCENE_BUNDLES_ABA",
+    "editor_scene_bundles_built": 12,
+    "verified_binary_cases": 4,
+    "total_exact_candidate_pairs_across_cases": 2096
+  },
+  "artifact": {
+    "id": 15958056953,
+    "name": "wm01-normal-fragment-sites-47578147512-1",
+    "size_in_bytes": 15569,
+    "digest": "sha256:f5db76232bc63fddee5b4e2e6d4c11836cb9552e3f5759844073c813f16be375",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
