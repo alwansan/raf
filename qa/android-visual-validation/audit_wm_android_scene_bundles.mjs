@@ -15,7 +15,7 @@ function audit(q){
   const expected=[[5,4],[3,6],[2,7]];
   let uv=0,nil=0,non=0,sh=0,kw=0,num=0;
   for(const [j,m] of r.material_rows.entries()){
-   need(m.ordinal===j&&m.shader_class===(j===0||i===1?"packaged_shader":"engine_external"),"shader class");
+   need(m.ordinal===j&&(j===0||i===1?m.shader_class==="packaged_shader":["engine_external","packaged_shader"].includes(m.shader_class)),"shader class");
    need(m.shader_identity_exact===true&&m.keywords_exact===true&&m.numeric_exact===true&&m.slot_population_exact===true,"material fields");
    need(m.uv_exact===9&&m.nonnull_exact===expected[j][0]&&m.null_exact===expected[j][1],"slot distribution");
    uv+=m.uv_exact;nil+=m.null_exact;non+=m.nonnull_exact;sh+=+m.shader_identity_exact;kw+=+m.keywords_exact;num+=+m.numeric_exact;
@@ -40,6 +40,7 @@ function selfTest(){
  run("extra variant",q=>{q.candidate_scene_keys_extra=1},false);
  run("texture drift",q=>{q.texture_payloads_exact_across_arms=false},false);
  run("material drift",q=>{q.numeric_materials_exact_across_arms=false},false);
+ run("baseline shader also packaged in Android bundles",q=>{for(const i of [0,2])for(const j of [1,2])q.arms[i].material_rows[j].shader_class="packaged_shader"},true);
  run("wrong shader in B",q=>{q.arms[1].material_rows[1].shader_class="engine_external"},false);
  run("wrong per slot partition despite total",q=>{q.arms[0].material_rows[1].nonnull_exact++;q.arms[0].material_rows[2].nonnull_exact--},false);
  run("incorrect slot total",q=>{q.arms[0].uv_exact=26},false);
