@@ -165,7 +165,7 @@ public static class MipImportValidation {
     }
     static string Asset(string prefix,int i,string ext){return Folder+"/"+prefix+"-"+i.ToString("D3")+ext;}
     static string Full(string asset){return Path.Combine(Application.dataPath,asset.Substring("Assets/".Length));}
-    static string AssetId(UnityEngine.Object obj){string g;long id;Need(obj!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj,out g,out id)&&Regex.IsMatch(g,@"^[0-9a-f]{32}$")&&id!=0);return g+":"+id;}
+    static string AssetId(UnityEngine.Object obj){string g;long id;Need(obj!=null);Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(obj,out g,out id));Need(Regex.IsMatch(g,@"^[0-9a-f]{32}$")&&id!=0);return g+":"+id;}
     static void Save(SceneReceipt r){File.WriteAllText(Path.Combine(Priv,"flagged-native-scene-result.json"),JsonUtility.ToJson(r,true));}
     static void Reload(string asset){AssetDatabase.ImportAsset(asset,ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);}
     static void VerifyTexture(Texture tex,Tex a,SceneReceipt r){

@@ -148,11 +148,31 @@ def verify(a,out):
     out["export_completed"]=True
     w1=json.loads((p/"w1-private.json").read_text());rt=json.loads((p/"renderer-private.json").read_text());b02=json.loads((p/"texture-private.json").read_text())
     need(b02.get("schema_version")==1 and b02.get("export_instance")==w1.get("export_instance")==rt.get("export_instance"),"three_trace_instance")
-    out["phase"]="same_export_native_graph"
+    out["three_same_export_traces"]=True;out["phase"]="same_export_native_graph"
     q=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
     out.update(q,status="OBSERVED_FLAGGED_BOUNDED_ACTUAL_EXPORT_GRAPH",phase="complete",three_same_export_traces=True,bounded_export_not_full_install=True,source_unchanged=True,export_completed=True)
 
+# Only exact, authored static rejection labels can leave the private gate.
+GRAPH_REJECTIONS=frozenset((
+    "source_key","source_identity","trace_source_schema","trace_target_schema",
+    "trace_target_identity","trace_schema","trace_row_schema","duplicate_selected_trace_source",
+    "source_slot_population","source_row_schema","source_renderer_filter_identity",
+    "source_material_shader_identity","source_scope_population","same_export_instance",
+    "actual_document_population","slot_partition","ambiguous_actual_target_meta",
+    "invalid_actual_yaml_header","duplicate_actual_anchor","invalid_actual_mesh_document",
+    "actual_typed_yaml_root",
+))
+def safe_graph_rejection(ex):
+    if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
+        return ex.args[0]
+    return "unclassified_graph_rejection"
+
 class Controls(unittest.TestCase):
+    def test_safe_graph_rejection(self):
+        self.assertEqual(safe_graph_rejection(ValueError("duplicate_selected_trace_source")),"duplicate_selected_trace_source")
+        self.assertEqual(safe_graph_rejection(ValueError("private path /data/source")),"unclassified_graph_rejection")
+        self.assertEqual(safe_graph_rejection(ValueError("source_key", "private detail")),"unclassified_graph_rejection")
+        self.assertEqual(safe_graph_rejection(RuntimeError("source_key")),"unclassified_graph_rejection")
     def test_seed_union(self):
         known={"Raft_Data/"+x:("plain",1,"x") for x in ("level1","sharedassets1.assets","sharedassets2.assets","globalgamemanagers","globalgamemanagers.assets")}
         rows=[{"renderer":("level1",1),"mesh":("sharedassets1.assets",2)}]
@@ -174,5 +194,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
+        if out["phase"]=="same_export_native_graph":out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())

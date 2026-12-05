@@ -135,7 +135,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json)" = 9a7b1a8895b470900a09463ff7ea59d82fc1a69a
           test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
           test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py)" = 0dcb60d82abe9e5b0294c22725cb22ea8089a0ea
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py)" = a3c7472aa00d5671028d4165dd6fe3ee294d1d55
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-actual-export-graph-prepared.json)" = 2f6702c478f32f94fd88d90b71d8a2c289f87cdd
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47446004571.json)" = f05c4db4dc36d69dbf573929b8cb4e98ae361e12
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-null-mesh-context-actual-47448698046.json)" = 0d34091befeea7e823ae955dd097682f25775a2b

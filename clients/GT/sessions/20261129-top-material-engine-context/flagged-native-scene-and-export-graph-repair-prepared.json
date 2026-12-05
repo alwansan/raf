@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_SCENE_CS0165_REPAIR_AND_GRAPH_SAFE_REJECTION",
+  "native_scene_failure": {
+    "run": 47451430977,
+    "job": 145453914684,
+    "head": "7725a41681c6da41c11b20cd1debb5fb7f409f4b",
+    "compiler_error_counts": {
+      "CS0165": 4
+    },
+    "editor_child_success": false,
+    "actual_scene_binding_verified": false,
+    "repair": "Separate null guard, mandatory GUID/fileID call and exact identity validation; no default identity or weaker condition."
+  },
+  "export_graph_failure": {
+    "run": 47453971946,
+    "job": 145462608509,
+    "head": "69e0c5f7878387a216943fc2b1ab01b633d43073",
+    "export_completed": true,
+    "source_unchanged": true,
+    "phase": "same_export_native_graph",
+    "exception_category": "ValueError",
+    "exact_graph_rejection_unknown": true,
+    "repair": "Allowlist exact authored static rejection codes; unknown errors remain redacted; record three-trace equality before graph audit. No gate relaxation."
+  },
+  "authored_rejection_controls_added": 1,
+  "actual_observed": false,
+  "all_native_graphs_exact": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
