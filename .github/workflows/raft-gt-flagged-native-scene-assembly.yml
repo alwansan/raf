@@ -141,8 +141,8 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_stage.py)" = fe4946569f72b9913e95dcc71ac4885b47edc6b2
           test "$(git hash-object tools/gt_full_b46_native_arrays/OriginalDrawWitness.shader)" = 4f3bf8ba49ec8e2ab81bbaa0e4dd8c679b4eeea9
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_native_scene_stage.py)" = daec24b172eefcdf8056416cfde20bcf51446765
-          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedNativeSceneAssembly.cs)" = 942c58857c72396581b7ee6e2c9d5cd13224624a
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_native_scene_audit.py)" = b9f1595aa023f86b15db20b9fa4a11bc9d8bbd28
+          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedNativeSceneAssembly.cs)" = ee75c62e6dc15d5b65a7c68a3acc321aa691b928
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_native_scene_audit.py)" = 34f411fdfad62d481626294784bb34329885ec49
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-payload-actual-47437357691.json)" = b5127da9fd35228b6fcd039c884a8d761a588409
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-material-draw-prepared.json)" = 35ba73711dafb9146941ab8b92a102912b4c4603
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json)" = 9a7b1a8895b470900a09463ff7ea59d82fc1a69a

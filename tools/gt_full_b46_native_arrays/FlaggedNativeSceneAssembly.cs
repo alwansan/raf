@@ -161,6 +161,7 @@ public static class MipImportValidation {
     [Serializable] sealed class SceneReceipt {
         public string runId,unityVersion,phase="guard",failureKind="none",materialStep="none";
         public bool guardVerified,vulkan,shaderImported,originalInputsUnchanged,preexistingAssetsUnchanged,complete;
+        public int keywordBeforeClear=-1,keywordAfterClear=-1,keywordAfterSave=-1,keywordAfterReload=-1;
         public int meshAssets,meshReadbacks,meshFlagReadbacks,textureAssets,textureReadbacks,textureBytes,mipExtents,samplerReadbacks,materialAssets,materialReadbacks,slotMatches,floatMatches,colorMatches,skippedSavedRows,assetIdentityCount,sceneFiles,sceneReopens,nodes,localMatches,worldMatches,activationMatches,layerMatches,parentMatches,rendererSlots,meshReferences,materialReferences,rendererFlags,lightmapOffsets,activeRenderers,inactiveRenderers;
     }
     static string Asset(string prefix,int i,string ext){return Folder+"/"+prefix+"-"+i.ToString("D3")+ext;}
@@ -179,7 +180,7 @@ public static class MipImportValidation {
         r.materialStep="loaded";Need(m!=null);
         r.materialStep="shader_reference";Need(m.shader==sh);
         r.materialStep="pass_count";Need(m.passCount==1);
-        r.materialStep="keywords";Need(m.shaderKeywords.Length==0);
+        r.materialStep="keywords";r.keywordAfterReload=m.shaderKeywords.Length;Need(r.keywordAfterReload==0);
         r.materialStep="raw_queue";var q=new SerializedObject(m).FindProperty("m_CustomRenderQueue");Need(q!=null&&q.intValue==cfg.renderQueue);
         r.materialStep="effective_queue";Need(m.renderQueue==(cfg.renderQueue==-1?sh.renderQueue:cfg.renderQueue));
         foreach(var s in cfg.slots){
@@ -255,7 +256,12 @@ public static class MipImportValidation {
             r.phase="texture_assets";var upload=new Report();
             foreach(var q in p.textures){var asset=Asset("texture",q.index,".asset");var t=MakeTex(q,upload);t.name="GTTexture";AssetDatabase.CreateAsset(t,asset);AssetDatabase.SaveAssets();var id=AssetId(t);r.textureAssets++;Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Texture>(asset);Need(AssetId(loaded)==id);VerifyTexture(loaded,q,r);textures[q.index]=loaded;texIds[q.index]=id;Save(r);}
             r.phase="material_assets";
-            for(int i=0;i<mats.Length;i++){r.materialStep="bind";var asset=Asset("material",i,".mat");var m=new Material(sh);m.name="GTMaterial";Bind(m,p.materials[i],textures,new Report());r.materialStep="create_save";AssetDatabase.CreateAsset(m,asset);AssetDatabase.SaveAssets();var id=AssetId(m);r.materialAssets++;r.materialStep="reload";Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Material>(asset);r.materialStep="asset_identity";Need(AssetId(loaded)==id);VerifyMaterial(loaded,p.materials[i],textures,sh,r);mats[i]=loaded;matIds[i]=id;Save(r);}
+            for(int i=0;i<mats.Length;i++){r.materialStep="bind";var asset=Asset("material",i,".mat");var m=new Material(sh);m.name="GTMaterial";Bind(m,p.materials[i],textures,new Report());
+                // All 16 selected source materials were independently proved to have an empty saved keyword set.
+                // Explicitly restore that set on the private diagnostic material, not the production shader or globals.
+                r.materialStep="keyword_clear";r.keywordBeforeClear=m.shaderKeywords.Length;r.keywordAfterClear=-1;r.keywordAfterSave=-1;r.keywordAfterReload=-1;
+                m.shaderKeywords=new string[0];r.keywordAfterClear=m.shaderKeywords.Length;Need(r.keywordAfterClear==0);
+                r.materialStep="create_save";AssetDatabase.CreateAsset(m,asset);AssetDatabase.SaveAssets();r.keywordAfterSave=m.shaderKeywords.Length;var id=AssetId(m);r.materialAssets++;r.materialStep="reload";Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Material>(asset);r.materialStep="asset_identity";Need(AssetId(loaded)==id);VerifyMaterial(loaded,p.materials[i],textures,sh,r);mats[i]=loaded;matIds[i]=id;Save(r);}
             var ids=meshIds.Concat(texIds).Concat(matIds).ToArray();r.assetIdentityCount=ids.Distinct().Count();Need(r.assetIdentityCount==195);
             r.phase="scene_save";foreach(var scene in p.scenes){BuildScene(scene,meshes,mats,r);Save(r);}
             r.phase="scene_reopen";foreach(var scene in p.scenes){VerifyScene(scene,meshIds,matIds,r);Save(r);}

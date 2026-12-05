@@ -77,11 +77,19 @@ def source_scope(rows,expected=(630,130,16,1)):
     need((len(rows),len(meshes),len(materials),len(shaders))==expected and len(pairs)==len(meshes),"source_scope_population")
     return normalized
 
+def yaml_integer(raw):
+    # actual_docs uses UniqueLoader(yaml.BaseLoader): every scalar is a string.
+    # Match its canonical signed decimal grammar, not an arbitrary coercion.
+    need(type(raw) is str and re.fullmatch(r"-?(0|[1-9][0-9]{0,18})",raw) is not None,"actual_pointer_integer")
+    v=int(raw)
+    need(-(1<<63)<=v<(1<<63) and str(v)==raw,"actual_pointer_integer")
+    return v
+
 def doc_pointer(p,owner):
     # Match actual native YAML PPtr schema. Never repair a null/malformed link.
     need(type(p) is dict and set(p) in ({"fileID"},{"fileID","guid","type"}),"actual_pointer_schema")
-    fid=p["fileID"];g=p.get("guid",ZERO);t=p.get("type",0)
-    need(type(fid) is int and -(1<<63)<=fid<(1<<63) and fid!=0 and type(g) is str and GUID.fullmatch(g.lower()) is not None and type(t) is int,"actual_pointer_identity")
+    fid=yaml_integer(p["fileID"]);g=p.get("guid",ZERO);t=yaml_integer(p.get("type","0"))
+    need(fid!=0 and type(g) is str and GUID.fullmatch(g.lower()) is not None,"actual_pointer_identity")
     if g.lower()==ZERO:
         need(t==0,"actual_local_pointer_type");return owner,fid
     need(t in (2,3),"actual_external_pointer_type")
@@ -141,10 +149,17 @@ class Controls(unittest.TestCase):
             return dict(class_id=cls,source=dict(owner=key[0],path_id=key[1]),export=dict(file_id=doc[1],guid=doc[0],type=2))
         rt=dict(schema_version=1,export_instance=inst,objects=[trace(23,("a",1),(g,11)),trace(33,("a",2),(g,12)),trace(43,("b",3),(other,13)),trace(23,("a",6),(g,16)),trace(33,("a",7),(g,17)),trace(43,("b",8),(other,18))])
         mt=dict(schema_version=1,export_instance=inst,objects=[trace(21,("b",4),(other,14)),trace(48,("b",5),(other,15))])
-        def ptr(x):return dict(fileID=x,guid=other,type=2)
-        docs={(g,11):(23,dict(m_Materials=[ptr(14)],m_GameObject=dict(fileID=101))),(g,12):(33,dict(m_GameObject=dict(fileID=101),m_Mesh=ptr(13))),(other,13):(43,None),(other,14):(21,dict(m_Shader=ptr(15))),(g,16):(23,dict(m_Materials=[ptr(14)],m_GameObject=dict(fileID=102))),(g,17):(33,dict(m_GameObject=dict(fileID=102),m_Mesh=ptr(18))),(other,18):(43,None)}
+        def ptr(x):return dict(fileID=str(x),guid=other,type="2")
+        docs={(g,11):(23,dict(m_Materials=[ptr(14)],m_GameObject=dict(fileID="101"))),(g,12):(33,dict(m_GameObject=dict(fileID="101"),m_Mesh=ptr(13))),(other,13):(43,None),(other,14):(21,dict(m_Shader=ptr(15))),(g,16):(23,dict(m_Materials=[ptr(14)],m_GameObject=dict(fileID="102"))),(g,17):(33,dict(m_GameObject=dict(fileID="102"),m_Mesh=ptr(18))),(other,18):(43,None)}
         return rows,mt,rt,docs
     def result(self,rows,mt,rt,docs):return audit(rows,mt,rt,lambda w:docs,expected=(2,2,1,1))
+    def test_yaml_scalar_contract(self):
+        self.assertEqual(doc_pointer({"fileID":"-9223372036854775808"},"1"*32),("1"*32,-(1<<63)))
+        self.assertEqual(doc_pointer({"fileID":"42","guid":"2"*32,"type":"3"},"1"*32),("2"*32,42))
+        for value in (42,True,"+42","042","-0"," 42","42.0","9223372036854775808","0"):
+            with self.subTest(value=value),self.assertRaises(ValueError):doc_pointer({"fileID":value},"1"*32)
+        for value in (2,"02","1","0"):
+            with self.subTest(value=value),self.assertRaises(ValueError):doc_pointer({"fileID":"42","guid":"2"*32,"type":value},"1"*32)
     def test_exact(self):
         q=self.result(*self.fixture());self.assertTrue(q["all_native_graphs_exact"]);self.assertEqual(q["exact_mesh_material_pairs"],2)
     def test_out_of_scope_noncanonical_owner(self):
@@ -160,7 +175,7 @@ class Controls(unittest.TestCase):
         rows,mt,rt,docs=self.fixture();rt["export_instance"]="4"*32
         with self.assertRaises(ValueError):self.result(rows,mt,rt,docs)
     def test_mesh_drift(self):
-        rows,mt,rt,docs=self.fixture();docs[("1"*32,12)][1]["m_Mesh"]["fileID"]=18
+        rows,mt,rt,docs=self.fixture();docs[("1"*32,12)][1]["m_Mesh"]["fileID"]="18"
         self.assertEqual(self.result(rows,mt,rt,docs)["slot_states"],{"filter_mesh_pointer_drift":1,"exact_native_graph":1})
     def test_alias(self):
         rows,mt,rt,docs=self.fixture();rt["objects"][-1]["export"]["file_id"]=13
@@ -172,12 +187,12 @@ class Controls(unittest.TestCase):
         rows,mt,rt,docs=self.fixture();docs[("2"*32,13)]=(21,None)
         self.assertEqual(self.result(rows,mt,rt,docs)["slot_states"],{"native_document_class_drift":1,"exact_native_graph":1})
     def test_shared_material_wrong_shader(self):
-        rows,mt,rt,docs=self.fixture();docs[("2"*32,14)][1]["m_Shader"]["fileID"]=99
+        rows,mt,rt,docs=self.fixture();docs[("2"*32,14)][1]["m_Shader"]["fileID"]="99"
         self.assertEqual(self.result(rows,mt,rt,docs)["slot_states"],{"material_shader_pointer_drift":2})
     def test_duplicate_selected_trace(self):
         rows,mt,rt,docs=self.fixture();rt["objects"].append(rt["objects"][0])
         with self.assertRaises(ValueError):self.result(rows,mt,rt,docs)
     def test_null_and_reciprocity(self):
-        rows,mt,rt,docs=self.fixture();docs[("1"*32,12)][1]["m_GameObject"]["fileID"]=999;docs[("1"*32,17)][1]["m_Mesh"]={"fileID":0}
+        rows,mt,rt,docs=self.fixture();docs[("1"*32,12)][1]["m_GameObject"]["fileID"]="999";docs[("1"*32,17)][1]["m_Mesh"]={"fileID":"0"}
         self.assertEqual(self.result(rows,mt,rt,docs)["slot_states"],{"renderer_filter_owner_drift":1,"native_pointer_unproved":1})
 if __name__=="__main__":unittest.main()

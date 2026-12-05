@@ -140,7 +140,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47446004571.json)" = f05c4db4dc36d69dbf573929b8cb4e98ae361e12
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-null-mesh-context-actual-47448698046.json)" = 0d34091befeea7e823ae955dd097682f25775a2b
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-same-export-graph-controls-actual-47452588364.json)" = 89bcb09e0c040170f66ffaecc08ca7c42059fa4f
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = ca3ce722cad2300ec7139851bcb67b55be3a6163
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = afb1ee131b14faf02fec59f702cf522651efd31f
           test "$(git hash-object android-port/Experiments/ExportLineage/RaftExportLineage.cs)" = 4b84a325bb1766583adb4ba6cfd9a23225f23bb9
           test "$(git hash-object tools/gt_top_resource_closure/stage.py)" = d37420c72c7dae0b210be2c5905ed7f4af3f0e19
           test "$(git hash-object tools/gt_top_original_renderer/stage.py)" = d500163d00994f66f59afed862ef724c177b4c2a

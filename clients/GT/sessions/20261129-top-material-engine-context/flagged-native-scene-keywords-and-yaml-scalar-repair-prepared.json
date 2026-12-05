@@ -1,0 +1,48 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_EMPTY_KEYWORD_SET_AND_ACTUAL_YAML_SCALAR_CONTRACT",
+  "actual_graph": {
+    "run": 47456103817,
+    "job": 145469839340,
+    "head": "005c248629434622d1137e443253f4047b6b0527",
+    "controls_passed": 93,
+    "selected_source_keys": 1407,
+    "selected_source_keys_mapped": 1407,
+    "aliased": 0,
+    "out_of_scope_noncanonical_identity": 8,
+    "out_of_scope_valid_identity": 219,
+    "selected_owner_unrequested_path_id": 40168,
+    "source_slots": 630,
+    "native_pointer_unproved": 630,
+    "exact_native_graphs": 0,
+    "three_same_instance_traces": true,
+    "source_unchanged": true
+  },
+  "source_free": {
+    "run": 47456103829,
+    "job": 145469839155,
+    "controls_passed": 12
+  },
+  "actual_native": {
+    "run": 47456103870,
+    "job": 145469844287,
+    "compiler_errors": 0,
+    "meshes": 130,
+    "textures": 49,
+    "texture_bytes": 128102208,
+    "mip_layer_extents": 566,
+    "material_assets": 1,
+    "material_readbacks": 0,
+    "phase": "material_assets",
+    "material_step": "keywords",
+    "scene_files": 0
+  },
+  "repairs": {
+    "yaml": "Existing typed document reader uses BaseLoader; all PPtr scalar integers are canonical decimal strings. Validate strictly and convert to signed 64-bit integers before comparison; update fixtures to actual reader contract and reject noncanonical/invalid inputs.",
+    "keywords": "Source-authenticated empty keyword set for all16 selected materials; explicitly clear on private diagnostic material before save, require empty pre-save and after reload, count before/after clear/save/reload only; no production/global change or relaxation."
+  },
+  "new_controls": 2,
+  "actual_repair_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
