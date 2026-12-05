@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_AMBIENT_LITERAL_ROUTE_CENSUS",
+  "prior_actual": 47539618918,
+  "prior_actual_blob": "3d43ddb85695721b3318e811535ce9992499ead3",
+  "compiler_actual": 47516486589,
+  "scope": "Replay declaration population exactly, distinguish strict bounded integer literal forms including unsigned suffix and hex from genuine expressions, narrow dynamic possible read by swizzle, report only aggregate index forms and public family classifications for original Pass0 16 VS and 8 FS rows. Separate group ordinal from physical pass. No original missing fragment inferred, runtime values or pixel effects.",
+  "new_controls": 3,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

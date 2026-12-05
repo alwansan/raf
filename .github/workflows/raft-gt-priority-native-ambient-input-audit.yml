@@ -1,4 +1,4 @@
-name: GT original priority shader ambient input and constant lane census (NO EXPORT)
+name: GT original priority shader ambient literal index and public route census (NO EXPORT)
 on:
   push:
     branches: [feature/android-native-port]
@@ -86,7 +86,11 @@ jobs:
           test "$(git hash-object scripts/w1_recover_graphics_programs.py)" = fce7fe2ac6635f9e67e03ea4aa8ec7b462603352
           test "$(git hash-object scripts/w1_recover_depth_passes.py)" = 087d655e618abb9a8a8e773968af877dd413a0fb
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/full-array-original-stage-translation-failure-47358217752.json)" = 6cb9b4b126676c3a3344b3e4211ca440a6fd3a17
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_ambient_input_audit.py)" = de597f6d9f47db46db4a57762438931b337614d2
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_ambient_input_audit.py)" = aa16ec053bbc435c3590ffab8e93f514e1261496
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-ambient-input-actual-47539618918.json)" = 3d43ddb85695721b3318e811535ce9992499ead3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47516486589.json)" = 519138c456b17d7bf3cf58f769de8fcf7463e22f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_keyword_structure.py)" = 56f29d7aa2febdc7c41febd4bcb2b563f4c28922
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-ambient-literal-route-prepared.json)" = b88c7d7029f8db0971f01adc84a56cf26d47eeda
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-ambient-input-prepared.json)" = 51da9b475fac9efb46355e2d38fc29919107e4ab
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json)" = 9e593cb3453f255a436d9dd5b34af35da6479046
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-shader-priority-recovery-actual-47488588727.json)" = eb8e53535527176dd72c2b44ce8671e3e8809263

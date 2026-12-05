@@ -1,0 +1,124 @@
+{
+  "status": "OBSERVED_PRIORITY_NATIVE_AMBIENT_INPUT_CENSUS",
+  "actual_run": 47539618918,
+  "actual_job": 145734695806,
+  "actual_head": "8a12088e77ed6ce5ae0d492f4d7ad04dde052256",
+  "artifact_id": 15941161475,
+  "job_conclusion": "success",
+  "host_controls_passed": 43,
+  "evidence_source": "Final safe aggregate in successful job log; artifact ID observed, ZIP not separately downloaded.",
+  "observed": {
+    "XAPK": false,
+    "actual_ambient_pixel_effect_verified": false,
+    "device": false,
+    "exact_program_population_candidates": 1,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_ambient_values_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_scene_lighting_verified": false,
+    "phase": "complete",
+    "production": false,
+    "program_states": {
+      "roundtrip_vulkan11_valid": 58
+    },
+    "source_materials": 1556,
+    "source_materials_selected": 3,
+    "source_owners": 82,
+    "source_scene_owners_selected": 2,
+    "source_shader_weight": 5883,
+    "source_slot_counts": {
+      "null_or_unresolved_slots": 38,
+      "renderer_slots": 190435
+    },
+    "source_unchanged": true,
+    "stage_counts": {
+      "mapped": 74
+    },
+    "stage_scope_reports": [
+      {
+        "counts": {
+          "declared_primary_light": 8,
+          "declared_probe_volume": 8,
+          "declared_sh_coefficients": 2,
+          "dynamic_possible_primary_light": 8,
+          "dynamic_possible_probe_volume": 8,
+          "dynamic_possible_sh_coefficients": 2,
+          "rows": 8
+        },
+        "pass_ordinal": 0,
+        "stage": "fragment"
+      },
+      {
+        "counts": {
+          "declared_sh_coefficients": 4,
+          "declared_vertex_point_lights": 4,
+          "dynamic_possible_sh_coefficients": 4,
+          "dynamic_possible_vertex_point_lights": 4,
+          "rows": 16
+        },
+        "pass_ordinal": 1,
+        "stage": "vertex"
+      },
+      {
+        "counts": {
+          "declared_primary_light": 13,
+          "declared_probe_volume": 13,
+          "dynamic_possible_primary_light": 13,
+          "dynamic_possible_probe_volume": 13,
+          "rows": 13
+        },
+        "pass_ordinal": 2,
+        "stage": "fragment"
+      },
+      {
+        "counts": {
+          "rows": 13
+        },
+        "pass_ordinal": 3,
+        "stage": "vertex"
+      },
+      {
+        "counts": {
+          "declared_probe_volume": 4,
+          "declared_sh_coefficients": 2,
+          "dynamic_possible_probe_volume": 4,
+          "dynamic_possible_sh_coefficients": 2,
+          "rows": 8
+        },
+        "pass_ordinal": 4,
+        "stage": "fragment"
+      },
+      {
+        "counts": {
+          "declared_sh_coefficients": 2,
+          "dynamic_possible_sh_coefficients": 2,
+          "rows": 8
+        },
+        "pass_ordinal": 5,
+        "stage": "vertex"
+      },
+      {
+        "counts": {
+          "rows": 4
+        },
+        "pass_ordinal": 6,
+        "stage": "fragment"
+      },
+      {
+        "counts": {
+          "declared_primary_light": 4,
+          "dynamic_possible_primary_light": 4,
+          "rows": 4
+        },
+        "pass_ordinal": 7,
+        "stage": "vertex"
+      }
+    ],
+    "status": "OBSERVED_PRIORITY_NATIVE_AMBIENT_INPUT_CENSUS",
+    "weight_partition_candidates": 1
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

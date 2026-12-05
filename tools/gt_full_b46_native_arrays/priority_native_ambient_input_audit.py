@@ -14,6 +14,8 @@ from tools.gt_full_b46_native_arrays import direct_source_array_recovery as dire
 from tools.gt_full_b46_native_arrays import direct_source_array_abi as abi
 from tools.gt_full_b46_native_arrays import direct_array_shaderlab_candidate as candidate
 from tools.gt_full_b46_native_arrays import shader_translation as tr
+from tools.gt_full_b46_native_arrays import direct_array_keyword_structure as kw
+from tools.gt_full_b46_native_arrays import priority_native_engine_camera_gate as camera
 from scripts.gt_original_921_cb_layout import BLOCK
 from scripts.w1_probe_original_shader_links import resolve_pointer
 from scripts import gt_zip2_payloads as zip2
@@ -85,7 +87,52 @@ def source_graph(root,known):
     need(objects==1209137 and len(mats)==1556,"ambient_source_inventory")
     return mats,slots,shaders,counts
 
-def read_classes(source,buffers):
+PUBLIC=("DIRECTIONAL","LIGHTPROBE_SH","SHADOWS_SCREEN","VERTEXLIGHT_ON","INSTANCING_ON")
+def prior_ambient():
+    r=json.loads((BASE/"priority-native-ambient-input-actual-47539618918.json").read_text())
+    o=r["observed"]
+    need(r["actual_run"]==47539618918 and r["job_conclusion"]=="success" and o["stage_counts"]=={"mapped":74} and o["program_states"]=={"roundtrip_vulkan11_valid":58} and o["weight_partition_candidates"]==1 and o["exact_program_population_candidates"]==1 and o["original_runtime_ambient_values_verified"] is False,"ambient_prior_actual")
+    need(len(o["stage_scope_reports"])==8 and sum(x["counts"]["rows"] for x in o["stage_scope_reports"])==74,"ambient_prior_group_scope")
+    return o
+
+def literal_index(raw):
+    # Interpret only bounded integer-literal syntax; never evaluate source
+    # expressions or turn a variable, arithmetic, float or unknown into a number.
+    x=raw.strip()
+    if len(x)>64:return None,"expression"
+    wrapper="";m=re.fullmatch(r"(uint|int)\s*\(\s*([^()]*)\s*\)",x)
+    if m:wrapper=m[1];x=m[2].strip()
+    elif x.startswith("(") and x.endswith(")") and "(" not in x[1:-1] and ")" not in x[1:-1]:
+        wrapper="paren";x=x[1:-1].strip()
+    m=re.fullmatch(r"(0|[1-9][0-9]{0,9}|0[xX][0-9a-fA-F]{1,8})([uU]?)",x)
+    if not m:return None,"expression"
+    rawnum=m[1];hexadecimal=rawnum.lower().startswith("0x")
+    n=int(rawnum,16 if hexadecimal else 10)
+    if n>0xffffffff or (wrapper=="int" and n>0x7fffffff):return None,"literal_out_of_domain"
+    form=("hex" if hexadecimal else "decimal")+("_uint_suffix" if m[2] else "")
+    if wrapper:form=wrapper+"_"+form
+    return n,form
+
+def public_route_rows(parsed,rows,pairs,partitions):
+    first=min(k[:2] for k in rows)
+    paired={x for v,f in pairs for x in (v,f)}
+    result={};seen=set()
+    for k in sorted(rows):
+        if k[:2]!=first:continue
+        ix=kw.indices(json.loads(rows[k][0]));names=parsed["m_KeywordNames"]
+        need(all(i<len(names) for i in ix),"ambient_public_keyword_index")
+        active={names[i] for i in ix};need(active<=set(PUBLIC),"ambient_public_keyword_scope")
+        mask=sum(1<<i for i,n in enumerate(PUBLIC) if n in active)
+        state="paired" if k in paired else "projected_candidate"
+        need(mask in partitions and state==partitions[mask] and (k[2]==1 or state=="paired") and (k[2],mask) not in seen,"ambient_public_route_partition")
+        seen.add((k[2],mask));result[k]=(mask,state)
+    need(seen==({(1,m) for m in camera.MASKS}|{(0,m) for m in camera.PAIRED}),"ambient_public_route_population")
+    for v,f in pairs:
+        if v in result:need(f in result and result[v]==result[f],"ambient_public_pair_mask")
+    return result
+
+def read_classes(source,buffers,stats=None):
+    stats=Counter() if stats is None else stats
     # A declaration alone does not prove a read. Count static original lane
     # references in regenerated HLSL; a dynamic or unparsed index is possible,
     # not exact. Do not claim the original runtime uploaded these values.
@@ -102,25 +149,26 @@ def read_classes(source,buffers):
         tail=source[block.end():]
         pat=re.compile(r"\b"+re.escape(arr)+r"\[([^\[\]]+)\](?:\.([A-Za-z_]\w*))?")
         for m in pat.finditer(tail):
-            idx=m[1].strip();sw=m[2] or "xyzw"
+            reg,form=literal_index(m[1]);stats["index_form_"+form]+=1;sw=m[2] or "xyzw"
             if len(sw)>4 or not sw or any(c not in "xyzw" for c in sw):
-                possible.update(fam);continue
-            if not idx.isascii() or not idx.isdecimal():
-                possible.update(fam);continue
-            reg=int(idx)
-            if reg>=registers:continue
+                stats["unproved_swizzle"]+=1;possible.update(fam);continue
+            if reg is None:
+                # Restrict possible reads to actually requested components, not all names in the block.
+                possible.update({family(x) for i,x in enumerate(lanes[:registers*4]) if "xyzw"[i%4] in sw}-{None});continue
+            if reg>=registers:stats["literal_outside_span"]+=1;continue
+            stats["literal_in_span"]+=1
             for c in sw:
                 k=reg*4+"xyzw".index(c)
                 if k<len(lanes):
                     f=family(lanes[k])
                     if f is not None:static.add(f)
-        if re.search(r"\b"+re.escape(arr)+r"\b",pat.sub("",tail)):unparsed.update(fam)
+        if re.search(r"\b"+re.escape(arr)+r"\b",pat.sub("",tail)):unparsed.update(fam);stats["unparsed_buffer_reference"]+=1
     need(not by_slot,"ambient_unmapped_buffer")
     return declared,static,possible,unparsed
 
 def actual(a,out):
     import UnityPy
-    prior();known=zip2.manifest(a.zip2)
+    prior();old=prior_ambient();partitions=camera.route_partition(json.loads((BASE/"priority-public-engine-route-probe-actual-47516486589.json").read_text()));known=zip2.manifest(a.zip2)
     with tempfile.TemporaryDirectory(prefix="gt-ambient-input-private-",dir=a.out.parent) as tmp:
         root=Path(tmp)/"source"
         out["phase"]="authenticate_original_owners"
@@ -160,26 +208,52 @@ def actual(a,out):
         out["program_states"]=dict(states)
         need(states=={tr.STATES[0]:58},"ambient_translation")
         out["phase"]="original_named_lane_read_census"
-        groups=defaultdict(Counter);terminal=Counter();cache={}
+        groups=defaultdict(Counter);terminal=Counter();cache={};forms=Counter();route_reports=[]
+        route_rows=public_route_rows(parsed,rows,pairs,partitions)
+        scopes=sorted({k[:2] for k in rows});need(len(scopes)==4,"ambient_pass_population")
         for k in sorted(rows):
             g=groups[(k[0],k[1],k[2])]
             g["rows"]+=1
             try:
                 text,layout=candidate.stage_source(parsed,table,rows,k,dirs,cache)
-                d,s,p,u=read_classes(text,layout["source_constant_buffer_layouts"])
+                counts=Counter();d,s,p,u=read_classes(text,layout["source_constant_buffer_layouts"],counts);forms.update(counts)
                 for label,values in (("declared",d),("static_register_reference",s),("dynamic_possible",p),("unparsed_possible",u)):
                     for v in values:g[label+"_"+v]+=1
+                if k in route_rows:
+                    mask,partition=route_rows[k]
+                    route_reports.append(dict(mask=mask,partition=partition,stage="vertex" if k[2]==1 else "fragment",declared=sorted(d),static_register_reference=sorted(s),dynamic_possible=sorted(p),unparsed_possible=sorted(u),index_forms=dict(counts)))
                 terminal["mapped"]+=1
             except (ValueError,KeyError,TypeError,IndexError,OverflowError):
                 terminal["unproved"]+=1
-        need(sum(terminal.values())==74,"ambient_stage_partition")
+        need(sum(terminal.values())==74 and len(groups)==8,"ambient_stage_partition")
+        for i,key in enumerate(sorted(groups)):
+            v=groups[key];oldrow=old["stage_scope_reports"][i]
+            # Old pass_ordinal was a group index, not a physical pass. Preserve
+            # the prior receipt and explicitly separate group/pass coordinates now.
+            need(oldrow["pass_ordinal"]==i and oldrow["stage"]==("vertex" if key[2]==1 else "fragment") and {k:n for k,n in v.items() if k=="rows" or k.startswith("declared_")}=={k:n for k,n in oldrow["counts"].items() if k=="rows" or k.startswith("declared_")},"ambient_declaration_replay")
         need(direct.verify_staged(root,known)==819595355 and zip2.manifest(a.zip2)==known,"ambient_source_rehash")
-        out.update(status="OBSERVED_PRIORITY_NATIVE_AMBIENT_INPUT_CENSUS",phase="complete",source_unchanged=True,source_shader_weight=5883,source_materials_selected=3,source_scene_owners_selected=2,stage_counts=dict(terminal),
-            stage_scope_reports=[dict(pass_ordinal=i,stage="vertex" if key[2]==1 else "fragment",counts=dict(v)) for i,key in enumerate(sorted(groups)) for v in (groups[key],)],
+        out.update(status="OBSERVED_PRIORITY_NATIVE_AMBIENT_LITERAL_ROUTE_CENSUS",phase="complete",source_unchanged=True,source_shader_weight=5883,source_materials_selected=3,source_scene_owners_selected=2,stage_counts=dict(terminal),
+            stage_scope_reports=[dict(group_ordinal=i,subshader_ordinal=key[0],source_pass_ordinal=key[1],flat_pass_ordinal=scopes.index(key[:2]),stage="vertex" if key[2]==1 else "fragment",counts=dict(groups[key])) for i,key in enumerate(sorted(groups))],
+            index_form_counts=dict(forms),pass0_original_stage_reports=route_reports,pass0_original_stage_reports_complete=len(route_reports)==24,prior_declarations_reproduced=True,projected_original_fragment_inferred=False,
             original_runtime_ambient_values_verified=False,original_scene_lighting_verified=False,original_runtime_keyword_route_verified=False,actual_ambient_pixel_effect_verified=False)
 
 class Controls(unittest.TestCase):
     def test_prior(self):prior()
+    def test_literal_domain(self):
+        for text,n in (("0",0),("12u",12),("0x1FU",31),("uint(4)",4),("(5u)",5),("int(9)",9)):
+            self.assertEqual(literal_index(text)[0],n)
+        for text in ("x","1+2","-1","1.0","01","uint(x)","4294967296u","int(2147483648u)"):
+            self.assertIsNone(literal_index(text)[0])
+    def test_uint_literal_and_swizzle(self):
+        src="cbuffer X : register(b0) { float4 cb0_0_m0[2] : packoffset(c0); }; float a=cb0_0_m0[0u].x; float b=cb0_0_m0[0x1U].z; float c=cb0_0_m0[i].w;"
+        lanes=[dict(path=["unity_SHAr"]),None,None,None,None,None,dict(path=["unity_AmbientSky"]),None]
+        stats=Counter();d,s,p,u=read_classes(src,[dict(source_slot=0,original_named_lanes=lanes)],stats)
+        self.assertEqual(s,{"sh_coefficients","ambient_colors"});self.assertFalse(p or u)
+        self.assertEqual(stats["index_form_decimal_uint_suffix"],1);self.assertEqual(stats["index_form_hex_uint_suffix"],1)
+    def test_prior_actual_and_routes(self):
+        prior_ambient()
+        q=camera.route_partition(json.loads((BASE/"priority-public-engine-route-probe-actual-47516486589.json").read_text()))
+        self.assertEqual(len(q),16)
     def test_select(self):
         mats={("m",i):("s",1) for i in (1,2,3)}
         slots={"a":Counter({("m",1):5000,("m",2):506}),"b":Counter({("m",3):377})}
@@ -192,7 +266,7 @@ class Controls(unittest.TestCase):
         q=read_classes(src,[dict(source_slot=0,original_named_lanes=lanes)])
         self.assertEqual(q[0],{"sh_coefficients","ambient_colors"})
         self.assertEqual(q[1],{"sh_coefficients"})
-        self.assertEqual(q[2],{"sh_coefficients","ambient_colors"})
+        self.assertEqual(q[2],{"ambient_colors"})
         self.assertFalse(q[3])
     def test_declaration_only(self):
         src="cbuffer X : register(b0) { float4 cb0_0_m0[1] : packoffset(c0); };"
@@ -213,5 +287,5 @@ def main():
         if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and re.fullmatch(r"ambient_[a-z_]{1,80}",ex.args[0]):out["rejection"]=ex.args[0]
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
     print("GT_PRIORITY_NATIVE_AMBIENT_INPUT "+json.dumps(out,sort_keys=True))
-    return 0 if out["phase"]=="complete" and out["stage_counts"]=={"mapped":74} else 2
+    return 0 if out["phase"]=="complete" and out["stage_counts"]=={"mapped":74} and out["pass0_original_stage_reports_complete"] else 2
 if __name__=="__main__":raise SystemExit(main())
