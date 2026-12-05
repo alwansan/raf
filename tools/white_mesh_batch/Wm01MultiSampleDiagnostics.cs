@@ -25,7 +25,7 @@ public static class Wm01MultiSampleDiagnostics {
         public Lane[] lanes=new Lane[0];
         public Lane[] oneStageLanes=new Lane[0];
         public Lane[] calibrationLanes=new Lane[0];
-        public Lane[] samplerlessLanes=new Lane[0];
+        public Lane[] sharedSamplerLanes=new Lane[0];
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("SampleDiagnosticGate");}
     static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return String.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
@@ -107,13 +107,13 @@ public static class Wm01MultiSampleDiagnostics {
                     calibration.Add(l);Need(AssetDatabase.DeleteAsset(calAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
                 r.calibrationLanes=calibration.ToArray();
-                var samplerless=new List<Lane>();
+                var shared=new List<Lane>();
                 for(int ordinal=13;ordinal<=14;ordinal++){
-                    string controlAsset="Assets/Wm01Samplerless"+ordinal+".shader";
-                    var l=Compile(root,Path.Combine(priv,"samplerless-"+ordinal+".shader"),controlAsset,Path.Combine(output,"Samplerless",ordinal.ToString()),"wm01-samplerless-"+ordinal,ordinal,priv);
-                    samplerless.Add(l);Need(AssetDatabase.DeleteAsset(controlAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    string controlAsset="Assets/Wm01SharedSampler"+ordinal+".shader";
+                    var l=Compile(root,Path.Combine(priv,"shared-"+ordinal+".shader"),controlAsset,Path.Combine(output,"SharedSampler",ordinal.ToString()),"wm01-shared-"+ordinal,ordinal,priv);
+                    shared.Add(l);Need(AssetDatabase.DeleteAsset(controlAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
-                r.samplerlessLanes=samplerless.ToArray();r.phase="complete";rc=0;
+                r.sharedSamplerLanes=shared.ToArray();r.phase="complete";rc=0;
             }
             else {
                 Need(r.imported&&r.propertyCount==27&&r.shaderError&&r.errors>0);

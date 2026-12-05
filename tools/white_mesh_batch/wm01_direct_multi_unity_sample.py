@@ -73,8 +73,9 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     calibration_history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_tagged_binding import history as tagged_history
     tagged_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_samplerless import history as samplerless_history,stage_controls,image_accesses
-    samplerless_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_samplerless import image_accesses
+    from tools.white_mesh_batch.wm01_direct_multi_unity_shared_sampler import history as shared_history,stage_controls
+    shared_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -107,13 +108,13 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     PRIVATE.mkdir(mode=0o700);(PRIVATE/"candidate.shader").write_bytes(raw)
     lanes=prepare(parsed,programs,PRIVATE)
     calibration=stage_calibration(PRIVATE)
-    samplerless=stage_controls(PRIVATE)
-    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,calibration=calibration,samplerless=samplerless)))
+    shared=stage_controls(PRIVATE)
+    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,calibration=calibration,shared_sampler=shared)))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
     (PROJECT/"ProjectSettings").mkdir();(PROJECT/"ProjectSettings/ProjectVersion.txt").write_text("m_EditorVersion: 2021.3.45f2\n")
-    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_compiler_switch_staged=True,multi_unity_semantic_default_staged=True,multi_unity_binding_calibration_staged=True,multi_unity_tagged_binding_staged=True,multi_unity_samplerless_staged=True,multi_unity_repair_noopt_passes=[])
+    out.update(multi_unity_sample_stage_ready=True,multi_unity_sample_run_id=run,multi_unity_sample_original_pairs=7,multi_unity_sample_offline_exact_pairs=7,multi_unity_sample_engine_route_selection_verified=False,multi_unity_sample_isolation_staged=7,multi_unity_detail_staged=True,multi_unity_stage_guard_staged=True,multi_unity_fragment_coordinate_staged=True,multi_unity_compiler_switch_staged=True,multi_unity_semantic_default_staged=True,multi_unity_binding_calibration_staged=True,multi_unity_tagged_binding_staged=True,multi_unity_shared_sampler_staged=True,multi_unity_repair_noopt_passes=[])
 
 def pass_modules(p,entries,decoder,tmp,*,binding_audit=False):
     from scripts.w1_recover_depth_passes import stage_variants
@@ -189,9 +190,9 @@ def verify(a,out):
     from tools.white_mesh_batch.wm01_direct_multi_unity_binding_calibration import history as calibration_history,observe_calibration,source_census
     calibration_history()
     calibration=observe_calibration(a,packet,receipt,q,out)
-    from tools.white_mesh_batch.wm01_direct_multi_unity_samplerless import history as samplerless_history,observe_controls,source_census as samplerless_census
-    samplerless_history()
-    sentinels=observe_controls(a,packet,receipt,q,out)
+    from tools.white_mesh_batch.wm01_direct_multi_unity_shared_sampler import history as shared_history,observe_controls,source_census as shared_census
+    shared_history()
+    shared=observe_controls(a,packet,receipt,q,out)
     from tools.white_mesh_batch.wm01_direct_multi_unity_tagged_binding import history as tagged_history,source_tagged_census
     tagged_history()
     direct.need(q.get("multi_unity_tagged_binding_staged") is True,"multi_unity_sample_stage")
@@ -208,16 +209,18 @@ def verify(a,out):
             cal=calibration["default" if i in (2,6) else "dxc"]
             row["binding_calibration_census"]=source_census(p,entries,packet["modules"][i],actual_modules,cal)
             row["tagged_binding_census"]=source_tagged_census(p,entries,packet["modules"][i],actual_modules,cal)
-            row["samplerless_census"]=samplerless_census(p,entries,packet["modules"][i],actual_modules,cal,sentinels["default" if i in (2,6) else "dxc"])
+            row["shared_sampler_census"]=shared_census(p,entries,packet["modules"][i],actual_modules,cal,shared["default" if i in (2,6) else "dxc"])
             rows.append(row)
         except Exception as e:
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1
             rows.append(dict(module_measurement_failed=True))
     counts={k:sum(x.get(k) is True for x in rows) for k in ("vertex_inputs_exact","vertex_outputs_exact","fragment_inputs_exact","fragment_outputs_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact","interstage_compatible")}
-    extended=[x.get("samplerless_census",{}) for x in rows]
-    out.update(multi_unity_samplerless_measurement_complete=len(extended)==7 and all(x.get("measurement_complete") is True for x in extended),
-        multi_unity_samplerless_comparisons=sum(len(x.get("comparisons",[])) for x in extended),multi_unity_samplerless_exact=sum(y.get("extended_metadata_map_exact") is True for x in extended for y in x.get("comparisons",[])),
-        multi_unity_samplerless_original_named_access_exact=sum(y.get("original_named_access_exact") is True for x in extended for y in x.get("comparisons",[])),multi_unity_samplerless_runtime_verified=False,multi_unity_samplerless_production_authorized=False)
+    extended=[x.get("shared_sampler_census",{}) for x in rows]
+    out.update(multi_unity_shared_sampler_measurement_complete=len(extended)==7 and all(x.get("measurement_complete") is True for x in extended),
+        multi_unity_shared_sampler_comparisons=sum(len(x.get("comparisons",[])) for x in extended),
+        multi_unity_shared_sampler_exact=sum(y.get("extended_metadata_map_exact") is True for x in extended for y in x.get("comparisons",[])),
+        multi_unity_shared_sampler_original_named_edges_exact=sum(y.get("original_named_edges_exact") is True for x in extended for y in x.get("comparisons",[])),
+        multi_unity_shared_sampler_runtime_verified=False,multi_unity_shared_sampler_production_authorized=False)
     tagged=[x.get("tagged_binding_census",{}) for x in rows]
     out.update(multi_unity_tagged_binding_measurement_complete=len(tagged)==7 and all(x.get("measurement_complete") is True for x in tagged),
         multi_unity_tagged_binding_comparisons=sum(len(x.get("comparisons",[])) for x in tagged),
