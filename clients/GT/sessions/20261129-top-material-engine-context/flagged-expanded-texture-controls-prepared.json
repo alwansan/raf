@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_TEXTURE_PAYLOAD_CONTROLS",
+  "active_prior_run": 47484228372,
+  "scope": "Read-only 507 direct texture target audit with exact source typed objects, declared 699028728B stream extents, per-provider full SHA256 + bounded private disk spool and immediate cleanup, classify trace bad/alias/missing, source layout and decode support separately; native full raw chain vs PNG top mip and source-declared DXT5nm semantic parity, array top layers/grid only, no unsupported class/format assumption. Three source-free controls, actual expanded texture audit not yet run; no duplicate original export while active payload gate, no Unity/game/production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
