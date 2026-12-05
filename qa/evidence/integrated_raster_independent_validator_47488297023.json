@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_INTEGRATED_RASTER_VALIDATOR_ACTUAL_RECEIPT_ACCEPTED",
+  "source_run": 47488297023,
+  "source_job": 145574964041,
+  "source_head": "2399902305c0f744a3cef432c969340a10d95e22",
+  "artifact_digest": "sha256:f1e2ff80b09631846d41066d070e54bfa524fe10e1cc385116401c70c54a85bc",
+  "actual_receipt_audit": {
+    "checks": {
+      "completed": true,
+      "device": true,
+      "scope": true,
+      "binding": true,
+      "population": true,
+      "rollback": true,
+      "metric_partition": true,
+      "row_totals": true,
+      "summary_totals": true,
+      "control_slot": true,
+      "color": true
+    },
+    "pass": true,
+    "totals": {
+      "baseline": {
+        "contribution": 1129,
+        "chromatic": 1016,
+        "near_white": 8,
+        "exact_white": 6,
+        "magenta_like": 0
+      },
+      "integrated": {
+        "contribution": 1164,
+        "chromatic": 1018,
+        "near_white": 8,
+        "exact_white": 6,
+        "magenta_like": 0
+      }
+    },
+    "scope": "Aggregate consistency of a private source-derived diagnostic raster. No raw pixel reinspection, original engine route or in-game repair claim."
+  },
+  "tests": {
+    "passed": 21,
+    "total": 21,
+    "cases": [
+      {
+        "name": "actual_positive",
+        "pass": true
+      },
+      {
+        "name": "missing_frame",
+        "pass": true
+      },
+      {
+        "name": "missing_scope",
+        "pass": true
+      },
+      {
+        "name": "false_game_promotion",
+        "pass": true
+      },
+      {
+        "name": "wrong_api",
+        "pass": true
+      },
+      {
+        "name": "mesh_drift",
+        "pass": true
+      },
+      {
+        "name": "missing_material",
+        "pass": true
+      },
+      {
+        "name": "wrong_slot_order",
+        "pass": true
+      },
+      {
+        "name": "missing_view",
+        "pass": true
+      },
+      {
+        "name": "rollback_failed",
+        "pass": true
+      },
+      {
+        "name": "repeat_failed",
+        "pass": true
+      },
+      {
+        "name": "negative_pixels",
+        "pass": true
+      },
+      {
+        "name": "pixel_partition",
+        "pass": true
+      },
+      {
+        "name": "category_partition",
+        "pass": true
+      },
+      {
+        "name": "white_subset",
+        "pass": true
+      },
+      {
+        "name": "white_rate",
+        "pass": true
+      },
+      {
+        "name": "slot0_changed",
+        "pass": true
+      },
+      {
+        "name": "row_summary",
+        "pass": true
+      },
+      {
+        "name": "aggregate_summary",
+        "pass": true
+      },
+      {
+        "name": "full_renderer_summary",
+        "pass": true
+      },
+      {
+        "name": "route_promotion",
+        "pass": true
+      }
+    ]
+  },
+  "method": "Actual final aggregate receipt from pinned job logs, in-memory JS evaluation. 20 mutation controls against actual positive receipt. CLI not separately executed, raw frames and ZIP not opened.",
+  "latest_lab_smoke": {
+    "run": 47491871158,
+    "head": "252217aac38cdd4f9bc74d6de1f4b5add69d8d34",
+    "conclusion": "success",
+    "jobs_success": 7,
+    "scope": "Automatic synthetic x86_64 regression; no native ARM64 test."
+  },
+  "observer": {
+    "run": 47491745170,
+    "job": 145585852684,
+    "head": "8b170f1b0a8080cf939f32e52c20ab457db4eda9",
+    "status_at_check": "in_progress",
+    "build_steps_pass": true,
+    "actual_capture_verified": false
+  },
+  "scope": "Lab only; prior raster measurement, not newly executed emulator or game fix."
+}
