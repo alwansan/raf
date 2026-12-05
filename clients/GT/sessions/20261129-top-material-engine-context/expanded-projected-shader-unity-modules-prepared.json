@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_EXPANDED_PAIRED_AND_PROJECTED_UNITY_ANDROID_VULKAN_MODULES",
+  "prior_actual_runs": [
+    47497802312,
+    47499501767,
+    47503816473
+  ],
+  "scope": "Regenerate all eight authenticated original shader wrappers with 29 passes, 218 exact original paired routes and 52 independently proven CPU Vulkan VERTEXLIGHT_ON projection candidates. Preserve per-pass projected-start partition, verify all 270 branch markers and Android Vulkan combined binaries independently, expected 540 modules and 3150 interface locations (2456 paired, 694 projected). Report actual paired vs projected candidate module states and blocked wrapper scope separately. Do not identify projected fragment as original or claim runtime route, whole-program equivalence, game/device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
