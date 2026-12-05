@@ -88,6 +88,7 @@ grep -Fx "$pkg/com.unity3d.player.UnityPlayerActivity" "$priv/resolve-private.lo
 touch "$priv/launcher-resolved"
 reset_layer
 remote=files/wm01-layer-capture
+teardown_failure=0
 launch(){
   local mode="$1" deadline pid
   phase="launch_$mode"
@@ -122,10 +123,28 @@ PY
     sleep 1
   done
   if adb shell pidof "$pkg" >/dev/null 2>&1;then echo "WM01_LAYER_GUEST_EXIT_PENDING mode=$mode";return 2;fi
+  # The process must really have exited before a second launch is admitted.
+  # Preserve the strict teardown gate, but do not lose an independent layer-on
+  # measurement merely because the layer-OFF process had a fatal shutdown.
+  sleep 2
   adb logcat -b all -d --pid="$pid" -v threadtime -t 20000 >"$priv/$mode-exit.log" 2>&1
-  if grep -Eiq 'Fatal signal|FATAL EXCEPTION' "$priv/$mode-exit.log";then echo "WM01_LAYER_GUEST_FATAL mode=$mode";return 2;fi
-  echo "WM01_LAYER_GUEST_EXIT_OBSERVED mode=$mode"
+  python3 - "$priv/$mode-exit.log" "$mode" <<'PY'
+import json,re,sys
+from pathlib import Path
+s=Path(sys.argv[1]).read_text(errors="replace")
+signals=sorted({int(x) for x in re.findall(r"(?i)fatal signal\s+([0-9]{1,2})\b",s) if 1<=int(x)<=64})
+print("WM01_LAYER_TEARDOWN "+json.dumps(dict(mode=sys.argv[2],process_exit_observed=True,fatal_signal_count=len(re.findall(r"(?i)fatal signal",s)),signal_numbers=signals,java_fatal_count=len(re.findall(r"(?i)fatal exception",s))),sort_keys=True))
+PY
+  if grep -Eiq 'Fatal signal|FATAL EXCEPTION' "$priv/$mode-exit.log";then
+    echo "WM01_LAYER_GUEST_FATAL mode=$mode"
+    teardown_failure=1
+  else
+    echo "WM01_LAYER_GUEST_EXIT_OBSERVED mode=$mode"
+  fi
+  phase="isolate_$mode"
+  if adb shell pidof "$pkg" >/dev/null 2>&1;then return 2;fi
   adb shell run-as "$pkg" rm -rf "$remote"
+  adb shell run-as "$pkg" test ! -e "$remote"
 }
 launch baseline
 phase=layer_install
@@ -144,4 +163,10 @@ adb shell settings put global gpu_debug_layers VK_LAYER_GT_fire34_draw_observer
 echo "WM01_LAYER_CONFIGURATION=PASS byte_readback_exact=true"
 launch observed
 reset_layer
+phase=teardown_gate
+if ((teardown_failure!=0));then
+  echo 'WM01_LAYER_TEARDOWN_GATE=FAIL diagnostic_arms_may_be_available=true'
+  exit 2
+fi
+echo 'WM01_LAYER_TEARDOWN_GATE=PASS'
 phase=complete
