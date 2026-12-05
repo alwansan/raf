@@ -1,0 +1,24 @@
+{
+  "status": "OBSERVED_AUTHORED_TRANSLATED_MARKER_COMPILER_CONTROLS",
+  "actual_run": 47544443941,
+  "actual_job": 145749783694,
+  "actual_head": "4c914dac64da8014d903487d88095d55cd521cba",
+  "job_conclusion": "success",
+  "host_controls_passed": 9,
+  "observed": {
+    "XAPK": false,
+    "authored_masks": 16,
+    "device": false,
+    "native_camera_marker_observed": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_source_acquired": false,
+    "paired_masks": 8,
+    "production": false,
+    "projected_masks": 8,
+    "status": "OBSERVED_AUTHORED_TRANSLATED_MARKER_COMPILER_CONTROLS"
+  },
+  "evidence_source": "Final safe aggregate in successful job log; all 16 authored mask compiles and original interface + marker location checks.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
