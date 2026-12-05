@@ -1,0 +1,30 @@
+name: GT flagged scene admission boundary controls
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-flagged-scene-admission-boundary-controls.yml
+permissions:
+  contents: read
+jobs:
+  static-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            scripts
+            tools/gt_full_b46_native_arrays
+            clients/GT/sessions/20261129-top-material-engine-context/
+      - name: Authenticate authored controls and run source-free fixture tests
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_scene_admission_boundary.py)" = 33ae77d6c0bddd01fda194b81a05d6c7b0e45a74
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-scene-admission-boundary-controls-prepared.json)" = 2e13f21594a6b667fe1a4a52fa711c4a8f44c7a0
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = afb1ee131b14faf02fec59f702cf522651efd31f
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls
