@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "run": 47482350050,
+  "job": 145555988732,
+  "head": "0b293df49c17b518e0a9a994b3c1782d2e7d68f5",
+  "conclusion": "failure",
+  "authored_controls": {
+    "ran": 5,
+    "passed": 4,
+    "failed": 1,
+    "failed_control": "test_restricted",
+    "reason": "stale expected authored #error marker after rename"
+  },
+  "artifact": null,
+  "source_acquired": false,
+  "editor_started": false,
+  "original_shader_programs_tested": false,
+  "evidence": "official job steps and authored unit-test logs"
+}
