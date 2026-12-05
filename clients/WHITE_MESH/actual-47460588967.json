@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "run": 47460588967,
+  "job": 145484889940,
+  "head": "e768a0685f1536b853c8c68681951e87fe8f4716",
+  "conclusion": "success",
+  "authored_controls": 12,
+  "artifact": {
+    "id": 15905614980,
+    "bytes": 2525,
+    "digest": "sha256:b233694210805a7280cb2eabf1289e592fe399fd2d03c0254feb3f7ae6fdc392"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP unopened",
+  "build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 12655386,
+      "apk_sha256": "3651ca9e18ea19380291485b5566990c32bcf3a6ecc42910b30ad9ab58e02c45",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "complete",
+      "probe_mode": "bundle",
+      "run_id": "47460588967-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "gradle_failure_repository_families": [],
+    "gradle_other_repository_seen": false,
+    "gradle_request_failure_signals": [],
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47460588967-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "vertex_default_csharp_errors": [],
+    "vertex_default_shader_error_seen": false,
+    "wrapper_guard_exact": true
+  },
+  "observation": {
+    "XAPK": false,
+    "a": {
+      "coverage_exact": true,
+      "finite": true,
+      "guard_exact": true,
+      "observed": [
+        1,
+        0.25,
+        0.75
+      ],
+      "uniform": true
+    },
+    "a2": {
+      "coverage_exact": true,
+      "finite": true,
+      "guard_exact": true,
+      "observed": [
+        1,
+        0.25,
+        0.75
+      ],
+      "uniform": true
+    },
+    "aba_repeat_exact": true,
+    "authored_default_admitted": true,
+    "authored_payload_only": true,
+    "b": {
+      "coverage_exact": true,
+      "finite": true,
+      "guard_exact": true,
+      "observed": [
+        1,
+        0.375,
+        -0.625
+      ],
+      "uniform": true
+    },
+    "backend": "Vulkan",
+    "clear_exact": true,
+    "device_family": "lavapipe",
+    "explicit_uv1_control_exact": true,
+    "failure_category": null,
+    "game_runtime": false,
+    "guest_api": 30,
+    "layout_exact": true,
+    "measurement_complete": true,
+    "original_vertex_fetch_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "production_repair_authorized": false,
+    "run_id": "47460588967-1"
+  }
+}
