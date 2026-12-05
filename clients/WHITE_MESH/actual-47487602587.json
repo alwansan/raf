@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "run": 47487602587,
+  "job": 145572751805,
+  "head": "7191d8288583b90d7bff25bc27bac2f02a6adde0",
+  "conclusion": "failure",
+  "authored_controls": 9,
+  "artifact": {
+    "id": 15919600317,
+    "bytes": 530,
+    "digest": "sha256:2632bee6f53fb89f7332b0dfbd94fba4c093a7ac623420b56a065783eaad8b81"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP unopened",
+  "player_preflight": {
+    "XAPK": false,
+    "apk_present": false,
+    "build_receipt_present": false,
+    "categories": [
+      "batch_abort",
+      "scripts_have_compiler_errors"
+    ],
+    "child_exit": 1,
+    "compiler_error_codes": [
+      "CS0136"
+    ],
+    "compiler_errors": [
+      {
+        "code": "CS0136",
+        "column": 28,
+        "file": "Wm01AndroidNativeRuntime.cs",
+        "line": 104
+      }
+    ],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": false,
+    "original_assets_loaded": false,
+    "run_id": "47487602587-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "source_acquired": false,
+  "actual_raster_tested": false
+}
