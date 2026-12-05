@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_DEFAULT_EXPRESSION_CONSUMER_SHAPE",
+  "prior_original_run": 47548249229,
+  "prior_authored_run": 47551279502,
+  "prior_authored_controls_passed": 24,
+  "run": 47552145928,
+  "head": "8a9747f182b68624bf42af9a6f8f8da221f880d7",
+  "job": 145774038417,
+  "observed_status": "in_progress",
+  "actual_observed": false,
+  "adapter_commit": "c2a13b00beafff34a080fb066f0b06e375021c82",
+  "adapter_blob": "5fd2d466c40a86b7ce2d0c706430196cbfaf3951",
+  "shape_tool_blob": "787bc310e0690d09d7ca8b126dc555ba272dbd0f",
+  "new_python_controls": 12,
+  "scope": "Fresh authenticated full original export and editor CS0246 replay; reproduce exact prior aggregate using old owner/method gate; refine exact current token sites with pinned independently tested Roslyn classifier; 26 immediate and outer shape categories; pre/post source and managed pins; publish aggregate only after scrub. No exact cross-run site identity, no inferred type, destination, semantic binding or IL mapping.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
