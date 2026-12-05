@@ -1,0 +1,208 @@
+{
+  "status": "OBSERVED_ORIGINAL_TRANSLATED_PASS0_MARKER_COMPILER_ABI",
+  "actual_run": 47545236162,
+  "actual_job": 145752297635,
+  "actual_head": "63910251661ef3d7ed0d6d201df53af8a699ea84",
+  "artifact_id": 15942593859,
+  "job_conclusion": "success",
+  "host_controls_passed": 49,
+  "evidence_source": "Final safe aggregate in successful job log; artifact ID observed, ZIP not separately downloaded.",
+  "observed": {
+    "XAPK": false,
+    "all_16_marker_interfaces_exact": true,
+    "device": false,
+    "exact_program_population_candidates": 1,
+    "native_camera_marker_observed": false,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "paired_exact": 8,
+    "phase": "complete",
+    "production": false,
+    "program_states": {
+      "roundtrip_vulkan11_valid": 58
+    },
+    "projected_candidate_exact": 8,
+    "route_counts": {
+      "exact_original_interface_plus_marker": 16
+    },
+    "route_reports": [
+      {
+        "fragment_original_locations": 5,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 1,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 7
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 3,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 5,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 7
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 7,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 5,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 9,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 7
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 11,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 13,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 7
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 15,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 17,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 19,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 9
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 21,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 8,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 23,
+        "original_interface_exact": true,
+        "partition": "paired",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 9
+      },
+      {
+        "fragment_original_locations": 6,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 25,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 27,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 9
+      },
+      {
+        "fragment_original_locations": 7,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 29,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 8
+      },
+      {
+        "fragment_original_locations": 8,
+        "marker_extension_exact": true,
+        "marker_location": 0,
+        "mask": 31,
+        "original_interface_exact": true,
+        "partition": "projected_candidate",
+        "state": "exact_original_interface_plus_marker",
+        "vertex_original_locations": 9
+      }
+    ],
+    "source_materials": 1556,
+    "source_materials_selected": 3,
+    "source_owners": 82,
+    "source_scene_owners_selected": 2,
+    "source_shader_weight": 5883,
+    "source_slot_counts": {
+      "null_or_unresolved_slots": 38,
+      "renderer_slots": 190435
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_TRANSLATED_PASS0_MARKER_COMPILER_ABI",
+    "weight_partition_candidates": 1
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
