@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_SHADER_SOURCE_EXPORT_CONTROLS",
+  "active_prior_run": 47485128417,
+  "scope": "Read-only 11 typed original shader targets of 203 expanded material cohort; recompute exact source Material Shader PPtrs and material/17268 source renderer slot weights; source topology/property/stage DXBC census, partial linked and strict paired inventory with bounded code memory, same-instance asset or canonical builtin trace, actual ShaderLab name/importer/topology/property/default/dummy structure categories. Three new source-free controls, actual census not yet run; no original shader equivalence, translation, actual runtime route or guessed substitution. No duplicate expanded export while prior texture run active.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

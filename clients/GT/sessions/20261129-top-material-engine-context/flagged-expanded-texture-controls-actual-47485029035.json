@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE_EXPANDED_TEXTURE_STATIC_CONTROLS",
+  "actual_run": 47485029035,
+  "actual_job": 145564579333,
+  "actual_head": "e3aaba5ad297e504a6c42a4f3fe7149b471d9e2b",
+  "controls_passed": 3,
+  "original_source_acquired": false,
+  "actual_texture_payload_parity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
