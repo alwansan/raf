@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_ACTUAL_PARTIAL_EXPANDED_LINKS_AND_REMAINING_METADATA_FAILURE_AUDIT",
+  "lab_base": "d5b5e023ca3441d0d101aee1df34561e7559a24d",
+  "gt": {
+    "run": 47482434937,
+    "job": 145556260496,
+    "head": "4c0d274b8b02ad4e1abfbd31be023dd071a9460a",
+    "conclusion": "success",
+    "controls": 157,
+    "artifact": {
+      "id": 15916424277,
+      "bytes": 6292,
+      "digest": "sha256:f7e6506f7d765e187c3b92114dc76ef1f6296893f61ffcc2ddfd3fc9863c5426",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "input": {
+      "bytes": 3716750868,
+      "owners": 13,
+      "providers": 8,
+      "declared_extents": 760,
+      "declared_extent_bytes": 712746004,
+      "all_provider_files_size_sha256_verified": true,
+      "free_bytes": 83409084416,
+      "required_free_bytes": 7710100592,
+      "cap_bytes": 4294967296
+    },
+    "source_edges": 34358,
+    "exact_native_links": 34354,
+    "unproved_trace_links": 4,
+    "material_exact": 17264,
+    "material_unproved": 4,
+    "mesh_exact": 17090,
+    "source_targets": 839,
+    "targets_with_exact_links": 837,
+    "requested_trace_keys": 34888,
+    "mapped_trace_keys": 34886,
+    "trace_bad": 2,
+    "trace_aliases": 0,
+    "prior_selected_graph_exact": 630,
+    "direct_dependency_trace_counts": {
+      "trace_present": 515,
+      "unproved": 3
+    },
+    "source_shader_owner_absent_manifest": 1,
+    "all_expanded_links_exact": false,
+    "new_mesh_geometry_verified": false,
+    "new_material_saved_values_verified": false,
+    "original_full_scene_dependency_closure_verified": false,
+    "original_scene_import_verified": false,
+    "source_unchanged": true,
+    "independent_gate": {
+      "passed": 7,
+      "total": 8,
+      "pass": false,
+      "failed": [
+        "all_links_and_prior_graph"
+      ]
+    },
+    "limits": "Four edges from MeshRenderer material slots have unproved trace, two targets not reached; do not infer exact failure reason or object identity from aggregate alone. No full static closure or Unity import."
+  },
+  "gt_payload_controls": {
+    "run": 47483391094,
+    "job": 145559312897,
+    "head": "cdaeecf33171f02cacb6a560ad559dd85be791f5",
+    "conclusion": "success",
+    "source_free_tests": 4,
+    "artifact": null,
+    "actual_payload_result": false
+  },
+  "wm": {
+    "run": 47483150529,
+    "job": 145558553206,
+    "head": "727fb420883c2c59996f4e83306492a0b38ed5c5",
+    "conclusion": "failure",
+    "controls": 5,
+    "artifact": {
+      "id": 15916629356,
+      "bytes": 4044,
+      "digest": "sha256:befad4a66625e2ea3beff1bfbb63b625ff53df4b3f741206531ccbbf749e5a48",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "offline_pairs": 356,
+    "offline_stage_count": 712,
+    "parameter_blobs": 196,
+    "distinct_translated_program_pairs_reported": 346,
+    "editor_build_step_success": true,
+    "reported_rows": 1,
+    "first_source_pass": 1,
+    "first_row_bundle_built": true,
+    "first_row_compiler_errors": 0,
+    "first_row_serialized_keys_exact": 156,
+    "first_row_vertex_incoming": 640,
+    "first_row_vertex_kept": 156,
+    "first_row_vertex_removed_extras": 484,
+    "first_row_vertex_removed_original": 0,
+    "first_row_module_census_not_completed": true,
+    "calibration_controls_complete": true,
+    "status": "INCONCLUSIVE",
+    "failure_reason": "multi_keyword_domain_contract",
+    "independent_gate": {
+      "passed": 2,
+      "total": 10,
+      "pass": false,
+      "passed_checks": [
+        "calibration",
+        "scope"
+      ]
+    },
+    "correction": {
+      "head": "c84147beae238442ac8b3ad52135307a363bb917",
+      "run": 47484030016,
+      "job": 145561402269,
+      "status_at_check": "in_progress",
+      "source_review": "New tables_by_key takes expected_count 80/120/156, verifies expected_count <= metadata rows <= 6*expected_count and exact key count, publishes editor-lane and row metadata counts. Previous helper's precise failing condition not proven by previous aggregate."
+    },
+    "limits": "One serialized row measured; no complete 356-pair module/graph evidence. No proof of compile failure in other lanes; do not infer all bundles built from successful editor step."
+  },
+  "lab_smoke": {
+    "run": 47483395150,
+    "head": "d5b5e023ca3441d0d101aee1df34561e7559a24d",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "lane": "gles",
+        "job": 145559325793,
+        "artifact": 15917302551,
+        "digest": "sha256:727b6b2254f86eeb7fb5c83f0f5973329fe55bc79ffef910c20d5c64c1a96860",
+        "log_api_match": true,
+        "signal": "baseline/tap frame captures",
+        "conclusion": "success"
+      },
+      {
+        "lane": "vulkan",
+        "job": 145559325809,
+        "artifact": 15917063577,
+        "digest": "sha256:ed8e11e49007cf0f4899831c5c981fbffc126d37a68dde06bea1de7bf34532aa",
+        "log_api_match": true,
+        "signal": "32 transfer pixels",
+        "conclusion": "success"
+      },
+      {
+        "lane": "arm64-translation",
+        "job": 145559325603,
+        "artifact": 15917098380,
+        "digest": "sha256:fc218a063bf2708fff569059760c5b92bdfc018482c933ec3951abc0188cd68e",
+        "log_api_match": true,
+        "signal": "JNI 17,18",
+        "conclusion": "success"
+      },
+      {
+        "lane": "arm64-vulkan",
+        "job": 145559325754,
+        "artifact": 15917197984,
+        "digest": "sha256:317e01b5fb0583cef02070b273976f9439f447f1f003df96904b360b429d6f3b",
+        "log_api_match": true,
+        "signal": "32 transfer pixels",
+        "conclusion": "success"
+      },
+      {
+        "lane": "arm64-split",
+        "job": 145559325792,
+        "artifact": 15917451728,
+        "digest": "sha256:453260da886f3af7bae9d0fa328bd0e493aa34adbd2ea0e1d8525f25dc610e67",
+        "log_api_match": true,
+        "signal": "split JNI and four negative controls",
+        "conclusion": "success"
+      },
+      {
+        "lane": "arm64-shader",
+        "job": 145559325807,
+        "artifact": 15917820016,
+        "digest": "sha256:58990f50239dd8f9b427003b28c19e462d69f0beda8bb4f5b4bb1981537960f2",
+        "log_api_match": true,
+        "signal": "32 shader pixels and 16 no-draw pixels",
+        "conclusion": "success"
+      },
+      {
+        "lane": "video",
+        "job": 145559325799,
+        "artifact": 15916783873,
+        "digest": "sha256:7860cc316f25c401452e6c421aec6b6638a4e457242076d48018b1138be8cd86",
+        "log_api_match": true,
+        "signal": "20 samples 9.96s",
+        "conclusion": "success"
+      }
+    ],
+    "passed": 7,
+    "total": 7,
+    "native_arm64": false,
+    "synthetic_only": true,
+    "zip_inspected": false,
+    "limits": "Actual emulator smoke after previous code commit. x86_64 plus translated ARM64 fixtures; no original RAFT render, no physical device."
+  },
+  "validator": {
+    "path": "qa/audit_expanded_scene_and_remaining_routers.mjs",
+    "ref": "d5b5e023ca3441d0d101aee1df34561e7559a24d",
+    "synthetic_selftest_passed": 23,
+    "total": 23,
+    "actual_receipts_tested": 2,
+    "actual_admission_passed": 0,
+    "method": "Executed stored authored validator functions against actual safe aggregate JSON in JS; CLI wrapper not executed. Cross-checked all nine artifact upload digests with API metadata."
+  },
+  "next": [
+    "GT isolate two bad traces and four material slot edges, audit 636 mesh and 203 material payload parity separately.",
+    "WM await exact metadata-census rerun; verify all per-key graphs and stage compatibility before promotion."
+  ],
+  "scope": "Only lab branch evidence/doc update. No duplicate dispatch, original asset payload, physical ARM64, game or XAPK."
+}
