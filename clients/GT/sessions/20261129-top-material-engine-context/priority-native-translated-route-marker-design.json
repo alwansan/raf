@@ -1,0 +1,55 @@
+{
+  "status": "DESIGNED_NOT_IMPLEMENTED_PRIORITY_NATIVE_TRANSLATED_ROUTE_MARKER",
+  "scope": "Private source-derived Pass0 diagnostic only; three exact native mesh/material witnesses; same two-receiver camera configuration as actual 47538663309. Do not claim original runtime route or missing fragment identity.",
+  "prerequisites": {
+    "compiler_actual": 47516486589,
+    "dual_instancing_actual": 47538663309,
+    "ambient_literal_actual": 47540586691,
+    "source_shader_renderer_weight": 5883,
+    "original_programs": 58,
+    "stage_rows": 74,
+    "paired_masks": [
+      1,
+      3,
+      5,
+      7,
+      17,
+      19,
+      21,
+      23
+    ],
+    "projected_masks": [
+      9,
+      11,
+      13,
+      15,
+      25,
+      27,
+      29,
+      31
+    ]
+  },
+  "implementation": {
+    "generator": "tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py: run/engine_block/wrapper",
+    "unity": "tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs: DualInstancing",
+    "prior_compiler_marker": "Unused preprocessing function is not executable route evidence.",
+    "diagnostic_arm": "Regenerate authenticated translated branch bodies; add distinct hidden diagnostic shader. Use two independent constants inside selected translated vertex and fragment entrypoints, transport the vertex marker through an explicitly noncolliding flat varying and read fragment marker separately. Keep existing interface location/type map and translated expressions; compiler-check original locations plus only the authored extra varying. Prefer separate marker output attachment if supported with confirmed identical camera setup; otherwise a separate instrumented color-marker draw with unmodified RGB baseline, and label it as instrumented-only. No marker by a separate authored shader alone. If no safe transport exists, fail closed; do not claim implementation.",
+    "calibration": "All 16 explicit masks, exact decoded vertex/fragment route, no fallback/clear-only, paired/projected separate, positive geometry in both receivers; then automatic A/B/A with no forced public engine keywords. Measure independent coverage, repeat and restoration; compare unmodified native arm separately, preserve material/geometry/source hashes. Reject mismatched stage masks, invalid/ambiguous marker pixels, unknown route, changed original ABI, no visible receiver, failed restoration. The prior 3/19/3 is a canary observation not a required actual native route.",
+    "ambient_followup": "After measuring native route, bind SH coefficients only if a measured original stage actually declares and statically references them; compare source-derived RenderSettings/typed provider identity with actual GPU values, not guessed global values."
+  },
+  "controls_proposed": [
+    "all 16 route identities exact and partition retained",
+    "marker collision and existing varying location drift rejected",
+    "stage mismatch and unknown route rejected",
+    "nonfinite, clear-only, one receiver or fallback rejected",
+    "A/B/A repeat and restore plus unmodified material/source identity gates"
+  ],
+  "actual_observed": false,
+  "implementation_written": false,
+  "workflow_dispatched": false,
+  "original_fragment_identity_proven": false,
+  "original_runtime_keyword_route_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
