@@ -1,4 +1,4 @@
-name: GT priority native dual instancing coverage and independent route canary
+name: GT priority native translated shader executable route marker camera diagnostic
 on:
   push:
     branches: [feature/android-native-port]
@@ -214,9 +214,14 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_explicit_draw_gate.py)" = 287e92e3bfe589ed44e54df236068cf7d4c93e89
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = 3984c124ed2a9639b5226fdc2b085edbdb2cc54b
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_translated_marker_camera.py)" = 9fa76dfd992d343bbfb41b35f1170056759f4a9b
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_translated_route_marker.py)" = f2c4fdf446352df628b49d5e794b4e25cdf95d92
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_original_translated_route_marker_audit.py)" = 72984a9cb18d202be3e6e62eea7d8c7cf99d715a
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_ambient_input_audit.py)" = aa16ec053bbc435c3590ffab8e93f514e1261496
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-translated-route-marker-audit-actual-47545236162.json)" = 28210671896e836f60238fedd6cb6e71041f0666
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = 821fe84de642b7c02c026dc85a80c00223918285
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs)" = 09f9d80317136ae9921090725e11091670fd28ef
-          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 7eda1855e730a0e0a96302b596c0995c428f8155
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 1a0896bbc637424b8eb3cf6642a87ce8c8f16cec
           test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader)" = a1e09efef160ca1652639262f1edda2ca1f25ee4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-coverage-actual-47536693991.json)" = 016e4d1db229b122118f51e5cae0297d14142efa
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
@@ -286,7 +291,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-actual-scene-admission-boundary-prepared.json)" = b3088eb1c851f4c630b700e511c52047aa98fa4c
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_scene_admission_boundary.py)" = 33ae77d6c0bddd01fda194b81a05d6c7b0e45a74
           python3 -m py_compile tools/gt_full_b46_native_arrays/flagged_missing_scene_expanded_rejoin.py tools/gt_full_b46_native_arrays/flagged_expanded_scene_link_audit.py
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls tools.gt_full_b46_native_arrays.flagged_scene_dependency_target_census.Controls tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin.Controls tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_builtin_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_shader_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_material_pointer_repair.Controls tools.gt_full_b46_native_arrays.joint_priority_shader_native_material_gate.Controls tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join.Controls tools.gt_full_b46_native_arrays.priority_native_explicit_draw_gate.Controls tools.gt_full_b46_native_arrays.priority_native_renderer_context_gate.Controls tools.gt_full_b46_native_arrays.priority_native_engine_camera_gate.Controls tools.gt_full_b46_native_arrays.direct_array_projected_unity_audit.Controls
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls tools.gt_full_b46_native_arrays.flagged_scene_dependency_target_census.Controls tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin.Controls tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_builtin_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_shader_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_material_pointer_repair.Controls tools.gt_full_b46_native_arrays.joint_priority_shader_native_material_gate.Controls tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join.Controls tools.gt_full_b46_native_arrays.priority_native_explicit_draw_gate.Controls tools.gt_full_b46_native_arrays.priority_native_renderer_context_gate.Controls tools.gt_full_b46_native_arrays.priority_native_translated_marker_camera.Controls tools.gt_full_b46_native_arrays.priority_native_engine_camera_gate.Controls tools.gt_full_b46_native_arrays.direct_array_projected_unity_audit.Controls
       - name: Install bounded CPU shader translation toolchain
         run: |
           set -euo pipefail
