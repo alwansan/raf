@@ -1,0 +1,134 @@
+name: WHITE MESH authored Android Vulkan vertex default A B A
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-vertex-default.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-white-mesh-vertex-default-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  player:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 65
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      GT_PLAYER_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+      GT_PLAYER_GRAPHICS_API: Vulkan
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+            tools/gt_top_engine_mip_import
+      - name: Verify authored vertex-default host oracle
+        run: |
+          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_default -v
+          bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
+      - name: Stage only authored player and readback kernel
+        run: |
+          set -euo pipefail
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01AndroidNativeRuntime.cs tools/white_mesh_batch/Wm01AuthoredMeshCalibration.cs tools/white_mesh_batch/Wm01AuthoredGpuMesh.cs tools/white_mesh_batch/Wm01AuthoredMeshDraw.cs tools/white_mesh_batch/Wm01OriginalAssetRaster.cs tools/white_mesh_batch/Wm01AndroidMeshReadback.cs tools/white_mesh_batch/Wm01AndroidMeshGpuReadback.cs tools/white_mesh_batch/Wm01AndroidMeshRuntime.cs tools/white_mesh_batch/Wm01AuthoredStrictGpuHelper.cs tools/white_mesh_batch/Wm01AuthoredOriginalHelper.cs wm01-runtime-project/Assets/
+          cp tools/white_mesh_batch/Wm01VertexDefault.cs wm01-runtime-project/Assets/
+          python3 -B -m tools.white_mesh_batch.wm01_vertex_default patch wm01-runtime-project/Assets/Wm01AndroidNativeRuntime.cs
+          cp tools/white_mesh_batch/Wm01VertexDefault.shader wm01-runtime-project/Assets/Resources/
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
+          cp tools/white_mesh_batch/Wm01AuthoredMeshDraw.shader tools/white_mesh_batch/Wm01AuthoredRasterSurrogate.shader wm01-runtime-project/Assets/Resources/
+          cp tools/gt_top_engine_mip_import/MipRead.compute wm01-runtime-project/Assets/Resources/Wm01ReadMip.compute
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          assert len(list(Path("wm01-runtime-project/Assets").rglob("*.*")))==16
+          PY
+      - name: Validate Android editor image and prepare private log wrapper before source acquisition
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/rank2-bundle-image-pull.log" 2>&1
+          pinned="$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')"
+          test "$pinned" = "$base"
+          echo "GT_ANDROID_EDITOR_RESOLVED_IMAGE=$pinned"
+          mkdir "$RUNNER_TEMP/wm01-player-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-player-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/wm01-player-docker/Dockerfile" <<EOF
+          FROM $pinned
+          USER root
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "\$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:\$PATH
+          EOF
+          timeout 180s docker build --pull=false --tag raft-wm01-android-player:local "$RUNNER_TEMP/wm01-player-docker" > "$RUNNER_TEMP/rank2-bundle-image-build.log" 2>&1
+          docker run --rm --network none --entrypoint /bin/bash raft-wm01-android-player:local -c '
+            set -euo pipefail
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            test -d /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer
+          '
+          echo GT_ANDROID_EDITOR_PRIVATE_WRAPPER_READY=true
+      - name: Build private authored Android x86_64 Unity player
+        id: player
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-player:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.GT_PLAYER_RUN_ID }} -wm01GraphicsApi ${{ env.GT_PLAYER_GRAPHICS_API }} -wm01ProbeMode bundle
+      - name: Verify actual player build and ABI boundary
+        if: always() && (steps.player.outcome == 'success' || steps.player.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API" --probe-mode bundle
+          test '${{ steps.player.outcome }}' = success
+          docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
+      - name: Measure authored vertex default on ready Vulkan app
+        run: |
+          set -euo pipefail
+          p=wm01-runtime-private/guest
+          python3 -B -m tools.white_mesh_batch.wm01_vertex_default stage "$p" "$GT_PLAYER_RUN_ID"
+          bash tools/white_mesh_batch/wm01_actual_runtime_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk "$p" "$GT_PLAYER_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json control
+          python3 -B -m tools.white_mesh_batch.wm01_vertex_default verify "$p" "$GT_PLAYER_RUN_ID"
+      - name: Publish only aggregate authored build and boot receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-authored-vertex-default-safe
+          path: |
+            wm01-runtime-private/guest/vertex-default-safe.json
+            wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-project/ProbeResults/build-safe.json
+            wm01-runtime-private/*/boot-safe.json
+            wm01-runtime-private/*/boot-diagnostic-safe.json
+            wm01-runtime-private/*/boot-observed-safe.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Remove private player and diagnostics
+        if: always()
+        run: |
+          sudo rm -rf wm01-runtime-project wm01-runtime-private "$RUNNER_TEMP/wm01-player-docker"
+          docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
