@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_AUTHORED_DESCRIPTOR_TAG_AND_QUEUE_AUDIT",
+  "source": {
+    "run": 47448617704,
+    "job": 145444365295,
+    "head": "d2f80100e967cf4c1fcd7670a7b163706d8d7489",
+    "receipt_path": "clients/WHITE_MESH/actual-47448617704.json",
+    "receipt_blob": "d9825addd41a152be43b458624443e02103cacdf",
+    "artifact": {
+      "id": 15900917438,
+      "digest": "sha256:b04745027c974de7ac5c8e73509f53c245a9562d3e085af85b06a257c7b1f098",
+      "size": 1128
+    },
+    "authored_controls": 148,
+    "workflow_blob": "c9571faf79e5b7ee82c1abca5371300ab0be2a8f",
+    "next_tagged_census_blob": "580d5b80d5c0f85d046f504c7d0504d7db7a029e"
+  },
+  "observed": {
+    "authored_cases": 4,
+    "rows": 36,
+    "image_sampler_index_words": 72,
+    "tag_hex": "0x08000000",
+    "set": 0,
+    "observed_binding_min": 0,
+    "observed_binding_max": 5,
+    "by_mode": {
+      "default": {
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      },
+      "dxc": {
+        "image_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "image_distinct_bindings": 3,
+        "image_distinct_indices": 3,
+        "image_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ],
+        "sampler_binding_projections": [
+          "low8",
+          "low16",
+          "low24"
+        ],
+        "sampler_distinct_bindings": 3,
+        "sampler_distinct_indices": 3,
+        "sampler_set_bit_projections": [
+          "bits8_8",
+          "bits16_8"
+        ]
+      }
+    },
+    "projection_ambiguity": "low8/16/24 all match; full observed tag known only for these fixtures"
+  },
+  "gt": {
+    "cancelled_receipt_blob": "6fe764089000a33ee02b5eed2f5096d34da3fbc5",
+    "cancelled": {
+      "status": "CANCELLED_BEFORE_JOB",
+      "actual_run": 47447531303,
+      "actual_head": "a4c04cecd00b5cacf7860b2a62af2c0e3313177f",
+      "conclusion": "cancelled",
+      "job_count": 0,
+      "created_at": "2026-12-04T23:32:16Z",
+      "updated_at": "2026-12-04T23:41:08Z",
+      "actual_observed": false,
+      "likely_cause": "Shared workflow concurrency group with one pending slot; later null-mesh workflow entered while active Unity draw held the group. Exact cancellation actor not established.",
+      "repair": "Isolate the read-only renderer-context workflow in its own concurrency group; no duplicate null-mesh trigger, no cancellation of ongoing Unity draw, same pinned source and no production or license use.",
+      "production": false,
+      "device": false,
+      "XAPK": false
+    },
+    "verified_cancelled_run": {
+      "id": 47447531303,
+      "query_commit": "a4c04cecd00b5cacf7860b2a62af2c0e3313177f",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head_field_not_returned": true
+    },
+    "concurrency": {
+      "path": ".github/workflows/raft-gt-flagged-renderer-context.yml",
+      "old_blob": "0cc84ffd09cb1ad30664041b27dbd2673de6d42f",
+      "new_blob": "cac589f44c53530b02b97ffc9ab1427f832b5382",
+      "old_group": "concurrency:\n  group: gt-original-zip2-real-export-${{ github.ref }}\n  cancel-in-progress: false\n",
+      "new_group": "concurrency:\n  # Source-only private census: no Unity license or shared export workspace.\n  group: gt-original-flagged-renderer-context-${{ github.ref }}\n  cancel-in-progress: false\n",
+      "only_concurrency_changed": true
+    },
+    "run_status": [
+      {
+        "run": 47446004571,
+        "jobs": [
+          {
+            "job": 145435505615,
+            "status": "in_progress",
+            "conclusion": null,
+            "active": "Draw remaining 114 authenticated original geometry and material cases"
+          }
+        ]
+      },
+      {
+        "run": 47448698046,
+        "jobs": []
+      }
+    ]
+  },
+  "interpretation": "Exact full tagged metadata index 0x08000000+binding for 36 authored texture/sampler rows (72 index words), 12 texture observations per variant across4 lanes repeated for3 tables. Reordering discriminates property identity from declaration order. All set zero, observed bindings0..5 only; tag decoder extends allowed lower byte to255 as hypothesis, not verified for 6..255 or nonzero sets/other flags. Low8/16/24 and set byte projections ambiguous. Require fresh authored calibration and complete original descriptor population/types/edges, named sharing groups and separately instruction multiplicity. Original payload not acquired. GT renderer context cancelled before job; shared concurrency group explains plausible pending replacement, actual cancellation actor unverified. Existing Unity draw left untouched.",
+  "authored_controls": {
+    "tag_decode": {
+      "cases": 6144,
+      "matched": 6144
+    },
+    "group_partition": {
+      "same": true,
+      "different": true,
+      "duplicate": true
+    },
+    "scope": "Synthetic integer and graph models only; no new actual Unity or GPU run"
+  },
+  "audit_correction": "Initial query check expected head_sha in commit-scoped workflow listing; connector omits it, so verified cancelled status in commit-filtered listing and zero jobs; did not claim independent response head field.",
+  "checks": {
+    "job_success": true,
+    "checkout": true,
+    "digest": true,
+    "controls": true,
+    "stage": true,
+    "verify": true,
+    "source_free": true,
+    "lane_identity": true,
+    "lane_success": true,
+    "coverage": true,
+    "tag_exact": true,
+    "mode_projections": true,
+    "lane_projections": true,
+    "slot_census": true,
+    "reorder": true,
+    "scope": true,
+    "next_tag_gate": true,
+    "cancelled_no_jobs": true,
+    "cancelled_commit_scoped_query": true,
+    "concurrency_repair": true,
+    "authored_decode": true,
+    "authored_groups": true
+  },
+  "checks_passed": 22,
+  "checks_total": 22,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
