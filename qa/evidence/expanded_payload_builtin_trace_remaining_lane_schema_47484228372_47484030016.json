@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_EXPANDED_GEOMETRY_MATERIAL_AND_BUILTIN_TRACE_AUDIT",
+  "lab_base": "8c2dc3c3af2a0338012b5b5838597557c2aa2c2a",
+  "gt": {
+    "run": 47484228372,
+    "job": 145562026635,
+    "head": "c0a7fa9bb5f984bce4b65d6ea33da416e780f261",
+    "conclusion": "success",
+    "source_free_controls": 163,
+    "artifact": {
+      "id": 15918600053,
+      "bytes": 7300,
+      "digest": "sha256:e0e6412cc5bb7a18763866321be846ea98696a06a69ba274fcdcdf5692181b20",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "reproduced_native_links": {
+      "exact": 34354,
+      "unproved": 4,
+      "targets_exact": 837,
+      "prior_graph_exact": 630
+    },
+    "mesh": {
+      "requested": 636,
+      "source_geometry_rows": 636,
+      "export_geometry_rows": 636,
+      "geometry_exact": 636,
+      "source_and_export_vertex_bytes": 24841700,
+      "source_and_export_index_bytes": 3408954,
+      "field_drift_counts": {},
+      "all_geometry_exact": true
+    },
+    "material": {
+      "requested": 203,
+      "typed_documents": 201,
+      "trace_unproved": 2,
+      "all_numeric_exact": 201,
+      "all_texenv_exact": 201,
+      "saved_keyword_partitions_exact": 201,
+      "exact_color_rows": 498,
+      "exact_float_rows": 3422,
+      "exact_int_rows": 0,
+      "source_and_export_valid_keyword_occurrences": 358,
+      "source_and_export_invalid_keyword_occurrences": 92,
+      "source_and_export_texenv_rows": 1428,
+      "nonnull_exact": 602,
+      "null_exact": 826,
+      "unique_texture_targets_linked_exact": 507,
+      "shader_pointer_exact": 53,
+      "shader_trace_unproved": 148,
+      "all_saved_values_and_texture_links_exact": false,
+      "all_shader_pointers_exact": false
+    },
+    "unresolved": {
+      "unproved_trace_count": 5,
+      "material_target_type_not_asset": 2,
+      "shader_target_type_not_asset": 3,
+      "impacted_renderer_links": 4,
+      "actual_builtin_pointers": 4,
+      "distinct_actual_nonnull_targets_excluding_builtin": 0,
+      "source_identity_repaired": false
+    },
+    "limits": "Four affected material references resolve to recognized builtin GUIDs in the native export; this classification does not prove equivalence to source materials or justify accepting builtin substitution. Five bad trace rows are distinct source identities, not 148 distinct shader failures. Texture link equality is not payload parity. Saved keyword partitions are native serialized values, not Unity live keyword repair. No Unity import or runtime draw proof.",
+    "texture_payload_parity_verified": false,
+    "unity_import_verified": false,
+    "engine_route_verified": false,
+    "full_closure_verified": false,
+    "source_unchanged": true
+  },
+  "wm": {
+    "run": 47484030016,
+    "job": 145561402269,
+    "head": "c84147beae238442ac8b3ad52135307a363bb917",
+    "conclusion": "failure",
+    "source_free_controls": 6,
+    "artifact": {
+      "id": 15917647591,
+      "bytes": 4131,
+      "digest": "sha256:1d3dbd52464d14684fe83481a1ced2786d150deac38e2349480256ac911123b3",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "offline_pairs": 356,
+    "offline_stages": 712,
+    "all_editor_lanes_built": 8,
+    "compiler_errors": 0,
+    "source_lanes_built": 3,
+    "authored_lane_builds": 3,
+    "calibration_lane_builds": 2,
+    "lane_requested_counts": [
+      156,
+      80,
+      120,
+      156,
+      80,
+      120,
+      1,
+      1
+    ],
+    "published_source_rows": 1,
+    "first_pass": 1,
+    "first_pass_exact_serialized_keys": 156,
+    "first_pass_metadata_rows": 468,
+    "first_pass_metadata_budget_not_emitted": true,
+    "module_census_not_completed": true,
+    "failure_type": "KeyError",
+    "failure_reason": "private_failure",
+    "corrected": {
+      "run": 47484937681,
+      "job": 145564293103,
+      "head": "dd389812ea0bf8b1180e5e4cc8bede1498deaaa6",
+      "status_at_check": "in_progress",
+      "change": "Pinned diff replaces x['requested'] (missing from input lane schema) with validated len(lane['variants']) matching receipt requested and COUNTS; adds positive and mismatch control. The preceding receipt stops between metadata row count and budget, consistent with this defect.",
+      "preflight_success": true
+    },
+    "limits": "All 8 editor lane builds succeeded, but only first pass key census published; no complete decoded 356 pair IO/graph proof. No claim actual error key was separately exposed in log, correction identified by source inspection."
+  },
+  "verification": {
+    "checks_passed": 21,
+    "checks_total": 21,
+    "by_run": {
+      "47484228372": 12,
+      "47484030016": 9
+    },
+    "method": "Cross-check run/job/head, actual aggregate arithmetic, source classifications and corrective diff, API and upload digest. ZIP files unopened."
+  },
+  "next": [
+    "Resolve two original material and three shader nonasset trace targets with explicit source identity, never accept builtin substitution solely by export GUID.",
+    "Verify texture bytes and Unity live material/keyword admission after static graph repair.",
+    "Recheck full 356 source modules after schema correction; require complete IO/named graphs and stage compatibility before promotion."
+  ],
+  "scope": "Lab evidence only, no other branch modifications, no new emulator execution or game/XAPK/physical ARM64."
+}
