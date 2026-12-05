@@ -208,6 +208,11 @@ def run(a,out):
         if k not in nalias and k not in nbad:wanted[g].add(fid)
     from tools.gt_top_original_renderer.probe import actual_docs
     docs=actual_docs(project,wanted)
+    # ShaderLab is not a YAML native document. Validate its exact same-instance
+    # trace/importer independently; the native material PPtr must still target it.
+    need(sk in nmap and sk not in nbad and sk not in nalias and nmap[sk]==smaps[sk],"draw_shader_trace")
+    sg,sfid=nmap[sk];spath,smeta=paths[sg]
+    need(shader.importer_state(spath,smeta,sfid,kinds[sk]),"draw_shader_importer")
     def exact(k,cls):
         return k in nmap and k not in nbad and k not in nalias and nmap[k] in docs and docs[nmap[k]][0]==cls
     stats=Counter();by_mat=defaultdict(list);graphs=[]
@@ -226,7 +231,7 @@ def run(a,out):
         fk=fs[0];ft,fe=fsrc[fk];e=fedge[fk];xk=tuple(e["target"])
         if resolve_pointer(fk[1],fe,ft["m_Mesh"])!=xk[1:]:
             stats["source_mesh_pointer_drift"]+=1;continue
-        if not all(exact(k,cls) for k,cls in ((rk,23),(fk,33),(xk,43),(mk,21),(sk,48))):
+        if not all(exact(k,cls) for k,cls in ((rk,23),(fk,33),(xk,43),(mk,21))):
             stats["native_trace_unproved"]+=1;continue
         try:
             rdoc=docs[nmap[rk]][1];fdoc=docs[nmap[fk]][1];mdoc=docs[nmap[mk]][1]

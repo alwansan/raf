@@ -195,7 +195,7 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/expanded_material_keyword_route_census.py)" = bc5fd092e0045aaf445d5a79c97720a3c843d005
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_keyword_mask_relation.py)" = 1ed4399c8596f3b3879e2c6f885fd44d7f3cc027
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 21d24baff98310f3bf9f1c8fb05c904e634fc570
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 79c6447c92ba078619d3d4f25f2cc258620a8d27
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-draw-geometry-join-prepared.json)" = df620815a34ce50471da1ff0ac76395148fab701
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-payload-audit-actual-47484228372.json)" = 29d7754691cd9f3b88071a6f5cf5154f80f4de8d
