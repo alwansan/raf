@@ -1,0 +1,90 @@
+{
+  "status": "COMPLETE_RESIDUAL_DUMMY_SHADER_STAGE_RECOVERY",
+  "actual_run": 47496018504,
+  "actual_job": 145599194063,
+  "actual_head": "bd77f79bfa4913126a0c16b64d0215dea0a2b8f6",
+  "artifact_id": 15922378382,
+  "host_controls_passed": 171,
+  "observed": {
+    "XAPK": false,
+    "abi_step_counts": {
+      "common_name_registry_verified": 340,
+      "constant_buffer_layout_mapped": 340,
+      "mapped_constant_buffers": 1620,
+      "mapped_sampler_declarations": 874,
+      "mapped_texture_declarations": 914,
+      "mesh_inputs_verified": 188,
+      "named_cb_offsets_verified": 340,
+      "parameter_blob_decoded": 340,
+      "resource_rebound_spirv_equal": 340,
+      "texture_sampler_names_mapped": 340,
+      "verified_reflected_offsets": 4765,
+      "verified_vertex_input_semantics": 813
+    },
+    "actual_unity_import_verified": false,
+    "all_dummy_distinct_programs": 363,
+    "all_dummy_passes_with_stage_rows": 29,
+    "all_dummy_shaders": 8,
+    "all_dummy_source_passes": 29,
+    "all_dummy_source_stage_abi_exact_across_three_receipts": true,
+    "all_dummy_source_stage_rows": 488,
+    "all_remaining_pairs_cpu_vulkan_interface_exact": true,
+    "all_remaining_stages_abi_exact": true,
+    "combined_pair_counts": {
+      "attempted": 152,
+      "exact_pair_cpu_vulkan_interface": 152
+    },
+    "complete_selected_pass_abi_count": 21,
+    "device": false,
+    "dummy_passes_without_stage_rows": 0,
+    "dummy_renderer_links": 9090,
+    "dummy_source_shaders": 8,
+    "new_distinct_programs": 247,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "prior_baseline_shader_excluded": 0,
+    "prior_distinct_programs": 116,
+    "prior_passes_excluded": 8,
+    "prior_selection_rejoined": true,
+    "prior_stage_rows_excluded": 148,
+    "production": false,
+    "remaining_eligible_stage_rows": 340,
+    "remaining_shader_count": 6,
+    "selected_exact_source_pairs": 152,
+    "selected_program_bytes": 994596,
+    "selected_programs": 253,
+    "selected_shader_weight_not_additive": true,
+    "selected_shaders": 6,
+    "selected_stage_rows": 340,
+    "selected_unpaired_stage_rows": 36,
+    "selected_whole_source_passes": 21,
+    "selection_mode": "all_remaining_source_pass_stage_rows",
+    "shared_programs_with_prior": 6,
+    "source_pair_states": {
+      "original_varying_match": 152
+    },
+    "source_shader_renderer_weight": 2061,
+    "source_shader_scope_counts": {
+      "dummy": 8,
+      "non_native_trace": 3
+    },
+    "source_stage_selection_partition_exact": true,
+    "source_unchanged": true,
+    "stage_abi_states": {
+      "complete": 340
+    },
+    "stage_translation_states": {
+      "roundtrip_vulkan11_valid": 340
+    },
+    "status": "OBSERVED_EXPANDED_REMAINING_SHADER_COHORTS",
+    "unique_program_states": {
+      "roundtrip_vulkan11_valid": 253
+    }
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

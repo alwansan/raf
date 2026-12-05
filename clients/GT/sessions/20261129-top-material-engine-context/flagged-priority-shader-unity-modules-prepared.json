@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_PRIORITY_ORIGINAL_SHADER_UNITY_ANDROID_VULKAN_BINARY_GATE",
+  "prior_actual_runs": [
+    47488588727,
+    47496018504
+  ],
+  "scope": "Authenticate exact original export identity, replay highest weight shader selection (5883 source renderer slots, 4 original passes, 74 stages, 58 programs). Compose only 33 strict original pairs using verified Vulkan location pins and original layout; retain 8 unpaired stage occurrences as explicitly unprojected. Private diagnostic selector wrapper, no runtime keyword route. Unity 2021.3.45f2 compile Android Vulkan combined modules, exact preprocessor markers, private digest and validated Vertex/Fragment module interface comparison with source-derived locations. No whole-program equivalence, original runtime, production or device proof. Serialize licensed editor job behind active material join.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
