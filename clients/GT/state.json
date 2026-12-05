@@ -1,4 +1,62 @@
 {
+  "latest_g2_g3_g6_native_sh_band_intervention_checkpoint": {
+    "status": "PREPARED_NATIVE_SH_L1_X_L2_M8_CAUSAL_INTERVENTION",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_sh_run": 47553209435,
+    "prior_actual_scope": "L0 only; positive on both paired masks 3 and 19",
+    "prior_original_camera_run": 47546392096,
+    "prior_sh_calibration_run": 47549393692,
+    "planned_witnesses": 3,
+    "planned_masks": [
+      3,
+      19
+    ],
+    "planned_coefficients": [
+      {
+        "band": 1,
+        "lane": 3,
+        "packed": "SHAr/Ag/Ab.x"
+      },
+      {
+        "band": 2,
+        "lane": 8,
+        "packed": "SHC.rgb"
+      }
+    ],
+    "planned_arms": 12,
+    "planned_frames": 36,
+    "planned_new_host_controls": 12,
+    "code": {
+      "editor": "b952d9960b67bac6547cef05f7e1f723b3cd6155",
+      "shader": "0dd9077d6066e80c536cfd356c215eabdd511d64",
+      "audit": "3b5cea90e303a3a745f297359b34bcd20281f625",
+      "workflow": "3745388556106ef5eef57316a7bcbd700cfee8ad"
+    },
+    "workflow": ".github/workflows/raft-gt-priority-native-sh-band-intervention.yml",
+    "scope": "Each selected coefficient is independently perturbed A/B/A, with per-receiver L0 fixed and all other lanes zero; verify full seven packed CPU vectors, separate band and constant L0 GPU canary draw, mask and repeat/restore guards, exact same-instance original geometry and unchanged uninstrumented translated shader RGB readback. Require prior SH/camera cohort counts and source/material identity. No assumption of direct shader consumption or whole band response, no original runtime values or device inference.",
+    "actual_observed": false,
+    "original_sh_inputs_verified": false,
+    "direct_original_sh_consumption_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "parallel_g4": {
+      "run": 47558097065,
+      "job": 145792852200,
+      "head": "27f2756cd56325ac0fc43cf64d1065ce98ced8c1",
+      "observed_status": "in_progress",
+      "observed_conclusion": null,
+      "active_steps": [
+        "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
+      ],
+      "pre_acquisition_controls_passed": true
+    },
+    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-prepared.json",
+    "next": "Inspect accepted arms and per-band/mask response, distinguish direct shader register consumption from engine context independently; if transport or coverage invalid, do not infer no response. Check active G4 actual result separately."
+  },
   "latest_g4_original_default_cast_metadata_replay_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_ORIGINAL_DEFAULT_CAST_METADATA",
     "as_of": "2026-12-05 Baghdad",
