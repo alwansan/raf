@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_COMPILED_PREFIX_OPERAND_SLOT_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47574478237,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-actual-47574478237.json",
+  "adapter": "tools/gt_original_script_base_forward/CompiledPrefixSlots.cs",
+  "workflow": ".github/workflows/raft-gt-original-script-compiled-prefix-slot-controls.yml",
+  "planned_new_controls": 14,
+  "scope": "Source-free only; classify complete bounded receiver plus argument slots for exact unique direct base call, separate argument loads and literal classes (i4/i8/r4/r8/null), relative position and exact argument metadata type. Reject unsupported producers, branch/EH, extra stack entries and repeated base calls. No literal values published or literal compatibility claimed. Original strict parity unchanged.",
+  "actual_observed": false,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_sh_run": 47579239429,
+  "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-slot-controls-prepared.json",
+  "next": "Observe 14 new controls plus prior controls; then authenticate exact original/rebuilt same-run IL slot classification, without assuming causes or relaxing strict gate."
+}
