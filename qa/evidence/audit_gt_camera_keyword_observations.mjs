@@ -18,10 +18,14 @@ function audit(o){
  const bits={vertexlight:delta(3,4,8),shadows:delta(5,6,4),lightprobe:delta(7,8,2),instancing:delta(10,11,16)};
  checks.bitDeltas=Object.entries(bits).every(([k,v])=>same(o.engine_bit_before_after?.[k],v));
  checks.flags=['shader_imported','shader_import_has_error','settings_restored','public_keyword_state_unchanged','instancing_supported','synthetic_scope_complete'].every(k=>typeof o[k]==='boolean')&&o.valid_observations===13;
- const strict=o.shader_imported===true&&o.shader_import_has_error===false&&o.settings_restored===true;
+ const fields=['activeRtRestored','pixelLightCountRestored','shadowDistanceRestored','shadowQualityRestored','sunRestored'];
+ const restore=o.restoration,detail=restore?.fields;
+ const detailValid=!!detail&&Object.keys(detail).length===fields.length&&fields.every(k=>typeof detail[k]==='boolean')&&typeof restore.sun_matched_before_light_teardown==='boolean';
+ checks.restoreDetails=restore===undefined?o.settings_restored===false:detailValid&&o.settings_restored===fields.every(k=>detail[k]===true);
+ const strict=o.shader_imported===true&&o.shader_import_has_error===false&&o.settings_restored===true&&o.public_keyword_state_unchanged===true&&detailValid&&fields.every(k=>detail[k]===true);
  checks.admissionFlag=o.synthetic_scope_complete===strict;
  const admitted=Object.values(checks).every(v=>v===true);
  const engine=actual.slice(3).flat();
- return {checks,measurement_admitted:admitted,strict_admission:admitted&&strict,marker_pixels:rows.reduce((n,r)=>n+r.regions.reduce((s,g)=>s+g.marker,0),0),clear_pixels:rows.reduce((n,r)=>n+r.regions.reduce((s,g)=>s+g.clear,0),0),engine_pairs:engine.length,distinct_equal_engine_masks:[...new Set(engine.filter(([v,f])=>v===f).map(([v])=>v))].sort((a,b)=>a-b),engine_stage_disagreements:engine.filter(([v,f])=>v!==f).length,probe_blend_actual_probe_count:rows[8].probe_count,setting_failure_identified:false,original_runtime_route_proved:false};
+ return {checks,measurement_admitted:admitted,strict_admission:admitted&&strict,marker_pixels:rows.reduce((n,r)=>n+r.regions.reduce((s,g)=>s+g.marker,0),0),clear_pixels:rows.reduce((n,r)=>n+r.regions.reduce((s,g)=>s+g.clear,0),0),engine_pairs:engine.length,distinct_equal_engine_masks:[...new Set(engine.filter(([v,f])=>v===f).map(([v])=>v))].sort((a,b)=>a-b),engine_stage_disagreements:engine.filter(([v,f])=>v!==f).length,probe_blend_actual_probe_count:rows[8].probe_count,pre_teardown_sun_mismatch:restore?.sun_matched_before_light_teardown===false,setting_failure_identified:detailValid&&restore.sun_matched_before_light_teardown===false&&detail.sunRestored===true,original_runtime_route_proved:false};
 }
 try{if(process.argv.length!==3)throw Error('usage: aggregate.json');const r=audit(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));console.log(JSON.stringify(r,null,2));process.exitCode=r.measurement_admitted?0:2;}catch{console.log(JSON.stringify({measurement_admitted:false,strict_admission:false}));process.exitCode=2;}
