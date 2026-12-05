@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/raft-gt-priority-native-engine-camera-controls.yml
       - tools/gt_full_b46_native_arrays/priority_native_engine_camera_gate.py
+      - tools/gt_full_b46_native_arrays/priority_native_engine_camera_coverage_audit.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +21,9 @@ jobs:
           lfs: false
           sparse-checkout: |
             tools/gt_full_b46_native_arrays/priority_native_engine_camera_gate.py
+            tools/gt_full_b46_native_arrays/priority_native_engine_camera_coverage_audit.py
+            clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-integration-actual-47531915536.json
+            clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-coverage-prepared.json
             clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47516486589.json
             clients/GT/sessions/20261129-top-material-engine-context/priority-native-full-wrapper-camera-actual-47527145889.json
             clients/GT/sessions/20261129-top-material-engine-context/original-builtin-effective-material-and-residual-pass-actual-47528154031.json
@@ -33,4 +37,8 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-full-wrapper-camera-actual-47527145889.json)" = b8dad4ba07b3ef13ba6d5ffb89077d54b8ff7954
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-effective-material-and-residual-pass-actual-47528154031.json)" = 20b9193868e1129f2945375850cead79b62d1a4d
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-comparison-prepared.json)" = da14cae81060b4b07009a1e9d4f1fb9f453497b1
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.priority_native_engine_camera_gate.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_engine_camera_coverage_audit.py)" = ee649c3d06fe32429c6b5d0955a52db402fefb53
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-integration-actual-47531915536.json)" = 6cdb293a6a17b774163fb16d57982915e1b9dcda
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-coverage-prepared.json)" = a878d47f26ebaa49e3c6cd9a7e48046d89cdef4d
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.priority_native_engine_camera_gate.Controls tools.gt_full_b46_native_arrays.priority_native_engine_camera_coverage_audit.Controls
+          python3 -B -m tools.gt_full_b46_native_arrays.priority_native_engine_camera_coverage_audit

@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NATIVE_CAMERA_COVERAGE_PARTITION",
+  "prior_run": 47531915536,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-integration-actual-47531915536.json",
+  "prior_receipt_blob": "6cdb293a6a17b774163fb16d57982915e1b9dcda",
+  "compiler_receipt_blob": "519138c456b17d7bf3cf58f769de8fcf7463e22f",
+  "scope": "Replay all 48 candidate observations and distinguish exact RGBA matches from zero coverage and covered color disagreement. Classify common public mask bit separating zero coverage from equal coverage, without assuming runtime keyword selection or original fragment equivalence. Next actual diagnostic needs an observed route marker and separately validated instanced geometry, not a repeat of the single baseline camera comparison.",
+  "controls": 5,
+  "actual_observed": false,
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
