@@ -1,0 +1,731 @@
+{
+  "status": "OBSERVED_AUTHORED_UNIFORM_BINDING_CONTEXT",
+  "actual_run": 47524433379,
+  "actual_job": 145687632573,
+  "actual_head": "8a92905894d491c3a60925e2f17bc50f48946c2c",
+  "artifact_id": 15934554012,
+  "job_conclusion": "success",
+  "host_controls_passed": 5,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "actual_observed": true,
+    "arm_comparison_states": {
+      "same": 56
+    },
+    "clear_calibration_counts": {
+      "legacyClearAlphaExact": 48,
+      "legacyClearAlphaOne": 0,
+      "legacyClearObserved": 48,
+      "legacyClearRgbExact": 0,
+      "legacyClearUniform": 48,
+      "opaqueClearAlphaExact": 48,
+      "opaqueClearObserved": 48,
+      "opaqueClearRgbExact": 48
+    },
+    "context_comparisons": [
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 0
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 0
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 0
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "different",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 0
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 1
+      },
+      {
+        "arm": 0,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 1
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 0,
+        "tag": 1
+      },
+      {
+        "arm": 1,
+        "lanes": [
+          {
+            "comparison": "same",
+            "lane": "constant"
+          },
+          {
+            "comparison": "same",
+            "lane": "material_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "global_vector"
+          },
+          {
+            "comparison": "same",
+            "lane": "camera_position"
+          },
+          {
+            "comparison": "same",
+            "lane": "object_translation"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_color"
+          },
+          {
+            "comparison": "same",
+            "lane": "light_direction"
+          }
+        ],
+        "stage": 1,
+        "tag": 1
+      }
+    ],
+    "device": false,
+    "missing_rows": 0,
+    "observed_rows": 48,
+    "original_scene_lighting_verified": false,
+    "original_shader_uniform_layout_verified": false,
+    "per_lane": [
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "forward_base"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "forward_base"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "changes_and_returns",
+            "reference": "changes_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "changes_and_returns",
+            "reference": "changes_and_returns"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "forward_base"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "changes_and_returns",
+            "reference": "changes_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "changes_and_returns",
+            "reference": "changes_and_returns"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "forward_base"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "untagged"
+      },
+      {
+        "context": "direct_command",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "untagged"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "vertex",
+        "tag": "untagged"
+      },
+      {
+        "context": "mesh_renderer",
+        "lanes": [
+          {
+            "arm_comparison": "same",
+            "lane": "constant",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "material_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "global_vector",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "camera_position",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "object_translation",
+            "packed": "authored_values_exact",
+            "reference": "authored_values_exact"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_color",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          },
+          {
+            "arm_comparison": "same",
+            "lane": "light_direction",
+            "packed": "unchanged_and_returns",
+            "reference": "unchanged_and_returns"
+          }
+        ],
+        "stage": "fragment",
+        "tag": "untagged"
+      }
+    ],
+    "phase": "complete",
+    "production": false,
+    "public_keywords_unchanged": true,
+    "regions_expected": 336,
+    "response_states": {
+      "packed_authored_values_exact": 40,
+      "packed_changes_and_returns": 4,
+      "packed_unchanged_and_returns": 12,
+      "reference_authored_values_exact": 40,
+      "reference_changes_and_returns": 4,
+      "reference_unchanged_and_returns": 12
+    },
+    "row_rejection_counts": {},
+    "rows_expected": 48,
+    "settings_restored": true,
+    "shader_no_errors": true,
+    "source_free": true,
+    "status": "OBSERVED_AUTHORED_UNIFORM_BINDING_CONTEXT",
+    "valid_regions": 336,
+    "valid_rows": 48
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

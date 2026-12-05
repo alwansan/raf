@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_RENDERER_CONTEXT_PASS_TAG_CORRECTION",
+  "prior_actual_run": 47522826620,
+  "prior_rejection": "context_pass_mode",
+  "prior_editor_started": false,
+  "source_free_uniform_actual_run": 47524433379,
+  "source_free_uniform_valid_rows": 48,
+  "source_free_uniform_valid_regions": 336,
+  "source_free_uniform_same_arm_comparisons": 56,
+  "method": "Parse the complete generated quoted pass tag list, reject malformed or duplicate LightMode keys, preserve original exact tag text in arm A. Untagged becomes canonical ForwardBase in arm B; exact canonical ForwardBase becomes untagged; spelling variants and other authentic single tags become canonical ForwardBase only in arm B. Classify original mode without publishing unknown raw tags. Preserve all HLSL and other state, original baseline, exact native mesh/material/texture and pixel gates. No original source mode inferred from earlier collapsed rejection; no production tag edit.",
+  "planned_new_controls": 3,
+  "planned_context_gate_controls": 5,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

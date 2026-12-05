@@ -214,11 +214,14 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_explicit_draw_gate.py)" = 287e92e3bfe589ed44e54df236068cf7d4c93e89
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = ba81275cbcd33e25d31c0a8946615969ce7cdcd7
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = de1bb8af595095563e192e22fbbca1b9bf5d75de
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs)" = 09f9d80317136ae9921090725e11091670fd28ef
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 74970126dddb2ebfffd8feda66f1fa6db93ff59c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-color-effect-actual-47520229227.json)" = 869daefae5b1aa68f9f056d2180e1746c4fce89c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-prepared.json)" = f6d08928b41c3f9cadd8ec0fc664e6aa4a1861d9
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-actual-47522826620.json)" = a9cc1bd67ffecebc13b7eb2b7f02ec89ccc1e7ef
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/uniform-binding-context-canary-actual-47524433379.json)" = 858bd66042aa04bace152b1f9fe966c145937175
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-pass-tag-correction-prepared.json)" = 4de77dae7abffa86357c046173d1c677e669c253
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_color_effect_gate.py)" = b7cfbf5138db7a2ccc5fa102ba2b3fb8b2350f99
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeExplicitDrawGate.cs)" = 8bba08824b704a53e2e1c4e14673bbe6b543bf81
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeMeshDraw.cs)" = f014fda1051d0e91ba8728dd95e16f0aa217b14b

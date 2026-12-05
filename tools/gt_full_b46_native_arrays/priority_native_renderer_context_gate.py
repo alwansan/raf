@@ -8,7 +8,24 @@ from tools.gt_full_b46_native_arrays import priority_native_color_effect_gate as
 need=explicit.need
 HEADER=re.compile(r'(?m)^Shader "(?:[^"\\\r\n]|\\["\\])*" \{')
 PASS=re.compile(r"(?m)^Pass \{\n")
-LIGHT=re.compile(r'"LightMode"\s*=\s*"([^"]+)"',re.I)
+TAG_PAIR=re.compile(r'"((?:[^"\\\r\n]|\\["\\])*)"\s*=\s*"((?:[^"\\\r\n]|\\["\\])*)"')
+def pass_tag_pair(tag):
+    need(tag.startswith("Tags {") and tag.endswith("}"),"context_pass_tags")
+    inner=tag[len("Tags {"):-1]
+    pairs=list(TAG_PAIR.finditer(inner));pos=0
+    for pair in pairs:
+        need(not inner[pos:pair.start()].strip(),"context_pass_tag_syntax")
+        pos=pair.end()
+    need(not inner[pos:].strip(),"context_pass_tag_syntax")
+    modes=[p for p in pairs if p.group(1).casefold()=="lightmode"]
+    need(len(modes)<=1,"context_pass_tag_cardinality")
+    if not modes:
+        return "untagged",tag[:-1]+' "LightMode" = "ForwardBase" }'
+    p=modes[0];start=len("Tags {")+p.start();end=len("Tags {")+p.end()
+    if p.groups()==("LightMode","ForwardBase"):
+        return "forward_base",tag[:start]+tag[end:]
+    mode="forward_base_spelling_variant" if p.group(2).casefold()=="forwardbase" else "other_source_tag"
+    return mode,tag[:start]+'"LightMode" = "ForwardBase"'+tag[end:]
 def single_passes(text):
     hits=list(PASS.finditer(text))
     need(len(hits)==4 and len(HEADER.findall(text[:hits[0].start()]))==1,"context_wrapper_scope")
@@ -17,12 +34,10 @@ def single_passes(text):
     state,math=body.split("\nHLSLPROGRAM\n",1)
     tags=list(re.finditer(r"(?m)^Tags \{[^\r\n]*\}$",state))
     need(len(tags)==1,"context_pass_tags")
-    tag=tags[0];modes=LIGHT.findall(tag[0]);need(len(modes)<=1,"context_pass_mode")
-    # Preserve original tag in arm A, use only a tagged/un-tagged lighting
-    # counterfactual in B. Never promote B to the source shader.
-    mode="untagged" if not modes else "forward_base" if modes==["ForwardBase"] else "other"
-    need(mode!="other","context_pass_mode")
-    alt=(LIGHT.sub("",tag[0]) if modes else tag[0][:-1]+' "LightMode" = "ForwardBase" }')
+    tag=tags[0]
+    # Keep all source tags and states in A; only the LightMode pair in B is
+    # a counterfactual. An unusual source spelling is not a source error.
+    mode,alt=pass_tag_pair(tag[0])
     alt_state=state[:tag.start()]+alt+state[tag.end():]
     out=[]
     for i,s in enumerate((state,alt_state)):
@@ -49,9 +64,10 @@ def stage(a,out):
         m["effectView"]=q["color_probe_rows"][i]["view"]
     need([m["effectView"] for m in plan["meshes"]]==[4,4,2],"context_view_scope")
     pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
-    out.update(context_prepared=True,original_pass_mode=mode,context_witnesses=3,context_rows_expected=12,context_math_unchanged=True)
+    out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=12,context_math_unchanged=True)
 def audit(a,out):
     st=json.loads(a.receipt.read_text());need(st["context_prepared"] is True and st["context_math_unchanged"] is True,"context_stage")
+    need(st["original_pass_mode"] in ("untagged","forward_base","forward_base_spelling_variant","other_source_tag") and st["alternate_pass_mode"]==("untagged" if st["original_pass_mode"]=="forward_base" else "forward_base"),"context_pass_mode_pair")
     explicit.audit(a,out)
     dp=a.private/"priority-native-draw-private";plan=json.loads((dp/"draw-geometry-plan.json").read_text())
     raw=json.loads((a.private/"priority-native-draw-result.json").read_text())
@@ -79,7 +95,7 @@ def audit(a,out):
         rows.append(dict(witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr))
     counts["not_visited"]+=4*(3-len(raw["rows"]))
     complete=out["all_three_isolated_explicit_math_draw_witnesses_exact"] and counts["mesh_exact"]==counts["shaders_exact"]==counts["original_direct_isolation_exact"]==3 and counts["valid_contexts"]==12
-    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
 class Controls(unittest.TestCase):
     def test_pass_isolation(self):
         src='Shader "Original" {\nProperties { }\nSubShader {\n'+('Pass {\nTags { }\nHLSLPROGRAM\nfloat4 x;\nENDHLSL\n}\n'*4)+'}\n}\n'
@@ -88,9 +104,25 @@ class Controls(unittest.TestCase):
         self.assertEqual(out[0].split("HLSLPROGRAM\n")[1],out[1].split("HLSLPROGRAM\n")[1])
         mode,out=single_passes(src.replace("Tags { }",'Tags { "LightMode" = "ForwardBase" }'))
         self.assertEqual(mode,"forward_base");self.assertNotIn('"LightMode"',out[1])
-    def test_reject_unproved_mode(self):
-        src='Shader "Original" {\nSubShader {\n'+('Pass {\nTags { "LightMode" = "Deferred" }\nHLSLPROGRAM\nx;\nENDHLSL\n}\n'*4)+'}\n}\n'
-        with self.assertRaises(ValueError):single_passes(src)
+    def test_spelling_variant_preserves_original(self):
+        src='Shader "Original" {\nSubShader {\n'+('Pass {\nTags { "Other" = "unchanged" "LIGHTMODE" = "FORWARDBASE" }\nHLSLPROGRAM\nx;\nENDHLSL\n}\n'*4)+'}\n}\n'
+        mode,out=single_passes(src)
+        self.assertEqual(mode,"forward_base_spelling_variant")
+        self.assertIn('"LIGHTMODE" = "FORWARDBASE"',out[0]);self.assertIn('"LightMode" = "ForwardBase"',out[1])
+        self.assertTrue(all('"Other" = "unchanged"' in s for s in out))
+        self.assertEqual(out[0].split("HLSLPROGRAM\n")[1],out[1].split("HLSLPROGRAM\n")[1])
+    def test_other_source_mode_is_not_original_error(self):
+        for value in ("Deferred","ShadowCaster",""):
+            src='Shader "Original" {\nSubShader {\n'+('Pass {\nTags { "LightMode" = "'+value+'" }\nHLSLPROGRAM\nx;\nENDHLSL\n}\n')*4+'}\n}\n'
+            mode,out=single_passes(src)
+            self.assertEqual(mode,"other_source_tag");self.assertIn('"LightMode" = "'+value+'"',out[0]);self.assertIn('"LightMode" = "ForwardBase"',out[1])
+    def test_duplicate_mode_rejected(self):
+        with self.assertRaisesRegex(ValueError,"context_pass_tag_cardinality"):
+            pass_tag_pair('Tags { "LightMode" = "Deferred" "LIGHTMODE" = "ForwardBase" }')
+    def test_invalid_tag_syntax_rejected(self):
+        with self.assertRaisesRegex(ValueError,"context_pass_tag_syntax"):
+            pass_tag_pair('Tags { "LightMode" = "ForwardBase" stray }')
+        self.assertEqual(pass_tag_pair('Tags { "Other" = "LightMode" }')[0],"untagged")
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("mode",choices=("stage","audit"))
     for k in ("private","receipt","out"):ap.add_argument("--"+k,type=Path,required=True)
