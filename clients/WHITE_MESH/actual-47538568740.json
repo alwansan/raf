@@ -1,0 +1,229 @@
+{
+  "run_id": 47538568740,
+  "run_attempt": 1,
+  "job_id": 145731432515,
+  "head_sha": "bafd382e5b1e36eb38031e3d635ec093831139ee",
+  "conclusion": "failure",
+  "authored_controls": 12,
+  "observation": {
+    "XAPK": false,
+    "additional_texture_provider_bytes_authenticated": 2262546672,
+    "additional_texture_providers_authenticated": 3,
+    "additional_texture_providers_planned": 3,
+    "distinct_shader_targets": 1,
+    "export_child_exit": 0,
+    "export_input_exact": true,
+    "export_input_rehashed": true,
+    "exported_hierarchy_observation": {
+      "active_hierarchy_exact": true,
+      "depth_exact": true,
+      "export_chain_depth": 5,
+      "exported_world_transform_verified": false,
+      "independent_ancestor_source_id_trace": false,
+      "layer_exact": true,
+      "local_trs_rows_exact": 3,
+      "local_trs_vectors_exact": 12,
+      "local_trs_vectors_expected": 15,
+      "source_chain_depth": 5,
+      "status": "MEASURED",
+      "unity_runtime_world_verified": false,
+      "world_matrix_measured": true,
+      "world_matrix_within_tolerance": true
+    },
+    "exported_world_transform_verified": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "full_physical_identity_gate": false,
+    "game_runtime": false,
+    "material_keywords_exact": true,
+    "material_numeric_containers_exact": true,
+    "material_rows": [
+      {
+        "material_document_measured": true,
+        "numeric_container_status": {
+          "color": "MATCH",
+          "float": "MATCH",
+          "int": "MATCH"
+        },
+        "saved_keywords_exact": true,
+        "slot": 0,
+        "slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 5,
+          "null_exact": 4,
+          "uv_exact": 9
+        }
+      },
+      {
+        "material_document_measured": true,
+        "numeric_container_status": {
+          "color": "MATCH",
+          "float": "MATCH",
+          "int": "MATCH"
+        },
+        "saved_keywords_exact": true,
+        "slot": 1,
+        "slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 3,
+          "null_exact": 6,
+          "uv_exact": 9
+        }
+      },
+      {
+        "material_document_measured": true,
+        "numeric_container_status": {
+          "color": "MATCH",
+          "float": "MATCH",
+          "int": "MATCH"
+        },
+        "saved_keywords_exact": true,
+        "slot": 2,
+        "slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 2,
+          "null_exact": 7,
+          "uv_exact": 9
+        }
+      }
+    ],
+    "material_shader_edges_exact": 1,
+    "material_shader_reference_results": [
+      {
+        "actual_shader_reference": "exact_physical_reference",
+        "material_shader_trace_pointer_exact": true,
+        "slot": 0,
+        "source_shader_trace_exact": true
+      },
+      {
+        "actual_shader_reference": "exact_engine_reference",
+        "material_shader_trace_pointer_exact": true,
+        "slot": 1,
+        "source_shader_trace_exact": true
+      },
+      {
+        "actual_shader_reference": "exact_engine_reference",
+        "material_shader_trace_pointer_exact": true,
+        "slot": 2,
+        "source_shader_trace_exact": true
+      }
+    ],
+    "material_slot_totals": {
+      "extra_slots": 0,
+      "missing_slots": 0,
+      "nonnull_pointer_uv_physical_exact": 10,
+      "null_exact": 17,
+      "uv_exact": 27
+    },
+    "material_trace_classifications": [
+      {
+        "classification": "exportable_physical_candidate",
+        "collection_class": "other",
+        "exportable_rows": 1,
+        "physical_target_exists": true,
+        "pointer_kind": 2,
+        "row_count": 1,
+        "slot": 0
+      },
+      {
+        "classification": "exportable_physical_candidate",
+        "collection_class": "other",
+        "exportable_rows": 1,
+        "physical_target_exists": true,
+        "pointer_kind": 2,
+        "row_count": 1,
+        "slot": 1
+      },
+      {
+        "classification": "exportable_physical_candidate",
+        "collection_class": "other",
+        "exportable_rows": 1,
+        "physical_target_exists": true,
+        "pointer_kind": 2,
+        "row_count": 1,
+        "slot": 2
+      }
+    ],
+    "mesh_bind_pose_signed_zero_only": false,
+    "mesh_geometry_exact": true,
+    "mesh_geometry_fields": 10,
+    "mesh_geometry_matched_fields": 10,
+    "mesh_geometry_measured": true,
+    "nonphysical_material_shader_targets": 1,
+    "ordered_engine_material_edges_exact": 0,
+    "ordered_material_edges_exact": 3,
+    "original_payload_exported": false,
+    "phase": "private_scene_shader_pointer_transaction",
+    "planned_mesh_stream_bytes": 545736336,
+    "planned_serialized_bytes": 412553008,
+    "planned_serialized_owners": 15,
+    "production_modified": false,
+    "renderer_material_reference_results": [
+      "exact_physical_reference",
+      "exact_physical_reference",
+      "exact_physical_reference"
+    ],
+    "renderer_mesh_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 3,
+      "uniquely_traced_keys": 3
+    },
+    "same_instance_trace_exact": true,
+    "selected_scene_export_bytes": 142254144,
+    "settings_unavailable_owner_class": "engine_builtin_owner_name",
+    "shader_trace_classifications": [
+      {
+        "classification": "exportable_physical_candidate",
+        "collection_class": "other",
+        "exportable_rows": 1,
+        "physical_shader_file_exact": true,
+        "pointer_kind": 3,
+        "row_count": 1,
+        "shader_ordinal": 0
+      },
+      {
+        "classification": "engine_redirect",
+        "collection_class": "other",
+        "exportable_rows": 0,
+        "physical_shader_file_exact": false,
+        "pointer_kind": 0,
+        "row_count": 1,
+        "shader_ordinal": 1
+      }
+    ],
+    "source_export_mesh_edge_exact": true,
+    "source_export_renderer_enabled": true,
+    "source_export_renderer_filter_owner_exact": true,
+    "status": "INCONCLUSIVE",
+    "texture_export_closure_verified": true,
+    "texture_source_mips": 113,
+    "texture_source_provider_bytes": 2808283008,
+    "texture_source_providers": 4,
+    "texture_source_raw_bytes": 16777416,
+    "texture_source_targets": 10,
+    "texture_streams_intentionally_not_acquired": false,
+    "texture_targets_physical": 10,
+    "texture_targets_traced": 10,
+    "texture_top_pixel_coordinates": 19922944,
+    "texture_top_pixel_semantics": {
+      "RAW_MATCH": 6,
+      "SOURCE_DECLARED_UNPACK_MATCH": 4
+    },
+    "texture_top_semantics_exact": true,
+    "unavailable_external_owner_classes": {
+      "engine_builtin_owner_name": 2
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15940119995,
+    "sha256": "738aa9ceaca0219f9920dc40c48aaf36bdee35b46d25c2f4c021ca177282cc87",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Scope source phase did not publish its counters before its material gate. Separate exact material identity population from typed texture metadata and export selection; obtain all source counts first, without repeating costly private exporter or shader compile. Keep fail-closed gates for subsequent bounded export."
+}
