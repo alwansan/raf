@@ -1,4 +1,97 @@
 {
+  "latest_g4_original_base_direct_forward_actual_checkpoint": {
+    "status": "ACTUAL_AUTHENTICATED_ORIGINAL_DIRECT_BASE_FORWARDING_BOTH_SITES",
+    "run": 47563844589,
+    "job": 145811021028,
+    "head": "47630fcd1d663967187e11a80a220e9d4ba214eb",
+    "artifact": 15951891312,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-actual-47563844589.json",
+    "conclusion": "success",
+    "admitted_forwarding_sites": 2,
+    "loaded_parameter_indices": [
+      2,
+      2
+    ],
+    "prefix_instruction_counts": [
+      4,
+      4
+    ],
+    "base_argument_counts": [
+      3,
+      3
+    ],
+    "actual_observed": true,
+    "semantic_binding_verified": false,
+    "exact_instruction_mapping_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "latest_g4_private_forwarding_trial_design": {
+    "status": "DESIGN_PRIVATE_EXACT_DIRECT_FORWARDING_SURGICAL_TRIAL",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_run": 47563844589,
+    "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-actual-47563844589.json",
+    "admitted_sites": 2,
+    "source_mutation": false,
+    "design_only": true,
+    "scope": "Fresh reauthentication of both exact sites and prior forwarding aggregate; stage surgical edit only in isolated editor copy, replace exact cast/default argument with the authenticated original parameter token using Roslyn span validation. Require last positional base argument, exact metadata/name/type/index, no directives or non-whitespace trivia in replaced span, two nonoverlapping edits, unchanged outside spans, original export and meta untouched. Run source-free positive/negative controls before any original replay; second compiler trial only after admission. Do not claim source semantic mapping or successful game repair.",
+    "actual_observed": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "design": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-trial-design.json"
+  },
+  "latest_g2_g3_g6_compiled_sh_load_controls_actual_checkpoint": {
+    "status": "PASS_AUTHORED_COMPILED_SH_UNIFORM_MEMBER_LOAD_CENSUS_CONTROLS",
+    "as_of": "2026-12-05 Baghdad",
+    "run": 47564922142,
+    "job": 145814387325,
+    "head": "1ec4195fbb6c98803c52a47d4d3acee03aaa89e3",
+    "conclusion": "success",
+    "prior_run": 47562137962,
+    "new_controls_passed": 8,
+    "source_free": true,
+    "code_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
+    "real_compiler_fixture_passed": true,
+    "observed_from": "completed job exact eight unittest names and OK",
+    "original_compiled_loads_verified": false,
+    "direct_original_sh_consumption_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-actual-47564922142.json",
+    "actual_observed": true
+  },
+  "latest_g2_g3_g6_original_compiled_sh_load_checkpoint": {
+    "status": "PREPARED_AUTHENTICATED_PAIRED_PASS0_COMPILED_SH_MEMBER_LOAD_CENSUS",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_actual_run": 47562137962,
+    "prior_controls_run": 47564922142,
+    "prior_controls_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-actual-47564922142.json",
+    "adapter_blob": "c8581b174e73bae482e7677aaf082d5bf76e2df9",
+    "controls_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
+    "workflow_blob": "fcdc6cffd2e7c706c2a0b6eedff5c75b6c3c2569",
+    "workflow": ".github/workflows/raft-gt-priority-original-sh-compiled-load-audit.yml",
+    "planned_masks": [
+      3,
+      19
+    ],
+    "planned_stages": 4,
+    "source_only": true,
+    "scope": "Fresh authenticated 82 source owners, 5883 weighted slots, unique 74 rows/58 programs/33 pairs cohort; same exact combined paired source interfaces for masks3/19 only. Compile both stages with glslang and report direct named SH loads and unresolved pointer uses, no negative absence or actual Unity binary claim. No Unity export or production.",
+    "actual_observed": false,
+    "original_unity_binary_identity_verified": false,
+    "original_compiled_loads_verified": false,
+    "direct_original_sh_consumption_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Inspect four compiled stages, compare mask3/19 original static references and actual load observations; investigate unresolved pointers before considering private runtime binding measurement.",
+    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-sh-compiled-load-prepared.json"
+  },
   "latest_g2_g3_g6_native_sh_pass0_scope_actual_checkpoint": {
     "status": "ACTUAL_NATIVE_SH_FULL_WRAPPER_EXACT_PASS0_RESPONSE_EQUAL_ALL_TWELVE_PAIRS",
     "as_of": "2026-12-05 Baghdad",

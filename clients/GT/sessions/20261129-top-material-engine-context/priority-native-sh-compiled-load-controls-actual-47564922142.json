@@ -1,0 +1,19 @@
+{
+  "status": "PASS_AUTHORED_COMPILED_SH_UNIFORM_MEMBER_LOAD_CENSUS_CONTROLS",
+  "as_of": "2026-12-05 Baghdad",
+  "run": 47564922142,
+  "job": 145814387325,
+  "head": "1ec4195fbb6c98803c52a47d4d3acee03aaa89e3",
+  "conclusion": "success",
+  "prior_run": 47562137962,
+  "new_controls_passed": 8,
+  "source_free": true,
+  "code_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
+  "real_compiler_fixture_passed": true,
+  "observed_from": "completed job exact eight unittest names and OK",
+  "original_compiled_loads_verified": false,
+  "direct_original_sh_consumption_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_AUTHENTICATED_PAIRED_PASS0_COMPILED_SH_MEMBER_LOAD_CENSUS",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_actual_run": 47562137962,
+  "prior_controls_run": 47564922142,
+  "prior_controls_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-actual-47564922142.json",
+  "adapter_blob": "c8581b174e73bae482e7677aaf082d5bf76e2df9",
+  "controls_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
+  "workflow_blob": "fcdc6cffd2e7c706c2a0b6eedff5c75b6c3c2569",
+  "workflow": ".github/workflows/raft-gt-priority-original-sh-compiled-load-audit.yml",
+  "planned_masks": [
+    3,
+    19
+  ],
+  "planned_stages": 4,
+  "source_only": true,
+  "scope": "Fresh authenticated 82 source owners, 5883 weighted slots, unique 74 rows/58 programs/33 pairs cohort; same exact combined paired source interfaces for masks3/19 only. Compile both stages with glslang and report direct named SH loads and unresolved pointer uses, no negative absence or actual Unity binary claim. No Unity export or production.",
+  "actual_observed": false,
+  "original_unity_binary_identity_verified": false,
+  "original_compiled_loads_verified": false,
+  "direct_original_sh_consumption_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect four compiled stages, compare mask3/19 original static references and actual load observations; investigate unresolved pointers before considering private runtime binding measurement."
+}
