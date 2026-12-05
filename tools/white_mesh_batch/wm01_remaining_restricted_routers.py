@@ -16,13 +16,12 @@ P=base.P;need=base.need;sha=base.sha
 domain=base.domain;param=base.param;compose=base.compose;pinned=base.pinned;sample=base.sample
 CAL=adapt.cal;SHARED=adapt.shared
 COUNTS=[156,80,120,156,80,120,1,1]
-from tools.white_mesh_batch import wm01_forward_base_routers as prior
-from tools.white_mesh_batch import wm01_forward_body_isolation as isolated
+from tools.white_mesh_batch import wm01_forward_restricted_routers as prior
 def history():
     prior.history()
     a=json.loads(Path("clients/WHITE_MESH/actual-47481473380.json").read_text());q=a["observation"];s=a["stage"]
     need(a["run"]==47481473380 and a["job"]==145553217637 and a["head"]=="cd9eee655c5e6d3a72961ad5b5cd0ca36e345b55" and a["conclusion"]=="success" and a["authored_controls"]==4 and a["artifact"]["id"]==15916317562)
-    need(s["source_owners_rehashed"] is True and s["remaining_exact_original_pairs_staged"]==356 and q["status"]=="OBSERVED_REMAINING_RESTRICTED_ROUTERS" and q["source_bundles_built"]==q["authored_bundles_built"]==2 and q["source_decoded_pairs"]==q["source_exact_io_pairs"]==q["source_named_graph_exact_pairs"]==120 and q["svc_used"] is False)
+    need(s["source_owners_rehashed"] is True and s["forward_exact_original_pairs_staged"]==120 and q["status"]=="OBSERVED_FORWARD_RESTRICTED_ROUTERS" and q["source_bundles_built"]==q["authored_bundles_built"]==2 and q["source_decoded_pairs"]==q["source_exact_io_pairs"]==q["source_named_graph_exact_pairs"]==120 and q["svc_used"] is False)
     need(all(r["bundle_built"] and r["compiler_errors"]==0 and r["registered"]==r["rejected"]==0 for r in q["rows"]))
 def tag_observation(p,expected):
     vals=[v for k,v in p["m_State"]["m_Tags"]["tags"] if k.casefold()=="lightmode"]
@@ -137,7 +136,7 @@ def verify(stage_path,out,run,decoder):
     o=dict(status="INCONCLUSIVE",phase="verify",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,engine_routes_verified=False,full_original_shader_recovered=False)
     try:
         from scripts.w1_recover_depth_passes import stage_variants
-        s=json.loads(stage_path.read_text());need(s["status"]=="PREPARED_REMAINING_RESTRICTED_ROUTERS" and s["source_owners_rehashed"] is True and s["remaining_exact_original_pairs_staged"]==120)
+        s=json.loads(stage_path.read_text());need(s["status"]=="PREPARED_REMAINING_RESTRICTED_ROUTERS" and s["source_owners_rehashed"] is True and s["remaining_exact_original_pairs_staged"]==356)
         pkt=json.loads((P/"input.json").read_text());need(pkt["run_id"]==run and len(pkt["lanes"])==8)
         need((P/"editor-output-private").read_text().strip()==run and (P/"editor-exit-code").read_text().strip()=="0")
         r=json.loads((P/"build.json").read_text());need(r["run_id"]==run and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and len(r["rows"])==8 and r["input_sha256"]==sha((P/"input.json").read_bytes()))
@@ -145,7 +144,7 @@ def verify(stage_path,out,run,decoder):
         for i in (6,7):
             x=pkt["lanes"][i];b=r["rows"][i];z,p,entries=read_bundle(i,x,b);tmp=P/f"decode-{i}";tmp.mkdir(mode=0o700)
             actual=sample.pass_modules(p,entries,decoder,tmp,binding_audit=True);tables=CAL.metadata_tables(p,entries)
-            controls[i]=(CAL.calibrate(tables,actual["4"]) if i==4 else SHARED.calibrate_control(tables,actual["4"]))|dict(measurement_complete=True)
+            controls[i]=(CAL.calibrate(tables,actual["4"]) if i==6 else SHARED.calibrate_control(tables,actual["4"]))|dict(measurement_complete=True)
         need(controls[6]["image_candidates"]==controls[6]["sampler_candidates"]==["tag08_set0_low8"] and controls[7]["shared_sentinel_calibrated"] is True and controls[7]["shared_sentinel"]==-1)
         rows=[];o["rows"]=rows
         for i in range(6):
