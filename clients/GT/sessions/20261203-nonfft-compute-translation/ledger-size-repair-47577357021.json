@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_BOUNDED_LEDGER_SHARD_REPAIR",
+  "as_of": "2026-12-06 Baghdad",
+  "failed_run": 47577357021,
+  "job": 145853623747,
+  "head": "33ed4383735108ac05716a0dd49c14df1a0246e5",
+  "old_plan_bytes": 263220,
+  "old_state_bytes": 253894,
+  "shard": "ledger/20261206-common-01.json",
+  "blob_sha": "48e4f9a9f5e4f82c41eb510e8eafd7230513d11f",
+  "archived_keys": 27,
+  "prior_parts": 31,
+  "new_parts": 32,
+  "raw_value_roundtrip": true,
+  "guard_unchanged": true,
+  "max_document_bytes": 262144,
+  "new_plan_bytes": 226629,
+  "new_state_bytes": 217303,
+  "actual_observed": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/ledger-size-repair-47577357021.json",
+  "next": "Observe unchanged plan guard. Consolidate existing bounded parts before adding any 33rd part; no history loss."
+}

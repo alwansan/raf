@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_FOCUS_SYNTHETIC_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47577357091,
+  "job": 145853623942,
+  "head": "33ed4383735108ac05716a0dd49c14df1a0246e5",
+  "conclusion": "failure",
+  "prior_controls_passed": 16,
+  "new_controls_passed": null,
+  "source_acquired": false,
+  "observed_from": "completed job log: compile succeeded, prior 16 controls pass, focus selftest inconclusive without ordinal",
+  "failure": "Unlocalized authored fixture failure before source checkout; no actual focus result.",
+  "retry": "Persist and reread synthetic Cecil property metadata, set explicit static HasThis and exact full assembly identity, split first positive control into three numbered assertions; 14 controls total. Original strict parser unchanged. Retry is diagnostic; root cause unconfirmed.",
+  "actual_observed": true,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-failure-47577357091.json"
+}

@@ -57,7 +57,9 @@ jobs:
           cp tools/gt_original_light_provider_focus/Program.cs "$d/Program.cs"
           cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
           timeout 240s dotnet publish "$d/OriginalScriptOwnerIL.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-light-focus-bin"
-          dotnet "$RUNNER_TEMP/gt-light-focus-bin/OriginalScriptOwnerIL.dll" --selftest
+          dotnet "$RUNNER_TEMP/gt-light-focus-bin/OriginalScriptOwnerIL.dll" --selftest | tee "$RUNNER_TEMP/gt-light-focus-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_PROVIDER_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-focus-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_FOCUS_SELFTEST_PASS=14 "$RUNNER_TEMP/gt-light-focus-selftest.log"
       - name: Obtain pinned original source manifest only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -176,6 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf -- gt-light-focus-managed gt-light-focus-manifest "$RUNNER_TEMP/gt-light-focus-staged" "$RUNNER_TEMP/gt-light-focus-stage.log" "$RUNNER_TEMP/gt-light-focus-build" "$RUNNER_TEMP/gt-light-focus-bin" "$RUNNER_TEMP/gt-light-focus-private.log" "$RUNNER_TEMP/gt-light-focus-auth.py"
+          rm -f -- "$RUNNER_TEMP/gt-light-focus-selftest.log"
           test ! -e gt-light-focus-managed && test ! -e gt-light-focus-manifest && test ! -e "$RUNNER_TEMP/gt-light-focus-staged"
           echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
       - uses: actions/upload-artifact@v4

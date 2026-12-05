@@ -1,4 +1,51 @@
 {
+  "latest_g6_original_managed_light_provider_focus_failure_checkpoint": {
+    "status": "BLOCKED_FOCUS_SYNTHETIC_CONTROLS",
+    "as_of": "2026-12-06 Baghdad",
+    "run": 47577357091,
+    "job": 145853623942,
+    "head": "33ed4383735108ac05716a0dd49c14df1a0246e5",
+    "conclusion": "failure",
+    "prior_controls_passed": 16,
+    "new_controls_passed": null,
+    "source_acquired": false,
+    "observed_from": "completed job log: compile succeeded, prior 16 controls pass, focus selftest inconclusive without ordinal",
+    "failure": "Unlocalized authored fixture failure before source checkout; no actual focus result.",
+    "retry": "Persist and reread synthetic Cecil property metadata, set explicit static HasThis and exact full assembly identity, split first positive control into three numbered assertions; 14 controls total. Original strict parser unchanged. Retry is diagnostic; root cause unconfirmed.",
+    "actual_observed": true,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-failure-47577357091.json"
+  },
+  "latest_g4_compiled_prefix_diagnostic_actual_observed_checkpoint": {
+    "status": "ACTUAL_AUTHENTICATED_COMPILED_PREFIX_ARGUMENT_LITERAL_DIFFERENCE",
+    "as_of": "2026-12-06 Baghdad",
+    "run": 47574478237,
+    "job": 145844545129,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-actual-47574478237.json",
+    "exact_prefix_sites": 0,
+    "exact_base_call_signature_sites": 2,
+    "original_prefix_argument_counts": [
+      4,
+      4
+    ],
+    "rebuilt_prefix_argument_counts": [
+      2,
+      2
+    ],
+    "rebuilt_prefix_constant_or_null_counts": [
+      2,
+      2
+    ],
+    "actual_observed": true,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
   "latest_g6_original_managed_light_provider_focus_checkpoint": {
     "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_CANDIDATES",
     "as_of": "2026-12-06 Baghdad",
@@ -7,7 +54,7 @@
     "adapter": "tools/gt_original_light_provider_focus/Program.cs",
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-focus.yml",
     "planned_prior_controls": 16,
-    "planned_new_controls": 12,
+    "planned_new_controls": 14,
     "planned_focus_sites": 11,
     "focus_name_order": [
       "ambientMode",
@@ -49,8 +96,9 @@
     "parallel_sh_run": 47576473170,
     "parallel_g4_run": 47574478237,
     "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json",
-    "next": "Observe 16 prior and 12 new source-free controls, then actual 4+7 focus partition. Do not infer value or runtime reachability from adjacency.",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json"
+    "next": "Verify persisted authored fixture and numbered controls; then replay authenticated focus census. No acceptance relaxation.",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json",
+    "prior_failed_run": 47577357091
   },
   "latest_g2_g3_g6_sh_layout_rejection_diagnostic_checkpoint": {
     "status": "PREPARED_PAIRED_SH_LAYOUT_FIRST_REJECTION_DIAGNOSTIC",
@@ -145,34 +193,6 @@
     "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-actual-47573539226.json",
     "next": "Replay actual original and rebuilt exact loaded DLL pins and report paired bounded prefix diagnostics without weakening strict equivalence."
   },
-  "latest_g2_g3_g6_sh_structural_layout_actual_failure_checkpoint": {
-    "status": "BLOCKED_SH_STRUCTURAL_LAYOUT_CAPTURE_DUPLICATE_CONTROL",
-    "as_of": "2026-12-06 Baghdad",
-    "run": 47573539225,
-    "job": 145841594884,
-    "head": "e3c5bfdac7a44dc5badda0a572d86cfd3fda5887",
-    "conclusion": "failure",
-    "failure_stage": "Authenticate recovery tools and run authored controls before original acquisition",
-    "old_code_blob": "b8b41036973b8baae0a598def5dbb067b9fa099d",
-    "previous_unity_census_controls_passed": 8,
-    "new_controls_passed": 3,
-    "new_controls_failed": 1,
-    "failed_control": "test_exact_marker",
-    "failure": "Adjacent identical bodies share a newline boundary; nonoverlapping bytes.count of newline-delimited bodies admitted duplicate.",
-    "fix": "Require unique exact body and unique complete marker token independently in addition to exact newline-delimited body. Extend existing control to differing body with duplicate marker and v3/v13 token distinction. No relaxation.",
-    "retry_prepared": true,
-    "actual_observed": true,
-    "source_acquired": false,
-    "original_layout_candidate_comparison_verified": false,
-    "semantic_identity_verified": false,
-    "actual_runtime_module_identity_verified": false,
-    "actual_runtime_descriptor_values_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-actual-failure-47573539225.json"
-  },
   "latest_g2_g3_g6_sh_structural_layout_actual_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_SAME_RUN_PAIRED_SH_LAYOUT_CANDIDATE_CENSUS",
     "as_of": "2026-12-06 Baghdad",
@@ -196,47 +216,6 @@
     "all_gates_open": true,
     "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-actual-prepared.json",
     "next": "Observe four new source-free controls and prior real compiler controls, then actual private source and Unity paired census. No ordinal matching, absent-name inference or production patch."
-  },
-  "latest_g4_compiled_prefix_diagnostic_controls_failure_checkpoint": {
-    "status": "BLOCKED_COMPILED_PREFIX_DIAGNOSTIC_CONTROLS_NULLABILITY_BUILD",
-    "as_of": "2026-12-06 Baghdad",
-    "run": 47572570734,
-    "job": 145838517629,
-    "head": "c5d6fb4e5793f7f2638af89b54aeea8cb3bd951d",
-    "conclusion": "failure",
-    "failure_stage": "C# compile before selftests",
-    "error": "CS8604",
-    "old_code_blob": "462299555077e9bf63b39df31866dc0413c3ae63",
-    "new_controls_passed": 0,
-    "actual_observed": true,
-    "scope": "Compiler nullability flow does not infer custom Need guard. Fix only: bind BaseType to a checked non-null local for exact type comparison; no relaxed acceptance or new evidence.",
-    "retry_prepared": true,
-    "original_compiled_prefix_parity_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-failure-47572570734.json"
-  },
-  "latest_g4_compiled_prefix_diagnostic_controls_checkpoint": {
-    "status": "PREPARED_COMPILED_PREFIX_MISMATCH_DIAGNOSTIC_CONTROLS",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_run": 47569860234,
-    "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-compare-actual-47569860234.json",
-    "adapter": "tools/gt_original_script_base_forward/CompiledPrefixDiagnostic.cs",
-    "workflow": ".github/workflows/raft-gt-original-script-compiled-prefix-diagnostic-controls.yml",
-    "planned_new_controls": 9,
-    "scope": "Source-free exact base constructor call census, bounded prefix categories, contiguous final argument suffix, order and bound type checks, incoming branch and EH flags; earlier field stores or other instructions never ignored for strict parity. Nine synthetic controls. No actual mismatch cause classified yet.",
-    "actual_observed": false,
-    "original_compiled_prefix_parity_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-prepared.json",
-    "next": "Observe nine controls; then independently replay exact original and rebuilt loaded assembly pins with aggregate per-site mismatch categories. No relaxed parity."
   },
   "latest_g4_compiled_forwarding_comparison_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_COMPILED_CONSTRUCTOR_PREFIX_MISMATCH",
@@ -295,32 +274,6 @@
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-compiler-canary-actual-47571571113.json",
     "next": "Fresh private same-run source and Unity paired stage structural layout census, independently authenticated route/stage/scope; report exact candidates, ambiguity, unmatched, and unsupported without semantic/runtime inference."
   },
-  "latest_g2_g3_g6_sh_structural_layout_compiler_canary_checkpoint": {
-    "status": "PREPARED_REAL_COMPILER_SH_ANONYMOUS_LAYOUT_CANARY",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_run": 47570585971,
-    "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-controls-actual-47570585971.json",
-    "prior_code_blob": "aa1f2dd469790d23c5a18bd24522aaff5e08710c",
-    "prior_receipt_blob": "b00ff7653acaeff56308100b0a01f52d56212bc6",
-    "adapter": "tools/gt_full_b46_native_arrays/priority_sh_structural_layout_compiler_canary.py",
-    "workflow": ".github/workflows/raft-gt-priority-sh-structural-layout-compiler-canary.yml",
-    "planned_annotation_controls": 7,
-    "planned_real_compiler_controls": 6,
-    "planned_compiled_pairs": 6,
-    "planned_validated_modules": 12,
-    "scope": "Authored GLSL fragment real compiler, validate named and actual spirv-opt stripped/compact-ID modules. Recursive vec/matrix/nested struct array layout; positive exact offsets and negative shifted offset, major, array length, descriptor drift, duplicate. Strict resource annotation preflight rejects result-producing group instructions and unknown reachable layout annotations. No original data or runtime inference.",
-    "actual_observed": false,
-    "original_layout_candidate_comparison_verified": false,
-    "semantic_identity_verified": false,
-    "actual_runtime_module_identity_verified": false,
-    "actual_runtime_descriptor_values_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Observe 13 previous fixture and 13 new compiler/annotation controls. If successful, privately compare independently authenticated same-scope exact paired original and Unity compiled stages using strict preflight and full-layout-only candidate census. No ordinal join or runtime inference.",
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-compiler-canary-prepared.json"
-  },
   "latest_g2_g3_g6_sh_structural_layout_controls_actual_checkpoint": {
     "status": "PASS_AUTHORED_SH_ANONYMOUS_STRUCTURAL_LAYOUT_CANDIDATE_CONTROLS",
     "as_of": "2026-12-06 Baghdad",
@@ -368,30 +321,6 @@
     "device": false,
     "XAPK": false,
     "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-controls-actual-47568684228.json"
-  },
-  "latest_g4_compiled_forwarding_actual_trial_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_ORIGINAL_REBUILT_CONSTRUCTOR_PREFIX_COMPARISON",
-    "as_of": "2026-12-06 Baghdad",
-    "prior_trial_run": 47566882508,
-    "prior_controls_run": 47568684228,
-    "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-controls-actual-47568684228.json",
-    "adapter_blob": "5e3aab43e3e59935777265d1f5bd0019f8084776",
-    "private_compare_blob": "c05712f646b7c71888dfc24096df35e758e1d317",
-    "editor_loaded_pin_probe_blob": "a5e80fedbb91935593190022f266736574f0a210",
-    "workflow_blob": "e2bbe0a0bdd7700739404f46a9ca8cde30bc02c0",
-    "workflow": ".github/workflows/raft-gt-original-script-compiled-forwarding-compare.yml",
-    "planned_sites": 2,
-    "scope": "Fresh full original export and same private two-span trial; reproduce prior successful trial aggregate, Unity probe privately hashes exact loaded target DLL in Library/ScriptAssemblies, host matches byte pin and reauthenticates baseline diagnostic sites and original metadata family. Exact original/rebuilt method signature, normalized direct ldarg prefix and base call comparison with paired self-module roles and external full identity. Keep failures count-only; no full-method/semantic or runtime equivalence.",
-    "actual_observed": false,
-    "original_compiled_prefix_parity_verified": false,
-    "original_destination_script_identity_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Observe same-run loaded pin and two exact prefix comparisons; if mismatch classify type/scope/order separately. If accepted, next original consumer serialized pointer resolution in projected editor.",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-compare-prepared.json"
   },
   "latest_g2_g3_g6_unity_api_sh_load_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_UNITY_API_PAIRED_SH_CENSUS_NAMES_STRIPPED",
@@ -451,86 +380,6 @@
     "device": false,
     "XAPK": false
   },
-  "latest_g4_compiled_forwarding_controls_checkpoint": {
-    "status": "PREPARED_AUTHORED_COMPILED_CONSTRUCTOR_FORWARDING_COMPARISON_CONTROLS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47566882508,
-    "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-trial-actual-47566882508.json",
-    "prior_actual_receipt_blob": "6aae78b9bb82e7e50f7ad797ad0807a24d7e120a",
-    "code_blob": "a25c7791f085d13cce5b88f366257d457d4796a9",
-    "workflow_blob": "677dc1c95201da157bc0dbdd3d55a9b160f785a1",
-    "workflow": ".github/workflows/raft-gt-original-script-compiled-forwarding-controls.yml",
-    "planned_controls": 11,
-    "source_free": true,
-    "scope": "Strict metadata paired method signature and original/rebuilt normalized straight-line ldarg prefix plus exact base constructor call signature, raw generic owner/slot, bound argument type checks, no branch/EH to accepted prefix. Explicit paired self-module roles may differ in full assembly version; external full identity exact; no external name-only equivalence, full body or semantic/runtime equivalence. Accept harmless nop and alternate ldarg encoding; reject argument ordering, branch, name/type/target/scope drift. Controls use authored Cecil methods only.",
-    "actual_observed": false,
-    "original_compiled_prefix_parity_verified": false,
-    "original_full_method_equivalence_verified": false,
-    "original_runtime_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_sh": {
-      "run": 47567881306,
-      "job": 145823693355,
-      "head": "5fb707cf94afda2e3bc50df275554c73c1ed821f",
-      "status": "in_progress",
-      "active_step": "Perform one bounded genuine original source export with three same-instance traces"
-    },
-    "next": "After controls pass, independently reauthenticate exact original sites, original DLL, fresh trial candidate and actual Unity compiled target DLL, require same two admitted methods and compare prefix using paired scope. Record failures by bounded categories; no entire method or original scene runtime claim.",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-controls-prepared.json"
-  },
-  "latest_g2_g3_g6_unity_api_sh_load_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_UNITY_API_PAIRED_SH_LOAD_CENSUS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_cpu_run": 47565837736,
-    "prior_unity_api_run": 47516486589,
-    "prior_pixels_run": 47562137962,
-    "adapter_blob": "10360b32c901fec89a427d2f2bc5c39125ac53d1",
-    "workflow_blob": "b3c67a5a0145507531d663874bbea161c77d2a91",
-    "workflow": ".github/workflows/raft-gt-priority-unity-api-sh-load-audit.yml",
-    "planned_new_controls": 8,
-    "planned_paired_masks": [
-      3,
-      19
-    ],
-    "planned_compiled_stages": 8,
-    "arms": [
-      "explicit_selector",
-      "engine_pragma"
-    ],
-    "scope": "Fresh original owner and native export graph closure through proven public-engine wrapper stage. Reproduce 16 route compiler interfaces and exact combined API marker before selecting both paired masks in both arms. Decode and validate 8 Unity Android Vulkan API stage modules and report direct named SH loads, recursive bounded Uniform/StorageBuffer resource shape, descriptor decoration and member-name completeness. Anonymous or nested/unsupported resource paths never imply absence. No actual runtime module/descriptor binding or original Unity binary identity.",
-    "actual_observed": false,
-    "original_unity_binary_identity_verified": false,
-    "actual_runtime_module_identity_verified": false,
-    "actual_runtime_descriptor_values_verified": false,
-    "direct_original_sh_consumption_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_g4": {
-      "run": 47566882508,
-      "job": 145820538027,
-      "head": "3953dd8a3e7cc1242d13155c76ee97c479e03055",
-      "status": "in_progress",
-      "active_steps": [
-        "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
-      ]
-    },
-    "next": "Observe eight compiled API stages and metadata completeness; compare explicit/engine arms to prior CPU counts. If names stripped or nested resources unresolved, require independently authenticated offset and descriptor provenance before attribution. No runtime identity inferred.",
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-unity-api-sh-load-prepared.json"
-  },
-  "latest_g4_surgical_trial_run_observation": {
-    "run": 47566882508,
-    "job": 145820538027,
-    "head": "3953dd8a3e7cc1242d13155c76ee97c479e03055",
-    "status": "in_progress",
-    "active_steps": [
-      "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
-    ]
-  },
   "latest_g4_private_forwarding_surgical_controls_actual_checkpoint": {
     "status": "PASS_AUTHORED_EXACT_SURGICAL_FORWARDING_SPAN_CONTROLS",
     "as_of": "2026-12-05 Baghdad",
@@ -553,30 +402,6 @@
     "device": false,
     "XAPK": false,
     "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-controls-actual-47565954094.json"
-  },
-  "latest_g4_private_forwarding_surgical_trial_checkpoint": {
-    "status": "PREPARED_PRIVATE_TWO_SPAN_FORWARDING_EDITOR_TRIAL",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47563844589,
-    "prior_controls_run": 47565954094,
-    "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-controls-actual-47565954094.json",
-    "adapter_blob": "dcb9f8ac498dc5a7b91085abc7b5daed43d09f8f",
-    "private_candidate_blob": "2fbbe139bb4b26d1e33057fad0146d72dc698179",
-    "workflow_blob": "b5b159e22259bbaa53e240d266a9b1cdfee31050",
-    "workflow": ".github/workflows/raft-gt-original-script-base-forward-surgical-trial.yml",
-    "planned_edited_files": 1,
-    "planned_edited_spans": 2,
-    "scope": "Fresh exact original full export and baseline editor compile, require same current authenticated two-site forwarding result and exact aggregate; independent Roslyn same method replay and byte-preserving UTF8 BOM-aware span replacement. Move baseline intact to runner-private backup, rebuild clean editor from pinned inputs (original settings recreated exactly), only candidate file two spans changed, query adjustment only if target file edited, second guarded Unity compile, rehash original export/managed/baseline/trial source and meta. Safe fixed aggregate only; no original byte identity claim for trial, no production.",
-    "actual_observed": false,
-    "trial_compilation_observed": false,
-    "original_destination_script_identity_verified": false,
-    "semantic_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Observe preparation and second compiler trial. If no longer CS0246, distinguish remaining compiler failures from complete trial identity; do not promote unmodified original identity or production.",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-trial-prepared.json"
   },
   "latest_g2_g3_g6_original_compiled_sh_load_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_ORIGINAL_PAIRED_PASS0_COMPILED_SH_LOAD_CENSUS",
@@ -604,33 +429,6 @@
     "device": false,
     "XAPK": false,
     "next": "Separate actual Unity compiled stage/resource route from glslang observation; obtain exact native/diagnostic mask3/19 compiled module and descriptor/member provenance or report API limitations. Do not infer SH direct consumption or change original shader from this result."
-  },
-  "latest_g4_private_forwarding_surgical_controls_checkpoint": {
-    "status": "PREPARED_AUTHORED_SURGICAL_FORWARDING_SPAN_CONTROLS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_run": 47563844589,
-    "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-actual-47563844589.json",
-    "prior_admitted_sites": 2,
-    "code_blob": "badf158ad8f10089cff2d161bd683d7ba4db1273",
-    "workflow_blob": "1a4f7dd0d7f723c27c4c904363f3aab0c55f3dbe",
-    "workflow": ".github/workflows/raft-gt-original-script-base-forward-surgical-controls.yml",
-    "planned_controls": 12,
-    "source_free": true,
-    "scope": "Use verified forwarding result and exact Roslyn immediate cast/default/base last positional argument, exact parameter type syntax and index, preserve escaped identifier spelling and all outside spans; reject inner comments/directives, named/ref args, this initializer, parenthesized unsupported forms, type drift, nonadmission, overlapping and missing edits. Parse before/after, no original source acquisition, no actual edit or semantic compilation.",
-    "actual_observed": false,
-    "original_trial_performed": false,
-    "semantic_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_sh": {
-      "run": 47565837736,
-      "status": "in_progress",
-      "head": "455a32ba94bbb6f73b1fe88f1b96b8e8cf1f6668"
-    },
-    "next": "Observe authored controls then implement same-run private edit plan with fresh exact source/DLL and proven forwarding reauthentication. Require byte-preserving copy, verify editor stage and original export pins, second compile and diagnostic change; do not mutate original source.",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-controls-prepared.json"
   },
   "latest_g4_original_base_direct_forward_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_ORIGINAL_DIRECT_BASE_FORWARDING_BOTH_SITES",
@@ -660,22 +458,6 @@
     "device": false,
     "XAPK": false
   },
-  "latest_g4_private_forwarding_trial_design": {
-    "status": "DESIGN_PRIVATE_EXACT_DIRECT_FORWARDING_SURGICAL_TRIAL",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_run": 47563844589,
-    "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-actual-47563844589.json",
-    "admitted_sites": 2,
-    "source_mutation": false,
-    "design_only": true,
-    "scope": "Fresh reauthentication of both exact sites and prior forwarding aggregate; stage surgical edit only in isolated editor copy, replace exact cast/default argument with the authenticated original parameter token using Roslyn span validation. Require last positional base argument, exact metadata/name/type/index, no directives or non-whitespace trivia in replaced span, two nonoverlapping edits, unchanged outside spans, original export and meta untouched. Run source-free positive/negative controls before any original replay; second compiler trial only after admission. Do not claim source semantic mapping or successful game repair.",
-    "actual_observed": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "design": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-trial-design.json"
-  },
   "latest_g2_g3_g6_compiled_sh_load_controls_actual_checkpoint": {
     "status": "PASS_AUTHORED_COMPILED_SH_UNIFORM_MEMBER_LOAD_CENSUS_CONTROLS",
     "as_of": "2026-12-05 Baghdad",
@@ -696,34 +478,6 @@
     "XAPK": false,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-actual-47564922142.json",
     "actual_observed": true
-  },
-  "latest_g2_g3_g6_original_compiled_sh_load_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_PAIRED_PASS0_COMPILED_SH_MEMBER_LOAD_CENSUS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47562137962,
-    "prior_controls_run": 47564922142,
-    "prior_controls_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-actual-47564922142.json",
-    "adapter_blob": "c8581b174e73bae482e7677aaf082d5bf76e2df9",
-    "controls_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
-    "workflow_blob": "fcdc6cffd2e7c706c2a0b6eedff5c75b6c3c2569",
-    "workflow": ".github/workflows/raft-gt-priority-original-sh-compiled-load-audit.yml",
-    "planned_masks": [
-      3,
-      19
-    ],
-    "planned_stages": 4,
-    "source_only": true,
-    "scope": "Fresh authenticated 82 source owners, 5883 weighted slots, unique 74 rows/58 programs/33 pairs cohort; same exact combined paired source interfaces for masks3/19 only. Compile both stages with glslang and report direct named SH loads and unresolved pointer uses, no negative absence or actual Unity binary claim. No Unity export or production.",
-    "actual_observed": false,
-    "original_unity_binary_identity_verified": false,
-    "original_compiled_loads_verified": false,
-    "direct_original_sh_consumption_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "Inspect four compiled stages, compare mask3/19 original static references and actual load observations; investigate unresolved pointers before considering private runtime binding measurement.",
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-sh-compiled-load-prepared.json"
   },
   "latest_g2_g3_g6_native_sh_pass0_scope_actual_checkpoint": {
     "status": "ACTUAL_NATIVE_SH_FULL_WRAPPER_EXACT_PASS0_RESPONSE_EQUAL_ALL_TWELVE_PAIRS",
@@ -764,75 +518,6 @@
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-pass0-scope-actual-47562137962.json",
     "actual_observed": true
   },
-  "latest_g2_g3_g6_compiled_sh_load_controls_checkpoint": {
-    "status": "PREPARED_AUTHORED_COMPILED_SH_MEMBER_LOAD_CENSUS_CONTROLS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_run": 47562137962,
-    "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-pass0-scope-actual-47562137962.json",
-    "prior_receipt_blob": "532822fae23e0f6a7a34e88e83355f257e145c2f",
-    "code_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
-    "workflow_blob": "89641d9701130211b7f9ba531534c8ff97280ba0",
-    "workflow": ".github/workflows/raft-gt-priority-native-sh-compiled-load-controls.yml",
-    "planned_controls": 8,
-    "source_free": true,
-    "scope": "Bounded raw-id SPIR-V direct Uniform Block OpAccessChain/OpLoad census of exact seven SH member names with integer constant first member and declared offsets; count unsupported pointers and unresolved loads separately. Authored compiler fixtures compare direct read versus declaration-only. Does not establish liveness, binding values, original Unity binary or negative absence proof.",
-    "actual_observed": false,
-    "original_compiled_loads_verified": false,
-    "direct_original_sh_consumption_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "next": "After authored controls, authenticate only two original paired Pass0 masks3/19 and reconstruct exact translated combined stage pair. Compile both stages and count named member loads without claiming runtime route or original Unity binary equivalence. Compare to prior original static read census; if unresolved use report nonadmission.",
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-compiled-load-controls-prepared.json"
-  },
-  "latest_g4_base_direct_forward_run_observation": {
-    "run": 47563844589,
-    "job": 145811021028,
-    "head": "47630fcd1d663967187e11a80a220e9d4ba214eb",
-    "status": "in_progress",
-    "pre_acquisition_controls_passed": true,
-    "active_steps": [
-      "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
-    ]
-  },
-  "latest_g4_original_base_direct_forward_replay_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_ORIGINAL_DIRECT_BASE_FORWARDING_REPLAY",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_generic_run": 47561008398,
-    "prior_controls_run": 47563019252,
-    "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-controls-actual-47563019252.json",
-    "prior_authenticated_sites": 2,
-    "planned_python_controls": 10,
-    "code_blob": "1bf468d7394027daf88e9ec3d0f340545b5e5542",
-    "stage_blob": "48634c7ff2697637f624311039af35129e19e048",
-    "adapter_blob": "77226ea0ff0d619dad4f627d3fdf16b4b3b038e9",
-    "workflow_blob": "5aff11ac3a450fe8530af24cde3a2f5adcb0e227",
-    "workflow": ".github/workflows/raft-gt-original-script-base-forward.yml",
-    "run": 47563844589,
-    "head": "47630fcd1d663967187e11a80a220e9d4ba214eb",
-    "run_status": "pending",
-    "actual_observed": false,
-    "scope": "Fresh same-current authenticated original owner/shape/cast/generic aggregate, exact paired bounded direct parameter forwarding census. Eleven C# and ten new Python controls before source acquisition, strict schema and nonadmission; no source mutation, general stack solver, semantic binding or exact source-to-IL mapping.",
-    "original_forwarding_verified": false,
-    "semantic_binding_verified": false,
-    "exact_instruction_mapping_verified": false,
-    "stack_provenance_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_sh": {
-      "run": 47562137962,
-      "job": 145805605604,
-      "status": "in_progress",
-      "active_steps": [
-        "Compare full wrapper and exact original-state Pass0-only L1/L2 A/B/A"
-      ]
-    },
-    "next": "Observe pre-acquisition controls and original forwarding admission. If both exact bounded sites admitted, plan private surgical isolated editor compile; otherwise classify nonadmission. Do not repeat active SH run.",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-prepared.json"
-  },
   "latest_g4_base_direct_forward_controls_actual_checkpoint": {
     "status": "PASS_AUTHORED_DIRECT_BASE_ARGUMENT_FORWARDING_CONTROLS",
     "run": 47563019252,
@@ -853,42 +538,6 @@
     "production": false,
     "device": false,
     "XAPK": false
-  },
-  "latest_g4_base_direct_forward_controls_checkpoint": {
-    "status": "PREPARED_AUTHORED_DIRECT_BASE_ARGUMENT_FORWARDING_CONTROLS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47561008398,
-    "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-actual-47561008398.json",
-    "prior_exact_generic_slots": 2,
-    "prior_ldarg_family_sites": 2,
-    "planned_new_controls": 11,
-    "source_free": true,
-    "code_blob": "1bf468d7394027daf88e9ec3d0f340545b5e5542",
-    "stage_blob": "48634c7ff2697637f624311039af35129e19e048",
-    "workflow_blob": "e34925ed6b612b5e60a4e0e1be51b4af4aa1bf1f",
-    "workflow": ".github/workflows/raft-gt-original-script-base-forward-controls.yml",
-    "scope": "Strict source-free candidate proof for direct base argument forwarding. Match prior exact instantiated base slot, decode CLI ldarg index, reject this/byref/out/in/name or syntax mismatch, verify original parameter type identity and all prefix argument types, only nop/ldarg straight-line entry prefix with exact stack height, no EH or branch target into prefix/call. Unsupported prefixes remain unproved. No mutation, general stack solver, semantic binding, exact original source-to-IL mapping or production repair.",
-    "actual_observed": false,
-    "original_forwarding_verified": false,
-    "semantic_binding_verified": false,
-    "exact_instruction_mapping_verified": false,
-    "stack_provenance_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "parallel_sh": {
-      "run": 47562137962,
-      "job": 145805605604,
-      "head": "900be4fa31cbc0790ff8afcc2e167bf401247a4d",
-      "status": "in_progress",
-      "conclusion": null,
-      "active_steps": [
-        "Assemble exact source-declared bounded export inputs"
-      ],
-      "pre_acquisition_controls_passed": true
-    },
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-controls-prepared.json",
-    "next": "Verify authored controls, then authenticate same current original owner/shape/cast/generic aggregate and bounded forwarding proof. If both sites admitted, prepare private exact edit and second editor compile without modifying original export. SH independent."
   },
   "latest_g4_original_base_generic_slot_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_BASE_GENERIC_SLOT_SUBSTITUTION_BOTH_SITES",
@@ -929,17 +578,6 @@
     "XAPK": false,
     "all_gates_open": true,
     "next": "Prove direct unmodified original parameter forwarding via strict supported prefix stack and source parameter identity; no source mutation until the proof and subsequent isolated compiler trial."
-  },
-  "latest_g2_g3_g6_native_sh_pass0_run_observed_20261205": {
-    "run": 47562137962,
-    "job": 145805605604,
-    "head": "900be4fa31cbc0790ff8afcc2e167bf401247a4d",
-    "status": "in_progress",
-    "conclusion": null,
-    "active_steps": [
-      "Assemble exact source-declared bounded export inputs"
-    ],
-    "pre_acquisition_controls_passed": true
   },
   "latest_g2_g3_g6_native_sh_pass0_scope_checkpoint": {
     "status": "PREPARED_NATIVE_SH_FULL_WRAPPER_VERSUS_EXACT_PASS0_SCOPE",
@@ -1022,46 +660,6 @@
     "all_gates_open": true,
     "next": "Compare exact native Pass0-only versus four-pass automatic wrapper in same-run paired intervention. Do not infer direct SH use from full-wrapper response."
   },
-  "latest_g4_original_base_generic_run_observed_20261205": {
-    "run": 47561008398,
-    "job": 145802033833,
-    "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
-    "status": "completed",
-    "conclusion": "success",
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-actual-47561008398.json"
-  },
-  "latest_g4_original_base_generic_slot_replay_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_ORIGINAL_BASE_GENERIC_SLOT_METADATA_REPLAY",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47558097065,
-    "prior_controls_run": 47560098289,
-    "prior_controls_job": 145799145559,
-    "prior_controls_head": "8fb7c90cb8be78c962057b9d233df15bac7510d7",
-    "prior_controls_passed": 10,
-    "previous_owner_controls_passed": 13,
-    "previous_cast_controls_passed": 12,
-    "prior_authenticated_sites": 2,
-    "prior_raw_generic_parameter_sites": 2,
-    "planned_new_python_controls": 13,
-    "code_blob": "69fa51c5766676c7ab0a222a93513af0bbd429e0",
-    "stage_blob": "56eef1a85365b0fbb234748d7b18927234e929ca",
-    "adapter_blob": "d77b3a2a052e2ffbf8c604dba90b1f49e907392b",
-    "workflow_blob": "41310dcd24fc223010097ec0f72294ea05db4582",
-    "workflow": ".github/workflows/raft-gt-original-script-base-generic.yml",
-    "controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-controls-actual-47560098289.json",
-    "scope": "Fresh exact original full export/editor CS0246 replay; reauthenticate previous exact current two-site and two-method shape and reproduce prior cast aggregate in same staged generic tool before admitting scope/owner/position substitution. Pair private current site rows in tool order, sort only sanitized pairs; validate bounded counters and nonadmission; finer adjacent opcode only, no guessed missing type, stack provenance, semantic binding or exact source-to-IL identity.",
-    "actual_observed": false,
-    "original_destination_identity_verified": false,
-    "semantic_binding_verified": false,
-    "exact_instruction_mapping_verified": false,
-    "stack_provenance_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-prepared.json",
-    "next": "Inspect actual authenticated generic slot rows; if concrete lexical agreement, separately prove operand/stack or safe original decompiler repair before any source change. SH independently running."
-  },
   "latest_g4_base_generic_slot_controls_actual_checkpoint": {
     "status": "PASS_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
     "run": 47560098289,
@@ -1079,41 +677,6 @@
     "production": false,
     "device": false,
     "XAPK": false
-  },
-  "latest_g2_g3_g6_native_sh_band_run_observed_20261205": {
-    "run": 47559095437,
-    "job": 145795951210,
-    "head": "f2c2bbbfb709fae29263d436d06b0f3d8cdca7c1",
-    "status": "completed",
-    "conclusion": "success",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-actual-47559095437.json"
-  },
-  "latest_g4_base_ctor_generic_slot_controls_checkpoint": {
-    "status": "PREPARED_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_actual_run": 47558097065,
-    "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-cast-actual-47558097065.json",
-    "prior_authenticated_sites": 2,
-    "prior_raw_generic_parameter_sites": 2,
-    "prior_unique_base_ctor_candidates": 2,
-    "prior_last_argument_sites": 2,
-    "planned_controls": 10,
-    "code_blob": "69fa51c5766676c7ab0a222a93513af0bbd429e0",
-    "stage_blob": "56eef1a85365b0fbb234748d7b18927234e929ca",
-    "workflow_blob": "d25f1cedb3b8001ce3c66efa24d81a53114f4d8f",
-    "workflow": ".github/workflows/raft-gt-original-script-base-generic-controls.yml",
-    "source_free": true,
-    "scope": "Separate staged original owner/cast diagnostic; authenticate exact type-reference scope and instantiated base identity, type generic slot owner and position; classify substituted type and lexical cast target, distinguish generic owner parameter, and finer adjacent opcode/control-flow boundaries. Reject unsupported structures, foreign ownership and ambiguous candidates. No Resolve, no external assembly loading, no inferred missing type, semantic binding or stack provenance. Actual original replay only after source-free controls.",
-    "actual_observed": false,
-    "original_destination_identity_verified": false,
-    "semantic_binding_verified": false,
-    "exact_instruction_mapping_verified": false,
-    "stack_provenance_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-controls-prepared.json",
-    "next": "Inspect authored control compile and results; only then dispatch new original metadata replay. SH L1/L2 run continues independently."
   },
   "latest_g4_original_default_base_ctor_generic_actual_checkpoint": {
     "status": "OBSERVED_AUTHENTICATED_ORIGINAL_DEFAULT_BASE_CTOR_GENERIC_PARAMETER_METADATA",
@@ -1146,88 +709,6 @@
     "XAPK": false,
     "all_gates_open": true,
     "next": "Run authored generic slot controls, then separate actual original replay of exact current two sites with strict scope/owner/position. Do not guess missing type or claim compile fixed."
-  },
-  "latest_g2_g3_g6_native_sh_band_intervention_checkpoint": {
-    "status": "PREPARED_NATIVE_SH_L1_X_L2_M8_CAUSAL_INTERVENTION",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_sh_run": 47553209435,
-    "prior_actual_scope": "L0 only; positive on both paired masks 3 and 19",
-    "prior_original_camera_run": 47546392096,
-    "prior_sh_calibration_run": 47549393692,
-    "planned_witnesses": 3,
-    "planned_masks": [
-      3,
-      19
-    ],
-    "planned_coefficients": [
-      {
-        "band": 1,
-        "lane": 3,
-        "packed": "SHAr/Ag/Ab.x"
-      },
-      {
-        "band": 2,
-        "lane": 8,
-        "packed": "SHC.rgb"
-      }
-    ],
-    "planned_arms": 12,
-    "planned_frames": 36,
-    "planned_new_host_controls": 12,
-    "code": {
-      "editor": "b952d9960b67bac6547cef05f7e1f723b3cd6155",
-      "shader": "0dd9077d6066e80c536cfd356c215eabdd511d64",
-      "audit": "3b5cea90e303a3a745f297359b34bcd20281f625",
-      "workflow": "3745388556106ef5eef57316a7bcbd700cfee8ad"
-    },
-    "workflow": ".github/workflows/raft-gt-priority-native-sh-band-intervention.yml",
-    "scope": "Each selected coefficient is independently perturbed A/B/A, with per-receiver L0 fixed and all other lanes zero; verify full seven packed CPU vectors, separate band and constant L0 GPU canary draw, mask and repeat/restore guards, exact same-instance original geometry and unchanged uninstrumented translated shader RGB readback. Require prior SH/camera cohort counts and source/material identity. No assumption of direct shader consumption or whole band response, no original runtime values or device inference.",
-    "actual_observed": false,
-    "original_sh_inputs_verified": false,
-    "direct_original_sh_consumption_verified": false,
-    "original_scene_lighting_verified": false,
-    "original_runtime_keyword_route_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "parallel_g4": {
-      "run": 47558097065,
-      "job": 145792852200,
-      "head": "27f2756cd56325ac0fc43cf64d1065ce98ced8c1",
-      "observed_status": "in_progress",
-      "observed_conclusion": null,
-      "active_steps": [
-        "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
-      ],
-      "pre_acquisition_controls_passed": true
-    },
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-prepared.json",
-    "next": "Inspect accepted arms and per-band/mask response, distinguish direct shader register consumption from engine context independently; if transport or coverage invalid, do not infer no response. Check active G4 actual result separately."
-  },
-  "latest_g4_original_default_cast_metadata_replay_checkpoint": {
-    "status": "PREPARED_AUTHENTICATED_ORIGINAL_DEFAULT_CAST_METADATA",
-    "as_of": "2026-12-05 Baghdad",
-    "prior_original_run": 47552145928,
-    "prior_authored_run": 47554194011,
-    "prior_original_sites": 2,
-    "prior_method_population": 2,
-    "prior_authored_cast_controls": 12,
-    "adapter_blob": "851c531e3ad73e765c35ffa59617a8d33604134c",
-    "workflow_blob": "71a086325616f963077d520a12bd19d726135d5b",
-    "workflow": ".github/workflows/raft-gt-original-script-default-cast.yml",
-    "planned_new_python_controls": 13,
-    "actual_observed": false,
-    "scope": "Fresh exact original source export/editor CS0246 authentication, strict reproduction of prior default-cast shape and owner/method aggregates, then separately staged cast metadata tool with source and assembly pre/post fingerprint checks. Fixed schema and sorted aggregate-only rows; lexical call, conversion operand/operator, and adjacent predecessor candidates only. Unsupported shape retained; no semantic binding, missing type guess, or instruction identity. No production or device run.",
-    "dispatch": "push of new diagnostic workflow",
-    "original_destination_identity_verified": false,
-    "semantic_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-cast-prepared.json",
-    "next": "Inspect actual original candidate census after controls and cleanup. If lexical candidates exist, establish independent metadata evidence before any source fix. Native SH coefficient-group isolation remains independent."
   },
   "latest_gt_ledger_revalidation_20261205_sh": {
     "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
@@ -1415,55 +896,6 @@
     "XAPK": false,
     "all_gates_open": true
   },
-  "latest_g4_default_expression_consumer_shape_controls_actual_retry_checkpoint": {
-    "as_of": "2026-12-05 Baghdad",
-    "status": "G4_DEFAULT_EXPRESSION_CONSUMER_CONTROLS_ACTUAL_BLOCKED_RETRY_QUEUED",
-    "actual": {
-      "run": 47551165406,
-      "job": 145770961266,
-      "head": "2e01957f8614a3146d33b72e5a52ae595ba2313c",
-      "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-shape-controls-actual-47551165406.json",
-      "tool_compiled": true,
-      "controls_passed": null,
-      "exact_failed_fixture_observed": false
-    },
-    "retry": {
-      "run": 47551279502,
-      "head": "9c385edb7cdf8567f70156a8928ba6dfb4e63269",
-      "code": "d9e0f8e19746cc5467ea0cce1c8ec9d35e56c2ec",
-      "actual_observed": false
-    },
-    "next": "Inspect corrected authored control run; then original authenticated replay only if pass. Native SH remains separate pending implementation.",
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true
-  },
-  "latest_g4_default_expression_consumer_shape_controls_checkpoint": {
-    "as_of": "2026-12-05 Baghdad",
-    "status": "G4_DEFAULT_EXPRESSION_CONSUMER_SHAPE_AUTHORED_CONTROLS_ACTIVE",
-    "prior_actual_run": 47548249229,
-    "prior_other_sites": 2,
-    "code_commit": "dceea0b433a5e212e18cf0a903a86d5561a4441a",
-    "run": 47551165406,
-    "job": 145770961266,
-    "head": "2e01957f8614a3146d33b72e5a52ae595ba2313c",
-    "planned_controls": 24,
-    "actual_observed": false,
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-shape-controls-prepared.json",
-    "next": "Inspect authored controls then fresh authenticated original site replay with independent owner and strict two-site aggregate; no inferred type or destination. Native SH causal intervention design remains next independent implementation.",
-    "parallel_sh": {
-      "prior_actual": 47549393692,
-      "design": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-intervention-design.json",
-      "implementation_written": false,
-      "workflow_dispatched": false
-    },
-    "semantic_binding_verified": false,
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true
-  },
   "latest_g2_g3_g6_sh_input_actual_g4_default_context_actual_checkpoint": {
     "as_of": "2026-12-05 Baghdad",
     "status": "G2_G3_G6_AUTHORED_SH_GPU_ACTUAL_G4_DEFAULT_CONTEXT_ACTUAL_BLOCKED_NEXT_DESIGNED",
@@ -1570,27 +1002,6 @@
     "XAPK": false,
     "all_gates_open": true
   },
-  "latest_g4_default_expression_context_controls_checkpoint": {
-    "as_of": "2026-12-05 Baghdad",
-    "status": "G4_DEFAULT_EXPRESSION_ARGUMENT_METADATA_CONTROLS_ACTIVE",
-    "run": 47547272723,
-    "head": "b87e44b07844203d004dbcf6cc5ee8d43652a7bc",
-    "code_commit": "f7b2756f81d0f772f7154c2408a8a1066ac223e9",
-    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-context-controls-prepared.json",
-    "prior_actual_run": 47304488168,
-    "actual_observed": false,
-    "next": "Inspect authored controls; then integrate authenticated original-site adapter and actual replay only with passing controls. No guessed type or binding.",
-    "parallel_camera": {
-      "run": 47546392096,
-      "job": 145755847130,
-      "observed_status": "in_progress",
-      "observed_phase": "Verify actual expanded typed native source-ordinal links"
-    },
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true
-  },
   "latest_g2_g3_g6_native_translated_marker_camera_checkpoint": {
     "as_of": "2026-12-05 Baghdad",
     "status": "G2_G3_G6_ORIGINAL_MARKER_ABI_ACTUAL_NATIVE_CAMERA_ACTIVE",
@@ -1636,26 +1047,6 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true
-  },
-  "latest_g2_g3_g6_translated_route_marker_controls_checkpoint": {
-    "as_of": "2026-12-05 Baghdad",
-    "status": "G2_G3_G6_TRANSLATED_ROUTE_MARKER_AUTHORED_COMPILER_CONTROLS_ACTUAL",
-    "run": 47544443941,
-    "head": "4c914dac64da8014d903487d88095d55cd521cba",
-    "code_commit": "6c95f79f6173bc8a36fecc6a64ac69cb280d172e",
-    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-translated-route-marker-controls-prepared.json",
-    "authored_masks": 16,
-    "python_controls": 9,
-    "actual_observed": true,
-    "next": "Integrate authenticated original translated Pass0 pair compilation and strict original ABI plus single marker extension; then native camera marker readback. No projected original fragment or runtime identity inferred.",
-    "production": false,
-    "device": false,
-    "XAPK": false,
-    "all_gates_open": true,
-    "job": 145749783694,
-    "actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-translated-route-marker-controls-actual-47544443941.json",
-    "host_controls_passed": 9,
-    "authored_masks_compiled": 16
   },
   "latest_g2_g3_g6_ambient_literal_actual_checkpoint": {
     "as_of": "2026-12-05 Baghdad",
@@ -3588,6 +2979,39 @@
         "latest_top_exact_prestaged_resource_recheck",
         "latest_top_original_scene_draw",
         "latest_visual_integration"
+      ]
+    },
+    {
+      "path": "ledger/20261206-common-01.json",
+      "blob_sha": "48e4f9a9f5e4f82c41eb510e8eafd7230513d11f",
+      "keys": [
+        "latest_g2_g3_g6_compiled_sh_load_controls_checkpoint",
+        "latest_g2_g3_g6_native_sh_band_intervention_checkpoint",
+        "latest_g2_g3_g6_native_sh_band_run_observed_20261205",
+        "latest_g2_g3_g6_native_sh_pass0_run_observed_20261205",
+        "latest_g2_g3_g6_original_compiled_sh_load_checkpoint",
+        "latest_g2_g3_g6_sh_structural_layout_actual_failure_checkpoint",
+        "latest_g2_g3_g6_sh_structural_layout_compiler_canary_checkpoint",
+        "latest_g2_g3_g6_translated_route_marker_controls_checkpoint",
+        "latest_g2_g3_g6_unity_api_sh_load_checkpoint",
+        "latest_g4_base_ctor_generic_slot_controls_checkpoint",
+        "latest_g4_base_direct_forward_controls_checkpoint",
+        "latest_g4_base_direct_forward_run_observation",
+        "latest_g4_compiled_forwarding_actual_trial_checkpoint",
+        "latest_g4_compiled_forwarding_controls_checkpoint",
+        "latest_g4_compiled_prefix_diagnostic_controls_checkpoint",
+        "latest_g4_compiled_prefix_diagnostic_controls_failure_checkpoint",
+        "latest_g4_default_expression_consumer_shape_controls_actual_retry_checkpoint",
+        "latest_g4_default_expression_consumer_shape_controls_checkpoint",
+        "latest_g4_default_expression_context_controls_checkpoint",
+        "latest_g4_original_base_direct_forward_replay_checkpoint",
+        "latest_g4_original_base_generic_run_observed_20261205",
+        "latest_g4_original_base_generic_slot_replay_checkpoint",
+        "latest_g4_original_default_cast_metadata_replay_checkpoint",
+        "latest_g4_private_forwarding_surgical_controls_checkpoint",
+        "latest_g4_private_forwarding_surgical_trial_checkpoint",
+        "latest_g4_private_forwarding_trial_design",
+        "latest_g4_surgical_trial_run_observation"
       ]
     }
   ],

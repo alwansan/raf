@@ -112,29 +112,38 @@ internal static class Program
         var mod=a.MainModule;
         var t=new TypeDefinition("UnityEngine","RenderSettings",TypeAttributes.Public,mod.TypeSystem.Object);mod.Types.Add(t);
         var d=new MethodDefinition("set_ambientIntensity",MethodAttributes.Public|MethodAttributes.Static|MethodAttributes.SpecialName,mod.TypeSystem.Void);
-        d.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Single));t.Methods.Add(d);
+        d.HasThis=false;d.Parameters.Add(new ParameterDefinition(mod.TypeSystem.Single));t.Methods.Add(d);
+        d.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
         var prop=new PropertyDefinition("ambientIntensity",PropertyAttributes.None,mod.TypeSystem.Single){SetMethod=d};t.Properties.Add(prop);d.SemanticsAttributes=MethodSemanticsAttributes.Setter;
-        var tr=new TypeReference(t.Namespace,t.Name,mod,new AssemblyNameReference(a.Name.Name,a.Name.Version));
+        using var image=new MemoryStream();a.Write(image);image.Position=0;
+        using var persisted=AssemblyDefinition.ReadAssembly(image,new ReaderParameters{InMemory=true});
+        var persistedType=persisted.MainModule.GetType("UnityEngine.RenderSettings");
+        var persistedMethod=persistedType.Methods.Single(m=>m.Name==d.Name);
+        var tr=new TypeReference(t.Namespace,t.Name,mod,AssemblyNameReference.Parse(persisted.Name.FullName));
         MethodReference Ref(TypeReference arg,TypeReference ret,bool instance=false)
         {var m=new MethodReference(d.Name,ret,tr){HasThis=instance};m.Parameters.Add(new ParameterDefinition(arg));return m;}
         var good=Ref(mod.TypeSystem.Single,mod.TypeSystem.Void);
-        var defs=new List<(string? key,bool property)>{(MethodKey(d),PropertySetter(d))};
-        Need(defs[0].key is not null&&defs[0].property&&ResolveFocus(good,defs)==4);
-        Need(ResolveFocus(Ref(mod.TypeSystem.Int32,mod.TypeSystem.Void),defs)==1);
-        Need(ResolveFocus(Ref(mod.TypeSystem.Single,mod.TypeSystem.Int32),defs)==1);
-        Need(ResolveFocus(Ref(mod.TypeSystem.Single,mod.TypeSystem.Void,true),defs)==1);
-        Need(ResolveFocus(Ref(new ByReferenceType(mod.TypeSystem.Single),mod.TypeSystem.Void),defs)==0);
+        var defs=new List<(string? key,bool property)>{(MethodKey(persistedMethod),PropertySetter(persistedMethod))};
+        int control=0;
+        void Check(bool pass){control++;if(!pass){Console.Error.WriteLine("GT_MANAGED_LIGHT_FOCUS_SELFTEST_FAILED="+control);throw new InvalidOperationException("focus_selftest");}}
+        Check(defs[0].key is not null);
+        Check(defs[0].property);
+        Check(ResolveFocus(good,defs)==4);
+        Check(ResolveFocus(Ref(mod.TypeSystem.Int32,mod.TypeSystem.Void),defs)==1);
+        Check(ResolveFocus(Ref(mod.TypeSystem.Single,mod.TypeSystem.Int32),defs)==1);
+        Check(ResolveFocus(Ref(mod.TypeSystem.Single,mod.TypeSystem.Void,true),defs)==1);
+        Check(ResolveFocus(Ref(new ByReferenceType(mod.TypeSystem.Single),mod.TypeSystem.Void),defs)==0);
         var wrong=Ref(mod.TypeSystem.Single,mod.TypeSystem.Void);
         wrong.DeclaringType=new TypeReference(t.Namespace,t.Name,mod,new AssemblyNameReference(a.Name.Name,new Version(2,0)));
-        Need(ResolveFocus(wrong,defs)==1);
-        Need(ResolveFocus(good,new(){defs[0],defs[0]})==2);
-        Need(ResolveFocus(good,new(){(defs[0].key,false)})==3);
-        Need(PreviousKind(null)==0&&PreviousKind(Instruction.Create(OpCodes.Ldnull))==1);
-        Need(PreviousKind(Instruction.Create(OpCodes.Ldc_R4,1f))==2&&PreviousKind(Instruction.Create(OpCodes.Ldstr,"synthetic"))==3);
-        Need(PreviousKind(Instruction.Create(OpCodes.Ldloc_0))==4&&PreviousKind(Instruction.Create(OpCodes.Ldarg_0))==5);
+        Check(ResolveFocus(wrong,defs)==1);
+        Check(ResolveFocus(good,new(){defs[0],defs[0]})==2);
+        Check(ResolveFocus(good,new(){(defs[0].key,false)})==3);
+        Check(PreviousKind(null)==0&&PreviousKind(Instruction.Create(OpCodes.Ldnull))==1);
+        Check(PreviousKind(Instruction.Create(OpCodes.Ldc_R4,1f))==2&&PreviousKind(Instruction.Create(OpCodes.Ldstr,"synthetic"))==3);
+        Check(PreviousKind(Instruction.Create(OpCodes.Ldloc_0))==4&&PreviousKind(Instruction.Create(OpCodes.Ldarg_0))==5);
         var field=new FieldReference("synthetic",mod.TypeSystem.Single,tr);
-        Need(PreviousKind(Instruction.Create(OpCodes.Ldsfld,field))==6&&PreviousKind(Instruction.Create(OpCodes.Call,good))==7&&PreviousKind(Instruction.Create(OpCodes.Nop))==8);
-        Console.WriteLine("GT_MANAGED_LIGHT_FOCUS_SELFTEST_PASS=12");
+        Check(PreviousKind(Instruction.Create(OpCodes.Ldsfld,field))==6&&PreviousKind(Instruction.Create(OpCodes.Call,good))==7&&PreviousKind(Instruction.Create(OpCodes.Nop))==8);
+        Console.WriteLine("GT_MANAGED_LIGHT_FOCUS_SELFTEST_PASS="+control);
     }
 
     private static void Selftest()

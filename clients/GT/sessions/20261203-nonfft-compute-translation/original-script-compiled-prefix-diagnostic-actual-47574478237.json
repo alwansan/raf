@@ -1,0 +1,170 @@
+{
+  "status": "ACTUAL_AUTHENTICATED_COMPILED_PREFIX_ARGUMENT_LITERAL_DIFFERENCE",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47574478237,
+  "job": 145844545129,
+  "head": "777f3f353d1dfede2a4194caa6085cf466f6e5b7",
+  "conclusion": "success",
+  "artifact": 15956409688,
+  "artifact_sha256": "32afffa6048dd97e44d11f41e1b69c0e4d15e5c1958e67dfa2db23d7cbbdbddb",
+  "observed_from": "completed safe aggregate log and artifact listing; archive not independently downloaded",
+  "category_order": [
+    "nop",
+    "argument",
+    "field_store",
+    "field_load",
+    "constant_or_null",
+    "call",
+    "local",
+    "branch",
+    "other"
+  ],
+  "observed": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "device": false,
+    "diagnostics": [
+      {
+        "base_call_signature_exact": true,
+        "declared_base_type_exact": true,
+        "original": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        },
+        "rebuilt": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": false,
+          "SuffixArgumentCount": 1,
+          "SuffixOrderExact": false,
+          "SuffixTypesExact": false
+        }
+      },
+      {
+        "base_call_signature_exact": true,
+        "declared_base_type_exact": true,
+        "original": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        },
+        "rebuilt": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": false,
+          "SuffixArgumentCount": 1,
+          "SuffixOrderExact": false,
+          "SuffixTypesExact": false
+        }
+      }
+    ],
+    "exact_prefix_and_base_call_sites": 0,
+    "original_destination_script_identity_verified": false,
+    "original_export_unchanged": true,
+    "original_runtime_binding_verified": false,
+    "prior_mismatch_reproduced": true,
+    "prior_trial_reproduced": true,
+    "production": false,
+    "rows": [
+      {
+        "argument_order_exact": false,
+        "base_call_and_prefix_exact": false,
+        "exact_signature_matches": 1,
+        "original_direct_prefix": true,
+        "rebuilt_constructor_shape_candidates": 1,
+        "rebuilt_direct_prefix": false,
+        "rebuilt_type_matches": 1,
+        "unique_rebuilt_method": true
+      },
+      {
+        "argument_order_exact": false,
+        "base_call_and_prefix_exact": false,
+        "exact_signature_matches": 1,
+        "original_direct_prefix": true,
+        "rebuilt_constructor_shape_candidates": 1,
+        "rebuilt_direct_prefix": false,
+        "rebuilt_type_matches": 1,
+        "unique_rebuilt_method": true
+      }
+    ],
+    "same_run_loaded_assembly_pin_verified": true,
+    "status": "OBSERVED_AUTHENTICATED_ORIGINAL_REBUILT_CONSTRUCTOR_PREFIX_DIAGNOSTIC",
+    "trial_inputs_unchanged": true,
+    "whole_method_equivalence_verified": false
+  },
+  "actual_observed": true,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-actual-47574478237.json",
+  "next": "Independently classify exact pre-base-call stack slots, distinguish numeric constants from null and preserve type/order; authenticate actual original and rebuilt operands privately, no inference of reason from categories alone."
+}
