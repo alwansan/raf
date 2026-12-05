@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_AUTHORED_RENDERER_SH_COEFFICIENT_GPU_CALIBRATION",
+  "run": 47549393692,
+  "head": "6edbe3ba55df74181935f5d21201ff7fcfa9634e",
+  "prior_native_marker_run": 47546392096,
+  "prior_source_ambient_run": 47540586691,
+  "code": {
+    "shader": "99a6a3437a6e24f7486a3f5d5db0efabdf09bfd7",
+    "editor": "ec63141717fa99f4f38d7632d951999986e19bd1",
+    "coverage": "5a2ca7455ebf49924380cd5c3e5f07ec177f4d8b",
+    "audit": "253ed47fdf4be8611a36228ee7e6c24ff14bc656"
+  },
+  "planned_host_controls": 6,
+  "planned_frames": 12,
+  "planned_groups": 4,
+  "observed_status": "pending",
+  "actual_observed": false,
+  "scope": "Source-free actual Unity Vulkan forward camera, two distinct authored receivers, renderer CustomProvided SH via seven direct vectors or CopySHCoefficientArraysFrom, read exact packed CPU vectors, authored constant L0 RGB values A/B/A per receiver, vertex SHAr.w and fragment SHAg.w/SHAb.w, independent VS/FS route agreement encoded in alpha, instancing off/on without forcing keywords. Full float linear pixel and geometry bounds checks, no invalid/outside, exact repeat/restore, separate valid transport from reproduction of prior masks3/19. Only usable cases may inform original native geometry test. No original SH data or game rendering proof.",
+  "original_source_acquired": false,
+  "original_sh_inputs_verified": false,
+  "original_runtime_keyword_route_verified": false,
+  "original_scene_lighting_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
