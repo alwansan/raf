@@ -85,6 +85,48 @@ def measure_pair(width,height,baseline,variant,rollback):
     out["dual_background_rgb_union_mask_equal"]=out["lost"]==out["gained"]==0
     return out
 
+
+ARMS=("ETC","NATIVE_BASE","CHANNEL_INVERTED","NATIVE_ROLLBACK")
+LABELS=tuple(bg+"_"+suffix for bg in ("black","white") for suffix in ("empty0","draw","repeat","empty1"))
+
+def measure_receipt(arms,raw,width=128,height=128):
+    """Private frame join for a complete one-channel guest receipt.
+
+    Validates every per-frame digest, order, length, clear, repeat, and native
+    rollback. Does not assert GPU module identity, sampler or asset provenance;
+    the actual workflow must independently require those gates.
+    """
+    import hashlib
+    need(type(width) is int and type(height) is int and width>0 and height>0 and width*height<=MAX_PIXELS)
+    frame=4*width*height
+    need(type(arms) is list and len(arms)==4 and [x["name"] for x in arms]==list(ARMS))
+    need(type(raw) is bytes and len(raw)==64*frame)
+    frames={};off=0
+    for arm in arms:
+        need(type(arm["views"]) is list and len(arm["views"])==2 and [x["view"] for x in arm["views"]]==[0,1])
+        for v in arm["views"]:
+            f=v["frames"];need(type(f) is list and len(f)==8 and [x["label"] for x in f]==list(LABELS))
+            seq=[]
+            for x in f:
+                b=raw[off:off+frame];off+=frame
+                need(type(x["bytes"]) is int and x["bytes"]==len(b)==frame and x["sha256"]==hashlib.sha256(b).hexdigest())
+                seq.append(b)
+            frames[arm["name"],v["view"]]={"black":tuple(seq[:4]),"white":tuple(seq[4:])}
+    need(off==len(raw))
+    rows=[]
+    for v in (0,1):
+        etc,base,variant,rollback=(frames[n,v] for n in ARMS)
+        # An independent self-pair verifies ETC clears/repeats even though
+        # its storage and encoding differ from the native control.
+        etc_checked=measure_pair(width,height,etc,etc,etc)
+        effect=measure_pair(width,height,base,variant,rollback)
+        # ETC-vs-native is a context-only comparison, not the causal contrast.
+        native_context=measure_pair(width,height,etc,base,etc)
+        rows.append(dict(view=v,etc_observable_positions=etc_checked["baseline_union"],native_context=native_context,isolated_channel_effect=effect))
+    return dict(private_frames=64,views=rows,frame_digests_exact=True,repeat_exact=True,native_rollback_exact=True,
+        shader_channel_consumption_proven=False,actual_module_identity_verified=False,game_runtime=False)
+
+
 class Controls(unittest.TestCase):
     def test_full_chain_isolated(self):
         rows=layout(5,3,3);self.assertEqual(rows,[(0,60,5,3),(60,8,2,1),(68,4,1,1)])
@@ -122,5 +164,30 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):measure_pair(2,1,a,b,b)
         b["black"]=(b["black"][0],b["black"][1],b["black"][0],b["black"][3])
         with self.assertRaises(ValueError):measure_pair(2,1,a,b,a)
+
+
+    def test_receipt_order_hash_and_native_rollback(self):
+        import hashlib
+        arms=[];raw=bytearray()
+        for n in ARMS:
+            views=[]
+            for v in (0,1):
+                r=70 if n=="CHANNEL_INVERTED" else 10
+                arm=self.arm(bytes((r,20,30,255,0,0,0,255)),bytes((r,20,30,255,255,255,255,255)))
+                fs=[]
+                for label,b in zip(LABELS,arm["black"]+arm["white"]):
+                    fs.append(dict(label=label,bytes=len(b),sha256=hashlib.sha256(b).hexdigest()));raw.extend(b)
+                views.append(dict(view=v,frames=fs))
+            arms.append(dict(name=n,views=views))
+        raw=bytes(raw);q=measure_receipt(arms,raw,2,1)
+        self.assertEqual(q["private_frames"],64)
+        self.assertTrue(all(v["isolated_channel_effect"]["changed_rgb_black"]==1 and v["isolated_channel_effect"]["max_rgb_error_gt32_black"]==1 for v in q["views"]))
+        self.assertFalse(q["actual_module_identity_verified"])
+        with self.assertRaises(ValueError):measure_receipt(arms,raw[:-1]+bytes([raw[-1]^1]),2,1)
+        arms[0]["views"][0]["frames"][0]["label"]="black_draw"
+        with self.assertRaises(ValueError):measure_receipt(arms,raw,2,1)
+        arms[0]["views"][0]["frames"][0]["label"]=LABELS[0]
+        arms[1],arms[2]=arms[2],arms[1]
+        with self.assertRaises(ValueError):measure_receipt(arms,raw,2,1)
 
 if __name__=="__main__":unittest.main()
