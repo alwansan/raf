@@ -1,0 +1,153 @@
+// Private exact same-export builtin pointer resolution and metadata, not program equivalence.
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.Rendering;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public static class MipImportValidation {
+    const string Priv="/github/workspace/gt-mip-import-private/builtin-resource-private";
+    const string Asset="Assets/GTBuiltinReferenceWitness.asset";
+    [Serializable] sealed class Prop {public string name,textureDefault;public int kind,flags,textureDimension;public long[] defaults;}
+    [Serializable] sealed class Value {public string name;public long[] values;}
+    [Serializable] sealed class Slot {public string name;public long[] uv;}
+    [Serializable] sealed class ShaderRow {public string guid,name;public long fileId;public int[] passCounts;public Prop[] properties;}
+    [Serializable] sealed class MaterialRow {
+        public string guid,name,shaderGuid;public long fileId,shaderFileId;public int queue;
+        public bool shaderKnown;public Value[] colors,floats,ints;public string[] valid,invalid;public Slot[] slots;
+    }
+    [Serializable] sealed class Plan {public int schema;public MaterialRow[] materials;public ShaderRow[] shaders;}
+    [Serializable] sealed class MaterialResult {
+        public int index;public bool resolved,identity,nameExact,shaderKnown,shaderIdentity,queueExact,savedColorsExact,savedFloatsExact,savedIntsExact,savedTexenvExact,savedKeywordsExact,exception;
+    }
+    [Serializable] sealed class ShaderResult {
+        public int index;public bool resolved,identity,nameExact,supported,noErrors,topologyExact,propertyNamesTypesExact,propertyFlagsExact,propertyDefaultsExact,exception;
+    }
+    [Serializable] sealed class Receipt {
+        public string runId,unityVersion,phase="guard",planSha;
+        public bool guardVerified,vulkan,referenceAssetReopened,serializedPointersExact,settingsRestored;
+        public List<MaterialResult> materials=new List<MaterialResult>();
+        public List<ShaderResult> shaders=new List<ShaderResult>();
+    }
+    static void Need(bool x){if(!x)throw new InvalidOperationException("GT_builtin_resource_guard");}
+    static string Arg(string k){var a=Environment.GetCommandLineArgs();int i=Array.IndexOf(a,k);Need(i>=0&&i+1<a.Length&&a.Count(x=>x==k)==1);return a[i+1];}
+    static string Hash(string path){using(var s=SHA256.Create())return BitConverter.ToString(s.ComputeHash(File.ReadAllBytes(path))).Replace("-","").ToLowerInvariant();}
+    static string Full(string path){Need(path.StartsWith("Assets/"));return Path.Combine(Application.dataPath,path.Substring(7));}
+    static void Save(Receipt r){File.WriteAllText(Path.Combine(Priv,"../builtin-resource-result.json"),JsonUtility.ToJson(r,true));}
+    static bool Identity(UnityEngine.Object o,string g,long id){string a;long b;return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out a,out b)&&a==g&&b==id;}
+    static bool Guid(string g){return g=="0000000000000000e000000000000000"||g=="0000000000000000f000000000000000";}
+    static string Pointer(string g,long id){Need(Guid(g)&&id!=0);return "{fileID: "+id.ToString(System.Globalization.CultureInfo.InvariantCulture)+", guid: "+g+", type: 0}";}
+    static long Bits(float x){return BitConverter.ToUInt32(BitConverter.GetBytes(x),0);}
+    static bool Same(long[] expect,params float[] actual){return expect!=null&&expect.Length==actual.Length&&expect.SequenceEqual(actual.Select(Bits));}
+    static string Patch(string text,string field,string[] pointers){
+        var rx=new Regex(@"(?m)^  "+field+@":\r?\n(?:(?:  |    )- \{fileID: 0\}\r?\n)+");
+        var hits=rx.Matches(text);Need(hits.Count==1);
+        var m=hits[0];Need(Regex.Matches(m.Value,@"\{fileID: 0\}").Count==pointers.Length);
+        int i=0;var value=Regex.Replace(m.Value,@"\{fileID: 0\}",x=>pointers[i++]);
+        Need(i==pointers.Length);return text.Substring(0,m.Index)+value+text.Substring(m.Index+m.Length);
+    }
+    static bool ExactPointers(string text,string field,string[] pointers){
+        var rx=new Regex(@"(?m)^  "+field+@":\r?\n(?:(?:  |    )- \{[^\r\n]*\}\r?\n)+");
+        var m=rx.Matches(text);return m.Count==1&&Regex.Matches(m[0].Value,@"\{[^\r\n]*\}").Cast<Match>().Select(x=>x.Value).SequenceEqual(pointers);
+    }
+    static Dictionary<string,SerializedProperty> Saved(SerializedObject obj,string name){
+        var p=obj.FindProperty("m_SavedProperties."+name);Need(p!=null&&p.isArray&&p.arraySize<=4096);
+        var result=new Dictionary<string,SerializedProperty>(StringComparer.Ordinal);
+        for(int i=0;i<p.arraySize;i++){
+            var a=p.GetArrayElementAtIndex(i);var k=a.FindPropertyRelative("first");var v=a.FindPropertyRelative("second");
+            Need(k!=null&&k.propertyType==SerializedPropertyType.String&&v!=null&&!result.ContainsKey(k.stringValue));result.Add(k.stringValue,v.Copy());
+        }
+        return result;
+    }
+    static bool Values(SerializedObject o,string field,Value[] want){
+        var got=Saved(o,field);if(want==null||got.Count!=want.Length||want.Select(x=>x.name).Distinct().Count()!=want.Length)return false;
+        foreach(var v in want){
+            SerializedProperty x;if(!got.TryGetValue(v.name,out x))return false;
+            if(field=="m_Colors"){
+                if(x.propertyType==SerializedPropertyType.Color){var c=x.colorValue;if(!Same(v.values,c.r,c.g,c.b,c.a))return false;}
+                else if(x.propertyType==SerializedPropertyType.Vector4){var c=x.vector4Value;if(!Same(v.values,c.x,c.y,c.z,c.w))return false;}
+                else return false;
+            }else if(field=="m_Floats"){
+                if(x.propertyType!=SerializedPropertyType.Float||!Same(v.values,x.floatValue))return false;
+            }else if(x.propertyType!=SerializedPropertyType.Integer||v.values.Length!=1||v.values[0]!=x.intValue)return false;
+        }return true;
+    }
+    static bool Texenv(SerializedObject o,Slot[] want){
+        var got=Saved(o,"m_TexEnvs");if(want==null||got.Count!=want.Length)return false;
+        foreach(var v in want){
+            SerializedProperty x;if(!got.TryGetValue(v.name,out x))return false;
+            var t=x.FindPropertyRelative("m_Texture");var s=x.FindPropertyRelative("m_Scale");var f=x.FindPropertyRelative("m_Offset");
+            if(t==null||s==null||f==null||t.propertyType!=SerializedPropertyType.ObjectReference||t.objectReferenceValue!=null||t.objectReferenceInstanceIDValue!=0||s.propertyType!=SerializedPropertyType.Vector2||f.propertyType!=SerializedPropertyType.Vector2)return false;
+            var a=s.vector2Value;var b=f.vector2Value;if(!Same(v.uv,a.x,a.y,b.x,b.y))return false;
+        }return true;
+    }
+    static bool Keywords(SerializedObject o,string field,string[] want){
+        var p=o.FindProperty(field);if(p==null||!p.isArray||want==null||p.arraySize!=want.Length)return false;
+        var v=new List<string>();
+        for(int i=0;i<p.arraySize;i++){var a=p.GetArrayElementAtIndex(i);if(a.propertyType!=SerializedPropertyType.String)return false;v.Add(a.stringValue);}
+        return v.Distinct().Count()==v.Count&&new HashSet<string>(v).SetEquals(want);
+    }
+    static void ObserveMaterial(Material m,MaterialRow p,MaterialResult q){
+        q.resolved=m!=null;q.shaderKnown=p.shaderKnown;if(!q.resolved)return;
+        q.identity=Identity(m,p.guid,p.fileId);q.nameExact=m.name==p.name;q.shaderIdentity=p.shaderKnown&&Identity(m.shader,p.shaderGuid,p.shaderFileId);
+        var so=new SerializedObject(m);var queue=so.FindProperty("m_CustomRenderQueue");q.queueExact=queue!=null&&queue.propertyType==SerializedPropertyType.Integer&&queue.intValue==p.queue;
+        // Observe independently so an unsupported field does not erase other evidence.
+        try{q.savedColorsExact=Values(so,"m_Colors",p.colors);}catch(Exception){}
+        try{q.savedFloatsExact=Values(so,"m_Floats",p.floats);}catch(Exception){}
+        try{q.savedIntsExact=Values(so,"m_Ints",p.ints);}catch(Exception){}
+        try{q.savedTexenvExact=Texenv(so,p.slots);}catch(Exception){}
+        try{q.savedKeywordsExact=Keywords(so,"m_ValidKeywords",p.valid)&&Keywords(so,"m_InvalidKeywords",p.invalid);}catch(Exception){}
+    }
+    static void ObserveShader(Shader s,ShaderRow p,ShaderResult q){
+        q.resolved=s!=null;if(!q.resolved)return;
+        q.identity=Identity(s,p.guid,p.fileId);q.nameExact=s.name==p.name;q.supported=s.isSupported;q.noErrors=!ShaderUtil.ShaderHasError(s);
+        try{
+            var data=ShaderUtil.GetShaderData(s);q.topologyExact=data.SerializedSubshaderCount==p.passCounts.Length&&Enumerable.Range(0,data.SerializedSubshaderCount).All(i=>data.GetSerializedSubshader(i).PassCount==p.passCounts[i]);
+        }catch(Exception){}
+        var by=new Dictionary<string,int>(StringComparer.Ordinal);
+        for(int i=0;i<s.GetPropertyCount();i++)by.Add(s.GetPropertyName(i),i);
+        q.propertyNamesTypesExact=by.Count==p.properties.Length&&p.properties.All(x=>by.ContainsKey(x.name)&&(int)s.GetPropertyType(by[x.name])==x.kind);
+        q.propertyFlagsExact=q.propertyNamesTypesExact&&p.properties.All(x=>(int)s.GetPropertyFlags(by[x.name])==x.flags);
+        if(q.propertyNamesTypesExact){
+            bool equal=true;
+            foreach(var x in p.properties){
+                int i=by[x.name];bool v=false;
+                if(x.kind==0||x.kind==1){var a=s.GetPropertyDefaultVectorValue(i);v=Same(x.defaults,a.x,a.y,a.z,a.w);}
+                else if(x.kind==2)v=x.defaults.Length==4&&Bits(s.GetPropertyDefaultFloatValue(i))==x.defaults[0];
+                else if(x.kind==3){var a=s.GetPropertyRangeLimits(i);v=x.defaults.Length==4&&Bits(s.GetPropertyDefaultFloatValue(i))==x.defaults[0]&&Bits(a.x)==x.defaults[1]&&Bits(a.y)==x.defaults[2];}
+                else if(x.kind==4)v=(int)s.GetPropertyTextureDimension(i)==x.textureDimension&&s.GetPropertyTextureDefaultName(i)==x.textureDefault;
+                equal&=v;
+            }q.propertyDefaultsExact=equal;
+        }
+    }
+    public static void Run(){
+        var r=new Receipt{unityVersion=Application.unityVersion};var old=EditorSettings.serializationMode;int rc=2;
+        try{
+            r.runId=Arg("-gtMipRunId");Need(Arg("-gtMipPrivate")=="/github/workspace/gt-mip-import-private"&&Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&r.unityVersion=="2021.3.45f2"&&File.ReadAllText(Path.Combine(Priv,"../editor-output-private")).Trim()==r.runId);
+            r.guardVerified=true;r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;Need(r.vulkan);
+            string pp=Path.Combine(Priv,"builtin-plan.json");r.planSha=Hash(pp);var p=JsonUtility.FromJson<Plan>(File.ReadAllText(pp));
+            Need(p!=null&&p.schema==1&&p.materials.Length==2&&p.shaders.Length==3&&p.materials.All(x=>Guid(x.guid)&&x.fileId!=0)&&p.shaders.All(x=>Guid(x.guid)&&x.fileId!=0));
+            var mp=p.materials.Select(x=>Pointer(x.guid,x.fileId)).ToArray();var sp=p.shaders.Select(x=>Pointer(x.guid,x.fileId)).ToArray();
+            Need(mp.Concat(sp).Distinct().Count()==5&&!File.Exists(Full(Asset)));
+            r.phase="authored_reference_asset";Save(r);EditorSettings.serializationMode=SerializationMode.ForceText;
+            var obj=ScriptableObject.CreateInstance<GTBuiltinReferences>();obj.materials=new Material[2];obj.shaders=new Shader[3];
+            AssetDatabase.CreateAsset(obj,Asset);AssetDatabase.SaveAssets();AssetDatabase.ForceReserializeAssets(new[]{Asset},ForceReserializeAssetsOptions.ReserializeAssets);
+            string baseline=File.ReadAllText(Full(Asset));Need(baseline.StartsWith("%YAML"));string text=Patch(Patch(baseline,"materials",mp),"shaders",sp);
+            Need(ExactPointers(text,"materials",mp)&&ExactPointers(text,"shaders",sp));
+            Resources.UnloadAsset(obj);File.WriteAllText(Full(Asset),text);AssetDatabase.ImportAsset(Asset,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+            var actual=AssetDatabase.LoadAssetAtPath<GTBuiltinReferences>(Asset);r.referenceAssetReopened=actual!=null&&actual.materials!=null&&actual.materials.Length==2&&actual.shaders!=null&&actual.shaders.Length==3;Need(r.referenceAssetReopened);
+            string readback=File.ReadAllText(Full(Asset));r.serializedPointersExact=ExactPointers(readback,"materials",mp)&&ExactPointers(readback,"shaders",sp);Need(r.serializedPointersExact);
+            r.phase="observations";Save(r);
+            for(int i=0;i<2;i++){var q=new MaterialResult{index=i};r.materials.Add(q);try{ObserveMaterial(actual.materials[i],p.materials[i],q);}catch(Exception){q.exception=true;}Save(r);}
+            for(int i=0;i<3;i++){var q=new ShaderResult{index=i};r.shaders.Add(q);try{ObserveShader(actual.shaders[i],p.shaders[i],q);}catch(Exception){q.exception=true;}Save(r);}
+            Need(Hash(pp)==r.planSha);r.phase="complete";rc=0;
+        }catch(Exception){r.phase="blocked";}finally{
+            EditorSettings.serializationMode=old;r.settingsRestored=EditorSettings.serializationMode==old;try{Save(r);}finally{EditorApplication.Exit(rc);}
+        }
+    }
+}

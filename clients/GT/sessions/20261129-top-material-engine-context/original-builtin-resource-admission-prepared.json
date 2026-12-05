@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",
+  "prior_actual_runs": [
+    47485128417,
+    47506514615,
+    47515758984
+  ],
+  "active_explicit_native_draw_run": 47518552359,
+  "scope": {
+    "builtin_materials": 2,
+    "builtin_shaders": 3,
+    "material_renderer_slots": 4,
+    "native_material_shader_links": 148,
+    "source_builtin_material_texture_slots": 10
+  },
+  "method": "Authenticate exact original typed source and same-instance builtin PPtrs, inspect actual runtime serialized reference object inside isolated Unity 2021.3.45f2 Vulkan editor. Use actual AssetDatabase GUID/fileID, source material saved numeric/texture/UV/keyword/queue/name, original source shader name/pass topology/properties/types/flags/defaults. Separate unresolved source shader owner and missing/unsupported metadata. No original bytes/identifiers published; no program equivalence or original game/device/XAPK claim.",
+  "planned_controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
