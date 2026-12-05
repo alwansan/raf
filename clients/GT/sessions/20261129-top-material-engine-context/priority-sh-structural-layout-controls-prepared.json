@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_SH_ANONYMOUS_STRUCTURAL_LAYOUT_CANDIDATE_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_unity_api_run": 47567881306,
+  "prior_cpu_run": 47565837736,
+  "parallel_g4_run": 47569860234,
+  "adapter": "tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py",
+  "workflow": ".github/workflows/raft-gt-priority-sh-structural-layout-controls.yml",
+  "planned_controls": 13,
+  "scope": "Source-free exact recursive scalar/vector/matrix/array/struct layout including offsets, strides, major and array lengths. Unique bidirectional full-layout candidate only; descriptor drift distinguished, ambiguous candidate groups rejected, retained conflicting names not overwritten; caller must separately authenticate scope. No actual original comparison or runtime binding.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe 13 authored controls. Before private actual paired comparisons, add independent real compiled named/stripped canary, then authenticate same-run stage and wrapper scope; if candidate layouts differ, report unmatched without partial or ordinal joins."
+}

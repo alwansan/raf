@@ -1,0 +1,27 @@
+name: GT G2 G3 G6 SH anonymous layout candidate controls (NO SOURCE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - 'tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py'
+      - '.github/workflows/raft-gt-priority-sh-structural-layout-controls.yml'
+      - 'clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-controls-prepared.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-free-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py
+          sparse-checkout-cone-mode: false
+      - name: Compile and exercise exact-layout candidate controls
+        run: |
+          python3 -m py_compile tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py
+          python3 tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py
+          echo GT_SH_STRUCTURAL_LAYOUT_AUTHORED_CONTROLS_PASS
