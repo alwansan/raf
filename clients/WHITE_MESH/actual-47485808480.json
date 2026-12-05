@@ -1,0 +1,3012 @@
+{
+  "schema": 1,
+  "run": 47485808480,
+  "job": 145567071126,
+  "head": "a1af63331d62a3358d472a3a9694a150aa65d5a6",
+  "conclusion": "success",
+  "authored_controls": 2,
+  "artifact": {
+    "id": 15918588418,
+    "bytes": 5392,
+    "digest": "sha256:acfd42afaf4862bf3ec63055832c6925d194caba1720e5c1f6686b130c2a0d1c"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP unopened",
+  "stage": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "integrated_default_pairs": 48,
+    "integrated_domain_ready": true,
+    "integrated_dxc_pairs": 476,
+    "integrated_offline_pair_census": {
+      "counts": {
+        "accepted": 524,
+        "combined_hlsl": 524,
+        "combined_pair_varying_locations_compatible": 524,
+        "fragment_compiled": 524,
+        "fragment_io_locations_exact": 524,
+        "fragment_resource_names_types_exact": 524,
+        "fragment_valid": 524,
+        "merged_layouts": 524,
+        "observed": 524,
+        "vertex_compiled": 524,
+        "vertex_io_locations_exact": 524,
+        "vertex_resource_names_types_exact": 524,
+        "vertex_valid": 524
+      },
+      "failures": {}
+    },
+    "integrated_original_parameter_blobs": 277,
+    "integrated_original_programs_translated": 484,
+    "integrated_pairs_bound_exact": 524,
+    "integrated_projected_pass_keys": 524,
+    "integrated_source_subshader_pass_counts": [
+      4,
+      3
+    ],
+    "integrated_stage_census": {
+      "counts": {
+        "accepted": 1048,
+        "named_cb_offsets_exact": 1048,
+        "observed": 1048,
+        "parameter_decoded": 1048,
+        "resource_binding_exact": 1048,
+        "vertex_semantics_exact": 524
+      },
+      "failures": {}
+    },
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_instances_observed": 1,
+    "multi_keyword_domain_measurement_complete": true,
+    "multi_keyword_domains": [
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 152,
+          "cartesian_exact": true,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 152,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 11,
+          "variable_axes": 10
+        },
+        "fragment_toggle": {
+          "axis_count": 11,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 1,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 80,
+        "light_mode": "ForwardBase",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 16,
+              "paired": 16
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 96,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 80,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 9,
+          "variable_axes": 8
+        },
+        "pass_ordinal": 0,
+        "vertex_domain": {
+          "cartesian_cardinality": 224,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 192,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 9
+        },
+        "vertex_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 169,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 6,
+              "choices": 13,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 169,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 15,
+          "variable_axes": 15
+        },
+        "fragment_toggle": {
+          "axis_count": 15,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 156,
+        "light_mode": "ForwardAdd",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 26
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 182,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 156,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "pass_ordinal": 1,
+        "vertex_domain": {
+          "cartesian_cardinality": 182,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 156,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "vertex_toggle": {
+          "axis_count": 14,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_identity_unchanged": 2,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "fragment_toggle": {
+          "axis_count": 7,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_mixed": 1
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 32,
+        "light_mode": "ShadowCaster",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "pass_ordinal": 2,
+        "vertex_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "vertex_toggle": {
+          "axis_count": 7,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 152,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 152,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 10
+        },
+        "fragment_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_1_identity_changed": 4,
+            "flag_1_identity_unchanged": 2
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 80,
+        "light_mode": "Deferred",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 16
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 96,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 80,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 8
+        },
+        "pass_ordinal": 3,
+        "vertex_domain": {
+          "cartesian_cardinality": 112,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 96,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 8
+        },
+        "vertex_toggle": {
+          "axis_count": 8,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 2,
+            "flag_0_identity_unchanged": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 76,
+          "cartesian_exact": true,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 76,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 9
+        },
+        "fragment_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 1,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 40,
+        "light_mode": "ForwardBase",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 4,
+              "orphan_vs": 8,
+              "paired": 8
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 48,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 40,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 7
+        },
+        "pass_ordinal": 4,
+        "vertex_domain": {
+          "cartesian_cardinality": 112,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 96,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 9,
+          "variable_axes": 8
+        },
+        "vertex_toggle": {
+          "axis_count": 9,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 2,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 130,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 6,
+              "choices": 13,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 130,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "fragment_toggle": {
+          "axis_count": 14,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 120,
+        "light_mode": "ForwardAdd",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 20
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 140,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 120,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 13,
+          "variable_axes": 13
+        },
+        "pass_ordinal": 5,
+        "vertex_domain": {
+          "cartesian_cardinality": 140,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 120,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 13,
+          "variable_axes": 13
+        },
+        "vertex_toggle": {
+          "axis_count": 13,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_identity_unchanged": 2,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "fragment_toggle": {
+          "axis_count": 6,
+          "toggle_witness_classes": {
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 16,
+        "light_mode": "ShadowCaster",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "pass_ordinal": 6,
+        "vertex_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "vertex_toggle": {
+          "axis_count": 6,
+          "toggle_witness_classes": {
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        }
+      }
+    ],
+    "multi_keyword_engine_route_selected": false,
+    "multi_keyword_full_pairs": 524,
+    "multi_keyword_orphans_paired": false,
+    "multi_keyword_pragmas_admitted": false,
+    "multi_keyword_projected_pair_counts": [
+      [
+        24,
+        16
+      ],
+      [
+        39,
+        26
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "multi_keyword_saved_raw_flag_counts": [
+      {
+        "1": 2
+      },
+      {
+        "1": 1
+      }
+    ],
+    "multi_keyword_scope_semantics_verified": false,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_program_distinct_fragment": 593,
+    "multi_program_distinct_parameter_indices": 381,
+    "multi_program_distinct_vertex": 68,
+    "multi_program_orphan_fs": 203,
+    "multi_program_orphan_vs": 184,
+    "multi_program_pairs": 524,
+    "multi_program_parameter_indices_observed": 1435,
+    "multi_program_source_bytes": 2546680,
+    "multi_programs_distinct": 661,
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_texture_payload_acquired": false,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "shadow_router_admitted_pairs": 48,
+    "shadow_router_body_groups": [
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 0,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 1,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 2,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 3,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 4,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 5,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 6,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 7,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 8,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 9,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 10,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 11,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 12,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 13,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": true,
+        "group": 14,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": true,
+        "group": 15,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 16,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 17,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 18,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 19,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 20,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 21,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 22,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 23,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 6,
+        "staged": true
+      }
+    ],
+    "shadow_router_group_count": 24,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "PREPARED_INTEGRATED_ORIGINAL_ROUTES",
+    "topology_matching_groups": 1
+  },
+  "observation": {
+    "XAPK": false,
+    "authored_shader_bodies": false,
+    "bundle_built": true,
+    "compiler_errors": 0,
+    "container_entries": 2,
+    "container_exact_address_matches": 2,
+    "container_expected_addresses": 2,
+    "container_external_or_null": 0,
+    "container_local_classes": {
+      "Material": 1,
+      "Shader": 1
+    },
+    "control_builds": [
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 0
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 1
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 2
+      },
+      {
+        "built": true,
+        "compiler_errors": 0,
+        "ordinal": 3
+      }
+    ],
+    "decoded_pairs": 524,
+    "editor_failure_category": null,
+    "editor_phase": "complete",
+    "engine_routes_verified": false,
+    "exact_fragment_keys": 524,
+    "exact_vertex_keys": 524,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "original_shader_programs_installed": true,
+    "phase": "complete",
+    "physical_phone": false,
+    "properties_exact": true,
+    "registered": 0,
+    "rejected": 0,
+    "requested": 524,
+    "rows": [
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 80,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 384,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 128,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 80,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 48,
+            "removed_distinct": 48,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 80,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 80,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 80,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 80,
+          "expected": 80,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 80,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardBase",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardBase",
+        "named_graph_exact_pairs": 80,
+        "non_name_state_exact": false,
+        "ordinal": 0,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 80,
+          "expected": 80,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 80,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 156,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 1920,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 640,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 156,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 484,
+            "removed_distinct": 484,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 156,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 156,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 156,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 14,
+          "exact_matches": 156,
+          "expected": 156,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 156,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardAdd",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardAdd",
+        "named_graph_exact_pairs": 156,
+        "non_name_state_exact": false,
+        "ordinal": 1,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "fogColor",
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 14,
+          "exact_matches": 156,
+          "expected": 156,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 156,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 32,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 96,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 32,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 32,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 32,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 32,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 4,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 32,
+          "expected": 32,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 32,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ShadowCaster",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ShadowCaster",
+        "named_graph_exact_pairs": 32,
+        "non_name_state_exact": false,
+        "ordinal": 2,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 32,
+          "expected": 32,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 32,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 80,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 384,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 128,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 80,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 48,
+            "removed_distinct": 48,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 80,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 80,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 80,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 80,
+          "expected": 80,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 80,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "Deferred",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "Deferred",
+        "named_graph_exact_pairs": 80,
+        "non_name_state_exact": false,
+        "ordinal": 3,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 8,
+          "exact_matches": 80,
+          "expected": 80,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 80,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 40,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 192,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 64,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 40,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 24,
+            "removed_distinct": 24,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 40,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 40,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 40,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 40,
+          "expected": 40,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 40,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardBase",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardBase",
+        "named_graph_exact_pairs": 40,
+        "non_name_state_exact": false,
+        "ordinal": 4,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 7,
+          "exact_matches": 40,
+          "expected": 40,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 40,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 120,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 960,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 320,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 120,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 200,
+            "removed_distinct": 200,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 120,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 120,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 120,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 13,
+          "exact_matches": 120,
+          "expected": 120,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 120,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ForwardAdd",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ForwardAdd",
+        "named_graph_exact_pairs": 120,
+        "non_name_state_exact": false,
+        "ordinal": 5,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "fogColor",
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 13,
+          "exact_matches": 120,
+          "expected": 120,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 120,
+          "unexpected": 0
+        }
+      },
+      {
+        "ambiguous_pairs": 0,
+        "combined_fragment_table": true,
+        "compatible_pairs": 16,
+        "compiler_callbacks": [
+          {
+            "callback_rows": 48,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 16,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 16,
+            "missing_original": 0,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Vertex",
+            "unexpected_kept": 0
+          },
+          {
+            "callback_rows": 0,
+            "fixed_axis_observed": 0,
+            "incoming_distinct": 0,
+            "incoming_outside_cover": 0,
+            "kept_distinct": 0,
+            "missing_original": 16,
+            "non_vulkan_rows": 0,
+            "removed_cover_extras": 0,
+            "removed_distinct": 0,
+            "removed_original": 0,
+            "stage": "Fragment",
+            "unexpected_kept": 0
+          }
+        ],
+        "decoded_pairs": 16,
+        "diagnostic_pass_name_casefold_exact": true,
+        "diagnostic_pass_name_exact": true,
+        "exact_io_pairs": 4,
+        "fragment_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 6,
+          "exact_matches": 16,
+          "expected": 16,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 16,
+          "unexpected": 0
+        },
+        "lightmode": {
+          "casefold_exact": true,
+          "observed_mode": "ShadowCaster",
+          "raw_exact": false,
+          "value_count": 1
+        },
+        "lod_pass_type_exact": true,
+        "mode": "ShadowCaster",
+        "named_graph_exact_pairs": 16,
+        "non_name_state_exact": false,
+        "ordinal": 6,
+        "source_tag_table_exact": true,
+        "state_differing_fields": [
+          "gpuProgramID"
+        ],
+        "vertex_keys": {
+          "active_non_source_names": 0,
+          "declared_flags_checked": 6,
+          "exact_matches": 16,
+          "expected": 16,
+          "flag_mismatches": 0,
+          "missing": 0,
+          "missing_declared_flags": 0,
+          "observed": 16,
+          "unexpected": 0
+        }
+      }
+    ],
+    "same_run_controls": {
+      "default_calibration": {
+        "actual_sampled_edges_complete": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "default_shared": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      },
+      "dxc_calibration": {
+        "actual_sampled_edges_complete": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "dxc_shared": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      }
+    },
+    "source_compatible_pairs": 524,
+    "source_exact_io_pairs": 484,
+    "source_named_graph_exact_pairs": 524,
+    "status": "OBSERVED_INTEGRATED_ORIGINAL_ROUTES",
+    "subshader_topology_exact": true,
+    "svc_used": false
+  }
+}
