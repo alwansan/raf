@@ -1,0 +1,1521 @@
+{
+  "run_id": 47559080343,
+  "run_attempt": 1,
+  "job_id": 145795904047,
+  "head_sha": "6f3877610fbcacba406b884ad6b058823209b536",
+  "conclusion": "success",
+  "authored_controls": 30,
+  "observation": {
+    "XAPK": false,
+    "candidate_decoded_chain_exact_textures": 0,
+    "candidate_decoded_level_comparisons": 0,
+    "candidate_decoded_levels_exact": 0,
+    "candidate_format_exact_textures": 0,
+    "candidate_mip_count_exact_textures": 13,
+    "candidate_raw_chain_exact_textures": 0,
+    "candidate_raw_level_comparisons": 0,
+    "candidate_raw_levels_exact": 0,
+    "candidate_sampler_exact_textures": 13,
+    "cases": [
+      {
+        "case_index": 0,
+        "compiled_payload_metadata_sampler_exact_across_arms": true,
+        "textures": [
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "case_index": 1,
+        "compiled_payload_metadata_sampler_exact_across_arms": true,
+        "textures": [
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 9
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 9
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 9
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 9,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "case_index": 2,
+        "compiled_payload_metadata_sampler_exact_across_arms": true,
+        "textures": [
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 11,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 11
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 12,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 12
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 12,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 12
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 12,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 12
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "case_index": 3,
+        "compiled_payload_metadata_sampler_exact_across_arms": true,
+        "textures": [
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": false,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 10
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 10
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 34,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 10,
+                "source_mips": 10
+              }
+            ]
+          },
+          {
+            "arms": [
+              {
+                "arm": "A",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              },
+              {
+                "arm": "B",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              },
+              {
+                "arm": "A_rollback",
+                "compiled_chain_status": "UNSUPPORTED_FORMAT",
+                "compiled_format": 47,
+                "compiled_mips": 10,
+                "decoded_level_comparisons": 0,
+                "decoded_levels_exact": 0,
+                "decoded_pixel_coordinates_compared": 0,
+                "full_decoded_chain_exact": false,
+                "full_raw_chain_exact": false,
+                "full_raw_payload_exact": false,
+                "metadata_exact": {
+                  "color_space": true,
+                  "format": false,
+                  "height": true,
+                  "mips": true,
+                  "usage": true,
+                  "width": true
+                },
+                "raw_level_comparisons": 0,
+                "raw_levels_exact": 0,
+                "sampler_fields_exact": 6,
+                "sampler_fields_expected": 6,
+                "sampler_matches": {
+                  "aniso": true,
+                  "filter_mode": true,
+                  "mip_bias_bits": true,
+                  "wrap_u": true,
+                  "wrap_v": true,
+                  "wrap_w": true
+                },
+                "shape_aligned_levels": 0,
+                "source_chain_status": "OBSERVED_BC_CHAIN",
+                "source_format": 12,
+                "source_mips": 10
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "compiled_candidate_mips": 135,
+    "compiled_texture_arm_comparisons": 39,
+    "full_mip_runtime_parity": false,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_mips": 135,
+    "source_textures": 13,
+    "status": "OBSERVED_FIRST_COHORT_SOURCE_TO_COMPILED_MIP_CENSUS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15949912873,
+    "size_in_bytes": 9995,
+    "digest": "sha256:39ac8e20087aa7a4f4d0c485160dc1982f81772c121b44137309ab114b610cf6",
+    "zip_independently_opened": false
+  },
+  "cleanup": "success",
+  "source": "verified aggregate job logs and artifact metadata"
+}
