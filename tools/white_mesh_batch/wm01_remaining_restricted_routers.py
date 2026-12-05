@@ -151,6 +151,11 @@ def tables_by_key(p,names,entries,expected_count):
     need(len(result)==expected_count and sum(map(len,result.values()))==len(rows))
     return result
 
+def lane_request_count(lane,receipt,ordinal):
+    count=len(lane["variants"])
+    need(lane["ordinal"]==receipt["ordinal"]==ordinal and count==receipt["requested"]==COUNTS[ordinal])
+    return count
+
 def verify(stage_path,out,run,decoder):
     o=dict(status="INCONCLUSIVE",phase="verify",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,engine_routes_verified=False,full_original_shader_recovered=False)
     try:
@@ -168,7 +173,7 @@ def verify(stage_path,out,run,decoder):
         need(controls[6]["image_candidates"]==controls[6]["sampler_candidates"]==["tag08_set0_low8"] and controls[7]["shared_sentinel_calibrated"] is True and controls[7]["shared_sentinel"]==-1)
         rows=[];o["rows"]=rows
         for i in range(6):
-            x=pkt["lanes"][i];b=r["rows"][i];need(x["ordinal"]==b["ordinal"]==i and b["requested"]==COUNTS[i])
+            x=pkt["lanes"][i];b=r["rows"][i];requested=lane_request_count(x,b,i)
             row=dict(ordinal=i,source_pass=x["source_pass"],authored=x["authored"],requested=b["requested"],registered=b["registered"],rejected=b["rejected"],bundle_built=b["built"],compiler_errors=b["compiler_errors"],phase=b["phase"],compiler_diagnostics=base.diagnostic(b.get("compiler_messages") or [],(P/f"probe{i}.shader").read_text()),diagnostics_complete=not b.get("compiler_messages_truncated") and len(b.get("compiler_messages") or [])==b["compiler_errors"],compiler_callbacks=strip.census(x,b.get("compiler_rows") or []));rows.append(row)
             if not b["built"]:continue
             z,p,entries=read_bundle(i,x,b);names=z["m_KeywordNames"];flags=dict(zip(names,z["m_KeywordFlags"],strict=True))
@@ -186,9 +191,9 @@ def verify(stage_path,out,run,decoder):
             tmp=P/f"decode-{i}";tmp.mkdir(mode=0o700);cache={};valid=0;io=0;graph=0;compatible=0;failures=0
             prog_rows=stage_variants(p["progFragment"]) or stage_variants(p["progVertex"])
             row["serialized_metadata_rows"]=len(prog_rows)
-            row["metadata_row_budget"]=6*x["requested"]
+            row["metadata_row_budget"]=6*requested
             row["phase"]="metadata_census"
-            tables={} if x["authored"] else tables_by_key(p,names,entries,x["requested"])
+            tables={} if x["authored"] else tables_by_key(p,names,entries,requested)
             row["metadata_keys"]=len(tables)
             row["metadata_rows_audited"]=sum(map(len,tables.values()))
             row["phase"]="module_census"
@@ -222,6 +227,12 @@ class Controls(unittest.TestCase):
         text=program(names,[0]*7,entries);self.assertIn("#pragma only_renderers vulkan",text);self.assertIn("#error unmapped_original_remaining_keyword_set",text)
     def test_fixed_rejected(self):
         with self.assertRaises(ValueError):program(["A"],[0],[(frozenset({0}),"body")])
+    def test_lane_request_count(self):
+        # The private lane carries variants, not the editor receipt field requested.
+        for i,n in enumerate(COUNTS):
+            lane=dict(ordinal=i,variants=[{}]*n);receipt=dict(ordinal=i,requested=n)
+            self.assertEqual(lane_request_count(lane,receipt,i),n)
+            with self.assertRaises(ValueError):lane_request_count(lane,dict(ordinal=i,requested=n+1),i)
     def test_metadata_budget(self):
         from unittest.mock import patch
         p={"progFragment":{"m_CommonParameters":{}}, "progVertex":{}, "m_NameIndices":[]}
