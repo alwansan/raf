@@ -4,6 +4,7 @@ on:
     branches: [experiment/white-mesh-batch]
     paths:
       - tools/white_mesh_batch/wm01_residual_light_contrast.py
+      - tools/white_mesh_batch/wm01_residual_light_route.py
       - .github/workflows/raft-white-mesh-residual-light-controls.yml
   workflow_dispatch:
 permissions:
@@ -23,6 +24,7 @@ jobs:
           lfs: false
           sparse-checkout: |
             tools/white_mesh_batch/wm01_residual_light_contrast.py
+            tools/white_mesh_batch/wm01_residual_light_route.py
             tools/white_mesh_batch/Wm01SampleCoverageRuntime.cs
             clients/WHITE_MESH/residual-white-triage-20261206.json
           sparse-checkout-cone-mode: false
@@ -30,4 +32,5 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B tools/white_mesh_batch/wm01_residual_light_contrast.py -v
+          python3 -B -m tools.white_mesh_batch.wm01_residual_light_route -v
           echo WM01_RESIDUAL_LIGHT_CONTROLS=PASS
