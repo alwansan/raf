@@ -97,7 +97,10 @@ public static class MipImportValidation {
                     int mask=-1;
                     for(int i=0;i<p.Length;i++){
                         var c=p[i];if(!Fin(c.r)||!Fin(c.g)||!Fin(c.b)||!Fin(c.a)){q.finite=false;continue;}
-                        if(covered[i]!=geometry[i])q.outside++;
+                        int x=i%Side,y=i/Side;
+                        bool interior=(x>=9&&x<=22||x>=41&&x<=54)&&y>=24&&y<=39;
+                        bool allowed=(x>=5&&x<=26||x>=37&&x<=58)&&y>=20&&y<=43;
+                        if(covered[i]!=geometry[i]||(interior&&!covered[i])||(!allowed&&covered[i]))q.outside++;
                         if(!covered[i])continue;
                         bool left=i%Side<Side/2;if(left)q.left++;else q.right++;
                         var e=left?ea:eb;int m=Decode(c.a);
