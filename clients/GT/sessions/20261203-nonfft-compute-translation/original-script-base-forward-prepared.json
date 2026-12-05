@@ -1,0 +1,37 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_DIRECT_BASE_FORWARDING_REPLAY",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_generic_run": 47561008398,
+  "prior_controls_run": 47563019252,
+  "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-controls-actual-47563019252.json",
+  "prior_authenticated_sites": 2,
+  "planned_python_controls": 10,
+  "code_blob": "1bf468d7394027daf88e9ec3d0f340545b5e5542",
+  "stage_blob": "48634c7ff2697637f624311039af35129e19e048",
+  "adapter_blob": "77226ea0ff0d619dad4f627d3fdf16b4b3b038e9",
+  "workflow_blob": "5aff11ac3a450fe8530af24cde3a2f5adcb0e227",
+  "workflow": ".github/workflows/raft-gt-original-script-base-forward.yml",
+  "run": 47563844589,
+  "head": "47630fcd1d663967187e11a80a220e9d4ba214eb",
+  "run_status": "pending",
+  "actual_observed": false,
+  "scope": "Fresh same-current authenticated original owner/shape/cast/generic aggregate, exact paired bounded direct parameter forwarding census. Eleven C# and ten new Python controls before source acquisition, strict schema and nonadmission; no source mutation, general stack solver, semantic binding or exact source-to-IL mapping.",
+  "original_forwarding_verified": false,
+  "semantic_binding_verified": false,
+  "exact_instruction_mapping_verified": false,
+  "stack_provenance_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_sh": {
+    "run": 47562137962,
+    "job": 145805605604,
+    "status": "in_progress",
+    "active_steps": [
+      "Compare full wrapper and exact original-state Pass0-only L1/L2 A/B/A"
+    ]
+  },
+  "next": "Observe pre-acquisition controls and original forwarding admission. If both exact bounded sites admitted, plan private surgical isolated editor compile; otherwise classify nonadmission. Do not repeat active SH run.",
+  "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-prepared.json"
+}
