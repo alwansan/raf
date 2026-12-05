@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_DEFAULT_EXPRESSION_ARGUMENT_METADATA",
+  "prior_actual_run": 47304488168,
+  "prior_authored_run": 47547272723,
+  "prior_authored_controls_passed": 13,
+  "run": 47548249229,
+  "head": "3e6d82f430fc7041740d9b0a45d39edd22c6bbaa",
+  "adapter_commit": "dd2b5221aadc5305265a362b0b99d67c240b2ed0",
+  "adapter_blob": "1f1c9aeff1f586814cbd60be3939d458d896da10",
+  "tool_blob": "345e41c8c865cca24e6577ae4d6bc60165276eda",
+  "new_python_controls": 10,
+  "new_csharp_controls": 13,
+  "observed_status": "queued",
+  "actual_observed": false,
+  "scope": "Fresh exact original export and editor CS0246 site authentication required because original private locations were scrubbed; no qualification trial repeated. Strict prior aggregate two sites/two unique methods/role4 and zero prior metadata candidates, then default-expression shape and bounded call/field parameter candidate plus adjacent IL predecessor census. No exact cross-run site identity or stack lineage inferred; no guessed original type, semantic binding or destination proof.",
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
