@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_NATIVE_TEXTURE_MATERIAL_JOIN",
+  "prior_runs": [
+    47492710300,
+    47495317555
+  ],
+  "scope": "Same private export identity: stage all 507 verified Texture2D source chains, preserve exact names, GUIDs/local IDs, samplers and serialized source usage fields. Preserve actual exported 201 native Material and eight ShaderLab identity files (dummy, not original shader program equivalence). Read source TexEnv name/PPtr/scale/offset independently from material YAML, then after actual native import compare SerializedObject texture reference identity and UV, count null/nonnull separately and require admitted native target. Two builtin materials excluded and not claimed. No actual original shader execution, game proof or publishing source. Reimport all 507 only for the new same-instance material link and original usage gate.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
