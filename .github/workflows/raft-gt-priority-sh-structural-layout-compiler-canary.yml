@@ -1,0 +1,50 @@
+name: GT G2 G3 G6 real compiler anonymous SH layout canary (NO SOURCE)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - 'tools/gt_full_b46_native_arrays/priority_sh_structural_layout_compiler_canary.py'
+      - '.github/workflows/raft-gt-priority-sh-structural-layout-compiler-canary.yml'
+      - 'clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-compiler-canary-prepared.json'
+permissions:
+  contents: read
+jobs:
+  real-compiler-canary:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py
+            tools/gt_full_b46_native_arrays/priority_sh_structural_layout_compiler_canary.py
+            clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-controls-actual-47570585971.json
+          sparse-checkout-cone-mode: false
+      - name: Authenticate prior successful fixture result and replay regression controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py)" = aa1f2dd469790d23c5a18bd24522aaff5e08710c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-controls-actual-47570585971.json)" = b00ff7653acaeff56308100b0a01f52d56212bc6
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-controls-actual-47570585971.json"))
+          assert r["run"]==47570585971 and r["conclusion"]=="success" and r["controls_passed"]==13 and r["source_free"] is True and r["original_layout_candidate_comparison_verified"] is False
+          PY
+          python3 tools/gt_full_b46_native_arrays/priority_sh_structural_layout_controls.py
+      - name: Install signed distribution compiler and SPIR-V tools
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends glslang-tools spirv-tools
+          glslangValidator --version
+          spirv-val --version
+          spirv-opt --version
+      - name: Validate real compiled named and stripped authored modules plus strict annotation controls
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/gt_full_b46_native_arrays/priority_sh_structural_layout_compiler_canary.py
+          python3 tools/gt_full_b46_native_arrays/priority_sh_structural_layout_compiler_canary.py
+          echo GT_SH_REAL_COMPILER_LAYOUT_CANARY_PASS
