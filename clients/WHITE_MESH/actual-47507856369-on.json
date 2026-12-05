@@ -1,0 +1,118 @@
+{
+  "run_id": 47507856369,
+  "run_attempt": 1,
+  "job_id": 145636141456,
+  "head_sha": "8c7868ae46b034737164ba9a7155c28aea414092",
+  "arm": "on",
+  "conclusion": "failure",
+  "exact_reference_staged": true,
+  "authored_controls": "success",
+  "apk": {
+    "built": true,
+    "bytes": 12254912,
+    "sha256": "10f6f0ed57a3788629766e0d45abf6f2084238890c80931913529c2d9368dd68",
+    "child_exit": 0
+  },
+  "threading_build": {
+    "before": true,
+    "requested": true,
+    "after": true,
+    "graphics_jobs": false
+  },
+  "archive": {
+    "attempt": 1,
+    "bytes": 2560,
+    "files": 1,
+    "exact_receipt": true
+  },
+  "verifier": {
+    "status": "OBSERVED_NODRAW_STARTUP",
+    "graphics_multi_threaded": true,
+    "threading_mode_exact": true,
+    "explicit_draw_count": 0,
+    "authored_gpu_resource_count": 0,
+    "clean_exit": false
+  },
+  "native_crash_identity": {
+    "matched_process_records": 1,
+    "signal": 11,
+    "signal_code_class": "SEGV_MAPERR",
+    "thread_class": "unity_main",
+    "frames": [
+      {
+        "index": 0,
+        "module": "libc",
+        "identity_evidence": "direct_name",
+        "libc_operation_class": "memory_copy"
+      },
+      {
+        "index": 1,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 2,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 3,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 4,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 5,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 6,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      }
+    ],
+    "apk_native_libraries_indexed": 3,
+    "unique_apk_build_id_count": 3,
+    "unique_apk_data_offset_count": 0,
+    "causal_attribution": false
+  },
+  "teardown": {
+    "process_exit_observed": true,
+    "fatal_signal_count": 1,
+    "java_fatal_count": 0,
+    "exit_code": 2,
+    "phase": "teardown_gate"
+  },
+  "artifact": {
+    "id": 15928018002,
+    "sha256": "63bcae7c5c45155a40bfab088b44dbc5a7632e9013aa05c6a51095c8b843aef2",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "comparison": {
+    "off_job": 145636141590,
+    "on_job": 145636141456,
+    "off_clean_exit": true,
+    "on_clean_exit": false,
+    "both_runtime_modes_exact": true,
+    "graphics_jobs_both": false,
+    "separate_builds_and_emulators": true
+  },
+  "decision": "Use verified MT OFF in full authored draw observer canary; require both arms actual runtime threading false, exact draw/module/frame/receipt and strict exit gates. No proof of specific native caller or physical game fix.",
+  "next_workflow_commit": "ac78a41c7a1e5c6b1b57ad8facc283dcbea2b820",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
