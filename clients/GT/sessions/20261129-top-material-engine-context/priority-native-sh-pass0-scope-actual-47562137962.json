@@ -1,0 +1,366 @@
+{
+  "status": "ACTUAL_NATIVE_SH_FULL_WRAPPER_EXACT_PASS0_RESPONSE_EQUAL_ALL_TWELVE_PAIRS",
+  "as_of": "2026-12-05 Baghdad",
+  "run": 47562137962,
+  "job": 145805605604,
+  "head": "900be4fa31cbc0790ff8afcc2e167bf401247a4d",
+  "artifact": 15951495380,
+  "artifact_sha256": "1d6329caf3b67cf95d8d02433356cac65436b36368fd64e318ba9fe7cb945e67",
+  "conclusion": "success",
+  "observed_from": "completed job fixed aggregate and artifact listing; archive not downloaded",
+  "authored_controls_total": 244,
+  "new_host_controls_passed": 13,
+  "original_native_witnesses": 3,
+  "accepted_full_arms": 12,
+  "accepted_pass0_arms": 12,
+  "accepted_pairs": 12,
+  "valid_frames": 72,
+  "full_frames": 36,
+  "isolated_frames": 36,
+  "full_rgba_and_effect_equal_pairs": 12,
+  "l0_held_constant": true,
+  "all_507_mips_sampler_exact": true,
+  "all_201_native_material_links_uv_exact": true,
+  "source_packet_unchanged": true,
+  "material_packet_unchanged": true,
+  "settings_restored": true,
+  "all_context_controls_exact": true,
+  "comparisons": [
+    {
+      "witness": 0,
+      "comparisons": [
+        {
+          "band": 1,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 1,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "witness": 1,
+      "comparisons": [
+        {
+          "band": 1,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 1,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "witness": 2,
+      "comparisons": [
+        {
+          "band": 1,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 1,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 1,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 3,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 3,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "band": 2,
+          "mask": 19,
+          "accepted": true,
+          "state": "pass0_full_rgba_and_effect_equal",
+          "prior_full_effect_counts_reproduced": true,
+          "isolated_state": "rgb_response_observed",
+          "observed": {
+            "band": 2,
+            "completed": true,
+            "effectDeltaLeft": 0,
+            "effectDeltaOutside": 0,
+            "effectDeltaRight": 0,
+            "mask": 19,
+            "rgbDiff": [
+              0,
+              0,
+              0
+            ],
+            "rgbaDiff": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "original_sh_inputs_verified": false,
+  "direct_original_sh_consumption_verified": false,
+  "original_runtime_keyword_route_verified": false,
+  "original_scene_lighting_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "interpretation": "In the bounded Vulkan editor witness, exact original-state Pass0 alone reproduces all full-wrapper selected L1/L2 responses. Does not prove direct original SH consumption, runtime route, original inputs or whole-band equivalence."
+}

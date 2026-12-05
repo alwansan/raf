@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_AUTHORED_COMPILED_SH_MEMBER_LOAD_CENSUS_CONTROLS",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_run": 47562137962,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-pass0-scope-actual-47562137962.json",
+  "prior_receipt_blob": "532822fae23e0f6a7a34e88e83355f257e145c2f",
+  "code_blob": "58546b7edf54bad9565006d1b1744aff553f611e",
+  "workflow_blob": "89641d9701130211b7f9ba531534c8ff97280ba0",
+  "workflow": ".github/workflows/raft-gt-priority-native-sh-compiled-load-controls.yml",
+  "planned_controls": 8,
+  "source_free": true,
+  "scope": "Bounded raw-id SPIR-V direct Uniform Block OpAccessChain/OpLoad census of exact seven SH member names with integer constant first member and declared offsets; count unsupported pointers and unresolved loads separately. Authored compiler fixtures compare direct read versus declaration-only. Does not establish liveness, binding values, original Unity binary or negative absence proof.",
+  "actual_observed": false,
+  "original_compiled_loads_verified": false,
+  "direct_original_sh_consumption_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "After authored controls, authenticate only two original paired Pass0 masks3/19 and reconstruct exact translated combined stage pair. Compile both stages and count named member loads without claiming runtime route or original Unity binary equivalence. Compare to prior original static read census; if unresolved use report nonadmission."
+}
