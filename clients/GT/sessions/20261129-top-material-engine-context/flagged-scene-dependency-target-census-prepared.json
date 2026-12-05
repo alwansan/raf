@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_SCENE_DEPENDENCY_TARGET_CENSUS",
+  "prior_run": 47478959002,
+  "scope": "Refine genuine bounded container census of 122 native containers and 128188 documents; count occurrences and unique GUID/fileID/type target groups separately, known-registry native anchor vs missing anchor vs non-YAML importer unverified; reverse exact same-instance three traces (exact target, GUID-only, alias/noncanonical, no trace), rejoin uniquely traced source object class/pathID only against authenticated bounded owner inputs. Separate field roles with fixed whitelist, class occurrence counts, builtins/type2/type3, cap native additional read at 512MiB, no guessed source, no source or project modifications beyond pre-existing private export repairs. Four new source-free controls; no editor, game, production, device, XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
