@@ -1,0 +1,60 @@
+{
+  "run_id": 47498486448,
+  "run_attempt": 1,
+  "job_id": 145606908433,
+  "head_sha": "8857661fc2493e03996f220bb0e017bf24d9dd47",
+  "conclusion": "success",
+  "exact_vulkan_reference_staged": true,
+  "source_control": "pass",
+  "apk": {
+    "built": true,
+    "bytes": 12142912,
+    "sha256": "5d37cc23ca9ffe1958bc108a8572a1fbf73ed9745bd95c6d2da67034f79bdc0c",
+    "child_exit": 0,
+    "android_gles3_only": true
+  },
+  "debug_layers_enabled": false,
+  "archive": {
+    "attempt": 1,
+    "bytes": 2560,
+    "files": 1,
+    "exact_receipt": true
+  },
+  "verifier": {
+    "status": "OBSERVED_NODRAW_STARTUP",
+    "backend": "OpenGLES3",
+    "device_family": "angle",
+    "explicit_draw_count": 0,
+    "authored_gpu_resource_count": 0,
+    "clean_exit": true
+  },
+  "teardown": {
+    "process_exit_observed": true,
+    "fatal_signal_count": 0,
+    "java_fatal_count": 0,
+    "matched_process_records": 0,
+    "signal_numbers": [],
+    "phase": "complete",
+    "exit_code": 0
+  },
+  "artifact": {
+    "id": 15923543323,
+    "sha256": "44e93c3428eef41e2a078e2f25a2a678ace617618e786204f9ca73b7b4d298ed",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "comparison": {
+    "reference_run_id": 47497663563,
+    "reference_backend": "Vulkan",
+    "reference_device_family": "lavapipe",
+    "reference_clean_exit": false,
+    "same_run": false,
+    "backend_and_renderer_family_differ": true
+  },
+  "decision": "Test alternative actual Vulkan renderer SwiftShader with existing source-free off/on canary and strict teardown admission; no GLES fallback or original asset reacquisition.",
+  "next_workflow_commit": "1c5dff723aaaa3b041423a5b72ba683d9852b1ac",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
