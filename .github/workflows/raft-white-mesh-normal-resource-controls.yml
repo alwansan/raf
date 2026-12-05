@@ -1,0 +1,30 @@
+name: WHITE MESH named normal resource census controls (NO SOURCE)
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - tools/white_mesh_batch/wm01_normal_route_resource_census.py
+      - .github/workflows/raft-white-mesh-normal-resource-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-normal-resource-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: tools/white_mesh_batch/wm01_normal_route_resource_census.py
+          sparse-checkout-cone-mode: false
+      - name: Verify authored exact catalog join and fail-closed resource controls
+        run: |
+          set -euo pipefail
+          python3 -B tools/white_mesh_batch/wm01_normal_route_resource_census.py -v
+          echo WM01_NORMAL_RESOURCE_CONTROLS=PASS
