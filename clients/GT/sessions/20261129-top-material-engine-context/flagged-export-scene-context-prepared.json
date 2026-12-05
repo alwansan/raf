@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_EXPORT_RELATIVE_SCENE_CONTEXT",
+  "prior_run": 47464898812,
+  "source_renderer_slots": 630,
+  "source_hierarchy_nodes": 1280,
+  "source_scene_owners": 4,
+  "source_serialized_active_renderers": 138,
+  "scope": "Anchor exact traced Renderer/Filter and compare reciprocal GameObject/Transform hierarchy paths, depth, activeSelf/layer and binary32 TRS. Require one-to-one relative node correspondence across chains; report count-only. No independent source ancestor trace, full scene identity or runtime proof. Three authored controls, actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

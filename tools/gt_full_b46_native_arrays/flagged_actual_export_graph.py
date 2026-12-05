@@ -14,6 +14,7 @@ from tools.gt_full_b46_native_arrays import flagged_same_export_graph_gate as ga
 from tools.gt_full_b46_native_arrays import flagged_export_material_closure as material_closure
 from tools.gt_full_b46_native_arrays import flagged_export_mesh_closure as mesh_closure
 from tools.gt_full_b46_native_arrays import flagged_export_texture_closure as texture_closure
+from tools.gt_full_b46_native_arrays import flagged_export_scene_context as scene_context
 from tools.gt_full_b46_native_arrays import original_array_expanded_inputs as e
 from tools.gt_original_light_hierarchy import audit as h
 from tools.gt_remaining_scene_lighting.audit import kind
@@ -173,7 +174,13 @@ def verify(a,out):
         postmat=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
         need(postgraph["all_native_graphs_exact"] and postmat["all_serialized_material_values_and_texture_edges_exact"],"array_grid_post_graph_drift")
         q["private_array_grid_graph_and_material_recheck_exact"]=True
-    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_TEXTURE_CLOSURE",phase="complete",source_unchanged=True)
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_TEXTURE_CLOSURE",source_unchanged=True)
+    c=q["texture_closure_counts"]
+    need(c.get("texture2d_semantic_raw_match",0)+c.get("texture2d_semantic_source_declared_transform_match",0)==48 and c.get("array_top_layers_exact")==2 and (c.get("private_array_grid_repaired")==1 or c.get("array_importer_grid_exact")==1),"prior_texture_semantic_drift")
+    out["phase"]="same_export_relative_scene_context"
+    q=scene_context.audit(dest,plan,rt,p/"export-project"/"ExportedProject")
+    need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_scene_context")
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_SCENE_CONTEXT",phase="complete",source_unchanged=True)
 
 # Only exact, authored static rejection labels can leave the private gate.
 GRAPH_REJECTIONS=frozenset((
@@ -194,6 +201,7 @@ GRAPH_REJECTIONS=frozenset((
     "prior_material_closure_drift","mesh_closure_scope","mesh_trace_scope","mesh_source_class","mesh_stream_provider","mesh_source_population","mesh_result_partition","source_rehash_after_mesh_closure",
     "prior_mesh_closure_drift","texture_export_trace_scope","texture_export_scope","texture_export_source_class","texture_export_provider","texture_export_source_population","texture_export_source_extent","source_rehash_after_texture_closure",
     "array_grid_edit_scope","array_grid_meta_snapshot","array_grid_readback","array_grid_png_drift","array_grid_post_graph_drift",
+    "prior_texture_semantic_drift","scene_trace_scope","scene_source_scope","scene_source_membership","scene_result_partition","source_rehash_after_scene_context",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
@@ -227,6 +235,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
-        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage"):out["graph_rejection_code"]=safe_graph_rejection(ex)
+        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage","same_export_relative_scene_context"):out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())

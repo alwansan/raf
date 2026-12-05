@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETE_FLAGGED_GENUINE_EXPORT_TOP_MIP_SEMANTICS_AND_PRIVATE_GRID_REPAIR",
+  "actual_run": 47464898812,
+  "actual_job": 145499152583,
+  "actual_head": "7abe0fed3fc7f3dc24248d0043b547e114e05eba",
+  "artifact": 15908774844,
+  "host_controls_passed": 112,
+  "observed": {
+    "source_payload_bytes": 128102208,
+    "source_mip_layer_extents": 566,
+    "png_targets": 49,
+    "texture2d_semantic_raw_match": 32,
+    "texture2d_semantic_source_declared_transform_match": 16,
+    "texture2d_semantic_transformed_rgb_mismatch_pixels": 0,
+    "texture2d_semantic_transformed_alpha_mismatch_pixels": 0,
+    "array_top_layers_exact": 2,
+    "array_importer_grid_drift": 1,
+    "private_array_grid_repaired": 1,
+    "private_array_grid_graph_and_material_recheck_exact": true,
+    "all_actual_export_texture_raw_chains_exact": false,
+    "actual_imported_sampler_or_gpu_verified": false,
+    "all_actual_export_mesh_geometry_exact": true,
+    "all_serialized_material_values_and_texture_edges_exact": true,
+    "all_native_graphs_exact": true,
+    "source_unchanged": true
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
