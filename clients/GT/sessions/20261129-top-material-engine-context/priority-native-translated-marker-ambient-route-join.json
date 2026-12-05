@@ -1,0 +1,125 @@
+{
+  "status": "EXACT_RECEIPT_JOIN_INSTRUMENTED_PAIRED_ROUTE_TO_STATIC_ORIGINAL_AMBIENT_DECLARATIONS",
+  "camera_run": 47546392096,
+  "camera_receipt_blob": "6d680143cf601597c7a7c944f077a0e14f4bddba",
+  "ambient_run": 47540586691,
+  "ambient_receipt_blob": "522bee7c0b7f317f1f9316f18ffdd8e6e7abfe4a",
+  "observed_camera_witnesses": [
+    {
+      "witness": 0,
+      "masks": [
+        3,
+        19,
+        3
+      ],
+      "covered_pixels": [
+        463,
+        463,
+        463
+      ]
+    },
+    {
+      "witness": 1,
+      "masks": [
+        3,
+        19,
+        3
+      ],
+      "covered_pixels": [
+        223,
+        223,
+        223
+      ]
+    },
+    {
+      "witness": 2,
+      "masks": [
+        3,
+        19,
+        3
+      ],
+      "covered_pixels": [
+        118,
+        118,
+        118
+      ]
+    }
+  ],
+  "matched_paired_source_stage_reports": [
+    {
+      "declared": [
+        "primary_light",
+        "probe_volume",
+        "sh_coefficients"
+      ],
+      "dynamic_possible": [],
+      "index_forms": {
+        "index_form_decimal_uint_suffix": 39,
+        "literal_in_span": 39
+      },
+      "mask": 3,
+      "partition": "paired",
+      "stage": "fragment",
+      "static_register_reference": [
+        "primary_light",
+        "probe_volume",
+        "sh_coefficients"
+      ],
+      "unparsed_possible": []
+    },
+    {
+      "declared": [
+        "primary_light",
+        "probe_volume"
+      ],
+      "dynamic_possible": [],
+      "index_forms": {
+        "index_form_decimal_uint_suffix": 36,
+        "literal_in_span": 36
+      },
+      "mask": 19,
+      "partition": "paired",
+      "stage": "fragment",
+      "static_register_reference": [
+        "primary_light",
+        "probe_volume"
+      ],
+      "unparsed_possible": []
+    },
+    {
+      "declared": [
+        "sh_coefficients"
+      ],
+      "dynamic_possible": [],
+      "index_forms": {
+        "index_form_decimal_uint_suffix": 4,
+        "literal_in_span": 4
+      },
+      "mask": 3,
+      "partition": "paired",
+      "stage": "vertex",
+      "static_register_reference": [
+        "sh_coefficients"
+      ],
+      "unparsed_possible": []
+    },
+    {
+      "declared": [],
+      "dynamic_possible": [],
+      "index_forms": {},
+      "mask": 19,
+      "partition": "paired",
+      "stage": "vertex",
+      "static_register_reference": [],
+      "unparsed_possible": []
+    }
+  ],
+  "interpretation": "Observed automatic diagnostic masks 3/19 are both exact original paired stage routes, not projected candidates. Mask 3 VS and FS have static SH coefficient reads; mask 19 VS has no listed ambient inputs and its FS has only primary_light/probe_volume static references. Equal unmodified native RGB across instancing cannot identify original route or imply SH is zero. Static reads do not establish runtime binding, uploaded values, causal pixels, or original scene lighting.",
+  "next": "Use exact native receiver geometry and materials, preserve separate uninstrumented automatic baseline; validate instrumented mask before/after each isolated authored SH intervention via engine-supported renderer probe inputs; hold primary light, probe volume, material and camera constant, independently verify actual supplied coefficients and restore A/B/A. Reject if route changes, no coverage, or inputs unsupported. Do not infer original scene binding from authored SH. Separately authenticate original runtime provider before production integration.",
+  "original_runtime_keyword_route_verified": false,
+  "original_runtime_ambient_values_verified": false,
+  "original_scene_lighting_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
