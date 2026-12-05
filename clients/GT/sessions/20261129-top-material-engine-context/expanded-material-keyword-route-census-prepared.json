@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_EXPANDED_MATERIAL_KEYWORD_ROUTE_CENSUS",
+  "prior_actual_runs": [
+    47497802312,
+    47499501767
+  ],
+  "scope": "Original same-instance source/trace join; eight shader identities with 488 source stage occurrences/218 strict pairs/52 unpaired/29 passes; all 53 source materials and 9090 renderer slots referencing them. Compare saved source keywords and exporter representation; classify exact projected material keyword set against original pass paired/orphan sets, and compatible supersets separately, including weighted per-slot pass opportunities and per-material coverage. No runtime assumption, invented stage, shader rebuild, private names or payload published.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
