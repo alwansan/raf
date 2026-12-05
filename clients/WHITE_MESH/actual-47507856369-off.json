@@ -1,0 +1,61 @@
+{
+  "run_id": 47507856369,
+  "run_attempt": 1,
+  "job_id": 145636141590,
+  "head_sha": "8c7868ae46b034737164ba9a7155c28aea414092",
+  "arm": "off",
+  "conclusion": "success",
+  "exact_reference_staged": true,
+  "authored_controls": "success",
+  "apk": {
+    "built": true,
+    "bytes": 12261848,
+    "sha256": "bb1af3f8fdf0ede5b7d0486119ac23875a8e89ea3d0d25d950da38eb1694b991",
+    "child_exit": 0
+  },
+  "threading_build": {
+    "before": true,
+    "requested": false,
+    "after": false,
+    "graphics_jobs": false
+  },
+  "archive": {
+    "attempt": 1,
+    "bytes": 2560,
+    "files": 1,
+    "exact_receipt": true
+  },
+  "verifier": {
+    "status": "OBSERVED_NODRAW_STARTUP",
+    "graphics_multi_threaded": false,
+    "threading_mode_exact": true,
+    "explicit_draw_count": 0,
+    "authored_gpu_resource_count": 0,
+    "clean_exit": true
+  },
+  "teardown": {
+    "process_exit_observed": true,
+    "fatal_signal_count": 0,
+    "java_fatal_count": 0,
+    "matched_process_records": 0,
+    "signal_numbers": [],
+    "phase": "complete",
+    "exit_code": 0
+  },
+  "artifact": {
+    "id": 15927902044,
+    "sha256": "ac872af9776e3116f808a9baf64b550573e05a1f6acd3deb34bcf19575195773",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "comparison_arm": {
+    "job_id": 145636141456,
+    "arm": "on",
+    "status": "in_progress"
+  },
+  "decision": "Record clean off arm without claiming paired comparator or full draw observer admission. Await actual on-arm evidence before choosing full draw canary threading intervention.",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
