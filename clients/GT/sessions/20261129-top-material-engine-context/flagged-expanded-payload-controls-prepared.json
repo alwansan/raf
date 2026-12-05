@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_PAYLOAD_STATIC_CONTROLS",
+  "active_prior_run": 47482434937,
+  "scope": "Independent read-only audit module for next expanded export evidence: exact source geometry 636 meshes, single full hash-verified range capture per provider (up to 636 ranges, 32MiB selected mesh bytes), strict 10 geometry families, 203 material saved numeric/keyword/TexEnv and direct shader PPtr against same-instance traces. Distinguish trace aliases, unproved source, missing export, signed-zero only and drift. Four source-free tests pending; no actual payload audit yet, no duplicate expanded export, no Unity/game/production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
