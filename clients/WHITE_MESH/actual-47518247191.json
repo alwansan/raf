@@ -1,0 +1,52 @@
+{
+  "run_id": 47518247191,
+  "run_attempt": 1,
+  "job_id": 145668527488,
+  "head_sha": "9b9d6607660b61dd70612338c66930d86d30b65d",
+  "conclusion": "failure",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "export_child_exit": 0,
+    "export_input_exact": true,
+    "export_input_rehashed": true,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "material_shader_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 1,
+      "required_keys": 5,
+      "selected_nonexportable_rows": 1,
+      "uniquely_traced_keys": 4
+    },
+    "original_payload_exported": false,
+    "original_scene_identity_verified": false,
+    "phase": "same_instance_trace_join",
+    "physical_phone": false,
+    "planned_mesh_stream_bytes": 545736336,
+    "planned_serialized_bytes": 412553008,
+    "planned_serialized_owners": 15,
+    "production_modified": false,
+    "renderer_mesh_trace": {
+      "ambiguous_selected_keys": 0,
+      "missing_selected_keys": 0,
+      "required_keys": 3,
+      "uniquely_traced_keys": 3
+    },
+    "settings_unavailable_owner_class": "engine_builtin_owner_name",
+    "status": "INCONCLUSIVE",
+    "texture_streams_intentionally_not_acquired": true,
+    "unavailable_external_owner_classes": {
+      "engine_builtin_owner_name": 2
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15931618307,
+    "sha256": "9bab68f695d83196f906fb96d75b20b175c5a0b639857a0ac27cab79de71d82f",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Do not accept nonexportable trace as physical identity. Repeat the bounded export once to classify missing target by source class and ordinal, pointer kind, trace source/actual reference agreement, independently measure renderer geometry and available material rows; no extra source acquisition."
+}
