@@ -1,4 +1,31 @@
 {
+  "latest_g4_private_forwarding_surgical_controls_checkpoint": {
+    "status": "PREPARED_AUTHORED_SURGICAL_FORWARDING_SPAN_CONTROLS",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_run": 47563844589,
+    "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-actual-47563844589.json",
+    "prior_admitted_sites": 2,
+    "code_blob": "badf158ad8f10089cff2d161bd683d7ba4db1273",
+    "workflow_blob": "1a4f7dd0d7f723c27c4c904363f3aab0c55f3dbe",
+    "workflow": ".github/workflows/raft-gt-original-script-base-forward-surgical-controls.yml",
+    "planned_controls": 12,
+    "source_free": true,
+    "scope": "Use verified forwarding result and exact Roslyn immediate cast/default/base last positional argument, exact parameter type syntax and index, preserve escaped identifier spelling and all outside spans; reject inner comments/directives, named/ref args, this initializer, parenthesized unsupported forms, type drift, nonadmission, overlapping and missing edits. Parse before/after, no original source acquisition, no actual edit or semantic compilation.",
+    "actual_observed": false,
+    "original_trial_performed": false,
+    "semantic_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "parallel_sh": {
+      "run": 47565837736,
+      "status": "in_progress",
+      "head": "455a32ba94bbb6f73b1fe88f1b96b8e8cf1f6668"
+    },
+    "next": "Observe authored controls then implement same-run private edit plan with fresh exact source/DLL and proven forwarding reauthentication. Require byte-preserving copy, verify editor stage and original export pins, second compile and diagnostic change; do not mutate original source.",
+    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-controls-prepared.json"
+  },
   "latest_g4_original_base_direct_forward_actual_checkpoint": {
     "status": "ACTUAL_AUTHENTICATED_ORIGINAL_DIRECT_BASE_FORWARDING_BOTH_SITES",
     "run": 47563844589,
