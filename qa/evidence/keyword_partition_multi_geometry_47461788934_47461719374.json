@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_KEYWORD_PARTITION_AND_ORIGINAL_MULTI_GEOMETRY_BUNDLE_AUDIT",
+  "gt": {
+    "run": 47461788934,
+    "job": 145488862005,
+    "head": "99b726e054cc38b9c390e73db0f8cff52b4e3b11",
+    "artifact": {
+      "id": 15907046639,
+      "bytes": 2121,
+      "digest": "sha256:a70c941d22f189f03b08a42b9b269d3dbc3892d724d5c9653a8f710f706dbc84",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 104,
+    "material_counts": {
+      "exact_nonnull": 64,
+      "exact_null": 32,
+      "exact_saved_color_rows": 116,
+      "exact_saved_float_rows": 736,
+      "exact_saved_int_rows": 0,
+      "export_invalid_keyword_occurrences": 16,
+      "export_texenv_rows": 96,
+      "export_valid_keyword_occurrences": 0,
+      "extra_texenv_rows": 0,
+      "materials_all_numeric_exact": 16,
+      "materials_all_texenv_exact": 16,
+      "materials_invalid_keywords_exact": 16,
+      "materials_saved_keyword_partition_exact": 16,
+      "materials_valid_keywords_exact": 16,
+      "missing_texenv_rows": 0,
+      "source_empty_valid_keyword_materials": 16,
+      "source_invalid_keyword_occurrences": 16,
+      "source_texenv_rows": 96,
+      "source_texture2d_targets": 48,
+      "source_texture_array_targets": 1,
+      "source_valid_keyword_occurrences": 0,
+      "texture_targets_linked_exact": 49,
+      "texture_targets_with_export_file_meta": 49,
+      "typed_material_documents": 16
+    },
+    "keyword_counts": {
+      "invalid_keyword_occurrences": 16,
+      "legacy_keyword_occurrences": 0,
+      "materials_already_exact": 16,
+      "source_empty_valid_keyword_materials": 16,
+      "source_invalid_keyword_occurrences": 16,
+      "source_materials_with_invalid_keywords": 9,
+      "valid_keyword_occurrences": 0
+    },
+    "unmodified_export_exact": true,
+    "private_writes_observed": 0,
+    "scope": "All16 exact saved valid/invalid sets, 0 active and16 inactive occurrences across9 source materials; old7/16 union-empty gate misclassified nine. No actual file patch required; corrected predicate, no change of source or export material data. Serialized subset only."
+  },
+  "wm": {
+    "run": 47461719374,
+    "job": 145488648191,
+    "head": "8bff5184e9d8de8ab02d10eb3c0b577bd8368a20",
+    "artifact": {
+      "id": 15906931663,
+      "bytes": 2096,
+      "digest": "sha256:b5b3785f317529e0af0b0e201f65e387cd5ec4849b50e9cb33700045abc05360",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 4,
+    "source": {
+      "vertices": 26310,
+      "vertex_bytes": 841920,
+      "index_bytes": 213492,
+      "ordered_triangles": [
+        2078,
+        32160,
+        1344
+      ],
+      "provider_bytes": 545736336,
+      "source_readable": false
+    },
+    "bundle": {
+      "XAPK": false,
+      "bounds_exact": true,
+      "bundle_bytes": 359828,
+      "container_entries": 1,
+      "container_exact_address_matches": 1,
+      "container_expected_addresses": 1,
+      "container_external_or_null": 0,
+      "container_local_classes": {
+        "Mesh": 1
+      },
+      "full_original_mesh_serialization_exact": false,
+      "game_runtime": false,
+      "index_bytes_exact": true,
+      "index_format_exact": true,
+      "normalized_geometry_exact": true,
+      "normalized_layout_exact": true,
+      "ordered_triangles": [
+        2078,
+        32160,
+        1344
+      ],
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "original_vertex_fetch_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "raw_channel_rows_exact": false,
+      "readable_diagnostic": true,
+      "status": "OBSERVED_ORIGINAL_MULTI_NORMALIZED_GEOMETRY_BUNDLE",
+      "submesh_ranges_exact": true,
+      "submeshes": 3,
+      "vertex_bytes_exact": true,
+      "vertex_count_exact": true
+    },
+    "scope": "Actual source-authenticated normalized geometry bundle built in Android-target Unity Editor; no player install or GPU fetch of original mesh. Raw channel rows differ; source unreadable vs diagnostic readable; exact raw vertex/index buffers, ranges and bounds, not full mesh serialization. High nibble normalization is a plausible expected difference, not independently identified actual changed raw row by aggregate alone."
+  },
+  "independent_models": {
+    "disjoint_four_token_keyword_partitions": 81,
+    "comparisons": 6561,
+    "matches": 6561,
+    "union_equal_partition_different": 544,
+    "layout_fixture_raw": [
+      [
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        12,
+        1,
+        20
+      ],
+      [
+        0,
+        20,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        28,
+        1,
+        2
+      ]
+    ],
+    "layout_fixture_normalized": [
+      [
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        12,
+        1,
+        4
+      ],
+      [
+        0,
+        20,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        28,
+        1,
+        2
+      ]
+    ],
+    "scope": "Synthetic set partition discrimination and static layout normalization; not actual private payload inspection."
+  },
+  "prior_lab_blob": "d182cd86cfc6e16805183668d6f4f0f07cb94175",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_exact_graph": true,
+    "gt_same_previous_subset": true,
+    "gt_valid_partition": true,
+    "gt_invalid_partition": true,
+    "gt_exact_materials": true,
+    "gt_before_exact": true,
+    "gt_no_changes": true,
+    "gt_post_exact": true,
+    "gt_limits": true,
+    "partition_model": true,
+    "wm_source_stage": true,
+    "wm_provider": true,
+    "wm_source_vertex": true,
+    "wm_source_index": true,
+    "wm_order": true,
+    "wm_bundle": true,
+    "wm_geometry": true,
+    "wm_readability": true,
+    "wm_raw_metadata": true,
+    "layout_model": true,
+    "wm_limits": true
+  },
+  "checks_total": 25,
+  "checks_passed": 25,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "original_mesh_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
