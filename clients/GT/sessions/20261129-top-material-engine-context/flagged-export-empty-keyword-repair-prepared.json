@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_FLAGGED_PRIVATE_EMPTY_KEYWORD_REPAIR",
+  "prior_run": 47459450740,
+  "prior_materials_numeric_and_texenv_exact": 16,
+  "prior_keyword_drift": 9,
+  "source_empty_keyword_materials": 16,
+  "scope": "Reproduce authenticated baseline then patch only nonempty saved keyword fields in exact traced private Material21 YAML documents. Require original source empty in all representations. Byte-scope lexical change and semantic nonkeyword equality, whole graph and material/texture closure recheck and original input rehash. No original or production changes. Count-only legacy/valid/invalid occurrences. Four authored controls. Actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

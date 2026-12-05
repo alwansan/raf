@@ -12,6 +12,7 @@ from tools.gt_full_b46_native_arrays import flagged_remaining_draw_stage as stag
 from tools.gt_full_b46_native_arrays import flagged_renderer_context as ctx
 from tools.gt_full_b46_native_arrays import flagged_same_export_graph_gate as gate
 from tools.gt_full_b46_native_arrays import flagged_export_material_closure as material_closure
+from tools.gt_full_b46_native_arrays import flagged_export_empty_keyword_repair as keyword_repair
 from tools.gt_full_b46_native_arrays import original_array_expanded_inputs as e
 from tools.gt_original_light_hierarchy import audit as h
 from tools.gt_remaining_scene_lighting.audit import kind
@@ -152,10 +153,24 @@ def verify(a,out):
     out["three_same_export_traces"]=True;out["phase"]="same_export_native_graph"
     q=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
     out.update(q,status="OBSERVED_FLAGGED_BOUNDED_ACTUAL_EXPORT_GRAPH",three_same_export_traces=True,bounded_export_not_full_install=True,source_unchanged=True,export_completed=True)
-    need(q["all_native_graphs_exact"],"prior_native_graph_drift")
+    need(q["all_native_graphs_exact"],"prior_native_graph_drift");q_graph_before=q
     out["phase"]="same_export_material_closure"
     q=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
-    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_MATERIAL_CLOSURE",phase="complete")
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_MATERIAL_CLOSURE")
+    # Prior result was exact numeric and TexEnv data, with only saved keyword drift.
+    c=q["material_closure_counts"]
+    need(c.get("typed_material_documents")==c.get("materials_all_numeric_exact")==c.get("materials_all_texenv_exact")==16 and c.get("source_texenv_rows")==96 and c.get("texture_targets_linked_exact")==49 and c.get("texture_targets_with_export_file_meta")==49,"keyword_repair_prior_closure")
+    out["phase"]="private_empty_keyword_repair";out["unmodified_export_material_closure"]=q
+    fix=keyword_repair.repair(dest,plan,w1,p/"export-project"/"ExportedProject")
+    out["private_keyword_repair_counts"]=fix
+    out["phase"]="post_keyword_repair_closure"
+    post=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
+    postgraph=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
+    need(postgraph==q_graph_before,"keyword_repair_graph_drift")
+    need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_keyword_repair")
+    out.update(private_repaired_material_closure=post,private_repaired_graph_unchanged=True,private_repaired_original_input_unchanged=True)
+    need(post["all_serialized_material_values_and_texture_edges_exact"],"keyword_repair_readback")
+    out.update(status="OBSERVED_FLAGGED_PRIVATE_EMPTY_KEYWORD_REPAIR",phase="complete")
 
 # Only exact, authored static rejection labels can leave the private gate.
 GRAPH_REJECTIONS=frozenset((
@@ -168,6 +183,11 @@ GRAPH_REJECTIONS=frozenset((
     "actual_typed_yaml_root","prior_native_graph_drift",
     "material_closure_scope","material_closure_instance","material_source_type",
     "texture_source_type","material_source_population","material_texture_trace_identity",
+    "keyword_repair_schema","keyword_repair_material_root","keyword_repair_lexical_scope",
+    "keyword_repair_readback","keyword_repair_nonkeyword_drift","keyword_repair_yaml",
+    "keyword_repair_yaml_header","keyword_repair_material_class","keyword_repair_scope",
+    "keyword_repair_source","keyword_repair_file","keyword_repair_file_drift",
+    "keyword_repair_prior_closure","keyword_repair_graph_drift","source_rehash_after_keyword_repair",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
@@ -201,6 +221,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
-        if out["phase"] in ("same_export_native_graph","same_export_material_closure"):out["graph_rejection_code"]=safe_graph_rejection(ex)
+        if out["phase"] in ("same_export_native_graph","same_export_material_closure","private_empty_keyword_repair","post_keyword_repair_closure"):out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())
