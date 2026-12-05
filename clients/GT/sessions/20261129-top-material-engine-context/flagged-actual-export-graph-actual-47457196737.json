@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE_FLAGGED_BOUNDED_ACTUAL_EXPORT_GRAPH",
+  "actual_run": 47457196737,
+  "actual_job": 145473547813,
+  "actual_head": "7e78dec39e028cc161640ec0aa7f05ed4dc27027",
+  "artifact": 15905276386,
+  "host_controls_passed": 94,
+  "observed": {
+    "source_renderer_slots": 630,
+    "exact_native_graphs": 630,
+    "exact_mesh_material_pairs": 130,
+    "exact_materials": 16,
+    "source_shaders": 1,
+    "trace_source_keys_mapped": 1407,
+    "trace_source_keys_aliased": 0,
+    "three_same_export_traces": true,
+    "source_unchanged": true,
+    "all_native_graphs_exact": true,
+    "selected_input_bytes": 1913020084,
+    "distinct_manifest_external_owners_outside_scope": 8,
+    "distinct_external_names_not_in_manifest": 2,
+    "actual_shader_asset_payload_verified": false,
+    "original_mesh_bytes_verified": false,
+    "original_texture_material_values_verified": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

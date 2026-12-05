@@ -11,6 +11,7 @@ from pathlib import Path,PurePosixPath
 from tools.gt_full_b46_native_arrays import flagged_remaining_draw_stage as stage
 from tools.gt_full_b46_native_arrays import flagged_renderer_context as ctx
 from tools.gt_full_b46_native_arrays import flagged_same_export_graph_gate as gate
+from tools.gt_full_b46_native_arrays import flagged_export_material_closure as material_closure
 from tools.gt_full_b46_native_arrays import original_array_expanded_inputs as e
 from tools.gt_original_light_hierarchy import audit as h
 from tools.gt_remaining_scene_lighting.audit import kind
@@ -103,7 +104,7 @@ def inventory(a,out):
         if owner=="globalgamemanagers":continue
         env=UnityPy.load(str(root/"Raft"/rel));external_tables[owner]=[x.path for x in env.file.externals];del env;gc.collect()
     census=external_scope({r.split("/")[-1] for r in rels},external_tables,known)
-    packet=dict(schema=1,rows=rows,owners=rels,providers=plan["providers"],owner_bytes=owner_bytes,provider_bytes=provider_bytes)
+    packet=dict(schema=1,rows=rows,texture_targets=sorted(textures),owners=rels,providers=plan["providers"],owner_bytes=owner_bytes,provider_bytes=provider_bytes)
     (p/"actual-export-plan.json").write_text(json.dumps(packet,separators=(",",":")),encoding="utf8")
     need(e.direct.verify_staged(root,known)==819595355 and e.zip2.manifest(a.zip2)==known,"source_rehash")
     out.update(status="REJOINED_FLAGGED_BOUNDED_EXPORT_PLAN",phase="complete",source_unchanged=True,source_slots=630,source_pairs=130,source_materials=16,source_shaders=1,source_texture_targets=49,direct_source_owners=len(seeds),selected_serialized_and_context_owners=len(rels),selected_owner_bytes=owner_bytes,selected_provider_count=1,selected_provider_bytes=provider_bytes,selected_export_input_bytes=total,**census)
@@ -150,7 +151,11 @@ def verify(a,out):
     need(b02.get("schema_version")==1 and b02.get("export_instance")==w1.get("export_instance")==rt.get("export_instance"),"three_trace_instance")
     out["three_same_export_traces"]=True;out["phase"]="same_export_native_graph"
     q=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
-    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_ACTUAL_EXPORT_GRAPH",phase="complete",three_same_export_traces=True,bounded_export_not_full_install=True,source_unchanged=True,export_completed=True)
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_ACTUAL_EXPORT_GRAPH",three_same_export_traces=True,bounded_export_not_full_install=True,source_unchanged=True,export_completed=True)
+    need(q["all_native_graphs_exact"],"prior_native_graph_drift")
+    out["phase"]="same_export_material_closure"
+    q=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_MATERIAL_CLOSURE",phase="complete")
 
 # Only exact, authored static rejection labels can leave the private gate.
 GRAPH_REJECTIONS=frozenset((

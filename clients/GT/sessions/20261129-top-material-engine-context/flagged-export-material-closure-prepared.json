@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_EXPORT_SAVED_MATERIAL_TEXTURE_EDGE_CLOSURE",
+  "prior_graph_run": 47457196737,
+  "prior_scene_run": 47457196658,
+  "prior_graph_exact": 630,
+  "prior_native_scene_exact": 4,
+  "source_materials": 16,
+  "texture_targets": 49,
+  "planned_saved_texenv_rows": 96,
+  "prior_projected_numeric_rows": 464,
+  "prior_skipped_saved_rows": 388,
+  "scope": "New same-export saved property comparison of all source numeric rows including previously unprojected rows; exact TexEnv keys, UV binary32, null vs source identity and same-instance typed Texture2D/Texture2DArray trace; require unique trace targets and physical meta. Not texture payload or native texture document type proof. No production admission. Existing graph re-materialized only because private data was discarded.",
+  "new_controls": 3,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
