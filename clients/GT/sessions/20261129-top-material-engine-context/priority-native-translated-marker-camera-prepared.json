@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_NATIVE_TRANSLATED_MARKER_CAMERA",
+  "run": 47546392096,
+  "head": "1aef730541542c69ccb4aca3ef3b062d57e53f97",
+  "prior_actual": 47545236162,
+  "prior_actual_receipt": "priority-original-translated-route-marker-audit-actual-47545236162.json",
+  "code": {
+    "staging": "e3b51e452224c824e44be8055fdb57ae849e1e35",
+    "unity": "d04f13c776eb44cef6f0e7c011ab6cc1c765bac7",
+    "audit": "dc8c9835307691182f31f0b817ef3323237ffbc0"
+  },
+  "scope": "Regenerate authenticated explicit/automatic source wrappers and verify every original Pass0 route's compiler interface against source-only receipt. Stage distinct diagnostic copies; explicit adds multi_compile_instancing for calibration. Other three pass bodies and unmodified baseline arms preserved. On each of three original native mesh/material witnesses, 16 explicit dual receiver calibration draws and automatic A/B/A marker frames, repeat and finite positive coverage, no outside geometry, material/keyword and restoration guards. Instrumented route observation only, no identity claim for projected original fragments or original runtime.",
+  "actual_observed": false,
+  "observed_status": "in_progress",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "next": "Inspect actual camera receipt; separate coverage failures from valid calibrated markers; retain unmodified runtime identity unproved."
+}
