@@ -49,7 +49,11 @@ def authenticated_wrapper_body(raw,source,ordinal):
     # Exact marker-bearing source bytes must be a single complete branch body
     # in each independently authenticated wrapper. No substring name guesses.
     need(marker_index(source)==ordinal,"capture_ordinal")
-    return raw.count(b"\n"+source.encode("utf8")+b"\n")==1
+    body=source.encode("utf8")
+    marker=rb"\bgt_array_diag_marker_p0_v"+str(ordinal).encode("ascii")+rb"\b"
+    # Count body and marker independently: newline-delimited matches can
+    # overlap at a shared boundary and bytes.count would miss the second.
+    return raw.count(body)==1 and len(re.findall(marker,raw))==1 and raw.count(b"\n"+body+b"\n")==1
 
 def stage(a,out):
     priors()
@@ -166,6 +170,8 @@ class Controls(unittest.TestCase):
         self.assertTrue(authenticated_wrapper_body(("head\n"+body+"\ntail").encode(),body,3))
         self.assertFalse(authenticated_wrapper_body(("head\n"+body+"\n"+body+"\ntail").encode(),body,3))
         self.assertFalse(authenticated_wrapper_body(("head\n"+body.replace("float x","float y")+"\ntail").encode(),body,3))
+        self.assertFalse(authenticated_wrapper_body(("head\n"+body+"\n"+body.replace("float x","float y")+"\ntail").encode(),body,3))
+        self.assertTrue(authenticated_wrapper_body(("head\n"+body+"\n"+body.replace("_v3","_v13")+"\ntail").encode(),body,3))
         with self.assertRaises(ValueError):authenticated_wrapper_body(body.encode(),body,4)
     def test_unknown_is_not_absence(self):
         q=compare_pair(layout.FIX+"OpDecorate %10 CPacked\n",layout.stripped(layout.FIX))

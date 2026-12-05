@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_AUTHENTICATED_COMPILED_PREFIX_MISMATCH_DIAGNOSTIC",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_mismatch_run": 47569860234,
+  "prior_controls_run": 47573539226,
+  "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-actual-47573539226.json",
+  "adapter": "scripts/gt_original_script_compiled_prefix_diagnostic.py",
+  "private_tool": "tools/gt_original_script_base_forward/PrivateCompiledPrefixDiagnostic.cs",
+  "workflow": ".github/workflows/raft-gt-original-script-compiled-prefix-diagnostic-actual.yml",
+  "planned_sites": 2,
+  "scope": "Fresh private source export, original exact authenticated sites and isolated two-span trial, editor loaded DLL digest pin, unchanged legacy strict comparison must reproduce 0/2 parity and two exact signatures. Independently classify both bounded pre-call categories, contiguous argument suffix, base call count, types/order, EH/branch and paired declared base/call signature. No full-method or runtime inference.",
+  "actual_observed": false,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-actual-prepared.json",
+  "next": "Observe two actual mismatch diagnostics. If additional pre-call initialization is observed, classify exact instruction/field effects separately; never treat suffix agreement as full prefix parity."
+}

@@ -4,6 +4,7 @@ on:
     branches: [feature/android-native-port]
     paths:
       - .github/workflows/raft-gt-priority-sh-structural-layout-actual.yml
+      - tools/gt_full_b46_native_arrays/priority_sh_structural_layout_actual.py
 permissions:
   contents: read
 concurrency:
