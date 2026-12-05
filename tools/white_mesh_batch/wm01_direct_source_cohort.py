@@ -407,7 +407,7 @@ def probe_shader(a,root,paths,records,shader,out):
         out.update(source_shader_bundle_stage_ready=True,run_id=a.shader_bundle_run_id)
     del raw,tree,obj,env;gc.collect()
 
-def run(a,out):
+def run(a,out,*,multi_geometry_hook=None):
     if a.multi_unity_sample_run_id:
         from tools.white_mesh_batch.wm01_direct_multi_unity_sample import history as sample_history
         sample_history()
@@ -536,6 +536,7 @@ def run(a,out):
         if a.multi_probe:
             from tools.white_mesh_batch.wm01_direct_multi_closure import observe
             observe(paths,records,rows,materials,shader,groups,out)
+            if multi_geometry_hook is not None:multi_geometry_hook(a,root,paths,records,rows,materials,shader,out)
             if a.multi_state_layout or a.multi_layout_repair:
                 from tools.white_mesh_batch.wm01_direct_multi_state_layout import probe
                 probe(paths,records,rows,materials,shader,groups,out,repair=a.multi_layout_repair,import_run_id=a.multi_layout_import_run_id,fog_probe=a.multi_layout_fog_probe)
