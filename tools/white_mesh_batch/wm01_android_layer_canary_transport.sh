@@ -102,10 +102,40 @@ launch(){
     if timeout 8 adb exec-out run-as "$pkg" cat "$remote/receipt.json" >"$priv/$mode-receipt.tmp" 2>/dev/null && python3 -c 'import json,sys;assert isinstance(json.load(open(sys.argv[1])),dict)' "$priv/$mode-receipt.tmp" 2>/dev/null;then break;fi
     sleep 2
   done
-  test -s "$priv/$mode-receipt.tmp"
+  # A nonempty last poll is not necessarily a complete JSON receipt.
+  python3 -c 'import json,sys;assert isinstance(json.load(open(sys.argv[1])),dict)' "$priv/$mode-receipt.tmp"
   phase="pull_$mode"
-  timeout 90 adb exec-out run-as "$pkg" tar -C "$remote" -cf - . 2>"$priv/$mode-tar.log" | head -c 33554432 >"$priv/$mode.tar"
-  test "$(wc -c <"$priv/$mode.tar")" -lt 33554432
+  # ADB exec-out can deliver a short stream without a useful remote exit code.
+  # Use a non-PTY shell with a remote exit status; never admit partial archives.
+  local attempt bytes
+  for attempt in 1 2 3;do
+    rm -f "$priv/$mode.tar.tmp"
+    if timeout 15 adb shell -T "run-as $pkg tar -C $remote -cf - ." 2>"$priv/$mode-tar-$attempt.log" | head -c 33554432 >"$priv/$mode.tar.tmp";then
+      bytes=$(wc -c <"$priv/$mode.tar.tmp")
+      if python3 - "$priv/$mode.tar.tmp" "$priv/$mode-receipt.tmp" <<'PY'
+import sys
+from pathlib import Path
+from tools.white_mesh_batch.wm01_android_layer_canary import read_tar
+p=Path(sys.argv[1]);n=p.stat().st_size
+assert 1024<=n<33554432 and n%512==0
+with p.open("rb") as stream:
+    stream.seek(-1024,2)
+    assert stream.read()==b"\0"*1024
+assert read_tar(p)["receipt.json"]==Path(sys.argv[2]).read_bytes()
+PY
+      then
+        mv "$priv/$mode.tar.tmp" "$priv/$mode.tar"
+        printf 'WM01_LAYER_PULL mode=%s attempt=%s bytes=%s status=EXACT_RECEIPT_ARCHIVE\n' "$mode" "$attempt" "$bytes"
+        break
+      fi
+      printf 'WM01_LAYER_PULL mode=%s attempt=%s bytes=%s status=INVALID_ARCHIVE\n' "$mode" "$attempt" "$bytes"
+    else
+      printf 'WM01_LAYER_PULL mode=%s attempt=%s status=TRANSPORT_FAILURE\n' "$mode" "$attempt"
+    fi
+    sleep 1
+  done
+  rm -f "$priv/$mode.tar.tmp"
+  test -f "$priv/$mode.tar"
   python3 - "$priv/$mode.tar" "$priv/$mode-receipt.tmp" "$mode" "$run" <<'PY'
 import json,sys
 from pathlib import Path
