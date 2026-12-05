@@ -1,0 +1,235 @@
+"""Exact source-to-export join for the one admitted three-slot scene renderer.
+Private bounded export. Measure identity and geometry separately; missing
+unacquired texture streams remain explicit, not substituted. No shader edits.
+"""
+import argparse,contextlib,gc,json,os,re,shutil,subprocess,tempfile,unittest
+from pathlib import Path,PurePosixPath
+from collections import Counter,defaultdict
+from types import SimpleNamespace
+from tools.white_mesh_batch import wm01_original_scene_context as prior
+from tools.white_mesh_batch import wm01_direct_source_cohort as direct
+from tools.white_mesh_batch import wm01_direct_multi_closure as closure
+from tools.white_mesh_batch import active_scene_five_materials as cohort
+from tools.white_mesh_batch import renderer_census as census
+
+LIMIT=160*1024**2
+BUILTIN={"unity default resources","unity_builtin_extra","unity editor resources"}
+def need(x):
+    if not x:raise ValueError("scene_export_join_contract")
+def history():
+    prior.history()
+    a=prior.load(Path("clients/WHITE_MESH/actual-47517363179.json"));q=a["observation"]
+    need(a["run_id"]==47517363179 and a["head_sha"]=="5a8a3150965e1391e6105d02f800986b8d67a201" and a["job_id"]==145665798829 and a["conclusion"]=="success")
+    need(q["status"]=="OBSERVED_ORIGINAL_SOURCE_SCENE_CONTEXT" and q["original_source_scene_anchor_exact"] is True and q["ordered_material_edges_exact"]==3 and q["source_world"]["chain_depth"]==5 and q["source_world"]["nondegenerate"] is True and q["source_scene_settings_pointer_census"]["RenderSettings"][0]["pointers"]["counts"]["owner_unavailable"]==1)
+def basename(s):
+    need(isinstance(s,str) and s and "\0" not in s)
+    n=PurePosixPath(s.replace("\\","/")).name
+    need(n not in ("",".",".."));return n
+def owner_class(n,paths,records):
+    if n in paths:return "authenticated_serialized_owner"
+    if "Raft_Data/"+n in records:return "manifest_present_unstaged"
+    if n.casefold() in BUILTIN:return "engine_builtin_owner_name"
+    return "not_in_manifest_owner_map"
+def owner_closure(seeds,paths,records,externals):
+    seen=set();missing=set();todo=list(seeds)
+    while todo:
+        n=todo.pop()
+        if n in seen:continue
+        if n not in paths:missing.add(n);continue
+        seen.add(n);need(len(seen)<=82)
+        todo.extend(basename(x) for x in externals(n))
+    return seen,Counter(owner_class(n,paths,records) for n in missing)
+def safe_scene_reader(target):
+    from tools.gt_shader_fanout import audit as fanout
+    from scripts.gt_zip2_payloads import fingerprint
+    target=target.absolute()
+    need(target.suffix==".unity" and not any(p.is_symlink() for p in (target,*target.parents)) and 0<target.stat().st_size<=LIMIT)
+    pin=fingerprint(target)
+    def read(p,limit):
+        p=p.absolute()
+        if p!=target:return fanout.snapshot(p,limit)
+        data=fanout.snapshot(p,LIMIT)
+        import hashlib
+        need((len(data),hashlib.sha256(data).hexdigest())==pin)
+        return data
+    return read,pin[0]
+def physical_texture_trace(w,keys):
+    from tools.gt_top_original_renderer import probe as graph
+    rows=defaultdict(list)
+    for r in w["objects"]:
+        if r.get("class_id")==28 and r.get("exportable") is True:
+            key=(28,*graph.identity(r["source"]))
+            if key in keys:rows[key].append(r)
+    result={}
+    for k,items in rows.items():
+        if len(items)!=1:continue
+        try:
+            ptr=graph.pointer(items[0]["export"]);census.export_key(ptr)
+        except Exception:continue
+        result[k]=ptr
+    return result
+def material_measure(src,exp,owner,guid,resolve,trace,physical):
+    from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+    from tools.gt_top_resource_closure import probe as resources
+    from tools.gt_distinct_rank_candidate import audit as candidate
+    from tools.gt_top_original_renderer import probe as graph
+    a=normalize_texenvs(src["m_SavedProperties"]["m_TexEnvs"]);b=normalize_texenvs(exp["m_SavedProperties"]["m_TexEnvs"],exported=True)
+    counts=Counter(missing_slots=len(a.keys()-b.keys()),extra_slots=len(b.keys()-a.keys()))
+    for n in a.keys()&b.keys():
+        if resources.uv_equal(a[n][1],b[n][1]):counts["uv_exact"]+=1
+        try:
+            t=resources.check_texture_slot(a[n],b[n],owner,guid,resolve,trace)
+            if t is None:counts["null_exact"]+=1
+            elif t[1][0] in physical:counts["nonnull_pointer_uv_physical_exact"]+=1
+            else:counts["nonnull_pointer_uv_target_missing"]+=1
+        except ValueError as e:
+            code=str(e)
+            counts[code if code in {"texture_UV_transform_drift","null_texture_pointer_drift","texture_source_trace_unavailable","local_texture_pointer_drift","texture_pointer_drift"} else "slot_unproved"]+=1
+    return dict(slot_counts=dict(counts),saved_keywords_exact=sorted(graph.keywords(src))==sorted(graph.keywords(exp)),numeric_container_status={k:v["status"] for k,v in candidate.value_observations(src,exp).items()})
+def capture(a,root,paths,records,rows,materials,shader,out):
+    import UnityPy
+    from scripts import gt_zip2_payloads as zip2
+    from scripts import gt_verify_original_mesh_export as geo
+    from scripts.w1_probe_original_shader_links import resolve_pointer
+    from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+    from tools.gt_top_original_renderer import probe as graph
+    from tools.gt_top_resource_closure import probe as resources
+    from tools.gt_rank2_b46_provenance import audit as traces
+    from tools.gt_original_light_hierarchy.audit import Graph
+    from tools.white_mesh_batch import active_scene_native_mip as native
+    row=closure.select_multi(rows,materials);owner=row["scene"];mesh=tuple(row["mesh"])
+    files={}
+    def file(n):
+        if n not in files:files[n]=UnityPy.load(str(paths[n])).file
+        return files[n]
+    def resolve(n,p):return resolve_pointer(n,[x.path for x in file(n).externals],p)
+    def obj(k,typ):
+        o=file(k[0]).objects[k[1]];need(o.type.name==typ);return o
+    src=SimpleNamespace(file=file,resolve=resolve,obj=obj)
+    refs=cohort.source_graph(src,row);need(len(refs)==len(set(refs))==3 and None not in refs)
+    mats=[obj(k,"Material").read_typetree() for k in refs]
+    shaders=[resolve(k[0],t["m_Shader"]) for k,t in zip(refs,mats,strict=True)]
+    need(shaders[0]==shader and shaders[1]==shaders[2]!=shader)
+    textures=set()
+    for k,t in zip(refs,mats,strict=True):
+        for (fid,pid),uv in normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"]).values():
+            if pid:textures.add(resolve(k[0],dict(m_FileID=fid,m_PathID=pid)))
+    need(None not in textures and len(textures)==10)
+    for k in textures:obj(k,"Texture2D")
+    # First classify the precise external settings gap without reading new bytes.
+    g=Graph(list(file(owner).objects.values()));unknown=[]
+    for i,o in g.table.items():
+        if o.type.name!="RenderSettings":continue
+        for p in prior.pointers(g.body(i)):
+            k=resolve(owner,p)
+            if k is not None and k[0] not in paths:unknown.append(k[0])
+    need(len(unknown)==1)
+    out["settings_unavailable_owner_class"]=owner_class(unknown[0],paths,records)
+    out["phase"]="bounded_export_source_plan"
+    seeds={owner,"globalgamemanagers.assets","resources.assets",mesh[0]}|{k[0] for k in refs+shaders}|{k[0] for k in textures}
+    selected,missing=owner_closure(seeds,paths,records,lambda n:[x.path for x in file(n).externals])
+    need(seeds<=selected and owner in selected)
+    nbytes=sum(records["Raft_Data/"+n][1] for n in selected)
+    need(0<nbytes<=1024**3)
+    mtree=obj(mesh,"Mesh").read_typetree();name,off,size=geo.source_stream_descriptor(mtree["m_StreamData"])
+    need(size==841920 and records["Raft_Data/"+name][1]==545736336 and off>=0 and off+size<=records["Raft_Data/"+name][1])
+    out.update(planned_serialized_owners=len(selected),planned_serialized_bytes=nbytes,unavailable_external_owner_classes=dict(missing),planned_mesh_stream_bytes=545736336,texture_streams_intentionally_not_acquired=True)
+    need(shutil.disk_usage(root).free>=12*1024**3)
+    stage=root/"export-input";folder=stage/"Raft_Data";folder.mkdir(parents=True,mode=0o700)
+    for n in selected:
+        need(zip2.fingerprint(paths[n])==tuple(records["Raft_Data/"+n][1:]))
+        shutil.copyfile(paths[n],folder/n)
+    # Unity global settings and the single previously authenticated mesh provider.
+    rels=["Raft_Data/globalgamemanagers","Raft_Data/"+name];need(all(r in records for r in rels))
+    total=sum(records[r][1] for r in rels);need(0<total<=600*1024**2)
+    patterns=["/Raft/"+r+("/*" if records[r][0]=="split" else "") for r in rels]
+    try:
+        cp=subprocess.run(["git","-C",str(a.manifest.parent),"sparse-checkout","set","--no-cone","--","/RAFT_FILE_MANIFEST.tsv",*patterns],capture_output=True,timeout=900);need(cp.returncode==0)
+        got=zip2.stage(a.manifest.parent,root/"extras",rels,byte_budget=600*1024**2)
+        need(got["files_selected"]==2 and got["original_bytes_verified"]==total and got["file_sha256_and_size_verified"] and not got["git_lfs_used"])
+    finally:
+        cp=subprocess.run(["git","-C",str(a.manifest.parent),"sparse-checkout","set","--no-cone","--","/RAFT_FILE_MANIFEST.tsv"],capture_output=True,timeout=300);need(cp.returncode==0)
+    for r in rels:shutil.move(root/"extras"/"Raft"/r,folder/Path(r).name)
+    expected={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|{name,"globalgamemanagers"}}
+    need(set(p.name for p in folder.iterdir())==set(expected) and all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
+    out["export_input_exact"]=True
+    expected_geometry=geo.source_geometry(mtree,folder,records,set())
+    files.clear();del g;gc.collect()
+    out["phase"]="private_export"
+    destination=root/"export-output";w1=root/"w1.json";b02=root/"b02.json";rt=root/"renderer.json"
+    env=os.environ.copy();env.update(DOTNET_PROCESSOR_COUNT="2",RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE="1",RAFT_PRIVATE_EXPORT_LINEAGE=str(w1),RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE=str(b02),RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE=str(rt))
+    with (root/"export-private.log").open("wb") as log:
+        child=subprocess.run(["dotnet",str(a.tool),str(stage),str(destination)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=2400)
+    out["export_child_exit"]=child.returncode;need(child.returncode==0)
+    need(set(p.name for p in folder.iterdir())==set(expected) and all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
+    out["export_input_rehashed"]=True
+    project=destination/"ExportedProject"
+    out["phase"]="same_instance_trace_join"
+    w,b,t=(traces.load(p) for p in (w1,b02,rt))
+    instance=w.get("export_instance")
+    need(isinstance(instance,str) and re.fullmatch("[0-9a-f]{32}",instance) and all(q.get("schema_version")==1 and q.get("export_instance")==instance for q in (w,b,t)))
+    need(all(r["class_id"] in (23,33,43) for r in t["objects"]))
+    rkeys={(23,owner,row["renderer"]),(33,owner,row["filter"]),(43,*mesh)}
+    mkeys={(21,*k) for k in refs}|{(48,*k) for k in shaders}
+    rr=cohort.selected_trace(t,rkeys,w1=False,out=out,label="renderer_mesh_trace")
+    mm=cohort.selected_trace(w,mkeys,w1=True,out=out,label="material_shader_trace")
+    rk=rr[(23,owner,row["renderer"])];fk=rr[(33,owner,row["filter"])];mk=rr[(43,*mesh)]
+    materials_export=[mm[(21,*k)] for k in refs];shaders_export=[mm[(48,*k)] for k in shaders]
+    need(rk[0]==fk[0] and len(set(materials_export))==3 and len(set(shaders_export))==2)
+    tx=physical_texture_trace(w,{(28,*k) for k in textures})
+    ix=resources.file_index(project,{k[0] for k in [rk,fk,mk,*materials_export,*shaders_export]}|{v[1] for v in tx.values()})
+    need(all(k[0] in ix for k in [rk,fk,mk,*materials_export,*shaders_export]))
+    need(all(ix[k[0]][0].suffix==".shader" and k[1]==4800000 for k in shaders_export))
+    reader,n=safe_scene_reader(ix[rk[0]][0]);out["selected_scene_export_bytes"]=n
+    wanted=defaultdict(set)
+    for g,fid in [rk,fk,mk,*materials_export]:wanted[g].add(fid)
+    docs=graph.actual_docs(project,wanted,scene_snapshot=reader)
+    need(all(k in docs and docs[k][0]==cl for k,cl in ((rk,23),(fk,33),(mk,43),*((k,21) for k in materials_export))))
+    rd,fd=docs[rk][1],docs[fk][1]
+    cohort.ordered_edges(rd,rk[0],materials_export)
+    need(cohort.scene_enabled(rd["m_Enabled"]) and graph.actual_key(rd["m_GameObject"],rk[0])==graph.actual_key(fd["m_GameObject"],fk[0]) and graph.actual_key(fd["m_Mesh"],fk[0])==mk)
+    need(all(graph.actual_key(docs[k][1]["m_Shader"],k[0])==sk for k,sk in zip(materials_export,shaders_export,strict=True)))
+    out.update(same_instance_trace_exact=True,source_export_renderer_filter_owner_exact=True,source_export_renderer_enabled=True,ordered_material_edges_exact=3,material_shader_edges_exact=3,distinct_shader_targets=2,source_export_mesh_edge_exact=True)
+    out["phase"]="exported_mesh_geometry"
+    p=ix[mk[0]][0];need(p.stat().st_size<=64*1024**2)
+    try:
+        actual=geo.export_geometry(p,mk[1]);diff,zeros=geo.compare_geometry(expected_geometry,actual)
+        out.update(mesh_geometry_measured=True,mesh_geometry_exact=not diff,mesh_geometry_fields=len(expected_geometry),mesh_geometry_matched_fields=len(expected_geometry)-len(diff),mesh_bind_pose_signed_zero_only=bool(zeros))
+    except Exception:out.update(mesh_geometry_measured=False,mesh_geometry_exact=False)
+    out["phase"]="exported_material_values"
+    # No source texture pixel claim: only trace, physical presence, UV and saved scalar identity.
+    out["texture_targets_traced"]=len(tx)
+    out["texture_targets_physical"]=sum(v[1] in ix for v in tx.values())
+    out["material_rows"]=[material_measure(t,docs[k][1],source[0],k[0],resolve,tx,ix) for t,k,source in zip(mats,materials_export,refs,strict=True)]
+    out.update(source_export_identity_join_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
+def main():
+    p=argparse.ArgumentParser()
+    for n in ("manifest","out","tool"):p.add_argument("--"+n,type=Path,required=True)
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    o=dict(status="INCONCLUSIVE",phase="history",game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_payload_exported=False,original_scene_identity_verified=False,production_modified=False,XAPK=False)
+    try:
+        history();need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) and a.tool.is_file())
+        cfg=SimpleNamespace(manifest=a.manifest,out=a.out,run_id=a.run_id,tool=a.tool,multi_probe=True,multi_unity_sample_run_id=None,multi_pinned_varyings=False,multi_pair_compose=False,multi_layout_fog_probe=False,multi_layout_import_run_id=None,multi_layout_repair=False,multi_state_layout=False,multi_route_layout=False,multi_parameters=False,multi_programs=False,multi_payload=False,multi_draw_inputs=False,binding_bundle=False,mesh_bundle=False,material_bundle=False,native_bundle=False,shader_bundle_run_id=None,shader_probe=False,texture_probe=False,vertex_probe=False)
+        with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
+            private={}
+            def hook(*args):capture(*args[:-1],o)
+            direct.run(cfg,private,multi_geometry_hook=hook)
+            need(private["source_owners_rehashed"] is True and o["source_export_identity_join_complete"] is True)
+        o.update(status="OBSERVED_SOURCE_EXPORT_IDENTITY_JOIN",phase="complete",source_owners_rehashed=True)
+    except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="scene_export_join_contract" if str(e)=="scene_export_join_contract" else "private_failure")
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n")
+    print("WM01_SCENE_EXPORT_JOIN "+json.dumps(o,sort_keys=True))
+    return 0 if o["status"]=="OBSERVED_SOURCE_EXPORT_IDENTITY_JOIN" else 2
+class Controls(unittest.TestCase):
+    def test_owner_class(self):
+        self.assertEqual(owner_class("unity default resources",{},{}),"engine_builtin_owner_name")
+        self.assertEqual(owner_class("data",{},{"Raft_Data/data":1}),"manifest_present_unstaged")
+        self.assertEqual(owner_class("data",{"data":1},{}),"authenticated_serialized_owner")
+    def test_closure(self):
+        paths={"a":1,"b":2};edges={"a":["dir/b","unity default resources"],"b":["a","missing"]}
+        s,m=owner_closure({"a"},paths,{},lambda n:edges[n])
+        self.assertEqual(s,{"a","b"});self.assertEqual(m,{"engine_builtin_owner_name":1,"not_in_manifest_owner_map":1})
+    def test_path(self):
+        with self.assertRaises(ValueError):basename("..")
+    def test_history(self):history()
+if __name__=="__main__":raise SystemExit(main())
