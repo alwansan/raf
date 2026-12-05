@@ -1,0 +1,23 @@
+{
+  "status": "PASS_AUTHORED_COMPILED_CONSTRUCTOR_FORWARDING_COMPARISON_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47568684228,
+  "job": 145826252659,
+  "head": "0e5d086b47d3a951f1227a9bba56945095cb1d5b",
+  "conclusion": "success",
+  "prior_run": 47566882508,
+  "new_controls_passed": 11,
+  "previous_surgical_controls_passed": 12,
+  "previous_forward_controls_passed": 11,
+  "previous_generic_controls_passed": 10,
+  "previous_cast_controls_passed": 12,
+  "previous_owner_controls_passed": 13,
+  "source_free": true,
+  "code_blob": "a25c7791f085d13cce5b88f366257d457d4796a9",
+  "observed_from": "completed job six fixed selftest markers",
+  "actual_observed": true,
+  "original_compiled_prefix_parity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

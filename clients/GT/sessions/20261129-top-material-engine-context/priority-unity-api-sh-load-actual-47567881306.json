@@ -1,0 +1,277 @@
+{
+  "status": "ACTUAL_AUTHENTICATED_UNITY_API_PAIRED_SH_CENSUS_NAMES_STRIPPED",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47567881306,
+  "job": 145823693355,
+  "head": "5fb707cf94afda2e3bc50df275554c73c1ed821f",
+  "artifact": 15953074381,
+  "artifact_sha256": "8fb31ccb3f9187aed5267459edba93f814fc526150398205bfe769d4989bac11",
+  "conclusion": "success",
+  "observed_from": "completed fixed aggregate logs and artifact listing; archive not downloaded",
+  "observed": {
+    "XAPK": false,
+    "actual_runtime_descriptor_values_verified": false,
+    "actual_runtime_module_identity_verified": false,
+    "compiled_stage_reports": [
+      {
+        "arm": "explicit_selector",
+        "cpu_named_sh_load_count": 15,
+        "mask": 3,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 78,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 6,
+          "direct_struct_roots": 6,
+          "distinct_resource_struct_members": 303,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 0,
+          "offset_decorated_resource_struct_members": 303,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 6,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "explicit_selector",
+        "cpu_named_sh_load_count": 12,
+        "mask": 3,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 118,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 6,
+          "direct_struct_roots": 6,
+          "distinct_resource_struct_members": 234,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 0,
+          "offset_decorated_resource_struct_members": 234,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 6,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "explicit_selector",
+        "cpu_named_sh_load_count": 0,
+        "mask": 19,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 9,
+          "unresolved_uniform_loads": 918,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 9,
+          "direct_struct_roots": 9,
+          "distinct_resource_struct_members": 190,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 3,
+          "offset_decorated_resource_struct_members": 190,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 9,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "explicit_selector",
+        "cpu_named_sh_load_count": 0,
+        "mask": 19,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 8,
+          "unresolved_uniform_loads": 292,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 8,
+          "direct_struct_roots": 8,
+          "distinct_resource_struct_members": 268,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 2,
+          "offset_decorated_resource_struct_members": 268,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 8,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "engine_pragma",
+        "cpu_named_sh_load_count": 15,
+        "mask": 3,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 78,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 6,
+          "direct_struct_roots": 6,
+          "distinct_resource_struct_members": 303,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 0,
+          "offset_decorated_resource_struct_members": 303,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 6,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "engine_pragma",
+        "cpu_named_sh_load_count": 12,
+        "mask": 3,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 118,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 6,
+          "direct_struct_roots": 6,
+          "distinct_resource_struct_members": 234,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 0,
+          "offset_decorated_resource_struct_members": 234,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 6,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "engine_pragma",
+        "cpu_named_sh_load_count": 0,
+        "mask": 19,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 9,
+          "unresolved_uniform_loads": 918,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 9,
+          "direct_struct_roots": 9,
+          "distinct_resource_struct_members": 190,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 3,
+          "offset_decorated_resource_struct_members": 190,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 9,
+          "unresolved_resource_shapes": 0
+        }
+      },
+      {
+        "arm": "engine_pragma",
+        "cpu_named_sh_load_count": 0,
+        "mask": 19,
+        "observation": "member_names_incomplete_no_absence_inference",
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_direct_load_census": {
+          "all_uniform_block_members_named": false,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 0,
+          "uniform_blocks": 8,
+          "unresolved_uniform_loads": 292,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "unity_resource_shape": {
+          "descriptor_decorated_roots": 8,
+          "direct_struct_roots": 8,
+          "distinct_resource_struct_members": 268,
+          "named_resource_struct_members": 0,
+          "named_sh_resource_struct_members": 0,
+          "nested_array_paths": 2,
+          "offset_decorated_resource_struct_members": 268,
+          "storage_buffer_resource_roots": 0,
+          "uniform_resource_roots": 8,
+          "unresolved_resource_shapes": 0
+        }
+      }
+    ],
+    "device": false,
+    "direct_original_sh_consumption_verified": false,
+    "full_prior_interface_routes_reproduced": 16,
+    "incomplete_member_name_stages": 8,
+    "named_direct_load_stages": 0,
+    "negative_absence_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_unity_binary_identity_verified": false,
+    "phase": "complete",
+    "production": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_UNITY_API_PAIRED_SH_LOAD_CENSUS"
+  },
+  "interpretation": "16 prior exact interfaces reproduced; all 8 selected Unity API modules have zero retained Uniform member names, all offsets present. Both arms same counts; unresolved name-based loads 78/118 (mask3 VS/FS), 918/292 (mask19 VS/FS). Named zero does not imply SH absent. This is Unity API compilation, not runtime submission or descriptor values.",
+  "next": "Source-free calibration of exact named-to-anonymous layout joins by structural type and full offset/stride fingerprints; reject duplicate/ambiguous candidate matches. Independently prove stage and wrapper scope; no ordinal guess, no actual runtime binding inference.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
