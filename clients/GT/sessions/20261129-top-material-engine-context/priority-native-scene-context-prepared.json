@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_SCENE_CONTEXT",
+  "prior_actual_lit_texture_run": 47529952593,
+  "prior_actual_lit_texture_head": "1281fe513174a0fa113913f00cc6602635fbb410",
+  "prior_geometry_run": 47515758984,
+  "active_engine_comparison_run": 47531915536,
+  "scope": "CPU-only fresh genuine source/export 5883 priority Renderer slots; exact typed graph replay and three fresh geometry witnesses; source reciprocal hierarchy and layer/active/TRS, same-instance native relative chain correspondence through renderer/filter anchors, classify field and structural drift, original source Light/RenderSettings and selected renderer lightmap/shadow flags. Group source lighting by original owner only, no inferred actual per-renderer influence. Read-only, no private repairs, no Unity license queue, no runtime or device proof. Reuse existing geometry workflow with distinct scene comparison.",
+  "planned_controls": 3,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

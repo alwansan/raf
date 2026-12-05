@@ -1,4 +1,4 @@
-name: GT priority native draw geometry join
+name: GT priority native original scene context and lighting audit
 on:
   push:
     branches: [feature/android-native-port]
@@ -195,7 +195,10 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/expanded_material_keyword_route_census.py)" = bc5fd092e0045aaf445d5a79c97720a3c843d005
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_keyword_mask_relation.py)" = 1ed4399c8596f3b3879e2c6f885fd44d7f3cc027
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 79c6447c92ba078619d3d4f25f2cc258620a8d27
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_scene_context.py)" = bf6985a9bdaf46aaa8644c5e57a17c82138f612f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-lit-camera-texture-effects-actual-47529952593.json)" = 488ada821d80a2eebd343fa27376e79248a22904
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-scene-context-prepared.json)" = cd05a930151cd3226ce693c8da67d18a1ad1cdf1
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-draw-geometry-join-prepared.json)" = df620815a34ce50471da1ff0ac76395148fab701
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-payload-audit-actual-47484228372.json)" = 29d7754691cd9f3b88071a6f5cf5154f80f4de8d
@@ -238,7 +241,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-actual-scene-admission-boundary-prepared.json)" = b3088eb1c851f4c630b700e511c52047aa98fa4c
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_scene_admission_boundary.py)" = 33ae77d6c0bddd01fda194b81a05d6c7b0e45a74
           python3 -m py_compile tools/gt_full_b46_native_arrays/flagged_missing_scene_expanded_rejoin.py tools/gt_full_b46_native_arrays/flagged_expanded_scene_link_audit.py
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls tools.gt_full_b46_native_arrays.flagged_scene_dependency_target_census.Controls tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin.Controls tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_builtin_run.Controls tools.gt_full_b46_native_arrays.expanded_material_keyword_route_census.Controls tools.gt_full_b46_native_arrays.priority_keyword_mask_relation.Controls tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join.Controls
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_scene_admission_boundary.Controls tools.gt_full_b46_native_arrays.flagged_scene_dependency_target_census.Controls tools.gt_full_b46_native_arrays.flagged_missing_scene_expanded_rejoin.Controls tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_payload_run.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_audit.Controls tools.gt_full_b46_native_arrays.flagged_expanded_texture_builtin_run.Controls tools.gt_full_b46_native_arrays.expanded_material_keyword_route_census.Controls tools.gt_full_b46_native_arrays.priority_keyword_mask_relation.Controls tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join.Controls tools.gt_full_b46_native_arrays.priority_native_scene_context.Controls
       - name: Install bounded CPU shader translation toolchain
         run: |
           set -euo pipefail
@@ -448,15 +451,15 @@ jobs:
         run: |
           set -euo pipefail
           timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit audit --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --child "${{ steps.expanded_export.outcome }}" --out "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json"
-      - name: Join priority original materials to exact native renderer/filter/mesh geometry
+      - name: Join exact priority geometry and audit original source/export hierarchy and lighting
         run: |
           set -euo pipefail
-          timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.priority_native_draw_geometry_join --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --receipt "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json" --out "$RUNNER_TEMP/gt-priority-native-draw-geometry-join-safe.json"
+          timeout 2400s python3 -B -m tools.gt_full_b46_native_arrays.priority_native_scene_context --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --receipt "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json" --out "$RUNNER_TEMP/gt-priority-native-scene-context-safe.json"
       - name: Publish only aggregate safe diagnostic receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gt-priority-native-draw-geometry-join-safe
+          name: gt-priority-native-scene-context-safe
           path: |
             ${{ runner.temp }}/gt-flagged-export-plan-safe.json
             ${{ runner.temp }}/gt-flagged-export-input-safe.json
@@ -465,7 +468,7 @@ jobs:
             ${{ runner.temp }}/gt-flagged-expanded-prepare-safe.json
             ${{ runner.temp }}/gt-flagged-expanded-assembly-safe.json
             ${{ runner.temp }}/gt-flagged-expanded-links-safe.json
-            ${{ runner.temp }}/gt-priority-native-draw-geometry-join-safe.json
+            ${{ runner.temp }}/gt-priority-native-scene-context-safe.json
           if-no-files-found: warn
           retention-days: 14
       - name: Delete all private source files and temporary translated programs
