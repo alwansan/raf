@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE_DISJOINT_NEXT_SHADER_COHORT",
+  "actual_run": 47494306452,
+  "actual_job": 145593857736,
+  "actual_head": "cafee4f51dcad8733bf89b569f5ef3b6b8c1750a",
+  "artifact_id": 15922595494,
+  "host_controls_passed": 170,
+  "observed": {
+    "XAPK": false,
+    "abi_step_counts": {
+      "common_name_registry_verified": 74,
+      "constant_buffer_layout_mapped": 74,
+      "mapped_constant_buffers": 348,
+      "mapped_sampler_declarations": 149,
+      "mapped_texture_declarations": 157,
+      "mesh_inputs_verified": 41,
+      "named_cb_offsets_verified": 74,
+      "parameter_blob_decoded": 74,
+      "resource_rebound_spirv_equal": 74,
+      "texture_sampler_names_mapped": 74,
+      "verified_reflected_offsets": 828,
+      "verified_vertex_input_semantics": 156
+    },
+    "actual_unity_import_verified": false,
+    "combined_pair_counts": {
+      "attempted": 16,
+      "exact_pair_cpu_vulkan_interface": 16
+    },
+    "complete_selected_pass_abi_count": 4,
+    "device": false,
+    "dummy_renderer_links": 9090,
+    "dummy_source_shaders": 8,
+    "new_distinct_programs": 58,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "prior_baseline_shader_excluded": 0,
+    "prior_passes_excluded": 4,
+    "prior_selection_rejoined": true,
+    "prior_stage_rows_excluded": 74,
+    "production": false,
+    "remaining_eligible_stage_rows": 414,
+    "remaining_shader_count": 7,
+    "selected_program_bytes": 194624,
+    "selected_programs": 58,
+    "selected_shader_weight_not_additive": true,
+    "selected_shaders": 1,
+    "selected_stage_rows": 74,
+    "selected_whole_source_passes": 4,
+    "selection_mode": "whole_source_passes",
+    "shared_programs_with_prior": 0,
+    "source_pair_states": {
+      "original_varying_match": 33
+    },
+    "source_shader_renderer_weight": 1146,
+    "source_shader_scope_counts": {
+      "dummy": 8,
+      "non_native_trace": 3
+    },
+    "source_unchanged": true,
+    "stage_abi_states": {
+      "complete": 74
+    },
+    "stage_translation_states": {
+      "roundtrip_vulkan11_valid": 74
+    },
+    "status": "OBSERVED_EXPANDED_NEXT_SHADER_COHORT",
+    "unique_program_states": {
+      "roundtrip_vulkan11_valid": 58
+    }
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

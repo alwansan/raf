@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_ORIGINAL_EXCEPTIONAL_BC7_NATIVE_ADMISSION",
+  "prior_native_actual_run": 47492710300,
+  "synthetic_bc7_actual_run": 47493578955,
+  "scope": "Reacquire exact private source/export identity only because prior private packets cleaned. Identify unique unadmitted original Texture2D of507 by exact class and source layout partition; require pinned descriptor format25/usage3/linear/1024x1024/11mips/1398128B and matching same-instance GUID/fileID. Authenticate provider full SHA256 and stage only its1.4MB chain. Unity BC7 native construction, name after CreateAsset correction, original sampler, usage3 via SerializedObject and exact independent persisted mip/identity/name/sampler/usage counters. Do not repeat the506 successful imports or shader census. No original material links, GPU pixel equivalence, device, production or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
