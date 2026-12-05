@@ -65,7 +65,8 @@ def recover(tree,slots,wants,root,out):
     # Use the same deterministic nonbaseline selection as the previously
     # built material-projection sample for the two additional materials.
     choices=choose(parsed,paired,wants,nonbaseline=slots[0]!=0)
-    need(len(paired)==(base.domain.programs.PASS_COUNTS[0][0] if slots[0]!=0 else len(paired)))
+    from tools.white_mesh_batch.active_scene_distinct_shader import COUNTS
+    need(len(paired)==(80 if slots[0]!=0 else COUNTS[0]))
     results=[]
     for slot,want,j in zip(slots,wants,choices,strict=True):
         k=paired[j];vr,fr=v[k],f[k];work=root/f"fixed-forward-{slot}";work.mkdir(mode=0o700)
