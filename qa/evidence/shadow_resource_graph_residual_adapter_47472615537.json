@@ -1,0 +1,2365 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SHADOW_RESIDUAL_ADAPTER_AND_NAMED_RESOURCE_GRAPH_AUDIT",
+  "gt": {
+    "last_completed_run": 47471820587,
+    "head_at_check": "7ac9a52060c8e3a2fcd646b04709c87637415d44",
+    "last_result": "0/64 expected nonnull texture links; no newer completed GT diagnostic observed",
+    "scope": "No duplicate native texture evidence; last known unresolved edge. Do not infer progress from run status or material GUID alone."
+  },
+  "wm": {
+    "run": 47472615537,
+    "job": 145524542445,
+    "head": "1e39736a320ab3067143464e0d7be6b58876d0ef",
+    "artifact": {
+      "id": 15911449819,
+      "bytes": 5179,
+      "digest": "sha256:0fa59656c0d98193b37177aba17cf54fed6ef35e4e6e6471c8b32dbd9540fcb9",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 5,
+    "adapter_groups": [
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 0,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 1,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 2,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 3,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 4,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 5,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 8,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 9,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 10,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 11,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 12,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 13,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 16,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 17,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 18,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 19,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 20,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "candidate_staged": true,
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 21,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6
+      }
+    ],
+    "observation": {
+      "XAPK": false,
+      "built_groups": 18,
+      "built_source_pairs": 36,
+      "decoded_source_pairs": 36,
+      "engine_routes_verified": false,
+      "exact_io_source_pairs": 0,
+      "exact_resource_source_pairs": 0,
+      "game_runtime": false,
+      "measurement_complete": true,
+      "named_resource_graph_exact_pairs": 36,
+      "offline_candidate_groups": 18,
+      "offline_candidate_population": 36,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "rows": [
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 0,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 0,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 1,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 1,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 2,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 2,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 3,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 3,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 4,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 4,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 5,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 5,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 8,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 6,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 9,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 7,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 10,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 8,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 11,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 3,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 3,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 9,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 12,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 10,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 13,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 2,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 2,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 11,
+          "phase": "complete",
+          "population": 1,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 16,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 12,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 17,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 13,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 2,
+              "expected_count": 2,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 18,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 14,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 19,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 15,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 20,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 16,
+          "phase": "complete",
+          "population": 6,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        },
+        {
+          "all_io_exact": false,
+          "both_stages_valid": true,
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "direct_resource_names_types_exact": false,
+          "group": 21,
+          "interfaces": {
+            "fragment_inputs_exact": false,
+            "fragment_modules": 1,
+            "fragment_outputs_exact": true,
+            "fragment_resource_names_types_exact": false,
+            "interstage_compatible": true,
+            "vertex_inputs_exact": true,
+            "vertex_modules": 1,
+            "vertex_outputs_exact": false,
+            "vertex_resource_names_types_exact": true
+          },
+          "lod_exact": true,
+          "named_resource_graph": {
+            "comparisons": [
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              },
+              {
+                "actual_direct_operation_count": 0,
+                "actual_sampled_edge_count": 1,
+                "extended_metadata_map_exact": true,
+                "original_direct_operation_count": 0,
+                "original_named_edges_exact": true,
+                "original_sampled_edge_count": 1,
+                "original_sampler_groups_exact": true,
+                "runtime_binding_verified": false,
+                "sentinel_calibrated_rows": 0,
+                "sentinel_graph_resolved": 0,
+                "sentinel_rows": 0,
+                "unsupported_image_rows": 0,
+                "unsupported_sampler_rows": 0
+              }
+            ],
+            "measurement_complete": true,
+            "production_authorized": false,
+            "runtime_binding_verified": false
+          },
+          "named_resource_graph_exact": true,
+          "ordinal": 17,
+          "phase": "complete",
+          "population": 6,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "varying_shape": {
+            "fragment_inputs": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            },
+            "vertex_to_fragment": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "location_type_exact": false,
+              "type_multiset_exact": true,
+              "unique_type_only_bijection": true
+            }
+          }
+        }
+      ],
+      "same_run_default_controls": {
+        "calibration_default": {
+          "actual_sampled_edges_complete": true,
+          "calibration_observations": 9,
+          "image_candidates": [
+            "tag08_set0_low8"
+          ],
+          "known_dimension_oracle_exact": true,
+          "measurement_complete": true,
+          "sampler_candidates": [
+            "tag08_set0_low8"
+          ]
+        },
+        "shared_default": {
+          "authored_explicit_shared_index_rows": 0,
+          "authored_missing_shared_index_rows": 3,
+          "authored_shared_sampler_graph_exact": true,
+          "authored_variant_comparisons": 3,
+          "measurement_complete": true,
+          "shared_sentinel": -1,
+          "shared_sentinel_calibrated": true
+        }
+      },
+      "status": "OBSERVED_SHADOW_ADAPTER_GROUPS",
+      "strict_original_shader_admitted": false,
+      "varying_type_multiset_exact_pairs": 36
+    },
+    "scope": "18 groups/36 weighted pairs staged and isolated built/decoded. Residual groups10/11 still reject both stage guard modes; unguarded coordinate-only edits admit offline normalized binary identity in both stages before semantic remap and default compiler selection. Both actual modules valid per lane. Same-run controls calibrate tag08_set0_low8 mapping and -1 shared sentinel; 54 graph comparison records across18 isolated groups exact named sampled edges, sampler groups, extended metadata. Weighted36 source-pair population, not36 independent original-key routes. Direct resource names/types and strict location/type IO remain0/36. Both varying-map shapes have unique type-only bijections, but that does not prove producer/consumer semantic identity, interpolation or runtime values. No runtime binding or GPU draw. Prior12 restricted single-body population +36 adapted population covers48 for isolated compilability, not original route admission."
+  },
+  "independent_model": {
+    "location_map_cases": 6561,
+    "location_matches": 6561,
+    "unique_type_bijections": 177,
+    "ambiguous_type_bijections": 462,
+    "unique_relocated_cases": 156,
+    "resource_graph_cases": 256,
+    "resource_graph_matches": 256,
+    "same_degree_different_edge_cases": 2,
+    "scope": "Synthetic 4-location typed map enumeration with explicit bijection search, and 2x2 sampled-edge set enumeration. No private source or device execution."
+  },
+  "prior_evidence_blob": "4c4e35340482a491828864d0915d151d48aa3a88",
+  "checks": {
+    "artifact": true,
+    "host_controls": true,
+    "stage": true,
+    "same_population": true,
+    "guarded": true,
+    "residual": true,
+    "adapter": true,
+    "controls": true,
+    "result": true,
+    "lanes": true,
+    "strict_drift": true,
+    "graph": true,
+    "shape": true,
+    "population": true,
+    "limits": true,
+    "gt_prior_unresolved": true,
+    "synthetic_location": true,
+    "synthetic_edges": true
+  },
+  "checks_total": 18,
+  "checks_passed": 18,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
