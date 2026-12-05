@@ -30,7 +30,7 @@ jobs:
             tools/gt_top_engine_mip_import
       - name: Verify authored vertex-default host oracle
         run: |
-          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_default -v
+          python3 -B -m unittest tools.white_mesh_batch.wm01_vertex_default tools.white_mesh_batch.wm01_vertex_default_build_diagnostics -v
           bash -n tools/white_mesh_batch/wm01_actual_runtime_transport.sh
       - name: Stage only authored player and readback kernel
         run: |
@@ -103,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
-          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API" --probe-mode bundle
+          python3 -B -m tools.white_mesh_batch.wm01_vertex_default_build_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$GT_PLAYER_RUN_ID" --graphics-api "$GT_PLAYER_GRAPHICS_API" --probe-mode bundle
           test '${{ steps.player.outcome }}' = success
           docker image rm raft-wm01-android-player:local >/dev/null 2>&1 || true
       - name: Measure authored vertex default on ready Vulkan app
