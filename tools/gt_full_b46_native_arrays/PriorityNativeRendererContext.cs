@@ -16,6 +16,8 @@ public static class PriorityNativeRendererContext {
     [Serializable] sealed class Channel {public int attribute,stream,offset,format,dimension;}
     [Serializable] sealed class Sub {public int firstByte,indexCount,topology,baseVertex,firstVertex,vertexCount;}
     [Serializable] sealed class ColorStats {public int rgb,black,white,gray,chromatic,nonfinite,magenta;}
+    [Serializable] sealed class ProbeSlot {public int ordinal,format,rawBytes,sourceUsage;public string name,guid,rawSha;public long fileId;}
+    [Serializable] sealed class Effect {public int slot,frames,bRgbChanged,cRgbChanged,bcRgbChanged,restoreDifferences,outsideGeometryRgbChanged;public bool inputIdentity,alternateExact,gpuControl,slotIsolation,restored;public string state="not_visited";public ColorStats a,b,c;}
     [Serializable] sealed class ContextRow {
         public int arm,context,frames,lightRgbChanged,baselineRgbChanged,geometryPixels,coveredA,coveredB,outsideGeometry;
         public bool propertiesExact,selectorExact,geometryExact,restoreExact,baselineExact,completed,lightRestoreExact;
@@ -27,14 +29,14 @@ public static class PriorityNativeRendererContext {
         public int index,materialIndex,vertexCount,indexFormat,vertexBytes,indexBytes,selectedSubmesh,submeshCount;
         public long meshFileId,materialFileId;
         public string meshGuid,materialGuid,assetSha,metaSha,vertexSha,indexSha;
-        public Channel[] channels;public Sub[] submeshes;public int effectView;
+        public Channel[] channels;public Sub[] submeshes;public int effectView;public ProbeSlot[] probeSlots;
     }
     [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;public bool originalForwardBase;public string[] contextShaderShas;}
     [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,sourceCoveredPixels,rgbChangedPixels,chromaticPixels,repeatDifferences,magentaPixels,nonfiniteChannels;}
     [Serializable] sealed class Row {
         public int index;
         public bool meshIdentity,meshMeta,meshText,liveLayout,liveVertexBytes,liveIndexBytes,materialIdentity,materialPropertiesExact,selectorExact,shaderSupported,shaderNoErrors,assetUnchanged,exception;
-        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();
+        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();
     }
     [Serializable] sealed class Receipt {
         public string runId,phase="guard",planSha;
@@ -53,14 +55,14 @@ public static class PriorityNativeRendererContext {
     static bool Eq(float a,float b){return Finite(a)&&Finite(b)&&Math.Abs(a-b)<=Tol;}
     static bool RGB(Color a,Color b){return !Eq(a.r,b.r)||!Eq(a.g,b.g)||!Eq(a.b,b.b);}
     static bool Diff(Color a,Color b){return RGB(a,b)||!Eq(a.a,b.a);}
-    static bool SameProperties(Material a,Material b,bool sameShader=true){
+    static bool SameProperties(Material a,Material b,bool sameShader=true,string changedTexture=null){
         if((sameShader&&a.shader!=b.shader)||a.shader.GetPropertyCount()!=b.shader.GetPropertyCount()||a.renderQueue!=b.renderQueue||a.enableInstancing!=b.enableInstancing||!new HashSet<string>(a.shaderKeywords).SetEquals(b.shaderKeywords))return false;
         var s=a.shader;
         for(int i=0;i<s.GetPropertyCount();i++){
             string n=s.GetPropertyName(i);var t=s.GetPropertyType(i);
             if(!a.HasProperty(n)||!b.HasProperty(n))return false;
             int idx=b.shader.FindPropertyIndex(n);if(idx<0||b.shader.GetPropertyType(idx)!=t)return false;
-            if(t==ShaderPropertyType.Texture){if(a.GetTexture(n)!=b.GetTexture(n)||!a.GetTextureOffset(n).Equals(b.GetTextureOffset(n))||!a.GetTextureScale(n).Equals(b.GetTextureScale(n)))return false;}
+            if(t==ShaderPropertyType.Texture){if((n!=changedTexture&&a.GetTexture(n)!=b.GetTexture(n))||!a.GetTextureOffset(n).Equals(b.GetTextureOffset(n))||!a.GetTextureScale(n).Equals(b.GetTextureScale(n)))return false;}
             else if(t==ShaderPropertyType.Color){if(!a.GetColor(n).Equals(b.GetColor(n)))return false;}
             else if(t==ShaderPropertyType.Vector){if(!a.GetVector(n).Equals(b.GetVector(n)))return false;}
             else if(t==ShaderPropertyType.Float||t==ShaderPropertyType.Range){if(a.GetFloat(n)!=b.GetFloat(n))return false;}
@@ -156,6 +158,64 @@ public static class PriorityNativeRendererContext {
             var px=read.GetPixels();Need(px.Length==Side*Side);return px;
         }finally{if(cb!=null){cam.RemoveCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);cb.Release();}RenderTexture.active=old;}
     }
+    static int Usage(Texture2D t){
+        var p=new SerializedObject(t).FindProperty("m_LightmapFormat");Need(p!=null&&(p.propertyType==SerializedPropertyType.Integer||p.propertyType==SerializedPropertyType.Enum));return p.intValue;
+    }
+    static Texture2D Alternate(Texture2D original,ProbeSlot slot,bool cyan){
+        int unit=slot.format==10?8:16;
+        Need((slot.format==10||slot.format==12)&&slot.rawBytes>0&&slot.rawBytes<=32*1024*1024&&slot.rawBytes%unit==0);
+        var raw=new byte[slot.rawBytes];ushort endpoint=cyan?(ushort)0x07ff:(ushort)0xf800;
+        for(int j=0;j<raw.Length;j+=unit){
+            int at=j;if(unit==16){raw[j]=raw[j+1]=255;at+=8;}
+            raw[at]=raw[at+2]=(byte)(endpoint&255);raw[at+1]=raw[at+3]=(byte)(endpoint>>8);
+        }
+        Texture2D t=null;
+        try{
+            bool srgb=GraphicsFormatUtility.IsSRGBFormat(original.graphicsFormat);
+            t=new Texture2D(original.width,original.height,original.format,original.mipmapCount,!srgb);
+            t.LoadRawTextureData(raw);t.Apply(false,false);
+            t.filterMode=original.filterMode;t.anisoLevel=original.anisoLevel;t.wrapModeU=original.wrapModeU;t.wrapModeV=original.wrapModeV;t.wrapModeW=original.wrapModeW;t.mipMapBias=original.mipMapBias;
+            var so=new SerializedObject(t);var p=so.FindProperty("m_LightmapFormat");Need(p!=null&&(p.propertyType==SerializedPropertyType.Integer||p.propertyType==SerializedPropertyType.Enum));p.intValue=slot.sourceUsage;so.ApplyModifiedPropertiesWithoutUndo();
+            Need(t.width==original.width&&t.height==original.height&&t.format==original.format&&t.graphicsFormat==original.graphicsFormat&&t.mipmapCount==original.mipmapCount&&Usage(t)==slot.sourceUsage&&t.filterMode==original.filterMode&&t.anisoLevel==original.anisoLevel&&t.wrapModeU==original.wrapModeU&&t.wrapModeV==original.wrapModeV&&t.wrapModeW==original.wrapModeW&&t.mipMapBias==original.mipMapBias&&Hash(t.GetRawTextureData<byte>().ToArray())==Hash(raw));
+            return t;
+        }catch{if(t!=null)UnityEngine.Object.DestroyImmediate(t);throw;}
+    }
+    static bool GPUControl(Texture2D b,Texture2D c){
+        var old=RenderTexture.active;RenderTexture rt=null;Texture2D cpu=null;
+        try{
+            rt=new RenderTexture(4,4,0,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);Need(rt.Create());cpu=new Texture2D(4,4,TextureFormat.RGBAFloat,false,true);
+            var colors=new Color[2][];
+            for(int i=0;i<2;i++){Graphics.Blit(i==0?b:c,rt);RenderTexture.active=rt;cpu.ReadPixels(new Rect(0,0,4,4),0,0,false);cpu.Apply(false,false);colors[i]=cpu.GetPixels();}
+            return colors.All(x=>x.Length==16&&x.All(y=>Enumerable.Range(0,4).All(k=>Finite(y[k]))))&&colors[0].All(x=>x.r>.9f&&x.g<.1f&&x.b<.1f)&&colors[1].All(x=>x.r<.1f&&x.g>.9f&&x.b>.9f);
+        }finally{RenderTexture.active=old;if(cpu!=null)UnityEngine.Object.DestroyImmediate(cpu);if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}}
+    }
+    static void LitEffects(Camera cam,MeshRenderer renderer,Mesh mesh,Item item,Material mat,Texture2D read,Row row,Color[] clear,Color[] geometry,Color[] baseline){
+        Need(item.probeSlots!=null&&item.probeSlots.Length<=5&&item.probeSlots.Select(x=>x.name).Distinct().Count()==item.probeSlots.Length&&mat.passCount==4);
+        foreach(var slot in item.probeSlots){
+            var q=new Effect{slot=slot.ordinal};row.litEffects.Add(q);Texture2D b=null,c=null;Material clone=null;
+            try{
+                var original=mat.GetTexture(slot.name) as Texture2D;
+                q.inputIdentity=mat.HasProperty(slot.name)&&Identity(original,slot.guid,slot.fileId)&&original!=null&&(int)original.format==slot.format&&Usage(original)==slot.sourceUsage&&original.GetRawTextureData<byte>().Length==slot.rawBytes&&Hash(original.GetRawTextureData<byte>().ToArray())==slot.rawSha;
+                if(!q.inputIdentity){q.state="original_input_unproved";continue;}
+                if((slot.format!=10&&slot.format!=12)||slot.rawBytes>32*1024*1024){q.state="format_or_budget_unproved";continue;}
+                b=Alternate(original,slot,false);c=Alternate(original,slot,true);q.alternateExact=true;q.gpuControl=GPUControl(b,c);
+                clone=new Material(mat);Need(SameProperties(mat,clone));
+                var f=new Color[4][];bool isolation=true;
+                for(int k=0;k<4;k++){
+                    var target=k==1?b:k==2?c:original;clone.SetTexture(slot.name,target);
+                    isolation&=clone.GetTexture(slot.name)==target&&SameProperties(mat,clone,true,slot.name);
+                    f[k]=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,clone,1,read);q.frames++;
+                }
+                q.slotIsolation=isolation;q.a=Measure(f[0],clear);q.b=Measure(f[1],clear);q.c=Measure(f[2],clear);
+                q.bRgbChanged=Delta(f[0],f[1],true);q.cRgbChanged=Delta(f[0],f[2],true);q.bcRgbChanged=Delta(f[1],f[2],true);
+                q.restoreDifferences=Delta(f[0],f[3],false);
+                q.outsideGeometryRgbChanged=Enumerable.Range(0,Side*Side).Count(j=>!Diff(geometry[j],clear[j])&&(RGB(f[0][j],f[1][j])||RGB(f[0][j],f[2][j])||RGB(f[1][j],f[2][j])));
+                q.restored=q.restoreDifferences==0&&SameProperties(mat,clone)&&Delta(baseline,f[0],false)==0&&Hash(original.GetRawTextureData<byte>().ToArray())==slot.rawSha&&!ShaderUtil.ShaderHasError(clone.shader);
+                q.state="observed";
+            }catch(Exception){q.state="effect_exception";}
+            finally{renderer.enabled=false;if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(b!=null)UnityEngine.Object.DestroyImmediate(b);if(c!=null)UnityEngine.Object.DestroyImmediate(c);}
+        }
+    }
     static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,Color[] baseline,Color[] geometry,Color[] clear){
         Mesh selected=null;MeshRenderer renderer=null;Material clone=null;
         var sun=RenderSettings.sun;Need(sun!=null&&sun.enabled&&sun.type==LightType.Directional);
@@ -212,6 +272,8 @@ public static class PriorityNativeRendererContext {
                             q.isolatedRgbaChangedA=Delta(isolated[context][0],f[2],false);
                             q.isolatedRgbaChangedB=Delta(isolated[context][1],f[3],false);
                         }
+                        if(arm==2&&context==1&&q.completed&&q.geometryExact&&q.restoreExact&&q.lightRestoreExact&&q.isolatedComparisonObserved&&q.isolatedRgbaChangedA==0&&q.isolatedRgbaChangedB==0&&q.a.chromatic>0)
+                            LitEffects(cam,renderer,mesh,item,clone,read,row,f[0],f[1],f[2]);
                     }catch(Exception){}finally{sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;renderer.enabled=false;}
                 }
                 UnityEngine.Object.DestroyImmediate(clone);clone=null;

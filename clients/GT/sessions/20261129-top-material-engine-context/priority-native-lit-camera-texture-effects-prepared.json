@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_LIT_CAMERA_TEXTURE_EFFECTS",
+  "prior_actual_run": 47527145889,
+  "prior_actual_head": "b12093dcc8bcf674ecbb2948d4336b20337b2c93",
+  "prior_full_wrapper_exact_contexts": 6,
+  "prior_full_wrapper_chromatic_camera_contexts": 3,
+  "prior_direct_texture_effect_run": 47520229227,
+  "texture_slots": 8,
+  "method": "After exact full wrapper/isolated Pass0 controls with original source-derived shader math, use selected native submesh camera MeshRenderer with same authored baseline light, explicit diagnostic selector and full four-pass shader. For each of eight authentic nonnull slots, reproduce prior exact-format authored red/cyan BC1/BC3 substitution controls, GPU color verification, A/B/C/A, preserve all other properties and sampler/usage/mip layout, source hash unchanged, compare RGB differences only inside geometry and exact baseline/restore. Do not infer original texture binding failure from no effect, and no original scene/runtime/color parity claim.",
+  "planned_new_controls": 1,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
