@@ -50,8 +50,9 @@ public static class MipImportValidation {
     static void Item(int i,Shader shader,Receipt r){
         string png=Root+"/old-"+i+".png",native=Root+"/native-"+i+".asset",temp=Root+"/temp-"+i+".asset",mPath=Root+"/source-"+i+".mat";
         var authored=NewTex(i);File.WriteAllBytes(Full(png),authored.EncodeToPNG());UnityEngine.Object.DestroyImmediate(authored);Import(png);
-        var imported=AssetDatabase.LoadAssetAtPath<Texture2D>(png);string guid;long fid;
-        Need(imported!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(imported,out guid,out fid)&&fid==2800000);r.pngIdentity++;
+        var imported=AssetDatabase.LoadAssetAtPath<Texture2D>(png);string guid="";long fid=0;
+        Need(imported!=null);
+        Need(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(imported,out guid,out fid)&&fid==2800000);r.pngIdentity++;
         var m=new Material(shader);SetMaterial(m,imported);EditorSettings.serializationMode=SerializationMode.ForceText;AssetDatabase.CreateAsset(m,mPath);AssetDatabase.SaveAssets();
         string original=File.ReadAllText(Full(mPath));int pk=Kind(original,guid);
         if(pk==2)r.pngPointerKind2++;else if(pk==3)r.pngPointerKind3++;else r.pngPointerKindOther++;

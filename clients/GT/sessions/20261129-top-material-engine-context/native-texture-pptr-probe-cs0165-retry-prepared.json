@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_CS0165_DEFINITE_ASSIGNMENT_RETRY",
+  "prior_run": 47498679184,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-actual-47498679184.json",
+  "prior_receipt_blob": "b335efd06149e9a1c31d600d93e2abc0692e9e4e",
+  "prior_compiler_codes": [
+    "CS0165"
+  ],
+  "prior_source_blob": "fd2c03954dc9fe54d25d298cc4bf65236f9887c9",
+  "retry_source_blob": "5663d52571008751811702f620043acf12c57f6e",
+  "change": "Initialize guid and fid; split imported-null guard from TryGetGUIDAndLocalFileIdentifier guard. The short-circuit expression could leave guid unassigned under C# definite assignment rules. Only source-free canary compile fix; no observation yet. Preserve type2/type3 and direct persisted reference tests.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

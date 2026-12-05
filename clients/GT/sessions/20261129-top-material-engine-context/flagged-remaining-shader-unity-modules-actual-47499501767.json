@@ -1,0 +1,93 @@
+{
+  "status": "COMPLETE_REMAINING_SEVEN_SHADER_UNITY_INTERFACES",
+  "actual_run": 47499501767,
+  "actual_job": 145610098273,
+  "actual_head": "ecc644bf613d421872871a218c7c290a016ff557",
+  "artifact_id": 15924920481,
+  "host_controls_passed": 181,
+  "stage": {
+    "XAPK": false,
+    "blocked_stage_categories": {},
+    "device": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "private_diagnostic_selectors_only": true,
+    "production": false,
+    "source_scope": {
+      "orphan_rows": 44,
+      "passes": 25,
+      "renderer_weight": 3207,
+      "routes": 185,
+      "shaders": 7
+    },
+    "source_unchanged": true,
+    "stage_counts": {
+      "staged_expected_locations": 2054,
+      "staged_passes": 25,
+      "staged_renderer_weight": 3207,
+      "staged_routes": 185,
+      "staged_shaders": 7
+    },
+    "status": "STAGED_REMAINING_EXACT_PAIR_UNITY_WRAPPERS",
+    "unpaired_source_stage_rows_not_projected": 44
+  },
+  "observed": {
+    "XAPK": false,
+    "all_185_exact_source_pair_unity_interfaces_verified": true,
+    "blocked_stage_categories": {},
+    "device": false,
+    "interface_counts": {
+      "actual_fragment_inputs": 882,
+      "actual_fragment_locations_matched": 882,
+      "actual_vertex_outputs": 1172,
+      "expected_fragment_inputs": 882,
+      "expected_vertex_outputs": 1172,
+      "fragment_exact_location_types": 882,
+      "fragment_extra_locations": 0,
+      "fragment_missing_locations": 0,
+      "fragment_type_drift": 0,
+      "validated_combined_modules": 370,
+      "vertex_exact_location_types": 1172,
+      "vertex_extra_locations": 0,
+      "vertex_missing_locations": 0,
+      "vertex_type_drift": 0
+    },
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "private_binary_results_read": 185,
+    "private_diagnostic_selectors_only": true,
+    "production": false,
+    "route_module_states": {
+      "source_wrapper_not_admitted": 0,
+      "unity_pair_exact_source_interface": 185
+    },
+    "shader_interface_states": {
+      "all_exact": 7
+    },
+    "source_scope": {
+      "orphan_rows": 44,
+      "passes": 25,
+      "renderer_weight": 3207,
+      "routes": 185,
+      "shaders": 7
+    },
+    "source_unchanged": true,
+    "stage_counts": {
+      "staged_expected_locations": 2054,
+      "staged_passes": 25,
+      "staged_renderer_weight": 3207,
+      "staged_routes": 185,
+      "staged_shaders": 7
+    },
+    "status": "OBSERVED_REMAINING_SHADER_UNITY_ANDROID_VULKAN_MODULES",
+    "unpaired_source_stage_rows_not_projected": 44,
+    "whole_program_equivalence_verified": false
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

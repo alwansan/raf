@@ -1,0 +1,22 @@
+{
+  "status": "BLOCKED_SOURCE_FREE_PPTR_EDITOR_COMPILATION",
+  "actual_run": 47498679184,
+  "actual_job": 145607510444,
+  "actual_head": "2a26d89bd9abd5eb5240c69f13bea1d5fdc20102",
+  "artifact_id": 15923906968,
+  "job_conclusion": "failure",
+  "observed": {
+    "XAPK": false,
+    "compiler_codes": [
+      "CS0165"
+    ],
+    "device": false,
+    "phase": "editor_result_missing",
+    "production": false,
+    "source_free": true
+  },
+  "original_material_link_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

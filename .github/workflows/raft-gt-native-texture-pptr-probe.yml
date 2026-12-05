@@ -33,12 +33,16 @@ jobs:
             /tools/gt_full_b46_native_arrays/LinearProjectSettings.asset
             /tools/gt_top_engine_mip_import/private-editor.sh
             /clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-prepared.json
+            /clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-cs0165-retry-prepared.json
+            /clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-actual-47498679184.json
       - name: Authenticate source-free diagnostic inputs
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/NativeTexturePPtrProbe.cs)" = fd2c03954dc9fe54d25d298cc4bf65236f9887c9
+          test "$(git hash-object tools/gt_full_b46_native_arrays/NativeTexturePPtrProbe.cs)" = 5663d52571008751811702f620043acf12c57f6e
           test "$(git hash-object tools/gt_full_b46_native_arrays/NativeBC7Format25Probe.shader)" = c520f5db9a6539aa0ed3dfe156d9d9e0a2022804
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-prepared.json)" = 4ceed25559ff4b0ba235f37bcd69ba982eea9554
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-cs0165-retry-prepared.json)" = 46fe75e56494c9d84ba03a78c6c1f25aa32fae38
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-texture-pptr-probe-actual-47498679184.json)" = b335efd06149e9a1c31d600d93e2abc0692e9e4e
           test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
           test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
       - name: Require existing scoped Unity activation inputs before source or editor preparation
