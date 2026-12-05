@@ -1,0 +1,85 @@
+{
+  "run_id": 47504503711,
+  "run_attempt": 1,
+  "job_id": 145625657705,
+  "head_sha": "9ea28178e6c36fe88f9316984c68f4b20bc63c61",
+  "conclusion": "failure",
+  "exact_api30_reference_staged": true,
+  "authored_controls": "success",
+  "maven_probes": [
+    {
+      "repository": "google_maven",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "maven_central",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "repository": "gradle_plugin_portal",
+      "curl_exit": 0,
+      "http_status": 200
+    }
+  ],
+  "gradle_network_error_context_count": 0,
+  "apk": {
+    "built": true,
+    "bytes": 12330898,
+    "sha256": "3a29e2b3832793b0a6de77eadf26bf77af2a1ff9886d29283717a532bd838c20",
+    "child_exit": 0
+  },
+  "android_layer_built": true,
+  "guest_api_observed": 34,
+  "startup_census": {
+    "app_process_observed": true,
+    "process_alive": true,
+    "app_exit_records": [],
+    "app_scoped_log_lines": 4,
+    "categories": [],
+    "display_awake_observed": true,
+    "target_activity_resumed_observed": true,
+    "target_surface_observed": true,
+    "target_window_focus_observed": false,
+    "markers": [],
+    "global_fatal_exception_seen": false,
+    "global_native_signal_seen": false,
+    "receipt_bytes": 0,
+    "receipt_valid": false,
+    "remote_receipt_state": "absent",
+    "vkjson_parsed": true,
+    "vkjson_device_families": [
+      "lavapipe"
+    ],
+    "vkjson_device_name_fields": 1,
+    "vulkan_level_feature": true,
+    "vulkan_version_feature": true
+  },
+  "transport": {
+    "phase": "startup_receipt_baseline",
+    "exit_code": 2,
+    "observed_arm_executed": false
+  },
+  "verifier": {
+    "status": "INCONCLUSIVE",
+    "failure_type": "ValueError",
+    "failure_reason": "android_layer_contract"
+  },
+  "artifact": {
+    "id": 15926800742,
+    "sha256": "f8a1c61bb439ddea547c8b0c635194443eda0f07cb683431acb465da2cfecfc0",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "independent_controls": {
+    "run_id": 47504503692,
+    "conclusion": "success"
+  },
+  "decision": "Do not repeat identical newer API launch. Return to previously observed API30 Vulkan no-draw path and refine native crash module identity using private exact APK build IDs and ZIP offsets, without relaxing strict exit gate.",
+  "next_workflow_commit": "99822f340851f72b8669c231625b9bd930a7eb34",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
