@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SYNTHETIC_BC3_USAGE_PERSISTENCE_AND_NAME_GATE_DISCRIMINATOR",
+  "lab_base": "0977c329fce701640dda39366df38c3bcd4dbf67",
+  "gt": {
+    "run": 47488588682,
+    "job": 145575875038,
+    "head": "258acaf40d9921405f9427b0332d033c8ab102e8",
+    "conclusion": "success",
+    "artifact": {
+      "id": 15919717424,
+      "bytes": 707,
+      "digest": "sha256:c3e67f30468644797212f639b9e410ee595f52e12067e727ab2be2a4cafcc86d",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "source_free": true,
+    "fixture": {
+      "format": "BC3/DXT5",
+      "raw_bytes_per_texture": 112,
+      "mip_extents_per_texture": 4,
+      "baseline_initial_mode": 0,
+      "candidate_initial_mode": 0,
+      "serialized_property_exposed": true,
+      "candidate_property_apply_and_reload_exact": true,
+      "candidate_mode_after_property": 3,
+      "baseline_text_mode": 0,
+      "candidate_text_mode": 3,
+      "baseline_final_mode": 0,
+      "candidate_final_mode": 3,
+      "final_mip_bytes_exact": true,
+      "final_sampler_exact": true,
+      "final_identity_exact": true,
+      "metadata_unchanged": true,
+      "yaml_patch_attempted": false,
+      "initial_original_name_matches": 0,
+      "final_original_name_matches": 0
+    },
+    "sequential_canaries": {
+      "population": 2,
+      "created": 2,
+      "imported": 2,
+      "loaded_immediately": 2,
+      "loaded_after_refresh": 2,
+      "guid_path_immediate_exact": 2,
+      "identity_immediate_exact": 2,
+      "identity_after_refresh_exact": 2,
+      "mips_immediate_exact": 2,
+      "mips_after_refresh_exact": 2,
+      "sampler_immediate_exact": 2,
+      "sampler_after_refresh_exact": 2,
+      "original_name_immediate_exact": 0,
+      "original_name_after_refresh_exact": 0,
+      "final_filename_name_immediate_exact": 0,
+      "final_filename_name_after_refresh_exact": 0,
+      "failures": 0
+    },
+    "gpu": {
+      "observed": true,
+      "finite": true,
+      "raw_ab_different_coordinates": 0,
+      "normal_ab_different_coordinates": 0,
+      "raw_vs_normal_baseline_different_coordinates": 64,
+      "raw_vs_normal_candidate_different_coordinates": 64,
+      "scope": "Same authored fixture and explicit sampling shader; not proof all Unity shaders ignore usage mode."
+    },
+    "source_review": "Prior 47486790046 gate requires Identity(tex,t.guid,t.fileId)&&tex.name==t.name before VerifyTexture. New synthetic canaries reproduce the GUID rejoin/import sequence, preserve identity/mips/sampler, but not authored name, even when final filename matches desired name. Baseline/candidate name mismatch already observed after CreateAsset. This supports a name-gate explanation but cannot prove all 506 original failures share it. Preserve and separately test name parity, not remove requirement silently.",
+    "actual_original_texture_usage_equivalence_verified": false,
+    "original_506_readbacks_verified": false
+  },
+  "verification": {
+    "passed": 12,
+    "total": 12,
+    "method": "Actual synthetic receipt, source comparison, API artifact digest and uploaded hash; ZIP unopened."
+  },
+  "active": {
+    "priority_shader": {
+      "run": 47488588727,
+      "job": 145575874402,
+      "head": "258acaf40d9921405f9427b0332d033c8ab102e8",
+      "status_at_check": "in_progress",
+      "current_step": "Genuine expanded original export with fresh same-instance traces",
+      "actual_priority_shader_recovery_verified": false
+    },
+    "integrated_raster": {
+      "run": 47488297023,
+      "job": 145574964041,
+      "head": "2399902305c0f744a3cef432c969340a10d95e22",
+      "status_at_check": "in_progress",
+      "source_free_vulkan_player_build_step": "success",
+      "explicit_bundle_mode_verification_step": "success",
+      "recover_524_original_pairs_step": "success",
+      "current_step": "Build one original seven-pass shader with mixed compiler paths and four controls",
+      "actual_raster_verified": false
+    }
+  },
+  "next": [
+    "Separate serialized and live texture names, identity, format, sampler, usage and per-mip checks; explicitly restore and reverify authored source name after CreateAsset and before/after reimport, first with synthetic fixture.",
+    "Apply usage-mode preservation only after source descriptor/format checks; validate original textures and material GPU use separately.",
+    "Inspect priority shader run and completed Android A/B/A frames."
+  ],
+  "scope": "Lab branch evidence update only. No additional emulator execution, duplicate dispatch, other branch modifications, game/XAPK or native ARM64."
+}
