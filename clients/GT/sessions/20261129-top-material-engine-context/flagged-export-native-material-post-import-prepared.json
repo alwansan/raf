@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_MATERIAL_POST_IMPORT_SERIALIZED_VALUES",
+  "prior_run": 47474495643,
+  "scope": "Same-instance private assembly only because prior cleanup retains aggregate receipts, no uncorrected baseline replay. After 16 fresh canonical imports and64/32 texture/96 UV matches, force text reserialization of exactly16 Material assets (not textures/metas) and synchronous reimport. Verify actual material identities, shader, meta,64/32 links and96 UV again; copy actual Material21 text and meta privately. Host strict typed parse and independent compare to same-export source-validated material packet: binary32 736 float/116 color rows,0 int, exact valid/invalid keyword partitions (0/16 occurrences),96 TexEnv names/UV and canonical type2 nonnull/null pointer tuples; classify missing/extra/drift/unproved, no guess or source writes. One extra source-free comparison control. No GPU pixel, original engine route, production, device or XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
