@@ -71,7 +71,7 @@ def projection(p,v,f,material_sets,flags):
             entry[label]=dict(paired=sum(accept(k) for k in p),orphan_vs=sum(accept(k) for k in v-p),orphan_fs=sum(accept(k) for k in f-p))
         result.append(entry)
     return result
-def observe(a,root,paths,records,rows,materials,shader,out):
+def observe(a,root,paths,records,rows,materials,shader,out,*,shadow_hook=None):
     import UnityPy
     from scripts.w1_probe_original_shader_links import resolve_pointer
     from scripts.w1_recover_graphics_programs import decoded_platforms,records as program_records
@@ -122,6 +122,7 @@ def observe(a,root,paths,records,rows,materials,shader,out):
         measurements.append(dict(pass_ordinal=pi,light_mode=mode,paired_domain=domain(pairs,flags),vertex_domain=domain(vv,flags),fragment_domain=domain(ff,flags),
             vertex_toggle=stage_axes(vv,flags),fragment_toggle=stage_axes(ff,flags),material_projections=projection(pairs,set(vv),set(ff),wanted,flags),
             known_engine_fixed_axes=len(active),known_engine_fixed_rule_exact=fixed_exact and mode in PASS_MODES,known_engine_projection_count=engine_count))
+    if shadow_hook is not None:shadow_hook(names,flags,wanted,routes,measurements,out)
     counts=[[m["material_projections"][i]["saved_union"]["paired"] for i in range(2)] for m in measurements]
     need(counts==[[24,16],[39,26],[0,0],[24,16],[12,8],[30,20],[0,0]])
     out.update(multi_keyword_domains=measurements,multi_keyword_domain_measurement_complete=True,
