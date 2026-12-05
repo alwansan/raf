@@ -18,7 +18,15 @@ def history():
     a=load(Path("clients/WHITE_MESH/actual-47549110540.json"));q=a["observation"]
     need(a["run_id"]==47549110540 and a["job_id"]==145764464956 and a["head_sha"]=="095c941aa823837bbf25643c44f8df2466b0d9c0" and a["conclusion"]=="success")
     need(q["status"]=="OBSERVED_FOUR_NEW_SAMPLE_ANDROID_RASTER_ABA" and q["observed_cases"]==4 and q["private_raster_frames_exact"]==96 and q["visible_candidate_views"]==8 and q["views_with_white_to_chromatic_evidence"]==1 and len(a["cases"])==4)
-    need(sum(not v["visibility_mask_equal"] for c in q["cases"] for v in c["views"])==5)
+    # The actual eight-view receipt has two equal masks (both case 1),
+    # and six unequal masks. Keep per-case/view facts, not a miscount.
+    need(len(q["cases"])==4 and [c["case_index"] for c in q["cases"]]==list(range(4)))
+    mask_rows=[[v["visibility_mask_equal"] for v in c["views"]] for c in q["cases"]]
+    need(mask_rows==[[False,False],[True,True],[False,False],[False,False]])
+    need(sum(not v["visibility_mask_equal"] for c in q["cases"] for v in c["views"])==6)
+    for i,c in enumerate(q["cases"]):
+        need([v["view"] for v in c["views"]]==[0,1])
+        need(mask_rows[i]==[v["visibility_mask_equal"] for v in a["cases"][i]["views"]])
     need(sum(c["baseline_exact_white_pixels"] for c in q["cases"])==958 and sum(c["candidate_exact_white_pixels"] for c in q["cases"])==4)
     return a
 
@@ -199,6 +207,11 @@ def aggregate(folder,out):
 
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_actual_historical_mask_partition(self):
+        a=history();rows=[v for c in a["observation"]["cases"] for v in c["views"]]
+        self.assertEqual(len(rows),8)
+        self.assertEqual(sum(v["visibility_mask_equal"] for v in rows),2)
+        self.assertEqual(sum(not v["visibility_mask_equal"] for v in rows),6)
     def test_stage(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"out";stage_runtime(p)
