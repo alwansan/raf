@@ -58,6 +58,20 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    finally{if(rt!=null){rt.Release();Destroy(rt);}if(cpu!=null)Destroy(cpu);if(mesh!=null)Destroy(mesh);if(a!=null)Destroy(a);if(b!=null)Destroy(b);}
    if(root!=null&&Directory.Exists(root)){try{Write(Path.Combine(root,"receipt.json"),JsonUtility.ToJson(r));}catch(Exception){}}
    float end=Time.realtimeSinceStartup+90;while(root!=null&&!File.Exists(Path.Combine(root,"ack"))&&Time.realtimeSinceStartup<end)yield return null;
-   Application.Quit(r.status=="OBSERVED"?0:2);
+   // Diagnostic intervention: use normal Android Activity lifecycle instead
+   // of invoking Unity Application.Quit directly on UnityMain. The host still
+   // requires actual process exit and rejects every fatal marker.
+   Debug.Log("WM01_LAYER_SHUTDOWN_REQUEST=ANDROID_ACTIVITY_FINISH");
+   using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+   using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity")){
+     activity.Call("runOnUiThread",new AndroidJavaRunnable(()=>{
+       // Obtain a fresh JNI reference in the callback; do not capture a
+       // disposed AndroidJavaObject from the coroutine.
+       using(var uiPlayer=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+       using(var uiActivity=uiPlayer.GetStatic<AndroidJavaObject>("currentActivity")){
+         uiActivity.Call("finish");
+       }
+     }));
+   }
  }
 }
