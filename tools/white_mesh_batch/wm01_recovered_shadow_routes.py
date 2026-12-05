@@ -49,7 +49,7 @@ def authored_route_body(i):
     return ("struct WM01ProbeV {float4 p:SV_Position;};\n"
             "WM01ProbeV gt_vs_main(float4 p:POSITION){WM01ProbeV o;o.p=p+float4("+str(i)+".0e-6,0,0,0);return o;}\n"
             "float4 gt_fs_main(WM01ProbeV i):SV_Target{return float4("+str(i)+".0/64.0,0.25,0.5,1);}")
-def capture(parsed,table,distinct,routes,root,measurements,out):
+def capture(parsed,table,distinct,routes,root,measurements,out,*,isolation_hook=None):
     from scripts.w1_recover_graphics_programs import translate
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     from scripts.t3_spirv_interface_name_drift import read_reflection
@@ -87,6 +87,9 @@ def capture(parsed,table,distinct,routes,root,measurements,out):
         rr=list(pool.map(lambda x:compose.combined_pair(x,dirs,bound,composed,pinned_varyings=True),enumerate(pair_tasks)))
     out["shadow_offline_pair_census"]=compose.summarize(rr)
     need(all(pinned.exact_interstage(r) and all(r[k] for k in ("vertex_io_locations_exact","fragment_io_locations_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact")) for r in rr))
+    if isolation_hook is not None:
+        isolation_hook(parsed,selected,composed,out)
+        return
     lanes=[]
     for pi in (2,6):
         entries=[];variants=[];active=set()
