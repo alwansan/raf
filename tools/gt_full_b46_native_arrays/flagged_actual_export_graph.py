@@ -168,6 +168,11 @@ def verify(a,out):
     out["phase"]="same_export_texture_storage"
     q=texture_closure.audit(dest,plan,b02,p/"export-project"/"ExportedProject",known)
     need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_texture_closure")
+    if q["texture_closure_counts"].get("private_array_grid_repaired",0):
+        postgraph=gate.audit_project(plan["rows"],w1,rt,p/"export-project"/"ExportedProject")
+        postmat=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
+        need(postgraph["all_native_graphs_exact"] and postmat["all_serialized_material_values_and_texture_edges_exact"],"array_grid_post_graph_drift")
+        q["private_array_grid_graph_and_material_recheck_exact"]=True
     out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_TEXTURE_CLOSURE",phase="complete",source_unchanged=True)
 
 # Only exact, authored static rejection labels can leave the private gate.
@@ -188,6 +193,7 @@ GRAPH_REJECTIONS=frozenset((
     "keyword_repair_prior_closure","keyword_repair_graph_drift","source_rehash_after_keyword_repair",
     "prior_material_closure_drift","mesh_closure_scope","mesh_trace_scope","mesh_source_class","mesh_stream_provider","mesh_source_population","mesh_result_partition","source_rehash_after_mesh_closure",
     "prior_mesh_closure_drift","texture_export_trace_scope","texture_export_scope","texture_export_source_class","texture_export_provider","texture_export_source_population","texture_export_source_extent","source_rehash_after_texture_closure",
+    "array_grid_edit_scope","array_grid_meta_snapshot","array_grid_readback","array_grid_png_drift","array_grid_post_graph_drift",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:

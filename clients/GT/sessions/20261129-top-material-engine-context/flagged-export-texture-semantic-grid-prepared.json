@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_FLAGGED_TEXTURE_SOURCE_DECLARED_SEMANTICS_AND_PRIVATE_ARRAY_GRID",
+  "prior_run": 47463943971,
+  "prior_texture2d_raw_matches": 32,
+  "prior_texture2d_raw_drift": 16,
+  "prior_array_layers_exact": 2,
+  "prior_array_grid_drift": 1,
+  "scope": "Only source-declared DXT5nm transformation using pinned existing semantic oracle; no fitted swizzle, no loss inference from raw mismatch. Exact traced array layer pixels and source-sized cell geometry authorize existing bounded zero-grid metadata patch only; preserve PNG and GUID, no nonzero inconsistent grid patch, recheck graph and material closure. Two new controls; actual pending. Full original lower mips and GPU not proved by PNG.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
