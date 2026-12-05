@@ -1,4 +1,96 @@
 {
+  "latest_g2_g3_g6_native_sh_pass0_scope_checkpoint": {
+    "status": "PREPARED_NATIVE_SH_FULL_WRAPPER_VERSUS_EXACT_PASS0_SCOPE",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_actual_run": 47559095437,
+    "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-actual-47559095437.json",
+    "prior_full_accepted_arms": 12,
+    "prior_full_rgb_response_arms": 12,
+    "prior_full_valid_frames": 36,
+    "planned_witnesses": 3,
+    "planned_masks": [
+      3,
+      19
+    ],
+    "planned_coefficients": [
+      "L1-x",
+      "L2-m8"
+    ],
+    "planned_pairs": 12,
+    "planned_full_reference_arms": 12,
+    "planned_isolated_arms": 12,
+    "planned_frames": 72,
+    "planned_new_host_controls": 13,
+    "code": {
+      "editor": "4dc2e855f8ba5688a48a49083935a9d2d411350d",
+      "audit": "4dde351768acb7347b19ed60fbf429c4b817a437",
+      "workflow": "21df6eb596c18bf054a5ba2a7f19bee60ee8d8d5"
+    },
+    "workflow": ".github/workflows/raft-gt-priority-native-sh-pass0-scope.yml",
+    "scope": "Existing native automatic wrapper contains four passes while translated marker observes Pass0. Generate isolated native and marker variants by retaining exact first-pass state and HLSL bytes, no LightMode normalization, verify parent and isolated hashes in private staging and Unity. Same-run full reference versus isolated A/B/A on exact native witnesses, selected L1 and L2 lanes with held L0, exact packed vectors and independent GPU input and route marker, stable geometry and properties, strict repeat/restoration. Compare RGB/RGBA per frame and per-pixel signed B-A RGB delta counts, require reproduced prior full effect counts. Full repetition only as matched counterfactual control. No claim of direct SH consumption or specific other pass causation.",
+    "actual_observed": false,
+    "original_sh_inputs_verified": false,
+    "direct_original_sh_consumption_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "parallel_g4": {
+      "run": 47561008398,
+      "job": 145802033833,
+      "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
+      ],
+      "pre_acquisition_controls_passed": true
+    },
+    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-sh-pass0-scope-prepared.json",
+    "next": "Inspect full/isolated admission and signed response difference. If isolated response persists for mask19, examine direct compiled input binding versus engine context; if not, isolate later passes without inferring identity."
+  },
+  "latest_g2_g3_g6_native_sh_band_intervention_actual_checkpoint": {
+    "status": "ACTUAL_NATIVE_SH_SELECTED_L1_L2_RGB_RESPONSE_ALL_TWELVE_ARMS",
+    "as_of": "2026-12-05 Baghdad",
+    "run": 47559095437,
+    "job": 145795951210,
+    "head": "f2c2bbbfb709fae29263d436d06b0f3d8cdca7c1",
+    "artifact": 15950043231,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-actual-47559095437.json",
+    "conclusion": "success",
+    "authored_tests_total": 231,
+    "new_band_controls_passed": 12,
+    "original_native_witnesses": 3,
+    "accepted_arms": 12,
+    "valid_frames": 36,
+    "rgb_response_arms": 12,
+    "l0_held_constant": true,
+    "both_receivers_response_all_arms": true,
+    "all_507_mips_sampler_exact": true,
+    "all_201_native_material_links_uv_exact": true,
+    "original_sh_inputs_verified": false,
+    "direct_original_sh_consumption_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Compare exact native Pass0-only versus four-pass automatic wrapper in same-run paired intervention. Do not infer direct SH use from full-wrapper response."
+  },
+  "latest_g4_original_base_generic_run_observed_20261205": {
+    "run": 47561008398,
+    "job": 145802033833,
+    "head": "b0cffe984184225220754d2ba7de7fd2e36b0836",
+    "status": "in_progress",
+    "conclusion": null,
+    "active_steps": [
+      "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
+    ],
+    "pre_acquisition_controls_passed": true
+  },
   "latest_g4_original_base_generic_slot_replay_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_ORIGINAL_BASE_GENERIC_SLOT_METADATA_REPLAY",
     "as_of": "2026-12-05 Baghdad",
@@ -53,11 +145,9 @@
     "run": 47559095437,
     "job": 145795951210,
     "head": "f2c2bbbfb709fae29263d436d06b0f3d8cdca7c1",
-    "status": "in_progress",
-    "conclusion": null,
-    "active_steps": [
-      "Observe isolated L1-x and L2-m8 A/B/A with fixed L0"
-    ]
+    "status": "completed",
+    "conclusion": "success",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-sh-band-intervention-actual-47559095437.json"
   },
   "latest_g4_base_ctor_generic_slot_controls_checkpoint": {
     "status": "PREPARED_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
