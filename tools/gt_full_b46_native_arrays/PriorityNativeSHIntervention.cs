@@ -13,7 +13,7 @@ public static partial class PriorityNativeRendererContext {
         public int inputLeft,inputRight,nativeLeft,nativeRight,markerLeft,markerRight;
         public int inputInvalid,markerInvalid,nativeInvalid,inputOutside,markerOutside,nativeOutside;
         public int inputRepeat,markerRepeat,nativeRepeat;
-        public bool inputCoverageExact,markerNativeCoverageExact,stableNativeCoverage,packedExact,configurationExact,finite,forward;
+        public bool inputCoverageExact,markerNativeCoverageExact,baselineNativeCoverageExact,stableNativeCoverage,packedExact,configurationExact,finite,forward;
     }
     [Serializable] sealed class SHArm {
         public int mask;
@@ -57,7 +57,7 @@ public static partial class PriorityNativeRendererContext {
         m.renderQueue=mat.renderQueue;m.enableInstancing=inst;m.shaderKeywords=mat.shaderKeywords.Where(k=>!Pass0Selector(k)).ToArray();
         return m;
     }
-    static void SHIntervene(Camera cam,MeshRenderer a,MeshRenderer b,Material mat,Shader[] shaders,Texture2D read,Row row,Color[] clear,Color[] geometry){
+    static void SHIntervene(Camera cam,MeshRenderer a,MeshRenderer b,Material mat,Shader[] shaders,Texture2D read,Row row,Color[] clear,Color[] geometry,Color[][] baseline){
         var q=row.shIntervention;q.attempted=true;
         Material canary=null,native=null,marked=null,reference=null;
         var oldAM=a.sharedMaterials;var oldBM=b.sharedMaterials;bool oldAE=a.enabled,oldBE=b.enabled;
@@ -116,6 +116,7 @@ public static partial class PriorityNativeRendererContext {
                     frame.forward=cam.actualRenderingPath==RenderingPath.Forward;
                     frame.inputCoverageExact=SHCoverage(input[step],geometry,clear);
                     frame.markerNativeCoverageExact=SHCoverage(marker[step],output[step],clear);
+                    frame.baselineNativeCoverageExact=SHCoverage(output[step],baseline[arm],clear);
                     frame.stableNativeCoverage=step==0||SHCoverage(output[step],output[0],clear);
                     for(int k=0;k<Side*Side;k++){
                         bool left=k%Side<Side/2,geom=Diff(geometry[k],clear[k]);
