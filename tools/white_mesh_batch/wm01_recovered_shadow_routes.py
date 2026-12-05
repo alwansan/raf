@@ -84,7 +84,7 @@ def capture(parsed,table,distinct,routes,root,measurements,out,*,isolation_hook=
     need(all(r["accepted"] for r in check));out["shadow_pairs_bound_exact"]=len(check)
     out["phase"]="shadow_exact_pair_compose";composed=tmp/"composed";composed.mkdir(mode=0o700)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        rr=list(pool.map(lambda x:compose.combined_pair(x,dirs,bound,composed,pinned_varyings=True),enumerate(pair_tasks)))
+        rr=list(pool.map(lambda x:compose.combined_pair(x,dirs,bound,composed,pinned_varyings=True,stage_guard_probe=isolation_hook is not None),enumerate(pair_tasks)))
     out["shadow_offline_pair_census"]=compose.summarize(rr)
     need(all(pinned.exact_interstage(r) and all(r[k] for k in ("vertex_io_locations_exact","fragment_io_locations_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact")) for r in rr))
     if isolation_hook is not None:
