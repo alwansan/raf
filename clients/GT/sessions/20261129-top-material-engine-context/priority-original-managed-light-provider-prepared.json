@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_PROVIDER_STATIC_CANDIDATES",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47537568269,
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-census.yml",
+  "adapter": "tools/gt_original_light_provider_census/Program.cs",
+  "planned_providers": 151,
+  "planned_game_assemblies": 1,
+  "planned_controls": 16,
+  "scope": "CPU-only: verify 151 source providers against original manifest before/after, examine Assembly-CSharp call/callvirt only, exact engine declaring type definition identity separately from unresolved name candidates; count direct APIs for ambient, sky/sun, DynamicGI, Light setter, generic Light AddComponent, probes, SH mutation, global shader values, property blocks. No method resolution, dataflow, scene association, original runtime value or absence claim.",
+  "actual_observed": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_sh_run": 47574478041,
+  "parallel_g4_run": 47574478237,
+  "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-prepared.json",
+  "next": "Observe 16 synthetic controls and fixed static candidate counts; choose narrower authenticated call-graph/dataflow work only if candidate counts support it."
+}

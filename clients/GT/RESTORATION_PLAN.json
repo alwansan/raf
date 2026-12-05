@@ -1,4 +1,15 @@
 {
+  "latest_g6_original_managed_light_provider_checkpoint": {
+    "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_PROVIDER_STATIC_CANDIDATES",
+    "as_of": "2026-12-06 Baghdad",
+    "prior_run": 47537568269,
+    "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-prepared.json",
+    "actual_observed": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
   "latest_g4_compiled_prefix_diagnostic_actual_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_COMPILED_PREFIX_MISMATCH_DIAGNOSTIC",
     "as_of": "2026-12-06 Baghdad",
