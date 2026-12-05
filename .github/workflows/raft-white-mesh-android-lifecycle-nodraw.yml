@@ -1,0 +1,158 @@
+name: WHITE MESH authored Android no-draw lifecycle control
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-android-lifecycle-nodraw.yml
+      - tools/white_mesh_batch/Wm01LifecycleNoDraw.cs
+      - tools/white_mesh_batch/wm01_android_lifecycle_nodraw_transport.sh
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-android-lifecycle-nodraw-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/white_mesh_batch
+      - name: Validate source-free lifecycle inputs and shell syntax
+        run: |
+          set -euo pipefail
+          bash -n tools/white_mesh_batch/wm01_android_lifecycle_nodraw_transport.sh
+          python3 -B -m unittest tools.white_mesh_batch.wm01_android_layer_canary -v
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("tools/white_mesh_batch/Wm01LifecycleNoDraw.cs").read_text()
+          for forbidden in ("new Mesh(", "new Material(", "new Texture2D(", "new RenderTexture(", "new CommandBuffer(", "Graphics.ExecuteCommandBuffer(", "Shader.Find(", "Resources.Load<Shader>", "Application.Quit("):
+              assert forbidden not in s
+          assert 'uiActivity.Call("finish")' in s
+          print("WM01_NODRAW_SOURCE_CONTROL=PASS")
+          PY
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
+      - name: Build source-free player project before acquiring any original assets
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir -m 700 wm01-runtime-private
+          mkdir -p wm01-runtime-project/Assets/{Editor,Resources} wm01-runtime-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01LifecycleNoDraw.cs wm01-runtime-project/Assets/Wm01AndroidNativeRuntime.cs
+          cp tools/white_mesh_batch/Wm01RuntimePlayerBuild.cs wm01-runtime-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0","com.unity.modules.jsonserialize":"1.0.0","com.unity.modules.androidjni":"1.0.0"}}' > wm01-runtime-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-runtime-project/ProjectSettings/ProjectVersion.txt
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" >"$RUNNER_TEMP/wm01-runtime-base-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-runtime-docker"
+          cp tools/white_mesh_batch/wm01_runtime_private_editor.sh "$RUNNER_TEMP/wm01-runtime-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-runtime-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-android-runtime:local "$RUNNER_TEMP/wm01-runtime-docker" >"$RUNNER_TEMP/wm01-runtime-docker-build.log" 2>&1
+      - name: Build source-free Vulkan-only no-draw player
+        id: runtime_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-android-runtime:local
+          projectPath: wm01-runtime-project
+          targetPlatform: Android
+          buildMethod: Wm01RuntimePlayerBuild.Build
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }} -wm01GraphicsApi Vulkan -wm01ProbeMode boot
+      - name: Verify private player build and explicit boot mode
+        if: always() && (steps.runtime_unity.outcome == 'success' || steps.runtime_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-runtime-project wm01-runtime-private
+          python3 -B -m tools.white_mesh_batch.wm01_runtime_preflight_diagnostics --project wm01-runtime-project --private wm01-runtime-private --run-id "$WM01_LAYOUT_RUN_ID" --graphics-api Vulkan --probe-mode boot
+          test '${{ steps.runtime_unity.outcome }}' = success
+          # Keep only the verified APK and its bounded receipt, not Gradle or Unity caches.
+          find wm01-runtime-project -mindepth 1 -maxdepth 1 ! -name ProbeResults -exec rm -rf -- {} +
+          find wm01-runtime-project/ProbeResults -mindepth 1 -maxdepth 1 ! -name diagnostic.apk ! -name build-safe.json ! -name method-entered -exec rm -rf -- {} +
+          rm -f wm01-runtime-private/editor.log wm01-runtime-private/editor-stdout.log
+          docker image rm raft-wm01-android-runtime:local unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482 >/dev/null 2>&1 || true
+      - name: Run no-explicit-draw control with layers disabled
+        id: transport
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          mkdir -m 700 wm01-runtime-private/guest
+          bash tools/white_mesh_batch/wm01_android_lifecycle_nodraw_transport.sh wm01-runtime-project/ProbeResults/diagnostic.apk wm01-runtime-private/guest "$WM01_LAYOUT_RUN_ID" wm01-runtime-private/build-diagnostic-safe.json
+      - name: Independently verify no-draw receipt and require clean exit
+        if: always() && (steps.transport.outcome == 'success' || steps.transport.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          python3 - "$WM01_LAYOUT_RUN_ID" '${{ steps.transport.outcome }}' <<'PY'
+          import json,sys
+          from pathlib import Path
+          from tools.white_mesh_batch.wm01_android_layer_canary import read_tar
+          out=dict(status="INCONCLUSIVE",original_assets_loaded=False,game_runtime=False,XAPK=False,clean_exit=False)
+          try:
+              p=Path("wm01-runtime-private/guest")
+              f=read_tar(p/"baseline.tar")
+              assert set(f)=={"receipt.json"} and f["receipt.json"]==(p/"baseline-receipt.tmp").read_bytes()
+              r=json.loads(f["receipt.json"])
+              assert r["run_id"]==sys.argv[1] and r["status"]=="OBSERVED" and r["phase"]=="complete"
+              assert r["backend"]=="Vulkan" and r["unity_version"]=="2021.3.45f2" and r["guest_api"]==30 and r["device_family"]=="lavapipe"
+              assert r["android_player"] is True and r["linear"] is True and r["no_draw_control"] is True
+              assert type(r["explicit_draw_count"]) is int and r["explicit_draw_count"]==0 and type(r["authored_gpu_resource_count"]) is int and r["authored_gpu_resource_count"]==0
+              out.update(status="OBSERVED_NODRAW_STARTUP",run_id=sys.argv[1],explicit_draw_count=0,authored_gpu_resource_count=0,exact_receipt=True,clean_exit=sys.argv[2]=="success")
+          except Exception as e:
+              out.update(failure_type=type(e).__name__)
+          Path("wm01-runtime-private/nodraw-safe.json").write_text(json.dumps(out,sort_keys=True)+"\n")
+          print("WM01_NODRAW_VERIFIER "+json.dumps(out,sort_keys=True))
+          sys.exit(0 if out["clean_exit"] else 2)
+          PY
+      - name: Publish safe aggregate only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-android-lifecycle-nodraw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            wm01-runtime-private/build-diagnostic-safe.json
+            wm01-runtime-private/nodraw-safe.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Remove all private staging
+        if: always()
+        run: |
+          sudo rm -rf wm01-layer-reference wm01-runtime-private wm01-runtime-project "$RUNNER_TEMP/wm01-runtime-docker" "$RUNNER_TEMP/wm01-runtime-base-pull.log" "$RUNNER_TEMP/wm01-runtime-docker-build.log"
+          docker image rm raft-wm01-android-runtime:local >/dev/null 2>&1 || true
