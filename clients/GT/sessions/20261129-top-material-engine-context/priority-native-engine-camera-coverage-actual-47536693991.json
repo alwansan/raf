@@ -1,0 +1,64 @@
+{
+  "status": "OBSERVED_NATIVE_CAMERA_COVERAGE_PARTITION",
+  "actual_run": 47536693991,
+  "actual_job": 145725603062,
+  "actual_head": "d1d8523d165ea0cbb0ce9b4831617c74c927b0d5",
+  "job_conclusion": "success",
+  "host_controls_passed": 12,
+  "observed": {
+    "XAPK": false,
+    "actual_new_render": false,
+    "candidate_rows": 48,
+    "common_image_match_masks": 8,
+    "common_matching_paired": 4,
+    "common_matching_projected": 4,
+    "common_zero_coverage_masks": 8,
+    "counts": {
+      "exact_rgba_image_match": 24,
+      "other_nonzero_coverage": 0,
+      "same_coverage": 24,
+      "same_coverage_rgba_difference": 0,
+      "zero_coverage": 24,
+      "zero_coverage_paired": 12,
+      "zero_coverage_projected": 12
+    },
+    "device": false,
+    "exact_common_coverage_separator_bits": [
+      "instancing_on"
+    ],
+    "original_fragment_identity_proven": false,
+    "original_runtime_keyword_route_verified": false,
+    "prior_run": 47531915536,
+    "production": false,
+    "source_free": true,
+    "status": "OBSERVED_NATIVE_CAMERA_COVERAGE_PARTITION",
+    "witness_details": [
+      {
+        "engine_covered": 1099,
+        "matching_image_candidates": 8,
+        "same_coverage_rgba_difference": 0,
+        "witness": 0,
+        "zero_coverage_candidates": 8
+      },
+      {
+        "engine_covered": 523,
+        "matching_image_candidates": 8,
+        "same_coverage_rgba_difference": 0,
+        "witness": 1,
+        "zero_coverage_candidates": 8
+      },
+      {
+        "engine_covered": 282,
+        "matching_image_candidates": 8,
+        "same_coverage_rgba_difference": 0,
+        "witness": 2,
+        "zero_coverage_candidates": 8
+      }
+    ],
+    "witnesses": 3,
+    "zero_coverage_proves_fragment_mismatch": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
