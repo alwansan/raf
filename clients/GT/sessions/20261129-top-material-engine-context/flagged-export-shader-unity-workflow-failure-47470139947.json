@@ -1,0 +1,12 @@
+{
+  "status": "WORKFLOW_VALIDATION_FAILURE_BEFORE_RUNNER",
+  "actual_run": 47470139947,
+  "actual_head": "01d30baf1eff82fb1a68c0c1302897c16564c39c",
+  "actual_job_count": 0,
+  "workflow_source_inspected": true,
+  "identified_defect": "An authored workflow edit accidentally inserted the artifact/cleanup suffix inside a quoted grep line during text substitution, producing invalid YAML. Reconstructed the exact stage block, restored one publish and one cleanup at end; checked unique named steps and preserved all prior stages. No Unity or shader verdict from this run.",
+  "previous_success_run": 47469011017,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -375,31 +375,7 @@ jobs:
           printf '%s\n' '{"dependencies":{}}' > gt-original-array-unity-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-original-array-unity-project/ProjectSettings/ProjectVersion.txt
           cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset
-          test "$(grep -c '^  m_ActiveColorSpace: 1
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gt-flagged-actual-export-graph-safe
-          path: |
-            ${{ runner.temp }}/gt-flagged-export-plan-safe.json
-            ${{ runner.temp }}/gt-flagged-export-input-safe.json
-            ${{ runner.temp }}/gt-flagged-actual-export-graph-safe.json
-            ${{ runner.temp }}/gt-flagged-export-shader-unity-safe.json
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Delete all private source files and temporary translated programs
-        if: always()
-        run: |
-          set -euo pipefail
-          rm -rf -- ar-host zip2-original zip2-providers "$RUNNER_TEMP/gt-array-expanded-input-private" "$RUNNER_TEMP"/gt-array-expanded-input-private-*
-          sudo rm -rf -- gt-original-array-unity-project gt-mip-import-private
-          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
-          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-original-array-smolv"
-          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
-          test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private
-          rm -f -- "$RUNNER_TEMP/gt-array-expanded-input-private.log"
-          test ! -e zip2-original && test ! -e zip2-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
- gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)" = 1
+          test "$(grep -c '^  m_ActiveColorSpace: 1$' gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)" = 1
           rm -rf -- ar-host zip2-original zip2-providers "$RUNNER_TEMP/gt-array-expanded-input-private"
           test ! -e zip2-original && test ! -e zip2-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
       - name: Build pinned public SMOL-V decoder
@@ -535,6 +511,7 @@ jobs:
             ${{ runner.temp }}/gt-flagged-export-plan-safe.json
             ${{ runner.temp }}/gt-flagged-export-input-safe.json
             ${{ runner.temp }}/gt-flagged-actual-export-graph-safe.json
+            ${{ runner.temp }}/gt-flagged-export-shader-unity-safe.json
           if-no-files-found: warn
           retention-days: 14
       - name: Delete all private source files and temporary translated programs
@@ -542,5 +519,10 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf -- ar-host zip2-original zip2-providers "$RUNNER_TEMP/gt-array-expanded-input-private" "$RUNNER_TEMP"/gt-array-expanded-input-private-*
+          sudo rm -rf -- gt-original-array-unity-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-original-array-smolv"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
+          test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private
           rm -f -- "$RUNNER_TEMP/gt-array-expanded-input-private.log"
           test ! -e zip2-original && test ! -e zip2-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
