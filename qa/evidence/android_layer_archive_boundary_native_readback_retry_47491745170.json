@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_OBSERVER_ARCHIVE_TRANSPORT_FAILURE_AND_TEXTURE_RETRY_BOUNDARY",
+  "lab_base": "10f312aef14f7af354bd069e791a8943439e3e6f",
+  "wm": {
+    "run": 47491745170,
+    "job": 145585852684,
+    "head": "8b170f1b0a8080cf939f32e52c20ab457db4eda9",
+    "conclusion": "failure",
+    "controls": 3,
+    "artifact": {
+      "id": 15921246502,
+      "bytes": 842,
+      "digest": "sha256:54b54c44325985ed700dc9af05a3c8a880274c85e5dd859151d84c5d991f6cd4",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "source_free_vulkan_apk_built": true,
+    "layer_build_pass": true,
+    "observed_error": "tarfile.ReadError: truncated header",
+    "transport_phase": "pull_baseline",
+    "transport_exit": 1,
+    "aggregate_status": "INCONCLUSIVE",
+    "layer_on_not_reached": true,
+    "baseline_receipt_admission": false,
+    "teardown_assessed": false,
+    "limits": "Observed tar truncation, not evidence that ADB itself is the proven root cause. The job UI may mark continue-on-error transport success; actual shell exit and final verifier failure control admission. Do not infer fatal/no-fatal for this run. Previous baseline fatal remains distinct.",
+    "independent": {
+      "strict": {
+        "checks": {
+          "run": false,
+          "completed": false,
+          "guests": false,
+          "files": false,
+          "configuration": false,
+          "transport": false,
+          "frame_parity": false,
+          "draw_population": false,
+          "module_pair": false,
+          "scope": false
+        },
+        "pass": false,
+        "scope": "Authored observer calibration only; aggregate guest/frame/module and transport evidence. No original engine-route, game, or clean-shutdown proof."
+      },
+      "teardown_records_valid": false,
+      "teardown_consistent": false,
+      "teardown_fatal_observed": false,
+      "measurement_pass": false,
+      "full_admission": false,
+      "scope": "Separated authored observer measurement only. Fatal teardown blocks full admission; original engine routes and clean shutdown remain unproved."
+    },
+    "correction": {
+      "head": "600ba5a1580c784031a3573cc500dad504dbcd3d",
+      "run": 47493397427,
+      "job": 145590981185,
+      "status_at_check": "in_progress",
+      "mechanism": "Validate complete receipt JSON; bounded 3 attempts using non-PTY adb shell -T; remote/pipe exit, archive size 1024<=n<32MiB and 512 alignment, trailing 1024 zero bytes, bounded parser and exact receipt bytes; atomic rename only after validation; no admission of partial archive. Correction code inspected, not yet proven by actual run."
+    }
+  },
+  "gt": {
+    "run": 47492710300,
+    "job": 145588852890,
+    "head": "e29bccbd83a4fa9f5917442a63dfb9cee1d05e8b",
+    "status_at_check": "in_progress",
+    "current_step": "Genuine expanded original export with fresh same-instance traces",
+    "candidate_scope": {
+      "textures": 506,
+      "bytes": 697630600,
+      "mip_extents": 5468
+    },
+    "source_review": "Reassign exact source name after CreateAsset before SaveAssets when necessary, then read GUID path, identity, name, independent sampler and full payload separately after import. Strict admission remains their conjunction. Host checks independent subset counts and byte/mip bounds; all_candidate_payloads_exact separate from full identity/name/sampler gate. No actual result yet; exceptional 507th texture, usage equivalence and actual Android material links remain outside this gate.",
+    "actual_readback_verified": false
+  },
+  "lab_smoke": {
+    "run": 47492669990,
+    "head": "10f312aef14f7af354bd069e791a8943439e3e6f",
+    "conclusion": "success",
+    "scope": "automatic synthetic regression; not original game or native ARM64 proof"
+  },
+  "checks": {
+    "digest": true,
+    "controls": true,
+    "apk": true,
+    "layer": true,
+    "truncated": true,
+    "phase": true,
+    "no_observer": true,
+    "scope": true,
+    "independent_reject": true,
+    "correction": true,
+    "gt_scope": true
+  },
+  "verification": {
+    "passed": 11,
+    "total": 11,
+    "method": "Pinned actual job log, run/job/artifact API metadata, prior independent aggregate gate and corrective producer source review. ZIP unopened."
+  },
+  "scope": "Lab documentation/receipt only, no duplicate dispatch, new original assets, other branch edits, native ARM64, game or XAPK."
+}
