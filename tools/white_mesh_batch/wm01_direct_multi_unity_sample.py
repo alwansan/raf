@@ -54,7 +54,7 @@ def assemble(raw,programs):
     for p,b in zip(programs,parts[1:],strict=True):out+=p.encode()+b
     return out.replace(b"// AUTHORED DIAGNOSTIC PROGRAMS ONLY - never a recovered shader",b"// EXACT SOURCE PAIR SAMPLE ONLY - not a full original shader",1)
 
-def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
+def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run,*,route_rows=None,material_keywords=None):
     from scripts.t3_spirv_interface_name_drift import read_reflection
     history()
     from tools.white_mesh_batch.wm01_direct_multi_unity_diagnostics import history as diagnostic_history,prepare
@@ -76,6 +76,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     from tools.white_mesh_batch.wm01_direct_multi_unity_samplerless import image_accesses
     from tools.white_mesh_batch.wm01_direct_multi_unity_shared_sampler import history as shared_history,stage_controls
     shared_history()
+    from tools.white_mesh_batch.wm01_direct_multi_unity_material_routes import history as material_history,stage_routes
+    material_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
         and all(r["accepted"] for r in stage_results) and all(r["accepted"] for r in pair_results),"multi_unity_sample_stage")
@@ -109,7 +111,8 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run):
     lanes=prepare(parsed,programs,PRIVATE)
     calibration=stage_calibration(PRIVATE)
     shared=stage_controls(PRIVATE)
-    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,calibration=calibration,shared_sampler=shared)))
+    material_routes=stage_routes(parsed,tasks,route_rows,material_keywords,dirs,temp,PRIVATE,out)
+    (PRIVATE/"packet.json").write_bytes(layout.packed(dict(schema=2,run=run,candidate_sha=layout.digest(raw),expected=snapshot,modules=expected,lanes=lanes,calibration=calibration,shared_sampler=shared,material_routes=material_routes)))
     editor=PROJECT/"Assets/Editor";editor.mkdir(parents=True)
     (editor/"Wm01MultiSampleDiagnostics.cs").write_bytes(Path(__file__).with_name("Wm01MultiSampleDiagnostics.cs").read_bytes())
     (PROJECT/"Packages").mkdir();(PROJECT/"Packages/manifest.json").write_text('{"dependencies":{}}\n')
@@ -215,6 +218,8 @@ def verify(a,out):
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1
             rows.append(dict(module_measurement_failed=True))
     counts={k:sum(x.get(k) is True for x in rows) for k in ("vertex_inputs_exact","vertex_outputs_exact","fragment_inputs_exact","fragment_outputs_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact","interstage_compatible")}
+    from tools.white_mesh_batch.wm01_direct_multi_unity_material_routes import observe_routes as observe_material_routes
+    observe_material_routes(a,packet,receipt,q,calibration["dxc"],shared["dxc"],out)
     extended=[x.get("shared_sampler_census",{}) for x in rows]
     out.update(multi_unity_shared_sampler_measurement_complete=len(extended)==7 and all(x.get("measurement_complete") is True for x in extended),
         multi_unity_shared_sampler_comparisons=sum(len(x.get("comparisons",[])) for x in extended),

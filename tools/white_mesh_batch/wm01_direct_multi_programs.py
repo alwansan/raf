@@ -89,11 +89,14 @@ def probe_programs(root,paths,records,rows,materials,shader,out,*,parameter_prob
     def file(n):
         if n not in files:files[n]=UnityPy.load(str(paths[n])).file
         return files[n]
-    keys=[]
+    keys=[];material_keywords=[]
+    from tools.gt_top_original_renderer import probe as graph
     for k in refs[1:]:
         mat,why=closure.typed_key(file,paths,k,"Material")
         direct.need(why=="typed","multi_program_identity")
-        keys.append(resolve_pointer(k[0],[e.path for e in file(k[0]).externals],mat.read_typetree()["m_Shader"]))
+        material_tree=mat.read_typetree()
+        keys.append(resolve_pointer(k[0],[e.path for e in file(k[0]).externals],material_tree["m_Shader"]))
+        material_keywords.append(sorted(graph.keywords(material_tree)))
     direct.need(keys[0]==keys[1] and keys[0]!=shader and keys[0] is not None,"multi_program_identity")
     key=keys[0];obj,why=closure.typed_key(file,paths,key,"Shader")
     direct.need(why=="typed" and fingerprint(paths[key[0]])==tuple(records["Raft_Data/"+key[0]][1:]),"multi_program_identity")
@@ -134,4 +137,4 @@ def probe_programs(root,paths,records,rows,materials,shader,out,*,parameter_prob
     if parameter_probe:
         from tools.white_mesh_batch.wm01_direct_multi_parameters import observe_parameters
         dirs={ident:temp/("program-%03d"%i) for i,(ident,_) in enumerate(sorted(distinct.items()))}
-        observe_parameters(parsed,tables[0],route_rows,dirs,temp,out,route_layout=route_layout,pair_compose=pair_compose,pinned_varyings=pinned_varyings,unity_sample_run_id=unity_sample_run_id)
+        observe_parameters(parsed,tables[0],route_rows,dirs,temp,out,route_layout=route_layout,pair_compose=pair_compose,pinned_varyings=pinned_varyings,unity_sample_run_id=unity_sample_run_id,material_keywords=material_keywords)

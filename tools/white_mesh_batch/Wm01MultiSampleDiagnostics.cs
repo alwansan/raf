@@ -26,6 +26,7 @@ public static class Wm01MultiSampleDiagnostics {
         public Lane[] oneStageLanes=new Lane[0];
         public Lane[] calibrationLanes=new Lane[0];
         public Lane[] sharedSamplerLanes=new Lane[0];
+        public Lane[] materialRouteLanes=new Lane[0];
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("SampleDiagnosticGate");}
     static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return String.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
@@ -113,7 +114,14 @@ public static class Wm01MultiSampleDiagnostics {
                     var l=Compile(root,Path.Combine(priv,"shared-"+ordinal+".shader"),controlAsset,Path.Combine(output,"SharedSampler",ordinal.ToString()),"wm01-shared-"+ordinal,ordinal,priv);
                     shared.Add(l);Need(AssetDatabase.DeleteAsset(controlAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 }
-                r.sharedSamplerLanes=shared.ToArray();r.phase="complete";rc=0;
+                r.sharedSamplerLanes=shared.ToArray();
+                var routes=new List<Lane>();
+                for(int ordinal=15;ordinal<=24;ordinal++){
+                    string routeAsset="Assets/Wm01MaterialRoute"+ordinal+".shader";
+                    var l=Compile(root,Path.Combine(priv,"material-route-"+ordinal+".shader"),routeAsset,Path.Combine(output,"MaterialRoute",ordinal.ToString()),"wm01-material-route-"+ordinal,ordinal,priv);
+                    routes.Add(l);Need(AssetDatabase.DeleteAsset(routeAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                }
+                r.materialRouteLanes=routes.ToArray();r.phase="complete";rc=0;
             }
             else {
                 Need(r.imported&&r.propertyCount==27&&r.shaderError&&r.errors>0);

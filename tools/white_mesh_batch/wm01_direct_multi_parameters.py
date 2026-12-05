@@ -90,7 +90,7 @@ def tally(rows,fields):
         if not x["accepted"]:fail[x["failure_phase"]+":"+x["failure_reason"]]+=1
     return dict(counts=dict(c),failures=dict(sorted(fail.items())))
 
-def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=False,pair_compose=False,pinned_varyings=False,unity_sample_run_id=None):
+def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=False,pair_compose=False,pinned_varyings=False,unity_sample_run_id=None,material_keywords=None):
     from scripts.a12_shader_parameter_decode import parse_parameter_blob
     import shutil
     direct.need(shutil.disk_usage(root).free>=4*1024**3,"multi_parameter_bound_extent")
@@ -146,7 +146,7 @@ def observe_parameters(parsed,table,route_rows,dirs,root,out,*,route_layout=Fals
         observe_routes(parsed,route_rows,results,lookup,temp,out)
     if unity_sample_run_id:
         from tools.white_mesh_batch.wm01_direct_multi_unity_sample import stage
-        stage(parsed,pair_tasks,results,pairs,dirs,temp,out,unity_sample_run_id)
+        stage(parsed,pair_tasks,results,pairs,dirs,temp,out,unity_sample_run_id,route_rows=route_rows,material_keywords=material_keywords)
     if pair_compose:
         from tools.white_mesh_batch.wm01_direct_multi_pair_compose import observe
         observe(parsed,route_rows,pair_tasks,results,pairs,dirs,temp,out,pinned_varyings=pinned_varyings)
