@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",
+  "prior_actual_runs": [
+    47514825768,
+    47512191867,
+    47484228372,
+    47482434937,
+    47506514615
+  ],
+  "active_original_compiler_run": 47514825783,
+  "source_scope": {
+    "priority_materials": 3,
+    "renderer_slots": 5883
+  },
+  "observed_camera_mask_overlap": {
+    "exact_paired": [
+      3,
+      7,
+      19
+    ],
+    "projected_candidate": [
+      11
+    ]
+  },
+  "method": "Fresh same-instance source/native typed Renderer/Filter/Mesh/Material/Shader join by source owner and ordinal. Partition disabled, ambiguous, nonmatching and nontriangle geometry. Select at most one deterministic triangle-submesh witness per original material, authenticate selected stream bytes and fresh exact native geometry incl. vertex/index bytes, channel descriptors, submesh ranges, compressed attributes and bind pose. No original identities published; no actual Unity draw, original transform or runtime route proof. Does not rerun the active editor compiler.",
+  "planned_controls": 3,
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
