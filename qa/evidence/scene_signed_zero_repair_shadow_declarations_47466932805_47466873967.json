@@ -1,0 +1,592 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SIGNED_ZERO_TRS_AND_SHADOW_DECLARATION_AUDIT",
+  "gt": {
+    "run": 47466932805,
+    "job": 145505935956,
+    "head": "59d2138fb7f6fcfef114892f6b4f3b90860ccfb3",
+    "artifact": {
+      "id": 15909704918,
+      "bytes": 2746,
+      "digest": "sha256:6cca6f0e0d9d3a9e383b54267e93be1570ec906f1d83ca798646a5c34a7ae025",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 117,
+    "baseline_counts": {
+      "exact_relative_chain": 71,
+      "export_serialized_active_renderers": 138,
+      "node_field_drift": 559,
+      "source_serialized_active_renderers": 138
+    },
+    "baseline_nodes": {
+      "active_exact": 1280,
+      "layer_exact": 1280,
+      "position_drift": 181,
+      "position_exact": 1099,
+      "rotation_drift": 376,
+      "rotation_exact": 904,
+      "scale_exact": 1280
+    },
+    "drift": {
+      "nonroot_trs_drift": 398,
+      "position_signed_zero_only": 181,
+      "root_trs_drift": 4,
+      "rotation_signed_zero_only": 376
+    },
+    "repairs": {
+      "private_scene_files_repaired": 51,
+      "private_transform_documents_repaired": 402
+    },
+    "post": {
+      "actual_export_file_kinds": {
+        ".prefab": 119,
+        ".unity": 3
+      },
+      "actual_export_scene_context_observed": true,
+      "actual_scene_files": 122,
+      "all_selected_relative_scene_chains_exact": true,
+      "direct_ancestor_trace_verified": false,
+      "mapped_relative_hierarchy_nodes": 1280,
+      "original_scene_hierarchy_verified": false,
+      "scene_context_counts": {
+        "exact_relative_chain": 630,
+        "export_serialized_active_renderers": 138,
+        "source_serialized_active_renderers": 138
+      },
+      "scene_node_field_counts": {
+        "active_exact": 1280,
+        "layer_exact": 1280,
+        "position_exact": 1280,
+        "rotation_exact": 1280,
+        "scale_exact": 1280
+      },
+      "scene_trs_drift_classification": {},
+      "source_unique_hierarchy_nodes": 1280
+    },
+    "intersection_drift_nodes": 155,
+    "scope": "All selected TRS numerical differences are signed-zero only, not displacement or changed orientation. 402 unique repaired documents,181 position/376 rotation rows overlap155;51 private generated files. All630 selected relative chains exact after reread; graph and original source rehash unchanged. No direct ancestor trace, full hierarchy, world runtime or GPU proof."
+  },
+  "wm": {
+    "run": 47466873967,
+    "job": 145505746562,
+    "head": "8948ad448fc2b7a488c7bda9216f97850c8c8b9a",
+    "artifact": {
+      "id": 15910051766,
+      "bytes": 3790,
+      "digest": "sha256:f00f612cdbef5a4901f94c5b79e0714fbbac6d43e80e3d29229c986a8ac03abb",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 5,
+    "observation": {
+      "XAPK": false,
+      "authored_shader_bodies": true,
+      "engine_routes_verified": false,
+      "exact_declaration_lanes": 2,
+      "failure_reason": "multi_keyword_domain_contract",
+      "failure_type": "ValueError",
+      "game_runtime": false,
+      "measurement_complete": true,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_shader_programs_installed": false,
+      "phase": "verify",
+      "physical_phone": false,
+      "rows": [
+        {
+          "bundle_built": true,
+          "compiler_errors": 0,
+          "exact_declaration_metadata": false,
+          "fragment": {
+            "active_non_source_names": 0,
+            "combined_table": true,
+            "declared_flags_checked": 7,
+            "exact_matches": 16,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 16,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "ordinal": 0,
+          "phase": "complete",
+          "registered": 0,
+          "registration_rejected": 32,
+          "requested": 32,
+          "shadow": false,
+          "source_pass": 2,
+          "vertex": {
+            "active_non_source_names": 0,
+            "combined_table": false,
+            "declared_flags_checked": 7,
+            "exact_matches": 16,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 16,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_errors": 0,
+          "exact_declaration_metadata": false,
+          "fragment": {
+            "active_non_source_names": 0,
+            "combined_table": true,
+            "declared_flags_checked": 7,
+            "exact_matches": 16,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 16,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "ordinal": 1,
+          "phase": "complete",
+          "registered": 0,
+          "registration_rejected": 32,
+          "requested": 32,
+          "shadow": true,
+          "source_pass": 2,
+          "vertex": {
+            "active_non_source_names": 0,
+            "combined_table": false,
+            "declared_flags_checked": 7,
+            "exact_matches": 16,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 16,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_errors": 0,
+          "exact_declaration_metadata": true,
+          "fragment": {
+            "active_non_source_names": 0,
+            "combined_table": true,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "ordinal": 2,
+          "phase": "complete",
+          "registered": 0,
+          "registration_rejected": 16,
+          "requested": 16,
+          "shadow": false,
+          "source_pass": 6,
+          "vertex": {
+            "active_non_source_names": 0,
+            "combined_table": false,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_errors": 0,
+          "exact_declaration_metadata": true,
+          "fragment": {
+            "active_non_source_names": 0,
+            "combined_table": true,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "ordinal": 3,
+          "phase": "complete",
+          "registered": 0,
+          "registration_rejected": 16,
+          "requested": 16,
+          "shadow": true,
+          "source_pass": 6,
+          "vertex": {
+            "active_non_source_names": 0,
+            "combined_table": false,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "invalid_rows": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        }
+      ],
+      "status": "INCONCLUSIVE"
+    },
+    "pass_local_projections": [
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 8,
+            "paired": 8
+          },
+          "pass_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 8,
+            "paired": 8
+          },
+          "pass_saved_union": {
+            "orphan_fs": 16,
+            "orphan_vs": 24,
+            "paired": 24
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 2
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 8,
+            "paired": 8
+          },
+          "pass_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 8,
+            "paired": 8
+          },
+          "pass_saved_union": {
+            "orphan_fs": 8,
+            "orphan_vs": 16,
+            "paired": 16
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 1
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 13
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 13
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 39
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 2
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 13
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 13
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 26
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 1
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 4
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 4
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 16
+          },
+          "saved_absent_paired": 1,
+          "saved_absent_pass": 1,
+          "saved_active_pass": 1
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 4
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 4
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 16
+          },
+          "saved_absent_paired": 1,
+          "saved_absent_pass": 1,
+          "saved_active_pass": 0
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "pass_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "pass_saved_union": {
+            "orphan_fs": 16,
+            "orphan_vs": 0,
+            "paired": 24
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 2
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "pass_flag1": {
+            "orphan_fs": 8,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "pass_saved_union": {
+            "orphan_fs": 8,
+            "orphan_vs": 0,
+            "paired": 16
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 1
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 4,
+            "orphan_vs": 4,
+            "paired": 4
+          },
+          "pass_flag1": {
+            "orphan_fs": 4,
+            "orphan_vs": 4,
+            "paired": 4
+          },
+          "pass_saved_union": {
+            "orphan_fs": 8,
+            "orphan_vs": 12,
+            "paired": 12
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 2
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 4,
+            "orphan_vs": 4,
+            "paired": 4
+          },
+          "pass_flag1": {
+            "orphan_fs": 4,
+            "orphan_vs": 4,
+            "paired": 4
+          },
+          "pass_saved_union": {
+            "orphan_fs": 4,
+            "orphan_vs": 8,
+            "paired": 8
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 1
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 10
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 10
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 30
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 2
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 10
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 10
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 20
+          },
+          "saved_absent_paired": 0,
+          "saved_absent_pass": 0,
+          "saved_active_pass": 1
+        }
+      ],
+      [
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 2
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 2
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "saved_absent_paired": 1,
+          "saved_absent_pass": 1,
+          "saved_active_pass": 1
+        },
+        {
+          "paired_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 2
+          },
+          "pass_flag1": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 2
+          },
+          "pass_saved_union": {
+            "orphan_fs": 0,
+            "orphan_vs": 0,
+            "paired": 8
+          },
+          "saved_absent_paired": 1,
+          "saved_absent_pass": 1,
+          "saved_active_pass": 0
+        }
+      ]
+    ],
+    "scope": "Four authored-body Android-target bundle lanes,0 compiler errors,0/96 SVC registrations; registration rejection combines constructor ArgumentException and Add/Contains false, exact cause not classified. Pass2 expected32/observed16 in both Normal/Shadow lanes; pass6 exact16/16 both, flags match. Fragment result reuses combined vertex table, not independent fragment programs. Pass-local raw flag1 projection gives4 and2 candidates per material for ShadowCaster passes2 and6 respectively; saved-union gives16/16 and8/8, not proven actual engine route or valid keyword partitions. 47467816726 follow-up active at check; no redundant dispatch."
+  },
+  "independent_models": {
+    "signed_zero_vector_pairs": 320,
+    "matched_zero": 320,
+    "keyword_set_pairs": 65280,
+    "matched_sets": 65280,
+    "scope": "Synthetic model only; not independent original source acquisition, Unity execution or GPU."
+  },
+  "prior_evidence_blob": "cbcda7acd6cabb9f9aef8cc40b66183841e7da0c",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_status": true,
+    "gt_prior": true,
+    "gt_signed_zero": true,
+    "gt_unique_repair": true,
+    "gt_files": true,
+    "gt_post": true,
+    "gt_fields": true,
+    "gt_graph": true,
+    "gt_scope": true,
+    "wm_stage": true,
+    "wm_source": true,
+    "wm_projection": true,
+    "wm_build": true,
+    "wm_rejected": true,
+    "wm_table": true,
+    "wm_combined": true,
+    "wm_exact_lanes": true,
+    "wm_scope": true,
+    "zero_model": true,
+    "set_model": true
+  },
+  "checks_total": 24,
+  "checks_passed": 24,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
