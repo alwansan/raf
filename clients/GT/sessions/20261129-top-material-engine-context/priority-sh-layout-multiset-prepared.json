@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_SH_DESCRIPTOR_INDEPENDENT_FULL_LAYOUT_MULTISET",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47579239429,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-descriptor-collision-actual-47579239429.json",
+  "adapter": "tools/gt_full_b46_native_arrays/priority_sh_layout_multiset.py",
+  "workflow": ".github/workflows/raft-gt-priority-sh-layout-multiset.yml",
+  "planned_fixture_controls": 13,
+  "planned_real_compiler_controls": 3,
+  "planned_stage_pairs": 8,
+  "scope": "Count-only comparison of complete supported Uniform layouts by fingerprints after temporary text-only unique binding keys. Exact line reverse check; strict parser unchanged and real colliding modules remain rejected. Preserve all roots, instructions and non-binding annotations. Unique vs ambiguous/unmatched multiset partitions, named SH member candidates only. Source-free and real-compiler authored controls precede acquisition; fresh paired actual replay required.",
+  "actual_observed": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_g4_run": 47580993901,
+  "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-layout-multiset-prepared.json",
+  "next": "Observe calibration then actual eight paired stage results. Do not treat diagnostic key or candidate as runtime descriptor identity; use actual candidate counts to choose direct member-load provenance or separate layout mismatch diagnosis."
+}
