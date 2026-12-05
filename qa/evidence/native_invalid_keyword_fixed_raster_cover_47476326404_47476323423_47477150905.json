@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_NATIVE_INVALID_KEYWORD_FIXED_RASTER_AND_COVER_AUDIT",
+  "lab_base": "c65c6c3c9b96051229e234b53204983842dd2518",
+  "gt_before": {
+    "run": 47475400839,
+    "job": 145533533351,
+    "head": "ef560531faa51cf51fc76867a23c1953d60df232",
+    "artifact": {
+      "id": 15913903218,
+      "bytes": 5084,
+      "digest": "sha256:f9bf636ab1b291ea178f09416bd1a023602cda20997a7af5fe27e26965d21464",
+      "log_digest_match": true,
+      "zip_inspected": false
+    },
+    "saved_materials": 16,
+    "color_rows_exact": 116,
+    "float_rows_exact": 736,
+    "texenv_rows_exact": 96,
+    "nonnull_exact": 64,
+    "null_exact": 32,
+    "source_invalid": 16,
+    "observed_invalid": 27,
+    "invalid_exact_materials": 5,
+    "net_invalid_difference": 11,
+    "invalid_extra_field_not_reported": true,
+    "full_post_import_gate": false
+  },
+  "gt_after": {
+    "run": 47476326404,
+    "job": 145536535792,
+    "head": "e53b84dcaf30c4283f10bffeb66d5645af8cacad",
+    "artifact": {
+      "id": 15914455851,
+      "bytes": 5302,
+      "digest": "sha256:a6c255d11ba3e96d9fa09a8c43d3fb2d7b81ff257c965f42e73183a74af4f7be",
+      "log_digest_match": true,
+      "zip_inspected": false
+    },
+    "before_invalid_exact_materials": 5,
+    "before_invalid_extra": 11,
+    "before_invalid_missing": 0,
+    "before_extra_enabled": 0,
+    "before_extra_declared": 0,
+    "repair_eligible": 11,
+    "repair_writes": 11,
+    "after_invalid_exact_materials": 16,
+    "after_invalid_extra": 0,
+    "after_invalid_missing": 0,
+    "after_valid_exact_materials": 16,
+    "after_enabled_exact_materials": 16,
+    "after_saved_invalid": 16,
+    "after_saved_valid": 0,
+    "identity_meta_shader_exact_each": 16,
+    "nonnull_exact": 64,
+    "null_exact": 32,
+    "uv_exact": 96,
+    "color_rows_exact": 116,
+    "float_rows_exact": 736,
+    "texenv_rows_exact": 96,
+    "texture_assets": 49,
+    "mip_extents": 566,
+    "bytes": 128102208,
+    "private_invalid_keyword_repair_exact": true,
+    "full_post_import_saved_numeric_and_keyword_gate_verified": true,
+    "baseline_only_gate": false,
+    "prior_baseline_replayed": false,
+    "source_packet_unchanged": true,
+    "original_engine_route_verified": false,
+    "device": false,
+    "production": false
+  },
+  "wm_raster": {
+    "run": 47476323423,
+    "job": 145536525538,
+    "head": "53dcb3bd0d82fb5c0da94029c6b07657d839ee07",
+    "artifact": {
+      "id": 15914720718,
+      "bytes": 6354,
+      "digest": "sha256:dee3b649d8e82921504c9dfea7e5e829542a370b81c813c84507b924c7d097ee",
+      "log_digest_match": true,
+      "zip_inspected": false
+    },
+    "android_api": 30,
+    "backend": "lavapipe",
+    "bundle_bytes": 5401796,
+    "exact_local_addresses": 20,
+    "offline_exact_selected_forward_routes": 3,
+    "exact_io_and_named_graph_rows": 3,
+    "strict_fragment_direct_resource_name_type_exact_rows": 0,
+    "vertices": 26310,
+    "triangles_by_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "triangles": 35582,
+    "raw_channel_rows_exact": false,
+    "material_rows": 3,
+    "nonnull_edges": 10,
+    "null_edges": 17,
+    "uv_rows": 27,
+    "textures": 10,
+    "mips": 113,
+    "texture_bytes": 16777416,
+    "captures_compared": 32,
+    "views": [
+      {
+        "scope": "slot0",
+        "contribution": [
+          230,
+          233
+        ],
+        "chromatic": [
+          230,
+          233
+        ],
+        "near_white": [
+          0,
+          0
+        ],
+        "exact_white": [
+          0,
+          0
+        ]
+      },
+      {
+        "scope": "slot1",
+        "contribution": [
+          49,
+          39
+        ],
+        "chromatic": [
+          16,
+          12
+        ],
+        "near_white": [
+          2,
+          2
+        ],
+        "exact_white": [
+          1,
+          2
+        ]
+      },
+      {
+        "scope": "slot2",
+        "contribution": [
+          24,
+          22
+        ],
+        "chromatic": [
+          24,
+          22
+        ],
+        "near_white": [
+          0,
+          0
+        ],
+        "exact_white": [
+          0,
+          0
+        ]
+      },
+      {
+        "scope": "full",
+        "contribution": [
+          268,
+          264
+        ],
+        "chromatic": [
+          240,
+          239
+        ],
+        "near_white": [
+          2,
+          2
+        ],
+        "exact_white": [
+          1,
+          2
+        ]
+      }
+    ],
+    "all_eight_views_visible_and_chromatic": true,
+    "all_eight_empty_rollback_and_repeat_exact": true,
+    "magenta_like_pixels": 0,
+    "receipt_commitment_exact": true,
+    "measurement_only": true,
+    "diagnostic_fixed_routes": true,
+    "original_engine_route_verified": false,
+    "original_renderer_draw_verified": false,
+    "original_scene_identity_verified": false,
+    "white_mesh_repair_verified": false
+  },
+  "wm_cover": {
+    "run": 47477150905,
+    "job": 145539225012,
+    "head": "1951159425713349e1d28ecc9a29c76fefb7e512",
+    "artifact": {
+      "id": 15914254590,
+      "bytes": 3318,
+      "digest": "sha256:d9c2c35b29434fed179c6ea5f0ead4787800f5a0d5f444384178ad74485b1e38",
+      "log_digest_match": true,
+      "zip_inspected": false
+    },
+    "paired": [
+      80,
+      156,
+      32,
+      80,
+      40,
+      120,
+      16
+    ],
+    "minimum_superset": [
+      128,
+      640,
+      32,
+      128,
+      64,
+      320,
+      16
+    ],
+    "extra": [
+      48,
+      484,
+      0,
+      48,
+      24,
+      200,
+      0
+    ],
+    "extra_vertex_only": [
+      16,
+      0,
+      0,
+      16,
+      8,
+      0,
+      0
+    ],
+    "extra_neither_stage": [
+      32,
+      484,
+      0,
+      32,
+      16,
+      200,
+      0
+    ],
+    "paired_total": 524,
+    "superset_total": 1328,
+    "extra_total": 804,
+    "missing_paired": 0,
+    "exact_without_strip_shadow_passes": 2,
+    "source_only": true,
+    "unity_admitted": false,
+    "compiler_strip_verified": false,
+    "orphans_paired": false
+  },
+  "verification": {
+    "method": "Cross-check four run/job/step conclusions, exact head SHAs and upload digest against API; arithmetic/identity and scope checks on published count-only logs. No independent execution of the producer or ZIP inspection.",
+    "checks_passed": 27,
+    "checks_total": 27,
+    "corrected_prior_check": "GT prior log lacks invalid_extra field; verify source_invalid=16, actual_invalid=27, invalid_exact_materials=5 and net difference=11; follow-up explicitly reports 11 extra and zero missing.",
+    "failed_original_check": "Expected prior field was absent, not a contradicted result. Corrected condition uses reported values and labels net difference, not asserted count.",
+    "scope": "Lab branch only, no new lab emulator execution, no physical phone, no full game or XAPK. GT genuine mesh admission 47477204221 was in progress at check; not duplicated."
+  },
+  "next": "Audit completion of GT genuine mesh admission and verify actual engine-selected full shader passes before any game/repair claim."
+}
