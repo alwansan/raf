@@ -106,8 +106,22 @@ def observe_routes(a,packet,receipt,stage,calibration,shared,out):
     history()
     direct.need(stage.get("multi_unity_material_route_staged") is True and stage["multi_unity_material_route_candidates"]==stage["multi_unity_material_route_offline_exact_pairs"]==10
         and stage["multi_unity_material_route_saved_projection_counts"]==COUNTS and len(packet["material_routes"])==len(receipt["materialRouteLanes"])==10,"multi_unity_material_route_schema")
+    rows=observe_rows(a,packet,receipt,calibration,shared,LANES)
+    out.update(multi_unity_material_route_measurement_complete=len(rows)==10 and all(r["measurement_complete"] for r in rows),
+        multi_unity_material_route_rows=rows,multi_unity_material_route_bundles_built=sum(r["bundle_built"] is True for r in rows),
+        multi_unity_material_route_compiler_failures=sum(r.get("compiler_failure_observed") is True for r in rows),
+        multi_unity_material_route_interstage_compatible=sum(r.get("interstage_compatible") is True for r in rows),
+        multi_unity_material_route_metadata_exact=sum(bool(r.get("shared_sampler_census",{}).get("comparisons")) and all(x["extended_metadata_map_exact"] and x["original_named_edges_exact"] for x in r["shared_sampler_census"]["comparisons"]) for r in rows),
+        multi_unity_material_route_engine_selected=False,multi_unity_material_route_production_authorized=False,multi_unity_material_route_runtime_verified=False)
+
+def observe_rows(a,packet,receipt,calibration,shared,lanes):
+    import UnityPy
+    from scripts.w1_recover_graphics_programs import decoded_platforms,records
+    from tools.white_mesh_batch import wm01_direct_multi_unity_sample as sample
+    from tools.white_mesh_batch.wm01_direct_multi_unity_diagnostics import errors
+    from tools.white_mesh_batch.wm01_direct_multi_unity_detail import compiler_details
     rows=[]
-    for (ordinal,pi,mi),p,l in zip(LANES,packet["material_routes"],receipt["materialRouteLanes"],strict=True):
+    for (ordinal,pi,mi),p,l in zip(lanes,packet["material_routes"],receipt["materialRouteLanes"],strict=True):
         row=dict(ordinal=ordinal,pass_ordinal=pi,material_slot=mi+1,bundle_built=l["bundleBuilt"],measurement_complete=False)
         try:
             raw=layout.read(sample.PRIVATE/f"material-route-{ordinal}.shader",32*1024**2)
@@ -135,9 +149,4 @@ def observe_routes(a,packet,receipt,stage,calibration,shared,out):
             row["measurement_complete"]=True
         except Exception as e:row["failure_type"]=type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"
         rows.append(row)
-    out.update(multi_unity_material_route_measurement_complete=len(rows)==10 and all(r["measurement_complete"] for r in rows),
-        multi_unity_material_route_rows=rows,multi_unity_material_route_bundles_built=sum(r["bundle_built"] is True for r in rows),
-        multi_unity_material_route_compiler_failures=sum(r.get("compiler_failure_observed") is True for r in rows),
-        multi_unity_material_route_interstage_compatible=sum(r.get("interstage_compatible") is True for r in rows),
-        multi_unity_material_route_metadata_exact=sum(bool(r.get("shared_sampler_census",{}).get("comparisons")) and all(x["extended_metadata_map_exact"] and x["original_named_edges_exact"] for x in r["shared_sampler_census"]["comparisons"]) for r in rows),
-        multi_unity_material_route_engine_selected=False,multi_unity_material_route_production_authorized=False,multi_unity_material_route_runtime_verified=False)
+    return rows

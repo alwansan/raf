@@ -27,6 +27,7 @@ public static class Wm01MultiSampleDiagnostics {
         public Lane[] calibrationLanes=new Lane[0];
         public Lane[] sharedSamplerLanes=new Lane[0];
         public Lane[] materialRouteLanes=new Lane[0];
+        public int materialBatchGroups,materialBatchFallbackGroups;
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("SampleDiagnosticGate");}
     static string Sha(string path){using(var h=SHA256.Create())using(var f=File.OpenRead(path))return String.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
@@ -86,6 +87,61 @@ public static class Wm01MultiSampleDiagnostics {
         WritePrivateMessages(shader,l,priv);
         return l;
     }
+    static string RouteAsset(int ordinal){return "Assets/Wm01MaterialRoute"+ordinal+".shader";}
+    static string RouteBundle(int ordinal){return "wm01-material-route-"+ordinal;}
+    static string RouteDir(string output,int ordinal){return Path.Combine(output,"MaterialRoute",ordinal.ToString());}
+    static void RemoveRouteAsset(string root,int ordinal){
+        string asset=RouteAsset(ordinal),absolute=Path.Combine(root,asset);
+        if(AssetDatabase.LoadAssetAtPath<Shader>(asset)!=null)Need(AssetDatabase.DeleteAsset(asset));
+        else {if(File.Exists(absolute))File.Delete(absolute);if(File.Exists(absolute+".meta"))File.Delete(absolute+".meta");}
+    }
+    static Lane[] CompileRouteBatch(string root,string priv,string output,int first,int count,out bool fallback){
+        Need(count>0&&count<=12&&first>=15&&first+count<=230);
+        var lanes=new List<Lane>();var shaders=new List<Shader>();var builds=new List<AssetBundleBuild>();
+        string dir=Path.Combine(output,"MaterialBatch",first.ToString());
+        bool success=false;
+        try{
+            for(int i=first;i<first+count;i++){
+                string source=Path.Combine(priv,"material-route-"+i+".shader"),asset=RouteAsset(i),absolute=Path.Combine(root,asset);
+                var l=new Lane{ordinal=i,sourceSha=Sha(source)};lanes.Add(l);
+                Need(!File.Exists(absolute));File.Copy(source,absolute);l.assetSha=Sha(absolute);Need(l.assetSha==l.sourceSha);
+            }
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            foreach(var l in lanes){
+                string asset=RouteAsset(l.ordinal);
+                var shader=AssetDatabase.LoadAssetAtPath<Shader>(asset);shaders.Add(shader);l.imported=shader!=null;Need(l.imported);
+                l.propertyCount=shader.GetPropertyCount();Diagnose(shader,l);Need(l.propertyCount==27&&!l.shaderError);
+                builds.Add(new AssetBundleBuild{assetBundleName=RouteBundle(l.ordinal),assetNames=new[]{asset},addressableNames=new[]{"layout-probe"}});
+            }
+            Directory.CreateDirectory(dir);
+            var manifest=BuildPipeline.BuildAssetBundles(dir,builds.ToArray(),BuildAssetBundleOptions.ForceRebuildAssetBundle|BuildAssetBundleOptions.StrictMode,BuildTarget.Android);
+            Need(manifest!=null);
+            for(int j=0;j<lanes.Count;j++){
+                var l=lanes[j];var shader=shaders[j];string absolute=Path.Combine(root,RouteAsset(l.ordinal));
+                Diagnose(shader,l);Need(!l.shaderError&&Sha(absolute)==l.sourceSha);
+                var name=RouteBundle(l.ordinal);string dest=RouteDir(output,l.ordinal);
+                Directory.CreateDirectory(dest);File.Copy(Path.Combine(dir,name),Path.Combine(dest,name));
+                l.bundleSha=Sha(Path.Combine(dest,name));l.bundleBuilt=true;WritePrivateMessages(shader,l,priv);
+            }
+            success=true;
+        }catch(Exception){}
+        finally{
+            for(int i=first;i<first+count;i++)RemoveRouteAsset(root,i);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            if(Directory.Exists(dir))Directory.Delete(dir,true);
+        }
+        fallback=!success;
+        if(success)return lanes.ToArray();
+        // Retry only the affected bounded group individually. No result from
+        // a failed batch is treated as a successful lane.
+        lanes.Clear();
+        for(int i=first;i<first+count;i++){
+            string dest=RouteDir(output,i);if(Directory.Exists(dest))Directory.Delete(dest,true);
+            var l=Compile(root,Path.Combine(priv,"material-route-"+i+".shader"),RouteAsset(i),dest,RouteBundle(i),i,priv);
+            lanes.Add(l);RemoveRouteAsset(root,i);AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        }
+        return lanes.ToArray();
+    }
     public static void Build(){
         var r=new Receipt();int rc=2;
         var root=Directory.GetParent(Application.dataPath).FullName;
@@ -116,11 +172,11 @@ public static class Wm01MultiSampleDiagnostics {
                 }
                 r.sharedSamplerLanes=shared.ToArray();
                 var routes=new List<Lane>();
-                for(int ordinal=15;ordinal<=24;ordinal++){
-                    string routeAsset="Assets/Wm01MaterialRoute"+ordinal+".shader";
-                    var l=Compile(root,Path.Combine(priv,"material-route-"+ordinal+".shader"),routeAsset,Path.Combine(output,"MaterialRoute",ordinal.ToString()),"wm01-material-route-"+ordinal,ordinal,priv);
-                    routes.Add(l);Need(AssetDatabase.DeleteAsset(routeAsset));AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                for(int first=15;first<230;first+=12){
+                    bool fallback;routes.AddRange(CompileRouteBatch(root,priv,output,first,Math.Min(12,230-first),out fallback));
+                    r.materialBatchGroups++;if(fallback)r.materialBatchFallbackGroups++;
                 }
+                Need(routes.Count==215&&r.materialBatchGroups==18);
                 r.materialRouteLanes=routes.ToArray();r.phase="complete";rc=0;
             }
             else {

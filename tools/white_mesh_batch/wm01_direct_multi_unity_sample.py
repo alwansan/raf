@@ -76,7 +76,7 @@ def stage(parsed,tasks,stage_results,pair_results,dirs,temp,out,run,*,route_rows
     from tools.white_mesh_batch.wm01_direct_multi_unity_samplerless import image_accesses
     from tools.white_mesh_batch.wm01_direct_multi_unity_shared_sampler import history as shared_history,stage_controls
     shared_history()
-    from tools.white_mesh_batch.wm01_direct_multi_unity_material_routes import history as material_history,stage_routes
+    from tools.white_mesh_batch.wm01_direct_multi_unity_material_population import history as material_history,stage_routes
     material_history()
     direct.need(re.fullmatch(r"[0-9]+-[0-9]+",run) is not None and not PRIVATE.exists() and not PROJECT.exists()
         and out["multi_parameter_bindings_all_exact"] is True and len(stage_results)==1435 and len(pair_results)==524
@@ -163,10 +163,10 @@ def verify(a,out):
     from scripts.w1_recover_graphics_programs import decoded_platforms,records
     history();q=json.loads(layout.read(a.stage_receipt,1024**2))
     direct.need(q["status"]==STAGED and q["phase"]=="complete" and q["source_owners_rehashed"] is True and q["multi_program_shader_owner_rehashed"] is True and q["multi_unity_sample_run_id"]==a.run_id and q["multi_unity_sample_stage_ready"] is True and q["multi_unity_sample_original_pairs"]==q["multi_unity_sample_offline_exact_pairs"]==7,"multi_unity_sample_stage")
-    raw=layout.read(PRIVATE/"candidate.shader",32*1024**2);packet_bytes=layout.read(PRIVATE/"packet.json",16*1024**2);packet=json.loads(packet_bytes)
+    raw=layout.read(PRIVATE/"candidate.shader",32*1024**2);packet_bytes=layout.read(PRIVATE/"packet.json",64*1024**2);packet=json.loads(packet_bytes)
     direct.need(packet["schema"]==2 and packet["run"]==a.run_id and packet["candidate_sha"]==layout.digest(raw) and len(packet["modules"])==7 and (PRIVATE/"editor-output-private").read_text().strip()==a.run_id,"multi_unity_sample_stage")
     child=(PRIVATE/"editor-exit-code").read_text().strip()
-    receipt=json.loads(layout.read(PROJECT/"ProbeResults/build-safe.json",65536))
+    receipt=json.loads(layout.read(PROJECT/"ProbeResults/build-safe.json",4*1024**2))
     direct.need(receipt["runId"]==a.run_id and receipt["candidateSha"]==layout.digest(raw) and receipt["packetSha"]==layout.digest(packet_bytes),"multi_unity_sample_stage")
     out.update(editor_imported=receipt["imported"],editor_shader_has_error=receipt["shaderError"],editor_vulkan_only=receipt["vulkanOnly"],editor_property_count=receipt["propertyCount"],editor_exit_zero=child=="0",editor_phase=receipt["phase"] if receipt["phase"] in ("start","import","bundle","complete","isolation","isolation-complete") else "other")
     from tools.white_mesh_batch.wm01_direct_multi_unity_diagnostics import observe as observe_diagnostics
@@ -218,7 +218,7 @@ def verify(a,out):
             fail[type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","IndexError","OSError","TimeoutExpired"} else "other"]+=1
             rows.append(dict(module_measurement_failed=True))
     counts={k:sum(x.get(k) is True for x in rows) for k in ("vertex_inputs_exact","vertex_outputs_exact","fragment_inputs_exact","fragment_outputs_exact","vertex_resource_names_types_exact","fragment_resource_names_types_exact","interstage_compatible")}
-    from tools.white_mesh_batch.wm01_direct_multi_unity_material_routes import observe_routes as observe_material_routes
+    from tools.white_mesh_batch.wm01_direct_multi_unity_material_population import observe_routes as observe_material_routes
     observe_material_routes(a,packet,receipt,q,calibration["dxc"],shared["dxc"],out)
     extended=[x.get("shared_sampler_census",{}) for x in rows]
     out.update(multi_unity_shared_sampler_measurement_complete=len(extended)==7 and all(x.get("measurement_complete") is True for x in extended),
