@@ -1,0 +1,429 @@
+{
+  "status": "ACTUAL_AUTHENTICATED_SH_DESCRIPTOR_COLLISION_CENSUS",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47579239429,
+  "job": 145859629598,
+  "head": "272586d3a08e9a0b6ac304420a812decd81ff986",
+  "conclusion": "success",
+  "artifact": 15958565357,
+  "artifact_sha256": "32c84c01916de9a5827e75f4bd103481c65d05562ee199deea78d7760a352ed7",
+  "new_controls_passed": 10,
+  "observed_from": "completed aggregate log and artifact listing; archive not independently downloaded",
+  "observed": {
+    "XAPK": false,
+    "actual_runtime_descriptor_values_verified": false,
+    "actual_runtime_module_identity_verified": false,
+    "admitted_layout_stages": 0,
+    "collision_stage_pairs": 8,
+    "cpu_named_stage_pairs_pinned": 4,
+    "device": false,
+    "direct_original_sh_consumption_verified": false,
+    "full_layout_gate_unchanged": true,
+    "full_prior_interface_routes_reproduced": 16,
+    "negative_absence_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "prior_rejection_reproduced": true,
+    "production": false,
+    "same_exact_body_in_both_wrappers": true,
+    "semantic_identity_verified": false,
+    "source_unchanged": true,
+    "stage_reports": [
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 1,
+          "colliding_roots": 6,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 6,
+          "named_sh_roots": 1,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 15,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 6,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 1,
+          "colliding_roots": 6,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 6,
+          "named_sh_roots": 1,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 12,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 6,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 8,
+          "collision_groups": 1,
+          "descriptor_groups": 2,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 8,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 9
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 9,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 9
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 8,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 8,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 8
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 8,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 8
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 1,
+          "colliding_roots": 6,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 6,
+          "named_sh_roots": 1,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 15,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 6,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 1,
+          "colliding_roots": 6,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 6,
+          "named_sh_roots": 1,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 12,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 6,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 6
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 8,
+          "collision_groups": 1,
+          "descriptor_groups": 2,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 8,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 9
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 9,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 9
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 8,
+          "collision_groups": 1,
+          "descriptor_groups": 1,
+          "distinct_struct_id_groups": 1,
+          "max_group_size": 8,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 8
+        },
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_descriptor_census": {
+          "colliding_named_sh_roots": 0,
+          "colliding_roots": 0,
+          "collision_groups": 0,
+          "descriptor_groups": 8,
+          "distinct_struct_id_groups": 0,
+          "max_group_size": 1,
+          "named_sh_roots": 0,
+          "runtime_binding_verified": false,
+          "same_struct_id_groups": 0,
+          "semantic_identity_verified": false,
+          "uniform_roots": 8
+        },
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      }
+    ],
+    "status": "OBSERVED_AUTHENTICATED_SH_DESCRIPTOR_COLLISION_CENSUS",
+    "unsupported_layout_stages": 8
+  },
+  "actual_observed": true,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-descriptor-collision-actual-47579239429.json",
+  "next": "Source-free calibrate deterministic per-variable diagnostic binding remap or descriptor-independent fingerprint multiset, preserving all resource roots, exact layout and access/load instructions; never assume remap is original runtime binding. Consider independent compiler auto-map binding A/B with exact module census."
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS_AUTHORED_COMPILED_PREFIX_OPERAND_SLOT_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47580087599,
+  "job": 145862308595,
+  "head": "4ebec36f7dd3ad2d44d7eee0502f7cb1c1ec3a7f",
+  "conclusion": "success",
+  "source_free": true,
+  "new_controls_passed": 14,
+  "code_blob": "796b3866229dc7e4398f2198f4a81e014fe86123",
+  "prior_run": 47574478237,
+  "prior_controls": {
+    "context": 13,
+    "cast": 12,
+    "generic": 10,
+    "forward": 11,
+    "surgical": 12,
+    "compiled": 11,
+    "diagnostic": 9
+  },
+  "actual_observed": true,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-slot-controls-actual-47580087599.json"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_AUTHENTICATED_COMPILED_PREFIX_OPERAND_SLOTS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47574478237,
+  "controls_run": 47580087599,
+  "controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-slot-controls-actual-47580087599.json",
+  "adapter": "scripts/gt_original_script_compiled_prefix_slots.py",
+  "private_tool": "tools/gt_original_script_base_forward/PrivateCompiledPrefixSlots.cs",
+  "workflow": ".github/workflows/raft-gt-original-script-compiled-prefix-slot-actual.yml",
+  "planned_sites": 2,
+  "planned_schema_controls": 9,
+  "scope": "Fresh exact original export and isolated two-span trial, verify loaded Unity DLL pin and original prior mismatch. Classify original and rebuilt entry prefix operand slots, fail closed unsupported shapes; output only fixed categories and relative argument position, no literal values. Rebuilt null census permitted only as nonadmission. Strict parity unchanged.",
+  "actual_observed": false,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-slot-actual-prepared.json",
+  "next": "Observe authenticated operand classification; if classified, use slot-level evidence to design reviewed private C# initializer forwarding trial, not production integration."
+}
