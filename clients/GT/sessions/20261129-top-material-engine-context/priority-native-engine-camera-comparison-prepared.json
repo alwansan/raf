@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_ENGINE_CAMERA_COMPARISON_CONTRACT",
+  "prior_compiler_run": 47516486589,
+  "prior_native_full_camera_run": 47527145889,
+  "active_lit_texture_run": 47529952593,
+  "paired_masks": [
+    1,
+    3,
+    5,
+    7,
+    17,
+    19,
+    21,
+    23
+  ],
+  "projected_masks": [
+    9,
+    11,
+    13,
+    15,
+    25,
+    27,
+    29,
+    31
+  ],
+  "method": "Separate source-free tested result classifier and private staging helper. Rebuild both exact prior compiler-proved diagnostic wrappers in isolated private paths; no original asset replacement. Compare automatic camera arm with all sixteen explicit candidates under identical actual native input, coverage, fixed light and repeats, per-pixel RGB/RGBA with existing tolerance. Distinguish unique or ambiguous paired, projected-only, mixed, and incomplete comparisons. Image equality is not a runtime variant identity. No inference from camera settings alone. Next integration must connect staging and actual Unity renderer/route-marker observation; no repeated original export while current lit texture run is active.",
+  "planned_controls": 7,
+  "stage_executed": false,
+  "actual_renderer_executed": false,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
