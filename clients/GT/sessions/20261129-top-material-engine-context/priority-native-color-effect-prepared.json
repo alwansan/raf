@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_COLOR_EFFECT_DIAGNOSIS",
+  "prior_actual_runs": [
+    47518552359,
+    47516486589,
+    47515758984
+  ],
+  "source_native_draw_pass": true,
+  "prior_aggregate": {
+    "frames": 72,
+    "covered": 6682,
+    "geometry": 7728,
+    "rgb": 6682,
+    "chromatic": 0
+  },
+  "scope": {
+    "material_mesh_witnesses": 3,
+    "exact_paired_route_count": 8,
+    "route_views": 24,
+    "selected_view_by_witness": [
+      4,
+      4,
+      2
+    ],
+    "nonnull_saved_texture_slots": 8
+  },
+  "method": "Reproduce exact isolated native explicit Pass0 draw, classify achromatic output as near-black, near-white or other gray. Render 8 authenticated exact paired masks at best previous view per witness, with repeat and mask3 return checks. For each actual nonnull texture slot, verify GUID/fileId and raw source bytes, substitute authored red/cyan constant BC1/BC3 same dimensions/format/mips/sampler/usage, independently GPU sample both, A/B/C/A original math, verify all non-target declared properties and original source bytes/restoration, classify unsupported format/budget (BC7 not substituted), output deltas and per-frame histograms. No claim absent response means binding failure, no inferred original color parity or runtime engine route.",
+  "planned_controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
