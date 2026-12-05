@@ -1,0 +1,162 @@
+{
+  "status": "OBSERVED_AUTHENTICATED_ORIGINAL_DEFAULT_BASE_CTOR_GENERIC_PARAMETER_METADATA",
+  "run": 47558097065,
+  "job": 145792852200,
+  "head": "27f2756cd56325ac0fc43cf64d1065ce98ced8c1",
+  "artifact_id": 15949995632,
+  "artifact_sha256": "34d18b13167cd9ae67981b460a2048817270fd09f293534d5987fbf4bc15bd65",
+  "observed_from": "completed successful job, fixed aggregate log and artifact listing; archive not downloaded",
+  "conclusion": "success",
+  "python_controls_passed": 13,
+  "cast_controls_passed": 12,
+  "owner_controls_passed": 13,
+  "actual": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "device": false,
+    "exact_cross_run_site_identity_verified": false,
+    "observed": {
+      "exact_instruction_mapping_verified": false,
+      "lexical_metadata_candidates_only": true,
+      "missing_sites": 0,
+      "parse_errors": 0,
+      "rows": [
+        {
+          "call_adjacent_predecessors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "call_candidates": 1,
+          "call_parameter_kinds": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_target_relations": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "conversion_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "conversion_missing_name_input_matches": 0,
+          "conversion_operator_candidates": 0,
+          "conversion_return_relations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distinct_call_signatures": 1,
+          "kind": 2,
+          "last_argument_candidates": 1,
+          "missing_name_parameter_matches": 0,
+          "numeric_conversion_instructions": 0,
+          "target_kind": 1,
+          "type_conversion_missing_name_matches": 0,
+          "type_conversion_operands": 0,
+          "type_conversion_target_relations": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "call_adjacent_predecessors": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "call_candidates": 1,
+          "call_parameter_kinds": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_target_relations": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "conversion_input_kinds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "conversion_missing_name_input_matches": 0,
+          "conversion_operator_candidates": 0,
+          "conversion_return_relations": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "distinct_call_signatures": 1,
+          "kind": 2,
+          "last_argument_candidates": 1,
+          "missing_name_parameter_matches": 0,
+          "numeric_conversion_instructions": 0,
+          "target_kind": 2,
+          "type_conversion_missing_name_matches": 0,
+          "type_conversion_operands": 0,
+          "type_conversion_target_relations": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "semantic_binding_verified": false,
+      "sites": 2,
+      "unique_methods_with_body": 2
+    },
+    "original_destination_identity_verified": false,
+    "prior_shape_aggregate_reproduced": true,
+    "production": false,
+    "status": "OBSERVED_AUTHENTICATED_CS0246_DEFAULT_CAST_METADATA"
+  },
+  "editor_identity": {
+    "status": "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
+    "compilation_failed_observed": true,
+    "cs0246_distinct_location_rows": 2,
+    "cs0246_distinct_simple_names": 1,
+    "cs0246_metadata_readable_providers": 151,
+    "cs0246_owner_authenticated_token_sites": 2,
+    "original_destination_script_identity_verified": false
+  },
+  "interpretation": "Both exact current sites are base constructor last positional cast arguments; each unique lexical base constructor call signature has raw generic parameter type (kind 0), one lexical primitive mismatch and one unsupported identifier target against raw generic parameter, predecessor other, zero conversion operators/operands and missing-name matches. Generic parameter is not substituted: no concrete parameter identity or source-to-IL binding established.",
+  "next": "Strictly authenticate type generic parameter owner/scope/position and substitute the exact instantiated base type argument without resolving external assemblies or guessing the missing type; classify immediate predecessor opcode without assuming stack provenance. Require source-free controls first.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,62 @@
+name: GT G4 base constructor generic slot authored controls (NO ORIGINAL ACQUISITION)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-script-base-generic-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_original_script_base_generic
+            tools/gt_original_script_default_cast
+            tools/gt_original_script_default_context
+            clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-cast-actual-47558097065.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Authenticate actual prior generic parameter census and run authored substitution controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_original_script_base_generic/BaseGeneric.cs)" = 69fa51c5766676c7ab0a222a93513af0bbd429e0
+          test "$(git hash-object tools/gt_original_script_base_generic/stage.py)" = 56eef1a85365b0fbb234748d7b18927234e929ca
+          test "$(git hash-object tools/gt_original_script_default_cast/CastContext.cs)" = 97e64cc2a7854fea3d7949bd66c307e560ed039f
+          test "$(git hash-object tools/gt_original_script_default_cast/stage.py)" = a2cce6acaf9f002d4f7f9eef3595b4ea78cb3910
+          test "$(git hash-object tools/gt_original_script_default_context/Program.cs)" = 345e41c8c865cca24e6577ae4d6bc60165276eda
+          test "$(git hash-object tools/gt_original_script_default_context/ScriptSiteContext.csproj)" = d952bf7f807af0481717f2679f5e8522a932f29f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-cast-actual-47558097065.json)" = 3fd7b56697675ef541a94302c9c372a876df7c3e
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-cast-actual-47558097065.json"))
+          a=r["actual"];o=a["observed"];rs=o["rows"]
+          assert r["run"]==47558097065 and r["conclusion"]=="success"
+          assert a["authenticated_sites"]==o["unique_methods_with_body"]==2 and a["prior_shape_aggregate_reproduced"] is True
+          assert len(rs)==2 and all(x["kind"]==2 and x["call_candidates"]==x["distinct_call_signatures"]==x["last_argument_candidates"]==1 for x in rs)
+          assert all(x["call_parameter_kinds"]==[1,0,0,0,0,0] and x["call_adjacent_predecessors"]==[0]*7+[1] for x in rs)
+          assert [(x["target_kind"],x["call_target_relations"]) for x in rs]==[(1,[0,1,0,0]),(2,[1,0,0,0])]
+          assert o["semantic_binding_verified"] is False and o["exact_instruction_mapping_verified"] is False
+          assert r["editor_identity"]["compilation_failed_observed"] is True
+          print("GT_AUTHENTICATED_BASE_GENERIC_PARAMETER_SITES=2")
+          PY
+          d="$(mktemp -d "$RUNNER_TEMP/gt-base-generic.XXXXXX")"
+          trap 'rm -rf -- "$d"' EXIT
+          python3 -m tools.gt_original_script_base_generic.stage --source tools/gt_original_script_default_context/Program.cs --destination "$d/Program.cs"
+          cp tools/gt_original_script_default_cast/CastContext.cs "$d/"
+          cp tools/gt_original_script_base_generic/BaseGeneric.cs "$d/"
+          cp tools/gt_original_script_default_context/ScriptSiteContext.csproj "$d/"
+          sdk="$(dotnet --list-sdks | awk '$1 ~ /^9\.0\.[0-9]+$/ {print $1}' | sort -V | tail -n 1)"
+          [[ "$sdk" =~ ^9\.0\.[0-9]+$ ]]
+          printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' "$sdk" > "$d/global.json"
+          cd "$d"
+          test "$(dotnet --version)" = "$sdk"
+          timeout 240s dotnet publish ScriptSiteContext.csproj -c Release --self-contained false -o "$d/out"
+          dotnet "$d/out/ScriptSiteContext.dll" --selftest
