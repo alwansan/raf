@@ -4,6 +4,8 @@ on:
     branches: [experiment/white-mesh-batch]
     paths:
       - .github/workflows/raft-white-mesh-remaining-restricted-routers.yml
+      - tools/white_mesh_batch/wm01_remaining_restricted_routers.py
+      - tools/white_mesh_batch/Wm01RemainingRestrictedRouterBuild.cs
   workflow_dispatch:
 permissions:
   contents: read
