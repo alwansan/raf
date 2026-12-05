@@ -1,0 +1,45 @@
+{
+  "run_id": 47490208407,
+  "job_id": 145580971919,
+  "head_sha": "383b08036f4910351d3f3dbab67051fff818cd8a",
+  "conclusion": "failure",
+  "source": "GitHub Actions job steps and sanitized log checkpoints",
+  "authored_controls_passed": 3,
+  "source_free_vulkan_x86_64_apk_built": true,
+  "apk_bytes": 12329930,
+  "apk_sha256": "23177a715ca1b6f49d26070185cd9f63ce4e15f8b8879544abe5caebec5a77ca",
+  "android_layer_built": true,
+  "baseline": {
+    "status": "OBSERVED",
+    "phase": "complete",
+    "receipt_files": 1,
+    "capture_error": false,
+    "receipt_contract_passed_before_ack": true,
+    "fatal_marker_observed": true,
+    "exit_observed": true,
+    "exact_signal": null
+  },
+  "transport": {
+    "phase": "ack_baseline",
+    "exit_code": 2,
+    "observed_arm_reached": false,
+    "layer_configuration_reached": false
+  },
+  "verifier": {
+    "status": "INCONCLUSIVE",
+    "failure_type": "ValueError",
+    "failure_reason": "android_layer_contract"
+  },
+  "artifact": {
+    "id": 15919913501,
+    "sha256": "16609f24c51ec241ea164ee4116f01fbae337e0e876ff32ff6fd7e889074a2df",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false,
+  "decision": "Run both diagnostic arms only after verified process exit and private capture isolation, preserve fatal shutdown as overall failure, expose bounded signal and exception census. Do not attribute baseline failure to the layer.",
+  "correction_commit": "8b170f1b0a8080cf939f32e52c20ab457db4eda9"
+}
