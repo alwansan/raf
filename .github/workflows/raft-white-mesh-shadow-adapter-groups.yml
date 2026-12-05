@@ -1,4 +1,4 @@
-name: WHITE MESH exact shadow compiler adapter expansion
+name: WHITE MESH shadow binding graph parity and residual coordinate candidate
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -147,7 +147,7 @@ jobs:
           cp tools/white_mesh_batch/Wm01ShadowAdapterBuild.cs wm01-multi-layout-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-multi-layout-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-multi-layout-project/ProjectSettings/ProjectVersion.txt
-      - name: Build offline-admitted exact shadow adapter candidates
+      - name: Build exact adapter candidates and same-run default binding controls
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -168,7 +168,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Measure adapted body compilation and decoded Vulkan interface parity
+      - name: Compare actual named resource graph and varying interface shape
         if: always() && steps.stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
