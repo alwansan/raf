@@ -101,9 +101,9 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    try{
      r.phase="capture_setup";
      for(int i=1;i<3;i++){
-       var src=mats[i];var b=new Material(src);alt[i]=b;b.shader=integrated;
-       b.shaderKeywords=src.shaderKeywords;b.renderQueue=src.renderQueue;b.enableInstancing=src.enableInstancing;b.doubleSidedGI=src.doubleSidedGI;b.globalIlluminationFlags=src.globalIlluminationFlags;
-       Need(Equivalent(src,b,integrated));r.integrated_material_rows++;
+       var src=mats[i];var alternate=new Material(src);alt[i]=alternate;alternate.shader=integrated;
+       alternate.shaderKeywords=src.shaderKeywords;alternate.renderQueue=src.renderQueue;alternate.enableInstancing=src.enableInstancing;alternate.doubleSidedGI=src.doubleSidedGI;alternate.globalIlluminationFlags=src.globalIlluminationFlags;
+       Need(Equivalent(src,alternate,integrated));r.integrated_material_rows++;
      }
      QualitySettings.pixelLightCount=1;RenderSettings.fog=false;LightmapSettings.lightmaps=new LightmapData[0];LightmapSettings.lightmapsMode=LightmapsMode.NonDirectional;
      RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.12f,.12f,.12f,1);RenderSettings.reflectionIntensity=0;
