@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_EXPANDED_TEXTURE_SEMANTIC_AND_CANONICAL_BUILTIN_AUDIT",
+  "lab_base": "f262b292de22551d73c909dad82fafaa3989e4fa",
+  "gt": {
+    "run": 47485128417,
+    "job": 145564894982,
+    "head": "9ff9976bd7c7b342db9dba63fb7ceec16c2ae8c2",
+    "conclusion": "success",
+    "source_free_controls": 168,
+    "artifact": {
+      "id": 15917968163,
+      "bytes": 7260,
+      "digest": "sha256:727c13945c12dd78c762e6e3f63a295af2351f908979c092a7f8ad4dffd1ba7e",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "texture": {
+      "source_class": 28,
+      "requested": 507,
+      "authenticated_payloads": 507,
+      "authenticated_bytes": 699028728,
+      "declared_extents_authenticated": true,
+      "exact_source_layouts": 506,
+      "source_mip_layer_extents": 5468,
+      "png_targets": 507,
+      "raw_pixel_matches": 337,
+      "source_declared_transform_matches": 169,
+      "transform_not_admitted": 1,
+      "source_extent_unproved": 0,
+      "pixel_coordinates_compared": 676549376,
+      "raw_rgb_drift_pixels": 159252480,
+      "raw_alpha_drift_pixels": 158918007,
+      "all_native_full_chains_exact": false,
+      "actual_imported_mips_sampler_gpu_verified": false,
+      "limits": "506 PNG pixel comparisons admitted (337 direct raw +169 declared semantic transform). The pixel drift totals are before semantic admission, not a count of failed final pixels. All source bytes authenticated, not all native mip chains reproduced. 5468 extents are source layout counts, not imported mip proof. One PNG transformation and one source layout remain unadmitted; aggregate does not establish their identity overlap."
+    },
+    "builtin": {
+      "canonical_material_trace_identities": 2,
+      "canonical_shader_trace_identities": 3,
+      "missing_trace_rows": 0,
+      "trace_alias_targets": 0,
+      "affected_renderer_links": 4,
+      "same_export_builtin_renderer_pointers_exact": 4,
+      "native_shader_pointer_exact": 53,
+      "same_export_builtin_shader_pointer_exact": 148,
+      "source_material_no_native_export_identity": 2,
+      "material_shader_pointer_population": 203,
+      "source_owner_in_manifest": 202,
+      "recognized_builtin_owner_name_unproved": 1,
+      "source_builtin_material_texenv_rows": 10,
+      "source_builtin_material_nonnull_texenv_rows": 0,
+      "original_payload_equivalence_verified": false,
+      "shader_program_equivalence_verified": false,
+      "actual_unity_builtin_resolution_verified": false,
+      "limits": "New explicit type0 canonical builtin match explains four previously unproved native edges and 148 material shader pointer occurrences. Does not make these native typed documents or prove original material values/shader code or Unity runtime resolution. Do not overwrite earlier strict-native gate or claim 34358/34358 native exact. Separate same-export identity coverage 34354 native +4 canonical builtin."
+    },
+    "source_unchanged": true,
+    "scene_import_verified": false,
+    "full_transitive_closure_verified": false
+  },
+  "verification": {
+    "checks_passed": 13,
+    "checks_total": 13,
+    "method": "Independent count partitions, bounds, byte and scope predicates; reviewed pinned builtin type0/GUID classifier and texture semantic transform gate; run/job API and upload digest match. ZIP unopened."
+  },
+  "next": {
+    "gt_controls": {
+      "run": 47485959938,
+      "job": 145567536387,
+      "head": "76f2e08fb98b8134129ca83a94fbe7e99b4f2cf4",
+      "source_free_tests": 3,
+      "conclusion": "success",
+      "actual_shader_census_verified": false
+    },
+    "wm_integrated": {
+      "run": 47485808480,
+      "job": 145567071126,
+      "head": "a1af63331d62a3358d472a3a9694a150aa65d5a6",
+      "status_at_check": "in_progress",
+      "current_step": "Build one original seven-pass shader with mixed compiler paths and four controls",
+      "actual_integrated_admission": false
+    },
+    "priorities": [
+      "Resolve single unadmitted PNG transform and source layout; authenticate original native full chains and validate runtime sampling separately.",
+      "Preserve separate canonical builtin identity and native asset payload/program parity gates; test runtime resolution.",
+      "Audit integrated original shader per-pass pairs and numeric shadow IO boundary, then scoped actual draw."
+    ]
+  },
+  "scope": "Lab branch evidence update only, no new emulator execution, other branch edits, XAPK, physical/native ARM64 or duplicate dispatch."
+}
