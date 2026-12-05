@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_MESH_MATERIAL_ADMISSION",
+  "prior_run": 47476326404,
+  "scope": "Same-instance 130 exact traced standalone Mesh43 YAML/meta files from genuine bounded export, staged without changing bytes; prior exact source geometry and full graph required. Recreate corrected 16 materials/49 textures with prior proven procedure because prior private cleanup. Import genuine Mesh43 assets with same GUID/fileID and original export metas; force text reserialize only meshes, synchronous reimport, snapshot privately and compare all ten geometry fields/vertex and index bytes to same-instance source-verified genuine mesh export. Construct authored inactive reference-canary prefab with 630 source-indexed mesh/material pairs, save/reopen, verify actual Mesh/Material/Shader identity on every slot; no source renderer ID, hierarchy or actual scene import claim. Recheck all16 material API links/identity/meta, typed numeric and keyword closure and active state after mesh admission; source packet unchanged. No production, game, device, XAPK or original engine route proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
