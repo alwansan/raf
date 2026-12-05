@@ -192,7 +192,7 @@ class Controls(unittest.TestCase):
         import itertools
         names=["A","B","C","D","E","F","G"]
         entries=[(frozenset(k),"float4 gt_vs_main(){return 0;} float4 gt_fs_main(){return 0;}") for r in range(8) for k in itertools.combinations(range(7),r)]
-        text=program(names,[0]*7,entries);self.assertIn("#pragma only_renderers vulkan",text);self.assertIn("#error unmapped_original_forward_keyword_set",text)
+        text=program(names,[0]*7,entries);self.assertIn("#pragma only_renderers vulkan",text);self.assertIn("#error unmapped_original_remaining_keyword_set",text)
     def test_fixed_rejected(self):
         with self.assertRaises(ValueError):program(["A"],[0],[(frozenset({0}),"body")])
     def test_tag_case(self):
