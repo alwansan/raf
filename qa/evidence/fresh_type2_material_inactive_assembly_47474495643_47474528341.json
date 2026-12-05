@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FRESH_NATIVE_TYPE2_AND_INACTIVE_ASSEMBLY_AUDIT",
+  "gt": {
+    "run": 47474495643,
+    "job": 145530626401,
+    "head": "0e5d761082d43fe471cd389a8cebfc6b5992169e",
+    "artifact": {
+      "id": 15913073325,
+      "bytes": 4816,
+      "digest": "sha256:2ee9ac2f63f27543366aebe2aac1b1320c7c29be9fb5c0a3306af1f4f4be8d2e",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 133,
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "material_count": 16,
+      "nonnull_slots": 64,
+      "null_slots": 32,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "source_bytes": 128102208,
+      "source_mip_extents": 566,
+      "source_unchanged": true,
+      "status": "STAGED_FLAGGED_SAME_EXPORT_NATIVE_TEXTURE_JOIN",
+      "texture_count": 49
+    },
+    "observation": {
+      "XAPK": false,
+      "actual_material_texture_links_exact": false,
+      "baselineNull": 0,
+      "baselineSerializedExact": 0,
+      "baselineSerializedNull": 0,
+      "baselineSerializedUnavailable": 0,
+      "baselineSerializedWrong": 0,
+      "baselineWrong": 0,
+      "canaryComplete": true,
+      "canaryExact": 64,
+      "canonicalType2": 64,
+      "canonicalType3": 0,
+      "canonicalTypeDrift": 64,
+      "device": false,
+      "editor_phase": "complete",
+      "editor_source_packet_unchanged": true,
+      "failure_category": "none",
+      "freshPathsVerified": 16,
+      "full_post_import_saved_numeric_and_keyword_gate_verified": false,
+      "isolated_unity_project": true,
+      "materialAssets": 0,
+      "materialIdentityReadbacks": 0,
+      "materialMetaUnchanged": 0,
+      "materialNonnullMatches": 0,
+      "materialNullMatches": 0,
+      "materialSerializedUnchanged": 0,
+      "materialShaderMatches": 0,
+      "materialUvMatches": 0,
+      "mipExtents": 566,
+      "native_raw_mip_chain_and_sampler_exact": true,
+      "original_engine_route_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "prior_baseline_replayed": false,
+      "private_type_only_candidate_links_exact": true,
+      "production": false,
+      "repairAttempted": true,
+      "repairImportsObserved": 16,
+      "repairInputOnlyTypeChanged": true,
+      "repairInputsWritten": 16,
+      "repairMaterialAssets": 16,
+      "repairMaterialIdentity": 16,
+      "repairMetaMatches": 16,
+      "repairNonnullMatches": 64,
+      "repairNullMatches": 32,
+      "repairPatchedSlots": 64,
+      "repairShaderMatches": 16,
+      "repairUvMatches": 96,
+      "samplerReadbacks": 49,
+      "shader_identity_verified": true,
+      "sourceType2": 0,
+      "sourceType3": 64,
+      "source_packet_unchanged": true,
+      "status": "OBSERVED_FLAGGED_NATIVE_MATERIAL_FRESH_TYPE2_IMPORT",
+      "textureAssets": 49,
+      "textureBytes": 128102208,
+      "textureIdentityReadbacks": 49,
+      "textureReadbacks": 49
+    },
+    "scope": "Actual Unity2021.3.45f2 isolated fresh import. 64/64 canaries canonical type2 versus exported type3. 16 fresh paths, exact 64 pointer-type digit edits only in input, 16 material imports and identities/shader/meta,64 expected nonnull/32 null/96 UV exact via material API. 49 native textures/566 extents/128102208 bytes and sampler readbacks exact, source packet unchanged. Prior baseline0/64 in distinct run47473716101; not a same-run A/B/A. No baseline replay, full post-import numeric/keyword or saved serialized pointer census not proved; actual_material_texture_links_exact is baseline-only gate false, private_type_only_candidate_links_exact true. No original GPU sampling, engine route, player or full game. Next independent persisted material PPtr/numeric/valid-invalid keyword and original renderer/mesh closure."
+  },
+  "wm": {
+    "run": 47474528341,
+    "job": 145530724508,
+    "head": "f262c5f7000b50334a631c180afce071ca50fc0e",
+    "artifact": {
+      "id": 15913825808,
+      "bytes": 2656,
+      "digest": "sha256:5ca403dff85dad032131f5efe8d4d034177e882e61ef24116431ace0fbcf55dc",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 4,
+    "stage": {
+      "D_admitted_source_graphs_by_material_count": 5,
+      "D_anonymous_per_material_candidate_populations": [
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          11,
+          11,
+          0,
+          11
+        ],
+        [
+          121,
+          121,
+          0,
+          121
+        ],
+        [
+          545,
+          545,
+          0,
+          545
+        ],
+        [
+          1094,
+          1094,
+          0,
+          1094
+        ]
+      ],
+      "D_source_candidate_census": {
+        "active_multi": 1,
+        "active_single": 1771,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      "D_source_distinct_mesh_links": 15,
+      "D_source_matching_scene_owners": 23,
+      "XAPK": false,
+      "additional_serialized_bytes": 819595355,
+      "additional_serialized_owners": 82,
+      "all_selected_serialized_owners_authenticated": true,
+      "candidate_shader_unproved": 0,
+      "five_material_shader_groups": 4,
+      "game_runtime": false,
+      "matching_active_graph_populations": 1,
+      "mesh_high_nibble_dimension_rows": 10,
+      "mesh_index_triangles": 59531,
+      "mesh_ordered_slot_submesh_count_exact": 15,
+      "mesh_out_of_vertex_range_indices": 0,
+      "mesh_repeated_index_triangles": 0,
+      "mesh_stream_bytes_acquired": 0,
+      "mesh_stream_manifest_extents_valid": true,
+      "meshes_observed": 15,
+      "meshes_with_stream_reference": 10,
+      "multi_additional_shader_dependencies": 1,
+      "multi_additional_shader_translated": false,
+      "multi_assembly_authored_layout_only": true,
+      "multi_assembly_packet_ready": true,
+      "multi_assembly_property_counts": [
+        16,
+        27
+      ],
+      "multi_assembly_saved_keyword_counts": [
+        0,
+        2
+      ],
+      "multi_cohort_slot_triangles": 2078,
+      "multi_distinct_shader_dependencies": 2,
+      "multi_distinct_texture_targets": 10,
+      "multi_geometry_ordered_triangles": [
+        2078,
+        32160,
+        1344
+      ],
+      "multi_geometry_packet_ready": true,
+      "multi_geometry_provider_rehashed": true,
+      "multi_geometry_source_index_bytes": 213492,
+      "multi_geometry_source_readable": false,
+      "multi_geometry_source_vertex_bytes": 841920,
+      "multi_geometry_source_vertices": 26310,
+      "multi_instances_observed": 1,
+      "multi_material_slots": 3,
+      "multi_mesh_index_extent_exact": true,
+      "multi_mesh_submeshes": 3,
+      "multi_mesh_triangles": 35582,
+      "multi_mesh_vertices": 26310,
+      "multi_metadata_closure_complete": true,
+      "multi_native_bytes": 16777416,
+      "multi_native_chains_completed": 10,
+      "multi_native_material_keywords": [
+        0,
+        2,
+        1
+      ],
+      "multi_native_material_numeric_counts": [
+        {
+          "colors": 5,
+          "floats": 25,
+          "ints": 0
+        },
+        {
+          "colors": 2,
+          "floats": 16,
+          "ints": 0
+        },
+        {
+          "colors": 2,
+          "floats": 16,
+          "ints": 0
+        }
+      ],
+      "multi_native_material_rows": 3,
+      "multi_native_mips": 113,
+      "multi_native_nonnull_slots": 10,
+      "multi_native_null_slots": 17,
+      "multi_native_packet_ready": true,
+      "multi_native_provider_bytes_authenticated": 2808283008,
+      "multi_native_provider_bytes_planned": 2808283008,
+      "multi_native_provider_count": 4,
+      "multi_native_providers_rehashed": 4,
+      "multi_native_slots": 27,
+      "multi_native_source_shader_dependencies": 2,
+      "multi_native_uv_rows": 27,
+      "multi_ordered_slot": 0,
+      "multi_original_order_preserved": true,
+      "multi_other_slot_only_native_descriptors": 5,
+      "multi_other_slot_only_native_mips": 57,
+      "multi_other_slot_only_native_payload_bytes": 9786816,
+      "multi_other_slot_only_texture_targets": 5,
+      "multi_other_slot_only_typed_texture_targets": 5,
+      "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+      "multi_other_slot_texture_targets": 5,
+      "multi_partition": {
+        "additional_slots": 2,
+        "cohort_slots": 1,
+        "distinct_additional_material_keys": 2,
+        "null_slots": 0
+      },
+      "multi_renderer_draw_verified": false,
+      "multi_slot_observations": [
+        {
+          "cohort": true,
+          "distinct_texture_targets": 5,
+          "material_status": "typed",
+          "material_typed": true,
+          "ordinal": 0,
+          "shader": {
+            "cohort_shader": true,
+            "declared_texture_properties": 9,
+            "distinct_programs": 58,
+            "non_normal_passes": 0,
+            "pairs": 33,
+            "passes": 4,
+            "properties": 16,
+            "source_material_consumers": 5,
+            "source_program_census_complete": true,
+            "source_program_status": "observed",
+            "typed": true,
+            "unmatched_fs": 0,
+            "unmatched_vs": 8
+          },
+          "texture_slots": {
+            "declared_texture_slots": 9,
+            "native_descriptor_slots": 5,
+            "nonnull_slots": 5,
+            "null_slots": 4,
+            "saved_slots": 9,
+            "typed_nonnull_slots": 5,
+            "uv_finite": 9,
+            "uv_identity": 9
+          },
+          "triangles": 2078
+        },
+        {
+          "cohort": false,
+          "distinct_texture_targets": 3,
+          "material_status": "typed",
+          "material_typed": true,
+          "ordinal": 1,
+          "shader": {
+            "cohort_shader": false,
+            "declared_texture_properties": 9,
+            "distinct_programs": 661,
+            "non_normal_passes": 0,
+            "pairs": 524,
+            "passes": 7,
+            "properties": 27,
+            "source_material_consumers": 674,
+            "source_program_census_complete": true,
+            "source_program_status": "observed",
+            "typed": true,
+            "unmatched_fs": 203,
+            "unmatched_vs": 184
+          },
+          "texture_slots": {
+            "declared_texture_slots": 9,
+            "native_descriptor_slots": 3,
+            "nonnull_slots": 3,
+            "null_slots": 6,
+            "saved_slots": 9,
+            "typed_nonnull_slots": 3,
+            "uv_finite": 9,
+            "uv_identity": 9
+          },
+          "triangles": 32160
+        },
+        {
+          "cohort": false,
+          "distinct_texture_targets": 2,
+          "material_status": "typed",
+          "material_typed": true,
+          "ordinal": 2,
+          "shader": {
+            "cohort_shader": false,
+            "declared_texture_properties": 9,
+            "distinct_programs": 661,
+            "non_normal_passes": 0,
+            "pairs": 524,
+            "passes": 7,
+            "properties": 27,
+            "source_material_consumers": 674,
+            "source_program_census_complete": true,
+            "source_program_status": "observed",
+            "typed": true,
+            "unmatched_fs": 203,
+            "unmatched_vs": 184
+          },
+          "texture_slots": {
+            "declared_texture_slots": 9,
+            "native_descriptor_slots": 2,
+            "nonnull_slots": 2,
+            "null_slots": 7,
+            "saved_slots": 9,
+            "typed_nonnull_slots": 2,
+            "uv_finite": 9,
+            "uv_identity": 7
+          },
+          "triangles": 1344
+        }
+      ],
+      "multi_texture_payload_acquired": false,
+      "multi_texture_target_class_counts": {
+        "28": 10
+      },
+      "multi_triangles_by_ordered_slot": [
+        2078,
+        32160,
+        1344
+      ],
+      "multi_typed_material_keys": 3,
+      "multi_typed_material_slots": 3,
+      "multi_unresolved_dependency_counts": {},
+      "original_payload_exported": false,
+      "original_shader_programs_installed": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "planned_resource_owners": 42,
+      "planned_scene_owners": 40,
+      "planned_serialized_bytes": 819595355,
+      "reused_original_owners": 0,
+      "source_material_census": {
+        "materials": 1556,
+        "owner_unproved": 16
+      },
+      "source_owners_rehashed": true,
+      "status": "PREPARED_MULTI_MATERIAL_ASSEMBLY",
+      "stream_provider_bytes_authenticated": 545736336,
+      "stream_provider_bytes_planned": 545736336,
+      "stream_providers_authenticated": 1,
+      "stream_providers_planned": 1,
+      "topology_matching_groups": 1
+    },
+    "observation": {
+      "XAPK": false,
+      "bundle_bytes": 5376652,
+      "container_entries": 17,
+      "container_exact_address_matches": 17,
+      "container_expected_addresses": 17,
+      "container_external_or_null": 0,
+      "container_local_classes": {
+        "GameObject": 1,
+        "Material": 3,
+        "Mesh": 1,
+        "Shader": 2,
+        "Texture2D": 10
+      },
+      "full_original_mesh_serialization_exact": false,
+      "game_runtime": false,
+      "geometry": {
+        "bounds_exact": true,
+        "index_bytes_exact": true,
+        "index_format_exact": true,
+        "normalized_geometry_exact": true,
+        "normalized_layout_exact": true,
+        "ordered_triangles": [
+          2078,
+          32160,
+          1344
+        ],
+        "raw_channel_rows_exact": false,
+        "readable_diagnostic": true,
+        "submesh_ranges_exact": true,
+        "vertex_bytes_exact": true,
+        "vertex_count_exact": true
+      },
+      "inactive_authored_prefab_binding_verified": true,
+      "material_rows": [
+        {
+          "accepted": true,
+          "keywords_exact": true,
+          "nonnull_exact": 5,
+          "null_exact": 4,
+          "numeric_exact": true,
+          "ordinal": 0,
+          "scalar_state_exact": true,
+          "shader_layout_pointer_exact": true,
+          "slot_keys_exact": true,
+          "uv_exact": 9
+        },
+        {
+          "accepted": true,
+          "keywords_exact": true,
+          "nonnull_exact": 3,
+          "null_exact": 6,
+          "numeric_exact": true,
+          "ordinal": 1,
+          "scalar_state_exact": true,
+          "shader_layout_pointer_exact": true,
+          "slot_keys_exact": true,
+          "uv_exact": 9
+        },
+        {
+          "accepted": true,
+          "keywords_exact": true,
+          "nonnull_exact": 2,
+          "null_exact": 7,
+          "numeric_exact": true,
+          "ordinal": 2,
+          "scalar_state_exact": true,
+          "shader_layout_pointer_exact": true,
+          "slot_keys_exact": true,
+          "uv_exact": 9
+        }
+      ],
+      "material_rows_exact": 3,
+      "nonnull_edges_exact": 10,
+      "null_edges_exact": 17,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "original_scene_identity_verified": false,
+      "original_shader_programs_installed": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "prefab": {
+        "inactive": true,
+        "mesh_pointer_exact": true,
+        "ordered_material_pointers_exact": [
+          true,
+          true,
+          true
+        ]
+      },
+      "shader_layout_rows": [
+        {
+          "ordinal": 0,
+          "properties_exact": true,
+          "property_rows": 16
+        },
+        {
+          "ordinal": 1,
+          "properties_exact": true,
+          "property_rows": 27
+        }
+      ],
+      "status": "OBSERVED_MULTI_MATERIAL_ASSEMBLY",
+      "texture_rows": [
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 0,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 1,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 2,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 3,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 4,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 5,
+          "raw_bytes": 699064,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 6,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 7,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 8,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 9,
+          "raw_bytes": 699064,
+          "sampler_exact": true
+        }
+      ],
+      "texture_rows_exact": 10,
+      "uv_slots_exact": 27
+    },
+    "scope": "Actual Unity2021.3.45f2 Android Vulkan strict bundle 5376652B,17 exact local addressable assets/no externals or null. Authored inactive diagnostic GameObject with exact local MeshFilter and ordered three Material pointers, 10 textures/113 mips/16777416 compressed bytes and samplers, 27 UV slots,10 nonnull/17 null, three numeric/scalar states and saved keyword union/legacy comparator exact. Two authored layout-only shaders16/27 exact property rows, not original programs. Mesh26310 vertices/841920 vertex B/213492 index B normalized geometry/ranges/bounds exact, raw channel rows differ and diagnostic readable vs source unreadable. Keywords comparator probe.keywords does not independently establish valid/invalid partitions; require strict partition comparison before actual admission. No original scene identity, actual original material binding, original draw or game."
+  },
+  "independent_model": {
+    "ordered_pointer_cases": 1296,
+    "ordered_pointer_matches": 1296,
+    "same_set_wrong_order": 30,
+    "keyword_partition_cases": 6561,
+    "keyword_partition_matches": 6561,
+    "equal_union_different_partition": 544,
+    "scope": "Synthetic ordered local pointer and disjoint keyword partition enumeration, not actual source or GPU."
+  },
+  "prior_evidence_blob": "d4984b9807582b45b54e44a6c2fa87ba53c2a625",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_stage": true,
+    "gt_observed": true,
+    "gt_readback": true,
+    "gt_canary": true,
+    "gt_baseline_scope": true,
+    "gt_fresh": true,
+    "gt_candidate": true,
+    "gt_scope": true,
+    "wm_source": true,
+    "wm_stage": true,
+    "wm_result": true,
+    "wm_textures": true,
+    "wm_materials": true,
+    "wm_layout": true,
+    "wm_geometry": true,
+    "wm_prefab": true,
+    "wm_scope": true,
+    "synthetic_order": true,
+    "synthetic_keyword": true
+  },
+  "checks_total": 23,
+  "checks_passed": 23,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
