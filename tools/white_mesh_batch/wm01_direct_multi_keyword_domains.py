@@ -71,7 +71,7 @@ def projection(p,v,f,material_sets,flags):
             entry[label]=dict(paired=sum(accept(k) for k in p),orphan_vs=sum(accept(k) for k in v-p),orphan_fs=sum(accept(k) for k in f-p))
         result.append(entry)
     return result
-def observe(a,root,paths,records,rows,materials,shader,out,*,shadow_hook=None):
+def observe(a,root,paths,records,rows,materials,shader,out,*,shadow_hook=None,program_hook=None):
     import UnityPy
     from scripts.w1_probe_original_shader_links import resolve_pointer
     from scripts.w1_recover_graphics_programs import decoded_platforms,records as program_records
@@ -97,7 +97,7 @@ def observe(a,root,paths,records,rows,materials,shader,out,*,shadow_hook=None):
     need([len(x) for x in saved]==[2,1] and all(x<=set(names) for x in saved))
     wanted=[{names.index(n) for n in s} for s in saved]
     tables=[program_records(x) for platform,x in decoded_platforms(tree) if platform==4];need(len(tables)==1);table=tables[0]
-    _,routes=programs.gather(parsed,table,out,variants=stage_variants,permutation=variant_key,linker=linked_program)
+    distinct,routes=programs.gather(parsed,table,out,variants=stage_variants,permutation=variant_key,linker=linked_program)
     passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]];need(len(passes)==len(routes)==7)
     out["phase"]="multi_keyword_exact_domain"
     measurements=[];valid={n.casefold():n for n in (*PASS_MODES,"Always","Meta","MotionVectors","Vertex","VertexLM","VertexLMRGBM","PrepassBase","PrepassFinal","DepthOnly","DepthNormals")}
@@ -123,6 +123,7 @@ def observe(a,root,paths,records,rows,materials,shader,out,*,shadow_hook=None):
             vertex_toggle=stage_axes(vv,flags),fragment_toggle=stage_axes(ff,flags),material_projections=projection(pairs,set(vv),set(ff),wanted,flags),
             known_engine_fixed_axes=len(active),known_engine_fixed_rule_exact=fixed_exact and mode in PASS_MODES,known_engine_projection_count=engine_count))
     if shadow_hook is not None:shadow_hook(names,flags,wanted,routes,measurements,out)
+    if program_hook is not None:program_hook(parsed,table,distinct,routes,root,measurements,out)
     counts=[[m["material_projections"][i]["saved_union"]["paired"] for i in range(2)] for m in measurements]
     need(counts==[[24,16],[39,26],[0,0],[24,16],[12,8],[30,20],[0,0]])
     out.update(multi_keyword_domains=measurements,multi_keyword_domain_measurement_complete=True,
