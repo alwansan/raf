@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_ALL_REMAINING_DUMMY_SHADER_STAGE_COHORTS",
+  "prior_actual_runs": [
+    47488588727,
+    47494306452
+  ],
+  "scope": "Freeze original selection caps and replay both exact source cohorts against pinned aggregate receipts. Exclude 148 already verified source stage occurrences, recover all 340 remaining eligible source rows in one bounded source acquisition, including orphan-only pass scopes. Check union of all rows and pass topology privately against 488 dummy rows and 29 source passes; count passes without rows. Bound 512 programs/rows, 29 scopes and 96MiB, CPU ABI/translation per occurrence, up to256 exact paired combined Vulkan interfaces; count all failures and no source data in public receipts. Verify stage and pair completeness independently; distinguish selected vs verified. No Unity runtime route, production, device or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
