@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_REMAINING_356_VULKAN_ROUTER_ADMISSION_AND_SEVEN_PASS_SCOPE",
+  "lab_base": "1caeed76a4277012550df5a8de476d26915046ad",
+  "wm": {
+    "run": 47484937681,
+    "job": 145564293103,
+    "head": "dd389812ea0bf8b1180e5e4cc8bede1498deaaa6",
+    "conclusion": "success",
+    "source_free_controls": 7,
+    "artifact": {
+      "id": 15918013101,
+      "bytes": 4591,
+      "digest": "sha256:64f5b90e5963af7d30cfd21537ffa10499fb191bc53e194d5b8faed32d2e19c4",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "source_passes": [
+      1,
+      3,
+      5
+    ],
+    "source_keys": [
+      156,
+      80,
+      120
+    ],
+    "source_bundles_built": 3,
+    "authored_control_bundles": 3,
+    "calibration_bundles": 2,
+    "compiler_errors": 0,
+    "decoded_pairs": 356,
+    "exact_io_pairs": 356,
+    "named_graph_exact_pairs": 356,
+    "compatible_pairs": 356,
+    "source_stage_census": 712,
+    "distinct_original_programs_translated": 346,
+    "parameter_blobs": 196,
+    "source_metadata_rows": 1068,
+    "metadata_rows_per_pass": [
+      468,
+      240,
+      360
+    ],
+    "source_metadata_rows_budget": 2136,
+    "vertex_incoming": 1088,
+    "vertex_kept": 356,
+    "vertex_extras_removed": 732,
+    "vertex_original_removed": 0,
+    "serialized_vs_fs_keys_flags_exact": true,
+    "raw_lightmode_exact": false,
+    "casefold_lightmode_exact": true,
+    "svc_used": false,
+    "independent_fragment_callback": false,
+    "stored_validator_checks_passed": 10,
+    "stored_validator_checks_total": 10,
+    "additional_checks_passed": 9,
+    "additional_checks_total": 9,
+    "full_original_shader_recovered": false,
+    "engine_routes_verified": false,
+    "game_runtime": false
+  },
+  "cross_run": {
+    "scope": "Same investigated shader's seven source-pass ordinals, isolated source-translated routers from three immutable runs, not one combined shader or byte-identical source binaries.",
+    "passes": [
+      {
+        "ordinal": 0,
+        "mode": "ForwardBase",
+        "run": 47481473380,
+        "decoded": 80,
+        "io_exact": 80,
+        "named_graph_exact": 80,
+        "compatible": 80
+      },
+      {
+        "ordinal": 1,
+        "mode": "ForwardAdd",
+        "run": 47484937681,
+        "decoded": 156,
+        "io_exact": 156,
+        "named_graph_exact": 156,
+        "compatible": 156
+      },
+      {
+        "ordinal": 2,
+        "mode": "ShadowCaster",
+        "run": 47473608100,
+        "decoded": 32,
+        "io_exact": 4,
+        "named_graph_exact": 32,
+        "compatible": 32
+      },
+      {
+        "ordinal": 3,
+        "mode": "Deferred",
+        "run": 47484937681,
+        "decoded": 80,
+        "io_exact": 80,
+        "named_graph_exact": 80,
+        "compatible": 80
+      },
+      {
+        "ordinal": 4,
+        "mode": "ForwardBase",
+        "run": 47481473380,
+        "decoded": 40,
+        "io_exact": 40,
+        "named_graph_exact": 40,
+        "compatible": 40
+      },
+      {
+        "ordinal": 5,
+        "mode": "ForwardAdd",
+        "run": 47484937681,
+        "decoded": 120,
+        "io_exact": 120,
+        "named_graph_exact": 120,
+        "compatible": 120
+      },
+      {
+        "ordinal": 6,
+        "mode": "ShadowCaster",
+        "run": 47473608100,
+        "decoded": 16,
+        "io_exact": 4,
+        "named_graph_exact": 16,
+        "compatible": 16
+      }
+    ],
+    "decoded_total": 524,
+    "named_graph_exact_total": 524,
+    "compatible_total": 524,
+    "all_numeric_io_exact_total": 484,
+    "all_numeric_io_not_exact_total": 40,
+    "shadow_direct_fragment_resource_names_types_exact": 12,
+    "shadow_fragment_inputs_exact": 12,
+    "shadow_vertex_outputs_exact": 8,
+    "shadow_varying_type_multisets_exact": 48,
+    "shadow_artifact": {
+      "run": 47473608100,
+      "job": 145527763543,
+      "head": "ea5078d16437b4f84d9a2f5f3cba9eb37b137288",
+      "id": 15913201165,
+      "bytes": 4980,
+      "digest": "sha256:febd91a747b9ef33bfe718038c9547c10f4dfc9fdd74e71cb4276bf795f7e75e",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "limits": "Shadow numeric locations differ even though named graphs and stage compatibility pass. Do not infer this causes visible defects or reject compatible remapping without a controlled runtime test. Previously observed 184 VS and 203 FS unpaired source keys remain unpaired, not included in 524. Integrated authored-domain 524 result is a separate test, not source integration. Full original shader and render state, material engine route and in-game parity not established."
+  },
+  "gt": {
+    "controls_run": 47485029035,
+    "controls_job": 145564579333,
+    "controls_head": "e3aaba5ad297e504a6c42a4f3fe7149b471d9e2b",
+    "controls_passed": 3,
+    "controls_source_free": true,
+    "actual_run": 47485128417,
+    "actual_job": 145564894982,
+    "actual_head": "9ff9976bd7c7b342db9dba63fb7ceec16c2ae8c2",
+    "status_at_check": "in_progress",
+    "current_step": "Genuine expanded original export with fresh same-instance traces",
+    "actual_texture_payload_proof": false
+  },
+  "scope": "Lab evidence only. No new Android execution, XAPK, native ARM64, producer edits or duplicate dispatch."
+}
