@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_EXPORT_SHADER_CLOSURE",
+  "prior_run": 47466932805,
+  "source_shaders": 1,
+  "source_materials": 16,
+  "source_renderer_slots": 630,
+  "scope": "Exact W1 Shader48 trace and actual ShaderImporter physical meta and fileID; source name comparison only after trace; source SubShader/Pass topology, source authored property types/defaults vs actual ShaderLab, dummy/no-program markers and programmed pass structure; count original stage rows/distinct binaries/paired routes with existing inventory. No program equivalence, engine variant selection, imported native textures, or runtime proof. Three new controls, source SHA recheck. Actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
