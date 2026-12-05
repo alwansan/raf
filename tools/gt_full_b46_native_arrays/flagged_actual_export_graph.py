@@ -165,7 +165,9 @@ GRAPH_REJECTIONS=frozenset((
     "source_material_shader_identity","source_scope_population","same_export_instance",
     "actual_document_population","slot_partition","ambiguous_actual_target_meta",
     "invalid_actual_yaml_header","duplicate_actual_anchor","invalid_actual_mesh_document",
-    "actual_typed_yaml_root",
+    "actual_typed_yaml_root","prior_native_graph_drift",
+    "material_closure_scope","material_closure_instance","material_source_type",
+    "texture_source_type","material_source_population","material_texture_trace_identity",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
@@ -199,6 +201,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
-        if out["phase"]=="same_export_native_graph":out["graph_rejection_code"]=safe_graph_rejection(ex)
+        if out["phase"] in ("same_export_native_graph","same_export_material_closure"):out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())

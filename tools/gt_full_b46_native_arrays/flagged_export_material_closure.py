@@ -119,7 +119,7 @@ class Controls(unittest.TestCase):
         def fail(a,b):raise ValueError("private")
         s={"m_SavedProperties":{"m_TexEnvs":{"a":((0,0),(1,1,0,0))}}}
         a={"m_SavedProperties":{"m_TexEnvs":{}}}
-        counts,_=compare_material(s,a,("a",1),"1"*32",None,{},lambda v,**kw:v,lambda x,y:x==y,fail,lambda v:frozenset())
+        counts,_=compare_material(s,a,("a",1),"1"*32,None,{},lambda v,**kw:v,lambda x,y:x==y,fail,lambda v:frozenset())
         self.assertEqual(counts["missing_texenv_rows"],1)
         self.assertEqual(counts["materials_all_texenv_exact"],0)
         self.assertEqual(counts["material_numeric_mismatch_or_unproved"],1)

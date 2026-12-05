@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_FLAGGED_EXPORT_MATERIAL_CLOSURE_SYNTAX_REPAIR",
+  "failed_run": 47458480490,
+  "failed_job": 145477821482,
+  "failed_head": "ef6c869f7b60af9869ebde11792443500fb2cde2",
+  "failed_phase": "authored_controls_before_original_acquisition",
+  "exception": "SyntaxError",
+  "line": 122,
+  "actual_material_closure_observed": false,
+  "original_source_acquired": false,
+  "prior_graph_run": 47457196737,
+  "prior_native_scene_run": 47457196658,
+  "repair": "Remove stray quote in fixture, compile three Python sources before controls, add fixed private material closure rejection labels without leaking data; preserve all prior gates.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
