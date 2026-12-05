@@ -5,7 +5,7 @@
   "actual_head": "a1e34019e7d2208f749f0d46028e0abc6e7f3399",
   "artifact_id": 15934630707,
   "job_conclusion": "success",
-  "host_controls_passed": 58,
+  "host_controls_passed": 192,
   "cleanup_success": true,
   "observed": {
     "XAPK": false,
@@ -349,5 +349,10 @@
   },
   "production": false,
   "device": false,
-  "XAPK": false
+  "XAPK": false,
+  "host_control_group_counts": [
+    58,
+    77,
+    57
+  ]
 }
