@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_AUTHORED_BASELINE_TEARDOWN_FAILURE_AND_EMULATOR_REGRESSION",
+  "lab_base": "af00bc8d5facf23800b81995614f41eacfe2c660",
+  "observer": {
+    "run": 47490208407,
+    "job": 145580971919,
+    "head": "383b08036f4910351d3f3dbab67051fff818cd8a",
+    "conclusion": "failure",
+    "controls": 3,
+    "source_free_vulkan_player_built": true,
+    "layer_adapter_and_build_pass": true,
+    "baseline_receipt": {
+      "status": "OBSERVED",
+      "phase": "complete",
+      "files": 1,
+      "capture_error": false
+    },
+    "baseline_fatal_marker": true,
+    "transport_phase": "ack_baseline",
+    "transport_exit": 2,
+    "layer_on_not_reached": true,
+    "exact_fatal_signal_unreported": true,
+    "aggregate_status": "INCONCLUSIVE",
+    "artifact": {
+      "id": 15919913501,
+      "bytes": 849,
+      "digest": "sha256:16609f24c51ec241ea164ee4116f01fbae337e0e876ff32ff6fd7e889074a2df",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "independent_result": {
+      "strict": {
+        "checks": {
+          "run": false,
+          "completed": false,
+          "guests": false,
+          "files": false,
+          "configuration": false,
+          "transport": false,
+          "frame_parity": false,
+          "draw_population": false,
+          "module_pair": false,
+          "scope": false
+        },
+        "pass": false,
+        "scope": "Authored observer calibration only; aggregate guest/frame/module and transport evidence. No original engine-route, game, or clean-shutdown proof."
+      },
+      "teardown_records_valid": false,
+      "teardown_consistent": false,
+      "teardown_fatal_observed": false,
+      "measurement_pass": false,
+      "full_admission": false,
+      "scope": "Separated authored observer measurement only. Fatal teardown blocks full admission; original engine routes and clean shutdown remain unproved."
+    },
+    "correction": {
+      "head": "8b170f1b0a8080cf939f32e52c20ab457db4eda9",
+      "run": 47491745170,
+      "status_at_check": "in_progress",
+      "mechanism": "Observe both arms only after actual process disappearance and private capture cleanup, report scoped fatal signal/Java fatal counts, keep nonzero teardown gate if either fatal. No weakening full admission."
+    }
+  },
+  "emulator": {
+    "run": 47490947673,
+    "head": "af00bc8d5facf23800b81995614f41eacfe2c660",
+    "conclusion": "success",
+    "completed_jobs": 7,
+    "digests_matched": 7,
+    "zip_inspected": false,
+    "results": [
+      {
+        "job": 145583303190,
+        "lane": "gles",
+        "artifact": 15920173335,
+        "digest": "c158a33cf39c81f280aa8e425c15d9a4a91478d85c8bc5b1fea40cdd97154369",
+        "observation": "baseline and tap captures pass"
+      },
+      {
+        "job": 145583303357,
+        "lane": "translated_jni",
+        "artifact": 15920970203,
+        "digest": "4b48b2f53a34f8652b0352aa3f1d85b7e2d648718e2fa661aed8ab000536ba2a",
+        "observation": "17,18"
+      },
+      {
+        "job": 145583303405,
+        "lane": "translated_vulkan",
+        "artifact": 15920567489,
+        "digest": "2aafa76f19953280399cf876e494fcf18a634a8132deb5d47c71ba52f73754ed",
+        "observation": "32 transfer pixels"
+      },
+      {
+        "job": 145583303429,
+        "lane": "vulkan",
+        "artifact": 15920607293,
+        "digest": "ce0bca6c7ba251cd25e72f327ff7dc6bf98ebab87ab1ba2af8e032fcc708f372",
+        "observation": "32 transfer pixels"
+      },
+      {
+        "job": 145583303444,
+        "lane": "translated_shader",
+        "artifact": 15920278039,
+        "digest": "0fafab9accd3a2f3ce04f6d351225d1878a5f994d903043c8aec8be113eaa87e",
+        "observation": "32 draw and16 negative-control pixels"
+      },
+      {
+        "job": 145583303448,
+        "lane": "video",
+        "artifact": 15920303348,
+        "digest": "772c9d37460130dc7dc40331d503ca61037b40360d15e0bb9c657791efca47f2",
+        "observation": "19 samples,9.66s"
+      },
+      {
+        "job": 145583303510,
+        "lane": "translated_split",
+        "artifact": 15920995001,
+        "digest": "31fc3a86e9c00cb367058bb501f6ac703666b232b29beda31b12a4925ee1b5a2",
+        "observation": "4 controls, translated JNI17,18"
+      }
+    ],
+    "scope": "Automatically triggered synthetic x86_64 regression; translation lanes are not native ARM64 boot or physical-device tests."
+  },
+  "validator": {
+    "path": "qa/audit_android_layer_canary.mjs",
+    "strict_controls": 28,
+    "separated_controls": 12,
+    "separated_total": 12,
+    "method": "Functions evaluated in memory, not CLI; separate measurement pass may coexist with fatal teardown, strict full admission remains false. Actual failed run rejected."
+  },
+  "scope": "Lab only, no original module capture proof, game, native ARM64, XAPK, other branch edits or duplicate dispatch."
+}
