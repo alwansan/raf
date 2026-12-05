@@ -29,6 +29,8 @@ def history():
     return q
 
 def stage_player(s):
+    for anchor in ('sun.intensity=2;sun.color=Color.white;', 'sun.transform.rotation=Quaternion.Euler(40,25,0);', 'RenderSettings.ambientLight=new Color(.12f,.12f,.12f,1);', 'cam.allowHDR=false;cam.allowMSAA=false;', 'RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear'):
+        need(s.count(anchor)==1)
     s=once(s,"[Serializable] class Input {public string run_id,scene;",
         "[Serializable] class Input {public bool residual_light_contrast;public string run_id,scene;")
     s=once(s,"public int case_index,guest_api,width=128,height=128;",
@@ -129,7 +131,7 @@ class Controls(unittest.TestCase):
         self.assertIn("stream.Length==80L*Size*Size*4",t)
         self.assertIn("sun.transform.rotation==lightRotation",t)
         with self.assertRaises(ValueError):stage_player(t)
-        with self.assertRaises(ValueError):stage_player(s.replace("sun.intensity=2;","sun.intensity=4;").replace('stream.Length==48L*Size*Size*4','stream.Length==96L*Size*Size*4'))
+        with self.assertRaises(ValueError):stage_player(s.replace("sun.intensity=2;","sun.intensity=4;"))
     def test_measure(self):
         arms=[];raw=bytearray()
         for n in ARMS:
