@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_COMPILED_PREFIX_MISMATCH_DIAGNOSTIC_CONTROLS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47569860234,
+  "prior_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-forwarding-compare-actual-47569860234.json",
+  "adapter": "tools/gt_original_script_base_forward/CompiledPrefixDiagnostic.cs",
+  "workflow": ".github/workflows/raft-gt-original-script-compiled-prefix-diagnostic-controls.yml",
+  "planned_new_controls": 9,
+  "scope": "Source-free exact base constructor call census, bounded prefix categories, contiguous final argument suffix, order and bound type checks, incoming branch and EH flags; earlier field stores or other instructions never ignored for strict parity. Nine synthetic controls. No actual mismatch cause classified yet.",
+  "actual_observed": false,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-prepared.json",
+  "next": "Observe nine controls; then independently replay exact original and rebuilt loaded assembly pins with aggregate per-site mismatch categories. No relaxed parity."
+}
