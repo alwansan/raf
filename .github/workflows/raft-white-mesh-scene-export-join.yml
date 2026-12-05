@@ -1,5 +1,11 @@
 name: WHITE MESH private original scene source-bound shader pointer transaction
 on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-scene-export-join.yml
+      - tools/white_mesh_batch/wm01_scene_shader_transaction.py
+      - tools/white_mesh_batch/wm01_scene_export_join.py
   workflow_dispatch:
 permissions:
   contents: read
