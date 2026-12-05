@@ -26,7 +26,7 @@ jobs:
       - name: Authenticate prior nonadmission and run new source-free controls
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_original_script_default_shape/Program.cs)" = c5db8cd9969e9fa787d4b77a2c6374c19aafbe82
+          test "$(git hash-object tools/gt_original_script_default_shape/Program.cs)" = 787bc310e0690d09d7ca8b126dc555ba272dbd0f
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-context-actual-47548249229.json)" = 77429bd97c2ed15fadef971d5169272d2f845bcb
           test "$(git hash-object tools/gt_original_script_site_context/ScriptSiteContext.csproj)" = d952bf7f807af0481717f2679f5e8522a932f29f
           python3 - <<'PY'
