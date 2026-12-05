@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_REFINED_DEFAULT_EXPRESSION_SYNTAX_CONSUMER_CONTROLS",
+  "prior_actual_run": 47548249229,
+  "prior_authenticated_other_sites": 2,
+  "prior_default_candidates": 0,
+  "prior_initobj_candidates": 0,
+  "run": 47551165406,
+  "head": "2e01957f8614a3146d33b72e5a52ae595ba2313c",
+  "code_commit": "dceea0b433a5e212e18cf0a903a86d5561a4441a",
+  "code_blob": "c5db8cd9969e9fa787d4b77a2c6374c19aafbe82",
+  "prior_receipt_blob": "77429bd97c2ed15fadef971d5169272d2f845bcb",
+  "planned_controls": 24,
+  "observed_status": "in_progress",
+  "job": 145770961266,
+  "actual_observed": false,
+  "scope": "Source-free Roslyn syntax census of exact default type token, immediate non-parenthesized consumer and outer expression context, including named/ref arguments, explicit/inferred local initializer, property/field/parameter, assignment, return/yield, expression body/lambda, cast, conditional/coalesce, switch arm, array/collection initializer and other. Exact location partition, SHA256 pre/post file guard; no semantic binding or IL instruction mapping. Original authenticated replay only after actual controls pass, then independently match owner and site partition; no original acquisition in this run.",
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
