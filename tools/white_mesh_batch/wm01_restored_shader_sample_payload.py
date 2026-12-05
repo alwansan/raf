@@ -22,7 +22,7 @@ from tools.gt_top_original_renderer import probe as graph
 from tools.gt_distinct_rank_candidate import audit as candidate
 from tools.gt_rank2_b46_provenance import audit as traces
 from tools.gt_shader_fanout import audit as fanout
-from tools.gt_original_light_hierarchy.audit import Graph
+from tools.gt_original_light_hierarchy.audit import Graph,local,flag,MAX_DEPTH
 from scripts import gt_verify_original_mesh_export as geo,gt_zip2_payloads as zip2
 from scripts.w1_probe_original_shader_links import resolve_pointer
 need=tx.need
@@ -37,6 +37,20 @@ def history():
     need(a["run_id"]==47540466013 and a["job_id"]==145737355781 and a["head_sha"]=="7150d0710d36481a2741d3f25340c6264daae966" and a["conclusion"]=="success")
     need(q["status"]=="OBSERVED_BOUNDED_NONANCHOR_EXPORT_SCOPE" and q["physical_trace_nonanchor_pairs_by_shader"]==[0,608] and q["bounded_selected_renderers"]==12 and q["next_bounded_sample_pairs_available"]==20 and q["source_owners_rehashed"] is True and q["final_export_input_rehashed"] is True)
     need(q["same_export_material_counts_by_shader"][1]["material_saved_values_and_texture_edges_exact"]==18 and q["same_export_material_counts_by_shader"][1]["actual_material_shader_edge_exact"]==21 and q["game_runtime"] is False)
+
+def source_sample_chain(g,rid,fid):
+    # The prior anchor-specific helper asserts exactly five ancestors.
+    # New samples must preserve their own complete, reciprocally linked chain.
+    go=local(g.body(rid)["m_GameObject"],g.table,{("GameObject",1)})
+    need(local(g.body(fid)["m_GameObject"],g.table,{("GameObject",1)})==go and rid in g.ids(go) and fid in g.ids(go))
+    need(flag(g.body(rid).get("m_Enabled"))[0] is True)
+    chain=g.chain(g.transform_for(go),go)
+    return sample_chain_values(chain,g.body(go)["m_Layer"])
+
+def sample_chain_values(chain,layer):
+    need(1<=len(chain)<=min(MAX_DEPTH,256) and all(a is True for a,_,_ in chain))
+    need(type(layer) is int and 0<=layer<=31)
+    return dict(layer=layer,chain=[hierarchy.local_trs(d) for _,_,d in chain])
 
 def provider_admitted(names,records):
     if len(names)>MAX_PROVIDERS:return False
@@ -109,6 +123,19 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     targets={k for c in chosen for k in c["textures"]}
     out.update(source_descriptor_pairs_examined=len(examined),source_descriptor_pairs_admitted=len(items),source_descriptor_rejections=dict(issues),selected_new_graphs=len(chosen),selected_new_materials=len({c["material"] for c in chosen}),selected_new_meshes=len({c["mesh"] for c in chosen}),selected_new_textures=len(targets),selected_source_texture_mips=sum(texture_cache[k][2]["mips"] for k in targets),selected_source_texture_bytes=sum(texture_cache[k][1] for k in targets),selected_provider_count=len(providers),selected_provider_bytes=sum(records["Raft_Data/"+n][1] for n in providers))
     need(len(chosen)>=2 and provider_admitted(providers,records) and out["selected_source_texture_bytes"]<=128*1024**2)
+    out["phase"]="new_sample_source_hierarchy"
+    g=Graph(list(file(anchor["scene"]).objects.values()))
+    chains={};depths=Counter();failures=Counter()
+    for c in chosen:
+        r=c["row"]
+        try:
+            chain=source_sample_chain(g,r["renderer"],r["filter"])
+            chains[r["renderer"]]=chain;depths[str(len(chain["chain"]))]+=1
+        except Exception as e:
+            failures[type(e).__name__]+=1
+    out.update(source_sample_hierarchy_depths=dict(depths),source_sample_hierarchy_admitted=len(chains),source_sample_hierarchy_failure_types=dict(failures))
+    need(len(chains)==len(chosen))
+    del g;gc.collect()
     out["phase"]="bounded_authenticated_export_input"
     seeds={anchor["scene"],"globalgamemanagers.assets","resources.assets",key[0]}|{c["material"][0] for c in chosen}|{c["mesh"][0] for c in chosen}|{k[0] for k in targets}
     selected,missing=join.owner_closure(seeds,paths,records,lambda n:[x.path for x in file(n).externals])
@@ -141,10 +168,7 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     pins={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|providers|{"globalgamemanagers"}}
     join.rehash_inventory(folder,pins,zip2.fingerprint)
     out["new_sample_input_verified"]=True
-    # Capture original hierarchy, not a newly authored diagnostic mesh.
-    g=Graph(list(file(anchor["scene"]).objects.values()))
-    chains={c["row"]["renderer"]:hierarchy.source_chain(g,c["row"]["renderer"],c["row"]["filter"]) for c in chosen}
-    files.clear();del g;gc.collect()
+    files.clear();gc.collect()
     out["phase"]="fresh_private_sample_export"
     destination=root/"new-sample-output";w1=root/"sample-w1.json";b02=root/"sample-b02.json";rt=root/"sample-renderer.json"
     env=os.environ.copy();env.update(DOTNET_PROCESSOR_COUNT="2",RAFT_PRIVATE_EXPORT_ALL_TEXTURE_PROVENANCE="1",RAFT_PRIVATE_EXPORT_LINEAGE=str(w1),RAFT_PRIVATE_EXPORT_TEXTURE_LINEAGE=str(b02),RAFT_PRIVATE_EXPORT_RENDERER_LINEAGE=str(rt))
@@ -247,6 +271,13 @@ class Controls(unittest.TestCase):
         got,names=choose(items,records)
         self.assertEqual([x["row"]["renderer"] for x in got],[1,3]);self.assertEqual(names,{"a","b"})
         self.assertFalse(provider_admitted({"c"},records))
+    def test_variable_source_depth_and_activation(self):
+        d=dict(m_LocalPosition=dict(x=0,y=0,z=0),m_LocalRotation=dict(x=0,y=0,z=0,w=1),m_LocalScale=dict(x=1,y=1,z=1))
+        for depth in (1,3,5,8):
+            self.assertEqual(len(sample_chain_values([(True,"bool",d)]*depth,2)["chain"]),depth)
+        for chain in ([],[(False,"bool",d)],[(None,"unknown",d)]):
+            with self.assertRaises(ValueError):sample_chain_values(chain,2)
+        with self.assertRaises(ValueError):sample_chain_values([(True,"bool",d)],32)
     def test_missing_provider_rejected(self):
         self.assertFalse(provider_admitted({"unknown"},{}))
 if __name__=="__main__":raise SystemExit(main())

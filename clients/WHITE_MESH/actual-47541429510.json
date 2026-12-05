@@ -1,0 +1,100 @@
+{
+  "run_id": 47541429510,
+  "run_attempt": 1,
+  "job_id": 145740334187,
+  "head_sha": "b91f5260ea42957c830c894e583ade8a2127e663",
+  "conclusion": "failure",
+  "authored_controls": 13,
+  "observation": {
+    "XAPK": false,
+    "authenticated_sample_providers": 2,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "full_mip_runtime_parity": false,
+    "game_runtime": false,
+    "new_sample_input_verified": true,
+    "original_payload_exported": false,
+    "phase": "bounded_authenticated_export_input",
+    "production_modified": false,
+    "selected_new_graphs": 4,
+    "selected_new_materials": 4,
+    "selected_new_meshes": 4,
+    "selected_new_textures": 13,
+    "selected_provider_bytes": 312860000,
+    "selected_provider_count": 2,
+    "selected_serialized_bytes": 412553008,
+    "selected_serialized_owners": 15,
+    "selected_source_texture_bytes": 10879256,
+    "selected_source_texture_mips": 135,
+    "source_descriptor_pairs_admitted": 128,
+    "source_descriptor_pairs_examined": 128,
+    "source_descriptor_rejections": {},
+    "source_material_objects_scanned": 1556,
+    "source_material_scan_unproved": {},
+    "source_materials_by_shader": [
+      5,
+      674
+    ],
+    "source_new_single_slot_pairs_in_anchor_scene": 571,
+    "source_resource_owner_counts_by_shader": [
+      {},
+      {
+        "active_slots": 706,
+        "class_MeshRenderer": 953,
+        "class_ParticleSystemRenderer": 18,
+        "class_SkinnedMeshRenderer": 86,
+        "class_TrailRenderer": 3,
+        "matching_renderers": 1060,
+        "matching_slots": 1092,
+        "state_active": 682,
+        "state_hierarchy_inactive": 378
+      }
+    ],
+    "source_scene_counts_by_shader": [
+      {
+        "active_slots": 1772,
+        "admitted_active_mesh_slots": 1772,
+        "class_MeshRenderer": 1772,
+        "distinct_active_materials": 5,
+        "distinct_active_scene_owners": 23,
+        "distinct_admitted_material_mesh_pairs": 18,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      {
+        "active_mesh_graph_unproved": 54,
+        "active_slots": 40729,
+        "admitted_active_mesh_slots": 40537,
+        "class_LineRenderer": 1,
+        "class_MeshRenderer": 60841,
+        "class_ParticleSystemRenderer": 150,
+        "class_SkinnedMeshRenderer": 18,
+        "distinct_active_materials": 540,
+        "distinct_active_scene_owners": 33,
+        "distinct_admitted_material_mesh_pairs": 2516,
+        "matching_renderers": 61010,
+        "matching_slots": 66095,
+        "state_active": 39154,
+        "state_hierarchy_inactive": 2075,
+        "state_renderer_disabled": 19781
+      }
+    ],
+    "source_scope_resource_owners_scanned": 42,
+    "source_scope_scan_unproved": {},
+    "source_scope_scene_owners_scanned": 40,
+    "status": "INCONCLUSIVE",
+    "unavailable_external_owner_classes": {
+      "engine_builtin_owner_name": 2
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15942135652,
+    "size_in_bytes": 937,
+    "digest": "sha256:a159afd63707fb4172be9e1274327bb27f44e6301660422f692c393c41dee6e6",
+    "zip_independently_opened": false
+  },
+  "cleanup": "success",
+  "source": "verified aggregate job log and artifact metadata"
+}
