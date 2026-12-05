@@ -5,7 +5,7 @@ source/export hierarchy on renderer/filter anchors without inferring an
 ancestor trace. Record original serialized lighting context independently.
 Only aggregate counts are published; do not repair any scene in this gate.
 """
-import argparse,contextlib,gc,json,unittest
+import argparse,contextlib,gc,json,math,unittest
 from collections import Counter,defaultdict
 from pathlib import Path
 from tools.gt_full_b46_native_arrays import priority_native_draw_geometry_join as geometry
@@ -75,12 +75,104 @@ def source_lighting(graph):
     need(c["light_headers"]==sum(c[k] for k in ("light_active","light_inactive","light_unproved")),"priority_scene_light_partition")
     return c
 
+
+def finite_number(v):
+    return type(v) in (int,float) and math.isfinite(v) and abs(v)<=1e20
+
+def mask_bits(v):
+    if type(v) is dict:
+        if set(v)!={"m_Bits"}:return None
+        v=v["m_Bits"]
+    return v&0xffffffff if type(v) is int and -(1<<31)<=v<(1<<32) else None
+
+def layer_relation(layer,masks,unknown):
+    if type(layer) is not int or not 0<=layer<=31:return "source_layer_unproved"
+    if any(m is not None and m&(1<<layer) for m in masks):return "known_local_point_mask_includes"
+    if unknown or any(m is None for m in masks):return "local_point_mask_unproved"
+    return "known_local_point_mask_excludes" if masks else "no_serialized_active_local_point"
+
+def point_position(chain):
+    # Mathematical composition of local TRS, not a runtime world transform.
+    p=(0.,0.,0.)
+    for _,_,t in chain:
+        q=h.qnorm(h.vec(t.get("m_LocalRotation"),"xyzw"))
+        sc=h.vec(t.get("m_LocalScale"),"xyz")
+        pos=h.vec(t.get("m_LocalPosition"),"xyz")
+        v=h.rotate(q,tuple(a*b for a,b in zip(sc,p)))
+        p=tuple(a+b for a,b in zip(pos,v))
+        h.require(all(finite_number(a) for a in p),"point_world_position_nonfinite")
+    return p
+
+def field_number(t,k):
+    if k not in t:return "absent"
+    return "finite_nonnegative" if finite_number(t[k]) and t[k]>=0 else "unproved"
+
+def field_color(t,k):
+    if k not in t:return "absent"
+    v=t[k]
+    return "finite_rgba" if type(v) is dict and all(finite_number(v.get(c)) for c in "rgba") else "unproved"
+
+def ambient_fields(t):
+    c=Counter()
+    mode=t.get("m_AmbientMode")
+    c["ambient_mode_"+(str(mode) if type(mode) is int and mode in (0,1,3) else "unproved")]+=1
+    c["ambient_intensity_"+field_number(t,"m_AmbientIntensity")]+=1
+    for k,label in (("m_AmbientSkyColor","sky"),("m_AmbientEquatorColor","equator"),("m_AmbientGroundColor","ground"),("m_AmbientLight","legacy")):
+        c["ambient_"+label+"_"+field_color(t,k)]+=1
+    return c
+
+def provider_context(graph):
+    # Per-owner association only. No cross-owner or runtime-created light inferred.
+    c=Counter();masks=[];unknown=False
+    for i,obj in graph.table.items():
+        k=kind(obj)
+        if k==("RenderSettings",104):
+            c["render_settings_headers"]+=1
+            try:c.update(ambient_fields(graph.body(i)))
+            except (h.Unresolved,ValueError,KeyError,TypeError):c["render_settings_body_unproved"]+=1
+        if k!=("Light",108):continue
+        try:
+            t=graph.body(i)
+            go=h.local(t["m_GameObject"],graph.table,{("GameObject",1)})
+            h.require(i in graph.ids(go),"point_owner_membership")
+            chain=graph.chain(graph.transform_for(go),go)
+            enabled,_=h.flag(t.get("m_Enabled"))
+            if enabled is None or any(row[0] is None for row in chain):
+                unknown=True;c["light_activation_unproved"]+=1;continue
+            if not enabled or not all(row[0] for row in chain):
+                c["inactive_lights"]+=1;continue
+            typ=t.get("m_Type")
+            if type(typ) is not int:
+                unknown=True;c["active_type_unproved"]+=1;continue
+            if typ!=2:
+                c["active_nonpoint_lights"]+=1;continue
+            c["active_local_point_lights"]+=1
+            m=mask_bits(t.get("m_CullingMask"));masks.append(m)
+            c["point_mask_known" if m is not None else "point_mask_unproved"]+=1
+            c["point_color_"+field_color(t,"m_Color")]+=1
+            c["point_intensity_"+field_number(t,"m_Intensity")]+=1
+            c["point_range_"+field_number(t,"m_Range")]+=1
+            try:point_position(chain);c["point_position_math_composed"]+=1
+            except (h.Unresolved,ValueError,KeyError,TypeError,OverflowError):c["point_position_unproved"]+=1
+        except (h.Unresolved,ValueError,KeyError,TypeError,IndexError,OverflowError):
+            unknown=True;c["light_owner_or_activation_unproved"]+=1
+    return c,masks,unknown
+
+def provider_prior():
+    r=json.loads((BASE/"priority-native-scene-context-actual-47532902215.json").read_text())
+    o=r["observed"]
+    need(r["actual_run"]==47532902215 and r["job_conclusion"]=="success"
+         and o["source_native_graphs_exact"]==5883 and o["source_owner_count"]==2
+         and o["source_lighting_counts"]["light_active_type_point"]==1
+         and o["source_lighting_context"]["source_owners_with_active_directional"]==0
+         and o["original_scene_lighting_verified"] is False,"priority_scene_provider_prior")
+
 def validate_partition(counts,total):
     need(sum(counts[k] for k in STATES)==total,"priority_scene_partition")
 
 def run(a,out):
     import UnityPy
-    prior()
+    prior();provider_prior()
     out["phase"]="same_instance_exact_geometry"
     g={};geometry.run(a,g)
     need(g["phase"]=="complete" and g["source_native_graphs_exact"]==5883 and g["exact_geometry_material_witnesses"]==3 and g["source_unchanged"] is True,"priority_scene_geometry")
@@ -111,12 +203,13 @@ def run(a,out):
     nmap,bad,alias=link.target_maps(((rt,{23,33}),),rkeys|fkeys)
     ownersets=defaultdict(list)
     for e in edges:ownersets[tuple(e["origin"])[1]].append(e)
-    counts=Counter();source_fields=Counter();lighting=Counter();source_nodes=set();jobs=defaultdict(list);light_context=Counter()
+    counts=Counter();source_fields=Counter();lighting=Counter();source_nodes=set();jobs=defaultdict(list);light_context=Counter();providers_c=Counter();layer_c=Counter()
     for owner,es in sorted(ownersets.items()):
         rel="Raft_Data/"+owner
         need(rel in known and zip2.fingerprint(root/rel)==(known[rel][1],known[rel][2]),"priority_scene_owner")
         env=UnityPy.load(str(root/rel));graph=h.Graph(env.file.objects.values())
         lights=source_lighting(graph);lighting.update(lights)
+        pc,masks,unknown=provider_context(graph);providers_c.update(pc)
         light_context["source_owners_with_active_directional"]+=int(lights["light_active_type_directional"]>0)
         light_context["slots_in_owners_with_active_directional"]+=len(es) if lights["light_active_type_directional"] else 0
         light_context["source_owners_with_typed_sun"]+=int(lights["sun_local_typed"]>0)
@@ -130,8 +223,9 @@ def run(a,out):
                 source_nodes.update(k for k,_ in before)
                 counts["source_serialized_hierarchy_active_slots"]+=int(all(v["active"] for _,v in before))
                 source_fields.update(context.renderer_fields(rsource[rk][0]))
+                layer_c[layer_relation(before[0][1]["layer"],masks,unknown)]+=1
             except (h.Unresolved,ValueError,KeyError,TypeError,IndexError,OverflowError):
-                counts["source_hierarchy_unproved"]+=1;continue
+                counts["source_hierarchy_unproved"]+=1;layer_c["source_hierarchy_unproved"]+=1;continue
             if any(k not in nmap or k in bad or k in alias for k in (rk,fk)) or nmap[rk][0]!=nmap[fk][0]:
                 counts["native_hierarchy_unproved"]+=1;continue
             rg,rf=nmap[rk];_,ff=nmap[fk]
@@ -160,8 +254,10 @@ def run(a,out):
                 counts["native_hierarchy_unproved"]+=1
         del native;gc.collect()
     validate_partition(counts,5883)
+    need(sum(layer_c.values())==5883,"priority_scene_provider_partition")
+    need(providers_c["active_local_point_lights"]==lighting["light_active_type_point"],"priority_scene_provider_population")
     need(all(zip2.fingerprint(root/x)==(known[x][1],known[x][2]) for x in owners|providers),"priority_scene_source_rehash")
-    out.update(status="OBSERVED_PRIORITY_NATIVE_SCENE_CONTEXT",phase="complete",source_unchanged=True,priority_slots=5883,priority_materials=3,source_native_graphs_exact=5883,exact_geometry_witnesses=3,source_owner_count=len(ownersets),source_unique_hierarchy_nodes=len(source_nodes),mapped_relative_hierarchy_nodes=len(forward),actual_scene_files=sum(file_kinds.values()),actual_file_kinds=dict(file_kinds),slot_context_counts=dict(counts),unique_node_field_counts=dict(fields),trs_drift_classification=dict(drift),source_renderer_fields=dict(source_fields),source_lighting_counts=dict(lighting),source_lighting_context=dict(light_context),all_priority_relative_chains_exact=counts["exact_relative_chain"]==5883,direct_ancestor_trace_verified=False,original_scene_lighting_verified=False,original_runtime_keyword_route_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_SCENE_CONTEXT",phase="complete",source_unchanged=True,priority_slots=5883,priority_materials=3,source_native_graphs_exact=5883,exact_geometry_witnesses=3,source_owner_count=len(ownersets),source_unique_hierarchy_nodes=len(source_nodes),mapped_relative_hierarchy_nodes=len(forward),actual_scene_files=sum(file_kinds.values()),actual_file_kinds=dict(file_kinds),slot_context_counts=dict(counts),unique_node_field_counts=dict(fields),trs_drift_classification=dict(drift),source_renderer_fields=dict(source_fields),source_lighting_counts=dict(lighting),source_lighting_context=dict(light_context),source_light_provider_counts=dict(providers_c),source_point_layer_relation_counts=dict(layer_c),source_point_layer_influence_verified=False,source_ambient_runtime_binding_verified=False,source_point_world_position_runtime_verified=False,all_priority_relative_chains_exact=counts["exact_relative_chain"]==5883,direct_ancestor_trace_verified=False,original_scene_lighting_verified=False,original_runtime_keyword_route_verified=False)
 
 class Controls(unittest.TestCase):
     def test_filter_owner(self):
@@ -173,6 +269,29 @@ class Controls(unittest.TestCase):
         validate_partition(q,2)
         with self.assertRaises(ValueError):validate_partition(q,3)
     def test_prior(self):prior()
+    def test_mask_bits(self):
+        self.assertEqual(mask_bits({"m_Bits":-1}),0xffffffff)
+        self.assertEqual(mask_bits(1<<31),1<<31)
+        for v in (True,1.0,{"m_Bits":1,"extra":0},1<<32,None):self.assertIsNone(mask_bits(v))
+    def test_layer_relation(self):
+        self.assertEqual(layer_relation(31,[1<<31],False),"known_local_point_mask_includes")
+        self.assertEqual(layer_relation(2,[1],False),"known_local_point_mask_excludes")
+        self.assertEqual(layer_relation(2,[None],False),"local_point_mask_unproved")
+        self.assertEqual(layer_relation(2,[],True),"local_point_mask_unproved")
+        self.assertEqual(layer_relation(2,[],False),"no_serialized_active_local_point")
+        self.assertEqual(layer_relation(True,[1],False),"source_layer_unproved")
+    def test_ambient_fields(self):
+        c=ambient_fields({"m_AmbientMode":3,"m_AmbientIntensity":1.0,"m_AmbientSkyColor":{"r":1,"g":0,"b":0,"a":1}})
+        self.assertEqual(c["ambient_mode_3"],1)
+        self.assertEqual(c["ambient_intensity_finite_nonnegative"],1)
+        self.assertEqual(c["ambient_sky_finite_rgba"],1)
+        self.assertEqual(c["ambient_equator_absent"],1)
+        self.assertEqual(field_color({"x":{"r":1,"g":0,"b":float("nan"),"a":1}},"x"),"unproved")
+        self.assertEqual(field_number({"x":True},"x"),"unproved")
+    def test_point_position(self):
+        def t(x,scale):return {"m_LocalPosition":{"x":x,"y":0,"z":0},"m_LocalRotation":{"x":0,"y":0,"z":0,"w":1},"m_LocalScale":{"x":scale,"y":1,"z":1}}
+        self.assertEqual(point_position([(True,"bool",t(2,1)),(True,"bool",t(10,3))]),(16.,0.,0.))
+    def test_provider_prior(self):provider_prior()
 
 def main():
     ap=argparse.ArgumentParser()

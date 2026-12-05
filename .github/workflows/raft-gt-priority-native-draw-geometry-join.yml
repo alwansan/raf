@@ -1,4 +1,4 @@
-name: GT priority native original scene context and lighting audit
+name: GT priority native original point light and ambient provider census
 on:
   push:
     branches: [feature/android-native-port]
@@ -196,7 +196,9 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_keyword_mask_relation.py)" = 1ed4399c8596f3b3879e2c6f885fd44d7f3cc027
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_scene_context.py)" = bf6985a9bdaf46aaa8644c5e57a17c82138f612f
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_scene_context.py)" = d9f98df19c114684280198c2a1f5d17eec9977c4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-scene-context-actual-47532902215.json)" = cb2fa7880b4239b0eb6c2c2c6d1becc4f485b91c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-light-provider-prepared.json)" = 147bcce6fe1f8b92ea7321c622fcad84ca742cdc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-lit-camera-texture-effects-actual-47529952593.json)" = 488ada821d80a2eebd343fa27376e79248a22904
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-scene-context-prepared.json)" = cd05a930151cd3226ce693c8da67d18a1ad1cdf1
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-draw-geometry-join-prepared.json)" = df620815a34ce50471da1ff0ac76395148fab701
@@ -451,7 +453,7 @@ jobs:
         run: |
           set -euo pipefail
           timeout 1800s python3 -B -m tools.gt_full_b46_native_arrays.flagged_expanded_scene_link_audit audit --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --child "${{ steps.expanded_export.outcome }}" --out "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json"
-      - name: Join exact priority geometry and audit original source/export hierarchy and lighting
+      - name: Join exact priority geometry and audit original source point light and ambient provider context
         run: |
           set -euo pipefail
           timeout 2400s python3 -B -m tools.gt_full_b46_native_arrays.priority_native_scene_context --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --receipt "$RUNNER_TEMP/gt-flagged-expanded-links-safe.json" --out "$RUNNER_TEMP/gt-priority-native-scene-context-safe.json"
