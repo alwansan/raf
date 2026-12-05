@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_MISSING_SCENE_MESH_MATERIAL_SOURCE",
+  "prior_run": 47479882529,
+  "scope": "Reverse exact same-instance source Renderer23/Filter33 document trace for missing m_Materials ordinal or m_Mesh edge in actual containers; require source class/slot cardinality and actual original PPtr schema, distinguish null, unproved, selected target typed present/wrong class/absent, external owner in pinned ZIP2 manifest but outside input, and owner absent. Group distinct original targets and outside owner bytes; no source target inferred from missing export GUID. Separately count exact literal missing GUID matches in pinned public exporter C# source, not executed branch proof. Five new controls. No source acquisition expansion, editor, production, device, or XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
