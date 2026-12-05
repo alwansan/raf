@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SOURCE_SHADER_CANDIDATE_AND_SHADOW_BUILD_FAILURE_AUDIT",
+  "gt": {
+    "run": 47469011017,
+    "job": 145512757450,
+    "head": "07e9ab6544448cf56b167ea3739be11d236382e6",
+    "artifact": {
+      "id": 15909919901,
+      "bytes": 3529,
+      "digest": "sha256:c4839dac57dc19cf027abdc4737c4fbf566dc5963583675e7c6c9fd708da6e1a",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 123,
+    "candidate_structure": {
+      "actual_engine_route_verified": false,
+      "actual_shader_asset_payload_verified": false,
+      "actual_shaderlab_all_passes_programmed": true,
+      "actual_shaderlab_balanced": true,
+      "actual_shaderlab_dummy_marker": false,
+      "actual_shaderlab_no_subprogram_marker": false,
+      "actual_shaderlab_pass_count": 4,
+      "actual_shaderlab_programmed_pass_count": 4,
+      "actual_shaderlab_source_pass_topology_exact": true,
+      "actual_shaderlab_subshader_count": 1,
+      "authored_property_comparison_observed": true,
+      "authored_property_counts": {
+        "exported_authored_property_count": 35,
+        "exported_property_names_not_authored_in_source": 0,
+        "exported_texture_property_count": 6,
+        "matched_name_different_type": 0,
+        "matched_name_type_different_default": 0,
+        "original_authored_property_names_missing_in_export": 0,
+        "original_names_and_types_matched": 35,
+        "source_authored_property_count": 35,
+        "source_authored_texture_property_count": 6
+      },
+      "authored_property_defaults_exact": true,
+      "authored_property_names_types_exact": true,
+      "authored_property_source_serialization_supported": true,
+      "exported_shader_name_matches_source": true,
+      "original_program_equivalence_verified": false,
+      "shader_export_classification": "PROGRAM_STRUCTURE_PRESENT_EQUIVALENCE_UNPROVED",
+      "source_authored_property_count": 35,
+      "source_normal_pass_count": 4,
+      "source_pass_count": 4,
+      "source_subshader_count": 1
+    },
+    "cpu_interface_counts": {
+      "cpu_expected_interface_locations": 464,
+      "original_source_pins": 464,
+      "projected_routes": 8,
+      "projected_source_pins": 100,
+      "source_pair_routes": 33
+    },
+    "scope": "Private same-export replacement of traced dummy shader, 4/4 original pass shape, 35/35 authored property names/types/defaults, 58 translated source programs, 33 exact source pairs and8 projected VERTEXLIGHT_ON vertex-only routes. 464 CPU interface locations (100 projected). Synthetic route selector and diagnostic markers are not original Unity selection; no recovered original missing fragment, Unity import, runtime draw, production replacement or exact program equivalence. Meta unchanged and link/material recheck exact."
+  },
+  "wm": {
+    "run": 47468952443,
+    "job": 145512571653,
+    "head": "844833ef2f815173ab49c33c13c9cf3676f74b7e",
+    "artifact": {
+      "id": 15910697068,
+      "bytes": 3916,
+      "digest": "sha256:96d418347d280016e9d78578db90e9240e89dd8331ea8a242b58a17f83fc4997",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 4,
+    "stage_counts": {
+      "accepted": 96,
+      "named_cb_offsets_exact": 96,
+      "observed": 96,
+      "parameter_decoded": 96,
+      "resource_binding_exact": 96,
+      "vertex_semantics_exact": 48
+    },
+    "offline_counts": {
+      "accepted": 48,
+      "combined_hlsl": 48,
+      "combined_pair_varying_locations_compatible": 48,
+      "fragment_compiled": 48,
+      "fragment_io_locations_exact": 48,
+      "fragment_resource_names_types_exact": 48,
+      "fragment_valid": 48,
+      "merged_layouts": 48,
+      "observed": 48,
+      "vertex_compiled": 48,
+      "vertex_io_locations_exact": 48,
+      "vertex_resource_names_types_exact": 48,
+      "vertex_valid": 48
+    },
+    "translated_programs": 18,
+    "parameter_blobs": 11,
+    "observation": {
+      "XAPK": false,
+      "authored_shader_bodies": false,
+      "engine_routes_verified": false,
+      "failure_reason": "multi_keyword_domain_contract",
+      "failure_type": "ValueError",
+      "full_original_shader_recovered": false,
+      "game_runtime": false,
+      "measurement_complete": true,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "original_shadow_decoded_stage_pairs": 0,
+      "original_shadow_exact_key_pairs": 0,
+      "original_shadow_io_exact": 0,
+      "original_shadow_registered": 48,
+      "phase": "verify",
+      "physical_phone": false,
+      "rows": [
+        {
+          "bundle_built": false,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 96,
+              "exact_matches": 32,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 32,
+              "missing_axes": [
+                {
+                  "axis": "INSTANCING_ON",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_errors": 1,
+          "ordinal": 0,
+          "phase": "build",
+          "registered": 32,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 32,
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 48,
+              "exact_matches": 16,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 16,
+              "missing_axes": [
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_errors": 1,
+          "ordinal": 1,
+          "phase": "build",
+          "registered": 16,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 16,
+          "source_pass": 6
+        }
+      ],
+      "status": "INCONCLUSIVE"
+    },
+    "scope": "48/48 source exact pairs staged, 96/96 named stage binding accepted and offline paired HLSL/SPIR-V interface verification; 48/48 Unity variant registrations and passive Vertex key census, no fragment callback. Both builds fail with one compiler error each; no Unity bundle or decoded stage pairs, no original renderer draw. Actual error text not in safe aggregate, exact cause unknown. Guarded authored controls follow-up 47469745389 active at check; no duplicate dispatch."
+  },
+  "independent_model": {
+    "admission_flag_combinations": 256,
+    "admission_matches": 256,
+    "selector_key_domain_cases": 2040,
+    "selector_matches": 2040,
+    "scope": "Synthetic logical admission and anonymous exact-set selection tests, not actual source programs or GPU."
+  },
+  "prior_evidence_blob": "acdf7ac38d9ef69cfaf2e8534185b6033d2e1e05",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_status": true,
+    "gt_baseline": true,
+    "gt_structure": true,
+    "gt_props": true,
+    "gt_regen": true,
+    "gt_route": true,
+    "gt_interface": true,
+    "gt_links": true,
+    "gt_scope": true,
+    "wm_source": true,
+    "wm_counts": true,
+    "wm_stage": true,
+    "wm_offline": true,
+    "wm_reg": true,
+    "wm_callback": true,
+    "wm_build_failure": true,
+    "wm_scope": true,
+    "synthetic_admission": true,
+    "synthetic_selector": true
+  },
+  "checks_total": 23,
+  "checks_passed": 23,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
