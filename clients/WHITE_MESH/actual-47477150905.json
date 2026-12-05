@@ -1,0 +1,2094 @@
+{
+  "schema": 1,
+  "run": 47477150905,
+  "job": 145539225012,
+  "head": "1951159425713349e1d28ecc9a29c76fefb7e512",
+  "conclusion": "success",
+  "authored_controls": 7,
+  "artifact": {
+    "id": 15914254590,
+    "bytes": 3318,
+    "digest": "sha256:d9c2c35b29434fed179c6ea5f0ead4787800f5a0d5f444384178ad74485b1e38"
+  },
+  "evidence": "official aggregate logs and artifact metadata; ZIP unopened",
+  "observation": {
+    "D_admitted_source_graphs_by_material_count": 5,
+    "D_anonymous_per_material_candidate_populations": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        11,
+        0,
+        11
+      ],
+      [
+        121,
+        121,
+        0,
+        121
+      ],
+      [
+        545,
+        545,
+        0,
+        545
+      ],
+      [
+        1094,
+        1094,
+        0,
+        1094
+      ]
+    ],
+    "D_source_candidate_census": {
+      "active_multi": 1,
+      "active_single": 1771,
+      "matching_renderers": 1772,
+      "matching_slots": 1772,
+      "state_active": 1772
+    },
+    "D_source_distinct_mesh_links": 15,
+    "D_source_matching_scene_owners": 23,
+    "XAPK": false,
+    "additional_serialized_bytes": 819595355,
+    "additional_serialized_owners": 82,
+    "all_selected_serialized_owners_authenticated": true,
+    "candidate_shader_unproved": 0,
+    "five_material_shader_groups": 4,
+    "game_runtime": false,
+    "keyword_cover_compiler_strip_verified": false,
+    "keyword_cover_extra_total": 804,
+    "keyword_cover_orphans_paired": false,
+    "keyword_cover_paired_total": 524,
+    "keyword_cover_rows": [
+      {
+        "exact_without_strip": false,
+        "extra_fragment_only": 0,
+        "extra_keys": 48,
+        "extra_neither_stage": 32,
+        "extra_vertex_only": 16,
+        "fixed_axes": 1,
+        "fragment_only_total": 72,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ForwardBase",
+        "minimum_cartesian_superset": 128,
+        "missing_paired": 0,
+        "paired": 80,
+        "pass_ordinal": 0,
+        "variable_axes": 8,
+        "vertex_only_total": 112
+      },
+      {
+        "exact_without_strip": false,
+        "extra_fragment_only": 0,
+        "extra_keys": 484,
+        "extra_neither_stage": 484,
+        "extra_vertex_only": 0,
+        "fixed_axes": 0,
+        "fragment_only_total": 13,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 5,
+            "blank": false,
+            "choices": 5,
+            "raw_flag": 0
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ForwardAdd",
+        "minimum_cartesian_superset": 640,
+        "missing_paired": 0,
+        "paired": 156,
+        "pass_ordinal": 1,
+        "variable_axes": 14,
+        "vertex_only_total": 0
+      },
+      {
+        "exact_without_strip": true,
+        "extra_fragment_only": 0,
+        "extra_keys": 0,
+        "extra_neither_stage": 0,
+        "extra_vertex_only": 0,
+        "fixed_axes": 0,
+        "fragment_only_total": 0,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 2,
+            "blank": false,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ShadowCaster",
+        "minimum_cartesian_superset": 32,
+        "missing_paired": 0,
+        "paired": 32,
+        "pass_ordinal": 2,
+        "variable_axes": 7,
+        "vertex_only_total": 0
+      },
+      {
+        "exact_without_strip": false,
+        "extra_fragment_only": 0,
+        "extra_keys": 48,
+        "extra_neither_stage": 32,
+        "extra_vertex_only": 16,
+        "fixed_axes": 0,
+        "fragment_only_total": 72,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "Deferred",
+        "minimum_cartesian_superset": 128,
+        "missing_paired": 0,
+        "paired": 80,
+        "pass_ordinal": 3,
+        "variable_axes": 8,
+        "vertex_only_total": 16
+      },
+      {
+        "exact_without_strip": false,
+        "extra_fragment_only": 0,
+        "extra_keys": 24,
+        "extra_neither_stage": 16,
+        "extra_vertex_only": 8,
+        "fixed_axes": 1,
+        "fragment_only_total": 36,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ForwardBase",
+        "minimum_cartesian_superset": 64,
+        "missing_paired": 0,
+        "paired": 40,
+        "pass_ordinal": 4,
+        "variable_axes": 7,
+        "vertex_only_total": 56
+      },
+      {
+        "exact_without_strip": false,
+        "extra_fragment_only": 0,
+        "extra_keys": 200,
+        "extra_neither_stage": 200,
+        "extra_vertex_only": 0,
+        "fixed_axes": 0,
+        "fragment_only_total": 10,
+        "group_shape": [
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 5,
+            "blank": false,
+            "choices": 5,
+            "raw_flag": 0
+          },
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ForwardAdd",
+        "minimum_cartesian_superset": 320,
+        "missing_paired": 0,
+        "paired": 120,
+        "pass_ordinal": 5,
+        "variable_axes": 13,
+        "vertex_only_total": 0
+      },
+      {
+        "exact_without_strip": true,
+        "extra_fragment_only": 0,
+        "extra_keys": 0,
+        "extra_neither_stage": 0,
+        "extra_vertex_only": 0,
+        "fixed_axes": 0,
+        "fragment_only_total": 0,
+        "group_shape": [
+          {
+            "axes": 3,
+            "blank": true,
+            "choices": 4,
+            "raw_flag": 1
+          },
+          {
+            "axes": 1,
+            "blank": true,
+            "choices": 2,
+            "raw_flag": 1
+          },
+          {
+            "axes": 2,
+            "blank": false,
+            "choices": 2,
+            "raw_flag": 0
+          }
+        ],
+        "light_mode": "ShadowCaster",
+        "minimum_cartesian_superset": 16,
+        "missing_paired": 0,
+        "paired": 16,
+        "pass_ordinal": 6,
+        "variable_axes": 6,
+        "vertex_only_total": 0
+      }
+    ],
+    "keyword_cover_source_only": true,
+    "keyword_cover_superset_total": 1328,
+    "keyword_cover_unity_admitted": false,
+    "matching_active_graph_populations": 1,
+    "mesh_high_nibble_dimension_rows": 10,
+    "mesh_index_triangles": 59531,
+    "mesh_ordered_slot_submesh_count_exact": 15,
+    "mesh_out_of_vertex_range_indices": 0,
+    "mesh_repeated_index_triangles": 0,
+    "mesh_stream_bytes_acquired": 0,
+    "mesh_stream_manifest_extents_valid": true,
+    "meshes_observed": 15,
+    "meshes_with_stream_reference": 10,
+    "multi_additional_shader_dependencies": 1,
+    "multi_additional_shader_translated": false,
+    "multi_cohort_slot_triangles": 2078,
+    "multi_distinct_shader_dependencies": 2,
+    "multi_distinct_texture_targets": 10,
+    "multi_instances_observed": 1,
+    "multi_keyword_domain_measurement_complete": true,
+    "multi_keyword_domains": [
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 152,
+          "cartesian_exact": true,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 152,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 11,
+          "variable_axes": 10
+        },
+        "fragment_toggle": {
+          "axis_count": 11,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 1,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 80,
+        "light_mode": "ForwardBase",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 24,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 8,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 16,
+              "paired": 16
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 96,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 80,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 9,
+          "variable_axes": 8
+        },
+        "pass_ordinal": 0,
+        "vertex_domain": {
+          "cartesian_cardinality": 224,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 192,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 9
+        },
+        "vertex_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 169,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 6,
+              "choices": 13,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 169,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 15,
+          "variable_axes": 15
+        },
+        "fragment_toggle": {
+          "axis_count": 15,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 156,
+        "light_mode": "ForwardAdd",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 39
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 13
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 26
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 182,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 156,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "pass_ordinal": 1,
+        "vertex_domain": {
+          "cartesian_cardinality": 182,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 9,
+              "choices": 13,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 9
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 156,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "vertex_toggle": {
+          "axis_count": 14,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_identity_unchanged": 2,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "fragment_toggle": {
+          "axis_count": 7,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_mixed": 1
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 32,
+        "light_mode": "ShadowCaster",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "pass_ordinal": 2,
+        "vertex_domain": {
+          "cartesian_cardinality": 32,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 32,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 7,
+          "variable_axes": 7
+        },
+        "vertex_toggle": {
+          "axis_count": 7,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 152,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 152,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 10
+        },
+        "fragment_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 4,
+            "flag_1_identity_changed": 4,
+            "flag_1_identity_unchanged": 2
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 80,
+        "light_mode": "Deferred",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 16,
+              "orphan_vs": 0,
+              "paired": 24
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 1
+            },
+            "flag0_all": {
+              "orphan_fs": 1,
+              "orphan_vs": 2,
+              "paired": 10
+            },
+            "flag1_all": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 8
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 0,
+              "paired": 16
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 96,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 80,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 8
+        },
+        "pass_ordinal": 3,
+        "vertex_domain": {
+          "cartesian_cardinality": 112,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 96,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 8
+        },
+        "vertex_toggle": {
+          "axis_count": 8,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 2,
+            "flag_0_identity_unchanged": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 76,
+          "cartesian_exact": true,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 7,
+              "choices": 19,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1,
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 76,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 10,
+          "variable_axes": 9
+        },
+        "fragment_toggle": {
+          "axis_count": 10,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 1,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 40,
+        "light_mode": "ForwardBase",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 8,
+              "orphan_vs": 12,
+              "paired": 12
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 4,
+              "orphan_vs": 4,
+              "paired": 4
+            },
+            "saved_union": {
+              "orphan_fs": 4,
+              "orphan_vs": 8,
+              "paired": 8
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 48,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 6,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 40,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 8,
+          "variable_axes": 7
+        },
+        "pass_ordinal": 4,
+        "vertex_domain": {
+          "cartesian_cardinality": 112,
+          "cartesian_exact": false,
+          "fixed_axes": 1,
+          "fixed_flag_population": {
+            "0": 1
+          },
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "0": 1
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 96,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 9,
+          "variable_axes": 8
+        },
+        "vertex_toggle": {
+          "axis_count": 9,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 2,
+            "flag_0_mixed": 1,
+            "flag_0_no_exact_toggle_witness": 1,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 130,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 6,
+              "choices": 13,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 6
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 130,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 14,
+          "variable_axes": 14
+        },
+        "fragment_toggle": {
+          "axis_count": 14,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 3,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 6
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 120,
+        "light_mode": "ForwardAdd",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 30
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 10
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 20
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 140,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 120,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 13,
+          "variable_axes": 13
+        },
+        "pass_ordinal": 5,
+        "vertex_domain": {
+          "cartesian_cardinality": 140,
+          "cartesian_exact": false,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 4,
+              "choices": 7,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 4
+              },
+              "one_hot": false
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 8,
+              "choices": 10,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 8
+              },
+              "one_hot": false
+            }
+          ],
+          "observed_sets": 120,
+          "one_hot_declaration_shape_possible": false,
+          "used_axes": 13,
+          "variable_axes": 13
+        },
+        "vertex_toggle": {
+          "axis_count": 13,
+          "toggle_witness_classes": {
+            "flag_0_identity_changed": 1,
+            "flag_0_identity_unchanged": 2,
+            "flag_0_no_exact_toggle_witness": 5,
+            "flag_1_identity_changed": 1,
+            "flag_1_identity_unchanged": 4
+          }
+        }
+      },
+      {
+        "fragment_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "fragment_toggle": {
+          "axis_count": 6,
+          "toggle_witness_classes": {
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        },
+        "known_engine_fixed_axes": 0,
+        "known_engine_fixed_rule_exact": true,
+        "known_engine_projection_count": 16,
+        "light_mode": "ShadowCaster",
+        "material_projections": [
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          },
+          {
+            "all_source_axes": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag0_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "flag1_all": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            },
+            "saved_union": {
+              "orphan_fs": 0,
+              "orphan_vs": 0,
+              "paired": 0
+            }
+          }
+        ],
+        "paired_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "pass_ordinal": 6,
+        "vertex_domain": {
+          "cartesian_cardinality": 16,
+          "cartesian_exact": true,
+          "fixed_axes": 0,
+          "fixed_flag_population": {},
+          "groups": [
+            {
+              "axes": 3,
+              "choices": 4,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 3
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 1,
+              "choices": 2,
+              "empty_choice": true,
+              "flag_population": {
+                "1": 1
+              },
+              "one_hot": true
+            },
+            {
+              "axes": 2,
+              "choices": 2,
+              "empty_choice": false,
+              "flag_population": {
+                "0": 2
+              },
+              "one_hot": true
+            }
+          ],
+          "observed_sets": 16,
+          "one_hot_declaration_shape_possible": true,
+          "used_axes": 6,
+          "variable_axes": 6
+        },
+        "vertex_toggle": {
+          "axis_count": 6,
+          "toggle_witness_classes": {
+            "flag_0_no_exact_toggle_witness": 2,
+            "flag_1_identity_changed": 3,
+            "flag_1_identity_unchanged": 1
+          }
+        }
+      }
+    ],
+    "multi_keyword_engine_route_selected": false,
+    "multi_keyword_full_pairs": 524,
+    "multi_keyword_orphans_paired": false,
+    "multi_keyword_pragmas_admitted": false,
+    "multi_keyword_projected_pair_counts": [
+      [
+        24,
+        16
+      ],
+      [
+        39,
+        26
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "multi_keyword_saved_raw_flag_counts": [
+      {
+        "1": 2
+      },
+      {
+        "1": 1
+      }
+    ],
+    "multi_keyword_scope_semantics_verified": false,
+    "multi_material_slots": 3,
+    "multi_mesh_index_extent_exact": true,
+    "multi_mesh_submeshes": 3,
+    "multi_mesh_triangles": 35582,
+    "multi_mesh_vertices": 26310,
+    "multi_metadata_closure_complete": true,
+    "multi_ordered_slot": 0,
+    "multi_original_order_preserved": true,
+    "multi_other_slot_only_native_descriptors": 5,
+    "multi_other_slot_only_native_mips": 57,
+    "multi_other_slot_only_native_payload_bytes": 9786816,
+    "multi_other_slot_only_texture_targets": 5,
+    "multi_other_slot_only_typed_texture_targets": 5,
+    "multi_other_slot_texture_overlap_with_cohort_slot": 0,
+    "multi_other_slot_texture_targets": 5,
+    "multi_partition": {
+      "additional_slots": 2,
+      "cohort_slots": 1,
+      "distinct_additional_material_keys": 2,
+      "null_slots": 0
+    },
+    "multi_program_distinct_fragment": 593,
+    "multi_program_distinct_parameter_indices": 381,
+    "multi_program_distinct_vertex": 68,
+    "multi_program_orphan_fs": 203,
+    "multi_program_orphan_vs": 184,
+    "multi_program_pairs": 524,
+    "multi_program_parameter_indices_observed": 1435,
+    "multi_program_source_bytes": 2546680,
+    "multi_programs_distinct": 661,
+    "multi_renderer_draw_verified": false,
+    "multi_slot_observations": [
+      {
+        "cohort": true,
+        "distinct_texture_targets": 5,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 0,
+        "shader": {
+          "cohort_shader": true,
+          "declared_texture_properties": 9,
+          "distinct_programs": 58,
+          "non_normal_passes": 0,
+          "pairs": 33,
+          "passes": 4,
+          "properties": 16,
+          "source_material_consumers": 5,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 0,
+          "unmatched_vs": 8
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 5,
+          "nonnull_slots": 5,
+          "null_slots": 4,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 5,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 2078
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 3,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 1,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 3,
+          "nonnull_slots": 3,
+          "null_slots": 6,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 3,
+          "uv_finite": 9,
+          "uv_identity": 9
+        },
+        "triangles": 32160
+      },
+      {
+        "cohort": false,
+        "distinct_texture_targets": 2,
+        "material_status": "typed",
+        "material_typed": true,
+        "ordinal": 2,
+        "shader": {
+          "cohort_shader": false,
+          "declared_texture_properties": 9,
+          "distinct_programs": 661,
+          "non_normal_passes": 0,
+          "pairs": 524,
+          "passes": 7,
+          "properties": 27,
+          "source_material_consumers": 674,
+          "source_program_census_complete": true,
+          "source_program_status": "observed",
+          "typed": true,
+          "unmatched_fs": 203,
+          "unmatched_vs": 184
+        },
+        "texture_slots": {
+          "declared_texture_slots": 9,
+          "native_descriptor_slots": 2,
+          "nonnull_slots": 2,
+          "null_slots": 7,
+          "saved_slots": 9,
+          "typed_nonnull_slots": 2,
+          "uv_finite": 9,
+          "uv_identity": 7
+        },
+        "triangles": 1344
+      }
+    ],
+    "multi_texture_payload_acquired": false,
+    "multi_texture_target_class_counts": {
+      "28": 10
+    },
+    "multi_triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "multi_typed_material_keys": 3,
+    "multi_typed_material_slots": 3,
+    "multi_unresolved_dependency_counts": {},
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "planned_resource_owners": 42,
+    "planned_scene_owners": 40,
+    "planned_serialized_bytes": 819595355,
+    "reused_original_owners": 0,
+    "source_material_census": {
+      "materials": 1556,
+      "owner_unproved": 16
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_MINIMUM_KEYWORD_DECLARATION_COVER",
+    "topology_matching_groups": 1
+  }
+}
