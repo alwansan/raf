@@ -212,9 +212,11 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/native-bc7-format25-probe-actual-47493578955.json)" = 96e03c085de55c375590e6917c1c3002f8123568
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-original-bc7-admission-prepared.json)" = e3b12b425829ae4e9e1ee48128c375cca0865ef4
           test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
-          test "$(git hash-object tools/gt_full_b46_native_arrays/joint_priority_shader_native_material_gate.py)" = 7c4bf3ac09c3ad4cd52b170940ec3d7f8dd1b40d
+          test "$(git hash-object tools/gt_full_b46_native_arrays/joint_priority_shader_native_material_gate.py)" = c5f52fff9c0b4861f447e50ee29d086d6513db00
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-actual-47504811337.json)" = 7d35940ff7181106d5016a03c57ee5fbe3554160
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-guard-retry-prepared.json)" = 7c8088e741b5855d370b05d6fd78918eb721a75a
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_audit.py)" = 6f7e43906367e98adc3eb2fdfc61009e30d0dcfe
-          test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderBinaryProbe.cs)" = 1399c02b30311427fd9ff5bafec457e966dd37f0
+          test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderBinaryProbe.cs)" = 1f6a1fe7833321bde971b0ab005137fc933fb73a
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-prepared.json)" = 4295dda662105c70c3668d8cf5701496900373e2
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-material-pointer-repair-actual-47502215693.json)" = b5ef3dc2793ff3d8105e13cd6f66332116edc46b
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-priority-shader-unity-modules-actual-47497802312.json)" = 853b12baab84930afc7a533dc16790a37aab29e2

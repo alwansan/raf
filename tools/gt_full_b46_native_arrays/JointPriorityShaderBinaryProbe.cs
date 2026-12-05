@@ -123,7 +123,10 @@ public static class JointPriorityShaderBinaryProbe {
         var r=new Report{runId=runId,unityVersion=Application.unityVersion};
         try{
             Need(Regex.IsMatch(runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")=="/github/workspace/gt-mip-import-private"&&r.unityVersion=="2021.3.45f2");
-            Need(File.ReadAllText(Path.Combine(Priv,"../../editor-output-private")).Trim()==runId);r.guardVerified=true;
+            // Priv is native-join, immediately below gt-mip-import-private.
+            // Use the same authenticated run guard as the main material probe.
+            string guard=Path.GetFullPath(Path.Combine(Priv,"../editor-output-private"));
+            Need(guard=="/github/workspace/gt-mip-import-private/editor-output-private"&&File.ReadAllText(guard).Trim()==runId);r.guardVerified=true;
             r.projectColorSpace=(int)PlayerSettings.colorSpace;r.activeColorSpace=(int)QualitySettings.activeColorSpace;
             r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;Need(r.vulkan&&r.projectColorSpace==1&&r.activeColorSpace==1);
             var plan=JsonUtility.FromJson<Plan>(File.ReadAllText(Path.Combine(Priv,"joint-compile-plan.json")));

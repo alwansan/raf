@@ -194,6 +194,9 @@ def stage(a,out):
     prior=json.loads((BASE/"flagged-expanded-material-pointer-repair-actual-47502215693.json").read_text())
     pr=prior["observed"]
     need(prior["actual_run"]==47502215693 and pr["actual_material_texture_links_verified"] is True and pr["all_507_source_usage_metadata_exact"] is True and pr["post_text_saved_numeric_and_keyword_values_exact"] is True and pr["actual_all_material_shader_identities_exact"] is True,"joint_prior_material")
+    previous=json.loads((BASE/"joint-priority-shader-native-material-actual-47504811337.json").read_text())
+    old=previous["observed"]
+    need(previous["actual_run"]==47504811337 and previous["job_conclusion"]=="failure" and old["rejection"]=="joint_compiler_guard" and old["actual_material_texture_links_verified"] is True and old["jointMaterialAllSlotsExact"]==3 and old["jointDeclaredTextureLinksExact"]==old["jointDeclaredUvExact"]==15,"joint_prior_guard_rejection")
     kw=json.loads((BASE/"expanded-material-keyword-route-census-actual-47502902527.json").read_text())
     u=json.loads((BASE/"flagged-priority-shader-unity-modules-actual-47497802312.json").read_text())
     need(kw["actual_run"]==47502902527 and kw["observed"]["source_material_scope"]=={"materials":53,"renderer_slots":9090} and u["actual_run"]==47497802312 and u["observed"]["all_33_exact_source_pair_unity_interfaces_verified"] is True,"joint_prior_shader")
@@ -258,8 +261,13 @@ def audit(a,out):
     for k in fields:
         need(type(r[k]) is int and r[k]>=0,"joint_editor_count");out[k]=r[k]
     need(r["jointShaderNoErrors"]<=r["jointShaderImported"]<=1 and r["jointMaterialAllSlotsExact"]<=r["jointMaterialShaderExact"]<=r["jointMaterialsAttempted"]<=n and r["jointMaterialIdentityExact"]<=r["jointMaterialsAttempted"] and r["jointDeclaredTextureSlots"]+r["jointUndeclaredSavedTextureSlots"]<=slots and r["jointDeclaredTextureLinksExact"]<=r["jointDeclaredTextureSlots"] and r["jointDeclaredUvExact"]<=r["jointDeclaredTextureSlots"],"joint_editor_count")
+    linked=(out["actual_material_texture_links_verified"] is True and out["actual_all_material_shader_identities_exact"] is True and r["jointShaderNoErrors"]==r["jointShaderImported"]==1 and r["jointMaterialsAttempted"]==r["jointMaterialIdentityExact"]==r["jointMaterialShaderExact"]==r["jointMaterialAllSlotsExact"]==n and r["jointDeclaredTextureLinksExact"]==r["jointDeclaredUvExact"]==r["jointDeclaredTextureSlots"] and r["jointDeclaredTextureSlots"]+r["jointUndeclaredSavedTextureSlots"]==slots)
+    # A later compiler guard failure must not erase the completed native
+    # material-to-restored-shader observation.
+    out.update(joint_material_count=n,joint_slot_count=slots,joint_nonnull_count=nn,joint_renderer_slot_weight=5883,joint_original_export_shader_unchanged=True,joint_materials_linked_to_restored_shader_exact=linked,joint_compiler_guard_verified=False,joint_33_exact_unity_interfaces_verified=False,joint_import_and_compiler_verified=False)
     jr=json.loads((folder/"joint-compiler-result.json").read_text())
     need(jr["runId"]==a.run_id and jr["unityVersion"]=="2021.3.45f2" and jr["guardVerified"] is True and jr["vulkan"] is True and jr["planScope"] is True and len(jr["rows"])==1,"joint_compiler_guard")
+    out["joint_compiler_guard_verified"]=True
     row=jr["rows"][0];routes=item["routes"];ex=item["expected_interfaces"]
     need(len(routes)==len(ex)==4 and sum(routes)==33 and all(len(e)==v for e,v in zip(ex,routes,strict=True)) and row["shaderIndex"]==0 and row["expectedPasses"]==4 and row["expectedRoutes"]==33,"joint_compiler_scope")
     keys=[(j,k) for j,nr in enumerate(routes) for k in range(nr)]
@@ -277,7 +285,6 @@ def audit(a,out):
     states["route_not_visited"]+=33-len(row["routes"])
     need(sum(states.values())==33 and seen=={x.name for x in folder.glob("combined-*.bin")},"joint_binary_partition")
     compiler=(jr["phase"]=="complete" and all(row[k] is True for k in ("identity","imported","serializedScope","complete")) and row["importHasError"] is False and row["actualPasses"]==4 and states["unity_pair_exact_source_interface"]==33 and counts["validated_combined_modules"]==66 and counts["vertex_exact_location_types"]+counts["fragment_exact_location_types"]==402)
-    linked=(out["actual_material_texture_links_verified"] is True and out["actual_all_material_shader_identities_exact"] is True and r["jointShaderNoErrors"]==r["jointShaderImported"]==1 and r["jointMaterialsAttempted"]==r["jointMaterialIdentityExact"]==r["jointMaterialShaderExact"]==r["jointMaterialAllSlotsExact"]==n and r["jointDeclaredTextureLinksExact"]==r["jointDeclaredUvExact"]==r["jointDeclaredTextureSlots"] and r["jointDeclaredTextureSlots"]+r["jointUndeclaredSavedTextureSlots"]==slots)
     out.update(status="OBSERVED_JOINT_PRIORITY_SHADER_NATIVE_MATERIALS",phase="complete",joint_material_count=n,joint_slot_count=slots,joint_nonnull_count=nn,joint_renderer_slot_weight=5883,joint_route_module_states=dict(states),joint_interface_counts=dict(counts),joint_original_export_shader_unchanged=True,joint_materials_linked_to_restored_shader_exact=linked,joint_33_exact_unity_interfaces_verified=compiler,joint_import_and_compiler_verified=linked and compiler,joint_unpaired_source_stages_excluded=8,private_diagnostic_selectors_only=True,original_runtime_keyword_route_verified=False,whole_program_equivalence_verified=False,actual_android_rendering_verified=False)
 
 class Controls(unittest.TestCase):
@@ -303,7 +310,7 @@ def main():
     except Exception as ex:
         out["rejection"]="private_contract_unproved"
         out["status"]="INCONCLUSIVE_JOINT_PRIORITY_SHADER_NATIVE_MATERIALS"
-        if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in ("joint_prior_material","joint_prior_shader","joint_native_stage","joint_shader_stage","joint_compile_plan","joint_shader_identity","joint_shader_packet","joint_bound_materials","joint_stage_receipt","joint_original_shader_unchanged","joint_original_plan_unchanged","joint_actual_asset","joint_editor_count","joint_compiler_guard","joint_compiler_scope","joint_route_identity","joint_binary_identity","joint_binary_digest","joint_binary_partition"):out["rejection"]=ex.args[0]
+        if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in ("joint_prior_material","joint_prior_guard_rejection","joint_prior_shader","joint_native_stage","joint_shader_stage","joint_compile_plan","joint_shader_identity","joint_shader_packet","joint_bound_materials","joint_stage_receipt","joint_original_shader_unchanged","joint_original_plan_unchanged","joint_actual_asset","joint_editor_count","joint_compiler_guard","joint_compiler_scope","joint_route_identity","joint_binary_identity","joint_binary_digest","joint_binary_partition"):out["rejection"]=ex.args[0]
     a.out.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
     print("GT_JOINT_PRIORITY_SHADER_NATIVE_MATERIALS "+json.dumps(out,sort_keys=True))
     return 0 if out["phase"]=="complete" else 2

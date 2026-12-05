@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_JOINT_PRIORITY_COMPILER_GUARD_PATH_RETRY",
+  "prior_actual_run": 47504811337,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-actual-47504811337.json",
+  "prior_actual_receipt_blob": "7d35940ff7181106d5016a03c57ee5fbe3554160",
+  "prior_rejection": "joint_compiler_guard",
+  "prior_actual_bound_materials_exact": 3,
+  "prior_actual_declared_texture_links_uv_exact": 15,
+  "prior_actual_material_scope": 201,
+  "prior_actual_texture_scope": 507,
+  "change": "Correct nested native-join guard path from ../../editor-output-private to ../editor-output-private, verify exact normalized guard path. Pin actual failed receipt. Record completed joint material linkage before checking compiler guard so independent successes survive compiler failure. Reuse identical authenticated priority shader and original material/texture scope; retry only because prior guard prevented compiler observation and private runner inputs were cleaned.",
+  "prior_compiler_blob": "1399c02b30311427fd9ff5bafec457e966dd37f0",
+  "retry_compiler_blob": "1f6a1fe7833321bde971b0ab005137fc933fb73a",
+  "prior_audit_blob": "7c4bf3ac09c3ad4cd52b170940ec3d7f8dd1b40d",
+  "retry_audit_blob": "c5f52fff9c0b4861f447e50ee29d086d6513db00",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

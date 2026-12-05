@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_SOURCE_FREE_ENGINE_KEYWORD_ROUTING_CANARY",
+  "prior_actual_run": 47502902527,
+  "scope": "No source game assets or code. Authored three-pass ShaderLab canary: 32 exact five-public-keyword explicit multi_compile combinations, four explicit authored local/global combinations, ten bounded requests to Unity multi_compile_fwdbase and instancing. Inspect actual Android Vulkan PreprocessVariant marker sets and CompileVariant results separately. Also render five authored local/global keyword cases A/B/A through Unity editor Vulkan software GPU, check 16 pixels each and restore global keyword state. Engine pragma requests may be unsupported or remapped; classify, never assume actual original game's selected keyword set. No production, device, XAPK.",
+  "actual_observed": false,
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
