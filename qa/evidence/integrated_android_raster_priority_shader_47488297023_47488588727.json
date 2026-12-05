@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_INTEGRATED_ANDROID_RASTER_AND_PRIORITY_SOURCE_ABI_AUDIT",
+  "lab_base": "a9ffb29c61532168a3c89d430d1b78f6bfef4171",
+  "wm": {
+    "run": 47488297023,
+    "job": 145574964041,
+    "head": "2399902305c0f744a3cef432c969340a10d95e22",
+    "conclusion": "success",
+    "source_free_controls": 9,
+    "artifact": {
+      "id": 15920032264,
+      "bytes": 12073,
+      "digest": "sha256:f1e2ff80b09631846d41066d070e54bfa524fe10e1cc385116401c70c54a85bc",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "integrated_shader": {
+      "decoded_pairs": 524,
+      "named_graph_exact": 524,
+      "compatible": 524,
+      "exact_numeric_io": 484,
+      "active_subshader_passes": 4
+    },
+    "source_fixture": {
+      "vertices": 26310,
+      "vertex_bytes": 841920,
+      "index_bytes": 213492,
+      "ordered_triangles": [
+        2078,
+        32160,
+        1344
+      ],
+      "native_textures": 10,
+      "native_mips": 113,
+      "native_bytes": 16777416,
+      "material_rows": 3,
+      "nonnull_texture_edges": 10,
+      "null_edges": 17,
+      "uv_rows": 27,
+      "normalized_geometry_exact": true,
+      "raw_channel_rows_exact": false,
+      "full_original_mesh_serialization_exact": false
+    },
+    "android": {
+      "api": 30,
+      "device_family": "lavapipe",
+      "graphics_api": "Vulkan",
+      "frames_compared": 56,
+      "scopes": 4,
+      "views_per_scope": 2,
+      "runtime_ordered_prefab_exact": true,
+      "runtime_mesh_bytes_exact": true,
+      "runtime_texture_rows": 10,
+      "runtime_material_rows": 3,
+      "runtime_uv_rows": 27,
+      "integrated_material_rows": 2,
+      "receipt_commitment_exact": true,
+      "baseline_visible_slots": 3,
+      "integrated_visible_slots": 3,
+      "baseline_chromatic_slots": 3,
+      "integrated_chromatic_slots": 3,
+      "full_integrated_chromatic_views": 2,
+      "full_integrated_visible_views": 2,
+      "slot0_unchanged": true,
+      "repeat_and_rollback_exact": true,
+      "all_measured_rows_magenta_zero": true,
+      "process_alive_at_receipt": true,
+      "global_fatal_or_native_signal_seen": false,
+      "clean_shutdown_verified": false,
+      "scopes_and_views": [
+        {
+          "ordinal": 0,
+          "scope": "unchanged_control_slot",
+          "baseline_contribution": [
+            230,
+            233
+          ],
+          "integrated_contribution": [
+            230,
+            233
+          ],
+          "baseline_chromatic": [
+            230,
+            233
+          ],
+          "integrated_chromatic": [
+            230,
+            233
+          ],
+          "changed_pixels": [
+            0,
+            0
+          ]
+        },
+        {
+          "ordinal": 1,
+          "scope": "integrated_slot",
+          "baseline_contribution": [
+            49,
+            39
+          ],
+          "integrated_contribution": [
+            56,
+            53
+          ],
+          "baseline_chromatic": [
+            16,
+            12
+          ],
+          "integrated_chromatic": [
+            17,
+            12
+          ],
+          "changed_pixels": [
+            48,
+            51
+          ]
+        },
+        {
+          "ordinal": 2,
+          "scope": "integrated_slot",
+          "baseline_contribution": [
+            24,
+            22
+          ],
+          "integrated_contribution": [
+            24,
+            22
+          ],
+          "baseline_chromatic": [
+            24,
+            22
+          ],
+          "integrated_chromatic": [
+            24,
+            22
+          ],
+          "changed_pixels": [
+            16,
+            11
+          ]
+        },
+        {
+          "ordinal": 3,
+          "scope": "full_renderer",
+          "baseline_contribution": [
+            268,
+            264
+          ],
+          "integrated_contribution": [
+            273,
+            273
+          ],
+          "baseline_chromatic": [
+            240,
+            239
+          ],
+          "integrated_chromatic": [
+            241,
+            239
+          ],
+          "changed_pixels": [
+            47,
+            49
+          ],
+          "baseline_near_white": [
+            2,
+            2
+          ],
+          "integrated_near_white": [
+            2,
+            2
+          ],
+          "baseline_exact_white": [
+            1,
+            2
+          ],
+          "integrated_exact_white": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "limits": "Measurement-only private source-derived diagnostic prefab, fixed ForwardBase comparison versus integrated shader, two material rows replaced, slot0 unchanged. Actual rendered color and rollback established, not improvement of original game white mesh, original scene/renderer identity, exact engine-selected source variant, all seven pass execution, shadow or fog parity, or phone. No baseline-white claim: both baseline and integrated were chromatic."
+  },
+  "gt": {
+    "run": 47488588727,
+    "job": 145575874402,
+    "head": "258acaf40d9921405f9427b0332d033c8ab102e8",
+    "conclusion": "success",
+    "source_free_controls": 169,
+    "artifact": {
+      "id": 15919961969,
+      "bytes": 7136,
+      "digest": "sha256:889c9d17f5ddac37999d7cebd84d678d0413f9272a9240602687d4c7d57d7b1b",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "priority": {
+      "selection_mode": "whole_source_passes",
+      "selected_shaders": 1,
+      "dummy_shaders": 8,
+      "selected_renderer_material_slots": 5883,
+      "total_dummy_renderer_material_slots": 9090,
+      "selected_passes": 4,
+      "selected_distinct_programs": 58,
+      "selected_program_bytes": 249164,
+      "selected_stage_rows": 74,
+      "unique_programs_roundtrip_vulkan11_valid": 58,
+      "stage_rows_roundtrip_vulkan11_valid": 74,
+      "complete_stage_abi_rows": 74,
+      "complete_pass_abi_count": 4,
+      "original_varying_match_pairs": 33,
+      "combined_cpu_pair_attempted": 8,
+      "combined_cpu_pair_exact": 8,
+      "mapped_constant_buffers": 425,
+      "mapped_sampler_declarations": 169,
+      "mapped_texture_declarations": 177,
+      "verified_reflected_offsets": 1607,
+      "verified_vertex_input_semantics": 205
+    },
+    "limits": "5883/9090 is selected dummy-linked material-slot weight, not fixed meshes or visually white objects. 33 original matching pairs, only 8 combined CPU pair attempts proven exact in this run; 58 distinct translated programs do not imply Unity shader installation or draw. No actual Unity import or original runtime keyword-route verification."
+  },
+  "verification": {
+    "passed": 19,
+    "total": 19,
+    "by_lane": {
+      "gt": 7,
+      "wm": 12
+    },
+    "method": "Independent pinned-job aggregate checks, slot-level A/B/A partitions, readback/rollback and SHA256 upload/API metadata agreement. Artifacts ZIP unopened."
+  },
+  "next": [
+    "Keep integrated renderer diagnostic separate from original scene and engine variant selection; measure actual active pass/keyword route and shadow/fog differences.",
+    "Complete priority source pair ABI census beyond eight combined pairs and actual Unity import/runtime test.",
+    "Retain separate native texture name/usage and full mip readback gate."
+  ],
+  "scope": "Only lab evidence update. No other branch edits, extra emulator dispatch, native ARM64, physical phone, game or XAPK."
+}
