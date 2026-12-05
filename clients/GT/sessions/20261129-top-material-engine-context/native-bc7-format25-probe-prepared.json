@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_SOURCE_FREE_BC7_FORMAT25_NATIVE_LAYOUT_AND_GPU_CANARIES",
+  "prior_actual_run": 47486790046,
+  "active_native_readback_retry_run": 47492710300,
+  "scope": "The exceptional original descriptor is format25, usage3, linear, 1024x1024, 11 mips, 1398128 bytes. Test Unity enum BC7=25 and support before constructing two entirely authored, distinct BC7 mode6 chains matching only that numeric shape. Alternate red/blue by mip with complementary positive controls. Exact persisted raw bytes/mips, sampler, GUID/fileID, independent name observations and usage0/3 metadata; 22 explicit LOD Vulkan color samples, 11 positive pairs. No original acquisition, source-layout admission, original codec or semantic equivalence claim. Queue behind the existing licensed editor job; no repeat of original source export.",
+  "actual_observed": false,
+  "source_free": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
