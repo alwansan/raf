@@ -150,7 +150,7 @@ def material_measure(src,exp,typed_exp,owner,guid,resolve,trace,physical):
             code=str(e)
             counts[code if code in {"texture_UV_transform_drift","null_texture_pointer_drift","texture_source_trace_unavailable","local_texture_pointer_drift","texture_pointer_drift"} else "slot_unproved"]+=1
     return dict(slot_counts=dict(counts),saved_keywords_exact=sorted(graph.keywords(src))==sorted(graph.keywords(exp)),numeric_container_status={k:v["status"] for k,v in candidate.value_observations(src,typed_exp).items()})
-def capture(a,root,paths,records,rows,materials,shader,out):
+def capture(a,root,paths,records,rows,materials,shader,out,*,transaction_hook=None):
     import UnityPy
     from scripts import gt_zip2_payloads as zip2
     from scripts import gt_verify_original_mesh_export as geo
@@ -355,6 +355,9 @@ def capture(a,root,paths,records,rows,materials,shader,out):
         out["exported_world_transform_verified"]=q["exported_world_transform_verified"]
     except Exception as e:
         out.update(exported_hierarchy_observation={"status":"UNPROVED","failure_type":type(e).__name__},exported_world_transform_verified=False)
+    if transaction_hook is not None:
+        out["phase"]="private_scene_shader_pointer_transaction"
+        transaction_hook(project,root,paths,rows,materials,shader,materials_export,ix,traced,shaders,out)
     out["phase"]="final_export_input_rehash"
     rehash_inventory(folder,input_pins,zip2.fingerprint)
     out.update(final_export_input_rehashed=True,final_export_input_files=len(input_pins),
