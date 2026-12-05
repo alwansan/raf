@@ -1,0 +1,38 @@
+{
+  "status": "DESIGN_ONLY_NATIVE_SH_CAUSAL_INTERVENTION",
+  "as_of": "2026-12-05 Baghdad",
+  "inputs": {
+    "native_route_receipt": "priority-native-translated-marker-camera-actual-47546392096.json",
+    "ambient_join": "priority-native-translated-marker-ambient-route-join.json",
+    "authored_gpu_receipt": "forwardbase-sh-input-canary-actual-47549393692.json",
+    "required_masks": [
+      3,
+      19
+    ],
+    "required_gpu_cases": 4,
+    "required_native_witnesses": 3
+  },
+  "experiment": {
+    "source_authentication": "Reuse immutable ZIP2, source ordinal/material/mesh and exact compiled marker ABI gates. Regenerate unchanged native automatic baseline and diagnostic marker wrapper; do not promote generated copies.",
+    "coefficient_method": "Use calibrated CustomProvided CopySHCoefficientArraysFrom, with seven-vector method as independent control if needed; packed CPU readback exact for all seven vectors; L0-only authored RGB A/B/A distinct per receiver, no mutation of global lighting or serialized original.",
+    "arms": "For each native witness, instancing fixed off (paired mask 3) and on (paired mask 19); each arm three frames A/B/A, two repeated draws per frame, with unmodified automatic RGB and instrumented automatic marker submitted separately on the same original geometry/material and camera. No cross-mask color equality as an acceptance gate.",
+    "input_witness": "Independent authored SH readback on same receiver geometry, same property blocks and route where supported; verify all three coefficient lanes and both receivers before interpreting any RGB result. Independent input witness does not prove original shader binding.",
+    "controls": "All frames strict finite linear float RGB, positive separate receiver coverage, zero invalid/outside, identical within-arm geometry/pixel mask; exact repeat and restore; marker vertex and fragment masks agree and remain fixed. Capture primary light, probe settings, textures, keywords, camera, material, geometry and non-SH MPB unchanged. Reject unsupported SH, route drift, accidental global mutation, or clear-only.",
+    "output": "Per witness/mask classify SH RGB response as observed exact difference or no difference, never infer original runtime SH input identity. Count per-receiver covered pixels and differing RGB, repeat/restore, explicit masks, independent input readback. Preserve original source/production and scrub private data. No original runtime/scene/device proof."
+  },
+  "parallel_g4": {
+    "run": 47548249229,
+    "classification": "2 authenticated default expressions, both shape other; no metadata candidate or initobj, compiler still CS0246",
+    "next": "Source-free authored controls for finer DefaultExpressionSyntax parent contexts (local initializer/assignment/return/conditional/coalesce/cast/other, including parenthesized and named arguments). Require exhaustive disjoint partition, preserve exact original owner and method gates. No guessed type or original-site replay until new authored controls succeed; no same test rerun."
+  },
+  "implementation_written": false,
+  "workflow_dispatched": false,
+  "actual_observed": false,
+  "original_runtime_keyword_route_verified": false,
+  "original_sh_inputs_verified": false,
+  "original_scene_lighting_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
