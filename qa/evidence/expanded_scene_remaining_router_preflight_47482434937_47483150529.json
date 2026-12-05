@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_PENDING_RUN_PREFLIGHT_AND_ACCEPTANCE_CONTROLS",
+  "base": "90ae47e7b3206fa9c452736ef5e13d68b12e0d46",
+  "gt": {
+    "run": 47482434937,
+    "job": 145556260496,
+    "head": "4c0d274b8b02ad4e1abfbd31be023dd071a9460a",
+    "status_at_check": "in_progress",
+    "completed_steps": [
+      "Gate exact expanded input scope and available disk space",
+      "Checkout only seven original additional stream providers",
+      "Authenticate seven additional owners and complete stream providers"
+    ],
+    "current_step": "Genuine expanded original export with fresh same-instance traces",
+    "artifact_count": 0,
+    "producer_code_review": {
+      "exact_input_bytes": 3716750868,
+      "scoped_cap_bytes": 4294967296,
+      "headroom_bytes": 578216428,
+      "required_free_bytes": 7710100592,
+      "expected_extents": 760,
+      "expected_extent_bytes": 712746004,
+      "expected_native_links": 34358,
+      "expected_targets": 839,
+      "prior_selected_graph": 630,
+      "scope_note": "Producer explicitly introduced bounded 4 GiB cap and actual free disk gate; lab did not alter cap. Successful steps observed, final receipt unavailable. Pointer identity gate accepts type2 or type3 external pointers and does not establish Unity importer PPtr semantics."
+    }
+  },
+  "wm": {
+    "prior_run": 47482350050,
+    "prior_job": 145555988732,
+    "prior_head": "0b293df49c17b518e0a9a994b3c1782d2e7d68f5",
+    "conclusion": "failure",
+    "controls_total": 5,
+    "controls_failed": 1,
+    "failed_step": "Verify independent authored index controls before any original input",
+    "source_acquisition_skipped": true,
+    "artifact_count": 0,
+    "root_cause": "test expected unmapped_original_forward_keyword_set while generator emits unmapped_original_remaining_keyword_set",
+    "corrected_run": 47483150529,
+    "corrected_job": 145558553206,
+    "corrected_head": "727fb420883c2c59996f4e83306492a0b38ed5c5",
+    "status_at_check": "in_progress",
+    "corrected_preflight_step": "success",
+    "source_code_diff": "One line in test assertion corrected between pinned producer Python files; generator unchanged.",
+    "expected_source_passes": [
+      1,
+      3,
+      5
+    ],
+    "expected_source_keys": [
+      156,
+      80,
+      120
+    ],
+    "expected_pairs": 356,
+    "remaining_shadow_pairs": 48,
+    "artifact_count_at_check": 0
+  },
+  "verifier": "qa/audit_expanded_scene_and_remaining_routers.mjs",
+  "tests": {
+    "synthetic_only": true,
+    "cases": [
+      {
+        "name": "gt_complete",
+        "pass": true
+      },
+      {
+        "name": "gt_partial_links",
+        "pass": true
+      },
+      {
+        "name": "gt_class_partition",
+        "pass": true
+      },
+      {
+        "name": "gt_aliased_trace",
+        "pass": true
+      },
+      {
+        "name": "gt_missing_coverage",
+        "pass": true
+      },
+      {
+        "name": "gt_old_graph_regression",
+        "pass": true
+      },
+      {
+        "name": "gt_budget_drift",
+        "pass": true
+      },
+      {
+        "name": "gt_missing_scope_field",
+        "pass": true
+      },
+      {
+        "name": "gt_false_promotion",
+        "pass": true
+      },
+      {
+        "name": "gt_preparation_only",
+        "pass": true
+      },
+      {
+        "name": "gt_missing_partition",
+        "pass": true
+      },
+      {
+        "name": "wm_complete",
+        "pass": true
+      },
+      {
+        "name": "wm_missing_bundle",
+        "pass": true
+      },
+      {
+        "name": "wm_wrong_pass",
+        "pass": true
+      },
+      {
+        "name": "wm_incompatible_stage",
+        "pass": true
+      },
+      {
+        "name": "wm_wrong_named_graph",
+        "pass": true
+      },
+      {
+        "name": "wm_wrong_flag",
+        "pass": true
+      },
+      {
+        "name": "wm_lost_original",
+        "pass": true
+      },
+      {
+        "name": "wm_multiple_tag",
+        "pass": true
+      },
+      {
+        "name": "wm_svc_regression",
+        "pass": true
+      },
+      {
+        "name": "wm_missing_calibration",
+        "pass": true
+      },
+      {
+        "name": "wm_false_promotion",
+        "pass": true
+      },
+      {
+        "name": "wm_preflight_only",
+        "pass": true
+      }
+    ],
+    "passed": 23,
+    "total": 23
+  },
+  "limits": "Synthetic validator cases only. No actual final receipt from either in-progress run, no new lab Android GPU test, native ARM64, game or XAPK. No original assets or other branch modification. CLI wrapper not independently executed; function tests executed in JS tool."
+}
