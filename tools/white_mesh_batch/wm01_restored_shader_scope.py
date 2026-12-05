@@ -5,6 +5,7 @@ Separates source scene counts from physical export coverage and actionable
 same-instance traced graphs. No claim that all source consumers are repaired.
 """
 import argparse,contextlib,gc,json,tempfile,unittest
+import yaml
 from collections import Counter,defaultdict
 from pathlib import Path
 from tools.white_mesh_batch import wm01_slot0_source_scene as prior
@@ -105,11 +106,11 @@ def trace_targets(t,keys):
     counts=Counter(result.values());result={k:v for k,v in result.items() if counts[v]==1}
     stats["alias_rejected"]=sum(n for n in counts.values() if n>1)
     return result,dict(stats)
-def material_gate(s,exp,owner,guid,trace,ix):
+def material_gate(s,exp,typed,owner,guid,trace,ix):
     def resolve(n,p):
         need(n==owner)
         return resolve_pointer(n,s["externals"],p)
-    m=join.material_measure(s["tree"],exp,exp,owner,guid,resolve,trace,ix)
+    m=join.material_measure(s["tree"],exp,typed,owner,guid,resolve,trace,ix)
     c=m["slot_counts"];n=len(s["slots"])
     good=c.get("missing_slots",0)==c.get("extra_slots",0)==0 and c.get("uv_exact",0)==n and c.get("null_exact",0)+c.get("nonnull_pointer_uv_physical_exact",0)==n and m["saved_keywords_exact"] and all(x=="MATCH" for x in m["numeric_container_status"].values())
     return good,m
@@ -139,11 +140,12 @@ def classify(project,root,paths,rows,materials,shader,material_keys,ix,traced,sh
         if x is None or x[0] not in ix or sp is None:continue
         try:
             need(r is not None and graph.identity(r["shader_source"])==keys[i] and graph.pointer(r["shader_export"])==sp)
-            doc=candidate.typed_material(resources.document(ix[x[0]][0],x[1],21))
+            body=resources.document(ix[x[0]][0],x[1],21)
+            doc=yaml.load(body,Loader=fanout.UniqueLoader)["Material"];typed=candidate.typed_material(body)
             typ=join.compare_pointer(doc["m_Shader"],x[0],sp)
             need(typ in ("exact_engine_reference","exact_physical_reference"))
             classes[i]["actual_material_shader_edge_exact"]+=1
-            ok,measurement=material_gate(s,doc,k[0],x[0],tex,ix)
+            ok,measurement=material_gate(s,doc,typed,k[0],x[0],tex,ix)
             mat_details.append(dict(shader=i,slots=len(s["slots"]),texture_targets=len(s["textures"]),shader_edge=typ,material_values_exact=ok,slot_counts=measurement["slot_counts"]))
             if ok:mat_ok.add(k);classes[i]["material_saved_values_and_texture_edges_exact"]+=1
         except Exception:classes[i]["physical_material_measurement_unproved"]+=1
@@ -177,7 +179,7 @@ def classify(project,root,paths,rows,materials,shader,material_keys,ix,traced,sh
             for i in ids:populations[i]["no_complete_same_export_trace_or_document"]+=1
             continue
         try:
-            rd,fd=docs[rr],docs[ff];need(rd[0]==23 and fd[0]==33 and tx.join.cohort.scene_enabled(rd[1]["m_Enabled"]))
+            rd,fd=docs[rr],docs[ff];need(rd[0]==23 and fd[0]==33 and join.cohort.scene_enabled(rd[1]["m_Enabled"]))
             need(graph.actual_key(rd[1]["m_GameObject"],rr[0])==graph.actual_key(fd[1]["m_GameObject"],ff[0]) and graph.actual_key(fd[1]["m_Mesh"],ff[0])==mm)
             ps=rd[1]["m_Materials"];need(len(ps)==len(r["refs"]))
             for j,k in enumerate(r["refs"]):
