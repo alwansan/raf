@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 from tools.gt_full_b46_native_arrays import priority_native_explicit_draw_gate as explicit
 from tools.gt_full_b46_native_arrays import priority_native_color_effect_gate as color
+from tools.gt_full_b46_native_arrays import priority_native_engine_camera_gate as engine_camera
 
 need=explicit.need
 HEADER=re.compile(r'(?m)^Shader "(?:[^"\\\r\n]|\\["\\])*" \{')
@@ -95,6 +96,11 @@ def stage(a,out):
     need(slots==8,"context_lit_slot_scope")
     need([m["effectView"] for m in plan["meshes"]]==[4,4,2],"context_view_scope")
     pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
+    controls=explicit.read("priority-native-engine-camera-controls-actual-47531127025.json")
+    need(controls["actual_run"]==47531127025 and controls["source_free_controls_passed"]==7 and controls["job_conclusion"]=="success","context_engine_prior_controls")
+    engine_camera.stage_engine_arms(a,out)
+    plan["engineCameraPlanSha"]=explicit.digest(dp/"engine-camera-plan.json")
+    pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
     out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=18,full_wrapper_contexts_expected=6,lit_texture_slots_expected=8,context_math_unchanged=True)
 def audit(a,out):
     st=json.loads(a.receipt.read_text());need(st["context_prepared"] is True and st["context_math_unchanged"] is True,"context_stage")
@@ -103,7 +109,12 @@ def audit(a,out):
     dp=a.private/"priority-native-draw-private";plan=json.loads((dp/"draw-geometry-plan.json").read_text())
     raw=json.loads((a.private/"priority-native-draw-result.json").read_text())
     need(all(explicit.digest(dp/("context-%d.shader"%i))==sha for i,sha in enumerate(plan["contextShaderShas"])),"context_wrapper_unchanged")
-    counts=Counter();full=Counter();effects=Counter();rows=[]
+    ep=json.loads((dp/"engine-camera-plan.json").read_text())
+    need(st["engine_camera_prepared"] is True and ep["schema"]==1 and plan["engineCameraPlanSha"]==raw["enginePlanSha"]==explicit.digest(dp/"engine-camera-plan.json"),"context_engine_plan")
+    need([x["file"] for x in ep["arms"]]==["engine-explicit.shader","engine-automatic.shader"] and all(explicit.digest(dp/x["file"])==x["sha256"] for x in ep["arms"]),"context_engine_wrapper_hash")
+    routes=ep["routes"]
+    need(len(routes)==16 and {x["mask"] for x in routes}==engine_camera.MASKS and all(x["ordinal"]==i and x["partition"]==("paired" if x["mask"] in engine_camera.PAIRED else "projected_candidate") for i,x in enumerate(routes)),"context_engine_routes")
+    counts=Counter();full=Counter();effects=Counter();engine_counts=Counter();rows=[]
     for i,q in enumerate(raw["rows"]):
         need(q["index"]==i and type(q["contextMeshExact"]) is bool and type(q["contextShadersExact"]) is bool,"context_row")
         counts["mesh_exact"]+=int(q["contextMeshExact"]);counts["shaders_exact"]+=int(q["contextShadersExact"])
@@ -143,14 +154,25 @@ def audit(a,out):
             state=lit_effect_state(e,camera_valid);effects[state]+=1
             er.append(dict(slot_ordinal=e["slot"],format=slots[j]["format"],state=state,observed=e))
         effects["not_visited"]+=len(slots)-len(es)
-        rows.append(dict(witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er))
+        ec=q["engineComparison"]
+        need(all(type(ec[k]) is bool for k in ("attempted","baselineRestoreExact","lightExact","armsUnchanged")) and len(ec["candidates"])<=16,"context_engine_row")
+        need([x["mask"] for x in ec["candidates"]]==[x["mask"] for x in routes[:len(ec["candidates"])]],"context_engine_candidate_order")
+        result=engine_camera.compare_population(ec["engine"],ec["candidates"])
+        trusted=bool(camera_valid and ec["attempted"] and ec["baselineRestoreExact"] and ec["lightExact"] and ec["armsUnchanged"])
+        if not trusted:
+            result["state"]="comparison_unproved";result["all_candidate_comparisons_complete"]=False
+        engine_counts[result["state"]]+=1
+        engine_counts["complete_witnesses"]+=int(result["all_candidate_comparisons_complete"])
+        engine_counts["valid_candidates"]+=result["valid_candidates"] if trusted else 0
+        rows.append(dict(witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er,engine_camera_comparison=dict(result,baseline_controls_exact=trusted,attempted=ec["attempted"],engine=ec["engine"],candidates=ec["candidates"])))
     counts["not_visited"]+=4*(3-len(raw["rows"]))
     full["not_visited"]+=2*(3-len(raw["rows"]))
+    engine_counts["not_visited"]+=3-len(raw["rows"])
     effects["not_visited"]+=sum(len(m["probeSlots"]) for m in plan["meshes"][len(raw["rows"]):])
     need(sum(effects.values())==8,"context_lit_partition")
     valid_effects=sum(effects[k] for k in ("different_authored_rgb_inputs_change_output","replacement_effect_without_rgb_separation","no_rgb_effect_observed"))
     complete=out["all_three_isolated_explicit_math_draw_witnesses_exact"] and counts["mesh_exact"]==counts["shaders_exact"]==counts["original_direct_isolation_exact"]==3 and counts["valid_contexts"]==12
-    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,engine_camera_counts=dict(engine_counts),engine_camera_comparisons_complete=complete and engine_counts["complete_witnesses"]==3 and engine_counts["valid_candidates"]==48,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
 class Controls(unittest.TestCase):
     def test_lit_texture_requires_camera_and_geometry(self):
         c=dict(rgb=1,black=0,white=0,gray=0,chromatic=1,magenta=0,nonfinite=0)

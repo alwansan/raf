@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SOURCE_FREE_NATIVE_ENGINE_CAMERA_CONTROLS",
+  "actual_run": 47531127025,
+  "actual_job": 145708323564,
+  "actual_head": "77bb23b30113fd02872e783cf68c90da2994caeb",
+  "job_conclusion": "success",
+  "source_free_controls_passed": 7,
+  "actual_source_staging_executed": false,
+  "actual_renderer_executed": false,
+  "original_runtime_keyword_route_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

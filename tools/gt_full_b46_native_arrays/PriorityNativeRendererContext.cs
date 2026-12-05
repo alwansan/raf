@@ -18,6 +18,18 @@ public static class PriorityNativeRendererContext {
     [Serializable] sealed class ColorStats {public int rgb,black,white,gray,chromatic,nonfinite,magenta;}
     [Serializable] sealed class ProbeSlot {public int ordinal,format,rawBytes,sourceUsage;public string name,guid,rawSha;public long fileId;}
     [Serializable] sealed class Effect {public int slot,frames,bRgbChanged,cRgbChanged,bcRgbChanged,restoreDifferences,outsideGeometryRgbChanged;public bool inputIdentity,alternateExact,gpuControl,slotIsolation,restored;public string state="not_visited";public ColorStats a,b,c;}
+    [Serializable] sealed class EngineArm {public string file,sha256;public bool engineRouted;}
+    [Serializable] sealed class EngineRoute {public int ordinal,mask;public string partition;}
+    [Serializable] sealed class EnginePlan {public int schema;public EngineArm[] arms;public EngineRoute[] routes;}
+    [Serializable] sealed class EngineFrame {
+        public int mask,covered,rgbDiff,rgbaDiff;
+        public bool completed,geometryExact,propertiesExact,finite,repeatExact,noShaderError;
+    }
+    [Serializable] sealed class EngineComparison {
+        public bool attempted,baselineRestoreExact,lightExact,armsUnchanged;
+        public EngineFrame engine=new EngineFrame();
+        public List<EngineFrame> candidates=new List<EngineFrame>();
+    }
     [Serializable] sealed class ContextRow {
         public int arm,context,frames,lightRgbChanged,baselineRgbChanged,geometryPixels,coveredA,coveredB,outsideGeometry;
         public bool propertiesExact,selectorExact,geometryExact,restoreExact,baselineExact,completed,lightRestoreExact;
@@ -31,15 +43,15 @@ public static class PriorityNativeRendererContext {
         public string meshGuid,materialGuid,assetSha,metaSha,vertexSha,indexSha;
         public Channel[] channels;public Sub[] submeshes;public int effectView;public ProbeSlot[] probeSlots;
     }
-    [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;public bool originalForwardBase;public string[] contextShaderShas;}
+    [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;public bool originalForwardBase;public string[] contextShaderShas;public string engineCameraPlanSha;}
     [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,sourceCoveredPixels,rgbChangedPixels,chromaticPixels,repeatDifferences,magentaPixels,nonfiniteChannels;}
     [Serializable] sealed class Row {
         public int index;
         public bool meshIdentity,meshMeta,meshText,liveLayout,liveVertexBytes,liveIndexBytes,materialIdentity,materialPropertiesExact,selectorExact,shaderSupported,shaderNoErrors,assetUnchanged,exception;
-        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();
+        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();public EngineComparison engineComparison=new EngineComparison();
     }
     [Serializable] sealed class Receipt {
-        public string runId,phase="guard",planSha;
+        public string runId,phase="guard",planSha,enginePlanSha;
         public int mask,routeOrdinal;
         public bool guardVerified,vulkan,settingsRestored,publicKeywordsUnchanged;
         public List<Row> rows=new List<Row>();
@@ -55,8 +67,9 @@ public static class PriorityNativeRendererContext {
     static bool Eq(float a,float b){return Finite(a)&&Finite(b)&&Math.Abs(a-b)<=Tol;}
     static bool RGB(Color a,Color b){return !Eq(a.r,b.r)||!Eq(a.g,b.g)||!Eq(a.b,b.b);}
     static bool Diff(Color a,Color b){return RGB(a,b)||!Eq(a.a,b.a);}
-    static bool SameProperties(Material a,Material b,bool sameShader=true,string changedTexture=null){
-        if((sameShader&&a.shader!=b.shader)||a.shader.GetPropertyCount()!=b.shader.GetPropertyCount()||a.renderQueue!=b.renderQueue||a.enableInstancing!=b.enableInstancing||!new HashSet<string>(a.shaderKeywords).SetEquals(b.shaderKeywords))return false;
+    static bool Pass0Selector(string k){return Regex.IsMatch(k,@"^GT_ARRAY_DIAG_P0_V[0-9]+$");}
+    static bool SameProperties(Material a,Material b,bool sameShader=true,string changedTexture=null,bool ignorePass0Selectors=false){
+        if((sameShader&&a.shader!=b.shader)||a.shader.GetPropertyCount()!=b.shader.GetPropertyCount()||a.renderQueue!=b.renderQueue||a.enableInstancing!=b.enableInstancing||!new HashSet<string>(a.shaderKeywords.Where(k=>!ignorePass0Selectors||!Pass0Selector(k))).SetEquals(b.shaderKeywords.Where(k=>!ignorePass0Selectors||!Pass0Selector(k))))return false;
         var s=a.shader;
         for(int i=0;i<s.GetPropertyCount();i++){
             string n=s.GetPropertyName(i);var t=s.GetPropertyType(i);
@@ -216,7 +229,74 @@ public static class PriorityNativeRendererContext {
             finally{renderer.enabled=false;if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(b!=null)UnityEngine.Object.DestroyImmediate(b);if(c!=null)UnityEngine.Object.DestroyImmediate(c);}
         }
     }
-    static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,Color[] baseline,Color[] geometry,Color[] clear){
+    static Shader[] LoadEngineArms(EnginePlan plan){
+        Need(plan!=null&&plan.schema==1&&plan.arms!=null&&plan.arms.Length==2&&plan.routes!=null&&plan.routes.Length==16);
+        var paired=new HashSet<int>(new[]{1,3,5,7,17,19,21,23});
+        Need(new HashSet<int>(plan.routes.Select(x=>x.mask)).SetEquals(Enumerable.Range(0,16).Select(i=>2*i+1)));
+        for(int j=0;j<16;j++)Need(plan.routes[j].ordinal==j&&plan.routes[j].partition==(paired.Contains(plan.routes[j].mask)?"paired":"projected_candidate"));
+        var shaders=new Shader[2];
+        for(int i=0;i<2;i++){
+            var arm=plan.arms[i];string name=i==0?"engine-explicit.shader":"engine-automatic.shader";
+            Need(arm.file==name&&arm.engineRouted==(i==1)&&Regex.IsMatch(arm.sha256,@"^[0-9a-f]{64}$"));
+            string src=Path.Combine(Priv,name),dst="Assets/"+name;
+            Need(HashFile(src)==arm.sha256&&!File.Exists(Full(dst)));File.Copy(src,Full(dst),false);
+            AssetDatabase.ImportAsset(dst,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+            shaders[i]=AssetDatabase.LoadAssetAtPath<Shader>(dst);
+            Need(shaders[i]!=null&&shaders[i].isSupported&&shaders[i].passCount==4&&!ShaderUtil.ShaderHasError(shaders[i])&&HashFile(Full(dst))==arm.sha256);
+        }
+        Need(shaders[0]!=shaders[1]);return shaders;
+    }
+    static bool EngineKeywordState(Material a,Material b,Shader s,int ordinal){
+        var expected=new HashSet<string>(a.shaderKeywords.Where(k=>!Pass0Selector(k)));
+        if(ordinal>0)expected.Add("GT_ARRAY_DIAG_P0_V"+ordinal);
+        return b.shader==s&&b.passCount==4&&expected.SetEquals(b.shaderKeywords)&&Enumerable.Range(1,15).All(j=>b.IsKeywordEnabled("GT_ARRAY_DIAG_P0_V"+j)==(j==ordinal))&&SameProperties(a,b,false,null,true);
+    }
+    static Color[] EngineDraw(Camera cam,MeshRenderer renderer,Mesh mesh,Item item,Material mat,Shader shader,int ordinal,Texture2D read,Color[] clear,Color[] geometry,EngineFrame q,Color[] reference){
+        Material clone=null;
+        try{
+            clone=new Material(mat);clone.shader=shader;clone.CopyPropertiesFromMaterial(mat);
+            clone.renderQueue=mat.renderQueue;clone.enableInstancing=mat.enableInstancing;
+            clone.shaderKeywords=mat.shaderKeywords.Where(k=>!Pass0Selector(k)).ToArray();
+            if(ordinal>0)clone.EnableKeyword("GT_ARRAY_DIAG_P0_V"+ordinal);
+            q.propertiesExact=EngineKeywordState(mat,clone,shader,ordinal);Need(q.propertiesExact);
+            var f=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,clone,1,read);
+            var repeat=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,clone,1,read);
+            q.propertiesExact&=EngineKeywordState(mat,clone,shader,ordinal);
+            q.repeatExact=Delta(f,repeat,false)==0;
+            var stats=Measure(f,clear);var stats2=Measure(repeat,clear);
+            q.finite=stats.nonfinite==0&&stats.magenta==0&&stats2.nonfinite==0&&stats2.magenta==0;
+            q.geometryExact=true;
+            for(int j=0;j<f.Length;j++){
+                bool geo=Diff(geometry[j],clear[j]),a=RGB(f[j],clear[j]),b=RGB(repeat[j],clear[j]);
+                if(!geo&&(a||b))q.geometryExact=false;if(geo&&a)q.covered++;
+            }
+            q.noShaderError=!ShaderUtil.ShaderHasError(shader);
+            q.completed=cam.actualRenderingPath==RenderingPath.Forward&&renderer.sharedMaterials.All(x=>x==clone);
+            if(reference!=null){q.rgbDiff=Delta(reference,f,true);q.rgbaDiff=Delta(reference,f,false);}
+            return f;
+        }catch(Exception){return null;}
+        finally{renderer.enabled=false;if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);}
+    }
+    static void EngineCompare(Camera cam,MeshRenderer renderer,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,EnginePlan ep,Shader[] arms,Color[] clear,Color[] geometry,Color[] baseline){
+        var q=row.engineComparison;q.attempted=true;var sun=RenderSettings.sun;
+        var lc=sun.color;var li=sun.intensity;var lr=sun.transform.rotation;
+        try{
+            // Automatic arm: no injected public engine keywords and no Pass0 selector.
+            var refPixels=EngineDraw(cam,renderer,mesh,item,mat,arms[1],-1,read,clear,geometry,q.engine,null);
+            if(refPixels!=null)foreach(var route in ep.routes){
+                var r=new EngineFrame{mask=route.mask};q.candidates.Add(r);
+                EngineDraw(cam,renderer,mesh,item,mat,arms[0],route.ordinal,read,clear,geometry,r,refPixels);
+            }
+            var c=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,null,1,read);
+            var g=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,control,1,read);
+            var f=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,mat,1,read);
+            q.baselineRestoreExact=Delta(c,clear,false)==0&&Delta(g,geometry,false)==0&&Delta(f,baseline,false)==0;
+            q.lightExact=sun.color.Equals(lc)&&sun.intensity==li&&sun.transform.rotation.Equals(lr);
+            q.armsUnchanged=ep.arms.All(x=>HashFile(Path.Combine(Priv,x.file))==x.sha256&&HashFile(Full("Assets/"+x.file))==x.sha256);
+        }catch(Exception){}
+        finally{renderer.enabled=false;sun.color=lc;sun.intensity=li;sun.transform.rotation=lr;}
+    }
+    static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms,Color[] baseline,Color[] geometry,Color[] clear){
         Mesh selected=null;MeshRenderer renderer=null;Material clone=null;
         var sun=RenderSettings.sun;Need(sun!=null&&sun.enabled&&sun.type==LightType.Directional);
         var oldColor=sun.color;var oldIntensity=sun.intensity;var oldRotation=sun.transform.rotation;var oldMask=cam.cullingMask;
@@ -273,7 +353,10 @@ public static class PriorityNativeRendererContext {
                             q.isolatedRgbaChangedB=Delta(isolated[context][1],f[3],false);
                         }
                         if(arm==2&&context==1&&q.completed&&q.geometryExact&&q.restoreExact&&q.lightRestoreExact&&q.isolatedComparisonObserved&&q.isolatedRgbaChangedA==0&&q.isolatedRgbaChangedB==0&&q.a.chromatic>0)
+                        {
                             LitEffects(cam,renderer,mesh,item,clone,read,row,f[0],f[1],f[2]);
+                            EngineCompare(cam,renderer,mesh,item,clone,control,read,row,enginePlan,engineArms,f[0],f[1],f[2]);
+                        }
                     }catch(Exception){}finally{sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;renderer.enabled=false;}
                 }
                 UnityEngine.Object.DestroyImmediate(clone);clone=null;
@@ -285,7 +368,7 @@ public static class PriorityNativeRendererContext {
             sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;cam.cullingMask=oldMask;
         }
     }
-    static void Draw(Mesh mesh,Item item,Material mat,Material control,Row row,Plan plan,Shader[] wrappers){
+    static void Draw(Mesh mesh,Item item,Material mat,Material control,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms){
         Camera cam=null;RenderTexture rt=null;Texture2D read=null;
         try{
             cam=new GameObject("Authored isolated camera").AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;
@@ -309,7 +392,7 @@ public static class PriorityNativeRendererContext {
                     if(src&&Eq(col.r,1)&&Eq(col.g,0)&&Eq(col.b,1))q.magentaPixels++;
                     if(Diff(col,f[3][j]))q.repeatDifferences++;
                 }
-                if(i==item.effectView)Contexts(cam,mesh,item,mat,control,read,row,plan,wrappers,f[2],f[1],f[0]);
+                if(i==item.effectView)Contexts(cam,mesh,item,mat,control,read,row,plan,wrappers,enginePlan,engineArms,f[2],f[1],f[0]);
             }
         }finally{
             if(cam!=null){cam.targetTexture=null;UnityEngine.Object.DestroyImmediate(cam.gameObject);}
@@ -336,6 +419,9 @@ public static class PriorityNativeRendererContext {
                 AssetDatabase.ImportAsset(dst,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
                 wrappers[k]=AssetDatabase.LoadAssetAtPath<Shader>(dst);Need(wrappers[k]!=null&&wrappers[k].isSupported&&wrappers[k].passCount==1&&!ShaderUtil.ShaderHasError(wrappers[k]));
             }
+            var enginePath=Path.Combine(Priv,"engine-camera-plan.json");
+            r.enginePlanSha=HashFile(enginePath);Need(r.enginePlanSha==p.engineCameraPlanSha);
+            var enginePlan=JsonUtility.FromJson<EnginePlan>(File.ReadAllText(enginePath));var engineArms=LoadEngineArms(enginePlan);
             var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTNativeShaders/shader-"+p.shaderIndex.ToString("D3")+".shader");
             Need(Identity(shader,p.shaderGuid,p.shaderFileId)&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader));
             var witness=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalDrawWitness.shader");Need(witness!=null&&witness.isSupported&&!ShaderUtil.ShaderHasError(witness));control=new Material(witness);
@@ -368,7 +454,7 @@ public static class PriorityNativeRendererContext {
                     if(selector!="")clone.EnableKeyword(selector);
                     q.selectorExact=Enumerable.Range(1,7).All(j=>clone.IsKeywordEnabled("GT_ARRAY_DIAG_P0_V"+j)==(j==p.routeOrdinal));
                     q.shaderSupported=shader.isSupported&&clone.passCount==4;Need(q.selectorExact&&q.shaderSupported);
-                    Draw(mesh,m,clone,control,q,p,wrappers);q.shaderNoErrors=!ShaderUtil.ShaderHasError(shader);
+                    Draw(mesh,m,clone,control,q,p,wrappers,enginePlan,engineArms);q.shaderNoErrors=!ShaderUtil.ShaderHasError(shader);
                     q.assetUnchanged=HashFile(Full(mp))==materialBefore&&HashFile(Full(mp)+".meta")==metaBefore&&HashFile(Full(dst))==meshBefore&&HashFile(src)==m.assetSha&&HashFile(src+".meta")==m.metaSha&&HashFile(pp)==r.planSha;
                 }catch(Exception){q.exception=true;}finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);Save(r);}
             }

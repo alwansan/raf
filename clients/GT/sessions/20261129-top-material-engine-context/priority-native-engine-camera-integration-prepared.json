@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NATIVE_ENGINE_CAMERA_INTEGRATION",
+  "prior_actual_controls": 47531127025,
+  "prior_actual_controls_head": "77bb23b30113fd02872e783cf68c90da2994caeb",
+  "prior_source_free_controls": 7,
+  "active_independent_lit_texture_run": 47529952593,
+  "prior_compiler_run": 47516486589,
+  "prior_full_wrapper_camera_run": 47527145889,
+  "scope": "Three exact native mesh/material witnesses; render full compiler-proved automatic and explicit diagnostic wrappers at original authored light baseline. Each automatic image and 16 explicit candidate images repeated; compare RGB/RGBA with 1e-5 tolerance and exact geometry control, unchanged properties apart from private Pass0 selectors, no manual engine keywords, all shader hashes and A/B/A baseline restores. 48 candidate comparisons planned. Eight exact source pairs and eight projected candidates remain separate. No marker or GPU trace proving actual runtime mask; image matching is not variant identity. Prior lit texture controls retained as same-instance witnesses. New workflow run only for substantive new comparison.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
