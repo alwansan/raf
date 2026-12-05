@@ -33,6 +33,8 @@ public static class PriorityNativeRendererContext {
         public bool attempted,supported,markerImported,markerNoError,nativeNoError,propertiesExact,restored;
         public List<DualFrame> markerFrames=new List<DualFrame>(),nativeFrames=new List<DualFrame>();
         public int nativeRgbDelta,nativeRestoreDelta;
+        public bool translatedImported,translatedPropertiesExact,translatedNoError,translatedArmsUnchanged;
+        public List<DualFrame> translatedExplicit=new List<DualFrame>(),translatedAutomatic=new List<DualFrame>();
     }
     [Serializable] sealed class EngineComparison {
         public bool attempted,baselineRestoreExact,lightExact,armsUnchanged;
@@ -52,7 +54,7 @@ public static class PriorityNativeRendererContext {
         public string meshGuid,materialGuid,assetSha,metaSha,vertexSha,indexSha;
         public Channel[] channels;public Sub[] submeshes;public int effectView;public ProbeSlot[] probeSlots;
     }
-    [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;public bool originalForwardBase;public string[] contextShaderShas;public string engineCameraPlanSha;}
+    [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;public bool originalForwardBase;public string[] contextShaderShas;public string engineCameraPlanSha,translatedMarkerPlanSha;}
     [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,sourceCoveredPixels,rgbChangedPixels,chromaticPixels,repeatDifferences,magentaPixels,nonfiniteChannels;}
     [Serializable] sealed class Row {
         public int index;
@@ -60,7 +62,7 @@ public static class PriorityNativeRendererContext {
         public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();public EngineComparison engineComparison=new EngineComparison();public DualReceipt dualInstancing=new DualReceipt();
     }
     [Serializable] sealed class Receipt {
-        public string runId,phase="guard",planSha,enginePlanSha;
+        public string runId,phase="guard",planSha,enginePlanSha,translatedMarkerPlanSha;
         public int mask,routeOrdinal;
         public bool guardVerified,vulkan,settingsRestored,publicKeywordsUnchanged;
         public List<Row> rows=new List<Row>();
@@ -238,14 +240,14 @@ public static class PriorityNativeRendererContext {
             finally{renderer.enabled=false;if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);if(b!=null)UnityEngine.Object.DestroyImmediate(b);if(c!=null)UnityEngine.Object.DestroyImmediate(c);}
         }
     }
-    static Shader[] LoadEngineArms(EnginePlan plan){
+    static Shader[] LoadEngineArms(EnginePlan plan,bool translated=false){
         Need(plan!=null&&plan.schema==1&&plan.arms!=null&&plan.arms.Length==2&&plan.routes!=null&&plan.routes.Length==16);
         var paired=new HashSet<int>(new[]{1,3,5,7,17,19,21,23});
         Need(new HashSet<int>(plan.routes.Select(x=>x.mask)).SetEquals(Enumerable.Range(0,16).Select(i=>2*i+1)));
         for(int j=0;j<16;j++)Need(plan.routes[j].ordinal==j&&plan.routes[j].partition==(paired.Contains(plan.routes[j].mask)?"paired":"projected_candidate"));
         var shaders=new Shader[2];
         for(int i=0;i<2;i++){
-            var arm=plan.arms[i];string name=i==0?"engine-explicit.shader":"engine-automatic.shader";
+            var arm=plan.arms[i];string name=translated?(i==0?"marker-explicit.shader":"marker-automatic.shader"):(i==0?"engine-explicit.shader":"engine-automatic.shader");
             Need(arm.file==name&&arm.engineRouted==(i==1)&&Regex.IsMatch(arm.sha256,@"^[0-9a-f]{64}$"));
             string src=Path.Combine(Priv,name),dst="Assets/"+name;
             Need(HashFile(src)==arm.sha256&&!File.Exists(Full(dst)));File.Copy(src,Full(dst),false);
@@ -336,7 +338,64 @@ public static class PriorityNativeRendererContext {
         if(marker&&q.invalid==0&&q.left>0&&q.right>0){q.vertexMask=vm;q.fragmentMask=fm;}
         return q;
     }
-    static void DualInstancing(Camera cam,MeshRenderer a,Mesh selected,Material mat,Shader automatic,Texture2D read,Row row){
+    // Marker-bearing translated shader, not the independent authored geometry
+    // canary. Blue retains original fragment output contribution; R/G are
+    // candidate-route IDs from the instrumented VS and FS entrypoints.
+    static DualFrame TranslatedFrame(Camera cam,MeshRenderer a,MeshRenderer b,Material m,Material reference,Shader shader,int ordinal,int index,Texture2D read,Color[] clear,Color[] geometry){
+        var p=DualPixels(cam,a,b,m,read);var repeat=DualPixels(cam,a,b,m,read);
+        bool cfg=EngineKeywordState(reference,m,shader,ordinal)&&a.enabled&&b.enabled&&a.sharedMaterials.All(x=>x==m)&&b.sharedMaterials.All(x=>x==m);
+        var q=MeasureDual(p,repeat,clear,geometry,index,false,cfg,cam);
+        int vm=-1,fm=-1;
+        for(int i=0;i<p.Length;i++){
+            if(!Diff(p[i],clear[i]))continue;
+            int v=DecodeDualMask(p[i].r),f=DecodeDualMask(p[i].g);
+            if(v<1||v>31||(v&1)==0||f!=v||Math.Abs(p[i].a-1)>.0002f){q.invalid++;continue;}
+            if(vm<0){vm=v;fm=f;}else if(vm!=v||fm!=f)q.invalid++;
+        }
+        if(q.invalid==0&&q.left>0&&q.right>0){q.vertexMask=vm;q.fragmentMask=fm;}
+        return q;
+    }
+    static void TranslatedRoutes(Camera cam,MeshRenderer a,MeshRenderer b,Material mat,Shader[] arms,EnginePlan plan,Texture2D read,DualReceipt q,Color[] clear,Color[] geometry){
+        Material reference=null,explicitMat=null,automaticMat=null;
+        try{
+            Need(arms.Length==4&&plan.routes.Length==16);
+            q.translatedImported=arms[2]!=null&&arms[3]!=null&&arms[2].isSupported&&arms[3].isSupported;
+            Need(q.translatedImported);
+            reference=new Material(mat);
+            explicitMat=new Material(mat);explicitMat.shader=arms[2];explicitMat.CopyPropertiesFromMaterial(mat);explicitMat.renderQueue=mat.renderQueue;
+            automaticMat=new Material(mat);automaticMat.shader=arms[3];automaticMat.CopyPropertiesFromMaterial(mat);automaticMat.renderQueue=mat.renderQueue;
+            var keywords=mat.shaderKeywords.Where(k=>!Pass0Selector(k)).ToArray();
+            q.translatedPropertiesExact=true;
+            foreach(var route in plan.routes){
+                bool inst=(route.mask&16)!=0;
+                reference.enableInstancing=explicitMat.enableInstancing=inst;
+                explicitMat.shaderKeywords=keywords;
+                if(route.ordinal>0)explicitMat.EnableKeyword("GT_ARRAY_DIAG_P0_V"+route.ordinal);
+                bool exact=EngineKeywordState(reference,explicitMat,arms[2],route.ordinal);
+                q.translatedPropertiesExact&=exact;
+                if(!exact)break;
+                q.translatedExplicit.Add(TranslatedFrame(cam,a,b,explicitMat,reference,arms[2],route.ordinal,route.ordinal,read,clear,geometry));
+            }
+            automaticMat.shaderKeywords=keywords;
+            for(int i=0;i<3;i++){
+                bool inst=i==1;reference.enableInstancing=automaticMat.enableInstancing=inst;
+                bool exact=EngineKeywordState(reference,automaticMat,arms[3],-1);
+                q.translatedPropertiesExact&=exact;
+                if(!exact)break;
+                q.translatedAutomatic.Add(TranslatedFrame(cam,a,b,automaticMat,reference,arms[3],-1,i,read,clear,geometry));
+            }
+            q.translatedNoError=!ShaderUtil.ShaderHasError(arms[2])&&!ShaderUtil.ShaderHasError(arms[3]);
+            q.translatedArmsUnchanged=plan.arms.All(x=>HashFile(Path.Combine(Priv,x.file))==x.sha256&&HashFile(Full("Assets/"+x.file))==x.sha256);
+        }catch(Exception){}
+        finally{
+            a.enabled=b.enabled=false;
+            if(reference!=null)UnityEngine.Object.DestroyImmediate(reference);
+            if(explicitMat!=null)UnityEngine.Object.DestroyImmediate(explicitMat);
+            if(automaticMat!=null)UnityEngine.Object.DestroyImmediate(automaticMat);
+        }
+    }
+    static void DualInstancing(Camera cam,MeshRenderer a,Mesh selected,Material mat,Shader[] arms,EnginePlan translatedPlan,Texture2D read,Row row){
+        var automatic=arms[1];
         var q=row.dualInstancing;q.attempted=true;q.supported=SystemInfo.supportsInstancing;
         Material marker=null,native=null;MeshRenderer b=null;GameObject second=null;
         var oldPos=a.transform.position;var oldSize=cam.orthographicSize;var oldMask=cam.cullingMask;
@@ -374,6 +433,7 @@ public static class PriorityNativeRendererContext {
             q.nativeRgbDelta=Delta(nf[0],nf[1],true);q.nativeRestoreDelta=Delta(nf[0],nf[2],false);
             native.enableInstancing=mat.enableInstancing;q.propertiesExact&=EngineKeywordState(mat,native,automatic,-1);
             q.markerNoError=!ShaderUtil.ShaderHasError(sh);q.nativeNoError=!ShaderUtil.ShaderHasError(automatic);
+            TranslatedRoutes(cam,a,b,mat,arms,translatedPlan,read,q,clear,mf[0]);
         }catch(Exception){}
         finally{
             if(second!=null)UnityEngine.Object.DestroyImmediate(second);
@@ -383,7 +443,7 @@ public static class PriorityNativeRendererContext {
             if(marker!=null)UnityEngine.Object.DestroyImmediate(marker);if(native!=null)UnityEngine.Object.DestroyImmediate(native);
         }
     }
-    static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms,Color[] baseline,Color[] geometry,Color[] clear){
+    static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms,EnginePlan translatedPlan,Color[] baseline,Color[] geometry,Color[] clear){
         Mesh selected=null;MeshRenderer renderer=null;Material clone=null;
         var sun=RenderSettings.sun;Need(sun!=null&&sun.enabled&&sun.type==LightType.Directional);
         var oldColor=sun.color;var oldIntensity=sun.intensity;var oldRotation=sun.transform.rotation;var oldMask=cam.cullingMask;
@@ -443,7 +503,7 @@ public static class PriorityNativeRendererContext {
                         {
                             LitEffects(cam,renderer,mesh,item,clone,read,row,f[0],f[1],f[2]);
                             EngineCompare(cam,renderer,mesh,item,clone,control,read,row,enginePlan,engineArms,f[0],f[1],f[2]);
-                            DualInstancing(cam,renderer,selected,clone,engineArms[1],read,row);
+                            DualInstancing(cam,renderer,selected,clone,engineArms,translatedPlan,read,row);
                         }
                     }catch(Exception){}finally{sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;renderer.enabled=false;}
                 }
@@ -456,7 +516,7 @@ public static class PriorityNativeRendererContext {
             sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;cam.cullingMask=oldMask;
         }
     }
-    static void Draw(Mesh mesh,Item item,Material mat,Material control,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms){
+    static void Draw(Mesh mesh,Item item,Material mat,Material control,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms,EnginePlan translatedPlan){
         Camera cam=null;RenderTexture rt=null;Texture2D read=null;
         try{
             cam=new GameObject("Authored isolated camera").AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;
@@ -480,7 +540,7 @@ public static class PriorityNativeRendererContext {
                     if(src&&Eq(col.r,1)&&Eq(col.g,0)&&Eq(col.b,1))q.magentaPixels++;
                     if(Diff(col,f[3][j]))q.repeatDifferences++;
                 }
-                if(i==item.effectView)Contexts(cam,mesh,item,mat,control,read,row,plan,wrappers,enginePlan,engineArms,f[2],f[1],f[0]);
+                if(i==item.effectView)Contexts(cam,mesh,item,mat,control,read,row,plan,wrappers,enginePlan,engineArms,translatedPlan,f[2],f[1],f[0]);
             }
         }finally{
             if(cam!=null){cam.targetTexture=null;UnityEngine.Object.DestroyImmediate(cam.gameObject);}
@@ -509,7 +569,12 @@ public static class PriorityNativeRendererContext {
             }
             var enginePath=Path.Combine(Priv,"engine-camera-plan.json");
             r.enginePlanSha=HashFile(enginePath);Need(r.enginePlanSha==p.engineCameraPlanSha);
-            var enginePlan=JsonUtility.FromJson<EnginePlan>(File.ReadAllText(enginePath));var engineArms=LoadEngineArms(enginePlan);
+            var enginePlan=JsonUtility.FromJson<EnginePlan>(File.ReadAllText(enginePath));
+            var translatedPath=Path.Combine(Priv,"translated-marker-camera-plan.json");
+            r.translatedMarkerPlanSha=HashFile(translatedPath);Need(r.translatedMarkerPlanSha==p.translatedMarkerPlanSha);
+            var translatedPlan=JsonUtility.FromJson<EnginePlan>(File.ReadAllText(translatedPath));
+            var engineArms=LoadEngineArms(enginePlan).Concat(LoadEngineArms(translatedPlan,true)).ToArray();
+            Need(enginePlan.routes.Select(x=>x.mask).SequenceEqual(translatedPlan.routes.Select(x=>x.mask)));
             var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTNativeShaders/shader-"+p.shaderIndex.ToString("D3")+".shader");
             Need(Identity(shader,p.shaderGuid,p.shaderFileId)&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader));
             var witness=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalDrawWitness.shader");Need(witness!=null&&witness.isSupported&&!ShaderUtil.ShaderHasError(witness));control=new Material(witness);
@@ -542,7 +607,7 @@ public static class PriorityNativeRendererContext {
                     if(selector!="")clone.EnableKeyword(selector);
                     q.selectorExact=Enumerable.Range(1,7).All(j=>clone.IsKeywordEnabled("GT_ARRAY_DIAG_P0_V"+j)==(j==p.routeOrdinal));
                     q.shaderSupported=shader.isSupported&&clone.passCount==4;Need(q.selectorExact&&q.shaderSupported);
-                    Draw(mesh,m,clone,control,q,p,wrappers,enginePlan,engineArms);q.shaderNoErrors=!ShaderUtil.ShaderHasError(shader);
+                    Draw(mesh,m,clone,control,q,p,wrappers,enginePlan,engineArms,translatedPlan);q.shaderNoErrors=!ShaderUtil.ShaderHasError(shader);
                     q.assetUnchanged=HashFile(Full(mp))==materialBefore&&HashFile(Full(mp)+".meta")==metaBefore&&HashFile(Full(dst))==meshBefore&&HashFile(src)==m.assetSha&&HashFile(src+".meta")==m.metaSha&&HashFile(pp)==r.planSha;
                 }catch(Exception){q.exception=true;}finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);Save(r);}
             }
