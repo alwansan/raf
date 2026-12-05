@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_RENDERER_CONTEXT",
+  "prior_actual_runs": [
+    47520229227,
+    47518552359,
+    47516486589,
+    47515758984
+  ],
+  "scope": {
+    "witnesses": 3,
+    "exact_paired_mask": 3,
+    "views": [
+      4,
+      4,
+      2
+    ],
+    "contexts": 12,
+    "frames_per_context": 5
+  },
+  "method": "Preserve full original native shader diagnostic wrapper and source mesh/material closure. Derive two private single-pass wrappers from its exact Pass0 HLSL and states: original tag and counterfactual tag (ForwardBase vs untagged), only change name/other-pass/fallback isolation and tag in B. Copy properties to a temporary clone, exact selector; original full-wrapper direct baseline. Camera-visible MeshRenderer uses cloned mesh with original vertex/index bytes, selected native submesh descriptor and other submeshes zero-index; no original asset edits. Compare direct command versus MeshRenderer, original tag versus alternative, original light settings vs authored red directional light and A/B/A return. Compare clear and exact geometry coverage, finite histogram, RGB response and repeat. A positive change does not prove original scene lighting or production color parity. Independent synthetic uniform upload and builtin gates active.",
+  "planned_controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
