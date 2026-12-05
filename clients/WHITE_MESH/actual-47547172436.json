@@ -1,0 +1,20 @@
+{
+  "run_id": 47547172436,
+  "job_id": 145758299739,
+  "head_sha": "1051f9fa8345f0ca9b6c7515e85acd054c434356",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "tests": [
+    "test_history",
+    "test_measure",
+    "test_stage",
+    "test_tamper",
+    "test_visibility_mask"
+  ],
+  "source_free_runtime_stage": true,
+  "one_case_per_guest": true,
+  "mt_off_requested": true,
+  "game_runtime": false,
+  "artifact": null,
+  "source": "verified GitHub Actions job logs"
+}
