@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_JOINT_PRIORITY_SHADER_NATIVE_MATERIAL_GATE",
+  "prior_actual_runs": [
+    47502215693,
+    47497802312,
+    47502902527
+  ],
+  "scope": "Same authenticated fresh export, 507 exact native textures and 201 repaired native Materials. Substitute exactly one exporter dummy shader identity (5883 renderer slots, 33 exact source paired variants, 4 passes) with privately regenerated original-program diagnostic wrapper, retain original GUID/fileID/meta and immutable original export and original plan. Independent actual Unity serialized links and shader identity; per-bound-material public declared texture/UV reads, count undeclared saved texture slots separately; after Material import and reserialization compile all 33 explicit diagnostic pairs, independently audit actual module locations/types against source. Other seven dummy shader identity files remain unchanged. No runtime keyword selection, original shader whole-program or actual game/device proof. No production or XAPK.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -1,0 +1,115 @@
+{
+  "status": "COMPLETE_EXPANDED_52_ORPHAN_PROJECTION_CANDIDATE_WITNESSES",
+  "actual_run": 47503816473,
+  "actual_job": 145623508708,
+  "actual_head": "f18435968010776a71729575b5980ad79413ee05",
+  "artifact_id": 15926296821,
+  "host_controls_passed": 170,
+  "observed": {
+    "XAPK": false,
+    "candidate_scope": {
+      "shaders_with_candidates": 8,
+      "source_renderer_slots_with_candidates": 9090
+    },
+    "device": false,
+    "full_vertex_relation_factor_counts": {
+      "correlated_dimension_unproved_pragma": 8,
+      "exclusive_required_dimension": 9,
+      "factor_dimensions": 67,
+      "fixed_keywords": 13,
+      "independent_binary_dimension": 50,
+      "lossless_factorized_passes": 29,
+      "passes_with_correlated_dimension": 8,
+      "routes": 270
+    },
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "orphan_projection_relation_counts": {
+      "compatible_fragment_code_parameter_groups": 52,
+      "compatible_fragment_identity_unique": 52,
+      "compatible_unique": 52,
+      "exact_vertex_code_and_parameter_candidates": 24,
+      "exact_vertex_none": 28,
+      "exact_vertex_unique": 24,
+      "one_bit_subset_candidates": 52,
+      "one_bit_unique": 52,
+      "signature_compatible_candidates": 52,
+      "unique_exact_vertex_projection": 24
+    },
+    "paired_relation_factor_counts": {
+      "correlated_dimension_unproved_pragma": 6,
+      "exclusive_required_dimension": 9,
+      "factor_dimensions": 61,
+      "fixed_keywords": 13,
+      "independent_binary_dimension": 46,
+      "lossless_factorized_passes": 29,
+      "passes_with_correlated_dimension": 6,
+      "routes": 218
+    },
+    "phase": "complete",
+    "production": false,
+    "projected_candidate_counts": {
+      "compiled_source_locations": 694,
+      "declared_locations_not_reflected": 0,
+      "declared_source_locations": 694,
+      "fragment_input_locations": 308,
+      "identical_vertex_parameter_projected_source_witnesses": 24,
+      "inverse_non_debug_binary_equal_stages": 104,
+      "location_permutation_verified_stages": 104,
+      "matched_original_fragment_input_locations": 308,
+      "projected_combined_source_different_from_paired": 28,
+      "projected_combined_source_equal_to_paired": 24,
+      "projected_original_fragment_pin_set_equal": 52,
+      "source_location_operands_verified": 694,
+      "stage_prefixed_source_pins": 694
+    },
+    "projected_candidate_states": {
+      "exact_binary_location_pair_verified": 52
+    },
+    "projected_vertex_identity_counts": {
+      "different_code_different_parameters": 28,
+      "equal_code_equal_parameters": 24
+    },
+    "public_engine_keyword_population": {
+      "DIRECTIONAL": 16,
+      "INSTANCING_ON": 20,
+      "LIGHTPROBE_SH": 14,
+      "SHADOWS_SCREEN": 12,
+      "VERTEXLIGHT_ON": 8,
+      "other_private_keyword": 75
+    },
+    "raw_program_entries_by_stage": {
+      "0": 218,
+      "1": 270
+    },
+    "raw_table_counts": {
+      "multi_program_records": 0,
+      "records": 793,
+      "referenced_entries": 488,
+      "shader_distinct_linked_programs": 389,
+      "shader_distinct_raw_programs": 389,
+      "shader_distinct_unlinked_fragment_programs": 0,
+      "shader_distinct_unlinked_vertex_programs": 0
+    },
+    "raw_unlinked_entries_by_stage": {},
+    "removed_public_engine_bit_counts": {
+      "VERTEXLIGHT_ON": 52
+    },
+    "source_scope": {
+      "paired": 218,
+      "passes": 29,
+      "renderer_slots": 9090,
+      "shaders": 8,
+      "stages": 488,
+      "unpaired": 52
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_EXPANDED_SHADER_ORPHAN_CANDIDATE_CENSUS"
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
