@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_RENDERER_CONTEXT_AND_TAGGED_BINDING_AUDIT",
+  "sources": [
+    {
+      "run": 47449854867,
+      "job": 145448567451,
+      "head": "e75c1c84270f0ed5fa3b381d00be137672597384",
+      "artifact": {
+        "id": 15900284232,
+        "digest": "sha256:2e6afc05d6f45dcf432d6939d97aa406f6984427fb047ef4ff2742e47a221bda",
+        "size": 804
+      },
+      "tests": 81,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47449826042,
+      "job": 145448474340,
+      "head": "6c06cee038925e8ed92bcb2f567df195cd35ac1a",
+      "artifact": {
+        "id": 15902701232,
+        "digest": "sha256:4caffe1a875068e4d6dc11aaecfe9ee19360fdaed3e84d011f57f8e627444107",
+        "size": 5827
+      },
+      "tests": 152,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipt_blobs": [
+    {
+      "ref": "feature/android-native-port",
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-renderer-context-actual-47449854867.json",
+      "blob": "d6877eb5dee9a611e26a90dbac2b9bd0ca4e2466"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "clients/WHITE_MESH/actual-47449826042.json",
+      "blob": "d22be2d481361fe09a38e8edebce1f3d93928c20"
+    }
+  ],
+  "source_pins": [
+    {
+      "ref": "e75c1c84270f0ed5fa3b381d00be137672597384",
+      "path": "tools/gt_full_b46_native_arrays/flagged_renderer_context.py",
+      "blob": "0bf1e1535bdc4d640999b7e67407b87d409c6877"
+    },
+    {
+      "ref": "6c06cee038925e8ed92bcb2f567df195cd35ac1a",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_tagged_binding.py",
+      "blob": "580d5b80d5c0f85d046f504c7d0504d7db7a029e"
+    },
+    {
+      "ref": "experiment/white-mesh-batch",
+      "path": "tools/white_mesh_batch/wm01_direct_multi_unity_samplerless.py",
+      "blob": "3fa4bfe5c4e539c06b5b2637735d363ace197987"
+    }
+  ],
+  "gt": {
+    "observed": {
+      "XAPK": false,
+      "context_counts": {
+        "complete_transform_chain": 630,
+        "finite_composed_source_trs": 630,
+        "negative_scale_chains": 2,
+        "nonuniform_scale_chains": 2,
+        "odd_negative_scale_parity_chains": 2,
+        "reciprocal_renderer_mesh_owner": 630,
+        "renderers": 630,
+        "serialized_renderer_hierarchy_active": 138,
+        "serialized_renderer_hierarchy_inactive": 492,
+        "zero_scale_chains": 0
+      },
+      "device": false,
+      "exact_source_pairs": 130,
+      "exact_source_renderer_slots": 630,
+      "export_guid_join_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_runtime_transform_verified": false,
+      "original_scene_lighting_verified": false,
+      "original_world_matrix_values_exported": false,
+      "owner_counts": {
+        "scene_level": 3,
+        "shared_assets": 1
+      },
+      "phase": "complete",
+      "production": false,
+      "provider_acquired": false,
+      "renderer_field_counts": {
+        "baked_lightmap_transform_finite": 630,
+        "baked_lightmap_unassigned": 630,
+        "cast_shadows_1": 630,
+        "dynamic_lightmap_transform_finite": 630,
+        "dynamic_lightmap_unassigned": 630,
+        "enabled_yes": 630,
+        "receive_shadows_yes": 630,
+        "static_batch_info_zero_submesh_batch": 630,
+        "static_batch_root_null": 630
+      },
+      "renderer_owner_kind_counts": {
+        "scene_level": 494,
+        "shared_assets": 136
+      },
+      "root_depth_histogram": {
+        "1": 103,
+        "2": 29,
+        "3": 3,
+        "4": 1,
+        "5": 10,
+        "6": 470,
+        "7": 14
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_FLAGGED_RENDERER_ORIGINAL_CONTEXT",
+      "unproved_context_counts": {}
+    },
+    "other_runs": [
+      {
+        "run": 47446004571,
+        "jobs": [
+          {
+            "job": 145435505615,
+            "status": "in_progress",
+            "conclusion": null,
+            "active": "Draw remaining 114 authenticated original geometry and material cases"
+          }
+        ]
+      },
+      {
+        "run": 47448698046,
+        "jobs": []
+      }
+    ],
+    "interpretation": "630 source renderer slots, 130 exact mesh/material pairs, hierarchy reciprocal links and finite TRS chains. 138 serialized active,492 inactive; two negative/nonuniform/odd parity chains; no zero scale. Source active is not runtime active; source finite matrix not original engine or persisted scene matrix parity. Nonuniform scale plus rotation can produce shear, preserve full ancestor transforms and matrix order; avoid flattening as one TRS. Four owners include three levels and one shared asset owner, not four original runtime scenes."
+  },
+  "wm": {
+    "calibration": {
+      "default": {
+        "actual_sampled_edges_complete": true,
+        "bundle_built": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "measurement_complete": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "dxc": {
+        "actual_sampled_edges_complete": true,
+        "bundle_built": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "measurement_complete": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      }
+    },
+    "passes": [
+      {
+        "ordinal": 0,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          },
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          },
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          }
+        ]
+      },
+      {
+        "ordinal": 1,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 2,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 2,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 2,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 2,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 2,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 2,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 2,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 3,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 6,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 6,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 6,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 6,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 6,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 6,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 4,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          },
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          },
+          {
+            "actual_sampled_edge_count": 0,
+            "actual_sampled_edges_exact": false,
+            "original_named_sampler_edge_groups_exact": false,
+            "original_sample_instruction_multiplicities_exact": false,
+            "original_sampled_edge_count": 0,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": false,
+            "tagged_metadata_map_exact": false,
+            "unsupported_index_rows": 1
+          }
+        ]
+      },
+      {
+        "ordinal": 5,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 4,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 4,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          }
+        ]
+      },
+      {
+        "ordinal": 6,
+        "comparisons": [
+          {
+            "actual_sampled_edge_count": 1,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 1,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 1,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 1,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          },
+          {
+            "actual_sampled_edge_count": 1,
+            "actual_sampled_edges_exact": true,
+            "original_named_sampler_edge_groups_exact": true,
+            "original_sample_instruction_multiplicities_exact": true,
+            "original_sampled_edge_count": 1,
+            "runtime_binding_verified": false,
+            "tagged_index_population_exact": true,
+            "tagged_metadata_map_exact": true,
+            "unsupported_index_rows": 0
+          }
+        ]
+      }
+    ],
+    "interpretation": "15/21 metadata descriptor maps and named sampler-sharing groups, sample edge multiplicities exact on five passes. Six remaining rows fail closed on unsupported index; no proven sentinel or samplerless access yet. Zero edge counts in rejected rows mean unmeasured, not zero original accesses. Same-type image name mapping is supported by compiler metadata, not independent semantic content equivalence; a permutation within a shared sampler group can preserve structural checks. Need resource-specific execution intervention before runtime color claim."
+  },
+  "authored_controls": {
+    "trs_model": {
+      "cases": 2048,
+      "matched": 2048
+    },
+    "same_type_identity_ambiguity": true,
+    "scope": "Authored numeric models, no independent Unity/GPU execution"
+  },
+  "checks": {
+    "gt_actual": true,
+    "gt_scope": true,
+    "gt_activation": true,
+    "gt_scale": true,
+    "gt_owners": true,
+    "gt_depth": true,
+    "gt_fields": true,
+    "gt_limits": true,
+    "gt_source_order": true,
+    "wm_stage": true,
+    "wm_verify": true,
+    "wm_artifact": true,
+    "wm_cal": true,
+    "wm_bundle": true,
+    "wm_map": true,
+    "wm_good": true,
+    "wm_residual": true,
+    "wm_resources": true,
+    "wm_scope": true,
+    "next_calibration": true,
+    "authored_trs": true,
+    "authored_identity_limit": true
+  },
+  "checks_passed": 32,
+  "checks_total": 32,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
