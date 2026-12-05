@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_DXT5NM_SEMANTICS_ARRAY_GRID_AND_NATIVE_TEXTURE_BUNDLE_AUDIT",
+  "gt": {
+    "run": 47464898812,
+    "job": 145499152583,
+    "head": "7abe0fed3fc7f3dc24248d0043b547e114e05eba",
+    "artifact": {
+      "id": 15908774844,
+      "bytes": 2374,
+      "digest": "sha256:a83e900cb6cc3a117446f7312a0a1c5e053e202619ce18bde174e2bc31fbedda",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 112,
+    "texture_counts": {
+      "array_grid_exact_patch_candidate": 1,
+      "array_importer_grid_drift": 1,
+      "array_top_layers_compared": 2,
+      "array_top_layers_exact": 2,
+      "array_top_layers_orientation_only_exact": 0,
+      "array_top_layers_reverse_order_exact": 0,
+      "array_top_mip_exact": 1,
+      "png_targets": 49,
+      "png_top_mip_only_targets": 49,
+      "private_array_grid_repaired": 1,
+      "source_mip_layer_extents": 566,
+      "source_payload_bytes": 128102208,
+      "texture2d_alpha_mismatch_pixels": 38003769,
+      "texture2d_importer_identity": 48,
+      "texture2d_pixel_coordinates": 107741184,
+      "texture2d_rgb_mismatch_pixels": 38010880,
+      "texture2d_semantic_raw_match": 32,
+      "texture2d_semantic_source_declared_transform_match": 16,
+      "texture2d_semantic_transformed_alpha_mismatch_pixels": 0,
+      "texture2d_semantic_transformed_rgb_mismatch_pixels": 0,
+      "texture2d_top_mip_drift": 16,
+      "texture2d_top_mip_exact": 32
+    },
+    "scope": "32 raw top RGBA matches and16 exact source-declared DXT5nm transform matches, zero transformed RGB/alpha mismatch. Source gate tuple format12/color space0/usage3; output R=old A, G=old G, B reconstructed, A=old R. No reverse fitting or PNG rewrite. Array exact top layer geometry and grid-only meta patch readback, PNG unchanged, graph/material recheck exact. No native raw chain or import/GPU verification."
+  },
+  "wm": {
+    "run": 47464809425,
+    "job": 145498878865,
+    "head": "87ad0c194576258a490ebc1ae191b3e2ec460bb8",
+    "artifact": {
+      "id": 15909675439,
+      "bytes": 2171,
+      "digest": "sha256:b0c70008a63595659930080fb0fb5a1e2e47ae1a1d360abd37218e1e50415be0",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 15,
+    "stage": {
+      "providers": 4,
+      "provider_bytes": 2808283008,
+      "materials": 3,
+      "shader_dependencies": 2,
+      "slots": 27,
+      "nonnull": 10,
+      "null": 17,
+      "uv": 27,
+      "numeric_counts": [
+        {
+          "colors": 5,
+          "floats": 25,
+          "ints": 0
+        },
+        {
+          "colors": 2,
+          "floats": 16,
+          "ints": 0
+        },
+        {
+          "colors": 2,
+          "floats": 16,
+          "ints": 0
+        }
+      ],
+      "keyword_counts": [
+        0,
+        2,
+        1
+      ]
+    },
+    "bundle": {
+      "XAPK": false,
+      "bundle_bytes": 5012182,
+      "container_entries": 10,
+      "container_exact_address_matches": 10,
+      "container_expected_addresses": 10,
+      "container_external_or_null": 0,
+      "container_local_classes": {
+        "Texture2D": 10
+      },
+      "engine_routes_verified": false,
+      "game_runtime": false,
+      "mips_exact": 113,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "private_material_packet_verified": true,
+      "raw_bytes_exact": 16777416,
+      "rows": [
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 0,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 1,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 2,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 3,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 4,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 5,
+          "raw_bytes": 699064,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 6,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 7,
+          "raw_bytes": 1398128,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 12,
+          "ordinal": 8,
+          "raw_bytes": 2796216,
+          "sampler_exact": true
+        },
+        {
+          "compressed_bytes_exact": true,
+          "geometry_exact": true,
+          "mips": 11,
+          "ordinal": 9,
+          "raw_bytes": 699064,
+          "sampler_exact": true
+        }
+      ],
+      "status": "OBSERVED_ORIGINAL_MULTI_NATIVE_TEXTURE_BUNDLE",
+      "texture_rows_exact": 10
+    },
+    "scope": "Ten original BC1/BC3 Texture2D assets in Android-target texture-only bundle, per-row compressed bytes/geometry/serialized sampler exact, 113 mips, 16777416 bytes. No actual Android load, GPU samples, Material/Shader/Mesh objects or original material binding. Material packet captures source values but keyword helper merges modern valid/invalid or prioritizes legacy; must preserve partition independently before engine route or exact saved material claim. Generic earlier multi_texture_payload_acquired=false is older cohort field; dedicated multi_native fields and verification are scoped evidence."
+  },
+  "independent_model": {
+    "reconstructed_blue_pairs": 65536,
+    "matched": 65536,
+    "clamped_pairs": 14496,
+    "scope": "Independent integer square-threshold oracle checks synthetic reconstruction for all packed alpha/green combinations; not actual original pixel decode or GPU execution."
+  },
+  "prior_evidence_blob": "679d562a382099ab83d6a9c735fd37b7ab7e6c85",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_status": true,
+    "gt_prior_counts": true,
+    "gt_semantic": true,
+    "gt_array": true,
+    "gt_graph": true,
+    "gt_png_only": true,
+    "gt_scope": true,
+    "normal_math": true,
+    "wm_stage": true,
+    "wm_providers": true,
+    "wm_textures": true,
+    "wm_materials": true,
+    "wm_material_counts": true,
+    "wm_partition": true,
+    "wm_additional": true,
+    "wm_bundle": true,
+    "wm_exact_rows": true,
+    "wm_totals": true,
+    "wm_packet_only": true,
+    "wm_scope": true
+  },
+  "checks_total": 24,
+  "checks_passed": 24,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "original_mesh_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
