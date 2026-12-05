@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "run": 47459593198,
+  "job": 145481561531,
+  "head": "4f7f7bf8860f81e8e192f5ef886e0723a58c50d1",
+  "conclusion": "failure",
+  "authored_controls": 6,
+  "artifact": {
+    "id": 15906213970,
+    "bytes": 1055,
+    "digest": "sha256:baa827741dfbbc00b238c1c044f795bf4114b2130c437bbfae6416a60ad2429f"
+  },
+  "evidence": "official aggregate build diagnostic and artifact metadata; ZIP unopened",
+  "observation": {
+    "XAPK": false,
+    "apk_present": false,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 0,
+      "apk_sha256": "",
+      "debuggable_requested": true,
+      "failure_category": "InvalidOperationException",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "build",
+      "probe_mode": "bundle",
+      "run_id": "47459593198-1",
+      "status": "INCONCLUSIVE",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "child_exit": 2,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47459593198-1",
+    "status": "INCONCLUSIVE",
+    "wrapper_guard_exact": true
+  },
+  "interpretation": "Gradle dependency-resolution/request failure before APK; broad network category does not distinguish timeout from generic failed GET/HEAD. No Vulkan draw or default-value evidence.",
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
