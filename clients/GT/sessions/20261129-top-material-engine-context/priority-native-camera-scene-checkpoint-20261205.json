@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-05 Baghdad",
+  "verified_parent": "a1c8de48036ca6874ec9bce0908b3ac80c971af9",
+  "status": "G2_G3_G6_AUTOMATIC_CAMERA_MIXED_MATCH_AND_SOURCE_SCENE_CONTEXT_OBSERVED",
+  "camera": {
+    "actual_run": 47531915536,
+    "actual_job": 145711920112,
+    "actual_head": "641e9e7773f0de82af910d20e8477c0468b2bc2d",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-integration-actual-47531915536.json",
+    "artifact_id": 15937983746,
+    "valid_candidates": 48,
+    "complete_witnesses": 3,
+    "mixed_paired_projected_image_match": 3,
+    "original_runtime_keyword_route_verified": false,
+    "original_fragment_identity_proven": false
+  },
+  "scene": {
+    "actual_run": 47532902215,
+    "actual_job": 145713833302,
+    "actual_head": "2369dacb17c314eb31a3ed8995827cc1e07d0754",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-scene-context-actual-47532902215.json",
+    "artifact_id": 15938069972,
+    "priority_slots": 5883,
+    "source_native_graphs_exact": 5883,
+    "unique_hierarchy_nodes": 6141,
+    "active_exact": 6141,
+    "layer_exact": 6141,
+    "scale_exact": 6141,
+    "position_signed_zero_only": 62,
+    "rotation_signed_zero_only": 5876,
+    "active_directional_slots": 0,
+    "active_point_lights": 1,
+    "original_scene_lighting_verified": false,
+    "direct_ancestor_trace_verified": false,
+    "all_priority_relative_chains_exact": false
+  },
+  "next": "Do not repeat either run or select a fragment by mixed pixel equality. Prioritize authentic original scene lighting/provider binding: audit the active point light and RenderSettings ambient inputs in the two source owners; establish exact source owner and renderer association, distinguish runtime-created lights and unproved dynamic providers; stage a source-authenticated isolated scene-light test only after verified binding and ambient inputs, preserving material/geometry and original-vs-authored distinction. Independently retain G4 CS0246 blocker and residual builtin shader ambiguity; no production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
