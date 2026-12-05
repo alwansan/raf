@@ -3,6 +3,8 @@
 import {readFileSync} from 'node:fs';
 function need(x,m){if(!x)throw new Error(m)}
 
+function modePair(original,alternate){return ["untagged","forward_base","forward_base_spelling_variant","other_source_tag"].includes(original)&&alternate===(original==="forward_base"?"untagged":"forward_base")}
+
 function audit(q){
  const uint=(x,max=4096)=>Number.isInteger(x)&&x>=0&&x<=max;
  const bool=x=>typeof x==="boolean";
@@ -10,7 +12,7 @@ function audit(q){
  const flags=["propertiesExact","selectorExact","geometryExact","restoreExact","baselineExact","completed","lightRestoreExact"];
  const fields=["lightRgbChanged","baselineRgbChanged","geometryPixels","coveredA","coveredB","outsideGeometry"];
  need(q.status==="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT"&&q.phase==="complete","status");
- need(["forward_base","untagged"].includes(q.original_pass_mode),"pass mode");
+ need(modePair(q.original_pass_mode,q.alternate_pass_mode),"pass mode pair");
  need(["all_context_controls_exact","all_three_isolated_explicit_math_draw_witnesses_exact"].every(k=>bool(q[k])),"scope flags");
  for(const k of ["original_runtime_keyword_route_verified","original_scene_lighting_verified","actual_original_color_equivalence_verified","actual_android_rendering_verified","production","device","XAPK"])need(q[k]===false,"scope:"+k);
  need(Array.isArray(q.context_rows)&&q.context_rows.length<=3,"rows");
@@ -43,7 +45,7 @@ function audit(q){
 
 function fixture(){
  const h={rgb:100,black:100,white:0,gray:0,chromatic:0,magenta:0,nonfinite:0};
- return {status:"OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase:"complete",original_pass_mode:"untagged",all_context_controls_exact:true,all_three_isolated_explicit_math_draw_witnesses_exact:true,original_runtime_keyword_route_verified:false,original_scene_lighting_verified:false,actual_original_color_equivalence_verified:false,actual_android_rendering_verified:false,production:false,device:false,XAPK:false,context_counts:{mesh_exact:3,shaders_exact:3,valid_contexts:12,chromatic_contexts:0,light_response_contexts:0,original_direct_isolation_exact:3,not_visited:0},context_rows:Array.from({length:3},(_,i)=>({witness:i,mesh_exact:true,shaders_exact:true,contexts:Array.from({length:4},(_,j)=>({arm:Math.floor(j/2),context:j%2,frames:5,valid:true,propertiesExact:true,selectorExact:true,geometryExact:true,restoreExact:true,baselineExact:true,completed:true,lightRestoreExact:true,lightRgbChanged:0,baselineRgbChanged:0,geometryPixels:100,coveredA:100,coveredB:100,outsideGeometry:0,a:{...h},b:{...h}}))}))};
+ return {status:"OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase:"complete",original_pass_mode:"untagged",alternate_pass_mode:"forward_base",all_context_controls_exact:true,all_three_isolated_explicit_math_draw_witnesses_exact:true,original_runtime_keyword_route_verified:false,original_scene_lighting_verified:false,actual_original_color_equivalence_verified:false,actual_android_rendering_verified:false,production:false,device:false,XAPK:false,context_counts:{mesh_exact:3,shaders_exact:3,valid_contexts:12,chromatic_contexts:0,light_response_contexts:0,original_direct_isolation_exact:3,not_visited:0},context_rows:Array.from({length:3},(_,i)=>({witness:i,mesh_exact:true,shaders_exact:true,contexts:Array.from({length:4},(_,j)=>({arm:Math.floor(j/2),context:j%2,frames:5,valid:true,propertiesExact:true,selectorExact:true,geometryExact:true,restoreExact:true,baselineExact:true,completed:true,lightRestoreExact:true,lightRgbChanged:0,baselineRgbChanged:0,geometryPixels:100,coveredA:100,coveredB:100,outsideGeometry:0,a:{...h},b:{...h}}))}))};
 }
 
 function selfTest(){
@@ -68,6 +70,14 @@ function selfTest(){
  reject("count inflation",q=>{q.context_counts.light_response_contexts=1});
  reject("outside geometry accepted",q=>{v(q).outsideGeometry=1});
  reject("rollback false",q=>{v(q).restoreExact=false});
+ run("canonical source tag",q=>{q.original_pass_mode="forward_base";q.alternate_pass_mode="untagged";},r=>r.fullControlsAdmitted);
+ run("literal spelling variant",q=>{q.original_pass_mode="forward_base_spelling_variant";},r=>r.fullControlsAdmitted);
+ run("other literal source tag",q=>{q.original_pass_mode="other_source_tag";},r=>r.fullControlsAdmitted);
+ reject("wrong canonical alternate",q=>{q.original_pass_mode="forward_base";});
+ reject("wrong other alternate",q=>{q.original_pass_mode="other_source_tag";q.alternate_pass_mode="untagged";});
+ reject("unknown source tag class",q=>{q.original_pass_mode="unknown";});
+ reject("missing alternate mode",q=>{delete q.alternate_pass_mode;});
+ reject("wrong spelling alternate",q=>{q.original_pass_mode="forward_base_spelling_variant";q.alternate_pass_mode="untagged";});
  return tests;
 }
 const arg=process.argv[2];
