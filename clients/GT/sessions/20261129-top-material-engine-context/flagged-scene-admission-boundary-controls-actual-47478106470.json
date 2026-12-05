@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETE_STATIC_SCENE_ADMISSION_BOUNDARY_SYNTHETIC_CONTROLS",
+  "actual_run": 47478106470,
+  "actual_job": 145542280276,
+  "actual_head": "7ef332dac8f346596c3763f13229d2da3602fb04",
+  "controls_passed": 8,
+  "original_source_acquired": false,
+  "actual_scene_census": false,
+  "actual_unity_import_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
