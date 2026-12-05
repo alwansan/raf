@@ -1,0 +1,29 @@
+{
+  "status": "PREPARED_AUTHORED_COMPILED_CONSTRUCTOR_FORWARDING_COMPARISON_CONTROLS",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_actual_run": 47566882508,
+  "prior_actual_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-trial-actual-47566882508.json",
+  "prior_actual_receipt_blob": "6aae78b9bb82e7e50f7ad797ad0807a24d7e120a",
+  "code_blob": "a25c7791f085d13cce5b88f366257d457d4796a9",
+  "workflow_blob": "677dc1c95201da157bc0dbdd3d55a9b160f785a1",
+  "workflow": ".github/workflows/raft-gt-original-script-compiled-forwarding-controls.yml",
+  "planned_controls": 11,
+  "source_free": true,
+  "scope": "Strict metadata paired method signature and original/rebuilt normalized straight-line ldarg prefix plus exact base constructor call signature, raw generic owner/slot, bound argument type checks, no branch/EH to accepted prefix. Explicit paired self-module roles may differ in full assembly version; external full identity exact; no external name-only equivalence, full body or semantic/runtime equivalence. Accept harmless nop and alternate ldarg encoding; reject argument ordering, branch, name/type/target/scope drift. Controls use authored Cecil methods only.",
+  "actual_observed": false,
+  "original_compiled_prefix_parity_verified": false,
+  "original_full_method_equivalence_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_sh": {
+    "run": 47567881306,
+    "job": 145823693355,
+    "head": "5fb707cf94afda2e3bc50df275554c73c1ed821f",
+    "status": "in_progress",
+    "active_step": "Perform one bounded genuine original source export with three same-instance traces"
+  },
+  "next": "After controls pass, independently reauthenticate exact original sites, original DLL, fresh trial candidate and actual Unity compiled target DLL, require same two admitted methods and compare prefix using paired scope. Record failures by bounded categories; no entire method or original scene runtime claim."
+}
