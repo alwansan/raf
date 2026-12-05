@@ -132,6 +132,25 @@ def read_bundle(i,x,b):
     passes=[p for sub in parsed["m_SubShaders"] for p in sub["m_Passes"]];need(len(passes)==1)
     (platform,segments),=list(decoded_platforms(tree));need(platform==18)
     return parsed,passes[0],records(segments)
+def tables_by_key(p,names,entries,expected_count):
+    from scripts.b25_foam_cb_namebridge import original_name_registry
+    from scripts.w1_recover_depth_passes import stage_variants
+    from scripts.a12_shader_parameter_decode import parse_parameter_blob
+    prog=p["progFragment"];rows=stage_variants(prog)
+    if not rows:prog=p["progVertex"];rows=stage_variants(prog)
+    registry=original_name_registry(p["m_NameIndices"]);indices=prog.get("m_ParameterBlobIndices",[]);result={}
+    need(expected_count in (80,120,156) and expected_count<=len(rows)<=6*expected_count)
+    for bucket,ordinal,row in rows:
+        overrides=[]
+        if bucket is not None and indices:
+            ix=indices[bucket][ordinal];need(type(ix) is int and 0<=ix<len(entries))
+            d={};parse_parameter_blob(entries[ix][1],private_layout=d);overrides=d["resources"]
+        elif row.get("m_Parameters"):raise ValueError("inline_parameter_schema")
+        k=next(iter(base.lookup([(bucket,ordinal,row)],names,entries)))
+        result.setdefault(k,[]).append(CAL.texture_rows(prog["m_CommonParameters"],registry,overrides))
+    need(len(result)==expected_count and sum(map(len,result.values()))==len(rows))
+    return result
+
 def verify(stage_path,out,run,decoder):
     o=dict(status="INCONCLUSIVE",phase="verify",game_runtime=False,original_payload_exported=False,physical_phone=False,XAPK=False,engine_routes_verified=False,full_original_shader_recovered=False)
     try:
@@ -140,6 +159,7 @@ def verify(stage_path,out,run,decoder):
         pkt=json.loads((P/"input.json").read_text());need(pkt["run_id"]==run and len(pkt["lanes"])==8)
         need((P/"editor-output-private").read_text().strip()==run and (P/"editor-exit-code").read_text().strip()=="0")
         r=json.loads((P/"build.json").read_text());need(r["run_id"]==run and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and len(r["rows"])==8 and r["input_sha256"]==sha((P/"input.json").read_bytes()))
+        o["editor_lane_census"]=[dict(ordinal=i,built=b["built"],compiler_errors=b["compiler_errors"],phase=b["phase"],requested=b["requested"]) for i,b in enumerate(r["rows"])]
         controls={};o["same_run_dxc_controls"]=controls
         for i in (6,7):
             x=pkt["lanes"][i];b=r["rows"][i];z,p,entries=read_bundle(i,x,b);tmp=P/f"decode-{i}";tmp.mkdir(mode=0o700)
@@ -164,7 +184,14 @@ def verify(stage_path,out,run,decoder):
             v=normalize(v);f=normalize(f)
             row["vertex_keys"]=base.prior.compare(x,set(v),flags);row["fragment_keys"]=base.prior.compare(x,set(f),flags)
             tmp=P/f"decode-{i}";tmp.mkdir(mode=0o700);cache={};valid=0;io=0;graph=0;compatible=0;failures=0
-            tables={} if x["authored"] else router.tables_by_key(p,names,entries)
+            prog_rows=stage_variants(p["progFragment"]) or stage_variants(p["progVertex"])
+            row["serialized_metadata_rows"]=len(prog_rows)
+            row["metadata_row_budget"]=6*x["requested"]
+            row["phase"]="metadata_census"
+            tables={} if x["authored"] else tables_by_key(p,names,entries,x["requested"])
+            row["metadata_keys"]=len(tables)
+            row["metadata_rows_audited"]=sum(map(len,tables.values()))
+            row["phase"]="module_census"
             expected={frozenset(t["keywords"]):t["modules"] for t in x["variants"]}
             for k in expected.keys()&v.keys()&f.keys():
                 try:
@@ -178,7 +205,7 @@ def verify(stage_path,out,run,decoder):
                     checks=[SHARED.check_table(t,aa,expected[k]["4"],controls[7]) for t in matches for aa in a["4"]]
                     graph+=bool(checks) and all(q["extended_metadata_map_exact"] and q["original_named_edges_exact"] for q in checks)
                 except Exception:failures+=1
-            row.update(decoded_pairs=valid,exact_io_pairs=io,named_graph_exact_pairs=graph,compatible_pairs=compatible,decode_failures=failures)
+            row.update(phase="measured",decoded_pairs=valid,exact_io_pairs=io,named_graph_exact_pairs=graph,compatible_pairs=compatible,decode_failures=failures)
         o.update(measurement_complete=len(rows)==6,svc_used=False,source_bundles_built=sum(x["bundle_built"] for x in rows[:3]),authored_bundles_built=sum(x["bundle_built"] for x in rows[3:]),source_decoded_pairs=sum(x.get("decoded_pairs",0) for x in rows[:3]),source_exact_io_pairs=sum(x.get("exact_io_pairs",0) for x in rows[:3]),source_named_graph_exact_pairs=sum(x.get("named_graph_exact_pairs",0) for x in rows[:3]))
         need(all(x["bundle_built"] and x["registered"]==x["rejected"]==0 and x["requested"]==x.get("decoded_pairs") and x["properties_exact"] and x["lod_pass_type_exact"] and x["lightmode"]["casefold_exact"] and all(x[z]["missing"]==x[z]["unexpected"]==x[z]["flag_mismatches"]==x[z]["missing_declared_flags"]==0 for z in ("vertex_keys","fragment_keys")) and x["compiler_callbacks"][0]["removed_original"]==x["compiler_callbacks"][0]["missing_original"]==x["compiler_callbacks"][0]["unexpected_kept"]==0 for x in rows))
         need(o["source_decoded_pairs"]==o["source_exact_io_pairs"]==o["source_named_graph_exact_pairs"]==356)
@@ -195,6 +222,13 @@ class Controls(unittest.TestCase):
         text=program(names,[0]*7,entries);self.assertIn("#pragma only_renderers vulkan",text);self.assertIn("#error unmapped_original_remaining_keyword_set",text)
     def test_fixed_rejected(self):
         with self.assertRaises(ValueError):program(["A"],[0],[(frozenset({0}),"body")])
+    def test_metadata_budget(self):
+        from unittest.mock import patch
+        p={"progFragment":{"m_CommonParameters":{}}, "progVertex":{}, "m_NameIndices":[]}
+        rows=[(None,j,{}) for j in range(468)]
+        with patch("scripts.w1_recover_depth_passes.stage_variants",return_value=rows),patch("scripts.b25_foam_cb_namebridge.original_name_registry",return_value={}),patch.object(base,"lookup",side_effect=lambda r,n,e:{frozenset({str(r[0][1]%156)}):{0}}),patch.object(CAL,"texture_rows",return_value=[]):
+            q=tables_by_key(p,[],[],156)
+            self.assertEqual(len(q),156);self.assertEqual(sum(map(len,q.values())),468)
     def test_tag_case(self):
         q=tag_observation({"m_State":{"m_Tags":{"tags":[["LIGHTMODE","FORWARDBASE"]]}}},"ForwardBase");self.assertTrue(q["casefold_exact"]);self.assertFalse(q["raw_exact"])
     def test_tag_missing(self):self.assertFalse(tag_observation({"m_State":{"m_Tags":{"tags":[]}}},"ForwardBase")["casefold_exact"])
