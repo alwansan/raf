@@ -1,0 +1,28 @@
+{
+  "status": "INCONCLUSIVE_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",
+  "actual_run": 47513180770,
+  "actual_job": 145652844097,
+  "actual_head": "85f7153fdcbcd376c3104bb2c2d7c484197e2970",
+  "artifact_id": 15930550801,
+  "job_conclusion": "failure",
+  "host_controls_passed": 186,
+  "actual_editor_started": false,
+  "original_expanded_export_and_links_completed": true,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "translate_priority",
+    "production": false,
+    "rejection": "pass0_wrapper",
+    "status": "INCONCLUSIVE_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE"
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

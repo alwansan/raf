@@ -31,6 +31,8 @@ jobs:
             /tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.cs
             /tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader
             /tools/gt_full_b46_native_arrays/audit_forwardbase_camera_keyword_canary.py
+            /clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514004379.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-engine-camera-guard-corrections-prepared.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json
             /clients/GT/sessions/20261129-top-material-engine-context/engine-keyword-routing-canary-actual-47506514665.json
             /tools/gt_full_b46_native_arrays/LinearProjectSettings.asset
@@ -39,10 +41,12 @@ jobs:
       - name: Authenticate source-free diagnostic inputs
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.cs)" = df838ce4fef662235a30c76233d887b608d7f23e
+          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.cs)" = b800a5a85ae4f86d62415f7c98f4b314695b2d97
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514004379.json)" = d6a43db691a44f62f7a2b34b2ef15d273c45a1d5
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-engine-camera-guard-corrections-prepared.json)" = 3ca54327937fd44fd2e05d4b3d663b8592086595
           test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader)" = a1e09efef160ca1652639262f1edda2ca1f25ee4
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-prepared.json)" = 80eb77686fef216f4906212ea8a2518fd174cb9b
-          test "$(git hash-object tools/gt_full_b46_native_arrays/audit_forwardbase_camera_keyword_canary.py)" = 806232b8c9affaab41f95ca9b546167f8c4edca8
+          test "$(git hash-object tools/gt_full_b46_native_arrays/audit_forwardbase_camera_keyword_canary.py)" = 4a3c334d477360daeb87cda98158fecf6bcf1880
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/engine-keyword-routing-canary-actual-47506514665.json)" = d09a4a9a523bd2d8f24efc78ec8d76c6dd66dd63
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.audit_forwardbase_camera_keyword_canary.Controls

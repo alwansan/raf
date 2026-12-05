@@ -1,0 +1,769 @@
+{
+  "status": "OBSERVED_SOURCE_FREE_FORWARD_CAMERA_KEYWORDS",
+  "actual_run": 47514004379,
+  "actual_job": 145655373748,
+  "actual_head": "a34f6a19e458e40ce84f213d624f7d32b4dbbac2",
+  "artifact_id": 15929567905,
+  "job_conclusion": "failure",
+  "host_controls_passed": 3,
+  "actual_editor_completed": true,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "actual_android_rendering_verified": false,
+    "baseline_return": {
+      "after_probe": true,
+      "after_shadows": true,
+      "after_vertex": true,
+      "dual_after_instancing": true
+    },
+    "bit_order": [
+      "DIRECTIONAL",
+      "LIGHTPROBE_SH",
+      "SHADOWS_SCREEN",
+      "VERTEXLIGHT_ON",
+      "INSTANCING_ON"
+    ],
+    "device": false,
+    "engine_bit_before_after": {
+      "instancing": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "lightprobe": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "shadows": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ],
+      "vertexlight": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    "instancing_supported": true,
+    "observations": [
+      {
+        "case": "clear",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "reference_0_31",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            0,
+            31
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 31,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 0
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "reference_31_0",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            31,
+            0
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 0,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 31
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "baseline",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "vertex_lights",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            11,
+            11
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 11,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 11
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "baseline_after_vertex",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "shadows",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            7,
+            7
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 7,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 7
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "baseline_after_shadows",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "probe_blend_request",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "baseline_after_probe",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "dual_baseline",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "dual_instancing_request",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 19,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 19
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 19,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 19
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      },
+      {
+        "case": "dual_baseline_return",
+        "completed": true,
+        "configuration_exact": true,
+        "coverage_exact": true,
+        "exception": false,
+        "forward": true,
+        "masks": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "probe_count": 0,
+        "reference_exact": true,
+        "regions": [
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 0,
+            "fragment_mask": 3,
+            "invalid": 0,
+            "marker": 64,
+            "state": "marker",
+            "vertex_mask": 3
+          },
+          {
+            "clear": 64,
+            "fragment_mask": -1,
+            "invalid": 0,
+            "marker": 0,
+            "state": "clear",
+            "vertex_mask": -1
+          }
+        ],
+        "valid_observation": true
+      }
+    ],
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "production": false,
+    "public_keyword_state_unchanged": true,
+    "reference_controls_exact": true,
+    "settings_restored": false,
+    "shader_import_has_error": false,
+    "shader_imported": true,
+    "source_free": true,
+    "status": "OBSERVED_SOURCE_FREE_FORWARD_CAMERA_KEYWORDS",
+    "synthetic_scope_complete": false,
+    "valid_observations": 13
+  },
+  "actual_observed": true,
+  "full_gate_pass": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

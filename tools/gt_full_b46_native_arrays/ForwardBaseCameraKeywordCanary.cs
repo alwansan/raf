@@ -24,6 +24,7 @@ public static class MipImportValidation {
     [Serializable] sealed class Receipt {
         public string runId,unityVersion,phase="guard";
         public bool sourceFree=true,guardVerified,vulkan,linear,shaderImported,shaderImportHasError,settingsRestored,publicKeywordStateUnchanged,instancingSupported;
+        public bool activeRtRestored,shadowQualityRestored,shadowDistanceRestored,pixelLightCountRestored,sunRestored,sunMatchedBeforeLightTeardown;
         public List<Row> rows=new List<Row>();
     }
     static void Need(bool x){if(!x)throw new InvalidOperationException("GT_forwardbase_camera_canary");}
@@ -121,9 +122,11 @@ public static class MipImportValidation {
             }
         }finally{
             if(cam!=null)cam.targetTexture=null;
-            RenderTexture.active=oldRt;QualitySettings.shadows=oldShadows;QualitySettings.shadowDistance=oldDist;QualitySettings.pixelLightCount=oldPixels;RenderSettings.sun=oldSun;
-            r.settingsRestored=RenderTexture.active==oldRt&&QualitySettings.shadows==oldShadows&&QualitySettings.shadowDistance==oldDist&&QualitySettings.pixelLightCount==oldPixels&&RenderSettings.sun==oldSun;
-            r.publicKeywordStateUnchanged=Public.Select(k=>Shader.IsKeywordEnabled(k)).SequenceEqual(oldKeywords);
+            RenderTexture.active=null;
+            // A null explicit sun may resolve to the remaining directional light.
+            // Capture the old check, then remove authored lights before restoring.
+            RenderSettings.sun=oldSun;
+            r.sunMatchedBeforeLightTeardown=RenderSettings.sun==oldSun;
             if(cam!=null)UnityEngine.Object.DestroyImmediate(cam.gameObject);
             if(a!=null)UnityEngine.Object.DestroyImmediate(a.gameObject);
             if(b!=null)UnityEngine.Object.DestroyImmediate(b.gameObject);
@@ -134,6 +137,15 @@ public static class MipImportValidation {
             if(mesh!=null)UnityEngine.Object.DestroyImmediate(mesh);
             if(cpu!=null)UnityEngine.Object.DestroyImmediate(cpu);
             if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}
+            // Restore and read back after teardown, not while a temporary light or RT exists.
+            RenderTexture.active=oldRt;QualitySettings.shadows=oldShadows;QualitySettings.shadowDistance=oldDist;QualitySettings.pixelLightCount=oldPixels;RenderSettings.sun=oldSun;
+            r.activeRtRestored=RenderTexture.active==oldRt;
+            r.shadowQualityRestored=QualitySettings.shadows==oldShadows;
+            r.shadowDistanceRestored=QualitySettings.shadowDistance==oldDist;
+            r.pixelLightCountRestored=QualitySettings.pixelLightCount==oldPixels;
+            r.sunRestored=RenderSettings.sun==oldSun;
+            r.settingsRestored=r.activeRtRestored&&r.shadowQualityRestored&&r.shadowDistanceRestored&&r.pixelLightCountRestored&&r.sunRestored;
+            r.publicKeywordStateUnchanged=Public.Select(k=>Shader.IsKeywordEnabled(k)).SequenceEqual(oldKeywords);
         }
     }
     public static void Run(){

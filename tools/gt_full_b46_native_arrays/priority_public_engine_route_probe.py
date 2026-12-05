@@ -122,8 +122,12 @@ def wrapper(layout,codes,subcounts,masks=None):
         text+=(engine_block(group,masks) if i==0 and masks is not None else candidate.selector_block(i,group))+blocks[i+1]
     # Distinct hidden diagnostic names avoid ambiguous Shader.Find/import.
     name="Hidden/GT/PriorityPass0Engine" if masks is not None else "Hidden/GT/PriorityPass0Explicit"
-    text,n=re.subn(r'(?m)^Shader "[^"\\n]+" \{',"Shader "+json.dumps(name)+" {",text,count=1)
-    need(n==1 and len(text.encode("utf8"))<=candidate.MAX_WRAPPER_BYTES,"pass0_wrapper")
+    header=re.compile(r'(?m)^Shader "(?:[^"\\\r\n]|\\["\\])*" \{')
+    # Match only the generated layout header, before any stage body is attached.
+    need(len(header.findall(blocks[0]))==1,"pass0_shader_header")
+    text,n=header.subn(lambda _: "Shader "+json.dumps(name)+" {",text,count=1)
+    need(n==1,"pass0_shader_header")
+    need(len(text.encode("utf8"))<=candidate.MAX_WRAPPER_BYTES,"pass0_wrapper_budget")
     q=candidate.pass_coverage(text)
     need(q["subshader_pass_counts"]==subcounts and q["all_passes_programmed"] and q["passes_with_complete_program"]==4,"pass0_layout")
     return text
@@ -233,6 +237,7 @@ def run(a,out):
             pass_codes.append(texts)
             if flat==0:expected=interfaces
     need(len(expected)==16 and sum(map(len,pass_codes))==41,"pass0_expected")
+    out["phase"]="wrap_priority"
     items=[]
     for i,engine in enumerate((False,True)):
         text=wrapper(layout,pass_codes,subcounts,masks if engine else None)
@@ -304,6 +309,20 @@ class Controls(unittest.TestCase):
         x=wrapper(layout,codes,[4]);y=wrapper(layout,codes,[4],list(range(1,32,2)))
         self.assertIn("Hidden/GT/PriorityPass0Explicit",x)
         self.assertIn("Hidden/GT/PriorityPass0Engine",y)
+    def test_wrapper_original_shape_lowercase_n_and_escaped_name(self):
+        a=candidate.ANCHOR
+        from scripts.w1_depth_shaderlab import quoted
+        for original in ('Authored/engine_name','Authored/normal\\name"quoted','Authored/normal'):
+            header="Shader "+quoted(original)+" {"
+            layout="// Private layout fragment.\n"+header+"\nSubShader { "+("Pass {\n"+a+"\n} ")*4+"} }"
+            text=wrapper(layout,[["float x;"]*16]+[["float x;"]]*3,[4],list(range(1,32,2)))
+            self.assertNotIn(header,text)
+            self.assertIn('Shader "Hidden/GT/PriorityPass0Engine" {',text)
+    def test_wrapper_missing_header_rejected(self):
+        a=candidate.ANCHOR
+        layout='NotShader "Authored" { SubShader { '+('Pass {\n'+a+'\n} ')*4+'} }'
+        with self.assertRaisesRegex(ValueError,"pass0_shader_header"):
+            wrapper(layout,[["float x;"]*16]+[["float x;"]]*3,[4])
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("mode",choices=("stage","audit"))

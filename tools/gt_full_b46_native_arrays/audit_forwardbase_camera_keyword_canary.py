@@ -35,7 +35,16 @@ def observe(row,i):
     good=row["completed"] and not row["exception"] and row["forward"] and config and coverage and reference_exact
     return dict(case=CASES[i],completed=row["completed"],exception=row["exception"],forward=row["forward"],configuration_exact=config,coverage_exact=coverage,reference_exact=reference_exact,valid_observation=good,probe_count=row["probeCount"],masks=masks,regions=regions)
 
+RESTORE_FIELDS=("activeRtRestored","shadowQualityRestored","shadowDistanceRestored","pixelLightCountRestored","sunRestored")
+def restoration(q):
+    keys=RESTORE_FIELDS+("sunMatchedBeforeLightTeardown",)
+    need(all(type(q[k]) is bool for k in keys),"restoration_flags")
+    states={k:q[k] for k in RESTORE_FIELDS}
+    need(q["settingsRestored"]==all(states.values()),"restoration_partition")
+    return dict(fields=states,sun_matched_before_light_teardown=q["sunMatchedBeforeLightTeardown"])
+
 def summarize(q):
+    restore=restoration(q)
     rows=q["rows"];need(type(rows) is list and len(rows)<=len(CASES),"row_population")
     report=[observe(r,i) for i,r in enumerate(rows)]
     def observed(i):
@@ -45,10 +54,17 @@ def summarize(q):
         x,y=observed(a),observed(b)
         if x is None or y is None or len(x)!=len(y):return None
         return [[bool(v&bit),bool(w&bit)] for l,r in zip(x,y,strict=True) for v,w in zip(l,r,strict=True)]
-    complete=q["phase"]=="complete" and q["shaderImported"] and not q["shaderImportHasError"] and q["settingsRestored"] and len(report)==len(CASES) and all(x["valid_observation"] for x in report)
-    return dict(status="OBSERVED_SOURCE_FREE_FORWARD_CAMERA_KEYWORDS",phase=q["phase"],source_free=True,synthetic_scope_complete=complete,shader_imported=q["shaderImported"],shader_import_has_error=q["shaderImportHasError"],settings_restored=q["settingsRestored"],public_keyword_state_unchanged=q["publicKeywordStateUnchanged"],instancing_supported=q["instancingSupported"],observations=report,valid_observations=sum(x["valid_observation"] for x in report),reference_controls_exact=observed(0)==[] and observed(1)==[[0,31]] and observed(2)==[[31,0]],baseline_return=dict(after_vertex=returned(3,5),after_shadows=returned(3,7),after_probe=returned(3,9),dual_after_instancing=returned(10,12)),engine_bit_before_after=dict(vertexlight=delta(3,4,8),shadows=delta(5,6,4),lightprobe=delta(7,8,2),instancing=delta(10,11,16)),bit_order=list(BITS),original_runtime_keyword_route_verified=False,actual_android_rendering_verified=False,production=False,device=False,XAPK=False)
+    complete=q["phase"]=="complete" and q["shaderImported"] and not q["shaderImportHasError"] and q["settingsRestored"] and q["publicKeywordStateUnchanged"] and len(report)==len(CASES) and all(x["valid_observation"] for x in report)
+    return dict(status="OBSERVED_SOURCE_FREE_FORWARD_CAMERA_KEYWORDS",phase=q["phase"],source_free=True,synthetic_scope_complete=complete,shader_imported=q["shaderImported"],shader_import_has_error=q["shaderImportHasError"],settings_restored=q["settingsRestored"],restoration=restore,public_keyword_state_unchanged=q["publicKeywordStateUnchanged"],instancing_supported=q["instancingSupported"],observations=report,valid_observations=sum(x["valid_observation"] for x in report),reference_controls_exact=observed(0)==[] and observed(1)==[[0,31]] and observed(2)==[[31,0]],baseline_return=dict(after_vertex=returned(3,5),after_shadows=returned(3,7),after_probe=returned(3,9),dual_after_instancing=returned(10,12)),engine_bit_before_after=dict(vertexlight=delta(3,4,8),shadows=delta(5,6,4),lightprobe=delta(7,8,2),instancing=delta(10,11,16)),bit_order=list(BITS),original_runtime_keyword_route_verified=False,actual_android_rendering_verified=False,production=False,device=False,XAPK=False)
 
 class Controls(unittest.TestCase):
+    def test_restore_partition(self):
+        q=dict.fromkeys(RESTORE_FIELDS,True);q.update(settingsRestored=True,sunMatchedBeforeLightTeardown=False)
+        self.assertTrue(all(restoration(q)["fields"].values()))
+        q["sunRestored"]=False
+        with self.assertRaisesRegex(ValueError,"restoration_partition"):restoration(q)
+        q["settingsRestored"]=False
+        self.assertFalse(restoration(q)["fields"]["sunRestored"])
     def test_region(self):
         self.assertEqual(region(dict(clearPixels=64,markerPixels=0,invalidPixels=0,vertexMask=-1,fragmentMask=-1))["state"],"clear")
         self.assertEqual(region(dict(clearPixels=0,markerPixels=64,invalidPixels=0,vertexMask=0,fragmentMask=31))["state"],"marker")

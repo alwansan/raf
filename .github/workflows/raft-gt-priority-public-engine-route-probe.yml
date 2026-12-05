@@ -202,7 +202,9 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/expanded_projected_shader_unity_modules.py)" = 8b801a95cecd946c9cb0b0c5088268ff2aa208a3
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-prepared.json)" = c479d73285c0ae8fe4b8ca7af429aaf5e0433545
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py)" = ee6f231e303368394b77620d3449b6778cc85ca3
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py)" = 0a7ebf2b6995d82aff34f75eb7b4b7cc7fd59ae6
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47513180770.json)" = 304871e2e4fb89b7eaddb1e914fd9b21d9f2c50e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-engine-camera-guard-corrections-prepared.json)" = 3ca54327937fd44fd2e05d4b3d663b8592086595
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityPublicEngineRouteProbe.cs)" = f157aef7e7eed6ece130fa0a0914fa538f816101
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/expanded-shader-orphan-candidate-census-actual-47503816473.json)" = 1b5bdd45471227a64802c62d69eb21f6a2d75bdc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-remaining-shader-unity-modules-actual-47499501767.json)" = 393eedc154da6143b33f9ad6efb6ae0baf53c767
