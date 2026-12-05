@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_TEXTURE_BUILTIN_AUDIT",
+  "prior_run": 47484228372,
+  "scope": "One authenticated fresh expanded export to obtain private identities after prior cleanup. New 507 texture audit (streamed full-file SHA256 plus private disk spool, PNG semantic and native chain distinction), separate exact canonical builtin GUID/fileID/type0 trace vs observed actual 4 renderer and 148 shader links and source absent owner classification. Count source saved texture rows for two non-native materials, no inferred equivalence to built-in material or shader payloads. Five new source-free controls preflight; no repeat of successful geometry/material parity gate. No native import or game/production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
