@@ -1,0 +1,71 @@
+{
+  "status": "OBSERVED_FLAGGED_RENDERER_ORIGINAL_CONTEXT",
+  "actual_run": 47449854867,
+  "actual_job": 145448567451,
+  "actual_head": "e75c1c84270f0ed5fa3b381d00be137672597384",
+  "artifact_id": 15900284232,
+  "conclusion": "success",
+  "controls_passed": 81,
+  "observed": {
+    "XAPK": false,
+    "context_counts": {
+      "complete_transform_chain": 630,
+      "finite_composed_source_trs": 630,
+      "negative_scale_chains": 2,
+      "nonuniform_scale_chains": 2,
+      "odd_negative_scale_parity_chains": 2,
+      "reciprocal_renderer_mesh_owner": 630,
+      "renderers": 630,
+      "serialized_renderer_hierarchy_active": 138,
+      "serialized_renderer_hierarchy_inactive": 492,
+      "zero_scale_chains": 0
+    },
+    "device": false,
+    "exact_source_pairs": 130,
+    "exact_source_renderer_slots": 630,
+    "export_guid_join_verified": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_transform_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_world_matrix_values_exported": false,
+    "owner_counts": {
+      "scene_level": 3,
+      "shared_assets": 1
+    },
+    "phase": "complete",
+    "production": false,
+    "provider_acquired": false,
+    "renderer_field_counts": {
+      "baked_lightmap_transform_finite": 630,
+      "baked_lightmap_unassigned": 630,
+      "cast_shadows_1": 630,
+      "dynamic_lightmap_transform_finite": 630,
+      "dynamic_lightmap_unassigned": 630,
+      "enabled_yes": 630,
+      "receive_shadows_yes": 630,
+      "static_batch_info_zero_submesh_batch": 630,
+      "static_batch_root_null": 630
+    },
+    "renderer_owner_kind_counts": {
+      "scene_level": 494,
+      "shared_assets": 136
+    },
+    "root_depth_histogram": {
+      "1": 103,
+      "2": 29,
+      "3": 3,
+      "4": 1,
+      "5": 10,
+      "6": 470,
+      "7": 14
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_FLAGGED_RENDERER_ORIGINAL_CONTEXT",
+    "unproved_context_counts": {}
+  },
+  "cleanup": "success",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
