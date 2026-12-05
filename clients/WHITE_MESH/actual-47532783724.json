@@ -1,0 +1,1070 @@
+{
+  "run_id": 47532783724,
+  "run_attempt": 1,
+  "job_id": 145713464643,
+  "head_sha": "a19a4bf26e910dcdf06cfc4e128b2b5f9f349c9a",
+  "conclusion": "success",
+  "authored_controls": 34,
+  "build": {
+    "XAPK": false,
+    "apk_present": true,
+    "build": {
+      "android_gles3_only": false,
+      "android_vulkan_only": true,
+      "apk_bytes": 12465776,
+      "apk_sha256": "09df3f972a0fe0dffab47d4e629038b0967a5f762554faabfb764bc3dcf03205",
+      "debuggable_requested": true,
+      "failure_category": "",
+      "graphics_api": "Vulkan",
+      "linear": true,
+      "phase": "complete",
+      "probe_mode": "bundle",
+      "run_id": "47532783724-1",
+      "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+      "unity_version": "2021.3.45f2",
+      "x86_64_enum": true
+    },
+    "build_receipt_present": true,
+    "categories": [],
+    "child_exit": 0,
+    "compiler_error_codes": [],
+    "compiler_errors": [],
+    "expected_graphics_api": "Vulkan",
+    "expected_probe_mode": "bundle",
+    "method_entered": true,
+    "original_assets_loaded": false,
+    "run_id": "47532783724-1",
+    "status": "OBSERVED_AUTHORED_PLAYER_BUILD",
+    "wrapper_guard_exact": true
+  },
+  "bundle_verify": {
+    "XAPK": false,
+    "android_runtime_draw_verified": false,
+    "android_scene_bundle_binary_verified": true,
+    "arms": [
+      {
+        "binary_slot_gate": true,
+        "bundle_bytes": 5570639,
+        "exported_chain_vectors_exact": 15,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "material_rows": [
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 5,
+            "null_exact": 4,
+            "numeric_exact": true,
+            "ordinal": 0,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 3,
+            "null_exact": 6,
+            "numeric_exact": true,
+            "ordinal": 1,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 2,
+            "null_exact": 7,
+            "numeric_exact": true,
+            "ordinal": 2,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          }
+        ],
+        "name": "A",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "numeric_rows": 3,
+        "ordered_material_rows": 3,
+        "saved_keywords_rows": 3,
+        "serialized_renderer_filter_owner_exact": true,
+        "serialized_scene_path_matches": 1,
+        "shader_identity_rows": 3,
+        "texture_target_partition": 10,
+        "uv_exact": 27
+      },
+      {
+        "binary_slot_gate": true,
+        "bundle_bytes": 6144894,
+        "exported_chain_vectors_exact": 15,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "material_rows": [
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 5,
+            "null_exact": 4,
+            "numeric_exact": true,
+            "ordinal": 0,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 3,
+            "null_exact": 6,
+            "numeric_exact": true,
+            "ordinal": 1,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 2,
+            "null_exact": 7,
+            "numeric_exact": true,
+            "ordinal": 2,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          }
+        ],
+        "name": "B",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "numeric_rows": 3,
+        "ordered_material_rows": 3,
+        "saved_keywords_rows": 3,
+        "serialized_renderer_filter_owner_exact": true,
+        "serialized_scene_path_matches": 1,
+        "shader_identity_rows": 3,
+        "texture_target_partition": 10,
+        "uv_exact": 27
+      },
+      {
+        "binary_slot_gate": true,
+        "bundle_bytes": 5570639,
+        "exported_chain_vectors_exact": 15,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "material_rows": [
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 5,
+            "null_exact": 4,
+            "numeric_exact": true,
+            "ordinal": 0,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 3,
+            "null_exact": 6,
+            "numeric_exact": true,
+            "ordinal": 1,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          },
+          {
+            "keywords_exact": true,
+            "nonnull_exact": 2,
+            "null_exact": 7,
+            "numeric_exact": true,
+            "ordinal": 2,
+            "shader_class": "packaged_shader",
+            "shader_identity_exact": true,
+            "slot_population_exact": true,
+            "uv_exact": 9
+          }
+        ],
+        "name": "A_rollback",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "numeric_rows": 3,
+        "ordered_material_rows": 3,
+        "saved_keywords_rows": 3,
+        "serialized_renderer_filter_owner_exact": true,
+        "serialized_scene_path_matches": 1,
+        "shader_identity_rows": 3,
+        "texture_target_partition": 10,
+        "uv_exact": 27
+      }
+    ],
+    "candidate_scene_decoded_pairs": 524,
+    "candidate_scene_keys": 524,
+    "candidate_scene_keys_extra": 0,
+    "candidate_scene_keys_missing": 0,
+    "candidate_scene_pair_hashes_exact": 524,
+    "candidate_source_keys_expected": 524,
+    "editor_scene_bundles_built": 3,
+    "full_original_scene_import_verified": false,
+    "game_runtime": false,
+    "hierarchy_exact_across_arms": true,
+    "mesh_geometry_fields_exact_across_arms": true,
+    "numeric_materials_exact_across_arms": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "rollback_binary_graph_exact": true,
+    "slot0_shader_class_exact_across_arms": true,
+    "status": "OBSERVED_TRACED_ANDROID_SCENE_BUNDLES_ABA",
+    "texture_payloads_exact_across_arms": true,
+    "white_mesh_repair_verified": false
+  },
+  "guest": {
+    "android_api": 30,
+    "apk_sha256": "09df3f972a0fe0dffab47d4e629038b0967a5f762554faabfb764bc3dcf03205",
+    "clean_exit": true,
+    "fatal_signal_count": 0,
+    "four_input_byte_comparisons": true,
+    "java_fatal_count": 0,
+    "layer_disabled_exact": true,
+    "matched_process_records": 0,
+    "process_exit_observed": true,
+    "raster_pulled": true,
+    "requested_gpu": "lavapipe",
+    "run_id": "47532783724-1"
+  },
+  "observation": {
+    "XAPK": false,
+    "actual_backend": "Vulkan",
+    "actual_engine_selected_module_pairs_verified": false,
+    "actual_receipt_status": "OBSERVED",
+    "all_masks_repeat_and_rollback_exact": true,
+    "all_material_bindings_exact": true,
+    "android_runtime_draw_verified": true,
+    "arms": [
+      {
+        "active_layer_exact": true,
+        "all_mask_bindings_exact": true,
+        "bindings_stable": true,
+        "bounds_exact": true,
+        "bundle_sha_exact": true,
+        "captured_frames": 36,
+        "exposed_slot_rows": 27,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "keyword_rows_exact": 3,
+        "mask_restored": true,
+        "mask_shader_supported": true,
+        "material_partition_exact": true,
+        "name": "A",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "scene_loaded": true,
+        "scene_path_exact": true,
+        "scene_unloaded": true,
+        "shader_names_exact": 3,
+        "shader_partition_exact": true,
+        "shader_supported_rows": 3,
+        "texture_partition": 10,
+        "texture_shapes_exact": 10,
+        "uv_exact": 27,
+        "world_matrix_within_tolerance": true
+      },
+      {
+        "active_layer_exact": true,
+        "all_mask_bindings_exact": true,
+        "bindings_stable": true,
+        "bounds_exact": true,
+        "bundle_sha_exact": true,
+        "captured_frames": 36,
+        "exposed_slot_rows": 27,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "keyword_rows_exact": 3,
+        "mask_restored": true,
+        "mask_shader_supported": true,
+        "material_partition_exact": true,
+        "name": "B",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "scene_loaded": true,
+        "scene_path_exact": true,
+        "scene_unloaded": true,
+        "shader_names_exact": 3,
+        "shader_partition_exact": true,
+        "shader_supported_rows": 3,
+        "texture_partition": 10,
+        "texture_shapes_exact": 10,
+        "uv_exact": 27,
+        "world_matrix_within_tolerance": true
+      },
+      {
+        "active_layer_exact": true,
+        "all_mask_bindings_exact": true,
+        "bindings_stable": true,
+        "bounds_exact": true,
+        "bundle_sha_exact": true,
+        "captured_frames": 36,
+        "exposed_slot_rows": 27,
+        "geometry_counts_exact": true,
+        "hierarchy_depth": 5,
+        "keyword_rows_exact": 3,
+        "mask_restored": true,
+        "mask_shader_supported": true,
+        "material_partition_exact": true,
+        "name": "A_rollback",
+        "nonnull_exact": 10,
+        "null_exact": 17,
+        "scene_loaded": true,
+        "scene_path_exact": true,
+        "scene_unloaded": true,
+        "shader_names_exact": 3,
+        "shader_partition_exact": true,
+        "shader_supported_rows": 3,
+        "texture_partition": 10,
+        "texture_shapes_exact": 10,
+        "uv_exact": 27,
+        "world_matrix_within_tolerance": true
+      }
+    ],
+    "clean_exit": true,
+    "diagnostic_mask_only": true,
+    "exclusive_pixel_attribution_verified": false,
+    "four_input_byte_comparisons": true,
+    "full_original_scene_import_verified": false,
+    "game_runtime": false,
+    "geometry_unchanged": true,
+    "guest_api": 30,
+    "guest_failure_category": null,
+    "layer_disabled_exact": true,
+    "original_lighting_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "private_raster_frames_exact": 108,
+    "status": "OBSERVED_TRACED_SCENE_ANDROID_SLOT_COUNTERFACTUALS",
+    "views": [
+      {
+        "all_mask_repeats_and_rollback_exact": true,
+        "arms": [
+          {
+            "arm": "A",
+            "masks": [
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 0,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 0,
+                "near_white": 0,
+                "near_white_per_mille": null,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16384
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 230,
+                "exact_white": 230,
+                "magenta_like": 0,
+                "mask": 1,
+                "near_white": 230,
+                "near_white_per_mille": 1000,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16154
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 10,
+                "contribution": 56,
+                "exact_white": 12,
+                "magenta_like": 0,
+                "mask": 2,
+                "near_white": 14,
+                "near_white_per_mille": 250,
+                "neutral_bright": 2,
+                "neutral_dark": 10,
+                "neutral_mid": 20,
+                "rgb_unchanged": 16328
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 10,
+                "contribution": 266,
+                "exact_white": 227,
+                "magenta_like": 0,
+                "mask": 3,
+                "near_white": 229,
+                "near_white_per_mille": 860,
+                "neutral_bright": 2,
+                "neutral_dark": 7,
+                "neutral_mid": 18,
+                "rgb_unchanged": 16118
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 24,
+                "contribution": 24,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 4,
+                "near_white": 0,
+                "near_white_per_mille": 0,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16360
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 16,
+                "contribution": 246,
+                "exact_white": 230,
+                "magenta_like": 0,
+                "mask": 5,
+                "near_white": 230,
+                "near_white_per_mille": 934,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16138
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 21,
+                "contribution": 63,
+                "exact_white": 12,
+                "magenta_like": 0,
+                "mask": 6,
+                "near_white": 14,
+                "near_white_per_mille": 222,
+                "neutral_bright": 2,
+                "neutral_dark": 6,
+                "neutral_mid": 20,
+                "rgb_unchanged": 16321
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 19,
+                "contribution": 273,
+                "exact_white": 227,
+                "magenta_like": 0,
+                "mask": 7,
+                "near_white": 229,
+                "near_white_per_mille": 838,
+                "neutral_bright": 2,
+                "neutral_dark": 5,
+                "neutral_mid": 18,
+                "rgb_unchanged": 16111
+              }
+            ],
+            "slot_counterfactuals": [
+              {
+                "full_exact_white": 227,
+                "full_near_white": 229,
+                "full_near_white_removed_without_slot": 215,
+                "full_pixels_changed_without_slot": 215,
+                "full_white_removed_without_slot": 215,
+                "full_white_same_isolated": 219,
+                "full_white_same_without_slot": 12,
+                "slot": 0
+              },
+              {
+                "full_exact_white": 227,
+                "full_near_white": 229,
+                "full_near_white_removed_without_slot": 10,
+                "full_pixels_changed_without_slot": 45,
+                "full_white_removed_without_slot": 8,
+                "full_white_same_isolated": 12,
+                "full_white_same_without_slot": 219,
+                "slot": 1
+              },
+              {
+                "full_exact_white": 227,
+                "full_near_white": 229,
+                "full_near_white_removed_without_slot": 0,
+                "full_pixels_changed_without_slot": 9,
+                "full_white_removed_without_slot": 0,
+                "full_white_same_isolated": 0,
+                "full_white_same_without_slot": 227,
+                "slot": 2
+              }
+            ]
+          },
+          {
+            "arm": "B",
+            "masks": [
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 0,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 0,
+                "near_white": 0,
+                "near_white_per_mille": null,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16384
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 230,
+                "exact_white": 230,
+                "magenta_like": 0,
+                "mask": 1,
+                "near_white": 230,
+                "near_white_per_mille": 1000,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16154
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 25,
+                "contribution": 56,
+                "exact_white": 1,
+                "magenta_like": 0,
+                "mask": 2,
+                "near_white": 3,
+                "near_white_per_mille": 53,
+                "neutral_bright": 1,
+                "neutral_dark": 10,
+                "neutral_mid": 17,
+                "rgb_unchanged": 16328
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 25,
+                "contribution": 266,
+                "exact_white": 216,
+                "magenta_like": 0,
+                "mask": 3,
+                "near_white": 218,
+                "near_white_per_mille": 819,
+                "neutral_bright": 1,
+                "neutral_dark": 7,
+                "neutral_mid": 15,
+                "rgb_unchanged": 16118
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 24,
+                "contribution": 24,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 4,
+                "near_white": 0,
+                "near_white_per_mille": 0,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16360
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 16,
+                "contribution": 246,
+                "exact_white": 230,
+                "magenta_like": 0,
+                "mask": 5,
+                "near_white": 230,
+                "near_white_per_mille": 934,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16138
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 36,
+                "contribution": 63,
+                "exact_white": 1,
+                "magenta_like": 0,
+                "mask": 6,
+                "near_white": 3,
+                "near_white_per_mille": 47,
+                "neutral_bright": 1,
+                "neutral_dark": 6,
+                "neutral_mid": 17,
+                "rgb_unchanged": 16321
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 34,
+                "contribution": 273,
+                "exact_white": 216,
+                "magenta_like": 0,
+                "mask": 7,
+                "near_white": 218,
+                "near_white_per_mille": 798,
+                "neutral_bright": 1,
+                "neutral_dark": 5,
+                "neutral_mid": 15,
+                "rgb_unchanged": 16111
+              }
+            ],
+            "slot_counterfactuals": [
+              {
+                "full_exact_white": 216,
+                "full_near_white": 218,
+                "full_near_white_removed_without_slot": 215,
+                "full_pixels_changed_without_slot": 215,
+                "full_white_removed_without_slot": 215,
+                "full_white_same_isolated": 216,
+                "full_white_same_without_slot": 1,
+                "slot": 0
+              },
+              {
+                "full_exact_white": 216,
+                "full_near_white": 218,
+                "full_near_white_removed_without_slot": 0,
+                "full_pixels_changed_without_slot": 48,
+                "full_white_removed_without_slot": 0,
+                "full_white_same_isolated": 1,
+                "full_white_same_without_slot": 216,
+                "slot": 1
+              },
+              {
+                "full_exact_white": 216,
+                "full_near_white": 218,
+                "full_near_white_removed_without_slot": 0,
+                "full_pixels_changed_without_slot": 9,
+                "full_white_removed_without_slot": 0,
+                "full_white_same_isolated": 0,
+                "full_white_same_without_slot": 216,
+                "slot": 2
+              }
+            ]
+          }
+        ],
+        "mask_candidate_changes": [
+          {
+            "changed_pixels": 0,
+            "chromatic_delta": 0,
+            "mask": 0,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 0,
+            "chromatic_delta": 0,
+            "mask": 1,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 56,
+            "chromatic_delta": 15,
+            "mask": 2,
+            "near_white_delta": -11
+          },
+          {
+            "changed_pixels": 51,
+            "chromatic_delta": 15,
+            "mask": 3,
+            "near_white_delta": -11
+          },
+          {
+            "changed_pixels": 24,
+            "chromatic_delta": 0,
+            "mask": 4,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 16,
+            "chromatic_delta": 0,
+            "mask": 5,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 63,
+            "chromatic_delta": 15,
+            "mask": 6,
+            "near_white_delta": -11
+          },
+          {
+            "changed_pixels": 58,
+            "chromatic_delta": 15,
+            "mask": 7,
+            "near_white_delta": -11
+          }
+        ],
+        "view": 0
+      },
+      {
+        "all_mask_repeats_and_rollback_exact": true,
+        "arms": [
+          {
+            "arm": "A",
+            "masks": [
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 0,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 0,
+                "near_white": 0,
+                "near_white_per_mille": null,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16384
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 233,
+                "exact_white": 233,
+                "magenta_like": 0,
+                "mask": 1,
+                "near_white": 233,
+                "near_white_per_mille": 1000,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16151
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 8,
+                "contribution": 53,
+                "exact_white": 5,
+                "magenta_like": 0,
+                "mask": 2,
+                "near_white": 7,
+                "near_white_per_mille": 132,
+                "neutral_bright": 6,
+                "neutral_dark": 20,
+                "neutral_mid": 12,
+                "rgb_unchanged": 16331
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 8,
+                "contribution": 265,
+                "exact_white": 222,
+                "magenta_like": 0,
+                "mask": 3,
+                "near_white": 224,
+                "near_white_per_mille": 845,
+                "neutral_bright": 6,
+                "neutral_dark": 17,
+                "neutral_mid": 10,
+                "rgb_unchanged": 16119
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 22,
+                "contribution": 22,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 4,
+                "near_white": 0,
+                "near_white_per_mille": 0,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16362
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 13,
+                "contribution": 246,
+                "exact_white": 233,
+                "magenta_like": 0,
+                "mask": 5,
+                "near_white": 233,
+                "near_white_per_mille": 947,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16138
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 19,
+                "contribution": 62,
+                "exact_white": 5,
+                "magenta_like": 0,
+                "mask": 6,
+                "near_white": 7,
+                "near_white_per_mille": 112,
+                "neutral_bright": 6,
+                "neutral_dark": 18,
+                "neutral_mid": 12,
+                "rgb_unchanged": 16322
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 18,
+                "contribution": 273,
+                "exact_white": 222,
+                "magenta_like": 0,
+                "mask": 7,
+                "near_white": 224,
+                "near_white_per_mille": 820,
+                "neutral_bright": 6,
+                "neutral_dark": 15,
+                "neutral_mid": 10,
+                "rgb_unchanged": 16111
+              }
+            ],
+            "slot_counterfactuals": [
+              {
+                "full_exact_white": 222,
+                "full_near_white": 224,
+                "full_near_white_removed_without_slot": 217,
+                "full_pixels_changed_without_slot": 217,
+                "full_white_removed_without_slot": 217,
+                "full_white_same_isolated": 219,
+                "full_white_same_without_slot": 5,
+                "slot": 0
+              },
+              {
+                "full_exact_white": 222,
+                "full_near_white": 224,
+                "full_near_white_removed_without_slot": 5,
+                "full_pixels_changed_without_slot": 44,
+                "full_white_removed_without_slot": 3,
+                "full_white_same_isolated": 5,
+                "full_white_same_without_slot": 219,
+                "slot": 1
+              },
+              {
+                "full_exact_white": 222,
+                "full_near_white": 224,
+                "full_near_white_removed_without_slot": 0,
+                "full_pixels_changed_without_slot": 10,
+                "full_white_removed_without_slot": 0,
+                "full_white_same_isolated": 0,
+                "full_white_same_without_slot": 222,
+                "slot": 2
+              }
+            ]
+          },
+          {
+            "arm": "B",
+            "masks": [
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 0,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 0,
+                "near_white": 0,
+                "near_white_per_mille": null,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16384
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 0,
+                "contribution": 233,
+                "exact_white": 233,
+                "magenta_like": 0,
+                "mask": 1,
+                "near_white": 233,
+                "near_white_per_mille": 1000,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16151
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 11,
+                "contribution": 52,
+                "exact_white": 2,
+                "magenta_like": 0,
+                "mask": 2,
+                "near_white": 2,
+                "near_white_per_mille": 38,
+                "neutral_bright": 1,
+                "neutral_dark": 16,
+                "neutral_mid": 22,
+                "rgb_unchanged": 16332
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 11,
+                "contribution": 264,
+                "exact_white": 219,
+                "magenta_like": 0,
+                "mask": 3,
+                "near_white": 219,
+                "near_white_per_mille": 829,
+                "neutral_bright": 1,
+                "neutral_dark": 13,
+                "neutral_mid": 20,
+                "rgb_unchanged": 16120
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 22,
+                "contribution": 22,
+                "exact_white": 0,
+                "magenta_like": 0,
+                "mask": 4,
+                "near_white": 0,
+                "near_white_per_mille": 0,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16362
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 13,
+                "contribution": 246,
+                "exact_white": 233,
+                "magenta_like": 0,
+                "mask": 5,
+                "near_white": 233,
+                "near_white_per_mille": 947,
+                "neutral_bright": 0,
+                "neutral_dark": 0,
+                "neutral_mid": 0,
+                "rgb_unchanged": 16138
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 22,
+                "contribution": 61,
+                "exact_white": 2,
+                "magenta_like": 0,
+                "mask": 6,
+                "near_white": 2,
+                "near_white_per_mille": 32,
+                "neutral_bright": 1,
+                "neutral_dark": 14,
+                "neutral_mid": 22,
+                "rgb_unchanged": 16323
+              },
+              {
+                "alpha_only": 0,
+                "chromatic": 21,
+                "contribution": 272,
+                "exact_white": 219,
+                "magenta_like": 0,
+                "mask": 7,
+                "near_white": 219,
+                "near_white_per_mille": 805,
+                "neutral_bright": 1,
+                "neutral_dark": 11,
+                "neutral_mid": 20,
+                "rgb_unchanged": 16112
+              }
+            ],
+            "slot_counterfactuals": [
+              {
+                "full_exact_white": 219,
+                "full_near_white": 219,
+                "full_near_white_removed_without_slot": 217,
+                "full_pixels_changed_without_slot": 217,
+                "full_white_removed_without_slot": 217,
+                "full_white_same_isolated": 218,
+                "full_white_same_without_slot": 2,
+                "slot": 0
+              },
+              {
+                "full_exact_white": 219,
+                "full_near_white": 219,
+                "full_near_white_removed_without_slot": 1,
+                "full_pixels_changed_without_slot": 44,
+                "full_white_removed_without_slot": 1,
+                "full_white_same_isolated": 2,
+                "full_white_same_without_slot": 218,
+                "slot": 1
+              },
+              {
+                "full_exact_white": 219,
+                "full_near_white": 219,
+                "full_near_white_removed_without_slot": 0,
+                "full_pixels_changed_without_slot": 10,
+                "full_white_removed_without_slot": 0,
+                "full_white_same_isolated": 0,
+                "full_white_same_without_slot": 219,
+                "slot": 2
+              }
+            ]
+          }
+        ],
+        "mask_candidate_changes": [
+          {
+            "changed_pixels": 0,
+            "chromatic_delta": 0,
+            "mask": 0,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 0,
+            "chromatic_delta": 0,
+            "mask": 1,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 52,
+            "chromatic_delta": 3,
+            "mask": 2,
+            "near_white_delta": -5
+          },
+          {
+            "changed_pixels": 47,
+            "chromatic_delta": 3,
+            "mask": 3,
+            "near_white_delta": -5
+          },
+          {
+            "changed_pixels": 22,
+            "chromatic_delta": 0,
+            "mask": 4,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 13,
+            "chromatic_delta": 0,
+            "mask": 5,
+            "near_white_delta": 0
+          },
+          {
+            "changed_pixels": 61,
+            "chromatic_delta": 3,
+            "mask": 6,
+            "near_white_delta": -5
+          },
+          {
+            "changed_pixels": 55,
+            "chromatic_delta": 3,
+            "mask": 7,
+            "near_white_delta": -5
+          }
+        ],
+        "view": 1
+      }
+    ],
+    "white_mesh_repair_verified": false,
+    "zero_mask_clear_exact": true
+  },
+  "artifact": {
+    "id": 15939166877,
+    "sha256": "3225a1be68869e29521a8e611558082092d4391dfc5c3bfaebdd6b96eff8a574",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Prioritize exact source-bound slot0 original shader recovery; its isolated 230/233 pixels are all exact white and unchanged by two-slot B; removing slot0 removes 215/216 and 217/219 full B exact-white pixels. Occlusion counterfactual, not exclusive attribution. Retain slot1/2 recovered shader and actual source-bound scene in subsequent test."
+}
