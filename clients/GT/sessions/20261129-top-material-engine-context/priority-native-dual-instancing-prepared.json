@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_DUAL_INSTANCING",
+  "prior_coverage_run": 47536693991,
+  "prior_authored_canary_run": 47514825768,
+  "scope": "Three authenticated native selected submeshes, two identical mesh renderers displaced into separate camera halves. Authored independent marker A/B/A observes both stages and positive geometry under automatic engine Instancing. Separate unmodified automatic wrapper A/B/A tests native coverage and RGB, same material apart from instancing toggle. Independent marker is not actual translated shader marker, not runtime variant identity.",
+  "controls": 2,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -102,7 +102,31 @@ def stage(a,out):
     plan["engineCameraPlanSha"]=explicit.digest(dp/"engine-camera-plan.json")
     pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
     out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=18,full_wrapper_contexts_expected=6,lit_texture_slots_expected=8,context_math_unchanged=True)
+def dual_prior():
+    a=json.loads((engine_camera.BASE/"priority-native-engine-camera-coverage-actual-47536693991.json").read_text())
+    b=json.loads((engine_camera.BASE/"forwardbase-camera-keyword-canary-actual-47514825768.json").read_text())
+    need(a["actual_run"]==47536693991 and a["observed"]["counts"]["zero_coverage"]==24 and a["observed"]["exact_common_coverage_separator_bits"]==["instancing_on"] and a["observed"]["original_runtime_keyword_route_verified"] is False,"context_dual_prior")
+    need(b["actual_run"]==47514825768 and b["observed"]["synthetic_scope_complete"] is True and b["observed"]["observations"][11]["masks"]==[[19,19],[19,19]],"context_dual_canary")
+
+def dual_state(q,trusted):
+    flags=("attempted","supported","markerImported","markerNoError","nativeNoError","propertiesExact","restored")
+    need(all(type(q[k]) is bool for k in flags),"context_dual_flags")
+    ms=q["markerFrames"];ns=q["nativeFrames"]
+    need(len(ms)<=3 and len(ns)<=3,"context_dual_population")
+    for rows in (ms,ns):
+        for i,r in enumerate(rows):
+            need(r["index"]==i and all(type(r[k]) is int and 0<=r[k]<=4096 for k in ("left","right","outside","invalid")) and r["left"]+r["right"]<=4096,"context_dual_counts")
+            need(all(type(r[k]) is bool for k in ("repeatExact","finite","forward","configurationExact")) and all(type(r[k]) is int and -1<=r[k]<=31 for k in ("vertexMask","fragmentMask")),"context_dual_rows")
+    need(all(type(q[k]) is int and 0<=q[k]<=4096 for k in ("nativeRgbDelta","nativeRestoreDelta")),"context_dual_delta")
+    def valid(r):
+        return all(r[k] for k in ("repeatExact","finite","forward","configurationExact")) and r["left"]>0 and r["right"]>0 and r["outside"]==r["invalid"]==0
+    marker_valid=trusted and all(q[k] for k in ("attempted","supported","markerImported","markerNoError","restored")) and len(ms)==3 and all(valid(r) and r["vertexMask"]==r["fragmentMask"]>=0 for r in ms) and all((r["left"],r["right"])==(ms[0]["left"],ms[0]["right"]) for r in ms) and ms[0]["vertexMask"]==ms[2]["vertexMask"] and not ms[0]["vertexMask"]&16 and ms[1]["vertexMask"]&16!=0
+    native_valid=bool(marker_valid and q["nativeNoError"] and q["propertiesExact"] and len(ns)==3 and all(valid(r) for r in ns) and q["nativeRestoreDelta"]==0)
+    state="marker_geometry_unproved" if not marker_valid else "native_dual_coverage_unproved" if not native_valid else "native_dual_rgb_changed" if q["nativeRgbDelta"] else "native_dual_rgb_equal"
+    return dict(state=state,authored_marker_native_geometry_verified=bool(marker_valid),native_automatic_dual_coverage_verified=native_valid,original_runtime_keyword_route_verified=False,actual_native_shader_variant_marker_observed=False,observed=q)
+
 def audit(a,out):
+    dual_prior()
     st=json.loads(a.receipt.read_text());need(st["context_prepared"] is True and st["context_math_unchanged"] is True,"context_stage")
     need(st["original_pass_mode"] in ("untagged","forward_base","forward_base_spelling_variant","other_source_tag") and st["alternate_pass_mode"]==("untagged" if st["original_pass_mode"]=="forward_base" else "forward_base"),"context_pass_mode_pair")
     explicit.audit(a,out)
@@ -114,7 +138,7 @@ def audit(a,out):
     need([x["file"] for x in ep["arms"]]==["engine-explicit.shader","engine-automatic.shader"] and all(explicit.digest(dp/x["file"])==x["sha256"] for x in ep["arms"]),"context_engine_wrapper_hash")
     routes=ep["routes"]
     need(len(routes)==16 and {x["mask"] for x in routes}==engine_camera.MASKS and all(x["ordinal"]==i and x["partition"]==("paired" if x["mask"] in engine_camera.PAIRED else "projected_candidate") for i,x in enumerate(routes)),"context_engine_routes")
-    counts=Counter();full=Counter();effects=Counter();engine_counts=Counter();rows=[]
+    counts=Counter();full=Counter();effects=Counter();engine_counts=Counter();dual_counts=Counter();rows=[]
     for i,q in enumerate(raw["rows"]):
         need(q["index"]==i and type(q["contextMeshExact"]) is bool and type(q["contextShadersExact"]) is bool,"context_row")
         counts["mesh_exact"]+=int(q["contextMeshExact"]);counts["shaders_exact"]+=int(q["contextShadersExact"])
@@ -164,16 +188,29 @@ def audit(a,out):
         engine_counts[result["state"]]+=1
         engine_counts["complete_witnesses"]+=int(result["all_candidate_comparisons_complete"])
         engine_counts["valid_candidates"]+=result["valid_candidates"] if trusted else 0
-        rows.append(dict(witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er,engine_camera_comparison=dict(result,baseline_controls_exact=trusted,attempted=ec["attempted"],engine=ec["engine"],candidates=ec["candidates"])))
+        dual=dual_state(q["dualInstancing"],bool(trusted and q["contextMeshExact"] and q["contextShadersExact"]));dual_counts[dual["state"]]+=1
+        rows.append(dict(dual_instancing=dual,witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr,lit_texture_effects=er,engine_camera_comparison=dict(result,baseline_controls_exact=trusted,attempted=ec["attempted"],engine=ec["engine"],candidates=ec["candidates"])))
     counts["not_visited"]+=4*(3-len(raw["rows"]))
     full["not_visited"]+=2*(3-len(raw["rows"]))
     engine_counts["not_visited"]+=3-len(raw["rows"])
+    dual_counts["not_visited"]+=3-len(raw["rows"])
     effects["not_visited"]+=sum(len(m["probeSlots"]) for m in plan["meshes"][len(raw["rows"]):])
     need(sum(effects.values())==8,"context_lit_partition")
     valid_effects=sum(effects[k] for k in ("different_authored_rgb_inputs_change_output","replacement_effect_without_rgb_separation","no_rgb_effect_observed"))
     complete=out["all_three_isolated_explicit_math_draw_witnesses_exact"] and counts["mesh_exact"]==counts["shaders_exact"]==counts["original_direct_isolation_exact"]==3 and counts["valid_contexts"]==12
-    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,engine_camera_counts=dict(engine_counts),engine_camera_comparisons_complete=complete and engine_counts["complete_witnesses"]==3 and engine_counts["valid_candidates"]==48,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,dual_instancing_counts=dict(dual_counts),actual_native_shader_variant_marker_observed=False,engine_camera_counts=dict(engine_counts),engine_camera_comparisons_complete=complete and engine_counts["complete_witnesses"]==3 and engine_counts["valid_candidates"]==48,lit_texture_effect_states=dict(effects),lit_texture_controls_complete=complete and full["valid"]==6 and full["exact_rgba_both_lights"]==6 and valid_effects==8,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
 class Controls(unittest.TestCase):
+    def test_dual_prior(self):dual_prior()
+    def test_dual_marker_and_native_partition(self):
+        def f(i,m):return dict(index=i,left=12,right=14,outside=0,invalid=0,vertexMask=m,fragmentMask=m,repeatExact=True,finite=True,forward=True,configurationExact=True)
+        q=dict.fromkeys(("attempted","supported","markerImported","markerNoError","nativeNoError","propertiesExact","restored"),True)
+        q.update(markerFrames=[f(0,3),f(1,19),f(2,3)],nativeFrames=[f(0,-1),f(1,-1),f(2,-1)],nativeRgbDelta=2,nativeRestoreDelta=0)
+        self.assertEqual(dual_state(q,True)["state"],"native_dual_rgb_changed")
+        q["nativeFrames"][1]["left"]=0
+        self.assertEqual(dual_state(q,True)["state"],"native_dual_coverage_unproved")
+        q["markerFrames"][1]["vertexMask"]=3
+        self.assertEqual(dual_state(q,True)["state"],"marker_geometry_unproved")
+
     def test_lit_texture_requires_camera_and_geometry(self):
         c=dict(rgb=1,black=0,white=0,gray=0,chromatic=1,magenta=0,nonfinite=0)
         q=dict(state="observed",inputIdentity=True,alternateExact=True,gpuControl=True,slotIsolation=True,restored=True,frames=4,bRgbChanged=1,cRgbChanged=1,bcRgbChanged=1,restoreDifferences=0,outsideGeometryRgbChanged=0,a=c,b=c,c=c)

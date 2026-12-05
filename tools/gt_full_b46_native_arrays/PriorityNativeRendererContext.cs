@@ -25,6 +25,15 @@ public static class PriorityNativeRendererContext {
         public int mask,covered,rgbDiff,rgbaDiff;
         public bool completed,geometryExact,propertiesExact,finite,repeatExact,noShaderError;
     }
+    [Serializable] sealed class DualFrame {
+        public int index,left,right,outside,invalid,vertexMask=-1,fragmentMask=-1;
+        public bool repeatExact,finite,forward,configurationExact;
+    }
+    [Serializable] sealed class DualReceipt {
+        public bool attempted,supported,markerImported,markerNoError,nativeNoError,propertiesExact,restored;
+        public List<DualFrame> markerFrames=new List<DualFrame>(),nativeFrames=new List<DualFrame>();
+        public int nativeRgbDelta,nativeRestoreDelta;
+    }
     [Serializable] sealed class EngineComparison {
         public bool attempted,baselineRestoreExact,lightExact,armsUnchanged;
         public EngineFrame engine=new EngineFrame();
@@ -48,7 +57,7 @@ public static class PriorityNativeRendererContext {
     [Serializable] sealed class Row {
         public int index;
         public bool meshIdentity,meshMeta,meshText,liveLayout,liveVertexBytes,liveIndexBytes,materialIdentity,materialPropertiesExact,selectorExact,shaderSupported,shaderNoErrors,assetUnchanged,exception;
-        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();public EngineComparison engineComparison=new EngineComparison();
+        public List<View> views=new List<View>();public bool contextMeshExact,contextShadersExact;public List<ContextRow> contexts=new List<ContextRow>();public List<Effect> litEffects=new List<Effect>();public EngineComparison engineComparison=new EngineComparison();public DualReceipt dualInstancing=new DualReceipt();
     }
     [Serializable] sealed class Receipt {
         public string runId,phase="guard",planSha,enginePlanSha;
@@ -296,6 +305,84 @@ public static class PriorityNativeRendererContext {
         }catch(Exception){}
         finally{renderer.enabled=false;sun.color=lc;sun.intensity=li;sun.transform.rotation=lr;}
     }
+    static Color[] DualPixels(Camera cam,MeshRenderer a,MeshRenderer b,Material m,Texture2D read){
+        var old=RenderTexture.active;
+        try{
+            cam.cullingMask=1<<29;a.enabled=b.enabled=m!=null;
+            if(m!=null){a.sharedMaterials=Enumerable.Repeat(m,a.sharedMaterials.Length).ToArray();b.sharedMaterials=Enumerable.Repeat(m,b.sharedMaterials.Length).ToArray();}
+            cam.Render();RenderTexture.active=cam.targetTexture;
+            read.ReadPixels(new Rect(0,0,Side,Side),0,0,false);read.Apply(false,false);
+            var px=read.GetPixels();Need(px.Length==Side*Side);return px;
+        }finally{RenderTexture.active=old;}
+    }
+    static int DecodeDualMask(float v){
+        for(int i=0;i<32;i++)if(Math.Abs(v-(8*i+4)/255f)<=.0002f)return i;
+        return -1;
+    }
+    static DualFrame MeasureDual(Color[] p,Color[] repeat,Color[] clear,Color[] geometry,int index,bool marker,bool config,Camera cam){
+        var q=new DualFrame{index=index,repeatExact=Delta(p,repeat,false)==0,finite=true,forward=cam.actualRenderingPath==RenderingPath.Forward,configurationExact=config};
+        int vm=-1,fm=-1;
+        for(int i=0;i<p.Length;i++){
+            var col=p[i];if(!Finite(col.r)||!Finite(col.g)||!Finite(col.b)||!Finite(col.a)){q.finite=false;continue;}
+            if(!Diff(col,clear[i]))continue;
+            if(i%Side<Side/2)q.left++;else q.right++;
+            if(geometry!=null&&!Diff(geometry[i],clear[i]))q.outside++;
+            if(marker){
+                int v=DecodeDualMask(col.r),f=DecodeDualMask(col.g);
+                if(v<0||f<0||Math.Abs(col.b-173f/255f)>.0002f||Math.Abs(col.a-1)>.0002f){q.invalid++;continue;}
+                if(vm<0){vm=v;fm=f;}else if(vm!=v||fm!=f)q.invalid++;
+            }else if(Eq(col.r,1)&&Eq(col.g,0)&&Eq(col.b,1))q.invalid++;
+        }
+        if(marker&&q.invalid==0&&q.left>0&&q.right>0){q.vertexMask=vm;q.fragmentMask=fm;}
+        return q;
+    }
+    static void DualInstancing(Camera cam,MeshRenderer a,Mesh selected,Material mat,Shader automatic,Texture2D read,Row row){
+        var q=row.dualInstancing;q.attempted=true;q.supported=SystemInfo.supportsInstancing;
+        Material marker=null,native=null;MeshRenderer b=null;GameObject second=null;
+        var oldPos=a.transform.position;var oldSize=cam.orthographicSize;var oldMask=cam.cullingMask;
+        var oldMats=a.sharedMaterials;bool oldEnabled=a.enabled;
+        try{
+            Need(q.supported);
+            var sh=AssetDatabase.LoadAssetAtPath<Shader>("Assets/ForwardBaseCameraKeywordCanary.shader");
+            q.markerImported=sh!=null&&sh.isSupported;Need(q.markerImported);
+            marker=new Material(sh);native=new Material(mat);native.shader=automatic;native.CopyPropertiesFromMaterial(mat);
+            native.renderQueue=mat.renderQueue;native.enableInstancing=mat.enableInstancing;
+            native.shaderKeywords=mat.shaderKeywords.Where(k=>!Pass0Selector(k)).ToArray();
+            q.propertiesExact=EngineKeywordState(mat,native,automatic,-1);Need(q.propertiesExact);
+            second=new GameObject("Authored second native submesh receiver");second.layer=29;
+            second.AddComponent<MeshFilter>().sharedMesh=selected;b=second.AddComponent<MeshRenderer>();
+            b.shadowCastingMode=a.shadowCastingMode;b.receiveShadows=a.receiveShadows;b.lightProbeUsage=a.lightProbeUsage;b.reflectionProbeUsage=a.reflectionProbeUsage;
+            b.sharedMaterials=Enumerable.Repeat(marker,selected.subMeshCount).ToArray();
+            a.sharedMaterials=Enumerable.Repeat(marker,selected.subMeshCount).ToArray();
+            float radius=selected.bounds.extents.magnitude;Need(Finite(radius)&&radius>0);
+            var shift=cam.transform.right*radius*1.25f;
+            a.transform.position=oldPos-shift;b.transform.position=oldPos+shift;cam.orthographicSize=radius*2.6f;
+            var clear=DualPixels(cam,a,b,null,read);Need(Delta(clear,DualPixels(cam,a,b,null,read),false)==0);
+            var mf=new Color[3][];var nf=new Color[3][];
+            for(int i=0;i<3;i++){
+                bool inst=i==1;marker.enableInstancing=inst;
+                mf[i]=DualPixels(cam,a,b,marker,read);var rr=DualPixels(cam,a,b,marker,read);
+                bool cfg=marker.enableInstancing==inst&&a.sharedMaterials.All(x=>x==marker)&&b.sharedMaterials.All(x=>x==marker)&&a.enabled&&b.enabled;
+                q.markerFrames.Add(MeasureDual(mf[i],rr,clear,i==0?null:mf[0],i,true,cfg,cam));
+            }
+            for(int i=0;i<3;i++){
+                bool inst=i==1;native.enableInstancing=inst;
+                nf[i]=DualPixels(cam,a,b,native,read);var rr=DualPixels(cam,a,b,native,read);
+                bool cfg=native.enableInstancing==inst&&a.sharedMaterials.All(x=>x==native)&&b.sharedMaterials.All(x=>x==native)&&a.enabled&&b.enabled;
+                q.nativeFrames.Add(MeasureDual(nf[i],rr,clear,mf[0],i,false,cfg,cam));
+            }
+            q.nativeRgbDelta=Delta(nf[0],nf[1],true);q.nativeRestoreDelta=Delta(nf[0],nf[2],false);
+            native.enableInstancing=mat.enableInstancing;q.propertiesExact&=EngineKeywordState(mat,native,automatic,-1);
+            q.markerNoError=!ShaderUtil.ShaderHasError(sh);q.nativeNoError=!ShaderUtil.ShaderHasError(automatic);
+        }catch(Exception){}
+        finally{
+            if(second!=null)UnityEngine.Object.DestroyImmediate(second);
+            a.enabled=false;a.sharedMaterials=oldMats;a.transform.position=oldPos;a.enabled=oldEnabled;
+            cam.orthographicSize=oldSize;cam.cullingMask=oldMask;
+            q.restored=a.transform.position==oldPos&&cam.orthographicSize==oldSize&&cam.cullingMask==oldMask&&a.enabled==oldEnabled&&a.sharedMaterials.SequenceEqual(oldMats);
+            if(marker!=null)UnityEngine.Object.DestroyImmediate(marker);if(native!=null)UnityEngine.Object.DestroyImmediate(native);
+        }
+    }
     static void Contexts(Camera cam,Mesh mesh,Item item,Material mat,Material control,Texture2D read,Row row,Plan plan,Shader[] wrappers,EnginePlan enginePlan,Shader[] engineArms,Color[] baseline,Color[] geometry,Color[] clear){
         Mesh selected=null;MeshRenderer renderer=null;Material clone=null;
         var sun=RenderSettings.sun;Need(sun!=null&&sun.enabled&&sun.type==LightType.Directional);
@@ -356,6 +443,7 @@ public static class PriorityNativeRendererContext {
                         {
                             LitEffects(cam,renderer,mesh,item,clone,read,row,f[0],f[1],f[2]);
                             EngineCompare(cam,renderer,mesh,item,clone,control,read,row,enginePlan,engineArms,f[0],f[1],f[2]);
+                            DualInstancing(cam,renderer,selected,clone,engineArms[1],read,row);
                         }
                     }catch(Exception){}finally{sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;renderer.enabled=false;}
                 }

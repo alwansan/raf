@@ -1,4 +1,4 @@
-name: GT priority native original renderer context diagnosis
+name: GT priority native dual instancing coverage and independent route canary
 on:
   push:
     branches: [feature/android-native-port]
@@ -214,9 +214,13 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_explicit_draw_gate.py)" = 287e92e3bfe589ed44e54df236068cf7d4c93e89
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = b63be26e4fdb772e4129ecc7db1e04f836dc9a70
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_renderer_context_gate.py)" = 3984c124ed2a9639b5226fdc2b085edbdb2cc54b
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs)" = 09f9d80317136ae9921090725e11091670fd28ef
-          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 47ce1ec075d4d989372cd120af8f9e1090336d08
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs)" = 7eda1855e730a0e0a96302b596c0995c428f8155
+          test "$(git hash-object tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader)" = a1e09efef160ca1652639262f1edda2ca1f25ee4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-engine-camera-coverage-actual-47536693991.json)" = 016e4d1db229b122118f51e5cae0297d14142efa
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-dual-instancing-prepared.json)" = 8f8d076943fca9764653bfe77324a3b7e5130b44
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-color-effect-actual-47520229227.json)" = 869daefae5b1aa68f9f056d2180e1746c4fce89c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-prepared.json)" = f6d08928b41c3f9cadd8ec0fc664e6aa4a1861d9
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-renderer-context-actual-47522826620.json)" = a9cc1bd67ffecebc13b7eb2b7f02ec89ccc1e7ef
@@ -531,6 +535,7 @@ jobs:
           cp tools/gt_full_b46_native_arrays/PriorityNativeRendererContextGate.cs gt-original-array-unity-project/Assets/Editor/MipImportValidation.cs
           cp tools/gt_full_b46_native_arrays/PriorityNativeRendererContext.cs gt-original-array-unity-project/Assets/Editor/PriorityNativeRendererContext.cs
           cp tools/gt_full_b46_native_arrays/OriginalDrawWitness.shader gt-original-array-unity-project/Assets/
+          cp tools/gt_full_b46_native_arrays/ForwardBaseCameraKeywordCanary.shader gt-original-array-unity-project/Assets/
           printf '%s\n' '{"dependencies":{}}' > gt-original-array-unity-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-original-array-unity-project/ProjectSettings/ProjectVersion.txt
           cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset
