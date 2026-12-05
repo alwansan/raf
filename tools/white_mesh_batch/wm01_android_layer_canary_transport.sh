@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# Source-free layer attachment test in a disposable API30 x86_64 AVD.
+set -euo pipefail
+[[ "$GITHUB_REPOSITORY" == alwansan/raf && "$GITHUB_REF" == refs/heads/experiment/white-mesh-batch && "$(uname -m)" == x86_64 ]]
+umask 077
+apk="$(realpath "${1:?apk}")";priv="$(realpath "${2:?private directory}")";run="${3:?run}";build="$(realpath "${4:?build receipt}")";layer="$(realpath "${5:?layer library}")"
+pkg=org.raft.qa.wm01native;gpu=lavapipe;android_api=30;phase=setup
+test -f "$apk" && test -f "$layer" && test -d "$priv"
+apk_sha=$(sha256sum "$apk"|cut -d ' ' -f1)
+python3 - "$build" "$run" "$apk_sha" <<'PY'
+import json,sys
+r=json.load(open(sys.argv[1]));b=r["build"]
+assert r["status"]=="OBSERVED_AUTHORED_PLAYER_BUILD" and r["run_id"]==sys.argv[2] and b["probe_mode"]=="boot" and b["graphics_api"]=="Vulkan" and b["apk_sha256"]==sys.argv[3]
+PY
+reset_layer(){
+  adb shell settings put global enable_gpu_debug_layers 0 >/dev/null
+  adb shell settings delete global gpu_debug_app >/dev/null
+  adb shell settings delete global gpu_debug_layers >/dev/null
+  adb shell settings delete global gpu_debug_layer_app >/dev/null
+}
+cleanup(){
+  rc=$?
+  if [[ -n "${emu_pid:-}" ]];then
+    timeout 15 adb logcat -b all -d -v threadtime -t 20000 >"$priv/guest-private.log" 2>&1 || true
+    reset_layer || true
+    timeout 10 adb uninstall "$pkg" >/dev/null 2>&1 || true
+    adb shell rm -f /data/local/tmp/libVkLayer_GT_fire34_draw.so >/dev/null 2>&1 || true
+    kill "$emu_pid" 2>/dev/null || true;wait "$emu_pid" 2>/dev/null || true
+  fi
+  if [[ -n "${avd_root:-}" ]];then rm -rf "$avd_root";fi
+  printf 'WM01_LAYER_TRANSPORT_EXIT phase=%s rc=%s\n' "$phase" "$rc"
+}
+trap cleanup EXIT
+root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
+export ANDROID_HOME="$root" ANDROID_SDK_ROOT="$root"
+export PATH="$root/cmdline-tools/latest/bin:$root/platform-tools:$root/emulator:$PATH"
+phase=sdk
+image="system-images;android-$android_api;google_apis;x86_64"
+bash tools/white_mesh_batch/wm01_sdkmanager_retry.sh "$priv/sdk" "$image" 'platforms;android-35' 'build-tools;35.0.0' platform-tools emulator >"$priv/sdk-private.log" 2>&1
+qemu="$root/emulator/qemu/linux-x86_64/qemu-system-x86_64";test -x "$qemu"
+if ldd "$qemu" | grep -Fq 'libpulse.so.0 => not found';then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libpulse0;fi
+phase=apk
+"$root/build-tools/35.0.0/apksigner" verify "$apk" >"$priv/signature.log" 2>&1
+python3 - "$apk" <<'PY'
+import sys,zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    libs={p.split("/")[1] for p in z.namelist() if p.startswith("lib/") and p.endswith(".so")}
+    assert libs=={"x86_64"} and "lib/x86_64/libunity.so" in z.namelist() and "lib/x86_64/libil2cpp.so" in z.namelist()
+PY
+phase=kvm
+test -c /dev/kvm
+if [[ ! -r /dev/kvm || ! -w /dev/kvm ]];then sudo setfacl -m "u:$(id -un):rw" /dev/kvm;fi
+test -r /dev/kvm && test -w /dev/kvm
+emulator -accel-check >"$priv/kvm.log" 2>&1
+emulator -help-gpu >"$priv/gpu-help.log" 2>&1
+grep -iw "$gpu" "$priv/gpu-help.log" >/dev/null
+avd_root=$(mktemp -d)
+export ANDROID_USER_HOME="$avd_root/.android" ANDROID_SDK_HOME="$avd_root"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME" ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+printf 'no\n' | avdmanager create avd -n wm01 -k "$image" -p "$ANDROID_AVD_HOME/wm01.avd" --force >"$priv/avd.log" 2>&1
+phase=boot
+emulator -avd wm01 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$gpu" -accel on >"$priv/emulator.log" 2>&1 &
+emu_pid=$!;export ANDROID_SERIAL=emulator-5554
+deadline=$((SECONDS+420))
+while ((SECONDS<deadline));do
+  kill -0 "$emu_pid"
+  if [[ "$(timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]];then break;fi
+  sleep 2
+done
+[[ "$(timeout 8 adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
+[[ "$(adb shell getprop ro.product.cpu.abi | tr -d '\r')" == x86_64 ]]
+phase=guest_api
+adb shell getprop ro.build.version.sdk | tr -d '\r' >"$priv/observed-android-api"
+[[ "$(cat "$priv/observed-android-api")" == "$android_api" ]]
+# Feature listings and vkjson are capability reports, not device execution.
+timeout 15 adb shell pm list features >"$priv/features-private.log" 2>&1 || true
+timeout 20 adb shell cmd gpu vkjson >"$priv/vkjson-private.log" 2>&1 || true
+phase=install
+timeout 120 adb install "$apk" >"$priv/install.log" 2>&1
+grep -Fx Success "$priv/install.log" >/dev/null
+phase=app_private_access
+timeout 10 adb shell run-as "$pkg" id >"$priv/run-as-private.log" 2>&1
+touch "$priv/run-as-admitted"
+phase=resolve_launcher
+adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER "$pkg" >"$priv/resolve-private.log" 2>&1
+grep -Fx "$pkg/com.unity3d.player.UnityPlayerActivity" "$priv/resolve-private.log" >/dev/null
+touch "$priv/launcher-resolved"
+reset_layer
+remote=files/wm01-layer-capture
+launch(){
+  local mode="$1" deadline pid
+  phase="launch_$mode"
+  adb logcat -b all -c
+  adb shell input keyevent KEYCODE_WAKEUP
+  adb shell wm dismiss-keyguard
+  timeout 30 adb shell am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/com.unity3d.player.UnityPlayerActivity" >"$priv/launch-$mode.log" 2>&1
+  grep -qi '^Status: ok' "$priv/launch-$mode.log"
+  deadline=$((SECONDS+180))
+  while ((SECONDS<deadline));do
+    if timeout 8 adb exec-out run-as "$pkg" cat "$remote/receipt.json" >"$priv/$mode-receipt.tmp" 2>/dev/null && python3 -c 'import json,sys;assert isinstance(json.load(open(sys.argv[1])),dict)' "$priv/$mode-receipt.tmp" 2>/dev/null;then break;fi
+    sleep 2
+  done
+  test -s "$priv/$mode-receipt.tmp"
+  phase="pull_$mode"
+  timeout 90 adb exec-out run-as "$pkg" tar -C "$remote" -cf - . 2>"$priv/$mode-tar.log" | head -c 33554432 >"$priv/$mode.tar"
+  test "$(wc -c <"$priv/$mode.tar")" -lt 33554432
+  python3 - "$priv/$mode.tar" "$priv/$mode-receipt.tmp" "$mode" "$run" <<'PY'
+import json,sys
+from pathlib import Path
+from tools.white_mesh_batch.wm01_android_layer_canary import read_tar,receipt
+f=read_tar(Path(sys.argv[1]));assert f["receipt.json"]==Path(sys.argv[2]).read_bytes()
+r=json.loads(f["receipt.json"]);print("WM01_LAYER_GUEST "+json.dumps(dict(mode=sys.argv[3],status=r.get("status") if r.get("status") in ("OBSERVED","INCONCLUSIVE") else "UNKNOWN",phase=r.get("phase") if r.get("phase") in ("start","setup","draw","complete") else "unknown",files=len(f),capture_error="capture-error" in f,original_assets_loaded=False)))
+receipt(f,sys.argv[4])
+PY
+  phase="ack_$mode"
+  pid="$(adb shell pidof "$pkg" | tr -d '\r')";[[ "$pid" =~ ^[0-9]+$ ]]
+  adb shell -T "run-as $pkg sh -c 'umask 077; printf ACK > $remote/ack'" >/dev/null
+  deadline=$((SECONDS+50))
+  while ((SECONDS<deadline));do
+    if ! adb shell pidof "$pkg" >/dev/null 2>&1;then break;fi
+    sleep 1
+  done
+  if adb shell pidof "$pkg" >/dev/null 2>&1;then echo "WM01_LAYER_GUEST_EXIT_PENDING mode=$mode";return 2;fi
+  adb logcat -b all -d --pid="$pid" -v threadtime -t 20000 >"$priv/$mode-exit.log" 2>&1
+  if grep -Eiq 'Fatal signal|FATAL EXCEPTION' "$priv/$mode-exit.log";then echo "WM01_LAYER_GUEST_FATAL mode=$mode";return 2;fi
+  echo "WM01_LAYER_GUEST_EXIT_OBSERVED mode=$mode"
+  adb shell run-as "$pkg" rm -rf "$remote"
+}
+launch baseline
+phase=layer_install
+adb push "$layer" /data/local/tmp/libVkLayer_GT_fire34_draw.so >"$priv/layer-push.log" 2>&1
+adb shell chmod 644 /data/local/tmp/libVkLayer_GT_fire34_draw.so
+adb shell run-as "$pkg" cp /data/local/tmp/libVkLayer_GT_fire34_draw.so libVkLayer_GT_fire34_draw.so
+adb exec-out run-as "$pkg" cat libVkLayer_GT_fire34_draw.so >"$priv/layer-readback.so"
+cmp -s "$layer" "$priv/layer-readback.so"
+rm -f "$priv/layer-readback.so"
+adb shell settings put global enable_gpu_debug_layers 1
+adb shell settings put global gpu_debug_app "$pkg"
+adb shell settings put global gpu_debug_layers VK_LAYER_GT_fire34_draw_observer
+[[ "$(adb shell settings get global enable_gpu_debug_layers | tr -d '\r')" == 1 ]]
+[[ "$(adb shell settings get global gpu_debug_app | tr -d '\r')" == "$pkg" ]]
+[[ "$(adb shell settings get global gpu_debug_layers | tr -d '\r')" == VK_LAYER_GT_fire34_draw_observer ]]
+echo "WM01_LAYER_CONFIGURATION=PASS byte_readback_exact=true"
+launch observed
+reset_layer
+phase=complete
