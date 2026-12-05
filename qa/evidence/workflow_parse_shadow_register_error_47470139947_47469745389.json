@@ -1,0 +1,535 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_WORKFLOW_STRUCTURE_AND_SHADOW_REGISTER_BOUNDARY_AUDIT",
+  "gt": {
+    "run": 47470139947,
+    "head": "01d30baf1eff82fb1a68c0c1302897c16564c39c",
+    "workflow_blob": "2729a473bbccce528f50424fb90174b4c5bb4a1a",
+    "job_count": 0,
+    "artifact_count": 0,
+    "classification": "MALFORMED_WORKFLOW_BEFORE_EXECUTION",
+    "source_lines": {
+      "shell_start": 378,
+      "inserted_yaml_start": 379,
+      "split_shell_tail": 402,
+      "duplicate_cleanup": [
+        390,
+        540
+      ],
+      "duplicate_artifact_names": [
+        382,
+        533
+      ]
+    },
+    "scope": "Directly reviewed pinned workflow. Color-space grep line is split by misplaced YAML publication and cleanup block; low-indented continuation and duplicate cleanup are structural evidence. No jobs or artifacts, so not Unity import/compile failure. GitHub check-suite annotation endpoint unavailable; no exact server parser message claimed.",
+    "proposed_repair": {
+      "restore_shell_line": "          test \"$(grep -c '^  m_ActiveColorSpace: 1$' gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)\" = 1",
+      "remove_misplaced_block_lines": [
+        379,
+        401
+      ],
+      "final_artifact_add": "gt-flagged-export-shader-unity-safe.json",
+      "final_cleanup": "Consolidate intended cleanup for isolated Unity project, private receipts, image and toolchain in final always step only.",
+      "scope": "In-memory lexical candidate, not executed YAML validation or change to GT branch."
+    }
+  },
+  "wm": {
+    "run": 47469745389,
+    "job": 145515171070,
+    "head": "160e7d2e11c0165273357f599a7c31d93ebf9eea",
+    "artifact": {
+      "id": 15911815572,
+      "bytes": 4257,
+      "digest": "sha256:9e9efcadb59104fcdcd1a709fb3c1f4ad79a0ba9f8fa2639ff1fbf66433a5a73",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 7,
+    "observation": {
+      "XAPK": false,
+      "authored_guard_control_bundles": 2,
+      "authored_shader_bodies": false,
+      "compiler_diagnostics_complete": true,
+      "engine_routes_verified": false,
+      "failure_reason": "multi_keyword_domain_contract",
+      "failure_type": "ValueError",
+      "full_original_shader_recovered": false,
+      "game_runtime": false,
+      "measurement_complete": true,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "original_shadow_decoded_stage_pairs": 0,
+      "original_shadow_exact_key_pairs": 0,
+      "original_shadow_io_exact": 0,
+      "original_shadow_registered": 48,
+      "phase": "verify",
+      "physical_phone": false,
+      "rows": [
+        {
+          "authored_control": false,
+          "bundle_built": false,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 96,
+              "exact_matches": 32,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 32,
+              "missing_axes": [
+                {
+                  "axis": "INSTANCING_ON",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "compiler_messages_truncated": false,
+          "failure_category": "InvalidOperationException",
+          "ordinal": 0,
+          "phase": "build",
+          "prebuild_diagnostics": [],
+          "registered": 32,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 32,
+          "source_pass": 2
+        },
+        {
+          "authored_control": false,
+          "bundle_built": false,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 48,
+              "exact_matches": 16,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 16,
+              "missing_axes": [
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "compiler_messages_truncated": false,
+          "failure_category": "InvalidOperationException",
+          "ordinal": 1,
+          "phase": "build",
+          "prebuild_diagnostics": [],
+          "registered": 16,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 16,
+          "source_pass": 6
+        },
+        {
+          "authored_control": true,
+          "bundle_built": true,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 96,
+              "exact_matches": 32,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 32,
+              "missing_axes": [
+                {
+                  "axis": "INSTANCING_ON",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "compiler_messages_truncated": false,
+          "failure_category": "none_or_other",
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 7,
+            "exact_matches": 32,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 32,
+            "unexpected": 0
+          },
+          "lod_exact": true,
+          "ordinal": 2,
+          "phase": "complete",
+          "prebuild_diagnostics": [],
+          "property_count_exact": true,
+          "registered": 32,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 32,
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 7,
+            "exact_matches": 32,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 32,
+            "unexpected": 0
+          }
+        },
+        {
+          "authored_control": true,
+          "bundle_built": true,
+          "compiler_callback_census": [
+            {
+              "callbacks_rows": 48,
+              "exact_matches": 16,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 16,
+              "missing_axes": [
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "compiler_messages_truncated": false,
+          "failure_category": "none_or_other",
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "lod_exact": true,
+          "ordinal": 3,
+          "phase": "complete",
+          "prebuild_diagnostics": [],
+          "property_count_exact": true,
+          "registered": 16,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 16,
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        }
+      ],
+      "status": "INCONCLUSIVE"
+    },
+    "scope": "Identical source-derived keyword domains and guarded selectors for source-body and authored controls; 48/48 registrations in each cohort, matched passive Vertex key census. Both source-body builds fail with one Vulkan diagnostic each, authored controls both pass with exact keys and property count/LOD. Diagnostic is a substring allowlist, invalid/expected/register at line0 outside source; no exact compiler wording, offending register, stage or causal mechanism established. No independent fragment callback, original binary pairs or draw. Follow-up source isolation host run47470701237 success at check."
+  },
+  "independent_model": {
+    "boundary_combinations": 128,
+    "matched": 128,
+    "synthetic_message_category_collisions": 3,
+    "scope": "Synthetic logical classification and lexical workflow check only; no Unity/compiler execution or full YAML parser."
+  },
+  "prior_evidence_blob": "4606ff8ce6ed7126103af709952d826b797c3dc8",
+  "checks": {
+    "gt_run": true,
+    "gt_no_execution": true,
+    "gt_workflow_split": true,
+    "gt_injected_steps": true,
+    "gt_repair_candidate": true,
+    "wm_artifact": true,
+    "wm_controls": true,
+    "wm_source": true,
+    "wm_prior": true,
+    "wm_status": true,
+    "wm_registration": true,
+    "wm_callbacks": true,
+    "wm_source_fail": true,
+    "wm_guard_pass": true,
+    "wm_diagnostics": true,
+    "wm_scope": true,
+    "synthetic_ambiguity": true,
+    "synthetic_boundary": true
+  },
+  "checks_total": 18,
+  "checks_passed": 18,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
