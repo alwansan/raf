@@ -37,18 +37,32 @@ def trace_target(v):
 
 def trace_index(trace,classes,requested):
     need(type(trace) is dict and trace.get("schema_version")==1 and type(trace.get("objects")) is list and len(trace["objects"])<=2000000,"trace_schema")
-    targets={};seen=set();bad=set()
+    targets={};seen=set();bad=set();scope_counts=Counter()
+    selected_owners={(cls,owner) for cls,owner,pid in requested if cls in classes}
     for row in trace["objects"]:
         need(type(row) is dict,"trace_row_schema")
         cls=row.get("class_id")
         if cls not in classes:continue
-        key=(cls,*trace_source(row.get("source")))
-        if key not in requested:continue
+        # A bounded export can contain generated/unrelated collections. First
+        # compare the exact class and normalized owner to the independently
+        # authenticated cohort. Never canonicalize a selected owner by guessing.
+        v=row.get("source")
+        need(type(v) is dict and set(v)=={"owner","path_id"} and type(v["owner"]) is str,"trace_source_schema")
+        owner=PurePosixPath(v["owner"].replace("\\","/")).name
+        if (cls,owner) not in selected_owners:
+            try:trace_source(v)
+            except ValueError:scope_counts["out_of_scope_noncanonical_identity"]+=1
+            else:scope_counts["out_of_scope_valid_identity"]+=1
+            continue
+        key=(cls,*trace_source(v))
+        if key not in requested:
+            scope_counts["selected_owner_unrequested_path_id"]+=1;continue
+        scope_counts["selected_source_identity"]+=1
         need(key not in seen,"duplicate_selected_trace_source")
         seen.add(key)
         try:targets[key]=trace_target(row.get("export"))
         except ValueError:bad.add(key)
-    return targets,bad
+    return targets,bad,scope_counts
 
 def source_scope(rows,expected=(630,130,16,1)):
     need(type(rows) is list and len(rows)==expected[0] and 0<len(rows)<=20000,"source_slot_population")
@@ -93,7 +107,7 @@ def audit(rows,material_trace,renderer_trace,load_docs,*,expected=(630,130,16,1)
     normalized=source_scope(rows,expected);requested=set(k for row in normalized for k in row)
     instance=material_trace.get("export_instance")
     need(type(instance) is str and GUID.fullmatch(instance) is not None and instance!=ZERO and renderer_trace.get("export_instance")==instance,"same_export_instance")
-    m,mb=trace_index(material_trace,{21,48},requested);r,rb=trace_index(renderer_trace,{23,33,43},requested)
+    m,mb,mc=trace_index(material_trace,{21,48},requested);r,rb,rc=trace_index(renderer_trace,{23,33,43},requested)
     targets={**m,**r};bad=mb|rb;by_target=defaultdict(set)
     for key,target in targets.items():by_target[target].add(key)
     aliases={key for keys in by_target.values() if len(keys)>1 for key in keys}
@@ -112,7 +126,7 @@ def audit(rows,material_trace,renderer_trace,load_docs,*,expected=(630,130,16,1)
         if state=="exact_native_graph":
             exact_pairs.add((row[2],row[3]));exact_meshes.add(row[2]);exact_materials.add(row[3])
     need(sum(counts.values())==expected[0],"slot_partition")
-    return dict(status="OBSERVED_FLAGGED_SAME_EXPORT_GRAPH_GATE",source_renderer_slots=expected[0],source_meshes=expected[1],source_materials=expected[2],source_shaders=expected[3],same_export_instance_verified=True,trace_source_keys=len(requested),trace_source_keys_mapped=len(targets),trace_source_keys_aliased=len(aliases),slot_states=dict(counts),exact_mesh_material_pairs=len(exact_pairs),exact_meshes=len(exact_meshes),exact_materials=len(exact_materials),all_native_graphs_exact=counts["exact_native_graph"]==expected[0],actual_shader_asset_payload_verified=False,original_mesh_bytes_verified=False,original_texture_material_values_verified=False,original_scene_hierarchy_verified=False,actual_engine_route_verified=False,original_identifiers_exported=False,production=False,device=False,XAPK=False)
+    return dict(status="OBSERVED_FLAGGED_SAME_EXPORT_GRAPH_GATE",source_renderer_slots=expected[0],source_meshes=expected[1],source_materials=expected[2],source_shaders=expected[3],same_export_instance_verified=True,trace_source_keys=len(requested),trace_source_keys_mapped=len(targets),trace_source_keys_aliased=len(aliases),trace_scope_counts=dict(mc+rc),slot_states=dict(counts),exact_mesh_material_pairs=len(exact_pairs),exact_meshes=len(exact_meshes),exact_materials=len(exact_materials),all_native_graphs_exact=counts["exact_native_graph"]==expected[0],actual_shader_asset_payload_verified=False,original_mesh_bytes_verified=False,original_texture_material_values_verified=False,original_scene_hierarchy_verified=False,actual_engine_route_verified=False,original_identifiers_exported=False,production=False,device=False,XAPK=False)
 
 def audit_project(rows,material_trace,renderer_trace,project):
     """Use the existing typed native YAML reader; inputs remain private."""
@@ -133,6 +147,15 @@ class Controls(unittest.TestCase):
     def result(self,rows,mt,rt,docs):return audit(rows,mt,rt,lambda w:docs,expected=(2,2,1,1))
     def test_exact(self):
         q=self.result(*self.fixture());self.assertTrue(q["all_native_graphs_exact"]);self.assertEqual(q["exact_mesh_material_pairs"],2)
+    def test_out_of_scope_noncanonical_owner(self):
+        rows,mt,rt,docs=self.fixture();rt["objects"].append(dict(class_id=43,source=dict(owner="Generated Collection!",path_id=1),export=dict(file_id=99,guid="9"*32,type=2)))
+        q=self.result(rows,mt,rt,docs);self.assertTrue(q["all_native_graphs_exact"]);self.assertEqual(q["trace_scope_counts"]["out_of_scope_noncanonical_identity"],1)
+    def test_selected_owner_invalid_path_id_rejected(self):
+        rows,mt,rt,docs=self.fixture();rt["objects"].append(dict(class_id=43,source=dict(owner="b",path_id=0),export=dict(file_id=99,guid="9"*32,type=2)))
+        with self.assertRaisesRegex(ValueError,"source_identity"):self.result(rows,mt,rt,docs)
+    def test_wrong_owner_cannot_replace_selected(self):
+        rows,mt,rt,docs=self.fixture();rt["objects"][-1]["source"]["owner"]="Generated Collection!"
+        q=self.result(rows,mt,rt,docs);self.assertFalse(q["all_native_graphs_exact"]);self.assertEqual(q["slot_states"]["missing_selected_trace"],1)
     def test_cross_instance(self):
         rows,mt,rt,docs=self.fixture();rt["export_instance"]="4"*32
         with self.assertRaises(ValueError):self.result(rows,mt,rt,docs)

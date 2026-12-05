@@ -30,6 +30,6 @@ jobs:
       - name: Authenticate gate and run authored fixture controls
         run: |
           set -euo pipefail
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = 93492cccd63691b1786abb889cc2511575f7cd76
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py)" = ca3ce722cad2300ec7139851bcb67b55be3a6163
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-same-export-graph-prepared.json)" = 7ac9161799134353c5c46b326cf97982385d187f
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls

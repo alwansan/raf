@@ -159,7 +159,7 @@ public static class MipImportValidation {
 
     const string Folder="Assets/GTPrivateScene";
     [Serializable] sealed class SceneReceipt {
-        public string runId,unityVersion,phase="guard",failureKind="none";
+        public string runId,unityVersion,phase="guard",failureKind="none",materialStep="none";
         public bool guardVerified,vulkan,shaderImported,originalInputsUnchanged,preexistingAssetsUnchanged,complete;
         public int meshAssets,meshReadbacks,meshFlagReadbacks,textureAssets,textureReadbacks,textureBytes,mipExtents,samplerReadbacks,materialAssets,materialReadbacks,slotMatches,floatMatches,colorMatches,skippedSavedRows,assetIdentityCount,sceneFiles,sceneReopens,nodes,localMatches,worldMatches,activationMatches,layerMatches,parentMatches,rendererSlots,meshReferences,materialReferences,rendererFlags,lightmapOffsets,activeRenderers,inactiveRenderers;
     }
@@ -176,13 +176,21 @@ public static class MipImportValidation {
         Need(cursor==raw.Length);r.textureReadbacks++;r.textureBytes+=cursor;r.mipExtents+=ext;r.samplerReadbacks++;
     }
     static void VerifyMaterial(Material m,Mat cfg,Texture[] tex,Shader sh,SceneReceipt r){
-        Need(m!=null&&m.shader==sh&&m.passCount==1&&m.shaderKeywords.Length==0);
-        var q=new SerializedObject(m).FindProperty("m_CustomRenderQueue");
-        Need(q!=null&&q.intValue==cfg.renderQueue&&m.renderQueue==(cfg.renderQueue==-1?sh.renderQueue:cfg.renderQueue));
-        foreach(var s in cfg.slots){var v=Vec(s.uv);Need(m.HasProperty(s.name)&&m.GetTexture(s.name)==(s.textureIndex<0?null:tex[s.textureIndex])&&Equal(m.GetTextureScale(s.name).x,v.x)&&Equal(m.GetTextureScale(s.name).y,v.y)&&Equal(m.GetTextureOffset(s.name).x,v.z)&&Equal(m.GetTextureOffset(s.name).y,v.w));r.slotMatches++;}
-        foreach(var f in cfg.floats){Need(m.HasProperty(f.name)&&Equal(m.GetFloat(f.name),f.value));r.floatMatches++;}
-        foreach(var c in cfg.colors){Need(m.HasProperty(c.name)&&Equal(c.isColor?(Vector4)m.GetColor(c.name):m.GetVector(c.name),Vec(c.value)));r.colorMatches++;}
-        r.materialReadbacks++;r.skippedSavedRows+=cfg.skippedSavedRows;
+        r.materialStep="loaded";Need(m!=null);
+        r.materialStep="shader_reference";Need(m.shader==sh);
+        r.materialStep="pass_count";Need(m.passCount==1);
+        r.materialStep="keywords";Need(m.shaderKeywords.Length==0);
+        r.materialStep="raw_queue";var q=new SerializedObject(m).FindProperty("m_CustomRenderQueue");Need(q!=null&&q.intValue==cfg.renderQueue);
+        r.materialStep="effective_queue";Need(m.renderQueue==(cfg.renderQueue==-1?sh.renderQueue:cfg.renderQueue));
+        foreach(var s in cfg.slots){
+            r.materialStep="texture_declared";var v=Vec(s.uv);Need(m.HasProperty(s.name));
+            r.materialStep="texture_reference";Need(m.GetTexture(s.name)==(s.textureIndex<0?null:tex[s.textureIndex]));
+            r.materialStep="texture_scale";Need(Equal(m.GetTextureScale(s.name).x,v.x)&&Equal(m.GetTextureScale(s.name).y,v.y));
+            r.materialStep="texture_offset";Need(Equal(m.GetTextureOffset(s.name).x,v.z)&&Equal(m.GetTextureOffset(s.name).y,v.w));r.slotMatches++;
+        }
+        foreach(var f in cfg.floats){r.materialStep="float_value";Need(m.HasProperty(f.name)&&Equal(m.GetFloat(f.name),f.value));r.floatMatches++;}
+        foreach(var c in cfg.colors){r.materialStep="color_value";Need(m.HasProperty(c.name)&&Equal(c.isColor?(Vector4)m.GetColor(c.name):m.GetVector(c.name),Vec(c.value)));r.colorMatches++;}
+        r.materialReadbacks++;r.skippedSavedRows+=cfg.skippedSavedRows;r.materialStep="complete";
     }
     static Vector3 V3(float[] a){Need(a!=null&&a.Length==3&&a.All(Finite));return new Vector3(a[0],a[1],a[2]);}
     static Quaternion Q4(float[] a){var v=Vec(a);return new Quaternion(v.x,v.y,v.z,v.w);}
@@ -247,7 +255,7 @@ public static class MipImportValidation {
             r.phase="texture_assets";var upload=new Report();
             foreach(var q in p.textures){var asset=Asset("texture",q.index,".asset");var t=MakeTex(q,upload);t.name="GTTexture";AssetDatabase.CreateAsset(t,asset);AssetDatabase.SaveAssets();var id=AssetId(t);r.textureAssets++;Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Texture>(asset);Need(AssetId(loaded)==id);VerifyTexture(loaded,q,r);textures[q.index]=loaded;texIds[q.index]=id;Save(r);}
             r.phase="material_assets";
-            for(int i=0;i<mats.Length;i++){var asset=Asset("material",i,".mat");var m=new Material(sh);m.name="GTMaterial";Bind(m,p.materials[i],textures,new Report());AssetDatabase.CreateAsset(m,asset);AssetDatabase.SaveAssets();var id=AssetId(m);r.materialAssets++;Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Material>(asset);Need(AssetId(loaded)==id);VerifyMaterial(loaded,p.materials[i],textures,sh,r);mats[i]=loaded;matIds[i]=id;Save(r);}
+            for(int i=0;i<mats.Length;i++){r.materialStep="bind";var asset=Asset("material",i,".mat");var m=new Material(sh);m.name="GTMaterial";Bind(m,p.materials[i],textures,new Report());r.materialStep="create_save";AssetDatabase.CreateAsset(m,asset);AssetDatabase.SaveAssets();var id=AssetId(m);r.materialAssets++;r.materialStep="reload";Reload(asset);var loaded=AssetDatabase.LoadAssetAtPath<Material>(asset);r.materialStep="asset_identity";Need(AssetId(loaded)==id);VerifyMaterial(loaded,p.materials[i],textures,sh,r);mats[i]=loaded;matIds[i]=id;Save(r);}
             var ids=meshIds.Concat(texIds).Concat(matIds).ToArray();r.assetIdentityCount=ids.Distinct().Count();Need(r.assetIdentityCount==195);
             r.phase="scene_save";foreach(var scene in p.scenes){BuildScene(scene,meshes,mats,r);Save(r);}
             r.phase="scene_reopen";foreach(var scene in p.scenes){VerifyScene(scene,meshIds,matIds,r);Save(r);}
