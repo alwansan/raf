@@ -53,6 +53,53 @@ def safe_scene_reader(target):
         need((len(data),hashlib.sha256(data).hexdigest())==pin)
         return data
     return read,pin[0]
+def classify_target(rows):
+    from tools.gt_top_original_renderer import probe as graph
+    from scripts.verify_exported_material_texture_links import BUILTIN
+    q={"row_count":len(rows),"exportable_rows":sum(r.get("exportable") is True for r in rows)}
+    if len(rows)!=1:
+        q["classification"]="absent" if not rows else "ambiguous";return q,None,None
+    r=rows[0]
+    if type(r.get("exportable")) is not bool:
+        q["classification"]="invalid_exportable_flag";return q,None,r
+    try:ptr=graph.pointer(r["export"])
+    except Exception:
+        q["classification"]="invalid_trace_pointer";return q,None,r
+    fid,guid,kind=ptr
+    q["pointer_kind"]=int(kind)
+    q["collection_class"]={"EngineAssetExportCollection":"engine_asset","RedirectExportCollection":"redirect","EmptyExportCollection":"empty","DummyShaderExportCollection":"dummy_shader","AssetExportCollection":"asset","FontAssetExportCollection":"font"}.get(str(r.get("collection_type","")).rsplit(".",1)[-1],"other")
+    if guid in BUILTIN and kind=="0" and fid>0:
+        q["classification"]="engine_redirect" if not r["exportable"] else "exportable_engine_pointer"
+    elif not r["exportable"]:
+        q["classification"]="nonexportable_nonengine"
+    else:
+        try:census.export_key(ptr);q["classification"]="exportable_physical_candidate"
+        except Exception:q["classification"]="unsupported_export_pointer"
+    return q,ptr,r
+
+def compare_pointer(p,owner,expected):
+    from tools.gt_shader_fanout import audit as fanout
+    try:
+        cls,key=fanout.pointer(p,owner)
+        if cls=="builtin":
+            actual=(fanout.integer(p["fileID"]),p["guid"].lower(),str(fanout.integer(p["type"])))
+            return "exact_engine_reference" if expected==actual else "engine_reference_mismatch"
+        if cls in ("local","native","importer") and expected is not None:
+            try:target=census.export_key(expected)
+            except Exception:return "nonphysical_trace_reference"
+            return "exact_physical_reference" if key==target else "physical_reference_mismatch"
+        return "unproved_reference"
+    except Exception:return "invalid_actual_reference"
+
+def inspect_targets(w,keys):
+    from tools.gt_top_original_renderer import probe as graph
+    matches=defaultdict(list)
+    for r in w["objects"]:
+        if r.get("class_id") in (21,48):
+            key=(r["class_id"],*graph.identity(r["source"]))
+            if key in keys:matches[key].append(r)
+    return {k:classify_target(matches[k]) for k in keys}
+
 def physical_texture_trace(w,keys):
     from tools.gt_top_original_renderer import probe as graph
     rows=defaultdict(list)
@@ -172,24 +219,52 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     rkeys={(23,owner,row["renderer"]),(33,owner,row["filter"]),(43,*mesh)}
     mkeys={(21,*k) for k in refs}|{(48,*k) for k in shaders}
     rr=cohort.selected_trace(t,rkeys,w1=False,out=out,label="renderer_mesh_trace")
-    mm=cohort.selected_trace(w,mkeys,w1=True,out=out,label="material_shader_trace")
+    target=inspect_targets(w,mkeys)
+    def traced(k):return target[k][1]
+    def admitted(k):return target[k][0]["classification"]=="exportable_physical_candidate"
+    def physical(k):return census.export_key(traced(k)) if admitted(k) else None
+    mkkeys=[(21,*k) for k in refs];skkeys=[(48,*k) for k in dict.fromkeys(shaders)]
+    out["material_trace_classifications"]=[dict(slot=i,**target[k][0]) for i,k in enumerate(mkkeys)]
+    out["shader_trace_classifications"]=[dict(shader_ordinal=i,**target[k][0]) for i,k in enumerate(skkeys)]
+    out["nonphysical_material_shader_targets"]=sum(not admitted(k) for k in mkeys)
     rk=rr[(23,owner,row["renderer"])];fk=rr[(33,owner,row["filter"])];mk=rr[(43,*mesh)]
-    materials_export=[mm[(21,*k)] for k in refs];shaders_export=[mm[(48,*k)] for k in shaders]
-    need(rk[0]==fk[0] and len(set(materials_export))==3 and len(set(shaders_export))==2)
+    materials_export=[physical(k) for k in mkkeys];shaders_export=[physical((48,*k)) for k in shaders]
+    need(rk[0]==fk[0])
+    export_targets=[k for k in materials_export+shaders_export if k is not None]
     tx=physical_texture_trace(w,{(28,*k) for k in textures})
-    ix=resources.file_index(project,{k[0] for k in [rk,fk,mk,*materials_export,*shaders_export]}|{v[1] for v in tx.values()})
-    need(all(k[0] in ix for k in [rk,fk,mk,*materials_export,*shaders_export]))
-    need(all(ix[k[0]][0].suffix==".shader" and k[1]==4800000 for k in shaders_export))
+    ix=resources.file_index(project,{k[0] for k in [rk,fk,mk,*export_targets]}|{v[1] for v in tx.values()})
+    need(all(k[0] in ix for k in (rk,fk,mk)))
+    for k,q in zip(mkkeys,out["material_trace_classifications"],strict=True):
+        v=physical(k);q["physical_target_exists"]=v is not None and v[0] in ix
+    for k,q in zip(skkeys,out["shader_trace_classifications"],strict=True):
+        v=physical(k);q["physical_shader_file_exact"]=v is not None and v[0] in ix and v[1]==4800000 and ix[v[0]][0].suffix==".shader"
+    out["phase"]="physical_renderer_join"
     reader,n=safe_scene_reader(ix[rk[0]][0]);out["selected_scene_export_bytes"]=n
     wanted=defaultdict(set)
-    for g,fid in [rk,fk,mk,*materials_export]:wanted[g].add(fid)
+    for g,fid in [rk,fk,mk,*[k for k in materials_export if k is not None and k[0] in ix]]:wanted[g].add(fid)
     docs=graph.actual_docs(project,wanted,scene_snapshot=reader)
-    need(all(k in docs and docs[k][0]==cl for k,cl in ((rk,23),(fk,33),(mk,43),*((k,21) for k in materials_export))))
+    need(all(k in docs and docs[k][0]==cl for k,cl in ((rk,23),(fk,33),(mk,43))))
     rd,fd=docs[rk][1],docs[fk][1]
-    cohort.ordered_edges(rd,rk[0],materials_export)
     need(cohort.scene_enabled(rd["m_Enabled"]) and graph.actual_key(rd["m_GameObject"],rk[0])==graph.actual_key(fd["m_GameObject"],fk[0]) and graph.actual_key(fd["m_Mesh"],fk[0])==mk)
-    need(all(graph.actual_key(docs[k][1]["m_Shader"],k[0])==sk for k,sk in zip(materials_export,shaders_export,strict=True)))
-    out.update(same_instance_trace_exact=True,source_export_renderer_filter_owner_exact=True,source_export_renderer_enabled=True,ordered_material_edges_exact=3,material_shader_edges_exact=3,distinct_shader_targets=2,source_export_mesh_edge_exact=True)
+    ps=rd["m_Materials"];need(type(ps) is list and len(ps)==3)
+    renderer_edges=[compare_pointer(p,rk[0],traced(k)) for p,k in zip(ps,mkkeys,strict=True)]
+    out.update(same_instance_trace_exact=True,source_export_renderer_filter_owner_exact=True,source_export_renderer_enabled=True,source_export_mesh_edge_exact=True,
+        renderer_material_reference_results=renderer_edges,ordered_material_edges_exact=renderer_edges.count("exact_physical_reference"),ordered_engine_material_edges_exact=renderer_edges.count("exact_engine_reference"))
+    shader_results=[]
+    for i,(k,skey,exp) in enumerate(zip(mkkeys,shaders,materials_export,strict=True)):
+        t=target[k][2];expected=traced((48,*skey));q={"slot":i,"source_shader_trace_exact":False,"material_shader_trace_pointer_exact":False,"actual_shader_reference":"material_document_unavailable"}
+        if t is not None:
+            try:
+                q["source_shader_trace_exact"]=graph.identity(t["shader_source"])==skey
+                q["material_shader_trace_pointer_exact"]=expected is not None and graph.pointer(t["shader_export"])==expected
+            except Exception:pass
+        if exp is not None and exp in docs and docs[exp][0]==21:
+            q["actual_shader_reference"]=compare_pointer(docs[exp][1]["m_Shader"],exp[0],expected)
+        shader_results.append(q)
+    out["material_shader_reference_results"]=shader_results
+    out["material_shader_edges_exact"]=sum(q["source_shader_trace_exact"] and q["material_shader_trace_pointer_exact"] and q["actual_shader_reference"]=="exact_physical_reference" for q in shader_results)
+    out["distinct_shader_targets"]=sum(q["physical_shader_file_exact"] for q in out["shader_trace_classifications"])
+    out["full_physical_identity_gate"]=out["nonphysical_material_shader_targets"]==0 and len(set(materials_export))==3 and len(set(shaders_export))==2 and all(q["physical_target_exists"] for q in out["material_trace_classifications"]) and out["ordered_material_edges_exact"]==3 and out["material_shader_edges_exact"]==3 and out["distinct_shader_targets"]==2
     out["phase"]="exported_mesh_geometry"
     p=ix[mk[0]][0];need(p.stat().st_size<=64*1024**2)
     try:
@@ -201,8 +276,14 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     out["texture_targets_traced"]=len(tx)
     out["texture_targets_physical"]=sum(v[1] in ix for v in tx.values())
     from tools.gt_distinct_rank_candidate import audit as candidate
-    out["material_rows"]=[material_measure(t,docs[k][1],candidate.typed_material(resources.document(ix[k[0]][0],k[1],21)),source[0],k[0],resolve,tx,ix) for t,k,source in zip(mats,materials_export,refs,strict=True)]
-    out.update(source_export_identity_join_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
+    out["material_rows"]=[]
+    for i,(t,k,source) in enumerate(zip(mats,materials_export,refs,strict=True)):
+        q={"slot":i,"material_document_measured":False}
+        if k is not None and k in docs and docs[k][0]==21:
+            try:q.update(material_measure(t,docs[k][1],candidate.typed_material(resources.document(ix[k[0]][0],k[1],21)),source[0],k[0],resolve,tx,ix),material_document_measured=True)
+            except Exception as e:q["measurement_failure_type"]=type(e).__name__
+        out["material_rows"].append(q)
+    out.update(source_export_identity_join_complete=out["full_physical_identity_gate"],independent_partial_measurements_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
 def main():
     p=argparse.ArgumentParser()
     for n in ("manifest","out","tool"):p.add_argument("--"+n,type=Path,required=True)
@@ -215,8 +296,8 @@ def main():
             private={}
             def hook(*args):capture(*args[:-1],o)
             direct.run(cfg,private,multi_geometry_hook=hook)
-            need(private["source_owners_rehashed"] is True and o["source_export_identity_join_complete"] is True)
-        o.update(status="OBSERVED_SOURCE_EXPORT_IDENTITY_JOIN",phase="complete",source_owners_rehashed=True)
+            need(private["source_owners_rehashed"] is True and o["independent_partial_measurements_complete"] is True)
+        o.update(status="OBSERVED_SOURCE_EXPORT_IDENTITY_JOIN" if o["source_export_identity_join_complete"] else "PARTIAL_SOURCE_EXPORT_IDENTITY_JOIN",phase="complete",source_owners_rehashed=True)
     except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="scene_export_join_contract" if str(e)=="scene_export_join_contract" else "private_failure")
     a.out.write_text(json.dumps(o,sort_keys=True)+"\n")
     print("WM01_SCENE_EXPORT_JOIN "+json.dumps(o,sort_keys=True))
@@ -232,5 +313,16 @@ class Controls(unittest.TestCase):
         self.assertEqual(s,{"a","b"});self.assertEqual(m,{"engine_builtin_owner_name":1,"not_in_manifest_owner_map":1})
     def test_path(self):
         with self.assertRaises(ValueError):basename("..")
+    def test_nonexportable_engine(self):
+        from scripts.verify_exported_material_texture_links import BUILTIN
+        g=sorted(BUILTIN)[0];r=dict(exportable=False,export=dict(file_id=48,guid=g,type=0),collection_type="RedirectExportCollection")
+        q,p,_=classify_target([r]);self.assertEqual(q["classification"],"engine_redirect")
+        self.assertEqual(compare_pointer(dict(fileID="48",guid=g,type="0"),"owner",p),"exact_engine_reference")
+        self.assertEqual(compare_pointer(dict(fileID="49",guid=g,type="0"),"owner",p),"engine_reference_mismatch")
+    def test_duplicate_trace(self):
+        self.assertEqual(classify_target([{},{}])[0]["classification"],"ambiguous")
+    def test_nonexportable_custom(self):
+        r=dict(exportable=False,export=dict(file_id=4800000,guid="1"*32,type=3))
+        self.assertEqual(classify_target([r])[0]["classification"],"nonexportable_nonengine")
     def test_history(self):history()
 if __name__=="__main__":raise SystemExit(main())
