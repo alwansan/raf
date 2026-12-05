@@ -1,0 +1,26 @@
+{
+  "status": "PASS_AUTHORED_DEFAULT_CAST_ARGUMENT_METADATA_CONTROLS",
+  "run": 47554194011,
+  "job": 145780553016,
+  "head": "b616133724c657dff2fd939911ca1a9a689ed6d8",
+  "observed_status": "completed",
+  "conclusion": "success",
+  "prior_actual_run": 47552145928,
+  "prior_authenticated_cast_argument_sites": 2,
+  "new_controls_passed": 12,
+  "existing_owner_controls_passed": 13,
+  "markers": [
+    "GT_PRIOR_AUTHENTICATED_CAST_ARGUMENT_SITES=2",
+    "GT_SCRIPT_DEFAULT_CONTEXT_SELFTEST_PASS=13",
+    "GT_SCRIPT_DEFAULT_CAST_SELFTEST_PASS=12"
+  ],
+  "source_free": true,
+  "code_blob": "97e64cc2a7854fea3d7949bd66c307e560ed039f",
+  "stage_blob": "a2cce6acaf9f002d4f7f9eef3595b4ea78cb3910",
+  "original_metadata_candidates_verified": false,
+  "semantic_binding_verified": false,
+  "exact_instruction_mapping_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
