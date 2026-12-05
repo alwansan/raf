@@ -1,4 +1,36 @@
 {
+  "latest_g2_g3_g6_sh_layout_rejection_diagnostic_checkpoint": {
+    "status": "PREPARED_PAIRED_SH_LAYOUT_FIRST_REJECTION_DIAGNOSTIC",
+    "as_of": "2026-12-06 Baghdad",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-rejection-diagnostic-prepared.json",
+    "actual_observed": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "latest_g2_g3_g6_sh_structural_layout_actual_observed_checkpoint": {
+    "status": "ACTUAL_AUTHENTICATED_PAIRED_SH_LAYOUT_ALL_STAGES_NONADMITTED",
+    "as_of": "2026-12-06 Baghdad",
+    "run": 47574478041,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-actual-47574478041.json",
+    "actual_observed": true,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "latest_g6_original_managed_light_provider_actual_checkpoint": {
+    "status": "ACTUAL_STATIC_ORIGINAL_MANAGED_LIGHT_PROVIDER_CANDIDATE_CENSUS",
+    "as_of": "2026-12-06 Baghdad",
+    "run": 47575574965,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json",
+    "actual_observed": true,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
   "latest_g6_original_managed_light_provider_checkpoint": {
     "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_PROVIDER_STATIC_CANDIDATES",
     "as_of": "2026-12-06 Baghdad",

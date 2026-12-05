@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_PAIRED_SH_LAYOUT_FIRST_REJECTION_DIAGNOSTIC",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47574478041,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-actual-47574478041.json",
+  "adapter": "tools/gt_full_b46_native_arrays/priority_sh_structural_layout_rejection_diagnostic.py",
+  "workflow": ".github/workflows/raft-gt-priority-sh-structural-layout-rejection-diagnostic.yml",
+  "planned_controls": 8,
+  "planned_stage_pairs": 8,
+  "scope": "Reuse immutable strict full layout parser and previous source-authenticated stage/audit. Independently diagnose CPU/Unity module annotation preflight and full fingerprint first failure using fixed allowlisted codes; do not attempt fingerprint after failed preflight. Reproduce exact prior 0/8 admission and all stage aggregate rows. No private exception strings, no relaxation.",
+  "actual_observed": false,
+  "original_layout_candidate_comparison_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-rejection-diagnostic-prepared.json",
+  "next": "Observe source-free controls and actual fixed per-stage reasons; admit new type/decorations only with independently justified source-free calibration, do not equate partial layout with match."
+}
