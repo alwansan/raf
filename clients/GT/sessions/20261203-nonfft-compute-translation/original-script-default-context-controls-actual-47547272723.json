@@ -1,0 +1,14 @@
+{
+  "status": "OBSERVED_DEFAULT_EXPRESSION_ARGUMENT_METADATA_AUTHORED_CONTROLS",
+  "actual_run": 47547272723,
+  "actual_job": 145758608597,
+  "actual_head": "b87e44b07844203d004dbcf6cc5ee8d43652a7bc",
+  "job_conclusion": "success",
+  "authored_controls_passed": 13,
+  "log_marker": "GT_SCRIPT_DEFAULT_CONTEXT_SELFTEST_PASS=13",
+  "original_source_acquired": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
