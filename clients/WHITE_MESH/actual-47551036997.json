@@ -1,0 +1,375 @@
+{
+  "run_id": 47551036997,
+  "run_attempt": 1,
+  "job_id": 145770590619,
+  "head_sha": "d74379318db2ca7f2a7ccebad608b455de60f1c7",
+  "conclusion": "success",
+  "authored_controls": 22,
+  "observation": {
+    "XAPK": false,
+    "authenticated_sample_providers": 1,
+    "first_cohort_excluded_materials": 4,
+    "first_cohort_excluded_meshes": 4,
+    "first_cohort_selection_reproduced": true,
+    "full_mip_runtime_parity": false,
+    "game_runtime": false,
+    "new_export_child_exit": 0,
+    "new_same_instance_trace_exact": true,
+    "new_sample_input_rehashed": true,
+    "new_sample_input_verified": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production_modified": false,
+    "remaining_descriptor_pairs": 124,
+    "sample_observations": [
+      {
+        "graph_exact": true,
+        "hierarchy_local_vectors_exact": 20,
+        "hierarchy_local_vectors_expected": 21,
+        "hierarchy_world_within_tolerance": true,
+        "local_transform_discriminator": {
+          "active_hierarchy_exact": true,
+          "aligned_comparison_complete": true,
+          "ancestor_source_id_trace_verified": false,
+          "depth_exact": true,
+          "export_depth": 7,
+          "field_vectors": {
+            "m_LocalPosition": {
+              "bit_exact": 7
+            },
+            "m_LocalRotation": {
+              "bit_exact": 6,
+              "signed_zero_only": 1
+            },
+            "m_LocalScale": {
+              "bit_exact": 7
+            }
+          },
+          "layer_exact": true,
+          "local_matrices_within_existing_tolerance": 7,
+          "local_vectors_bit_exact": 20,
+          "local_vectors_expected": 21,
+          "prefixes_within_existing_tolerance": 7,
+          "rotation_equivalence_classes": {
+            "bit_exact": 6,
+            "signed_zero_only": 1
+          },
+          "scalar_bit_difference_classes": {
+            "m_LocalPosition": {
+              "bit_exact": 21
+            },
+            "m_LocalRotation": {
+              "bit_exact": 25,
+              "signed_zero_only": 3
+            },
+            "m_LocalScale": {
+              "bit_exact": 21
+            }
+          },
+          "source_depth": 7,
+          "transform_repair_verified": false,
+          "world_within_existing_tolerance": true
+        },
+        "material_exact": true,
+        "material_slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 3,
+          "null_exact": 6,
+          "uv_exact": 9
+        },
+        "mesh_exact": true,
+        "mesh_geometry_fields": 10,
+        "mesh_geometry_matched_fields": 10,
+        "texture_top_exact": true
+      },
+      {
+        "graph_exact": true,
+        "hierarchy_local_vectors_exact": 23,
+        "hierarchy_local_vectors_expected": 27,
+        "hierarchy_world_within_tolerance": true,
+        "local_transform_discriminator": {
+          "active_hierarchy_exact": true,
+          "aligned_comparison_complete": true,
+          "ancestor_source_id_trace_verified": false,
+          "depth_exact": true,
+          "export_depth": 9,
+          "field_vectors": {
+            "m_LocalPosition": {
+              "bit_exact": 9
+            },
+            "m_LocalRotation": {
+              "bit_exact": 5,
+              "signed_zero_only": 4
+            },
+            "m_LocalScale": {
+              "bit_exact": 9
+            }
+          },
+          "layer_exact": true,
+          "local_matrices_within_existing_tolerance": 9,
+          "local_vectors_bit_exact": 23,
+          "local_vectors_expected": 27,
+          "prefixes_within_existing_tolerance": 9,
+          "rotation_equivalence_classes": {
+            "bit_exact": 5,
+            "signed_zero_only": 4
+          },
+          "scalar_bit_difference_classes": {
+            "m_LocalPosition": {
+              "bit_exact": 27
+            },
+            "m_LocalRotation": {
+              "bit_exact": 25,
+              "signed_zero_only": 11
+            },
+            "m_LocalScale": {
+              "bit_exact": 27
+            }
+          },
+          "source_depth": 9,
+          "transform_repair_verified": false,
+          "world_within_existing_tolerance": true
+        },
+        "material_exact": true,
+        "material_slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 3,
+          "null_exact": 6,
+          "uv_exact": 9
+        },
+        "mesh_exact": true,
+        "mesh_geometry_fields": 10,
+        "mesh_geometry_matched_fields": 10,
+        "texture_top_exact": true
+      },
+      {
+        "graph_exact": true,
+        "hierarchy_local_vectors_exact": 23,
+        "hierarchy_local_vectors_expected": 27,
+        "hierarchy_world_within_tolerance": true,
+        "local_transform_discriminator": {
+          "active_hierarchy_exact": true,
+          "aligned_comparison_complete": true,
+          "ancestor_source_id_trace_verified": false,
+          "depth_exact": true,
+          "export_depth": 9,
+          "field_vectors": {
+            "m_LocalPosition": {
+              "bit_exact": 9
+            },
+            "m_LocalRotation": {
+              "bit_exact": 5,
+              "signed_zero_only": 4
+            },
+            "m_LocalScale": {
+              "bit_exact": 9
+            }
+          },
+          "layer_exact": true,
+          "local_matrices_within_existing_tolerance": 9,
+          "local_vectors_bit_exact": 23,
+          "local_vectors_expected": 27,
+          "prefixes_within_existing_tolerance": 9,
+          "rotation_equivalence_classes": {
+            "bit_exact": 5,
+            "signed_zero_only": 4
+          },
+          "scalar_bit_difference_classes": {
+            "m_LocalPosition": {
+              "bit_exact": 27
+            },
+            "m_LocalRotation": {
+              "bit_exact": 25,
+              "signed_zero_only": 11
+            },
+            "m_LocalScale": {
+              "bit_exact": 27
+            }
+          },
+          "source_depth": 9,
+          "transform_repair_verified": false,
+          "world_within_existing_tolerance": true
+        },
+        "material_exact": true,
+        "material_slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 3,
+          "null_exact": 6,
+          "uv_exact": 9
+        },
+        "mesh_exact": true,
+        "mesh_geometry_fields": 10,
+        "mesh_geometry_matched_fields": 10,
+        "texture_top_exact": true
+      },
+      {
+        "graph_exact": true,
+        "hierarchy_local_vectors_exact": 23,
+        "hierarchy_local_vectors_expected": 27,
+        "hierarchy_world_within_tolerance": true,
+        "local_transform_discriminator": {
+          "active_hierarchy_exact": true,
+          "aligned_comparison_complete": true,
+          "ancestor_source_id_trace_verified": false,
+          "depth_exact": true,
+          "export_depth": 9,
+          "field_vectors": {
+            "m_LocalPosition": {
+              "bit_exact": 9
+            },
+            "m_LocalRotation": {
+              "bit_exact": 5,
+              "signed_zero_only": 4
+            },
+            "m_LocalScale": {
+              "bit_exact": 9
+            }
+          },
+          "layer_exact": true,
+          "local_matrices_within_existing_tolerance": 9,
+          "local_vectors_bit_exact": 23,
+          "local_vectors_expected": 27,
+          "prefixes_within_existing_tolerance": 9,
+          "rotation_equivalence_classes": {
+            "bit_exact": 5,
+            "signed_zero_only": 4
+          },
+          "scalar_bit_difference_classes": {
+            "m_LocalPosition": {
+              "bit_exact": 27
+            },
+            "m_LocalRotation": {
+              "bit_exact": 25,
+              "signed_zero_only": 11
+            },
+            "m_LocalScale": {
+              "bit_exact": 27
+            }
+          },
+          "source_depth": 9,
+          "transform_repair_verified": false,
+          "world_within_existing_tolerance": true
+        },
+        "material_exact": true,
+        "material_slot_counts": {
+          "extra_slots": 0,
+          "missing_slots": 0,
+          "nonnull_pointer_uv_physical_exact": 3,
+          "null_exact": 6,
+          "uv_exact": 9
+        },
+        "mesh_exact": true,
+        "mesh_geometry_fields": 10,
+        "mesh_geometry_matched_fields": 10,
+        "texture_top_exact": true
+      }
+    ],
+    "sample_payload_and_graph_exact": 4,
+    "sample_renderer_mesh_trace_counts": {
+      "alias_rejected": 0,
+      "unique_physical": 12
+    },
+    "sample_texture_pixel_coordinates": 9633792,
+    "sample_texture_targets_physical": 12,
+    "sample_texture_targets_traced": 12,
+    "sample_texture_top_exact": 12,
+    "sample_texture_top_semantics": {
+      "RAW_MATCH": 8,
+      "SOURCE_DECLARED_UNPACK_MATCH": 4
+    },
+    "second_material_overlap_with_first": 0,
+    "second_mesh_overlap_with_first": 0,
+    "second_texture_overlap_with_first": 0,
+    "selected_new_graphs": 4,
+    "selected_new_materials": 4,
+    "selected_new_meshes": 4,
+    "selected_new_textures": 12,
+    "selected_provider_bytes": 217498752,
+    "selected_provider_count": 1,
+    "selected_serialized_bytes": 412553008,
+    "selected_serialized_owners": 15,
+    "selected_source_texture_bytes": 10704480,
+    "selected_source_texture_mips": 126,
+    "source_descriptor_pairs_admitted": 128,
+    "source_descriptor_pairs_examined": 128,
+    "source_descriptor_rejections": {},
+    "source_material_objects_scanned": 1556,
+    "source_material_scan_unproved": {},
+    "source_materials_by_shader": [
+      5,
+      674
+    ],
+    "source_new_single_slot_pairs_in_anchor_scene": 571,
+    "source_owners_rehashed": true,
+    "source_resource_owner_counts_by_shader": [
+      {},
+      {
+        "active_slots": 706,
+        "class_MeshRenderer": 953,
+        "class_ParticleSystemRenderer": 18,
+        "class_SkinnedMeshRenderer": 86,
+        "class_TrailRenderer": 3,
+        "matching_renderers": 1060,
+        "matching_slots": 1092,
+        "state_active": 682,
+        "state_hierarchy_inactive": 378
+      }
+    ],
+    "source_sample_hierarchy_admitted": 4,
+    "source_sample_hierarchy_depths": {
+      "7": 1,
+      "9": 3
+    },
+    "source_sample_hierarchy_failure_types": {},
+    "source_scene_counts_by_shader": [
+      {
+        "active_slots": 1772,
+        "admitted_active_mesh_slots": 1772,
+        "class_MeshRenderer": 1772,
+        "distinct_active_materials": 5,
+        "distinct_active_scene_owners": 23,
+        "distinct_admitted_material_mesh_pairs": 18,
+        "matching_renderers": 1772,
+        "matching_slots": 1772,
+        "state_active": 1772
+      },
+      {
+        "active_mesh_graph_unproved": 54,
+        "active_slots": 40729,
+        "admitted_active_mesh_slots": 40537,
+        "class_LineRenderer": 1,
+        "class_MeshRenderer": 60841,
+        "class_ParticleSystemRenderer": 150,
+        "class_SkinnedMeshRenderer": 18,
+        "distinct_active_materials": 540,
+        "distinct_active_scene_owners": 33,
+        "distinct_admitted_material_mesh_pairs": 2516,
+        "matching_renderers": 61010,
+        "matching_slots": 66095,
+        "state_active": 39154,
+        "state_hierarchy_inactive": 2075,
+        "state_renderer_disabled": 19781
+      }
+    ],
+    "source_scope_resource_owners_scanned": 42,
+    "source_scope_scan_unproved": {},
+    "source_scope_scene_owners_scanned": 40,
+    "status": "OBSERVED_DISJOINT_SECOND_COHORT_GRAPH_AND_PAYLOAD",
+    "transform_discriminator_complete_cases": 4,
+    "unavailable_external_owner_classes": {
+      "engine_builtin_owner_name": 2
+    },
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15945752970,
+    "size_in_bytes": 1701,
+    "digest": "sha256:daa4406fb6b08edbd13c19ad739305cf920f58e09ee599c6f999a66167b55f7c",
+    "zip_independently_opened": false
+  },
+  "cleanup": "success",
+  "source": "verified aggregate job logs and artifact metadata"
+}
