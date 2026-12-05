@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_TEXTURE_CLOSURE_AND_NORMAL_FLAG_ISOLATION_AUDIT",
+  "gt": {
+    "run": 47463943971,
+    "job": 145495954102,
+    "head": "0655164ebd19669444a308d4b1af4ef9a1d304ad",
+    "artifact": {
+      "id": 15908658317,
+      "bytes": 2283,
+      "digest": "sha256:c24def617272eaba61bb6633598c415dc95ff801f20f01a00bcfa44a4c1926c2",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 110,
+    "texture_counts": {
+      "array_importer_grid_drift": 1,
+      "array_top_layers_compared": 2,
+      "array_top_layers_exact": 2,
+      "array_top_layers_orientation_only_exact": 0,
+      "array_top_layers_reverse_order_exact": 0,
+      "array_top_mip_exact": 1,
+      "png_targets": 49,
+      "png_top_mip_only_targets": 49,
+      "source_mip_layer_extents": 566,
+      "source_payload_bytes": 128102208,
+      "texture2d_alpha_mismatch_pixels": 38003769,
+      "texture2d_importer_identity": 48,
+      "texture2d_pixel_coordinates": 107741184,
+      "texture2d_rgb_mismatch_pixels": 38010880,
+      "texture2d_top_mip_drift": 16,
+      "texture2d_top_mip_exact": 32
+    },
+    "rgba_mismatch_coordinate_bounds": [
+      38010880,
+      76014649
+    ],
+    "rgb_alpha_overlap_coordinate_bounds": [
+      0,
+      38003769
+    ],
+    "scope": "All49 exports PNG, 32/48 Texture2D top-mip RGBA exact,16 drift; array two top layers exact but grid mismatch. RGB and alpha mismatch populations may overlap; no alpha-loss or DXT5nm transformation causality asserted, exact per-target format/orientation/size diagnostics required. Source raw extents authenticated, no native full-chain proof, imported sampler/GPU proof or full original texture serialization."
+  },
+  "wm": {
+    "run": 47463771779,
+    "job": 145495390169,
+    "head": "eb2c1ea1eada0e1f731f2aa3d62c13ee9f386388",
+    "artifact": {
+      "id": 15908782110,
+      "bytes": 2319,
+      "digest": "sha256:8a662c84b34758e3877b774761e6dac64d30b8f62229328bbd9e87c427b0a4ee",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 11,
+    "observation": {
+      "XAPK": false,
+      "bundle_bytes": 1316465,
+      "container_entries": 4,
+      "container_exact_address_matches": 4,
+      "container_expected_addresses": 4,
+      "container_external_or_null": 0,
+      "container_local_classes": {
+        "Mesh": 4
+      },
+      "editor_rows_exact": 4,
+      "full_original_mesh_serialization_exact": false,
+      "game_runtime": false,
+      "isolated_geometry_and_readability_exact": false,
+      "isolated_repeat_observation_exact": true,
+      "isolation_measurement_complete": true,
+      "joint_controls_exact": true,
+      "original_geometry_and_readability_exact": false,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "original_vertex_fetch_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "rows": [
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [],
+            "exact": true,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": true,
+          "flag_requested": false,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "ordinal": 0,
+          "raw_channel_rows_exact": false,
+          "readability_exact": true,
+          "readable_requested": true,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        },
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [],
+            "exact": true,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": true,
+          "flag_requested": true,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "ordinal": 1,
+          "raw_channel_rows_exact": true,
+          "readability_exact": true,
+          "readable_requested": true,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        },
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [],
+            "exact": true,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": true,
+          "flag_requested": false,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "ordinal": 2,
+          "raw_channel_rows_exact": false,
+          "readability_exact": true,
+          "readable_requested": false,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        },
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [
+              {
+                "attribute": 1,
+                "category": "high_nibble_removed",
+                "field": "dimension"
+              }
+            ],
+            "exact": false,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": false,
+          "flag_requested": true,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "ordinal": 3,
+          "raw_channel_rows_exact": false,
+          "readability_exact": true,
+          "readable_requested": false,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        }
+      ],
+      "solo_rows": [
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [
+              {
+                "attribute": 1,
+                "category": "high_nibble_removed",
+                "field": "dimension"
+              }
+            ],
+            "exact": false,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": false,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "order": "solo-first",
+          "raw_channel_rows_exact": false,
+          "readability_exact": true,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        },
+        {
+          "bounds_exact": true,
+          "channel_delta": {
+            "actual_rows": 14,
+            "differences": [
+              {
+                "attribute": 1,
+                "category": "high_nibble_removed",
+                "field": "dimension"
+              }
+            ],
+            "exact": false,
+            "expected_rows": 14
+          },
+          "channel_variant_exact": false,
+          "index_bytes_exact": true,
+          "index_format_exact": true,
+          "normalized_geometry_exact": true,
+          "normalized_layout_exact": true,
+          "order": "solo-last",
+          "raw_channel_rows_exact": false,
+          "readability_exact": true,
+          "submesh_ranges_exact": true,
+          "vertex_bytes_exact": true,
+          "vertex_count_exact": true
+        }
+      ],
+      "staged_copies_unchanged": true,
+      "status": "OBSERVED_GEOMETRY_METADATA_DRIFT"
+    },
+    "scope": "Same NORMAL dimension high-nibble removal in joint flagged unreadable and both isolated flagged unreadable builds, 14 rows each and no other channel deltas; all six exact normalized geometry, vertex/index hashes, bounds, requested readability. Isolation rules out joint bundle as necessary condition, not exact Unity internals or GPU consequence. No full original serialization admission. New material and texture staging authored controls 47464780825 in progress at check, not actual payload evidence."
+  },
+  "independent_models": {
+    "mismatch_set_pairs": 4096,
+    "matched": 4096,
+    "dimension_pairs": 4096,
+    "dimension_matches": 4096,
+    "scope": "Synthetic set-count bounds and nibble classification, not original source bytes or pixels."
+  },
+  "prior_evidence_blob": "2ecb1be8a997f857253850b1a329cbaa8ca42d55",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_status": true,
+    "gt_prior_geometry": true,
+    "gt_prior_material": true,
+    "gt_graph": true,
+    "gt_source": true,
+    "gt_png": true,
+    "gt_2d": true,
+    "gt_pixels": true,
+    "gt_array": true,
+    "gt_no_native_full": true,
+    "gt_scope": true,
+    "wm_stage": true,
+    "wm_stage_counts": true,
+    "wm_container": true,
+    "wm_joint_controls": true,
+    "wm_geometry": true,
+    "wm_delta": true,
+    "wm_solo": true,
+    "wm_rejection": true,
+    "wm_scope": true,
+    "intersection_model": true,
+    "dimension_model": true
+  },
+  "checks_total": 26,
+  "checks_passed": 26,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "original_mesh_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
