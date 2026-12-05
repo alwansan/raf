@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",
+  "prior_actual_run": 47512191867,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json",
+  "prior_actual_collision_routes": 22,
+  "scope": {
+    "shaders": 1,
+    "preserved_passes": 4,
+    "observed_passes": 1,
+    "paired_routes": 8,
+    "projected_candidates": 8,
+    "renderer_slots": 5883,
+    "diagnostic_arms": 2
+  },
+  "planned_controls": 5,
+  "method": "Authenticate original source and exact priority shader; regenerate pinned combined stage bodies for both private wrappers. Preserve all four pass layouts and original render state; change only diagnostic shader name and pass 0 selection. Test all 16 source-observed five-bit masks via multi_compile_fwdbase/multi_compile_instancing vs explicit ordinal controls. Require actual preprocessed exact marker in BOTH stage requests, actual Android Vulkan combined compiler modules, independent interface validation. Compare whole compiler container bytes separately, never infer program equivalence. Unmapped public masks #error, no fallback, report failed requests and import errors. Three other passes preserve explicit selectors without claiming runtime selection. Source packet and original source unchanged; no game asset publication, no native material draw yet.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

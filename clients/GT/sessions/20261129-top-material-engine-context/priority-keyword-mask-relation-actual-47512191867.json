@@ -1,0 +1,420 @@
+{
+  "status": "OBSERVED_PRIORITY_ORIGINAL_KEYWORD_MASK_RELATION",
+  "actual_run": 47512191867,
+  "actual_job": 145649800373,
+  "actual_head": "bbba9ae2164e85287218a5fea979c1b831a86437",
+  "artifact_id": 15930010982,
+  "job_conclusion": "success",
+  "host_controls_passed": 178,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "aggregate_mask_counts": {
+      "collision_masks": 7,
+      "distinct_five_bit_masks": 26,
+      "mixed_exact_projected_masks": 0,
+      "paired_routes_with_canary_mask": 23,
+      "paired_routes_without_canary_mask": 10,
+      "projected_routes_with_canary_mask": 2,
+      "projected_routes_without_canary_mask": 6,
+      "routes_in_collision_masks": 22,
+      "singleton_masks": 19
+    },
+    "canary_mask_overlap_is_not_original_compiler_route": true,
+    "device": false,
+    "five_bit_order": [
+      "DIRECTIONAL",
+      "LIGHTPROBE_SH",
+      "SHADOWS_SCREEN",
+      "VERTEXLIGHT_ON",
+      "INSTANCING_ON"
+    ],
+    "full_vertex_relation_factors": {
+      "correlated_dimension_unproved_pragma": 1,
+      "exclusive_required_dimension": 1,
+      "factor_dimensions": 10,
+      "fixed_keywords": 2,
+      "independent_binary_dimension": 8,
+      "lossless_factorized_passes": 4,
+      "passes_with_correlated_dimension": 1,
+      "routes": 41
+    },
+    "material_pass_relation_states": {
+      "exact_paired__multiple_paired_only": 3,
+      "no_exact__multiple_mixed": 3,
+      "no_exact__multiple_paired_only": 6
+    },
+    "original_compiler_route_verified": false,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "paired_relation_factors": {
+      "correlated_dimension_unproved_pragma": 1,
+      "exclusive_required_dimension": 1,
+      "factor_dimensions": 9,
+      "fixed_keywords": 2,
+      "independent_binary_dimension": 7,
+      "lossless_factorized_passes": 4,
+      "passes_with_correlated_dimension": 1,
+      "routes": 33
+    },
+    "pass_reports": [
+      {
+        "five_bit_keyword_count": 5,
+        "full_vertex_relation_factors": {
+          "factor_dimensions": 4,
+          "fixed_keywords": 1,
+          "independent_binary_dimension": 4,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 16
+        },
+        "mask_counts": {
+          "distinct_five_bit_masks": 16,
+          "mixed_exact_projected_masks": 0,
+          "paired_routes_with_canary_mask": 7,
+          "paired_routes_without_canary_mask": 1,
+          "projected_routes_with_canary_mask": 2,
+          "projected_routes_without_canary_mask": 6,
+          "routes_in_collision_masks": 0,
+          "singleton_masks": 16
+        },
+        "other_public_engine_keyword_count": 0,
+        "paired_relation_factors": {
+          "factor_dimensions": 3,
+          "fixed_keywords": 1,
+          "independent_binary_dimension": 3,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 8
+        },
+        "paired_routes": 8,
+        "pass_ordinal": 0,
+        "private_or_unclassified_keyword_count": 0,
+        "projected_candidates": 8,
+        "public_mask_groups": [
+          {
+            "mask": 1,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 3,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 5,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 7,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 9,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 11,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 13,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 15,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 17,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 19,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 21,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 23,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 25,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 27,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 29,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 31,
+            "paired": 0,
+            "projected_candidate": 1,
+            "synthetic_canary_mask_observed": false
+          }
+        ]
+      },
+      {
+        "five_bit_keyword_count": 2,
+        "full_vertex_relation_factors": {
+          "correlated_dimension_unproved_pragma": 1,
+          "factor_dimensions": 1,
+          "fixed_keywords": 0,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 1,
+          "routes": 13
+        },
+        "mask_counts": {
+          "collision_masks": 1,
+          "distinct_five_bit_masks": 4,
+          "mixed_exact_projected_masks": 0,
+          "paired_routes_with_canary_mask": 12,
+          "paired_routes_without_canary_mask": 1,
+          "projected_routes_with_canary_mask": 0,
+          "projected_routes_without_canary_mask": 0,
+          "routes_in_collision_masks": 10,
+          "singleton_masks": 3
+        },
+        "other_public_engine_keyword_count": 0,
+        "paired_relation_factors": {
+          "correlated_dimension_unproved_pragma": 1,
+          "factor_dimensions": 1,
+          "fixed_keywords": 0,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 1,
+          "routes": 13
+        },
+        "paired_routes": 13,
+        "pass_ordinal": 1,
+        "private_or_unclassified_keyword_count": 7,
+        "projected_candidates": 0,
+        "public_mask_groups": [
+          {
+            "mask": 0,
+            "paired": 10,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 1,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 4,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 5,
+            "paired": 1,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          }
+        ]
+      },
+      {
+        "five_bit_keyword_count": 2,
+        "full_vertex_relation_factors": {
+          "factor_dimensions": 3,
+          "fixed_keywords": 0,
+          "independent_binary_dimension": 3,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 8
+        },
+        "mask_counts": {
+          "collision_masks": 4,
+          "distinct_five_bit_masks": 4,
+          "mixed_exact_projected_masks": 0,
+          "paired_routes_with_canary_mask": 2,
+          "paired_routes_without_canary_mask": 6,
+          "projected_routes_with_canary_mask": 0,
+          "projected_routes_without_canary_mask": 0,
+          "routes_in_collision_masks": 8
+        },
+        "other_public_engine_keyword_count": 0,
+        "paired_relation_factors": {
+          "factor_dimensions": 3,
+          "fixed_keywords": 0,
+          "independent_binary_dimension": 3,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 8
+        },
+        "paired_routes": 8,
+        "pass_ordinal": 2,
+        "private_or_unclassified_keyword_count": 1,
+        "projected_candidates": 0,
+        "public_mask_groups": [
+          {
+            "mask": 0,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 2,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 16,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          },
+          {
+            "mask": 18,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          }
+        ]
+      },
+      {
+        "five_bit_keyword_count": 1,
+        "full_vertex_relation_factors": {
+          "exclusive_required_dimension": 1,
+          "factor_dimensions": 2,
+          "fixed_keywords": 1,
+          "independent_binary_dimension": 1,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 4
+        },
+        "mask_counts": {
+          "collision_masks": 2,
+          "distinct_five_bit_masks": 2,
+          "mixed_exact_projected_masks": 0,
+          "paired_routes_with_canary_mask": 2,
+          "paired_routes_without_canary_mask": 2,
+          "projected_routes_with_canary_mask": 0,
+          "projected_routes_without_canary_mask": 0,
+          "routes_in_collision_masks": 4
+        },
+        "other_public_engine_keyword_count": 0,
+        "paired_relation_factors": {
+          "exclusive_required_dimension": 1,
+          "factor_dimensions": 2,
+          "fixed_keywords": 1,
+          "independent_binary_dimension": 1,
+          "lossless_factorized_passes": 1,
+          "passes_with_correlated_dimension": 0,
+          "routes": 4
+        },
+        "paired_routes": 4,
+        "pass_ordinal": 3,
+        "private_or_unclassified_keyword_count": 3,
+        "projected_candidates": 0,
+        "public_mask_groups": [
+          {
+            "mask": 0,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": true
+          },
+          {
+            "mask": 16,
+            "paired": 2,
+            "projected_candidate": 0,
+            "synthetic_canary_mask_observed": false
+          }
+        ]
+      }
+    ],
+    "phase": "complete",
+    "production": false,
+    "projection_is_candidate_only": true,
+    "saved_keyword_counts": {
+      "compatible_canary_masks": 42,
+      "compatible_distinct_masks": 78,
+      "compatible_paired_candidates": 99,
+      "compatible_projected_candidates": 24,
+      "invalid": 5,
+      "material_passes_with_multiple_masks": 12,
+      "material_passes_with_one_mask": 0,
+      "material_passes_without_mask": 0,
+      "valid": 0,
+      "valid_five_bit": 0,
+      "valid_other_public": 0,
+      "valid_private_or_unclassified": 0
+    },
+    "source_export_saved_keyword_states": {
+      "exact": 3
+    },
+    "source_scope": {
+      "materials": 3,
+      "paired_routes": 33,
+      "passes": 4,
+      "projected_candidates": 8,
+      "renderer_slots": 5883,
+      "shaders": 1
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_PRIORITY_ORIGINAL_KEYWORD_MASK_RELATION",
+    "synthetic_canary_masks": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      17,
+      19,
+      21
+    ],
+    "unity": false,
+    "weighted_material_pass_relation_states": {
+      "exact_paired__multiple_paired_only": 5883,
+      "no_exact__multiple_mixed": 5883,
+      "no_exact__multiple_paired_only": 11766
+    }
+  },
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
