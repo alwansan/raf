@@ -157,7 +157,7 @@ def verify(a,out):
     out["phase"]="same_export_material_closure"
     q=material_closure.audit(dest,plan,w1,b02,p/"export-project"/"ExportedProject",e.resolve_pointer)
     out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_MATERIAL_CLOSURE")
-    # Prior result was exact numeric and TexEnv data, with only saved keyword drift.
+    # Prior result was exact numeric and TexEnv data; old keyword test did not distinguish inactive metadata.
     c=q["material_closure_counts"]
     need(c.get("typed_material_documents")==c.get("materials_all_numeric_exact")==c.get("materials_all_texenv_exact")==16 and c.get("source_texenv_rows")==96 and c.get("texture_targets_linked_exact")==49 and c.get("texture_targets_with_export_file_meta")==49,"keyword_repair_prior_closure")
     out["phase"]="private_empty_keyword_repair";out["unmodified_export_material_closure"]=q
@@ -183,7 +183,7 @@ GRAPH_REJECTIONS=frozenset((
     "actual_typed_yaml_root","prior_native_graph_drift",
     "material_closure_scope","material_closure_instance","material_source_type",
     "texture_source_type","material_source_population","material_texture_trace_identity",
-    "keyword_repair_schema","keyword_repair_material_root","keyword_repair_lexical_scope",
+    "keyword_repair_schema","keyword_repair_inactive_schema","keyword_repair_material_root","keyword_repair_lexical_scope",
     "keyword_repair_readback","keyword_repair_nonkeyword_drift","keyword_repair_yaml",
     "keyword_repair_yaml_header","keyword_repair_material_class","keyword_repair_scope",
     "keyword_repair_source","keyword_repair_file","keyword_repair_file_drift",

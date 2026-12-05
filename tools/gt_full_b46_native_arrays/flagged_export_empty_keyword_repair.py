@@ -1,4 +1,4 @@
-"""Restore the independently proved empty saved keyword set in private export only.
+"""Restore independently proved valid and invalid saved keyword sets in private export only.
 All other serialized bytes and semantic fields are preserved. No IDs or values published.
 """
 import re,unittest
@@ -24,32 +24,55 @@ def fields(tree):
         counts[k]=len(words)
     return present,counts
 
-def patch_body(body,parse):
+def keyword_state(tree):
+    present,counts=fields(tree)
+    from tools.gt_full_b46_native_arrays.original_array_draw_input_census import material_keywords
+    mode,valid,invalid=material_keywords(tree)
+    need(mode in ("serialized_valid","serialized_legacy") and valid is not None,"keyword_repair_schema")
+    return present,counts,valid,invalid
+
+def desired_fields(present,valid,invalid):
+    # Legacy-only YAML cannot prove an inactive keyword partition.
+    if "m_ValidKeywords" not in present:
+        need("m_ShaderKeywords" in present and not invalid,"keyword_repair_inactive_schema")
+    if invalid:need("m_InvalidKeywords" in present,"keyword_repair_inactive_schema")
+    desired={}
+    if "m_ValidKeywords" in present:desired["m_ValidKeywords"]=sorted(valid)
+    if "m_InvalidKeywords" in present:desired["m_InvalidKeywords"]=sorted(invalid)
+    if "m_ShaderKeywords" in present:
+        # Do not invent a mixed legacy serialization when a patch is needed.
+        need(len(present)==1,"keyword_repair_schema")
+        desired["m_ShaderKeywords"]=" ".join(sorted(valid))
+    return desired
+
+def patch_body(body,parse,valid=frozenset(),invalid=frozenset()):
     before=parse(body)
     need(set(before)=={"Material"} and type(before["Material"]) is dict,"keyword_repair_material_root")
-    mat=before["Material"];present,counts=fields(mat)
-    if not sum(counts.values()):return body,counts
-    # A mixed legacy/modern representation has no proved single encoding.
-    need("m_ShaderKeywords" not in present or len(present)==1,"keyword_repair_schema")
+    mat=before["Material"];present,counts,old_valid,old_invalid=keyword_state(mat)
+    # Even when an already-exact mixed representation exists, preserve its bytes.
+    if (old_valid,old_invalid)==(valid,invalid):return body,counts
+    desired=desired_fields(present,valid,invalid)
     changed=body
-    for field,n in counts.items():
-        if not n:continue
+    for field,value in desired.items():
+        if present[field]==value:continue
         # Exact top-level field plus only contiguous list-item lines.
         pattern=r"(?m)^  "+field+r":[^\r\n]*(?:\r?\n|$)(?:(?: {2}| {4})-[^\r\n]*(?:\r?\n|$))*"
         hits=list(re.finditer(pattern,changed))
         need(len(hits)==1,"keyword_repair_lexical_scope")
         hit=hits[0];old=hit.group()
         ending="\r\n" if old.endswith("\r\n") else "\n" if old.endswith("\n") else ""
-        value='""' if field=="m_ShaderKeywords" else "[]"
-        changed=changed[:hit.start()]+"  "+field+": "+value+ending+changed[hit.end():]
+        # Identifiers were validated by keyword_state. Quote every scalar to
+        # prevent YAML boolean/numeric interpretation; never emit source values to logs.
+        literal='"'+value+'"' if field=="m_ShaderKeywords" else "["+", ".join('"'+x+'"' for x in value)+"]"
+        changed=changed[:hit.start()]+"  "+field+": "+literal+ending+changed[hit.end():]
     after=parse(changed)
     need(set(after)=={"Material"} and type(after["Material"]) is dict,"keyword_repair_material_root")
-    new=after["Material"];new_fields,new_counts=fields(new)
-    need(set(new_fields)==set(present) and not sum(new_counts.values()),"keyword_repair_readback")
+    new=after["Material"];new_fields,_,new_valid,new_invalid=keyword_state(new)
+    need(set(new_fields)==set(present) and (new_valid,new_invalid)==(valid,invalid),"keyword_repair_readback")
     need({k:v for k,v in mat.items() if k not in FIELDS}=={k:v for k,v in new.items() if k not in FIELDS},"keyword_repair_nonkeyword_drift")
     return changed,counts
 
-def patch_document(raw,fid,parse):
+def patch_document(raw,fid,parse,valid=frozenset(),invalid=frozenset()):
     text=raw.decode("utf-8")
     need(text.lstrip("\ufeff").startswith("%YAML"),"keyword_repair_yaml")
     heads=list(re.finditer(r"(?m)^---[^\n]*$",text));seen=set();target=[]
@@ -63,7 +86,7 @@ def patch_document(raw,fid,parse):
             target.append((h.end(),heads[i+1].start() if i+1<len(heads) else len(text)))
     need(len(target)==1,"keyword_repair_material_class")
     start,end=target[0];body=text[start:end]
-    changed,counts=patch_body(body,parse)
+    changed,counts=patch_body(body,parse,valid,invalid)
     return (text[:start]+changed+text[end:]).encode("utf-8"),counts
 
 def repair(root,plan,w1,project):
@@ -71,7 +94,6 @@ def repair(root,plan,w1,project):
     from tools.gt_top_resource_closure import probe
     from tools.gt_shader_fanout import audit
     from scripts.gt_particle108_local_texture_document import strict_mapping
-    from tools.gt_top_original_renderer.probe import keywords
     mats={tuple(row["material"]) for row in plan["rows"]}
     need(len(mats)==16,"keyword_repair_scope")
     trace,bad,_=gate.trace_index(w1,{21},{(21,*k) for k in mats})
@@ -85,16 +107,18 @@ def repair(root,plan,w1,project):
         obj=cached[owner].objects.get(pid)
         need(obj is not None and obj.type.name=="Material","keyword_repair_source")
         src=obj.read_typetree(check_read=False)
-        _,original=fields(src)
-        need(not sum(original.values()) and keywords(src)==frozenset(),"keyword_repair_source")
+        _,_,valid,invalid=keyword_state(src)
+        need(not valid,"keyword_repair_source")
+        counts["source_empty_valid_keyword_materials"]+=1
+        counts["source_invalid_keyword_occurrences"]+=len(invalid)
+        counts["source_materials_with_invalid_keywords"]+=int(bool(invalid))
         guid,fid=trace[(21,*key)];path=paths[guid][0]
         need(path.suffix in (".mat",".asset") and not path.is_symlink(),"keyword_repair_file")
         if path not in files:
             raw=audit.snapshot(path,128*1024*1024);files[path]=(raw,raw)
         raw,current=files[path]
-        updated,found=patch_document(current,fid,strict_mapping)
+        updated,found=patch_document(current,fid,strict_mapping,valid,invalid)
         files[path]=(raw,updated)
-        counts["source_empty_keyword_materials"]+=1
         counts["legacy_keyword_occurrences"]+=found["m_ShaderKeywords"]
         counts["valid_keyword_occurrences"]+=found["m_ValidKeywords"]
         counts["invalid_keyword_occurrences"]+=found["m_InvalidKeywords"]
@@ -113,7 +137,8 @@ def repair(root,plan,w1,project):
 class Controls(unittest.TestCase):
     def parse(self,text):
         import yaml
-        return yaml.safe_load(text)
+        from scripts.gt_particle108_local_texture_document import strict_mapping
+        return strict_mapping(text)
     def test_modern_exact_other_bytes(self):
         before='Material:\n  m_ValidKeywords:\n  - FIRST\n  - SECOND\n  m_InvalidKeywords: [THIRD]\n  m_SavedProperties:\n    m_Floats: {x: 2}\n'
         after,counts=patch_body(before,self.parse)
@@ -128,6 +153,14 @@ class Controls(unittest.TestCase):
         a=b'%YAML 1.1\n--- !u!21 &1\nMaterial:\n  m_ValidKeywords: [FIRST]\n--- !u!21 &2\nMaterial:\n  m_ValidKeywords: [SECOND]\n'
         b,_=patch_document(a,1,self.parse)
         self.assertEqual(b,a.replace(b"[FIRST]",b"[]"))
+    def test_preserve_source_invalid(self):
+        before='Material:\n  m_ValidKeywords: [EXTRA]\n  m_InvalidKeywords: [OLD]\n  m_Name: Example\n'
+        after,_=patch_body(before,self.parse,frozenset(),frozenset(("ORIGINAL",)))
+        self.assertEqual(after,'Material:\n  m_ValidKeywords: []\n  m_InvalidKeywords: ["ORIGINAL"]\n  m_Name: Example\n')
+        self.assertEqual(patch_body(after,self.parse,frozenset(),frozenset(("ORIGINAL",)))[0],after)
+    def test_inactive_partition_not_representable(self):
+        for a in ('Material:\n  m_ShaderKeywords: EXTRA\n','Material:\n  m_ValidKeywords: [EXTRA]\n'):
+            with self.assertRaisesRegex(ValueError,"keyword_repair_inactive_schema"):patch_body(a,self.parse,frozenset(),frozenset(("ORIGINAL",)))
     def test_reject_mixed_and_nested(self):
         for a in ('Material:\n  m_ShaderKeywords: FIRST\n  m_ValidKeywords: []\n','Material:\n  m_ValidKeywords: [{bad: FIRST}]\n','Material:\n  m_ValidKeywords: [FIRST]\n  m_ValidKeywords: [SECOND]\n'):
             with self.assertRaises(ValueError):patch_body(a,self.parse)
