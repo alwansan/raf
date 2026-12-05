@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_MATERIAL_FRESH_TYPE2_IMPORT",
+  "prior_run": 47473716101,
+  "scope": "Prior actual 64/64 canonical Unity type2 and original export type3,64/64 baseline API and serialized null. Reconstruct same-instance original textures/shader and canonical canaries only to establish current identities and type. Require exact 64 type3 to type2 changes, preserve all other input bytes and original metas. No baseline material import/deletion/GUID reuse; verify 16 fresh paths and GUIDs, write/read exact candidate bytes under original ForceBinary mode, explicit checkpoints before StopAssetEditing, Refresh and per-material readback. Verify 16 material assets/identities/shader/metas,64 nonnull,32 null and96 UV. Fixed exception category only, rehash original private packet independently in audit; distinguish native readbacks from complete material gate. No production or full saved numeric/keyword equivalence claim.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
