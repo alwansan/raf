@@ -11,6 +11,7 @@ from tools.white_mesh_batch import wm01_direct_source_cohort as direct
 from tools.white_mesh_batch import wm01_direct_multi_closure as closure
 from tools.white_mesh_batch import active_scene_five_materials as cohort
 from tools.white_mesh_batch import renderer_census as census
+from tools.white_mesh_batch import wm01_scene_export_hierarchy as hierarchy
 
 LIMIT=160*1024**2
 BUILTIN={"unity default resources","unity_builtin_extra","unity editor resources"}
@@ -26,6 +27,16 @@ def redirect_history():
     need(a["run_id"]==47519066390 and a["job_id"]==145671098624 and a["head_sha"]=="e1fae4354a71278fcc844f4dbc9b3c75d823fbef" and a["conclusion"]=="failure")
     need(q["status"]=="PARTIAL_SOURCE_EXPORT_IDENTITY_JOIN" and q["mesh_geometry_exact"] is True and q["ordered_material_edges_exact"]==3 and q["texture_targets_traced"]==10 and q["texture_targets_physical"]==3 and q["full_physical_identity_gate"] is False)
     need([r["classification"] for r in q["shader_trace_classifications"]]==["exportable_physical_candidate","engine_redirect"] and [r["actual_shader_reference"] for r in q["material_shader_reference_results"]]==["exact_physical_reference","exact_engine_reference","exact_engine_reference"])
+
+def closure_history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47520040462.json").read_text());q=a["observation"]
+    need(a["run_id"]==47520040462 and a["job_id"]==145674083728 and a["head_sha"]=="73f148023cbd2ade7f592c16c10ba0f31fc4edbb" and a["conclusion"]=="failure")
+    need(q["status"]=="INCONCLUSIVE" and q["failure_type"]=="AttributeError" and q["export_input_rehashed"] is True and q["texture_export_closure_verified"] is True and q["mesh_geometry_exact"] is True and q["texture_targets_physical"]==10 and q["texture_top_pixel_coordinates"]==19922944)
+    need(q["texture_top_pixel_semantics"]=={"RAW_MATCH":6,"SOURCE_DECLARED_UNPACK_MATCH":4} and q["material_slot_totals"]=={"extra_slots":0,"missing_slots":0,"nonnull_pointer_uv_physical_exact":10,"null_exact":17,"uv_exact":27} and q["full_physical_identity_gate"] is False)
+def rehash_inventory(folder,pins,fingerprint):
+    need(type(pins) is dict and bool(pins) and all(type(k) is str and basename(k)==k and isinstance(v,tuple) and len(v)==2 for k,v in pins.items()))
+    need(set(p.name for p in folder.iterdir())==set(pins))
+    need(all(fingerprint(folder/n)==pin for n,pin in pins.items()))
 
 def basename(s):
     need(isinstance(s,str) and s and "\0" not in s)
@@ -171,6 +182,7 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     for k in textures:obj(k,"Texture2D")
     # First classify the precise external settings gap without reading new bytes.
     g=Graph(list(file(owner).objects.values()));unknown=[]
+    source_hierarchy=hierarchy.source_chain(g,row["renderer"],row["filter"])
     for i,o in g.table.items():
         if o.type.name!="RenderSettings":continue
         for p in prior.pointers(g.body(i)):
@@ -225,8 +237,8 @@ def capture(a,root,paths,records,rows,materials,shader,out):
             need(zip2.fingerprint(folder/n)==pin)
             out["additional_texture_providers_authenticated"]+=1
             out["additional_texture_provider_bytes_authenticated"]+=pin[0]
-    expected={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|{name,"globalgamemanagers"}|texture_providers}
-    need(set(p.name for p in folder.iterdir())==set(expected) and all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
+    input_pins={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|{name,"globalgamemanagers"}|texture_providers}
+    rehash_inventory(folder,input_pins,zip2.fingerprint)
     out["export_input_exact"]=True
     expected_geometry=geo.source_geometry(mtree,folder,records,set())
     files.clear();del g;gc.collect()
@@ -236,7 +248,7 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     with (root/"export-private.log").open("wb") as log:
         child=subprocess.run(["dotnet",str(a.tool),str(stage),str(destination)],env=env,stdout=log,stderr=subprocess.STDOUT,timeout=2400)
     out["export_child_exit"]=child.returncode;need(child.returncode==0)
-    need(set(p.name for p in folder.iterdir())==set(expected) and all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
+    rehash_inventory(folder,input_pins,zip2.fingerprint)
     out["export_input_rehashed"]=True
     project=destination/"ExportedProject"
     out["phase"]="same_instance_trace_join"
@@ -280,14 +292,14 @@ def capture(a,root,paths,records,rows,materials,shader,out):
         renderer_material_reference_results=renderer_edges,ordered_material_edges_exact=renderer_edges.count("exact_physical_reference"),ordered_engine_material_edges_exact=renderer_edges.count("exact_engine_reference"))
     shader_results=[]
     for i,(k,skey,exp) in enumerate(zip(mkkeys,shaders,materials_export,strict=True)):
-        t=target[k][2];expected=traced((48,*skey));q={"slot":i,"source_shader_trace_exact":False,"material_shader_trace_pointer_exact":False,"actual_shader_reference":"material_document_unavailable"}
+        t=target[k][2];expected_shader_pointer=traced((48,*skey));q={"slot":i,"source_shader_trace_exact":False,"material_shader_trace_pointer_exact":False,"actual_shader_reference":"material_document_unavailable"}
         if t is not None:
             try:
                 q["source_shader_trace_exact"]=graph.identity(t["shader_source"])==skey
-                q["material_shader_trace_pointer_exact"]=expected is not None and graph.pointer(t["shader_export"])==expected
+                q["material_shader_trace_pointer_exact"]=expected_shader_pointer is not None and graph.pointer(t["shader_export"])==expected_shader_pointer
             except Exception:pass
         if exp is not None and exp in docs and docs[exp][0]==21:
-            q["actual_shader_reference"]=compare_pointer(docs[exp][1]["m_Shader"],exp[0],expected)
+            q["actual_shader_reference"]=compare_pointer(docs[exp][1]["m_Shader"],exp[0],expected_shader_pointer)
         shader_results.append(q)
     out["material_shader_reference_results"]=shader_results
     out["material_shader_edges_exact"]=sum(q["source_shader_trace_exact"] and q["material_shader_trace_pointer_exact"] and q["actual_shader_reference"]=="exact_physical_reference" for q in shader_results)
@@ -335,15 +347,26 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     keywords_exact=all(q.get("saved_keywords_exact") is True for q in out["material_rows"])
     out.update(material_slot_totals=dict(slot_totals),material_numeric_containers_exact=numeric_exact,material_keywords_exact=keywords_exact,
         texture_export_closure_verified=out["texture_targets_traced"]==out["texture_targets_physical"]==10 and out["texture_top_semantics_exact"] and all_rows and slot_totals==Counter(missing_slots=0,extra_slots=0,uv_exact=27,null_exact=17,nonnull_pointer_uv_physical_exact=10) and numeric_exact and keywords_exact)
-    need(all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
-    out.update(source_export_identity_join_complete=out["full_physical_identity_gate"],independent_partial_measurements_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
+    out["phase"]="actual_export_hierarchy"
+    try:
+        go=graph.actual_key(rd["m_GameObject"],rk[0]);need(go[0]==rk[0])
+        q=hierarchy.observe(source_hierarchy,reader(ix[rk[0]][0],LIMIT),go[1],rk[1],fk[1])
+        out["exported_hierarchy_observation"]=q
+        out["exported_world_transform_verified"]=q["exported_world_transform_verified"]
+    except Exception as e:
+        out.update(exported_hierarchy_observation={"status":"UNPROVED","failure_type":type(e).__name__},exported_world_transform_verified=False)
+    out["phase"]="final_export_input_rehash"
+    rehash_inventory(folder,input_pins,zip2.fingerprint)
+    out.update(final_export_input_rehashed=True,final_export_input_files=len(input_pins),
+        source_export_identity_join_complete=out["full_physical_identity_gate"],independent_partial_measurements_complete=True,
+        full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
 def main():
     p=argparse.ArgumentParser()
     for n in ("manifest","out","tool"):p.add_argument("--"+n,type=Path,required=True)
     p.add_argument("--run-id",required=True);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="history",game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_payload_exported=False,original_scene_identity_verified=False,production_modified=False,XAPK=False)
     try:
-        history();redirect_history();need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) and a.tool.is_file())
+        history();redirect_history();closure_history();need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) and a.tool.is_file())
         cfg=SimpleNamespace(manifest=a.manifest,out=a.out,run_id=a.run_id,tool=a.tool,multi_probe=True,multi_unity_sample_run_id=None,multi_pinned_varyings=False,multi_pair_compose=False,multi_layout_fog_probe=False,multi_layout_import_run_id=None,multi_layout_repair=False,multi_state_layout=False,multi_route_layout=False,multi_parameters=False,multi_programs=False,multi_payload=False,multi_draw_inputs=False,binding_bundle=False,mesh_bundle=False,material_bundle=False,native_bundle=False,shader_bundle_run_id=None,shader_probe=False,texture_probe=False,vertex_probe=False)
         with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             private={}
@@ -390,5 +413,20 @@ class Controls(unittest.TestCase):
 """
         t=candidate.typed_material(body)
         self.assertEqual(normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"],exported=True)["_Fixture"],((2800000,"12345678901234567890123456789012",3),(1.,1.,0.,0.)))
-    def test_history(self):history();redirect_history()
+    def test_rehash_inventory(self):
+        from scripts.gt_zip2_payloads import fingerprint
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d);p=folder/"fixture";p.write_bytes(b"input")
+            pins={"fixture":fingerprint(p)}
+            rehash_inventory(folder,pins,fingerprint)
+            with self.assertRaises(ValueError):rehash_inventory(folder,("shader",1),fingerprint)
+            p.write_bytes(b"changed")
+            with self.assertRaises(ValueError):rehash_inventory(folder,pins,fingerprint)
+            p.write_bytes(b"input");(folder/"extra").touch()
+            with self.assertRaises(ValueError):rehash_inventory(folder,pins,fingerprint)
+    def test_history(self):history();redirect_history();closure_history()
+    def test_hierarchy_controls(self):
+        suite=unittest.defaultTestLoader.loadTestsFromTestCase(hierarchy.Controls)
+        result=unittest.TestResult();suite.run(result)
+        self.assertEqual(result.testsRun,5);self.assertTrue(result.wasSuccessful())
 if __name__=="__main__":raise SystemExit(main())
