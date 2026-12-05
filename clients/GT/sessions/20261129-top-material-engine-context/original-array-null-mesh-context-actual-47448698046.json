@@ -1,0 +1,65 @@
+{
+  "status": "OBSERVED_ORIGINAL_ARRAY_NULL_MESH_CONTEXT",
+  "actual_run": 47448698046,
+  "actual_job": 145459878512,
+  "actual_head": "eea28c7b2436ffe912d2aae9c16d71eb5d1f4f3a",
+  "artifact_id": 15903211822,
+  "artifact_sha256": "cc20b9ffb323e2ee17628d3371a32e2c8693d0e7955fa7d108e0c207ec7c48d7",
+  "conclusion": "success",
+  "controls_passed": 82,
+  "observed": {
+    "XAPK": false,
+    "auxiliary_mesh_pointer_counts": {
+      "additional_vertex_stream_canonical_null": 41,
+      "enlighten_vertex_stream_canonical_null": 41
+    },
+    "context_counts": {
+      "complete_hierarchy": 41,
+      "null_mesh_renderers": 41,
+      "reciprocal_renderer_meshfilter_owner": 41,
+      "serialized_hierarchy_inactive": 41
+    },
+    "device": false,
+    "mesh_pointer_states": {
+      "canonical_null": 41,
+      "typed_mesh": 825
+    },
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "other_component_mesh_reference_counts": {
+      "distinct_candidate_target_sum": 0,
+      "other_component_scan_complete": 22,
+      "other_components": 22,
+      "renderers_without_other_component_mesh_refs_in_scanned_fields": 41,
+      "renderers_without_other_components": 30
+    },
+    "phase": "complete",
+    "production": false,
+    "provider_acquired": false,
+    "renderer_fields": {
+      "baked_lightmap_transform_finite": 41,
+      "baked_lightmap_unassigned": 41,
+      "cast_shadows_1": 41,
+      "dynamic_lightmap_transform_finite": 41,
+      "dynamic_lightmap_unassigned": 41,
+      "enabled_yes": 41,
+      "receive_shadows_yes": 41,
+      "static_batch_info_zero_submesh_batch": 41,
+      "static_batch_root_null": 41
+    },
+    "renderer_owner_scope": {
+      "scene": 41
+    },
+    "runtime_mesh_assignment_verified": false,
+    "source_renderer_slots": 866,
+    "source_replacement_mesh_selected": false,
+    "source_unchanged": true,
+    "status": "OBSERVED_ORIGINAL_ARRAY_NULL_MESH_CONTEXT",
+    "typed_mesh_slots": 825,
+    "unresolved_mesh_slots": 41
+  },
+  "cleanup": "success",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

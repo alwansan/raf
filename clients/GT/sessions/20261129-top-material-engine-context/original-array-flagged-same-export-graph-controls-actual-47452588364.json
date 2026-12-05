@@ -1,0 +1,14 @@
+{
+  "status": "SOURCE_FREE_FLAGGED_SAME_EXPORT_GRAPH_GATE_CONTROLS_PASS",
+  "actual_run": 47452588364,
+  "actual_job": 145457892727,
+  "actual_head": "1c1cc0c1db2c76221774036fe6f299c49f5cf370",
+  "conclusion": "success",
+  "controls_passed": 9,
+  "source_acquisition": false,
+  "original_export_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
