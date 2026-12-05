@@ -1,0 +1,33 @@
+name: GT translated route marker authored compiler controls (NO ORIGINAL ACQUISITION)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-translated-route-marker-controls.yml
+      - tools/gt_full_b46_native_arrays/priority_translated_route_marker.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-translated-route-marker-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_full_b46_native_arrays/priority_translated_route_marker.py
+          sparse-checkout-cone-mode: false
+      - name: Install only public compiler tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools spirv-cross
+      - name: Run fail-closed source transform controls and all 16 authored mask compiles
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 tools/gt_full_b46_native_arrays/priority_translated_route_marker.py --compile-authored
