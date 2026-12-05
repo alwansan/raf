@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SCENE_TARGET_REJOIN_INTEGRATED_AUTHORED_DOMAIN_FORWARD_BODY_AUDIT",
+  "lab_base": "595b3a2a41d6e87a10157b3170b31fb54a4fb279",
+  "gt_targets": {
+    "run": 47479882529,
+    "job": 145548047677,
+    "head": "bbdb0d15fa143b9df58460331c2660aef30cd19c",
+    "conclusion": "success",
+    "controls": 149,
+    "artifact": {
+      "id": 15916330776,
+      "bytes": 4724,
+      "digest": "sha256:21ade5571d85a606803fd6b96ec522225f700134d55d1f7bd3f6f82028f4fac8",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "unverified_occurrences": 51696,
+    "target_classes": {
+      "builtin": {
+        "occurrences": 103,
+        "unique_typed_targets": 6,
+        "unique_guids": 2
+      },
+      "missing_export": {
+        "occurrences": 37293,
+        "unique_typed_targets": 8,
+        "unique_guids": 1,
+        "missing_material_occurrences": 17297,
+        "missing_mesh_occurrences": 18578
+      },
+      "other_unadmitted": {
+        "occurrences": 14300,
+        "unique_typed_targets": 640,
+        "unique_guids": 640,
+        "native_anchor_occurrences": 2600,
+        "native_anchor_targets": 410,
+        "importer_or_non_yaml_occurrences": 11700,
+        "importer_or_non_yaml_targets": 230,
+        "exact_trace_occurrences": 2403,
+        "exact_trace_targets": 370,
+        "no_exact_trace_occurrences": 11897,
+        "no_exact_trace_targets": 270
+      }
+    },
+    "static_only": true,
+    "actual_import_verified": false,
+    "source_unchanged": true
+  },
+  "gt_rejoin": {
+    "run": 47480743399,
+    "job": 145550811738,
+    "head": "5a02d7b7e1c0f4a8b89a9b406240dcf9a5338f9a",
+    "conclusion": "success",
+    "controls": 154,
+    "artifact": {
+      "id": 15916257350,
+      "bytes": 4406,
+      "digest": "sha256:ca2526930b78318209a65fbc1ec4c1d7ab7da2eee27208d63dbe8b1669ab1aa5",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "documents_parsed": 37481,
+    "missing_selected_occurrences": 34358,
+    "material_slots": 17268,
+    "mesh_slots": 17090,
+    "origin_exact": 34358,
+    "distinct_original_typed_target_identities": 839,
+    "missing_export_guid_count": 1,
+    "missing_export_typed_targets": 2,
+    "export_targets_mapping_to_multiple_original_identities": 2,
+    "original_target_manifest_owners_outside_input": 7,
+    "manifest_outside_owner_bytes": 192328272,
+    "all_selected_original_pointers_outside_input": true,
+    "source_slot_ordinal_join_only": true,
+    "source_target_class_unproved_outside_input": true,
+    "actual_import_verified": false,
+    "original_scene_import_verified": false,
+    "source_unchanged": true,
+    "limits": "34358 selected mesh/material occurrences are a subset of prior whole-container missing export occurrences. The 2 missing export typed targets collapse 839 source target identities in the selected join; cannot resolve by global GUID replacement. No bytes/class readback of these outside-input targets or dependency closure yet."
+  },
+  "wm_integrated": {
+    "run": 47479784737,
+    "job": 145547736999,
+    "head": "ac390d71607c11d92f51ad85dddf9dc7a1b23f03",
+    "conclusion": "success",
+    "controls": 3,
+    "artifact": {
+      "id": 15915023792,
+      "bytes": 4259,
+      "digest": "sha256:730942c5295984cc948696f8b2477ceb1ae0b10551b7c054879330169c643bd6",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "authored_shader_bodies": true,
+    "subshader_pass_counts": [
+      4,
+      3
+    ],
+    "projected_keys_per_pass": [
+      80,
+      156,
+      32,
+      80,
+      40,
+      120,
+      16
+    ],
+    "decoded_exact_vertex_fragment_pairs": 524,
+    "unique_svc_requests": 348,
+    "cross_pass_duplicates": 176,
+    "registered": 348,
+    "vertex_incoming": 1328,
+    "vertex_kept": 524,
+    "vertex_removed_extras": 804,
+    "vertex_removed_original": 0,
+    "lightmode_raw_exact_passes": 0,
+    "lightmode_casefold_exact_passes": 7,
+    "source_tag_table_exact_passes": 7,
+    "lod_pass_type_exact_passes": 7,
+    "non_name_state_exact_passes": 0,
+    "diagnostic_pass_name_exact_passes": 7,
+    "independent_fragment_callback": false,
+    "original_programs_installed": false,
+    "engine_routes_verified": false
+  },
+  "wm_body": {
+    "run": 47480693254,
+    "job": 145550656204,
+    "head": "1a6f20ec2c20ca2c080c40dd654141eeb1e4e2b5",
+    "conclusion": "success",
+    "controls": 4,
+    "artifact": {
+      "id": 15915803875,
+      "bytes": 6637,
+      "digest": "sha256:33f7ed1483f168726505a2a4dfa0a4c72a04280164210f171213740fe8a4c3bd",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "body_groups": 120,
+    "each_group_population": 1,
+    "lanes": 240,
+    "restricted_bundles_built": 120,
+    "restricted_both_stages_valid_pairs": 120,
+    "restricted_all_io_exact_pairs": 120,
+    "restricted_by_source_pass": {
+      "0": 80,
+      "4": 40
+    },
+    "unrestricted_bundles_built": 0,
+    "unrestricted_compiler_errors": 120,
+    "unrestricted_diagnostics": {
+      "platform": "other",
+      "line_category": "program_or_layout",
+      "categories": [
+        "unexpected token",
+        "syntax error",
+        "expected",
+        "register"
+      ],
+      "rows": 120,
+      "specific_register_class_rows": 0
+    },
+    "strict_original_shader_admitted": false,
+    "engine_routes_verified": false,
+    "original_material_binding_verified": false,
+    "original_renderer_draw_verified": false,
+    "limits": "Restricted single-body isolated admission does not prove full source-key router selection; unrestricted compiler diagnostic platform is other, not proof of Android Vulkan compiler failure. No specific offending register proven."
+  },
+  "verification": {
+    "checks_passed": 34,
+    "checks_total": 34,
+    "by_run": {
+      "47479882529": 9,
+      "47480743399": 8,
+      "47479784737": 9,
+      "47480693254": 8
+    },
+    "method": "Independent aggregate log arithmetic, per-lane and metadata predicate checks, run/job/head and API/upload digest comparisons. No artifact ZIP opened or lab device run."
+  },
+  "next": [
+    "GT: bounded acquisition of 7 manifest owners, typed original targets and ordinal-specific rebind validation; do not globally replace aliased missing GUID. Live keyword recurrence still open.",
+    "WM: isolate restricted combined router/compiler layout versus single-body success; classify unrestricted register syntax only as observed. Integrated authored domain is not original shader admission."
+  ],
+  "scope": "Lab branch only; no game run, native ARM64, phone or XAPK."
+}
