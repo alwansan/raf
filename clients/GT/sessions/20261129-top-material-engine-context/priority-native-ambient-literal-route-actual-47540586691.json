@@ -1,0 +1,519 @@
+{
+  "status": "OBSERVED_PRIORITY_NATIVE_AMBIENT_LITERAL_ROUTE_CENSUS",
+  "actual_run": 47540586691,
+  "actual_job": 145737725602,
+  "actual_head": "6655d5faee03e29d3b5338c79b3811981aa9c264",
+  "artifact_id": 15940673975,
+  "job_conclusion": "success",
+  "host_controls_passed": 46,
+  "evidence_source": "Final safe aggregate in successful job log; artifact ID observed, ZIP not separately downloaded.",
+  "observed": {
+    "XAPK": false,
+    "actual_ambient_pixel_effect_verified": false,
+    "device": false,
+    "exact_program_population_candidates": 1,
+    "index_form_counts": {
+      "index_form_decimal_uint_suffix": 719,
+      "literal_in_span": 719
+    },
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_ambient_values_verified": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_scene_lighting_verified": false,
+    "pass0_original_stage_reports": [
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 27,
+          "literal_in_span": 27
+        },
+        "mask": 1,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume",
+          "sh_coefficients"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 39,
+          "literal_in_span": 39
+        },
+        "mask": 3,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume",
+          "sh_coefficients"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 27,
+          "literal_in_span": 27
+        },
+        "mask": 5,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume",
+          "sh_coefficients"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 39,
+          "literal_in_span": 39
+        },
+        "mask": 7,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume",
+          "sh_coefficients"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 27,
+          "literal_in_span": 27
+        },
+        "mask": 17,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 36,
+          "literal_in_span": 36
+        },
+        "mask": 19,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 27,
+          "literal_in_span": 27
+        },
+        "mask": 21,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 36,
+          "literal_in_span": 36
+        },
+        "mask": 23,
+        "partition": "paired",
+        "stage": "fragment",
+        "static_register_reference": [
+          "primary_light",
+          "probe_volume"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 1,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "sh_coefficients"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 4,
+          "literal_in_span": 4
+        },
+        "mask": 3,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [
+          "sh_coefficients"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 5,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "sh_coefficients"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 4,
+          "literal_in_span": 4
+        },
+        "mask": 7,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [
+          "sh_coefficients"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 9,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "sh_coefficients",
+          "vertex_point_lights"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 12,
+          "literal_in_span": 12
+        },
+        "mask": 11,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [
+          "sh_coefficients",
+          "vertex_point_lights"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 13,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "sh_coefficients",
+          "vertex_point_lights"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 12,
+          "literal_in_span": 12
+        },
+        "mask": 15,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [
+          "sh_coefficients",
+          "vertex_point_lights"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 17,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 19,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 21,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 23,
+        "partition": "paired",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 25,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "vertex_point_lights"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 8,
+          "literal_in_span": 8
+        },
+        "mask": 27,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [
+          "vertex_point_lights"
+        ],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [],
+        "dynamic_possible": [],
+        "index_forms": {},
+        "mask": 29,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [],
+        "unparsed_possible": []
+      },
+      {
+        "declared": [
+          "vertex_point_lights"
+        ],
+        "dynamic_possible": [],
+        "index_forms": {
+          "index_form_decimal_uint_suffix": 8,
+          "literal_in_span": 8
+        },
+        "mask": 31,
+        "partition": "projected_candidate",
+        "stage": "vertex",
+        "static_register_reference": [
+          "vertex_point_lights"
+        ],
+        "unparsed_possible": []
+      }
+    ],
+    "pass0_original_stage_reports_complete": true,
+    "phase": "complete",
+    "prior_declarations_reproduced": true,
+    "production": false,
+    "program_states": {
+      "roundtrip_vulkan11_valid": 58
+    },
+    "projected_original_fragment_inferred": false,
+    "source_materials": 1556,
+    "source_materials_selected": 3,
+    "source_owners": 82,
+    "source_scene_owners_selected": 2,
+    "source_shader_weight": 5883,
+    "source_slot_counts": {
+      "null_or_unresolved_slots": 38,
+      "renderer_slots": 190435
+    },
+    "source_unchanged": true,
+    "stage_counts": {
+      "mapped": 74
+    },
+    "stage_scope_reports": [
+      {
+        "counts": {
+          "declared_primary_light": 8,
+          "declared_probe_volume": 8,
+          "declared_sh_coefficients": 2,
+          "rows": 8,
+          "static_register_reference_primary_light": 8,
+          "static_register_reference_probe_volume": 8,
+          "static_register_reference_sh_coefficients": 2
+        },
+        "flat_pass_ordinal": 0,
+        "group_ordinal": 0,
+        "source_pass_ordinal": 0,
+        "stage": "fragment",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "declared_sh_coefficients": 4,
+          "declared_vertex_point_lights": 4,
+          "rows": 16,
+          "static_register_reference_sh_coefficients": 4,
+          "static_register_reference_vertex_point_lights": 4
+        },
+        "flat_pass_ordinal": 0,
+        "group_ordinal": 1,
+        "source_pass_ordinal": 0,
+        "stage": "vertex",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "declared_primary_light": 13,
+          "declared_probe_volume": 13,
+          "rows": 13,
+          "static_register_reference_primary_light": 13,
+          "static_register_reference_probe_volume": 13
+        },
+        "flat_pass_ordinal": 1,
+        "group_ordinal": 2,
+        "source_pass_ordinal": 1,
+        "stage": "fragment",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "rows": 13
+        },
+        "flat_pass_ordinal": 1,
+        "group_ordinal": 3,
+        "source_pass_ordinal": 1,
+        "stage": "vertex",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "declared_probe_volume": 4,
+          "declared_sh_coefficients": 2,
+          "rows": 8,
+          "static_register_reference_probe_volume": 4,
+          "static_register_reference_sh_coefficients": 2
+        },
+        "flat_pass_ordinal": 2,
+        "group_ordinal": 4,
+        "source_pass_ordinal": 2,
+        "stage": "fragment",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "declared_sh_coefficients": 2,
+          "rows": 8,
+          "static_register_reference_sh_coefficients": 2
+        },
+        "flat_pass_ordinal": 2,
+        "group_ordinal": 5,
+        "source_pass_ordinal": 2,
+        "stage": "vertex",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "rows": 4
+        },
+        "flat_pass_ordinal": 3,
+        "group_ordinal": 6,
+        "source_pass_ordinal": 3,
+        "stage": "fragment",
+        "subshader_ordinal": 0
+      },
+      {
+        "counts": {
+          "declared_primary_light": 4,
+          "rows": 4,
+          "static_register_reference_primary_light": 4
+        },
+        "flat_pass_ordinal": 3,
+        "group_ordinal": 7,
+        "source_pass_ordinal": 3,
+        "stage": "vertex",
+        "subshader_ordinal": 0
+      }
+    ],
+    "status": "OBSERVED_PRIORITY_NATIVE_AMBIENT_LITERAL_ROUTE_CENSUS",
+    "weight_partition_candidates": 1
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
