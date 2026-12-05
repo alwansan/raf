@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_NATIVE_MATERIAL_POINTER_CANARY_AND_FULL_SHADOW_ROUTER_AUDIT",
+  "gt": {
+    "run": 47473716101,
+    "job": 145528101977,
+    "head": "0d51358672e3059aec2fda2c4fb1dd2bdf4978f3",
+    "artifact": {
+      "id": 15913376258,
+      "bytes": 4779,
+      "digest": "sha256:5e07925b600ebc7c81e119fe7fec848a7166f9f42fd9a3e691903165c0efdd2c",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 133,
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "material_count": 16,
+      "nonnull_slots": 64,
+      "null_slots": 32,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "production": false,
+      "source_bytes": 128102208,
+      "source_mip_extents": 566,
+      "source_unchanged": true,
+      "status": "STAGED_FLAGGED_SAME_EXPORT_NATIVE_TEXTURE_JOIN",
+      "texture_count": 49
+    },
+    "observation": {
+      "XAPK": false,
+      "actual_material_texture_links_exact": false,
+      "baselineNull": 64,
+      "baselineSerializedExact": 0,
+      "baselineSerializedNull": 64,
+      "baselineSerializedUnavailable": 0,
+      "baselineSerializedWrong": 0,
+      "baselineWrong": 0,
+      "canaryComplete": true,
+      "canaryExact": 64,
+      "canonicalType2": 64,
+      "canonicalType3": 0,
+      "canonicalTypeDrift": 64,
+      "device": false,
+      "editor_phase": "candidate",
+      "full_post_import_saved_numeric_and_keyword_gate_verified": false,
+      "isolated_unity_project": true,
+      "materialAssets": 16,
+      "materialIdentityReadbacks": 16,
+      "materialMetaUnchanged": 16,
+      "materialNonnullMatches": 0,
+      "materialNullMatches": 32,
+      "materialSerializedUnchanged": 0,
+      "materialShaderMatches": 16,
+      "materialUvMatches": 96,
+      "mipExtents": 566,
+      "native_raw_mip_chain_and_sampler_exact": false,
+      "original_engine_route_verified": false,
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "phase": "complete",
+      "private_type_only_candidate_links_exact": false,
+      "production": false,
+      "repairAttempted": true,
+      "repairInputOnlyTypeChanged": true,
+      "repairMaterialAssets": 0,
+      "repairMaterialIdentity": 0,
+      "repairMetaMatches": 0,
+      "repairNonnullMatches": 0,
+      "repairNullMatches": 0,
+      "repairPatchedSlots": 64,
+      "repairShaderMatches": 0,
+      "repairUvMatches": 0,
+      "samplerReadbacks": 49,
+      "shader_identity_verified": true,
+      "sourceType2": 0,
+      "sourceType3": 64,
+      "source_packet_unchanged": false,
+      "status": "OBSERVED_FLAGGED_NATIVE_MATERIAL_POINTER_DIAGNOSTIC",
+      "textureAssets": 49,
+      "textureBytes": 128102208,
+      "textureIdentityReadbacks": 49,
+      "textureReadbacks": 49
+    },
+    "scope": "49 native texture readbacks/566 extents/128102208 bytes and sampler counters repeated. All64 baseline nonnull expected references resolved null via both Material.GetTexture and SerializedObject; no wrong targets. New editor-authored canaries with same shader/target identities resolve64/64 and emit type2 for all64, while all exported input edges type3. Type difference measured, not yet isolated causal proof. Candidate validates exact input occurrence multiset and changes64 type digits privately, then stops in candidate before any repair readbacks. C# has generic catch; possible DeleteAsset, GUIDToAssetPath cache/tombstone or file-write/import guard failure; precise operation unmeasured. Final sourcePacketUnchanged never reached, so full texture parity gate false for this run despite readback counters; independent Python plan/raw hash guard succeeded. Source packet false is not evidence that bytes were changed. No restored material claim. Next add phase/ordinal and explicit existing-vs-recently-deleted GUID query; prefer in-place .mat-only replacement retaining meta, ForceSynchronousImport, full before/after values and persisted reread. No production edit."
+  },
+  "wm": {
+    "run": 47473608100,
+    "job": 145527763543,
+    "head": "ea5078d16437b4f84d9a2f5f3cba9eb37b137288",
+    "artifact": {
+      "id": 15913201165,
+      "bytes": 4980,
+      "digest": "sha256:febd91a747b9ef33bfe718038c9547c10f4dfc9fdd74e71cb4276bf795f7e75e",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 4,
+    "stage_groups": [
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 0,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 1,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 2,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 3,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 4,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 5,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 6,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 7,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 8,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 9,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 10,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "unguarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 3,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 11,
+        "guard_attempts": [
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 6,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          },
+          {
+            "accepted": false,
+            "conditional_resource_declarations": 0,
+            "frag_normalized_binary_exact": false,
+            "mode": "bodies_only",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": false,
+        "guard_failure": "no_exact_stage_guard",
+        "guard_mode": "not_admitted",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true,
+        "unguarded_coordinate": {
+          "binary_comparison": {
+            "accepted": true,
+            "frag_normalized_binary_exact": true,
+            "vert_normalized_binary_exact": true
+          },
+          "candidate": true,
+          "coordinate_dimensions": {
+            "2": 2,
+            "3": 1
+          },
+          "coordinate_type_token_counts": {
+            "unclassified_expression": 3
+          },
+          "fragment_load_calls": 0,
+          "fragment_sampling_calls": 3,
+          "sampling_method_counts": {
+            "Sample": 3
+          },
+          "unknown_texture_calls": 0
+        }
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 12,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 2,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 13,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 4,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 1,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": true,
+        "group": 14,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": true,
+        "group": 15,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 16,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 17,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 18,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 19,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 2,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 20,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "adapter_mode": "guarded_coordinate",
+        "comparison_only_location_remap": true,
+        "coordinate_casts": 1,
+        "coordinate_exact": true,
+        "coordinate_failure": "none",
+        "group": 21,
+        "guard_attempts": [
+          {
+            "accepted": true,
+            "conditional_resource_declarations": 2,
+            "frag_normalized_binary_exact": true,
+            "mode": "bodies_and_fragment_resources",
+            "vert_normalized_binary_exact": true
+          }
+        ],
+        "guard_exact": true,
+        "guard_failure": "none",
+        "guard_mode": "bodies_and_fragment_resources",
+        "mode": "previous_adapter_success",
+        "population": 6,
+        "semantic_admitted": true,
+        "semantic_mode": "comparison_only_location_remap",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 22,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 6,
+        "staged": true
+      },
+      {
+        "comparison_only_location_remap": false,
+        "group": 23,
+        "mode": "previous_raw_success_to_default",
+        "population": 2,
+        "semantic_admitted": true,
+        "semantic_mode": "unchanged_no_location_attributes",
+        "source_pass": 6,
+        "staged": true
+      }
+    ],
+    "observation": {
+      "XAPK": false,
+      "decoded_pairs": 48,
+      "engine_routes_verified": false,
+      "exact_io_pairs": 8,
+      "full_original_shader_recovered": false,
+      "game_runtime": false,
+      "measurement_complete": true,
+      "named_graph_exact_pairs": 48,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "registered_pairs": 48,
+      "router_bundles_built": 2,
+      "rows": [
+        {
+          "bundle_built": true,
+          "combined_fragment_table": true,
+          "compiler_callbacks": [
+            {
+              "callbacks_rows": 96,
+              "exact_matches": 32,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 32,
+              "missing_axes": [
+                {
+                  "axis": "INSTANCING_ON",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 24,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 16,
+                  "missing_disabled": 16,
+                  "missing_enabled": 16,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 7,
+            "exact_matches": 32,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 32,
+            "unexpected": 0
+          },
+          "lod_pass_type_exact": true,
+          "ordinal": 0,
+          "properties_exact": true,
+          "registered": 32,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 32,
+          "route_census": {
+            "all_io_exact": 4,
+            "decoded_valid_pairs": 32,
+            "fragment_inputs_exact": 8,
+            "fragment_outputs_exact": 32,
+            "fragment_resource_names_types_exact": 8,
+            "interstage_compatible": 32,
+            "metadata_comparisons": 96,
+            "named_resource_graph_exact": 32,
+            "varying_type_multiset_exact": 32,
+            "vertex_inputs_exact": 32,
+            "vertex_outputs_exact": 4,
+            "vertex_resource_names_types_exact": 32
+          },
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 7,
+            "exact_matches": 32,
+            "expected": 32,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 32,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "combined_fragment_table": true,
+          "compiler_callbacks": [
+            {
+              "callbacks_rows": 48,
+              "exact_matches": 16,
+              "missing": 0,
+              "missing_axes": [],
+              "non_vulkan_rows": 0,
+              "stage": "Vertex",
+              "unexpected": 0
+            },
+            {
+              "callbacks_rows": 0,
+              "exact_matches": 0,
+              "missing": 16,
+              "missing_axes": [
+                {
+                  "axis": "SHADOWS_CUBE",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "SHADOWS_DEPTH",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 0
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 4,
+                  "missing_disabled": 12,
+                  "missing_enabled": 4,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                },
+                {
+                  "axis": "anonymous",
+                  "expected_enabled": 8,
+                  "missing_disabled": 8,
+                  "missing_enabled": 8,
+                  "observed_enabled": 0,
+                  "raw_flag": 1
+                }
+              ],
+              "non_vulkan_rows": 0,
+              "stage": "Fragment",
+              "unexpected": 0
+            }
+          ],
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          },
+          "lod_pass_type_exact": true,
+          "ordinal": 1,
+          "properties_exact": true,
+          "registered": 16,
+          "registration_error_categories": {},
+          "registration_rejected": 0,
+          "requested": 16,
+          "route_census": {
+            "all_io_exact": 4,
+            "decoded_valid_pairs": 16,
+            "fragment_inputs_exact": 4,
+            "fragment_outputs_exact": 16,
+            "fragment_resource_names_types_exact": 4,
+            "interstage_compatible": 16,
+            "metadata_comparisons": 48,
+            "named_resource_graph_exact": 16,
+            "varying_type_multiset_exact": 16,
+            "vertex_inputs_exact": 16,
+            "vertex_outputs_exact": 4,
+            "vertex_resource_names_types_exact": 16
+          },
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 6,
+            "exact_matches": 16,
+            "expected": 16,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 16,
+            "unexpected": 0
+          }
+        }
+      ],
+      "same_run_default_controls": {
+        "calibration_default": {
+          "actual_sampled_edges_complete": true,
+          "calibration_observations": 9,
+          "image_candidates": [
+            "tag08_set0_low8"
+          ],
+          "known_dimension_oracle_exact": true,
+          "measurement_complete": true,
+          "sampler_candidates": [
+            "tag08_set0_low8"
+          ]
+        },
+        "shared_default": {
+          "authored_explicit_shared_index_rows": 0,
+          "authored_missing_shared_index_rows": 3,
+          "authored_shared_sampler_graph_exact": true,
+          "authored_variant_comparisons": 3,
+          "measurement_complete": true,
+          "shared_sentinel": -1,
+          "shared_sentinel_calibrated": true
+        }
+      },
+      "status": "OBSERVED_SHADOW_DEFAULT_ROUTERS",
+      "strict_original_shader_admitted": false
+    },
+    "scope": "Actual Unity Android Vulkan two full single-pass ShadowCaster router bundles plus two same-run controls. 24 group bodies cover48 keys (32+16); all48 registered, exact serialized key sets/flags, per-key combined decoded valid stages and named resource graph exact with144 metadata comparisons. Combined VS table supplies FS key mapping; zero independent Fragment callbacks, but actual FS modules decoded. Exact full IO8/48, VS outputs8, FS inputs12, FS resource names/types12, varying type multiset/interstage48. No independent engine selection/draw, original material binding, full seven-pass shader or semantic/value parity. Measurement success is not strict production admission."
+  },
+  "independent_model": {
+    "pointer_patch_cases": 2500,
+    "pointer_patch_matches": 2500,
+    "gate_cases": 128,
+    "gate_matches": 128,
+    "scope": "Synthetic anonymous four-slot type-only patch and completion admission logic; no actual source or GPU execution."
+  },
+  "prior_evidence_blob": "49b5391b9df9ae4ed27606ff555e956e8a309ec4",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_stage": true,
+    "gt_observed": true,
+    "gt_readback": true,
+    "gt_canary": true,
+    "gt_baseline": true,
+    "gt_null": true,
+    "gt_candidate": true,
+    "gt_failclosed": true,
+    "wm_stage": true,
+    "wm_groups": true,
+    "wm_controls_cal": true,
+    "wm_result": true,
+    "wm_registration": true,
+    "wm_keys": true,
+    "wm_callbacks": true,
+    "wm_census": true,
+    "wm_scope": true,
+    "synthetic_patch": true,
+    "synthetic_gate": true
+  },
+  "checks_total": 23,
+  "checks_passed": 23,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
