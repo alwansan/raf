@@ -1,0 +1,11 @@
+{
+  "status": "COMPLETE_EXPANDED_SHADER_STATIC_CONTROLS",
+  "actual_run": 47485959938,
+  "actual_job": 145567536387,
+  "actual_head": "76f2e08fb98b8134129ca83a94fbe7e99b4f2cf4",
+  "controls_passed": 3,
+  "actual_source_shader_census": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

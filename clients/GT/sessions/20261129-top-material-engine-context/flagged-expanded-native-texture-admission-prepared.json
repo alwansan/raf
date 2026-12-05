@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_EXPANDED_NATIVE_TEXTURE_ADMISSION_AND_SHADER_CENSUS",
+  "prior_run": 47485128417,
+  "scope": "Fresh same-instance export for private source identity rejoin. Execute 11-shader actual weighted source/export program census; stage every source-layout/sampler/identity-qualified Texture2D from 507 direct targets, 506 maximum, exact streamed original bytes with private authenticated spool, preserve original name/color space/format/sampler and GUID/fileID, count exceptional layout metadata/top mip without guessing. Isolated licensed Unity 2021.3.45f2 Vulkan editor sequentially creates native assets, rejoins exact same-export GUID only into generated NativeFormatImporter, verifies actual imported raw mip bytes/sampler/name/identity after synchronous import; unload each object, fixed per-item failure stages, no original material links or usage semantics claimed. Source hash before/after, no source payload artifact or production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
