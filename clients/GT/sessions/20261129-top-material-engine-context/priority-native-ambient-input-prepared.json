@@ -1,0 +1,11 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_AMBIENT_INPUT_CENSUS",
+  "prior_range_run": 47537568269,
+  "prior_shader_run": 47488588727,
+  "scope": "No AssetRipper or Unity export. Authenticate 82 serialized owners; reconstruct typed MeshRenderer material slots and shader pointers; require unique same-owner 5506/377 partition, three materials and exact 74-stage/58-program/33-pair/four-pass population, then regenerate 58 exact programs and map public ambient/SH/light constant-buffer lanes. Distinguish static translated register references, dynamic possible reads and declared-only. Fail closed if source population differs from previous bounded export. No runtime values, original pixel effect, or device proof.",
+  "controls": 5,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
