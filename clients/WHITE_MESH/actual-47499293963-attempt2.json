@@ -1,0 +1,37 @@
+{
+  "run_id": 47499293963,
+  "run_attempt": 2,
+  "job_id": 145612327151,
+  "head_sha": "1c5dff723aaaa3b041423a5b72ba683d9852b1ac",
+  "conclusion": "failure",
+  "exact_lavapipe_reference_staged": true,
+  "authored_controls": "success",
+  "build": {
+    "method_entered": true,
+    "receipt_present": true,
+    "child_exit": 2,
+    "apk_present": false,
+    "failure_category": "InvalidOperationException",
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "compiler_error_codes": []
+  },
+  "layer_built": false,
+  "emulator_started": false,
+  "swiftshader_capability_verified": false,
+  "artifact": {
+    "id": 15924657154,
+    "sha256": "b528dc46914eef6472f7250f240bfc1590dbf4304de702fbc79779d044308fa8",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Do not repeat unchanged build again. Add bounded repository/network error context classification from private logs and fixed public endpoint probes inside exact build image; no raw logs, arbitrary URLs or credentials published. Network census is not causal proof.",
+  "next_workflow_commit": "477be1bd7e3f5fc65978e5f0638154aee507f9c2",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
