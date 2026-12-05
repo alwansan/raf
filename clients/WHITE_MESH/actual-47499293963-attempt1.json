@@ -1,0 +1,36 @@
+{
+  "run_id": 47499293963,
+  "run_attempt": 1,
+  "job_id": 145609450040,
+  "head_sha": "1c5dff723aaaa3b041423a5b72ba683d9852b1ac",
+  "conclusion": "failure",
+  "exact_lavapipe_reference_staged": true,
+  "authored_controls": "success",
+  "build": {
+    "method_entered": true,
+    "receipt_present": true,
+    "child_exit": 2,
+    "apk_present": false,
+    "failure_category": "InvalidOperationException",
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "compiler_error_codes": []
+  },
+  "layer_built": false,
+  "emulator_started": false,
+  "swiftshader_capability_verified": false,
+  "artifact": {
+    "id": 15923523406,
+    "sha256": "2713b7e35785a366a3e9f71c995ba9079790f2a315f0f423f0bfdd7eb0f4b474",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "One unchanged retry of failed job accepted by GitHub. No renderer or shader changes; failure precedes emulator and cannot establish SwiftShader behavior.",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
