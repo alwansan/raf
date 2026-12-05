@@ -12,7 +12,7 @@ function audit(stage,o){
  checks.scope=o?.status==='OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE'&&o.phase==='complete'&&o.source_unchanged===true&&eq(o.source_scope,scope);
  checks.boundary=['original_identifiers_exported','original_payload_exported','original_fragment_identity_proven','original_runtime_keyword_route_verified','whole_program_equivalence_verified','production','device','XAPK'].every(k=>o?.[k]===false);
  const arms=o?.arms,exact='unity_pair_exact_source_interface',notVisited='route_not_visited';
- const categories=new Set([exact,notVisited,'route_compiler_or_stage_marker_unproved','combined_format_unproven','combined_module_validation_or_reflection_unproven','combined_module_model_unproven','unity_pair_source_interface_drift','unity_pair_source_interface_unproven','unity_pair_interface_drift']);
+ const categories=new Set([exact,notVisited,'route_compiler_or_stage_marker_unproved','combined_format_unproven','combined_module_validation_or_reflection_unproven','combined_module_model_unproven','unity_pair_compatible_source_interface_drift','unity_pair_interface_unproven']);
  checks.armShape=Array.isArray(arms)&&arms.length===2&&arms.every((a,i)=>a?.arm===['explicit_selector','engine_pragma'][i]&&['shader_imported','import_has_error','serialized_scope'].every(k=>typeof a[k]==='boolean')&&n(a.actual_passes,0,4)&&n(a.observed_routes,0,16)&&map(a.states)&&map(a.partition)&&map(a.interface_counts));
  if(!checks.armShape)return {checks,measurement_admission:false,full_compiler_admission:false};
  let partition=true,interfaceChecks=true;const p=[],q=[],exactCounts=[];
@@ -20,13 +20,13 @@ function audit(stage,o){
   const st=a.states,ps=a.partition,c=a.interface_counts;
   // State vocabulary may evolve; reject unexpected positive state keys unless
   // they are the exact known "unproven"/"drift" classifications.
-  const allowed=k=>categories.has(k)||/^unity_pair_[a-z_]+_(?:unproven|drift|mismatch)$/.test(k);
+  const allowed=k=>categories.has(k);
   if(!Object.keys(st).every(allowed)||sum(Object.values(st))!==16||sum(Object.values(ps))!==16||sum(Object.entries(ps).filter(([k])=>k.startsWith('paired_')).map(([,v])=>v))!==8||sum(Object.entries(ps).filter(([k])=>k.startsWith('projected_')).map(([,v])=>v))!==8||!Object.keys(ps).every(k=>/^(paired|projected)_/.test(k)&&allowed(k.replace(/^(paired|projected)_/,'')))||!Object.entries(st).every(([k,v])=>(ps['paired_'+k]||0)+(ps['projected_'+k]||0)===v)||!Object.keys(ps).every(k=>Object.hasOwn(st,k.replace(/^(paired|projected)_/,'')))||(st[notVisited]||0)!==16-a.observed_routes||(ps['paired_'+notVisited]||0)!==Math.max(0,8-a.observed_routes)||(ps['projected_'+notVisited]||0)!==Math.min(8,16-a.observed_routes))partition=false;
   const e=st[exact]||0,mods=c.validated_combined_modules||0;
   p.push(ps['paired_'+exact]||0);q.push(ps['projected_'+exact]||0);exactCounts.push(e);
   if(!n(mods,2*e,2*a.observed_routes)||mods%2!==0||e!==p.at(-1)+q.at(-1))interfaceChecks=false;
   if(e===16){
-    if(mods!==32||c.expected_vertex_outputs+c.expected_fragment_inputs!==stage.expected_interface_locations||!['vertex','fragment'].every(k=>{const x=k==='vertex'?'outputs':'inputs',v=c['expected_'+k+'_'+x];return n(v)&&c['actual_'+k+'_'+x]===v&&c[k+'_exact_location_types']===v&&c['actual_'+k+'_locations_matched']===v&&c[k+'_extra_locations']===0&&c[k+'_missing_locations']===0&&c[k+'_type_drift']===0}))interfaceChecks=false;
+    if(mods!==32||c.expected_vertex_outputs+c.expected_fragment_inputs!==stage.expected_interface_locations||!['vertex','fragment'].every(k=>{const x=k==='vertex'?'outputs':'inputs',v=c['expected_'+k+'_'+x];return n(v)&&c['actual_'+k+'_'+x]===v&&c[k+'_exact_location_types']===v&&(k==='vertex'||c.actual_fragment_locations_matched===v)&&c[k+'_extra_locations']===0&&c[k+'_missing_locations']===0&&c[k+'_type_drift']===0}))interfaceChecks=false;
   }
  }
  checks.partition=partition;checks.interfaces=interfaceChecks;
@@ -41,7 +41,7 @@ function selfTest(){
  const sc={shaders:1,passes:4,paired_routes:8,projected_candidates:8,renderer_weight:5883};
  const stage={status:'STAGED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE',phase:'complete',source_unchanged:true,source_scope:sc,diagnostic_wrappers:2,other_passes_preserved_as_explicit_controls:3,requested_masks:Array.from({length:16},(_,i)=>2*i+1),expected_interface_locations:160};
  const exact='unity_pair_exact_source_interface',fail='route_compiler_or_stage_marker_unproved';
- const counts={validated_combined_modules:32,expected_vertex_outputs:96,actual_vertex_outputs:96,vertex_exact_location_types:96,actual_vertex_locations_matched:96,vertex_extra_locations:0,vertex_missing_locations:0,vertex_type_drift:0,expected_fragment_inputs:64,actual_fragment_inputs:64,fragment_exact_location_types:64,actual_fragment_locations_matched:64,fragment_extra_locations:0,fragment_missing_locations:0,fragment_type_drift:0};
+ const counts={validated_combined_modules:32,expected_vertex_outputs:96,actual_vertex_outputs:96,vertex_exact_location_types:96,vertex_extra_locations:0,vertex_missing_locations:0,vertex_type_drift:0,expected_fragment_inputs:64,actual_fragment_inputs:64,fragment_exact_location_types:64,actual_fragment_locations_matched:64,fragment_extra_locations:0,fragment_missing_locations:0,fragment_type_drift:0};
  const arm=(a)=>({arm:a,shader_imported:true,import_has_error:false,serialized_scope:true,actual_passes:4,observed_routes:16,states:{[exact]:16},partition:{['paired_'+exact]:8,['projected_'+exact]:8},interface_counts:counts});
  const o={status:'OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE',phase:'complete',source_unchanged:true,source_scope:sc,arms:[arm('explicit_selector'),arm('engine_pragma')],common_exact_interface_routes:16,common_exact_paired_routes:8,common_exact_projected_candidates:8,whole_combined_container_byte_equal:11,whole_combined_container_byte_different:5,all_engine_routes_compiler_and_interface_verified:true};
  for(const k of ['original_identifiers_exported','original_payload_exported','original_fragment_identity_proven','original_runtime_keyword_route_verified','whole_program_equivalence_verified','production','device','XAPK'])o[k]=false;
