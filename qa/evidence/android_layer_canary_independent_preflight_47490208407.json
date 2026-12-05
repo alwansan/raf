@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "AUTHORED_OBSERVER_INDEPENDENT_AGGREGATE_GATE_PREPARED",
+  "lab_base": "5960c02e85e350f294f0d9c06348d378b291f553",
+  "producer": {
+    "run": 47490208407,
+    "job": 145580971919,
+    "head": "383b08036f4910351d3f3dbab67051fff818cd8a",
+    "status_at_check": "in_progress",
+    "passed_steps": [
+      "authored verifier controls",
+      "source-free player build and explicit boot mode",
+      "pinned lifecycle observer checkout",
+      "NDK x86_64 layer build"
+    ],
+    "current_step": "Run authored off-on layer canary on disposable Android Vulkan emulator",
+    "actual_observer_admitted": false,
+    "artifact": null
+  },
+  "independent": {
+    "path": "qa/audit_android_layer_canary.mjs",
+    "synthetic_only": true,
+    "passed": 28,
+    "total": 28,
+    "method": "Evaluated authored JS functions in memory, positive and negative fixture log cases; Node CLI not independently executed. Run/job/head/digest authentication and actual module byte verification remain separate.",
+    "tests": [
+      {
+        "name": "complete",
+        "pass": true
+      },
+      {
+        "name": "timestamped",
+        "pass": true
+      },
+      {
+        "name": "two_vertex_modules_allowed",
+        "pass": true
+      },
+      {
+        "name": "wrong_run",
+        "pass": true
+      },
+      {
+        "name": "inconclusive",
+        "pass": true
+      },
+      {
+        "name": "missing_observer_receipt",
+        "pass": true
+      },
+      {
+        "name": "duplicate_receipt",
+        "pass": true
+      },
+      {
+        "name": "missing_layer_configuration",
+        "pass": true
+      },
+      {
+        "name": "missing_build",
+        "pass": true
+      },
+      {
+        "name": "missing_guest",
+        "pass": true
+      },
+      {
+        "name": "guest_capture_error",
+        "pass": true
+      },
+      {
+        "name": "extra_baseline_files",
+        "pass": true
+      },
+      {
+        "name": "wrong_observed_file_count",
+        "pass": true
+      },
+      {
+        "name": "missing_capture_error_field",
+        "pass": true
+      },
+      {
+        "name": "guest_exit_pending",
+        "pass": true
+      },
+      {
+        "name": "guest_fatal",
+        "pass": true
+      },
+      {
+        "name": "missing_exit",
+        "pass": true
+      },
+      {
+        "name": "transport_failure",
+        "pass": true
+      },
+      {
+        "name": "frame_drift",
+        "pass": true
+      },
+      {
+        "name": "rollback_drift",
+        "pass": true
+      },
+      {
+        "name": "bad_pixel_count",
+        "pass": true
+      },
+      {
+        "name": "ambiguous_draw_count",
+        "pass": true
+      },
+      {
+        "name": "draw_bound",
+        "pass": true
+      },
+      {
+        "name": "fragment_rollback_drift",
+        "pass": true
+      },
+      {
+        "name": "fragment_not_distinct",
+        "pass": true
+      },
+      {
+        "name": "vertex_inconsistent",
+        "pass": true
+      },
+      {
+        "name": "false_original_route_promotion",
+        "pass": true
+      },
+      {
+        "name": "missing_scope",
+        "pass": true
+      }
+    ]
+  },
+  "scope": "Authored-only observer calibration; no original game assets, runtime engine route, actual canary success or clean shutdown claim. No duplicate dispatch or other branch edits."
+}
