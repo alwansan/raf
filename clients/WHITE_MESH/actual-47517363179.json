@@ -1,0 +1,154 @@
+{
+  "run_id": 47517363179,
+  "run_attempt": 1,
+  "job_id": 145665798829,
+  "head_sha": "5a8a3150965e1391e6105d02f800986b8d67a201",
+  "conclusion": "success",
+  "authored_controls": 6,
+  "observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "ordered_material_edges_exact": 3,
+    "original_payload_exported": false,
+    "original_scene_export_identity_verified": false,
+    "original_scene_identity_verified": false,
+    "original_scene_runnable": false,
+    "original_source_naturally_active": true,
+    "original_source_scene_anchor_exact": true,
+    "owner_component_census": {
+      "MeshFilter": 1,
+      "MeshRenderer": 1,
+      "Transform": 1,
+      "other": 1
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "renderer_pointer_census": {
+      "counts": {
+        "external": 3,
+        "invalid_pointer": 0,
+        "local": 1,
+        "nonnull": 4,
+        "null": 5,
+        "object_unavailable": 0,
+        "owner_unavailable": 0,
+        "total": 9,
+        "typed": 4,
+        "unproved": 0
+      },
+      "distinct_nonnull_targets": 4,
+      "typed_target_classes": {
+        "GameObject": 1,
+        "Material": 3
+      }
+    },
+    "scene_context_object_counts": {
+      "LODGroup": 19774,
+      "Light": 107,
+      "LightmapSettings": 1,
+      "RenderSettings": 1
+    },
+    "scene_dependency_closure_verified": false,
+    "source_light_activity_census": {
+      "active_culling_mask_known": 106,
+      "active_includes_renderer_layer": 106,
+      "serialized_active": 106,
+      "serialized_inactive": 1
+    },
+    "source_lod_membership_census": {
+      "decoded": 19774
+    },
+    "source_lod_memberships": [],
+    "source_mesh_edge_exact": true,
+    "source_owners_rehashed": true,
+    "source_renderer_field_presence": {
+      "m_CastShadows": true,
+      "m_Enabled": true,
+      "m_LightProbeUsage": true,
+      "m_LightProbeVolumeOverride": true,
+      "m_LightmapIndex": true,
+      "m_LightmapIndexDynamic": true,
+      "m_LightmapTilingOffset": true,
+      "m_LightmapTilingOffsetDynamic": true,
+      "m_Materials": true,
+      "m_MotionVectors": true,
+      "m_ProbeAnchor": true,
+      "m_RayTracingMode": true,
+      "m_ReceiveShadows": true,
+      "m_ReflectionProbeUsage": true,
+      "m_RenderingLayerMask": true,
+      "m_SortingLayerID": true,
+      "m_SortingOrder": true,
+      "m_StaticBatchInfo": true,
+      "m_StaticBatchRoot": true
+    },
+    "source_scene_context_inventory_complete": true,
+    "source_scene_settings_pointer_census": {
+      "LightmapSettings": [
+        {
+          "decoded": true,
+          "pointers": {
+            "counts": {
+              "external": 1,
+              "invalid_pointer": 0,
+              "local": 0,
+              "nonnull": 1,
+              "null": 1,
+              "object_unavailable": 0,
+              "owner_unavailable": 0,
+              "total": 2,
+              "typed": 1,
+              "unproved": 0
+            },
+            "distinct_nonnull_targets": 1,
+            "typed_target_classes": {
+              "LightingSettings": 1
+            }
+          }
+        }
+      ],
+      "RenderSettings": [
+        {
+          "decoded": true,
+          "pointers": {
+            "counts": {
+              "external": 2,
+              "invalid_pointer": 0,
+              "local": 1,
+              "nonnull": 3,
+              "null": 3,
+              "object_unavailable": 0,
+              "owner_unavailable": 1,
+              "total": 6,
+              "typed": 2,
+              "unproved": 0
+            },
+            "distinct_nonnull_targets": 3,
+            "typed_target_classes": {
+              "Cubemap": 1,
+              "Material": 1
+            }
+          }
+        }
+      ]
+    },
+    "source_shader_objects": 2,
+    "source_world": {
+      "chain_depth": 5,
+      "finite": true,
+      "mirrored": false,
+      "nondegenerate": true,
+      "world_matrix_identity": false
+    },
+    "status": "OBSERVED_ORIGINAL_SOURCE_SCENE_CONTEXT",
+    "stream_payloads_acquired": false,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15930764411,
+    "sha256": "597ae89cb9f2a858ad3bcd5f15c96fbf5c2acc51c8760dbb2f963c750d55bfe9",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Attempt a bounded fresh private source/export identity join for the exact multi-slot source graph; acquire only necessary serialized owner closure and proven mesh stream; classify missing RenderSettings reference, do not admit full scene or shader installation."
+}
