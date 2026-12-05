@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_AUTHORED_DEFAULT_EXPRESSION_SHAPE_SELFTEST",
+  "run": 47551165406,
+  "job": 145770961266,
+  "head": "2e01957f8614a3146d33b72e5a52ae595ba2313c",
+  "observed_status": "completed",
+  "conclusion": "failure",
+  "prior_other_sites_authenticated": 2,
+  "authored_tool_compiled": true,
+  "observed_marker": "GT_SCRIPT_DEFAULT_SHAPE_INCONCLUSIVE",
+  "controls_passed": null,
+  "exact_failed_fixture_observed": false,
+  "identified_code_review_discrepancy": "The array initializer fixture's outer expression is the enclosing return, while old expected outer shape was array initializer; corrected expected shape only and added fixture ordinal on authored failures. This discrepancy is verified by code review but not proven to be the sole actual failure.",
+  "retry_code_commit": "d9e0f8e19746cc5467ea0cce1c8ec9d35e56c2ec",
+  "retry_workflow_head": "9c385edb7cdf8567f70156a8928ba6dfb4e63269",
+  "original_acquisition": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
