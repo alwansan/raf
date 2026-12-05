@@ -1,0 +1,56 @@
+name: GT G4 default cast argument metadata authored controls (NO ORIGINAL ACQUISITION)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-script-default-cast-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            tools/gt_original_script_default_cast
+            tools/gt_original_script_default_context
+            clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-shape-actual-47552145928.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Verify actual original cast-argument population and run synthetic metadata controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tools/gt_original_script_default_cast/CastContext.cs)" = 97e64cc2a7854fea3d7949bd66c307e560ed039f
+          test "$(git hash-object tools/gt_original_script_default_cast/stage.py)" = a2cce6acaf9f002d4f7f9eef3595b4ea78cb3910
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-shape-actual-47552145928.json)" = 63d9a2573a994cfab72075d9b87df34334b643a9
+          test "$(git hash-object tools/gt_original_script_default_context/Program.cs)" = 345e41c8c865cca24e6577ae4d6bc60165276eda
+          test "$(git hash-object tools/gt_original_script_default_context/ScriptSiteContext.csproj)" = d952bf7f807af0481717f2679f5e8522a932f29f
+          python3 - <<'PY'
+          import json
+          r=json.load(open("clients/GT/sessions/20261203-nonfft-compute-translation/original-script-default-shape-actual-47552145928.json"))
+          a=r["actual"];s=a["observed"]
+          assert r["run"]==47552145928 and r["conclusion"]=="success"
+          assert a["authenticated_sites"]==a["unique_methods_with_body"]==2 and a["prior_aggregate_reproduced"] is True
+          assert s["immediate_shapes"]==[0]*16+[2]+[0]*9 and s["outer_shapes"]==[0,2]+[0]*24
+          assert s["semantic_binding_verified"] is False and s["exact_instruction_mapping_verified"] is False
+          assert r["editor_identity"]["compilation_failed_observed"] is True
+          print("GT_PRIOR_AUTHENTICATED_CAST_ARGUMENT_SITES=2")
+          PY
+          d="$(mktemp -d "$RUNNER_TEMP/gt-default-cast.XXXXXX")"
+          trap 'rm -rf -- "$d"' EXIT
+          python3 tools/gt_original_script_default_cast/stage.py --source tools/gt_original_script_default_context/Program.cs --destination "$d/Program.cs"
+          cp tools/gt_original_script_default_cast/CastContext.cs "$d/"
+          cp tools/gt_original_script_default_context/ScriptSiteContext.csproj "$d/"
+          sdk="$(dotnet --list-sdks | awk '$1 ~ /^9\.0\.[0-9]+$/ {print $1}' | sort -V | tail -n 1)"
+          [[ "$sdk" =~ ^9\.0\.[0-9]+$ ]]
+          printf '{"sdk":{"version":"%s","rollForward":"disable"}}\n' "$sdk" > "$d/global.json"
+          cd "$d"
+          test "$(dotnet --version)" = "$sdk"
+          timeout 240s dotnet publish ScriptSiteContext.csproj -c Release --self-contained false -o "$d/out"
+          dotnet "$d/out/ScriptSiteContext.dll" --selftest
