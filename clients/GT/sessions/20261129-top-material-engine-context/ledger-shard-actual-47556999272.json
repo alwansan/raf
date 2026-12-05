@@ -1,0 +1,23 @@
+{
+  "status": "GT_SOURCE_BACKED_RESTORATION_LEDGER_VALID",
+  "run": 47556999272,
+  "job": 145789442304,
+  "head": "b165ed41808ffe830997876972074252e397c298",
+  "conclusion": "success",
+  "tests_passed": 11,
+  "moved_keys": 53,
+  "guard_limit_bytes": 262144,
+  "plan_bytes_after": 195203,
+  "state_bytes_after": 185877,
+  "shard": "ledger/20261205-common-01.json",
+  "shard_blob": "2ab08d9ba538586809abefd054cf5c6a88a7a140",
+  "source_owner_count": 82,
+  "workstreams": 12,
+  "milestones": 6,
+  "remaining_postvendor_dummy_material_docs": 770,
+  "device_proof_workstreams": 0,
+  "native_build_latest_result_unverified": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

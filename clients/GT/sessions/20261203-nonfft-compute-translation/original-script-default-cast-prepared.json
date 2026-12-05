@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_AUTHENTICATED_ORIGINAL_DEFAULT_CAST_METADATA",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_original_run": 47552145928,
+  "prior_authored_run": 47554194011,
+  "prior_original_sites": 2,
+  "prior_method_population": 2,
+  "prior_authored_cast_controls": 12,
+  "adapter_blob": "851c531e3ad73e765c35ffa59617a8d33604134c",
+  "workflow_blob": "71a086325616f963077d520a12bd19d726135d5b",
+  "workflow": ".github/workflows/raft-gt-original-script-default-cast.yml",
+  "planned_new_python_controls": 13,
+  "actual_observed": false,
+  "scope": "Fresh exact original source export/editor CS0246 authentication, strict reproduction of prior default-cast shape and owner/method aggregates, then separately staged cast metadata tool with source and assembly pre/post fingerprint checks. Fixed schema and sorted aggregate-only rows; lexical call, conversion operand/operator, and adjacent predecessor candidates only. Unsupported shape retained; no semantic binding, missing type guess, or instruction identity. No production or device run.",
+  "dispatch": "push of new diagnostic workflow",
+  "original_destination_identity_verified": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
