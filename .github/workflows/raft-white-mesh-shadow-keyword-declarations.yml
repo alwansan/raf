@@ -1,4 +1,4 @@
-name: WHITE MESH exact ShadowCaster keyword declaration calibration
+name: WHITE MESH ShadowCaster SVC registration and compiler key discriminator
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -134,7 +134,7 @@ jobs:
           cp tools/white_mesh_batch/Wm01ShadowKeywordBuild.cs wm01-multi-layout-project/Assets/Editor/
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-multi-layout-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-multi-layout-project/ProjectSettings/ProjectVersion.txt
-      - name: Build four isolated keyword-declaration Android Vulkan probes
+      - name: Build eight isolated keyword-declaration Android Vulkan probes
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -155,7 +155,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Verify actual keyword registration and serialized flag and variant keys
+      - name: Compare registration errors compiler input and serialized key coverage
         if: always() && steps.stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
