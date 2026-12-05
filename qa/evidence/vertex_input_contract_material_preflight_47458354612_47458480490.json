@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_VERTEX_INPUT_CONTRACT_AND_MATERIAL_PREFLIGHT_AUDIT",
+  "wm": {
+    "run": 47458354612,
+    "job": 145477429918,
+    "head": "144aded8f5bcc23f07808090cb32e466060dff7b",
+    "artifact": {
+      "id": 15905571790,
+      "bytes": 3100,
+      "digest": "sha256:42d3a195c5c161122e112ea400bd572e47e70fb1ca7d9cc19f01efa89214b8d2"
+    },
+    "authored_controls": 184,
+    "prior_lab_blob": "82638c0fa47efdb41da690ff85f5f3f61b19cf33",
+    "prior_source_receipt_blob": "f66726b4d5d3c1ed3ff2ec3996de4388c7dbbbf3",
+    "vertex_contract": {
+      "component_fill_required_records": 215,
+      "distinct_pair_input_profiles": 1,
+      "extent_exact_records": 645,
+      "missing_channel_records": 215,
+      "pairs": 215,
+      "rows": [
+        {
+          "attribute": 0,
+          "component_type": 3,
+          "dimension": 3,
+          "format": 0,
+          "missing_mask": 8,
+          "records": 215,
+          "status": "component_fill",
+          "used_mask": 15
+        },
+        {
+          "attribute": 1,
+          "component_type": 3,
+          "dimension": 4,
+          "format": 1,
+          "missing_mask": 0,
+          "records": 215,
+          "status": "extent_exact",
+          "used_mask": 7
+        },
+        {
+          "attribute": 2,
+          "component_type": 3,
+          "dimension": 4,
+          "format": 1,
+          "missing_mask": 0,
+          "records": 215,
+          "status": "extent_exact",
+          "used_mask": 15
+        },
+        {
+          "attribute": 4,
+          "component_type": 3,
+          "dimension": 2,
+          "format": 1,
+          "missing_mask": 0,
+          "records": 215,
+          "status": "extent_exact",
+          "used_mask": 3
+        },
+        {
+          "attribute": 5,
+          "component_type": 3,
+          "dimension": 0,
+          "format": -1,
+          "missing_mask": 3,
+          "records": 215,
+          "status": "missing_channel",
+          "used_mask": 3
+        }
+      ],
+      "unmapped_records": 0
+    },
+    "per_pass_material_pairs": [
+      [
+        24,
+        16
+      ],
+      [
+        39,
+        26
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "channels": [
+      {
+        "attribute": 0,
+        "dimension_low_nibble": 3,
+        "format": 0,
+        "high_nibble_present": false,
+        "offset": 0,
+        "stream": 0
+      },
+      {
+        "attribute": 1,
+        "dimension_low_nibble": 4,
+        "format": 1,
+        "high_nibble_present": true,
+        "offset": 12,
+        "stream": 0
+      },
+      {
+        "attribute": 2,
+        "dimension_low_nibble": 4,
+        "format": 1,
+        "high_nibble_present": false,
+        "offset": 20,
+        "stream": 0
+      },
+      {
+        "attribute": 4,
+        "dimension_low_nibble": 2,
+        "format": 1,
+        "high_nibble_present": false,
+        "offset": 28,
+        "stream": 0
+      }
+    ],
+    "stride": 32,
+    "scope": "All five user input records per pair; POSITION requires W, TEXCOORD1 absent, NORMAL/TANGENT/TEXCOORD0 component extents exact. Original stream authentication from prior receipt only, not runtime fetch or observed defaults. Counts are repeated per 215 projected pairs, not distinct meshes or channels."
+  },
+  "independent_authored_model": {
+    "mask_cases": 75,
+    "mask_matches": 75,
+    "pass_material_cells": 14,
+    "cell_matches": 14,
+    "byte_coverage": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scope": "Independent integer mask arithmetic and static 32-byte layout partition, not GPU behavior. Whole absent input and missing component of a present input are distinct; two different candidate UV1 values satisfy the same static absence observation, so metadata cannot identify actual defaults."
+  },
+  "gt": {
+    "failed_run": 47458480490,
+    "job": 145477821482,
+    "head": "ef6c869f7b60af9869ebde11792443500fb2cde2",
+    "phase": "authored_controls_before_original_acquisition",
+    "exception": "SyntaxError: unterminated string literal (detected at line 122)",
+    "repair_head": "f8d6d5a0a666b5c6a52bed62efeeebf9fbb73ea1",
+    "repair_review": "Stray fixture quote removed; workflow compiles three Python files before running controls. Source-free preflight passed in replacement run at check, subsequent export and material closure not yet observed. No weakened material comparison predicate. Serialized UV and numeric binary32 comparison does not prove target texture class, bytes, GPU sampling, or runtime uniforms.",
+    "replacement_run": 47459450740,
+    "replacement_job": 145481090662,
+    "replacement_status_at_check": "in_progress",
+    "original_material_closure_observed": false
+  },
+  "next": "Authored Android Vulkan A/B/A probe: isolate absent whole attribute from present RGB position with absent W; distinguish explicitly supplied alternatives; keep actual engine default/route and original vertex fetch unproved until measured on actual path.",
+  "checks": {
+    "artifact_digest": true,
+    "artifact_size": true,
+    "authored_controls": true,
+    "actual_aggregate": true,
+    "measured": true,
+    "prior_payload": true,
+    "fresh_payload_not_claimed": true,
+    "index_extent": true,
+    "projection_matrix": true,
+    "pair_count": true,
+    "one_profile": true,
+    "all_cells": true,
+    "all_rows": true,
+    "exact_profiles": true,
+    "prior_counts": true,
+    "total_user_rows": true,
+    "unmapped_zero": true,
+    "stride": true,
+    "channel_formats": true,
+    "missing_uv1": true,
+    "mask_reference": true,
+    "runtime_limits": true
+  },
+  "checks_passed": 22,
+  "checks_total": 22,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
