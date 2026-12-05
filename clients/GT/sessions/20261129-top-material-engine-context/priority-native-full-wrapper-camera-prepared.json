@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_FULL_WRAPPER_CAMERA_COMPARISON",
+  "prior_actual_run": 47525500138,
+  "prior_actual_head": "81ac3638e9ea4e501e7f2124f583ca7f487260eb",
+  "prior_isolated_contexts_valid": 12,
+  "prior_isolated_chromatic_contexts": 6,
+  "prior_source_tag_class": "forward_base_spelling_variant",
+  "method": "Reauthenticate fresh same-instance native asset closure and previous actual. Retain 12 isolated original/canonical tag controls and add 6 full four-pass wrapper draws with the same selected native submesh, material clone, explicit Pass0 selector, camera and light A/B/A. Compare each full wrapper RGBA/RGB to original single-pass at both light states; retain coverage/restore/no-error/finite and exact direct baseline gates. Full wrapper camera route is Unity automatic pass scheduling but explicit diagnostic selectors remain, so not original runtime keyword route or scene proof. No original source edits.",
+  "planned_new_controls": 1,
+  "planned_total_contexts": 18,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

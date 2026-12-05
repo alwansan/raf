@@ -47,10 +47,20 @@ def single_passes(text):
         out.append(p+s+"\nHLSLPROGRAM\n"+math+"}\nFallback Off\n}\n")
     need(all(x.split("\nHLSLPROGRAM\n",1)[1].startswith(math) for x in out),"context_math_unchanged")
     return mode,out
+def full_comparison(row,valid,reference_valid):
+    need(type(row["isolatedComparisonObserved"]) is bool,"context_full_compare")
+    fields=("isolatedRgbChangedA","isolatedRgbChangedB","isolatedRgbaChangedA","isolatedRgbaChangedB")
+    need(all(type(row[k]) is int and 0<=row[k]<=4096 for k in fields),"context_full_compare")
+    need(row["isolatedRgbChangedA"]<=row["isolatedRgbaChangedA"] and row["isolatedRgbChangedB"]<=row["isolatedRgbaChangedB"],"context_full_compare")
+    if not (valid and reference_valid and row["isolatedComparisonObserved"]):return "unproved"
+    return "exact_rgba_both_lights" if not any(row[k] for k in fields) else "rgb_difference" if row["isolatedRgbChangedA"] or row["isolatedRgbChangedB"] else "alpha_only_difference"
 def stage(a,out):
     previous=explicit.read("priority-native-color-effect-actual-47520229227.json")
     q=previous["observed"]
     need(previous["actual_run"]==47520229227 and previous["full_diagnostic_gate_pass"] is True and q["all_color_diagnostic_controls_exact"] is True and q["color_route_counts"]["black_pixels"]==7616 and q["color_route_counts"]["chromatic_pixels"]==0 and q["color_route_counts"]["valid_no_coverage"]==12 and q["color_slot_effect_states"]=={"no_rgb_effect_observed":7,"not_visited":0,"replacement_effect_without_rgb_separation":1},"context_prior")
+    prev=explicit.read("priority-native-renderer-context-actual-47525500138.json")
+    p=prev["observed"]
+    need(prev["actual_run"]==47525500138 and p["all_context_controls_exact"] is True and p["context_counts"]=={"chromatic_contexts":6,"light_response_contexts":6,"mesh_exact":3,"not_visited":0,"original_direct_isolation_exact":3,"shaders_exact":3,"valid_contexts":12} and p["original_pass_mode"]=="forward_base_spelling_variant","context_prior_camera_actual")
     explicit.stage(a,out)
     dp=a.private/"priority-native-draw-private";pp=dp/"draw-geometry-plan.json";plan=json.loads(pp.read_text())
     folder=a.private/"expanded-native-join";native=json.loads((folder/"texture-join-plan.json").read_text())
@@ -64,7 +74,7 @@ def stage(a,out):
         m["effectView"]=q["color_probe_rows"][i]["view"]
     need([m["effectView"] for m in plan["meshes"]]==[4,4,2],"context_view_scope")
     pp.write_text(json.dumps(plan,allow_nan=False,separators=(",",":")),encoding="utf8")
-    out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=12,context_math_unchanged=True)
+    out.update(context_prepared=True,original_pass_mode=mode,alternate_pass_mode="untagged" if mode=="forward_base" else "forward_base",context_witnesses=3,context_rows_expected=18,full_wrapper_contexts_expected=6,context_math_unchanged=True)
 def audit(a,out):
     st=json.loads(a.receipt.read_text());need(st["context_prepared"] is True and st["context_math_unchanged"] is True,"context_stage")
     need(st["original_pass_mode"] in ("untagged","forward_base","forward_base_spelling_variant","other_source_tag") and st["alternate_pass_mode"]==("untagged" if st["original_pass_mode"]=="forward_base" else "forward_base"),"context_pass_mode_pair")
@@ -72,11 +82,11 @@ def audit(a,out):
     dp=a.private/"priority-native-draw-private";plan=json.loads((dp/"draw-geometry-plan.json").read_text())
     raw=json.loads((a.private/"priority-native-draw-result.json").read_text())
     need(all(explicit.digest(dp/("context-%d.shader"%i))==sha for i,sha in enumerate(plan["contextShaderShas"])),"context_wrapper_unchanged")
-    counts=Counter();rows=[]
+    counts=Counter();full=Counter();rows=[]
     for i,q in enumerate(raw["rows"]):
         need(q["index"]==i and type(q["contextMeshExact"]) is bool and type(q["contextShadersExact"]) is bool,"context_row")
         counts["mesh_exact"]+=int(q["contextMeshExact"]);counts["shaders_exact"]+=int(q["contextShadersExact"])
-        cases=q["contexts"];need(len(cases)<=4,"context_case_scope")
+        cases=q["contexts"];need(len(cases)<=6,"context_case_scope")
         rr=[]
         for j,v in enumerate(cases):
             need((v["arm"],v["context"])==divmod(j,2) and type(v["frames"]) is int and 0<=v["frames"]<=5,"context_case_scope")
@@ -85,18 +95,41 @@ def audit(a,out):
             for k in ("lightRgbChanged","baselineRgbChanged","geometryPixels","coveredA","coveredB","outsideGeometry"):
                 need(type(v[k]) is int and 0<=v[k]<=4096,"context_counts")
             valid=(v["completed"] and v["frames"]==5 and all(v[k] for k in flags if k!="baselineExact") and v["geometryPixels"]>0 and v["outsideGeometry"]==0 and v["a"] is not None and v["b"] is not None and color.color_stats(v["a"]) and color.color_stats(v["b"]) and v["coveredA"]<=v["a"]["rgb"] and v["coveredB"]<=v["b"]["rgb"])
-            if valid:
-                counts["valid_contexts"]+=1
-                counts["chromatic_contexts"]+=int(v["a"]["chromatic"]>0 or v["b"]["chromatic"]>0)
-                counts["light_response_contexts"]+=int(v["lightRgbChanged"]>0)
-                if v["arm"]==0 and v["context"]==0:counts["original_direct_isolation_exact"]+=int(v["baselineExact"])
-            rr.append(dict(v,valid=valid))
-        counts["not_visited"]+=4-len(cases)
+            if v["arm"]<2:
+                if valid:
+                    counts["valid_contexts"]+=1
+                    counts["chromatic_contexts"]+=int(v["a"]["chromatic"]>0 or v["b"]["chromatic"]>0)
+                    counts["light_response_contexts"]+=int(v["lightRgbChanged"]>0)
+                    if v["arm"]==0 and v["context"]==0:counts["original_direct_isolation_exact"]+=int(v["baselineExact"])
+                need(v["isolatedComparisonObserved"] is False,"context_full_compare")
+                rr.append(dict(v,valid=valid))
+            else:
+                comparison=full_comparison(v,valid,rr[v["context"]]["valid"])
+                full["visited"]+=1;full["valid"]+=int(valid)
+                full[comparison]+=1
+                if valid:
+                    full["chromatic"]+=int(v["a"]["chromatic"]>0 or v["b"]["chromatic"]>0)
+                    full["light_response"]+=int(v["lightRgbChanged"]>0)
+                    if v["context"]==0:full["direct_baseline_exact"]+=int(v["baselineExact"])
+                rr.append(dict(v,valid=valid,full_wrapper_comparison=comparison))
+        counts["not_visited"]+=max(0,4-len(cases))
+        full["not_visited"]+=2-max(0,len(cases)-4)
         rows.append(dict(witness=i,mesh_exact=q["contextMeshExact"],shaders_exact=q["contextShadersExact"],contexts=rr))
     counts["not_visited"]+=4*(3-len(raw["rows"]))
+    full["not_visited"]+=2*(3-len(raw["rows"]))
     complete=out["all_three_isolated_explicit_math_draw_witnesses_exact"] and counts["mesh_exact"]==counts["shaders_exact"]==counts["original_direct_isolation_exact"]==3 and counts["valid_contexts"]==12
-    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_RENDERER_CONTEXT",phase="complete",original_pass_mode=st["original_pass_mode"],alternate_pass_mode=st["alternate_pass_mode"],context_counts=dict(counts),context_rows=rows,all_context_controls_exact=complete,full_wrapper_counts=dict(full),full_wrapper_comparison_complete=complete and full["valid"]==6 and full["direct_baseline_exact"]==3 and full["unproved"]==0,original_runtime_keyword_route_verified=False,original_scene_lighting_verified=False,actual_original_color_equivalence_verified=False)
 class Controls(unittest.TestCase):
+    def test_full_wrapper_comparison(self):
+        q=dict(isolatedComparisonObserved=True,isolatedRgbChangedA=0,isolatedRgbChangedB=0,isolatedRgbaChangedA=0,isolatedRgbaChangedB=0)
+        self.assertEqual(full_comparison(q,True,True),"exact_rgba_both_lights")
+        q["isolatedRgbaChangedB"]=1
+        self.assertEqual(full_comparison(q,True,True),"alpha_only_difference")
+        q["isolatedRgbChangedB"]=1
+        self.assertEqual(full_comparison(q,True,True),"rgb_difference")
+        self.assertEqual(full_comparison(q,True,False),"unproved")
+        q["isolatedRgbChangedA"]=1
+        with self.assertRaises(ValueError):full_comparison(q,True,True)
     def test_pass_isolation(self):
         src='Shader "Original" {\nProperties { }\nSubShader {\n'+('Pass {\nTags { }\nHLSLPROGRAM\nfloat4 x;\nENDHLSL\n}\n'*4)+'}\n}\n'
         mode,out=single_passes(src);self.assertEqual(mode,"untagged")

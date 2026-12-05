@@ -20,6 +20,8 @@ public static class PriorityNativeRendererContext {
         public int arm,context,frames,lightRgbChanged,baselineRgbChanged,geometryPixels,coveredA,coveredB,outsideGeometry;
         public bool propertiesExact,selectorExact,geometryExact,restoreExact,baselineExact,completed,lightRestoreExact;
         public ColorStats a,b;
+        public bool isolatedComparisonObserved;
+        public int isolatedRgbChangedA,isolatedRgbChangedB,isolatedRgbaChangedA,isolatedRgbaChangedB;
     }
     [Serializable] sealed class Item {
         public int index,materialIndex,vertexCount,indexFormat,vertexBytes,indexBytes,selectedSubmesh,submeshCount;
@@ -165,8 +167,12 @@ public static class PriorityNativeRendererContext {
             renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
             row.contextShadersExact=wrappers.Length==2&&wrappers.All(x=>x!=null&&x.isSupported&&!ShaderUtil.ShaderHasError(x)&&x.passCount==1);
             Need(row.contextShadersExact);
-            for(int arm=0;arm<2;arm++){
-                clone=new Material(mat);clone.shader=wrappers[arm];clone.CopyPropertiesFromMaterial(mat);
+            var isolated=new Color[2][][];
+            for(int arm=0;arm<3;arm++){
+                // Arm 2 keeps the full authenticated four-pass wrapper.
+                clone=new Material(mat);
+                if(arm<2)clone.shader=wrappers[arm];
+                clone.CopyPropertiesFromMaterial(mat);
                 // Change shader identity only on this temporary diagnostic clone.
                 // Restore exactly the diagnostic selector and original queue.
                 clone.renderQueue=mat.renderQueue;clone.enableInstancing=mat.enableInstancing;clone.shaderKeywords=mat.shaderKeywords;
@@ -174,7 +180,8 @@ public static class PriorityNativeRendererContext {
                     var q=new ContextRow{arm=arm,context=context};row.contexts.Add(q);
                     try{
                         q.propertiesExact=SameProperties(mat,clone,false);q.selectorExact=Selector(clone,plan.routeOrdinal);
-                        Need(q.propertiesExact&&q.selectorExact&&clone.passCount==1);
+                        Need(q.propertiesExact&&q.selectorExact&&clone.passCount==(arm==2?4:1));
+                        if(arm==2)Need(clone.shader==mat.shader);
                         sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;
                         var f=new Color[5][];
                         f[0]=ContextFrame(cam,renderer,mesh,item.selectedSubmesh,null,context,read);q.frames++;
@@ -196,6 +203,15 @@ public static class PriorityNativeRendererContext {
                             if(!y&&(a||b))q.outsideGeometry++;
                         }
                         q.completed=cam.actualRenderingPath==RenderingPath.Forward&&!ShaderUtil.ShaderHasError(clone.shader);
+                        if(arm==0&&q.completed&&q.geometryExact&&q.restoreExact&&q.lightRestoreExact)
+                            isolated[context]=new[]{f[2],f[3]};
+                        if(arm==2&&isolated[context]!=null){
+                            q.isolatedComparisonObserved=true;
+                            q.isolatedRgbChangedA=Delta(isolated[context][0],f[2],true);
+                            q.isolatedRgbChangedB=Delta(isolated[context][1],f[3],true);
+                            q.isolatedRgbaChangedA=Delta(isolated[context][0],f[2],false);
+                            q.isolatedRgbaChangedB=Delta(isolated[context][1],f[3],false);
+                        }
                     }catch(Exception){}finally{sun.color=oldColor;sun.intensity=oldIntensity;sun.transform.rotation=oldRotation;renderer.enabled=false;}
                 }
                 UnityEngine.Object.DestroyImmediate(clone);clone=null;
