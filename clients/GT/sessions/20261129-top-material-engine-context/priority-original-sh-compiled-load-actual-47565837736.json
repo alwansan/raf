@@ -1,0 +1,120 @@
+{
+  "status": "ACTUAL_AUTHENTICATED_ORIGINAL_PAIRED_PASS0_COMPILED_SH_LOAD_CENSUS",
+  "as_of": "2026-12-05 Baghdad",
+  "run": 47565837736,
+  "job": 145817265723,
+  "head": "455a32ba94bbb6f73b1fe88f1b96b8e8cf1f6668",
+  "artifact": 15951563109,
+  "artifact_sha256": "c77eb83eef053b67f79960bca55113f1ef3e1832fd28dcd66126fbef20f0e412",
+  "conclusion": "success",
+  "observed_from": "completed fixed aggregate logs and artifact listing; archive not downloaded",
+  "observed": {
+    "XAPK": false,
+    "compiled_named_sh_load_stages": 2,
+    "device": false,
+    "direct_original_sh_consumption_verified": false,
+    "exact_program_population_candidates": 1,
+    "negative_absence_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_scene_lighting_verified": false,
+    "original_sh_inputs_verified": false,
+    "original_unity_binary_identity_verified": false,
+    "paired_stage_count": 4,
+    "paired_stage_reports": [
+      {
+        "compiled_load_census": {
+          "all_uniform_block_members_named": true,
+          "named_sh_loads": 15,
+          "named_sh_members": 7,
+          "named_sh_members_loaded": 4,
+          "other_named_member_loads": 82,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 0,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "compiled_named_sh_load_observed": true,
+        "mask": 3,
+        "original_static_sh_reference": true,
+        "partition": "paired",
+        "stage": "vertex"
+      },
+      {
+        "compiled_load_census": {
+          "all_uniform_block_members_named": true,
+          "named_sh_loads": 12,
+          "named_sh_members": 7,
+          "named_sh_members_loaded": 3,
+          "other_named_member_loads": 120,
+          "uniform_blocks": 6,
+          "unresolved_uniform_loads": 0,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "compiled_named_sh_load_observed": true,
+        "mask": 3,
+        "original_static_sh_reference": true,
+        "partition": "paired",
+        "stage": "fragment"
+      },
+      {
+        "compiled_load_census": {
+          "all_uniform_block_members_named": true,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 918,
+          "uniform_blocks": 9,
+          "unresolved_uniform_loads": 0,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "compiled_named_sh_load_observed": false,
+        "mask": 19,
+        "original_static_sh_reference": false,
+        "partition": "paired",
+        "stage": "vertex"
+      },
+      {
+        "compiled_load_census": {
+          "all_uniform_block_members_named": true,
+          "named_sh_loads": 0,
+          "named_sh_members": 0,
+          "named_sh_members_loaded": 0,
+          "other_named_member_loads": 306,
+          "uniform_blocks": 8,
+          "unresolved_uniform_loads": 0,
+          "unsupported_uniform_pointer_uses": 0
+        },
+        "compiled_named_sh_load_observed": false,
+        "mask": 19,
+        "original_static_sh_reference": false,
+        "partition": "paired",
+        "stage": "fragment"
+      }
+    ],
+    "phase": "complete",
+    "production": false,
+    "program_states": {
+      "roundtrip_vulkan11_valid": 58
+    },
+    "semantic_liveness_proven": false,
+    "source_materials": 1556,
+    "source_materials_selected": 3,
+    "source_owners": 82,
+    "source_scene_owners_selected": 2,
+    "source_shader_weight": 5883,
+    "source_slot_counts": {
+      "null_or_unresolved_slots": 38,
+      "renderer_slots": 190435
+    },
+    "source_unchanged": true,
+    "stages_with_unresolved_uniform_pointer_uses": 0,
+    "status": "OBSERVED_AUTHENTICATED_COMPILED_SH_MEMBER_LOAD_CENSUS",
+    "weight_partition_candidates": 1
+  },
+  "interpretation": "Exact original paired source routes independently reconstructed and glslang compiled; mask3 VS15/FS12 exact named SH member loads; mask19 VS0/FS0 with no declared named SH member, zero unresolved/unsupported pointer uses in four stages. This is not original Unity-compiled binary identity, negative absence proof or original scene runtime input. Prior Pass0 native RGB response of mask19 remains unexplained.",
+  "next": "Separate actual Unity compiled stage/resource route from glslang observation; obtain exact native/diagnostic mask3/19 compiled module and descriptor/member provenance or report API limitations. Do not infer SH direct consumption or change original shader from this result.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

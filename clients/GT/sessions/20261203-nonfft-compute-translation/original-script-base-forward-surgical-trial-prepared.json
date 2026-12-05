@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_PRIVATE_TWO_SPAN_FORWARDING_EDITOR_TRIAL",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_actual_run": 47563844589,
+  "prior_controls_run": 47565954094,
+  "prior_controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-forward-surgical-controls-actual-47565954094.json",
+  "adapter_blob": "dcb9f8ac498dc5a7b91085abc7b5daed43d09f8f",
+  "private_candidate_blob": "2fbbe139bb4b26d1e33057fad0146d72dc698179",
+  "workflow_blob": "b5b159e22259bbaa53e240d266a9b1cdfee31050",
+  "workflow": ".github/workflows/raft-gt-original-script-base-forward-surgical-trial.yml",
+  "planned_edited_files": 1,
+  "planned_edited_spans": 2,
+  "scope": "Fresh exact original full export and baseline editor compile, require same current authenticated two-site forwarding result and exact aggregate; independent Roslyn same method replay and byte-preserving UTF8 BOM-aware span replacement. Move baseline intact to runner-private backup, rebuild clean editor from pinned inputs (original settings recreated exactly), only candidate file two spans changed, query adjustment only if target file edited, second guarded Unity compile, rehash original export/managed/baseline/trial source and meta. Safe fixed aggregate only; no original byte identity claim for trial, no production.",
+  "actual_observed": false,
+  "trial_compilation_observed": false,
+  "original_destination_script_identity_verified": false,
+  "semantic_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe preparation and second compiler trial. If no longer CS0246, distinguish remaining compiler failures from complete trial identity; do not promote unmodified original identity or production."
+}
