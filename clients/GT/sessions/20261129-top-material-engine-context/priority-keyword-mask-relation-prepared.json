@@ -1,0 +1,44 @@
+{
+  "status": "PREPARED_PRIORITY_ORIGINAL_KEYWORD_MASK_RELATION",
+  "prerequisite_receipts": [
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/expanded-projected-shader-unity-modules-actual-47505463815.json",
+      "blob": "d7b21e8f39766774f393d76dabdbbb4ea7f06c03"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/joint-priority-shader-native-material-actual-47506514615.json",
+      "blob": "963ed9e53f733139a04478a4242b10dd835d30e6"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/engine-keyword-routing-canary-actual-47506514665.json",
+      "blob": "d09a4a9a523bd2d8f24efc78ec8d76c6dd66dd63"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/expanded-material-keyword-route-census-actual-47502902527.json",
+      "blob": "ad33b5ab069788f1eaffa8cb59b3bb412325b3b7"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/expanded-shader-orphan-candidate-census-actual-47503816473.json",
+      "blob": "1b5bdd45471227a64802c62d69eb21f6a2d75bdc"
+    },
+    {
+      "path": "clients/GT/sessions/20261129-top-material-engine-context/original-priority-keyword-route-and-draw-plan-20261205.json",
+      "blob": "2f6105f5221aebcbfd71285bd6cfc3d56a570002"
+    }
+  ],
+  "scope": {
+    "shaders": 1,
+    "passes": 4,
+    "paired_routes": 33,
+    "projected_candidates": 8,
+    "materials": 3,
+    "renderer_slots": 5883
+  },
+  "planned_controls": 5,
+  "method": "Fresh authenticated same-instance export; rejoin exact priority shader and materials, verify 8 bounded original VERTEXLIGHT_ON candidate relations; classify lossless full versus paired relation and five public engine bit projection collisions per pass, match source/export saved keyword sets and compatible candidate counts. Compare only overlap with measured authored engine canary masks; no original runtime route or compiler equivalence claimed.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
