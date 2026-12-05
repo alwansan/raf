@@ -24,6 +24,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  [Serializable] class View {public int view;public List<Frame> frames=new List<Frame>();}
  [Serializable] class Arm {
    public string name;public bool bundle_sha_exact,scene_path_exact,scene_loaded,geometry_counts_exact,active_layer_exact,world_matrix_within_tolerance,bounds_exact,material_partition_exact,shader_partition_exact,bindings_stable,scene_unloaded;
+   public bool scene_valid_before,scene_loaded_before,scene_already_active,scene_activation_attempted,scene_activation_returned_true,scene_active_exact;
    public int hierarchy_depth,shader_names_exact,shader_supported_rows,keyword_rows_exact,exposed_slot_rows,uv_exact,nonnull_exact,null_exact,texture_partition,texture_shapes_exact;
    public List<View> views=new List<View>();
  }
@@ -87,7 +88,15 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
    Need(arm.shader_names_exact==1);
  }
  void Observe(Scene scene,Input q,ArmInput input,Arm arm,Stream file){
-   Need(scene.IsValid()&&scene.isLoaded&&SceneManager.SetActiveScene(scene));arm.scene_loaded=true;
+   // The same loaded scene persists across all four arms. Setting an already
+   // active scene is unnecessary; admit only its observed valid/loaded state
+   // and exact active handle. Never waive an actual failed activation.
+   arm.scene_valid_before=scene.IsValid();arm.scene_loaded_before=arm.scene_valid_before&&scene.isLoaded;
+   Need(arm.scene_valid_before&&arm.scene_loaded_before);
+   arm.scene_already_active=SceneManager.GetActiveScene().handle==scene.handle;
+   if(!arm.scene_already_active){arm.scene_activation_attempted=true;arm.scene_activation_returned_true=SceneManager.SetActiveScene(scene);Need(arm.scene_activation_returned_true);}
+   arm.scene_active_exact=SceneManager.GetActiveScene().handle==scene.handle&&scene.IsValid()&&scene.isLoaded;
+   Need(arm.scene_active_exact);arm.scene_loaded=true;
    var rr=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
    Need(rr.Length==1&&scene.GetRootGameObjects().Length==1);
    var mr=rr[0];var mf=mr.GetComponent<MeshFilter>();Need(mf!=null&&mf.sharedMesh!=null);
@@ -131,7 +140,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
          mr.enabled=false;view.frames.Add(Capture(cam,rt,cpu,file,bg+"_empty1"));
        }
      }
-     arm.bindings_stable=mr.sharedMaterials.SequenceEqual(mats)&&mf.sharedMesh==mesh;
+     arm.bindings_stable=mr.sharedMaterials.SequenceEqual(mats)&&mf.sharedMesh==mesh&&scene.IsValid()&&scene.isLoaded&&SceneManager.GetActiveScene().handle==scene.handle;
      Need(arm.bindings_stable);
    }finally{
      mr.enabled=oldEnabled;mr.shadowCastingMode=oldCast;mr.receiveShadows=oldReceive;mr.lightProbeUsage=oldProbe;mr.reflectionProbeUsage=oldReflect;

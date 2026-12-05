@@ -22,6 +22,8 @@ def history():
     need(a["bundle_observation"]["levels_exact"]==82)
     f=load(Path("clients/WHITE_MESH/actual-47565852562.json"));g=f["transport"];v=f["observation"]
     need(f["run_id"]==47565852562 and f["job_id"]==145817309803 and f["head_sha"]=="2928da4588f92be348934f769da9ced05ff51a68" and f["conclusion"]=="failure" and f["authored_controls"]==49 and v["status"]=="INCONCLUSIVE" and v["phase"]=="guest" and g["clean_exit"] is g["four_input_byte_comparisons"] is True and g["raster_pulled"] is False and f["boot"]["receipt_pulled"] is True and f["bundle_observation"]["total_exact_candidate_pairs_across_cases"]==2096)
+    f=load(Path("clients/WHITE_MESH/actual-47568599977.json"));d=f["observation"]["guest_progress"];g=f["transport"]
+    need(f["run_id"]==47568599977 and f["job_id"]==145826006278 and f["head_sha"]=="a5db2bd3ecb6765808bad64434f2e441767a2544" and f["conclusion"]=="failure" and f["authored_controls"]==50 and d["failed_phase"]=="draw_PACKED" and d["failure_line"]==90 and d["frames_written"]==16 and d["normal_packed_exact"] is d["normal_unpacked_exact"] is d["normal_source_sampler_exact"] is d["normal_rollback_exact"] is True and g["clean_exit"] is g["four_input_byte_comparisons"] is True and g["raster_pulled"] is False and [x["captured_frames"] for x in d["partial_arms"]]==[16,0])
     v=load(Path("clients/WHITE_MESH/actual-47556937063.json"))["observation"];c=v["cases"][2]
     need(c["case_index"]==2 and c["evidence_run_id"]=="47556937063-1" and all(x["coverage"]["dual_background_union_mask_equal"] for x in c["views"]))
     return c
@@ -94,6 +96,10 @@ def measure(arms,raw):
         rows.append(row)
     return rows
 
+SCENE_FLAGS=("scene_valid_before","scene_loaded_before","scene_already_active","scene_activation_attempted","scene_activation_returned_true","scene_active_exact")
+def admit_scene_state(a):
+    return all(a.get(k) is True for k in ("scene_valid_before","scene_loaded_before","scene_active_exact")) and ((a.get("scene_already_active") is True and a.get("scene_activation_attempted") is False and a.get("scene_activation_returned_true") is False) or (a.get("scene_already_active") is False and a.get("scene_activation_attempted") is True and a.get("scene_activation_returned_true") is True))
+
 def safe_progress(r):
     phases=("start","environment","input","load","scene_identity","normal_slot","normal_dimensions","normal_unique_slot","normal_source_sampler","native_packed","native_unpacked","binding_population","rollback","unload","complete",*("draw_"+x for x in NAMES))
     failures=("InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException","InvalidCastException","ArgumentNullException","IndexOutOfRangeException","NotSupportedException")
@@ -104,7 +110,7 @@ def safe_progress(r):
     if type(r.get("arms")) is list:
         for x in r["arms"][:4]:
             if type(x) is not dict:continue
-            arm={k:x.get(k) is True for k in runtime.ARM_FLAGS}
+            arm={k:x.get(k) is True for k in (*runtime.ARM_FLAGS,*SCENE_FLAGS)}
             arm.update({k:x.get(k) if type(x.get(k)) is int and 0<=x[k]<=256 else None for k in runtime.ARM_COUNTS})
             arm["name"]=x.get("name") if x.get("name") in NAMES else "unknown"
             arm["captured_frames"]=sum(min(8,len(v.get("frames",[]))) for v in x.get("views",[])[:2] if type(v) is dict and type(v.get("frames")) is list) if type(x.get("views")) is list else 0
@@ -123,6 +129,7 @@ def verify(a):
         need(r["case_index"]==2 and r["normal_packed_exact"] is r["normal_unpacked_exact"] is r["normal_rollback_exact"] is r["only_normal_binding_changed"] is True)
         need([x["name"] for x in r["arms"]]==list(NAMES))
         for x in r["arms"]:
+            need(admit_scene_state(x))
             need(all(x[k] is True for k in runtime.ARM_FLAGS) and x["shader_supported_rows"]==x["shader_names_exact"]==x["keyword_rows_exact"]==1 and x["hierarchy_depth"]==p["depth"] and x["texture_partition"]==x["texture_shapes_exact"]==x["nonnull_exact"]==3 and x["uv_exact"]==x["exposed_slot_rows"]==9 and x["null_exact"]==6)
         o["phase"]="raster";rows=measure(r["arms"],(a.guest/"traced-raster.rgba").read_bytes())
         for v,z in enumerate(rows):need(z["baseline"]==old["views"][v]["candidate"])
@@ -134,6 +141,12 @@ class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_stage(self):
         with tempfile.TemporaryDirectory() as d:stage_runtime(Path(d)/"stage")
+    def test_scene_activation_admission(self):
+        already=dict(scene_valid_before=True,scene_loaded_before=True,scene_already_active=True,scene_activation_attempted=False,scene_activation_returned_true=False,scene_active_exact=True)
+        new=dict(already,scene_already_active=False,scene_activation_attempted=True,scene_activation_returned_true=True)
+        self.assertTrue(admit_scene_state(already));self.assertTrue(admit_scene_state(new))
+        for bad in (dict(already,scene_active_exact=False),dict(already,scene_loaded_before=False),dict(already,scene_activation_attempted=True),dict(new,scene_activation_returned_true=False),dict(new,scene_activation_attempted=False),dict(new,scene_valid_before=False)):
+            self.assertFalse(admit_scene_state(bad))
     def test_failure_receipt_sanitized(self):
         r=dict(status="INCONCLUSIVE",phase="unload",failed_phase="normal_source_sampler",failure_category="InvalidOperationException",failure_line=217,frames_written=0,normal_slot_observed=True,sampler_bias_exact=False,arms=[dict(name="PACKED",views=[dict(view=0,frames=[dict(label="draw",sha256="private")])],private_payload="secret")])
         q=safe_progress(r);self.assertEqual(q["failed_phase"],"normal_source_sampler");self.assertEqual(q["failure_line"],217);self.assertFalse(q["sampler_bias_exact"]);self.assertEqual(q["partial_arms"][0]["captured_frames"],1);self.assertNotIn("private",json.dumps(q));self.assertNotIn("secret",json.dumps(q))
