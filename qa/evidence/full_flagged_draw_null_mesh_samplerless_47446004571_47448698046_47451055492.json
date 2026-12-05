@@ -1,0 +1,636 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_FULL_FLAGGED_DRAW_NULL_MESH_AND_SAMPLERLESS_AUDIT",
+  "sources": [
+    {
+      "run": 47446004571,
+      "job": 145435505615,
+      "head": "179030c2f6834f1ac6073109ee4f39ef8e532043",
+      "artifact": {
+        "id": 15902902205,
+        "digest": "sha256:10ab48870fabe3dc863fddc141ca06ad430dc406ecff5cf606b40ed0c538ea3e",
+        "size": 2501
+      },
+      "tests": 91,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47448698046,
+      "job": 145459878512,
+      "head": "eea28c7b2436ffe912d2aae9c16d71eb5d1f4f3a",
+      "artifact": {
+        "id": 15903211822,
+        "digest": "sha256:cc20b9ffb323e2ee17628d3371a32e2c8693d0e7955fa7d108e0c207ec7c48d7",
+        "size": 808
+      },
+      "tests": 82,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    },
+    {
+      "run": 47451055492,
+      "job": 145452649340,
+      "head": "2f0188890d0c387f8a55e2ecdd71c7ac7c790667",
+      "artifact": {
+        "id": 15902673761,
+        "digest": "sha256:b71523ff393e68b9add93f9e48cd5e5682b3ca08832567268906f2a7c7dab872",
+        "size": 6151
+      },
+      "tests": 158,
+      "checks": {
+        "completed": true,
+        "steps": true,
+        "checkout": true,
+        "digest": true,
+        "controls": true
+      }
+    }
+  ],
+  "receipts": {
+    "wm": {
+      "path": "clients/WHITE_MESH/actual-47451055492.json",
+      "blob": "7927337539c5dd32d4ad3141431978c4c35025f9"
+    },
+    "prior_gt": {
+      "blob": "e0486727e2fe20fb9bda552a66ecbdfe17881ec2"
+    },
+    "new_gt": "Official aggregate logs used directly; producer restore had not yet recorded these completed runs at initial read."
+  },
+  "source_pins": {
+    "lifetime_classifier": "51524c4d1b75d0561dba0bde9ffe4f6d2a5fe68a",
+    "null_commit_files": [
+      ".github/workflows/raft-gt-original-array-null-mesh-context.yml",
+      "clients/GT/RESTORE_AR.md",
+      "clients/GT/sessions/20261129-top-material-engine-context/original-array-null-mesh-context-prepared.json",
+      "tools/gt_full_b46_native_arrays/original_array_null_mesh_context.py"
+    ],
+    "shared_sampler_prepared": "a434c1875b8f50837b0f619fbd04863f5efeea07"
+  },
+  "gt": {
+    "inventory": {
+      "XAPK": false,
+      "budget_excluded_classes": 0,
+      "budget_selected_classes": 16,
+      "budget_selected_materials": 16,
+      "budget_selected_meshes": 16,
+      "budget_selected_textures": 49,
+      "device": false,
+      "eligible_flagged_arrays": 1,
+      "eligible_flagged_exact_paired_routes": 130,
+      "eligible_flagged_materials": 16,
+      "eligible_flagged_meshes": 130,
+      "eligible_flagged_pairs": 130,
+      "eligible_flagged_textures": 49,
+      "eligible_layout_material_classes": 16,
+      "engine_route_verified": false,
+      "flagged_distinct_layouts": 3,
+      "flagged_distinct_materials": 16,
+      "flagged_meshes": 130,
+      "flagged_pair_states": {
+        "exact_descriptor_route_candidate": 130
+      },
+      "flagged_pairs": 130,
+      "flagged_slot_states": {
+        "exact_descriptor_route_candidate": 630
+      },
+      "flagged_slots": 630,
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "planned_payload_bytes": 128634882,
+      "planned_provider_bytes": 1779131136,
+      "planned_provider_count": 1,
+      "prior_draw_representatives_excluded": 16,
+      "production": false,
+      "provider_acquired": false,
+      "remaining_meshes": 114,
+      "remaining_payload_bytes": 132852628,
+      "source_pairs": 181,
+      "source_unchanged": true,
+      "status": "REJOINED_FLAGGED_REMAINING_DRAW_PLAN",
+      "strict_eligible_pairs": 51,
+      "typed_slots": 825,
+      "unresolved_direct_slots": 41
+    },
+    "stage": {
+      "XAPK": false,
+      "device": false,
+      "engine_route_verified": false,
+      "legacy_range_limit_would_reject": true,
+      "material_draw_candidate_states": {
+        "candidate_with_skipped_saved_rows": 16,
+        "diagnostic_draw_input_candidate": 16
+      },
+      "native_texture_config_states": {
+        "native_draw_config_supported": 49
+      },
+      "original_material_values_exported": false,
+      "original_mesh_identifiers_exported": false,
+      "original_payload_exported": false,
+      "original_shader_math_drawn": false,
+      "phase": "complete",
+      "prior_draw_representatives_excluded": 16,
+      "production": false,
+      "provider_count": 1,
+      "provider_range_count": 162,
+      "remaining_draw_binding_counts": {
+        "saved_color_vector_rows": 570,
+        "saved_float_rows": 2736,
+        "saved_texture_rows": 684,
+        "skipped_saved_rows": 2956
+      },
+      "shared_exact_source_pair": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "source_interface_locations": 9,
+      "source_unchanged": true,
+      "status": "STAGED_FLAGGED_REMAINING_VULKAN_DRAW",
+      "typed_texture_conflict_states": {
+        "same_name_typed_texenv_null": 1
+      },
+      "verified_payload_counts": {
+        "array_textures": 1,
+        "empty_saved_keyword_materials": 16,
+        "exact_source_program_pair": 16,
+        "material_projection_supported": 16,
+        "materials": 16,
+        "materials_with_skipped_saved_rows": 16,
+        "mesh_index_bytes": 778488,
+        "mesh_vertex_bytes": 3971932,
+        "meshes": 114,
+        "saved_color_vector_rows": 80,
+        "saved_float_rows": 384,
+        "saved_texture_rows": 96,
+        "skipped_saved_rows": 388,
+        "texture_bytes": 128102208,
+        "texture_mip_extents": 566,
+        "texture_payloads_with_native_draw_config": 49,
+        "textures": 49
+      }
+    },
+    "observed": {
+      "XAPK": false,
+      "actual_observed": true,
+      "all_draws_complete": true,
+      "all_shared_resources_retained": true,
+      "all_supported_material_bindings_exact": true,
+      "case_count": 114,
+      "case_counts": {
+        "chromatic_contribution": 114,
+        "draw_complete": 114,
+        "geometry_control": 114,
+        "material_exact": 114,
+        "mesh_exact": 114,
+        "repeat_exact": 114,
+        "rgb_contribution": 114
+      },
+      "case_phase_counts": {
+        "complete": 114
+      },
+      "child_success": true,
+      "compiler_error_counts": {},
+      "complete_original_material_restored": false,
+      "completed_prefix_cases": 114,
+      "cumulative_chromatic_contribution": 130,
+      "cumulative_geometry_draw_complete": 130,
+      "device": false,
+      "environment_verified": true,
+      "first_incomplete_diagnostic_ordinal": null,
+      "full_cohort_chromatic_contribution": true,
+      "full_cohort_draws_complete": true,
+      "incomplete_draw_step_counts": {},
+      "incomplete_exception_category_counts": {},
+      "mip_extents": 566,
+      "original_engine_keyword_route_verified": false,
+      "original_game_pixel_parity_verified": false,
+      "original_payload_exported": false,
+      "original_scene_lighting_verified": false,
+      "periodic_unused_asset_unload_removed": true,
+      "prior_draw_representatives": 16,
+      "production": false,
+      "result_present": true,
+      "shared_alive_after_cases": 114,
+      "shared_alive_before_cases": 114,
+      "shared_texture_readback_exact": true,
+      "skipped_saved_categories": {
+        "color_vector_undeclared": 36,
+        "float_declared_type_unproved": 1,
+        "float_undeclared": 351
+      },
+      "status": "OBSERVED_FLAGGED_ORIGINAL_MATERIAL_DRAW",
+      "texture_bytes": 128102208,
+      "texture_count": 49,
+      "totals": {
+        "chromaticChangedPixels": 691406,
+        "colorMatches": 570,
+        "floatMatches": 2736,
+        "nonfiniteChannels": 0,
+        "rgbChangedPixels": 692196,
+        "skippedSavedRows": 2956,
+        "slotMatches": 684,
+        "sourceDrawCalls": 2052
+      },
+      "typed_texture_conflict_states": {
+        "same_name_typed_texenv_null": 1
+      },
+      "wrapper_entered": true
+    },
+    "interpretation": "All114 remaining completed, prior16 excluded, cumulative130 distinct diagnostic mesh/material pairs. Exact prior stage rerun; no double-counting partial16. Periodic unload removal plus complete before/after liveness strongly supports lifetime issue, but changed diagnostic instrumentation and lack of old per-case exceptions preclude definitive causal proof. No game/scene route, material full recovery or device proof."
+  },
+  "null_mesh": {
+    "observed": {
+      "XAPK": false,
+      "auxiliary_mesh_pointer_counts": {
+        "additional_vertex_stream_canonical_null": 41,
+        "enlighten_vertex_stream_canonical_null": 41
+      },
+      "context_counts": {
+        "complete_hierarchy": 41,
+        "null_mesh_renderers": 41,
+        "reciprocal_renderer_meshfilter_owner": 41,
+        "serialized_hierarchy_inactive": 41
+      },
+      "device": false,
+      "mesh_pointer_states": {
+        "canonical_null": 41,
+        "typed_mesh": 825
+      },
+      "original_identifiers_exported": false,
+      "original_payload_exported": false,
+      "other_component_mesh_reference_counts": {
+        "distinct_candidate_target_sum": 0,
+        "other_component_scan_complete": 22,
+        "other_components": 22,
+        "renderers_without_other_component_mesh_refs_in_scanned_fields": 41,
+        "renderers_without_other_components": 30
+      },
+      "phase": "complete",
+      "production": false,
+      "provider_acquired": false,
+      "renderer_fields": {
+        "baked_lightmap_transform_finite": 41,
+        "baked_lightmap_unassigned": 41,
+        "cast_shadows_1": 41,
+        "dynamic_lightmap_transform_finite": 41,
+        "dynamic_lightmap_unassigned": 41,
+        "enabled_yes": 41,
+        "receive_shadows_yes": 41,
+        "static_batch_info_zero_submesh_batch": 41,
+        "static_batch_root_null": 41
+      },
+      "renderer_owner_scope": {
+        "scene": 41
+      },
+      "runtime_mesh_assignment_verified": false,
+      "source_renderer_slots": 866,
+      "source_replacement_mesh_selected": false,
+      "source_unchanged": true,
+      "status": "OBSERVED_ORIGINAL_ARRAY_NULL_MESH_CONTEXT",
+      "typed_mesh_slots": 825,
+      "unresolved_mesh_slots": 41
+    },
+    "interpretation": "41 canonical null pointers, all serialized inactive, auxiliary pointers canonical null, no candidate mesh references in bounded scanned same-object fields. Do not invent replacements or infer runtime never assigns mesh."
+  },
+  "wm": {
+    "controls": {
+      "default": {
+        "bundle_built": true,
+        "failure_type": "ValueError",
+        "measurement_complete": false
+      },
+      "dxc": {
+        "authored_fetch_proven": true,
+        "authored_sampled_edges_exact": true,
+        "authored_variant_comparisons": 3,
+        "bundle_built": true,
+        "measurement_complete": true,
+        "sentinel": -1
+      }
+    },
+    "extended_passes": [
+      {
+        "ordinal": 0,
+        "census": {
+          "comparisons": [
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            }
+          ],
+          "measurement_complete": true,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 1,
+        "census": {
+          "comparisons": [
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            }
+          ],
+          "measurement_complete": true,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 2,
+        "census": {
+          "comparisons": [],
+          "measurement_complete": false,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 3,
+        "census": {
+          "comparisons": [
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            }
+          ],
+          "measurement_complete": true,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 4,
+        "census": {
+          "comparisons": [
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 1,
+              "extended_metadata_map_exact": false,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": false,
+              "original_sampler_groups_exact": false,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            }
+          ],
+          "measurement_complete": true,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 5,
+        "census": {
+          "comparisons": [
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            },
+            {
+              "actual_direct_ops": {},
+              "actual_direct_unknown": 0,
+              "authored_sentinel_rows": 0,
+              "extended_metadata_map_exact": true,
+              "original_direct_ops": {},
+              "original_direct_unknown": 0,
+              "original_named_access_exact": true,
+              "original_sampler_groups_exact": true,
+              "runtime_binding_verified": false,
+              "unsupported_image_rows": 0,
+              "unsupported_sampler_rows": 0
+            }
+          ],
+          "measurement_complete": true,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      },
+      {
+        "ordinal": 6,
+        "census": {
+          "comparisons": [],
+          "measurement_complete": false,
+          "production_authorized": false,
+          "runtime_binding_verified": false
+        }
+      }
+    ],
+    "interpretation": "Authored DXC Load proves -1 sentinel, default calibration not admitted. Residual -1 rows have no measured direct ops, so direct-fetch explanation unsupported. 9/15 extended comparisons plus 6 unmeasured default comparisons, prior15/21 tagged exact preserved. Next shared-sampler source-free discriminator. No runtime binding proof."
+  },
+  "authored_controls": {
+    "shared_sampler_model": {
+      "cases": 2048,
+      "matched": 2048
+    },
+    "ambiguous_multi_sampler_rejected": true,
+    "scope": "Synthetic graph model only"
+  },
+  "checks": {
+    "gt_inventory": true,
+    "gt_stage": true,
+    "gt_payload": true,
+    "gt_complete": true,
+    "gt_lifetime": true,
+    "gt_cumulative": true,
+    "gt_draws": true,
+    "gt_bindings": true,
+    "gt_scope": true,
+    "null_partition": true,
+    "null_hierarchy": true,
+    "null_aux": true,
+    "null_other": true,
+    "null_scope": true,
+    "wm_stage": true,
+    "wm_verify": true,
+    "wm_artifact": true,
+    "wm_bundle": true,
+    "wm_tag": true,
+    "wm_control": true,
+    "wm_extended": true,
+    "wm_residual": true,
+    "wm_scope": true,
+    "authored_shared_sampler": true,
+    "authored_ambiguous_multi_sampler": true
+  },
+  "checks_passed": 40,
+  "checks_total": 40,
+  "artifact_zips_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
