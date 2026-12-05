@@ -1,0 +1,41 @@
+{
+  "run_id": 47511502931,
+  "run_attempt": 1,
+  "job_id": 145647575958,
+  "head_sha": "14a3c49eef48160fa19091b47f3fe5321a8db7df",
+  "conclusion": "failure",
+  "exact_reference_staged": true,
+  "authored_controls": "success",
+  "apk": {
+    "built": false,
+    "present": false,
+    "bytes": 0,
+    "child_exit": 2,
+    "method_entered": true,
+    "build_receipt_present": true,
+    "wrapper_guard_exact": true,
+    "compiler_error_codes": [],
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "failure_category": "InvalidOperationException",
+    "phase": "build"
+  },
+  "original_assets_loaded": false,
+  "original_source_acquired": false,
+  "observer_build_executed": false,
+  "transport_executed": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false,
+  "artifact": {
+    "id": 15929323237,
+    "sha256": "46296b9ace2dc63f92aeba16a46638c5503682b49bed43505850e5681a8db666",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Retry once with proven bounded public Maven connectivity probe and private allowlisted Gradle network census; preserve exact original route capture program and strict admission gates. Specific failed dependency endpoint and causal attribution unknown.",
+  "next_workflow_commit": "44fdfab5961e4826ac02096949e284a23795a560"
+}
