@@ -1,0 +1,23 @@
+{
+  "status": "PASS_AUTHORED_DEFAULT_EXPRESSION_CONSUMER_SHAPE_CONTROLS",
+  "run": 47551279502,
+  "job": 145771310127,
+  "head": "9c385edb7cdf8567f70156a8928ba6dfb4e63269",
+  "prior_failed_run": 47551165406,
+  "code_commit": "d9e0f8e19746cc5467ea0cce1c8ec9d35e56c2ec",
+  "code_blob": "787bc310e0690d09d7ca8b126dc555ba272dbd0f",
+  "observed_status": "completed",
+  "conclusion": "success",
+  "prior_other_sites_authenticated": 2,
+  "controls_passed": 24,
+  "observed_marker": "GT_SCRIPT_DEFAULT_SHAPE_SELFTEST_PASS=24",
+  "source_free": true,
+  "original_site_shape_verified": false,
+  "semantic_binding_verified": false,
+  "exact_instruction_mapping_verified": false,
+  "original_destination_identity_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "scope": "Authored syntax classifier only; exact actual failed fixture was not logged in previous run. Corrected authored outer-return expectation passed all 24 controls. Fresh original site authentication and bounded aggregate required before next type investigation."
+}
