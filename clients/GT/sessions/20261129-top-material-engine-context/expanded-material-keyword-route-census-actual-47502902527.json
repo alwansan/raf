@@ -1,0 +1,99 @@
+{
+  "status": "COMPLETE_EXPANDED_MATERIAL_KEYWORD_RELATION_CENSUS",
+  "actual_run": 47502902527,
+  "actual_job": 145620691813,
+  "actual_head": "5674dcd0822458d108ef31f0957826cf52da4881",
+  "artifact_id": 15925732690,
+  "host_controls_passed": 173,
+  "observed": {
+    "XAPK": false,
+    "compatible_superset_states": {
+      "multiple_mixed": 53,
+      "multiple_paired_only": 153
+    },
+    "compatible_superset_weighted": {
+      "multiple_mixed": 9090,
+      "multiple_paired_only": 27234
+    },
+    "details": {
+      "compatible_pair_candidates": 1657,
+      "compatible_unpaired_candidates": 400,
+      "export_invalid_extra": 0,
+      "export_invalid_missing": 0,
+      "export_valid_extra": 0,
+      "export_valid_missing": 0,
+      "passes_with_saved_keywords_outside_pass": 0,
+      "saved_invalid_keywords": 92,
+      "saved_valid_keywords": 0,
+      "saved_valid_outside_shader_universe": 0,
+      "weighted_compatible_pair_candidates": 299218,
+      "weighted_compatible_unpaired_candidates": 72516
+    },
+    "device": false,
+    "exact_saved_set_states": {
+      "exact_paired": 49,
+      "no_exact": 157
+    },
+    "exact_saved_set_weighted": {
+      "exact_paired": 9056,
+      "no_exact": 27268
+    },
+    "joint_states": {
+      "exact_paired__multiple_paired_only": 49,
+      "no_exact__multiple_mixed": 53,
+      "no_exact__multiple_paired_only": 104
+    },
+    "joint_weighted": {
+      "exact_paired__multiple_paired_only": 9056,
+      "no_exact__multiple_mixed": 9090,
+      "no_exact__multiple_paired_only": 18178
+    },
+    "material_coverage": {
+      "at_least_one_no_exact_saved_set": 53
+    },
+    "material_passes": 206,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "outside_eight_scope": {
+      "outside_eight_materials": 150,
+      "outside_eight_slots": 8178
+    },
+    "phase": "complete",
+    "production": false,
+    "renderer_slot_pass_occurrences": 36324,
+    "serialized_flag_population": {
+      "0": 145
+    },
+    "source_export_keyword_renderer_slots": {
+      "exact": 9090
+    },
+    "source_export_keyword_states": {
+      "exact": 53
+    },
+    "source_material_scope": {
+      "materials": 53,
+      "renderer_slots": 9090
+    },
+    "source_saved_keyword_modes": {
+      "serialized_valid": 53
+    },
+    "source_shader_scope": {
+      "paired": 218,
+      "passes": 29,
+      "renderer_slots": 9090,
+      "shaders": 8,
+      "stages": 488,
+      "unpaired": 52
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_EXPANDED_MATERIAL_KEYWORD_ROUTE_CENSUS",
+    "weighted_material_coverage": {
+      "at_least_one_no_exact_saved_set": 9090
+    }
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

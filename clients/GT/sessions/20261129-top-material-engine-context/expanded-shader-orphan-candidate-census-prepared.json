@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_EXPANDED_SHADER_ORPHAN_CANDIDATE_CENSUS",
+  "prior_actual_runs": [
+    47502215693,
+    47502902527,
+    47497802312,
+    47499501767
+  ],
+  "scope": "All eight original shader identities, 52 unpaired vertex occurrences, 218 strict pairs, 29 passes. Count raw D3D11 entries not referenced by original variants and exact keyword relation factors. Classify known public engine keyword names only; count candidate same-pass, bucket, tier, one-bit subset and exact source signatures/vertex program/parameter identity. For unique VERTEXLIGHT_ON projection candidates with compatible original signatures, perform private authenticated combined program CPU Vulkan reversible location witness; never label inferred fragment as original. No game or runtime route claim.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
