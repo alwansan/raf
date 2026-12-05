@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_PRIVATE_DIAGNOSTIC_SHADER_REPLACEMENT",
+  "prior_run": 47468033694,
+  "scope": "Exact traced dummy Shader48, same source identity and unchanged physical ShaderImporter meta. Reuse authenticated direct source stage translation and projected Unity staging compiler path for only selected shader (58 distinct binaries, 74 stage occurrences, 33 genuine pairs and 8 explicitly projected vertex-only candidates). Rebuild 4 original authored passes,35 properties/defaults and source states. CPU compile each branch and match source interface. Synthetic diagnostic selectors only. Replace exact temporary .shader only after all structure checks; preserve GUID/meta, recheck all630 graph/16 material closures and original input SHA, rollback on failure. No original runtime selector admission or missing original fragment synthesis. Three controls; actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

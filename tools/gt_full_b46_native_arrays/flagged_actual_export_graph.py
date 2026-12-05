@@ -16,6 +16,7 @@ from tools.gt_full_b46_native_arrays import flagged_export_mesh_closure as mesh_
 from tools.gt_full_b46_native_arrays import flagged_export_texture_closure as texture_closure
 from tools.gt_full_b46_native_arrays import flagged_export_scene_context as scene_context
 from tools.gt_full_b46_native_arrays import flagged_export_shader_closure as shader_closure
+from tools.gt_full_b46_native_arrays import flagged_export_shader_candidate as shader_candidate
 from tools.gt_full_b46_native_arrays import original_array_expanded_inputs as e
 from tools.gt_original_light_hierarchy import audit as h
 from tools.gt_remaining_scene_lighting.audit import kind
@@ -192,7 +193,16 @@ def verify(a,out):
     out["phase"]="same_export_shader_closure"
     q=shader_closure.audit(dest,plan,w1,p/"export-project"/"ExportedProject")
     need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_shader_closure")
-    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_SHADER_CLOSURE",phase="complete",source_unchanged=True)
+    out.update(q,status="OBSERVED_FLAGGED_BOUNDED_EXPORT_SHADER_CLOSURE",source_unchanged=True)
+    out["phase"]="private_diagnostic_shader_candidate"
+    project=p/"export-project"/"ExportedProject"
+    def verify_links():
+        graph=gate.audit_project(plan["rows"],w1,rt,project)
+        mat=material_closure.audit(dest,plan,w1,b02,project,e.resolve_pointer)
+        return graph==q_graph_before and mat["all_serialized_material_values_and_texture_edges_exact"]
+    candidate=shader_candidate.install_private(dest,plan,w1,project,p,q,verify_links)
+    need(all(e.zip2.fingerprint(dest/r)==(known[r][1],known[r][2]) for r in rels),"source_rehash_after_shader_candidate")
+    out.update(candidate,status="OBSERVED_FLAGGED_PRIVATE_DIAGNOSTIC_SHADER_CANDIDATE",phase="complete",source_unchanged=True)
 
 # Only exact, authored static rejection labels can leave the private gate.
 GRAPH_REJECTIONS=frozenset((
@@ -216,6 +226,7 @@ GRAPH_REJECTIONS=frozenset((
     "prior_texture_semantic_drift","scene_trace_scope","scene_source_scope","scene_source_membership","scene_result_partition","source_rehash_after_scene_context",
     "scene_repair_mapping_precondition","scene_repair_document_scope","scene_repair_nonfinite","scene_repair_root","scene_repair_precondition","scene_repair_lexical_scope","scene_repair_unrelated_drift","scene_repair_readback","scene_repair_yaml","scene_repair_class","scene_repair_file","scene_repair_budget","scene_repair_no_change","scene_repair_prewrite_drift","scene_repair_graph_drift","scene_repair_postcondition",
     "shader_closure_scope","shader_closure_trace","shader_closure_importer_identity","shader_closure_physical_target","shader_closure_source_type","shader_source_subshaders","shader_source_passes","shader_source_pass","shader_source_properties","shader_source_name","source_rehash_after_shader_closure",
+    "shader_candidate_pass_scope","shader_candidate_identity","shader_candidate_property_scope","shader_candidate_route_scope","shader_candidate_program_scope","shader_candidate_translation","shader_candidate_baseline","shader_candidate_source_scope","shader_candidate_importer","shader_candidate_source_table","shader_candidate_extent","shader_candidate_prewrite_drift","shader_candidate_readback","shader_candidate_graph_drift","source_rehash_after_shader_candidate",
 ))
 def safe_graph_rejection(ex):
     if type(ex) is ValueError and len(ex.args)==1 and type(ex.args[0]) is str and ex.args[0] in GRAPH_REJECTIONS:
@@ -249,6 +260,6 @@ def main():
         with (a.private/("actual-export-"+a.mode+".log")).open("x") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):{"inventory":inventory,"assemble":assemble,"verify":verify}[a.mode](a,out)
     except Exception as ex:
         out.update(rejection="private_source_or_export_contract",exception_category=type(ex).__name__ if type(ex).__name__ in ("ValueError","KeyError","TypeError","OSError","FileNotFoundError","AssertionError","RuntimeError","MemoryError") else "other")
-        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage","same_export_relative_scene_context","post_scene_trs_repair","same_export_shader_closure"):out["graph_rejection_code"]=safe_graph_rejection(ex)
+        if out["phase"] in ("same_export_native_graph","same_export_material_closure","same_export_mesh_geometry","same_export_texture_storage","same_export_relative_scene_context","post_scene_trs_repair","same_export_shader_closure","private_diagnostic_shader_candidate"):out["graph_rejection_code"]=safe_graph_rejection(ex)
     a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n");print("GT_FLAGGED_ACTUAL_EXPORT_GRAPH "+json.dumps(out,sort_keys=True));return 0 if out["phase"]=="complete" else 2
 if __name__=="__main__":raise SystemExit(main())
