@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_INTEGRATED_ORIGINAL_SOURCE_ROUTER_ADMISSION",
+  "lab_base": "d32419c7fcc0445a7f7a3188d215abb2313e8104",
+  "wm": {
+    "run": 47485808480,
+    "job": 145567071126,
+    "head": "a1af63331d62a3358d472a3a9694a150aa65d5a6",
+    "conclusion": "success",
+    "source_free_controls": 2,
+    "artifact": {
+      "id": 15918588418,
+      "bytes": 5392,
+      "digest": "sha256:acfd42afaf4862bf3ec63055832c6925d194caba1720e5c1f6686b130c2a0d1c",
+      "log_api_match": true,
+      "zip_inspected": false
+    },
+    "integrated": {
+      "bundle_built": true,
+      "source_translated_bodies": true,
+      "authored_shader_bodies": false,
+      "original_shader_programs_installed": true,
+      "subshader_pass_counts": [
+        4,
+        3
+      ],
+      "properties_exact": true,
+      "container_local_shader": 1,
+      "container_local_material": 1,
+      "container_exact_address_matches": 2,
+      "decoded_pairs": 524,
+      "source_named_graph_exact_pairs": 524,
+      "source_compatible_pairs": 524,
+      "source_exact_numeric_io_pairs": 484,
+      "source_numeric_io_nonexact": 40,
+      "source_dxc_pairs": 476,
+      "source_default_compiler_pairs": 48,
+      "source_offline_stages": 1048,
+      "original_programs_translated": 484,
+      "original_parameter_blobs": 277,
+      "source_vertex_keys_exact": 524,
+      "source_fragment_keys_exact": 524,
+      "vertex_incoming_distinct": 1328,
+      "vertex_kept": 524,
+      "vertex_extras_removed": 804,
+      "vertex_original_removed": 0,
+      "ambiguous_pairs": 0,
+      "compiler_errors": 0,
+      "control_builds": 4,
+      "svc_used": false,
+      "raw_lightmode_exact": 0,
+      "casefold_lightmode_exact": 7,
+      "source_tag_tables_exact": 7,
+      "lod_pass_types_exact": 7,
+      "diagnostic_pass_names_exact": 7,
+      "non_name_state_exact": 0,
+      "state_differences": {
+        "gpuProgramID_passes": 7,
+        "fogColor_passes": [
+          1,
+          5
+        ]
+      },
+      "independent_fragment_callbacks": 0,
+      "rows": [
+        {
+          "pass": 0,
+          "mode": "ForwardBase",
+          "decoded": 80,
+          "named_graph_exact": 80,
+          "compatible": 80,
+          "io_exact": 80,
+          "state_differing_fields": [
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 1,
+          "mode": "ForwardAdd",
+          "decoded": 156,
+          "named_graph_exact": 156,
+          "compatible": 156,
+          "io_exact": 156,
+          "state_differing_fields": [
+            "fogColor",
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 2,
+          "mode": "ShadowCaster",
+          "decoded": 32,
+          "named_graph_exact": 32,
+          "compatible": 32,
+          "io_exact": 4,
+          "state_differing_fields": [
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 3,
+          "mode": "Deferred",
+          "decoded": 80,
+          "named_graph_exact": 80,
+          "compatible": 80,
+          "io_exact": 80,
+          "state_differing_fields": [
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 4,
+          "mode": "ForwardBase",
+          "decoded": 40,
+          "named_graph_exact": 40,
+          "compatible": 40,
+          "io_exact": 40,
+          "state_differing_fields": [
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 5,
+          "mode": "ForwardAdd",
+          "decoded": 120,
+          "named_graph_exact": 120,
+          "compatible": 120,
+          "io_exact": 120,
+          "state_differing_fields": [
+            "fogColor",
+            "gpuProgramID"
+          ]
+        },
+        {
+          "pass": 6,
+          "mode": "ShadowCaster",
+          "decoded": 16,
+          "named_graph_exact": 16,
+          "compatible": 16,
+          "io_exact": 4,
+          "state_differing_fields": [
+            "gpuProgramID"
+          ]
+        }
+      ]
+    },
+    "limits": "A genuine source-derived mixed-compiler shader is built into one diagnostic bundle; this is not original binary identity, full source shader recovery, engine-selected routing, actual original material binding, or game draw. The 40 shadow numeric-location differences remain; compatible stages and exact named graphs do not establish pixel parity. Fog color differs in ForwardAdd passes; gpuProgramID differs all seven; no inferred visual consequence. Combined fragment table, no independent Fragment callback. 184 VS/203 FS orphan keys outside paired domain remain unpaired. No XAPK."
+  },
+  "verification": {
+    "passed": 16,
+    "total": 16,
+    "method": "Independent aggregate partition/key/strip/metadata/state checks on pinned job logs and API artifact digest; cross-run seven-pass counts match prior isolated census. ZIP unopened."
+  },
+  "gt": {
+    "run": 47486790046,
+    "job": 145570171978,
+    "head": "955974b2167e3ba37a1012aca9120f9a9ef020fc",
+    "status_at_check": "in_progress",
+    "current_step": "Genuine expanded original export with fresh same-instance traces",
+    "prior_authentication_steps_success": true,
+    "actual_native_mip_readback_verified": false
+  },
+  "next": [
+    "Audit actual native texture mip readback once producer receipt exists.",
+    "Require source-authenticated material/texture/runtime route and controlled A/B/A Android raster evidence for integrated candidate; distinguish synthetic diagnostic from game draw.",
+    "Resolve or measure ForwardAdd fogColor and shadow numeric IO differences; do not infer game parity."
+  ],
+  "scope": "Lab branch documentation/receipt only; no new lab emulator execution, other branch changes, duplicate dispatch, native ARM64, phone/game or XAPK."
+}
