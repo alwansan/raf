@@ -1,0 +1,79 @@
+{
+  "run_id": 47497663563,
+  "run_attempt": 1,
+  "job_id": 145604326976,
+  "head_sha": "51d3c7442efa4e76ece6a9d42a54079b07f6e984",
+  "conclusion": "failure",
+  "source_control": "pass",
+  "apk": {
+    "built": true,
+    "bytes": 12254344,
+    "sha256": "aa56610da58ef2eb2f3c774103bc65347d9921719d79802dea64f967ca334840",
+    "child_exit": 0
+  },
+  "debug_layers_enabled": false,
+  "archive": {
+    "attempt": 1,
+    "bytes": 2560,
+    "files": 1,
+    "exact_receipt": true
+  },
+  "verifier": {
+    "status": "OBSERVED_NODRAW_STARTUP",
+    "explicit_draw_count": 0,
+    "authored_gpu_resource_count": 0,
+    "clean_exit": false
+  },
+  "teardown": {
+    "process_exit_observed": true,
+    "fatal_signal_count": 1,
+    "java_fatal_count": 0,
+    "matched_process_records": 1,
+    "signal": 11,
+    "thread_class": "unity_main",
+    "frames": [
+      {
+        "index": 0,
+        "module": "libc"
+      },
+      {
+        "index": 1,
+        "module": "other"
+      },
+      {
+        "index": 2,
+        "module": "other"
+      },
+      {
+        "index": 3,
+        "module": "other"
+      },
+      {
+        "index": 4,
+        "module": "other"
+      },
+      {
+        "index": 5,
+        "module": "other"
+      },
+      {
+        "index": 6,
+        "module": "other"
+      }
+    ],
+    "phase": "teardown_gate",
+    "exit_code": 2
+  },
+  "artifact": {
+    "id": 15923895442,
+    "sha256": "c308dbf1a96ad7df6187c42b01160669b6b3feda38b4f0cbfe04f4ea7b1adefe",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Crash reproduced without custom draw or authored GPU allocations and without observer. Unity internal GPU work is not excluded. Compare GLES3 no-draw on same configured emulator GPU/API/ABI and same lifecycle, with historical Vulkan reference rather than asserting same-run A/B.",
+  "next_workflow_commit": "8857661fc2493e03996f220bb0e017bf24d9dd47",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
