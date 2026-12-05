@@ -5,7 +5,7 @@ this one traced Shader48. All 33 authentic pairs and eight *projected*
 vertex-only candidates stay distinguished. Synthetic selectors do not
 represent original Unity keyword selection; never promote this file.
 """
-import tempfile,unittest
+import hashlib,json,tempfile,unittest
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -81,13 +81,21 @@ def install_private(root,plan,w1,project,private,baseline,verify_links):
             post=closure.inspect_text(parsed,native.snapshot(path,32*1024*1024).decode("utf-8"))
             check_candidate(post,counts,orphans,route_counts)
             need(verify_links(),"shader_candidate_graph_drift")
+            folder=private/"unity-shader-admission"
+            folder.mkdir(mode=0o700)
+            (folder/"00.shader").write_bytes(candidate)
+            (folder/"00.shader.meta").write_bytes(before_meta)
+            item=dict(asset="Assets/GTPrivateArray/00.shader",sha256=hashlib.sha256(candidate).hexdigest(),
+                metaSha256=hashlib.sha256(before_meta).hexdigest(),guid=guid,fileId=fid,
+                routes=route_counts,consumers=630,expected_interfaces=expected,projected_starts=projected_starts)
+            (folder/"compile-plan.json").write_text(json.dumps(dict(schema=1,shaders=[item])),encoding="utf-8")
         except Exception:
             path.write_bytes(before);raise
     return dict(private_diagnostic_shader_candidate_installed=True,private_shader_meta_unchanged=True,
         private_diagnostic_shader_candidate_structure=post,private_shader_candidate_exact_source_pairs=33,
         private_shader_candidate_projected_vertex_only_routes=8,private_shader_candidate_cpu_compiled_routes=41,
         private_shader_candidate_original_programs_regenerated=58,private_shader_candidate_selector_scope="synthetic_diagnostic_only",
-        private_shader_candidate_cpu_interface_counts=dict(counts),private_shader_candidate_graph_and_material_exact=True,
+        private_shader_candidate_cpu_interface_counts=dict(counts),private_shader_candidate_graph_and_material_exact=True,private_unity_admission_packet_prepared=True,
         original_shader_asset_restored=False,original_engine_route_verified=False,original_missing_fragment_program_recovered=False,
         unity_shader_import_verified=False,production=False,device=False,XAPK=False)
 

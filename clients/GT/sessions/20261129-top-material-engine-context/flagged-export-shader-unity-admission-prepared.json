@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_SAME_EXPORT_ISOLATED_UNITY_SHADER_ADMISSION",
+  "prior_run": 47469011017,
+  "scope": "Exact same-export shader/meta copied into isolated Unity2021.3.45f2 software Vulkan project, actual GUID/fileID and Android Vulkan combined snippets, 33 paired/8 projected routes, 464 expected locations; independent pinned decoder validation; no scene/material import, original engine routing or game/device proof.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

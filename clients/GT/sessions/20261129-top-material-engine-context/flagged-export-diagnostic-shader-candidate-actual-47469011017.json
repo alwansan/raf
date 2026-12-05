@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE_FLAGGED_PRIVATE_DIAGNOSTIC_SHADER_CANDIDATE",
+  "actual_run": 47469011017,
+  "actual_job": 145512757450,
+  "actual_head": "07e9ab6544448cf56b167ea3739be11d236382e6",
+  "artifact": 15909919901,
+  "host_controls_passed": 123,
+  "observed": {
+    "private_diagnostic_shader_candidate_installed": true,
+    "private_shader_meta_unchanged": true,
+    "private_shader_candidate_graph_and_material_exact": true,
+    "private_shader_candidate_original_programs_regenerated": 58,
+    "private_shader_candidate_exact_source_pairs": 33,
+    "private_shader_candidate_projected_vertex_only_routes": 8,
+    "private_shader_candidate_cpu_compiled_routes": 41,
+    "private_shader_candidate_cpu_interface_counts": {
+      "cpu_expected_interface_locations": 464,
+      "original_source_pins": 464,
+      "projected_routes": 8,
+      "projected_source_pins": 100,
+      "source_pair_routes": 33
+    },
+    "candidate_passes": 4,
+    "candidate_properties_exact": 35,
+    "candidate_dummy_marker": false,
+    "original_shader_asset_restored": false,
+    "original_engine_route_verified": false,
+    "unity_shader_import_verified": false,
+    "original_missing_fragment_program_recovered": false,
+    "source_unchanged": true
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

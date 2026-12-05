@@ -1,0 +1,153 @@
+// Private compiler diagnostic only. Never export shader bytes or source messages.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.Rendering;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public static class MipImportValidation {
+    const string Priv="/github/workspace/gt-mip-import-private";
+    [Serializable] sealed class Plan {
+        public int schema;
+        public Item[] shaders;
+    }
+    [Serializable] sealed class Item {
+        public string asset,sha256,metaSha256,guid;
+        public long fileId;
+        public int[] routes;
+        public int consumers;
+    }
+    [Serializable] sealed class Route {
+        public int pass,ordinal,bytes;
+        public string sha256;
+        public bool preprocessSuccess,markerExact,compileSuccess,errors,exception;
+    }
+    static long totalBytes=0;
+    [Serializable] sealed class Row {
+        public List<Route> routes=new List<Route>();
+        public int shaderIndex,expectedPasses,actualPasses,expectedRoutes,consumers,visitedRoutes,preprocessSuccess,markerExact,
+            compileAttempted,compileSuccess,nonemptyBytecode,errorStages,exceptionStages,fullyVerifiedStages,fullyVerifiedPairs;
+        public bool identity,metaIdentity,actualGuidAndFileId,imported,serializedScope,importHasError,complete;
+        public string phase="not_entered";
+    }
+    [Serializable] sealed class Report {
+        public string runId,unityVersion,phase="guard";
+        public bool guardVerified,vulkan,cleanup,planScope;
+        public int projectColorSpace,activeColorSpace,addedFiles,missingFiles,changedFiles;
+        public Row[] rows=Enumerable.Range(0,1).Select(i=>new Row{shaderIndex=i}).ToArray();
+    }
+    static void Need(bool b){if(!b)throw new InvalidOperationException("GT_original_array_compile_gate");}
+    static string Arg(string k){
+        var a=Environment.GetCommandLineArgs();var h=Enumerable.Range(0,a.Length).Where(i=>a[i]==k).ToArray();
+        Need(h.Length==1&&h[0]+1<a.Length);return a[h[0]+1];
+    }
+    static string Hash(string path){
+        var f=new FileInfo(path);Need(f.Exists&&f.Length>0&&f.Length<=64L*1024*1024);
+        using(var sha=SHA256.Create())using(var stream=File.OpenRead(path))
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+    }
+    static Dictionary<string,string> Snapshot(){
+        var files=Directory.GetFiles(Application.dataPath,"*",SearchOption.AllDirectories);Need(files.Length<=128);
+        var r=new Dictionary<string,string>(StringComparer.Ordinal);
+        foreach(var p in files){
+            var f=new FileInfo(p);Need(f.Length>=0&&f.Length<=64L*1024*1024);
+            using(var sha=SHA256.Create())using(var stream=File.OpenRead(p))
+                r.Add(p,Convert.ToBase64String(sha.ComputeHash(stream)));
+        }
+        return r;
+    }
+    static void ObservePair(ShaderData.Pass pass,string[] keywords,string marker,Row r,int p,int v){
+        var q=new Route{pass=p,ordinal=v};r.routes.Add(q);
+        try{
+            // Actual API calibration proved that the Vertex request returns
+            // the combined runtime snippet table and complete preprocessed code.
+            var pp=pass.PreprocessVariant(ShaderType.Vertex,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,true);
+            q.preprocessSuccess=pp.Success;
+            var text=pp.PreprocessedCode??"";
+            Need(text.Length<=64*1024*1024);
+            var markers=Regex.Matches(text,@"\bgt_array_diag_marker_p\d+_v\d+\b").Cast<Match>().Select(m=>m.Value).Distinct().ToArray();
+            q.markerExact=pp.Success&&markers.Length==1&&markers[0]==marker;
+            q.errors=pp.Messages!=null&&pp.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
+            var result=pass.CompileVariant(ShaderType.Vertex,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,false);
+            q.compileSuccess=result.Success;
+            q.errors|=result.Messages!=null&&result.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
+            var raw=result.ShaderData??new byte[0];
+            Need(raw.Length<=16*1024*1024);
+            if(q.markerExact&&q.compileSuccess&&!q.errors&&raw.Length>0){
+                Need(totalBytes+raw.Length<=512L*1024*1024);
+                string file=Path.Combine(Priv,"combined-"+r.shaderIndex.ToString("D2")+"-"+p.ToString("D2")+"-"+v.ToString("D4")+".bin");
+                Need(!File.Exists(file));
+                File.WriteAllBytes(file,raw);q.sha256=Hash(file);q.bytes=raw.Length;totalBytes+=raw.Length;
+            }
+        }catch(Exception){q.exception=true;}
+        r.visitedRoutes++;
+    }
+    static void Observe(Item item,Row r){
+        r.expectedPasses=item.routes.Length;r.expectedRoutes=item.routes.Sum();r.consumers=item.consumers;
+        try{
+            r.phase="identity";
+            string disk=Path.Combine(Application.dataPath,item.asset.Substring("Assets/".Length));
+            r.identity=Hash(disk)==item.sha256;r.metaIdentity=Hash(disk+".meta")==item.metaSha256;Need(r.identity&&r.metaIdentity);
+            r.phase="import";
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>(item.asset);
+            r.imported=shader!=null;if(!r.imported)return;
+            string guid;long fileId;
+            r.actualGuidAndFileId=AssetDatabase.TryGetGUIDAndLocalFileIdentifier(shader,out guid,out fileId)&&guid==item.guid&&fileId==item.fileId;
+            Need(r.actualGuidAndFileId);
+            r.importHasError=ShaderUtil.ShaderHasError(shader);
+            var data=ShaderUtil.GetShaderData(shader);
+            if(data.SerializedSubshaderCount!=1)return;
+            var sub=data.GetSerializedSubshader(0);
+            if(sub==null)return;
+            r.actualPasses=sub.PassCount;
+            r.serializedScope=r.actualPasses==r.expectedPasses;if(!r.serializedScope)return;
+            r.phase="variants";
+            for(int p=0;p<item.routes.Length;p++){
+                var pass=sub.GetPass(p);Need(pass!=null);
+                for(int v=0;v<item.routes[p];v++){
+                    string[] kw=v==0?new string[0]:new[]{"GT_ARRAY_DIAG_P"+p+"_V"+v};
+                    string marker="gt_array_diag_marker_p"+p+"_v"+v;
+                    ObservePair(pass,kw,marker,r,p,v);
+                }
+            }
+            r.phase="complete";r.complete=true;
+        }catch(Exception){}
+    }
+    public static void Run(){
+        var r=new Report{unityVersion=Application.unityVersion};Dictionary<string,string> before=null;
+        try{
+            r.runId=Arg("-gtMipRunId");
+            Need(Regex.IsMatch(r.runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&Arg("-gtMipPrivate")==Priv&&r.unityVersion=="2021.3.45f2");
+            Need(File.ReadAllText(Path.Combine(Priv,"editor-output-private")).Trim()==r.runId);r.guardVerified=true;
+            r.phase="environment";r.projectColorSpace=(int)PlayerSettings.colorSpace;r.activeColorSpace=(int)QualitySettings.activeColorSpace;
+            r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;
+            Need(r.vulkan&&r.projectColorSpace==1&&r.activeColorSpace==1);
+            var plan=JsonUtility.FromJson<Plan>(File.ReadAllText(Path.Combine(Priv,"compile-plan.json")));
+            Need(plan!=null&&plan.schema==1&&plan.shaders!=null&&plan.shaders.Length==1);
+            for(int i=0;i<1;i++){
+                var item=plan.shaders[i];Need(item!=null&&item.asset=="Assets/GTPrivateArray/"+i.ToString("D2")+".shader"
+                    &&Regex.IsMatch(item.sha256,@"^[0-9a-f]{64}$")&&item.routes!=null&&item.routes.Length>0&&item.routes.Length<=20
+                    &&item.routes.All(n=>n>0&&n<=1024)&&item.consumers==630
+                    &&Regex.IsMatch(item.guid,@"^[0-9a-f]{32}$")&&item.fileId==4800000&&Regex.IsMatch(item.metaSha256,@"^[0-9a-f]{64}$"));
+            }
+            Need(plan.shaders.Sum(x=>x.routes.Length)==4&&plan.shaders.Sum(x=>x.routes.Sum())==41&&plan.shaders.Sum(x=>x.consumers)==630);
+            r.planScope=true;before=Snapshot();r.phase="observations";
+            for(int i=0;i<1;i++)Observe(plan.shaders[i],r.rows[i]);
+            r.phase="complete";
+        }catch(Exception){}finally{
+            if(before!=null)try{
+                var after=Snapshot();r.addedFiles=after.Keys.Count(p=>!before.ContainsKey(p));
+                r.missingFiles=before.Keys.Count(p=>!after.ContainsKey(p));
+                r.changedFiles=before.Keys.Count(p=>after.ContainsKey(p)&&after[p]!=before[p]);
+                r.cleanup=r.addedFiles==0&&r.missingFiles==0&&r.changedFiles==0;
+            }catch(Exception){r.cleanup=false;}
+            try{File.WriteAllText(Path.Combine(Priv,"gpu-result.json"),JsonUtility.ToJson(r,true));}
+            finally{EditorApplication.Exit(r.phase=="complete"&&r.cleanup?0:1);}
+        }
+    }
+}

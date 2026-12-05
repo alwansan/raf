@@ -14,8 +14,15 @@ jobs:
   direct-source:
     if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
+    environment: UNITY_LICENSE
+    concurrency:
+      group: raft-native-engine-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
     env:
+      GT_MIP_IMAGE: raft-gt-mip-import:local
+      GT_MIP_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
       GIT_LFS_SKIP_SMUDGE: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -162,12 +169,17 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_closure.py)" = 70475b7a4beb2eeea2f6018c6cf05cc19eb46ec1
           test "$(git hash-object scripts/b49_shaderlab_pass_contract.py)" = b54d0174622de7da0d454a451e63023778696bb5
           test "$(git hash-object scripts/t3_particle108_shaderlab_property_parity.py)" = 3671da55c287391dedc92651e2a1b3499e121b75
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_candidate.py)" = ee2bdf6749616499d9b808e9c7c5a0517f4aa269
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_candidate.py)" = 7d51e9365b5cba328bc269af585c66dde9456601
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_projected_unity_stage.py)" = fe4946569f72b9913e95dcc71ac4885b47edc6b2
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_combined_pin_witness.py)" = 86e10b0505fe6593895c4fabc7a51da421fb266b
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_varying_ab.py)" = 6c54d08c294bf668f63a39b8832f2176ef07472d
           test "$(git hash-object tools/gt_full_b46_native_arrays/direct_array_orphan_candidate.py)" = ab7cce4c401a95f68d639597d293a20099b4ebad
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_actual_export_graph.Controls tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls tools.gt_full_b46_native_arrays.flagged_export_material_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_empty_keyword_repair.Controls tools.gt_full_b46_native_arrays.flagged_export_mesh_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_texture_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_scene_context.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_candidate.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/FlaggedExportShaderUnityProbe.cs)" = ccafaf3208f68c504093bfdc96a09562e36c9a76
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_shader_unity_audit.py)" = 237d7d98b0ebf17167573b6e57bd233cd814c45f
+          test "$(git hash-object tools/gt_top_engine_mip_import/private-editor.sh)" = 445200bdb79aa8f2c7c43e9416b386e4263e0e88
+          test "$(git hash-object tools/gt_full_b46_native_arrays/LinearProjectSettings.asset)" = cf2f649a7f73e22c4576d5f2c51601411f5164fd
+          test "$(git hash-object scripts/gt_decode_smolv.cpp)" = 4d6abc4ebab4b721f2e823895e15702535844256
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_actual_export_graph.Controls tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls tools.gt_full_b46_native_arrays.flagged_export_material_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_empty_keyword_repair.Controls tools.gt_full_b46_native_arrays.flagged_export_mesh_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_texture_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_scene_context.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_candidate.Controls tools.gt_full_b46_native_arrays.flagged_export_shader_unity_audit.Controls
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.direct_source_array_recovery.Controls tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_program_census.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls tools.gt_full_b46_native_arrays.direct_source_array_abi.Controls tools.gt_full_b46_native_arrays.direct_array_keyword_structure.Controls tools.gt_full_b46_native_arrays.original_array_draw_input_census.Controls tools.gt_full_b46_native_arrays.original_array_candidate_inputs.Controls tools.gt_full_b46_native_arrays.original_array_expanded_inputs.Controls
       - name: Install bounded CPU shader translation toolchain
         run: |
@@ -179,6 +191,20 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq --no-install-recommends vkd3d-compiler spirv-tools spirv-cross glslang-tools
           dpkg-query -W vkd3d-compiler spirv-tools spirv-cross glslang-tools
           command -v vkd3d-compiler spirv-val spirv-opt spirv-cross glslangValidator >/dev/null
+      - name: Require existing scoped Unity activation inputs before source or editor preparation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then
+            echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_MISSING=true source_not_acquired=true editor_not_started=true'
+            exit 2
+          fi
+          echo 'GT_MIP_IMPORT_ACTIVATION_INPUTS_PRESENT=true'
       - name: Obtain exact public AssetRipperCLI source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -336,6 +362,170 @@ jobs:
         run: |
           set -euo pipefail
           timeout 1200s python3 -B -m tools.gt_full_b46_native_arrays.flagged_actual_export_graph verify --zip2 zip2-original --private "$RUNNER_TEMP/gt-array-expanded-input-private" --child "${{ steps.exporter.outcome }}" --out "$RUNNER_TEMP/gt-flagged-actual-export-graph-safe.json"
+      - name: Stage only the exact traced shader and unchanged meta for isolated Unity import
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/gt-array-expanded-input-private/unity-shader-admission"
+          test -s "$p/00.shader" && test -s "$p/00.shader.meta" && test -s "$p/compile-plan.json"
+          mkdir -p gt-original-array-unity-project/Assets/Editor gt-original-array-unity-project/Assets/GTPrivateArray gt-original-array-unity-project/Packages gt-original-array-unity-project/ProjectSettings
+          mkdir -m 700 gt-mip-import-private
+          cp "$p/00.shader" "$p/00.shader.meta" gt-original-array-unity-project/Assets/GTPrivateArray/
+          cp "$p/compile-plan.json" gt-mip-import-private/
+          cp tools/gt_full_b46_native_arrays/FlaggedExportShaderUnityProbe.cs gt-original-array-unity-project/Assets/Editor/MipImportValidation.cs
+          printf '%s\n' '{"dependencies":{}}' > gt-original-array-unity-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > gt-original-array-unity-project/ProjectSettings/ProjectVersion.txt
+          cp tools/gt_full_b46_native_arrays/LinearProjectSettings.asset gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset
+          test "$(grep -c '^  m_ActiveColorSpace: 1
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gt-flagged-actual-export-graph-safe
+          path: |
+            ${{ runner.temp }}/gt-flagged-export-plan-safe.json
+            ${{ runner.temp }}/gt-flagged-export-input-safe.json
+            ${{ runner.temp }}/gt-flagged-actual-export-graph-safe.json
+            ${{ runner.temp }}/gt-flagged-export-shader-unity-safe.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Delete all private source files and temporary translated programs
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- ar-host zip2-original zip2-providers "$RUNNER_TEMP/gt-array-expanded-input-private" "$RUNNER_TEMP"/gt-array-expanded-input-private-*
+          sudo rm -rf -- gt-original-array-unity-project gt-mip-import-private
+          docker image rm "$GT_MIP_IMAGE" >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/gt-mip-import-docker" "$RUNNER_TEMP/gt-original-array-smolv"
+          rm -f -- "$RUNNER_TEMP/gt-mip-base-pull.log" "$RUNNER_TEMP/gt-mip-image-build.log"
+          test ! -e gt-original-array-unity-project && test ! -e gt-mip-import-private
+          rm -f -- "$RUNNER_TEMP/gt-array-expanded-input-private.log"
+          test ! -e zip2-original && test ! -e zip2-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
+ gt-original-array-unity-project/ProjectSettings/ProjectSettings.asset)" = 1
+          rm -rf -- ar-host zip2-original zip2-providers "$RUNNER_TEMP/gt-array-expanded-input-private"
+          test ! -e zip2-original && test ! -e zip2-providers && test ! -e "$RUNNER_TEMP/gt-array-expanded-input-private"
+      - name: Build pinned public SMOL-V decoder
+        run: |
+          set -euo pipefail
+          smolv="$RUNNER_TEMP/gt-original-array-smolv"
+          mkdir "$smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl --retry 2 --max-time 60 -fsSL "$upstream/smolv.cpp" -o "$smolv/smolv.cpp"
+          curl --retry 2 --max-time 60 -fsSL "$upstream/smolv.h" -o "$smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$smolv" scripts/gt_decode_smolv.cpp "$smolv/smolv.cpp" -o "$smolv/decode"
+      - name: Prepare licensed editor software Vulkan image with private log guard
+        id: mip_image
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 20971520
+          mkdir "$RUNNER_TEMP/gt-mip-import-docker"
+          cp tools/gt_top_engine_mip_import/private-editor.sh "$RUNNER_TEMP/gt-mip-import-docker/"
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/private-editor.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh" <<'SETUP'
+          #!/bin/bash
+          set -euo pipefail
+          mirror="$1"
+          case "$mirror" in
+            https://mirrors.kernel.org/ubuntu|https://ftp.osuosl.org/pub/ubuntu) ;;
+            *) exit 2 ;;
+          esac
+          keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg
+          test -s "$keyring"
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          for suite in jammy jammy-updates jammy-backports jammy-security; do
+            printf 'deb [signed-by=%s] %s %s main restricted universe multiverse\n' "$keyring" "$mirror" "$suite" >> "$list"
+          done
+          opts=(-o "Dir::Etc::sourcelist=$list" -o Dir::Etc::sourceparts=- 
+            -o Acquire::Retries=0 -o Acquire::https::Timeout=20 -o Acquire::http::Timeout=20
+            -o APT::Update::Error-Mode=any -o Acquire::Check-Valid-Until=true
+            -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false
+            -o APT::Get::AllowUnauthenticated=false -o Acquire::https::Verify-Peer=true
+            -o Acquire::https::Verify-Host=true)
+          apt-get "${opts[@]}" update -qq
+          printf 'GT_MIRROR_SIGNED_UPDATE=PASS\n'
+          DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends \
+            libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          dpkg-query -W libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth
+          test -s /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          command -v vulkaninfo
+          command -v Xvfb
+          command -v xauth
+          rm -rf /var/lib/apt/lists/*
+          SETUP
+          bash -n "$RUNNER_TEMP/gt-mip-import-docker/signed-setup.sh"
+          cat > "$RUNNER_TEMP/gt-mip-import-docker/Dockerfile" <<'DOCKERFILE'
+          FROM unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          USER root
+          # Actual 46243764321 proved this signed Jammy mirror and Vulkan readiness.
+          COPY signed-setup.sh /tmp/gt-signed-setup.sh
+          RUN /bin/bash /tmp/gt-signed-setup.sh https://ftp.osuosl.org/pub/ubuntu && rm /tmp/gt-signed-setup.sh
+          RUN command -v unity-editor > /opt/gt-real-unity-editor && test -x "$(cat /opt/gt-real-unity-editor)"
+          COPY private-editor.sh /opt/gt-private-bin/unity-editor
+          RUN chmod 0755 /opt/gt-private-bin/unity-editor
+          ENV PATH=/opt/gt-private-bin:$PATH
+          ENV VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+          DOCKERFILE
+          # Pull the exact editor digest proven by the signed readiness probe before source staging.
+          # Bound the image transfer separately from apt/wrapper setup. Do not
+          # repeat original exports on an unavailable editor environment.
+          base=unityci/editor@sha256:903ced48a1d4f415b597280b76c4f01f1bd38f66c654805fb3ffd16874d7d2ee
+          printf 'GT_EDITOR_IMAGE_PHASE=pull\\n'
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/gt-mip-base-pull.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_PULL_EXIT=%s\\n' "$rc"
+            tail -20 "$RUNNER_TEMP/gt-mip-base-pull.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=build\\n'
+          timeout 360s docker build --pull=false --progress=plain --tag "$GT_MIP_IMAGE" "$RUNNER_TEMP/gt-mip-import-docker" > "$RUNNER_TEMP/gt-mip-image-build.log" 2>&1 || {
+            rc=$?; printf 'GT_EDITOR_IMAGE_BUILD_EXIT=%s\\n' "$rc"
+            tail -35 "$RUNNER_TEMP/gt-mip-image-build.log"; exit "$rc"
+          }
+          printf 'GT_EDITOR_IMAGE_PHASE=validate\\n'
+          timeout 60s docker run --rm --network none --entrypoint /bin/bash "$GT_MIP_IMAGE" -c '
+            set -euo pipefail
+            test -f "$VK_ICD_FILENAMES"
+            test "$(command -v unity-editor)" = /opt/gt-private-bin/unity-editor
+            test -x "$(cat /opt/gt-real-unity-editor)"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a vulkaninfo --summary > /tmp/gt-vulkan.txt 2>&1
+            grep -Ei "deviceName.*llvmpipe" /tmp/gt-vulkan.txt
+          '
+          printf 'GT_EDITOR_IMAGE_PHASE=ready\\n'
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8388608
+      - name: Compile the exact traced shader GUID in an isolated Unity project
+        id: array_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-gt-mip-import:local
+          projectPath: gt-original-array-unity-project
+          targetPlatform: StandaloneLinux64
+          buildMethod: MipImportValidation.Run
+          manualExit: true
+          enableGpu: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 6g
+          dockerCpuLimit: 2
+          customParameters: >-
+            -force-vulkan -force-device-index 0 -job-worker-count 2
+            -gtMipRunId ${{ env.GT_MIP_RUN_ID }}
+            -gtMipPrivate /github/workspace/gt-mip-import-private
+      - name: Verify same-export imported shader identity and Android Vulkan module interfaces
+        if: always() && steps.array_unity.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          sudo chown -hR "$(id -u):$(id -g)" gt-original-array-unity-project gt-mip-import-private
+          python3 -B -m tools.gt_full_b46_native_arrays.flagged_export_shader_unity_audit \
+            --private gt-mip-import-private --project gt-original-array-unity-project \
+            --decoder "$RUNNER_TEMP/gt-original-array-smolv/decode" \
+            --staging "$RUNNER_TEMP/gt-flagged-actual-export-graph-safe.json" \
+            --out "$RUNNER_TEMP/gt-flagged-export-shader-unity-safe.json"
       - name: Publish only aggregate safe diagnostic receipt
         if: always()
         uses: actions/upload-artifact@v4
