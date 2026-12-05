@@ -4,6 +4,8 @@ on:
     branches: [experiment/white-mesh-batch]
     paths:
       - tools/white_mesh_batch/wm01_normal_channel_intervention.py
+      - tools/white_mesh_batch/wm01_normal_channel_player_stage.py
+      - tools/white_mesh_batch/Wm01NormalSceneContrast.cs
       - .github/workflows/raft-white-mesh-normal-channel-controls.yml
   workflow_dispatch:
 permissions:
@@ -21,10 +23,17 @@ jobs:
         with:
           persist-credentials: false
           lfs: false
-          sparse-checkout: tools/white_mesh_batch/wm01_normal_channel_intervention.py
+          sparse-checkout: |
+            tools/white_mesh_batch/wm01_normal_channel_intervention.py
+            tools/white_mesh_batch/wm01_normal_channel_player_stage.py
+            tools/white_mesh_batch/Wm01NormalSceneContrast.cs
           sparse-checkout-cone-mode: false
       - name: Verify isolated full-chain channel inversion and exact rollback raster controls
         run: |
           set -euo pipefail
           python3 -B tools/white_mesh_batch/wm01_normal_channel_intervention.py -v
+          python3 -B -m unittest discover -s tools/white_mesh_batch -p wm01_normal_channel_player_stage.py -v
+          python3 -B tools/white_mesh_batch/wm01_normal_channel_player_stage.py --out "$RUNNER_TEMP/Wm01ChannelPlayer.cs"
+          test -s "$RUNNER_TEMP/Wm01ChannelPlayer.cs"
+          rm -f "$RUNNER_TEMP/Wm01ChannelPlayer.cs"
           echo WM01_NORMAL_CHANNEL_CONTROLS=PASS
