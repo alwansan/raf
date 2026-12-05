@@ -1,0 +1,70 @@
+{
+  "status": "OBSERVED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",
+  "actual_run": 47515758984,
+  "actual_job": 145663242332,
+  "actual_head": "b730e9b0115ea224cb4d53af04ae76d5ef58b786",
+  "artifact_id": 15931258613,
+  "job_conclusion": "success",
+  "host_controls_passed": 181,
+  "cleanup_success": true,
+  "observed": {
+    "XAPK": false,
+    "all_three_material_geometry_witnesses_exact": true,
+    "camera_source_mask_overlap": {
+      "camera_mask_occurrences": {
+        "paired": 12,
+        "projected_candidate": 1
+      },
+      "exact_paired_mask_overlap": [
+        3,
+        7,
+        19
+      ],
+      "observed_masks": [
+        3,
+        7,
+        11,
+        19
+      ],
+      "original_runtime_selection_verified": false,
+      "projected_candidate_mask_overlap": [
+        11
+      ]
+    },
+    "device": false,
+    "distinct_graph_meshes": 37,
+    "exact_geometry_material_witnesses": 3,
+    "fresh_selected_geometry_counts": {
+      "geometry_drift": 0,
+      "geometry_exact": 3,
+      "signed_zero_bind_pose_components": 0,
+      "source_index_bytes": 4440,
+      "source_vertex_bytes": 37064
+    },
+    "materials_with_triangle_candidates": 3,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "original_scene_transform_verified": false,
+    "original_shader_math_drawn": false,
+    "phase": "complete",
+    "priority_materials": 3,
+    "priority_renderer_slots": 5883,
+    "production": false,
+    "selected_distinct_mesh_count": 3,
+    "selected_material_count": 3,
+    "slot_states": {
+      "triangle_candidate": 5883
+    },
+    "source_native_graphs_exact": 5883,
+    "source_unchanged": true,
+    "status": "OBSERVED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",
+    "unity": false
+  },
+  "full_gate_pass": true,
+  "actual_observed": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

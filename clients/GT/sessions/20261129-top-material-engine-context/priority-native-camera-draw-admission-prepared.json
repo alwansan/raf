@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_CAMERA_DRAW_ADMISSION",
+  "prior_actual_runs": [
+    47515758984,
+    47514825768,
+    47506514615,
+    47505463815,
+    47512191867
+  ],
+  "active_original_compiler_run": 47516486589,
+  "geometry_verified": {
+    "renderer_slots": 5883,
+    "distinct_meshes": 37,
+    "material_witnesses": 3,
+    "distinct_selected_meshes": 3,
+    "selected_vertex_bytes": 37064,
+    "selected_index_bytes": 4440
+  },
+  "scope": "Private isolated Unity Vulkan editor, same authenticated export instance; original complete native mesh, repaired native material/texture packet, and diagnostic original shader wrapper. Stage optional mesh YAML/meta and expected exact source-native buffer digests, descriptors and submesh ranges inside runner private directory only. Do not publish or commit game assets.",
+  "admission_requirements": [
+    "Require active corrected original Pass0 compiler result and use only independently admitted exact paired masks; projected mask11 remains excluded from original equivalence.",
+    "Replay geometry join with optional private packet; require 5883 exact links and 3/3 selected geometry exact; join each mesh witness's actual native material GUID/fileId to the same-instance texture/material packet.",
+    "Preserve native GUID/fileId and reverify imported source mesh geometry using force-reserialized text and live Mesh.AcquireReadOnlyMeshData where raw layout is comparable; reject unknown layout, empty or ordinal drift.",
+    "Preserve source material numeric/UV/texture/keyword values and exact native texture identities/mips/sampler/usage. Only change shader program for private explicit-vs-engine comparison; do not mutate original saved material.",
+    "Draw one selected original submesh per material in isolated camera with framing based on measured mesh bounds, bounded view directions, clear and authored geometry coverage controls, explicit selector baseline and engine automatic route marker. Require actual covered/nonclear pixels, finite colors, repeatability, no import fallback, independently compare exact admitted route on matching engine mask and settings; distinguish marker proof from shader math.",
+    "Shadow/instancing requests are not proof of engine route unless measured; restore global state and report separately. No game scene transform, device, Android rendering or XAPK proof."
+  ],
+  "packet_prepared_code": true,
+  "packet_actual_staged": false,
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

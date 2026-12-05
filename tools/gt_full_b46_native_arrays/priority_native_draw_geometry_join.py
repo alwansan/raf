@@ -116,6 +116,47 @@ def eligible_submesh(tree,ordinal,cardinality):
     if s["indexCount"]<=0 or s["indexCount"]%3 or tree["m_VertexData"]["m_VertexCount"]<=0:return "empty_or_invalid_geometry"
     return "triangle_candidate"
 
+def stage_draw_packet(a,selected,geometry,nmap,project,trees):
+    """Private-only same-export native Mesh witness packet for a later Unity gate.
+    Never emit identities, contents, hashes or paths in an aggregate receipt.
+    Requires all three source/native geometry witnesses before writing anything.
+    """
+    import hashlib
+    from scripts import gt_verify_original_mesh_export as mesh
+    from scripts.compare_exported_mesh_geometry import load_mesh_yaml
+    need(len(selected)==3 and len({g[2] for g in selected})==3 and len({g[3] for g in selected})==3 and all(geometry[g[2]] for g in selected),"draw_packet_scope")
+    target=a.private/"priority-native-draw-private"
+    need(not target.exists() and not target.is_symlink(),"draw_packet_destination")
+    paths=probe.file_index(project,{nmap[g[2]][0] for g in selected})
+    rows=[]
+    for index,(_,_,xk,mk,ordinal,cardinality) in enumerate(selected):
+        mg,fid=nmap[xk];matg,matfid=nmap[mk]
+        path,meta=paths[mg]
+        need(path.suffix.lower()==".asset" and fid!=0 and matfid!=0 and gate.GUID.fullmatch(mg) and gate.GUID.fullmatch(matg),"draw_packet_identity")
+        raw=native.snapshot(path,native.MAX_FILE)
+        metaraw=native.snapshot(path.with_name(path.name+".meta"),4*1024**2)
+        need(metaraw.decode("utf-8-sig").replace("\r\n","\n")==meta.replace("\r\n","\n"),"draw_packet_meta")
+        # Re-parse exactly the native bytes to be staged, not a guessed mesh.
+        exp=load_mesh_yaml(mesh.full_mesh_document_body(raw.decode("utf-8-sig"),fid),document_body=True)
+        vb=mesh.hex_payload(exp["m_VertexData"]["_typelessdata"]);mesh.require_inline_export_storage(exp,vb)
+        ib=mesh.hex_payload(exp["m_IndexBuffer"])
+        rec=mesh.geometry(exp,vb,ib,exported=True)
+        subs=rec["submesh_ranges"]
+        need(len(subs)==cardinality and 0<=ordinal<len(subs),"draw_packet_submesh")
+        source=trees[xk]
+        need(eligible_submesh(source,ordinal,cardinality)=="triangle_candidate","draw_packet_triangle")
+        sha=lambda v:hashlib.sha256(v).hexdigest()
+        # Store expected byte digests and full original descriptors privately;
+        # imported Mesh buffer/submesh readback must be checked before drawing.
+        row=dict(index=index,meshGuid=mg,meshFileId=fid,materialGuid=matg,materialFileId=matfid,assetSha=sha(raw),metaSha=sha(metaraw),vertexSha=sha(vb),indexSha=sha(ib),vertexBytes=len(vb),indexBytes=len(ib),vertexCount=rec["vertex_count"],indexFormat=rec["index_format"],vertexChannels=[list(v) for v in rec["vertex_channels"]],submeshRanges=[list(v) for v in subs],selectedSubmesh=ordinal,submeshCount=cardinality)
+        rows.append((row,raw,metaraw))
+    target.mkdir(mode=0o700)
+    for row,raw,meta in rows:
+        name="mesh-%02d.asset"%row["index"]
+        (target/name).write_bytes(raw);(target/(name+".meta")).write_bytes(meta)
+    (target/"draw-geometry-plan.json").write_text(json.dumps(dict(schema=1,meshes=[r[0] for r in rows]),allow_nan=False,separators=(",",":")),encoding="utf8")
+    return len(rows)
+
 def run(a,out):
     p,known,plan,old,(owners,providers,extra,newowners,size)=link.read(a)
     prior=json.loads(a.receipt.read_text())
@@ -290,7 +331,8 @@ def run(a,out):
     accepted=[g for g in selected if geometry[g[2]]]
     out["phase"]="source_rehash"
     need(all(zip2.fingerprint(root/x)==(known[x][1],known[x][2]) for x in owners|providers),"source_hash")
-    out.update(status="OBSERVED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",phase="complete",source_unchanged=True,camera_source_mask_overlap=overlaps,priority_renderer_slots=5883,priority_materials=3,source_native_graphs_exact=len(graphs),slot_states=dict(stats),distinct_graph_meshes=len(meshes),materials_with_triangle_candidates=len(by_mat),selected_material_count=len(selected),selected_distinct_mesh_count=len(selected_meshes),fresh_selected_geometry_counts=dict(gcounts),exact_geometry_material_witnesses=len(accepted),all_three_material_geometry_witnesses_exact=len(accepted)==3,original_scene_transform_verified=False,original_shader_math_drawn=False)
+    staged=stage_draw_packet(a,selected,geometry,nmap,project,trees) if getattr(a,"prepare_draw_packet",False) else 0
+    out.update(status="OBSERVED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",phase="complete",source_unchanged=True,camera_source_mask_overlap=overlaps,priority_renderer_slots=5883,priority_materials=3,source_native_graphs_exact=len(graphs),slot_states=dict(stats),distinct_graph_meshes=len(meshes),materials_with_triangle_candidates=len(by_mat),selected_material_count=len(selected),selected_distinct_mesh_count=len(selected_meshes),fresh_selected_geometry_counts=dict(gcounts),exact_geometry_material_witnesses=len(accepted),all_three_material_geometry_witnesses_exact=len(accepted)==3,private_draw_packet_staged_count=staged,original_scene_transform_verified=False,original_shader_math_drawn=False)
 
 class Controls(unittest.TestCase):
     def test_triangle(self):
@@ -312,6 +354,7 @@ class Controls(unittest.TestCase):
 def main():
     ap=argparse.ArgumentParser()
     for k in ("zip2","private","receipt","out"):ap.add_argument("--"+k,type=Path,required=True)
+    ap.add_argument("--prepare-draw-packet",action="store_true",help="Stage exact native witnesses in private runner directory only")
     a=ap.parse_args()
     out=dict(status="INCONCLUSIVE_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",phase="start",original_identifiers_exported=False,original_payload_exported=False,original_runtime_keyword_route_verified=False,original_fragment_identity_proven=False,unity=False,production=False,device=False,XAPK=False)
     try:
