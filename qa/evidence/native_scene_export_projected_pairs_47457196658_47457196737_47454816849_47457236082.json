@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_NATIVE_SCENE_BOUNDED_EXPORT_AND_WM_PROJECTED_INPUT_AUDIT",
+  "runs": {
+    "old_scene": {
+      "run": 47451430977,
+      "job": 145453914684,
+      "head": "7725a41681c6da41c11b20cd1debb5fb7f409f4b",
+      "conclusion": "failure",
+      "controls": [
+        15,
+        77
+      ],
+      "artifact": {
+        "id": 15903976120,
+        "bytes": 1953,
+        "digest": "sha256:a6a4cd66a2db346d59a5c7c8028591ba51820ce5447c5e101b144bb2c92478e1",
+        "expired": false
+      }
+    },
+    "native_scene": {
+      "run": 47457196658,
+      "job": 145473551762,
+      "head": "7e78dec39e028cc161640ec0aa7f05ed4dc27027",
+      "conclusion": "success",
+      "controls": [
+        17,
+        77
+      ],
+      "artifact": {
+        "id": 15904817260,
+        "bytes": 2355,
+        "digest": "sha256:c977a5942404d2034701aba2d3d982034f594a624818eb4ec23447de4300c007",
+        "expired": false
+      }
+    },
+    "same_export": {
+      "run": 47457196737,
+      "job": 145473547813,
+      "head": "7e78dec39e028cc161640ec0aa7f05ed4dc27027",
+      "conclusion": "success",
+      "controls": [
+        17,
+        77
+      ],
+      "artifact": {
+        "id": 15905276386,
+        "bytes": 1642,
+        "digest": "sha256:32393f1791442e2d6c51d232c25f36215fec4f7c00a59b51e9db713ebbf45226",
+        "expired": false
+      }
+    },
+    "wm_compilation": {
+      "run": 47454816849,
+      "job": 145465496694,
+      "head": "7f7115e01d9368fd874eb76038f1e0d80f6568b3",
+      "conclusion": "success",
+      "controls": [
+        174
+      ],
+      "artifact": {
+        "id": 15905040813,
+        "bytes": 6733,
+        "digest": "sha256:8720e2112b03555601bfb0937050fc478009f4c13bdccb18db536167980d3722",
+        "expired": false
+      }
+    },
+    "wm_draw_input": {
+      "run": 47457236082,
+      "job": 145473673641,
+      "head": "3f2f00662d075bbdde26228a04481797842d3d7f",
+      "conclusion": "success",
+      "controls": [
+        179
+      ],
+      "artifact": {
+        "id": 15904574845,
+        "bytes": 2670,
+        "digest": "sha256:4b7a727f391c0b5b21f9a6795833b48fb722da3fa07a064fc3e93303e082ec62",
+        "expired": false
+      }
+    }
+  },
+  "old_scene": {
+    "compiler_error_counts": {
+      "CS0165": 4
+    },
+    "actual_observed": false
+  },
+  "native_scene": {
+    "counts": {
+      "activationMatches": 1280,
+      "activeRenderers": 138,
+      "assetIdentityCount": 195,
+      "colorMatches": 80,
+      "floatMatches": 384,
+      "inactiveRenderers": 492,
+      "layerMatches": 1280,
+      "lightmapOffsets": 630,
+      "localMatches": 1280,
+      "materialAssets": 16,
+      "materialReadbacks": 16,
+      "materialReferences": 630,
+      "meshAssets": 130,
+      "meshFlagReadbacks": 130,
+      "meshReadbacks": 130,
+      "meshReferences": 630,
+      "mipExtents": 566,
+      "nodes": 1280,
+      "parentMatches": 1280,
+      "rendererFlags": 630,
+      "rendererSlots": 630,
+      "samplerReadbacks": 49,
+      "sceneFiles": 4,
+      "sceneReopens": 4,
+      "skippedSavedRows": 388,
+      "slotMatches": 96,
+      "textureAssets": 49,
+      "textureBytes": 128102208,
+      "textureReadbacks": 49,
+      "worldMatches": 1280
+    },
+    "keyword_checkpoints_last_material": {
+      "keywordBeforeClear": 1,
+      "keywordAfterClear": 0,
+      "keywordAfterSave": 0,
+      "keywordAfterReload": 0
+    },
+    "all_scene_bindings_exact": true,
+    "scope": "Persisted private diagnostic assets and four reconstructed scenes, single-pass diagnostic shader; not original GUID join, runtime or pixel parity."
+  },
+  "same_export": {
+    "exact_graphs": 630,
+    "exact_pairs": 130,
+    "trace_mapped": 1407,
+    "trace_aliased": 0,
+    "external_occurrences": {
+      "external_name_not_in_manifest": 7,
+      "manifest_owner_outside_bounded_export": 12,
+      "selected_owner_reference": 7
+    },
+    "scope": "Genuine bounded same-instance trace and scoped typed YAML pointer graph; not independent GameObject component membership, shader payload, full external closure, original mesh bytes or hierarchy. Population agreement with separate scene assembly is not a cross-export identity join."
+  },
+  "wm_compilation": {
+    "totals": {
+      "all_io_exact": 215,
+      "bundles": 215,
+      "compiler_failures": 0,
+      "interstage_compatible": 215,
+      "lod_pass_type_exact": 215,
+      "measured": 215,
+      "metadata_comparisons": 645,
+      "metadata_named_graph_exact": 215,
+      "properties_exact": 215,
+      "requested": 215
+    },
+    "per_pass_material_pairs": [
+      [
+        24,
+        16
+      ],
+      [
+        39,
+        26
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "groups": 18,
+    "scope": "Actual Unity Android-target compilation and metadata comparison of material-projected pairs, not runtime selection or execution."
+  },
+  "wm_draw_inputs": {
+    "triangles_by_ordered_slot": [
+      2078,
+      32160,
+      1344
+    ],
+    "vertices": 26310,
+    "vertex_bytes": 841920,
+    "index_bytes": 213492,
+    "source_stream_bytes": 545736336,
+    "counts": {
+      "numeric": {
+        "nonproperty_or_engine_unresolved": 3365,
+        "saved_numeric": 1072,
+        "texture_transform_saved_nonnull": 215,
+        "texture_transform_saved_null": 215
+      },
+      "pairs": 215,
+      "struct_declarations": 80,
+      "textures": {
+        "nonproperty_or_global_unresolved": 580,
+        "saved_nonnull": 559,
+        "saved_null": 100
+      },
+      "vertex": {
+        "component_fill_required_records": 215,
+        "component_type_compatible_records": 860,
+        "missing_channel_records": 215,
+        "present_channel_records": 860,
+        "system_value_records": 40,
+        "used_component_extent_exact_records": 645,
+        "used_user_records": 1075
+      }
+    },
+    "scope": "Raw geometry authentication and metadata-only classification; unresolved occurrences require typed provenance, not guessed engine constants, vertex fill or texture defaults. Other-slot texture payloads and runtime vertex fetch/upload not tested."
+  },
+  "independent_authored_model": {
+    "canonical_signed_decimal_cases": 6158,
+    "matching": 6158,
+    "scope": "Synthetic JS reference vs canonical grammar/range contract, not execution of producer Python."
+  },
+  "checks": {
+    "old_scene_job": true,
+    "old_scene_run": true,
+    "old_scene_artifact": true,
+    "old_scene_scope": true,
+    "native_scene_job": true,
+    "native_scene_run": true,
+    "native_scene_artifact": true,
+    "native_scene_scope": true,
+    "same_export_job": true,
+    "same_export_run": true,
+    "same_export_artifact": true,
+    "same_export_scope": true,
+    "wm_compilation_job": true,
+    "wm_compilation_run": true,
+    "wm_compilation_artifact": true,
+    "wm_compilation_scope": true,
+    "wm_draw_input_job": true,
+    "wm_draw_input_run": true,
+    "wm_draw_input_artifact": true,
+    "wm_draw_input_scope": true,
+    "old_cs0165": true,
+    "scene_actual": true,
+    "scene_exact_counts": true,
+    "scene_identity": true,
+    "scene_activation": true,
+    "scene_links": true,
+    "scene_transforms": true,
+    "scene_keywords": true,
+    "scene_limits": true,
+    "graph_actual": true,
+    "graph_population": true,
+    "graph_trace": true,
+    "graph_limits": true,
+    "graph_external_limits": true,
+    "cross_population": true,
+    "wm_totals": true,
+    "wm_metadata": true,
+    "wm_matrix": true,
+    "wm_matrix_cross": true,
+    "wm_draw_pairs": true,
+    "wm_geometry": true,
+    "wm_vertex_bytes": true,
+    "wm_stream": true,
+    "wm_unresolved": true,
+    "wm_limits": true,
+    "wm_independent_sum_numeric": true,
+    "wm_independent_sum_textures": true,
+    "wm_independent_sum_vertex": true,
+    "yaml_scalar_model": true
+  },
+  "checks_passed": 49,
+  "checks_total": 49,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
