@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_ORIGINAL_TRANSLATED_PASS0_MARKER_COMPILER_ABI",
+  "actual_run": 47545236162,
+  "actual_head": "63910251661ef3d7ed0d6d201df53af8a699ea84",
+  "code_commit": "709caaee28efa2281a7020fdda4f1839b5cdf14d",
+  "code_blob": "72984a9cb18d202be3e6e62eea7d8c7cf99d715a",
+  "prior_authored_run": 47544443941,
+  "prior_source_run": 47540586691,
+  "scope": "Rejoin 82 authenticated original owners; regenerate 58 programs, 74 stage occurrences, 33 pairs across four passes. Audit Pass0 eight exact paired and eight projected candidates. Baseline and instrumented compiler+ABI comparison; preserve exact original interface and permit only one marker location; sanitize per-mask failure; no original fragment identity claim.",
+  "actual_observed": false,
+  "observed_status": "in_progress",
+  "next": "Inspect actual safe receipt and per-mask rejection classes. Only after compiler gates pass, integrate marker into regenerated Unity diagnostic wrappers and measure native camera readback. No production or XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
