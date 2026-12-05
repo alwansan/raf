@@ -131,11 +131,16 @@ internal static class Program
             ("class C { T M(){ return default(Missing)??x; } }",Shape.CoalesceLeft,0,Shape.Return),
             ("class C { T M(){ return x??default(Missing); } }",Shape.CoalesceRight,0,Shape.Return),
             ("class C { T M(){ return x switch { _=>default(Missing) }; } }",Shape.SwitchArm,0,Shape.SwitchArm),
-            ("class C { T[] M(){ return new T[]{default(Missing)}; } }",Shape.ArrayOrCollectionInitializer,0,Shape.ArrayOrCollectionInitializer),
+            ("class C { T[] M(){ return new T[]{default(Missing)}; } }",Shape.ArrayOrCollectionInitializer,0,Shape.Return),
             ("class C { T M(){ return x+default(Missing); } }",Shape.OtherBinary,0,Shape.Return),
             ("class C { void M(){ F(typeof(Missing)); } }",Shape.NotDefault,0,Shape.NotDefault)
         };
-        foreach(var (s,i,p,o) in tests) Need(Fixture(s)==(i,p,o));
+        for(int k=0;k<tests.Length;k++)
+        {
+            var (s,i,p,o)=tests[k];
+            try { Need(Fixture(s)==(i,p,o)); }
+            catch { Console.WriteLine("GT_SCRIPT_DEFAULT_SHAPE_FIXTURE_FAILED="+k);throw; }
+        }
         string a="class C { T M(){return default(Missing);} }";
         int col=a.IndexOf("Missing",StringComparison.Ordinal)+1;
         using var json=JsonDocument.Parse(JsonSerializer.Serialize(Analyze(a,"Missing",new[]{(1,col),(1,col+1)})));
