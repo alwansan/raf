@@ -1,4 +1,64 @@
 {
+  "latest_g4_original_base_generic_slot_replay_checkpoint": {
+    "status": "PREPARED_AUTHENTICATED_ORIGINAL_BASE_GENERIC_SLOT_METADATA_REPLAY",
+    "as_of": "2026-12-05 Baghdad",
+    "prior_actual_run": 47558097065,
+    "prior_controls_run": 47560098289,
+    "prior_controls_job": 145799145559,
+    "prior_controls_head": "8fb7c90cb8be78c962057b9d233df15bac7510d7",
+    "prior_controls_passed": 10,
+    "previous_owner_controls_passed": 13,
+    "previous_cast_controls_passed": 12,
+    "prior_authenticated_sites": 2,
+    "prior_raw_generic_parameter_sites": 2,
+    "planned_new_python_controls": 13,
+    "code_blob": "69fa51c5766676c7ab0a222a93513af0bbd429e0",
+    "stage_blob": "56eef1a85365b0fbb234748d7b18927234e929ca",
+    "adapter_blob": "d77b3a2a052e2ffbf8c604dba90b1f49e907392b",
+    "workflow_blob": "41310dcd24fc223010097ec0f72294ea05db4582",
+    "workflow": ".github/workflows/raft-gt-original-script-base-generic.yml",
+    "controls_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-controls-actual-47560098289.json",
+    "scope": "Fresh exact original full export/editor CS0246 replay; reauthenticate previous exact current two-site and two-method shape and reproduce prior cast aggregate in same staged generic tool before admitting scope/owner/position substitution. Pair private current site rows in tool order, sort only sanitized pairs; validate bounded counters and nonadmission; finer adjacent opcode only, no guessed missing type, stack provenance, semantic binding or exact source-to-IL identity.",
+    "actual_observed": false,
+    "original_destination_identity_verified": false,
+    "semantic_binding_verified": false,
+    "exact_instruction_mapping_verified": false,
+    "stack_provenance_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "prepared": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-prepared.json",
+    "next": "Inspect actual authenticated generic slot rows; if concrete lexical agreement, separately prove operand/stack or safe original decompiler repair before any source change. SH independently running."
+  },
+  "latest_g4_base_generic_slot_controls_actual_checkpoint": {
+    "status": "PASS_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
+    "run": 47560098289,
+    "job": 145799145559,
+    "head": "8fb7c90cb8be78c962057b9d233df15bac7510d7",
+    "conclusion": "success",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-base-generic-controls-actual-47560098289.json",
+    "new_controls_passed": 10,
+    "previous_cast_controls_passed": 12,
+    "previous_owner_controls_passed": 13,
+    "source_free": true,
+    "original_generic_substitution_verified": false,
+    "semantic_binding_verified": false,
+    "actual_observed": true,
+    "production": false,
+    "device": false,
+    "XAPK": false
+  },
+  "latest_g2_g3_g6_native_sh_band_run_observed_20261205": {
+    "run": 47559095437,
+    "job": 145795951210,
+    "head": "f2c2bbbfb709fae29263d436d06b0f3d8cdca7c1",
+    "status": "in_progress",
+    "conclusion": null,
+    "active_steps": [
+      "Observe isolated L1-x and L2-m8 A/B/A with fixed L0"
+    ]
+  },
   "latest_g4_base_ctor_generic_slot_controls_checkpoint": {
     "status": "PREPARED_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
     "as_of": "2026-12-05 Baghdad",
@@ -57,16 +117,6 @@
     "XAPK": false,
     "all_gates_open": true,
     "next": "Run authored generic slot controls, then separate actual original replay of exact current two sites with strict scope/owner/position. Do not guess missing type or claim compile fixed."
-  },
-  "latest_g2_g3_g6_native_sh_band_run_observed_20261205": {
-    "run": 47559095437,
-    "job": 145795951210,
-    "head": "f2c2bbbfb709fae29263d436d06b0f3d8cdca7c1",
-    "status": "in_progress",
-    "conclusion": null,
-    "active_steps": [
-      "Assemble exact source-declared bounded export inputs"
-    ]
   },
   "latest_g2_g3_g6_native_sh_band_intervention_checkpoint": {
     "status": "PREPARED_NATIVE_SH_L1_X_L2_M8_CAUSAL_INTERVENTION",

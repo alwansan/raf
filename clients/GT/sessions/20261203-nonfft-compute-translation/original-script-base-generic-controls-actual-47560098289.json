@@ -1,0 +1,28 @@
+{
+  "status": "PASS_AUTHORED_BASE_CONSTRUCTOR_GENERIC_SLOT_SUBSTITUTION_CONTROLS",
+  "run": 47560098289,
+  "job": 145799145559,
+  "head": "8fb7c90cb8be78c962057b9d233df15bac7510d7",
+  "conclusion": "success",
+  "source_free": true,
+  "prior_actual_run": 47558097065,
+  "prior_authenticated_sites": 2,
+  "new_controls_passed": 10,
+  "previous_cast_controls_passed": 12,
+  "previous_owner_controls_passed": 13,
+  "markers": [
+    "GT_AUTHENTICATED_BASE_GENERIC_PARAMETER_SITES=2",
+    "GT_SCRIPT_DEFAULT_CONTEXT_SELFTEST_PASS=13",
+    "GT_SCRIPT_DEFAULT_CAST_SELFTEST_PASS=12",
+    "GT_SCRIPT_BASE_GENERIC_SELFTEST_PASS=10"
+  ],
+  "code_blob": "69fa51c5766676c7ab0a222a93513af0bbd429e0",
+  "stage_blob": "56eef1a85365b0fbb234748d7b18927234e929ca",
+  "original_generic_substitution_verified": false,
+  "semantic_binding_verified": false,
+  "exact_instruction_mapping_verified": false,
+  "stack_provenance_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
