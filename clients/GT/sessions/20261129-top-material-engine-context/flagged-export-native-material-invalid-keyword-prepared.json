@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_NATIVE_MATERIAL_INVALID_KEYWORD_DIAGNOSTIC",
+  "prior_run": 47475400839,
+  "scope": "Private original same-instance material packet includes source-proven valid/invalid sets. Measure actual SerializedObject valid/invalid and enabled LocalKeywords plus actual shader keywordSpace before ForceText and after reimport; independently classify per-material missing/extra/retained invalid entries and shader-space membership with counts only. If all16 serialized arrays are available, source active and enabled sets exact, and invalid metadata differs, modify only m_InvalidKeywords on already imported disposable materials using SerializedObject; save, ForceText and synchronous reimport. Re-audit all16 typed docs,736/116/0 saved rows,96 TexEnv canonical refs/UV, identity/meta, valid/invalid/active keyword readback. If Unity reintroduces invalid metadata or schema unavailable, report without claim of repair. No original asset changes or active keyword manipulation. One additional source-free count control. No game/production/device/XAPK.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
