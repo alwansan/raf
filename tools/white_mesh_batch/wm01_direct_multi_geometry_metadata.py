@@ -11,13 +11,34 @@ def history():
     need(s["source_owners_rehashed"] is True and s["multi_geometry_provider_rehashed"] is True and s["multi_geometry_source_readable"] is False and s["multi_geometry_ordered_triangles"]==[2078,32160,1344] and q["normalized_geometry_exact"] is True and q["raw_channel_rows_exact"] is False and q["readable_diagnostic"] is True)
     from tools.white_mesh_batch.d_android_mesh_bundle_contract import authored_flag_history
     authored_flag_history()
+def failed_history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47462773616.json").read_text());q=a["observation"];s=a["stage"]
+    need(a["run"]==47462773616 and a["job"]==145492097157 and a["head"]=="5622781822ade829df29bc66a91c4df3c65dbf7d" and a["conclusion"]=="failure" and a["authored_controls"]==7 and a["artifact"]["id"]==15907559890)
+    need(s["source_owners_rehashed"] is True and s["multi_geometry_provider_rehashed"] is True and q["status"]=="INCONCLUSIVE" and q["editor_rows_exact"]==4 and q["staged_copies_unchanged"] is True and len(q["rows"])==4)
+    for i,r in enumerate(q["rows"]):
+        need(r["ordinal"]==i and r["normalized_geometry_exact"] is True and r["readability_exact"] is True and r["channel_variant_exact"] is (i!=3) and r["raw_channel_rows_exact"] is (i==1))
+    need(q["original_geometry_and_readability_exact"] is False and q["original_vertex_fetch_verified"] is False)
+def channel_delta(expected,actual):
+    fields=("stream","offset","format","dimension")
+    need(type(expected) is list and type(actual) is list and len(expected)<=32 and len(actual)<=32 and all(type(r) is list and len(r)==4 and all(type(n) is int and 0<=n<=255 for n in r) for r in expected+actual))
+    differences=[]
+    for i,(a,b) in enumerate(zip(expected,actual)):
+        for j,(x,y) in enumerate(zip(a,b)):
+            if x==y:continue
+            category="value_changed"
+            if j==3 and x%16==y%16:
+                category="high_nibble_removed" if x>=16 and y<16 else "high_nibble_added" if y>=16 and x<16 else "high_nibble_changed"
+            differences.append(dict(attribute=i,field=fields[j],category=category))
+    return dict(expected_rows=len(expected),actual_rows=len(actual),differences=differences,exact=expected==actual)
+def exact_solo(row):
+    return all(row[k] is True for k in ("normalized_geometry_exact","raw_channel_rows_exact","channel_variant_exact","readability_exact"))
 def expected_channels(rows,flag):
     need(type(rows) is list and len(rows)>4 and rows[1][:3]==[0,12,1] and rows[1][3]>15 and rows[1][3]%16==4 and sum(c[3]>=16 for c in rows)==1)
     out=[list(c) for c in rows]
     if not flag:out[1][3]=4
     return out
 def stage(manifest,out,run):
-    history()
+    history();failed_history()
     rc=prior.stage(manifest,out,run)
     if rc:return rc
     s=json.loads(out.read_text());q=P/"direct-mesh";packet=json.loads((q/"input.json").read_text());x=prior.packet_bytes(packet,run,q)
@@ -48,15 +69,50 @@ def verify(stage_path,out,run):
             c=prior.compare(x,t,lambda n,off,size:bytes(get_resource_data(n,obj.assets_file,off,size)))
             ch=[[a[k] for k in FIELDS] for a in t["m_VertexData"]["m_Channels"]]
             row=dict(ordinal=i,flag_requested=flag,readable_requested=readable,readability_exact=t.get("m_IsReadable") is readable,channel_variant_exact=ch==expected_channels(x["source_channels"],flag),**c)
+            row["channel_delta"]=channel_delta(expected_channels(x["source_channels"],flag),ch)
             rows.append(row)
+        solo=[];o["solo_rows"]=solo
+        for label,key in (("solo-first","solo_first_sha256"),("solo-last","solo_last_sha256")):
+            p=P/label/"wm01-multi-geometry-solo"
+            need(p.is_file() and 0<p.stat().st_size<=16*1024**2)
+            raw=p.read_bytes();need(prior.meshes.digest(raw)==r[key])
+            e=UnityPy.load(raw);own=[z for z in e.objects if z.type.name=="AssetBundle"];need(len(own)==1)
+            detail={};a=serialized_container(own[0],own[0].read_typetree(),{"wm01_multi_metadata3":"Mesh"},detail)
+            need(detail["container_entries"]==1 and detail["container_external_or_null"]==0 and sum(z.type.name=="Mesh" for z in e.objects)==1)
+            obj=a["wm01_multi_metadata3"];t=obj.read_typetree()
+            c=prior.compare(x,t,lambda n,off,size:bytes(get_resource_data(n,obj.assets_file,off,size)))
+            ch=[[a[k] for k in FIELDS] for a in t["m_VertexData"]["m_Channels"]]
+            delta=channel_delta(expected_channels(x["source_channels"],True),ch)
+            solo.append(dict(order=label,readability_exact=t.get("m_IsReadable") is False,channel_variant_exact=delta["exact"],channel_delta=delta,**c))
         o.update(bundle_bytes=len(data),editor_rows_exact=4,staged_copies_unchanged=True,original_geometry_and_readability_exact=all(rows[3][k] is True for k in ("raw_channel_rows_exact","readability_exact","normalized_geometry_exact")))
-        need(all(z["channel_variant_exact"] and z["readability_exact"] and z["normalized_geometry_exact"] and z["raw_channel_rows_exact"] is z["flag_requested"] for z in rows) and o["original_geometry_and_readability_exact"] is True)
-        o.update(status="OBSERVED_ORIGINAL_MULTI_GEOMETRY_METADATA",phase="complete")
+        controls=all(z["channel_variant_exact"] and z["readability_exact"] and z["normalized_geometry_exact"] and z["raw_channel_rows_exact"] is z["flag_requested"] for z in rows[:3])
+        solo_exact=all(exact_solo(z) for z in solo)
+        o.update(joint_controls_exact=controls,isolated_geometry_and_readability_exact=solo_exact,
+            isolation_measurement_complete=len(solo)==2,isolated_repeat_observation_exact={k:v for k,v in solo[0].items() if k!="order"}=={k:v for k,v in solo[1].items() if k!="order"})
+        need(controls and all(z["normalized_geometry_exact"] and z["readability_exact"] for z in rows+solo))
+        # A standalone pass does not waive the original joint admission.
+        if o["original_geometry_and_readability_exact"] and solo_exact:
+            o.update(status="OBSERVED_ORIGINAL_MULTI_GEOMETRY_METADATA",phase="complete")
+        elif solo_exact:
+            o.update(status="OBSERVED_ISOLATED_GEOMETRY_METADATA_ONLY",phase="complete")
+        else:
+            o.update(status="OBSERVED_GEOMETRY_METADATA_DRIFT",phase="complete")
     except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="multi_geometry_contract" if str(e)=="multi_geometry_contract" else "private_failure")
     out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_MULTI_GEOMETRY_METADATA "+json.dumps(o,sort_keys=True))
     return 0 if o["status"]=="OBSERVED_ORIGINAL_MULTI_GEOMETRY_METADATA" else 2
 class Controls(unittest.TestCase):
-    def test_history(self):history()
+    def test_history(self):history();failed_history()
+    def test_delta_normal_flag(self):
+        a=[[0,0,0,3],[0,12,1,20]];b=[[0,0,0,3],[0,12,1,4]]
+        self.assertEqual(channel_delta(a,b)["differences"],[dict(attribute=1,field="dimension",category="high_nibble_removed")])
+    def test_delta_extent(self):
+        a=[[0,0,0,3]];self.assertFalse(channel_delta(a,[])["exact"])
+    def test_delta_other(self):
+        a=[[0,12,1,20]];b=[[0,12,0,20]]
+        self.assertEqual(channel_delta(a,b)["differences"],[dict(attribute=0,field="format",category="value_changed")])
+    def test_solo_gate(self):
+        q=dict(normalized_geometry_exact=True,raw_channel_rows_exact=True,channel_variant_exact=True,readability_exact=True)
+        self.assertTrue(exact_solo(q));q["raw_channel_rows_exact"]=False;self.assertFalse(exact_solo(q))
     def test_only_normal_changes(self):
         rows=[[0,0,0,3],[0,12,1,20],[0,20,1,4],[0,0,0,0],[0,28,1,2]]
         self.assertEqual(expected_channels(rows,True),rows)
