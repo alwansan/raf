@@ -1,0 +1,1814 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_UNITY_SHADER_ADMISSION_AND_SHADOW_BODY_ISOLATION_AUDIT",
+  "gt": {
+    "run": 47470763178,
+    "job": 145518518013,
+    "head": "271e82555ce0961ae16c2c6105e29347542ebbd3",
+    "artifact": {
+      "id": 15910984899,
+      "bytes": 4570,
+      "digest": "sha256:979def6a3412ee9d2d73a92852c799daef99f636990c389b87312bafb489f9d0",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 131,
+    "observation": {
+      "XAPK": false,
+      "all_diagnostic_unity_interfaces_exact": true,
+      "all_projected_unity_interfaces_exact": true,
+      "assets_unchanged": true,
+      "device": false,
+      "editor_vulkan": true,
+      "interface_counts": {
+        "actual_fragment_inputs": 199,
+        "actual_fragment_locations_matched": 199,
+        "actual_vertex_outputs": 265,
+        "expected_fragment_inputs": 199,
+        "expected_vertex_outputs": 265,
+        "fragment_exact_location_types": 199,
+        "fragment_extra_locations": 0,
+        "fragment_missing_locations": 0,
+        "fragment_type_drift": 0,
+        "validated_combined_modules": 82,
+        "vertex_exact_location_types": 265,
+        "vertex_extra_locations": 0,
+        "vertex_missing_locations": 0,
+        "vertex_type_drift": 0
+      },
+      "original_missing_fragment_program_recovered": false,
+      "original_payload_exported": false,
+      "original_runtime_keyword_selection_verified": false,
+      "original_shader_runtime_verified": false,
+      "original_stage_sharing_verified": false,
+      "partition_interface_counts": {
+        "paired": {
+          "actual_fragment_inputs": 155,
+          "actual_fragment_locations_matched": 155,
+          "actual_vertex_outputs": 209,
+          "expected_fragment_inputs": 155,
+          "expected_vertex_outputs": 209,
+          "fragment_exact_location_types": 155,
+          "fragment_extra_locations": 0,
+          "fragment_missing_locations": 0,
+          "fragment_type_drift": 0,
+          "validated_combined_modules": 66,
+          "vertex_exact_location_types": 209,
+          "vertex_extra_locations": 0,
+          "vertex_missing_locations": 0,
+          "vertex_type_drift": 0
+        },
+        "projected": {
+          "actual_fragment_inputs": 44,
+          "actual_fragment_locations_matched": 44,
+          "actual_vertex_outputs": 56,
+          "expected_fragment_inputs": 44,
+          "expected_vertex_outputs": 56,
+          "fragment_exact_location_types": 44,
+          "fragment_extra_locations": 0,
+          "fragment_missing_locations": 0,
+          "fragment_type_drift": 0,
+          "validated_combined_modules": 16,
+          "vertex_exact_location_types": 56,
+          "vertex_extra_locations": 0,
+          "vertex_missing_locations": 0,
+          "vertex_type_drift": 0
+        }
+      },
+      "partition_module_states": {
+        "paired": {
+          "unity_pair_exact_source_interface": 33
+        },
+        "projected": {
+          "unity_pair_exact_source_interface": 8
+        }
+      },
+      "partition_scope": {
+        "paired_locations": 364,
+        "paired_routes": 33,
+        "projected_locations": 100,
+        "projected_routes": 8
+      },
+      "phase": "complete",
+      "private_binary_results_read": 41,
+      "private_diagnostic_selectors_only": true,
+      "private_shader_subset_only": true,
+      "production": false,
+      "route_module_states": {
+        "unity_pair_exact_source_interface": 41
+      },
+      "same_export_rejoin": true,
+      "shader_interface_states": {
+        "all_unity_source_interfaces_exact": 1
+      },
+      "source_scope": {
+        "expected_locations": 464,
+        "passes": 4,
+        "routes": 41,
+        "shaders": 1,
+        "weighted_slots": 630
+      },
+      "source_wrapper_stage_verified": true,
+      "status": "OBSERVED_FLAGGED_SAME_EXPORT_SHADER_ISOLATED_UNITY_ANDROID_VULKAN",
+      "unity_actual_passes": 4,
+      "unity_import_has_error": false,
+      "unity_meta_identity_verified": true,
+      "unity_same_export_guid_and_fileid_verified": true,
+      "unity_shader_import_verified": true,
+      "weighted_slot_interface_states": {
+        "all_unity_source_interfaces_exact": 630
+      },
+      "whole_program_equivalence_verified": false
+    },
+    "scope": "Prior malformed workflow repaired in GT; actual Unity2021.3.45f2 isolated shader import and explicit ShaderData.Pass.PreprocessVariant/CompileVariant Android Vulkan API, same GUID/fileID and meta. 41 diagnostic branches, marker exact and 82 decoded validated modules, 265 VS output/199 FS input location/type matches; paired33/364, projected8/100. Not player or AssetBundle build, not original keyword selection, full program equality, actual material/mesh binding, GPU draw or missing original fragment recovery. Weighted630 counts links, not rendered objects."
+  },
+  "wm": {
+    "run": 47470769033,
+    "job": 145518535540,
+    "head": "20e6be778be4209da0074748b1978020fb66e858",
+    "artifact": {
+      "id": 15911852748,
+      "bytes": 4626,
+      "digest": "sha256:3b3f4a66ada691d1e4e99f3ffe3c627d7753f54f17c4bd21ab7a785fc1fcc6d8",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 4,
+    "group_population": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      6,
+      6,
+      2,
+      2
+    ],
+    "observation": {
+      "XAPK": false,
+      "body_groups": {
+        "both_built": 4,
+        "both_failed": 18,
+        "restricted_only": 2
+      },
+      "engine_routes_verified": false,
+      "game_runtime": false,
+      "measurement_complete": true,
+      "original_material_binding_verified": false,
+      "original_payload_exported": false,
+      "original_renderer_draw_verified": false,
+      "phase": "complete",
+      "physical_phone": false,
+      "restricted_router_bundles": 0,
+      "rows": [
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": -1,
+          "mode": "restricted_router",
+          "ordinal": 0,
+          "phase": "build",
+          "population": 32,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": -1,
+          "mode": "restricted_router",
+          "ordinal": 1,
+          "phase": "build",
+          "population": 16,
+          "register_diagnostic_classes": [],
+          "source_pass": 6
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 0,
+          "mode": "single_restricted",
+          "ordinal": 2,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 284,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 0,
+          "mode": "single_unrestricted",
+          "ordinal": 3,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 1,
+          "mode": "single_restricted",
+          "ordinal": 4,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 284,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 1,
+          "mode": "single_unrestricted",
+          "ordinal": 5,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 2,
+          "mode": "single_restricted",
+          "ordinal": 6,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 2,
+          "mode": "single_unrestricted",
+          "ordinal": 7,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 3,
+          "mode": "single_restricted",
+          "ordinal": 8,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 3,
+          "mode": "single_unrestricted",
+          "ordinal": 9,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 4,
+          "mode": "single_restricted",
+          "ordinal": 10,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 300,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 4,
+          "mode": "single_unrestricted",
+          "ordinal": 11,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 5,
+          "mode": "single_restricted",
+          "ordinal": 12,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 300,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 5,
+          "mode": "single_unrestricted",
+          "ordinal": 13,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 6,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 14,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 6,
+          "lod_exact": true,
+          "mode": "single_unrestricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 15,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 7,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 16,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 7,
+          "lod_exact": true,
+          "mode": "single_unrestricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 17,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 8,
+          "mode": "single_restricted",
+          "ordinal": 18,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 320,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 8,
+          "mode": "single_unrestricted",
+          "ordinal": 19,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 9,
+          "mode": "single_restricted",
+          "ordinal": 20,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 320,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 9,
+          "mode": "single_unrestricted",
+          "ordinal": 21,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 10,
+          "mode": "single_restricted",
+          "ordinal": 22,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 322,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 10,
+          "mode": "single_unrestricted",
+          "ordinal": 23,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 11,
+          "mode": "single_restricted",
+          "ordinal": 24,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 322,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 11,
+          "mode": "single_unrestricted",
+          "ordinal": 25,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 12,
+          "mode": "single_restricted",
+          "ordinal": 26,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 336,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 12,
+          "mode": "single_unrestricted",
+          "ordinal": 27,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 13,
+          "mode": "single_restricted",
+          "ordinal": 28,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 336,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 13,
+          "mode": "single_unrestricted",
+          "ordinal": 29,
+          "phase": "build",
+          "population": 1,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 14,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 30,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 271,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 14,
+          "mode": "single_unrestricted",
+          "ordinal": 31,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 15,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 32,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 2,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 271,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 15,
+          "mode": "single_unrestricted",
+          "ordinal": 33,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 16,
+          "mode": "single_restricted",
+          "ordinal": 34,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 322,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 16,
+          "mode": "single_unrestricted",
+          "ordinal": 35,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 17,
+          "mode": "single_restricted",
+          "ordinal": 36,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 322,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 17,
+          "mode": "single_unrestricted",
+          "ordinal": 37,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 18,
+          "mode": "single_restricted",
+          "ordinal": 38,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 18,
+          "mode": "single_unrestricted",
+          "ordinal": 39,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 19,
+          "mode": "single_restricted",
+          "ordinal": 40,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 19,
+          "mode": "single_unrestricted",
+          "ordinal": 41,
+          "phase": "build",
+          "population": 2,
+          "register_diagnostic_classes": [],
+          "source_pass": 2
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 20,
+          "mode": "single_restricted",
+          "ordinal": 42,
+          "phase": "build",
+          "population": 6,
+          "register_diagnostic_classes": [],
+          "source_pass": 6
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 20,
+          "mode": "single_unrestricted",
+          "ordinal": 43,
+          "phase": "build",
+          "population": 6,
+          "register_diagnostic_classes": [],
+          "source_pass": 6
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            }
+          ],
+          "compiler_errors": 1,
+          "diagnostics_complete": true,
+          "group": 21,
+          "mode": "single_restricted",
+          "ordinal": 44,
+          "phase": "build",
+          "population": 6,
+          "register_diagnostic_classes": [],
+          "source_pass": 6
+        },
+        {
+          "bundle_built": false,
+          "compiler_diagnostics": [
+            {
+              "categories": [
+                "invalid",
+                "expected",
+                "register"
+              ],
+              "line": 0,
+              "line_category": "outside_source",
+              "platform": "vulkan"
+            },
+            {
+              "categories": [
+                "unexpected token",
+                "syntax error",
+                "expected",
+                "register"
+              ],
+              "line": 286,
+              "line_category": "program_or_layout",
+              "platform": "other"
+            }
+          ],
+          "compiler_errors": 2,
+          "diagnostics_complete": true,
+          "group": 21,
+          "mode": "single_unrestricted",
+          "ordinal": 45,
+          "phase": "build",
+          "population": 6,
+          "register_diagnostic_classes": [],
+          "source_pass": 6
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 22,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 46,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 22,
+          "lod_exact": true,
+          "mode": "single_unrestricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 47,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 23,
+          "lod_exact": true,
+          "mode": "single_restricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 48,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        },
+        {
+          "bundle_built": true,
+          "compiler_diagnostics": [],
+          "compiler_errors": 0,
+          "diagnostics_complete": true,
+          "fragment_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          },
+          "group": 23,
+          "lod_exact": true,
+          "mode": "single_unrestricted",
+          "module_census": {
+            "all_io_exact": 1,
+            "both_stages_valid": 1,
+            "direct_resource_names_types_exact": 1
+          },
+          "ordinal": 49,
+          "phase": "complete",
+          "population": 2,
+          "property_count_exact": true,
+          "register_diagnostic_classes": [],
+          "source_pass": 6,
+          "vertex_keys": {
+            "active_non_source_names": 0,
+            "declared_flags_checked": 0,
+            "exact_matches": 1,
+            "expected": 1,
+            "flag_mismatches": 0,
+            "missing": 0,
+            "missing_declared_flags": 0,
+            "observed": 1,
+            "unexpected": 0
+          }
+        }
+      ],
+      "source_pair_population_by_outcome": {
+        "both_built": 8,
+        "both_failed": 36,
+        "restricted_only": 4
+      },
+      "status": "OBSERVED_SHADOW_BODY_ISOLATION",
+      "strict_original_shader_admitted": false
+    },
+    "diagnostic_population": {
+      "vulkan:outside_source": 38,
+      "other:program_or_layout": 20
+    },
+    "scope": "24 byte-identical composed body groups within each pass cover48 source pairs; each tested restricted/unrestricted without SVC/keyword router (single empty key), plus two restricted full routers. 4 groups/8 source-pair population both built;2 groups/4 population restricted only;18 groups/36 population neither; both routers fail. Ten single-body bundle lanes each validate 1 combined VS/FS pair with exact IO and direct resource name/type; not 12 separately built source variants or actual routes. Register broad categories persist; specific phrase classifier empty for all. No exact offending declaration or causal claim."
+  },
+  "independent_model": {
+    "interface_map_cases": 91125,
+    "matches": 91125,
+    "scope": "Synthetic 3-location typed map oracle; 5 compatible expected states per location times 27*27 actual maps. No original payload read or GPU."
+  },
+  "prior_evidence_blob": "4606ff8ce6ed7126103af709952d826b797c3dc8",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_stage": true,
+    "gt_identity": true,
+    "gt_scope": true,
+    "gt_partition": true,
+    "gt_counts": true,
+    "gt_sum": true,
+    "gt_no_drift": true,
+    "gt_limits": true,
+    "wm_stage": true,
+    "wm_result": true,
+    "wm_routers": true,
+    "wm_groups": true,
+    "wm_partitions": true,
+    "wm_pass_partition": true,
+    "wm_built": true,
+    "wm_failed": true,
+    "wm_diagnostic": true,
+    "wm_scope": true,
+    "synthetic": true
+  },
+  "checks_total": 23,
+  "checks_passed": 23,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "game_runtime": false,
+  "physical_phone": false,
+  "XAPK": false
+}
