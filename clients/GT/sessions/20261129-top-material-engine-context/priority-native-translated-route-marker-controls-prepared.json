@@ -1,0 +1,18 @@
+{
+  "status": "PREPARED_TRANSLATED_ROUTE_MARKER_AUTHORED_COMPILER_CONTROLS",
+  "actual_run": 47544443941,
+  "head": "4c914dac64da8014d903487d88095d55cd521cba",
+  "code_commit": "6c95f79f6173bc8a36fecc6a64ac69cb280d172e",
+  "code_blob": "f2c4fdf446352df628b49d5e794b4e25cdf95d92",
+  "workflow_blob": "304a0af278dbdcb95ce57797542c30eb5e08650b",
+  "observed_status": "in_progress",
+  "scope": "Source-free authored HLSL calibration of wrapper transformation; 16 masks, 9 Python controls, original translated entrypoint bodies retained except renamed private symbols, independent vertex/fragment mask channels and live original fragment output checksum; strict one-free pinned varying interface extension with fail-closed unsupported shapes. No actual original shader acquisition, no Unity render, no original runtime proof.",
+  "next": "Inspect job and safe aggregate; if pass, integrate only into regenerated authenticated original Pass0 pairs with strict per-mask original ABI + added marker check, preserve paired/projected distinction and add separate native-camera readback. If fail, inspect exact authored control/compile gate and correct without weakening.",
+  "actual_observed": false,
+  "original_source_acquired": false,
+  "native_camera_marker_observed": false,
+  "original_runtime_keyword_route_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
