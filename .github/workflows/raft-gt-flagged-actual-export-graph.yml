@@ -135,7 +135,7 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-saved-property-metadata-actual-47440312008.json)" = 9a7b1a8895b470900a09463ff7ea59d82fc1a69a
           test "$(git hash-object tools/gt_original_light_hierarchy/audit.py)" = b7a78d4edd86a9c38186e7bb6536c76fa9cb11fa
           test "$(git hash-object tools/gt_remaining_scene_lighting/audit.py)" = 84133c4b34c1d3b1cda8a2b534676d38c062f1ee
-          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py)" = d7edad8c9142b1d4dd550a0f47363ca435212c11
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py)" = c54dda21b4dfc638a332ce93f9fe4e39b973e309
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-actual-export-graph-prepared.json)" = 2f6702c478f32f94fd88d90b71d8a2c289f87cdd
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-flagged-remaining-draw-actual-47446004571.json)" = f05c4db4dc36d69dbf573929b8cb4e98ae361e12
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-array-null-mesh-context-actual-47448698046.json)" = 0d34091befeea7e823ae955dd097682f25775a2b
@@ -148,9 +148,11 @@ jobs:
           test "$(git hash-object tools/gt_top_resource_closure/probe.py)" = 7c6930b6cfd6560f89def401652edd1d6a33ae33
           test "$(git hash-object scripts/gt_material_route_values.py)" = 9b65ad154710c688516859c0d169b0fa4b9516ce
           test "$(git hash-object scripts/gt_particle108_local_texture_document.py)" = 08b9180b68683ae9a6392b63afd84f879c1d3915
-          python3 -B -c 'import pathlib; paths = [pathlib.Path(x) for x in ("tools/gt_full_b46_native_arrays/flagged_export_material_closure.py", "tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py", "tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py", "tools/gt_full_b46_native_arrays/flagged_export_empty_keyword_repair.py")]; [compile(f.read_bytes(), str(f), "exec") for f in paths]'
+          python3 -B -c 'import pathlib; paths = [pathlib.Path(x) for x in ("tools/gt_full_b46_native_arrays/flagged_export_material_closure.py", "tools/gt_full_b46_native_arrays/flagged_actual_export_graph.py", "tools/gt_full_b46_native_arrays/flagged_same_export_graph_gate.py", "tools/gt_full_b46_native_arrays/flagged_export_empty_keyword_repair.py", "tools/gt_full_b46_native_arrays/flagged_export_mesh_closure.py")]; [compile(f.read_bytes(), str(f), "exec") for f in paths]'
           test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_empty_keyword_repair.py)" = 0dfaabc955dfb2903573b6ef1d5f1f44d95f8fcc
-          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_actual_export_graph.Controls tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls tools.gt_full_b46_native_arrays.flagged_export_material_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_empty_keyword_repair.Controls
+          test "$(git hash-object tools/gt_full_b46_native_arrays/flagged_export_mesh_closure.py)" = b088d9850d66824cfc16e26847822fcb90636313
+          test "$(git hash-object scripts/compare_exported_mesh_geometry.py)" = e6a6260899a8091680b4c251e450c24d495f1982
+          python3 -B -m unittest -v tools.gt_full_b46_native_arrays.flagged_actual_export_graph.Controls tools.gt_full_b46_native_arrays.flagged_same_export_graph_gate.Controls tools.gt_full_b46_native_arrays.flagged_export_material_closure.Controls tools.gt_full_b46_native_arrays.flagged_export_empty_keyword_repair.Controls tools.gt_full_b46_native_arrays.flagged_export_mesh_closure.Controls
           python3 -B -m unittest -v tools.gt_full_b46_native_arrays.direct_source_array_recovery.Controls tools.gt_full_b46_native_arrays.candidate_packet_gate.Controls tools.gt_full_b46_native_arrays.shader_program_census.Controls tools.gt_full_b46_native_arrays.shader_translation.Controls tools.gt_full_b46_native_arrays.direct_source_array_abi.Controls tools.gt_full_b46_native_arrays.direct_array_keyword_structure.Controls tools.gt_full_b46_native_arrays.original_array_draw_input_census.Controls tools.gt_full_b46_native_arrays.original_array_candidate_inputs.Controls tools.gt_full_b46_native_arrays.original_array_expanded_inputs.Controls
       - name: Obtain exact public AssetRipperCLI source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_EXPORT_MESH_GEOMETRY_CLOSURE",
+  "prior_material_closure_run": 47461788934,
+  "source_meshes": 130,
+  "source_renderer_slots": 630,
+  "scope": "New exact same-instance Mesh43 geometry comparison: source inline/one authenticated provider batched ranges, original raw vertex/index bytes, channel flags, vertex counts, index format, submeshes, packed attributes, bind matrices, bone and variable weights; existing strict native parser; fixed field counts only. No guessed native IDs or altered exporter. Distinct actual-export fidelity gate, prior isolated Unity native geometry readback is not substitute. Recheck source input SHA. Three authored controls, actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
