@@ -1,0 +1,138 @@
+{
+  "run_id": 47496732051,
+  "run_attempt": 1,
+  "job_id": 145601434633,
+  "head_sha": "afaf6717aed4eb0207c4965efd8c009c69dbd5dc",
+  "conclusion": "failure",
+  "authored_controls_passed": 3,
+  "apk": {
+    "built": true,
+    "bytes": 12332202,
+    "sha256": "b9afbbea95881648f392d3af4010a226c009cd4bf8e65096bf0146da1a929620",
+    "child_exit": 0
+  },
+  "shutdown_intervention": "Android Activity.finish on UI thread instead of direct Application.Quit",
+  "layer_configuration_exact": true,
+  "layer_library_readback_exact": true,
+  "arms": [
+    {
+      "mode": "baseline",
+      "archive_attempt": 1,
+      "archive_bytes": 3072,
+      "files": 1,
+      "receipt_status": "OBSERVED",
+      "process_exit_observed": true,
+      "fatal_signal_count": 1,
+      "java_fatal_count": 0,
+      "matched_process_records": 1,
+      "signal": 11,
+      "thread_class": "unity_main",
+      "frames": [
+        {
+          "index": 0,
+          "module": "libc"
+        },
+        {
+          "index": 1,
+          "module": "other"
+        },
+        {
+          "index": 2,
+          "module": "other"
+        },
+        {
+          "index": 3,
+          "module": "other"
+        },
+        {
+          "index": 4,
+          "module": "other"
+        },
+        {
+          "index": 5,
+          "module": "other"
+        },
+        {
+          "index": 6,
+          "module": "other"
+        }
+      ]
+    },
+    {
+      "mode": "observed",
+      "archive_attempt": 1,
+      "archive_bytes": 15360,
+      "files": 10,
+      "receipt_status": "OBSERVED",
+      "process_exit_observed": true,
+      "fatal_signal_count": 1,
+      "java_fatal_count": 0,
+      "matched_process_records": 1,
+      "signal": 11,
+      "thread_class": "unity_main",
+      "frames": [
+        {
+          "index": 0,
+          "module": "libc"
+        },
+        {
+          "index": 1,
+          "module": "other"
+        },
+        {
+          "index": 2,
+          "module": "other"
+        },
+        {
+          "index": 3,
+          "module": "other"
+        },
+        {
+          "index": 4,
+          "module": "other"
+        },
+        {
+          "index": 5,
+          "module": "other"
+        },
+        {
+          "index": 6,
+          "module": "other"
+        }
+      ]
+    }
+  ],
+  "verifier": {
+    "status": "OBSERVED_ANDROID_LAYER_CANARY",
+    "matched_canary_draws": 3,
+    "all_observed_draws": 3,
+    "baseline_observed_pixels": 864,
+    "layer_baseline_frames_exact": true,
+    "authored_a_b_a_exact": true,
+    "capture_error_present": false,
+    "unique_vertex_modules": 1,
+    "unique_fragment_modules": 2,
+    "fragment_module_a_rollback_exact": true,
+    "fragment_module_b_distinct": true
+  },
+  "transport": {
+    "phase": "teardown_gate",
+    "exit_code": 2
+  },
+  "artifact": {
+    "id": 15922094745,
+    "sha256": "09bfad00050d97bc62231d1bd56c787070ad5a82bd79fb1c088355b7ca2f9bfa",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "independent_controls": {
+    "run_id": 47496732068,
+    "conclusion": "success"
+  },
+  "decision": "No-draw control with normal engine startup and Activity finish, no custom draw or GPU resource creation or release, debug layer disabled. Independent run not a same-run A/B comparison.",
+  "next_workflow_commit": "51d3c7442efa4e76ece6a9d42a54079b07f6e984",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false
+}
