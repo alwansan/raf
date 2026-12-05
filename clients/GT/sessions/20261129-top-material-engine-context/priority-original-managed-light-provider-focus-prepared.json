@@ -1,0 +1,52 @@
+{
+  "status": "PREPARED_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_CANDIDATES",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47575574965,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json",
+  "adapter": "tools/gt_original_light_provider_focus/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-focus.yml",
+  "planned_prior_controls": 16,
+  "planned_new_controls": 12,
+  "planned_focus_sites": 11,
+  "focus_name_order": [
+    "ambientMode",
+    "ambientIntensity",
+    "ambientLight",
+    "ambientSkyColor",
+    "ambientEquatorColor",
+    "ambientGroundColor",
+    "sun",
+    "skybox",
+    "reflectionIntensity",
+    "customReflection"
+  ],
+  "signature_partition_order": [
+    "unsupported_signature",
+    "no_exact_match",
+    "ambiguous_exact_matches",
+    "unique_non_property_match",
+    "unique_exact_property_match"
+  ],
+  "previous_opcode_order": [
+    "entry",
+    "null",
+    "numeric_literal",
+    "string_literal",
+    "local",
+    "argument",
+    "field",
+    "call_or_newobj",
+    "other"
+  ],
+  "scope": "CPU-only original manifest verification before/after; replay all prior static census counts exactly; exact simple assembly-scoped metadata signatures, unique declared RenderSettings property setter linkage, fixed predecessor opcode categories only. No operand provenance, runtime reachability, scene association, actual lighting values or production claim.",
+  "actual_observed": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_sh_run": 47576473170,
+  "parallel_g4_run": 47574478237,
+  "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-prepared.json",
+  "next": "Observe 16 prior and 12 new source-free controls, then actual 4+7 focus partition. Do not infer value or runtime reachability from adjacency."
+}
