@@ -1,0 +1,40 @@
+{
+  "status": "PREPARED_AUTHENTICATED_UNITY_API_PAIRED_SH_LOAD_CENSUS",
+  "as_of": "2026-12-05 Baghdad",
+  "prior_cpu_run": 47565837736,
+  "prior_unity_api_run": 47516486589,
+  "prior_pixels_run": 47562137962,
+  "adapter_blob": "10360b32c901fec89a427d2f2bc5c39125ac53d1",
+  "workflow_blob": "b3c67a5a0145507531d663874bbea161c77d2a91",
+  "workflow": ".github/workflows/raft-gt-priority-unity-api-sh-load-audit.yml",
+  "planned_new_controls": 8,
+  "planned_paired_masks": [
+    3,
+    19
+  ],
+  "planned_compiled_stages": 8,
+  "arms": [
+    "explicit_selector",
+    "engine_pragma"
+  ],
+  "scope": "Fresh original owner and native export graph closure through proven public-engine wrapper stage. Reproduce 16 route compiler interfaces and exact combined API marker before selecting both paired masks in both arms. Decode and validate 8 Unity Android Vulkan API stage modules and report direct named SH loads, recursive bounded Uniform/StorageBuffer resource shape, descriptor decoration and member-name completeness. Anonymous or nested/unsupported resource paths never imply absence. No actual runtime module/descriptor binding or original Unity binary identity.",
+  "actual_observed": false,
+  "original_unity_binary_identity_verified": false,
+  "actual_runtime_module_identity_verified": false,
+  "actual_runtime_descriptor_values_verified": false,
+  "direct_original_sh_consumption_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "parallel_g4": {
+    "run": 47566882508,
+    "job": 145820538027,
+    "head": "3953dd8a3e7cc1242d13155c76ee97c479e03055",
+    "status": "in_progress",
+    "active_steps": [
+      "Run genuine exporter on fully restored Raft scene/texture/mesh streams"
+    ]
+  },
+  "next": "Observe eight compiled API stages and metadata completeness; compare explicit/engine arms to prior CPU counts. If names stripped or nested resources unresolved, require independently authenticated offset and descriptor provenance before attribution. No runtime identity inferred."
+}
