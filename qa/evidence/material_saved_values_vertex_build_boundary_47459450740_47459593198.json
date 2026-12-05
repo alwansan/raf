@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SAVED_MATERIAL_CLOSURE_AND_AUTHORED_PLAYER_BUILD_BOUNDARY",
+  "gt": {
+    "run": 47459450740,
+    "job": 145481090662,
+    "head": "f8d6d5a0a666b5c6a52bed62efeeebf9fbb73ea1",
+    "artifact": {
+      "id": 15906688688,
+      "bytes": 1889,
+      "digest": "sha256:b65d478f2a5968a2aa013ef7b656f71532f4eea8fabe877b8162adf12487856d",
+      "match": true,
+      "expired": false
+    },
+    "controls": 97,
+    "material_counts": {
+      "exact_nonnull": 64,
+      "exact_null": 32,
+      "exact_saved_color_rows": 116,
+      "exact_saved_float_rows": 736,
+      "exact_saved_int_rows": 0,
+      "export_texenv_rows": 96,
+      "extra_texenv_rows": 0,
+      "material_keyword_drift": 9,
+      "materials_all_numeric_exact": 16,
+      "materials_all_texenv_exact": 16,
+      "materials_empty_keywords_exact": 7,
+      "missing_texenv_rows": 0,
+      "source_texenv_rows": 96,
+      "source_texture2d_targets": 48,
+      "source_texture_array_targets": 1,
+      "texture_targets_linked_exact": 49,
+      "texture_targets_with_export_file_meta": 49,
+      "typed_material_documents": 16
+    },
+    "exact_graphs": 630,
+    "trace_mapped": 1407,
+    "all_material_values_and_edges_exact": false,
+    "scope": "Serialized saved numeric and texture edge subset exact for all16; nine keyword drifts, no native texture document/class or payload proof. Export success diagnostic only. Compared to earlier private diagnostic scene counts, 36 additional color and352 additional float rows sum to388 skipped saved rows; cardinality agreement only, not same-row identity proof."
+  },
+  "wm": {
+    "run": 47459593198,
+    "job": 145481561531,
+    "head": "4f7f7bf8860f81e8e192f5ef886e0723a58c50d1",
+    "artifact": {
+      "id": 15906213970,
+      "bytes": 1055,
+      "digest": "sha256:baa827741dfbbc00b238c1c044f795bf4114b2130c437bbfae6416a60ad2429f",
+      "match": true,
+      "expired": false
+    },
+    "host_controls": 6,
+    "build_diagnostic": {
+      "XAPK": false,
+      "apk_present": false,
+      "build": {
+        "android_gles3_only": false,
+        "android_vulkan_only": true,
+        "apk_bytes": 0,
+        "apk_sha256": "",
+        "debuggable_requested": true,
+        "failure_category": "InvalidOperationException",
+        "graphics_api": "Vulkan",
+        "linear": true,
+        "phase": "build",
+        "probe_mode": "bundle",
+        "run_id": "47459593198-1",
+        "status": "INCONCLUSIVE",
+        "unity_version": "2021.3.45f2",
+        "x86_64_enum": true
+      },
+      "build_receipt_present": true,
+      "categories": [
+        "gradle_dependency_resolution",
+        "gradle_failure",
+        "gradle_network_timeout"
+      ],
+      "child_exit": 2,
+      "compiler_error_codes": [],
+      "compiler_errors": [],
+      "expected_graphics_api": "Vulkan",
+      "expected_probe_mode": "bundle",
+      "method_entered": true,
+      "original_assets_loaded": false,
+      "run_id": "47459593198-1",
+      "status": "INCONCLUSIVE",
+      "wrapper_guard_exact": true
+    },
+    "guest_step": "skipped",
+    "retry_run": 47460588967,
+    "retry_head": "e768a0685f1536b853c8c68681951e87fe8f4716",
+    "retry_status_at_check": "in_progress",
+    "scope": "Gradle dependency/failure/network timeout categories are broad classifications, not exact failed URL or proof of any GPU issue. APK absent, no boot/draw/readback. Existing producer retry untouched."
+  },
+  "review": {
+    "keyword_parser": "Saved keyword reader prioritizes m_ShaderKeywords if present; otherwise combines valid and invalid lists. Empty/nonempty predicate alone does not identify which schema, keyword origin, valid/invalid classification, coexistence contradictions or runtime selection. Audit source and export schema/counts and dual-field consistency before choosing repair; preserve source empty sets and avoid global keyword clearing.",
+    "vertex_default": "Both A and B use POSITION float3; B appends explicit UV1 half2 only. B expects W=1 and UV1=(.375,-.625), validates guard, but cannot independently vary explicit POSITION.W. A/B/A and full frame check admit any finite uniform observed A with correct coverage and guard. Separate positive control with actual float4 position and different W if attributing missing-component behavior; no inference of raw Vulkan or original engine default from Unity authored fixture."
+  },
+  "independent_authored_model": {
+    "full_frame_single_component_mutation_cases": 20484,
+    "matched": 20484,
+    "explicit_uv1": [
+      0.375,
+      -0.625
+    ],
+    "guard_half_values": [
+      1,
+      -1,
+      0.25,
+      0.75
+    ],
+    "scope": "Independent static IEEE half decode and synthetic raster discriminator; 4 admitted baseline frames including noncanonical A, single-component edits across 5 full frames rejected. Not actual GPU or direct execution of producer Python."
+  },
+  "prior_evidence_blob": "82638c0fa47efdb41da690ff85f5f3f61b19cf33",
+  "checks": {
+    "gt_artifact": true,
+    "wm_artifact": true,
+    "gt_controls": true,
+    "wm_controls": true,
+    "gt_measured": true,
+    "gt_graph": true,
+    "gt_trace": true,
+    "gt_numeric": true,
+    "gt_texenv": true,
+    "gt_targets": true,
+    "gt_keyword_partition": true,
+    "gt_not_complete": true,
+    "gt_payload_limits": true,
+    "prior_population": true,
+    "prior_numeric_count_delta": true,
+    "wm_no_apk": true,
+    "wm_build_phase": true,
+    "wm_failure_scope": true,
+    "explicit_half": true,
+    "guard_half": true,
+    "mutation_model": true,
+    "scope": true
+  },
+  "checks_passed": 22,
+  "checks_total": 22,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
