@@ -1,0 +1,17 @@
+{
+  "status": "PREPARED_SOURCE_FREE_NATIVE_TEXTURE_EXTERNAL_PPTR_AB",
+  "prior_actual_run": 47496972298,
+  "prior_observed": {
+    "native_textures": 507,
+    "usage_exact": 507,
+    "materials_loaded": 201,
+    "uv_exact": 1428,
+    "nonnull_links_exact": 0,
+    "nonnull_links_expected": 602
+  },
+  "scope": "Two generated RGBA32 native texture canaries; create/import authored PNG and save material, preserve its source GUID+fileID in replacement native .asset using actual meta rejoin path. Independently observe Unity-generated PNG and native reference type, import identical authored Material bytes with external type2 vs3, exact identity/null/missing ID/UV independent; negative unknown GUID control. On PNG type branch assign exact loaded native object via SerializedObject, persist/reimport, verify identity/UV/scalar/renderQueue and emitted PPtr type. No source acquisition, original payload or production mutation; no assumption of cause.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
