@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_ORIGINAL_BUILTIN_EFFECTIVE_MATERIAL_AND_RESIDUAL_PASS",
+  "prior_actual_run": 47526332894,
+  "prior_actual_head": "c3cecc4b773974fbc36cd3e9dacd8843a7b56293",
+  "source_renderer_slots": 8177,
+  "renderer_slots_with_meta_suffix_descriptor_alignment": 8122,
+  "remaining_shader_renderer_slots": 55,
+  "source_missing_saved_floats": 5,
+  "extra_saved_texture_entries": 3,
+  "method": "Preserve existing strict metadata gates. For absent saved float entries, compare exact source bits to live material effective GetFloat and shader default only under exact shader identity and declared Float/Range property; separately classify absent/type mismatch/identity unproved/read failures. Inspect extra saved texenv pointers and neutral UV independently, not inferred null from matched source rows. For residual third shader, count minimum ordered descriptor mismatches after each possible single actual pass removal; report candidate position/type only for unique minimum, otherwise ambiguity; no raw names or source values. No runtime shader program equivalence, no metadata repairs.",
+  "planned_new_controls": 4,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

@@ -214,12 +214,14 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/JointPriorityShaderNativeMaterialGate.cs)" = d7a654b59cfacffd23e2a57f2cb6758e7e433d1d
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_explicit_draw_gate.py)" = 287e92e3bfe589ed44e54df236068cf7d4c93e89
-          test "$(git hash-object tools/gt_full_b46_native_arrays/builtin_original_resource_admission.py)" = ceff125644ffd13f487b1598a06069df55c09d04
+          test "$(git hash-object tools/gt_full_b46_native_arrays/builtin_original_resource_admission.py)" = a4d6555030c92f68f4e4bb8e7b3bd5abc40e1117
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-resource-admission-actual-47519334627.json)" = b63cc8d98c8011f0eabe2780671290e7f8234adc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-metadata-difference-prepared.json)" = b08af2d4cecd4e505af16ee404a636160b6539b0
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-metadata-difference-actual-47521027149.json)" = 4c8eaa65432829827a760896a157c240ed10bc30
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-pass-ordinal-alignment-prepared.json)" = c4fca220838812ca1f6795229af9b9df0a139dc5
-          test "$(git hash-object tools/gt_full_b46_native_arrays/BuiltinOriginalResourceAdmission.cs)" = 10204a29e352a9108de8e965f43083033f0c02b3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-pass-ordinal-alignment-actual-47526332894.json)" = b6d287bc67b3797e42c08755179c3753cb8e378f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-effective-material-and-residual-pass-prepared.json)" = 02526ff3433dfb26feca82a081fac60b06207711
+          test "$(git hash-object tools/gt_full_b46_native_arrays/BuiltinOriginalResourceAdmission.cs)" = eceedf39c02d641632c6e2cdde62caa1fba21a10
           test "$(git hash-object tools/gt_full_b46_native_arrays/GTBuiltinReferences.cs)" = 25a1408691c117840d6a8175d8e49a5d8871eb3d
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/original-builtin-resource-admission-prepared.json)" = b2337e5dd4ecfb65828d78e5ca6fde16f69f9e52
           test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityNativeExplicitDrawGate.cs)" = 8bba08824b704a53e2e1c4e14673bbe6b543bf81

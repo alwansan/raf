@@ -23,9 +23,17 @@ public static class MipImportValidation {
     }
     [Serializable] sealed class Plan {public int schema;public MaterialRow[] materials;public ShaderRow[] shaders;}
     [Serializable] sealed class FieldDiff {public bool readable;public int source,actual,exact,missing,extra,drift,unreadable,nonnull,uvDrift;}
+    [Serializable] sealed class EffectiveFloat {
+        public bool observed;public int expected,identityUnproved,propertyAbsent,typeMismatch,exact,drift,unreadable,defaultExact,defaultDrift,defaultUnreadable;
+    }
+    [Serializable] sealed class ExtraTexenv {
+        public bool observed;public int expected,nullPointer,nonnullPointer,unreadable,neutralUv,nonneutralUv,uvUnreadable;
+    }
     [Serializable] sealed class MaterialResult {
         public int index;public bool resolved,identity,nameExact,shaderKnown,shaderIdentity,queueExact,savedColorsExact,savedFloatsExact,savedIntsExact,savedTexenvExact,savedKeywordsExact,exception;
         public FieldDiff colorDiff=new FieldDiff(),floatDiff=new FieldDiff(),intDiff=new FieldDiff(),textureDiff=new FieldDiff();
+        public EffectiveFloat missingFloatEffective=new EffectiveFloat();
+        public ExtraTexenv extraTexenv=new ExtraTexenv();
     }
     [Serializable] sealed class PassDescriptor {public string name,lightMode;public bool hasLightMode;}
     [Serializable] sealed class SubshaderDescriptors {public PassDescriptor[] rows;}
@@ -127,6 +135,52 @@ public static class MipImportValidation {
         for(int i=0;i<p.arraySize;i++){var a=p.GetArrayElementAtIndex(i);if(a.propertyType!=SerializedPropertyType.String)return false;v.Add(a.stringValue);}
         return v.Distinct().Count()==v.Count&&new HashSet<string>(v).SetEquals(want);
     }
+    static EffectiveFloat MissingFloatEffective(Material m,SerializedObject so,MaterialRow p,MaterialResult r){
+        var q=new EffectiveFloat{expected=r.floatDiff.missing};
+        if(!r.floatDiff.readable)return q;
+        try{
+            var got=Saved(so,"m_Floats");var missing=p.floats.Where(x=>!got.ContainsKey(x.name)).ToArray();
+            Need(missing.Length==q.expected);
+            foreach(var v in missing){
+                if(!r.shaderIdentity||m.shader==null){q.identityUnproved++;continue;}
+                try{
+                    int idx=m.shader.FindPropertyIndex(v.name);
+                    if(idx<0||!m.HasProperty(v.name)){q.propertyAbsent++;continue;}
+                    var kind=m.shader.GetPropertyType(idx);
+                    if(kind!=ShaderPropertyType.Float&&kind!=ShaderPropertyType.Range){q.typeMismatch++;continue;}
+                    if(Same(v.values,m.GetFloat(v.name)))q.exact++;else q.drift++;
+                }catch(Exception){q.unreadable++;continue;}
+                try{
+                    int idx=m.shader.FindPropertyIndex(v.name);
+                    if(Same(v.values,m.shader.GetPropertyDefaultFloatValue(idx)))q.defaultExact++;else q.defaultDrift++;
+                }catch(Exception){q.defaultUnreadable++;}
+            }
+            q.observed=true;
+        }catch(Exception){}
+        return q;
+    }
+    static ExtraTexenv ExtraTextureEntries(SerializedObject so,MaterialRow p,MaterialResult r){
+        var q=new ExtraTexenv{expected=r.textureDiff.extra};
+        if(!r.textureDiff.readable)return q;
+        try{
+            var got=Saved(so,"m_TexEnvs");var names=new HashSet<string>(p.slots.Select(x=>x.name),StringComparer.Ordinal);
+            var extra=got.Where(x=>!names.Contains(x.Key)).ToArray();Need(extra.Length==q.expected);
+            foreach(var entry in extra){
+                try{
+                    var t=entry.Value.FindPropertyRelative("m_Texture");Need(t!=null&&t.propertyType==SerializedPropertyType.ObjectReference);
+                    if(t.objectReferenceValue==null&&t.objectReferenceInstanceIDValue==0)q.nullPointer++;else q.nonnullPointer++;
+                }catch(Exception){q.unreadable++;}
+                try{
+                    var s=entry.Value.FindPropertyRelative("m_Scale");var f=entry.Value.FindPropertyRelative("m_Offset");
+                    Need(s!=null&&f!=null&&s.propertyType==SerializedPropertyType.Vector2&&f.propertyType==SerializedPropertyType.Vector2);
+                    var u=s.vector2Value;var v=f.vector2Value;
+                    if(Bits(u.x)==Bits(1f)&&Bits(u.y)==Bits(1f)&&Bits(v.x)==Bits(0f)&&Bits(v.y)==Bits(0f))q.neutralUv++;else q.nonneutralUv++;
+                }catch(Exception){q.uvUnreadable++;}
+            }
+            q.observed=true;
+        }catch(Exception){}
+        return q;
+    }
     static void ObserveMaterial(Material m,MaterialRow p,MaterialResult q){
         q.colorDiff.source=p.colors.Length;q.floatDiff.source=p.floats.Length;q.intDiff.source=p.ints.Length;q.textureDiff.source=p.slots.Length;
         q.resolved=m!=null;q.shaderKnown=p.shaderKnown;if(!q.resolved)return;
@@ -137,6 +191,8 @@ public static class MipImportValidation {
         q.floatDiff=Values(so,"m_Floats",p.floats);q.savedFloatsExact=Exact(q.floatDiff);
         q.intDiff=Values(so,"m_Ints",p.ints);q.savedIntsExact=Exact(q.intDiff);
         q.textureDiff=Texenv(so,p.slots);q.savedTexenvExact=Exact(q.textureDiff);
+        q.missingFloatEffective=MissingFloatEffective(m,so,p,q);
+        q.extraTexenv=ExtraTextureEntries(so,p,q);
         try{q.savedKeywordsExact=Keywords(so,"m_ValidKeywords",p.valid)&&Keywords(so,"m_InvalidKeywords",p.invalid);}catch(Exception){}
     }
     static void ObserveShader(Shader s,ShaderRow p,ShaderResult q){

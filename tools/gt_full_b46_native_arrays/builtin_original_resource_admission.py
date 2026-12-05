@@ -46,6 +46,40 @@ def mode_bucket(row):
     value=row["lightMode"].casefold()
     return value if value in ("forwardbase","forwardadd","shadowcaster","deferred","meta","motionvectors","depthonly","depthnormals","always","vertex","vertexlm","vertexlmrgbm","prepassbase","prepassfinal") else "other"
 
+def residual_alignment(source,actual):
+    # Only the already observed one-extra-pass case. Do not select an
+    # arbitrary alignment when minimum mismatch scores are tied.
+    a=[descriptor(x) for x in source];b=[descriptor(x) for x in actual]
+    if len(b)!=len(a)+1:return dict(state="not_one_extra")
+    candidates=[]
+    for i in range(len(b)):
+        pairs=list(zip(a,b[:i]+b[i+1:]))
+        names=sum(x[0]!=y[0] and x[1:]==y[1:] for x,y in pairs)
+        modes=sum(x[0]==y[0] and x[1:]!=y[1:] for x,y in pairs)
+        both=sum(x[0]!=y[0] and x[1:]!=y[1:] for x,y in pairs)
+        candidates.append((names+modes+both,i,names,modes,both))
+    score=min(x[0] for x in candidates);best=[x for x in candidates if x[0]==score]
+    q=dict(state="unique_minimum" if len(best)==1 else "ambiguous_minimum",minimum_descriptor_mismatches=score,minimum_candidates=len(best))
+    if len(best)==1:
+        _,i,n,m,k=best[0]
+        q.update(candidate_extra_ordinal=i,candidate_extra_light_mode_class=mode_bucket(actual[i]),name_only_mismatches=n,mode_only_mismatches=m,both_mismatches=k)
+    return q
+
+def effective_partition(q,expected,extra=False):
+    need(type(q) is dict and type(q["observed"]) is bool,"builtin_effective_partition")
+    keys=("nullPointer","nonnullPointer","unreadable") if extra else ("identityUnproved","propertyAbsent","typeMismatch","exact","drift","unreadable")
+    need(type(q["expected"]) is int and 0<=q["expected"]<=4096 and all(type(q[k]) is int and 0<=q[k]<=4096 for k in keys),"builtin_effective_partition")
+    if expected is not None:need(q["expected"]==expected,"builtin_effective_partition")
+    if extra:
+        need(all(type(q[k]) is int and 0<=q[k]<=4096 for k in ("neutralUv","nonneutralUv","uvUnreadable")),"builtin_effective_partition")
+    else:
+        need(all(type(q[k]) is int and 0<=q[k]<=4096 for k in ("defaultExact","defaultDrift","defaultUnreadable")),"builtin_effective_partition")
+    if q["observed"]:
+        need(sum(q[k] for k in keys)==q["expected"],"builtin_effective_partition")
+        if extra:need(q["neutralUv"]+q["nonneutralUv"]+q["uvUnreadable"]==q["expected"],"builtin_effective_partition")
+        else:need(q["defaultExact"]+q["defaultDrift"]+q["defaultUnreadable"]==q["exact"]+q["drift"],"builtin_effective_partition")
+    return q
+
 def align_passes(source,actual):
     a=[descriptor(x) for x in source];b=[descriptor(x) for x in actual]
     af=[descriptor(x,True) for x in source];bf=[descriptor(x,True) for x in actual]
@@ -64,6 +98,8 @@ def align_passes(source,actual):
         i=folded[0];q.update(state="unique_casefold_only_single_insertion",extra_ordinal=i,extra_light_mode_class=mode_bucket(actual[i]),extra_name_empty=actual[i]["name"]=="")
     elif len(folded)>1:q["state"]="ambiguous_casefold_single_insertion"
     else:q["state"]="no_single_insertion_alignment"
+    if q["state"]=="no_single_insertion_alignment":
+        q["residual_diagnostic"]=residual_alignment(source,actual)
     return q
 
 def shader_contract(t):
@@ -109,6 +145,10 @@ def stage(a,out):
     diff=json.loads((BASE/"original-builtin-metadata-difference-actual-47521027149.json").read_text())
     dr=diff["observed"]["rows"]["shaders"]
     need(diff["actual_run"]==47521027149 and diff["observed"]["all_five_exact_builtin_resource_identities"] is True and [x["source_pass_counts"] for x in dr]==[[4,3],[4,4],[7,7]] and [x["actual_serialized_pass_counts"] for x in dr]==[[5,4],[5,5],[8,8]] and all(x["topology_read"] and not x["topology_exception"] for x in dr),"builtin_prior_topology")
+    aligned=json.loads((BASE/"original-builtin-pass-ordinal-alignment-actual-47526332894.json").read_text())
+    ar=aligned["observed"]["rows"]["shaders"]
+    need(aligned["actual_run"]==47526332894 and aligned["observed"]["actual_observed"] is True and aligned["observed"]["all_five_exact_builtin_resource_identities"] is True and len(ar)==3 and all(x["pass_descriptor_read"] for x in ar),"builtin_prior_alignment")
+    need(all(v["state"]=="unique_exact_single_insertion" and v["extra_light_mode_class"]=="meta" and v["extra_ordinal"]==v["source_count"] for x in ar[:2] for v in x["pass_descriptor_alignment"]) and all(v["state"]=="no_single_insertion_alignment" for v in ar[2]["pass_descriptor_alignment"]),"builtin_prior_alignment")
     old=json.loads((BASE/"flagged-expanded-texture-builtin-audit-actual-47485128417.json").read_text())
     need(old["actual_run"]==47485128417 and old["builtin_material_trace_exact"]==2 and old["builtin_shader_trace_exact"]==3 and old["builtin_renderer_links_exact"]==4 and old["builtin_shader_links_exact"]==148 and old["builtin_payload_equivalence"] is False,"builtin_prior")
     p,known,plan,_,(owners,providers,extra,newowners,size)=link.read(a)
@@ -186,6 +226,8 @@ def audit(a,out):
                     d=q[field];need(checked_diff(d,len(expected[source]),source=="slots")==q[flag],"builtin_field_gate")
                     details[field]=d
                 row["field_differences"]=details
+                row["missing_float_effective"]=effective_partition(q["missingFloatEffective"],details["floatDiff"]["missing"] if details["floatDiff"]["readable"] else None)
+                row["extra_texenv_observations"]=effective_partition(q["extraTexenv"],details["textureDiff"]["extra"] if details["textureDiff"]["readable"] else None,True)
             else:
                 expected=plan[k][i];label=pass_diagnosis(q,expected)
                 need(q["topologyExact"]==(label=="serialized_topology_exact"),"builtin_topology_gate")
@@ -205,6 +247,25 @@ def audit(a,out):
     complete=r["phase"]=="complete" and r["referenceAssetReopened"] is True and r["serializedPointersExact"] is True and r["settingsRestored"] is True and len(r["materials"])==2 and len(r["shaders"])==3
     out.update(status="OBSERVED_ORIGINAL_BUILTIN_RESOURCE_ADMISSION",phase="complete",actual_observed=complete,source_unchanged=True,reference_asset_reopened=r["referenceAssetReopened"],serialized_pointers_exact=r["serializedPointersExact"],settings_restored=r["settingsRestored"],counts=counts,rows=rows,all_five_exact_builtin_resource_identities=complete and counts["materials"].get("identity")==2 and counts["shaders"].get("identity")==3,all_five_builtin_metadata_exact=complete and counts["materials"].get("metadata_exact")==2 and counts["shaders"].get("metadata_exact")==3,builtin_shader_program_equivalence_verified=False,original_runtime_rendering_verified=False)
 class Controls(unittest.TestCase):
+    def test_residual_unique(self):
+        a=[self.pass_row("A","ForwardBase"),self.pass_row("B","ShadowCaster"),self.pass_row("C","Deferred")]
+        b=[a[0],self.pass_row("B","Always"),a[2],self.pass_row("Extra","Meta")]
+        q=residual_alignment(a,b)
+        self.assertEqual((q["state"],q["minimum_descriptor_mismatches"],q["mode_only_mismatches"],q["candidate_extra_ordinal"]),("unique_minimum",1,1,3))
+    def test_residual_tie(self):
+        a=[self.pass_row("A","ForwardBase")]
+        q=residual_alignment(a,[self.pass_row("B","Meta"),self.pass_row("C","Always")])
+        self.assertEqual(q["state"],"ambiguous_minimum");self.assertNotIn("candidate_extra_ordinal",q)
+    def test_effective_partition(self):
+        q=dict(observed=True,expected=2,identityUnproved=0,propertyAbsent=1,typeMismatch=0,exact=1,drift=0,unreadable=0,defaultExact=1,defaultDrift=0,defaultUnreadable=0)
+        self.assertEqual(effective_partition(q,2)["exact"],1)
+        q["defaultDrift"]=1
+        with self.assertRaises(ValueError):effective_partition(q,2)
+    def test_extra_texenv_partition(self):
+        q=dict(observed=True,expected=2,nullPointer=1,nonnullPointer=1,unreadable=0,neutralUv=1,nonneutralUv=0,uvUnreadable=1)
+        self.assertEqual(effective_partition(q,2,True)["nonnullPointer"],1)
+        q["expected"]=3
+        with self.assertRaises(ValueError):effective_partition(q,3,True)
     @staticmethod
     def pass_row(name,mode=None):
         return dict(name=name,hasLightMode=mode is not None,lightMode=mode or "")
