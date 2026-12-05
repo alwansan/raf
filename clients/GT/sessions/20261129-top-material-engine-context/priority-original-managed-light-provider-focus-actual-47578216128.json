@@ -1,0 +1,136 @@
+{
+  "status": "ACTUAL_ORIGINAL_MANAGED_LIGHT_FOCUS_EXACT_SIGNATURE_NO_MATCH",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47578216128,
+  "job": 145856400062,
+  "head": "4359e214126756456a5e2bccf8be963f68423a42",
+  "conclusion": "success",
+  "artifact": 15957715210,
+  "artifact_sha256": "a46745b454f67115c3175be471b4a3c19a706f68c30de153d9e9875acfda45ca",
+  "prior_controls_passed": 16,
+  "new_controls_passed": 14,
+  "observed_from": "completed aggregate log and artifact listing; archive not independently downloaded",
+  "provider_authentication_before_after": 151,
+  "private_cleanup_pass": true,
+  "observed": {
+    "XAPK": false,
+    "actual_sh_values_verified": false,
+    "bodies": 19118,
+    "device": false,
+    "exact_declaring_type_call_sites": [
+      0,
+      4,
+      7,
+      0,
+      40,
+      0,
+      0,
+      0,
+      129,
+      147
+    ],
+    "focus_name_counts": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      2,
+      3
+    ],
+    "focus_previous_opcode_partition": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ]
+    ],
+    "focus_signature_partition": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0
+      ]
+    ],
+    "game_assemblies_scanned": 1,
+    "instructions": 491490,
+    "method_signature_resolution_verified": false,
+    "methods": 19512,
+    "methods_with_exact_declaring_type_call_sites": [
+      0,
+      2,
+      4,
+      0,
+      25,
+      0,
+      0,
+      0,
+      35,
+      72
+    ],
+    "production": false,
+    "providers_read": 151,
+    "runtime_reachability_verified": false,
+    "scene_association_verified": false,
+    "status": "OBSERVED_STATIC_MANAGED_LIGHT_FOCUS_SIGNATURE_CANDIDATES",
+    "target_type_definition_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unresolved_declaring_type_call_sites": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "actual_observed": true,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json",
+  "next": "11/11 exact declaring type candidates but zero exact full signature matches; diagnose assembly identity/type scope, static/instance/calling convention, parameter/return and property setter metadata separately. No source value or method resolution claim."
+}

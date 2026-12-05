@@ -1,0 +1,223 @@
+{
+  "status": "ACTUAL_PAIRED_SH_CPU_DUPLICATE_DESCRIPTOR_FIRST_REJECTION",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47576473170,
+  "job": 145850811851,
+  "head": "9b4d64b8c78b78e905da0a60bcc39da5b665440e",
+  "conclusion": "success",
+  "artifact": 15956843690,
+  "artifact_sha256": "7366000c6fec5ef51674de4b4148566b9838f400cbd69759b8b4bbd2eb3bba93",
+  "new_controls_passed": 8,
+  "observed_from": "completed aggregate log and artifact listing; archive not independently downloaded",
+  "observed": {
+    "XAPK": false,
+    "actual_runtime_descriptor_values_verified": false,
+    "actual_runtime_module_identity_verified": false,
+    "admitted_layout_stages": 0,
+    "cpu_named_stage_pairs_pinned": 4,
+    "cpu_rejected_stage_pairs": 8,
+    "device": false,
+    "direct_original_sh_consumption_verified": false,
+    "full_layout_gate_unchanged": true,
+    "full_prior_interface_routes_reproduced": 16,
+    "independently_diagnosed_stage_pairs": 8,
+    "negative_absence_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "prior_nonadmission_reproduced": true,
+    "production": false,
+    "same_exact_body_in_both_wrappers": true,
+    "semantic_identity_verified": false,
+    "source_unchanged": true,
+    "stage_reports": [
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 15,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 12,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "explicit_selector",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 15,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 12,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 3,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "vertex",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      },
+      {
+        "arm": "engine_pragma",
+        "candidate_counts": null,
+        "cpu_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": false,
+          "phase": "full_fingerprint",
+          "reason": "descriptor_duplicate"
+        },
+        "cpu_named_sh_loads": 0,
+        "layout_state": "unsupported_or_incomplete_layout",
+        "mask": 19,
+        "partition": "paired",
+        "stage": "fragment",
+        "unity_layout_diagnostic": {
+          "fingerprint_attempted": true,
+          "full_layout_parsed": true,
+          "phase": "complete",
+          "reason": "none"
+        },
+        "unity_named_resource_members": 0
+      }
+    ],
+    "status": "OBSERVED_AUTHENTICATED_SH_LAYOUT_FIRST_REJECTION_DIAGNOSTIC",
+    "unity_rejected_stage_pairs": 0,
+    "unsupported_layout_stages": 8
+  },
+  "actual_observed": true,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-rejection-actual-47576473170.json",
+  "next": "Census direct Uniform-block descriptor groups and distinct root struct IDs, count named SH member presence; keep strict parser rejecting collisions. No remap or admission."
+}

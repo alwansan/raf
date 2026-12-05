@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_SH_DIRECT_UNIFORM_DESCRIPTOR_COLLISION_CENSUS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47576473170,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-structural-layout-rejection-actual-47576473170.json",
+  "adapter": "tools/gt_full_b46_native_arrays/priority_sh_descriptor_collision.py",
+  "workflow": ".github/workflows/raft-gt-priority-sh-descriptor-collision.yml",
+  "planned_controls": 10,
+  "planned_stage_pairs": 8,
+  "scope": "Fresh exact paired source/Unity modules, reproduce prior rejection; count direct Uniform roots, descriptor groups, colliding roots, same/distinct struct IDs within each module and named SH member presence. No IDs or original names published; no remap, no partial acceptance, no runtime or semantic proof.",
+  "actual_observed": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "prepared": "clients/GT/sessions/20261129-top-material-engine-context/priority-sh-descriptor-collision-prepared.json",
+  "next": "Observe controls, then exact same-run eight pair census. Decide on separately calibrated compiler binding disambiguation only after actual collision shape."
+}
