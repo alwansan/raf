@@ -53,7 +53,11 @@ def adapt(source,folder,pi,*,allow_unguarded=False):
     result["guard_attempts"]=gr.get("attempts",[])
     if not result["guard_exact"]:
         if not allow_unguarded:return None,result
-        c,r=unguarded_coordinate(source,folder);result["unguarded_coordinate"]=r
+        try:c,r=unguarded_coordinate(source,folder)
+        except Exception as e:
+            result["unguarded_coordinate"]=dict(candidate=False,failure_type=type(e).__name__ if type(e).__name__ in {"ValueError","OSError","KeyError","TypeError","IndexError"} else "other")
+            return None,result
+        result["unguarded_coordinate"]=r
         if c is None:return None,result
         result.update(coordinate_exact=True,coordinate_casts=r["fragment_sampling_calls"],coordinate_failure="none",adapter_mode="unguarded_coordinate")
     else:
