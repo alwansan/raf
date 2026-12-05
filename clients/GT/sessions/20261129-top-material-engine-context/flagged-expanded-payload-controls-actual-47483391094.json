@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE_EXPANDED_PAYLOAD_STATIC_CONTROLS",
+  "actual_run": 47483391094,
+  "actual_job": 145559312897,
+  "actual_head": "cdaeecf33171f02cacb6a560ad559dd85be791f5",
+  "controls_passed": 4,
+  "original_source_acquired": false,
+  "actual_payload_parity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

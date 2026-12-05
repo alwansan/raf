@@ -1,0 +1,9 @@
+{
+  "status": "PREPARED_EXPANDED_NATIVE_PAYLOAD_AUDIT",
+  "prior_run": 47482434937,
+  "prior_controls_run": 47483391094,
+  "scope": "Rematerialize authenticated expanded input and fresh exporter traces because prior runner cleanup; exact prior graph replay is prerequisite only. Run new 636 mesh geometry/203 material saved-value and texture-edge audit; separately classify raw bad-trace schema (fixed categories only), actual affected renderer PPtr null/builtin/native/untraced/absent, distinct target collision. Do not substitute observed target for missing source identity. No texture byte parity or shader program closure implied, no production/device/XAPK. Two new controls plus four previous.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
