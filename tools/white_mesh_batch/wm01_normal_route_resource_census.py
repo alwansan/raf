@@ -91,12 +91,13 @@ def summarize(candidates):
         report["vertex" if s=="0" else "fragment"]=out
     return dict(candidate_keys=len(candidates),stages=report,actual_sample_execution_verified=False,channel_consumption_verified=False,runtime_binding_verified=False)
 
-def classify(packet,pairs,selected):
+def classify(packet,pairs,selected,*,channel_intervention=False):
     """Caller must first authenticate source packet and actual draw trace.
     selected is the eight unique private marker-to-module-pair rows, not a
     public receipt or user-supplied choice of route.
     """
-    expected={n+"_v"+str(v) for n in ("etc","packed","unpacked","etc_rollback") for v in range(2)}
+    names=("etc","native_base","channel_inverted","native_rollback") if channel_intervention else ("etc","packed","unpacked","etc_rollback")
+    expected={n+"_v"+str(v) for n in names for v in range(2)}
     need(set(selected)==expected)
     by_pair=catalog_source(packet,pairs);out=[]
     for m in sorted(expected):
@@ -203,7 +204,7 @@ def fragment_consensus(rows):
             target_static_sites=rows[0]["target_static_sites"],target_site_kinds=rows[0]["target_site_kinds"])
     return out
 
-def selected_fragment_census(tree,packet,pairs,selected,fragments,integrated_verify):
+def selected_fragment_census(tree,packet,pairs,selected,fragments,integrated_verify,*,channel_intervention=False):
     """Follow an admitted actual draw to all exact keys and serialized rows.
 
     Call only after the same-run original source, scene catalog, paired guest
@@ -220,7 +221,7 @@ def selected_fragment_census(tree,packet,pairs,selected,fragments,integrated_ver
     from scripts.w1_recover_graphics_programs import command
     from tools.white_mesh_batch import wm01_integrated_original_routes as ir
     from tools.white_mesh_batch import wm01_android_layer_canary as layer
-    static=classify(packet,pairs,selected)
+    static=classify(packet,pairs,selected,channel_intervention=channel_intervention)
     need(set(fragments)==set(selected))
     q=integrated_verify
     need(q["status"]=="OBSERVED_INTEGRATED_ORIGINAL_ROUTES" and q["source_named_graph_exact_pairs"]==q["decoded_pairs"]==524)
@@ -300,6 +301,9 @@ class Controls(unittest.TestCase):
             lanes.append(dict(ordinal=i,variants=variants))
         selected={n+"_v"+str(v):p for n in ("etc","packed","unpacked","etc_rollback") for v in range(2)}
         q=classify({"lanes":lanes},pairs,selected);self.assertEqual(q["exact_markers"],8);self.assertTrue(all(x["candidate_keys"]==7 for x in q["markers"]));self.assertFalse(q["actual_sample_execution_verified"])
+        alternate={n+"_v"+str(v):p for n in ("etc","native_base","channel_inverted","native_rollback") for v in range(2)}
+        self.assertEqual(classify({"lanes":lanes},pairs,alternate,channel_intervention=True)["exact_markers"],8)
+        with self.assertRaises(ValueError):classify({"lanes":lanes},pairs,alternate)
         del pairs[(0,("0",))]
         with self.assertRaises(ValueError):classify({"lanes":lanes},pairs,selected)
 
