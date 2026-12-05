@@ -104,6 +104,68 @@ def classify(packet,pairs,selected):
         out.append(dict(marker=m,**summarize(by_pair[p])))
     return dict(status="STATIC_NAMED_RESOURCE_CENSUS",markers=out,exact_markers=len(out),static_only=True,actual_sample_execution_verified=False,channel_consumption_verified=False,runtime_binding_verified=False,game_runtime=False,white_mesh_repair_verified=False,XAPK=False)
 
+
+# Core SPIR-V sample and gather instructions, separated from OpSampledImage
+# (86), which only combines image and sampler operands. This is a static
+# direct-SSA census: no inference from ID order, control flow or execution.
+SAMPLE_OPS={87:"implicit_lod",88:"explicit_lod",89:"dref_implicit_lod",
+    90:"dref_explicit_lod",91:"projected_implicit_lod",92:"projected_explicit_lod",
+    93:"projected_dref_implicit_lod",94:"projected_dref_explicit_lod",
+    96:"gather",97:"dref_gather"}
+SPARSE_OPS=frozenset(range(305,316))|{320}
+
+def static_sample_sites(raw, target_image):
+    """Count direct, statically identifiable sample sites for a private coordinate.
+
+    Only use with independently validated SPIR-V and authenticated descriptor
+    mapping. Unsupported indirect or sparse provenance produces unknown.
+    Counts are lexical instruction sites, not invocations, results or pixels.
+    """
+    import struct
+    target=coord(target_image)
+    need(isinstance(raw,bytes) and 20<=len(raw)<=2*1024*1024 and len(raw)%4==0)
+    words=struct.unpack("<"+"I"*(len(raw)//4),raw)
+    need(words[0]==0x07230203 and words[3]>0)
+    decorations={};loads={};pairs={};sites=[];sparse=0
+    i=5
+    while i<len(words):
+        n=words[i]>>16;op=words[i]&65535
+        need(n>0 and i+n<=len(words))
+        a=words[i+1:i+n]
+        if op==71 and n>=3 and a[1] in (33,34):
+            need(n==4)
+            d=decorations.setdefault(a[0],{});need(a[1] not in d);d[a[1]]=a[2]
+        elif op==61:
+            need(n>=4 and a[1] not in loads);loads[a[1]]=a[2]
+        elif op==86:
+            need(n==5 and a[1] not in pairs);pairs[a[1]]=(a[2],a[3])
+        elif op in SAMPLE_OPS:
+            # All these forms have result type, result, sampled image, and
+            # coordinate, plus Dref/component where applicable.
+            need(n>=(6 if op in (89,90,93,94,96,97) else 5))
+            sites.append((op,a[2]));need(len(sites)<=4096)
+        elif op in SPARSE_OPS:
+            sparse+=1;need(sparse<=4096)
+        i+=n
+    def location(operand):
+        d=decorations.get(loads.get(operand),{})
+        return (d[34],d[33]) if set(d)=={33,34} else None
+    counts=collections.Counter();unknown=0
+    for op,operand in sites:
+        pair=pairs.get(operand)
+        if pair is None:
+            unknown+=1;continue
+        image,sampler=map(location,pair)
+        if image is None or sampler is None:
+            unknown+=1;continue
+        if image==target:counts[SAMPLE_OPS[op]]+=1
+    complete=unknown==sparse==0
+    return dict(complete=complete,static_core_sites=len(sites),unresolved_core_sites=unknown,
+        unsupported_sparse_sites=sparse,target_static_sites=sum(counts.values()) if complete else None,
+        target_site_kinds=dict(sorted(counts.items())) if complete else None,
+        executed_samples_verified=False,channel_consumption_verified=False,runtime_binding_verified=False)
+
+
 class Controls(unittest.TestCase):
     def fixture(self,name=TARGET,pairs=1,direct=0):
         return dict(descriptors=[dict(kind="separate_images",name=name,type="texture2D",array=[],set=0,binding=1),dict(kind="separate_samplers",name="private_sampler",type="sampler",array=[],set=0,binding=2)],resources=[["separate_images",name,"texture2D",[],1],["separate_samplers","private_sampler","sampler",[],1]],sampled_pairs=dict(total=pairs,unknown=0,pairs=[[[0,1],[0,2]]]*pairs),image_accesses=dict(total=direct,unknown=0,rows=[["OpImageFetch",[0,1]]]*direct))
@@ -139,5 +201,30 @@ class Controls(unittest.TestCase):
         q=classify({"lanes":lanes},pairs,selected);self.assertEqual(q["exact_markers"],8);self.assertTrue(all(x["candidate_keys"]==7 for x in q["markers"]));self.assertFalse(q["actual_sample_execution_verified"])
         del pairs[(0,("0",))]
         with self.assertRaises(ValueError):classify({"lanes":lanes},pairs,selected)
+
+
+    def test_sample_sites(self):
+        import struct
+        def ins(op,*args):return [(len(args)+1)<<16|op,*args]
+        def binary(*instructions):
+            w=[0x07230203,0x10000,0,100,0]
+            for x in instructions:w.extend(x)
+            return struct.pack("<"+"I"*len(w),*w)
+        common=[ins(71,10,33,1),ins(71,10,34,0),ins(71,11,33,2),ins(71,11,34,0),
+            ins(61,3,20,10),ins(61,4,21,11),ins(86,5,22,20,21)]
+        q=static_sample_sites(binary(*common),(0,1))
+        self.assertEqual(q["target_static_sites"],0)
+        self.assertTrue(q["complete"])
+        q=static_sample_sites(binary(*common,ins(87,6,30,22,40),ins(88,6,31,22,40,2,41)),(0,1))
+        self.assertEqual(q["target_static_sites"],2)
+        self.assertEqual(q["target_site_kinds"],{"implicit_lod":1,"explicit_lod":1})
+        self.assertFalse(q["executed_samples_verified"])
+        q=static_sample_sites(binary(*common,ins(87,6,30,22,40)),(0,9))
+        self.assertEqual(q["target_static_sites"],0)
+        q=static_sample_sites(binary(*common,ins(87,6,30,23,40)),(0,1))
+        self.assertIsNone(q["target_static_sites"]);self.assertEqual(q["unresolved_core_sites"],1)
+        q=static_sample_sites(binary(*common,ins(305,6,30,22,40)),(0,1))
+        self.assertIsNone(q["target_static_sites"]);self.assertEqual(q["unsupported_sparse_sites"],1)
+        with self.assertRaises(ValueError):static_sample_sites(binary(*common,[0]),(0,1))
 
 if __name__=="__main__":unittest.main()
