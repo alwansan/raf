@@ -21,6 +21,12 @@ def history():
     a=json.loads(Path("clients/WHITE_MESH/actual-47517363179.json").read_text());q=a["observation"]
     need(a["run_id"]==47517363179 and a["head_sha"]=="5a8a3150965e1391e6105d02f800986b8d67a201" and a["job_id"]==145665798829 and a["conclusion"]=="success")
     need(q["status"]=="OBSERVED_ORIGINAL_SOURCE_SCENE_CONTEXT" and q["original_source_scene_anchor_exact"] is True and q["ordered_material_edges_exact"]==3 and q["source_world"]["chain_depth"]==5 and q["source_world"]["nondegenerate"] is True and q["source_scene_settings_pointer_census"]["RenderSettings"][0]["pointers"]["counts"]["owner_unavailable"]==1)
+def redirect_history():
+    a=json.loads(Path("clients/WHITE_MESH/actual-47519066390.json").read_text());q=a["observation"]
+    need(a["run_id"]==47519066390 and a["job_id"]==145671098624 and a["head_sha"]=="e1fae4354a71278fcc844f4dbc9b3c75d823fbef" and a["conclusion"]=="failure")
+    need(q["status"]=="PARTIAL_SOURCE_EXPORT_IDENTITY_JOIN" and q["mesh_geometry_exact"] is True and q["ordered_material_edges_exact"]==3 and q["texture_targets_traced"]==10 and q["texture_targets_physical"]==3 and q["full_physical_identity_gate"] is False)
+    need([r["classification"] for r in q["shader_trace_classifications"]]==["exportable_physical_candidate","engine_redirect"] and [r["actual_shader_reference"] for r in q["material_shader_reference_results"]]==["exact_physical_reference","exact_engine_reference","exact_engine_reference"])
+
 def basename(s):
     need(isinstance(s,str) and s and "\0" not in s)
     n=PurePosixPath(s.replace("\\","/")).name
@@ -120,7 +126,7 @@ def material_measure(src,exp,typed_exp,owner,guid,resolve,trace,physical):
     from tools.gt_top_resource_closure import probe as resources
     from tools.gt_distinct_rank_candidate import audit as candidate
     from tools.gt_top_original_renderer import probe as graph
-    a=normalize_texenvs(src["m_SavedProperties"]["m_TexEnvs"]);b=normalize_texenvs(exp["m_SavedProperties"]["m_TexEnvs"],exported=True)
+    a=normalize_texenvs(src["m_SavedProperties"]["m_TexEnvs"]);b=normalize_texenvs(typed_exp["m_SavedProperties"]["m_TexEnvs"],exported=True)
     counts=Counter(missing_slots=len(a.keys()-b.keys()),extra_slots=len(b.keys()-a.keys()))
     for n in a.keys()&b.keys():
         if resources.uv_equal(a[n][1],b[n][1]):counts["uv_exact"]+=1
@@ -173,6 +179,15 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     need(len(unknown)==1)
     out["settings_unavailable_owner_class"]=owner_class(unknown[0],paths,records)
     out["phase"]="bounded_export_source_plan"
+    from tools.white_mesh_batch import wm01_direct_multi_native_bundle as native_prior
+    texture_providers=set();texture_bytes=0;texture_mips=0
+    for k in sorted(textures):
+        n,offset,extent,desc=native.descriptor(obj(k,"Texture2D").read_typetree(check_read=False))
+        need("Raft_Data/"+n in records and 0<=offset and offset+extent<=records["Raft_Data/"+n][1])
+        texture_providers.add(n);texture_bytes+=extent;texture_mips+=desc["mips"]
+    native_prior.provider_gate([records["Raft_Data/"+n][1] for n in sorted(texture_providers)])
+    need(texture_bytes==16777416 and texture_mips==113)
+    out.update(texture_source_targets=10,texture_source_mips=texture_mips,texture_source_raw_bytes=texture_bytes,texture_source_providers=len(texture_providers),texture_source_provider_bytes=sum(records["Raft_Data/"+n][1] for n in texture_providers))
     seeds={owner,"globalgamemanagers.assets","resources.assets",mesh[0]}|{k[0] for k in refs+shaders}|{k[0] for k in textures}
     selected,missing=owner_closure(seeds,paths,records,lambda n:[x.path for x in file(n).externals])
     need(seeds<=selected and owner in selected)
@@ -180,7 +195,7 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     need(0<nbytes<=1024**3)
     mtree=obj(mesh,"Mesh").read_typetree();name,off,size=geo.source_stream_descriptor(mtree["m_StreamData"])
     need(size==841920 and records["Raft_Data/"+name][1]==545736336 and off>=0 and off+size<=records["Raft_Data/"+name][1])
-    out.update(planned_serialized_owners=len(selected),planned_serialized_bytes=nbytes,unavailable_external_owner_classes=dict(missing),planned_mesh_stream_bytes=545736336,texture_streams_intentionally_not_acquired=True)
+    out.update(planned_serialized_owners=len(selected),planned_serialized_bytes=nbytes,unavailable_external_owner_classes=dict(missing),planned_mesh_stream_bytes=545736336,texture_streams_intentionally_not_acquired=False)
     need(shutil.disk_usage(root).free>=12*1024**3)
     stage=root/"export-input";folder=stage/"Raft_Data";folder.mkdir(parents=True,mode=0o700)
     for n in selected:
@@ -197,7 +212,20 @@ def capture(a,root,paths,records,rows,materials,shader,out):
     finally:
         cp=subprocess.run(["git","-C",str(a.manifest.parent),"sparse-checkout","set","--no-cone","--","/RAFT_FILE_MANIFEST.tsv"],capture_output=True,timeout=300);need(cp.returncode==0)
     for r in rels:shutil.move(root/"extras"/"Raft"/r,folder/Path(r).name)
-    expected={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|{name,"globalgamemanagers"}}
+    out["phase"]="authenticate_exact_texture_providers"
+    additional=texture_providers-{name}
+    out.update(additional_texture_providers_planned=len(additional),additional_texture_providers_authenticated=0,additional_texture_provider_bytes_authenticated=0)
+    for n in sorted(additional):
+        need(not (folder/n).exists())
+        with tempfile.TemporaryDirectory(prefix="scene-texture-provider-",dir=root) as d:
+            progress={};provider=direct.acquire_streams(a,Path(d),records,{n},progress)
+            pin=tuple(records["Raft_Data/"+n][1:])
+            need(progress["stream_provider_bytes_authenticated"]==pin[0] and zip2.fingerprint(provider/n)==pin)
+            shutil.move(provider/n,folder/n)
+            need(zip2.fingerprint(folder/n)==pin)
+            out["additional_texture_providers_authenticated"]+=1
+            out["additional_texture_provider_bytes_authenticated"]+=pin[0]
+    expected={n:tuple(records["Raft_Data/"+n][1:]) for n in selected|{name,"globalgamemanagers"}|texture_providers}
     need(set(p.name for p in folder.iterdir())==set(expected) and all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
     out["export_input_exact"]=True
     expected_geometry=geo.source_geometry(mtree,folder,records,set())
@@ -283,6 +311,31 @@ def capture(a,root,paths,records,rows,materials,shader,out):
             try:q.update(material_measure(t,docs[k][1],candidate.typed_material(resources.document(ix[k[0]][0],k[1],21)),source[0],k[0],resolve,tx,ix),material_document_measured=True)
             except Exception as e:q["measurement_failure_type"]=type(e).__name__
         out["material_rows"].append(q)
+    out["phase"]="exact_export_texture_semantics"
+    source=candidate.Frozen(SimpleNamespace(original=stage,manifest=a.manifest,out=a.out))
+    pixel_counts=Counter();pixel_coordinates=0
+    for k in sorted(textures):
+        ptr=tx.get((28,*k))
+        if ptr is None:pixel_counts["trace_missing"]+=1;continue
+        fid,guid,kind=ptr
+        if guid not in ix:pixel_counts["physical_missing"]+=1;continue
+        p,meta=ix[guid]
+        try:
+            q=resources.texture_check(source,k,p,meta,fid,int(kind),semantic_observation=True)
+            status=q.get("source_declared_export_semantics",{}).get("status")
+            pixel_counts[status if status in ("RAW_MATCH","SOURCE_DECLARED_UNPACK_MATCH","RAW_MISMATCH_TRANSFORM_NOT_ADMITTED","SOURCE_DECLARED_UNPACK_MISMATCH") else "semantic_unproved"]+=1
+            pixel_coordinates+=q["pixel_coordinates_compared"]
+        except Exception:pixel_counts["pixel_measurement_unproved"]+=1
+    out.update(texture_top_pixel_semantics=dict(pixel_counts),texture_top_pixel_coordinates=pixel_coordinates,texture_top_semantics_exact=pixel_counts["RAW_MATCH"]+pixel_counts["SOURCE_DECLARED_UNPACK_MATCH"]==10)
+    all_rows=all(q["material_document_measured"] for q in out["material_rows"])
+    slot_totals=Counter()
+    if all_rows:
+        for q in out["material_rows"]:slot_totals.update(q["slot_counts"])
+    numeric_exact=all(q.get("material_document_measured") and all(v=="MATCH" for v in q["numeric_container_status"].values()) for q in out["material_rows"])
+    keywords_exact=all(q.get("saved_keywords_exact") is True for q in out["material_rows"])
+    out.update(material_slot_totals=dict(slot_totals),material_numeric_containers_exact=numeric_exact,material_keywords_exact=keywords_exact,
+        texture_export_closure_verified=out["texture_targets_traced"]==out["texture_targets_physical"]==10 and out["texture_top_semantics_exact"] and all_rows and slot_totals==Counter(missing_slots=0,extra_slots=0,uv_exact=27,null_exact=17,nonnull_pointer_uv_physical_exact=10) and numeric_exact and keywords_exact)
+    need(all(zip2.fingerprint(folder/n)==pin for n,pin in expected.items()))
     out.update(source_export_identity_join_complete=out["full_physical_identity_gate"],independent_partial_measurements_complete=True,exported_world_transform_verified=False,full_texture_payload_verified=False,full_scene_dependency_closure_verified=False)
 def main():
     p=argparse.ArgumentParser()
@@ -290,7 +343,7 @@ def main():
     p.add_argument("--run-id",required=True);a=p.parse_args()
     o=dict(status="INCONCLUSIVE",phase="history",game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_payload_exported=False,original_scene_identity_verified=False,production_modified=False,XAPK=False)
     try:
-        history();need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) and a.tool.is_file())
+        history();redirect_history();need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) and a.tool.is_file())
         cfg=SimpleNamespace(manifest=a.manifest,out=a.out,run_id=a.run_id,tool=a.tool,multi_probe=True,multi_unity_sample_run_id=None,multi_pinned_varyings=False,multi_pair_compose=False,multi_layout_fog_probe=False,multi_layout_import_run_id=None,multi_layout_repair=False,multi_state_layout=False,multi_route_layout=False,multi_parameters=False,multi_programs=False,multi_payload=False,multi_draw_inputs=False,binding_bundle=False,mesh_bundle=False,material_bundle=False,native_bundle=False,shader_bundle_run_id=None,shader_probe=False,texture_probe=False,vertex_probe=False)
         with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             private={}
@@ -324,5 +377,18 @@ class Controls(unittest.TestCase):
     def test_nonexportable_custom(self):
         r=dict(exportable=False,export=dict(file_id=4800000,guid="1"*32,type=3))
         self.assertEqual(classify_target([r])[0]["classification"],"nonexportable_nonengine")
-    def test_history(self):history()
+    def test_typed_texture_env(self):
+        from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+        from tools.gt_distinct_rank_candidate import audit as candidate
+        body="""Material:
+  m_SavedProperties:
+    m_TexEnvs:
+      - _Fixture:
+          m_Texture: {fileID: 2800000, guid: 12345678901234567890123456789012, type: 3}
+          m_Scale: {x: 1, y: 1}
+          m_Offset: {x: 0, y: 0}
+"""
+        t=candidate.typed_material(body)
+        self.assertEqual(normalize_texenvs(t["m_SavedProperties"]["m_TexEnvs"],exported=True)["_Fixture"],((2800000,"12345678901234567890123456789012",3),(1.,1.,0.,0.)))
+    def test_history(self):history();redirect_history()
 if __name__=="__main__":raise SystemExit(main())
