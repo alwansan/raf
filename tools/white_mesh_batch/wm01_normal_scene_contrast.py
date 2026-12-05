@@ -20,6 +20,8 @@ def history():
     need(a["run_id"]==47563851898 and a["job_id"]==145811041592 and a["head_sha"]=="55ff99ac4a8014e7ccddb2fbc87f15c04bbd254c" and a["conclusion"]=="success")
     need(q["status"]=="OBSERVED_NATIVE_NORMAL_EXPLICIT_GPU_LOAD" and q["observed_levels"]==82 and q["native_textures"]==8 and q["sample_points"]==3880 and q["mismatch_channels"]==q["calibration_mismatch_channels"]==0 and g["clean_exit"] is g["two_input_byte_comparisons"] is True)
     need(a["bundle_observation"]["levels_exact"]==82)
+    f=load(Path("clients/WHITE_MESH/actual-47565852562.json"));g=f["transport"];v=f["observation"]
+    need(f["run_id"]==47565852562 and f["job_id"]==145817309803 and f["head_sha"]=="2928da4588f92be348934f769da9ced05ff51a68" and f["conclusion"]=="failure" and f["authored_controls"]==49 and v["status"]=="INCONCLUSIVE" and v["phase"]=="guest" and g["clean_exit"] is g["four_input_byte_comparisons"] is True and g["raster_pulled"] is False and f["boot"]["receipt_pulled"] is True and f["bundle_observation"]["total_exact_candidate_pairs_across_cases"]==2096)
     v=load(Path("clients/WHITE_MESH/actual-47556937063.json"))["observation"];c=v["cases"][2]
     need(c["case_index"]==2 and c["evidence_run_id"]=="47556937063-1" and all(x["coverage"]["dual_background_union_mask_equal"] for x in c["views"]))
     return c
@@ -92,11 +94,30 @@ def measure(arms,raw):
         rows.append(row)
     return rows
 
+def safe_progress(r):
+    phases=("start","environment","input","load","scene_identity","normal_slot","normal_dimensions","normal_unique_slot","normal_source_sampler","native_packed","native_unpacked","binding_population","rollback","unload","complete",*("draw_"+x for x in NAMES))
+    failures=("InvalidOperationException","ArgumentException","IOException","UnityException","NullReferenceException","FileNotFoundException","InvalidCastException","ArgumentNullException","IndexOutOfRangeException","NotSupportedException")
+    flags=("scene_load_observed","normal_slot_observed","normal_dimensions_exact","normal_unique_slot_exact","normal_source_sampler_exact","sampler_filter_exact","sampler_aniso_exact","sampler_bias_exact","sampler_wrap_u_exact","sampler_wrap_v_exact","sampler_wrap_w_exact","normal_packed_exact","normal_unpacked_exact","normal_rollback_exact","only_normal_binding_changed","all_bundles_unloaded")
+    out=dict(guest_status=r.get("status") if r.get("status") in ("OBSERVED","INCONCLUSIVE") else "unknown",guest_phase=r.get("phase") if r.get("phase") in phases else "unknown",failed_phase=r.get("failed_phase") if r.get("failed_phase") in phases else None,guest_failure_category=r.get("failure_category") if r.get("failure_category") in failures else None,failure_line=r.get("failure_line") if type(r.get("failure_line")) is int and 1<=r["failure_line"]<=1000 else None,frames_written=r.get("frames_written") if type(r.get("frames_written")) is int and 0<=r["frames_written"]<=64 else None)
+    out.update({k:r.get(k) is True for k in flags})
+    out["partial_arms"]=[]
+    if type(r.get("arms")) is list:
+        for x in r["arms"][:4]:
+            if type(x) is not dict:continue
+            arm={k:x.get(k) is True for k in runtime.ARM_FLAGS}
+            arm.update({k:x.get(k) if type(x.get(k)) is int and 0<=x[k]<=256 else None for k in runtime.ARM_COUNTS})
+            arm["name"]=x.get("name") if x.get("name") in NAMES else "unknown"
+            arm["captured_frames"]=sum(min(8,len(v.get("frames",[]))) for v in x.get("views",[])[:2] if type(v) is dict and type(v.get("frames")) is list) if type(x.get("views")) is list else 0
+            out["partial_arms"].append(arm)
+    return out
+
 def verify(a):
     o=dict(status="INCONCLUSIVE",phase="history",case_index=2,game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,original_lighting_verified=False,original_shader_sampling_semantics_verified=False,actual_engine_selected_module_pairs_verified=False,original_payload_exported=False,XAPK=False)
     try:
         old=history();build=runtime.build_gate(a.build,a.thread,a.run_id,a.apk);runtime.case_gate(load(a.bundle_verify),2)
-        p=load(a.guest/"input.json");g=load(a.guest/"guest-safe.json");r=load(a.guest/"receipt.json");d=load(a.guest/"boot-diagnostic-safe.json")
+        p=load(a.guest/"input.json");o["phase"]="guest_receipt";r=load(a.guest/"receipt.json");o["guest_progress"]=safe_progress(r)
+        g=load(a.guest/"guest-safe.json");d=load(a.guest/"boot-diagnostic-safe.json")
+        o.update(transport_clean_exit=g.get("clean_exit") is True,transport_four_input_byte_comparisons=g.get("four_input_byte_comparisons") is True,transport_raster_pulled=g.get("raster_pulled") is True)
         o["phase"]="guest";need(g["run_id"]==p["run_id"]==r["run_id"]==a.run_id and g["apk_sha256"]==d["apk_sha256"]==build["apk_sha256"] and d["exit"]==0 and g["clean_exit"] is g["four_input_byte_comparisons"] is g["layer_disabled_exact"] is g["raster_pulled"] is True)
         need(r["input_sha256"]==sha((a.guest/"input.json").read_bytes()) and r["status"]=="OBSERVED" and r["phase"]=="complete" and r["backend"]=="Vulkan" and r["device_family"]=="lavapipe" and r["guest_api"]==30 and r["graphics_multi_threaded"] is False and r["android_player"] is r["linear"] is r["all_bundles_unloaded"] is True and r["unity_version"]=="2021.3.45f2")
         need(r["case_index"]==2 and r["normal_packed_exact"] is r["normal_unpacked_exact"] is r["normal_rollback_exact"] is r["only_normal_binding_changed"] is True)
@@ -113,6 +134,10 @@ class Controls(unittest.TestCase):
     def test_history(self):history()
     def test_stage(self):
         with tempfile.TemporaryDirectory() as d:stage_runtime(Path(d)/"stage")
+    def test_failure_receipt_sanitized(self):
+        r=dict(status="INCONCLUSIVE",phase="unload",failed_phase="normal_source_sampler",failure_category="InvalidOperationException",failure_line=217,frames_written=0,normal_slot_observed=True,sampler_bias_exact=False,arms=[dict(name="PACKED",views=[dict(view=0,frames=[dict(label="draw",sha256="private")])],private_payload="secret")])
+        q=safe_progress(r);self.assertEqual(q["failed_phase"],"normal_source_sampler");self.assertEqual(q["failure_line"],217);self.assertFalse(q["sampler_bias_exact"]);self.assertEqual(q["partial_arms"][0]["captured_frames"],1);self.assertNotIn("private",json.dumps(q));self.assertNotIn("secret",json.dumps(q))
+        self.assertIsNone(safe_progress(dict(failed_phase="private-path",failure_line=1001))["failed_phase"])
     def test_repeat_rollback(self):
         clears={bg:bytes(color)*(SIZE*SIZE) for bg,color in (("black",(0,0,0,255)),("white",(255,255,255,255)))}
         arms=[];raw=bytearray()
