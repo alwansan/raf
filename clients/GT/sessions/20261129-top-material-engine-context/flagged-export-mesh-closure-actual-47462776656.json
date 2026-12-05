@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE_FLAGGED_GENUINE_EXPORT_MESH_GEOMETRY_CLOSURE",
+  "actual_run": 47462776656,
+  "actual_job": 145492106447,
+  "actual_head": "5147c4d9cf95304b7af7eb13a7e89c37796b22b8",
+  "artifact": 15907742920,
+  "host_controls_passed": 107,
+  "observed": {
+    "all_actual_export_mesh_geometry_exact": true,
+    "original_mesh_bytes_verified": true,
+    "source_geometry_rows": 130,
+    "export_geometry_rows": 130,
+    "mesh_geometry_exact": 130,
+    "source_streamed_meshes": 130,
+    "source_inline_meshes": 0,
+    "source_vertex_bytes": 4415200,
+    "export_vertex_bytes": 4415200,
+    "source_index_bytes": 867894,
+    "export_index_bytes": 867894,
+    "mesh_geometry_field_drift_counts": {},
+    "bind_pose_signed_zero_only_components": 0,
+    "all_serialized_material_values_and_texture_edges_exact": true,
+    "all_native_graphs_exact": true,
+    "exact_native_graphs": 630,
+    "source_unchanged": true,
+    "actual_texture_payload_verified": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

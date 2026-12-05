@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_FLAGGED_GENUINE_EXPORT_TEXTURE_STORAGE_CLOSURE",
+  "prior_mesh_closure_run": 47462776656,
+  "source_textures": 49,
+  "source_texture2d": 48,
+  "source_arrays": 1,
+  "source_payload_bytes": 128102208,
+  "source_mip_layer_extents": 566,
+  "scope": "Distinct genuine-export texture gate. Exact trace class/identity/type and physical meta; bounded authenticated source bytes, native typed document full compressed chain when supported, PNG Texture2D top mip RGBA comparison, array atlas layer order/top-mip and importer grid separate. Do not equate PNG pixel parity to original compressed lower mips or imported sampler/GPU. Fixed counts only, three controls; actual pending.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
