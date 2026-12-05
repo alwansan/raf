@@ -1,0 +1,101 @@
+{
+  "run_id": 47506227192,
+  "run_attempt": 1,
+  "job_id": 145631012618,
+  "head_sha": "99822f340851f72b8669c231625b9bd930a7eb34",
+  "conclusion": "failure",
+  "authored_controls": "success",
+  "exact_no_draw_transport_staged": true,
+  "apk": {
+    "built": true,
+    "bytes": 12261280,
+    "sha256": "c764d7db261c4846fed0f8b6ed062eba468cc1fdfc22c5ae67cccb47c04ef695",
+    "child_exit": 0
+  },
+  "debug_layers_enabled": false,
+  "archive": {
+    "attempt": 1,
+    "bytes": 2560,
+    "files": 1,
+    "exact_receipt": true
+  },
+  "verifier": {
+    "status": "OBSERVED_NODRAW_STARTUP",
+    "explicit_draw_count": 0,
+    "authored_gpu_resource_count": 0,
+    "clean_exit": false
+  },
+  "native_crash_identity": {
+    "matched_process_records": 1,
+    "signal": 11,
+    "signal_code_class": "SEGV_MAPERR",
+    "thread_class": "unity_main",
+    "frames": [
+      {
+        "index": 0,
+        "module": "libc",
+        "identity_evidence": "direct_name",
+        "libc_operation_class": "memory_copy"
+      },
+      {
+        "index": 1,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 2,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 3,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 4,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 5,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      },
+      {
+        "index": 6,
+        "module": "other",
+        "identity_evidence": "unclassified",
+        "libc_operation_class": "unknown"
+      }
+    ],
+    "apk_native_libraries_indexed": 3,
+    "unique_apk_build_id_count": 3,
+    "unique_apk_data_offset_count": 0,
+    "causal_attribution": false
+  },
+  "teardown": {
+    "process_exit_observed": true,
+    "fatal_signal_count": 1,
+    "java_fatal_count": 0,
+    "exit_code": 2,
+    "phase": "teardown_gate"
+  },
+  "artifact": {
+    "id": 15926998322,
+    "sha256": "5126b2ba94653054bec0ff6261659f00270299a741bfdded42ac52c6a1842801",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "decision": "Do not attribute unresolved caller to Unity or Vulkan loader. Test explicit mobile render-threading on/off as a shared Vulkan lifecycle discriminator, verify editor setting and runtime graphicsMultiThreaded, retain strict exit and crash identity gates.",
+  "next_workflow_commit": "8c7868ae46b034737164ba9a7155c28aea414092",
+  "original_assets_loaded": false,
+  "game_runtime": false,
+  "original_engine_routes_verified": false,
+  "XAPK": false
+}
