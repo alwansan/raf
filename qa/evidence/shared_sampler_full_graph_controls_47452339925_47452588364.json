@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "status": "INDEPENDENT_SHARED_SAMPLER_COMPLETE_AND_SAME_EXPORT_GATE_CONTROL_AUDIT",
+  "wm": {
+    "run": 47452339925,
+    "job": 145457046850,
+    "head": "612b70886506b54e121987f30e681e9a89005bb6",
+    "receipt_blob": "346d44e286f1c3ef66fe4d15e745e4b0e8a348cd",
+    "artifact": {
+      "id": 15903016999,
+      "bytes": 6184,
+      "digest": "sha256:1482b52970167f0cde87719088d27a9bbc4244cb8afec8cf5e729ad7b8b86567"
+    },
+    "authored_controls": 164,
+    "calibration": {
+      "default": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "bundle_built": true,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      },
+      "dxc": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "bundle_built": true,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      }
+    },
+    "edge_counts_per_pass": [
+      10,
+      4,
+      2,
+      6,
+      10,
+      4,
+      1
+    ],
+    "comparisons": 21,
+    "exact": 21,
+    "previous_residual_rows_resolved": 6,
+    "scope": "Actual compiled metadata/sample graph exact for seven selected pairs, not execution, full shader recovery or all variants. 37 sampled-image instruction occurrences per seven modules, 111 repeated across three metadata tables. Two varying location and state residuals remain."
+  },
+  "gt": {
+    "run": 47452588364,
+    "job": 145457892727,
+    "head": "1c1cc0c1db2c76221774036fe6f299c49f5cf370",
+    "receipt_blob": "89bcb09e0c040170f66ffaecc08ca7c42059fa4f",
+    "controls": 9,
+    "source_acquisition": false,
+    "original_export_observed": false,
+    "prior_receipts": {
+      "draw_blob": "f05c4db4dc36d69dbf573929b8cb4e98ae361e12",
+      "null_blob": "0d34091befeea7e823ae955dd097682f25775a2b",
+      "prior_lab_blob": "582a7c83c01ff3efd0d75a414638e3a2879cab71",
+      "match": true
+    },
+    "scene_status": [
+      {
+        "id": 145453914684,
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "scope": "The gate verifies typed renderer/filter/mesh/material docs and equality of GO pointers, not actual reciprocal GameObject component membership or existence of the shader native document/payload. Matched GO pointers could reference the same nonexistent document; shader pointer may match trace with absent shader asset. These are scope boundaries, not a failed genuine export. Require extra GO document/class/membership and shader asset checks before treating as complete scene or shader graph."
+  },
+  "source_pins": {
+    "graph_gate": "93492cccd63691b1786abb889cc2511575f7cd76",
+    "shared_sampler": "a434c1875b8f50837b0f619fbd04863f5efeea07",
+    "material_projection_prepared": "192ca077221460ebe9ce8297f45798172df116ed"
+  },
+  "authored_controls": {
+    "typed_edge_model": {
+      "cases": 1024,
+      "matched": 1024
+    },
+    "scope": "Synthetic numeric model only; no genuine export, GPU or device test."
+  },
+  "audit_correction": "Initial independent model invocation used unavailable structuredClone; replaced with JSON copy and reran.",
+  "checks": {
+    "wm_job": true,
+    "wm_head": true,
+    "wm_art": true,
+    "wm_tests": true,
+    "wm_stage": true,
+    "wm_verify": true,
+    "wm_calibration": true,
+    "wm_bundle": true,
+    "wm_map": true,
+    "wm_residual": true,
+    "wm_edges": true,
+    "wm_limits": true,
+    "gt_job": true,
+    "gt_head": true,
+    "gt_tests": true,
+    "gt_cases": true,
+    "gt_source_free": true,
+    "prior_draw_receipt": true,
+    "prior_null_receipt": true,
+    "authored_graph_edges": true,
+    "graph_limit_review": true
+  },
+  "checks_passed": 21,
+  "checks_total": 21,
+  "artifact_zip_opened": false,
+  "new_lab_gpu_run": false,
+  "device": false,
+  "game_runtime": false,
+  "XAPK": false
+}
