@@ -5,7 +5,7 @@ source/export hierarchy on renderer/filter anchors without inferring an
 ancestor trace. Record original serialized lighting context independently.
 Only aggregate counts are published; do not repair any scene in this gate.
 """
-import argparse,contextlib,gc,json,math,unittest
+import argparse,contextlib,gc,itertools,json,math,unittest
 from collections import Counter,defaultdict
 from pathlib import Path
 from tools.gt_full_b46_native_arrays import priority_native_draw_geometry_join as geometry
@@ -91,9 +91,8 @@ def layer_relation(layer,masks,unknown):
     if unknown or any(m is None for m in masks):return "local_point_mask_unproved"
     return "known_local_point_mask_excludes" if masks else "no_serialized_active_local_point"
 
-def point_position(chain):
+def point_position(chain,p=(0.,0.,0.)):
     # Mathematical composition of local TRS, not a runtime world transform.
-    p=(0.,0.,0.)
     for _,_,t in chain:
         q=h.qnorm(h.vec(t.get("m_LocalRotation"),"xyzw"))
         sc=h.vec(t.get("m_LocalScale"),"xyz")
@@ -123,7 +122,7 @@ def ambient_fields(t):
 
 def provider_context(graph):
     # Per-owner association only. No cross-owner or runtime-created light inferred.
-    c=Counter();masks=[];unknown=False
+    c=Counter();masks=[];unknown=False;points=[]
     for i,obj in graph.table.items():
         k=kind(obj)
         if k==("RenderSettings",104):
@@ -152,11 +151,14 @@ def provider_context(graph):
             c["point_color_"+field_color(t,"m_Color")]+=1
             c["point_intensity_"+field_number(t,"m_Intensity")]+=1
             c["point_range_"+field_number(t,"m_Range")]+=1
-            try:point_position(chain);c["point_position_math_composed"]+=1
+            position=None
+            try:position=point_position(chain);c["point_position_math_composed"]+=1
             except (h.Unresolved,ValueError,KeyError,TypeError,OverflowError):c["point_position_unproved"]+=1
+            radius=t.get("m_Range") if field_number(t,"m_Range")=="finite_nonnegative" else None
+            points.append((m,position,radius))
         except (h.Unresolved,ValueError,KeyError,TypeError,IndexError,OverflowError):
             unknown=True;c["light_owner_or_activation_unproved"]+=1
-    return c,masks,unknown
+    return c,masks,unknown,points
 
 def provider_prior():
     r=json.loads((BASE/"priority-native-scene-context-actual-47532902215.json").read_text())
@@ -167,12 +169,56 @@ def provider_prior():
          and o["source_lighting_context"]["source_owners_with_active_directional"]==0
          and o["original_scene_lighting_verified"] is False,"priority_scene_provider_prior")
 
+
+def range_prior():
+    r=json.loads((BASE/"priority-native-light-provider-actual-47535695809.json").read_text())
+    o=r["observed"]
+    need(r["actual_run"]==47535695809 and r["job_conclusion"]=="success"
+         and o["source_native_graphs_exact"]==5883
+         and o["source_point_layer_relation_counts"]=={"known_local_point_mask_includes":5506,"no_serialized_active_local_point":377}
+         and o["source_light_provider_counts"]["point_position_math_composed"]==1
+         and o["source_light_provider_counts"]["point_range_finite_nonnegative"]==1
+         and o["original_scene_lighting_verified"] is False,"priority_scene_range_prior")
+
+def world_bounds(bounds,chain):
+    # Serialized whole-mesh bounds, not a live renderer.bounds or proof that
+    # the source vertices are enclosed. Transform all eight corners; do not
+    # apply only a local translation or ignore parent rotation/scale.
+    h.require(type(bounds) is dict,"range_bounds_schema")
+    center=h.vec(bounds.get("m_Center"),"xyz")
+    extent=h.vec(bounds.get("m_Extent"),"xyz")
+    h.require(all(x>=0 for x in extent),"range_negative_extent")
+    corners=[point_position(chain,tuple(c+e*k for c,e,k in zip(center,extent,signs))) for signs in itertools.product((-1,1),repeat=3)]
+    return tuple(min(p[i] for p in corners) for i in range(3)),tuple(max(p[i] for p in corners) for i in range(3))
+
+def sphere_box(position,radius,box):
+    low,high=box
+    h.require(len(position)==len(low)==len(high)==3 and finite_number(radius) and radius>=0 and all(finite_number(v) for v in (*position,*low,*high)) and all(a<=b for a,b in zip(low,high)),"range_box_schema")
+    nearest=math.hypot(*(max(a-p,0.,p-b) for p,a,b in zip(position,low,high)))
+    farthest=math.hypot(*(max(abs(p-a),abs(p-b)) for p,a,b in zip(position,low,high)))
+    # Conservative numerical band; near-boundary rows stay unproved.
+    eps=1e-6*max(1.,radius,*(abs(v) for v in (*position,*low,*high)))
+    if nearest>radius+eps:return "serialized_world_aabb_outside_range"
+    if farthest<radius-eps:return "serialized_world_aabb_inside_range"
+    if nearest<radius-eps:return "serialized_world_aabb_intersects_or_contains_light"
+    return "serialized_world_aabb_range_boundary_unproved"
+
+def point_range_relation(layer,points,unknown,box):
+    eligible=[(p,r) for m,p,r in points if m is not None and m&(1<<layer)]
+    if unknown or any(m is None for m,_,_ in points):return "point_provider_unproved"
+    if not eligible:return "no_eligible_serialized_local_point"
+    if len(eligible)!=1:return "multiple_eligible_points_unproved"
+    p,r=eligible[0]
+    if p is None or r is None:return "point_position_or_range_unproved"
+    if box is None:return "source_mesh_bounds_or_transform_unproved"
+    return sphere_box(p,r,box)
+
 def validate_partition(counts,total):
     need(sum(counts[k] for k in STATES)==total,"priority_scene_partition")
 
 def run(a,out):
     import UnityPy
-    prior();provider_prior()
+    prior();provider_prior();range_prior()
     out["phase"]="same_instance_exact_geometry"
     g={};geometry.run(a,g)
     need(g["phase"]=="complete" and g["source_native_graphs_exact"]==5883 and g["exact_geometry_material_witnesses"]==3 and g["source_unchanged"] is True,"priority_scene_geometry")
@@ -193,23 +239,29 @@ def run(a,out):
     rkeys={tuple(e["origin"]) for e in edges}
     need(len(edges)==5883 and len(fkeys)==17090,"priority_scene_edges")
     out["phase"]="source_hierarchy_and_lighting"
-    rbygo={};fbygo=defaultdict(list);rsource={}
+    rbygo={};fbygo=defaultdict(list);rsource={};fsource={}
     for k,t,ext in payload.source_trees(root,known,rkeys|fkeys):
         if t is None:continue
         go=resolve_pointer(k[1],ext,t["m_GameObject"])
         if go is None:continue
         if k[0]==23:rbygo[k]=go;rsource[k]=(t,ext)
-        elif k[0]==33:fbygo[go].append(k)
+        elif k[0]==33:fbygo[go].append(k);fsource[k]=(t,ext)
+    fedge={tuple(e['origin']):e for e in plan['origin_edges'] if e['origin'][0]==33}
+    relevant={fk for rk in rkeys if rk in rbygo for fk in fbygo[rbygo[rk]] if fk in fedge and fk in fsource}
+    meshkeys={tuple(fedge[fk]['target']) for fk in relevant}
+    bounds={}
+    for mk,t,_ in payload.source_trees(root,known,meshkeys):
+        if t is not None:bounds[mk]=t.get('m_LocalAABB')
     nmap,bad,alias=link.target_maps(((rt,{23,33}),),rkeys|fkeys)
     ownersets=defaultdict(list)
     for e in edges:ownersets[tuple(e["origin"])[1]].append(e)
-    counts=Counter();source_fields=Counter();lighting=Counter();source_nodes=set();jobs=defaultdict(list);light_context=Counter();providers_c=Counter();layer_c=Counter()
+    counts=Counter();source_fields=Counter();lighting=Counter();source_nodes=set();jobs=defaultdict(list);light_context=Counter();providers_c=Counter();layer_c=Counter();range_c=Counter()
     for owner,es in sorted(ownersets.items()):
         rel="Raft_Data/"+owner
         need(rel in known and zip2.fingerprint(root/rel)==(known[rel][1],known[rel][2]),"priority_scene_owner")
         env=UnityPy.load(str(root/rel));graph=h.Graph(env.file.objects.values())
         lights=source_lighting(graph);lighting.update(lights)
-        pc,masks,unknown=provider_context(graph);providers_c.update(pc)
+        pc,masks,unknown,points=provider_context(graph);providers_c.update(pc)
         light_context["source_owners_with_active_directional"]+=int(lights["light_active_type_directional"]>0)
         light_context["slots_in_owners_with_active_directional"]+=len(es) if lights["light_active_type_directional"] else 0
         light_context["source_owners_with_typed_sun"]+=int(lights["sun_local_typed"]>0)
@@ -223,9 +275,20 @@ def run(a,out):
                 source_nodes.update(k for k,_ in before)
                 counts["source_serialized_hierarchy_active_slots"]+=int(all(v["active"] for _,v in before))
                 source_fields.update(context.renderer_fields(rsource[rk][0]))
-                layer_c[layer_relation(before[0][1]["layer"],masks,unknown)]+=1
+                layer=before[0][1]["layer"]
+                lr=layer_relation(layer,masks,unknown)
+                layer_c[lr]+=1
             except (h.Unresolved,ValueError,KeyError,TypeError,IndexError,OverflowError):
-                counts["source_hierarchy_unproved"]+=1;layer_c["source_hierarchy_unproved"]+=1;continue
+                counts["source_hierarchy_unproved"]+=1;layer_c["source_hierarchy_unproved"]+=1;range_c["source_hierarchy_unproved"]+=1;continue
+            box=None
+            if lr=="known_local_point_mask_includes":
+                try:
+                    mk=tuple(fedge[fk]["target"]);ft,ext=fsource[fk]
+                    need(mk[0]==43 and resolve_pointer(fk[1],ext,ft["m_Mesh"])==mk[1:],"priority_scene_range_mesh_pointer")
+                    go=h.local(rsource[rk][0]["m_GameObject"],graph.table,{("GameObject",1)})
+                    box=world_bounds(bounds[mk],graph.chain(graph.transform_for(go),go))
+                except (h.Unresolved,ValueError,KeyError,TypeError,IndexError,OverflowError):box=None
+            range_c[point_range_relation(layer,points,unknown,box)]+=1
             if any(k not in nmap or k in bad or k in alias for k in (rk,fk)) or nmap[rk][0]!=nmap[fk][0]:
                 counts["native_hierarchy_unproved"]+=1;continue
             rg,rf=nmap[rk];_,ff=nmap[fk]
@@ -255,9 +318,10 @@ def run(a,out):
         del native;gc.collect()
     validate_partition(counts,5883)
     need(sum(layer_c.values())==5883,"priority_scene_provider_partition")
+    need(sum(range_c.values())==5883,"priority_scene_range_partition")
     need(providers_c["active_local_point_lights"]==lighting["light_active_type_point"],"priority_scene_provider_population")
     need(all(zip2.fingerprint(root/x)==(known[x][1],known[x][2]) for x in owners|providers),"priority_scene_source_rehash")
-    out.update(status="OBSERVED_PRIORITY_NATIVE_SCENE_CONTEXT",phase="complete",source_unchanged=True,priority_slots=5883,priority_materials=3,source_native_graphs_exact=5883,exact_geometry_witnesses=3,source_owner_count=len(ownersets),source_unique_hierarchy_nodes=len(source_nodes),mapped_relative_hierarchy_nodes=len(forward),actual_scene_files=sum(file_kinds.values()),actual_file_kinds=dict(file_kinds),slot_context_counts=dict(counts),unique_node_field_counts=dict(fields),trs_drift_classification=dict(drift),source_renderer_fields=dict(source_fields),source_lighting_counts=dict(lighting),source_lighting_context=dict(light_context),source_light_provider_counts=dict(providers_c),source_point_layer_relation_counts=dict(layer_c),source_point_layer_influence_verified=False,source_ambient_runtime_binding_verified=False,source_point_world_position_runtime_verified=False,all_priority_relative_chains_exact=counts["exact_relative_chain"]==5883,direct_ancestor_trace_verified=False,original_scene_lighting_verified=False,original_runtime_keyword_route_verified=False)
+    out.update(status="OBSERVED_PRIORITY_NATIVE_SCENE_CONTEXT",phase="complete",source_unchanged=True,priority_slots=5883,priority_materials=3,source_native_graphs_exact=5883,exact_geometry_witnesses=3,source_owner_count=len(ownersets),source_unique_hierarchy_nodes=len(source_nodes),mapped_relative_hierarchy_nodes=len(forward),actual_scene_files=sum(file_kinds.values()),actual_file_kinds=dict(file_kinds),slot_context_counts=dict(counts),unique_node_field_counts=dict(fields),trs_drift_classification=dict(drift),source_renderer_fields=dict(source_fields),source_lighting_counts=dict(lighting),source_lighting_context=dict(light_context),source_light_provider_counts=dict(providers_c),source_point_layer_relation_counts=dict(layer_c),source_point_serialized_bounds_range_counts=dict(range_c),source_mesh_bounds_requested=len(meshkeys),source_mesh_bounds_field_present=sum(v is not None for v in bounds.values()),source_point_range_runtime_influence_verified=False,serialized_mesh_bounds_vertex_containment_verified=False,source_point_layer_influence_verified=False,source_ambient_runtime_binding_verified=False,source_point_world_position_runtime_verified=False,all_priority_relative_chains_exact=counts["exact_relative_chain"]==5883,direct_ancestor_trace_verified=False,original_scene_lighting_verified=False,original_runtime_keyword_route_verified=False)
 
 class Controls(unittest.TestCase):
     def test_filter_owner(self):
@@ -292,6 +356,24 @@ class Controls(unittest.TestCase):
         def t(x,scale):return {"m_LocalPosition":{"x":x,"y":0,"z":0},"m_LocalRotation":{"x":0,"y":0,"z":0,"w":1},"m_LocalScale":{"x":scale,"y":1,"z":1}}
         self.assertEqual(point_position([(True,"bool",t(2,1)),(True,"bool",t(10,3))]),(16.,0.,0.))
     def test_provider_prior(self):provider_prior()
+    def test_range_prior(self):range_prior()
+    def test_world_bounds(self):
+        t={"m_LocalPosition":{"x":5,"y":0,"z":0},"m_LocalRotation":{"x":0,"y":0,"z":0,"w":1},"m_LocalScale":{"x":-2,"y":1,"z":1}}
+        b={"m_Center":{"x":1,"y":0,"z":0},"m_Extent":{"x":2,"y":1,"z":1}}
+        self.assertEqual(world_bounds(b,[(True,"bool",t)]),((-1.,-1.,-1.),(7.,1.,1.)))
+        b["m_Extent"]["x"]=-1
+        with self.assertRaises(h.Unresolved):world_bounds(b,[(True,"bool",t)])
+    def test_sphere_box(self):
+        b=((2.,-1.,-1.),(3.,1.,1.))
+        self.assertEqual(sphere_box((0.,0.,0.),1.,b),"serialized_world_aabb_outside_range")
+        self.assertEqual(sphere_box((0.,0.,0.),10.,b),"serialized_world_aabb_inside_range")
+        self.assertEqual(sphere_box((0.,0.,0.),2.5,b),"serialized_world_aabb_intersects_or_contains_light")
+        self.assertEqual(sphere_box((0.,0.,0.),2.,b),"serialized_world_aabb_range_boundary_unproved")
+    def test_range_unknown(self):
+        self.assertEqual(point_range_relation(0,[],False,None),"no_eligible_serialized_local_point")
+        self.assertEqual(point_range_relation(0,[(None,None,None)],False,None),"point_provider_unproved")
+        self.assertEqual(point_range_relation(0,[(1,(0.,0.,0.),2.)],False,None),"source_mesh_bounds_or_transform_unproved")
+        self.assertEqual(point_range_relation(0,[(1,None,2.)],False,None),"point_position_or_range_unproved")
 
 def main():
     ap=argparse.ArgumentParser()

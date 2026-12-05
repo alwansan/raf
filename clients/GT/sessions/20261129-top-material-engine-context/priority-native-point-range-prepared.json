@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_PRIORITY_NATIVE_POINT_RANGE_CENSUS",
+  "prior_run": 47535695809,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-native-light-provider-actual-47535695809.json",
+  "prior_receipt_blob": "e8ff83e0843d7ff687d1cfafe232d81ebb9154d8",
+  "scope": "Same-instance exact source graph; source typed Mesh whole-mesh m_LocalAABB only, exact source MeshFilter pointer, reciprocal source transform chain and authenticated active same-owner point light range. Transform all eight local AABB corners, compare mathematical world AABB to sphere with uncertainty band, classify missing/invalid metadata and no eligible point explicitly. Counts only. Not live renderer bounds, vertex containment, occlusion, attenuation or runtime light influence.",
+  "planned_new_controls": 4,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

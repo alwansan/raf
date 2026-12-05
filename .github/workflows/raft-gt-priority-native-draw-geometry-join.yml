@@ -1,4 +1,4 @@
-name: GT priority native original point light and ambient provider census
+name: GT priority native original point light serialized bounds range census
 on:
   push:
     branches: [feature/android-native-port]
@@ -196,7 +196,9 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_keyword_mask_relation.py)" = 1ed4399c8596f3b3879e2c6f885fd44d7f3cc027
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/forwardbase-camera-keyword-canary-actual-47514825768.json)" = 23bb8803f82b20f48cb896128d146ac6cda4d297
           test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_draw_geometry_join.py)" = 656813a0d44e73c3ee2653aa43ebc46888d39e30
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_scene_context.py)" = d9f98df19c114684280198c2a1f5d17eec9977c4
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_native_scene_context.py)" = 6de999360e343b0ef4743f33733755c538ac0fdd
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-light-provider-actual-47535695809.json)" = e8ff83e0843d7ff687d1cfafe232d81ebb9154d8
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-prepared.json)" = dfc4c703cea5a881b0bf7d286bab682717e006fe
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-scene-context-actual-47532902215.json)" = cb2fa7880b4239b0eb6c2c2c6d1becc4f485b91c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-light-provider-prepared.json)" = 147bcce6fe1f8b92ea7321c622fcad84ca742cdc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-lit-camera-texture-effects-actual-47529952593.json)" = 488ada821d80a2eebd343fa27376e79248a22904
