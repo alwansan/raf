@@ -116,7 +116,7 @@ def eligible_submesh(tree,ordinal,cardinality):
     if s["indexCount"]<=0 or s["indexCount"]%3 or tree["m_VertexData"]["m_VertexCount"]<=0:return "empty_or_invalid_geometry"
     return "triangle_candidate"
 
-def stage_draw_packet(a,selected,geometry,nmap,project,trees):
+def stage_draw_packet(a,selected,geometry,nmap,project,trees,paired_masks):
     """Private-only same-export native Mesh witness packet for a later Unity gate.
     Never emit identities, contents, hashes or paths in an aggregate receipt.
     Requires all three source/native geometry witnesses before writing anything.
@@ -148,13 +148,13 @@ def stage_draw_packet(a,selected,geometry,nmap,project,trees):
         sha=lambda v:hashlib.sha256(v).hexdigest()
         # Store expected byte digests and full original descriptors privately;
         # imported Mesh buffer/submesh readback must be checked before drawing.
-        row=dict(index=index,meshGuid=mg,meshFileId=fid,materialGuid=matg,materialFileId=matfid,assetSha=sha(raw),metaSha=sha(metaraw),vertexSha=sha(vb),indexSha=sha(ib),vertexBytes=len(vb),indexBytes=len(ib),vertexCount=rec["vertex_count"],indexFormat=rec["index_format"],vertexChannels=[list(v) for v in rec["vertex_channels"]],submeshRanges=[list(v) for v in subs],selectedSubmesh=ordinal,submeshCount=cardinality)
+        row=dict(index=index,meshGuid=mg,meshFileId=fid,materialGuid=matg,materialFileId=matfid,assetSha=sha(raw),metaSha=sha(metaraw),vertexSha=sha(vb),indexSha=sha(ib),vertexBytes=len(vb),indexBytes=len(ib),vertexCount=rec["vertex_count"],indexFormat=rec["index_format"],channels=[dict(attribute=i,stream=v[0],offset=v[1],format=v[2],dimension=v[3]) for i,v in enumerate(rec["vertex_channels"])],submeshes=[dict(firstByte=v[0],indexCount=v[1],topology=v[2],baseVertex=v[3],firstVertex=v[4],vertexCount=v[5]) for v in subs],selectedSubmesh=ordinal,submeshCount=cardinality)
         rows.append((row,raw,metaraw))
     target.mkdir(mode=0o700)
     for row,raw,meta in rows:
         name="mesh-%02d.asset"%row["index"]
         (target/name).write_bytes(raw);(target/(name+".meta")).write_bytes(meta)
-    (target/"draw-geometry-plan.json").write_text(json.dumps(dict(schema=1,meshes=[r[0] for r in rows]),allow_nan=False,separators=(",",":")),encoding="utf8")
+    (target/"draw-geometry-plan.json").write_text(json.dumps(dict(schema=1,meshes=[r[0] for r in rows],pairedMasks=paired_masks),allow_nan=False,separators=(",",":")),encoding="utf8")
     return len(rows)
 
 def run(a,out):
@@ -331,7 +331,13 @@ def run(a,out):
     accepted=[g for g in selected if geometry[g[2]]]
     out["phase"]="source_rehash"
     need(all(zip2.fingerprint(root/x)==(known[x][1],known[x][2]) for x in owners|providers),"source_hash")
-    staged=stage_draw_packet(a,selected,geometry,nmap,project,trees) if getattr(a,"prepare_draw_packet",False) else 0
+    staged=0
+    if getattr(a,"prepare_draw_packet",False):
+        from tools.gt_full_b46_native_arrays.priority_public_engine_route_probe import public_mask
+        parsed,rows,_,_,exact=priority_raw[sk]
+        masks=[public_mask(parsed,json.loads(rows[v][0])) for v,f in exact[(0,0)]]
+        need(len(masks)==8 and set(masks)=={1,3,5,7,17,19,21,23},"draw_packet_mask_scope")
+        staged=stage_draw_packet(a,selected,geometry,nmap,project,trees,masks)
     out.update(status="OBSERVED_PRIORITY_NATIVE_DRAW_GEOMETRY_JOIN",phase="complete",source_unchanged=True,camera_source_mask_overlap=overlaps,priority_renderer_slots=5883,priority_materials=3,source_native_graphs_exact=len(graphs),slot_states=dict(stats),distinct_graph_meshes=len(meshes),materials_with_triangle_candidates=len(by_mat),selected_material_count=len(selected),selected_distinct_mesh_count=len(selected_meshes),fresh_selected_geometry_counts=dict(gcounts),exact_geometry_material_witnesses=len(accepted),all_three_material_geometry_witnesses_exact=len(accepted)==3,private_draw_packet_staged_count=staged,original_scene_transform_verified=False,original_shader_math_drawn=False)
 
 class Controls(unittest.TestCase):

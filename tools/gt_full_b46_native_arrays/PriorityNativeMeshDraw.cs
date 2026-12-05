@@ -1,0 +1,183 @@
+// Private native Mesh admission + explicit original Pass0 draw. No source bytes exported.
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
+
+public static class PriorityNativeMeshDraw {
+    const string Priv="/github/workspace/gt-mip-import-private/priority-native-draw-private";
+    const int Side=64;const float Tol=0.00001f;
+    [Serializable] sealed class Channel {public int attribute,stream,offset,format,dimension;}
+    [Serializable] sealed class Sub {public int firstByte,indexCount,topology,baseVertex,firstVertex,vertexCount;}
+    [Serializable] sealed class Item {
+        public int index,materialIndex,vertexCount,indexFormat,vertexBytes,indexBytes,selectedSubmesh,submeshCount;
+        public long meshFileId,materialFileId;
+        public string meshGuid,materialGuid,assetSha,metaSha,vertexSha,indexSha;
+        public Channel[] channels;public Sub[] submeshes;
+    }
+    [Serializable] sealed class Plan {public int schema,mask,routeOrdinal,shaderIndex;public int[] pairedMasks;public long shaderFileId;public string shaderGuid;public Item[] meshes;}
+    [Serializable] sealed class View {public int view,frames,geometryPixels,sourcePixels,sourceCoveredPixels,rgbChangedPixels,chromaticPixels,repeatDifferences,magentaPixels,nonfiniteChannels;}
+    [Serializable] sealed class Row {
+        public int index;
+        public bool meshIdentity,meshMeta,meshText,liveLayout,liveVertexBytes,liveIndexBytes,materialIdentity,materialPropertiesExact,selectorExact,shaderSupported,shaderNoErrors,assetUnchanged,exception;
+        public List<View> views=new List<View>();
+    }
+    [Serializable] sealed class Receipt {
+        public string runId,phase="guard",planSha;
+        public int mask,routeOrdinal;
+        public bool guardVerified,vulkan,settingsRestored,publicKeywordsUnchanged;
+        public List<Row> rows=new List<Row>();
+    }
+    static readonly string[] Public={"DIRECTIONAL","LIGHTPROBE_SH","SHADOWS_SCREEN","VERTEXLIGHT_ON","INSTANCING_ON"};
+    static void Need(bool b){if(!b)throw new InvalidOperationException("GT_priority_native_draw");}
+    static string Hash(byte[] bytes){using(var s=SHA256.Create())return BitConverter.ToString(s.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
+    static string HashFile(string path){var f=new FileInfo(path);Need(f.Exists&&f.Length<=64*1024*1024);return Hash(File.ReadAllBytes(path));}
+    static string Full(string p){Need(p.StartsWith("Assets/"));return Path.Combine(Application.dataPath,p.Substring(7));}
+    static bool Identity(UnityEngine.Object o,string g,long f){string a;long b;return o!=null&&AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out a,out b)&&a==g&&b==f;}
+    static void Save(Receipt r){File.WriteAllText(Path.Combine(Priv,"../priority-native-draw-result.json"),JsonUtility.ToJson(r,true));}
+    static bool Finite(float v){return !float.IsNaN(v)&&!float.IsInfinity(v);}
+    static bool Eq(float a,float b){return Finite(a)&&Finite(b)&&Math.Abs(a-b)<=Tol;}
+    static bool RGB(Color a,Color b){return !Eq(a.r,b.r)||!Eq(a.g,b.g)||!Eq(a.b,b.b);}
+    static bool Diff(Color a,Color b){return RGB(a,b)||!Eq(a.a,b.a);}
+    static bool SameProperties(Material a,Material b){
+        if(a.shader!=b.shader||a.renderQueue!=b.renderQueue||a.enableInstancing!=b.enableInstancing||!new HashSet<string>(a.shaderKeywords).SetEquals(b.shaderKeywords))return false;
+        var s=a.shader;
+        for(int i=0;i<s.GetPropertyCount();i++){
+            string n=s.GetPropertyName(i);var t=s.GetPropertyType(i);
+            if(!a.HasProperty(n)||!b.HasProperty(n))return false;
+            if(t==ShaderPropertyType.Texture){if(a.GetTexture(n)!=b.GetTexture(n)||!a.GetTextureOffset(n).Equals(b.GetTextureOffset(n))||!a.GetTextureScale(n).Equals(b.GetTextureScale(n)))return false;}
+            else if(t==ShaderPropertyType.Color){if(!a.GetColor(n).Equals(b.GetColor(n)))return false;}
+            else if(t==ShaderPropertyType.Vector){if(!a.GetVector(n).Equals(b.GetVector(n)))return false;}
+            else if(t==ShaderPropertyType.Float||t==ShaderPropertyType.Range){if(a.GetFloat(n)!=b.GetFloat(n))return false;}
+            else return false;
+        }
+        return true;
+    }
+    static void Live(Mesh mesh,Item m,Row r){
+        Need(m.channels!=null&&m.submeshes!=null&&m.submeshes.Length==m.submeshCount);
+        bool exact=mesh.vertexCount==m.vertexCount&&mesh.subMeshCount==m.submeshCount&&(int)mesh.indexFormat==m.indexFormat;
+        int unit=m.indexFormat==0?2:4;Need(m.indexFormat==0||m.indexFormat==1);
+        foreach(var c in m.channels){
+            int dim=c.dimension&15;if(dim==0)continue;
+            var a=(VertexAttribute)c.attribute;
+            exact&=mesh.HasVertexAttribute(a)&&mesh.GetVertexAttributeDimension(a)==dim&&(int)mesh.GetVertexAttributeFormat(a)==c.format&&mesh.GetVertexAttributeStream(a)==c.stream&&mesh.GetVertexAttributeOffset(a)==c.offset;
+        }
+        for(int j=0;j<m.submeshes.Length;j++){
+            var a=mesh.GetSubMesh(j);var b=m.submeshes[j];
+            exact&=b.firstByte%unit==0&&a.indexStart==b.firstByte/unit&&a.indexCount==b.indexCount&&(int)a.topology==b.topology&&a.baseVertex==b.baseVertex&&a.firstVertex==b.firstVertex&&a.vertexCount==b.vertexCount;
+        }
+        r.liveLayout=exact;
+        using(var data=Mesh.AcquireReadOnlyMeshData(mesh)){
+            var d=data[0];using(var stream=new MemoryStream()){
+                for(int i=0;i<d.vertexBufferCount;i++){var bytes=d.GetVertexData<byte>(i).ToArray();stream.Write(bytes,0,bytes.Length);}
+                var v=stream.ToArray();r.liveVertexBytes=v.Length==m.vertexBytes&&Hash(v)==m.vertexSha;
+            }
+            using(var stream=new MemoryStream()){
+                if(unit==2){foreach(var x in d.GetIndexData<ushort>()){var b=BitConverter.GetBytes(x);stream.Write(b,0,2);}}
+                else {foreach(var x in d.GetIndexData<uint>()){var b=BitConverter.GetBytes(x);stream.Write(b,0,4);}}
+                var v=stream.ToArray();r.liveIndexBytes=v.Length==m.indexBytes&&Hash(v)==m.indexSha;
+            }
+        }
+    }
+    static Color[] Frame(Camera cam,Mesh mesh,int sub,Material mat,Texture2D read){
+        var cb=new CommandBuffer{name="GT isolated explicit original draw"};var old=RenderTexture.active;
+        try{
+            if(mat!=null)cb.DrawMesh(mesh,Matrix4x4.identity,mat,sub,0);
+            cam.AddCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);cam.Render();
+            RenderTexture.active=cam.targetTexture;read.ReadPixels(new Rect(0,0,Side,Side),0,0,false);read.Apply(false,false);return read.GetPixels();
+        }finally{cam.RemoveCommandBuffer(CameraEvent.BeforeForwardOpaque,cb);cb.Release();RenderTexture.active=old;}
+    }
+    static void Draw(Mesh mesh,Item item,Material mat,Material control,Row row){
+        Camera cam=null;RenderTexture rt=null;Texture2D read=null;
+        try{
+            cam=new GameObject("Authored isolated camera").AddComponent<Camera>();cam.enabled=false;cam.renderingPath=RenderingPath.Forward;cam.cullingMask=0;
+            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.125f,.25f,.375f,.5f);cam.orthographic=true;cam.allowHDR=true;cam.allowMSAA=false;
+            rt=new RenderTexture(Side,Side,24,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);rt.antiAliasing=1;Need(rt.Create());cam.targetTexture=rt;
+            read=new Texture2D(Side,Side,TextureFormat.RGBAFloat,false,true);
+            var b=mesh.bounds;float radius=b.extents.magnitude;Need(Finite(radius)&&radius>0&&radius<100000&&Finite(b.center.x)&&Finite(b.center.y)&&Finite(b.center.z));
+            cam.orthographicSize=radius*1.2f;cam.aspect=1;cam.nearClipPlane=Math.Max(.001f,radius*.05f);cam.farClipPlane=radius*8+cam.nearClipPlane;
+            var dirs=new[]{Vector3.forward,Vector3.back,Vector3.right,Vector3.left,Vector3.up,Vector3.down};
+            for(int i=0;i<dirs.Length;i++){
+                var d=dirs[i];cam.transform.position=b.center+d*radius*3;cam.transform.rotation=Quaternion.LookRotation(-d,Math.Abs(d.y)>.9f?Vector3.forward:Vector3.up);
+                var q=new View{view=i};row.views.Add(q);
+                var f=new Color[4][];
+                for(int j=0;j<4;j++){f[j]=Frame(cam,mesh,item.selectedSubmesh,j==0?null:j==1?control:mat,read);Need(f[j].Length==Side*Side);q.frames++;}
+                for(int j=0;j<Side*Side;j++){
+                    bool finite=true;for(int a=0;a<4;a++)for(int c=0;c<4;c++)if(!Finite(f[a][j][c])){q.nonfiniteChannels++;finite=false;}
+                    if(!finite)continue;
+                    bool geo=Diff(f[1][j],f[0][j]),src=Diff(f[2][j],f[0][j]);var col=f[2][j];
+                    if(geo)q.geometryPixels++;if(src)q.sourcePixels++;if(geo&&src)q.sourceCoveredPixels++;
+                    if(RGB(col,f[0][j])){q.rgbChangedPixels++;if(Math.Max(col.r,Math.Max(col.g,col.b))-Math.Min(col.r,Math.Min(col.g,col.b))>Tol)q.chromaticPixels++;}
+                    if(src&&Eq(col.r,1)&&Eq(col.g,0)&&Eq(col.b,1))q.magentaPixels++;
+                    if(Diff(col,f[3][j]))q.repeatDifferences++;
+                }
+            }
+        }finally{
+            if(cam!=null){cam.targetTexture=null;UnityEngine.Object.DestroyImmediate(cam.gameObject);}
+            if(read!=null)UnityEngine.Object.DestroyImmediate(read);
+            if(rt!=null){rt.Release();UnityEngine.Object.DestroyImmediate(rt);}
+        }
+    }
+    public static void Run(string runId){
+        var r=new Receipt{runId=runId};var oldRt=RenderTexture.active;var oldSun=RenderSettings.sun;
+        int oldPixels=QualitySettings.pixelLightCount;var oldShadows=QualitySettings.shadows;var oldSerialization=EditorSettings.serializationMode;
+        bool[] oldKeywords=Public.Select(k=>Shader.IsKeywordEnabled(k)).ToArray();
+        Material control=null;Light sun=null;
+        try{
+            Need(Regex.IsMatch(runId,@"^[0-9]+-[0-9]+-[0-9a-f]{40}$")&&File.ReadAllText(Path.Combine(Priv,"../editor-output-private")).Trim()==runId&&Application.unityVersion=="2021.3.45f2");
+            r.guardVerified=true;r.vulkan=SystemInfo.graphicsDeviceType==GraphicsDeviceType.Vulkan;Need(r.vulkan&&(int)QualitySettings.activeColorSpace==1);
+            var pp=Path.Combine(Priv,"draw-geometry-plan.json");r.planSha=HashFile(pp);var p=JsonUtility.FromJson<Plan>(File.ReadAllText(pp));
+            Need(p.schema==1&&p.meshes!=null&&p.meshes.Length==3&&p.pairedMasks!=null&&p.pairedMasks.Length==8&&p.mask==3&&p.routeOrdinal>=0&&p.routeOrdinal<8&&p.pairedMasks[p.routeOrdinal]==3);
+            r.mask=p.mask;r.routeOrdinal=p.routeOrdinal;
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/GTNativeShaders/shader-"+p.shaderIndex.ToString("D3")+".shader");
+            Need(Identity(shader,p.shaderGuid,p.shaderFileId)&&shader.isSupported&&!ShaderUtil.ShaderHasError(shader));
+            var witness=AssetDatabase.LoadAssetAtPath<Shader>("Assets/OriginalDrawWitness.shader");Need(witness!=null&&witness.isSupported&&!ShaderUtil.ShaderHasError(witness));control=new Material(witness);
+            Need(!AssetDatabase.IsValidFolder("Assets/GTNativeDrawMeshes")&&!string.IsNullOrEmpty(AssetDatabase.CreateFolder("Assets","GTNativeDrawMeshes")));
+            Directory.CreateDirectory(Path.Combine(Priv,"post-text"));EditorSettings.serializationMode=SerializationMode.ForceText;
+            QualitySettings.pixelLightCount=1;QualitySettings.shadows=ShadowQuality.Disable;
+            sun=new GameObject("Authored diagnostic directional").AddComponent<Light>();sun.type=LightType.Directional;sun.renderMode=LightRenderMode.ForcePixel;sun.shadows=LightShadows.None;sun.transform.rotation=Quaternion.Euler(35,25,0);RenderSettings.sun=sun;
+            r.phase="native_mesh_draw";Save(r);
+            foreach(var m in p.meshes){
+                var q=new Row{index=m.index};r.rows.Add(q);Material clone=null;
+                try{
+                    Need(m.index==r.rows.Count-1&&m.vertexBytes>0&&m.indexBytes>0&&m.vertexBytes<=4*1024*1024&&m.indexBytes<=4*1024*1024&&m.selectedSubmesh>=0&&m.selectedSubmesh<m.submeshCount);
+                    string name="mesh-"+m.index.ToString("D2")+".asset",src=Path.Combine(Priv,name),dst="Assets/GTNativeDrawMeshes/"+name;
+                    Need(HashFile(src)==m.assetSha&&HashFile(src+".meta")==m.metaSha&&string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(m.meshGuid)));
+                    File.Copy(src,Full(dst),false);File.Copy(src+".meta",Full(dst)+".meta",false);AssetDatabase.ImportAsset(dst,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+                    var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(dst);Need(Identity(mesh,m.meshGuid,m.meshFileId));
+                    AssetDatabase.ForceReserializeAssets(new[]{dst},ForceReserializeAssetsOptions.ReserializeAssets);AssetDatabase.ImportAsset(dst,ImportAssetOptions.ForceSynchronousImport|ImportAssetOptions.ForceUpdate);
+                    mesh=AssetDatabase.LoadAssetAtPath<Mesh>(dst);q.meshIdentity=Identity(mesh,m.meshGuid,m.meshFileId);q.meshMeta=HashFile(Full(dst)+".meta")==m.metaSha;
+                    string post=Path.Combine(Priv,"post-text",name);File.Copy(Full(dst),post,false);File.Copy(Full(dst)+".meta",post+".meta",false);q.meshText=File.ReadAllText(post).StartsWith("%YAML");
+                    Need(q.meshIdentity&&q.meshMeta&&q.meshText);Live(mesh,m,q);
+                    // A live layout or buffer mismatch remains a rejected admission,
+                    // but the actual bounded draw is separately observed if viable.
+                    Need(mesh.subMeshCount==m.submeshCount&&mesh.GetTopology(m.selectedSubmesh)==MeshTopology.Triangles&&mesh.GetIndexCount(m.selectedSubmesh)>0);
+                    string mp="Assets/GTNativeMaterials/material-"+m.materialIndex.ToString("D3")+".mat";
+                    var native=AssetDatabase.LoadAssetAtPath<Material>(mp);q.materialIdentity=Identity(native,m.materialGuid,m.materialFileId)&&native.shader==shader;
+                    Need(q.materialIdentity);string materialBefore=HashFile(Full(mp)),metaBefore=HashFile(Full(mp)+".meta"),meshBefore=HashFile(Full(dst));
+                    clone=new Material(native);q.materialPropertiesExact=SameProperties(native,clone);Need(q.materialPropertiesExact);
+                    string selector=p.routeOrdinal==0?"":"GT_ARRAY_DIAG_P0_V"+p.routeOrdinal;
+                    for(int j=1;j<8;j++)clone.DisableKeyword("GT_ARRAY_DIAG_P0_V"+j);
+                    if(selector!="")clone.EnableKeyword(selector);
+                    q.selectorExact=Enumerable.Range(1,7).All(j=>clone.IsKeywordEnabled("GT_ARRAY_DIAG_P0_V"+j)==(j==p.routeOrdinal));
+                    q.shaderSupported=shader.isSupported&&clone.passCount==4;Need(q.selectorExact&&q.shaderSupported);
+                    Draw(mesh,m,clone,control,q);q.shaderNoErrors=!ShaderUtil.ShaderHasError(shader);
+                    q.assetUnchanged=HashFile(Full(mp))==materialBefore&&HashFile(Full(mp)+".meta")==metaBefore&&HashFile(Full(dst))==meshBefore&&HashFile(src)==m.assetSha&&HashFile(src+".meta")==m.metaSha&&HashFile(pp)==r.planSha;
+                }catch(Exception){q.exception=true;}finally{if(clone!=null)UnityEngine.Object.DestroyImmediate(clone);Save(r);}
+            }
+            r.phase="complete";
+        }catch(Exception){r.phase="blocked";}finally{
+            if(control!=null)UnityEngine.Object.DestroyImmediate(control);
+            if(sun!=null)UnityEngine.Object.DestroyImmediate(sun.gameObject);
+            RenderSettings.sun=oldSun;RenderTexture.active=oldRt;QualitySettings.pixelLightCount=oldPixels;QualitySettings.shadows=oldShadows;EditorSettings.serializationMode=oldSerialization;
+            r.settingsRestored=RenderSettings.sun==oldSun&&RenderTexture.active==oldRt&&QualitySettings.pixelLightCount==oldPixels&&QualitySettings.shadows==oldShadows&&EditorSettings.serializationMode==oldSerialization;
+            r.publicKeywordsUnchanged=Public.Select(k=>Shader.IsKeywordEnabled(k)).SequenceEqual(oldKeywords);Save(r);
+        }
+    }
+}
