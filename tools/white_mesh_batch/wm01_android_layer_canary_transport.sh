@@ -165,7 +165,62 @@ s=Path(sys.argv[1]).read_text(errors="replace")
 signals=sorted({int(x) for x in re.findall(r"(?i)fatal signal\s+([0-9]{1,2})\b",s) if 1<=int(x)<=64})
 print("WM01_LAYER_TEARDOWN "+json.dumps(dict(mode=sys.argv[2],process_exit_observed=True,fatal_signal_count=len(re.findall(r"(?i)fatal signal",s)),signal_numbers=signals,java_fatal_count=len(re.findall(r"(?i)fatal exception",s))),sort_keys=True))
 PY
-  if grep -Eiq 'Fatal signal|FATAL EXCEPTION' "$priv/$mode-exit.log";then
+  # debuggerd writes native backtraces under a different PID, so --pid alone
+  # cannot identify the faulting library. Keep the crash buffer private.
+  phase="crash_census_$mode"
+  if timeout 15 adb logcat -b crash -d -v threadtime -t 2000 >"$priv/$mode-crash.log" 2>"$priv/$mode-crash-transport.log";then
+    python3 - "$priv/$mode-crash.log" "$pid" "$pkg" "$mode" "$priv/$mode-crash-matched" <<'PY'
+import json,re,sys
+from pathlib import Path
+def census(s,pid,pkg):
+    # Match debuggerd's exact process header, not its own logcat PID.
+    header=re.compile(r"\bpid:\s*(\d+),\s*tid:\s*\d+,\s*name:\s*(.*?)\s*>>>\s*([^<]+?)\s*<<<")
+    headers=list(header.finditer(s))
+    records=[]
+    names={
+        "libunity.so":"unity","libil2cpp.so":"il2cpp","libvulkan.so":"vulkan_loader",
+        "libvulkan_lvp.so":"lavapipe","vulkan.lvp.so":"lavapipe",
+        "libVkLayer_GT_fire34_draw.so":"observer","libc.so":"libc","libart.so":"art",
+        "libandroid_runtime.so":"android_runtime","libc++_shared.so":"cxx",
+        "libEGL.so":"egl","libGLESv2.so":"gles","libLLVM.so":"llvm",
+        "libnativewindow.so":"native_window","libgui.so":"android_gui",
+    }
+    for i,h in enumerate(headers):
+        if h.group(1)!=pid or h.group(3).strip()!=pkg:continue
+        block=s[h.end():headers[i+1].start() if i+1<len(headers) else len(s)]
+        # Do not retain text, addresses, symbols, paths or arbitrary names.
+        signal=re.search(r"\bsignal\s+(\d{1,2})\s*\(",block)
+        frames=[]
+        for m in re.finditer(r"(?m)#(\d{2})\s+pc\s+[0-9a-fA-F]+\s+(\S+)",block):
+            idx=int(m.group(1))
+            if idx>=16:continue
+            basename=m.group(2).rsplit("/",1)[-1]
+            label=names.get(basename,"other")
+            if label=="other" and re.fullmatch(r"libLLVM[-.][0-9.]+\.so",basename):label="llvm"
+            frames.append((idx,label))
+        frames=sorted(set(frames))[:16]
+        thread=h.group(2).strip()
+        thread_class=("unity_main" if thread=="UnityMain" else
+                      "unity_gfx" if thread.startswith("UnityGfx") else
+                      "main" if thread=="main" else "other")
+        records.append(dict(signal=int(signal.group(1)) if signal and 1<=int(signal.group(1))<=64 else None,
+                            thread_class=thread_class,frames=[dict(index=j,module=k) for j,k in frames]))
+    return records[:4],len(records)
+# Authored parser control: unrelated debuggerd PID and arbitrary path are not admitted.
+fixture="pid: 42, tid: 44, name: UnityMain  >>> example.app <<<\nsignal 11 (SIGSEGV)\n#00 pc abcd /private/libunity.so\n#01 pc ef /private/unknown.so\npid: 43, tid: 45, name: main >>> example.app <<<\n#00 pc ff /private/libc.so\n"
+q,n=census(fixture,"42","example.app")
+assert n==1 and q==[dict(signal=11,thread_class="unity_main",frames=[dict(index=0,module="unity"),dict(index=1,module="other")])]
+assert census(fixture,"42","wrong.app")==([],0)
+p=Path(sys.argv[1])
+assert p.stat().st_size<=4*1024*1024
+rows,n=census(p.read_text(errors="replace"),sys.argv[2],sys.argv[3])
+if n:Path(sys.argv[5]).touch()
+print("WM01_LAYER_NATIVE_CRASH_CENSUS "+json.dumps(dict(mode=sys.argv[4],matched_process_records=n,records=rows),sort_keys=True))
+PY
+  else
+    echo "WM01_LAYER_NATIVE_CRASH_CENSUS_UNAVAILABLE mode=$mode"
+  fi
+  if grep -Eiq 'Fatal signal|FATAL EXCEPTION' "$priv/$mode-exit.log" || [[ -f "$priv/$mode-crash-matched" ]];then
     echo "WM01_LAYER_GUEST_FATAL mode=$mode"
     teardown_failure=1
   else
