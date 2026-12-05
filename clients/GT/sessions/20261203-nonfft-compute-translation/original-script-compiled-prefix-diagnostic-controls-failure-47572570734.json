@@ -1,0 +1,22 @@
+{
+  "status": "BLOCKED_COMPILED_PREFIX_DIAGNOSTIC_CONTROLS_NULLABILITY_BUILD",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47572570734,
+  "job": 145838517629,
+  "head": "c5d6fb4e5793f7f2638af89b54aeea8cb3bd951d",
+  "conclusion": "failure",
+  "failure_stage": "C# compile before selftests",
+  "error": "CS8604",
+  "old_code_blob": "462299555077e9bf63b39df31866dc0413c3ae63",
+  "new_controls_passed": 0,
+  "actual_observed": true,
+  "scope": "Compiler nullability flow does not infer custom Need guard. Fix only: bind BaseType to a checked non-null local for exact type comparison; no relaxed acceptance or new evidence.",
+  "retry_prepared": true,
+  "original_compiled_prefix_parity_verified": false,
+  "original_runtime_binding_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/original-script-compiled-prefix-diagnostic-controls-failure-47572570734.json"
+}

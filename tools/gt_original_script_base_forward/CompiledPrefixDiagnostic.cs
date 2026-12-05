@@ -14,9 +14,10 @@ internal static partial class Program
     {
         Need(m.IsConstructor&&m.HasBody&&m.HasThis&&m.DeclaringType.BaseType!=null&&
             m.Body.Instructions.Count<=200000&&m.Parameters.Count<=128);
+        var baseType=m.DeclaringType.BaseType??throw new InvalidOperationException();
         var body=m.Body.Instructions;
         var calls=body.Where(i=>i.OpCode.Code==Code.Call&&i.Operand is MethodReference c&&c.Name==".ctor").ToArray();
-        var hits=calls.Where(i=>ExactType(((MethodReference)i.Operand).DeclaringType,m.DeclaringType.BaseType)).ToArray();
+        var hits=calls.Where(i=>ExactType(((MethodReference)i.Operand).DeclaringType,baseType)).ToArray();
         bool eh=m.Body.ExceptionHandlers.Count!=0;
         if(hits.Length!=1)return new(calls.Length,hits.Length,0,new int[9],0,false,false,false,false,eh,DirectPrefix(m)!=null);
         var hit=hits[0];var c=(MethodReference)hit.Operand;
