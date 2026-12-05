@@ -1,4 +1,4 @@
-name: WHITE MESH original multi geometry flag and unreadability discriminator
+name: WHITE MESH isolate original Normal flag readability serialization A B A
 on:
   push:
     branches: [experiment/white-mesh-batch]
@@ -143,7 +143,7 @@ jobs:
           PY
           printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-multi-layout-project/Packages/manifest.json
           printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-multi-layout-project/ProjectSettings/ProjectVersion.txt
-      - name: Build mesh-only Android Vulkan bundle
+      - name: Build isolated joint and repeated isolated Android Vulkan bundles
         id: unity
         continue-on-error: true
         uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
@@ -164,7 +164,7 @@ jobs:
           dockerMemoryLimit: 8g
           dockerCpuLimit: 2
           customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
-      - name: Verify four serialized flag and readability variants
+      - name: Verify exact field drift and isolated repeat without relaxing joint gate
         if: always() && steps.stage.outcome == 'success' && (steps.unity.outcome == 'success' || steps.unity.outcome == 'failure')
         run: |
           set -euo pipefail
