@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_SOURCE_FREE_FORWARD_CAMERA_KEYWORD_CANARY",
+  "prior_actual_runs": [
+    47512191867,
+    47506514665
+  ],
+  "active_original_compiler_run": 47513180770,
+  "scope": "No original source/assets. One unsaved isolated camera scene and marker shader, actual ForwardBase engine keyword mask encoded independently in vertex and fragment output, not a manual compiler request.",
+  "planned_cases": 13,
+  "planned_controls": 3,
+  "sample_windows_per_case": 4,
+  "samples_per_window": 64,
+  "method": "Clear-only negative control and two independent mismatched VS/FS explicit reference colors; automatic camera draws baseline A/B/A with forced vertex lights, shadow request, probe blend request (actual baked probe count separate), and dual ordinary renderers with instancing requested. Record actual mask and coverage, never equate settings with selected keyword; do not enable public keywords manually. Restore settings and report global state; classify observed bit changes and baseline returns. Software Vulkan Unity editor only, no game/device/Android player rendering or original route equivalence.",
+  "actual_observed": false,
+  "unity": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
