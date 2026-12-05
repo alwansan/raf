@@ -1,0 +1,8 @@
+{
+  "status": "PREPARED_FLAGGED_SAME_EXPORT_NATIVE_TEXTURE_JOIN",
+  "prior_run": 47470763178,
+  "scope": "New separate workflow; authenticate same-export 49 traced PNG identities and raw source chain (128102208 bytes,566 mip/layer extents) and source sampler configs; use proven native Texture2D/Texture2DArray creation, actual editor-generated NativeFormatImporter meta and local ID; replace only generated meta GUID with exact traced GUID inside disposable project, verify readback of all mips and samplers. Copy exact 16 genuine .mat/.meta unchanged, test 64 nonnull/32 null texture links and 96 UV transforms and shader identity using Unity actual asset references. No pointer-type guessing or mutation of original material documents; failure classified, no production assets. Prior isolated shader compile retained, not replayed in Unity; same-instance source export needed for current identities.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

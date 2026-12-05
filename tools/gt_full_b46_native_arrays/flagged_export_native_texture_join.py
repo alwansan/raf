@@ -1,0 +1,143 @@
+"""Stage the same-export exact native texture/material identity join.
+The generated source assets, source IDs, GUIDs and raw mip bytes stay private.
+The already proved PNG semantics is not a native raw-payload readback.
+"""
+import argparse,contextlib,hashlib,json,unittest
+from pathlib import Path
+from collections import Counter,defaultdict
+from tools.gt_full_b46_native_arrays import flagged_same_export_graph_gate as gate
+from tools.gt_full_b46_native_arrays import flagged_export_texture_closure as textures
+from tools.gt_full_b46_native_arrays import original_array_expanded_inputs as expanded
+from tools.gt_full_b46_native_arrays import original_array_single_pass_stage as draw
+from tools.gt_full_b46_native_arrays.flagged_remaining_draw_stage import verified_remaining_ranges
+from tools.gt_top_resource_closure import probe
+from tools.gt_shader_fanout import audit as native
+from scripts import gt_zip2_payloads as zip2
+from scripts.gt_verify_original_mesh_export import source_byte_array
+from scripts.gt_particle108_local_texture_document import strict_mapping
+from scripts.b05_verify_material_texenv_bindings import normalize_texenvs
+
+def need(ok,code):gate.need(ok,code)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+def slot_record(name,pointer,uv,targets):
+    fid,guid,kind=pointer
+    need(type(name) is str and bool(name) and uv is not None and len(uv)==4,"join_slot")
+    if fid==0:
+        need(guid==gate.ZERO and kind==0,"join_null_slot")
+        i=-1
+    else:
+        need(kind in (2,3) and (guid,fid) in targets,"join_target_slot")
+        i=targets[(guid,fid)]
+    return dict(name=name,textureIndex=i,uv=list(uv))
+
+def stage(a,out):
+    import UnityPy
+    p=a.private.resolve();root=p/"export-input";project=p/"export-project"/"ExportedProject"
+    packet=p/"unity-shader-admission";folder=packet/"native-join"
+    prior=json.loads(a.receipt.read_text())
+    need(prior["phase"]=="complete" and prior["private_unity_admission_packet_prepared"] is True and prior["private_shader_candidate_graph_and_material_exact"] is True and prior["source_unchanged"] is True,"join_prior")
+    known=zip2.manifest(a.zip2);plan=json.loads((p/"actual-export-plan.json").read_text())
+    rels=set(plan["owners"])|set(plan["providers"])
+    need(all(zip2.fingerprint(root/r)==(known[r][1],known[r][2]) for r in rels),"join_source_hash")
+    w1=json.loads((p/"w1-private.json").read_text());b02=json.loads((p/"texture-private.json").read_text())
+    need(w1["export_instance"]==b02["export_instance"],"join_trace_instance")
+    keys={tuple(x) for x in plan["texture_targets"]};mats={tuple(x["material"]) for x in plan["rows"]}
+    need(len(keys)==49 and len(mats)==16,"join_scope")
+    groups=defaultdict(set);rows={};ranges=defaultdict(list)
+    for owner,pid in keys:groups[owner].add(pid)
+    for owner,pids in sorted(groups.items()):
+        env=UnityPy.load(str(root/"Raft_Data"/owner))
+        for pid in sorted(pids):
+            o=env.file.objects.get(pid);need(o is not None and o.type.name in ("Texture2D","Texture2DArray"),"join_source_class")
+            k=(owner,pid);t=o.read_typetree(check_read=False);kind=o.type.name
+            rec=expanded.texture_record(t,kind,known)
+            if kind=="Texture2DArray":
+                _,inline=expanded.arrays.source_record(t,known);cls=187
+            else:inline=source_byte_array(t["image data"]);cls=28
+            if rec["provider"]:
+                rel=rec["provider"];need(rel in plan["providers"],"join_provider")
+                ranges[rel].append((k,rec["offset"],rec["bytes"]))
+            rows[k]=(cls,rec,inline,draw.texture_config(t,rec,0),t["m_Name"])
+        del env
+    need(len(rows)==49 and sum(x[0]==28 for x in rows.values())==48,"join_source_scope")
+    captures={}
+    for rel,rs in ranges.items():
+        rec=known[rel];captures.update(verified_remaining_ranges(root/rel,(rec[1],rec[2]),rs))
+    traced,kinds=textures.trace_types(b02,{(v[0],*k) for k,v in rows.items()})
+    mt,bad,_=gate.trace_index(w1,{21},{(21,*k) for k in mats})
+    need(not bad and len(mt)==16 and len(set(mt.values())|set(traced.values()))==65,"join_identity")
+    paths=probe.file_index(project,{x[0] for x in mt.values()}|{x[0] for x in traced.values()})
+    folder.mkdir(mode=0o700)
+    cfg=[];ids={};counts=Counter()
+    for i,(key,(cls,rec,inline,q,name)) in enumerate(sorted(rows.items())):
+        raw=bytes(captures.pop(key)) if key in captures else inline
+        need(len(raw)==rec["bytes"],"join_payload_extent")
+        guid,fid=traced[(cls,*key)];kind=kinds[(cls,*key)]
+        need(fid==cls*100000 and kind in (2,3) and paths[guid][0].suffix.lower()==".png","join_texture_identity")
+        need(type(name) is str and len(name)<=1024,"join_texture_name")
+        q.update(index=i,guid=guid,fileId=fid,rawSha=sha(raw),name=name)
+        (folder/("texture-%02d.raw"%i)).write_bytes(raw);cfg.append(q);ids[(guid,fid)]=i
+        counts["source_bytes"]+=len(raw);counts["source_mip_extents"]+=q["mips"]*q["depth"]
+    need(not captures and counts=={"source_bytes":128102208,"source_mip_extents":566},"join_payload_scope")
+    materials=[];linked=set()
+    for i,k in enumerate(sorted(mats)):
+        guid,fid=mt[(21,*k)];path,_=paths[guid]
+        need(path.suffix.lower()==".mat" and fid==2100000,"join_material_identity")
+        tree=strict_mapping(probe.document(path,fid,21))
+        need(set(tree)=={"Material"},"join_material_root")
+        raw=native.snapshot(path,16*1024*1024);meta=native.snapshot(path.with_name(path.name+".meta"),4*1024*1024)
+        slots=[]
+        for name,(ptr,uv) in sorted(normalize_texenvs(tree["Material"]["m_SavedProperties"]["m_TexEnvs"],exported=True).items()):
+            s=slot_record(name,ptr,uv,ids);slots.append(s)
+            if s["textureIndex"]>=0:linked.add(s["textureIndex"]);counts["nonnull_slots"]+=1
+            else:counts["null_slots"]+=1
+        (folder/("material-%02d.mat"%i)).write_bytes(raw)
+        (folder/("material-%02d.mat.meta"%i)).write_bytes(meta)
+        materials.append(dict(index=i,guid=guid,fileId=fid,sha256=sha(raw),metaSha256=sha(meta),slots=slots))
+    need(len(linked)==49 and counts["nonnull_slots"]==64 and counts["null_slots"]==32,"join_material_slot_scope")
+    shader=json.loads((packet/"compile-plan.json").read_text())["shaders"][0]
+    need(shader["fileId"]==4800000 and sha((packet/"00.shader").read_bytes())==shader["sha256"] and sha((packet/"00.shader.meta").read_bytes())==shader["metaSha256"],"join_shader_identity")
+    (folder/"texture-join-plan.json").write_text(json.dumps(dict(schema=1,shader=shader,textures=cfg,materials=materials)),encoding="utf-8")
+    need(all(zip2.fingerprint(root/r)==(known[r][1],known[r][2]) for r in rels),"join_source_hash")
+    out.update(status="STAGED_FLAGGED_SAME_EXPORT_NATIVE_TEXTURE_JOIN",phase="complete",source_unchanged=True,texture_count=49,material_count=16,**counts)
+
+def audit(a,out):
+    staged=json.loads(a.receipt.read_text());need(staged["phase"]=="complete" and staged["source_unchanged"] is True and staged["texture_count"]==49 and staged["material_count"]==16,"join_stage")
+    folder=a.private/"native-join"
+    plan=json.loads((folder/"texture-join-plan.json").read_text())
+    r=json.loads((a.private/"native-texture-join-result.json").read_text())
+    need(r["runId"]==a.run_id and r["unityVersion"]=="2021.3.45f2" and r["guardVerified"] is True and r["vulkan"] is True,"join_editor_guard")
+    # All published fields are authored fixed counters, flags and phase enums.
+    for k in ("textureAssets","textureReadbacks","textureBytes","mipExtents","samplerReadbacks","textureIdentityReadbacks","materialAssets","materialIdentityReadbacks","materialShaderMatches","materialNonnullMatches","materialNullMatches","materialUvMatches","materialSerializedUnchanged","materialMetaUnchanged"):
+        need(type(r[k]) is int and r[k]>=0,"join_editor_counts");out[k]=r[k]
+    need(r["phase"] in ("guard","shader","create_native","rejoin_identity","readback","material_import","material_links","complete"),"join_editor_phase")
+    out["editor_phase"]=r["phase"]
+    out["shader_identity_verified"]=r["shaderIdentity"] is True
+    out["source_packet_unchanged"]=r["sourcePacketUnchanged"] is True
+    need(sha((folder/"texture-join-plan.json").read_bytes())==r["planSha"] and all(sha((folder/("texture-%02d.raw"%q["index"])).read_bytes())==q["rawSha"] for q in plan["textures"]),"join_source_packet")
+    full=(r["phase"]=="complete" and r["textureAssets"]==r["textureReadbacks"]==r["textureIdentityReadbacks"]==r["samplerReadbacks"]==49 and r["textureBytes"]==128102208 and r["mipExtents"]==566 and r["sourcePacketUnchanged"] is True)
+    edges=(r["materialAssets"]==r["materialIdentityReadbacks"]==r["materialShaderMatches"]==r["materialSerializedUnchanged"]==r["materialMetaUnchanged"]==16 and r["materialNonnullMatches"]==64 and r["materialNullMatches"]==32 and r["materialUvMatches"]==96)
+    out.update(status="OBSERVED_FLAGGED_SAME_EXPORT_NATIVE_TEXTURE_JOIN",phase="complete",native_raw_mip_chain_and_sampler_exact=full,actual_material_texture_links_exact=full and edges,isolated_unity_project=True,original_engine_route_verified=False,production=False,device=False,XAPK=False)
+
+class Controls(unittest.TestCase):
+    def test_exact_slots(self):
+        g="1"*32;self.assertEqual(slot_record("a",(2800000,g,3),(1,1,0,0),{(g,2800000):4})["textureIndex"],4)
+        self.assertEqual(slot_record("a",(0,gate.ZERO,0),(1,1,0,0),{})["textureIndex"],-1)
+        with self.assertRaises(ValueError):slot_record("a",(2800000,g,3),(1,1,0,0),{})
+        with self.assertRaises(ValueError):slot_record("a",(0,g,3),(1,1,0,0),{})
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","audit"))
+    for k in ("private","receipt","out"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--zip2",type=Path);p.add_argument("--run-id")
+    a=p.parse_args();out=dict(status="INCONCLUSIVE_FLAGGED_NATIVE_TEXTURE_JOIN",phase="start",production=False,device=False,XAPK=False,original_payload_exported=False,original_identifiers_exported=False)
+    try:
+        with (a.private/("native-join-"+a.mode+".log")).open("x") as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+            {"stage":stage,"audit":audit}[a.mode](a,out)
+    except Exception as ex:
+        out["rejection"]="private_contract_unproven"
+        if type(ex) is ValueError and len(ex.args)==1 and isinstance(ex.args[0],str) and ex.args[0] in {"join_prior","join_source_hash","join_trace_instance","join_scope","join_source_class","join_provider","join_source_scope","join_identity","join_payload_extent","join_texture_identity","join_texture_name","join_payload_scope","join_material_identity","join_material_root","join_material_slot_scope","join_shader_identity","join_stage","join_editor_guard","join_editor_counts","join_editor_phase","join_source_packet","join_slot","join_null_slot","join_target_slot"}:out["rejection"]=ex.args[0]
+    a.out.write_text(json.dumps(out,sort_keys=True,indent=2)+"\n")
+    print("GT_FLAGGED_NATIVE_TEXTURE_JOIN "+json.dumps(out,sort_keys=True))
+    return 0 if out["phase"]=="complete" else 2
+if __name__=="__main__":raise SystemExit(main())
