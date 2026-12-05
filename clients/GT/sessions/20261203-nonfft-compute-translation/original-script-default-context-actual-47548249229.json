@@ -1,0 +1,135 @@
+{
+  "run": 47548249229,
+  "job": 145761723677,
+  "head": "3e6d82f430fc7041740d9b0a45d39edd22c6bbaa",
+  "artifact_id": 15945086190,
+  "artifact_sha256": "2becb5d9a774c8b86e656161a256e3d4b9d7d90fa612c61696f99358a76ed929",
+  "observed_status": "completed",
+  "conclusion": "success",
+  "python_controls_passed": 10,
+  "csharp_controls_passed": 13,
+  "actual": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "device": false,
+    "observed": {
+      "base_candidates": 0,
+      "base_kinds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "default_adjacent_producers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "default_candidate_kinds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "default_candidates": 0,
+      "default_name_matches": 0,
+      "default_shapes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "exact_instruction_mapping_verified": false,
+      "exact_or_arity_name_matches": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "generic_slot_candidates": 0,
+      "generic_slot_container_kinds": [
+        0,
+        0
+      ],
+      "generic_slot_kinds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initobj_candidates": 0,
+      "initobj_kinds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "member_kinds": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "method_matches": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "missing_sites": 0,
+      "parse_errors": 0,
+      "roles": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "semantic_binding_verified": false,
+      "sites": 2,
+      "type_matches": [
+        0,
+        2,
+        0
+      ],
+      "type_token_candidates": 0,
+      "type_token_kinds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_methods_with_body": 2
+    },
+    "owner_unmatched_sites": 0,
+    "prior_site_aggregate_reproduced": true,
+    "production": false,
+    "queries": 1,
+    "status": "PASS_AUTHENTICATED_CS0246_DEFAULT_CONTEXT"
+  },
+  "editor_identity": {
+    "status": "BLOCKED_ORIGINAL_SCRIPT_EDITOR_IDENTITY",
+    "compilation_failed_observed": true,
+    "cs0246_distinct_location_rows": 2,
+    "cs0246_distinct_simple_names": 1,
+    "cs0246_metadata_readable_providers": 151,
+    "original_destination_script_identity_verified": false,
+    "original_destination_declared_compute_fields_verified": false
+  },
+  "scope": "Two authenticated default sites, both other shape category; zero candidate, zero initobj, no exact instruction mapping or semantic binding. CS0246 remains; diagnostic success is not editor identity success. No guess or repeat."
+}
