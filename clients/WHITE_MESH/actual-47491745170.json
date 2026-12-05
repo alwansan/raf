@@ -1,0 +1,38 @@
+{
+  "run_id": 47491745170,
+  "job_id": 145585852684,
+  "head_sha": "8b170f1b0a8080cf939f32e52c20ab457db4eda9",
+  "conclusion": "failure",
+  "source": "GitHub Actions job steps and log checkpoints",
+  "authored_controls_passed": 3,
+  "source_free_vulkan_x86_64_apk_built": true,
+  "android_layer_built": true,
+  "transport": {
+    "phase": "pull_baseline",
+    "exit_code": 1,
+    "error_type": "tarfile.ReadError",
+    "error": "truncated header",
+    "baseline_archive_verified": false,
+    "baseline_receipt_contract_verified": false,
+    "observed_arm_reached": false,
+    "layer_configuration_reached": false,
+    "teardown_observed": false
+  },
+  "verifier": {
+    "status": "INCONCLUSIVE",
+    "failure_type": "ReadError",
+    "failure_reason": "private_failure"
+  },
+  "artifact": {
+    "id": 15921246502,
+    "sha256": "54b54c44325985ed700dc9af05a3c8a880274c85e5dd859151d84c5d991f6cd4",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "original_assets_loaded": false,
+  "original_engine_routes_verified": false,
+  "game_runtime": false,
+  "XAPK": false,
+  "correction_commit": "600ba5a1580c784031a3573cc500dad504dbcd3d",
+  "decision": "Use bounded non-PTY shell pulls with remote status and up to three attempts; require archive block alignment, final zero blocks, strict parser and exact receipt bytes before ACK. Root cause of short stream remains unproven."
+}
