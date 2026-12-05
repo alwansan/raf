@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_EXPANDED_NATIVE_MATERIAL_TYPE_ONLY_REPAIR",
+  "prior_runs": [
+    47496972298,
+    47474495643,
+    47476326404
+  ],
+  "scope": "Use previously proven fresh material import repair method (64/64 type3->type2 edges in distinct 16-material cohort). Actual 507 native texture identities and source usage, all 201 materials/1428 slots, exact original TexEnv and shader PPtr rejoin. Observe Unity canonical type independently for each target via authored Material canary, validate all GUID/fileIDs, change only exact type tag digits of original export bytes, fresh material import without baseline GUID cache. Preserve source packet and independent Python byte-only-change verification; compare actual serialized material pointers/UV/shader/meta and saved numeric/keyword values. Builtin material count 2 excluded. No original shader equivalence or production proof. Shader identity is counted independently from material texture closure (builtin runtime resolution may differ); independently compare post-reserialization saved TexEnv references, numeric and keyword values.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
