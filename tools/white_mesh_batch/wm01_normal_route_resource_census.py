@@ -166,6 +166,107 @@ def static_sample_sites(raw, target_image):
         executed_samples_verified=False,channel_consumption_verified=False,runtime_binding_verified=False)
 
 
+
+def exact_fragment_binding(table,module,expected,calibration,raw,check_table):
+    """Private per-key/serialized-table admission using same-mode calibration.
+
+    The callback is the existing independent shared-sampler graph verifier
+    in production. Never use an authored callback to admit original assets.
+    """
+    q=check_table(table,module,expected,calibration)
+    need(q["extended_metadata_map_exact"] is q["original_named_edges_exact"] is True)
+    need(q["unsupported_image_rows"]==q["unsupported_sampler_rows"]==0)
+    target=[]
+    for index,row in table.items():
+        need(type(index) is int and 0x08000000<=index<=0x080000ff)
+        need(isinstance(row,(tuple,list)) and len(row)==2 and type(row[0]) is str)
+        if row[0]==TARGET:target.append((0,index-0x08000000))
+    need(len(target)<=1)
+    original=stage_summary(expected)
+    need(original["state"]!="unknown" and bool(target)==(original["state"]!="not_named"))
+    if not target:return dict(binding="not_named",complete=True,target_static_sites=None,target_site_kinds=None)
+    reflected=[r for r in module["descriptors"] if r["kind"]=="separate_images" and (r["set"],r["binding"])==target[0]]
+    need(len(reflected)==1 and reflected[0]["array"]==[] and reflected[0]["type"]=="texture2D")
+    q=static_sample_sites(raw,target[0])
+    return dict(binding="exact_named_texture2D",complete=q["complete"],target_static_sites=q["target_static_sites"],target_site_kinds=q["target_site_kinds"])
+
+def fragment_consensus(rows):
+    need(type(rows) is list and 1<=len(rows)<=4096)
+    states=collections.Counter(r["binding"] for r in rows)
+    need(set(states)<={"exact_named_texture2D","not_named"})
+    complete=all(r["complete"] is True for r in rows)
+    equal=all(r==rows[0] for r in rows)
+    out=dict(metadata_rows=len(rows),all_named_graphs_exact=True,
+        state="ambiguous_or_unknown",complete=False,target_static_sites=None,target_site_kinds=None)
+    if complete and equal:
+        out.update(state=rows[0]["binding"],complete=True,
+            target_static_sites=rows[0]["target_static_sites"],target_site_kinds=rows[0]["target_site_kinds"])
+    return out
+
+def selected_fragment_census(tree,packet,pairs,selected,fragments,integrated_verify):
+    """Follow an admitted actual draw to all exact keys and serialized rows.
+
+    Call only after the same-run original source, scene catalog, paired guest
+    byte equality, and all eight unique Vulkan draw targets have passed.
+    selected maps marker to the actual pair of stage digests. fragments holds
+    the private captured fragment module bytes for those same markers.
+    No source names other than the already public target, coordinates, keyword
+    lists, hashes or module payloads are returned.
+    """
+    import hashlib
+    import tempfile
+    from pathlib import Path
+    from scripts.w1_recover_graphics_programs import decoded_platforms,records
+    from scripts.w1_recover_graphics_programs import command
+    from tools.white_mesh_batch import wm01_integrated_original_routes as ir
+    from tools.white_mesh_batch import wm01_android_layer_canary as layer
+    static=classify(packet,pairs,selected)
+    need(set(fragments)==set(selected))
+    q=integrated_verify
+    need(q["status"]=="OBSERVED_INTEGRATED_ORIGINAL_ROUTES" and q["source_named_graph_exact_pairs"]==q["decoded_pairs"]==524)
+    controls=q["same_run_controls"]
+    for compiler in ("dxc","default"):
+        need(controls[compiler+"_calibration"]["image_candidates"]==controls[compiler+"_calibration"]["sampler_candidates"]==["tag08_set0_low8"])
+        need(controls[compiler+"_shared"]["shared_sentinel_calibrated"] is True and controls[compiler+"_shared"]["shared_sentinel"]==-1)
+    z=tree["m_ParsedForm"];need(list(tree["platforms"])==[18] and z["m_Name"]==packet["name"])
+    (platform,segments),=list(decoded_platforms(tree));need(platform==18)
+    entries=records(segments);names=z["m_KeywordNames"]
+    by_pair=collections.defaultdict(list)
+    for k,pair in pairs.items():by_pair[pair].append(k)
+    metadata={};cache={};results=[]
+    with tempfile.TemporaryDirectory(prefix="wm01-normal-fragment-private-") as d:
+        root=Path(d)
+        for marker in sorted(selected):
+            pair=selected[marker];raw=fragments[marker]
+            need(isinstance(raw,bytes) and 20<=len(raw)<=2*1024*1024 and hashlib.sha256(raw).hexdigest()==pair[1])
+            if pair[1] not in cache:
+                layer.validate(raw,4)
+                path=root/(pair[1]+".spv");path.write_bytes(raw)
+                need(command(["spirv-val","--target-env","vulkan1.1",str(path)]))
+                cache[pair[1]]=ir.adapt.signature(path)
+            module=cache[pair[1]];rows=[];keys=by_pair[pair]
+            for lane,key in keys:
+                x=packet["lanes"][lane]
+                need(x["ordinal"]==lane and x["compiler"] in ("dxc","default"))
+                p=z["m_SubShaders"][x["subshader"]]["m_Passes"][x["local_pass"]]
+                if lane not in metadata:
+                    source=ir.shadow.tables_by_key(p,names,entries) if lane in (0,2,4,6) else ir.remaining.tables_by_key(p,names,entries,ir.cover.COUNTS[lane])
+                    projected=collections.defaultdict(list)
+                    for k,tables in source.items():projected[tuple(sorted(ir.strip.projected(x,k)))].extend(tables)
+                    expected={tuple(sorted(v["keywords"])):v["modules"]["4"] for v in x["variants"]}
+                    need(set(projected)==set(expected))
+                    metadata[lane]=(projected,expected)
+                tables,expected=metadata[lane];need(key in tables and 1<=len(tables[key])<=6)
+                for table in tables[key]:
+                    rows.append(exact_fragment_binding(table,module,expected[key],controls[x["compiler"]+"_shared"],raw,ir.adapt.shared.check_table))
+            result=fragment_consensus(rows)
+            results.append(dict(marker=marker,candidate_keys=len(keys),**result))
+    return dict(status="OBSERVED_STATIC_SELECTED_FRAGMENT_SAMPLE_SITES",markers=results,
+        source_signature_census=static,exact_markers=len(results),static_only=True,
+        executed_samples_verified=False,runtime_binding_verified=False,channel_consumption_verified=False,
+        game_runtime=False,white_mesh_repair_verified=False,XAPK=False)
+
+
 class Controls(unittest.TestCase):
     def fixture(self,name=TARGET,pairs=1,direct=0):
         return dict(descriptors=[dict(kind="separate_images",name=name,type="texture2D",array=[],set=0,binding=1),dict(kind="separate_samplers",name="private_sampler",type="sampler",array=[],set=0,binding=2)],resources=[["separate_images",name,"texture2D",[],1],["separate_samplers","private_sampler","sampler",[],1]],sampled_pairs=dict(total=pairs,unknown=0,pairs=[[[0,1],[0,2]]]*pairs),image_accesses=dict(total=direct,unknown=0,rows=[["OpImageFetch",[0,1]]]*direct))
@@ -226,5 +327,25 @@ class Controls(unittest.TestCase):
         q=static_sample_sites(binary(*common,ins(305,6,30,22,40)),(0,1))
         self.assertIsNone(q["target_static_sites"]);self.assertEqual(q["unsupported_sparse_sites"],1)
         with self.assertRaises(ValueError):static_sample_sites(binary(*common,[0]),(0,1))
+
+
+    def test_actual_fragment_binding_and_consensus(self):
+        import struct
+        m=self.fixture();actual=self.fixture(name="stripped")
+        def accepted(*args):return dict(extended_metadata_map_exact=True,original_named_edges_exact=True,unsupported_image_rows=0,unsupported_sampler_rows=0)
+        def rejected(*args):return dict(extended_metadata_map_exact=False,original_named_edges_exact=True,unsupported_image_rows=0,unsupported_sampler_rows=0)
+        def ins(op,*args):return [(len(args)+1)<<16|op,*args]
+        words=[0x07230203,0x10000,0,100,0]
+        for a in (ins(71,10,33,1),ins(71,10,34,0),ins(71,11,33,2),ins(71,11,34,0),ins(61,3,20,10),ins(61,4,21,11),ins(86,5,22,20,21),ins(87,6,30,22,40)):words.extend(a)
+        raw=struct.pack("<"+"I"*len(words),*words);table={0x08000001:(TARGET,0x08000002)}
+        x=exact_fragment_binding(table,actual,m,{},raw,accepted)
+        self.assertEqual(x["target_static_sites"],1)
+        self.assertEqual(fragment_consensus([x,x])["state"],"exact_named_texture2D")
+        y=exact_fragment_binding({0x08000001:("_Other",0x08000002)},actual,self.fixture(name="_Other"),{},raw,accepted)
+        self.assertEqual(y["binding"],"not_named")
+        self.assertEqual(fragment_consensus([x,y])["state"],"ambiguous_or_unknown")
+        with self.assertRaises(ValueError):exact_fragment_binding(table,actual,m,{},raw,rejected)
+        with self.assertRaises(ValueError):exact_fragment_binding({1:(TARGET,2)},actual,m,{},raw,accepted)
+        with self.assertRaises(ValueError):exact_fragment_binding(table,actual,self.fixture(name="_Other"),{},raw,accepted)
 
 if __name__=="__main__":unittest.main()
