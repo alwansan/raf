@@ -1,0 +1,38 @@
+{
+  "run_id": 47493397427,
+  "run_attempt": 1,
+  "job_id": 145590981185,
+  "head_sha": "600ba5a1580c784031a3573cc500dad504dbcd3d",
+  "conclusion": "failure",
+  "authored_controls_passed": 3,
+  "build": {
+    "method_entered": true,
+    "receipt_present": true,
+    "child_exit": 2,
+    "apk_present": false,
+    "failure_category": "InvalidOperationException",
+    "categories": [
+      "gradle_dependency_resolution",
+      "gradle_failure",
+      "gradle_network_timeout"
+    ],
+    "compiler_error_codes": []
+  },
+  "layer_built": false,
+  "emulator_started": false,
+  "transport_correction_exercised": false,
+  "artifact": {
+    "id": 15921327962,
+    "sha256": "8ea26b9729775b262fbbca93bbd1ff27568964c1ae827f4dc2b3b8caa9d78ef9",
+    "zip_opened": false
+  },
+  "private_cleanup": "success",
+  "independent_controls": {
+    "run_id": 47493397410,
+    "conclusion": "success"
+  },
+  "decision": "One retry of failed job on unchanged commit, accepted by GitHub. If dependency resolution fails again, inspect bounded diagnostic evidence before changing build logic.",
+  "original_assets_loaded": false,
+  "game_runtime": false,
+  "XAPK": false
+}
