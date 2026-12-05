@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_EXPANDED_NEXT_ORIGINAL_SHADER_COHORT",
+  "prior_actual_run": 47488588727,
+  "prior_actual_receipt": "clients/GT/sessions/20261129-top-material-engine-context/flagged-expanded-shader-priority-recovery-actual-47488588727.json",
+  "scope": "Replay deterministic priority selection on newly authenticated private source identities, check prior aggregate (4 source passes, 74 stages, 58 programs, 249164 bytes, 5883 renderer links), exclude entire prior pass scopes, select next highest-weight exact bounded complete pass cohort or exact pair fallback. Report disjoint occurrence counts, program overlap, and up to 16 combined Vulkan interface validations. Never add overlapping renderer weights or infer runtime route. Same original acquisition cap; no source publication; prior source packets cleaned.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

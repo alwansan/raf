@@ -1,0 +1,174 @@
+{
+  "status": "COMPLETE_506_QUALIFIED_NATIVE_TEXTURE_READBACKS",
+  "actual_run": 47492710300,
+  "actual_job": 145588852890,
+  "actual_head": "e29bccbd83a4fa9f5917442a63dfb9cee1d05e8b",
+  "artifact_id": 15921773172,
+  "host_controls_passed": 173,
+  "stage": {
+    "XAPK": false,
+    "actual_native_import_verified": false,
+    "device": false,
+    "exceptional_layout_observations": [
+      {
+        "declared_stream_bytes": 1398128,
+        "descriptor": {
+          "m_ColorSpace": 0,
+          "m_CompleteImageSize": 1398128,
+          "m_Height": 1024,
+          "m_ImageCount": 1,
+          "m_LightmapFormat": 3,
+          "m_MipCount": 11,
+          "m_MipsStripped": 0,
+          "m_TextureDimension": 2,
+          "m_TextureFormat": 25,
+          "m_Width": 1024
+        },
+        "top_mip_state": "png_tex2d_transform_not_admitted"
+      }
+    ],
+    "native_candidate_bytes": 697630600,
+    "native_candidate_count": 506,
+    "native_candidate_mip_extents": 5468,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "production": false,
+    "shader": {
+      "XAPK": false,
+      "actual_engine_keyword_route_verified": false,
+      "actual_unity_import_verified": false,
+      "device": false,
+      "distinct_linked_stage_programs": 2559,
+      "export_profile": {
+        "actual_shaderlab_all_passes_programmed": 8,
+        "actual_shaderlab_pass_count": 8,
+        "actual_shaderlab_programmed_pass_count": 8,
+        "actual_shaderlab_source_pass_topology_exact": 0,
+        "actual_shaderlab_subshader_count": 8,
+        "authored_property_comparison_observed": 8,
+        "authored_property_defaults_exact": 2,
+        "authored_property_names_types_exact": 2,
+        "exported_shader_name_matches_source": 8,
+        "source_authored_property_count": 106,
+        "source_normal_pass_count": 29,
+        "source_pass_count": 29,
+        "source_subshader_count": 8
+      },
+      "export_shader_states": {
+        "DUMMY_SHADERLAB_EXPORT": 8,
+        "builtin_trace_identity_only": 3
+      },
+      "material_weighted_shader_states": {
+        "DUMMY_SHADERLAB_EXPORT": 53,
+        "builtin_trace_identity_only": 149
+      },
+      "original_shader_program_equivalence_verified": false,
+      "production": false,
+      "renderer_weighted_shader_states": {
+        "DUMMY_SHADERLAB_EXPORT": 9090,
+        "builtin_trace_identity_only": 8177
+      },
+      "source_d3d11_table_states": {
+        "d3d11_table_observed": 11
+      },
+      "source_material_states": {
+        "source_shader_outside_typed_scope": 1,
+        "typed_source_shader": 202
+      },
+      "source_profile": {
+        "actual_shaderlab_all_passes_programmed": 0,
+        "actual_shaderlab_pass_count": 0,
+        "actual_shaderlab_programmed_pass_count": 0,
+        "actual_shaderlab_source_pass_topology_exact": 0,
+        "actual_shaderlab_subshader_count": 0,
+        "authored_property_comparison_observed": 0,
+        "authored_property_defaults_exact": 0,
+        "authored_property_names_types_exact": 0,
+        "exported_shader_name_matches_source": 0,
+        "source_authored_property_count": 158,
+        "source_normal_pass_count": 58,
+        "source_pass_count": 58,
+        "source_subshader_count": 14,
+        "strict_paired_routes": 1213
+      },
+      "source_route_states": {
+        "unique_linked_vertex_fragment": 1213,
+        "unpaired_permutation": 1971
+      },
+      "source_shader_states": {
+        "source_stage_census_observed": 11,
+        "source_typed_tree": 11
+      },
+      "source_stage_counts": {
+        "progFragment": 2048,
+        "progVertex": 2349
+      },
+      "source_stage_link_states": {
+        "linked_exact_stage_dxbc": 4397
+      },
+      "source_unchanged": true,
+      "status": "OBSERVED_EXPANDED_SHADER_SOURCE_EXPORT_CENSUS",
+      "strict_collected_program_bytes": 11342668,
+      "strict_collected_programs": 2559,
+      "strict_inventory_states": {
+        "strict_linked_inventory": 11
+      },
+      "strict_linked_stage_rows": 4397,
+      "strict_program_collection_budget_exceeded": false,
+      "unresolved_renderer_material_shader_weights": {
+        "source_shader_outside_typed_scope": 1
+      }
+    },
+    "source_texture_count": 507,
+    "source_texture_states": {
+      "native_candidate": 506,
+      "source_layout_unproved": 1
+    },
+    "source_unchanged": true,
+    "source_usage_equivalence_verified": false,
+    "status": "STAGED_EXPANDED_NATIVE_TEXTURE_PACKET"
+  },
+  "observed": {
+    "XAPK": false,
+    "actual_android_rendering_verified": false,
+    "actual_material_texture_links_verified": false,
+    "all_507_original_textures_admitted": false,
+    "all_candidate_native_mips_sampler_identity_exact": true,
+    "all_candidate_payloads_exact": true,
+    "attempted": 506,
+    "createFailures": 0,
+    "device": false,
+    "editor_phase": "complete",
+    "guidPathReadbacks": 506,
+    "importFailures": 0,
+    "independentSamplerReadbacks": 506,
+    "loadedReadbacks": 506,
+    "mipExtents": 5468,
+    "nameAfterCreate": 0,
+    "nameAfterSave": 506,
+    "nameReadbacks": 506,
+    "nameRepairAttempted": 506,
+    "native_candidate_count": 506,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "payloadBytes": 697630600,
+    "payloadMipExtents": 5468,
+    "payloadReadbacks": 506,
+    "phase": "complete",
+    "production": false,
+    "readbackFailures": 0,
+    "samplerReadbacks": 506,
+    "source_packet_unchanged": true,
+    "source_usage_equivalence_verified": false,
+    "status": "OBSERVED_EXPANDED_NATIVE_TEXTURE_READBACK_RETRY",
+    "textureAssets": 506,
+    "textureBytes": 697630600,
+    "textureIdentityReadbacks": 506,
+    "textureReadbacks": 506
+  },
+  "job_steps_and_cleanup_success": true,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
