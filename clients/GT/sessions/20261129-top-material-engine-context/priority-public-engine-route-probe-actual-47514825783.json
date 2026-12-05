@@ -1,0 +1,116 @@
+{
+  "status": "OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",
+  "actual_run": 47514825783,
+  "actual_job": 145657931755,
+  "actual_head": "ee7daed53472bbe23d4aed94c5b640b796432119",
+  "artifact_id": 15931491257,
+  "job_conclusion": "success",
+  "host_controls_passed": 188,
+  "cleanup_success": true,
+  "stage": {
+    "XAPK": false,
+    "device": false,
+    "diagnostic_wrappers": 2,
+    "expected_interface_locations": 232,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "other_passes_preserved_as_explicit_controls": 3,
+    "phase": "complete",
+    "production": false,
+    "requested_masks": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31
+    ],
+    "source_scope": {
+      "paired_routes": 8,
+      "passes": 4,
+      "projected_candidates": 8,
+      "renderer_weight": 5883,
+      "shaders": 1
+    },
+    "source_unchanged": true,
+    "status": "STAGED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE"
+  },
+  "observed": {
+    "XAPK": false,
+    "all_engine_routes_compiler_and_interface_verified": false,
+    "arms": [
+      {
+        "actual_passes": 4,
+        "arm": "explicit_selector",
+        "import_has_error": false,
+        "interface_counts": {},
+        "observed_routes": 16,
+        "partition": {
+          "paired_route_compiler_or_stage_marker_unproved": 8,
+          "projected_route_compiler_or_stage_marker_unproved": 8
+        },
+        "serialized_scope": true,
+        "shader_imported": true,
+        "states": {
+          "route_compiler_or_stage_marker_unproved": 16
+        }
+      },
+      {
+        "actual_passes": 4,
+        "arm": "engine_pragma",
+        "import_has_error": false,
+        "interface_counts": {},
+        "observed_routes": 16,
+        "partition": {
+          "paired_route_compiler_or_stage_marker_unproved": 8,
+          "projected_route_compiler_or_stage_marker_unproved": 8
+        },
+        "serialized_scope": true,
+        "shader_imported": true,
+        "states": {
+          "route_compiler_or_stage_marker_unproved": 16
+        }
+      }
+    ],
+    "common_exact_interface_routes": 0,
+    "common_exact_paired_routes": 0,
+    "common_exact_projected_candidates": 0,
+    "device": false,
+    "original_fragment_identity_proven": false,
+    "original_identifiers_exported": false,
+    "original_payload_exported": false,
+    "original_runtime_keyword_route_verified": false,
+    "phase": "complete",
+    "production": false,
+    "source_scope": {
+      "paired_routes": 8,
+      "passes": 4,
+      "projected_candidates": 8,
+      "renderer_weight": 5883,
+      "shaders": 1
+    },
+    "source_unchanged": true,
+    "status": "OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",
+    "whole_combined_container_byte_different": 0,
+    "whole_combined_container_byte_equal": 0,
+    "whole_program_equivalence_verified": false
+  },
+  "actual_observed": true,
+  "full_gate_pass": false,
+  "interpretation": "Workflow completed, but neither arm admitted any of 16 routes. Both private wrappers imported cleanly. Per-route booleans not preserved in safe receipt; prior calibration establishes Fragment PreprocessVariant returns empty, so unconditional fragment marker check is incompatible with calibrated API. Do not infer original compiler failure or success.",
+  "production": false,
+  "device": false,
+  "XAPK": false
+}

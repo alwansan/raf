@@ -23,9 +23,9 @@ public static class MipImportValidation {
         public int consumers;
     }
     [Serializable] sealed class Route {
-        public int pass,ordinal,bytes,mask;
+        public int pass,ordinal,bytes,mask,vertexPreprocessLength,vertexMarkerCount,fragmentPreprocessLength,fragmentMarkerCount,compilerByteCount;
         public string sha256;
-        public bool preprocessSuccess,markerExact,fragmentMarkerExact,compileSuccess,errors,exception;
+        public bool preprocessSuccess,markerExact,fragmentPreprocessSuccess,fragmentMarkerExact,fragmentPreprocessErrors,fragmentPreprocessException,compileSuccess,errors,exception;
     }
     static long totalBytes=0;
     static readonly string[] Public={"DIRECTIONAL","LIGHTPROBE_SH","SHADOWS_SCREEN","VERTEXLIGHT_ON","INSTANCING_ON"};
@@ -70,21 +70,28 @@ public static class MipImportValidation {
             var pp=pass.PreprocessVariant(ShaderType.Vertex,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,true);
             q.preprocessSuccess=pp.Success;
             var text=pp.PreprocessedCode??"";
-            Need(text.Length<=64*1024*1024);
+            Need(text.Length<=64*1024*1024);q.vertexPreprocessLength=text.Length;
             var markers=Regex.Matches(text,@"\bgt_array_diag_marker_p\d+_v\d+\b").Cast<Match>().Select(m=>m.Value).Distinct().ToArray();
-            q.markerExact=pp.Success&&markers.Length==1&&markers[0]==marker;
+            q.vertexMarkerCount=markers.Length;q.markerExact=pp.Success&&markers.Length==1&&markers[0]==marker;
             q.errors=pp.Messages!=null&&pp.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
-            var fp=pass.PreprocessVariant(ShaderType.Fragment,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,true);
-            var fragmentText=fp.PreprocessedCode??"";Need(fragmentText.Length<=64*1024*1024);
-            var fm=Regex.Matches(fragmentText,@"\bgt_array_diag_marker_p\d+_v\d+\b").Cast<Match>().Select(m=>m.Value).Distinct().ToArray();
-            q.fragmentMarkerExact=fp.Success&&fm.Length==1&&fm[0]==marker;
-            q.errors|=fp.Messages!=null&&fp.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
+            // Calibration run 47380685020: Fragment preprocessing returns
+            // empty even when its API result succeeds. Observe independently;
+            // the combined Vertex request provides both validated binary stages.
+            try {
+                var fp=pass.PreprocessVariant(ShaderType.Fragment,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,true);
+                q.fragmentPreprocessSuccess=fp.Success;
+                var fragmentText=fp.PreprocessedCode??"";Need(fragmentText.Length<=64*1024*1024);
+                q.fragmentPreprocessLength=fragmentText.Length;
+                var fm=Regex.Matches(fragmentText,@"\bgt_array_diag_marker_p\d+_v\d+\b").Cast<Match>().Select(m=>m.Value).Distinct().ToArray();
+                q.fragmentMarkerCount=fm.Length;q.fragmentMarkerExact=fp.Success&&fm.Length==1&&fm[0]==marker;
+                q.fragmentPreprocessErrors=fp.Messages!=null&&fp.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
+            }catch(Exception){q.fragmentPreprocessException=true;}
             var result=pass.CompileVariant(ShaderType.Vertex,keywords,ShaderCompilerPlatform.Vulkan,BuildTarget.Android,false);
             q.compileSuccess=result.Success;
             q.errors|=result.Messages!=null&&result.Messages.Any(m=>m.severity==ShaderCompilerMessageSeverity.Error);
             var raw=result.ShaderData??new byte[0];
-            Need(raw.Length<=16*1024*1024);
-            if(q.markerExact&&q.fragmentMarkerExact&&q.compileSuccess&&!q.errors&&raw.Length>0){
+            Need(raw.Length<=16*1024*1024);q.compilerByteCount=raw.Length;
+            if(q.preprocessSuccess&&q.markerExact&&q.compileSuccess&&!q.errors&&raw.Length>0){
                 Need(totalBytes+raw.Length<=512L*1024*1024);
                 string file=Path.Combine(Priv,"combined-"+r.shaderIndex.ToString("D2")+"-"+p.ToString("D2")+"-"+v.ToString("D4")+".bin");
                 Need(!File.Exists(file));

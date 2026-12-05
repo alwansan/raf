@@ -133,6 +133,7 @@ def wrapper(layout,codes,subcounts,masks=None):
     return text
 
 def run(a,out):
+    verify_api_calibration()
     p,known,plan,old,(owners,providers,extra,newowners,size)=link.read(a)
     prior=json.loads(a.receipt.read_text())
     need(prior["phase"]=="complete" and prior["source_unchanged"] is True and prior["source_edges"]==34358 and prior["prior_selected_630_graph_exact"] is True,"priority_prior")
@@ -249,7 +250,29 @@ def run(a,out):
     (a.editor_private/"compile-plan.json").write_text(json.dumps(dict(schema=1,shaders=items)),encoding="utf8")
     out.update(status="STAGED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",phase="complete",source_unchanged=True,source_scope=dict(shaders=1,passes=4,paired_routes=8,projected_candidates=8,renderer_weight=5883),diagnostic_wrappers=2,requested_masks=sorted(masks),expected_interface_locations=sum(len(e["vertex_outputs"])+len(e["fragment_inputs"]) for e in expected),other_passes_preserved_as_explicit_controls=3)
 
+def verify_api_calibration():
+    r=json.loads(Path("clients/GT/sessions/20261129-top-material-engine-context/unity-variant-api-actual-47380685020.json").read_text());q=r["observed"]
+    need(r["actual_run"]==47380685020 and q["source_free"] is True and len(q["rows"])==16,"pass0_api_calibration")
+    rows=[x for x in q["rows"] if x["target"]==0 and x["external"]==0]
+    need({(x["route"],x["stage"]) for x in rows}=={(0,0),(0,1),(1,0),(1,1)} and len(rows)==4,"pass0_api_calibration")
+    for x in rows:
+        need(x["preprocessSuccess"] and x["compileSuccess"] and not x["exception"] and x["errors"]==0,"pass0_api_calibration")
+        if x["stage"]==0:
+            need(x["markerExact"] and x["format"]=="bare_snippet_table" and x["module_count"]==2 and x["validated_vertex_modules"]==x["validated_fragment_modules"]==1,"pass0_api_calibration")
+        else:
+            need(x["preprocessLength"]==x["byteCount"]==x["markerCount"]==0 and not x["markerExact"] and x["format"]=="empty","pass0_api_calibration")
+
+def fragment_api_state(q):
+    if q["fragmentPreprocessException"]:return "fragment_api_exception"
+    if not q["fragmentPreprocessSuccess"] or q["fragmentPreprocessErrors"]:return "fragment_api_error"
+    if q["fragmentPreprocessLength"]==0:return "calibrated_empty_fragment_preprocess"
+    return "fragment_marker_exact" if q["fragmentMarkerExact"] else "nonempty_fragment_marker_unproved"
+
+def combined_gate(q):
+    return q["preprocessSuccess"] and q["markerExact"] and q["compileSuccess"] and not q["errors"] and not q["exception"] and q["compilerByteCount"]>0 and q["bytes"]==q["compilerByteCount"]
+
 def audit(a,out):
+    verify_api_calibration()
     s=json.loads(a.receipt.read_text())
     need(s["status"]=="STAGED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE" and s["source_unchanged"] is True,"pass0_stage_receipt")
     plan=json.loads((a.editor_private/"compile-plan.json").read_text())
@@ -264,11 +287,13 @@ def audit(a,out):
             asset="Assets/GTPrivateArray/%02d.shader"%i
             need(item["asset"]==asset and row["shaderIndex"]==i and item["engineRouted"] is bool(i) and hashlib.sha256((a.project/asset).read_bytes()).hexdigest()==item["sha256"],"pass0_wrapper_identity")
             rr=row["routes"];need(len(rr)==row["visitedRoutes"]<=16,"pass0_route_population")
-            states=Counter()
+            states=Counter();api_counts=Counter();route_rows=[]
             for j,q in enumerate(rr):
-                need((q["pass"],q["ordinal"],q["mask"])==(0,j,masks[j]) and all(type(q[k]) is bool for k in ("preprocessSuccess","markerExact","fragmentMarkerExact","compileSuccess","errors","exception")) and type(q["bytes"]) is int and 0<=q["bytes"]<=16*1024*1024,"pass0_route_identity")
-                if not(q["preprocessSuccess"] and q["markerExact"] and q["fragmentMarkerExact"] and q["compileSuccess"] and not q["errors"] and not q["exception"] and q["bytes"]):
-                    state="route_compiler_or_stage_marker_unproved"
+                need((q["pass"],q["ordinal"],q["mask"])==(0,j,masks[j]) and all(type(q[k]) is bool for k in ("preprocessSuccess","markerExact","fragmentPreprocessSuccess","fragmentMarkerExact","fragmentPreprocessErrors","fragmentPreprocessException","compileSuccess","errors","exception")) and type(q["bytes"]) is int and 0<=q["bytes"]<=16*1024*1024,"pass0_route_identity")
+                need(all(type(q[k]) is int and 0<=q[k]<=64*1024*1024 for k in ("vertexPreprocessLength","fragmentPreprocessLength","vertexMarkerCount","fragmentMarkerCount")) and type(q["compilerByteCount"]) is int and 0<=q["compilerByteCount"]<=16*1024*1024 and (q["bytes"]==0 or q["bytes"]==q["compilerByteCount"]),"pass0_route_counts")
+                frag_state=fragment_api_state(q);api_counts[frag_state]+=1
+                if not combined_gate(q):
+                    state="route_compiler_or_combined_marker_unproved"
                 else:
                     file=a.editor_private/("combined-%02d-00-%04d.bin"%(i,j))
                     need(file.is_file() and not file.is_symlink() and file.name not in seen and file.stat().st_size==q["bytes"],"pass0_binary_identity")
@@ -276,17 +301,32 @@ def audit(a,out):
                     seen.add(file.name)
                     state,c=binary.inspect(raw,a.decoder,Path(d),expected[j]);counts[i].update(c)
                     if state=="unity_pair_exact_source_interface":observed[i][j]=q["sha256"]
+                route_rows.append(dict(mask=masks[j],partition="paired" if j<8 else "projected_candidate",combined_preprocess=q["preprocessSuccess"],combined_marker_exact=q["markerExact"],combined_compile=q["compileSuccess"],combined_nonempty=q["compilerByteCount"]>0,combined_error=q["errors"],combined_exception=q["exception"],fragment_api_state=frag_state,combined_module_state=state))
                 states[state]+=1
                 parts[i][("paired_" if j<8 else "projected_")+state]+=1
             for j in range(len(rr),16):
                 states["route_not_visited"]+=1;parts[i][("paired_" if j<8 else "projected_")+"route_not_visited"]+=1
             need(sum(states.values())==16,"pass0_route_partition")
-            reports.append(dict(arm="engine_pragma" if i else "explicit_selector",shader_imported=row["imported"],import_has_error=row["importHasError"],serialized_scope=row["serializedScope"],actual_passes=row["actualPasses"],observed_routes=len(rr),states=dict(states),partition=dict(parts[i]),interface_counts=dict(counts[i])))
+            reports.append(dict(arm="engine_pragma" if i else "explicit_selector",shader_imported=row["imported"],import_has_error=row["importHasError"],serialized_scope=row["serializedScope"],actual_passes=row["actualPasses"],observed_routes=len(rr),states=dict(states),partition=dict(parts[i]),interface_counts=dict(counts[i]),fragment_api_states=dict(api_counts),route_observations=route_rows))
     need(seen=={x.name for x in a.editor_private.glob("combined-*.bin")},"pass0_binary_partition")
     common=set(observed[0])&set(observed[1]);matches=sum(observed[0][j]==observed[1][j] for j in common)
-    out.update(status="OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",phase="complete",source_unchanged=True,source_scope=s["source_scope"],arms=reports,common_exact_interface_routes=len(common),common_exact_paired_routes=sum(j<8 for j in common),common_exact_projected_candidates=sum(j>=8 for j in common),whole_combined_container_byte_equal=matches,whole_combined_container_byte_different=len(common)-matches,all_engine_routes_compiler_and_interface_verified=len(common)==16 and all(q["shader_imported"] and not q["import_has_error"] and q["serialized_scope"] and q["actual_passes"]==4 for q in reports),original_fragment_identity_proven=False,original_runtime_keyword_route_verified=False,whole_program_equivalence_verified=False)
+    out.update(status="OBSERVED_PRIORITY_PUBLIC_ENGINE_PASS0_ROUTE_PROBE",phase="complete",source_unchanged=True,source_scope=s["source_scope"],arms=reports,common_exact_interface_routes=len(common),common_exact_paired_routes=sum(j<8 for j in common),common_exact_projected_candidates=sum(j>=8 for j in common),whole_combined_container_byte_equal=matches,whole_combined_container_byte_different=len(common)-matches,calibrated_combined_api_run=47380685020,fragment_preprocess_is_separate_observation=True,all_engine_routes_compiler_and_interface_verified=len(common)==16 and all(q["shader_imported"] and not q["import_has_error"] and q["serialized_scope"] and q["actual_passes"]==4 for q in reports),original_fragment_identity_proven=False,original_runtime_keyword_route_verified=False,whole_program_equivalence_verified=False)
 
 class Controls(unittest.TestCase):
+    def test_combined_and_empty_fragment(self):
+        q=dict(preprocessSuccess=True,markerExact=True,compileSuccess=True,errors=False,exception=False,compilerByteCount=12,bytes=12,fragmentPreprocessException=False,fragmentPreprocessSuccess=True,fragmentPreprocessErrors=False,fragmentPreprocessLength=0,fragmentMarkerExact=False)
+        self.assertTrue(combined_gate(q))
+        self.assertEqual(fragment_api_state(q),"calibrated_empty_fragment_preprocess")
+        q["markerExact"]=False;self.assertFalse(combined_gate(q))
+    def test_combined_binary_required(self):
+        q=dict(preprocessSuccess=True,markerExact=True,compileSuccess=True,errors=False,exception=False,compilerByteCount=12,bytes=0)
+        self.assertFalse(combined_gate(q))
+        q["bytes"]=12;q["errors"]=True;self.assertFalse(combined_gate(q))
+    def test_fragment_api_not_inferred(self):
+        q=dict(fragmentPreprocessException=False,fragmentPreprocessSuccess=True,fragmentPreprocessErrors=False,fragmentPreprocessLength=32,fragmentMarkerExact=False)
+        self.assertEqual(fragment_api_state(q),"nonempty_fragment_marker_unproved")
+        q["fragmentMarkerExact"]=True;self.assertEqual(fragment_api_state(q),"fragment_marker_exact")
+        q["fragmentPreprocessException"]=True;self.assertEqual(fragment_api_state(q),"fragment_api_exception")
     def test_masks(self):
         parsed={"m_KeywordNames":list(FIVE)}
         self.assertEqual(public_mask(parsed,{"m_KeywordIndices":[0,2]}),5)

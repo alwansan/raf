@@ -202,10 +202,13 @@ jobs:
           test "$(git hash-object tools/gt_full_b46_native_arrays/expanded_projected_shader_unity_modules.py)" = 8b801a95cecd946c9cb0b0c5088268ff2aa208a3
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-keyword-mask-relation-actual-47512191867.json)" = 020ba750f7b36c016bc301dca1aa9d14b747a33c
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-prepared.json)" = c479d73285c0ae8fe4b8ca7af429aaf5e0433545
-          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py)" = 0a7ebf2b6995d82aff34f75eb7b4b7cc7fd59ae6
+          test "$(git hash-object tools/gt_full_b46_native_arrays/priority_public_engine_route_probe.py)" = 0c177f83487b8ea768f7b910318d6524fdcba0f3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47514825783.json)" = 9c5a28d8b0d75aa63dcf097f0c10c19ad7417c54
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-combined-api-correction-prepared.json)" = d85bc3d218a3f336498731a18ce62745e93b2e6b
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/unity-variant-api-actual-47380685020.json)" = b2a8bd6a4700342b42f9f4df19c6b20c1fc8f451
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-public-engine-route-probe-actual-47513180770.json)" = 304871e2e4fb89b7eaddb1e914fd9b21d9f2c50e
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-engine-camera-guard-corrections-prepared.json)" = 3ca54327937fd44fd2e05d4b3d663b8592086595
-          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityPublicEngineRouteProbe.cs)" = f157aef7e7eed6ece130fa0a0914fa538f816101
+          test "$(git hash-object tools/gt_full_b46_native_arrays/PriorityPublicEngineRouteProbe.cs)" = ebe5898b5b45488a8b8350d794b87e6dbd292d1e
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/expanded-shader-orphan-candidate-census-actual-47503816473.json)" = 1b5bdd45471227a64802c62d69eb21f6a2d75bdc
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-remaining-shader-unity-modules-actual-47499501767.json)" = 393eedc154da6143b33f9ad6efb6ae0baf53c767
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/flagged-priority-shader-unity-modules-actual-47497802312.json)" = 853b12baab84930afc7a533dc16790a37aab29e2

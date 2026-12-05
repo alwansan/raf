@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_PRIORITY_PUBLIC_ENGINE_COMBINED_API_CORRECTION",
+  "prior_actual_run": 47514825783,
+  "prior_api_calibration_run": 47380685020,
+  "prior_actual_zero_admitted_routes": 32,
+  "prior_actual_both_wrappers_import_clean": true,
+  "known_api_contract": "Android nonexternal Vertex request preprocesses combined code and produces one Vertex and one Fragment module. Fragment preprocess returns empty and nonexternal Fragment compile produces no bytes in both calibrated authored routes. Prior strict fragment-marker guard conflicts with observed API. Prior original route details not published, so root cause is a supported incompatibility, not a proven per-route failure explanation.",
+  "method": "Keep same private 16+16 source route wrappers and stage/interface expectations. Authenticate calibration receipt in preflight and audit. Combined preprocessing exact marker, actual nonexternal compile, bytes, digest, independent SPIR-V Vertex and Fragment validation and exact original source interface mandatory. Fragment API separately records empty/error/nonempty/marker state; safe per-mask flags reveal cause. No fallback, no projected fragment identity, no original runtime route proof.",
+  "planned_new_controls": 3,
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false
+}
