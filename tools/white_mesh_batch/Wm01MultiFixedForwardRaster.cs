@@ -32,7 +32,7 @@ public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
  static void Mark(string x){Debug.Log("WM01_PHASE:"+x);}
  static bool MeshBytes(Mesh m,Input q){
    using(var data=Mesh.AcquireReadOnlyMeshData(m)){
-     var d=data[0];return Hash(d.GetVertexData<byte>(0).ToArray())==q.vertex_sha256&&Hash(d.GetIndexData<byte>().ToArray())==q.index_sha256;
+     var d=data[0];var ix=d.GetIndexData<ushort>().ToArray();var raw=new byte[ix.Length*2];Buffer.BlockCopy(ix,0,raw,0,raw.Length);return BitConverter.IsLittleEndian&&Hash(d.GetVertexData<byte>(0).ToArray())==q.vertex_sha256&&Hash(raw)==q.index_sha256;
    }
  }
  static bool Binding(MeshFilter f,MeshRenderer r,Mesh m,Material[] mats){return f.sharedMesh==m&&r.sharedMaterials.SequenceEqual(mats)&&mats.All(x=>x!=null&&x.shader!=null&&x.shader.isSupported);}
