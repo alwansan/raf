@@ -1,0 +1,40 @@
+{
+  "status": "PREPARED_NATIVE_RENDERER_SH_CAUSAL_INTERVENTION",
+  "as_of": "2026-12-05 Baghdad",
+  "run": 47553209435,
+  "head": "f925fa9f6e40f112e6e2d5aa2aecaeff972c8036",
+  "observed_status": "pending",
+  "actual_observed": false,
+  "prior_camera_run": 47546392096,
+  "prior_sh_calibration_run": 47549393692,
+  "code": {
+    "editor": "4125ff70e5e1af2ed556803a78bcc6b59426c81c",
+    "audit": "e28d330d0cabd220c3ff1601249d05aaf380c5d1",
+    "canary": "3abd884d6c49f199b9dffda6a72284f23f83acaf",
+    "base_editor": "1a0896bbc637424b8eb3cf6642a87ce8c8f16cec"
+  },
+  "planned_new_host_controls": 12,
+  "planned_witnesses": 3,
+  "planned_masks": [
+    3,
+    19
+  ],
+  "planned_arms": 6,
+  "planned_frames": 18,
+  "scope": "Regenerate exact native assets and camera baseline because earlier private source and editor files were scrubbed. Stage-only patch of pinned prior editor, untouched production code. Independent CustomProvided SH array transport on same native mesh, per-receiver exact seven packed CPU vectors and three GPU lanes, unchanged light/probe settings and material, actual translated marker route and uninstrumented automatic RGB as separate draws. Compare exact native/marker geometry and prior baseline coverage, repeats and A/B/A restoration, classify six arms as observed response/no response/unproved. No original runtime values or scene proof.",
+  "parallel_g4": {
+    "run": 47552145928,
+    "job": 145774038417,
+    "observed_status": "in_progress",
+    "phase": "Compile authentic projected source assembly and inspect original MonoScript",
+    "full_export_success": true,
+    "source_projection_success": true
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "original_sh_inputs_verified": false,
+  "original_runtime_keyword_route_verified": false,
+  "original_scene_lighting_verified": false,
+  "all_gates_open": true
+}
