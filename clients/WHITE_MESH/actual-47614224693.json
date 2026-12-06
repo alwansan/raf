@@ -1,0 +1,50 @@
+{
+  "run_id": 47614224693,
+  "run_attempt": 1,
+  "job_id": 145970572535,
+  "head_sha": "02e1c60b22aa561ad86be2b2a91cc5b9b5801be0",
+  "conclusion": "failure",
+  "authored_controls": 3,
+  "stage": {
+    "XAPK": false,
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "PREPARED_SOURCE_SKYBOX_NATIVE_IMPORT",
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "editor_failure_category": "InvalidOperationException",
+    "editor_phase": "bundle",
+    "editor_shader_errors": 0,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15972862399,
+    "name": "wm01-skybox-native-47614224693-1",
+    "size_in_bytes": 720,
+    "digest": "sha256:1c55e8acaa9143c9a36299a9805a402b8f35f314d2e26e911f089cc53858eb44",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
