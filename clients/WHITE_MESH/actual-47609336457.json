@@ -1,0 +1,584 @@
+{
+  "run_id": 47609336457,
+  "run_attempt": 1,
+  "job_id": 145955170113,
+  "head_sha": "90df15233df0eed20ca2cd92f43038a7d7ed5a72",
+  "conclusion": "success",
+  "authored_controls": 6,
+  "observation": {
+    "XAPK": false,
+    "actual_guest_renderer": true,
+    "all_rollback_fields_exact": true,
+    "authored_control_samples_exact": 126,
+    "clean_exit": true,
+    "contrast": {
+      "a_rollback": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 0,
+        "decoded1": 0,
+        "hdr0": 0,
+        "hdr1": 0,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 0,
+        "raw1": 0
+      },
+      "b": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 18,
+        "decoded1": 18,
+        "hdr0": 0,
+        "hdr1": 0,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 18,
+        "raw1": 18
+      },
+      "intensity_rollback": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 0,
+        "decoded1": 0,
+        "hdr0": 0,
+        "hdr1": 0,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 0,
+        "raw1": 0
+      },
+      "probes_off": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 0,
+        "decoded1": 0,
+        "hdr0": 0,
+        "hdr1": 0,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 0,
+        "raw1": 0
+      },
+      "probes_rollback": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 0,
+        "decoded1": 0,
+        "hdr0": 0,
+        "hdr1": 0,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 0,
+        "raw1": 0
+      },
+      "zero_intensity": {
+        "box0max": 0,
+        "box0min": 0,
+        "box1max": 0,
+        "box1min": 0,
+        "decoded0": 18,
+        "decoded1": 18,
+        "hdr0": 18,
+        "hdr1": 18,
+        "probe0": 0,
+        "probe1": 0,
+        "raw0": 0,
+        "raw1": 0
+      }
+    },
+    "custom_cube0_switch_exact": true,
+    "custom_cube1_switch_exact": true,
+    "field_captures": 182,
+    "game_runtime": false,
+    "manual_global_binding": false,
+    "no_local_probes": true,
+    "original_assets_loaded": false,
+    "original_default_skybox_mode_verified": false,
+    "original_engine_binding_verified": false,
+    "original_runtime_hdr_values_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "rows": [
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "a"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "b"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "a_rollback"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "decoded1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "zero_intensity"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "intensity_rollback"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "probes_off"
+      },
+      {
+        "fields": {
+          "box0max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box0min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1max": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "box1min": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 0,
+            "uniform": true
+          },
+          "decoded0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "decoded1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "hdr0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "hdr1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe0": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "probe1": {
+            "exact_authored_samples": 0,
+            "finite_vectors": 18,
+            "uniform": true
+          },
+          "raw0": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          },
+          "raw1": {
+            "exact_authored_samples": 18,
+            "finite_vectors": 18,
+            "uniform": false
+          }
+        },
+        "label": "probes_rollback"
+      }
+    ],
+    "status": "OBSERVED_AUTHORED_ENGINE_REFLECTION_BINDINGS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15970504182,
+    "name": "wm01-engine-reflection-bindings-47609336457-1",
+    "size_in_bytes": 1401,
+    "digest": "sha256:bd8babf6e7a62de6e6c33704b19beabd08926cf3f2a7114ecd8819eed6083c3b",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
