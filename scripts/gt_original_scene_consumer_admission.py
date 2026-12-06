@@ -157,7 +157,7 @@ def census_scene(path,rows,targets,script_guid):
     guids=set(targets)
     headers,docs=scan(path,set(by),guids)
     result=Counter();partition=Counter()
-    owners={}
+    owners={};minimal=set()
     for local,body in docs.items():
         cls,stripped=headers[local];need(cls==114,"consumer_class")
         counts,links,owner=inspect(body,local,by[local],guids,script_guid)
@@ -176,7 +176,7 @@ def census_scene(path,rows,targets,script_guid):
                 if hit==(1,False):owners[local]=owner
         # This counts necessary prerequisites, never authorizes actual import.
         if not stripped and not counts["other_local"] and not counts["other_external"] and local in owners:
-            result["minimal_direct_dependency_candidates"]+=1
+            minimal.add(local)
     if owners:
         owner_headers,owner_docs=scan(path,set(owners.values()),guids)
         need(owner_headers==headers,"header_replay")
@@ -184,6 +184,7 @@ def census_scene(path,rows,targets,script_guid):
             linked=owner_backlink(owner_docs[owner],local)
             result["owner_backlink_exact"]+=int(linked)
             result["owner_backlink_missing"]+=int(not linked)
+            result["minimal_direct_dependency_candidates"]+=int(linked and local in minimal)
     need(partition["target_compute"]==len(rows) and partition["script"]==result["documents"] and
          partition["owner_gameobject"]==result["documents"],"partition")
     need(result["resolved_local_links"]+result["missing_local_links"]==partition["owner_gameobject"]+partition["other_local"],"local_partition")
