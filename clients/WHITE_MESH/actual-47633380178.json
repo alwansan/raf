@@ -1,0 +1,199 @@
+{
+  "run_id": 47633380178,
+  "run_attempt": 1,
+  "job_id": 146030844000,
+  "head_sha": "c9257809a695a26b189d0084993feeb690b2f75f",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "actual_setter_execution_verified": false,
+    "actual_texture_contents_verified": false,
+    "black_sky_root_cause_verified": false,
+    "candidate_groups": {
+      "texture2D": {
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 3
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 6
+        }
+      },
+      "textureCube": {
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 2
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 4
+        }
+      }
+    },
+    "exact_original_pair_reproduced": true,
+    "game_runtime": false,
+    "managed_files_rehashed": true,
+    "operand_classes": {
+      "this_field_chain": 5
+    },
+    "original_payload_exported": false,
+    "original_texture_argument_verified": false,
+    "original_texture_payload_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scan": {
+      "all_behaviour_headers_decoded": true,
+      "attempted_body_bytes": 32351148,
+      "behaviour_headers": 76161,
+      "caller_type_instances": 2,
+      "caller_types_with_serialized_instances": 1,
+      "decoded_behaviours": 76161,
+      "distinct_setter_caller_types": 1,
+      "owner_count": 82,
+      "script_identity_admitted": 76160,
+      "selected_scene_caller_type_instances": 0
+    },
+    "script_layout": {
+      "both_strict_full_body_roundtrip_exact": false,
+      "generated_schema_versions": 1,
+      "instances": [
+        {
+          "admission": "layout_unproved",
+          "base_fields": 4,
+          "bytes": 6552,
+          "embedded_node_present": false,
+          "generated_children": 105,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "independent_walk": {
+            "alignment_bytes": 14,
+            "array_and_string_counts": 6,
+            "body_bytes": 6552,
+            "bytes_consumed": 4852,
+            "completed_children": 35,
+            "completed_prefix_bytes": 4744,
+            "completed_target_fields": 5,
+            "failed_child_category": "struct",
+            "failure_category": "array",
+            "failure_reason": "count_budget",
+            "max_count_observed": 366,
+            "node_categories": {
+              "array": 5,
+              "pointer": 391,
+              "scalar": 804,
+              "string": 2,
+              "struct": 3
+            },
+            "nodes_visited": 1205,
+            "nonzero_alignment_bytes": 1,
+            "remaining_bytes": 1700,
+            "schema_children": 105,
+            "state": "bounded_walk_stopped"
+          },
+          "missing_target_fields": 5,
+          "native_graft_read": {
+            "category": "other",
+            "error": "ValueError"
+          },
+          "prior_strict": {
+            "category": "extent_mismatch",
+            "consumed_bytes": 32,
+            "expected_bytes": 6552
+          }
+        },
+        {
+          "admission": "layout_unproved",
+          "base_fields": 4,
+          "bytes": 6604,
+          "embedded_node_present": false,
+          "generated_children": 105,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "independent_walk": {
+            "alignment_bytes": 32,
+            "array_and_string_counts": 7,
+            "body_bytes": 6604,
+            "bytes_consumed": 5560,
+            "completed_children": 103,
+            "completed_prefix_bytes": 5556,
+            "completed_target_fields": 5,
+            "failed_child_category": "array",
+            "failure_category": "array",
+            "failure_reason": "count_budget",
+            "max_count_observed": 366,
+            "node_categories": {
+              "array": 6,
+              "pointer": 395,
+              "scalar": 976,
+              "string": 2,
+              "struct": 28
+            },
+            "nodes_visited": 1407,
+            "nonzero_alignment_bytes": 2,
+            "remaining_bytes": 1044,
+            "schema_children": 105,
+            "state": "bounded_walk_stopped"
+          },
+          "missing_target_fields": 5,
+          "native_graft_read": {
+            "category": "other",
+            "error": "ValueError"
+          },
+          "prior_strict": {
+            "category": "extent_mismatch",
+            "consumed_bytes": 32,
+            "expected_bytes": 6604
+          }
+        }
+      ],
+      "original_asset_modified": false
+    },
+    "script_layout_phase": "complete",
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_SCRIPT_BINARY_WALK",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15981096275,
+    "name": "wm01-skybox-script-binary-walk-47633380178-1",
+    "size_in_bytes": 1309,
+    "digest": "sha256:8a5a3c59e2346c3344fcc267c4f6b046db6584222fc4f24109ce95fd4137bf99",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
