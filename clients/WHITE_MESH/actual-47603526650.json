@@ -1,0 +1,98 @@
+{
+  "run_id": 47603526650,
+  "run_attempt": 1,
+  "job_id": 145936915701,
+  "head_sha": "11249d687e02f4afd181cf65626d29428c931593",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "bc6h": {
+      "blocks": 8202,
+      "face_order_verified": false,
+      "independent_of_unity_image_conversion": true,
+      "interpretations": {
+        "signed": {
+          "above_one_components": 377300,
+          "components": 393696,
+          "finite_components": 393696,
+          "half_float_exact_blocks": 8202,
+          "negative_components": 0,
+          "nonfinite_components": 0,
+          "nonzero_components": 393696
+        },
+        "unsigned": {
+          "above_one_components": 0,
+          "components": 393696,
+          "finite_components": 393696,
+          "half_float_exact_blocks": 8202,
+          "negative_components": 0,
+          "nonfinite_components": 0,
+          "nonzero_components": 393696
+        }
+      },
+      "mip_order_verified": false,
+      "mode_counts": {
+        "0": 487,
+        "2": 1412,
+        "3": 63,
+        "6": 258,
+        "7": 741,
+        "11": 5137,
+        "14": 75,
+        "15": 9,
+        "18": 20
+      },
+      "orientation_verified": false,
+      "padded_block_components_counted": true,
+      "reserved_mode_blocks": 0,
+      "runtime_sampling_verified": false,
+      "source_signedness_verified": false,
+      "two_independent_decoders": false
+    },
+    "bytes_per_face": 21872,
+    "decoder_calibration_pass": true,
+    "decoder_commit": "80859ed3b7afb1c527a2a99d70c61457bea72d0c",
+    "face_order_verified": false,
+    "game_runtime": false,
+    "historical_payload_contract_exact": true,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "original_shader_hdr_decode_verified": false,
+    "phase": "complete",
+    "provider_authenticated_and_rehashed": true,
+    "six_face_mip_extent_count": 48,
+    "source_descriptor": {
+      "complete_image_size_relation": "one_face_payload",
+      "face_order_verified": false,
+      "format": 24,
+      "height": 128,
+      "image_count": 6,
+      "mips": 8,
+      "orientation_verified": false,
+      "payload_bytes": 131232,
+      "raw_color_space": 0,
+      "runtime_sample_verified": false,
+      "shader_hdr_decode_verified": false,
+      "six_face_chain_extent_state": "six_full_face_chains_extent_exact",
+      "storage": "stream",
+      "texture_dimension_raw": 2,
+      "width": 128
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_BC6H_BLOCK_CENSUS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15967568954,
+    "name": "wm01-original-bc6h-census-47603526650-1",
+    "size_in_bytes": 895,
+    "digest": "sha256:bab3ce7dba5a18570744ee45aeb5c2e217167522c4b56eb22493cb35b901e633",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
