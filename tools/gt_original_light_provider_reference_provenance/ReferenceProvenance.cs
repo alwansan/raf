@@ -89,7 +89,8 @@ internal static partial class Program
             if(code is not (Code.Ldfld or Code.Ldsfld))return(0,null);
             bool stat=code==Code.Ldsfld;
             var match=named.Where(f=>f.IsStatic==stat&&FieldKey(f)==key).ToArray();
-            return match.Length==1?(7,match[0]):match.Length==0?(5,null):(6,null);
+            if(match.Length==1)return(7,match[0]);
+            return(match.Length==0?5:6,null);
         }
         if(r is MethodReference m)
         {
@@ -97,7 +98,8 @@ internal static partial class Program
             var named=owners[0].Methods.Where(f=>f.Name==r.Name).ToArray();
             if(named.Length==0)return(4,null);
             var match=named.Where(f=>f.IsStatic==!m.HasThis&&MethodKey(f)==key).ToArray();
-            return match.Length==1?(7,match[0]):match.Length==0?(5,null):(6,null);
+            if(match.Length==1)return(7,match[0]);
+            return(match.Length==0?5:6,null);
         }
         return(0,null);
     }
