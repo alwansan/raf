@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_STATIC_MANAGED_LIGHT_CFG_PRODUCER_CENSUS",
+  "as_of": "2026-12-06 Baghdad",
+  "prior_run": 47594324374,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json",
+  "prior_receipt_blob": "1fb091e05e3a0289a72100ba47e0a50677ca71ad",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-cfg-producers.yml",
+  "scanner_blob": "23c7f2e5167189fc2e9b4c6153e40a52899f2502",
+  "prior_helper_blob": "9ea2aedaa6fc1ca942e8dcb26438b349f0df3230",
+  "partial_helper_blob": "62f9b6a7dff76d659ffbe3cc94005ec48b15c325",
+  "cfg_helper_blob": "fa53ff2663493999123e4c64d001ec7d05ad098e",
+  "planned_prior_controls": 119,
+  "planned_new_controls": 16,
+  "expected_target_local_sites": 1,
+  "expected_static_candidates": [
+    4,
+    7
+  ],
+  "provider_authentication_required": [
+    151,
+    151
+  ],
+  "scope": "Exact prior aggregate replay; only unresolved local candidate; conservative reverse nearest reaching-store census restricted to structurally entry-reachable CFG nodes, unknown entry paths and ambiguous categories retained; no runtime reachability, literal values, identifiers, offsets or signature relaxation.",
+  "actual_observed": false,
+  "method_signature_resolution_verified": false,
+  "runtime_reachability_verified": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Observe source-free fixtures before authenticating source and classifying the one previously unresolved local."
+}
