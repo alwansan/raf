@@ -1,0 +1,253 @@
+{
+  "run_id": 47670294316,
+  "run_attempt": 1,
+  "job_id": 146147622326,
+  "head_sha": "a026fbb5c62ccedc93cbddbc54d716d8b125c0bc",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "formula": {
+      "caller_argument_shapes": [
+        [
+          "field",
+          0,
+          "color",
+          [
+            "this"
+          ]
+        ],
+        [
+          "add",
+          [
+            "f32",
+            "literal"
+          ],
+          [
+            "mul",
+            [
+              "field",
+              1,
+              "float",
+              [
+                "this"
+              ]
+            ],
+            [
+              "field",
+              2,
+              "float",
+              [
+                "this"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "caller_field_provenance": [
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 0,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 0,
+          "field_type": "color",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "color",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 4,
+          "this_receiver_stores": 4,
+          "writer_expression_counts": {
+            "api_color": 4,
+            "api_other_unity": 2,
+            "bounded_stack_graph_complete": 3,
+            "call": 6,
+            "instance_field": 11,
+            "local_unexpanded": 3,
+            "roots": 4,
+            "this": 5
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 1,
+          "constructor_stores": 0,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 0,
+          "distinct_writer_methods": 1,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 0,
+          "metadata_serialization_candidate": false,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": false,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 1,
+          "this_receiver_stores": 1,
+          "writer_expression_counts": {
+            "api_curve": 1,
+            "api_math": 1,
+            "api_other_system": 1,
+            "bounded_stack_graph_complete": 1,
+            "call": 3,
+            "instance_field": 4,
+            "roots": 1,
+            "this": 3,
+            "virtual_dispatch_unproved": 2
+          }
+        },
+        {
+          "address_sites": 0,
+          "all_direct_stores_same_finite_literal_candidate": false,
+          "anonymous_field": 2,
+          "constructor_stores": 1,
+          "definition_count": 1,
+          "distinct_finite_literal_values": 2,
+          "distinct_writer_methods": 3,
+          "field_root_store_sites": 0,
+          "field_type": "float",
+          "finite_literal_stores": 2,
+          "metadata_serialization_candidate": true,
+          "named_lifecycle_stores": 1,
+          "not_serialized": false,
+          "operand_type": "float",
+          "public": true,
+          "readonly": false,
+          "serialize_field": false,
+          "sole_observed_constructor_literal_candidate": false,
+          "static": false,
+          "store_sites": 4,
+          "this_receiver_stores": 4,
+          "writer_expression_counts": {
+            "api_other_unity": 2,
+            "arithmetic": 2,
+            "bounded_stack_graph_complete": 3,
+            "call": 2,
+            "instance_field": 11,
+            "local_unexpanded": 3,
+            "numeric_literal": 2,
+            "roots": 4,
+            "this": 5
+          }
+        }
+      ],
+      "caller_operation_counts": {
+        "add": 1,
+        "f32": 1,
+        "field": 3,
+        "mul": 1,
+        "this": 3
+      },
+      "distinct_caller_fields": 3,
+      "exact_provider_and_argument_expression": true,
+      "original_constructor_or_runtime_values_admitted": false,
+      "provider_expression": [
+        "color",
+        [
+          "mul",
+          [
+            "channel",
+            "r",
+            [
+              "arg",
+              0
+            ]
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "mul",
+          [
+            "channel",
+            "g",
+            [
+              "arg",
+              0
+            ]
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "mul",
+          [
+            "channel",
+            "b",
+            [
+              "arg",
+              0
+            ]
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        [
+          "mul",
+          [
+            "channel",
+            "a",
+            [
+              "arg",
+              0
+            ]
+          ],
+          [
+            "arg",
+            1
+          ]
+        ]
+      ],
+      "provider_operation_counts": {
+        "arg": 8,
+        "channel": 4,
+        "color": 1,
+        "mul": 4
+      }
+    },
+    "game_runtime": false,
+    "measurement_complete": true,
+    "ordinal": 4,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_PROVIDER_FORMULA",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15996723409,
+    "name": "wm01-skybox-color-provider-formula-47670294316-1",
+    "size_in_bytes": 3230,
+    "digest": "sha256:7139cfb8326656da7128c2d2effd36fe4b386f7efbdfa9875b69a001d58bd0dd",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
