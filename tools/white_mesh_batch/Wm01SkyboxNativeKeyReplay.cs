@@ -30,6 +30,7 @@ public static class Wm01SkyboxNativeKeyReplay {
         return h;
     }
     static void Control(Receipt r){
+        r.phase="authored_create";
         var a=ScriptableObject.CreateInstance<Wm01NativeKeyHolder>();
         var g=new Gradient();g.mode=GradientMode.Blend;
         g.SetKeys(new[]{new GradientColorKey(Color.red,0f),new GradientColorKey(Color.blue,1f)},
@@ -37,16 +38,22 @@ public static class Wm01SkyboxNativeKeyReplay {
         var c=new AnimationCurve(new Keyframe(0f,0f,1f,1f),new Keyframe(1f,1f,1f,1f));
         c.preWrapMode=WrapMode.ClampForever;c.postWrapMode=WrapMode.Loop;
         a.gradients=new[]{g};a.curves=new[]{c};
+        r.phase="authored_native_overwrite";
         var b=Read(EditorJsonUtility.ToJson(a));
+        r.phase="authored_array_counts";
         Need(b.gradients.Length==1&&b.curves.Length==1);
         var q=b.gradients[0];var w=b.curves[0];
-        Need(q.mode==g.mode&&q.colorKeys.Length==2&&q.alphaKeys.Length==2&&w.length==2&&
-            w.preWrapMode==c.preWrapMode&&w.postWrapMode==c.postWrapMode);
+        r.phase="authored_key_modes";
+        Need(q.mode==g.mode&&q.colorKeys.Length==2&&q.alphaKeys.Length==2&&w.length==2);
+        r.phase="authored_wrap_modes";
+        Need(w.preWrapMode==c.preWrapMode&&w.postWrapMode==c.postWrapMode);
         r.authored_roundtrip=true;
+        r.phase="authored_repeat";
         for(int i=0;i<=16;i++){
             float t=i/16f;
             Need(Same(g.Evaluate(t),q.Evaluate(t))&&Same(c.Evaluate(t),w.Evaluate(t)));
         }
+        r.phase="authored_midpoint";
         Need(Mathf.Abs(q.Evaluate(.5f).a-.5f)<.0001f&&Mathf.Abs(w.Evaluate(.5f)-.5f)<.0001f);
         r.authored_evaluation=true;
         UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);
@@ -57,17 +64,21 @@ public static class Wm01SkyboxNativeKeyReplay {
         string run=i>=0&&i+1<args.Length?args[i+1]:"";
         var r=new Receipt{run_id=run,unity_version=Application.unityVersion};int rc=2;
         try{
+            r.phase="private_guard";
             Need(Application.isBatchMode&&EditorUserBuildSettings.activeBuildTarget==BuildTarget.Android&&r.unity_version=="2021.3.45f2"&&run.Length>0&&
                 File.ReadAllText(Path.Combine(root,"editor-output-private")).Trim()==run&&File.ReadAllText(Path.Combine(root,"native-keys-run-id")).Trim()==run);
             r.private_guard=true;r.phase="authored_control";Control(r);
-            r.phase="native_json_overwrite";
+            r.phase="native_input_digest";
             var bytes=File.ReadAllBytes(Path.Combine(root,"native-keys-input.json"));Need(bytes.Length>0&&bytes.Length<=1024*1024);
             using(var sha=SHA256.Create())r.input_sha256=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
             Need(r.input_sha256==File.ReadAllText(Path.Combine(root,"native-keys-input.sha256")).Trim());
             string raw=Encoding.UTF8.GetString(bytes);
-            var a=Read(raw);var b=Read(raw);
+            r.phase="native_first_load";var a=Read(raw);
+            r.phase="native_second_load";var b=Read(raw);
+            r.phase="native_array_counts";
             Need(a.gradients.Length==3&&a.curves.Length==3&&b.gradients.Length==3&&b.curves.Length==3);
             r.gradients=3;r.curves=3;r.original_objects_loaded=true;
+            r.phase="native_reserialize";
             File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-a.json"),EditorJsonUtility.ToJson(a));
             File.WriteAllText(Path.Combine(root,"native-keys-roundtrip-b.json"),EditorJsonUtility.ToJson(b));
             r.phase="evaluate_grid";

@@ -94,6 +94,27 @@ def check(o,phase,condition):
     o["phase"]=phase
     need(condition)
 
+ENGINE_PHASES=("entry","private_guard","authored_control","authored_create","authored_native_overwrite",
+    "authored_array_counts","authored_key_modes","authored_wrap_modes","authored_repeat",
+    "authored_midpoint","native_json_overwrite","native_input_digest","native_first_load",
+    "native_second_load","native_array_counts","native_reserialize","evaluate_grid","complete")
+ENGINE_FLAGS=("private_guard","authored_roundtrip","authored_evaluation","original_objects_loaded","complete")
+ENGINE_COUNTS=("gradients","curves","gradient_samples","curve_samples","finite_gradient_samples",
+    "finite_curve_samples","identical_gradient_samples","identical_curve_samples","changed_gradient_intervals","changed_curve_intervals")
+ENGINE_ERRORS=("InvalidOperationException","ArgumentException","ArgumentNullException","NullReferenceException",
+    "IOException","FileNotFoundException","UnauthorizedAccessException","UnityException","IndexOutOfRangeException",
+    "FormatException","NotSupportedException","InvalidCastException","TypeLoadException")
+def engine_diagnostics(r):
+    # Only allowlisted phase/error enums, exact booleans and bounded counters.
+    # Even on editor failure, never forward arbitrary private text or hashes.
+    q=dict(engine_control_flags={k:r.get(k) is True for k in ENGINE_FLAGS},
+        engine_phase=r.get("phase") if r.get("phase") in ENGINE_PHASES else "unproved")
+    e=r.get("failure_category")
+    q["engine_failure_category"]=e if e in ENGINE_ERRORS else ("none" if not e else "other")
+    q["engine_sample_counts"]={k:r[k] for k in ENGINE_COUNTS
+        if type(r.get(k)) is int and 0<=r[k]<=102}
+    return q
+
 def verify(a,o):
     o["phase"]="immutable_history";history()
     o["phase"]="prepared_stage_receipt"
@@ -108,22 +129,21 @@ def verify(a,o):
     o["phase"]="private_editor_guard"
     o["editor_guard_run_matches"]=(ROOT/"editor-output-private").read_text().strip()==a.run_id
     o["editor_guard_exit_zero"]=(ROOT/"editor-exit-code").read_text().strip()=="0"
-    need(o["editor_guard_run_matches"] and o["editor_guard_exit_zero"])
+    need(o["editor_guard_run_matches"])
     o["phase"]="private_engine_receipt"
-    r=json.loads((ROOT/"native-keys-engine-receipt.json").read_text())
+    p=ROOT/"native-keys-engine-receipt.json"
+    o["engine_receipt_present"]=p.is_file()
+    need(o["engine_receipt_present"] and 0<p.stat().st_size<=16384)
+    r=json.loads(p.read_text())
     check(o,"engine_receipt_identity",r["run_id"]==a.run_id and r["unity_version"]=="2021.3.45f2")
-    o["phase"]="engine_receipt_controls"
-    flags=("private_guard","authored_roundtrip","authored_evaluation","original_objects_loaded","complete")
-    o["engine_control_flags"]={k:r.get(k) is True for k in flags}
-    # Never copy arbitrary private exception messages or paths.
-    o["engine_phase"]=r.get("phase") if r.get("phase") in ("entry","authored_control","native_json_overwrite","evaluate_grid","complete") else "unproved"
-    need(all(o["engine_control_flags"].values()))
+    o.update(engine_diagnostics(r))
+    # Do not discard the safe C# receipt merely because the actual editor
+    # exited nonzero. Capture its phase first, then retain the strict exit gate.
+    check(o,"actual_editor_exit_gate",o["editor_guard_exit_zero"])
+    check(o,"engine_receipt_controls",all(o["engine_control_flags"].values()))
     o["phase"]="engine_sample_counts"
-    counts=("gradients","curves","gradient_samples","curve_samples","finite_gradient_samples",
-        "finite_curve_samples","identical_gradient_samples","identical_curve_samples","changed_gradient_intervals","changed_curve_intervals")
-    need(all(type(r.get(k)) is int and 0<=r[k]<=102 for k in counts))
-    o["engine_sample_counts"]={k:r[k] for k in counts}
-    need(r["gradients"]==r["curves"]==3 and all(r[k]==51 for k in counts[2:8]))
+    need(len(o["engine_sample_counts"])==len(ENGINE_COUNTS))
+    need(r["gradients"]==r["curves"]==3 and all(r[k]==51 for k in ENGINE_COUNTS[2:8]))
     o["phase"]="private_input_integrity"
     raw=(ROOT/"native-keys-input.json").read_bytes()
     digest=hashlib.sha256(raw).hexdigest()
@@ -179,6 +199,18 @@ class Controls(unittest.TestCase):
         self.assertFalse(q["gradients"]["all_source_members_exact"])
         self.assertTrue(q["curves"]["all_source_members_exact"])
         self.assertFalse(q["gradients"]["same_mismatch_census"])
+    def test_failed_engine_receipt_redaction(self):
+        q=engine_diagnostics(dict(phase="authored_wrap_modes",failure_category="InvalidOperationException",
+            private_guard=True,authored_roundtrip=False,gradient_samples=0,curves=-2,input_sha256="private"))
+        self.assertEqual(q["engine_phase"],"authored_wrap_modes")
+        self.assertEqual(q["engine_failure_category"],"InvalidOperationException")
+        self.assertEqual(q["engine_sample_counts"],{"gradient_samples":0})
+        self.assertFalse(q["engine_control_flags"]["complete"])
+        self.assertNotIn("private",json.dumps(q).replace("private_guard",""))
+        q=engine_diagnostics(dict(phase="/private/path",failure_category="secret",gradient_samples=1000))
+        self.assertEqual(q["engine_phase"],"unproved")
+        self.assertEqual(q["engine_failure_category"],"other")
+        self.assertEqual(q["engine_sample_counts"],{})
     def test_checkpoint_preserved(self):
         q={}
         with self.assertRaises(Exception):check(q,"engine_receipt_identity",False)
