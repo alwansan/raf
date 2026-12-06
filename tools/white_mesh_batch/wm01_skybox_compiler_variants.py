@@ -71,7 +71,7 @@ def variants(folder,source,o):
         image_count=sum(len(vref.get(k,[])) for k in ("separate_images","separate_samplers","textures","images"))
         dis=folder/"vertex-opcodes.spvasm";need(command(["spirv-dis",str(folder/"vert.spv"),"-o",str(dis)]))
         import re
-        op_count=len(re.findall(r"\\bOp(?:Image[A-Za-z0-9]+|SampledImage)\\b",dis.read_text()))
+        op_count=len(re.findall(r"\bOp(?:Image[A-Za-z0-9]+|SampledImage)\b",dis.read_text()))
         o.update(vertex_image_resource_count=image_count,vertex_image_opcode_count=op_count)
         if image_count==op_count==0:
             g,n=guard.guard_source(parts,True);o["fragment_only_resource_declarations"]=n
@@ -121,13 +121,13 @@ def stage(a,o):
             need(raw.count(source)==1)
             candidate=raw.replace(source,body,1).replace(native.NAME,native.NAME+"/"+label,1)
             if compiler=="default":
-                need(candidate.count("#pragma use_dxc vulkan\\n")==1)
-                candidate=candidate.replace("#pragma use_dxc vulkan\\n","",1)
+                need(candidate.count("#pragma use_dxc vulkan\n")==1)
+                candidate=candidate.replace("#pragma use_dxc vulkan\n","",1)
             b=candidate.encode();(ROOT/(label+".shader")).write_bytes(b);row["sha256"]=native.sha(b)
         rows.append(row)
     o["offline_variants"]=[{k:v for k,v in r.items() if k!="sha256"} for r in rows]
     o["phase"]="alternative_admission";need(any(x["admitted"] and x["label"]!="raw_dxc" for x in rows))
-    p["variants"]=rows;(ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\\n")
+    p["variants"]=rows;(ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
     o.update(status="PREPARED_SKYBOX_COMPILER_VARIANTS",phase="complete")
 def verify(a,o):
     import UnityPy
