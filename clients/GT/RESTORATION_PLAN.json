@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_return_tree_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_RETURN_EXPRESSION_TREE_AND_FIELD_PROVENANCE",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_RETURN_EXPRESSION_TREE_AND_FIELD_PROVENANCE_PASS",
     "base": "473816dd2362452ae1c581bcc66f08cc507dd22b",
     "head": "d3723f0a8b4ffdd6d3f7bec715b6892dd6a3381a",
     "prior_run": 47635264258,
@@ -10,15 +10,15 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-return-tree.yml",
     "workflow_blob": "dabdd8b75d906bd4e9f5b11ce844db2f2e21b069",
     "run": 47636601817,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47636601678,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 259,
     "planned_new_controls": 10,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "scope": "Bounded original ordered arithmetic expression shape, exact local field references, direct argument/argument-address instance receivers, physical argument slots and constructor input-field associations. Unknown leaves retained. No original identities, constants, evaluation or runtime binding inference.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -26,8 +26,164 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-prepared.json",
-    "next": "Require 269 authored controls before original acquisition, 151 provider hashes before/after, exact prior aggregate replay, independently partitioned expression shape and output-field associations. Preserve unknown leaves. Observe G4 47634344962 separately; prioritize restoration based on confirmed original identities."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-actual-47636601817.json",
+    "next": "Group 1 all four expression trees structurally admitted: 4 add/4 sub/4 mul, 12 exact local instance-field reads, 4 distinct fields, 8 argument-field pairs, 3 physical argument slots, 4 exact constructor input/output mappings. Group 0 tree 1 add/1 sub/1 mul, 3 argument leaves and one call leaf unresolved. Authenticate exact local call operand and bounded body; then assess isolated source-equivalent arithmetic execution/repair without assuming live SH values.",
+    "job": 146041119607,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11,
+      10,
+      9,
+      10
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15981852322,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "arithmetic_nodes": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_input_mappings": 0,
+          "distinct_argument_field_pairs": 0,
+          "distinct_argument_slots": 2,
+          "distinct_field_definitions": 0,
+          "distinct_output_fields": 0,
+          "exact_field_references": 0,
+          "field_forms": [
+            0,
+            0,
+            0
+          ],
+          "field_receiver_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_tree_outcomes": [
+            0,
+            0,
+            1
+          ],
+          "input_widths": [
+            1,
+            7,
+            3
+          ],
+          "leaf_partition": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "output_field_mappings": 0,
+          "root_partition": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "arithmetic_nodes": [
+            0,
+            4,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "constructor_input_mappings": 4,
+          "distinct_argument_field_pairs": 8,
+          "distinct_argument_slots": 3,
+          "distinct_field_definitions": 4,
+          "distinct_output_fields": 4,
+          "exact_field_references": 12,
+          "field_forms": [
+            12,
+            0,
+            0
+          ],
+          "field_receiver_partition": [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_tree_outcomes": [
+            0,
+            4,
+            0
+          ],
+          "input_widths": [
+            4,
+            28,
+            3
+          ],
+          "leaf_partition": [
+            0,
+            4,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "output_field_mappings": 4,
+          "root_partition": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_return_shape_checkpoint": {
     "status": "ACTUAL_BOUNDED_ORIGINAL_RETURN_EXPRESSION_AND_CONSTRUCTOR_SHAPE_PASS",
@@ -271,7 +427,7 @@
     "evidence_source": "Actual independent aggregate log, completed job and step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_hierarchy_stream_actual_checkpoint": {
-    "status": "PREPARED_ORIGINAL_FULL_EXPLICIT_TRANSFORM_FRONTIER",
+    "status": "ACTUAL_ORIGINAL_FULL_EXPLICIT_TRANSFORM_FRONTIER_RECIPROCAL_PASS",
     "base": "c927180a87bcf7354aa99fbde14081b10c007835",
     "head": "a8f6db63646907843816babaeb5542fa3c28ec8b",
     "prior_run": 47630846536,
@@ -285,7 +441,7 @@
     "workflow": ".github/workflows/raft-gt-original-scene-hierarchy-stream-actual.yml",
     "workflow_blob": "e891a6c9f08571c5f12c8b374a2145b190d88477",
     "run": 47634344962,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47634344865,
     "runner_guard_conclusion": "success",
     "planned_stream_controls": 19,
@@ -298,9 +454,9 @@
     "document_byte_bound": 8388608,
     "retained_nonchild_unavailable": 1,
     "retained_unadmitted": 8,
-    "actual_observed": false,
-    "explicit_transform_frontier_classified": false,
-    "all_explicit_transform_pairs_reciprocal": false,
+    "actual_observed": true,
+    "explicit_transform_frontier_classified": true,
+    "all_explicit_transform_pairs_reciprocal": true,
     "whole_frontier_verified": false,
     "original_scene_loaded": false,
     "projection_authorized": false,
@@ -309,8 +465,61 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-prepared.json",
-    "next": "Observe pinned workflow and both controls before source checkout; require prior exact 134 original files, export, lineage and same-run gap aggregate replay; reconcile 6430 pairs with 73 prior reciprocal and all 6357 new outcomes, retain unknown and unavailable; original rehash, independent validator, private cleanup and aggregate artifact. Do not claim whole frontier or game repair."
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-47634344962.json",
+    "next": "All 6430 explicit frontier Transform pairs are reciprocal, with 6357 newly verified. Remaining 1 unavailable nonchild endpoint and 8 structurally unadmitted routes need exact path-specific bounded classification. Preserve whole frontier and runtime gates open. No need to repeat full child stream solely for another unrelated check.",
+    "job": 146033886927,
+    "conclusion": "success",
+    "authored_stream_controls_passed": 19,
+    "authored_prior_gap_controls_passed": 41,
+    "exact_prior_nonchild_aggregate_replayed": true,
+    "independent_aggregate_pass": true,
+    "cleanup_pass": true,
+    "artifact": 15982685304,
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-stream-actual-prepared.json",
+    "totals": {
+      "candidate_pairs": 6430,
+      "candidate_parents": 57,
+      "outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6430
+      ],
+      "remaining_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6357
+      ],
+      "remaining_pairs": 6357,
+      "retained_nonchild_unavailable": 1,
+      "retained_unadmitted": 8,
+      "sample_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73
+      ],
+      "sample_pairs": 73,
+      "distinct_endpoint_documents_available_sum": 6487,
+      "unavailable_transform_endpoint_documents": 0,
+      "nonchild_reciprocal": 81,
+      "combined_classified_reciprocal": 6511,
+      "combined_frontier": 6520
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_hierarchy_stream_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_FULL_TRANSFORM_FRONTIER_STREAMING_CONTROLS_PASS",
