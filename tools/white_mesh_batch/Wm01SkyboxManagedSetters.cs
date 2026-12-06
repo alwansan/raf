@@ -12,7 +12,14 @@ public static class Wm01SkyboxManagedSetters {
     static IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> roots) {
         foreach(var t in roots) { yield return t; foreach(var x in Types(t.NestedTypes)) yield return x; }
     }
-    static string Key(FieldReference f) { return f==null ? null : f.FullName; }
+    static string Key(FieldReference f) {
+        if(f==null)return null;
+        var scope=f.DeclaringType.Scope;
+        var module=scope as ModuleDefinition;
+        var assembly=scope as AssemblyNameReference;
+        string identity=module!=null&&module.Assembly!=null?module.Assembly.Name.FullName:assembly!=null?assembly.FullName:null;
+        return identity==null?null:identity+"|"+f.FullName;
+    }
     static bool Call(Instruction i) { return i.OpCode.Code==Code.Call || i.OpCode.Code==Code.Callvirt; }
     static MethodReference Ref(Instruction i) { return Call(i)?i.Operand as MethodReference:null; }
     static bool PropertyID(MethodReference m) {
@@ -99,7 +106,7 @@ public static class Wm01SkyboxManagedSetters {
                     var s=i.OpCode.Code==Code.Ldstr?i.Operand as string:null;
                     if(s!=null&&targets.Contains(s)) { exactLiteralTargets.Add(s);Inc(counters,"exact_literal_sites"); }
                     if(i.OpCode.Code==Code.Stsfld||i.OpCode.Code==Code.Stfld) {
-                        string field=Key(i.Operand as FieldReference);Need(field!=null);
+                        string field=Key(i.Operand as FieldReference);if(field==null)continue;
                         int n;fieldWrites.TryGetValue(field,out n);fieldWrites[field]=n+1;
                     }
                     if(!PropertyID(Ref(i)))continue;
@@ -109,12 +116,12 @@ public static class Wm01SkyboxManagedSetters {
                     var next=i.Next;
                     while(next!=null&&next.OpCode.Code==Code.Nop&&!boundaries.Contains(next))next=next.Next;
                     if(next==null||boundaries.Contains(next)||next.OpCode.Code!=Code.Stsfld)continue;
-                    var f=next.Operand as FieldReference;var key=Key(f);Need(key!=null);
+                    var f=next.Operand as FieldReference;var key=Key(f);if(key==null)continue;
                     if(f.FieldType.FullName!="System.Int32")continue;
                     HashSet<string> v;if(!idFields.TryGetValue(key,out v))idFields[key]=v=new HashSet<string>();
                     v.Add(value);
                     // Require type initializer in same declaring type and sole observed field write.
-                    if(m.Name==".cctor" && m.IsStatic && m.DeclaringType.FullName==f.DeclaringType.FullName)fieldInitializers.Add(key);
+                    if(m.Name==".cctor" && m.IsStatic && m.DeclaringType.FullName==f.DeclaringType.FullName && m.DeclaringType.Fields.Any(x=>Key(x)==key && x.IsStatic && x.IsInitOnly))fieldInitializers.Add(key);
                 }
             }
             foreach(var m in methods) {
