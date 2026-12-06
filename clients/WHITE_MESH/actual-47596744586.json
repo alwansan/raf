@@ -1,0 +1,65 @@
+{
+  "run_id": 47596744586,
+  "run_attempt": 1,
+  "job_id": 145915400192,
+  "head_sha": "b968eddc94c33917ba72aaf64eebcd5d35296951",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "actual_vertex_bounds_verified": false,
+    "cases": [
+      {
+        "case_index": 0,
+        "counts": {
+          "active_lights": 106,
+          "world_transform_admitted": 106
+        },
+        "point_range_classes": {
+          "outside_serialized_range": 105
+        },
+        "source_mesh_edge_exact": true,
+        "source_world_bounds_serialized_affine_enclosure": true,
+        "spot_range_classes": {
+          "outside_serialized_range": 1
+        }
+      },
+      {
+        "case_index": 3,
+        "counts": {
+          "active_lights": 106,
+          "world_transform_admitted": 106
+        },
+        "point_range_classes": {
+          "outside_serialized_range": 105
+        },
+        "source_mesh_edge_exact": true,
+        "source_world_bounds_serialized_affine_enclosure": true,
+        "spot_range_classes": {
+          "outside_serialized_range": 1
+        }
+      }
+    ],
+    "game_runtime": false,
+    "historical_light_context_exact": true,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "runtime_contribution_verified": false,
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SERIALIZED_LIGHT_RANGE_BROAD_PHASE",
+    "stream_payloads_acquired": false
+  },
+  "artifact": {
+    "id": 15965138126,
+    "name": "wm01-second-cohort-light-spatial-47596744586-1",
+    "size_in_bytes": 518,
+    "digest": "sha256:33462474a2a0a2d0ab7ba1900bc65094234020c9007f97fe99dfb636310dad25",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
