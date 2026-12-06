@@ -37,11 +37,16 @@ def prove(text,folder,label,allow_location=False):
     except Exception:return dict(admitted=False,normalized_exact=False,comparison_only_location_remap=False)
 def safe_error(e):
     return type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","AttributeError","IndexError","OSError","FileNotFoundError","RuntimeError","UnicodeDecodeError"} else "other"
+def join_sections(parts):
+    # Match the original composer's exact [shared declarations, vertex, fragment]
+    # contract. Do not expand the vertex string into individual characters.
+    need(type(parts) in (list,tuple) and len(parts)==3 and type(parts[0]) is list
+         and all(type(x) is str for x in parts[0]) and all(type(x) is str for x in parts[1:]))
+    return "\n".join([*parts[0],*parts[1:]])
 def variants(folder,source,o):
     o["phase"]="composer_sections"
     parts=json.loads((folder/"stage-sections.json").read_text())
-    need(type(parts) is list and len(parts)==3 and isinstance(parts[0],list))
-    o["section_join_exact"]=source=="\n".join([*parts[0],*parts[1]])
+    o["section_join_exact"]=source==join_sections(parts)
     need(o["section_join_exact"])
     out=[];seen=set();attempts=[];o["offline_variant_attempts"]=attempts
     def offer(label,body,compiler,allow=False):
@@ -173,6 +178,24 @@ class Controls(unittest.TestCase):
         r=native.load(Path("clients/WHITE_MESH/actual-47615680489.json"))
         need(r["conclusion"]=="failure" and r["head_sha"]=="0ca9bb4ee28978f732d0dff03bbcf73b37a9caf2" and r["observation"]["status"]=="INCONCLUSIVE")
         self.assertEqual(safe_error(ValueError("private")),"ValueError")
+    def test_exact_composer_sections(self):
+        from scripts.gt_original_921_shaderlab import combine_stages
+        vertex="float4 gt_vs_main(float4 p:POSITION):SV_POSITION{return p;}"
+        fragment="float4 gt_fs_main():SV_Target{return float4(1,0,0,1);}"
+        shared=["float4 authored_color;"]
+        parts=[shared,vertex,fragment]
+        self.assertEqual(join_sections(parts),"\n".join([*shared,vertex,fragment]))
+        self.assertNotEqual(join_sections(parts),"\n".join([*shared,*vertex]))
+        actual=combine_stages(vertex,fragment,stage_sections=True)
+        self.assertEqual(join_sections(actual),combine_stages(vertex,fragment))
+        self.assertEqual(join_sections(json.loads(json.dumps(actual))),combine_stages(vertex,fragment))
+        with self.assertRaises(ValueError):join_sections([shared,vertex])
+    def test_previous_section_failure(self):
+        for run in (47616473789,47616493546):
+            r=native.load(Path(f"clients/WHITE_MESH/actual-{run}.json"))
+            q=r["observation"]
+            need(r["conclusion"]=="failure" and q["phase"]=="composer_sections"
+                 and q["offline_pair_receipt_exact"] is True and q["section_join_exact"] is False)
     def test_guard(self):
         p=[["float4 t;"],"float4 gt_vs_main(){return t;}","float4 gt_fs_main(){return t;}"]
         s,n=guard.guard_source(p,False);self.assertEqual(n,0);self.assertIn(guard.VERTEX_GUARD,s);self.assertIn(guard.FRAGMENT_GUARD,s)
