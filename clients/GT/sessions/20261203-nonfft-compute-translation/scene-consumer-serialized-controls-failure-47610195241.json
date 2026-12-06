@@ -1,0 +1,29 @@
+{
+  "status": "PARTIAL_AUTHORED_SCENE_CONSUMER_EDITOR_BOTH_PASS_SHELL_VERIFIER_NOT_EXECUTED",
+  "run": 47610195241,
+  "job": 145957868601,
+  "head": "f4fbf79ceccc883cffd297e34a061bf9c6c52070",
+  "conclusion": "failure",
+  "source_free": true,
+  "verifier_selftest_controls_passed": 6,
+  "unity_first_outcome": "success",
+  "unity_fresh_restart_outcome": "success",
+  "independent_verifier_executed": false,
+  "aggregate_artifact_published": false,
+  "cleanup_pass": true,
+  "observed_failure": "Bash here-document delimiter PY indented two spaces after YAML block deindent; unexpected end of file. Both editor actions reported success but aggregate not independently observed.",
+  "source_blobs": {
+    "consumer": "646a2146edd4effbfedc44fc3518d6fae93c546f",
+    "editor": "ed68d4ad695f9015c60e0e74126c77705ae7dcb0",
+    "verifier": "dd0dcfc1f3ae061076d37f5d2759d827146f9425",
+    "workflow": "140adb7d529fad8aefced2768a2ffa647a2a65ca"
+  },
+  "next": "Fix only shell here-document indentation in workflow, preflight all run blocks with bash -n, repeat isolated authored run because temporary files scrubbed. Do not infer observed partition from editor exit status.",
+  "original_scene_loaded": false,
+  "original_semantic_binding_verified": false,
+  "dispatch_executed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
