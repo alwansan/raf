@@ -67,7 +67,7 @@ def struct_layout(body,known):
     return live,align(offset)
 def audit(source):
     need(type(source) is str and 0<len(source.encode())<=4*1024*1024,"input_size")
-    source=COMMENT.sub(lambda m:"\n"*m[0].count("\n"),source)
+    source=COMMENT.sub(lambda m:" "+"\n"*m[0].count("\n"),source)
     # This is a single unpreprocessed composer body; if conditionals exist,
     # do not conflate mutually exclusive declarations.
     conditional=bool(re.search(r"(?m)^\s*#\s*(?:if|ifdef|ifndef|elif|else|endif)\b",source))
@@ -89,16 +89,16 @@ def audit(source):
         known_footprints=0,misaligned_members=0,overlapping_pairs=0,payload_overlap_pairs=0,reserved_only_overlap_pairs=0,
         padding_involved_pairs=0,source_source_pairs=0,duplicate_start_pairs=0,overlap_lane_occurrences=0,
         cross_buffer_member_name_collisions=0,explicit_register_collisions=0,cbuffers_with_overlap=0)
-    by_type=collections.Counter();pair_types=collections.Counter();members=collections.Counter()
+    by_type=collections.Counter();pair_types=collections.Counter();members=collections.defaultdict(set);total_lanes=0
     # Strip declaration regions to count lexical references separately.
     body=BLOCK.sub("",source)
-    for b in cb:
+    for ordinal,b in enumerate(cb):
         try:rows=parse(b["body"])
         except ValueError:r["malformed_buffers"]+=1;continue
         footprints=[];names=set();bad=False
         for row in rows:
             if row is None:r["unknown_members"]+=1;continue
-            name=row["name"];members[name]+=1
+            name=row["name"];members[name].add(ordinal)
             if name in names:r["duplicate_member_names"]+=1
             names.add(name);pad=bool(PADDING.fullmatch(name))
             if pad:
@@ -110,6 +110,7 @@ def audit(source):
             active,size,kind=p;start=4*int(row["reg"])+"xyzw".index(row["component"] or "x")
             if (kind=="scalar_vector" and start%4+size>4) or (kind!="scalar_vector" and start%4):r["misaligned_members"]+=1
             if not 0<=start<start+size<=MAX_LANES:r["unknown_members"]+=1;continue
+            total_lanes+=size;need(total_lanes<=262144,"bounded_footprint_population")
             r["known_footprints"]+=1;by_type[kind]+=1
             occupied=set(range(start,start+size));payload={start+x for x in active}
             for prev_start,prev_occ,prev_payload,prev_pad,prev_kind in footprints:
@@ -123,7 +124,7 @@ def audit(source):
                 pair_types["+".join(sorted((kind,prev_kind)))]+=1
             footprints.append((start,occupied,payload,pad,kind))
         r["cbuffers_with_overlap"]+=bad
-    r["cross_buffer_member_name_collisions"]=sum(v-1 for v in members.values() if v>1)
+    r["cross_buffer_member_name_collisions"]=sum(len(v)-1 for v in members.values() if len(v)>1)
     # HLSL namespaces are separate per register class and space. This lexical
     # census does not claim compiler aliasing across descriptor classes.
     regs=collections.Counter((k,int(n),int(s or 0)) for k,n,s in REGISTER.findall(source))
