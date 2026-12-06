@@ -1,4 +1,22 @@
 {
+  "latest_g6_original_managed_light_cfg_producers_checkpoint": {
+    "status": "PREPARED_STATIC_MANAGED_LIGHT_CFG_PRODUCER_CENSUS",
+    "run": 47596003423,
+    "head": "ba75100bac5033975d6d8d012c6b4895cdca3e37",
+    "prior_run": 47594324374,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-prepared.json",
+    "planned_prior_controls": 119,
+    "planned_new_controls": 16,
+    "expected_target_local_sites": 1,
+    "actual_observed": false,
+    "method_signature_resolution_verified": false,
+    "runtime_reachability_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe source-free CFG fixtures and exact prior replay before classifying the unresolved local. Structural paths only, no runtime claim."
+  },
   "latest_g4_original_script_constructor_suffix_checkpoint": {
     "status": "PREPARED_AUTHENTICATED_CONSTRUCTOR_SUFFIX_DIAGNOSTIC",
     "run": 47595139469,
