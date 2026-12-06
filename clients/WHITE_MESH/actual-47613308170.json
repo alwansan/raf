@@ -1,0 +1,143 @@
+{
+  "run_id": 47613308170,
+  "run_attempt": 1,
+  "job_id": 145967701033,
+  "head_sha": "cb41910661cfab588d4ef37831b6e96a9e955571",
+  "conclusion": "success",
+  "authored_controls": 3,
+  "observation": {
+    "XAPK": false,
+    "actual_skybox_render_verified": false,
+    "game_runtime": false,
+    "historical_provenance_exact": true,
+    "offline_pair_census": {
+      "counts": {
+        "accepted": 1,
+        "combined_hlsl": 1,
+        "combined_pair_varying_locations_compatible": 1,
+        "fragment_compiled": 1,
+        "fragment_io_locations_exact": 1,
+        "fragment_resource_names_types_exact": 1,
+        "fragment_valid": 1,
+        "merged_layouts": 1,
+        "observed": 1,
+        "vertex_compiled": 1,
+        "vertex_io_locations_exact": 1,
+        "vertex_resource_names_types_exact": 1,
+        "vertex_valid": 1
+      },
+      "failures": {}
+    },
+    "original_generated_reflection_reproduced": false,
+    "original_payload_exported": false,
+    "original_shaderlab_installed": false,
+    "original_skybox_render_verified": false,
+    "pair_contract": {
+      "accepted": true,
+      "bound_stages_admitted": true,
+      "original_signature_exact": true,
+      "original_varyings": 7,
+      "vulkan_locations_exact": true,
+      "vulkan_varyings": 7
+    },
+    "phase": "complete",
+    "saved_material_stage_profiles": {
+      "fragment": {
+        "m_Colors": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 2,
+          "member_and_body_matches": 2,
+          "named_member_matches": 2,
+          "saved_rows": 6,
+          "single_numeric_shape_matches": 2
+        },
+        "m_Floats": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 20,
+          "single_numeric_shape_matches": 0
+        },
+        "m_Ints": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 0,
+          "single_numeric_shape_matches": 0
+        },
+        "m_TexEnvs": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 0,
+          "single_numeric_shape_matches": 0
+        }
+      },
+      "vertex": {
+        "m_Colors": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 6,
+          "single_numeric_shape_matches": 0
+        },
+        "m_Floats": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 20,
+          "single_numeric_shape_matches": 0
+        },
+        "m_Ints": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 0,
+          "single_numeric_shape_matches": 0
+        },
+        "m_TexEnvs": {
+          "ambiguous_member_matches": 0,
+          "body_identifier_matches": 0,
+          "member_and_body_matches": 0,
+          "named_member_matches": 0,
+          "saved_rows": 0,
+          "single_numeric_shape_matches": 0
+        }
+      }
+    },
+    "source_owners_rehashed": true,
+    "stage_census": {
+      "counts": {
+        "accepted": 2,
+        "named_cb_offsets_exact": 2,
+        "observed": 2,
+        "parameter_decoded": 2,
+        "resource_binding_exact": 2,
+        "vertex_semantics_exact": 1
+      },
+      "failures": {}
+    },
+    "status": "OBSERVED_EXACT_SOURCE_SKYBOX_OFFLINE_PAIR",
+    "translated_source_stages": 2,
+    "unique_parameter_blobs": 2,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15972960039,
+    "name": "wm01-source-skybox-pair-47613308170-1",
+    "size_in_bytes": 832,
+    "digest": "sha256:9964028b84fe138ee8f56692476d4668f3e7472fa397c55b3b373ac60f009420",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
