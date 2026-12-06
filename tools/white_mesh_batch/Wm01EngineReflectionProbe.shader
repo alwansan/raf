@@ -1,4 +1,5 @@
 Shader "Hidden/WM01/EngineReflectionProbe" {
+ Properties { _Field ("Diagnostic field", Int) = 12 }
  SubShader {
   Tags { "RenderType"="Opaque" "Queue"="Geometry" }
   Pass {
