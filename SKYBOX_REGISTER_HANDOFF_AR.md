@@ -17,3 +17,22 @@ python3 qa/hlsl_register_layout_audit.py /private/scratch/combined.hlsl
 - لا يُخرج أسماء أصلية أو offsets أو نص الشيدر أو ملفات private. لا يعدّل الشيدر ولا يجيز إزالة padding أو إعادة توزيع السجلات. البصمة المحجوزة conservative؛ يجب مطابقتها مع رسالة المترجم الخاصة وSPIR-V الفعلي لتحديد السبب، والحفاظ على original offsets وresource names/types وIO ثم قياس Android runtime. نتيجة بلا تداخل لا تستبعد مشكلة DXC/Unity.
 
 نجح [47615749939/job145975373432](https://github.com/alwansan/raf/actions/runs/47615749939/job/145975373432): 7 اختبارات مؤلفة، 5 خطوات ناجحة وHLSL_REGISTER_LAYOUT_CONTROLS_PASS. لم يُفحص شيدر الأصل بهذه الأداة بعد.
+
+
+## عائق إضافي مؤكد في تجهيز بدائل المترجم
+
+[47616669238/job145978248350](https://github.com/alwansan/raf/actions/runs/47616669238/job/145978248350) SUCCESS سبع خطوات، اختبار الكود المثبت `b11f58f94c7e29d5144ab27dbe5b4dac0fd944fb` و4 blobs؛ استخرج فعلياً دالة combine_stages وتعابير join من AST دون تشغيل مسار الأصل. الدالة ترجع [shared list, vertex string, fragment string]. موضعا pair_compose وstage_guard يستعملان slice tail صحيحاً: تطابق تام. **موضع skybox_variants وحده** يوسّع النص vertex إلى حروف ويهمل fragment: exact_roundtrip=false، contains_vertex=false، contains_fragment=false. هذا عيب تجهيز مستقل عن register_conflict؛ لم تُنفّذ البدائل في Unity بسبب فشل staging السابق، ولا يثبت هذا الاختبار وحده أي predicate فشل في 47615680489.
+
+التصحيح المقترح في `tools/white_mesh_batch/wm01_skybox_compiler_variants.py` داخل variants() عند إعادة بناء source:
+
+```python
+need(type(parts) is list and len(parts) == 3
+     and isinstance(parts[0], list)
+     and all(isinstance(x, str) for x in parts[0])
+     and isinstance(parts[1], str)
+     and isinstance(parts[2], str))
+o["section_join_exact"] = source == "\n".join([*parts[0], *parts[1:]])
+need(o["section_join_exact"])
+```
+
+لا تغيّر pair_compose أو stage_guard (هما صحيحان)، ولا تخفف شرط exact. أضف اختبار authored بثلاثة أقسام مختلفة + JSON roundtrip، ثم افحص phase الفعلية للأعمال الجارية قبل إعادة التشغيل. [اختبار المختبر](qa/skybox_stage_join_regression.py)؛ لا كتابة إلى فرع WM من المختبر ولا ادعاء حل register conflict.
