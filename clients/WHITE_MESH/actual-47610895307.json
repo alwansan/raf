@@ -1,0 +1,327 @@
+{
+  "run_id": 47610895307,
+  "run_attempt": 1,
+  "job_id": 145960111551,
+  "head_sha": "774bbe7dae102fa20c1071ff20c3122b49975174",
+  "conclusion": "success",
+  "authored_controls": 71,
+  "observation": {
+    "status": "OBSERVED_TWO_SECOND_COHORT_SOURCE_REFLECTION_CONTRAST",
+    "cases": [
+      {
+        "XAPK": false,
+        "both_clean_exit": true,
+        "case_index": 0,
+        "cohort_index": 2,
+        "custom_reflection_candidate": true,
+        "four_inputs_exact": true,
+        "game_runtime": false,
+        "guest_bc6h_payload_exact": true,
+        "historical_ambient_counters_exact": true,
+        "layer_off_on_frames_exact": 112,
+        "local_probes_isolated_off": true,
+        "manual_global_binding": false,
+        "original_default_skybox_mode_verified": false,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "raster": {
+          "XAPK": false,
+          "actual_selected_module_identity_verified": false,
+          "game_runtime": false,
+          "original_lighting_verified": false,
+          "private_frames": 80,
+          "repeat_and_light_rollback_exact": true,
+          "source_bundle_rollback_exact": true,
+          "views": [
+            {
+              "baseline_union": 544,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 544,
+              "changed_rgb_white": 544,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "reflection_union": 544,
+              "reflection_white_black": 0,
+              "view": 0
+            },
+            {
+              "baseline_union": 1015,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 1015,
+              "changed_rgb_white": 1015,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "reflection_union": 1015,
+              "reflection_white_black": 0,
+              "view": 1
+            }
+          ],
+          "white_mesh_repair_verified": false
+        },
+        "receipt_pair_exact": true,
+        "reflection_contrast_same_modules": true,
+        "route": {
+          "catalog_exact_markers": 6,
+          "catalog_pairs": 524,
+          "game_runtime": false,
+          "markers": [
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v1"
+            }
+          ],
+          "original_lighting_verified": false,
+          "same_modules_across_intensities": true,
+          "status": "OBSERVED_EXACT_INTENSITY_MODULE_IDENTITY",
+          "unique_catalog_key_markers": 6,
+          "unique_target_markers": 6,
+          "views": [
+            {
+              "all_three_pair_exact": true,
+              "half_pair_exact": true,
+              "light_rollback_pair_exact": true,
+              "view": 0
+            },
+            {
+              "all_three_pair_exact": true,
+              "half_pair_exact": true,
+              "light_rollback_pair_exact": true,
+              "view": 1
+            }
+          ]
+        },
+        "source_ambient_settings_readback_exact": true,
+        "source_reflection_settings_readback_exact": true,
+        "source_sampler_exact": true,
+        "status": "OBSERVED_SECOND_COHORT_SOURCE_REFLECTION_CONTRAST",
+        "white_mesh_repair_verified": false
+      },
+      {
+        "XAPK": false,
+        "both_clean_exit": true,
+        "case_index": 3,
+        "cohort_index": 2,
+        "custom_reflection_candidate": true,
+        "four_inputs_exact": true,
+        "game_runtime": false,
+        "guest_bc6h_payload_exact": true,
+        "historical_ambient_counters_exact": true,
+        "layer_off_on_frames_exact": 112,
+        "local_probes_isolated_off": true,
+        "manual_global_binding": false,
+        "original_default_skybox_mode_verified": false,
+        "original_lighting_verified": false,
+        "original_payload_exported": false,
+        "phase": "complete",
+        "physical_phone": false,
+        "raster": {
+          "XAPK": false,
+          "actual_selected_module_identity_verified": false,
+          "game_runtime": false,
+          "original_lighting_verified": false,
+          "private_frames": 80,
+          "repeat_and_light_rollback_exact": true,
+          "source_bundle_rollback_exact": true,
+          "views": [
+            {
+              "baseline_union": 3715,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 3715,
+              "changed_rgb_white": 3715,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "reflection_union": 3715,
+              "reflection_white_black": 0,
+              "view": 0
+            },
+            {
+              "baseline_union": 3698,
+              "baseline_white_black": 0,
+              "baseline_white_to_chromatic_same_pixel": 0,
+              "baseline_white_to_nonwhite_same_pixel": 0,
+              "baseline_white_to_unobserved": 0,
+              "changed_alpha_black": 0,
+              "changed_alpha_white": 0,
+              "changed_rgb_black": 3698,
+              "changed_rgb_white": 3698,
+              "dual_background_rgb_union_mask_equal": true,
+              "gained": 0,
+              "lost": 0,
+              "reflection_union": 3698,
+              "reflection_white_black": 0,
+              "view": 1
+            }
+          ],
+          "white_mesh_repair_verified": false
+        },
+        "receipt_pair_exact": true,
+        "reflection_contrast_same_modules": true,
+        "route": {
+          "catalog_exact_markers": 6,
+          "catalog_pairs": 524,
+          "game_runtime": false,
+          "markers": [
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_base_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_half_v1"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v0"
+            },
+            {
+              "catalog_key_candidates": 1,
+              "catalog_key_unique": true,
+              "catalog_pair_exact": true,
+              "key_ordinal": 20,
+              "lane_ordinal": 0,
+              "marker": "b_restore_v1"
+            }
+          ],
+          "original_lighting_verified": false,
+          "same_modules_across_intensities": true,
+          "status": "OBSERVED_EXACT_INTENSITY_MODULE_IDENTITY",
+          "unique_catalog_key_markers": 6,
+          "unique_target_markers": 6,
+          "views": [
+            {
+              "all_three_pair_exact": true,
+              "half_pair_exact": true,
+              "light_rollback_pair_exact": true,
+              "view": 0
+            },
+            {
+              "all_three_pair_exact": true,
+              "half_pair_exact": true,
+              "light_rollback_pair_exact": true,
+              "view": 1
+            }
+          ]
+        },
+        "source_ambient_settings_readback_exact": true,
+        "source_reflection_settings_readback_exact": true,
+        "source_sampler_exact": true,
+        "status": "OBSERVED_SECOND_COHORT_SOURCE_REFLECTION_CONTRAST",
+        "white_mesh_repair_verified": false
+      }
+    ],
+    "layer_off_on_frames_exact": 224,
+    "changed_covered_rgb_positions": 8972,
+    "zero_reflection_white_all_views": true,
+    "coverage_masks_equal_all_views": true,
+    "unique_catalog_key_markers": 12,
+    "game_runtime": false,
+    "physical_phone": false,
+    "original_default_skybox_mode_verified": false,
+    "white_mesh_repair_verified": false,
+    "XAPK": false
+  },
+  "artifact": {
+    "id": 15972595209,
+    "name": "wm01-source-reflection-actual-47610895307-1",
+    "size_in_bytes": 17307,
+    "digest": "sha256:d4d44d92bda31363320b7638314f023912a7a18b0ece9bb59a669f57f699677f",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
