@@ -414,10 +414,12 @@ internal static class Program
         if(a.MetadataToken.RID!=0&&a.MetadataToken.ToInt32()!=token)return false;
         var row=reader.GetAssemblyReference(handle);
         string culture=row.Culture.IsNil?"":reader.GetString(row.Culture);
+        // Cecil may represent an absent culture with the canonical neutral display label.
+        static string CanonicalCulture(string? value)=>string.IsNullOrEmpty(value)||value=="neutral"?"":value;
         byte[] raw=row.PublicKeyOrToken.IsNil?Array.Empty<byte>():reader.GetBlobBytes(row.PublicKeyOrToken);
         bool full=((int)row.Flags&1)!=0;
         byte[] cecil=full?(a.PublicKey??Array.Empty<byte>()):(a.PublicKeyToken??Array.Empty<byte>());
-        return reader.GetString(row.Name)==a.Name&&row.Version==a.Version&&culture==(a.Culture??"")&&
+        return reader.GetString(row.Name)==a.Name&&row.Version==a.Version&&CanonicalCulture(culture)==CanonicalCulture(a.Culture)&&
             full==a.HasPublicKey&&raw.SequenceEqual(cecil)&&((int)row.Flags&0x301)==((int)a.Attributes&0x301);
     }
 
@@ -552,7 +554,9 @@ internal static class Program
         var def=new MethodDefinition("Set",MethodAttributes.Public|MethodAttributes.Static,mod.TypeSystem.Void);
         def.Parameters.Add(new ParameterDefinition(val));t.Methods.Add(def);def.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
         var caller=new MethodDefinition("Caller",MethodAttributes.Public|MethodAttributes.Static,mod.TypeSystem.Void);t.Methods.Add(caller);
-        var ext=new AssemblyNameReference("SyntheticExternal",new Version(1,0));
+        var ext=new AssemblyNameReference("SyntheticExternal",new Version(1,0,0,0));
+        // A handcrafted reference must be registered before writing the authored PE.
+        mod.AssemblyReferences.Add(ext);
         var extOwner=new TypeReference("Synthetic","External",mod,ext);
         var extParam=new TypeReference("Synthetic","Value",mod,ext);
         var mr=new MethodReference("Set",mod.TypeSystem.Void,extOwner){HasThis=false};mr.Parameters.Add(new ParameterDefinition(extParam));
@@ -576,15 +580,35 @@ internal static class Program
         bool paramOk=VerifiedTypeToken(reader,param,param.MetadataToken.ToInt32());
         bool assemblyOk=paramRow.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference&&param.Scope is AssemblyNameReference sa&&
             ExactAssemblyRefRow(reader,(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope,sa);
-        Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SYNTHETIC_CHECKS "+JsonSerializer.Serialize(new {rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null,scopeMatches=r is not null&&r.Slots[1].Scope==ext.FullName}));
+        Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SYNTHETIC_SCOPE_KIND "+JsonSerializer.Serialize(new {
+            ownerScopeKind=pr.DeclaringType.Scope?.GetType().Name,parameterScopeKind=param.Scope?.GetType().Name,
+            rawParameterScopeKind=paramRow.ResolutionScope.Kind.ToString(),rawScopeIsNil=paramRow.ResolutionScope.IsNil,
+            rawOwnerScopeKind=refRow.Parent.Kind.ToString(),assemblyReferenceCount=reader.AssemblyReferences.Count,
+            rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null
+        }));
+        if(param.Scope is not AssemblyNameReference syntheticScope||paramRow.ResolutionScope.Kind!=System.Reflection.Metadata.HandleKind.AssemblyReference)
+            throw new InvalidOperationException("authored_scope_kind");
+        var syntheticRaw=reader.GetAssemblyReference((System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope);
+        var rawCulture=syntheticRaw.Culture.IsNil?"":reader.GetString(syntheticRaw.Culture);
+        var rawKey=syntheticRaw.PublicKeyOrToken.IsNil?Array.Empty<byte>():reader.GetBlobBytes(syntheticRaw.PublicKeyOrToken);
+        var cecilKey=syntheticScope.HasPublicKey?(syntheticScope.PublicKey??Array.Empty<byte>()):(syntheticScope.PublicKeyToken??Array.Empty<byte>());
+        // Authored fixture only: these values cannot originate from the acquired game.
+        Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SYNTHETIC_CHECKS "+JsonSerializer.Serialize(new {
+            rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null,scopeMatches=r is not null&&r.Slots[1].Scope==ext.FullName,
+            rawScopeToken=System.Reflection.Metadata.Ecma335.MetadataTokens.GetToken(paramRow.ResolutionScope),cecilScopeToken=syntheticScope.MetadataToken.ToInt32(),
+            rawName=reader.GetString(syntheticRaw.Name),cecilName=syntheticScope.Name,
+            rawVersion=syntheticRaw.Version.ToString(),cecilVersion=syntheticScope.Version.ToString(),
+            rawCulture,cecilCulture=syntheticScope.Culture,rawFlags=(int)syntheticRaw.Flags,cecilFlags=(int)syntheticScope.Attributes,
+            rawKeyLength=rawKey.Length,cecilKeyLength=cecilKey.Length,keyEqual=rawKey.SequenceEqual(cecilKey)
+        }));
         Check(r is not null&&r.Slots[1].Code==18&&r.Slots[1].Scope==ext.FullName&&r.Slots[0].Code==1);
         Check(d is not null&&d.Slots[1].Code==18&&d.Slots[1].Scope==persisted.Name.FullName);
         Check(CompleteSlotState(r,d,1,new())==3);
         Check(!VerifiedTypeToken(reader,pr.Parameters[0].ParameterType,pt.MetadataToken.ToInt32()));
         // Exact raw assembly identity: reject wrong scope, version, name, and
         // an explicit conflicting RID; allow a zero wrapper RID only if all raw identity fields match.
-        Need(param.Scope is AssemblyNameReference);
-        var correct=(AssemblyNameReference)param.Scope;
+        if(param.Scope is not AssemblyNameReference correct)
+            throw new InvalidOperationException("authored_scope_kind");
         var handle=(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope;
         Check(ExactAssemblyRefRow(reader,handle,correct));
         var same=new AssemblyNameReference(correct.Name,correct.Version){Culture=correct.Culture,Attributes=correct.Attributes};

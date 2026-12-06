@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_SOURCE_FREE_COMPLETE_SIGNATURE_CONTROLS_PASS",
+  "run": 47592541455,
+  "job": 145901998455,
+  "head": "623e0c3f625668ba856dd64744321eefeef074a2",
+  "conclusion": "success",
+  "scanner": "tools/gt_original_light_provider_complete_signature_source_free/Program.cs",
+  "scanner_blob": "8674bdfc2cae4a063d49db2575522392355fca5e",
+  "source_free": true,
+  "controls_passed": [
+    16,
+    14,
+    16,
+    16,
+    16,
+    21
+  ],
+  "synthetic_checks": {
+    "rawOk": true,
+    "ownerOk": true,
+    "paramOk": true,
+    "assemblyOk": true,
+    "complete": true,
+    "scopeMatches": true,
+    "keyEqual": true
+  },
+  "synthetic_scope": {
+    "owner": "AssemblyNameReference",
+    "parameter": "AssemblyNameReference",
+    "raw_parameter": "AssemblyReference",
+    "raw_owner": "TypeReference",
+    "raw_scope_is_nil": false,
+    "assembly_reference_count": 2,
+    "raw_cecil_token_equal": true,
+    "raw_cecil_version_equal": true,
+    "raw_cecil_culture_equal": true,
+    "raw_cecil_flags_equal": true
+  },
+  "prior_failed_runs": [
+    47589928170,
+    47590871478,
+    47591741902,
+    47591872941
+  ],
+  "actual_original_observed": false,
+  "strict_gate_unchanged": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Promote the exact proven scanner blob to the original census workflow; authenticate source-free receipt and prior actual evidence before original acquisition."
+}

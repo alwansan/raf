@@ -33,6 +33,7 @@ jobs:
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json
             /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json
       - name: Authenticate source point-range evidence before original managed acquisition
         run: |
           set -euo pipefail
@@ -46,8 +47,13 @@ jobs:
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json)" = 1b754d1fdf0d0973e1178ddf9aa6cc6c6e33fef7
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json)" = 3edc6b65d181c6a98f8f37214aa597829021a1f3
           test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json)" = b93ad0344148d11d8209e15196bc4052f9da24d7
+          test "$(git hash-object tools/gt_original_light_provider_complete_signature/Program.cs)" = 8674bdfc2cae4a063d49db2575522392355fca5e
           python3 - <<'PY'
           import json
+          proof=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json"))
+          assert proof["run"]==47592541455 and proof["conclusion"]=="success" and proof["source_free"] is True
+          assert proof["scanner_blob"]=="8674bdfc2cae4a063d49db2575522392355fca5e" and proof["controls_passed"]==[16,14,16,16,16,21]
+          assert all(proof["synthetic_checks"].values()) and not proof["actual_original_observed"]
           f=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json"))
           assert f["run"]==47589928170 and f["conclusion"]=="failure" and f["new_control_failed"]==13 and f["original_acquisition_skipped"] is True
           raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))

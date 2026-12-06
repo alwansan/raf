@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_PROVEN_SOURCE_FREE_SCANNER_ORIGINAL_CENSUS_RETRY",
+  "prior_source_free_run": 47592541455,
+  "source_free_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json",
+  "scanner": "tools/gt_original_light_provider_complete_signature/Program.cs",
+  "scanner_blob": "8674bdfc2cae4a063d49db2575522392355fca5e",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-complete-signature.yml",
+  "prior_original_run": 47588158333,
+  "planned_controls": 99,
+  "expected_sites": 11,
+  "expected_slots": 22,
+  "actual_observed": false,
+  "strict_gate_unchanged": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Authenticate 151 original providers twice and replay exact prior aggregate; classify complete candidate signatures independently; no runtime or strict method identity admission."
+}
