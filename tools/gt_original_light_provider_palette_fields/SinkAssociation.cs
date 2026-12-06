@@ -1573,7 +1573,8 @@ internal static partial class Program
         Check(PaletteColorOperation((MethodReference)cb.Body.Instructions[0].Operand)==0);
         var pbad=(byte[])praw.Clone();pbad[pcm2.Body.Instructions[2].Offset+1]^=1;pbgt=64;
         Check(TracePaletteExpression(pe,reader,pcm2,pcm2.Body.Instructions[2],pcm2.ReturnType,pbad,1,new HashSet<Instruction>(),ref pbgt).ColorOperation==0);
-        Check(ex.Inputs[0].Field!.RootDef is not null&&ReferenceEquals(ex.Inputs[0].Field.RootDef,ex.Inputs[0].Field.TerminalDef));
+        var provenField=ex.Inputs[0].Field;
+        Check(provenField is not null&&provenField.RootDef is not null&&ReferenceEquals(provenField.RootDef,provenField.TerminalDef));
         Console.WriteLine("GT_MANAGED_LIGHT_SINK_ASSOCIATION_SELFTEST_PASS="+n);
     }
 }

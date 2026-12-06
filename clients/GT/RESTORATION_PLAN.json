@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_palette_fields_checkpoint": {
-    "status": "PREPARED_ORIGINAL_AMBIENT_PALETTE_FIELD_IDENTITY_AND_COLOR_OPERATION",
+    "status": "ACTUAL_COMPILE_FAILURE_CORRECTED_RETRY_PREPARED",
     "base": "720551475ca65e63a80510a73b8a9aeda97bac1e",
     "prior_run": 47662140976,
     "prior_receipt_blob": "0d956c33c7dab8177487ab2b5630f0ce73bf0c8c",
@@ -22,7 +22,16 @@
     "XAPK": false,
     "all_gates_open": true,
     "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-fields-prepared.json",
-    "next": "Observe 397 controls and exact replay. Use grouped field assignment provenance to trace the upstream instance owner and admit actual serialized resources. Do not repeat already proven expression shape."
+    "next": "Observe corrected push. Require 397 controls, unchanged original aggregate replay, 151 providers authenticated before and after, independent field grouping and cleanup. No original field grouping inferred from failed compilation.",
+    "failed_head": "28f91280d8c14f215bbde27fb2c4a383b5234e74",
+    "failed_run": 47664166935,
+    "failed_job": 146128278202,
+    "runner_guard_run": 47664166923,
+    "plan_guard_run": 47664166761,
+    "failure_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-palette-fields-failure-47664166935.json",
+    "corrected_source_blob": "0301124332de4c74c8934159db166074828af894",
+    "corrected_workflow_blob": "36f70b3ee9434063e8ae45e3fdd07cde7d079aba",
+    "retry_run": null
   },
   "latest_g6_original_managed_light_palette_expressions_checkpoint": {
     "status": "ACTUAL_ORIGINAL_AMBIENT_FIVE_ORDERED_EXPRESSIONS_AND_TEN_FIELD_PATHS_PASS",
