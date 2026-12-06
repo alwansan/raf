@@ -46,7 +46,7 @@ jobs:
           test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_editor.py)" = 2ca5723d228baabfa207acaa578eb0eb01dffa89
           test "$(git hash-object scripts/gt_nonfft_singleton_editor.py)" = db2d76f7770170159424c4d6fcf6e6b19178186c
           test "$(git hash-object scripts/gt_original_script_compute_import_join.py)" = 1a34ce517acbf63535df33b972ad2cdc64d65891
-          test "$(git hash-object tests/test_gt_original_script_compute_import_join.py)" = 495c440fc4689da8e10c218b5d5aa66ddca2f8fa
+          test "$(git hash-object tests/test_gt_original_script_compute_import_join.py)" = ba93cd2f268ee992ee8fdaff2400a8ee447b1dcf
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-actual-47600990269.json)" = d4e2b4189aa99a397070949d74564c33dfd25471
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
       - name: Exercise prior and new importer remap controls without original acquisition
