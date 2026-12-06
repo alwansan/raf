@@ -2,7 +2,7 @@
 Only independently binary-identical (or comparison-only interface-location
 remap proven) source candidates are eligible. No source replacement shaders.
 """
-import argparse,contextlib,json,tempfile,unittest
+import argparse,contextlib,json,shutil,tempfile,unittest
 from pathlib import Path
 from tools.white_mesh_batch import wm01_source_skybox_native_import as native
 from tools.white_mesh_batch import wm01_skybox_bundle_diagnostic as diag
@@ -22,7 +22,7 @@ def history():
 def prove(text,folder,label,allow_location=False):
     q=guard.binary_identity(text,folder,label)
     if q["accepted"]:return dict(admitted=True,normalized_exact=True,comparison_only_location_remap=False)
-    if not allow_location or not all(k in q for k in ("vert_normalized_binary_exact","frag_normalized_binary_exact")):return dict(admitted=False,normalized_exact=False,comparison_only_location_remap=False)
+    if not allow_location or not all(k in q for k in ("vert_normalized_binary_exact","frag_normalized_binary_exact")):return dict(admitted=False,normalized_exact=False,comparison_only_location_remap=False,proof_phase=q.get("failure_phase","normalized_binary_comparison"))
     try:
         rows=[]
         for suffix in ("vert","frag"):
@@ -35,62 +35,100 @@ def prove(text,folder,label,allow_location=False):
             rows.append(n)
         return dict(admitted=True,normalized_exact=False,comparison_only_location_remap=True,location_words_changed=rows)
     except Exception:return dict(admitted=False,normalized_exact=False,comparison_only_location_remap=False)
-def variants(folder,source):
-    parts=json.loads((folder/"stage-sections.json").read_text());need(source=="\n".join([*parts[0],*parts[1]]))
-    out=[];seen=set()
+def safe_error(e):
+    return type(e).__name__ if type(e).__name__ in {"ValueError","KeyError","TypeError","AttributeError","IndexError","OSError","FileNotFoundError","RuntimeError","UnicodeDecodeError"} else "other"
+def variants(folder,source,o):
+    o["phase"]="composer_sections"
+    parts=json.loads((folder/"stage-sections.json").read_text())
+    need(type(parts) is list and len(parts)==3 and isinstance(parts[0],list))
+    o["section_join_exact"]=source=="\n".join([*parts[0],*parts[1]])
+    need(o["section_join_exact"])
+    out=[];seen=set();attempts=[];o["offline_variant_attempts"]=attempts
     def offer(label,body,compiler,allow=False):
         key=(body,compiler)
-        if key in seen:return
+        if key in seen:
+            attempts.append(dict(label=label,compiler=compiler,phase="duplicate_candidate",admitted=False));return
         seen.add(key)
-        q=prove(body,folder,label,allow);out.append((label,body,compiler,q))
+        row=dict(label=label,compiler=compiler,phase="independent_proof");attempts.append(row)
+        try:
+            q=prove(body,folder,label,allow)
+            row.update(q,phase="admitted" if q["admitted"] else "proof_rejected")
+            out.append((label,body,compiler,q))
+        except Exception as e:row.update(admitted=False,failure_type=safe_error(e),phase="proof_exception")
+    # Raw source already has the independently admitted combined modules in
+    # this same run. Repeat normalization as a diagnostic, not a prerequisite
+    # that can discard all other variant measurements.
     offer("raw_dxc",source,"dxc")
-    guarded,_=guard.guard_source(parts,False)
-    offer("guard_dxc",guarded,"dxc")
-    vref=read_reflection(folder/"vert.spv")
-    if not any(vref.get(k) for k in ("separate_images","separate_samplers","textures","images")):
-        g,n=guard.guard_source(parts,True)
-        if n:offer("guard_resources_dxc",g,"dxc")
+    if not any(x[0]=="raw_dxc" and x[3]["admitted"] for x in out):
+        o["phase"]="raw_baseline_normalization";need(False)
+    guarded=None
+    try:
+        guarded,_=guard.guard_source(parts,False)
+        offer("guard_dxc",guarded,"dxc")
+    except Exception as e:attempts.append(dict(label="guard_dxc",phase="guard_construct",admitted=False,failure_type=safe_error(e)))
+    try:
+        vref=read_reflection(folder/"vert.spv")
+        image_count=sum(len(vref.get(k,[])) for k in ("separate_images","separate_samplers","textures","images"))
+        dis=folder/"vertex-opcodes.spvasm";need(command(["spirv-dis",str(folder/"vert.spv"),"-o",str(dis)]))
+        import re
+        op_count=len(re.findall(r"\\bOp(?:Image[A-Za-z0-9]+|SampledImage)\\b",dis.read_text()))
+        o.update(vertex_image_resource_count=image_count,vertex_image_opcode_count=op_count)
+        if image_count==op_count==0:
+            g,n=guard.guard_source(parts,True);o["fragment_only_resource_declarations"]=n
+            if n:offer("guard_resources_dxc",g,"dxc")
+    except Exception as e:attempts.append(dict(label="guard_resources_dxc",phase="resource_guard_construct",admitted=False,failure_type=safe_error(e)))
     for name,body in (("raw_default",source),("guard_default",guarded)):
-        try:t=unity_varying_semantics(body)
-        except Exception:continue
-        need("[[vk::location" not in t);offer(name,t,"default",True)
-    # Only recognized sampling arguments; no arbitrary register or value edits.
-    try:changes,c=coord.coordinate_edits(parts)
-    except Exception:changes=[]
-    if changes:
-        shared,v,f=parts
-        for lo,hi,t in reversed(changes):f=f[:lo]+t+f[hi:]
-        g,_=guard.guard_source([shared,v,f],False)
-        offer("guard_coordinate_dxc",g,"dxc")
-        try:t=unity_varying_semantics(g);offer("guard_coordinate_default",t,"default",True)
-        except Exception:pass
-    need(out and out[0][3]["admitted"] and len(out)<=7)
+        if body is None:continue
+        try:
+            t=unity_varying_semantics(body);need("[[vk::location" not in t)
+            offer(name,t,"default",True)
+        except Exception as e:attempts.append(dict(label=name,phase="semantic_construct",admitted=False,failure_type=safe_error(e)))
+    try:
+        changes,c=coord.coordinate_edits(parts);o["recognized_coordinate_calls"]=len(changes)
+        if changes:
+            shared,v,f=parts
+            for lo,hi,t in reversed(changes):f=f[:lo]+t+f[hi:]
+            g,_=guard.guard_source([shared,v,f],False)
+            offer("guard_coordinate_dxc",g,"dxc")
+            try:
+                t=unity_varying_semantics(g);offer("guard_coordinate_default",t,"default",True)
+            except Exception as e:attempts.append(dict(label="guard_coordinate_default",phase="semantic_construct",admitted=False,failure_type=safe_error(e)))
+    except Exception as e:attempts.append(dict(label="guard_coordinate_dxc",phase="coordinate_construct",admitted=False,failure_type=safe_error(e)))
+    need(out and len(out)<=7)
     return out
 def stage(a,o):
-    history();private={};orig=native.pair.compose.combined_pair
+    history();o["phase"]="exact_source_pair_recovery";orig=native.pair.compose.combined_pair
+    baseline=ROOT/"compiler-baseline"
+    need(ROOT.is_dir() and not baseline.exists());baseline.mkdir(mode=0o700)
     def wrap(task,dirs,bound,root,**kw):
         q=orig(task,dirs,bound,root,**kw)
         if q["accepted"]:
-            folder=root/"pair-0000";body=(folder/"combined.hlsl").read_text()
-            private["variants"]=variants(folder,body)
+            folder=root/"pair-0000"
+            for name in ("combined.hlsl","stage-sections.json","vert.spv","frag.spv"):
+                f=folder/name;need(f.is_file() and 0<f.stat().st_size<=32*1024**2);shutil.copyfile(f,baseline/name)
         return q
     native.pair.compose.combined_pair=wrap
     try:native.stage(a,o)
     finally:native.pair.compose.combined_pair=orig
+    need(o["status"]=="PREPARED_SOURCE_SKYBOX_NATIVE_IMPORT" and o["offline_pair_receipt_exact"] is True)
+    o.update(status="INCONCLUSIVE",phase="offline_variant_proof")
+    source=(baseline/"combined.hlsl").read_text();candidates=variants(baseline,source,o)
+    o["phase"]="candidate_shaderlab_serialization"
     p=native.load(ROOT/"input.json");raw=(ROOT/"candidate.shader").read_text();rows=[]
-    for label,body,compiler,proof in private["variants"]:
+    for label,body,compiler,proof in candidates:
         row=dict(label=label,compiler=compiler,**proof)
         if proof["admitted"]:
-            base=private["variants"][0][1];need(raw.count(base)==1)
-            candidate=raw.replace(base,body,1).replace(native.NAME,native.NAME+"/"+label,1)
+            need(raw.count(source)==1)
+            candidate=raw.replace(source,body,1).replace(native.NAME,native.NAME+"/"+label,1)
             if compiler=="default":
-                need(candidate.count("#pragma use_dxc vulkan\n")==1)
-                candidate=candidate.replace("#pragma use_dxc vulkan\n","",1)
+                need(candidate.count("#pragma use_dxc vulkan\\n")==1)
+                candidate=candidate.replace("#pragma use_dxc vulkan\\n","",1)
             b=candidate.encode();(ROOT/(label+".shader")).write_bytes(b);row["sha256"]=native.sha(b)
         rows.append(row)
-    need(any(x["admitted"] and x["label"]!="raw_dxc" for x in rows))
-    p["variants"]=rows;(ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
-    o.update(status="PREPARED_SKYBOX_COMPILER_VARIANTS",offline_variants=[{k:v for k,v in r.items() if k!="sha256"} for r in rows])
+    o["offline_variants"]=[{k:v for k,v in r.items() if k!="sha256"} for r in rows]
+    o["phase"]="alternative_admission";need(any(x["admitted"] and x["label"]!="raw_dxc" for x in rows))
+    p["variants"]=rows;(ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\\n")
+    o.update(status="PREPARED_SKYBOX_COMPILER_VARIANTS",phase="complete")
 def verify(a,o):
     import UnityPy
     history();s=native.load(a.stage_receipt);need(s["status"]=="PREPARED_SKYBOX_COMPILER_VARIANTS")
@@ -131,6 +169,10 @@ def main():
     return 0 if o["phase"]=="complete" else 2
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_failure_receipt(self):
+        r=native.load(Path("clients/WHITE_MESH/actual-47615680489.json"))
+        need(r["conclusion"]=="failure" and r["head_sha"]=="0ca9bb4ee28978f732d0dff03bbcf73b37a9caf2" and r["observation"]["status"]=="INCONCLUSIVE")
+        self.assertEqual(safe_error(ValueError("private")),"ValueError")
     def test_guard(self):
         p=[["float4 t;"],"float4 gt_vs_main(){return t;}","float4 gt_fs_main(){return t;}"]
         s,n=guard.guard_source(p,False);self.assertEqual(n,0);self.assertIn(guard.VERTEX_GUARD,s);self.assertIn(guard.FRAGMENT_GUARD,s)
