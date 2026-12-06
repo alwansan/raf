@@ -1,0 +1,404 @@
+{
+  "run_id": 47619001106,
+  "run_attempt": 1,
+  "job_id": 145985586371,
+  "head_sha": "9dba767d9977ddb4fc74fafa3eb5ce5ecc48c650",
+  "conclusion": "failure",
+  "authored_controls": 4,
+  "stage": {
+    "XAPK": false,
+    "authored_binding_controls": 3,
+    "fragment_only_resource_declarations": 10,
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "offline_variant_attempts": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      }
+    ],
+    "offline_variants": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      }
+    ],
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "recognized_coordinate_calls": 6,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "section_join_exact": true,
+    "source_candidates": 1,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "PREPARED_SKYBOX_BINDING_AUDIT",
+    "vertex_image_opcode_count": 0,
+    "vertex_image_resource_count": 0,
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "bundle_rows": [
+      {
+        "actual_property_count": 0,
+        "android_vulkan_only": true,
+        "built": true,
+        "container_entries": 2,
+        "container_exact_address_matches": 2,
+        "container_expected_addresses": 2,
+        "container_external_or_null": 0,
+        "container_local_classes": {
+          "Material": 1,
+          "Shader": 1
+        },
+        "diagnostic_classes": {},
+        "editor_phase": "complete",
+        "fragment_measurement": {
+          "direct_ops": 0,
+          "direct_unknown": 0,
+          "image_count": 5,
+          "sampled_edges": 6,
+          "sampled_unknown": 0,
+          "sampler_count": 5
+        },
+        "fragment_modules": 1,
+        "label": "raw_default",
+        "metadata_table_count": 3,
+        "metadata_table_sizes": [
+          5,
+          5,
+          5
+        ],
+        "pass_count": 1,
+        "phase": "complete",
+        "shader_errors": 0,
+        "shader_name_exact": true,
+        "subshader_count": 1,
+        "vertex_modules": 1
+      },
+      {
+        "actual_property_count": 27,
+        "android_vulkan_only": true,
+        "built": true,
+        "container_entries": 1,
+        "container_exact_address_matches": 1,
+        "container_expected_addresses": 1,
+        "container_external_or_null": 0,
+        "container_local_classes": {
+          "Shader": 1
+        },
+        "diagnostic_classes": {},
+        "editor_phase": "complete",
+        "fragment_measurement": {
+          "direct_ops": 0,
+          "direct_unknown": 0,
+          "image_count": 3,
+          "sampled_edges": 3,
+          "sampled_unknown": 0,
+          "sampler_count": 3
+        },
+        "fragment_modules": 1,
+        "label": "binding_control",
+        "metadata_table_count": 3,
+        "metadata_table_sizes": [
+          3,
+          3,
+          3
+        ],
+        "pass_count": 1,
+        "phase": "complete",
+        "shader_errors": 0,
+        "shader_name_exact": true,
+        "subshader_count": 1,
+        "vertex_modules": 1
+      },
+      {
+        "actual_property_count": 27,
+        "android_vulkan_only": true,
+        "built": true,
+        "container_entries": 1,
+        "container_exact_address_matches": 1,
+        "container_expected_addresses": 1,
+        "container_external_or_null": 0,
+        "container_local_classes": {
+          "Shader": 1
+        },
+        "diagnostic_classes": {},
+        "editor_phase": "complete",
+        "fragment_measurement": {
+          "direct_ops": 0,
+          "direct_unknown": 0,
+          "image_count": 3,
+          "sampled_edges": 3,
+          "sampled_unknown": 0,
+          "sampler_count": 2
+        },
+        "fragment_modules": 1,
+        "label": "shared_control",
+        "metadata_table_count": 3,
+        "metadata_table_sizes": [
+          3,
+          3,
+          3
+        ],
+        "pass_count": 1,
+        "phase": "complete",
+        "shader_errors": 0,
+        "shader_name_exact": true,
+        "subshader_count": 1,
+        "vertex_modules": 1
+      },
+      {
+        "actual_property_count": 27,
+        "android_vulkan_only": true,
+        "built": true,
+        "container_entries": 1,
+        "container_exact_address_matches": 1,
+        "container_expected_addresses": 1,
+        "container_external_or_null": 0,
+        "container_local_classes": {
+          "Shader": 1
+        },
+        "diagnostic_classes": {},
+        "editor_phase": "complete",
+        "failure_type": "ValueError",
+        "fragment_measurement": {
+          "direct_ops": 1,
+          "direct_unknown": 0,
+          "image_count": 3,
+          "sampled_edges": 3,
+          "sampled_unknown": 0,
+          "sampler_count": 2
+        },
+        "fragment_modules": 1,
+        "label": "samplerless_control",
+        "metadata_table_count": 3,
+        "metadata_table_sizes": [
+          3,
+          3,
+          3
+        ],
+        "pass_count": 1,
+        "phase": "control_calibration",
+        "shader_errors": 0,
+        "shader_name_exact": true,
+        "subshader_count": 1,
+        "vertex_modules": 1
+      }
+    ],
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "interface": {
+      "fragment_inputs": {
+        "actual_count": 7,
+        "locations_exact": false,
+        "original_count": 7,
+        "type_multiset_exact": true,
+        "unique_type_only_bijection": false
+      },
+      "fragment_outputs": {
+        "actual_count": 1,
+        "locations_exact": true,
+        "original_count": 1,
+        "type_multiset_exact": true,
+        "unique_type_only_bijection": true
+      },
+      "vertex_inputs": {
+        "actual_count": 1,
+        "locations_exact": true,
+        "original_count": 1,
+        "type_multiset_exact": true,
+        "unique_type_only_bijection": true
+      },
+      "vertex_outputs": {
+        "actual_count": 7,
+        "locations_exact": false,
+        "original_count": 7,
+        "type_multiset_exact": true,
+        "unique_type_only_bijection": false
+      }
+    },
+    "interstage_compatible": true,
+    "lod_exact": true,
+    "material": {
+      "colors_exact": 6,
+      "floats_exact": 20,
+      "ints": 0,
+      "keywords": 0,
+      "source_saved_order_exact": true,
+      "textures": 0
+    },
+    "original_payload_exported": false,
+    "other_state_difference_count": 0,
+    "pass_tags_exact": true,
+    "pass_type_exact": true,
+    "phase": "calibrated_metadata",
+    "physical_phone": false,
+    "same_run_controls": {
+      "binding_control": {
+        "actual_sampled_edges_complete": true,
+        "calibration_observations": 9,
+        "image_candidates": [
+          "tag08_set0_low8"
+        ],
+        "known_dimension_oracle_exact": true,
+        "sampler_candidates": [
+          "tag08_set0_low8"
+        ]
+      },
+      "shared_control": {
+        "authored_explicit_shared_index_rows": 0,
+        "authored_missing_shared_index_rows": 3,
+        "authored_shared_sampler_graph_exact": true,
+        "authored_variant_comparisons": 3,
+        "measurement_complete": true,
+        "shared_sentinel": -1,
+        "shared_sentinel_calibrated": true
+      }
+    },
+    "state_difference_fields": [
+      "gpuProgramID"
+    ],
+    "status": "INCONCLUSIVE",
+    "subshader_tags_exact": true,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15973969455,
+    "name": "wm01-skybox-binding-drift-47619001106-1",
+    "size_in_bytes": 1734,
+    "digest": "sha256:feb94c1f4920b34b1c45b386f208458d49890271cd44af5c9f23549694522602",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload/API metadata; ZIP unopened"
+}
