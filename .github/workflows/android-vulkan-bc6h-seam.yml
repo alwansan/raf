@@ -1,0 +1,42 @@
+name: RAFT isolated unsigned BC6H cube seam diagnostic
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/android-vulkan-bc6h-seam.yml'
+      - 'qa/vk_bc6h_cube_seam.c'
+      - 'qa/vk_bc6h_cube_seam_audit.py'
+      - 'qa/vk_bc6h_cube_seam.sh'
+permissions:
+  contents: read
+concurrency:
+  group: raft-bc6h-seam-lab
+  cancel-in-progress: false
+jobs:
+  bc6h-seam:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: iOrange/bcdec
+          ref: 80859ed3b7afb1c527a2a99d70c61457bea72d0c
+          path: bcdec-reference
+          persist-credentials: false
+          sparse-checkout: |
+            bcdec.h
+          sparse-checkout-cone-mode: false
+      - name: Compare BC6H and exact half cube seam filtering
+        run: bash qa/vk_bc6h_cube_seam.sh
+      - name: Upload authored diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raft-vulkan-bc6h-cube-seam-lavapipe-x86_64
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
