@@ -1,6 +1,6 @@
 {
   "latest_g4_scene_dependency_frontier_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_SCENE_FRONTIER_ATTRIBUTION",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_SCENE_FRONTIER_ATTRIBUTION_PASS",
     "base": "882d6e4dcce425f6baae7e300eca4e7a133fe260",
     "prior_run": 47615118116,
     "prior_receipt_blob": "2e681ba6ccf87c5f66a32132ce7cbea3bd2420f0",
@@ -12,13 +12,13 @@
     "workflow_blob": "ef3f662afa66331bea197a153f48cb11ae00375e",
     "head": "fe5bd9cb629769145edf6956eaf73c147547bf1b",
     "run": 47618283395,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47618283347,
     "prior_plan_guard_run": 47617429010,
     "prior_plan_guard_conclusion": "success",
     "planned_new_controls": 16,
     "scope": "Replay exact same-export closure 47615118116 with unchanged 64 nodes/depth 3, classify every discovered frontier header and first-discovery route, independently account local edge/first discovery/route-kind matrix, retain unknown/malformed and unresolved references. No frontier document body expansion, original scene load, projection or callback proof. Authored tests before original acquisition; fixed aggregate only and cleanup.",
-    "actual_observed": false,
+    "actual_observed": true,
     "projection_authorized": false,
     "script_callback_safety_verified": false,
     "original_scene_loaded": false,
@@ -28,10 +28,463 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-prepared.json",
-    "next": "Observe actual run listing, 16 controls, exact prior closure replay, independent matrices and cleanup. If run not listed inspect workflow/guard before starting another. Do not infer safety from structural path labels. G6 operand/return-flow independent.",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-actual-47618283395.json",
+    "next": "The dominant first-discovery route is Transform.m_Children (6430/6520), not proof of dispensability. Before any projection, use a separate bounded read-only reciprocal parent-child audit on selected existing frontier Transform headers and their exact discovering parent; keep class, stripped, invalid, missing and mismatch outcomes separate and all untested frontier unresolved. Verify exact unique child list and m_Father backlink; no whole scene expansion or callback/semantic proof. G6 static analysis remains uncommitted.",
     "job": 145983320650,
-    "runner_guard_conclusion": "success"
+    "runner_guard_conclusion": "success",
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-dependency-frontier-prepared.json",
+    "prepared_receipt_blob": "8e108e3c46189897d82dcb7f4d73a50697dcd3c2",
+    "conclusion": "success",
+    "controls_passed": 16,
+    "artifact": 15975141419,
+    "independent_aggregate_pass": true,
+    "cleanup_pass": true,
+    "observed": {
+      "XAPK": false,
+      "device": false,
+      "dispatch_executed": false,
+      "exact_prior_aggregate_replayed": true,
+      "external_resolution_verified": false,
+      "kind_columns": [
+        "gameobject",
+        "transform",
+        "monobehaviour",
+        "mesh_renderer_filter",
+        "other_supported",
+        "unsupported",
+        "stripped"
+      ],
+      "max_depth": 3,
+      "max_nodes": 64,
+      "original_export_unchanged": true,
+      "original_scene_loaded": false,
+      "production": false,
+      "projection_authorized": false,
+      "reference_rows": 9,
+      "route_columns": [
+        "component_owner",
+        "gameobject_component",
+        "transform_parent",
+        "transform_child",
+        "structural_shape_or_target_unadmitted",
+        "other_local"
+      ],
+      "scene_aggregates": [
+        {
+          "first_discovery_route_counts": [
+            11,
+            29,
+            12,
+            220,
+            6,
+            29
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            8,
+            224,
+            9,
+            0,
+            0,
+            5,
+            0
+          ],
+          "frontier_origin_counts": [
+            8,
+            9,
+            12,
+            212,
+            5,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              212,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            37,
+            38,
+            34,
+            226,
+            6,
+            29
+          ],
+          "prior": {
+            "already_discovered_local_edges": 63,
+            "depth_counts": [
+              3,
+              32,
+              29
+            ],
+            "direct_other_local_partition": [
+              23,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 310,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 246,
+            "local_closure_complete": false,
+            "local_edges": 370,
+            "missing_local_edges": 0,
+            "null_edges": 272,
+            "outcomes": [
+              63,
+              0,
+              1,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        {
+          "first_discovery_route_counts": [
+            26,
+            13,
+            1,
+            4302,
+            6,
+            13
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            18,
+            4280,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "frontier_origin_counts": [
+            18,
+            0,
+            1,
+            4279,
+            2,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4279,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            41,
+            26,
+            34,
+            4307,
+            6,
+            21
+          ],
+          "prior": {
+            "already_discovered_local_edges": 74,
+            "depth_counts": [
+              3,
+              16,
+              22,
+              23
+            ],
+            "direct_other_local_partition": [
+              8,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 4364,
+            "distinct_external": 4,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              7
+            ],
+            "frontier": 4300,
+            "local_closure_complete": false,
+            "local_edges": 4435,
+            "missing_local_edges": 0,
+            "null_edges": 246,
+            "outcomes": [
+              57,
+              0,
+              4,
+              3
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        {
+          "first_discovery_route_counts": [
+            9,
+            28,
+            19,
+            1945,
+            6,
+            28
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            6,
+            1958,
+            9,
+            0,
+            0,
+            1,
+            0
+          ],
+          "frontier_origin_counts": [
+            6,
+            9,
+            19,
+            1939,
+            1,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1939,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            34,
+            37,
+            31,
+            1951,
+            6,
+            28
+          ],
+          "prior": {
+            "already_discovered_local_edges": 52,
+            "depth_counts": [
+              3,
+              31,
+              30
+            ],
+            "direct_other_local_partition": [
+              22,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 2038,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 1974,
+            "local_closure_complete": false,
+            "local_edges": 2087,
+            "missing_local_edges": 0,
+            "null_edges": 259,
+            "outcomes": [
+              59,
+              0,
+              5,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        }
+      ],
+      "scene_count": 3,
+      "script_callback_safety_verified": false,
+      "semantic_binding_verified": false,
+      "status": "OBSERVED_BOUNDED_ORIGINAL_FRONTIER_ATTRIBUTION"
+    },
+    "totals": {
+      "frontier": 6520,
+      "frontier_kind_counts": [
+        32,
+        6462,
+        18,
+        0,
+        0,
+        8,
+        0
+      ],
+      "frontier_origin_counts": [
+        32,
+        18,
+        32,
+        6430,
+        8,
+        0
+      ],
+      "frontier_bodies_loaded": 0
+    }
   },
   "latest_g4_scene_dependency_closure_checkpoint": {
     "status": "ACTUAL_BOUNDED_ORIGINAL_SCENE_DEPENDENCY_CLOSURE_PASS_FRONTIER_REMAINS",
