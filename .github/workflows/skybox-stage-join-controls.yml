@@ -1,0 +1,38 @@
+name: RAFT pinned skybox stage section join contract
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/skybox-stage-join-controls.yml'
+      - 'qa/skybox_stage_join_regression.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-skybox-stage-join-contract
+  cancel-in-progress: false
+jobs:
+  stage-join:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b11f58f94c7e29d5144ab27dbe5b4dac0fd944fb
+          path: pinned-wm-code
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/gt_original_921_shaderlab.py
+            /tools/white_mesh_batch/wm01_direct_multi_pair_compose.py
+            /tools/white_mesh_batch/wm01_direct_multi_unity_stage_guard.py
+            /tools/white_mesh_batch/wm01_skybox_compiler_variants.py
+      - name: Verify actual pinned join expressions against authored triple
+        run: |
+          set -euo pipefail
+          test "$(git -C pinned-wm-code rev-parse HEAD)" = b11f58f94c7e29d5144ab27dbe5b4dac0fd944fb
+          python3 qa/skybox_stage_join_regression.py pinned-wm-code
+          echo STAGE_JOIN_CONTRACT_CONTROLS_PASS
