@@ -1,0 +1,195 @@
+{
+  "run_id": 47618177759,
+  "run_attempt": 1,
+  "job_id": 145983021689,
+  "head_sha": "731e65d933f027239abfb7fadc2e5e47e1548e1b",
+  "conclusion": "failure",
+  "authored_controls": 3,
+  "stage": {
+    "XAPK": false,
+    "authored_binding_controls": 3,
+    "fragment_only_resource_declarations": 10,
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "offline_variant_attempts": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true,
+        "phase": "admitted"
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false,
+        "phase": "admitted"
+      }
+    ],
+    "offline_variants": [
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "raw_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_resources_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "raw_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": false,
+        "compiler": "dxc",
+        "label": "guard_coordinate_dxc",
+        "normalized_exact": true
+      },
+      {
+        "admitted": true,
+        "comparison_only_location_remap": true,
+        "compiler": "default",
+        "label": "guard_coordinate_default",
+        "location_words_changed": [
+          7,
+          7
+        ],
+        "normalized_exact": false
+      }
+    ],
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "recognized_coordinate_calls": 6,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "section_join_exact": true,
+    "source_candidates": 1,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "PREPARED_SKYBOX_BINDING_AUDIT",
+    "vertex_image_opcode_count": 0,
+    "vertex_image_resource_count": 0,
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "material": {
+      "colors_exact": 6,
+      "floats_exact": 20,
+      "ints": 0,
+      "keywords": 0,
+      "source_saved_order_exact": true,
+      "textures": 0
+    },
+    "original_payload_exported": false,
+    "phase": "bundle_decode",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15974705964,
+    "name": "wm01-skybox-binding-drift-47618177759-1",
+    "size_in_bytes": 1015,
+    "digest": "sha256:10c619df77857a27d46135d485b65c50d7712cd7df3dc8be0b17139ba1eee2c6",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
