@@ -21,7 +21,7 @@ class Controls(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);root=Path(tmp.name)
         a=SimpleNamespace(**{k:root/k for k in ("project","scratch","trace","script_result","resource_private","resource_state","resource_editor")},run="1-1-"+"a"*40,resource_outcome="success",restart_outcome="success")
         for p in (a.project,a.scratch,a.resource_private,a.resource_editor/"Assets"):p.mkdir(parents=True)
-        g="a"*32;gs=[c*32 for c in "bcdef12"]
+        g="a"*32;gs=[c*32 for c in "bcdef"]+["1a"*16,"2a"*16]
         target="Assets/Target.cs"
         put(a.project/target,b"synthetic script");put(a.project/(target+".meta"),b"synthetic meta")
         targets={v:f"Assets/Compute/c{i}.asset" for i,v in enumerate(gs)}
