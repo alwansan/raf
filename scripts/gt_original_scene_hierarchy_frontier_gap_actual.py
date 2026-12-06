@@ -5,6 +5,7 @@ Only aggregate counts leave the private runner.
 """
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 import yaml
@@ -20,6 +21,79 @@ from scripts.gt_original_scene_hierarchy_reciprocity import (
     audit, OUTCOMES as HIERARCHY_OUTCOMES, MAX_PAIRS, TRANSFORM_CLASSES,
 )
 MAX_NONCHILD=90
+
+from scripts.gt_original_scene_consumer_admission import GUID, HEADER, LIMIT, HARD_DOCUMENT_LIMIT, bounded_line, safe
+
+# Only these fixed identifiers can leave a private run. Never print exception text,
+# traceback, scene path, local IDs, or selected YAML.
+SAFE_CODES=frozenset((
+    "capture","partition","counts","origin_partition","source_visited","matrix","child_identity","nonchild_bound",
+    "nonchild_partition","nonchild_shape","batch_load_partition","classification","route_partition",
+    "candidate_shape","prior_selection_replay","gap_bound","gap_overlap","pair_bound","pair_shape","load_partition",
+    "scan_args","header_identity","header","selected_document","selected_document_missing","selected_document_bound",
+    "long_line_target","consumer_identity","header_replay","scene_pin","scene_rehash","pin_replay",
+    "bounded_scan_args","bounded_scan_partition","bounded_scan_header","bounded_scan_header_identity",
+    "bounded_scan_selected","bounded_scan_missing","prior_frontier","prior_population",
+    "capture_partition","frontier_partition","discovery_partition","matrix_replay","candidate_population",
+    "sample_boundary","candidate_identity","candidate_self","sample_partition","batch_replay","frontier_replay",
+    "discovery_replay","closure_replay","closure_args","batch","pointer_bound","document_bound",
+))
+class AuditStageError(Exception):
+    def __init__(self,stage,code):
+        self.stage=stage;self.code=code
+        super().__init__("private_audit_inconclusive")
+
+def safe_code(exc):
+    if isinstance(exc,ValueError) and len(exc.args)==1 and type(exc.args[0]) is str and exc.args[0] in SAFE_CODES:
+        return exc.args[0]
+    if isinstance(exc,KeyError):return "key_error"
+    if isinstance(exc,TypeError):return "type_error"
+    if isinstance(exc,MemoryError):return "memory_error"
+    if isinstance(exc,OSError):return "io_error"
+    if isinstance(exc,yaml.YAMLError):return "yaml_error"
+    if isinstance(exc,RecursionError):return "recursion_error"
+    return "unclassified"
+
+def bounded_endpoint_scan(path,selected,guids,limit=LIMIT):
+    """Same header/probe limits, but preserve unavailable selected bodies explicitly.
+    Used only for the new non-child batch, never for the authoritative prior replay.
+    None means the selected body was empty or exceeded the unchanged byte bound.
+    """
+    safe(path)
+    need(path.is_file() and 0<len(selected)<=128 and guids and
+         all(GUID.fullmatch(g) for g in guids) and type(limit) is int and 0<limit<=LIMIT,
+         "bounded_scan_args")
+    probe=re.compile(rb"|".join(g.encode() for g in sorted(guids)),re.I)
+    headers={};docs={};active=None;body=bytearray();unavailable=False
+    def finish():
+        if active is not None:
+            need(active not in docs,"bounded_scan_selected")
+            docs[active]=None if unavailable or not body else bytes(body)
+    with path.open("rb") as f:
+        while True:
+            # Keep the original line/probe bound; the lower limit is for authored fixtures.
+            line,long=bounded_line(f,probe,LIMIT)
+            if long:
+                if active is not None:unavailable=True;body.clear()
+                continue
+            if not line:break
+            m=HEADER.fullmatch(line)
+            if m:
+                finish();body.clear();unavailable=False
+                cls,local=int(m[1]),int(m[2])
+                need(local!=0 and -2**63<=local<2**63 and local not in headers and len(headers)<HARD_DOCUMENT_LIMIT,
+                     "bounded_scan_header_identity")
+                headers[local]=(cls,line.rstrip(b"\\r\\n").endswith(b" stripped"))
+                active=local if local in selected else None
+                continue
+            need(not line.startswith(b"---"),"bounded_scan_header")
+            if active is not None and not unavailable:
+                if len(body)+len(line)>limit:unavailable=True;body.clear()
+                else:body.extend(line)
+        finish()
+    need(set(docs)==selected,"bounded_scan_missing")
+    need(all(x is None or type(x) is bytes and 0<len(x)<=limit for x in docs.values()),"bounded_scan_partition")
+    return headers,docs
 
 def reconstruct(headers,seeds,load,max_nodes=MAX_NODES,max_depth=MAX_DEPTH):
     """Independent replay of origin IDs, retaining only already admitted bodies."""
@@ -64,7 +138,7 @@ def audit_nonchild(rows,headers,load):
     need(all(k in (0,1,2,4,5) and type(s) is int and type(d) is int and s!=0 and d!=0 and s!=d
              for k,s,d in rows),"nonchild_shape")
     outcomes=[[0]*8 for _ in range(3)]
-    retained=[0,0];loaded=set();batches=[]
+    retained=[0,0];loaded=set();unavailable=set();batches=[]
     admitted=[]
     for k,s,d in sorted(rows):
         if k in (4,5):retained[k-4]+=1
@@ -79,14 +153,17 @@ def audit_nonchild(rows,headers,load):
             if ok:wanted.update((s,d))
         docs=load(wanted) if wanted else {}
         need(set(docs)==wanted,"batch_load_partition")
-        loaded.update(wanted)
+        missing={i for i in wanted if docs[i] is None}
+        need(not (missing&loaded) and not ((wanted-missing)&unavailable),"batch_load_partition")
+        unavailable.update(missing);loaded.update(wanted-missing)
         for k,s,d in batch:
             label,i=classify_nonchild(k,s,d,headers,docs)
             need(label==("hierarchy" if k==2 else "ownership") and type(i) is int and 0<=i<8,"classification")
             outcomes[k][i]+=1
     return dict(route_counts=[sum(r) for r in outcomes],outcomes=outcomes,
                 retained_unadmitted=retained,batch_sizes=batches,
-                distinct_endpoint_documents_loaded=len(loaded))
+                distinct_endpoint_documents_loaded=len(loaded),
+                unavailable_endpoint_documents=len(unavailable))
 
 def scene(path,rows,targets,script_guid):
     by=defaultdict(list)
@@ -99,11 +176,19 @@ def scene(path,rows,targets,script_guid):
             if cat=="other_local":direct[bucket(headers.get(target))]+=1
     def load(ids):
         h,d=scan(path,ids,guids);need(h==headers,"header_replay");return d
-    prior,frontier,candidates,selected,other=reconstruct(headers,set(by),load)
+    try:prior,frontier,candidates,selected,other=reconstruct(headers,set(by),load)
+    except Exception as e:raise AuditStageError("reconstruct",safe_code(e)) from None
     prior["direct_other_local_partition"]=direct
-    gap=uncovered_parent_pairs(candidates,selected)
-    g=audit(gap,headers,load) if gap else None
-    nc=audit_nonchild(other,headers,load)
+    try:
+        gap=uncovered_parent_pairs(candidates,selected)
+        g=audit(gap,headers,load) if gap else None
+    except Exception as e:raise AuditStageError("gap_sample",safe_code(e)) from None
+    def endpoint_load(ids):
+        h,d=bounded_endpoint_scan(path,ids,guids)
+        need(h==headers,"header_replay")
+        return d
+    try:nc=audit_nonchild(other,headers,endpoint_load)
+    except Exception as e:raise AuditStageError("nonchild_batch",safe_code(e)) from None
     need(nc["route_counts"]==frontier["frontier_origin_counts"][:3] and
          nc["retained_unadmitted"]==frontier["frontier_origin_counts"][4:],"route_partition")
     return dict(frontier_replay={"prior":prior,**frontier},
@@ -152,8 +237,11 @@ def observe(a):
             whole_frontier_verified=False,projection_authorized=False,script_callback_safety_verified=False,
             original_scene_loaded=False,external_resolution_verified=False,semantic_binding_verified=False,
             dispatch_executed=False,production=False,device=False,XAPK=False)
-    except Exception:
+    except Exception as e:
+        substage=e.stage if isinstance(e,AuditStageError) else "outer"
+        code=e.code if isinstance(e,AuditStageError) else safe_code(e)
         return dict(status="INCONCLUSIVE_BOUNDED_ORIGINAL_NONCHILD_AND_PARENT_GAP",failure_stage=stage,
+                    failure_substage=substage,failure_code=code,
                     projection_authorized=False,original_scene_loaded=False,production=False,device=False,XAPK=False)
 
 def main():
