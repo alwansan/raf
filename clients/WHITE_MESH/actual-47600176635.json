@@ -1,0 +1,115 @@
+{
+  "run_id": 47600176635,
+  "run_attempt": 1,
+  "job_id": 145926342837,
+  "head_sha": "209fb3eb250a510a82a40bb7af96ef13d3266e27",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "observation": {
+    "XAPK": false,
+    "closure": {
+      "acquired_owner_count": 82,
+      "acquired_owner_player_settings": {},
+      "bounded_body_states": {
+        "Cubemap:decoded": 1,
+        "LightingSettings:decoded": 1,
+        "Material:decoded": 1
+      },
+      "direct_edge_counts": {
+        "builtin_owner_unavailable": 1,
+        "null": 4,
+        "typed_Cubemap": 1,
+        "typed_LightingSettings": 1,
+        "typed_Material": 1
+      },
+      "direct_roles": {
+        "lighting": "typed_LightingSettings",
+        "reflection": "null",
+        "skybox": "typed_Material",
+        "spot_cookie": "builtin_owner_unavailable",
+        "sun": "null"
+      },
+      "distinct_typed_targets": {
+        "Cubemap": 1,
+        "LightingSettings": 1,
+        "Material": 1,
+        "Shader": 1
+      },
+      "material_saved_property_headers": [
+        {
+          "m_Colors": {
+            "entries": 6,
+            "state": "observed"
+          },
+          "m_Floats": {
+            "entries": 20,
+            "state": "observed"
+          },
+          "m_Ints": {
+            "entries": 0,
+            "state": "observed"
+          },
+          "m_TexEnvs": {
+            "entries": 0,
+            "state": "observed"
+          },
+          "schema": "observed",
+          "shader_pointer_present": true
+        }
+      ],
+      "material_shader_edges": {
+        "typed_Shader": 1
+      },
+      "nested_edge_counts": {
+        "typed_Shader": 1
+      },
+      "original_ambient_rendered": false,
+      "original_player_color_space_runtime_verified": false,
+      "original_skybox_shader_payload_verified": false,
+      "reflection_probe_scene_headers": 0,
+      "reflection_texture_payload_verified": false,
+      "texture_descriptor_headers": [
+        {
+          "dimensions_positive": true,
+          "mip_count_positive": true,
+          "square": true,
+          "stream_descriptor_present": true,
+          "texture_color_space": "0",
+          "texture_format_field": true,
+          "type": "Cubemap"
+        }
+      ],
+      "trilight_source_contract": {
+        "above_one_components": 0,
+        "ambient_intensity_positive": true,
+        "distinct_colors": 3,
+        "finite_components": 12,
+        "negative_components": 0,
+        "reflection_intensity_positive": true,
+        "trilight_colors": 3
+      }
+    },
+    "game_runtime": false,
+    "historical_ambient_exact": true,
+    "historical_context_and_spatial_exact": true,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SECOND_COHORT_AMBIENT_CLOSURE",
+    "stream_payloads_acquired": false,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15966716518,
+    "name": "wm01-second-cohort-ambient-closure-47600176635-1",
+    "size_in_bytes": 894,
+    "digest": "sha256:9794034bf33038b63b069b74a673c745900f35ffca0ede63beefe7daf42c80f2",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
