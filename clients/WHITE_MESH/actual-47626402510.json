@@ -1,0 +1,95 @@
+{
+  "run_id": 47626402510,
+  "run_attempt": 1,
+  "job_id": 146008741474,
+  "head_sha": "df1581390d56f73a09121fd7465c3bef29e8d084",
+  "conclusion": "success",
+  "authored_controls": 7,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "black_sky_root_cause_verified": false,
+    "declared_image_metadata_candidates": 5,
+    "exact_original_pair_reproduced": true,
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "original_texture_ownership_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scan": {
+      "attempted_bodies": 16000,
+      "attempted_body_bytes": 9965485,
+      "body_states": {
+        "Cubemap:budget_unadmitted": 30,
+        "LightingSettings:budget_unadmitted": 40,
+        "Material:decoded": 1556,
+        "MonoBehaviour:budget_unadmitted": 61718,
+        "MonoBehaviour:decoded": 14443,
+        "ReflectionProbe:budget_unadmitted": 4,
+        "RenderSettings:budget_unadmitted": 39,
+        "RenderSettings:decoded": 1,
+        "Texture2D:budget_unadmitted": 4050,
+        "Texture2DArray:budget_unadmitted": 9
+      },
+      "headers": {
+        "Cubemap": 30,
+        "LightingSettings": 40,
+        "Material": 1556,
+        "MonoBehaviour": 76161,
+        "ReflectionProbe": 4,
+        "RenderSettings": 40,
+        "Texture2D": 4050,
+        "Texture2DArray": 9
+      },
+      "nested_walks_unproved": 0,
+      "owner_count": 82
+    },
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_IMAGE_OWNERSHIP_CANDIDATES",
+    "stream_payloads_acquired": false,
+    "used_image_candidate_groups": {
+      "texture2D": {
+        "asset_name_candidate_categories": {},
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_any_typed_candidate_edge": 0,
+          "inputs_with_exact_asset_name_candidate": 0,
+          "inputs_with_exact_typed_candidate_edge": 0,
+          "inputs_with_multiple_exact_typed_candidates": 0,
+          "inputs_with_scene_exact_typed_candidate": 0,
+          "inputs_with_underscore_asset_name_candidate": 0,
+          "inputs_with_unique_exact_typed_candidate": 0
+        },
+        "serialized_candidate_edge_categories": {}
+      },
+      "textureCube": {
+        "asset_name_candidate_categories": {},
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_any_typed_candidate_edge": 0,
+          "inputs_with_exact_asset_name_candidate": 0,
+          "inputs_with_exact_typed_candidate_edge": 0,
+          "inputs_with_multiple_exact_typed_candidates": 0,
+          "inputs_with_scene_exact_typed_candidate": 0,
+          "inputs_with_underscore_asset_name_candidate": 0,
+          "inputs_with_unique_exact_typed_candidate": 0
+        },
+        "serialized_candidate_edge_categories": {}
+      }
+    },
+    "used_images": 5,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15977173903,
+    "name": "wm01-skybox-image-ownership-47626402510-1",
+    "size_in_bytes": 799,
+    "digest": "sha256:2156591a688fb1eb9041a74f65590fcce3112347bb12968a9860953c03942aea",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
