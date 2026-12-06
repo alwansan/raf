@@ -1,0 +1,77 @@
+name: GT G4 original scene consumer dependency admission controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-scene-consumer-admission-controls.yml
+      - scripts/gt_original_scene_consumer_admission.py
+      - tests/test_gt_original_scene_consumer_admission.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-g4-scene-consumer-admission-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Authenticate prior scripts and authored controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join.py)" = ecc7c2e89b2939a859cad3683059b817b4b83036
+          test "$(git hash-object scripts/gt_original_script_full_initializer_promotion.py)" = cd69c74b04dd16718fc1546a7482318390e249cb
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join_diagnostic.py)" = e5a019b3d61a4729623277362f9b9f9b7659eace
+          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 49ba168fe411bca423eba2d1baa3565b7636ee8b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-constructor-suffix-actual-47595139469.json)" = efa7c7f87e9d7619a24190caed99a0c9e99c25d5
+          test "$(git hash-object scripts/gt_full_nonfft_projected_resource_editor.py)" = 5ee82a74813cf688b6e63cccafbfd9ffde61846a
+          test "$(git hash-object scripts/gt_full_nonfft_private_install.py)" = bb50e898cacd5bd65d7ec65d83f3a9725b6b1ffd
+          test "$(git hash-object scripts/gt_full_nonfft_consumer_census.py)" = 7c8e455572f36b236854f1ae754f8e0cb0bc702f
+          test "$(git hash-object scripts/gt_nonfft_same_export_importer.py)" = 19cda2f6a14ae17efd998d68c5bcefe0d5d8f9a6
+          test "$(git hash-object scripts/gt_full_nonfft_scene_documents.py)" = 93dbd1bdd328e90f23b3132a91dee382dac050ac
+          test "$(git hash-object scripts/gt_full_nonfft_scene_script_lineage.py)" = 9ce8b58a6649b4b135eea60a853e75f4bbceccfe
+          test "$(git hash-object tests/test_gt_full_nonfft_projected_resource_editor.py)" = 2ca5723d228baabfa207acaa578eb0eb01dffa89
+          test "$(git hash-object scripts/gt_nonfft_singleton_editor.py)" = db2d76f7770170159424c4d6fcf6e6b19178186c
+          test "$(git hash-object scripts/gt_original_script_compute_import_join.py)" = 1a34ce517acbf63535df33b972ad2cdc64d65891
+          test "$(git hash-object tests/test_gt_original_script_compute_import_join.py)" = ba93cd2f268ee992ee8fdaff2400a8ee447b1dcf
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-scene-destination-join-actual-47600990269.json)" = d4e2b4189aa99a397070949d74564c33dfd25471
+          test ! -e Raft && test ! -e .gt-zip2
+          test "$(git hash-object scripts/gt_original_scene_consumer_admission.py)" = 51438d509a06f957245f65810a5b65a3dc2f97f0
+          test "$(git hash-object tests/test_gt_original_scene_consumer_admission.py)" = 3938f6025d465b9cd94d55e7682b4081d1bef30b
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-actual-47610919093.json)" = 6e525b8f8daa0829c72794ef91dd92f8fd1f6398
+          python3 - <<'PY'
+          import json
+          p=json.load(open("clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-actual-47610919093.json"))
+          assert p["run"]==47610919093 and p["conclusion"]=="success" and p["cleanup_pass"] is True
+          assert p["shell_preflight_blocks_passed"]==p["verifier_controls_passed"]==6
+          q=p["observed"]
+          assert q["partition"]==[[9,0,0,0],[0,9,0,0],[9,0,0,0],[0,9,0,0],[0,9,0,0],[0,0,9,0]]
+          assert q["editor_processes"]==2 and q["fresh_editor_exact_replay"] is True
+          assert all(q[k] is False for k in ("original_scene_loaded","original_semantic_binding_verified","dispatch_executed","production","device","XAPK"))
+          PY
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
+      - name: Exercise prior and new importer remap controls without original acquisition
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/gt_original_script_scene_destination_join_diagnostic.py tests/test_gt_original_script_scene_destination_join_diagnostic.py
+          python3 -B -c 'from scripts.gt_original_script_scene_destination_join import selftest; selftest()'
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_scene_destination_join_diagnostic.py -v
+          python3 -m py_compile scripts/gt_original_script_compute_import_join.py tests/test_gt_original_script_compute_import_join.py
+          python3 -B -m unittest discover -s tests -p test_gt_full_nonfft_projected_resource_editor.py -v
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_compute_import_join.py -v
+          python3 -m py_compile scripts/gt_original_scene_consumer_admission.py tests/test_gt_original_scene_consumer_admission.py
+          python3 -B -m unittest discover -s tests -p test_gt_original_scene_consumer_admission.py -v
+          echo GT_G4_SCENE_CONSUMER_ADMISSION_AUTHORED_CONTROLS_PASS
