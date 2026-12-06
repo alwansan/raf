@@ -1,4 +1,24 @@
 {
+  "latest_g6_original_managed_light_complete_signature_checkpoint": {
+    "status": "PREPARED_COMPLETE_RAW_SIGNATURE_CANDIDATE_CENSUS",
+    "run": 47589928170,
+    "head": "6f79fda4b075c594e1a11fc38dc23f223c2625c6",
+    "prior_run": 47588158333,
+    "planned_new_controls": 16,
+    "planned_total_controls": 94,
+    "expected_sites": 11,
+    "expected_slots": 22,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-prepared.json",
+    "actual_observed": false,
+    "strict_gate_unchanged": true,
+    "method_signature_resolution_verified": false,
+    "original_runtime_binding_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe full prior replay, raw owner and coded parameter metadata table identity and authenticated coded endpoints; preserve diagnostic-only candidate status, then consider narrowly scoped static producer analysis if supported."
+  },
   "latest_g4_original_script_full_initializer_forwarding_checkpoint": {
     "status": "PREPARED_PRIVATE_ORIGINAL_IL_FULL_INITIALIZER_FORWARDING_TRIAL",
     "run": 47589069017,
