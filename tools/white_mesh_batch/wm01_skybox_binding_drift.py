@@ -1,0 +1,139 @@
+"""Same-run default skybox image binding and interface drift audit.
+One minimal previously built source candidate, three independent authored
+binding controls. Metadata and SSA graph checks are not runtime upload proof.
+"""
+import argparse,contextlib,json,tempfile,unittest
+from collections import Counter
+from pathlib import Path
+from tools.white_mesh_batch import wm01_skybox_compiler_variants as prev
+from tools.white_mesh_batch import wm01_direct_multi_unity_binding_calibration as cal
+from tools.white_mesh_batch import wm01_direct_multi_unity_shared_sampler as shared
+from tools.white_mesh_batch import wm01_direct_multi_unity_samplerless as direct
+from tools.white_mesh_batch import wm01_direct_multi_unity_tagged_binding as tagged
+from tools.white_mesh_batch import wm01_shadow_adapter_groups as adapter
+from tools.white_mesh_batch import wm01_direct_multi_unity_stage_guard as guard
+native=prev.native;ROOT=prev.ROOT;need=prev.need
+CONTROLS={"binding_control":("Hidden/WM01/BindingCalibration/default",cal.authored_shader),"shared_control":("Hidden/WM01/SharedSampler/default",shared.source),"samplerless_control":("Hidden/WM01/Samplerless/default",direct.source)}
+def history():
+    prev.history();r=native.load(Path("clients/WHITE_MESH/actual-47617346597.json"));q=r["observation"]
+    need(r["run_id"]==47617346597 and r["job_id"]==145980400418 and r["head_sha"]=="3049e28f12131a6e7beb0de85a552c9e11b77a5a" and r["conclusion"]=="success")
+    need(q["measurement_complete"] is True and q["built_variants"]==3 and q["exact_io_resource_variants"]==0)
+    need([x["label"] for x in q["rows"] if x["built"]]==["raw_default","guard_default","guard_coordinate_default"])
+    for x in q["rows"]:
+        if x["built"]:need(x["material"]["colors_exact"]==6 and x["material"]["floats_exact"]==20 and x["modules"]["interstage_compatible"] is True)
+    return r
+def stage(a,o):
+    history();prev.stage(a,o)
+    need(o["status"]=="PREPARED_SKYBOX_COMPILER_VARIANTS")
+    p=native.load(ROOT/"input.json");rows=[x for x in p["variants"] if x["label"]=="raw_default"]
+    need(len(rows)==1 and rows[0]["admitted"] is True and rows[0]["comparison_only_location_remap"] is True)
+    rows[0].update(shader_name=native.NAME+"/raw_default",property_count=0,control=False)
+    for label,(name,fn) in CONTROLS.items():
+        raw=fn("default");(ROOT/(label+".shader")).write_bytes(raw)
+        rows.append(dict(label=label,shader_name=name,property_count=27,control=True,compiler="default",sha256=native.sha(raw),admitted=True))
+    p["variants"]=rows;p["binding_modules"]={str(model):adapter.signature(ROOT/"compiler-baseline"/(suffix+".spv")) for model,suffix in ((0,"vert"),(4,"frag"))}
+    (ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
+    o.update(status="PREPARED_SKYBOX_BINDING_AUDIT",source_candidates=1,authored_binding_controls=3)
+def graph_check(table,actual,original,shared_control,samplerless_control):
+    q=dict(metadata_image_map_exact=False,metadata_sampler_map_exact=False,named_sampling_multiplicity_exact=False,named_direct_access_exact=False,sampler_groups_exact=False,graph_exact=False)
+    ai=cal.descriptors(actual,"separate_images");as_=cal.descriptors(actual,"separate_samplers")
+    oi=cal.descriptors(original,"separate_images");os_=cal.descriptors(original,"separate_samplers")
+    q.update(actual_images=len(ai),original_images=len(oi),actual_samplers=len(as_),original_samplers=len(os_))
+    ap=actual["sampled_pairs"];op=original["sampled_pairs"];ad=actual["image_accesses"];od=original["image_accesses"]
+    q.update(actual_samples=ap["total"],original_samples=op["total"],actual_direct_ops=ad["total"],original_direct_ops=od["total"],unresolved_ops=sum(x["unknown"] for x in (ap,op,ad,od)))
+    if q["unresolved_ops"]:return q
+    im={tagged.decode(i):n for i,(n,s) in table.items()};om={k:v["name"] for k,v in oi.items()}
+    old={v["name"]:v for v in oi.values()}
+    if None in im or None in old or len(im)!=len(table) or len(old)!=len(oi) or len(set(im.values()))!=len(im) or set(im)!=set(ai) or set(im.values())!=set(old):return q
+    q["metadata_image_map_exact"]=all((ai[i]["type"],ai[i]["array"])==(old[n]["type"],old[n]["array"]) for i,n in im.items())
+    if not q["metadata_image_map_exact"]:return q
+    ae=[(tuple(i),tuple(s)) for i,s in ap["pairs"]];oe=[(tuple(i),tuple(s)) for i,s in op["pairs"]]
+    da=[(op,tuple(i)) for op,i in ad["rows"]];do=[(op,tuple(i)) for op,i in od["rows"]]
+    if {i for i,s in ae}|{i for _,i in da}!=set(ai) or {s for i,s in ae}!=set(as_) or {i for i,s in oe}|{i for _,i in do}!=set(oi) or {s for i,s in oe}!=set(os_):return q
+    sm={};missing={}
+    for ix,(n,si) in table.items():
+        i=tagged.decode(ix);s=tagged.decode(si)
+        if s is None:missing[i]=si
+        else:sm[i]=s
+    edges={}
+    for i,s in ae:
+        if i in edges and edges[i]!=s:return q
+        edges[i]=s
+    if any(edges.get(i)!=s for i,s in sm.items()):return q
+    shared_rows=direct_rows=0
+    for i,s in missing.items():
+        if i in edges:
+            if not(shared_control["shared_sentinel_calibrated"] and s==shared_control["shared_sentinel"] and edges[i] in sm.values()):return q
+            shared_rows+=1
+        else:
+            if not(samplerless_control["measurement_complete"] and s==samplerless_control["sentinel"] and i in {v for _,v in da}):return q
+            direct_rows+=1
+    q.update(metadata_sampler_map_exact=True,shared_sentinel_rows=shared_rows,samplerless_sentinel_rows=direct_rows)
+    q["sampler_groups_exact"]=tagged.pair_groups(ae,im)==tagged.pair_groups(oe,om) and len(as_)==len(os_)
+    q["named_sampling_multiplicity_exact"]=Counter(im[i] for i,s in ae)==Counter(om[i] for i,s in oe)
+    q["named_direct_access_exact"]=Counter((op,im[i]) for op,i in da)==Counter((op,om[i]) for op,i in do)
+    q["graph_exact"]=all(q[k] for k in ("metadata_image_map_exact","metadata_sampler_map_exact","sampler_groups_exact","named_sampling_multiplicity_exact","named_direct_access_exact"))
+    return q
+def canonical(v):return json.dumps(v,sort_keys=True,separators=(",",":"))
+def io_shape(old,new):
+    a,b=Counter(old.values()),Counter(new.values())
+    return dict(original_count=len(old),actual_count=len(new),type_multiset_exact=a==b,locations_exact=old==new,unique_type_only_bijection=a==b and all(x==1 for x in a.values()))
+def verify(a,o):
+    import UnityPy
+    history();s=native.load(a.stage_receipt);need(s["status"]=="PREPARED_SKYBOX_BINDING_AUDIT")
+    p=native.load(ROOT/"input.json");r=native.load(ROOT/"compiler-receipt.json")
+    need(p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==native.sha((ROOT/"input.json").read_bytes()) and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and r["private_guard"] is True and r["complete"] is True)
+    need((ROOT/"editor-output-private").read_text().strip()==a.run_id and (ROOT/"editor-exit-code").read_text().strip()=="0" and len(r["rows"])==4)
+    controls={};source=None;o["phase"]="bundle_decode"
+    for x,v in zip(p["variants"],r["rows"],strict=True):
+        label=x["label"];need(v["label"]==label and native.sha((ROOT/(label+".shader")).read_bytes())==x["sha256"] and v["built"] is True and v["shader_errors"]==0)
+        data=(ROOT/label/"wm01-skybox").read_bytes();need(0<len(data)<=16*1024**2 and native.sha(data)==v["bundle_sha256"])
+        env=UnityPy.load(data);owners=[z for z in env.objects if z.type.name=="AssetBundle"];need(len(owners)==1)
+        assets=native.serialized_container(owners[0],owners[0].read_typetree(),{"wm01_skybox_shader":"Shader"}|({} if x["control"] else {"wm01_skybox_material":"Material"}),{})
+        sh=assets["wm01_skybox_shader"];tree=sh.read_typetree();z=tree["m_ParsedForm"]
+        need(z["m_Name"]==x["shader_name"] and len(z["m_PropInfo"]["m_Props"])==x["property_count"] and list(tree["platforms"])==[18] and len(z["m_SubShaders"])==1 and len(z["m_SubShaders"][0]["m_Passes"])==1)
+        sub=z["m_SubShaders"][0];sp=sub["m_Passes"][0];(platform,segments),=list(native.pair.prior.decoded_platforms(tree));need(platform==18)
+        entries=native.pair.prior.records(segments);tmp=ROOT/("audit-"+label);tmp.mkdir(mode=0o700)
+        modules=native.sample.pass_modules(sp,entries,a.decoder,tmp,binding_audit=True)
+        need(len(modules["0"])==len(modules["4"])==1)
+        tables=cal.metadata_tables(sp,entries)
+        if x["control"]:
+            name,fn=CONTROLS[label];need(fn("default")==(ROOT/(label+".shader")).read_bytes())
+            controls[label]=(cal.calibrate if label=="binding_control" else shared.calibrate_control if label=="shared_control" else direct.calibrate_control)(tables,modules["4"])
+        else:
+            m=assets["wm01_skybox_material"].read_typetree();need(m["m_Shader"]==dict(m_FileID=0,m_PathID=sh.path_id))
+            o["material"]=native.values(m,p);source=(sub,sp,modules,tables)
+    o["same_run_controls"]=controls;o["phase"]="calibrated_metadata"
+    need(controls["binding_control"]["image_candidates"]==controls["binding_control"]["sampler_candidates"]==["tag08_set0_low8"] and controls["shared_control"]["shared_sentinel_calibrated"] is True and controls["samplerless_control"]["measurement_complete"] is True)
+    sub,sp,actual,tables=source;expected=p["binding_modules"];layout=p["source_layout"]
+    o["phase"]="interface_and_state"
+    o["interface"]={side:io_shape(expected[k][z],actual[k][0][z]) for side,k,z in (("vertex_inputs","0","inputs"),("vertex_outputs","0","outputs"),("fragment_inputs","4","inputs"),("fragment_outputs","4","outputs"))}
+    o["interstage_compatible"]=native.sample.compare_modules(p["modules"],actual)["interstage_compatible"]
+    o["subshader_tags_exact"]=canonical(sub["m_Tags"])==canonical(layout["tags"])
+    o["pass_tags_exact"]=canonical(sp["m_State"]["m_Tags"])==canonical(layout["state"]["m_Tags"])
+    o["lod_exact"]=sub["m_LOD"]==layout["lod"]
+    o["pass_type_exact"]=sp["m_Type"]==layout["pass_type"]
+    allowed={"m_Name","m_LOD","gpuProgramID","m_Tags","rtBlend0","rtBlend1","rtBlend2","rtBlend3","rtBlend4","rtBlend5","rtBlend6","rtBlend7","rtSeparateBlend","zTest","zWrite","zClip","culling","offsetFactor","offsetUnits","alphaToMask","fogColor","fogMode","fogDensity","fogStart","fogEnd","stencilOp","stencilOpFront","stencilOpBack","stencilRef","stencilReadMask","stencilWriteMask","lighting","conservative"}
+    diffs={k for k in set(sp["m_State"])|set(layout["state"]) if canonical(sp["m_State"].get(k))!=canonical(layout["state"].get(k))}
+    o["state_difference_fields"]=sorted(diffs&allowed);o["other_state_difference_count"]=len(diffs-allowed)
+    o["phase"]="named_image_graph";o["metadata_table_count"]=len(tables)
+    o["graph_rows"]=[graph_check(t,actual["4"][0],expected["4"],controls["shared_control"],controls["samplerless_control"]) for t in tables]
+    need(bool(o["graph_rows"]))
+    o.update(status="OBSERVED_SKYBOX_CALIBRATED_BINDING_DRIFT",phase="complete",measurement_complete=True,all_named_image_graphs_exact=all(x["graph_exact"] for x in o["graph_rows"]),runtime_binding_verified=False,original_skybox_render_verified=False)
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=("stage","verify"))
+    for k in ("manifest","out","stage-receipt","decoder"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--run-id",required=True);a=p.parse_args()
+    o=dict(status="INCONCLUSIVE",phase="history",original_payload_exported=False,game_runtime=False,physical_phone=False,white_mesh_repair_verified=False,XAPK=False)
+    try:
+        with tempfile.TemporaryFile(mode="w+",dir=a.out.parent) as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):(stage if a.mode=="stage" else verify)(a,o)
+    except Exception as e:o.update(failure_type=type(e).__name__,failure_reason="private_failure")
+    a.out.write_text(json.dumps(o,sort_keys=True)+"\n");print("WM01_SKYBOX_BINDING_DRIFT "+json.dumps(o,sort_keys=True))
+    return 0 if o["phase"]=="complete" else 2
+class Controls(unittest.TestCase):
+    def test_history(self):history()
+    def test_interface(self):
+        q=io_shape({"0":"vec4","1":"vec4"},{"2":"vec4","3":"vec4"})
+        self.assertTrue(q["type_multiset_exact"]);self.assertFalse(q["unique_type_only_bijection"]);self.assertFalse(q["locations_exact"])
+    def test_json_normalization(self):self.assertEqual(canonical([("a","b")]),canonical([["a","b"]]))
+if __name__=="__main__":raise SystemExit(main())
