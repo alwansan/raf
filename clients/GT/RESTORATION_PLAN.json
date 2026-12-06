@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_scalar_branch_checkpoint": {
-    "status": "PREPARED_ORIGINAL_BOUNDED_SCALAR_BRANCH_EQUIVALENCE",
+    "status": "ACTUAL_ORIGINAL_BOUNDED_SCALAR_BRANCH_CANDIDATE_SAMPLE_MATCH_PASS",
     "base": "938166d84694fc6574f1f8849af26d596f7fa211",
     "head": "1c2561b395f7da5946ef6696f923d4d04db25c30",
     "prior_run": 47638895147,
@@ -10,16 +10,16 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-scalar-branch.yml",
     "workflow_blob": "a4eb994c75ece6cd5576d34a106217435d7b7450",
     "run": 47639828542,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47639828439,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 276,
     "planned_new_controls": 10,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "scope": "Authenticate exact local scalar call leaf. Admit only whitelisted typed acyclic IL with raw opcode and operand checks; verify every abstract branch stack and definite local initialization. Interpret admitted dataflow on fixed synthetic float32 samples including exceptional values; compare six independent candidate functions and report aggregate matches, not a general equivalence claim. No original assembly execution or private values.",
-    "actual_observed": false,
-    "typed_scalar_admitted": false,
+    "actual_observed": true,
+    "typed_scalar_admitted": true,
     "original_managed_execution": false,
     "actual_sh_values_verified": false,
     "runtime_reachability_verified": false,
@@ -28,8 +28,114 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-prepared.json",
-    "next": "Require 286 authored controls, exact prior aggregate, 151 provider hashes twice, completed synthetic comparisons only if admitted. Observe unresolved G4 47637911306 separately. If a fixed candidate matches, prove all-domain path semantics or retain it as sample evidence; prioritize integrating proven numerical logic into an isolated renderer and original binding checks."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-actual-47639828542.json",
+    "next": "Exact local scalar body 24 instructions, three abstract return paths, two conditionals with both directions visited; all 269 synthetic float32 inputs complete and Clamp01 candidate matches 269/269 (including NaN, infinities, signed zero). Prove exact abstract branch partition and return expressions over all binary32 input categories via restricted predicate partition; if admitted, combine with previously verified constructor arithmetic into isolated source-equivalent restoration candidate, no game execution or SH proof.",
+    "job": 146051423734,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11,
+      10,
+      9,
+      10,
+      7,
+      10
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15983592167,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "abstract_return_paths": 3,
+          "abstract_visited_instructions": 24,
+          "admission": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "body_counts": [
+            47,
+            24,
+            3,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "candidate_sample_matches": [
+            37,
+            269,
+            137,
+            36,
+            169,
+            137
+          ],
+          "conditional_branches": 2,
+          "synthetic_both_branch_directions": 2,
+          "synthetic_cases": 269,
+          "synthetic_completed": 269
+        },
+        {
+          "abstract_return_paths": 0,
+          "abstract_visited_instructions": 0,
+          "admission": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "candidate_sample_matches": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "conditional_branches": 0,
+          "synthetic_both_branch_directions": 0,
+          "synthetic_cases": 0,
+          "synthetic_completed": 0
+        }
+      ]
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_return_equivalence_checkpoint": {
     "status": "ACTUAL_ORIGINAL_TYPED_RETURN_ARITHMETIC_EQUIVALENCE_AND_CALL_LEAF_PASS",
@@ -222,7 +328,7 @@
     "evidence_source": "Actual independent aggregate log, completed job and step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_frontier_residual_actual_checkpoint": {
-    "status": "PREPARED_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_ADMISSION",
+    "status": "ACTUAL_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_ADMISSION_PASS",
     "base": "5ba4a1068cb44c29d1ade32d2c001633032f1625",
     "head": "5dea78bdc5c33a9ea13d43ed043c6cc685b45afa",
     "prior_nonchild_run": 47630846536,
@@ -238,9 +344,9 @@
     "workflow": ".github/workflows/raft-gt-original-scene-frontier-residual-actual.yml",
     "workflow_blob": "4e5745f28858fb736221b2d0d291a4173ac49e42",
     "run": 47637911306,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47637911192,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "planned_residual_controls": 17,
     "planned_prior_gap_controls": 41,
     "prior_reciprocal_pairs": 6511,
@@ -248,7 +354,7 @@
     "expected_residual_pairs": 8,
     "retained_nonchild_unavailable": 1,
     "full_transform_stream_repeated": false,
-    "actual_observed": false,
+    "actual_observed": true,
     "whole_frontier_verified": false,
     "projection_authorized": false,
     "original_scene_loaded": false,
@@ -256,8 +362,37 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-prepared.json",
-    "next": "Observe actual original run; authenticate exact prior nonchild and full stream receipts; replay previous nonchild aggregate; verify 17 authored residual controls and classify all eight previously unadmitted paths with pinned schema, not guessed class names. Retain prior unavailable endpoint and all unadmitted or failed outcomes. Require independent validator, original export rehash and cleanup. G6 next: authenticate one remaining call leaf in group0; consider isolated source-equivalent arithmetic verification."
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-47637911306.json",
+    "next": "All eight original previously unadmitted GameObject component paths have exact concrete public Component schemas and reciprocal owner links. 6519/6520 explicit frontier pairs verified. Last unresolved route1 endpoint body exceeded or otherwise failed bounded availability; identify exact reason with bounded size-only census, then use narrow structural parsing without increasing arbitrary memory limits. Whole frontier, runtime and projection remain unverified.",
+    "job": 146045279826,
+    "conclusion": "success",
+    "authored_residual_controls_passed": 17,
+    "authored_prior_gap_controls_passed": 41,
+    "independent_aggregate_pass": true,
+    "exact_prior_nonchild_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15983627978,
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-prepared.json",
+    "totals": {
+      "combined_frontier": 6520,
+      "combined_reciprocal": 6519,
+      "prior_nonchild_reciprocal": 81,
+      "prior_nonchild_unavailable": 1,
+      "prior_transform_pairs": 6430,
+      "residual_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "residual_pairs": 8,
+      "unresolved_frontier": 1
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_frontier_residual_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_CONTROLS_PASS",
