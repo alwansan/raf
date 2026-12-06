@@ -1,0 +1,24 @@
+{
+  "run_id": 47630769910,
+  "run_attempt": 1,
+  "job_id": 146022568406,
+  "head_sha": "982876cf25d22a38d1bbbaf4fc52316f2eb84da4",
+  "conclusion": "failure",
+  "observation": {
+    "status": "PRE_SOURCE_AUTHORED_CONTROL_FAILURE",
+    "dependency_install_success": true,
+    "tests_run": 6,
+    "errors": 1,
+    "failed_control": "test_graft_preserves_header_and_rejects_wrong_schema",
+    "failure": "TypeError: argument 10 must be int, not None",
+    "source_analysis_executed": false,
+    "original_texture_identity_verified": false,
+    "game_runtime": false,
+    "XAPK": false
+  },
+  "artifact_count": 0,
+  "cleanup": {
+    "job_step": "success"
+  },
+  "source": "GitHub Actions completed job steps and authored control traceback"
+}
