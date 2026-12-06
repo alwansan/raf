@@ -555,6 +555,8 @@ internal static class Program
         def.Parameters.Add(new ParameterDefinition(val));t.Methods.Add(def);def.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
         var caller=new MethodDefinition("Caller",MethodAttributes.Public|MethodAttributes.Static,mod.TypeSystem.Void);t.Methods.Add(caller);
         var ext=new AssemblyNameReference("SyntheticExternal",new Version(1,0,0,0));
+        // A handcrafted reference must be registered before writing the authored PE.
+        mod.AssemblyReferences.Add(ext);
         var extOwner=new TypeReference("Synthetic","External",mod,ext);
         var extParam=new TypeReference("Synthetic","Value",mod,ext);
         var mr=new MethodReference("Set",mod.TypeSystem.Void,extOwner){HasThis=false};mr.Parameters.Add(new ParameterDefinition(extParam));
@@ -578,6 +580,12 @@ internal static class Program
         bool paramOk=VerifiedTypeToken(reader,param,param.MetadataToken.ToInt32());
         bool assemblyOk=paramRow.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference&&param.Scope is AssemblyNameReference sa&&
             ExactAssemblyRefRow(reader,(System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope,sa);
+        Console.WriteLine("GT_MANAGED_LIGHT_COMPLETE_SYNTHETIC_SCOPE_KIND "+JsonSerializer.Serialize(new {
+            ownerScopeKind=pr.DeclaringType.Scope?.GetType().Name,parameterScopeKind=param.Scope?.GetType().Name,
+            rawParameterScopeKind=paramRow.ResolutionScope.Kind.ToString(),rawScopeIsNil=paramRow.ResolutionScope.IsNil,
+            rawOwnerScopeKind=refRow.Parent.Kind.ToString(),assemblyReferenceCount=reader.AssemblyReferences.Count,
+            rawOk,ownerOk,paramOk,assemblyOk,complete=r is not null
+        }));
         Need(param.Scope is AssemblyNameReference&&paramRow.ResolutionScope.Kind==System.Reflection.Metadata.HandleKind.AssemblyReference);
         var syntheticScope=(AssemblyNameReference)param.Scope;
         var syntheticRaw=reader.GetAssemblyReference((System.Reflection.Metadata.AssemblyReferenceHandle)paramRow.ResolutionScope);
