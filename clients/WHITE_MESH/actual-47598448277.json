@@ -1,0 +1,146 @@
+{
+  "run_id": 47598448277,
+  "run_attempt": 1,
+  "job_id": 145920898461,
+  "head_sha": "d011b0491e53e398e28ca4541989fa910cedddca",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "ambient_context": {
+      "baked_lightmap_sampling_verified": false,
+      "cases": [
+        {
+          "case_index": 0,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        },
+        {
+          "case_index": 1,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        },
+        {
+          "case_index": 2,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        },
+        {
+          "case_index": 3,
+          "cast_shadows": "1",
+          "dynamic_lightmap_index_state": "none",
+          "dynamic_lightmap_offset_finite": true,
+          "light_probe_usage": "1",
+          "probe_anchor": "null",
+          "probe_volume_override": "null",
+          "receive_shadows": true,
+          "reflection_probe_usage": "1",
+          "static_lightmap_index_state": "none",
+          "static_lightmap_offset_finite": true
+        }
+      ],
+      "light_probe_sampling_verified": false,
+      "lightmap_settings": {
+        "lightmap_pointer_role_counts": {},
+        "lightmaps_mode": "1",
+        "pointer_roles": {
+          "known_roles": {
+            "m_LightProbes": "null",
+            "m_LightingSettings": "typed_expected"
+          },
+          "other_direct_pointer_status_counts": {}
+        },
+        "serialized_lightmap_count": 0
+      },
+      "original_runtime_lighting_verified": false,
+      "reflection_payload_verified": false,
+      "render_settings": {
+        "all_three_trilight_colors_finite": true,
+        "ambient_intensity_positive": true,
+        "color_fields": {
+          "m_AmbientEquatorColor": "finite",
+          "m_AmbientGroundColor": "finite",
+          "m_AmbientSkyColor": "finite",
+          "m_FogColor": "finite",
+          "m_IndirectSpecularColor": "finite"
+        },
+        "enum_fields": {
+          "m_AmbientMode": "1",
+          "m_DefaultReflectionMode": "0",
+          "m_FogMode": "3"
+        },
+        "fog_enabled": false,
+        "pointer_roles": {
+          "known_roles": {
+            "m_CustomReflection": "null",
+            "m_SkyboxMaterial": "typed_expected",
+            "m_SpotCookie": "builtin_owner_unavailable",
+            "m_Sun": "null"
+          },
+          "other_direct_pointer_status_counts": {
+            "null": 1,
+            "typed_other": 1
+          }
+        },
+        "reflection_intensity_positive": true,
+        "scalar_fields": {
+          "m_AmbientIntensity": "finite",
+          "m_FlareFadeSpeed": "finite",
+          "m_FlareStrength": "finite",
+          "m_FogDensity": "finite",
+          "m_HaloStrength": "finite",
+          "m_LinearFogEnd": "finite",
+          "m_LinearFogStart": "finite",
+          "m_ReflectionIntensity": "finite"
+        },
+        "trilight_colors_all_equal": false
+      },
+      "serialized_ambient_contract_observed": true
+    },
+    "game_runtime": false,
+    "historical_context_and_spatial_exact": true,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SECOND_COHORT_AMBIENT_DEPENDENCY_CONTRACT",
+    "stream_payloads_acquired": false,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15966097427,
+    "name": "wm01-second-cohort-ambient-context-47598448277-1",
+    "size_in_bytes": 949,
+    "digest": "sha256:5c5696f5d0fc62f9577ed9257c7195ac1b286186e753b59689efc16096d1523c",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
