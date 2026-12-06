@@ -23,6 +23,18 @@ def version(f):
         serialized_file_format=h if type(h) is int and 1<=h<=100 else None)
 def pointer(v):return type(v) is dict and set(v)=={"m_FileID","m_PathID"}
 def role(field):return field if field in ROLES else "other_direct_field"
+def exact_descriptors(cube,legacy,expanded):
+    # Reproduce both historical contracts without changing either baseline.
+    desc,*_=prior.descriptor(cube)
+    need(desc==legacy and desc["format"]==24 and desc["six_face_chain_extent_state"]=="unsupported_format")
+    saved=prior.BLOCK_BYTES.copy()
+    try:
+        prior.BLOCK_BYTES[24]=16
+        desc,_,_,_,_,levels=prior.descriptor(cube)
+    finally:
+        prior.BLOCK_BYTES.clear();prior.BLOCK_BYTES.update(saved)
+    need(desc==expanded and levels==native.bc.extent(128,8) and desc["payload_bytes"]==6*sum(levels)==131232)
+    return True
 def propmap(rows):
     need(type(rows) is list and len(rows)<=4096)
     result={}
@@ -100,7 +112,7 @@ def dimensions(f,selected):
         pop[typ]=dict(headers=len(objs),sampled=len(sample),admitted=admitted,dimension_counts=dict(c),whole_population_sampled=len(objs)==len(sample))
     return pop
 def run(a,o):
-    old,sp,previous,c=prior.history();h=native.history()
+    old,sp,previous,c=prior.history();h=native.history();legacy=native.bc.history()["descriptor"]
     need(re.fullmatch(r"[0-9]+-[0-9]+",a.run_id) is not None)
     cfg=SimpleNamespace(manifest=a.manifest,out=a.out,run_id=a.run_id,multi_probe=True,multi_unity_sample_run_id=None,multi_pinned_varyings=False,multi_pair_compose=False,multi_layout_fog_probe=False,multi_layout_import_run_id=None,multi_layout_repair=False,multi_state_layout=False,multi_route_layout=False,multi_parameters=False,multi_programs=False,multi_payload=False,multi_draw_inputs=False,binding_bundle=False,mesh_bundle=False,material_bundle=False,native_bundle=False,shader_bundle_run_id=None,shader_probe=False,texture_probe=False,vertex_probe=False)
     original=base.illumination
@@ -122,13 +134,19 @@ def run(a,o):
                 k,obj=resolve(owner,p)
                 if obj is not None and obj.type.name=="Cubemap":cubes.append((name,k,obj))
             need(len(cubes)==1)
+            o["phase"]="exact_cube_descriptor"
             name,k,obj=cubes[0];cube,state=closure.safe_read(obj);need(state=="decoded")
-            desc,*_=prior.descriptor(cube)
-            need(desc==h["source_descriptor"])
+            need(exact_descriptors(cube,legacy,h["source_descriptor"]))
+            o.update(same_cubemap_descriptor=True,legacy_and_bc6h_descriptor_contracts_exact=True,exact_cubemap_edge_role=role(name))
+            o["phase"]="exact_skybox_material_pointer"
             m,mo=resolve(owner,d["m_SkyboxMaterial"]);need(mo is not None and mo.type.name=="Material")
+            o["phase"]="skybox_material_body"
             mat,state=closure.safe_read(mo);need(state=="decoded")
+            o["phase"]="skybox_shader_pointer"
             sk,so=resolve(m[0],mat["m_Shader"]);need(so is not None and so.type.name=="Shader")
+            o["phase"]="skybox_shader_body"
             tree,state=closure.safe_read(so);need(state=="decoded")
+            o["phase"]="owner_version_contract"
             o.update(source_default_reflection_mode=0,exact_cubemap_edge_role=role(name),custom_reflection_pointer_null=resolve(owner,d["m_CustomReflection"])[0] is None,
                 same_cubemap_descriptor=True,owner_versions={label:version(file(n)) for label,n in (("render_settings",owner),("cubemap",k[0]),("skybox_material",m[0]),("skybox_shader",sk[0]))})
             o["phase"]="cube_dimension_population";o["cube_owner_dimension_population"]=dimensions(file(k[0]),k[1])
@@ -157,6 +175,14 @@ class Controls(unittest.TestCase):
         q=version(SimpleNamespace(unity_version="2021.3.45f2",header=SimpleNamespace(version=22)))
         self.assertEqual(q,dict(unity_version="2021.3.45f2",serialized_file_format=22))
         self.assertEqual(version(SimpleNamespace(unity_version="private"))["unity_version"],"unproved")
+    def test_exact_descriptor_classifier(self):
+        old=native.bc.history()["descriptor"];expanded=native.history()["source_descriptor"]
+        cube=dict(m_Width=128,m_Height=128,m_MipCount=8,m_TextureFormat=24,m_ImageCount=6,m_TextureDimension=2,m_CompleteImageSize=21872,m_ColorSpace=0,m_StreamData=dict(path="x.resS",offset=0,size=131232))
+        self.assertTrue(exact_descriptors(cube,old,expanded))
+        self.assertNotIn(24,prior.BLOCK_BYTES)
+        cube["m_Width"]=64
+        with self.assertRaises(ValueError):exact_descriptors(cube,old,expanded)
+        self.assertNotIn(24,prior.BLOCK_BYTES)
     def test_role_and_map(self):
         self.assertEqual(role("m_GeneratedSkyboxReflection"),"m_GeneratedSkyboxReflection")
         self.assertEqual(role("private_name"),"other_direct_field")
