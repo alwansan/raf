@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_call_identity_checkpoint": {
-    "status": "PREPARED_BOUNDED_RAW_CALL_IDENTITY_CENSUS",
+    "status": "ACTUAL_BOUNDED_RAW_CALL_IDENTITY_CENSUS_PASS_PARTIAL_CANDIDATE_ADMISSION",
     "base": "73b65f51971030f29013ad32a37d93000600acba",
     "prior_run": 47608567286,
     "prior_receipt_blob": "b9ac93df0e6dfd6931189a6b28b207ec8d7ef3aa",
@@ -26,7 +26,7 @@
       0
     ],
     "scope": "Exact prior aggregate replay and manifest-backed rehash of 151 providers. Independently classify the four rejected MemberRef occurrences: authenticate raw owner, name, MethodDef, staticness and identical intrinsic-only signature bytes; keep coded/unsupported slots and multiple named candidates unadmitted. Count distinct references, owners and candidate definitions across rows, repeated-reference consistency. Never relax historical strict match or execute a provider. Private cleanup and fixed aggregate only.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -34,14 +34,174 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe compile, 197 controls, exact replay, identity aggregate and cleanup. Only after unique candidates and independent validation consider bounded static body census. G4 original scene dependency census 47611978951 remains independent.",
+    "next": "Classify three unsupported occurrences (one distinct reference) by exact raw slot form, then independently authenticate coded endpoints before any admission; separately preserve one exact intrinsic candidate. No strict method resolution, runtime, SH value or device claim.",
     "run": 47612617366,
     "job": 145965483924,
     "head": "886b7cff10fe6c8b1cce3aae8e1240cb805348bf",
-    "status_at_observation": "in_progress",
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-prepared.json",
+    "status_at_observation": "completed",
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-actual-47612617366.json",
     "runner_guard_run": 47612617365,
-    "runner_guard_conclusion": "success"
+    "runner_guard_conclusion": "success",
+    "conclusion": "success",
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-prepared.json",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "cleanup_pass": true,
+    "exact_prior_aggregate_replayed": true,
+    "artifact": 15971704042,
+    "evidence_source": "Independent aggregate log, exact job outcomes and artifact metadata; ZIP not separately downloaded.",
+    "observed": {
+      "distinct_candidate_definitions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_candidate_owners": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distinct_refs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "global_distinct_candidate_definitions": 1,
+      "global_distinct_candidate_owners": 1,
+      "global_distinct_candidate_refs": 1,
+      "global_distinct_refs": 2,
+      "occurrences": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "outcomes": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
   },
   "latest_g4_scene_consumer_dependency_admission_checkpoint": {
     "status": "PREPARED_SAME_EXPORT_ORIGINAL_SCENE_CONSUMER_DEPENDENCY_CENSUS",
