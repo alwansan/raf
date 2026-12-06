@@ -1,0 +1,34 @@
+{
+  "run_id": 47631558890,
+  "run_attempt": 1,
+  "job_id": 146025059291,
+  "head_sha": "1e973c3dd69cfc7dc64881b8c6b03cbf789a3897",
+  "conclusion": "failure",
+  "authored_controls": 8,
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "AssertionError",
+    "game_runtime": false,
+    "operand_classes": {
+      "this_field_chain": 5
+    },
+    "original_payload_exported": false,
+    "phase": "failed_private_contract",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15979762193,
+    "name": "wm01-skybox-script-typetree-47631558890-1",
+    "size_in_bytes": 338,
+    "digest": "sha256:01ec88075d1f4e9ac20b4adfa501126d6d21a0b43e9b9a258befbf6ba328331d",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
