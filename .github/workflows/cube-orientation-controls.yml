@@ -1,0 +1,26 @@
+name: RAFT private cubemap orientation comparison controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/cube-orientation-controls.yml'
+      - 'qa/cube_orientation_compare.py'
+permissions:
+  contents: read
+concurrency:
+  group: raft-cube-orientation-controls
+  cancel-in-progress: false
+jobs:
+  orientation-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exercise rotations reflections precision and rejection gates
+        run: |
+          set -euo pipefail
+          python3 qa/cube_orientation_compare.py --self-test
+          echo CUBE_ORIENTATION_CONTROLS_PASS
