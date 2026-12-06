@@ -1,0 +1,199 @@
+{
+  "run_id": 47677504086,
+  "run_attempt": 1,
+  "job_id": 146170604848,
+  "head_sha": "5155220616480f7a73e00e290dcff88fcd8ef6b3",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "game_runtime": false,
+    "lifecycle_return_provenance": {
+      "distinct_new_return_fields": 0,
+      "exact_return_expressions": 2,
+      "original_runtime_values_admitted": false,
+      "provider_rows": [
+        {
+          "body_census": {
+            "body_call_api_counts": {
+              "color": 4
+            },
+            "body_call_declared_managed_bodies": 4,
+            "body_call_exact_definitions": 4,
+            "body_call_internal_declarations": 0,
+            "body_call_kind_counts": {
+              "direct": 1,
+              "virtual": 3
+            },
+            "body_call_sites": 4,
+            "body_field_address_sites": 0,
+            "body_field_read_sites": 3,
+            "conditional_branches": 1,
+            "declared_final": false,
+            "declared_static": false,
+            "declared_virtual": false,
+            "distinct_body_read_fields": 3,
+            "distinct_declared_call_targets": 2,
+            "return_roots": {
+              "distinct_direct_field_roots": 0,
+              "expressions": 4,
+              "finite_f32_literal_roots": 0,
+              "roots": {
+                "call": 4
+              },
+              "trace_counts": {
+                "api_color": 4,
+                "bounded_stack_graph_complete": 1,
+                "call": 4,
+                "instance_field": 3,
+                "roots": 4,
+                "this": 3,
+                "unsupported": 3,
+                "virtual_dispatch_unproved": 3
+              }
+            },
+            "unique_declared_body": true,
+            "unresolved_call_sites": 0
+          },
+          "control_flow_and_runtime_value_verified": false,
+          "exact_return_expressions": 1,
+          "primary_field": 0,
+          "provider_group": 0,
+          "return_sites": [
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "call",
+                2,
+                "color",
+                "UnityEngine.Color::get_white",
+                "direct",
+                true,
+                true,
+                false
+              ],
+              "operations": {
+                "call": 1
+              }
+            }
+          ],
+          "total_return_sites": 4
+        },
+        {
+          "body_census": {
+            "body_call_api_counts": {
+              "curve": 3
+            },
+            "body_call_declared_managed_bodies": 0,
+            "body_call_exact_definitions": 3,
+            "body_call_internal_declarations": 3,
+            "body_call_kind_counts": {
+              "virtual": 3
+            },
+            "body_call_sites": 3,
+            "body_field_address_sites": 0,
+            "body_field_read_sites": 3,
+            "conditional_branches": 1,
+            "declared_final": false,
+            "declared_static": false,
+            "declared_virtual": false,
+            "distinct_body_read_fields": 3,
+            "distinct_declared_call_targets": 1,
+            "return_roots": {
+              "distinct_direct_field_roots": 0,
+              "expressions": 4,
+              "finite_f32_literal_roots": 1,
+              "roots": {
+                "call": 3,
+                "numeric_literal": 1
+              },
+              "trace_counts": {
+                "api_curve": 3,
+                "bounded_stack_graph_complete": 1,
+                "call": 3,
+                "instance_field": 3,
+                "numeric_literal": 1,
+                "roots": 4,
+                "this": 3,
+                "unsupported": 3,
+                "virtual_dispatch_unproved": 3
+              }
+            },
+            "unique_declared_body": true,
+            "unresolved_call_sites": 0
+          },
+          "control_flow_and_runtime_value_verified": false,
+          "exact_return_expressions": 1,
+          "primary_field": 2,
+          "provider_group": 6,
+          "return_sites": [
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": false,
+              "expression": null,
+              "operations": {}
+            },
+            {
+              "bounded_expression_exact": true,
+              "expression": [
+                "f32",
+                "literal"
+              ],
+              "operations": {
+                "f32": 1
+              }
+            }
+          ],
+          "total_return_sites": 4
+        }
+      ],
+      "return_dependency_fields": [],
+      "total_return_sites": 8
+    },
+    "measurement_complete": true,
+    "ordinal": 4,
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_LIFECYCLE_RETURNS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15999289440,
+    "name": "wm01-skybox-color-lifecycle-returns-47677504086-1",
+    "size_in_bytes": 3178,
+    "digest": "sha256:d20c8fd3e91640f2ba4dba258760cdaf43261f82d6973fc28158a16b7e53964e",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
