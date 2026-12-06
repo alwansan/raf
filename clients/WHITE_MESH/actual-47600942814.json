@@ -1,0 +1,108 @@
+{
+  "run_id": 47600942814,
+  "run_attempt": 1,
+  "job_id": 145928782923,
+  "head_sha": "1e27292a64414fc99b5ed467ea067ec7f86c326b",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "external_streams_acquired": 0,
+    "game_runtime": false,
+    "global_owner_authenticated": true,
+    "global_owner_rehashed": true,
+    "original_files_acquired": 1,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "private_stage_removed": true,
+    "settings": {
+      "body_states": {
+        "BuildSettings:decoded": 1,
+        "GraphicsSettings:decoded": 1,
+        "PlayerSettings:decoded": 1,
+        "QualitySettings:decoded": 1
+      },
+      "graphics_settings": [
+        {
+          "m_DefaultMobileRenderingPath": "absent",
+          "m_DefaultRenderingPath": "absent",
+          "m_LightsUseColorTemperature": "false",
+          "m_LightsUseLinearIntensity": "false",
+          "m_TransparencySortMode": "0",
+          "m_UseColorTemperature": "absent",
+          "m_UseLinearIntensity": "absent"
+        }
+      ],
+      "original_ambient_rendered": false,
+      "original_runtime_color_space_verified": false,
+      "original_runtime_quality_level_verified": false,
+      "player_settings": [
+        {
+          "conflicting_fields": false,
+          "consistent_raw_color_space": "1",
+          "fields": {
+            "activeColorSpace": "absent",
+            "colorSpace": "absent",
+            "m_ActiveColorSpace": "1",
+            "m_ColorSpace": "absent"
+          }
+        }
+      ],
+      "quality_settings": [
+        {
+          "current_index_state": "in_range",
+          "field_states": {
+            "anisotropicTextures": {
+              "bounded_nonnegative_int": 5
+            },
+            "antiAliasing": {
+              "bounded_nonnegative_int": 5
+            },
+            "pixelLightCount": {
+              "bounded_nonnegative_int": 5
+            },
+            "realtimeReflectionProbes": {
+              "true": 5
+            },
+            "shadowQuality": {
+              "absent": 5
+            },
+            "shadows": {
+              "bounded_nonnegative_int": 5
+            },
+            "softParticles": {
+              "false": 2,
+              "true": 3
+            },
+            "textureQuality": {
+              "bounded_nonnegative_int": 5
+            }
+          },
+          "levels": 5
+        }
+      ],
+      "settings_headers": {
+        "BuildSettings": 1,
+        "GraphicsSettings": 1,
+        "PlayerSettings": 1,
+        "QualitySettings": 1
+      },
+      "unique_serialized_player_color_space_observed": true
+    },
+    "status": "OBSERVED_ORIGINAL_GLOBAL_SETTINGS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15966418501,
+    "name": "wm01-original-global-settings-47600942814-1",
+    "size_in_bytes": 812,
+    "digest": "sha256:d0703d9471e7788a297970eb6926dd7a2a56c3621d852662a4d1a99315fbee0d",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
