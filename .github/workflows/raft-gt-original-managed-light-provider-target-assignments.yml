@@ -1,0 +1,977 @@
+name: GT G6 original ambient target field assignments (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-managed-light-provider-target-assignments.yml
+      - tools/gt_original_light_provider_target_assignments/SinkAssociation.cs
+permissions:
+  contents: read
+jobs:
+  managed-light-producers:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/stage_export_managed_providers.py
+            /tools/gt_original_light_provider_stack_producers/Program.cs
+            /tools/gt_original_light_provider_stack_producers/ArgumentProducers.cs
+            /tools/gt_original_light_provider_stack_producers/CfgProducers.cs
+            /tools/gt_original_light_provider_stack_producers/StackProducers.cs
+            /tools/gt_original_light_provider_reference_provenance/TraceReferences.cs
+            /tools/gt_original_light_provider_reference_provenance/ReferenceProvenance.cs
+            /tools/gt_original_light_provider_reference_provenance/instrument.py
+            /tools/gt_original_light_provider_call_mismatch/CallMismatch.cs
+            /tools/gt_original_light_provider_call_identity/CallIdentity.cs
+            /tools/gt_original_light_provider_call_endpoint/CallEndpoint.cs
+            /tools/gt_original_light_provider_call_body/CallBody.cs
+            /tools/gt_original_light_provider_call_flow/CallFlow.cs
+            /tools/gt_original_light_provider_return_local/ReturnLocal.cs
+            /tools/gt_original_light_provider_return_producer/ReturnProducer.cs
+            /tools/gt_original_light_provider_return_shape/ReturnShape.cs
+            /tools/gt_original_light_provider_return_tree/ReturnTree.cs
+            /tools/gt_original_light_provider_return_equivalence/ReturnEquivalence.cs
+            /tools/gt_original_light_provider_scalar_branch/ScalarBranch.cs
+            /tools/gt_original_light_provider_renderer_prefix/ScalarPartition.cs
+            /tools/gt_original_light_provider_target_assignments/SinkAssociation.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-target-fields-47651539237.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-sources-actual-47650628599.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-tree-actual-47649657704.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-input-roles-47647897879.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-sink-association-actual-47646818535.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-prefix-actual-47643336439.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-renderer-unity-canary-actual-47644232538.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-contract-actual-47642385309.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-caller-three-actual-47641488814.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-partition-actual-47640707635.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-actual-47639828542.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-actual-47638895147.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-actual-47636601817.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-shape-actual-47635264258.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-actual-47632621679.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-actual-47631679420.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-actual-47629892280.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-actual-47614310866.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-actual-47613500128.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-actual-47612617366.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-mismatch-actual-47608567286.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-actual-47602719925.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-actual-47596003423.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json
+            /tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json
+      - name: Authenticate source point-range evidence before original managed acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json)" = 9e593cb3453f255a436d9dd5b34af35da6479046
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json)" = ad31d76f0cfb06f706b4973a194d3afc4c344709
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json)" = 874b34ae3336de72449d3c90f74024efe44d43ae
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json)" = 3959978ed9df2a7a8da463f4eeac173aef0eb3a4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json)" = 1b754d1fdf0d0973e1178ddf9aa6cc6c6e33fef7
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json)" = 3edc6b65d181c6a98f8f37214aa597829021a1f3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json)" = b93ad0344148d11d8209e15196bc4052f9da24d7
+          test "$(git hash-object tools/gt_original_light_provider_stack_producers/Program.cs)" = 8672b8f834c11afc966e0e4f125fc4a93d81abbe
+          test "$(git hash-object tools/gt_original_light_provider_stack_producers/ArgumentProducers.cs)" = 62f9b6a7dff76d659ffbe3cc94005ec48b15c325
+          test "$(git hash-object tools/gt_original_light_provider_stack_producers/CfgProducers.cs)" = 672ebb62dddbf92e0dbdb300b124713859f6fac0
+          test "$(git hash-object tools/gt_original_light_provider_stack_producers/StackProducers.cs)" = f5f80308d4699188a43935f6f19ba7ec30aed68f
+          test "$(git hash-object tools/gt_original_light_provider_reference_provenance/TraceReferences.cs)" = 453e29af4de226254b1125d1940d32d9088917b4
+          test "$(git hash-object tools/gt_original_light_provider_reference_provenance/ReferenceProvenance.cs)" = 57d1a8626d37ebc52899ae2ac09930a5b480211d
+          test "$(git hash-object tools/gt_original_light_provider_reference_provenance/instrument.py)" = 6a89abb6f4fcfdcc84d57df9ef6a8bff44d47cb3
+          test "$(git hash-object tools/gt_original_light_provider_call_mismatch/CallMismatch.cs)" = ae3009ca745e9881fa1109083452891bc8f2914f
+          test "$(git hash-object tools/gt_original_light_provider_call_identity/CallIdentity.cs)" = 9925c80269aaac8c6a724c7b76c447bc447c7779
+          test "$(git hash-object tools/gt_original_light_provider_call_endpoint/CallEndpoint.cs)" = 81ffd97c847f12665f4a37addc19694b000eb1c5
+          test "$(git hash-object tools/gt_original_light_provider_call_body/CallBody.cs)" = 042792a8a97c438fc6e41ed5832fcbb9026a864a
+          test "$(git hash-object tools/gt_original_light_provider_call_flow/CallFlow.cs)" = 553738f7dadf3b440c8af182cdf338a673cc02d5
+          test "$(git hash-object tools/gt_original_light_provider_return_local/ReturnLocal.cs)" = 79921435dd7e11dfa6ca8d3cec741d5c3a93859f
+          test "$(git hash-object tools/gt_original_light_provider_return_producer/ReturnProducer.cs)" = 3156544bcb4053387803d8c66c85eccfc2c22043
+          test "$(git hash-object tools/gt_original_light_provider_return_shape/ReturnShape.cs)" = 98cfe72928d78faad1fe3804927aabf3a516d1b6
+          test "$(git hash-object tools/gt_original_light_provider_return_tree/ReturnTree.cs)" = f07d969f71cf766ee44898b6cc9f0697e36f3350
+          test "$(git hash-object tools/gt_original_light_provider_return_equivalence/ReturnEquivalence.cs)" = 75be1aa1b89869815ec73c9a8bad2d0f3d9d23eb
+          test "$(git hash-object tools/gt_original_light_provider_scalar_branch/ScalarBranch.cs)" = cc05cff1764ed0877b2f711568dc41b0f63e0e91
+          test "$(git hash-object tools/gt_original_light_provider_renderer_prefix/ScalarPartition.cs)" = 7640812806d5e6040ec66eafea0cc715b85afab1
+          test "$(git hash-object tools/gt_original_light_provider_target_assignments/SinkAssociation.cs)" = a8f3573722ff633c20d4ecfbf5773cfab9e31481
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-target-fields-47651539237.json)" = 22ec56f9034b0e36e3fd925dc42494e6045fd747
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-sources-actual-47650628599.json)" = 44778fb4f5154b94c45a29772d166b92c42aa408
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-tree-actual-47649657704.json)" = 1b16881c8a091fc56d3b160fa2af24076aada2d0
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-input-roles-47647897879.json)" = 423a7ceb8d441986c8cc3ea50bfabec40db9ca23
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-sink-association-actual-47646818535.json)" = b1d325746869ced5d8e8dfdb44593fd718cddf41
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-prefix-actual-47643336439.json)" = 2edf7830ebb2d8dba0e3fba183f25b5349d78dc9
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-renderer-unity-canary-actual-47644232538.json)" = 4d0b2b414883e974598070c7c99ec36a23b12306
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-contract-actual-47642385309.json)" = 14c8cc74ec414e68d291d54358c278cc293a2dc0
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-caller-three-actual-47641488814.json)" = 42fc6861012cb8f2808276b8beb8e81b0555b53c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-partition-actual-47640707635.json)" = d8d1ff211640045254a1abf852d7ef057b466410
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-actual-47639828542.json)" = 23fdfaa1e7dc1c4179032c87cf9d16713f48d9bf
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-actual-47638895147.json)" = 82d4a248c9d0417ff0da1e70f0fe14278c150f50
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-actual-47636601817.json)" = 0b4529d6c3aa69721a0b8f21f12046140b438b4f
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-shape-actual-47635264258.json)" = 1b55a653daf21db8e4a606e4df5ad57ee88b529c
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-actual-47632621679.json)" = 570bb99fcfa35c260cb2bb014f52d2550987bf6e
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-actual-47631679420.json)" = d9bf303c913baa358ef023d553bd92eea23569ac
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-actual-47629892280.json)" = 150a145f2c140c63d1ae411b41344c5044d62797
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-actual-47614310866.json)" = b73a8bfe46fe4ab7d68c71faef541da47a802104
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-actual-47613500128.json)" = 1d4b73e876e09ebc5e75f71119f23ec27f2a29a4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-actual-47612617366.json)" = 686c728e9725771e1a2ea3aa66c610ab52b5f9c8
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-mismatch-actual-47608567286.json)" = b9ac93df0e6dfd6931189a6b28b207ec8d7ef3aa
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-actual-47602719925.json)" = 05eea6c17d8b64b8f7cfafde122e313ddf3a1501
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json)" = 3eeb43f70340391cf2751c2fe6d9f3ea3cc3a3e4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-actual-47596003423.json)" = bf86f480ea19762ea71f38a0c6c915162eb534df
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json)" = 1fb091e05e3a0289a72100ba47e0a50677ca71ad
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json)" = 6d7afc5313b1fd67507ee0025c3d17c0bffc76ef
+          python3 - <<'PY'
+          import json
+          ref=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-actual-47602719925.json"))
+          assert ref["run"]==47602719925 and ref["conclusion"]=="success" and ref["cleanup_pass"] is True
+          assert ref["controls_passed"]==[16,14,16,16,16,21,20,16,16,16] and ref["authenticated_providers_before_after"]==[151,151]
+          old=ref["observed"]
+          assert old["reference_instruction_counts"]==[1,3,4,0,0,0,0,1,0,0,2,0]
+          assert [row[5] for row in old["reference_provenance_partition"]]==[0,3,0,0,0,0,0,1,0,0,0,0]
+          assert all(old[k] is False for k in ("method_signature_resolution_verified","runtime_reachability_verified","actual_sh_values_verified","production","device","XAPK"))
+          stack=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json"))
+          assert stack["run"]==47597794009 and stack["conclusion"]=="success" and stack["cleanup_pass"] is True
+          assert stack["controls_passed"]==[16,14,16,16,16,21,20,16,16] and stack["authenticated_providers_before_after"]==[151,151]
+          assert stack["observed"]["stack_origin_category_counts"]==[[0]*10,[0,0,0,0,0,2,0,0,0,0]]
+          assert stack["observed"]["cfg_reaching_store_counts"]==[0,4] and stack["observed"]["stack_unknown_store_outcome_partition"]==[[0]*5,[0,0,1,0,0]]
+          assert all(stack["observed"][k] is False for k in ("method_signature_resolution_verified","runtime_reachability_verified","actual_sh_values_verified","production","device","XAPK"))
+          proof=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json"))
+          assert proof["run"]==47592541455 and proof["conclusion"]=="success" and proof["source_free"] is True
+          assert proof["scanner_blob"]=="8674bdfc2cae4a063d49db2575522392355fca5e" and proof["controls_passed"]==[16,14,16,16,16,21]
+          assert all(proof["synthetic_checks"].values()) and not proof["actual_original_observed"]
+          f=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json"))
+          assert f["run"]==47589928170 and f["conclusion"]=="failure" and f["new_control_failed"]==13 and f["original_acquisition_skipped"] is True
+          raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))
+          assert raw["run"]==47588158333 and raw["conclusion"]=="success"
+          assert raw["observed"]["raw_scope_slot_partition"]==[[4,0,0,0,0],[1,0,0,0,0],[7,0,0,0,0],[2,0,0,0,0]]
+          scope=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json"))
+          assert scope["run"]==47587300069 and scope["conclusion"]=="success"
+          assert scope["observed"]["scope_endpoint_partition"]==[[0,0,4,0,0],[0,0,1,0,0],[0,0,7,0,0],[0,0,2,0,0]]
+          actual=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json"))
+          assert actual["run"]==47586376620 and actual["conclusion"]=="success"
+          assert actual["observed"]["mismatch_dimensions"]==[[0,0,0,4,0,0,0,0,0,1],[0,0,0,7,0,0,0,0,0,2]]
+          old=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json"))
+          assert old["run"]==47578216128 and old["conclusion"]=="success" and old["new_controls_passed"]==14
+          assert old["observed"]["focus_signature_partition"]==[[0,4,0,0,0],[0,7,0,0,0]]
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json"));o=p["observed"]
+          assert p["run"]==47575574965 and p["conclusion"]=="success" and p["new_controls_passed"]==16
+          assert o["exact_declaring_type_call_sites"]==[0,4,7,0,40,0,0,0,129,147] and o["unresolved_declaring_type_call_sites"]==[0]*10
+          r=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json"));q=r["observed"]
+          assert r["actual_run"]==47537568269 and r["job_conclusion"]=="success"
+          assert q["priority_slots"]==5883 and q["source_point_serialized_bounds_range_counts"]=={"no_eligible_serialized_local_point":377,"serialized_world_aabb_outside_range":5506}
+          assert q["source_lighting_context"]["source_owners_with_active_directional"]==0 and not q["source_ambient_runtime_binding_verified"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile authored scanner and exercise synthetic controls
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-light-reference-build"
+          mkdir -m 700 "$d"
+          cp tools/gt_original_light_provider_stack_producers/Program.cs "$d/Program.cs"
+          cp tools/gt_original_light_provider_stack_producers/ArgumentProducers.cs "$d/ArgumentProducers.cs"
+          cp tools/gt_original_light_provider_stack_producers/CfgProducers.cs "$d/CfgProducers.cs"
+          cp tools/gt_original_light_provider_stack_producers/StackProducers.cs "$d/StackProducers.cs"
+          cp tools/gt_original_light_provider_reference_provenance/TraceReferences.cs "$d/TraceReferences.cs"
+          cp tools/gt_original_light_provider_reference_provenance/ReferenceProvenance.cs "$d/ReferenceProvenance.cs"
+          python3 tools/gt_original_light_provider_reference_provenance/instrument.py "$d"
+          cp tools/gt_original_light_provider_call_mismatch/CallMismatch.cs "$d/CallMismatch.cs"
+          cp tools/gt_original_light_provider_call_identity/CallIdentity.cs "$d/CallIdentity.cs"
+          cp tools/gt_original_light_provider_call_endpoint/CallEndpoint.cs "$d/CallEndpoint.cs"
+          cp tools/gt_original_light_provider_call_body/CallBody.cs "$d/CallBody.cs"
+          cp tools/gt_original_light_provider_call_flow/CallFlow.cs "$d/CallFlow.cs"
+          cp tools/gt_original_light_provider_return_local/ReturnLocal.cs "$d/ReturnLocal.cs"
+          cp tools/gt_original_light_provider_return_producer/ReturnProducer.cs "$d/ReturnProducer.cs"
+          cp tools/gt_original_light_provider_return_shape/ReturnShape.cs "$d/ReturnShape.cs"
+          cp tools/gt_original_light_provider_return_tree/ReturnTree.cs "$d/ReturnTree.cs"
+          cp tools/gt_original_light_provider_return_equivalence/ReturnEquivalence.cs "$d/ReturnEquivalence.cs"
+          cp tools/gt_original_light_provider_scalar_branch/ScalarBranch.cs "$d/ScalarBranch.cs"
+          cp tools/gt_original_light_provider_renderer_prefix/ScalarPartition.cs "$d/ScalarPartition.cs"
+          cp tools/gt_original_light_provider_target_assignments/SinkAssociation.cs "$d/SinkAssociation.cs"
+          python3 - "$d" <<'PY'
+          from pathlib import Path
+          import sys
+          root=Path(sys.argv[1])
+          def replace(path,old,new):
+              s=path.read_text(encoding="utf-8")
+              if s.count(old)!=1:raise SystemExit("GT_CALL_FLOW_INSTRUMENTATION_INCONCLUSIVE:"+path.name+":"+str(s.count(old)))
+              path.write_text(s.replace(old,new),encoding="utf-8")
+          p=root/"StackProducers.cs"
+          replace(p,"private static StackOrigin TraceStack(MethodDefinition m,Instruction store,Action<Instruction,int>? observe=null)","private static StackOrigin TraceStack(MethodDefinition m,Instruction store,int depth)=>TraceStack(m,store,null,depth);\n    private static StackOrigin TraceStack(MethodDefinition m,Instruction store,Action<Instruction,int>? observe=null,int initialDepth=0)")
+          replace(p,"if(at<0||LocalIndex(store,true)<0)return EmptyStack(0);","if(at<0||initialDepth<0||initialDepth>DepthLimit||(LocalIndex(store,true)<0&&store.OpCode.Code!=Code.Ret&&CallInputs(store)<=initialDepth))return EmptyStack(0);")
+          replace(p,"Visit(at,0,0);","Visit(at,initialDepth,0);")
+          p=root/"CallBody.cs"
+          replace(p,"internal readonly int[] Occurrences=new int[2];","internal readonly int[] Occurrences=new int[2];\n        internal readonly BodyFlowCensus Flow=new();\n        internal readonly ReturnLocalCensus ReturnLocal=new();\n        internal readonly ReturnProducerCensus ReturnProducer=new();\n        internal readonly ReturnShapeCensus ReturnShape=new();\n        internal readonly ReturnTreeCensus ReturnTree=new();\n        internal readonly ReturnEquivalenceCensus ReturnEquivalence=new();\n        internal readonly ScalarBranchCensus ScalarBranch=new();\n        internal readonly ScalarPartitionCensus ScalarPartition=new();")
+          replace(p,"var q=ReadBoundedBody(pe,tr,d);","var q=ReadBoundedBody(pe,tr,d);\n            Flow.Add(group,key,pe,tr,d,providers);\n            ReturnLocal.Add(group,key,d);\n            ReturnProducer.Add(group,key,pe,tr,d);\n            ReturnShape.Add(group,key,pe,tr,d);\n            ReturnTree.Add(group,key,pe,tr,d);\n            ReturnEquivalence.Add(group,key,pe,tr,d);\n            ScalarBranch.Add(group,key,pe,tr,d);\n            ScalarPartition.Add(group,key,pe,tr,d);")
+          p=root/"ReferenceProvenance.cs"
+          replace(p,"internal readonly int[] Counts=new int[12];","internal readonly int[] Counts=new int[12];\n        internal readonly CallMismatchCensus CallMismatch=new();\n        internal readonly CallIdentityCensus CallIdentity=new();\n        internal readonly CallEndpointCensus CallEndpoint=new();\n        internal readonly CallBodyCensus CallBody=new();")
+          replace(p,"var result=MatchReference(r,e.Code,types);Outcomes[e.Row][result.Outcome]++;","var result=MatchReference(r,e.Code,types);Outcomes[e.Row][result.Outcome]++;\n                if(result.Outcome==5&&r is MethodReference call){CallMismatch.Add(e.Row,reader,call,types,path);CallIdentity.Add(e.Row,reader,call,types,path);CallEndpoint.Add(e.Row,reader,call,types,path,providers);CallBody.Add(e.Row,reader,call,types,path,providers);}")
+          p=root/"Program.cs"
+          replace(p,"reference_distinct_raw_tokens=provenance.DistinctTokens,reference_distinct_exact_definitions=provenance.DistinctDefinitions,","reference_distinct_raw_tokens=provenance.DistinctTokens,reference_distinct_exact_definitions=provenance.DistinctDefinitions,\n            call_mismatch_diagnostic=new {occurrences=provenance.CallMismatch.Occurrences,candidate_pairs=provenance.CallMismatch.CandidatePairs,supported_pairs=provenance.CallMismatch.SupportedPairs,unsupported_pairs=provenance.CallMismatch.UnsupportedPairs,raw_shape_equal_pairs=provenance.CallMismatch.RawShapeEqualPairs,intrinsic_scope_only_pairs=provenance.CallMismatch.IntrinsicScopeOnlyPairs,dimensions=provenance.CallMismatch.Dimensions,cardinality=provenance.CallMismatch.Cardinality,coverage=provenance.CallMismatch.Coverage,name_multiplicity=provenance.CallMismatch.NameMultiplicity},\n            call_identity_diagnostic=provenance.CallIdentity.Snapshot(),\n            call_endpoint_diagnostic=provenance.CallEndpoint.Snapshot(),\n            call_body_diagnostic=provenance.CallBody.Snapshot(),\n            call_flow_diagnostic=provenance.CallBody.Flow.Snapshot(),\n            return_local_diagnostic=provenance.CallBody.ReturnLocal.Snapshot(),\n            return_producer_diagnostic=provenance.CallBody.ReturnProducer.Snapshot(),\n            return_shape_diagnostic=provenance.CallBody.ReturnShape.Snapshot(),\n            return_tree_diagnostic=provenance.CallBody.ReturnTree.Snapshot(),\n            return_equivalence_diagnostic=provenance.CallBody.ReturnEquivalence.Snapshot(),\n            scalar_branch_diagnostic=provenance.CallBody.ScalarBranch.Snapshot(),\n            scalar_partition_diagnostic=provenance.CallBody.ScalarPartition.Snapshot(),")
+          replace(p,"ReferenceSelftest();return 0;","ReferenceSelftest();CallMismatchSelftest();CallIdentitySelftest();CallEndpointSelftest();CallBodySelftest();CallFlowSelftest();ArgumentProducers.ReturnLocalSelftest();ReturnProducerSelftest();ReturnShapeSelftest();ReturnTreeSelftest();ReturnEquivalenceSelftest();ScalarBranchSelftest();ScalarPartitionSelftest();return 0;")
+          replace(root/"CallBody.cs","        internal object Snapshot()\n","        internal int GroupFor(MethodReference call)=>bodies[map[call.MetadataToken.ToInt32()]].Group;\n        internal object Snapshot()\n")
+          replace(root/"ReferenceProvenance.cs","internal readonly CallBodyCensus CallBody=new();","internal readonly CallBodyCensus CallBody=new();\n        internal readonly SinkAssociationCensus Association=new();")
+          replace(root/"ReferenceProvenance.cs","List<(int Row,MemberReference? Ref,Code Code,int Raw)> entries","List<(int Row,MemberReference? Ref,Code Code,int Raw,MethodDefinition Method,Instruction Sink,Instruction Origin)> entries")
+          replace(root/"ReferenceProvenance.cs","void Add(int group,int channel,Instruction i,int kind)","void Add(int group,int channel,Instruction i,int kind,MethodDefinition method,Instruction sink)")
+          replace(root/"ReferenceProvenance.cs","entries.Add((row,r,i.OpCode.Code,raw));","entries.Add((row,r,i.OpCode.Code,raw,method,sink,i));")
+          replace(root/"ReferenceProvenance.cs","void Finish(Dictionary<string,string> providers)","void Finish(Dictionary<string,string> providers,System.Reflection.PortableExecutable.PEReader gamePe)")
+          replace(root/"ReferenceProvenance.cs","CallBody.Add(e.Row,reader,call,types,path,providers);}","CallBody.Add(e.Row,reader,call,types,path,providers);Association.Add(CallBody.GroupFor(call),e.Row,gamePe,reader,e.Method,e.Sink,e.Origin);}")
+          replace(root/"Program.cs","provenance.Add(row,0,origin,kind)","provenance.Add(row,0,origin,kind,method,i)")
+          replace(root/"Program.cs","provenance.Add(row,1,origin,kind)","provenance.Add(row,1,origin,kind,method,i)")
+          replace(root/"Program.cs","provenance.Add(row,2,origin,kind)","provenance.Add(row,2,origin,kind,method,i)")
+          replace(root/"Program.cs","provenance.Finish(providerPaths);","provenance.Finish(providerPaths,gamePe);")
+          replace(root/"Program.cs","scalar_partition_diagnostic=provenance.CallBody.ScalarPartition.Snapshot(),","scalar_partition_diagnostic=provenance.CallBody.ScalarPartition.Snapshot(),\n            sink_association_diagnostic=provenance.Association.Snapshot(),")
+          replace(root/"Program.cs","ScalarPartitionSelftest();return 0;","ScalarPartitionSelftest();SinkAssociationSelftest();return 0;")
+          replace(root/"CfgProducers.cs","Action<Instruction,int>? observe=null)","Action<Instruction,int>? observe=null,Action<Instruction>? allStores=null)")
+          replace(root/"CfgProducers.cs","foreach(int i in stores)\n        {","foreach(int i in stores)\n        {\n            allStores?.Invoke(instructions[i]);")
+          replace(root/"Program.cs","sink_association_diagnostic=provenance.Association.Snapshot(),","sink_association_diagnostic=provenance.Association.Snapshot(),\n            input_roles_diagnostic=provenance.Association.DetailSnapshot(),")
+          replace(root/"Program.cs","input_roles_diagnostic=provenance.Association.DetailSnapshot(),","input_roles_diagnostic=provenance.Association.DetailSnapshot(),\n            weight_tree_diagnostic=provenance.Association.WeightSnapshot(),")
+          replace(root/"StackProducers.cs","Action<Instruction,int>? observe=null,int initialDepth=0)","Action<Instruction,int>? observe=null,int initialDepth=0,Action<Instruction,int>? allOrigins=null)")
+          replace(root/"StackProducers.cs","// Partial categories remain diagnostic even when a path is unsupported.","if(allOrigins is not null&&outcome is 2 or 3)\n            foreach(var kv in origins)\n            {\n                var p=ins[kv.Key];int budget=ScanLimit;\n                if(Kind(p)==8)p=LocalTerminal(m,p,leaders,ref budget,0);\n                if(p is not null&&Kind(p)==kv.Value)allOrigins(p,kv.Value);\n            }\n        // Partial categories remain diagnostic even when a path is unsupported.")
+          replace(root/"Program.cs","weight_tree_diagnostic=provenance.Association.WeightSnapshot(),","weight_tree_diagnostic=provenance.Association.WeightSnapshot(),\n            weight_sources_diagnostic=provenance.Association.SourceSnapshot(),")
+          replace(root/"Program.cs","weight_sources_diagnostic=provenance.Association.SourceSnapshot(),","weight_sources_diagnostic=provenance.Association.SourceSnapshot(),\n            target_fields_diagnostic=provenance.Association.TargetSnapshot(),")
+          replace(root/"Program.cs","target_fields_diagnostic=provenance.Association.TargetSnapshot(),","target_fields_diagnostic=provenance.Association.TargetSnapshot(),\n            target_assignments_diagnostic=provenance.Association.AssignmentSnapshot(gamePe,gameReader),")
+          print("GT_CALL_MISMATCH_INSTRUMENTATION_EXACT_ANCHORS_PASS")
+          PY
+          cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
+          timeout 240s dotnet publish "$d/OriginalScriptOwnerIL.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-light-reference-bin"
+          dotnet "$RUNNER_TEMP/gt-light-reference-bin/OriginalScriptOwnerIL.dll" --selftest | tee "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_PROVIDER_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_FOCUS_SELFTEST_PASS=14 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_DIFFERENCE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_SCOPE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RAW_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_COMPLETE_SELFTEST_PASS=21 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_PRODUCER_SELFTEST_PASS=20 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CFG_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_STACK_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_REFERENCE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CALL_MISMATCH_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CALL_IDENTITY_SELFTEST_PASS=14 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CALL_ENDPOINT_SELFTEST_PASS=13 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CALL_BODY_SELFTEST_PASS=7 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_CALL_FLOW_SELFTEST_PASS=12 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RETURN_LOCAL_SELFTEST_PASS=11 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RETURN_PRODUCER_SELFTEST_PASS=10 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RETURN_SHAPE_SELFTEST_PASS=9 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RETURN_TREE_SELFTEST_PASS=10 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RETURN_EQUIVALENCE_SELFTEST_PASS=7 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_SCALAR_BRANCH_SELFTEST_PASS=10 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_SCALAR_PARTITION_SELFTEST_PASS=28 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_SINK_ASSOCIATION_SELFTEST_PASS=40 "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          test ! -e Raft && test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest
+      - name: Obtain pinned original source manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-light-reference-manifest
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /RAFT_FILE_MANIFEST.tsv
+      - name: Obtain candidate original managed providers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: ${{ github.sha }}
+          path: gt-light-reference-managed
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/Managed/
+      - name: Authenticate 151 providers and perform exact static census
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-light-reference-manifest rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-light-reference-manifest hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          test "$(git -C gt-light-reference-managed rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/gt-light-reference-safe"
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          raw=gt-light-reference-managed/Raft/Raft_Data/Managed
+          test "$(find "$raw" -maxdepth 1 -type f -name '*.dll' | wc -l)" -eq 152 || { echo GT_LIGHT_PROVIDER_RAW_COUNT_INCONCLUSIVE; exit 2; }
+          python3 scripts/stage_export_managed_providers.py --source "$raw" --destination "$RUNNER_TEMP/gt-light-reference-staged" > "$RUNNER_TEMP/gt-light-reference-stage.log" 2>&1 || { echo GT_LIGHT_PROVIDER_STAGE_INCONCLUSIVE; exit 2; }
+          python3 - "$RUNNER_TEMP/gt-light-reference-stage.log" <<'PY'
+          import json,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text().splitlines()
+          rows=[json.loads(x.split(' ',1)[1]) for x in lines if x.startswith('RAFT_EXPORT_MANAGED_PROVIDERS ')]
+          assert rows==[{'original_providers':152,'staged_providers':151,'known_duplicate_providers_excluded_from_export_input':1,'unexpected_duplicate_identities':0,'original_source_files_unchanged':True}]
+          print('GT_LIGHT_PROVIDER_STAGE_VERIFIED raw=152 staged=151 known_alias=1')
+          PY
+          cat > "$RUNNER_TEMP/gt-light-reference-auth.py" <<'PY'
+          import csv,hashlib,os,re,sys
+          from pathlib import Path
+          def verify():
+              root=Path(os.environ['RUNNER_TEMP'])/'gt-light-reference-staged'
+              for p in [root,*root.parents]:
+                  assert not p.is_symlink()
+              manifest=Path('gt-light-reference-manifest/RAFT_FILE_MANIFEST.tsv')
+              with manifest.open(encoding='utf-8-sig',newline='') as stream:
+                  rows=list(csv.DictReader(stream,delimiter='\t'))
+              records={}
+              for row in rows:
+                  k=row['relative_path_under_Raft']
+                  assert k not in records
+                  records[k]=row
+              paths=sorted(root.glob('*.dll'))
+              assert len(paths)==151 and len({p.name.casefold() for p in paths})==151
+              total=0
+              for p in paths:
+                  assert not p.is_symlink() and p.is_file()
+                  row=records['Raft_Data/Managed/'+p.name]
+                  size=int(row['bytes']);digest=row['sha256']
+                  assert row['kind']=='plain' and 0<size<=128*1024*1024 and re.fullmatch('[a-f0-9]{64}',digest)
+                  assert p.stat().st_size==size
+                  total+=size
+                  assert total<=512*1024*1024
+                  with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+              main=root/'Assembly-CSharp.dll'
+              assert main.stat().st_size==3211776
+              with main.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e'
+          try:
+              verify()
+              print('GT_LIGHT_PROVIDER_AUTHENTICATED=151')
+          except Exception:
+              print('GT_LIGHT_PROVIDER_AUTHENTICATION_INCONCLUSIVE')
+              sys.exit(2)
+          PY
+          python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
+          timeout 180s dotnet "$RUNNER_TEMP/gt-light-reference-bin/OriginalScriptOwnerIL.dll" "$RUNNER_TEMP/gt-light-reference-staged" "$RUNNER_TEMP/gt-light-reference-safe/provider.json" > "$RUNNER_TEMP/gt-light-reference-private.log" 2>&1 || { echo GT_LIGHT_PROVIDER_CENSUS_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-light-reference-auth.py"
+      - name: Independently validate fixed aggregate partition
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-reference-safe/provider.json").read_text())
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-reference-provenance-actual-47602719925.json"))
+          assert prior["run"]==47602719925 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assignments=q.pop("target_assignments_diagnostic")
+          targets=q.pop("target_fields_diagnostic")
+          sources=q.pop("weight_sources_diagnostic")
+          weights=q.pop("weight_tree_diagnostic")
+          details=q.pop("input_roles_diagnostic")
+          association=q.pop("sink_association_diagnostic")
+          nested=q.pop("scalar_partition_diagnostic")
+          assert set(nested)=={"groups"} and len(nested["groups"])==2
+          assert all(set(x)=={"partition","renderer_contract","prefix_binding"} for x in nested["groups"])
+          partition={"groups":[x["partition"] for x in nested["groups"]]}
+          contracts={"groups":[x["renderer_contract"] for x in nested["groups"]]}
+          bindings={"groups":[x["prefix_binding"] for x in nested["groups"]]}
+          scalar=q.pop("scalar_branch_diagnostic")
+          eq=q.pop("return_equivalence_diagnostic")
+          tree=q.pop("return_tree_diagnostic")
+          shape=q.pop("return_shape_diagnostic")
+          producer=q.pop("return_producer_diagnostic")
+          local=q.pop("return_local_diagnostic")
+          flow=q.pop("call_flow_diagnostic")
+          body=q.pop("call_body_diagnostic")
+          endpoint=q.pop("call_endpoint_diagnostic")
+          identity=q.pop("call_identity_diagnostic")
+          new=q.pop("call_mismatch_diagnostic")
+          assert q==prior["observed"]
+          counts={"providers_read","game_assemblies_scanned","methods","bodies","instructions"}
+          vectors={"target_type_definition_counts":8,"exact_declaring_type_call_sites":10,"unresolved_declaring_type_call_sites":10,"methods_with_exact_declaring_type_call_sites":10}
+          flags={"method_signature_resolution_verified","runtime_reachability_verified","scene_association_verified","actual_sh_values_verified","production","device","XAPK"}
+          extra={"focus_name_counts","focus_signature_partition","focus_previous_opcode_partition","same_name_definition_counts","unique_name_diagnosis_partition","mismatch_dimensions","mismatch_cardinality","unique_name_property_partition"}
+          scope_fields={"scope_identity_mask_histogram":17,"scope_reference_resolution":6,"scope_definition_resolution":6,"scope_endpoint_partition":5}
+          raw_fields={"raw_signature_pair_support":(4,(4,7)),"raw_scope_slot_partition":(5,(4,1,7,2))}
+          complete_fields={"complete_signature_candidate_partition":(4,(4,7)),"complete_signature_slot_partition":(5,(4,4,7,7))}
+          producer_fields={"producer_boundary_partition":4,"producer_direct_partition":10,"producer_terminal_partition":10,"producer_local_trace_partition":5}
+          assert set(q)=={"status"}|counts|set(vectors)|flags|extra|set(scope_fields)|set(raw_fields)|set(complete_fields)|set(producer_fields)|{"cfg_outcome_partition","cfg_store_origin_partition","cfg_reaching_store_counts","cfg_entry_path_counts"} |{"stack_unknown_store_outcome_partition","stack_origin_category_counts","stack_visited_state_counts"}|{"reference_instruction_counts","reference_raw_token_partition","reference_provenance_partition","reference_distinct_raw_tokens","reference_distinct_exact_definitions"} and q["status"]=="OBSERVED_STATIC_MANAGED_LIGHT_REFERENCE_PROVENANCE_PARTITION"
+          assert (q["methods"],q["bodies"],q["instructions"])==(19512,19118,491490)
+          assert q["target_type_definition_counts"]==[1]*8
+          assert q["exact_declaring_type_call_sites"]==[0,4,7,0,40,0,0,0,129,147] and q["unresolved_declaring_type_call_sites"]==[0]*10
+          assert q["methods_with_exact_declaring_type_call_sites"]==[0,2,4,0,25,0,0,0,35,72]
+          n=q["focus_name_counts"];assert len(n)==10 and all(type(x) is int and 0<=x<=11 for x in n)
+          assert sum(n[:6])==4 and sum(n[6:])==7
+          for k,w in (("focus_signature_partition",5),("focus_previous_opcode_partition",9)):
+              a=q[k];assert len(a)==2
+              for row,total in zip(a,(4,7)):
+                  assert len(row)==w and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          assert all(q[k] is False for k in flags)
+          assert all(type(q[k]) is int and 0<=q[k]<=10000000 for k in counts)
+          assert q["providers_read"]==151 and q["game_assemblies_scanned"]==1 and 0<q["bodies"]<=q["methods"]<=200000
+          for k,vector_width in vectors.items():assert len(q[k])==vector_width and all(type(x) is int and 0<=x<=10000000 for x in q[k])
+          assert all(x<=151 for x in q["target_type_definition_counts"])
+          assert sum(q["exact_declaring_type_call_sites"])+sum(q["unresolved_declaring_type_call_sites"])<=q["instructions"]
+          assert all(m<=min(s,q["bodies"]) for m,s in zip(q["methods_with_exact_declaring_type_call_sites"],q["exact_declaring_type_call_sites"]))
+          old=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json"))["observed"]
+          assert all(q[k]==v for k,v in old.items() if k!="status")
+          defs=q["same_name_definition_counts"]
+          assert len(defs)==10 and all(type(x) is int and 0<=x<=1024 for x in defs)
+          for k,width in (("unique_name_diagnosis_partition",5),("mismatch_dimensions",10),("mismatch_cardinality",10),("unique_name_property_partition",2)):
+              assert len(q[k])==2
+              for row,total in zip(q[k],(4,7)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row)
+          for i,(start,end,total) in enumerate(((0,6,4),(6,10,7))):
+              d=q["unique_name_diagnosis_partition"][i]; dims=q["mismatch_dimensions"][i]; card=q["mismatch_cardinality"][i]; prop=q["unique_name_property_partition"][i]
+              assert sum(d)==total
+              assert d[0]==sum(n[j] for j in range(start,end) if defs[j]==0)
+              assert d[1]==sum(n[j] for j in range(start,end) if defs[j]>1)
+              assert sum(d[2:])==sum(n[j] for j in range(start,end) if defs[j]==1)
+              assert d[3]==0 and sum(prop)==sum(d[2:]) and sum(card)==d[4]
+              assert all(x<=d[4] for x in dims) and sum(dims)==sum((j+1)*v for j,v in enumerate(card))
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json"))["observed"]
+          assert all(q[k]==v for k,v in prior.items() if k!="status")
+          for k,width in scope_fields.items():
+              assert len(q[k])==4
+              for row,total in zip(q[k],(4,1,7,2)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,1,7,2)):
+              assert q["scope_identity_mask_histogram"][i][0]==0
+              l=q["scope_reference_resolution"][i];r=q["scope_definition_resolution"][i];p=q["scope_endpoint_partition"][i]
+              assert p[0]+p[1]+p[2]==sum(l[:2]) and p[0]+p[1]+p[3]==sum(r[:2])
+              assert p[4]+p[3]==sum(l[2:]) and p[4]+p[2]==sum(r[2:])
+          scope=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json"))["observed"]
+          assert all(q[k]==v for k,v in scope.items() if k!="status")
+          for k,(width,totals) in raw_fields.items():
+              assert len(q[k])==len(totals)
+              for row,total in zip(q[k],totals):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i in range(2):
+              pair=q["raw_signature_pair_support"][i]
+              assert sum(q["raw_scope_slot_partition"][i*2][:4])<=pair[0]
+              assert sum(q["raw_scope_slot_partition"][i*2+1][:4])<=pair[0]
+          raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))["observed"]
+          assert all(q[k]==v for k,v in raw.items() if k!="status")
+          for k,(width,totals) in complete_fields.items():
+              assert len(q[k])==len(totals)
+              for row,total in zip(q[k],totals):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,7)):
+              pair=q["complete_signature_candidate_partition"][i]
+              r=q["complete_signature_slot_partition"][i*2];a=q["complete_signature_slot_partition"][i*2+1]
+              assert pair[0]<=min(sum(r[:2]),sum(a[:2]))
+              assert pair[1]>=max(r[4],a[4])
+              assert pair[1]<=r[4]+a[4]
+              assert pair[0]+pair[2]+pair[3]==total-pair[1]
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json"))
+          assert prior["run"]==47592632172 and prior["conclusion"]=="success" and prior["controls_passed"]==[16,14,16,16,16,21]
+          assert all(q[k]==v for k,v in prior["observed"].items() if k!="status")
+          for k,width in producer_fields.items():
+              assert len(q[k])==2
+              for row,total in zip(q[k],(4,7)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,7)):
+              b=q["producer_boundary_partition"][i];d=q["producer_direct_partition"][i];t=q["producer_terminal_partition"][i];l=q["producer_local_trace_partition"][i]
+              assert sum(b[:3])<=d[0] and t[8]==0 and d[8]==sum(l[1:]) and l[0]==total-d[8]
+              assert t[0]==d[0]+sum(l[2:]) and sum(t[1:])==sum(d[1:])-d[8]+l[1]
+              assert all(t[j]>=d[j] for j in range(1,10) if j!=8)
+          prior_cfg=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-argument-producers-actual-47594324374.json"))
+          assert prior_cfg["run"]==47594324374 and prior_cfg["conclusion"]=="success" and prior_cfg["controls_passed"]==[16,14,16,16,16,21,20]
+          assert all(q[k]==v for k,v in prior_cfg["observed"].items() if k!="status")
+          for k in ("cfg_outcome_partition","cfg_store_origin_partition","cfg_reaching_store_counts","cfg_entry_path_counts"):assert len(q[k])==2
+          for i,total in enumerate((4,7)):
+              o=q["cfg_outcome_partition"][i];v=q["cfg_store_origin_partition"][i];n=q["cfg_reaching_store_counts"][i];e=q["cfg_entry_path_counts"][i]
+              assert len(o)==8 and all(type(x) is int and 0<=x<=total for x in o) and sum(o)==total
+              assert o[0]==total-q["producer_local_trace_partition"][i][2]
+              assert type(n) is int and 0<=n<=256 and len(v)==10 and all(type(x) is int and 0<=x<=n for x in v) and sum(v)==n and v[8]==0
+              assert type(e) is int and e==o[3]
+              if o[0]==total or o[1]+o[2]>0:assert n==0
+              if o[4]>0:assert n==1 and v[0]==0
+              if o[5]>0:assert n>=2 and v[0]==0 and sum(x>0 for x in v)==1
+              if o[6]>0:assert n>=2 and v[0]==0 and sum(x>0 for x in v)>=2
+              if o[7]>0:assert n==0 or v[0]>0
+          prior_stack=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-cfg-producers-actual-47596003423.json"))
+          assert prior_stack["run"]==47596003423 and prior_stack["conclusion"]=="success" and prior_stack["controls_passed"]==[16,14,16,16,16,21,20,16]
+          assert all(q[k]==v for k,v in prior_stack["observed"].items() if k!="status")
+          for k in ("stack_unknown_store_outcome_partition","stack_origin_category_counts","stack_visited_state_counts"):assert len(q[k])==2
+          for i in range(2):
+              n=q["cfg_store_origin_partition"][i][0];o=q["stack_unknown_store_outcome_partition"][i];v=q["stack_origin_category_counts"][i];s=q["stack_visited_state_counts"][i]
+              assert len(o)==5 and all(type(x) is int and 0<=x<=n for x in o) and sum(o)==n
+              assert len(v)==10 and all(type(x) is int and 0<=x<=8192*n for x in v) and sum(v)<=8192*n and v[0]==v[8]==0
+              assert type(s) is int and 0<=s<=2048*n
+              if n==0:assert s==0 and sum(v)==0
+              if o[2]>0:assert sum(x>0 for x in v)==1
+              if o[3]>0:assert sum(x>0 for x in v)>=2
+          prior_ref=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-stack-producers-actual-47597794009.json"))
+          assert all(q[k]==v for k,v in prior_ref["observed"].items() if k!="status")
+          expected=[]
+          for k in ("producer_terminal_partition","cfg_store_origin_partition","stack_origin_category_counts"):
+              for group in q[k]:expected.extend(group[5:7])
+          assert expected==[1,3,4,0,0,0,0,1,0,0,2,0]
+          assert q["reference_instruction_counts"]==expected and sum(expected)==11
+          for k in ("reference_distinct_raw_tokens","reference_distinct_exact_definitions"):
+              assert len(q[k])==12 and all(type(x) is int and 0<=x<=n for x,n in zip(q[k],expected))
+          for k,width in (("reference_raw_token_partition",3),("reference_provenance_partition",8)):
+              assert len(q[k])==12
+              for row,n in zip(q[k],expected):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=n for x in row) and sum(row)==n
+          for i,n in enumerate(expected):
+              raw=q["reference_raw_token_partition"][i];o=q["reference_provenance_partition"][i]
+              dt=q["reference_distinct_raw_tokens"][i];dd=q["reference_distinct_exact_definitions"][i]
+              assert o[0]>=raw[0] and dt<=sum(raw[1:]) and dd<=min(dt,o[7])
+              assert (dt>0)==(sum(raw[1:])>0) and (dd>0)==(o[7]>0)
+          assert set(new)=={"occurrences","candidate_pairs","supported_pairs","unsupported_pairs","raw_shape_equal_pairs","intrinsic_scope_only_pairs","dimensions","cardinality","coverage","name_multiplicity"}
+          expected=[0,3,0,0,0,0,0,1,0,0,0,0]
+          assert new["occurrences"]==expected
+          for key in ("candidate_pairs","supported_pairs","unsupported_pairs","raw_shape_equal_pairs","intrinsic_scope_only_pairs"):
+              assert len(new[key])==12 and all(type(x) is int and 0<=x<=128*n for x,n in zip(new[key],expected))
+          for key,width in (("dimensions",10),("cardinality",11),("coverage",3),("name_multiplicity",2)):
+              assert len(new[key])==12
+              for i,row in enumerate(new[key]):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=128*expected[i] for x in row)
+          for i,n in enumerate(expected):
+              c=new["candidate_pairs"][i];s=new["supported_pairs"][i];u=new["unsupported_pairs"][i]
+              assert n<=c<=128*n and s+u==c
+              assert new["raw_shape_equal_pairs"][i]==new["intrinsic_scope_only_pairs"][i]<=s
+              dim=new["dimensions"][i];card=new["cardinality"][i];cover=new["coverage"][i];mult=new["name_multiplicity"][i]
+              assert card[0]==0 and sum(card)==s and sum(dim)==sum(j*v for j,v in enumerate(card)) and all(x<=s for x in dim)
+              assert sum(cover)==sum(mult)==n and cover[0]+cover[1]<=u and cover[1]+cover[2]<=s
+              assert mult[0]+2*mult[1]<=c<=mult[0]+128*mult[1]
+          q["call_mismatch_diagnostic"]=new
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-mismatch-actual-47608567286.json"))
+          assert prior["run"]==47608567286 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert prior["controls_passed"]==[16,14,16,16,16,21,20,16,16,16,16] and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(identity)=={"occurrences","outcomes","distinct_refs","distinct_candidate_definitions","distinct_candidate_owners","global_distinct_refs","global_distinct_candidate_refs","global_distinct_candidate_definitions","global_distinct_candidate_owners"}
+          assert identity["occurrences"]==expected
+          assert len(identity["outcomes"])==12
+          for k in ("distinct_refs","distinct_candidate_definitions","distinct_candidate_owners"):
+              assert len(identity[k])==12 and all(type(v) is int and 0<=v<=n for v,n in zip(identity[k],expected))
+          for i,n in enumerate(expected):
+              row=identity["outcomes"][i]
+              assert len(row)==4 and all(type(v) is int and 0<=v<=n for v in row) and sum(row)==n
+              refs=identity["distinct_refs"][i];defs=identity["distinct_candidate_definitions"][i];owners=identity["distinct_candidate_owners"][i]
+              if n: assert refs==q["reference_distinct_raw_tokens"][i]
+              assert owners<=defs<=min(refs,row[3]) and (defs>0)==(row[3]>0) and (owners>0)==(defs>0)
+              assert row[2]==new["name_multiplicity"][i][1] and row[3]<=new["intrinsic_scope_only_pairs"][i]
+          for g,k in (("global_distinct_refs","distinct_refs"),("global_distinct_candidate_definitions","distinct_candidate_definitions"),("global_distinct_candidate_owners","distinct_candidate_owners")):
+              assert type(identity[g]) is int and max(identity[k])<=identity[g]<=sum(identity[k])
+          r=identity["global_distinct_candidate_refs"]
+          assert type(r) is int and identity["global_distinct_candidate_definitions"]<=r<=min(identity["global_distinct_refs"],sum(row[3] for row in identity["outcomes"]))
+          q["call_identity_diagnostic"]=identity
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-identity-actual-47612617366.json"))
+          assert prior["run"]==47612617366 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==197 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(endpoint)=={"occurrences","outcomes","slots","distinct_coded_refs","distinct_coded_definitions","global_distinct_coded_refs","global_distinct_coded_definitions"}
+          assert endpoint["occurrences"]==identity["occurrences"]==expected
+          for k in ("outcomes","slots","distinct_coded_refs","distinct_coded_definitions"): assert len(endpoint[k])==12
+          for i,n in enumerate(expected):
+              o=endpoint["outcomes"][i];s=endpoint["slots"][i]
+              assert len(o)==6 and all(type(x) is int and 0<=x<=n for x in o) and sum(o)==n
+              assert len(s)==3 and all(type(x) is int and 0<=x<=33*n for x in s)
+              assert s[2]<=s[1] and s[0]+s[1]<=33*n and s[1]>=o[3]+o[4] and s[2]>=o[4]
+              assert o[2]==identity["outcomes"][i][3] and o[5]==identity["outcomes"][i][2]
+              r=endpoint["distinct_coded_refs"][i];d=endpoint["distinct_coded_definitions"][i]
+              assert type(r) is int and type(d) is int and 0<=d<=r<=min(o[4],identity["distinct_refs"][i])
+              assert (r>0)==(o[4]>0)
+          for k,v in (("global_distinct_coded_refs","distinct_coded_refs"),("global_distinct_coded_definitions","distinct_coded_definitions")):
+              assert type(endpoint[k]) is int and max(endpoint[v])<=endpoint[k]<=sum(endpoint[v])
+          q["call_endpoint_diagnostic"]=endpoint
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-endpoint-actual-47613500128.json"))
+          assert prior["run"]==47613500128 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==210 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(body)=={"occurrences","distinct_refs","distinct_definitions","body_outcomes","body_counts"}
+          assert body["occurrences"]==[1,3]
+          assert body["distinct_refs"]==body["distinct_definitions"]==2
+          assert len(body["body_outcomes"])==len(body["body_counts"])==2
+          for o,c in zip(body["body_outcomes"],body["body_counts"]):
+              assert len(o)==3 and all(type(x) is int and 0<=x<=1 for x in o) and sum(o)==1
+              assert len(c)==9 and all(type(x) is int and 0<=x<=65536 for x in c)
+              if o[2]:
+                  assert 0<c[1]<=8192 and c[1]<=c[0]<=65536 and c[2]<=1024 and all(x<=c[1] for x in c[4:])
+              else: assert c==[0]*9
+          q["call_body_diagnostic"]=body
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-body-actual-47614310866.json"))
+          assert prior["run"]==47614310866 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==217 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(flow)=={"groups"} and len(flow["groups"])==2
+          def vector(v,n,cap):
+              assert type(v) is list and len(v)==n and all(type(x) is int and 0<=x<=cap for x in v)
+          for f,c in zip(flow["groups"],body["body_counts"]):
+              assert set(f)=={"raw","scope","return_outcomes","argument_outcomes","return_categories","argument_categories","input_slots","unsupported_call_input_shapes","return_states","argument_states"}
+              assert len(f["raw"])==len(f["scope"])==2
+              for a,b,total in zip(f["raw"],f["scope"],c[5:7]):
+                  vector(a,3,total);vector(b,5,total)
+                  assert sum(a)==sum(b)==total and a[0]==b[0]
+              vector(f["return_outcomes"],6,c[4]);assert sum(f["return_outcomes"])==c[4]
+              n=f["input_slots"];u=f["unsupported_call_input_shapes"]
+              assert type(u) is int and 0<=u<=c[5] and type(n) is int and 0<=n<=32*(c[5]-u)
+              vector(f["argument_outcomes"],6,n)
+              assert f["argument_outcomes"][0]==0 and sum(f["argument_outcomes"])==n
+              for tag,total in (("return",c[4]-f["return_outcomes"][0]),("argument",n)):
+                  v=f[tag+"_categories"];states=f[tag+"_states"]
+                  vector(v,10,8192*total)
+                  assert v[0]==v[8]==0 and sum(v)<=8192*total
+                  assert type(states) is int and 0<=states<=2048*total
+          q["call_flow_diagnostic"]=flow
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-call-flow-actual-47629892280.json"))
+          assert prior["run"]==47629892280 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==229 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(local)=={"groups"} and len(local["groups"])==2
+          for r,f,c in zip(local["groups"],flow["groups"],body["body_counts"]):
+              assert set(r)=={"site_partition","inblock_local_partition","cfg_outcomes","reaching_store_categories","address_use_partition","direct_stores","address_sites","reaching_stores","entry_paths"}
+              site=r["site_partition"]
+              vector(site,6,c[4]);assert sum(site)==c[4] and site[0]==c[4]-f["return_outcomes"][5]
+              bound=c[1]*c[4]
+              for k in ("direct_stores","address_sites","reaching_stores","entry_paths"):
+                  assert type(r[k]) is int and 0<=r[k]<=bound
+              vector(r["inblock_local_partition"],5,bound);vector(r["cfg_outcomes"],8,bound)
+              vector(r["reaching_store_categories"],10,256*bound);vector(r["address_use_partition"],8,bound)
+              assert sum(r["address_use_partition"])==r["address_sites"]
+              assert sum(r["reaching_store_categories"])==r["reaching_stores"]
+              assert r["entry_paths"]==r["cfg_outcomes"][3] and r["reaching_store_categories"][8]==0
+              assert site[4]+site[5]<=sum(r["inblock_local_partition"])<=bound
+              assert sum(r["cfg_outcomes"])<=sum(r["inblock_local_partition"])
+              if site[5]==0:assert r["address_sites"]==0
+              if site[4]==0:assert sum(r["cfg_outcomes"])==0 and r["reaching_stores"]==0
+              if site[4]+site[5]==0:assert r["direct_stores"]==0 and sum(r["inblock_local_partition"])==0
+          q["return_local_diagnostic"]=local
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-local-actual-47631679420.json"))
+          assert prior["run"]==47631679420 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==240 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(producer)=={"groups"} and len(producer["groups"])==2
+          for r,l in zip(producer["groups"],local["groups"]):
+              assert set(r)=={"admission","producer_kind","opcode_family","operand_partition","input_slots","input_categories","call_body_outcomes","call_body_counts"}
+              vector(r["admission"],3,1);assert sum(r["admission"])==1
+              admitted=r["admission"][2]
+              for k,n in (("producer_kind",10),("opcode_family",12),("operand_partition",6)):
+                  vector(r[k],n,1);assert sum(r[k])==admitted
+              assert r["producer_kind"]==[admitted*v for v in l["reaching_store_categories"]]
+              assert type(r["input_slots"]) is int and 0<=r["input_slots"]<=32*admitted
+              vector(r["input_categories"],11,32)
+              assert sum(r["input_categories"])==r["input_slots"]
+              vector(r["call_body_outcomes"],4,1)
+              assert sum(r["call_body_outcomes"])==r["opcode_family"][1]
+              vector(r["call_body_counts"],9,65536)
+              if r["call_body_outcomes"][3]:
+                  assert r["operand_partition"][3]==1
+                  c=r["call_body_counts"]
+                  assert 0<c[0]<=65536 and 0<c[1]<=8192 and c[2]<=1024
+              else: assert r["call_body_counts"]==[0]*9
+          q["return_producer_diagnostic"]=producer
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-actual-47632621679.json"))
+          assert prior["run"]==47632621679 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==250 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(shape)=={"groups"} and len(shape["groups"])==2
+          for r,p in zip(shape["groups"],producer["groups"]):
+              assert set(r)=={"root_partition","root_arithmetic","input_families","input_arithmetic","input_kinds","input_slots","constructor_outcomes","constructor_parameters","constructor_body_counts","constructor_instance_store_partition","distinct_parameter_slots","distinct_field_definitions","repeated_admitted_field_stores"}
+              vector(r["root_partition"],4,1);assert sum(r["root_partition"])==1
+              assert r["root_partition"]==[1-p["admission"][2],p["opcode_family"][5],p["opcode_family"][10],p["admission"][2]-p["opcode_family"][5]-p["opcode_family"][10]]
+              vector(r["root_arithmetic"],10,1);assert sum(r["root_arithmetic"])==p["admission"][2] and sum(r["root_arithmetic"][1:])==r["root_partition"][1]
+              n=r["input_slots"];assert type(n) is int and n==p["input_slots"]
+              for k,m in (("input_families",12),("input_arithmetic",10),("input_kinds",11)):
+                  vector(r[k],m,32);assert sum(r[k])==n
+              assert r["input_kinds"]==p["input_categories"] and sum(r["input_arithmetic"][1:])==r["input_families"][5]
+              vector(r["constructor_outcomes"],5,1);assert sum(r["constructor_outcomes"])==p["admission"][2] and sum(r["constructor_outcomes"][1:])==r["root_partition"][2]
+              b=r["constructor_body_counts"];vector(b,9,65536)
+              t=r["constructor_instance_store_partition"];vector(t,4,8192)
+              for k in ("constructor_parameters","distinct_parameter_slots","distinct_field_definitions","repeated_admitted_field_stores"):
+                  assert type(r[k]) is int and 0<=r[k]<=8192
+              assert r["constructor_parameters"]<=n
+              if r["constructor_outcomes"][4]:
+                  assert 0<b[0]<=65536 and 0<b[1]<=8192 and b[2]<=1024 and sum(t)<=b[6]
+                  assert r["constructor_parameters"]==n and p["operand_partition"][3]==1
+              else:assert b==[0]*9 and t==[0]*4
+              assert r["distinct_parameter_slots"]<=min(r["constructor_parameters"],t[3])
+              assert r["distinct_field_definitions"]+r["repeated_admitted_field_stores"]==t[3]
+          q["return_shape_diagnostic"]=shape
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-shape-actual-47635264258.json"))
+          assert prior["run"]==47635264258 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==259 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(tree)=={"groups"} and len(tree["groups"])==2
+          for r,s in zip(tree["groups"],shape["groups"]):
+              assert set(r)=={"root_partition","arithmetic_nodes","leaf_partition","field_receiver_partition","field_forms","input_tree_outcomes","input_widths","exact_field_references","distinct_field_definitions","distinct_argument_slots","distinct_argument_field_pairs","output_field_mappings","distinct_output_fields","constructor_input_mappings"}
+              vector(r["root_partition"],3,1)
+              assert sum(r["root_partition"])==1 and r["root_partition"]==[s["root_partition"][0]+s["root_partition"][3],s["root_partition"][1],s["root_partition"][2]]
+              vector(r["input_widths"],3,256)
+              n,nodes,depth=r["input_widths"]
+              assert n==s["root_partition"][1]+s["root_partition"][2]*s["input_slots"] and 0<=depth<=24 and nodes<=256
+              vector(r["input_tree_outcomes"],3,32)
+              assert sum(r["input_tree_outcomes"])==n
+              for k,m in (("arithmetic_nodes",10),("leaf_partition",9),("field_receiver_partition",6),("field_forms",3)):
+                  vector(r[k],m,512)
+              assert r["arithmetic_nodes"][0]==0 and sum(r["arithmetic_nodes"])<=nodes
+              for k in ("exact_field_references","distinct_field_definitions","distinct_argument_slots","distinct_argument_field_pairs","output_field_mappings","distinct_output_fields","constructor_input_mappings"):
+                  assert type(r[k]) is int and 0<=r[k]<=8192
+              assert sum(r["field_forms"])==r["exact_field_references"]<=nodes
+              assert sum(r["field_receiver_partition"])==r["field_forms"][0]
+              assert r["distinct_field_definitions"]<=r["exact_field_references"]
+              assert r["distinct_argument_field_pairs"]<=sum(r["field_receiver_partition"][1:3])
+              assert r["output_field_mappings"]==s["constructor_instance_store_partition"][3]
+              assert r["distinct_output_fields"]==s["distinct_field_definitions"] and r["constructor_input_mappings"]==s["distinct_parameter_slots"]
+              if r["input_tree_outcomes"][1]==n and n:
+                  assert r["leaf_partition"][0]==0 and sum(r["leaf_partition"][4:])==0
+                  assert sum(r["arithmetic_nodes"])+sum(r["leaf_partition"])==nodes
+          q["return_tree_diagnostic"]=tree
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-tree-actual-47636601817.json"))
+          assert prior["run"]==47636601817 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==269 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(eq)=={"groups"} and len(eq["groups"])==2
+          for r,t in zip(eq["groups"],tree["groups"]):
+              assert set(r)=={"root_partition","call_leaf_partition","call_body_outcomes","call_body_counts","call_input_slots","call_input_kinds","call_return_types","expression_outcomes","shape_nodes","stack_instructions","output_mappings","synthetic_cases","synthetic_pass"}
+              vector(r["root_partition"],3,1);assert r["root_partition"]==t["root_partition"]
+              vector(r["call_leaf_partition"],3,1);assert sum(r["call_leaf_partition"])<=t["leaf_partition"][5]
+              vector(r["call_body_outcomes"],3,1);assert sum(r["call_body_outcomes"])<=r["call_leaf_partition"][2]
+              vector(r["call_body_counts"],9,65536)
+              if r["call_body_outcomes"][2]:assert 0<r["call_body_counts"][0]<=65536 and 0<r["call_body_counts"][1]<=8192
+              else:assert r["call_body_counts"]==[0]*9
+              vector(r["call_return_types"],5,1);assert sum(r["call_return_types"])==sum(r["call_leaf_partition"])
+              vector(r["call_input_kinds"],11,32);assert sum(r["call_input_kinds"])==r["call_input_slots"]<=32
+              vector(r["expression_outcomes"],4,1);assert sum(r["expression_outcomes"])==1
+              for k,limit in (("shape_nodes",256),("stack_instructions",256),("output_mappings",4),("synthetic_cases",64),("synthetic_pass",64)):
+                  assert type(r[k]) is int and 0<=r[k]<=limit
+              assert r["output_mappings"]<=t["output_field_mappings"]
+              assert r["synthetic_pass"]<=r["synthetic_cases"]
+              if r["expression_outcomes"][2]:
+                  assert r["root_partition"][2]==1 and r["output_mappings"]==4 and r["shape_nodes"]>0 and r["stack_instructions"]>0
+                  assert r["synthetic_cases"]==r["synthetic_pass"]==64
+              else:assert r["synthetic_cases"]==r["synthetic_pass"]==0
+          q["return_equivalence_diagnostic"]=eq
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-equivalence-actual-47638895147.json"))
+          assert prior["run"]==47638895147 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==276 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(scalar)=={"groups"} and len(scalar["groups"])==2
+          for r,e in zip(scalar["groups"],eq["groups"]):
+              assert set(r)=={"admission","body_counts","abstract_return_paths","abstract_visited_instructions","conditional_branches","synthetic_both_branch_directions","synthetic_cases","synthetic_completed","candidate_sample_matches"}
+              vector(r["admission"],5,1);assert sum(r["admission"])==1
+              assert r["admission"][0]==e["root_partition"][0]+e["root_partition"][2]
+              vector(r["body_counts"],9,65536)
+              if r["admission"][3] or r["admission"][4]:assert r["body_counts"]==e["call_body_counts"]
+              else:assert r["body_counts"] in ([0]*9,e["call_body_counts"])
+              for k,limit in (("abstract_return_paths",256),("abstract_visited_instructions",256),("conditional_branches",256),("synthetic_both_branch_directions",256),("synthetic_cases",512),("synthetic_completed",512)):
+                  assert type(r[k]) is int and 0<=r[k]<=limit
+              vector(r["candidate_sample_matches"],6,512)
+              assert all(v<=r["synthetic_completed"] for v in r["candidate_sample_matches"])
+              assert r["synthetic_both_branch_directions"]<=r["conditional_branches"]<=r["body_counts"][7]
+              assert r["synthetic_completed"]<=r["synthetic_cases"]
+              if r["admission"][4]:
+                  assert r["abstract_return_paths"]>0 and 0<r["abstract_visited_instructions"]<=r["body_counts"][1]
+                  assert r["synthetic_cases"]>250 and r["synthetic_completed"]==r["synthetic_cases"]
+              else:assert all(r[k]==0 for k in ("abstract_return_paths","abstract_visited_instructions","conditional_branches","synthetic_both_branch_directions","synthetic_cases","synthetic_completed")) and r["candidate_sample_matches"]==[0]*6
+          q["scalar_branch_diagnostic"]=scalar
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-branch-actual-47639828542.json"))
+          assert prior["run"]==47639828542 and prior["conclusion"]=="success" and prior["cleanup_pass"] is True
+          assert sum(prior["controls_passed"])==286 and prior["authenticated_providers_before_after"]==[151,151]
+          assert q==prior["observed"]
+          assert set(partition)=={"groups"} and len(partition["groups"])==2
+          allowed=({2},{1,4},{1,2},{1},{1,3},{3},{1})
+          for r,b in zip(partition["groups"],scalar["groups"]):
+              assert set(r)=={"admission","partition_return_symbols","caller_outcomes","caller_nodes","caller_instructions","caller_argument_slots","synthetic_cases","synthetic_pass"}
+              vector(r["admission"],4,1);assert sum(r["admission"])==1
+              assert r["admission"][0]==b["admission"][0]
+              vector(r["partition_return_symbols"],7,4)
+              proved=all(x in a for x,a in zip(r["partition_return_symbols"],allowed))
+              assert proved==bool(r["admission"][3])
+              vector(r["caller_outcomes"],4,1);assert sum(r["caller_outcomes"])==1
+              assert r["caller_outcomes"][0]==1-r["admission"][3]
+              for k,limit in (("caller_nodes",256),("caller_instructions",256),("caller_argument_slots",256),("synthetic_cases",2197),("synthetic_pass",2197)):
+                  assert type(r[k]) is int and 0<=r[k]<=limit
+              assert r["synthetic_pass"]<=r["synthetic_cases"]
+              if r["admission"][3]:assert b["admission"][4]==1 and b["candidate_sample_matches"][1]==b["synthetic_completed"]==269
+              if r["caller_outcomes"][3]:
+                  assert proved and r["caller_nodes"]>0 and r["caller_instructions"]>0 and r["caller_argument_slots"] in (2,3)
+                  assert r["synthetic_cases"]==r["synthetic_pass"]==13**r["caller_argument_slots"]
+              else:assert r["synthetic_cases"]==r["synthetic_pass"]==0
+          previous=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-partition-actual-47640707635.json"))
+          assert previous["run"]==47640707635 and previous["conclusion"]=="success" and previous["cleanup_pass"] is True
+          assert sum(previous["controls_passed"])==296 and previous["authenticated_providers_before_after"]==[151,151]
+          previous_observed=previous["observed"]
+          previous_partition=previous_observed.pop("scalar_partition_diagnostic")
+          assert q==previous_observed
+          assert previous_partition["groups"][0]=={"admission":[0,0,0,1],"caller_argument_slots":3,"caller_instructions":8,"caller_nodes":8,"caller_outcomes":[0,1,0,0],"partition_return_symbols":[2,1,1,1,1,3,1],"synthetic_cases":0,"synthetic_pass":0}
+          expected=previous_partition["groups"][0].copy()
+          expected.update(caller_outcomes=[0,0,0,1],synthetic_cases=2197,synthetic_pass=2197)
+          assert partition["groups"]==[expected,previous_partition["groups"][1]]
+          q["scalar_partition_diagnostic"]=partition
+          previous_three=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scalar-caller-three-actual-47641488814.json"))
+          assert previous_three["run"]==47641488814 and previous_three["conclusion"]=="success" and previous_three["cleanup_pass"] is True
+          assert sum(previous_three["controls_passed"])==301 and previous_three["authenticated_providers_before_after"]==[151,151]
+          assert q==previous_three["observed"]
+          for i,r in enumerate(contracts["groups"]):
+              assert set(r)=={"shape","prefix","matched_channels"}
+              vector(r["shape"],4,1);assert sum(r["shape"])==1
+              vector(r["prefix"],6,8192);assert all(v<=r["prefix"][0] for v in r["prefix"][1:]) and r["prefix"][3]<=r["prefix"][2]
+              assert type(r["matched_channels"]) is int and 0<=r["matched_channels"]<= (1 if i==0 else 4)
+              assert not r["shape"][2 if i==0 else 1]
+              if r["shape"][1]:assert r["matched_channels"]==1 and i==0
+              if r["shape"][2]:assert r["matched_channels"]==4 and i==1
+          q["renderer_contract_diagnostic"]=contracts
+          previous_contract=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-contract-actual-47642385309.json"))
+          assert previous_contract["run"]==47642385309 and previous_contract["conclusion"]=="success" and previous_contract["cleanup_pass"] is True
+          assert sum(previous_contract["controls_passed"])==307 and previous_contract["authenticated_providers_before_after"]==[151,151]
+          assert q==previous_contract["observed"]
+          for i,b in enumerate(bindings["groups"]):
+              assert set(b)=={"outcomes","return_symbols","instructions","calls","stores","synthetic_cases","synthetic_pass"}
+              vector(b["outcomes"],4,1);assert sum(b["outcomes"])==1
+              vector(b["return_symbols"],7,4)
+              for k,limit in (("instructions",4),("calls",1),("stores",1),("synthetic_cases",13),("synthetic_pass",13)):
+                  assert type(b[k]) is int and 0<=b[k]<=limit
+              assert b["instructions"]==contracts["groups"][i]["prefix"][0]
+              assert b["synthetic_pass"]<=b["synthetic_cases"]
+              if i==0:assert b=={"outcomes":[0,1,0,0],"return_symbols":[0]*7,"instructions":1,"calls":0,"stores":0,"synthetic_cases":0,"synthetic_pass":0}
+              if b["outcomes"][2]:assert i==1 and b["calls"]==b["stores"]==1 and b["return_symbols"]==[2,1,1,1,1,3,1] and b["synthetic_cases"]==b["synthetic_pass"]==13
+              if i==1:assert b["outcomes"][2]+b["outcomes"][3]==1
+          q["renderer_prefix_binding_diagnostic"]=bindings
+          prior_prefix=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-renderer-prefix-actual-47643336439.json"))
+          assert prior_prefix["run"]==47643336439 and prior_prefix["conclusion"]=="success" and prior_prefix["cleanup_pass"] is True
+          assert sum(prior_prefix["controls_passed"])==314 and q==prior_prefix["observed"]
+          unity=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-renderer-unity-canary-actual-47644232538.json"))
+          assert unity["run"]==47644232538 and unity["conclusion"]=="success" and unity["cleanup_pass"] is True
+          assert unity["observed"]["frames"]==30 and unity["observed"]["cpu_gpu_equal_pairs"]==15 and unity["observed"]["original_scene_binding_verified"] is False
+          assert set(association)=={"groups"} and len(association["groups"])==2
+          for g,r in enumerate(association["groups"]):
+              assert set(r)=={"channels","unique_sites","admission","focus","direct_sink","inputs","flow"}
+              count=[1,3][g];vector(r["channels"],3,count);assert sum(r["channels"])==count
+              n=r["unique_sites"];assert type(n) is int and 1<=n<=count
+              vector(r["admission"],3,n);assert sum(r["admission"])==n
+              admitted=r["admission"][2]
+              for k,w in (("focus",10),("direct_sink",3)):
+                  vector(r[k],w,n);assert sum(r[k])==admitted
+              for k,w in (("inputs",10),("flow",5)):
+                  assert len(r[k])==3
+                  for v in r[k]:vector(v,w,n);assert sum(v)==admitted
+          q["sink_association_diagnostic"]=association
+          prior_sink=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-sink-association-actual-47646818535.json"))
+          assert prior_sink["run"]==47646818535 and prior_sink["conclusion"]=="success" and prior_sink["cleanup_pass"] is True
+          assert sum(prior_sink["controls_passed"])==322 and q==prior_sink["observed"]
+          assert set(details)=={"sites"} and len(details["sites"])==4
+          assert [(r["group"],r["focus"]) for r in details["sites"]]==[(0,8),(1,3),(1,4),(1,5)]
+          for r in details["sites"]:
+              assert set(r)=={"group","focus","slots"} and len(r["slots"])==3
+              assert [s["kind"] for s in r["slots"]]==([8,5,6] if r["group"]==0 else [6,8,9])
+              for s in r["slots"]:
+                  assert set(s)=={"kind","expected_type","type_match","reference_role","arithmetic_kind","local_outcome","local_stores","local_entry","verified_stores","store_kinds","store_roles"}
+                  for k,m in (("kind",9),("expected_type",3),("type_match",3),("reference_role",11),("arithmetic_kind",9),("local_outcome",7),("local_stores",256),("local_entry",1),("verified_stores",256)):
+                      assert type(s[k]) is int and 0<=s[k]<=m
+                  n=s["local_stores"];vector(s["store_kinds"],10,n);vector(s["store_roles"],12,n)
+                  assert sum(s["store_kinds"])==sum(s["store_roles"])==n and s["verified_stores"]<=n
+                  if s["kind"]!=8:assert n==s["local_entry"]==s["local_outcome"]==s["verified_stores"]==0
+          q["input_roles_diagnostic"]=details
+          previous=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-input-roles-47647897879.json"))
+          assert previous["run"]==47647897879 and previous["conclusion"]=="success" and previous["cleanup_pass"] is True
+          assert sum(previous["controls_passed"])==328 and q==previous["observed"]
+          assert set(weights)=={"sites"} and len(weights["sites"])==4
+          assert [(x["group"],x["focus"]) for x in weights["sites"]]==[(0,8),(1,3),(1,4),(1,5)]
+          for site in weights["sites"]:
+              assert set(site)=={"group","focus","getter_role","weight"}
+              assert type(site["getter_role"]) is int and 0<=site["getter_role"]<=4
+              a=site["weight"];assert set(a)=={"outcome","nodes","depth","operations","leaves","leaf_roles","root_kinds","root_typed"}
+              for k,m in (("outcome",2),("nodes",32),("depth",8)):
+                  assert type(a[k]) is int and 0<=a[k]<=m
+              for k,w,m in (("operations",4,32),("leaves",6,32),("leaf_roles",12,32),("root_kinds",2,9),("root_typed",2,1)):
+                  vector(a[k],w,m)
+              assert sum(a["operations"])+sum(a["leaves"])==a["nodes"] and sum(a["leaves"])==sum(a["leaf_roles"])
+              if site["group"]==0:assert a["outcome"]==a["nodes"]==a["depth"]==0
+              else:assert a["outcome"] in (1,2) and a["operations"][2]>=1
+              if a["outcome"]==2:
+                  assert a["root_typed"]==[1,1] and a["leaves"][0]==0 and a["nodes"]>=3 and a["depth"]>=2
+                  assert sum(a["leaves"])==sum(a["operations"][:3])+1
+          q["weight_tree_diagnostic"]=weights
+          previous_weight=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-tree-actual-47649657704.json"))
+          assert previous_weight["run"]==47649657704 and previous_weight["conclusion"]=="success" and previous_weight["cleanup_pass"] is True
+          assert sum(previous_weight["controls_passed"])==336 and q==previous_weight["observed"]
+          assert set(sources)=={"distinct_time_refs","distinct_field_defs","distinct_callers","distinct_owner_types","sites"}
+          assert [s["focus"] for s in sources["sites"]]==[3,4,5]
+          for k in ("distinct_time_refs","distinct_field_defs","distinct_callers","distinct_owner_types"):
+              assert type(sources[k]) is int and 0<=sources[k]<=3
+          for site in sources["sites"]:
+              assert set(site)=={"focus","sources"}
+              a=site["sources"];assert set(a)=={"time","field","receiver","field_serialization","local_stores","store_outcomes","store_terminal_kinds","store_typed","store_roles"}
+              for k,m in (("time",8),("field",2),("receiver",3),("field_serialization",4),("local_stores",256)):
+                  assert type(a[k]) is int and 0<=a[k]<=m
+              assert a["local_stores"]==1
+              vector(a["store_outcomes"],5,1);assert sum(a["store_outcomes"])==1
+              for k,w in (("store_terminal_kinds",10),("store_typed",4),("store_roles",12)):
+                  vector(a[k],w,128)
+              n=sum(a["store_terminal_kinds"]);assert n==sum(a["store_typed"])==sum(a["store_roles"])
+              if a["store_outcomes"][2]+a["store_outcomes"][3]==0:assert n==0
+              if a["field"]!=2:assert a["receiver"]==a["field_serialization"]==0
+          for k,field,minimum in (("distinct_time_refs","time",1),("distinct_field_defs","field",2)):
+              n=sum(s["sources"][field]>=minimum for s in sources["sites"])
+              assert (1 if n else 0)<=sources[k]<=n
+          assert 1<=sources["distinct_owner_types"]<=sources["distinct_callers"]<=3
+          q["weight_sources_diagnostic"]=sources
+          previous_sources=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-weight-sources-actual-47650628599.json"))
+          assert previous_sources["run"]==47650628599 and previous_sources["conclusion"]=="success" and previous_sources["cleanup_pass"] is True
+          assert sum(previous_sources["controls_passed"])==343 and q==previous_sources["observed"]
+          assert set(targets)=={"distinct_target_fields","distinct_target_owners","distinct_root_fields","sites"}
+          assert [s["focus"] for s in targets["sites"]]==[3,4,5]
+          for k in ("distinct_target_fields","distinct_target_owners","distinct_root_fields"):
+              assert type(targets[k]) is int and 0<=targets[k]<=6
+          for site in targets["sites"]:
+              assert set(site)=={"focus","paths"} and len(site["paths"])==2
+              for a in site["paths"]:
+                  assert set(a)=={"outcome","depth","receiver","root_type","owner_base","fields","serialization","nested_types"}
+                  for k,m in (("outcome",2),("depth",8),("receiver",5),("root_type",3),("owner_base",5)):
+                      assert type(a[k]) is int and 0<=a[k]<=m
+                  for k,w in (("fields",5),("serialization",5),("nested_types",4)):
+                      vector(a[k],w,8)
+                  assert sum(a["fields"])==a["depth"] and sum(a["serialization"])==a["depth"]-a["fields"][0]
+                  assert sum(a["nested_types"])<=max(0,a["depth"]-1)
+                  if a["outcome"]==2:
+                      assert a["depth"]>=1 and a["fields"][0]==0 and a["receiver"] in (1,2,3)
+                      assert a["root_type"]==(1 if a["receiver"]==1 else 2)
+          assert targets["distinct_target_owners"]<=targets["distinct_target_fields"]
+          q["target_fields_diagnostic"]=targets
+          previous_targets=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-target-fields-47651539237.json"))
+          assert previous_targets["run"]==47651539237 and previous_targets["conclusion"]=="success" and previous_targets["cleanup_pass"] is True
+          assert sum(previous_targets["controls_passed"])==349 and q==previous_targets["observed"]
+          assert set(assignments)=={"roots","targets","scope"} and assignments["scope"]=="declaring_type_only"
+          assert len(assignments["roots"])==2 and len(assignments["targets"])==3
+          for label in ("roots","targets"):
+              for f in assignments[label]:
+                  assert set(f)=={"serialization","owner_base","field_type_base","type_class","assignments"}
+                  for k,m in (("serialization",4),("owner_base",5),("field_type_base",5),("type_class",3)):
+                      assert type(f[k]) is int and 0<=f[k]<=m
+                  a=f["assignments"];assert set(a)=={"methods","bodies","unbounded_bodies","references","reads","addresses","other","rejected","stores","lifecycle","receiver","kinds","types","roles"}
+                  for k in ("methods","bodies","unbounded_bodies","references","reads","addresses","other","rejected","stores"):
+                      assert type(a[k]) is int and 0<=a[k]<=4096
+                  assert a["unbounded_bodies"]<=a["bodies"]<=a["methods"]
+                  assert a["references"]==sum(a[k] for k in ("reads","addresses","other","rejected","stores"))
+                  for k,w in (("lifecycle",6),("receiver",4),("kinds",10),("types",4),("roles",12)):
+                      vector(a[k],w,4096);assert sum(a[k])==a["stores"]
+                  assert f["owner_base"]==1 if label=="roots" else f["type_class"]==2
+          q["target_assignments_diagnostic"]=assignments
+          print("GT_MANAGED_LIGHT_TARGET_ASSIGNMENTS_CENSUS "+json.dumps(q,sort_keys=True,separators=(",",":")))
+          PY
+      - name: Remove all private source and temporary managed tools
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-light-reference-managed gt-light-reference-manifest "$RUNNER_TEMP/gt-light-reference-staged" "$RUNNER_TEMP/gt-light-reference-stage.log" "$RUNNER_TEMP/gt-light-reference-build" "$RUNNER_TEMP/gt-light-reference-bin" "$RUNNER_TEMP/gt-light-reference-private.log" "$RUNNER_TEMP/gt-light-reference-auth.py"
+          rm -f -- "$RUNNER_TEMP/gt-light-reference-selftest.log"
+          test ! -e gt-light-reference-managed && test ! -e gt-light-reference-manifest && test ! -e "$RUNNER_TEMP/gt-light-reference-staged"
+          echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-managed-light-target-assignments-safe
+          path: ${{ runner.temp }}/gt-light-reference-safe/provider.json
+          if-no-files-found: error
+          retention-days: 7
