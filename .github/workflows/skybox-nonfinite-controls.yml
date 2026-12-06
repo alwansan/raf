@@ -1,0 +1,41 @@
+name: QA skybox nonfinite RGB census controls
+on:
+  push:
+    branches: [qa/android-emulator]
+    paths:
+      - qa/skybox_nonfinite_census.mjs
+      - .github/workflows/skybox-nonfinite-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authored:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run authored byte-level controls
+        run: node qa/skybox_nonfinite_census.mjs --self-test
+      - name: Exercise private-receipt CLI on synthetic buffers only
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "$d"' EXIT
+          node - "$d" <<'NODE'
+          const fs=require('fs'),d=process.argv[2];
+          const b=Buffer.alloc(4096);
+          b.writeUInt32LE(0x7fc00001,0);
+          const rows=['clear','custom','authored_a','authored_b','source','authored_a_rollback'].map(label=>({label,settings_exact:true,sky_base64:Array(24).fill(b.toString('base64'))}));
+          const q={status:'OBSERVED',phase:'complete',backend:'Vulkan',rows};
+          fs.writeFileSync(d+'/authored.json',JSON.stringify(q));
+          rows[4].sky_base64[0]='AAAA';
+          fs.writeFileSync(d+'/rejected.json',JSON.stringify(q));
+          NODE
+          node qa/skybox_nonfinite_census.mjs --private-receipt "$d/authored.json" > "$d/result.json"
+          node - "$d/result.json" <<'NODE'
+          const q=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
+          if(q.views.length!==6||!q.views.every(v=>v.captures.every(c=>c.nan_rgb_pixels===1&&c.black_finite_rgb===255)&&v.repeat_a.nonfinite_rgb_bit_equal===1&&v.repeat_a.all_rgb_bit_equal===256)||q.original_equivalence_verified!==false)throw Error('authored CLI control');
+          console.log('SKYBOX_NONFINITE_SYNTHETIC_CLI_PASS');
+          NODE
+          if node qa/skybox_nonfinite_census.mjs --private-receipt "$d/rejected.json"; then exit 1; fi
