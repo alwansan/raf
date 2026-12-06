@@ -1,0 +1,200 @@
+name: WHITE MESH original color time input writers and selectors
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - .github/workflows/raft-white-mesh-skybox-color-time-writers.yml
+      - tools/white_mesh_batch/wm01_skybox_color_time_writers.py
+      - tools/white_mesh_batch/Wm01SkyboxColorTimeWriters.cs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-skybox-color-time-writers-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  layout:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    environment: UNITY_LICENSE
+    timeout-minutes: 100
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      WM01_LAYOUT_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            android-port/Experiments/ExportLineage
+            scripts
+            tests
+            config
+            tools/gt_shader_fanout
+            tools/gt_active_dummy_graphs
+            tools/gt_distinct_active_rank_recovery
+            tools/gt_distinct_rank_candidate
+            tools/gt_distinct_rank_texture_closure
+            tools/gt_top_engine_cohort_payload
+            tools/gt_top_engine_mip_import
+            tools/gt_distinct_rank_mip_import
+            tools/gt_distinct_rank_material_admission
+            tools/gt_distinct_rank_scene_draw
+            tools/gt_distinct_rank_owner_closure
+            tools/gt_distinct_rank_expanded_cohort
+            tools/gt_distinct_rank_visibility_probe
+            tools/gt_distinct_rank_natural_lod
+            tools/gt_distinct_rank_integration_scope
+            tools/gt_distinct_rank_provider_closure
+            tools/gt_distinct_rank_provider_twelve
+            tools/gt_distinct_rank_provider_twentyfour
+            tools/gt_distinct_rank_shared_texture_export
+            tools/gt_distinct_rank_extra_texture_refs
+            tools/gt_distinct_rank_native_clones
+            tools/gt_distinct_rank_android_bundle
+            tools/gt_rank2_postvendor_admission
+            tools/gt_rank2_production_stage
+            tools/gt_rank2_adapter_editor
+            tools/gt_rank2_native_transfer
+            tools/gt_rank2_b46_native_admission
+            tools/gt_rank2_b46_missing_guid
+            tools/gt_rank2_b46_provenance
+            tools/white_mesh_batch
+            clients/WHITE_MESH
+            tools/gt_distinct_rank_admission_probe
+            clients/GT/sessions/20261129-top-material-engine-context
+            tools/gt_top_original_renderer
+            tools/gt_top_resource_closure
+            tools/gt_original_light_hierarchy
+            tools/gt_remaining_scene_lighting
+      - name: Verify source skybox calibrated binding audit controls
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user --disable-pip-version-check PyYAML==6.0.3 Pillow==11.3.0 UnityPy==1.23.0
+          python3 -B -m unittest tools.white_mesh_batch.wm01_skybox_binding_drift tools.white_mesh_batch.wm01_skybox_combined_numeric_metadata tools.white_mesh_batch.wm01_skybox_numeric_stage_metadata tools.white_mesh_batch.wm01_skybox_uniform_loads tools.white_mesh_batch.wm01_skybox_color_time_writers -v
+      - name: Require scoped editor activation
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          if [ -z "${UNITY_LICENSE:-}" ] && { [ -z "${UNITY_SERIAL:-}" ] || [ -z "${UNITY_EMAIL:-}" ] || [ -z "${UNITY_PASSWORD:-}" ]; }; then exit 2; fi
+      - name: Prepare exact pinned editor and guarded skybox project
+        run: |
+          set -euo pipefail
+          umask 077
+          base=unityci/editor@sha256:5e5c6bbd34cc65ce8cd25935bf4aa1b30aabb28e1b5aabd6faf53737b473e482
+          timeout 900s docker pull "$base" > "$RUNNER_TEMP/wm01-skybox-pull.log" 2>&1
+          test "$(docker image inspect "$base" --format '{{index .RepoDigests 0}}')" = "$base"
+          mkdir "$RUNNER_TEMP/wm01-skybox-docker"
+          sed -e 's/Wm01MultiSampleDiagnostics.Build/Wm01SkyboxBindingDrift.Run/g' -e 's/wm01-multi-layout-private/wm01-skybox-private/g' tools/white_mesh_batch/wm01_multi_sample_private_editor.sh > "$RUNNER_TEMP/wm01-skybox-docker/private-editor.sh"
+          printf '%s\n' "FROM $base" 'USER root' 'RUN command -v unity-editor > /opt/gt-real-unity-editor' 'COPY private-editor.sh /opt/gt-private-bin/unity-editor' 'RUN chmod 0755 /opt/gt-private-bin/unity-editor' 'ENV PATH=/opt/gt-private-bin:$PATH' > "$RUNNER_TEMP/wm01-skybox-docker/Dockerfile"
+          timeout 180s docker build --pull=false --tag raft-wm01-skybox-native:local "$RUNNER_TEMP/wm01-skybox-docker" > "$RUNNER_TEMP/wm01-skybox-docker.log" 2>&1
+          mkdir -m 700 wm01-skybox-private "$RUNNER_TEMP/wm01-skybox-safe"
+          mkdir -p wm01-skybox-project/Assets/Editor wm01-skybox-project/{Packages,ProjectSettings}
+          cp tools/white_mesh_batch/Wm01SkyboxBindingDrift.cs wm01-skybox-project/Assets/Editor/
+          printf '%s\n' '{"dependencies":{"com.unity.modules.assetbundle":"1.0.0"}}' > wm01-skybox-project/Packages/manifest.json
+          printf '%s\n' 'm_EditorVersion: 2021.3.45f2' > wm01-skybox-project/ProjectSettings/ProjectVersion.txt
+      - name: Install bounded reflection tools and pinned SMOL-V decoder
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get -y -qq --no-install-recommends install vkd3d-compiler glslang-tools spirv-tools spirv-cross mono-mcs mono-runtime libmono-cecil-private-cil
+          mkdir "$RUNNER_TEMP/wm01-sample-smolv"
+          upstream=https://raw.githubusercontent.com/aras-p/smol-v/6303e979b59153ee7007fd14e06d3fed8687b64c/source
+          curl -fsSL "$upstream/smolv.cpp" -o "$RUNNER_TEMP/wm01-sample-smolv/smolv.cpp"
+          curl -fsSL "$upstream/smolv.h" -o "$RUNNER_TEMP/wm01-sample-smolv/smolv.h"
+          c++ -std=c++11 -O2 -I"$RUNNER_TEMP/wm01-sample-smolv" scripts/gt_decode_smolv.cpp "$RUNNER_TEMP/wm01-sample-smolv/smolv.cpp" -o "$RUNNER_TEMP/wm01-sample-smolv/decode"
+      - name: Compile authored live and dead uniform load control
+        run: |
+          set -euo pipefail
+          command -v glslangValidator
+          command -v spirv-opt
+          python3 -B -m unittest tools.white_mesh_batch.wm01_skybox_uniform_loads.Controls.test_compiled_live_dead -v
+      - name: Checkout exact immutable ZIP2 manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: zip2-original
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /RAFT_FILE_MANIFEST.tsv
+      - name: Recover exact source pair and prepare default shader and authored calibration controls
+        run: |
+          set -euo pipefail
+          umask 077
+          timeout 3000s python3 -B -m tools.white_mesh_batch.wm01_skybox_combined_numeric_metadata stage --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-skybox-safe/stage.json"
+      - name: Build selected source skybox and three authored binding controls
+        id: layout_unity
+        continue-on-error: true
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.45f2
+          customImage: raft-wm01-skybox-native:local
+          projectPath: wm01-skybox-project
+          targetPlatform: Android
+          buildMethod: Wm01SkyboxBindingDrift.Run
+          manualExit: true
+          versioning: None
+          allowDirtyBuild: true
+          dockerMemoryLimit: 8g
+          dockerCpuLimit: 2
+          customParameters: -job-worker-count 2 -gtMipRunId ${{ env.WM01_LAYOUT_RUN_ID }}
+      - name: Independently audit calibrated source image graph and interface and render state drift
+        if: always() && (steps.layout_unity.outcome == 'success' || steps.layout_unity.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" wm01-skybox-private wm01-skybox-project
+          python3 -B -m tools.white_mesh_batch.wm01_skybox_combined_numeric_metadata verify --stage-receipt "$RUNNER_TEMP/wm01-skybox-safe/stage.json" --decoder "$RUNNER_TEMP/wm01-sample-smolv/decode" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-skybox-safe/layout.json"
+          test '${{ steps.layout_unity.outcome }}' = success
+      - name: Recover exact time-input writer expressions and provider selector tails
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -m 700 "$RUNNER_TEMP/wm01-scalar-provider-tools"
+          cecil="$(find /usr/lib/mono/gac/Mono.Cecil -path '*/0.11*/*' -name Mono.Cecil.dll -print -quit)"
+          test -f "$cecil"
+          mcs -r:"$cecil" -out:"$RUNNER_TEMP/wm01-scalar-provider-tools/numeric-audit.exe" tools/white_mesh_batch/Wm01SkyboxColorTimeWriters.cs
+          d="$RUNNER_TEMP/wm01-scalar-provider-tools"
+          cat >"$d/array-control.cs" <<'CS'
+          public class ArrayControl {
+              public string[] references;
+              public float[] floats;
+              public string ReadReference(int index) { return references[index]; }
+              public float ReadFloat(int index) { return floats[index]; }
+          }
+          CS
+          mcs -target:library -out:"$d/array-control.dll" "$d/array-control.cs"
+          mono "$d/numeric-audit.exe" --wm01-indexed-control "$d/array-control.dll"
+          timeout 4500s python3 -B -m tools.white_mesh_batch.wm01_skybox_color_time_writers --manifest zip2-original/RAFT_FILE_MANIFEST.tsv --exe "$RUNNER_TEMP/wm01-scalar-provider-tools/numeric-audit.exe" --layout "$RUNNER_TEMP/wm01-skybox-safe/layout.json" --run-id "$WM01_LAYOUT_RUN_ID" --out "$RUNNER_TEMP/wm01-skybox-safe/color-time-writers.json"
+      - name: Publish bounded skybox import evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wm01-skybox-color-time-writers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wm01-skybox-safe/stage.json
+            ${{ runner.temp }}/wm01-skybox-safe/layout.json
+            ${{ runner.temp }}/wm01-skybox-safe/color-time-writers.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Clean all private original shader, material, decoder and logs
+        if: always()
+        run: |
+          sudo rm -rf zip2-original "$RUNNER_TEMP/wm01-scalar-provider-tools" "$RUNNER_TEMP/wm01-sample-smolv" wm01-skybox-private wm01-skybox-project "$RUNNER_TEMP/wm01-skybox-safe" "$RUNNER_TEMP/wm01-skybox-docker" "$RUNNER_TEMP/wm01-skybox-pull.log" "$RUNNER_TEMP/wm01-skybox-docker.log"
+          docker image rm raft-wm01-skybox-native:local >/dev/null 2>&1 || true
