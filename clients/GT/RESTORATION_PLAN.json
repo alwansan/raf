@@ -1,11 +1,11 @@
 {
   "latest_g4_scene_consumer_serialized_controls_checkpoint": {
-    "status": "PREPARED_SOURCE_FREE_SCENE_CONSUMER_SHELL_VERIFIER_CORRECTION",
+    "status": "ACTUAL_SOURCE_FREE_SERIALIZED_SCENE_CONSUMER_CONTROLS_PASS",
     "run": 47610919093,
     "head": "6c197edba8b1e0936da0d1bcf78a17fc79151755",
     "job": 145960185161,
-    "status_at_observation": "queued",
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-retry-prepared.json",
+    "status_at_observation": "completed",
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-actual-47610919093.json",
     "workflow": ".github/workflows/raft-gt-scene-consumer-serialized-controls.yml",
     "workflow_blob": "cc09cfedfa7b35f28d432ca8a271e30ab0dca495",
     "consumer_blob": "646a2146edd4effbfedc44fc3518d6fae93c546f",
@@ -30,7 +30,7 @@
     "expected_serialized_field_rows_per_editor": 54,
     "expected_editor_processes": 2,
     "scope": "No original acquisition. Seven authored compute assets, three authored scenes with inactive MonoBehaviour consumers and no callbacks, nine target references. Save canonical Unity YAML, create exact byte-controlled variants, verify direct managed and SerializedObject references plus MonoScript identity and exact component local IDs in two fresh processes. Missing GUID and existing decoy controls; measure type2 and wrong-local behavior rather than assume. Independent Python verifier checks exact scene bytes, script tuple, metadata, partition and repeated editor receipts. Private logs/project scrubbed, aggregate only. Only workflow shell indentation corrected and shell syntax preflight added with explicit sparse checkout of its input; C# and Python verifier exact prior blobs unchanged.",
-    "actual_observed": false,
+    "actual_observed": true,
     "original_scene_loaded": false,
     "original_semantic_binding_verified": false,
     "dispatch_executed": false,
@@ -38,13 +38,94 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe 47610919093. Require shell preflight PASS6, exact prior admission, both Unity actions, independent verifier and cleanup before accepting partition; record intermediate failure if observed. G6 independent original raw call owner/definition identity remains next.",
+    "next": "G4: source-free admission controls for dependency-safe isolated original document projection; preserve exact nine original document/component/script/field tuples, reject unproven dependencies or unsafe editor execution, never open full original scenes; then actual same-export isolated serialized resolution only after controls. G6 exact raw call/definition token identity diagnostic independent.",
     "failed_run": 47610195241,
     "failure_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-failure-47610195241.json",
     "intermediate_run": 47610902964,
     "intermediate_head": "2f1d5aebcf848fd59041439a83cf6141fa289da7",
     "intermediate_note": "First shell correction added preflight but sparse checkout omitted the workflow file; detected before result and corrected with explicit sparse path. Intermediate preflight cannot reach original acquisition; no original acquisition in either workflow. Do not treat intermediate as actual control result.",
-    "expected_shell_preflight_blocks": 6
+    "expected_shell_preflight_blocks": 6,
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-consumer-serialized-controls-retry-prepared.json",
+    "conclusion": "success",
+    "shell_preflight_blocks_passed": 6,
+    "verifier_controls_passed": 6,
+    "cleanup_pass": true,
+    "artifact": 15971476048,
+    "observed": {
+      "XAPK": false,
+      "all_scene_bytes_unchanged": true,
+      "device": false,
+      "dispatch_executed": false,
+      "editor_processes": 2,
+      "exact_local_component_id_rows_per_process": 54,
+      "exact_repaired_bytes": true,
+      "exact_script_component_rows_per_process": 54,
+      "exact_type_byte_edits": 9,
+      "fresh_editor_exact_replay": true,
+      "imported_compute_candidates": 7,
+      "original_scene_loaded": false,
+      "original_semantic_binding_verified": false,
+      "partition": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0
+        ]
+      ],
+      "partition_columns": [
+        "exactTarget",
+        "nullValue",
+        "exactDecoy",
+        "other"
+      ],
+      "production": false,
+      "scene_opens_per_process": 18,
+      "serialized_field_rows_per_process": 54,
+      "source_free": true,
+      "status": "OBSERVED_AUTHORED_SCENE_SERIALIZED_CONSUMER_CONTROLS",
+      "unity": true,
+      "variants": [
+        "base",
+        "type2",
+        "repaired",
+        "missing",
+        "wronglocal",
+        "decoy"
+      ]
+    },
+    "intermediate_observed_failure": "47610902964 FileNotFoundError on workflow sparse checkout; Unity skipped; cleanup pass.",
+    "evidence_source": "Actual aggregate log, job outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_call_mismatch_checkpoint": {
     "status": "ACTUAL_BOUNDED_ORIGINAL_CALL_SIGNATURE_MISMATCH_DIAGNOSTIC_PASS",
