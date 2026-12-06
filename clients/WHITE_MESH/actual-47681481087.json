@@ -1,0 +1,150 @@
+{
+  "run_id": 47681481087,
+  "run_attempt": 1,
+  "job_id": 146183314232,
+  "head_sha": "b4a177de4efcca8e0628e793e9ae9527d91de3d8",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "distinct_resolved_targets": 1,
+    "exact_native_array_candidates": 4,
+    "exact_target_script_matches": 4,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_curve_keys_semantically_verified": false,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "path_state_counts": {
+      "exact_prefix_native_value_candidate": 4
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "pointer_rows": [
+      {
+        "body_bytes": 6552,
+        "container_count": 1,
+        "exact_target_script_identity": true,
+        "native_elements": 3,
+        "numeric_census": {
+          "finite_float_values": 60,
+          "float_values": 60,
+          "integer_or_bool_values": 19
+        },
+        "path": "B_curve_array",
+        "root_instance": 0,
+        "same_serialized_owner": false,
+        "state": "exact_prefix_native_value_candidate",
+        "target_ordinal": 0,
+        "target_prefix": {
+          "body_bytes": 18380,
+          "embedded_tree": false,
+          "full_body_exact": true,
+          "generated_children": 10,
+          "prefix_canonical": true,
+          "verified_children": 10
+        },
+        "terminal_category": "animation_curve"
+      },
+      {
+        "body_bytes": 6552,
+        "container_count": 1,
+        "exact_target_script_identity": true,
+        "native_elements": 3,
+        "numeric_census": {
+          "finite_float_values": 96,
+          "float_values": 96,
+          "integer_or_bool_values": 57
+        },
+        "path": "C_gradient_array",
+        "root_instance": 0,
+        "same_serialized_owner": false,
+        "state": "exact_prefix_native_value_candidate",
+        "target_ordinal": 0,
+        "target_prefix": {
+          "body_bytes": 18380,
+          "embedded_tree": false,
+          "full_body_exact": true,
+          "generated_children": 10,
+          "prefix_canonical": true,
+          "verified_children": 10
+        },
+        "terminal_category": "gradient"
+      },
+      {
+        "body_bytes": 6604,
+        "container_count": 1,
+        "exact_target_script_identity": true,
+        "native_elements": 3,
+        "numeric_census": {
+          "finite_float_values": 60,
+          "float_values": 60,
+          "integer_or_bool_values": 19
+        },
+        "path": "B_curve_array",
+        "root_instance": 1,
+        "same_serialized_owner": false,
+        "state": "exact_prefix_native_value_candidate",
+        "target_ordinal": 0,
+        "target_prefix": {
+          "body_bytes": 18380,
+          "embedded_tree": false,
+          "full_body_exact": true,
+          "generated_children": 10,
+          "prefix_canonical": true,
+          "verified_children": 10
+        },
+        "terminal_category": "animation_curve"
+      },
+      {
+        "body_bytes": 6604,
+        "container_count": 1,
+        "exact_target_script_identity": true,
+        "native_elements": 3,
+        "numeric_census": {
+          "finite_float_values": 96,
+          "float_values": 96,
+          "integer_or_bool_values": 57
+        },
+        "path": "C_gradient_array",
+        "root_instance": 1,
+        "same_serialized_owner": false,
+        "state": "exact_prefix_native_value_candidate",
+        "target_ordinal": 0,
+        "target_prefix": {
+          "body_bytes": 18380,
+          "embedded_tree": false,
+          "full_body_exact": true,
+          "generated_children": 10,
+          "prefix_canonical": true,
+          "verified_children": 10
+        },
+        "terminal_category": "gradient"
+      }
+    ],
+    "pointer_rows_attempted": 4,
+    "status": "OBSERVED_COLOR_POINTER_TARGETS",
+    "unexpected_follow_error_counts": {},
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 16001331494,
+    "name": "wm01-skybox-color-pointer-targets-47681481087-1",
+    "size_in_bytes": 2995,
+    "digest": "sha256:3f799ae9df669df2c76dd1d470e7773aeb14cfbe1b4c943a06287ab4f0c2733b",
+    "zip_opened": false
+  },
+  "authored_controls": {
+    "python_tests_passed": 29,
+    "indexed_il_control": "PASS"
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
