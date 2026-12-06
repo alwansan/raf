@@ -2,7 +2,7 @@
 One minimal previously built source candidate, three independent authored
 binding controls. Metadata and SSA graph checks are not runtime upload proof.
 """
-import argparse,contextlib,json,tempfile,unittest
+import argparse,contextlib,json,struct,tempfile,unittest
 from collections import Counter
 from pathlib import Path
 from tools.white_mesh_batch import wm01_skybox_compiler_variants as prev
@@ -34,6 +34,82 @@ def stage(a,o):
     p["variants"]=rows;p["binding_modules"]={str(model):adapter.signature(ROOT/"compiler-baseline"/(suffix+".spv")) for model,suffix in ((0,"vert"),(4,"frag"))}
     (ROOT/"input.json").write_text(json.dumps(p,sort_keys=True)+"\n")
     o.update(status="PREPARED_SKYBOX_BINDING_AUDIT",source_candidates=1,authored_binding_controls=3)
+def consumer_graph(raw):
+    """Separate real sample/gather consumers from sampled-image assembly for
+    OpImage + fetch/query. Only direct descriptor loads are admitted."""
+    need(len(raw)>=20 and len(raw)%4==0)
+    w=struct.unpack("<"+"I"*(len(raw)//4),raw);need(w[0]==0x07230203)
+    dec={};loads={};construct={};extract={};samples=[];access=[];i=5
+    while i<len(w):
+        n=w[i]>>16;op=w[i]&65535;need(n>0 and i+n<=len(w))
+        if op==71 and n==4 and w[i+2] in (33,34):
+            d=dec.setdefault(w[i+1],{});need(w[i+2] not in d);d[w[i+2]]=w[i+3]
+        elif op==61 and n>=4:loads[w[i+2]]=w[i+3]
+        elif op==86 and n==5:construct[w[i+2]]=(w[i+3],w[i+4])
+        elif op==100 and n==4:extract[w[i+2]]=w[i+3]
+        elif op in (87,88,89,90,91,92,93,94,96,97) and n>=4:samples.append(w[i+3])
+        elif op in direct.DIRECT_OPS and n>=4:access.append((direct.DIRECT_OPS[op],w[i+3]))
+        i+=n
+    def coord(x):
+        d=dec.get(loads.get(x),{});need(set(d)=={33,34});return [d[34],d[33]]
+    def pair(x):
+        need(x in construct);a,b=construct[x];return [coord(a),coord(b)]
+    true_pairs=[pair(x) for x in samples]
+    transport=[];direct_rows=[];used=set(samples);used_extract=set()
+    for op,x in access:
+        if x in extract:
+            used_extract.add(x);v=extract[x];used.add(v);p=pair(v)
+            transport.append([op,*p]);direct_rows.append([op,p[0]])
+        else:direct_rows.append([op,coord(x)])
+    need(used==set(construct) and used_extract==set(extract))
+    raw_pairs=cal.sampled_pairs(raw);raw_direct=direct.image_accesses(raw)
+    need(raw_pairs["unknown"]==raw_direct["unknown"]==0)
+    need(Counter(map(canonical,raw_pairs["pairs"]))==Counter(canonical(pair(x)) for x in construct))
+    need(Counter(map(canonical,raw_direct["rows"]))==Counter(map(canonical,direct_rows)))
+    return dict(pairs=true_pairs,total=len(true_pairs),unknown=0,transport=transport,direct_rows=direct_rows,assembly_count=len(construct))
+
+def fragment_consumer_graph(tmp):
+    from scripts.gt_verify_921_shader_bundle import spirv_execution_models
+    rows=[]
+    for path in sorted(tmp.glob("*.spv")):
+        raw=path.read_bytes()
+        if spirv_execution_models(raw)=={4}:rows.append(consumer_graph(raw))
+    need(len(rows)==1);return rows[0]
+
+def consumer_summary(g):
+    return dict(real_sample_ops=g["total"],sampled_image_assemblies=g["assembly_count"],direct_ops=len(g["direct_rows"]),direct_via_sampled_image=len(g["transport"]))
+
+def calibrate_samplerless_lowering(tables,module,g):
+    """Require actual fetch plus exactly two true sample consumers. A compiler
+    may assemble a sampled image solely to extract the image for a fetch.
+    A transport sampler is not an independently proved no-sampler sentinel."""
+    images=cal.descriptors(module,"separate_images");samplers=cal.descriptors(module,"separate_samplers")
+    need(len(images)==3 and len(samplers)==2 and g["total"]==2 and len(g["direct_rows"])==1)
+    by_type={r["type"]:k for k,r in images.items()};need(set(by_type)==set(cal.AUTHORED.values()))
+    fetch=by_type["texture2D"];edges={tuple(i):tuple(s) for i,s in g["pairs"]}
+    need(g["direct_rows"]==[["OpImageFetch",list(fetch)]] and set(edges)==set(images)-{fetch} and set(edges.values())==set(samplers))
+    need(len(g["transport"])<=1 and g["assembly_count"] in (2,3))
+    transport=None
+    if g["transport"]:
+        op,i,s=g["transport"][0];need(op=="OpImageFetch" and tuple(i)==fetch and tuple(s) in samplers);transport=tuple(s)
+    missing=[];explicit=0
+    for table in tables:
+        by_name={n:(ix,si) for ix,(n,si) in table.items()}
+        need(len(by_name)==len(table)==3 and set(by_name)==set(cal.AUTHORED))
+        for name,typ in cal.AUTHORED.items():
+            k=by_type[typ];ix,si=by_name[name];need(tagged.decode(ix)==k)
+            if k==fetch:
+                if transport is not None and tagged.decode(si)==transport:explicit+=1
+                else:
+                    need(type(si) is int and si<0 and tagged.decode(si) is None);missing.append(si)
+            else:need(tagged.decode(si)==edges[k])
+    need(bool(tables) and (len(missing)==len(tables) or explicit==len(tables)) and len(set(missing))<=1)
+    no_sampler=transport is None and len(missing)==len(tables)
+    return dict(measurement_complete=True,authored_fetch_proven=True,authored_sampled_edges_exact=True,
+        authored_variant_comparisons=len(tables),fetch_transport_present=transport is not None,
+        fetch_transport_metadata_explicit_rows=explicit,fetch_metadata_missing_rows=len(missing),
+        sentinel_calibrated=no_sampler,sentinel=missing[0] if no_sampler else None)
+
 def graph_check(table,actual,original,shared_control,samplerless_control):
     q=dict(metadata_image_map_exact=False,metadata_sampler_map_exact=False,named_sampling_multiplicity_exact=False,named_direct_access_exact=False,sampler_groups_exact=False,graph_exact=False)
     ai=cal.descriptors(actual,"separate_images");as_=cal.descriptors(actual,"separate_samplers")
@@ -66,7 +142,7 @@ def graph_check(table,actual,original,shared_control,samplerless_control):
             if not(shared_control["shared_sentinel_calibrated"] and s==shared_control["shared_sentinel"] and edges[i] in sm.values()):return q
             shared_rows+=1
         else:
-            if not(samplerless_control["measurement_complete"] and s==samplerless_control["sentinel"] and i in {v for _,v in da}):return q
+            if not(samplerless_control["measurement_complete"] and samplerless_control.get("sentinel_calibrated") is True and s==samplerless_control["sentinel"] and i in {v for _,v in da}):return q
             direct_rows+=1
     q.update(metadata_sampler_map_exact=True,shared_sentinel_rows=shared_rows,samplerless_sentinel_rows=direct_rows)
     q["sampler_groups_exact"]=tagged.pair_groups(ae,im)==tagged.pair_groups(oe,om) and len(as_)==len(os_)
@@ -116,6 +192,7 @@ def verify(a,o):
             m=modules["4"][0]
             row["fragment_measurement"]=dict(image_count=len(cal.descriptors(m,"separate_images")),sampler_count=len(cal.descriptors(m,"separate_samplers")),sampled_edges=m["sampled_pairs"]["total"],sampled_unknown=m["sampled_pairs"]["unknown"],direct_ops=m["image_accesses"]["total"],direct_unknown=m["image_accesses"]["unknown"])
             row["phase"]="metadata_tables"
+            g=fragment_consumer_graph(tmp);row["consumer_measurement"]=consumer_summary(g)
             tables=cal.metadata_tables(sp,entries)
             row["metadata_table_sizes"]=[len(t) for t in tables]
             row["metadata_table_count"]=len(tables)
@@ -123,14 +200,18 @@ def verify(a,o):
             if x["control"]:
                 name,fn=CONTROLS[label];need(fn("default")==(ROOT/(label+".shader")).read_bytes())
                 row["phase"]="control_calibration"
-                controls[label]=(cal.calibrate if label=="binding_control" else shared.calibrate_control if label=="shared_control" else direct.calibrate_control)(tables,modules["4"])
+                if label=="samplerless_control":
+                    controls[label]=calibrate_samplerless_lowering(tables,modules["4"][0],g)
+                else:
+                    need(not g["direct_rows"] and Counter(map(canonical,g["pairs"]))==Counter(map(canonical,modules["4"][0]["sampled_pairs"]["pairs"])))
+                    controls[label]=(cal.calibrate if label=="binding_control" else shared.calibrate_control)(tables,modules["4"])
             else:
                 m=assets["wm01_skybox_material"].read_typetree();need(m["m_Shader"]==dict(m_FileID=0,m_PathID=sh.path_id))
-                o["material"]=native.values(m,p);source=(sub,sp,modules,tables)
+                o["material"]=native.values(m,p);source=(sub,sp,modules,tables,g)
             row["phase"]="complete"
         except Exception as e:row["failure_type"]=prev.safe_error(e)
     o["phase"]="source_bundle_admission";need(source is not None)
-    sub,sp,actual,tables=source;expected=p["binding_modules"];layout=p["source_layout"]
+    sub,sp,actual,tables,g=source;expected=p["binding_modules"];layout=p["source_layout"]
     o["phase"]="interface_and_state"
     o["interface"]={side:io_shape(expected[k][z],actual[k][0][z]) for side,k,z in (("vertex_inputs","0","inputs"),("vertex_outputs","0","outputs"),("fragment_inputs","4","inputs"),("fragment_outputs","4","outputs"))}
     o["interstage_compatible"]=native.sample.compare_modules(p["modules"],actual)["interstage_compatible"]
@@ -145,7 +226,14 @@ def verify(a,o):
     need(set(controls)==set(CONTROLS))
     need(controls["binding_control"]["image_candidates"]==controls["binding_control"]["sampler_candidates"]==["tag08_set0_low8"] and controls["shared_control"]["shared_sentinel_calibrated"] is True and controls["samplerless_control"]["measurement_complete"] is True)
     o["phase"]="named_image_graph";o["metadata_table_count"]=len(tables)
-    o["graph_rows"]=[graph_check(t,actual["4"][0],expected["4"],controls["shared_control"],controls["samplerless_control"]) for t in tables]
+    oldg=consumer_graph((ROOT/"compiler-baseline"/"frag.spv").read_bytes())
+    o["original_consumer_measurement"]=consumer_summary(oldg)
+    o["actual_consumer_measurement"]=consumer_summary(g)
+    # The graph comparison uses real consuming instructions, not construction
+    # counts. No generic direct-sentinel inference from transport metadata.
+    am=actual["4"][0]|dict(sampled_pairs={k:g[k] for k in ("pairs","total","unknown")})
+    om=expected["4"]|dict(sampled_pairs={k:oldg[k] for k in ("pairs","total","unknown")})
+    o["graph_rows"]=[graph_check(t,am,om,controls["shared_control"],controls["samplerless_control"]) for t in tables]
     need(bool(o["graph_rows"]))
     o.update(status="OBSERVED_SKYBOX_CALIBRATED_BINDING_DRIFT",phase="complete",measurement_complete=True,all_named_image_graphs_exact=all(x["graph_exact"] for x in o["graph_rows"]),runtime_binding_verified=False,original_skybox_render_verified=False)
 def main():
@@ -163,6 +251,36 @@ class Controls(unittest.TestCase):
     def test_previous_partial(self):
         r=native.load(Path("clients/WHITE_MESH/actual-47618177759.json"))
         need(r["conclusion"]=="failure" and r["observation"]["phase"]=="bundle_decode" and r["observation"]["material"]["colors_exact"]==6 and r["observation"]["material"]["floats_exact"]==20)
+    def test_previous_samplerless_failure(self):
+        r=native.load(Path("clients/WHITE_MESH/actual-47619001106.json"));q=r["observation"]
+        need(r["conclusion"]=="failure" and q["phase"]=="calibrated_metadata" and q["state_difference_fields"]==["gpuProgramID"])
+        row=next(x for x in q["bundle_rows"] if x["label"]=="samplerless_control")
+        need(row["built"] is True and row["phase"]=="control_calibration" and row["fragment_measurement"]==dict(image_count=3,sampler_count=2,sampled_edges=3,sampled_unknown=0,direct_ops=1,direct_unknown=0))
+    def test_sample_assembly_is_not_sample_consumer(self):
+        # Authored opcode fixture, not a complete executable SPIR-V module.
+        def ins(op,*args):return [(len(args)+1)<<16|op,*args]
+        w=[0x07230203,0x10000,0,100,0]
+        for ident,b in ((10,0),(11,1),(12,2),(13,3),(14,4)):
+            w+=ins(71,ident,34,0)+ins(71,ident,33,b)+ins(61,1,ident+20,ident)
+        w+=ins(86,1,50,30,33)+ins(100,1,51,50)+ins(95,1,52,51,2)
+        w+=ins(86,1,53,31,33)+ins(87,1,54,53,2)+ins(86,1,55,32,34)+ins(87,1,56,55,2)
+        g=consumer_graph(struct.pack("<"+"I"*len(w),*w))
+        self.assertEqual(consumer_summary(g),dict(real_sample_ops=2,sampled_image_assemblies=3,direct_ops=1,direct_via_sampled_image=1))
+        self.assertEqual(g["pairs"],[[[0,1],[0,3]],[[0,2],[0,4]]])
+        self.assertEqual(g["transport"],[["OpImageFetch",[0,0],[0,3]]])
+        # Unknown sample operand must fail closed.
+        w+=ins(87,1,57,99,2)
+        with self.assertRaises(ValueError):consumer_graph(struct.pack("<"+"I"*len(w),*w))
+    def test_transport_metadata_not_sentinel(self):
+        def desc(kind,typ,b):return dict(kind=kind,type=typ,binding=b,set=0,array=[])
+        m=dict(descriptors=[desc("separate_images",typ,b) for b,typ in enumerate(("texture2D","texture3D","textureCube"))]+[desc("separate_samplers","sampler",b) for b in (3,4)])
+        g=dict(total=2,pairs=[[[0,1],[0,3]],[[0,2],[0,4]]],direct_rows=[["OpImageFetch",[0,0]]],transport=[["OpImageFetch",[0,0],[0,3]]],assembly_count=3)
+        base=0x08000000;t={base:("_Cal2D",-1),base+1:("_Cal3D",base+3),base+2:("_CalCube",base+4)}
+        q=calibrate_samplerless_lowering([t],m,g)
+        self.assertTrue(q["measurement_complete"]);self.assertFalse(q["sentinel_calibrated"]);self.assertIsNone(q["sentinel"])
+        q=calibrate_samplerless_lowering([t],m,g|dict(transport=[],assembly_count=2))
+        self.assertTrue(q["sentinel_calibrated"]);self.assertEqual(q["sentinel"],-1)
+        with self.assertRaises(ValueError):calibrate_samplerless_lowering([t|{base:("_Cal2D",base+4)}],m,g)
     def test_interface(self):
         q=io_shape({"0":"vec4","1":"vec4"},{"2":"vec4","3":"vec4"})
         self.assertTrue(q["type_multiset_exact"]);self.assertFalse(q["unique_type_only_bijection"]);self.assertFalse(q["locations_exact"])
