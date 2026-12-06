@@ -1,0 +1,212 @@
+{
+  "run_id": 47645114191,
+  "run_attempt": 1,
+  "job_id": 146068141853,
+  "head_sha": "0feeab45df60810f78479b1cceae0e504b48c033",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_calibration": {
+      "combined_calibrated": false,
+      "fragment_tables": 0,
+      "rows": [
+        {
+          "counts": {
+            "fragment_expected": 3,
+            "fragment_unique": 3,
+            "shared_ambiguous": 1,
+            "shared_expected": 1,
+            "vertex_expected": 2,
+            "vertex_unique": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "table_side": "vertex"
+        },
+        {
+          "counts": {
+            "fragment_expected": 3,
+            "fragment_unique": 3,
+            "shared_ambiguous": 1,
+            "shared_expected": 1,
+            "vertex_expected": 2,
+            "vertex_unique": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "table_side": "vertex"
+        },
+        {
+          "counts": {
+            "fragment_expected": 3,
+            "fragment_unique": 3,
+            "shared_ambiguous": 1,
+            "shared_expected": 1,
+            "vertex_expected": 2,
+            "vertex_unique": 2
+          },
+          "metadata_nested_rows": 0,
+          "metadata_numeric_rows": 7,
+          "table_side": "vertex"
+        }
+      ],
+      "vertex_tables": 3
+    },
+    "combined_source_table_comparisons": {
+      "fragment": [
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "offset_exact": 2,
+              "shape_unproved": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 19,
+              "shape_unproved": 27,
+              "source_named_rows": 28,
+              "unique_name_match": 27
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "offset_exact": 2,
+              "shape_unproved": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 19,
+              "shape_unproved": 27,
+              "source_named_rows": 28,
+              "unique_name_match": 27
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "saved_material": {
+              "block_name_exact": 0,
+              "offset_exact": 2,
+              "shape_unproved": 2,
+              "source_named_rows": 2,
+              "unique_name_match": 2
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 19,
+              "shape_unproved": 27,
+              "source_named_rows": 28,
+              "unique_name_match": 27
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        }
+      ],
+      "vertex": [
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "offset_exact": 4,
+              "shape_unproved": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 7,
+              "shape_unproved": 10,
+              "source_named_rows": 11,
+              "unique_name_match": 10
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "offset_exact": 4,
+              "shape_unproved": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 7,
+              "shape_unproved": 10,
+              "source_named_rows": 11,
+              "unique_name_match": 10
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        },
+        {
+          "groups": {
+            "known_engine_symbol": {
+              "block_name_exact": 4,
+              "offset_exact": 4,
+              "shape_unproved": 4,
+              "source_named_rows": 4,
+              "unique_name_match": 4
+            },
+            "unresolved_owner": {
+              "ambiguous_rows": 1,
+              "block_name_exact": 0,
+              "offset_exact": 7,
+              "shape_unproved": 10,
+              "source_named_rows": 11,
+              "unique_name_match": 10
+            }
+          },
+          "metadata_nested_rows_unproved": 0,
+          "source_nested_rows_unproved": 0
+        }
+      ]
+    },
+    "cross_stage_combined_name_comparison_calibrated": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_fragment_tables": 0,
+    "source_vertex_tables": 3,
+    "status": "OBSERVED_SKYBOX_COMBINED_NUMERIC_METADATA",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15986300674,
+    "name": "wm01-skybox-combined-numeric-metadata-47645114191-1",
+    "size_in_bytes": 2905,
+    "digest": "sha256:0532e0cfb00a3444fef6f7047daf9b4c73f638f2555a81c8ab15f26882b539af",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
