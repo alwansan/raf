@@ -1,6 +1,6 @@
-"""Reproduce a specific stage-section shape regression from pinned source code.
+"""Check a suspected stage-section shape regression against pinned source code.
 Only public-to-project code, authored text, no source shader or private archive.
-A successful run means the regression was reproduced, NOT that Unity compiled.
+A successful run reports which actual join sites are correct and reproduces a negative control; NOT a Unity compilation result.
 """
 import ast
 import hashlib
@@ -79,7 +79,7 @@ def run(root):
         arg=parts if name=="sections" else restored
         got=eval(compile(ast.Expression(expr),"<pinned join expression>","eval"),{"__builtins__":{}},{name:arg})
         rows.append(dict(site=label,syntax_class=kind,exact_roundtrip=got==merged,contains_vertex="gt_vs_main" in got,contains_fragment="gt_fs_main" in got))
-    # Do not pre-assume the current result: a slice-tail join is valid.
+    # A slice-tail join is valid; distinguish it from a single-index expansion.
     # Explicitly compare the known bad form on an authored triple, too.
     bad="\n".join([*parts[0],*parts[1]])
     need(bad!=merged and "gt_fs_main" not in bad,"negative_control")
