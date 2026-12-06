@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED_SYNTHETIC_COMPLETE_SIGNATURE_CONTROL_13",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47589928170,
+  "job": 145893650758,
+  "head": "6f79fda4b075c594e1a11fc38dc23f223c2625c6",
+  "conclusion": "failure",
+  "prior_run": 47588158333,
+  "prior_controls_passed": [
+    16,
+    14,
+    16,
+    16,
+    16
+  ],
+  "new_control_failed": 13,
+  "failed_step": "Compile authored scanner and exercise synthetic controls",
+  "original_acquisition_skipped": true,
+  "actual_observed": false,
+  "artifact_published": false,
+  "strict_gate_unchanged": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Diagnose the persisted synthetic MemberRef owner and parameter cross-check independently; no real-source inference or gate relaxation."
+}

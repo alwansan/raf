@@ -1,0 +1,381 @@
+{
+  "status": "ACTUAL_PRIVATE_ORIGINAL_IL_FULL_INITIALIZER_FORWARDING_PARITY",
+  "as_of": "2026-12-06 Baghdad",
+  "run": 47589069017,
+  "job": 145890909402,
+  "head": "a8928704e00544f2a79868d284feec81572b9df8",
+  "artifact": 15962242919,
+  "conclusion": "success",
+  "prior_run": 47580993901,
+  "controls_passed": [
+    9,
+    12
+  ],
+  "prepared": {
+    "XAPK": false,
+    "all_other_inputs_exact": true,
+    "authenticated_sites": 2,
+    "baseline_projection_unchanged": true,
+    "device": false,
+    "edited_files": 1,
+    "edited_spans": 2,
+    "original_destination_script_identity_verified": false,
+    "original_export_unchanged": true,
+    "production": false,
+    "semantic_binding_verified": false,
+    "status": "PREPARED_PRIVATE_TWO_SPAN_FORWARDING_EDITOR_TRIAL"
+  },
+  "trial": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "baseline_projection_unchanged": true,
+    "compilation_failed_observed": false,
+    "compiler_error_categories": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "compiler_error_observed": false,
+    "compiler_observed": true,
+    "cs0246_distinct_location_rows": 0,
+    "cs0246_distinct_names": 0,
+    "cs0246_log_lines": 0,
+    "cs0246_unlocated_lines": 0,
+    "cs0246_unparsed_lines": 0,
+    "device": false,
+    "edited_files": 1,
+    "edited_spans": 2,
+    "editor_action_outcome": "success",
+    "editor_counts": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "editor_flags": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "editor_guard_observed": true,
+    "editor_phase": "complete",
+    "editor_result_present": true,
+    "license_error_observed": false,
+    "original_destination_script_identity_verified": false,
+    "original_export_unchanged": true,
+    "original_runtime_binding_verified": false,
+    "other_compiler_code_count": 0,
+    "package_error_observed": false,
+    "prior_missing_name_location_rows": 0,
+    "prior_missing_name_no_longer_observed": true,
+    "prior_missing_name_observed": false,
+    "production": false,
+    "semantic_binding_verified": false,
+    "status": "OBSERVED_PRIVATE_SURGICAL_FORWARDING_EDITOR_TRIAL",
+    "trial_code_and_meta_pins_exact": true,
+    "trial_script_identity_observed": true
+  },
+  "observed": {
+    "XAPK": false,
+    "authenticated_sites": 2,
+    "classified_rebuilt_sites": 2,
+    "device": false,
+    "diagnostics": [
+      {
+        "base_call_signature_exact": true,
+        "declared_base_type_exact": true,
+        "original": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        },
+        "rebuilt": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        }
+      },
+      {
+        "base_call_signature_exact": true,
+        "declared_base_type_exact": true,
+        "original": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        },
+        "rebuilt": {
+          "CallShapeExact": true,
+          "Categories": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ConstructorCalls": 1,
+          "ExactBaseCalls": 1,
+          "HasExceptionHandlers": false,
+          "IncomingPrefixBranch": false,
+          "PrefixLength": 4,
+          "StrictDirectPrefix": true,
+          "SuffixArgumentCount": 4,
+          "SuffixOrderExact": true,
+          "SuffixTypesExact": true
+        }
+      }
+    ],
+    "exact_prefix_and_base_call_sites": 2,
+    "literal_compatibility_verified": false,
+    "original_compiled_prefix_parity_verified": true,
+    "original_destination_script_identity_verified": false,
+    "original_export_unchanged": true,
+    "original_runtime_binding_verified": false,
+    "prior_mismatch_authenticated": true,
+    "prior_trial_reproduced": true,
+    "production": false,
+    "rows": [
+      {
+        "argument_order_exact": true,
+        "base_call_and_prefix_exact": true,
+        "exact_signature_matches": 1,
+        "original_direct_prefix": true,
+        "rebuilt_constructor_shape_candidates": 1,
+        "rebuilt_direct_prefix": true,
+        "rebuilt_type_matches": 1,
+        "unique_rebuilt_method": true
+      },
+      {
+        "argument_order_exact": true,
+        "base_call_and_prefix_exact": true,
+        "exact_signature_matches": 1,
+        "original_direct_prefix": true,
+        "rebuilt_constructor_shape_candidates": 1,
+        "rebuilt_direct_prefix": true,
+        "rebuilt_type_matches": 1,
+        "unique_rebuilt_method": true
+      }
+    ],
+    "same_run_loaded_assembly_pin_verified": true,
+    "slots": [
+      {
+        "original": [
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": false,
+            "ExpectedTypeCategory": 0,
+            "Kind": 0,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 11,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 5,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 10,
+            "Kind": 1,
+            "LiteralClass": 0
+          }
+        ],
+        "rebuilt": [
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": false,
+            "ExpectedTypeCategory": 0,
+            "Kind": 0,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 11,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 5,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 10,
+            "Kind": 1,
+            "LiteralClass": 0
+          }
+        ]
+      },
+      {
+        "original": [
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": false,
+            "ExpectedTypeCategory": 0,
+            "Kind": 0,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 11,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 5,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 6,
+            "Kind": 1,
+            "LiteralClass": 0
+          }
+        ],
+        "rebuilt": [
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": false,
+            "ExpectedTypeCategory": 0,
+            "Kind": 0,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 11,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 5,
+            "Kind": 1,
+            "LiteralClass": 0
+          },
+          {
+            "ArgRelation": 1,
+            "ArgumentTypeExact": true,
+            "ExpectedTypeCategory": 6,
+            "Kind": 1,
+            "LiteralClass": 0
+          }
+        ]
+      }
+    ],
+    "status": "OBSERVED_AUTHENTICATED_FULL_INITIALIZER_FORWARDING_TRIAL",
+    "trial_inputs_unchanged": true,
+    "whole_method_equivalence_verified": false
+  },
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Promote the exact two initializer-span repair into a reusable authenticated export-stage transformation, with independent idempotence/negative tests and exact original source/assembly pins; do not claim whole-method or runtime parity."
+}
