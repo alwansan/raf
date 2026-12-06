@@ -108,6 +108,46 @@ internal static partial class Program
         }
         return stack.Count==n?stack.Reverse().ToArray():null;
     }
+    // Independent forward numerical evaluation of the admitted opcode stream.
+    // No original assembly is loaded or executed; no reflective method calls.
+    private static float[]? EqNumeric(MethodDefinition m,Instruction first,Instruction stop,int n,Dictionary<(int,int),float> v)
+    {
+        var stack=new Stack<(bool Scalar,int Slot,float Value)>();int count=0;
+        for(Instruction? i=first;i is not null&&i!=stop;i=i.Next)
+        {
+            if(++count>256)return null;
+            int slot=ArgumentProducers.PhysicalArgument(m,i);
+            if(slot>=0)
+            {
+                if(EqArgType(m,slot)?.MetadataType==MetadataType.Single)
+                {
+                    if(!v.TryGetValue((slot,0),out float f))return null;
+                    stack.Push((true,0,f));
+                }
+                else stack.Push((false,slot,0));
+                continue;
+            }
+            if(i.OpCode.Code==Code.Ldfld&&i.Operand is FieldDefinition field&&stack.Count>=1)
+            {
+                var recv=stack.Pop();
+                if(recv.Scalar||!v.TryGetValue((recv.Slot,field.MetadataToken.ToInt32()),out float f))return null;
+                stack.Push((true,0,f));continue;
+            }
+            if(stack.Count<2)return null;
+            var r=stack.Pop();var l=stack.Pop();
+            if(!r.Scalar||!l.Scalar)return null;
+            float result;
+            switch(i.OpCode.Code)
+            {
+                case Code.Add:result=l.Value+r.Value;break;
+                case Code.Sub:result=l.Value-r.Value;break;
+                case Code.Mul:result=l.Value*r.Value;break;
+                default:return null;
+            }
+            stack.Push((true,0,result));
+        }
+        return stack.Count==n&&stack.All(x=>x.Scalar)?stack.Reverse().Select(x=>x.Value).ToArray():null;
+    }
     private static float EqEval(EqNode n,Dictionary<(int,int),float> v)
         =>n.Kind is 1 or 2?v[(n.Slot,n.Token)]:n.Kind switch
         {
@@ -139,11 +179,11 @@ internal static partial class Program
                     a.Call[k]++;
                     if(i.Operand is MethodReference r)a.CallReturnTypes[EqType(r.ReturnType)]++;
                     else a.CallReturnTypes[0]++;
-                    int n=ArgumentProducers.CallInputs(i);
-                    if(n>=0&&n<=32)
+                    int inputCount=ArgumentProducers.CallInputs(i);
+                    if(inputCount>=0&&inputCount<=32)
                     {
-                        a.CallInputSlots+=n;
-                        for(int j=0;j<n;j++)a.CallInputKinds[ArgumentProducers.ProducerInputCategory(d,i,j)]++;
+                        a.CallInputSlots+=inputCount;
+                        for(int j=0;j<inputCount;j++)a.CallInputKinds[ArgumentProducers.ProducerInputCategory(d,i,j)]++;
                     }
                     if(k==2&&i.Operand is MethodDefinition def&&ReferenceEquals(def.Module,d.Module))
                     {
@@ -201,10 +241,11 @@ internal static partial class Program
             var input=new Dictionary<(int,int),float>();
             for(int j=0;j<keys.Length;j++)input[keys[j]]=((c*17+j*13)%31-15)*0.25f;
             a.SyntheticCases++;
-            bool pass=true;
-            for(int j=0;j<n;j++)
+            var numeric=EqNumeric(d,first,root,n,input);
+            bool pass=numeric is not null;
+            if(numeric is not null)for(int j=0;j<n;j++)
                 if(BitConverter.SingleToInt32Bits(EqEval(trees[j],input))!=
-                   BitConverter.SingleToInt32Bits(EqEval(forward[j],input)))pass=false;
+                   BitConverter.SingleToInt32Bits(numeric[j]))pass=false;
             if(pass)a.SyntheticPass++;
         }
         return a;
