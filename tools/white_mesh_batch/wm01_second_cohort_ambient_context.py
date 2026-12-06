@@ -159,4 +159,4 @@ class Controls(unittest.TestCase):
         self.assertEqual(scalar_status({},"m_AmbientIntensity","scalar"),"absent")
         self.assertEqual(scalar_status({"m_AmbientIntensity":float("inf")},"m_AmbientIntensity","scalar"),"unproved")
 
-if __name__=="__main__":unittest.main()
+if __name__=="__main__":raise SystemExit(main())
