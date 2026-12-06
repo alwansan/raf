@@ -1,0 +1,297 @@
+name: GT G6 original managed lighting bounded IL argument producer census (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-managed-light-provider-argument-producers.yml
+      - tools/gt_original_light_provider_argument_producers/Program.cs
+      - tools/gt_original_light_provider_argument_producers/ArgumentProducers.cs
+permissions:
+  contents: read
+jobs:
+  managed-light-producers:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/stage_export_managed_providers.py
+            /tools/gt_original_light_provider_argument_producers/Program.cs
+            /tools/gt_original_light_provider_argument_producers/ArgumentProducers.cs
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json
+            /tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json
+      - name: Authenticate source point-range evidence before original managed acquisition
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          test "$(git hash-object scripts/stage_export_managed_providers.py)" = d4412311e6b0b84c531dfa9937499ca6a42857a6
+          test "$(git hash-object tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj)" = c001c6c40f090f7c81a247241b0ba7a740050c3d
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json)" = 9e593cb3453f255a436d9dd5b34af35da6479046
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json)" = ad31d76f0cfb06f706b4973a194d3afc4c344709
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json)" = 874b34ae3336de72449d3c90f74024efe44d43ae
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json)" = 3959978ed9df2a7a8da463f4eeac173aef0eb3a4
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json)" = 1b754d1fdf0d0973e1178ddf9aa6cc6c6e33fef7
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json)" = 3edc6b65d181c6a98f8f37214aa597829021a1f3
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json)" = b93ad0344148d11d8209e15196bc4052f9da24d7
+          test "$(git hash-object tools/gt_original_light_provider_argument_producers/Program.cs)" = a8b0806f41a98705589c2e46cff6c3a680d7e194
+          test "$(git hash-object tools/gt_original_light_provider_argument_producers/ArgumentProducers.cs)" = 9ea2aedaa6fc1ca942e8dcb26438b349f0df3230
+          test "$(git hash-object clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json)" = 6d7afc5313b1fd67507ee0025c3d17c0bffc76ef
+          python3 - <<'PY'
+          import json
+          proof=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-source-free-actual-47592541455.json"))
+          assert proof["run"]==47592541455 and proof["conclusion"]=="success" and proof["source_free"] is True
+          assert proof["scanner_blob"]=="8674bdfc2cae4a063d49db2575522392355fca5e" and proof["controls_passed"]==[16,14,16,16,16,21]
+          assert all(proof["synthetic_checks"].values()) and not proof["actual_original_observed"]
+          f=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47589928170.json"))
+          assert f["run"]==47589928170 and f["conclusion"]=="failure" and f["new_control_failed"]==13 and f["original_acquisition_skipped"] is True
+          raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))
+          assert raw["run"]==47588158333 and raw["conclusion"]=="success"
+          assert raw["observed"]["raw_scope_slot_partition"]==[[4,0,0,0,0],[1,0,0,0,0],[7,0,0,0,0],[2,0,0,0,0]]
+          scope=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json"))
+          assert scope["run"]==47587300069 and scope["conclusion"]=="success"
+          assert scope["observed"]["scope_endpoint_partition"]==[[0,0,4,0,0],[0,0,1,0,0],[0,0,7,0,0],[0,0,2,0,0]]
+          actual=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json"))
+          assert actual["run"]==47586376620 and actual["conclusion"]=="success"
+          assert actual["observed"]["mismatch_dimensions"]==[[0,0,0,4,0,0,0,0,0,1],[0,0,0,7,0,0,0,0,0,2]]
+          old=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json"))
+          assert old["run"]==47578216128 and old["conclusion"]=="success" and old["new_controls_passed"]==14
+          assert old["observed"]["focus_signature_partition"]==[[0,4,0,0,0],[0,7,0,0,0]]
+          p=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-actual-47575574965.json"));o=p["observed"]
+          assert p["run"]==47575574965 and p["conclusion"]=="success" and p["new_controls_passed"]==16
+          assert o["exact_declaring_type_call_sites"]==[0,4,7,0,40,0,0,0,129,147] and o["unresolved_declaring_type_call_sites"]==[0]*10
+          r=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-native-point-range-actual-47537568269.json"));q=r["observed"]
+          assert r["actual_run"]==47537568269 and r["job_conclusion"]=="success"
+          assert q["priority_slots"]==5883 and q["source_point_serialized_bounds_range_counts"]=={"no_eligible_serialized_local_point":377,"serialized_world_aabb_outside_range":5506}
+          assert q["source_lighting_context"]["source_owners_with_active_directional"]==0 and not q["source_ambient_runtime_binding_verified"]
+          PY
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Compile authored scanner and exercise synthetic controls
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/gt-light-producers-build"
+          mkdir -m 700 "$d"
+          cp tools/gt_original_light_provider_argument_producers/Program.cs "$d/Program.cs"
+          cp tools/gt_original_light_provider_argument_producers/ArgumentProducers.cs "$d/ArgumentProducers.cs"
+          cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
+          timeout 240s dotnet publish "$d/OriginalScriptOwnerIL.csproj" -c Release --self-contained false -o "$RUNNER_TEMP/gt-light-producers-bin"
+          dotnet "$RUNNER_TEMP/gt-light-producers-bin/OriginalScriptOwnerIL.dll" --selftest | tee "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_PROVIDER_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_FOCUS_SELFTEST_PASS=14 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_DIFFERENCE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_SCOPE_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_RAW_SELFTEST_PASS=16 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_COMPLETE_SELFTEST_PASS=21 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          grep -Fxq GT_MANAGED_LIGHT_PRODUCER_SELFTEST_PASS=20 "$RUNNER_TEMP/gt-light-producers-selftest.log"
+      - name: Obtain pinned original source manifest only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          path: gt-light-producers-manifest
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /RAFT_FILE_MANIFEST.tsv
+      - name: Obtain candidate original managed providers only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: alwansan/raf
+          ref: ${{ github.sha }}
+          path: gt-light-producers-managed
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Raft/Raft_Data/Managed/
+      - name: Authenticate 151 providers and perform exact static census
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C gt-light-producers-manifest rev-parse HEAD)" = 15964ea8f246b6e076ce26b60931ee2e1a9a2385
+          test "$(git -C gt-light-producers-manifest hash-object RAFT_FILE_MANIFEST.tsv)" = 4201fda426d80caba36c275ceaddb440b05c5b4e
+          test "$(git -C gt-light-producers-managed rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/gt-light-producers-safe"
+          python3 -m pip install --disable-pip-version-check dnfile==0.18.0
+          raw=gt-light-producers-managed/Raft/Raft_Data/Managed
+          test "$(find "$raw" -maxdepth 1 -type f -name '*.dll' | wc -l)" -eq 152 || { echo GT_LIGHT_PROVIDER_RAW_COUNT_INCONCLUSIVE; exit 2; }
+          python3 scripts/stage_export_managed_providers.py --source "$raw" --destination "$RUNNER_TEMP/gt-light-producers-staged" > "$RUNNER_TEMP/gt-light-producers-stage.log" 2>&1 || { echo GT_LIGHT_PROVIDER_STAGE_INCONCLUSIVE; exit 2; }
+          python3 - "$RUNNER_TEMP/gt-light-producers-stage.log" <<'PY'
+          import json,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text().splitlines()
+          rows=[json.loads(x.split(' ',1)[1]) for x in lines if x.startswith('RAFT_EXPORT_MANAGED_PROVIDERS ')]
+          assert rows==[{'original_providers':152,'staged_providers':151,'known_duplicate_providers_excluded_from_export_input':1,'unexpected_duplicate_identities':0,'original_source_files_unchanged':True}]
+          print('GT_LIGHT_PROVIDER_STAGE_VERIFIED raw=152 staged=151 known_alias=1')
+          PY
+          cat > "$RUNNER_TEMP/gt-light-producers-auth.py" <<'PY'
+          import csv,hashlib,os,re,sys
+          from pathlib import Path
+          def verify():
+              root=Path(os.environ['RUNNER_TEMP'])/'gt-light-producers-staged'
+              for p in [root,*root.parents]:
+                  assert not p.is_symlink()
+              manifest=Path('gt-light-producers-manifest/RAFT_FILE_MANIFEST.tsv')
+              with manifest.open(encoding='utf-8-sig',newline='') as stream:
+                  rows=list(csv.DictReader(stream,delimiter='\t'))
+              records={}
+              for row in rows:
+                  k=row['relative_path_under_Raft']
+                  assert k not in records
+                  records[k]=row
+              paths=sorted(root.glob('*.dll'))
+              assert len(paths)==151 and len({p.name.casefold() for p in paths})==151
+              total=0
+              for p in paths:
+                  assert not p.is_symlink() and p.is_file()
+                  row=records['Raft_Data/Managed/'+p.name]
+                  size=int(row['bytes']);digest=row['sha256']
+                  assert row['kind']=='plain' and 0<size<=128*1024*1024 and re.fullmatch('[a-f0-9]{64}',digest)
+                  assert p.stat().st_size==size
+                  total+=size
+                  assert total<=512*1024*1024
+                  with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+              main=root/'Assembly-CSharp.dll'
+              assert main.stat().st_size==3211776
+              with main.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='0a6f0527856a9ce538d8d4217358b467c58fdcfad95e0ebebf9588c48f24f72e'
+          try:
+              verify()
+              print('GT_LIGHT_PROVIDER_AUTHENTICATED=151')
+          except Exception:
+              print('GT_LIGHT_PROVIDER_AUTHENTICATION_INCONCLUSIVE')
+              sys.exit(2)
+          PY
+          python3 "$RUNNER_TEMP/gt-light-producers-auth.py"
+          timeout 180s dotnet "$RUNNER_TEMP/gt-light-producers-bin/OriginalScriptOwnerIL.dll" "$RUNNER_TEMP/gt-light-producers-staged" "$RUNNER_TEMP/gt-light-producers-safe/provider.json" > "$RUNNER_TEMP/gt-light-producers-private.log" 2>&1 || { echo GT_LIGHT_PROVIDER_CENSUS_INCONCLUSIVE; exit 2; }
+          python3 "$RUNNER_TEMP/gt-light-producers-auth.py"
+      - name: Independently validate fixed aggregate partition
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"gt-light-producers-safe/provider.json").read_text())
+          counts={"providers_read","game_assemblies_scanned","methods","bodies","instructions"}
+          vectors={"target_type_definition_counts":8,"exact_declaring_type_call_sites":10,"unresolved_declaring_type_call_sites":10,"methods_with_exact_declaring_type_call_sites":10}
+          flags={"method_signature_resolution_verified","runtime_reachability_verified","scene_association_verified","actual_sh_values_verified","production","device","XAPK"}
+          extra={"focus_name_counts","focus_signature_partition","focus_previous_opcode_partition","same_name_definition_counts","unique_name_diagnosis_partition","mismatch_dimensions","mismatch_cardinality","unique_name_property_partition"}
+          scope_fields={"scope_identity_mask_histogram":17,"scope_reference_resolution":6,"scope_definition_resolution":6,"scope_endpoint_partition":5}
+          raw_fields={"raw_signature_pair_support":(4,(4,7)),"raw_scope_slot_partition":(5,(4,1,7,2))}
+          complete_fields={"complete_signature_candidate_partition":(4,(4,7)),"complete_signature_slot_partition":(5,(4,4,7,7))}
+          producer_fields={"producer_boundary_partition":4,"producer_direct_partition":10,"producer_terminal_partition":10,"producer_local_trace_partition":5}
+          assert set(q)=={"status"}|counts|set(vectors)|flags|extra|set(scope_fields)|set(raw_fields)|set(complete_fields)|set(producer_fields) and q["status"]=="OBSERVED_STATIC_MANAGED_LIGHT_ARGUMENT_PRODUCER_PARTITION"
+          assert (q["methods"],q["bodies"],q["instructions"])==(19512,19118,491490)
+          assert q["target_type_definition_counts"]==[1]*8
+          assert q["exact_declaring_type_call_sites"]==[0,4,7,0,40,0,0,0,129,147] and q["unresolved_declaring_type_call_sites"]==[0]*10
+          assert q["methods_with_exact_declaring_type_call_sites"]==[0,2,4,0,25,0,0,0,35,72]
+          n=q["focus_name_counts"];assert len(n)==10 and all(type(x) is int and 0<=x<=11 for x in n)
+          assert sum(n[:6])==4 and sum(n[6:])==7
+          for k,w in (("focus_signature_partition",5),("focus_previous_opcode_partition",9)):
+              a=q[k];assert len(a)==2
+              for row,total in zip(a,(4,7)):
+                  assert len(row)==w and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          assert all(q[k] is False for k in flags)
+          assert all(type(q[k]) is int and 0<=q[k]<=10000000 for k in counts)
+          assert q["providers_read"]==151 and q["game_assemblies_scanned"]==1 and 0<q["bodies"]<=q["methods"]<=200000
+          for k,vector_width in vectors.items():assert len(q[k])==vector_width and all(type(x) is int and 0<=x<=10000000 for x in q[k])
+          assert all(x<=151 for x in q["target_type_definition_counts"])
+          assert sum(q["exact_declaring_type_call_sites"])+sum(q["unresolved_declaring_type_call_sites"])<=q["instructions"]
+          assert all(m<=min(s,q["bodies"]) for m,s in zip(q["methods_with_exact_declaring_type_call_sites"],q["exact_declaring_type_call_sites"]))
+          old=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-focus-actual-47578216128.json"))["observed"]
+          assert all(q[k]==v for k,v in old.items() if k!="status")
+          defs=q["same_name_definition_counts"]
+          assert len(defs)==10 and all(type(x) is int and 0<=x<=1024 for x in defs)
+          for k,width in (("unique_name_diagnosis_partition",5),("mismatch_dimensions",10),("mismatch_cardinality",10),("unique_name_property_partition",2)):
+              assert len(q[k])==2
+              for row,total in zip(q[k],(4,7)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row)
+          for i,(start,end,total) in enumerate(((0,6,4),(6,10,7))):
+              d=q["unique_name_diagnosis_partition"][i]; dims=q["mismatch_dimensions"][i]; card=q["mismatch_cardinality"][i]; prop=q["unique_name_property_partition"][i]
+              assert sum(d)==total
+              assert d[0]==sum(n[j] for j in range(start,end) if defs[j]==0)
+              assert d[1]==sum(n[j] for j in range(start,end) if defs[j]>1)
+              assert sum(d[2:])==sum(n[j] for j in range(start,end) if defs[j]==1)
+              assert d[3]==0 and sum(prop)==sum(d[2:]) and sum(card)==d[4]
+              assert all(x<=d[4] for x in dims) and sum(dims)==sum((j+1)*v for j,v in enumerate(card))
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-signature-difference-actual-47586376620.json"))["observed"]
+          assert all(q[k]==v for k,v in prior.items() if k!="status")
+          for k,width in scope_fields.items():
+              assert len(q[k])==4
+              for row,total in zip(q[k],(4,1,7,2)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,1,7,2)):
+              assert q["scope_identity_mask_histogram"][i][0]==0
+              l=q["scope_reference_resolution"][i];r=q["scope_definition_resolution"][i];p=q["scope_endpoint_partition"][i]
+              assert p[0]+p[1]+p[2]==sum(l[:2]) and p[0]+p[1]+p[3]==sum(r[:2])
+              assert p[4]+p[3]==sum(l[2:]) and p[4]+p[2]==sum(r[2:])
+          scope=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json"))["observed"]
+          assert all(q[k]==v for k,v in scope.items() if k!="status")
+          for k,(width,totals) in raw_fields.items():
+              assert len(q[k])==len(totals)
+              for row,total in zip(q[k],totals):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i in range(2):
+              pair=q["raw_signature_pair_support"][i]
+              assert sum(q["raw_scope_slot_partition"][i*2][:4])<=pair[0]
+              assert sum(q["raw_scope_slot_partition"][i*2+1][:4])<=pair[0]
+          raw=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-actual-47588158333.json"))["observed"]
+          assert all(q[k]==v for k,v in raw.items() if k!="status")
+          for k,(width,totals) in complete_fields.items():
+              assert len(q[k])==len(totals)
+              for row,total in zip(q[k],totals):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,7)):
+              pair=q["complete_signature_candidate_partition"][i]
+              r=q["complete_signature_slot_partition"][i*2];a=q["complete_signature_slot_partition"][i*2+1]
+              assert pair[0]<=min(sum(r[:2]),sum(a[:2]))
+              assert pair[1]>=max(r[4],a[4])
+              assert pair[1]<=r[4]+a[4]
+              assert pair[0]+pair[2]+pair[3]==total-pair[1]
+          prior=json.load(open("clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-actual-47592632172.json"))
+          assert prior["run"]==47592632172 and prior["conclusion"]=="success" and prior["controls_passed"]==[16,14,16,16,16,21]
+          assert all(q[k]==v for k,v in prior["observed"].items() if k!="status")
+          for k,width in producer_fields.items():
+              assert len(q[k])==2
+              for row,total in zip(q[k],(4,7)):
+                  assert len(row)==width and all(type(x) is int and 0<=x<=total for x in row) and sum(row)==total
+          for i,total in enumerate((4,7)):
+              b=q["producer_boundary_partition"][i];d=q["producer_direct_partition"][i];t=q["producer_terminal_partition"][i];l=q["producer_local_trace_partition"][i]
+              assert sum(b[:3])<=d[0] and t[8]==0 and d[8]==sum(l[1:]) and l[0]==total-d[8]
+              assert t[0]==d[0]+sum(l[2:]) and sum(t[1:])==sum(d[1:])-d[8]+l[1]
+              assert all(t[j]>=d[j] for j in range(1,10) if j!=8)
+          print("GT_MANAGED_LIGHT_PRODUCER_CENSUS "+json.dumps(q,sort_keys=True,separators=(",",":")))
+          PY
+      - name: Remove all private source and temporary managed tools
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- gt-light-producers-managed gt-light-producers-manifest "$RUNNER_TEMP/gt-light-producers-staged" "$RUNNER_TEMP/gt-light-producers-stage.log" "$RUNNER_TEMP/gt-light-producers-build" "$RUNNER_TEMP/gt-light-producers-bin" "$RUNNER_TEMP/gt-light-producers-private.log" "$RUNNER_TEMP/gt-light-producers-auth.py"
+          rm -f -- "$RUNNER_TEMP/gt-light-producers-selftest.log"
+          test ! -e gt-light-producers-managed && test ! -e gt-light-producers-manifest && test ! -e "$RUNNER_TEMP/gt-light-producers-staged"
+          echo GT_MANAGED_LIGHT_PROVIDER_PRIVATE_CLEANUP_PASS
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: gt-managed-light-producers-safe
+          path: ${{ runner.temp }}/gt-light-producers-safe/provider.json
+          if-no-files-found: error
+          retention-days: 7
