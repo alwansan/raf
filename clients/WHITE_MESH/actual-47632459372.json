@@ -1,0 +1,149 @@
+{
+  "run_id": 47632459372,
+  "run_attempt": 1,
+  "job_id": 146027904984,
+  "head_sha": "72ef4ec9ddb84ad82c5d5d0e11cebbb44f791a0b",
+  "conclusion": "success",
+  "authored_controls": 9,
+  "observation": {
+    "XAPK": false,
+    "actual_global_setter_verified": false,
+    "actual_setter_execution_verified": false,
+    "actual_texture_contents_verified": false,
+    "black_sky_root_cause_verified": false,
+    "candidate_groups": {
+      "texture2D": {
+        "counts": {
+          "image_inputs": 3,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 3
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 6
+        }
+      },
+      "textureCube": {
+        "counts": {
+          "image_inputs": 2,
+          "inputs_with_matching_dimension_serialized_candidate": 0,
+          "inputs_with_multiple_matching_dimension_candidates": 0,
+          "inputs_with_selected_scene_matching_candidate": 0,
+          "inputs_with_unique_matching_dimension_candidate": 0
+        },
+        "operand_classes": {
+          "this_field_chain": 2
+        },
+        "serialized_edge_states": {
+          "full_script_layout_unproved": 4
+        }
+      }
+    },
+    "exact_original_pair_reproduced": true,
+    "game_runtime": false,
+    "managed_files_rehashed": true,
+    "operand_classes": {
+      "this_field_chain": 5
+    },
+    "original_payload_exported": false,
+    "original_texture_argument_verified": false,
+    "original_texture_payload_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "scan": {
+      "all_behaviour_headers_decoded": true,
+      "attempted_body_bytes": 32351148,
+      "behaviour_headers": 76161,
+      "caller_type_instances": 2,
+      "caller_types_with_serialized_instances": 1,
+      "decoded_behaviours": 76161,
+      "distinct_setter_caller_types": 1,
+      "owner_count": 82,
+      "script_identity_admitted": 76160,
+      "selected_scene_caller_type_instances": 0
+    },
+    "script_layout": {
+      "both_strict_full_body_roundtrip_exact": false,
+      "generated_schema_versions": 1,
+      "instances": [
+        {
+          "admission": "strict_generated_read_failed",
+          "base_fields": 4,
+          "bytes": 6552,
+          "embedded_node_present": false,
+          "error": "ValueError",
+          "generated_children": 105,
+          "generated_exact_target_count": 5,
+          "generated_header_names_exact": true,
+          "generated_target_fields": 5,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "missing_target_fields": 5,
+          "original_base_header_names_exact": true,
+          "phase": "strict_generated_read",
+          "prior_strict_error": "ValueError",
+          "prior_strict_read": "failed",
+          "source": "generated_custom_fields"
+        },
+        {
+          "admission": "strict_generated_read_failed",
+          "base_fields": 4,
+          "bytes": 6604,
+          "embedded_node_present": false,
+          "error": "ValueError",
+          "generated_children": 105,
+          "generated_exact_target_count": 5,
+          "generated_header_names_exact": true,
+          "generated_target_fields": 5,
+          "generator_load": {
+            "attempted": 152,
+            "core_assembly_loaded": true,
+            "load_errors": {
+              "AssertionError": 1
+            },
+            "loaded": 151,
+            "mscorlib_loaded": true,
+            "state": "required_assemblies_loaded",
+            "target_assembly_loaded": true
+          },
+          "missing_target_fields": 5,
+          "original_base_header_names_exact": true,
+          "phase": "strict_generated_read",
+          "prior_strict_error": "ValueError",
+          "prior_strict_read": "failed",
+          "source": "generated_custom_fields"
+        }
+      ],
+      "original_asset_modified": false
+    },
+    "script_layout_phase": "complete",
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_SKYBOX_SCRIPT_LAYOUT",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15980422620,
+    "name": "wm01-skybox-script-typetree-47632459372-1",
+    "size_in_bytes": 1038,
+    "digest": "sha256:b75449fe52534b2331d283823bdb1bbb411c944ec07362d768e1a621d685b09c",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
