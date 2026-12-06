@@ -46,7 +46,7 @@ function audit(o){
  if(completed)need(clear&&authoredSky&&o.custom_cube_positive_control_exact&&o.authored_sky_rollback_exact&&o.clean_exit,"control_gate");
  const allFinite=k=>fields.every(f=>o.probe_finite[k][f]===M);
  const allRollback=fields.every(f=>o.probe_contrast.authored_a_rollback[f]===0);
- const reproducible=["authored_a","authored_b","authored_a_rollback","source"].every(k=>o.probe_repeats_exact[k]&&allFinite(k));
+ const reproducible=["authored_a","authored_b","authored_a_rollback"].every(k=>o.probe_repeats_exact[k]&&allFinite(k));
  const reflectedFields=fields.filter(f=>o.probe_contrast.authored_b[f]>0);
  // Counts describe first capture only. A/B/A contrast with repeats is stronger
  // than a request to DynamicGI, but cannot prove engine refresh or original cube.
@@ -63,10 +63,10 @@ function selfTest(){
  good(x=>x.sky_rows.source[0].repeat_b_exact=255,r=>r.source_nonclear_reported&&!r.source_stable_nonclear_rgb);
  good(x=>x.probe_contrast.authored_b=f(0),r=>!r.authored_probe_aba_observed);
  good(x=>x.probe_contrast.authored_a_rollback.raw0=1,r=>!r.authored_probe_rollback_exact&&!r.authored_probe_aba_observed);
- good(x=>x.probe_repeats_exact.source=false,r=>!r.source_probe_repeat_exact&&!r.authored_probe_aba_observed);
+ good(x=>x.probe_repeats_exact.source=false,r=>!r.source_probe_repeat_exact&&r.authored_probe_aba_observed);
  good(x=>{x.sky_rows.source[0].exact_white=256},r=>r.source_white_rgb===256);
  good(x=>{x.status="INCONCLUSIVE";x.phase="control_gate";x.measurement_complete=false;x.custom_cube_positive_control_exact=false},r=>r.classification==="PARTIAL_GUEST_MEASUREMENT");
- bad(x=>x.source_finite_pixels--);bad(x=>x.sky_rows.source[0].dual_clear_equal=257);bad(x=>x.sky_rows.clear[0].both_clear_baselines_changed=1);bad(x=>x.sky_rows.source[0].exact_white=257);bad(x=>x.sky_rows.source[0].exact_black=256+(x.sky_rows.source[0].exact_white=1));bad(x=>x.sky_rows.source.pop());bad(x=>x.sky_rows.authored_a[0].authored_exact_a=255);bad(x=>x.probe_contrast.source.raw0=19);bad(x=>delete x.probe_finite.source.raw1);bad(x=>x.custom_cube_positive_control_exact=false);bad(x=>x.original_skybox_render_equivalence_verified=true);bad(x=>x.source_probe_original_cube_comparison=true);bad(x=>x.manual_global_binding=true);bad(x=>x.environment_update_exceptions=5);bad(x=>x.clean_exit=false);
+ bad(x=>x.source_finite_pixels--);bad(x=>x.sky_rows.source[0].dual_clear_equal=257);bad(x=>x.sky_rows.clear[0].both_clear_baselines_changed=1);bad(x=>x.sky_rows.source[0].exact_white=257);bad(x=>{x.sky_rows.source[0].exact_black=256;x.sky_rows.source[0].exact_white=1});bad(x=>x.sky_rows.source.pop());bad(x=>x.sky_rows.authored_a[0].authored_exact_a=255);bad(x=>x.probe_contrast.source.raw0=19);bad(x=>delete x.probe_finite.source.raw1);bad(x=>x.custom_cube_positive_control_exact=false);bad(x=>x.original_skybox_render_equivalence_verified=true);bad(x=>x.source_probe_original_cube_comparison=true);bad(x=>x.manual_global_binding=true);bad(x=>x.environment_update_exceptions=5);bad(x=>x.clean_exit=false);
  return n;
 }
 const args=process.argv.slice(2);if(args.length!==1)throw Error("usage: --self-test OR observed.json");console.log(JSON.stringify(args[0]==="--self-test"?{controls:selfTest()}:audit(JSON.parse(fs.readFileSync(args[0],"utf8")))));
