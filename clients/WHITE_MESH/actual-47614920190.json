@@ -1,0 +1,118 @@
+{
+  "run_id": 47614920190,
+  "run_attempt": 1,
+  "job_id": 145972775663,
+  "head_sha": "04ea2e7e2b6393a0ae92fb7095baa52d8c9ab4ab",
+  "conclusion": "failure",
+  "authored_controls": 3,
+  "stage": {
+    "XAPK": false,
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "PREPARED_SOURCE_SKYBOX_NATIVE_IMPORT",
+    "white_mesh_repair_verified": false
+  },
+  "observation": {
+    "XAPK": false,
+    "control": {
+      "build_log_classes": {},
+      "bundle_bytes": 18161,
+      "compiler_error_classes": {},
+      "completed": true,
+      "exact_bundle_names": true,
+      "failure_category": null,
+      "file_exists": true,
+      "log_errors": 0,
+      "manifest_nonnull": true,
+      "no_dependencies": true,
+      "observed": true,
+      "phase": "complete",
+      "shader_errors": 0,
+      "shader_has_error": false
+    },
+    "editor_child_exit": 2,
+    "editor_failure_category": "InvalidOperationException",
+    "editor_material_reload_exact": true,
+    "editor_phase": "shader_material_bundle",
+    "editor_shader_imported": true,
+    "editor_shader_zero_properties": true,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "independent_saved_asset_exact": true,
+    "original_payload_exported": false,
+    "phase": "original_import_gate",
+    "physical_phone": false,
+    "saved_asset": {
+      "colors_exact": 6,
+      "floats_exact": 20,
+      "ints": 0,
+      "keywords": 0,
+      "source_saved_order_exact": true,
+      "textures": 0
+    },
+    "shader_material": {
+      "build_log_classes": {
+        "register_conflict": 1
+      },
+      "bundle_bytes": 18030,
+      "compiler_error_classes": {
+        "spirv": 1
+      },
+      "completed": false,
+      "exact_bundle_names": true,
+      "failure_category": "InvalidOperationException",
+      "file_exists": true,
+      "log_errors": 1,
+      "manifest_nonnull": true,
+      "no_dependencies": true,
+      "observed": true,
+      "phase": "compiler_check",
+      "shader_errors": 1,
+      "shader_has_error": true
+    },
+    "shader_only": {
+      "build_log_classes": {
+        "register_conflict": 1
+      },
+      "bundle_bytes": 16571,
+      "compiler_error_classes": {
+        "spirv": 1
+      },
+      "completed": false,
+      "exact_bundle_names": true,
+      "failure_category": "InvalidOperationException",
+      "file_exists": true,
+      "log_errors": 1,
+      "manifest_nonnull": true,
+      "no_dependencies": true,
+      "observed": true,
+      "phase": "compiler_check",
+      "shader_errors": 1,
+      "shader_has_error": true
+    },
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15972614530,
+    "name": "wm01-skybox-bundle-diagnostic-47614920190-1",
+    "size_in_bytes": 1052,
+    "digest": "sha256:f33b841704b5f226c201737402df04e2afad765a6f2fa43f745dfbd623f95fa7",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
