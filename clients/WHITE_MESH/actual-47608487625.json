@@ -1,0 +1,129 @@
+{
+  "run_id": 47608487625,
+  "run_attempt": 1,
+  "job_id": 145952515687,
+  "head_sha": "2e9c1ca376f0177609277d3424d39a15379df094",
+  "conclusion": "success",
+  "authored_controls": 3,
+  "observation": {
+    "XAPK": false,
+    "actual_engine_resource_binding_verified": false,
+    "game_runtime": false,
+    "lane_pairs": 80,
+    "merged_constant_buffer_offsets_exact": true,
+    "merged_numeric": {
+      "unity_IndirectSpecColor": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHAb": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHAg": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHAr": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHBb": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHBg": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHBr": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SHC": {
+        "merged_member_records": 0,
+        "recovered_body_identifier_references": 0
+      },
+      "unity_SpecCube0_BoxMax": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube0_BoxMin": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube0_HDR": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube0_ProbePosition": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube1_BoxMax": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube1_BoxMin": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube1_HDR": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      },
+      "unity_SpecCube1_ProbePosition": {
+        "merged_member_records": 1,
+        "recovered_body_identifier_references": 4
+      }
+    },
+    "original_game_dynamic_sampling_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_hdr_values_verified": false,
+    "phase": "complete",
+    "reflected_member_offsets": 28,
+    "selected_lane": 0,
+    "selected_projected_key_ordinal": 20,
+    "source_owners_rehashed": true,
+    "source_texture_binding_counts": {
+      "unity_SpecCube0": 1,
+      "unity_SpecCube1": 1
+    },
+    "status": "OBSERVED_SELECTED_REFLECTION_INSTRUCTIONS",
+    "translated_original_fragment_verified": true,
+    "translated_spirv": {
+      "image_instruction_counts": {
+        "other_named": {
+          "OpImageSampleImplicitLod": 8
+        },
+        "unity_SpecCube0": {
+          "OpImageSampleExplicitLod": 1
+        },
+        "unity_SpecCube1": {
+          "OpImageSampleExplicitLod": 1
+        },
+        "unknown": {}
+      },
+      "image_instructions": 10,
+      "known_image_variables": {
+        "unity_SpecCube0": 1,
+        "unity_SpecCube1": 1
+      },
+      "unresolved_image_instructions": 0
+    },
+    "verified_original_resource_rebind": true,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15970880404,
+    "name": "wm01-selected-reflection-instructions-47608487625-1",
+    "size_in_bytes": 739,
+    "digest": "sha256:018fdcc644d9474fcfebe1f5c1b29244722e8291261145aeb1007dc05d8c9889",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
