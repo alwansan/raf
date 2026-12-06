@@ -1,0 +1,21 @@
+// Official aggregate-only verifier. Authenticate run/source/artifact metadata separately.
+import {readFileSync} from "node:fs";
+function audit(w,b,f,g,prior,counts){
+ const ck=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ ck(w.status==="OBSERVED_SAVED_COLOR_SINGLETON_ANDROID"&&w.saved_color_singleton_contrasts_admitted===true&&w.source_candidate_reference_reproduced===true&&eq(w.conditional_coverage_sufficient_saved_ordinals,[3,4])&&w.exact_original_il_literal_candidates_replayed===1&&w.saved_rgba_candidates_replayed===2,"admission");
+ for(const k of ["actual_guest_renderer","clean_exit","measurement_complete","numeric_readback_exact_all_arms","perturb_restore_exact"])ck(w[k]===true,k);
+ for(const k of ["game_runtime","physical_phone","XAPK","original_numeric_values_verified","original_runtime_field_value_verified","original_game_repair_verified","original_payload_exported","white_mesh_repair_verified","source_program_uniform_delivery_verified","source_program_arithmetic_equivalence_verified"])ck(w[k]===false,k);
+ ck(b.run_id==="47671329366-1"&&b.apk_present===true&&b.child_exit===0&&b.build.android_vulkan_only===true&&b.build.x86_64_enum===true&&b.build.apk_bytes===13572888,"build");
+ const q=w.perturbation,expected={baseline:0,constructor_only:0,saved_3_only:0,saved_4_only:0,saved_pair_only:0,constructor_saved_3:192,constructor_saved_4:192,constructor_saved_pair:192,constructor_synthetic_fragment:192,baseline_rollback:0,constructor_saved_3_repeat:192,constructor_saved_4_repeat:192,constructor_saved_pair_repeat:192};
+ ck(q.pixels_per_arm===384&&Object.keys(q.rows).length===13&&q.baseline_rollback_exact===true&&eq(q.constructor_candidate_repeats,{"3":true,"4":true,pair:true}),"repeat");
+ for(const [k,n] of Object.entries(expected)){const a=q.rows[k];ck(a.finite===384&&a.dual_clear_independent===384&&a.repeat_exact===true&&a.finite_nonblack===n&&a.new_finite_nonblack===n&&a.finite_changed_from_baseline===n,"arm "+k)}
+ ck(eq(q.saved_color_comparisons,[3,4].map(ordinal=>({alone_vs_baseline:{exact_all_bytes:true,finite_changed:0},ordinal,with_constructor_vs_constructor_only:{exact_all_bytes:false,finite_changed:192},with_constructor_vs_pair:{exact_all_bytes:false,finite_changed:192}}))),"aligned contrasts");
+ ck(f.status==="INCONCLUSIVE"&&f.failure_type==="FileNotFoundError"&&f.failure_reason==="private_failure"&&f.phase==="history"&&f.game_runtime===false&&f.white_mesh_repair_verified===false,"writer failure");
+ const {palette_color_writes_diagnostic:d,...rest}=g;ck(eq(rest,prior),"prior aggregate");ck(g.providers_read===151&&counts.length===23&&counts.reduce((a,b)=>a+b,0)===424&&counts.at(-1)===110,"controls");
+ for(const k of ["XAPK","device","production","actual_sh_values_verified","scene_association_verified","runtime_reachability_verified"])ck(g[k]===false,k);
+ ck(d.root_fields===1&&eq(d.fields.map(x=>x.id),[1,2,3]),"field population");
+ for(const x of d.fields){const c=x.census;ck(c.methods===19512&&c.bodies===19118&&c.refs===19&&c.reads===6&&c.addresses===10&&c.stores.length===3&&c.rejected===0&&c.other===0&&c.unresolved_member_refs===0,"module references");ck(eq(c.stores.map(s=>[s.provider_root,s.receiver,s.lifecycle,s.same_declaring_type,s.detail.kind,s.detail.typed,s.expression.complete]),[[1,3,5,false,6,2,false],[0,0,5,false,6,2,false],[0,2,0,true,4,2,true]]),"store provenance");ck(c.stores[0].receiver_path.outcome===2&&c.stores[1].receiver_path===null&&c.stores[2].detail.argument===x.id+1&&c.stores.every(s=>s.color_literal_components.length===0),"value boundary");ck(c.stores[0].expression.inputs.length===3&&c.stores[1].expression.inputs.length===2,"unresolved expressions")}
+ return {classification:["BOTH_SAVED_COLORS_CONDITIONALLY_COUNT_SUFFICIENT_NOT_PAIR_RASTER_EQUIVALENT","WRITER_PROVENANCE_INCONCLUSIVE_MISSING_FILE","GT_MODULE_COLOR_STORES_WITH_UNRESOLVED_RECEIVERS_AND_VALUES"],guestPixels:384,conditionalOrdinals:[3,4],GTControls:424,fieldReferenceObservations:57,addressObservations:30};
+}
+const args=process.argv.slice(2);if(args.length!==6)throw Error("usage: node audit_wm01_saved_color_gt_writes.mjs saved.json build.json writer-failure.json gt.json gt-prior.json gt-controls.json");
+console.log(JSON.stringify(audit(...args.map(p=>JSON.parse(readFileSync(p,"utf8")))),null,2));
