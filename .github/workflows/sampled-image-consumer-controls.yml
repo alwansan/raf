@@ -1,0 +1,36 @@
+name: RAFT sampled-image consumer census controls
+on:
+  push:
+    branches: ['qa/android-emulator']
+    paths:
+      - '.github/workflows/sampled-image-consumer-controls.yml'
+      - 'qa/spirv_sampled_image_consumers.mjs'
+      - 'qa/fixtures/sampled_image_consumers.spvasm'
+permissions:
+  contents: read
+concurrency:
+  group: raft-sampled-image-consumer-controls
+  cancel-in-progress: false
+jobs:
+  consumer-census:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/qa/android-emulator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run authored parser controls
+        run: node qa/spirv_sampled_image_consumers.mjs --self-test
+      - name: Assemble and validate actual authored Vulkan SPIR-V fixture
+        run: |
+          set -euo pipefail
+          if test -f /etc/apt/sources.list.d/ubuntu.sources; then
+            sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          timeout 180s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
+          timeout 180s sudo apt-get install -y -qq --no-install-recommends spirv-tools
+          spirv-as --target-env vulkan1.1 qa/fixtures/sampled_image_consumers.spvasm -o "$RUNNER_TEMP/consumer-fixture.spv"
+          spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/consumer-fixture.spv"
+          node qa/spirv_sampled_image_consumers.mjs "$RUNNER_TEMP/consumer-fixture.spv" > "$RUNNER_TEMP/consumer-census.json"
+          node -e 'const q=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(!(q.sampled_image_constructions===3&&q.static_sampling_sites===2&&q.construction_classes.sample_only===2&&q.construction_classes.extract_only===1&&q.extraction_sites===1&&q.direct_image_sites===1&&q.direct_from_extraction===1&&q.known_direct_ssa_consumers_only===true&&q.descriptor_binding_verified===false&&q.executed_invocations_verified===false))process.exit(2); console.log("SAMPLED_IMAGE_VALIDATED_FIXTURE",JSON.stringify(q))' "$RUNNER_TEMP/consumer-census.json"
