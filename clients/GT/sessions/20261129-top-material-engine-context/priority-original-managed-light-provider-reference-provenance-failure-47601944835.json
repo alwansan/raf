@@ -1,0 +1,21 @@
+{
+  "status": "ACTUAL_REFERENCE_PROVENANCE_COMPILER_REJECTION",
+  "run": 47601944835,
+  "job": 145931917941,
+  "head": "fcef05f09f89154c383af105e14818e165451b65",
+  "conclusion": "failure",
+  "instrumentation_exact_anchors_passed": true,
+  "observed_code": "CS8619",
+  "compiler_diagnostics": 4,
+  "root_cause": "conditional tuple expression inferred nonnullable FieldDefinition/MethodDefinition while failure arms return null under TreatWarningsAsErrors",
+  "original_acquisition_skipped": true,
+  "authored_controls_executed": false,
+  "cleanup_pass": true,
+  "retry_head": "e6f8617cb7c37841e445dbdc4e916ef772cb5f6a",
+  "retry_scanner_blob": "57d1a8626d37ebc52899ae2ac09930a5b480211d",
+  "fix": "Split ternary into success and failure returns with target tuple types; unchanged match predicates, original inputs, strict compiler policy, controls.",
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true
+}
