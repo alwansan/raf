@@ -1,0 +1,30 @@
+name: WHITE MESH sampled component dataflow controls (NO SOURCE)
+on:
+  push:
+    branches: [experiment/white-mesh-batch]
+    paths:
+      - tools/white_mesh_batch/wm01_normal_component_census.py
+      - .github/workflows/raft-white-mesh-normal-component-controls.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raft-wm01-normal-component-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/experiment/white-mesh-batch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: tools/white_mesh_batch/wm01_normal_component_census.py
+          sparse-checkout-cone-mode: false
+      - name: Verify exact aliases, R A product, opaque operations and unresolved samples
+        run: |
+          set -euo pipefail
+          python3 -B tools/white_mesh_batch/wm01_normal_component_census.py -v
+          echo WM01_NORMAL_COMPONENT_CONTROLS=PASS
