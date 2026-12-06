@@ -84,7 +84,7 @@ public static class MipImportValidation
             for(int j=0;j<3;j++)q.componentIds[i*3+j]=Id(components[j]);
             Need(components.Select(Id).Distinct().Count()==3);
             EmptyScene();
-            string baseline=File.ReadAllText(Absolute(ScenePath(i,0)),Encoding.UTF8);
+            string baseline=new UTF8Encoding(false,true).GetString(File.ReadAllBytes(Absolute(ScenePath(i,0))));
             var slot=Slot(q.targetGuid,Local,3);
             Need(Regex.Matches(baseline,Regex.Escape(slot)).Count==3);
             string type2=ExactReplace(baseline,slot,Slot(q.targetGuid,Local,2));
