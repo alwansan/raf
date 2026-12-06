@@ -59,6 +59,17 @@ python3 qa/normal_edge_filter_contract.py /private/scratch/mip-manifest.json /pr
 python3 qa/normal_astc_private_bridge.py /private/scratch/manifest.json /usr/bin/astcenc /private/scratch/sampler.json
 ```
 
-ناتج RAFT_PRIVATE_NORMAL_CHAIN_COMPARISON_V2 يفصل النتائج الداخلية عن نموذج الحواف وفق sampler المُدخل. يضم 37 هدفاً مستقلاً للمقارنة Pareto (raw product/G وthresholds، interior product/G، edge product/G لكل نطاق all/U/V/corner)، دون جمع وحدات مختلفة أو أوزان اعتباطية. المرشح غير المهيمن عليه ليس اختيار إنتاج؛ يمكن وجود عدة مرشحين متعارضين أو متساويين. الأعداد الكبيرة في Q16 exact integers؛ اقرأ JSON في Python أو محلل يحفظ دقة الأعداد الصحيحة، لا JavaScript Number لحقول المقاييس الكبيرة. لا يثبت anisotropy أو mip bias أو implicit LOD أو shader أو GPU أو المصدر. لا ينشر bytes أو hashes خاصة. إذا لم يمر sampler، يبقى ناتج V1 دون edge أو Pareto. [اختبار الدمج 47611761720](https://github.com/alwansan/raf/actions/runs/47611761720) queued عند إعداد التسليم؛ لا يُستخدم V2 حتى إثبات نجاحه. لا يُطلب نقل الأصول إلى المختبر.
+ناتج RAFT_PRIVATE_NORMAL_CHAIN_COMPARISON_V2 يفصل النتائج الداخلية عن نموذج الحواف وفق sampler المُدخل. يضم 37 هدفاً مستقلاً للمقارنة Pareto (raw product/G وthresholds، interior product/G، edge product/G لكل نطاق all/U/V/corner)، دون جمع وحدات مختلفة أو أوزان اعتباطية. المرشح غير المهيمن عليه ليس اختيار إنتاج؛ يمكن وجود عدة مرشحين متعارضين أو متساويين. الأعداد الكبيرة في Q16 exact integers؛ اقرأ JSON في Python أو محلل يحفظ دقة الأعداد الصحيحة، لا JavaScript Number لحقول المقاييس الكبيرة. لا يثبت anisotropy أو mip bias أو implicit LOD أو shader أو GPU أو المصدر. لا ينشر bytes أو hashes خاصة. إذا لم يمر sampler، يبقى ناتج V1 دون edge أو Pareto. [اختبار الدمج 47611761720](https://github.com/alwansan/raf/actions/runs/47611761720) ناجح (job145962810151، خمس خطوات ناجحة وNORMAL_ASTC_BRIDGE_CONTROLS_PASS)، بما في ذلك اختبار الدمج ومقارنة Pareto. لا نتيجة من الأصول الأصلية بعد. لا يُطلب نقل الأصول إلى المختبر.
 
 اختبار Vulkan للحواف [47610952343](https://github.com/alwansan/raf/actions/runs/47610952343) نجح على العينة الاصطناعية المثبتة، 6144/6144 ضمن حد التحقق،1024/1024 rollback bit-exact، max GPU-vs-decoded 1/255، أربعة أذرع exact raw transport. التطابق الحسابي للـRGBA8 في R*A/G بين packed/swapped ثابت في 1536/1536 مقارنات؛ ASTC weighted ليس مكافئاً على كل عينة (1440/1536 اختلاف حاصل الضرب). هذا اختبار فعلي لمجموعة UV وحدود وأوضاع wrap محددة في Lavapipe، ليس اختباراً للأصول الأصلية أو الهاتف.
+
+
+## تدقيق الدفعة الأولى (أربع سلاسل) دون إعادة الترميز
+
+[normal_astc_batch_gate.py](qa/normal_astc_batch_gate.py) blob `703ea77be5c79c115225d60ad289474c1a511784`، commit `10f1e7fc859a1ef745edeee0d9b2f37e2038e167`. بعد استخراج JSON الآمن لكل حالة من ناتج V2، شغّل محلياً:
+
+```bash
+python3 qa/normal_astc_batch_gate.py case0.json case1.json case2.json case3.json
+```
+
+يطابق أبعاد الحالات الأربع و41 mip و3,233,108 texels و12,932,432 RGBA8 bytes و3,233,216 ASTC4x4 bytes لكل مرشح؛ 9,728 عينة داخلية لكل مرشح عبر الدفعة. عدد عينات الحواف يعتمد على filter_mode الموثق لكل حالة. يتحقق من جمع أعداد العينات والخطأ ومقاييس الحدود ومجاميع/max لكل mip ولكل نوع حافة، ومن Pareto عبر37 هدفاً. لا يمكن إعادة حساب p95 المجمعة من p95 الجزئية وحدها، لذا يفحص اتساق نطاقها وعدد القيم غير الصفرية فقط، وليس صحة توزيعها الفعلي. لا يقرأ أي texture أو يعيد الضغط أو يختبر GPU. لا يثبت هوية الحالات: case0 وcase2 لهما أبعاد متطابقة، لذا يجب أن يثبت العامل تعيين كل تقرير إلى مورد المصدر المعتمد قبل الاستدعاء. لا يُقبل التقرير كدليل على صحة الشيدر أو اللعبة. [اختبار البوابة 47612616756](https://github.com/alwansan/raf/actions/runs/47612616756) queued عند إعداد هذه الإضافة؛ لا اعتماد قبل نجاحه.
