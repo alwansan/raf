@@ -1,0 +1,650 @@
+{
+  "run_id": 47656229052,
+  "run_attempt": 1,
+  "job_id": 146103170088,
+  "head_sha": "e44be5380c5ae83b3e328929ac4a0053959fa5aa",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "arithmetic_equivalence_verified": false,
+    "complete_control_dependency_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "original_numeric_values_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_member_candidates": 45,
+    "source_uint_structural_candidate_admitted": true,
+    "stages": {
+      "fragment": [
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 1
+              },
+              "named_members": 1,
+              "op_counts": {
+                "Constant": 1,
+                "IEqual": 1,
+                "Load": 11
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 13,
+              "unknown": {
+                "memory_Private": 10
+              }
+            },
+            "module_branch_condition_count": 11,
+            "module_load_count": 463,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "CompositeConstruct": 1,
+                "Constant": 1,
+                "FAdd": 1,
+                "FMul": 1,
+                "Load": 4,
+                "VectorShuffle": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 9,
+              "unknown": {
+                "memory_Output": 1,
+                "memory_Private": 3
+              }
+            },
+            "output_store_count": 2,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 1,
+              "original_only": 1,
+              "original_only_classes": {
+                "unresolved_owner": 1
+              }
+            },
+            "output": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 30,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 2
+              },
+              "named_members": 2,
+              "op_counts": {
+                "Bitcast": 4,
+                "Constant": 3,
+                "ConstantTrue": 1,
+                "FOrdLessThan": 1,
+                "IEqual": 1,
+                "INotEqual": 1,
+                "Load": 2,
+                "Select": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 14,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 130,
+            "module_load_count": 153,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 1,
+              "unknown": {
+                "memory_Private": 1
+              }
+            },
+            "output_store_count": 1,
+            "unresolved_store_pointers": 0
+          }
+        },
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 1
+              },
+              "named_members": 1,
+              "op_counts": {
+                "Constant": 1,
+                "IEqual": 1,
+                "Load": 11
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 13,
+              "unknown": {
+                "memory_Private": 10
+              }
+            },
+            "module_branch_condition_count": 11,
+            "module_load_count": 463,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "CompositeConstruct": 1,
+                "Constant": 1,
+                "FAdd": 1,
+                "FMul": 1,
+                "Load": 4,
+                "VectorShuffle": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 9,
+              "unknown": {
+                "memory_Output": 1,
+                "memory_Private": 3
+              }
+            },
+            "output_store_count": 2,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 1,
+              "original_only": 1,
+              "original_only_classes": {
+                "unresolved_owner": 1
+              }
+            },
+            "output": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 30,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 2
+              },
+              "named_members": 2,
+              "op_counts": {
+                "Bitcast": 4,
+                "Constant": 3,
+                "ConstantTrue": 1,
+                "FOrdLessThan": 1,
+                "IEqual": 1,
+                "INotEqual": 1,
+                "Load": 2,
+                "Select": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 14,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 130,
+            "module_load_count": 153,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 1,
+              "unknown": {
+                "memory_Private": 1
+              }
+            },
+            "output_store_count": 1,
+            "unresolved_store_pointers": 0
+          }
+        },
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 1
+              },
+              "named_members": 1,
+              "op_counts": {
+                "Constant": 1,
+                "IEqual": 1,
+                "Load": 11
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 13,
+              "unknown": {
+                "memory_Private": 10
+              }
+            },
+            "module_branch_condition_count": 11,
+            "module_load_count": 463,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "CompositeConstruct": 1,
+                "Constant": 1,
+                "FAdd": 1,
+                "FMul": 1,
+                "Load": 4,
+                "VectorShuffle": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 9,
+              "unknown": {
+                "memory_Output": 1,
+                "memory_Private": 3
+              }
+            },
+            "output_store_count": 2,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 1,
+              "original_only": 1,
+              "original_only_classes": {
+                "unresolved_owner": 1
+              }
+            },
+            "output": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 30,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {
+                "unresolved_owner": 2
+              },
+              "named_members": 2,
+              "op_counts": {
+                "Bitcast": 4,
+                "Constant": 3,
+                "ConstantTrue": 1,
+                "FOrdLessThan": 1,
+                "IEqual": 1,
+                "INotEqual": 1,
+                "Load": 2,
+                "Select": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 14,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 130,
+            "module_load_count": 153,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 1,
+              "unknown": {
+                "memory_Private": 1
+              }
+            },
+            "output_store_count": 1,
+            "unresolved_store_pointers": 0
+          }
+        }
+      ],
+      "vertex": [
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {},
+              "resource_roots": 0,
+              "ssa_nodes": 0,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 0,
+            "module_load_count": 150,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 1,
+              "member_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "named_members": 4,
+              "op_counts": {
+                "CompositeConstruct": 2,
+                "CompositeExtract": 3,
+                "Constant": 3,
+                "ConstantComposite": 2,
+                "FAdd": 5,
+                "FMul": 5,
+                "FNegate": 1,
+                "Load": 22,
+                "VectorShuffle": 16
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 59,
+              "unknown": {
+                "memory_Output": 3,
+                "memory_Private": 12
+              }
+            },
+            "output_store_count": 10,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            },
+            "output": {
+              "actual_only": 4,
+              "actual_only_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 15,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Constant": 1,
+                "ConstantTrue": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 2,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 72,
+            "module_load_count": 130,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 8
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 8,
+              "unknown": {
+                "memory_Private": 8
+              }
+            },
+            "output_store_count": 8,
+            "unresolved_store_pointers": 0
+          }
+        },
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {},
+              "resource_roots": 0,
+              "ssa_nodes": 0,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 0,
+            "module_load_count": 150,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 1,
+              "member_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "named_members": 4,
+              "op_counts": {
+                "CompositeConstruct": 2,
+                "CompositeExtract": 3,
+                "Constant": 3,
+                "ConstantComposite": 2,
+                "FAdd": 5,
+                "FMul": 5,
+                "FNegate": 1,
+                "Load": 22,
+                "VectorShuffle": 16
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 59,
+              "unknown": {
+                "memory_Output": 3,
+                "memory_Private": 12
+              }
+            },
+            "output_store_count": 10,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            },
+            "output": {
+              "actual_only": 4,
+              "actual_only_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 15,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Constant": 1,
+                "ConstantTrue": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 2,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 72,
+            "module_load_count": 130,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 8
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 8,
+              "unknown": {
+                "memory_Private": 8
+              }
+            },
+            "output_store_count": 8,
+            "unresolved_store_pointers": 0
+          }
+        },
+        {
+          "actual": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {},
+              "resource_roots": 0,
+              "ssa_nodes": 0,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 0,
+            "module_load_count": 150,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 1,
+              "member_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "named_members": 4,
+              "op_counts": {
+                "CompositeConstruct": 2,
+                "CompositeExtract": 3,
+                "Constant": 3,
+                "ConstantComposite": 2,
+                "FAdd": 5,
+                "FMul": 5,
+                "FNegate": 1,
+                "Load": 22,
+                "VectorShuffle": 16
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 59,
+              "unknown": {
+                "memory_Output": 3,
+                "memory_Private": 12
+              }
+            },
+            "output_store_count": 10,
+            "unresolved_store_pointers": 0
+          },
+          "comparison": {
+            "branch": {
+              "actual_only": 0,
+              "actual_only_classes": {},
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            },
+            "output": {
+              "actual_only": 4,
+              "actual_only_classes": {
+                "known_engine_symbol": 1,
+                "unresolved_owner": 3
+              },
+              "common": 0,
+              "original_only": 0,
+              "original_only_classes": {}
+            }
+          },
+          "mapped_members": 15,
+          "original": {
+            "branch": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Constant": 1,
+                "ConstantTrue": 1
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 2,
+              "unknown": {}
+            },
+            "module_branch_condition_count": 72,
+            "module_load_count": 130,
+            "output": {
+              "image_sites": 0,
+              "input_roots": 0,
+              "member_classes": {},
+              "named_members": 0,
+              "op_counts": {
+                "Load": 8
+              },
+              "resource_roots": 0,
+              "ssa_nodes": 8,
+              "unknown": {
+                "memory_Private": 8
+              }
+            },
+            "output_store_count": 8,
+            "unresolved_store_pointers": 0
+          }
+        }
+      ]
+    },
+    "status": "OBSERVED_SKYBOX_OUTPUT_SLICE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15990426987,
+    "name": "wm01-skybox-output-slice-47656229052-1",
+    "size_in_bytes": 3238,
+    "digest": "sha256:34a2d0ac82ada31ace38dd4e317e3134262b6120bf4985406bfd16ced574503e",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
