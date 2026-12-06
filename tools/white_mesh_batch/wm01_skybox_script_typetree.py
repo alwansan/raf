@@ -34,7 +34,7 @@ def graft(base,generated,fields):
     # Verify PPtr child schemas as well as field names.
     by={x.m_Name:x for x in g[len(b):]}
     need(all(by[k].m_Type.startswith("PPtr<") and [n.m_Name for n in by[k].m_Children]==["m_FileID","m_PathID"] for k in fields))
-    return TypeTreeNode(base.m_Level,base.m_Type,base.m_Name,base.m_ByteSize,base.m_Version,b+g[len(b):],m_MetaFlag=base.m_MetaFlag)
+    return TypeTreeNode(base.m_Level,base.m_Type,base.m_Name,base.m_ByteSize,base.m_Version,b+g[len(b):],m_MetaFlag=base.m_MetaFlag if base.m_MetaFlag is not None else 0)
 
 def decode(obj,head,identity,fields,paths,generators):
     from UnityPy.helpers.TypeTreeGenerator import TypeTreeGenerator
@@ -158,11 +158,25 @@ class Controls(unittest.TestCase):
     def test_graft_preserves_header_and_rejects_wrong_schema(self):
         from UnityPy.helpers.TypeTreeNode import TypeTreeNode as N
         def leaf(k,t="int",flag=0):return N(1,t,k,0,0,m_MetaFlag=flag)
-        def root(children):return N(0,"MonoBehaviour","Base",0,0,children)
+        def root(children):return N(0,"MonoBehaviour","Base",0,0,children,m_MetaFlag=0)
         base=root([leaf(k,flag=1 if k=="m_Enabled" else 0) for k in BASE])
         generated=root([leaf(k,flag=2) for k in BASE]+[N(1,"PPtr<Texture2D>","tex",0,0,[N(2,"int","m_FileID",4,0),N(2,"SInt64","m_PathID",8,0)])])
         q=graft(base,generated,{"tex":"UnityEngine.Texture2D"})
         self.assertEqual(len(base.m_Children),4);self.assertEqual(q.m_Children[1].m_MetaFlag,1)
         self.assertEqual(q.m_Children[4].m_Name,"tex")
         with self.assertRaises(ValueError):graft(base,generated,{"unknown":"UnityEngine.Texture2D"})
+    def test_grafted_binary_roundtrip(self):
+        import struct
+        from UnityPy.helpers.TypeTreeNode import TypeTreeNode as N
+        from UnityPy.helpers import TypeTreeHelper as T
+        from UnityPy.streams import EndianBinaryWriter,EndianBinaryReader
+        def leaf(level,typ,name,size,flag=0):return N(level,typ,name,size,1,m_MetaFlag=flag)
+        def ptr(name,typ):return N(1,"PPtr<"+typ+">",name,12,1,[leaf(2,"int","m_FileID",4),leaf(2,"SInt64","m_PathID",8)],m_MetaFlag=0)
+        def root(ch):return N(0,"MonoBehaviour","Base",-1,1,ch,m_MetaFlag=0)
+        b=[ptr("m_GameObject","GameObject"),leaf(1,"UInt8","m_Enabled",1,0x4000),ptr("m_Script","MonoScript"),leaf(1,"string","m_Name",-1)]
+        base=root(b);generated=root(b+[ptr("tex","Texture2D")]);node=graft(base,generated,{"tex":"UnityEngine.Texture2D"})
+        raw=struct.pack("<iqB3xiqi4siq",0,17,1,2,43,4,b"Test",3,73)
+        decoded=T.read_typetree(node,EndianBinaryReader(raw,endian="<"),as_dict=True,byte_size=len(raw),check_read=True)
+        self.assertEqual(decoded["m_Script"],{"m_FileID":2,"m_PathID":43});self.assertEqual(decoded["tex"],{"m_FileID":3,"m_PathID":73});self.assertEqual(decoded["m_Name"],"Test")
+        w=EndianBinaryWriter(endian="<");T.write_typetree(decoded,node,w);self.assertEqual(w.bytes,raw)
 if __name__=="__main__":raise SystemExit(main())
