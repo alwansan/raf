@@ -1,0 +1,59 @@
+{
+  "run_id": 47602643978,
+  "run_attempt": 1,
+  "job_id": 145934127805,
+  "head_sha": "7eebd315f5dddc363e22aff6ad6a01c047c10b2f",
+  "conclusion": "success",
+  "authored_controls": 5,
+  "observation": {
+    "XAPK": false,
+    "descriptor": {
+      "complete_image_size_relation": "one_face_payload",
+      "face_order_verified": false,
+      "format": 24,
+      "height": 128,
+      "image_count": 6,
+      "mips": 8,
+      "orientation_verified": false,
+      "payload_bytes": 131232,
+      "raw_color_space": 0,
+      "runtime_sample_verified": false,
+      "shader_hdr_decode_verified": false,
+      "six_face_chain_extent_state": "unsupported_format",
+      "storage": "stream",
+      "texture_dimension_raw": 2,
+      "width": 128
+    },
+    "game_runtime": false,
+    "historical_context_exact": true,
+    "original_lighting_reproduced": false,
+    "original_payload_exported": false,
+    "payload": {
+      "authenticated_payload_bytes": 131232,
+      "decoded_face_mips_verified": false,
+      "face_mip_layout_verified": false,
+      "payload_all_zero": false,
+      "raw_payload_authenticated": true
+    },
+    "payload_status": "authenticated_stream_extent",
+    "phase": "complete",
+    "provider_authenticated_and_rehashed": true,
+    "source_extent_inside_manifest": true,
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_CUBEMAP_PAYLOAD_CONTRACT",
+    "unique_render_settings_cubemap_edge": true,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15967906086,
+    "name": "wm01-original-cubemap-payload-47602643978-1",
+    "size_in_bytes": 647,
+    "digest": "sha256:5153c300ae45e61911aa471f0b411d91de1a5939464cab889519d8f13d09a827",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
