@@ -1,0 +1,372 @@
+{
+  "run_id": 47669368762,
+  "run_attempt": 1,
+  "job_id": 146144643872,
+  "head_sha": "150af3dabe1b5516139dc2bbe6e6bed67ccfa09f",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_numeric_values_verified": false,
+    "actual_runtime_dispatch_verified": false,
+    "game_runtime": false,
+    "measurement_complete": true,
+    "method_provenance": {
+      "body_census_not_output_dependency_proof": true,
+      "distinct_exact_provider_declarations": 3,
+      "exact_setter_sites": 10,
+      "method_result_names": 8,
+      "providers": [
+        {
+          "body_call_api_counts": {
+            "vector_matrix": 1
+          },
+          "body_call_declared_managed_bodies": 1,
+          "body_call_exact_definitions": 1,
+          "body_call_internal_declarations": 0,
+          "body_call_kind_counts": {
+            "constructor": 1
+          },
+          "body_call_sites": 1,
+          "body_field_address_sites": 0,
+          "body_field_read_sites": 3,
+          "conditional_branches": 0,
+          "declared_final": false,
+          "declared_static": true,
+          "declared_virtual": false,
+          "distinct_body_read_fields": 3,
+          "distinct_declared_call_targets": 1,
+          "ordinals": [
+            0,
+            1,
+            13,
+            18,
+            31,
+            33
+          ],
+          "provider_group": 0,
+          "return_roots": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "local": 1
+            },
+            "trace_counts": {
+              "local_unexpanded": 1,
+              "roots": 1
+            }
+          },
+          "unique_declared_body": true,
+          "unresolved_call_sites": 0
+        },
+        {
+          "body_call_api_counts": {
+            "color": 1
+          },
+          "body_call_declared_managed_bodies": 1,
+          "body_call_exact_definitions": 1,
+          "body_call_internal_declarations": 0,
+          "body_call_kind_counts": {
+            "constructor": 1
+          },
+          "body_call_sites": 1,
+          "body_field_address_sites": 0,
+          "body_field_read_sites": 4,
+          "conditional_branches": 0,
+          "declared_final": false,
+          "declared_static": true,
+          "declared_virtual": false,
+          "distinct_body_read_fields": 4,
+          "distinct_declared_call_targets": 1,
+          "ordinals": [
+            4
+          ],
+          "provider_group": 4,
+          "return_roots": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "local": 1
+            },
+            "trace_counts": {
+              "local_unexpanded": 1,
+              "roots": 1
+            }
+          },
+          "unique_declared_body": true,
+          "unresolved_call_sites": 0
+        },
+        {
+          "body_call_api_counts": {
+            "math": 1
+          },
+          "body_call_declared_managed_bodies": 1,
+          "body_call_exact_definitions": 1,
+          "body_call_internal_declarations": 0,
+          "body_call_kind_counts": {
+            "direct": 1
+          },
+          "body_call_sites": 1,
+          "body_field_address_sites": 0,
+          "body_field_read_sites": 0,
+          "conditional_branches": 0,
+          "declared_final": false,
+          "declared_static": true,
+          "declared_virtual": false,
+          "distinct_body_read_fields": 0,
+          "distinct_declared_call_targets": 1,
+          "ordinals": [
+            5
+          ],
+          "provider_group": 5,
+          "return_roots": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "local": 1
+            },
+            "trace_counts": {
+              "local_unexpanded": 1,
+              "roots": 1
+            }
+          },
+          "unique_declared_body": true,
+          "unresolved_call_sites": 0
+        }
+      ],
+      "rows": [
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 2,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "call": 2
+            },
+            "trace_counts": {
+              "api_other_unity": 1,
+              "api_vector_matrix": 3,
+              "bounded_stack_graph_complete": 2,
+              "call": 3,
+              "constructor": 1,
+              "instance_field": 2,
+              "numeric_literal": 3,
+              "roots": 2,
+              "this": 3
+            }
+          },
+          "explicit_argument_sites": 2,
+          "ordinal": 0,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 2,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 2,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "call": 2
+            },
+            "trace_counts": {
+              "api_other_unity": 1,
+              "api_vector_matrix": 3,
+              "bounded_stack_graph_complete": 2,
+              "call": 3,
+              "constructor": 1,
+              "instance_field": 2,
+              "numeric_literal": 3,
+              "roots": 2,
+              "this": 3
+            }
+          },
+          "explicit_argument_sites": 2,
+          "ordinal": 1,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 2,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 1,
+            "expressions": 2,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "instance_field": 1,
+              "other": 1
+            },
+            "trace_counts": {
+              "arithmetic": 2,
+              "bounded_stack_graph_complete": 2,
+              "instance_field": 3,
+              "numeric_literal": 1,
+              "roots": 2,
+              "this": 3
+            }
+          },
+          "explicit_argument_sites": 2,
+          "ordinal": 4,
+          "provider_group": 4,
+          "receiver_argument_sites": 0,
+          "return_type": "color",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 1,
+            "expressions": 3,
+            "finite_f32_literal_roots": 2,
+            "roots": {
+              "instance_field": 1,
+              "numeric_literal": 2
+            },
+            "trace_counts": {
+              "bounded_stack_graph_complete": 3,
+              "instance_field": 1,
+              "numeric_literal": 2,
+              "roots": 3,
+              "this": 1
+            }
+          },
+          "explicit_argument_sites": 3,
+          "ordinal": 5,
+          "provider_group": 5,
+          "receiver_argument_sites": 0,
+          "return_type": "float",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "constructor": 1
+            },
+            "trace_counts": {
+              "api_vector_matrix": 1,
+              "bounded_stack_graph_complete": 1,
+              "constructor": 1,
+              "numeric_literal": 3,
+              "roots": 1
+            }
+          },
+          "explicit_argument_sites": 1,
+          "ordinal": 13,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "call": 1
+            },
+            "trace_counts": {
+              "api_other_unity": 2,
+              "api_scene_engine_state": 2,
+              "api_vector_matrix": 1,
+              "bounded_stack_graph_complete": 1,
+              "call": 5,
+              "instance_field": 1,
+              "roots": 1,
+              "this": 2,
+              "virtual_dispatch_unproved": 3
+            }
+          },
+          "explicit_argument_sites": 1,
+          "ordinal": 18,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 1,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "instance_field": 1
+            },
+            "trace_counts": {
+              "bounded_stack_graph_complete": 1,
+              "instance_field": 2,
+              "roots": 1,
+              "this": 1
+            }
+          },
+          "explicit_argument_sites": 1,
+          "ordinal": 31,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        },
+        {
+          "argument_provenance": {
+            "distinct_direct_field_roots": 0,
+            "expressions": 1,
+            "finite_f32_literal_roots": 0,
+            "roots": {
+              "call": 1
+            },
+            "trace_counts": {
+              "api_other_unity": 2,
+              "api_scene_engine_state": 2,
+              "api_vector_matrix": 1,
+              "bounded_stack_graph_complete": 1,
+              "call": 5,
+              "instance_field": 1,
+              "roots": 1,
+              "this": 2,
+              "virtual_dispatch_unproved": 3
+            }
+          },
+          "explicit_argument_sites": 1,
+          "ordinal": 33,
+          "provider_group": 0,
+          "receiver_argument_sites": 0,
+          "return_type": "vec4",
+          "setter_sites": 1,
+          "virtual_call_sites": 0
+        }
+      ]
+    },
+    "original_managed_execution_verified": false,
+    "original_payload_exported": false,
+    "original_runtime_reachability_verified": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_FRAGMENT_METHOD_PROVIDERS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15995993017,
+    "name": "wm01-skybox-fragment-method-providers-47669368762-1",
+    "size_in_bytes": 3375,
+    "digest": "sha256:98e3478b3b7bcb819279d2186e8ffce56bc90b74d18a71a7606a34639f2fe829",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
