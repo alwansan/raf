@@ -1,0 +1,92 @@
+{
+  "run_id": 47679506168,
+  "run_attempt": 1,
+  "job_id": 146177019180,
+  "head_sha": "73f0a9aca5b45be178eb9827c836fe757dfa3667",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "full_script_layout_verified": false,
+    "game_runtime": false,
+    "instances": [
+      {
+        "body_bytes": 6552,
+        "rows": [
+          {
+            "non_null_pointers": 1,
+            "path": "C_gradient_array",
+            "path_depth": 1,
+            "state": "exact_prefix_pointer_boundary"
+          },
+          {
+            "non_null_pointers": 1,
+            "path": "B_curve_array",
+            "path_depth": 1,
+            "state": "exact_prefix_pointer_boundary"
+          },
+          {
+            "path": "A_list_curve",
+            "path_depth": 1,
+            "state": "empty_exact_list"
+          }
+        ],
+        "verified_prefix_bytes": 4744,
+        "verified_prefix_children": 35
+      },
+      {
+        "body_bytes": 6604,
+        "rows": [
+          {
+            "non_null_pointers": 1,
+            "path": "C_gradient_array",
+            "path_depth": 1,
+            "state": "exact_prefix_pointer_boundary"
+          },
+          {
+            "non_null_pointers": 1,
+            "path": "B_curve_array",
+            "path_depth": 1,
+            "state": "exact_prefix_pointer_boundary"
+          },
+          {
+            "path": "A_list_curve",
+            "path_depth": 1,
+            "state": "empty_exact_list"
+          }
+        ],
+        "verified_prefix_bytes": 4972,
+        "verified_prefix_children": 36
+      }
+    ],
+    "measurement_complete": true,
+    "original_curve_keys_semantically_verified": false,
+    "original_il_returns_reproduced": 8,
+    "original_managed_execution_verified": false,
+    "original_managed_files_rehashed": true,
+    "original_payload_exported": false,
+    "original_runtime_numeric_value_verified": false,
+    "original_scene_repair_verified": false,
+    "original_scene_selected": false,
+    "original_source_owners_rehashed": true,
+    "path_state_counts": {
+      "empty_exact_list": 2,
+      "exact_prefix_pointer_boundary": 4
+    },
+    "phase": "complete",
+    "physical_phone": false,
+    "status": "OBSERVED_COLOR_SERIALIZED_PATHS",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15999663774,
+    "name": "wm01-skybox-color-serialized-paths-47679506168-1",
+    "size_in_bytes": 2814,
+    "digest": "sha256:958d533b6ebf0f21596da9753b7689b8648e9b34defd25dcb85c80aaa0199c99",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
