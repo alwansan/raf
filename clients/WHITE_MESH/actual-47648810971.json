@@ -1,0 +1,356 @@
+{
+  "run_id": 47648810971,
+  "run_attempt": 1,
+  "job_id": 146079885558,
+  "head_sha": "2cf3bc7275f0608bf3d3ea3bdf267f8f60b90443",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "authored_group_rows": [
+      {
+        "all_exact": false,
+        "counts": {
+          "binding_unique": 2,
+          "group_no_full_candidate": 1,
+          "groups": 2,
+          "individual_rows_with_shape_offset_candidate": 6,
+          "rows": 7,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 4
+        },
+        "encoding_counts": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "expected": 7,
+        "unique_stage_load_matches": 4
+      },
+      {
+        "all_exact": false,
+        "counts": {
+          "binding_unique": 2,
+          "group_no_full_candidate": 1,
+          "groups": 2,
+          "individual_rows_with_shape_offset_candidate": 6,
+          "rows": 7,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 4
+        },
+        "encoding_counts": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "expected": 7,
+        "unique_stage_load_matches": 4
+      },
+      {
+        "all_exact": false,
+        "counts": {
+          "binding_unique": 2,
+          "group_no_full_candidate": 1,
+          "groups": 2,
+          "individual_rows_with_shape_offset_candidate": 6,
+          "rows": 7,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 4
+        },
+        "encoding_counts": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "expected": 7,
+        "unique_stage_load_matches": 4
+      }
+    ],
+    "authored_structural_calibration_exact": false,
+    "exact_source_buffer_layout_verified": false,
+    "game_runtime": false,
+    "independently_calibrated_encoding_candidates": [],
+    "measurement_complete": true,
+    "original_numeric_values_verified": false,
+    "original_payload_exported": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_group_rows": [
+      {
+        "encoding_census": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "group_census": {
+          "binding_unique": 7,
+          "group_no_full_candidate": 3,
+          "groups": 7,
+          "individual_rows_with_shape_offset_candidate": 5,
+          "rows": 45,
+          "unanchored_or_mixed": 2,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 1,
+          "unsupported_or_nested_group": 1
+        },
+        "stage_candidates": {
+          "fragment": {
+            "authored_layout_calibration_unproved": 29,
+            "original_named_rows": 30,
+            "unsupported_source_shape": 1
+          },
+          "vertex": {
+            "authored_layout_calibration_unproved": 15,
+            "original_named_rows": 15
+          }
+        }
+      },
+      {
+        "encoding_census": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "group_census": {
+          "binding_unique": 7,
+          "group_no_full_candidate": 3,
+          "groups": 7,
+          "individual_rows_with_shape_offset_candidate": 5,
+          "rows": 45,
+          "unanchored_or_mixed": 2,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 1,
+          "unsupported_or_nested_group": 1
+        },
+        "stage_candidates": {
+          "fragment": {
+            "authored_layout_calibration_unproved": 29,
+            "original_named_rows": 30,
+            "unsupported_source_shape": 1
+          },
+          "vertex": {
+            "authored_layout_calibration_unproved": 15,
+            "original_named_rows": 15
+          }
+        }
+      },
+      {
+        "encoding_census": {
+          "binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding16_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding24_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "binding8_set": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set16_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set24_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "set8_binding": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          },
+          "tag08_set0_low8": {
+            "exact_groups": 0,
+            "observed_groups": 1
+          }
+        },
+        "group_census": {
+          "binding_unique": 7,
+          "group_no_full_candidate": 3,
+          "groups": 7,
+          "individual_rows_with_shape_offset_candidate": 5,
+          "rows": 45,
+          "unanchored_or_mixed": 2,
+          "unique_structural_groups": 1,
+          "unique_structural_rows": 1,
+          "unsupported_or_nested_group": 1
+        },
+        "stage_candidates": {
+          "fragment": {
+            "authored_layout_calibration_unproved": 29,
+            "original_named_rows": 30,
+            "unsupported_source_shape": 1
+          },
+          "vertex": {
+            "authored_layout_calibration_unproved": 15,
+            "original_named_rows": 15
+          }
+        }
+      }
+    ],
+    "status": "OBSERVED_SKYBOX_UNIFORM_BLOCK_LAYOUT",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15987358142,
+    "name": "wm01-skybox-uniform-block-layout-47648810971-1",
+    "size_in_bytes": 2968,
+    "digest": "sha256:a1a556315a3681615f936cbbf9f233e2052d3b545375d7e0bbdd6a46cfdbdfb1",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
