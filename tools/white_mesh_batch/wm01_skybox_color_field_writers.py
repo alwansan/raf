@@ -140,17 +140,27 @@ def summarize(formula_row,field_map,writer_rows,dependency_fields,expected):
 
 def verify(a,o):
     expected=history();box={};old_acquire=numeric.managed.acquire;old_inspect=prior.inspect_formula
+    old_parse=prior.prior.parse
     def acquire(manifest,root):
         p,q=old_acquire(manifest,root);box["dir"]=root.parent;return p,q
+    def capture(raw):
+        # The inherited parser runs before the source TemporaryDirectory is removed.
+        o["phase"]="capture_private_writer_sidecars"
+        parsed=old_parse(raw);d=box["dir"]
+        box["writer_rows"]=parse_rows((d/"events.tsv.color-writers.tsv").read_text())
+        box["dependency_fields"]=fields.parse((d/"events.tsv.color-writer-fields.tsv").read_text())[1]
+        o["phase"]="private_writer_sidecars_captured"
+        return parsed
     def inspect(row,field_map):
+        o["phase"]="summarize_captured_writer_sidecars"
         f=old_inspect(row,field_map);need(f==expected)
-        d=box["dir"]
-        box["writers"]=summarize(row,field_map,parse_rows((d/"events.tsv.color-writers.tsv").read_text()),
-            fields.parse((d/"events.tsv.color-writer-fields.tsv").read_text())[1],expected)
+        need("writer_rows" in box and "dependency_fields" in box)
+        box["writers"]=summarize(row,field_map,box["writer_rows"],box["dependency_fields"],expected)
         return f
-    numeric.managed.acquire=acquire;prior.inspect_formula=inspect
+    numeric.managed.acquire=acquire;prior.prior.parse=capture;prior.inspect_formula=inspect
     try:q={};prior.verify(a,q)
-    finally:numeric.managed.acquire=old_acquire;prior.inspect_formula=old_inspect
+    finally:
+        numeric.managed.acquire=old_acquire;prior.prior.parse=old_parse;prior.inspect_formula=old_inspect
     need(q["status"]=="OBSERVED_COLOR_PROVIDER_FORMULA" and q["formula"]==expected and "writers" in box)
     o.update(status="OBSERVED_COLOR_FIELD_WRITERS",phase="complete",measurement_complete=True,
         ordinal=4,writer_provenance=box["writers"],original_runtime_numeric_value_verified=False,
@@ -182,6 +192,41 @@ class Controls(unittest.TestCase):
     def test_fail_closed(self):
         for s in ("(f32 7f800000)","(f64 7ff0000000000000)","(unknown)","(add (i32 1))"):
             with self.assertRaises(Exception):parse_expr(s)
+    def test_private_sidecar_lifetime(self):
+        from unittest.mock import patch
+        expected={"exact":True};writers={"checked":True};observed=[]
+        def inherited_verify(a,q):
+            with tempfile.TemporaryDirectory() as tmp:
+                d=Path(tmp);root=d/"managed";root.mkdir()
+                numeric.managed.acquire(None,root)
+                (d/"events.tsv.color-writers.tsv").write_text("authored writers")
+                (d/"events.tsv.color-writer-fields.tsv").write_text("authored fields")
+                self.assertEqual(prior.prior.parse("authored method"),"method parsed")
+            self.assertFalse(d.exists())
+            self.assertEqual(prior.inspect_formula("formula",{}),expected)
+            q.update(status="OBSERVED_COLOR_PROVIDER_FORMULA",formula=expected)
+        def summarize_fixture(row,field_map,rows,dependencies,reference):
+            self.assertEqual((row,rows,dependencies,reference),
+                             ("formula",{"captured":1},{"dependency":2},expected))
+            observed.append(True);return writers
+        with (patch(__name__+".history",return_value=expected),
+              patch.object(numeric.managed,"acquire",return_value=(None,None)) as acq,
+              patch.object(prior.prior,"parse",return_value="method parsed") as parse,
+              patch.object(prior,"inspect_formula",return_value=expected) as inspect,
+              patch.object(prior,"verify",side_effect=inherited_verify),
+              patch(__name__+".parse_rows",return_value={"captured":1}) as rows,
+              patch.object(fields,"parse",return_value=(None,{"dependency":2})) as deps_parse,
+              patch(__name__+".summarize",side_effect=summarize_fixture)):
+            out={};verify(None,out)
+            rows.assert_called_once_with("authored writers")
+            deps_parse.assert_called_once_with("authored fields")
+            self.assertIs(numeric.managed.acquire,acq)
+            self.assertIs(prior.prior.parse,parse)
+            self.assertIs(prior.inspect_formula,inspect)
+        self.assertEqual(observed,[True])
+        self.assertEqual(out["status"],"OBSERVED_COLOR_FIELD_WRITERS")
+        self.assertEqual(out["writer_provenance"],writers)
+
     def test_custom_method_names_not_exported(self):
         self.assertEqual(public_api("private|System.Single Private.Secret::Hidden()"),"other")
 

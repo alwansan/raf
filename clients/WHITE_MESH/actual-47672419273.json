@@ -1,0 +1,30 @@
+{
+  "run_id": 47672419273,
+  "run_attempt": 1,
+  "job_id": 146154372271,
+  "head_sha": "6f739c8e0fe6cefb308c631c4be27d4470016b67",
+  "conclusion": "failure",
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "FileNotFoundError",
+    "game_runtime": false,
+    "original_payload_exported": false,
+    "phase": "history",
+    "physical_phone": false,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15997044152,
+    "name": "wm01-skybox-color-field-writers-47672419273-1",
+    "size_in_bytes": 2504,
+    "digest": "sha256:8ca64398dd00cf353db31163565f93d9844df43755a637a957684c686b1a5176",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe aggregate log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
