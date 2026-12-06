@@ -1,0 +1,3542 @@
+{
+  "run_id": 47650538856,
+  "run_attempt": 1,
+  "job_id": 146085330914,
+  "head_sha": "c10dc8b15fa1d5621c8c5629d45b418d3edf27d6",
+  "conclusion": "success",
+  "observation": {
+    "XAPK": false,
+    "actual_uniform_delivery_verified": false,
+    "game_runtime": false,
+    "heldout_binding_calibration": {
+      "combined": {
+        "complete": true,
+        "distinct_coordinates": 2,
+        "heldout_formats": [],
+        "heldout_observations": 18,
+        "heldout_tags": [],
+        "training_formats": [],
+        "training_observations": 6,
+        "training_tags": []
+      },
+      "fragment": {
+        "complete": true,
+        "distinct_coordinates": 1,
+        "heldout_formats": [],
+        "heldout_observations": 9,
+        "heldout_tags": [],
+        "training_formats": [],
+        "training_observations": 3,
+        "training_tags": []
+      },
+      "vertex": {
+        "complete": true,
+        "distinct_coordinates": 1,
+        "heldout_formats": [],
+        "heldout_observations": 9,
+        "heldout_tags": [],
+        "training_formats": [],
+        "training_observations": 3,
+        "training_tags": []
+      }
+    },
+    "lanes": [
+      {
+        "label": "raw_default",
+        "tables": [
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "binding_control",
+        "tables": [
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "shared_control",
+        "tables": [
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 96,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 96,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 0,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 96,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 80,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "samplerless_control",
+        "tables": [
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          },
+          {
+            "compiled_direct_members": {
+              "fragment": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ],
+              "vertex": [
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                {
+                  "array": [
+                    4
+                  ],
+                  "array_stride": 16,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                }
+              ]
+            },
+            "counts": {
+              "authored_offset_equals_compiled": 3,
+              "expected": 7,
+              "independent_scalar_vector_groups": 2,
+              "metadata_offset_equals_compiled": 6,
+              "offset_corroborated_groups": 2,
+              "unique_type_candidate": 6,
+              "unsupported_matrix": 1
+            },
+            "independent_group_candidates": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "metadata_offsets_exact": true,
+                "scalar_vector_rows": 3,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "offset_corroborated_observations": [
+              {
+                "binding": 1,
+                "index": 67174401,
+                "set": 1,
+                "stage": "vertex"
+              },
+              {
+                "binding": 0,
+                "index": 134283264,
+                "set": 1,
+                "stage": "fragment"
+              }
+            ],
+            "rows": [
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalVScalar",
+                "stage": "vertex",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 8,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec2"
+                },
+                "metadata_offset": 8,
+                "metadata_shape": [
+                  0,
+                  1,
+                  2,
+                  false,
+                  0
+                ],
+                "name": "WmCalVPair",
+                "stage": "vertex",
+                "type": "vec2",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 32,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 1,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalVFour",
+                "stage": "vertex",
+                "type": "vec4",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 64,
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  4,
+                  4,
+                  true,
+                  0
+                ],
+                "name": "WmCalVMatrix",
+                "stage": "vertex",
+                "type": "mat4",
+                "type_candidates": 0
+              },
+              {
+                "authored_offset": 0,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 0,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "float"
+                },
+                "metadata_offset": 0,
+                "metadata_shape": [
+                  0,
+                  1,
+                  1,
+                  false,
+                  0
+                ],
+                "name": "WmCalFScalar",
+                "stage": "fragment",
+                "type": "float",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 16,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 16,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec3"
+                },
+                "metadata_offset": 16,
+                "metadata_shape": [
+                  0,
+                  1,
+                  3,
+                  false,
+                  0
+                ],
+                "name": "WmCalFTriple",
+                "stage": "fragment",
+                "type": "vec3",
+                "type_candidates": 1
+              },
+              {
+                "authored_offset": 48,
+                "compiled_member": {
+                  "array": [],
+                  "array_stride": null,
+                  "binding": 0,
+                  "matrix_stride": null,
+                  "offset": 32,
+                  "row_major": false,
+                  "set": 1,
+                  "type": "vec4"
+                },
+                "metadata_offset": 32,
+                "metadata_shape": [
+                  0,
+                  1,
+                  4,
+                  false,
+                  0
+                ],
+                "name": "WmCalFFour",
+                "stage": "fragment",
+                "type": "vec4",
+                "type_candidates": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measurement_complete": true,
+    "old_aggregate_reproduced": true,
+    "original_source_accessed": false,
+    "phase": "complete",
+    "physical_phone": false,
+    "source_binding_calibrated": false,
+    "status": "OBSERVED_AUTHORED_CBUFFER_TYPE_ORACLE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15988630827,
+    "name": "wm01-authored-cbuffer-type-oracle-47650538856-1",
+    "size_in_bytes": 1821,
+    "digest": "sha256:58d63976399baacc8b84c245035ee0a2016b8cb76faf48e02d60da5f4a79030a",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions safe authored log JSON, completed job steps, upload/API metadata; ZIP unopened"
+}
