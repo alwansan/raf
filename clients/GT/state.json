@@ -1,6 +1,6 @@
 {
   "latest_g6_original_managed_light_return_producer_checkpoint": {
-    "status": "PREPARED_BOUNDED_ORIGINAL_UNIQUE_RETURN_STORE_PRODUCER_CENSUS",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_UNIQUE_RETURN_STORE_PRODUCER_CENSUS_PASS",
     "base": "81aeca792b400c364e4fb379777a841cf36296b1",
     "head": "f87a666c7fae277e68bf885af1b52f0dba2d31f2",
     "prior_run": 47631679420,
@@ -10,15 +10,15 @@
     "workflow": ".github/workflows/raft-gt-original-managed-light-provider-return-producer.yml",
     "workflow_blob": "92c8cc8baabbdebe0d8e6d3c03a0257987b2939a",
     "run": 47632621679,
-    "status_at_observation": "in_progress",
+    "status_at_observation": "completed",
     "runner_guard_run": 47632621608,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "expected_prior_controls": 240,
     "planned_new_controls": 10,
     "expected_providers": 151,
     "expected_unique_bodies": 2,
     "scope": "Replay exact unique non-address-exposed return-local stores, isolate admitted producer opcode family and immediate input categories, authenticate metadata operand token and local callee body where supported. Preserve unknown and no inference about actual SH values, runtime reachability or strict matching.",
-    "actual_observed": false,
+    "actual_observed": true,
     "method_signature_resolution_verified": false,
     "runtime_reachability_verified": false,
     "actual_sh_values_verified": false,
@@ -26,8 +26,186 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-prepared.json",
-    "next": "Require 250 authored controls, 151 provider hashes before/after, exact prior aggregate replay, independent producer partition and cleanup. Check G4 47630846536 separately."
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-actual-47632621679.json",
+    "next": "One unique return producer is arithmetic/bitwise (two inputs, argument plus other fixed one-value). The other is newobj with four other fixed one-value inputs, exact local MethodDef operand. Next authenticate constructor metadata/body and classify each immediate producer opcode family, without executing or deriving values.",
+    "job": 146028408794,
+    "conclusion": "success",
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16,
+      16,
+      21,
+      20,
+      16,
+      16,
+      16,
+      16,
+      14,
+      13,
+      7,
+      12,
+      11,
+      10
+    ],
+    "authenticated_providers_before_after": [
+      151,
+      151
+    ],
+    "exact_prior_aggregate_replayed": true,
+    "cleanup_pass": true,
+    "artifact": 15979919763,
+    "prepared_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-return-producer-prepared.json",
+    "observed": {
+      "groups": [
+        {
+          "admission": [
+            0,
+            0,
+            1
+          ],
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_categories": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "input_slots": 2,
+          "opcode_family": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "operand_partition": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "producer_kind": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "admission": [
+            0,
+            0,
+            1
+          ],
+          "call_body_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "call_body_outcomes": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_categories": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "input_slots": 4,
+          "opcode_family": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "operand_partition": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "producer_kind": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g6_original_managed_light_return_local_checkpoint": {
     "status": "ACTUAL_BOUNDED_ORIGINAL_UNRESOLVED_RETURN_LOCAL_CENSUS_PASS",
@@ -412,7 +590,7 @@
     "evidence_source": "Actual aggregate in independent validator log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_hierarchy_frontier_gap_actual_checkpoint": {
-    "status": "PREPARED_CORRECTED_BOUNDED_NONCHILD_AUDIT_WITH_SAFE_DIAGNOSTICS",
+    "status": "ACTUAL_BOUNDED_ORIGINAL_NONCHILD_AND_PARENT_GAP_PASS",
     "base": "5d09f5d9d93356a4e59b5cc105093389e09a402d",
     "head": "6c052fd7db75d1bda4a3f411407171ef4792d211",
     "prior_run": 47620687331,
@@ -424,9 +602,9 @@
     "workflow": ".github/workflows/raft-gt-original-scene-hierarchy-frontier-gap-actual.yml",
     "workflow_blob": "fa40fad8933062026a1ae72a5b6cfee088838132",
     "run": 47630846536,
-    "status_at_observation": "queued",
+    "status_at_observation": "completed",
     "runner_guard_run": 47630846644,
-    "runner_guard_conclusion": null,
+    "runner_guard_conclusion": "success",
     "planned_new_controls": 21,
     "planned_gap_controls": 41,
     "max_batch_pairs": 24,
@@ -437,7 +615,7 @@
     ],
     "planned_gap_pairs": 1,
     "retain_unadmitted": 8,
-    "actual_observed": false,
+    "actual_observed": true,
     "original_scene_loaded": false,
     "projection_authorized": false,
     "whole_frontier_verified": false,
@@ -446,19 +624,80 @@
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-retry-prepared.json",
-    "next": "Observe 41 authored controls before source acquisition, then exact replay of 72 prior pairs and new bounded audit. Verify unavailable endpoint counts and no new reciprocal claim unless classified; if inconclusive record exact safe code and substage. No projection, game build or XAPK.",
-    "job": null,
-    "conclusion": null,
-    "authored_controls_passed": null,
-    "prior_sample_replay_pass": null,
-    "cleanup_pass": null,
+    "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-47630846536.json",
+    "next": "Preserve one unavailable nonchild endpoint and eight unadmitted links. Expand reciprocal child coverage via source-free one-pass bounded streaming audit: visit every selected endpoint once; retain only per-pair structural outcomes, exact header replay and bounded document parsing. Do not raise byte limit, infer runtime safety or project scenes.",
+    "job": 146022792982,
+    "conclusion": "success",
+    "authored_controls_passed": 41,
+    "prior_sample_replay_pass": true,
+    "cleanup_pass": true,
     "failure_stage": null,
     "failure_marker": null,
     "reason": "Previous audit failure stage was too coarse to prove a specific cause. Retry preserves exact authoritative replay, introduces allowlisted diagnostic codes and explicit unavailable-body outcomes for new non-child endpoint documents without raising byte limits; seven added source-free controls.",
-    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-prepared.json",
+    "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-retry-prepared.json",
     "previous_failure_run": 47628279292,
-    "previous_failure_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-failure-47628279292.json"
+    "previous_failure_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-hierarchy-frontier-gap-actual-failure-47628279292.json",
+    "independent_aggregate_pass": true,
+    "artifact": 15980820871,
+    "totals": {
+      "nonchild_route_counts": [
+        32,
+        18,
+        32
+      ],
+      "nonchild_outcomes": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          17
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "new_gap_pairs": 1,
+      "new_gap_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "nonchild_reciprocal": 81,
+      "unavailable_endpoint_documents": 1,
+      "nonchild_distinct_available_endpoint_documents_per_scene_sum": 163,
+      "child_candidate_pairs": 6430,
+      "child_sample_pairs_proven": 73,
+      "child_candidate_parents_represented": 57,
+      "untested_child_pairs": 6357,
+      "retained_unadmitted": 8
+    },
+    "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
   },
   "latest_g4_scene_hierarchy_frontier_gap_controls_checkpoint": {
     "status": "ACTUAL_SOURCE_FREE_HIERARCHY_FRONTIER_GAP_CONTROLS_PASS",
