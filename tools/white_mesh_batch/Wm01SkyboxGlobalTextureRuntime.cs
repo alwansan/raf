@@ -1,0 +1,208 @@
+// Private Android source-derived skybox diagnostic. No original game scene.
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
+public sealed class Wm01AndroidNativeRuntime : MonoBehaviour {
+ [Serializable] public class BootInput {public string run_id,expected_backend;}
+ [Serializable] class BundleInput {public string run_id,bundle_sha256;public int bundle_bytes;}
+ [Serializable] class TextureInput {public string property,kind,file,sha256;public int width,height,mips,faces,fmt,bytes,color_space,filter_mode,aniso,mip_bias_bits,wrap_u,wrap_v,wrap_w;public int[] slices;}
+ [Serializable] class TexturePacket {public string run_id;public TextureInput[] items;}
+ [Serializable] class Row {
+   public string label;public int default_mode,global_mask;public bool global_readback_exact;public bool settings_exact,environment_update_requested,environment_update_exception;
+   public string[] sky_base64,probe_base64;public bool sky_repeat_exact,probe_repeat_exact;
+ }
+ [Serializable] class Receipt {
+   public string status="INCONCLUSIVE",phase="start",run_id,backend,unity_version,device_family,failure_category,bundle_sha256;
+   public int guest_api,source_property_count;public bool android_player,linear,graphics_multi_threaded,float_target,authored_control_exact,no_local_probes,source_bundle_exact,source_material_shader_exact;
+   public List<Row> rows=new List<Row>();public int texture_uploads_exact,source_slices_exact;public bool global_restore_exact;
+ }
+ const int Width=18,Side=16;
+ static void Need(bool x){if(!x)throw new InvalidOperationException("WM01 source skybox");}
+ static string Hash(byte[] b){using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(b)).Replace("-","").ToLowerInvariant();}
+ static Cubemap Cube(){
+   var c=new Cubemap(4,TextureFormat.RGBAHalf,3);c.filterMode=FilterMode.Point;c.anisoLevel=0;c.mipMapBias=0;
+   Need(c.graphicsFormat==GraphicsFormat.R16G16B16A16_SFloat&&c.mipmapCount==3);
+   for(int f=0;f<6;f++)for(int m=0;m<3;m++){
+     int w=Math.Max(1,4>>m),j=f*3+m;var data=new ushort[w*w*4];
+     for(int k=0;k<w*w;k++){data[4*k]=(ushort)(0x3c00+16*j);data[4*k+1]=0x3800;data[4*k+2]=0x4000;data[4*k+3]=0x3c00;}
+     c.SetPixelData(data,m,(CubemapFace)f,0);
+   }
+   c.Apply(false,false);return c;
+ }
+ static RenderTexture Target(int w,int h,int depth){
+   var rt=new RenderTexture(w,h,depth,RenderTextureFormat.ARGBFloat,RenderTextureReadWrite.Linear);
+   rt.filterMode=FilterMode.Point;Need(rt.Create()&&rt.graphicsFormat==GraphicsFormat.R32G32B32A32_SFloat);return rt;
+ }
+ static byte[] Read(Camera cam,RenderTexture rt,Texture2D cpu,int w,int h,bool preclear){
+   var prev=RenderTexture.active;
+   try{
+     if(preclear){RenderTexture.active=rt;GL.Clear(true,true,cam.backgroundColor);}
+     cam.Render();RenderTexture.active=rt;cpu.ReadPixels(new Rect(0,0,w,h),0,0,false);cpu.Apply(false,false);
+     var raw=cpu.GetRawTextureData<byte>().ToArray();Need(raw.Length==w*h*16);return raw;
+   }finally{RenderTexture.active=prev;}
+ }
+ static byte[] Probe(Camera cam,RenderTexture rt,Texture2D cpu,Material m,int field){m.SetInt("_Field",field);Need(m.GetInt("_Field")==field);return Read(cam,rt,cpu,Width,1,false);}
+ static bool Control(byte[] raw){
+   for(int i=0;i<Width;i++)if(BitConverter.ToSingle(raw,i*16)!=1f+i/64f||BitConverter.ToSingle(raw,i*16+4)!=.5f||BitConverter.ToSingle(raw,i*16+8)!=2f||BitConverter.ToSingle(raw,i*16+12)!=1f)return false;
+   return true;
+ }
+ static readonly Vector3[] Dirs={Vector3.right,Vector3.left,Vector3.up,Vector3.down,Vector3.forward,Vector3.back};
+ static readonly Color[] Clears={new Color(1,0,1,1),new Color(0,1,0,1)};
+ static readonly string[] Labels={"clear","custom","authored_a","authored_b","source_off","source_on","source_off_rollback","source_on_repeat","source_without_0","source_without_1","source_without_2","source_without_3","source_without_4","authored_a_rollback"};
+ static readonly int[] Masks={0,0,0,0,0,31,0,31,30,29,27,23,15,0};
+ static bool Sampler(Texture t,TextureInput q){
+   return (int)t.filterMode==q.filter_mode&&t.anisoLevel==q.aniso&&BitConverter.ToInt32(BitConverter.GetBytes(t.mipMapBias),0)==q.mip_bias_bits&&(int)t.wrapModeU==q.wrap_u&&(int)t.wrapModeV==q.wrap_v&&(int)t.wrapModeW==q.wrap_w;
+ }
+ static Texture Upload(TextureInput q,Receipt r){
+   Need(q.width>0&&q.height>0&&q.width<=4096&&q.height<=4096&&q.mips>=1&&q.mips<=13&&q.color_space==0&&q.slices!=null);
+   var bytes=Resources.Load<TextAsset>(q.file);Need(bytes!=null);var raw=bytes.bytes;
+   Need(raw.Length==q.bytes&&raw.Length==q.slices.Sum()&&Hash(raw)==q.sha256);
+   var fmt=(TextureFormat)q.fmt;Need(q.fmt==10||q.fmt==12||q.fmt==25);
+   var gf=GraphicsFormatUtility.GetGraphicsFormat(fmt,false);
+   Need(SystemInfo.SupportsTextureFormat(fmt)&&SystemInfo.IsFormatSupported(gf,FormatUsage.Sample));
+   Texture t=null;
+   try{
+     if(q.kind=="Texture2D"){
+       Need(q.faces==1&&q.slices.Length==q.mips);
+       var tex=new Texture2D(q.width,q.height,fmt,q.mips,true);t=tex;
+       tex.LoadRawTextureData(raw);tex.Apply(false,false);
+       Need(tex.GetRawTextureData<byte>().ToArray().SequenceEqual(raw));
+       r.source_slices_exact+=q.mips;
+     }else{
+       Need(q.kind=="Cubemap"&&q.width==q.height&&q.faces==6&&q.slices.Length==6*q.mips);
+       var flags=q.mips>1?TextureCreationFlags.MipChain:TextureCreationFlags.None;
+       var tex=new Cubemap(q.width,gf,flags,q.mips);t=tex;
+       int off=0;
+       for(int f=0;f<6;f++)for(int m=0;m<q.mips;m++){
+         int size=q.slices[f*q.mips+m];Need(size>0&&off+size<=raw.Length);
+         tex.SetPixelData(raw.Skip(off).Take(size).ToArray(),m,(CubemapFace)f,0);off+=size;
+       }
+       Need(off==raw.Length);tex.Apply(false,false);off=0;
+       for(int f=0;f<6;f++)for(int m=0;m<q.mips;m++){
+         int size=q.slices[f*q.mips+m];Need(tex.GetPixelData<byte>(m,(CubemapFace)f).ToArray().SequenceEqual(raw.Skip(off).Take(size)));
+         off+=size;r.source_slices_exact++;
+       }
+     }
+     Need(t.width==q.width&&t.height==q.height&&t.mipmapCount==q.mips&&t.graphicsFormat==gf);
+     t.filterMode=(FilterMode)q.filter_mode;t.anisoLevel=q.aniso;t.mipMapBias=BitConverter.ToSingle(BitConverter.GetBytes(q.mip_bias_bits),0);
+     t.wrapModeU=(TextureWrapMode)q.wrap_u;t.wrapModeV=(TextureWrapMode)q.wrap_v;t.wrapModeW=(TextureWrapMode)q.wrap_w;Need(Sampler(t,q));
+     r.texture_uploads_exact++;return t;
+   }catch{if(t!=null)Destroy(t);throw;}
+ }
+ static bool SetGlobals(int[] ids,Texture[] before,Texture[] textures,int mask){
+   for(int j=0;j<ids.Length;j++)Shader.SetGlobalTexture(ids[j],(mask&(1<<j))!=0?textures[j]:before[j]);
+   return Enumerable.Range(0,ids.Length).All(j=>Shader.GetGlobalTexture(ids[j])==((mask&(1<<j))!=0?textures[j]:before[j]));
+ }
+ IEnumerator Start(){
+   Application.runInBackground=true;yield return null;
+   string root=null;AssetBundle bundle=null;Material source=null,authored=null,probe=null;Cubemap cube=null;Mesh mesh=null;
+   GameObject obj=null,skyObj=null,probeObj=null;Camera sky=null,cam=null;RenderTexture skyRT=null,probeRT=null;Texture2D skyCpu=null,probeCpu=null;
+   var r=new Receipt{backend=SystemInfo.graphicsDeviceType.ToString(),unity_version=Application.unityVersion,android_player=Application.platform==RuntimePlatform.Android,linear=QualitySettings.activeColorSpace==ColorSpace.Linear,graphics_multi_threaded=SystemInfo.graphicsMultiThreaded};
+   bool setup=false;int[] ids=null;Texture[] before=null,textures=null;
+   try{
+     using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+     using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
+     using(var dir=activity.Call<AndroidJavaObject>("getFilesDir"))root=Path.Combine(dir.Call<string>("getAbsolutePath"),"wm01-layer-capture");
+     Need(!Directory.Exists(root));Directory.CreateDirectory(root);
+     var boot=Resources.Load<TextAsset>("Wm01BootInput");Need(boot!=null);var b=JsonUtility.FromJson<BootInput>(boot.text);
+     Need(b!=null&&!String.IsNullOrEmpty(b.run_id)&&b.expected_backend=="Vulkan");r.run_id=b.run_id;
+     using(var version=new AndroidJavaClass("android.os.Build$VERSION"))r.guest_api=version.GetStatic<int>("SDK_INT");
+     var dev=SystemInfo.graphicsDeviceName??"";r.device_family=dev.IndexOf("lavapipe",StringComparison.OrdinalIgnoreCase)>=0||dev.IndexOf("llvmpipe",StringComparison.OrdinalIgnoreCase)>=0?"lavapipe":"other_or_unknown";
+     Need(r.android_player&&r.linear&&r.backend=="Vulkan"&&r.guest_api==30&&r.device_family=="lavapipe"&&r.unity_version=="2021.3.45f2"&&!r.graphics_multi_threaded);
+     r.phase="source_bundle";
+     var packet=Resources.Load<TextAsset>("Wm01SkyboxInput");var bytes=Resources.Load<TextAsset>("Wm01SourceSkyboxBundle");Need(packet!=null&&bytes!=null);
+     var q=JsonUtility.FromJson<BundleInput>(packet.text);var raw=bytes.bytes;
+     Need(q!=null&&q.run_id==r.run_id&&raw.Length==q.bundle_bytes&&raw.Length>0&&raw.Length<=16*1024*1024&&Hash(raw)==q.bundle_sha256);
+     r.bundle_sha256=q.bundle_sha256;r.source_bundle_exact=true;
+     bundle=AssetBundle.LoadFromMemory(raw);Need(bundle!=null);
+     var shader=bundle.LoadAsset<Shader>("wm01_skybox_shader");source=bundle.LoadAsset<Material>("wm01_skybox_material");
+     Need(shader!=null&&source!=null&&source.shader==shader&&shader.isSupported&&shader.name=="Hidden/WM01/SourceSkyboxCandidate/raw_default");
+     r.source_property_count=shader.GetPropertyCount();Need(r.source_property_count==0&&source.shaderKeywords.Length==0);r.source_material_shader_exact=true;
+     r.phase="texture_upload";
+     var ti=Resources.Load<TextAsset>("Wm01SkyboxTextures");Need(ti!=null);
+     var tp=JsonUtility.FromJson<TexturePacket>(ti.text);Need(tp!=null&&tp.run_id==r.run_id&&tp.items!=null&&tp.items.Length==5);
+     ids=tp.items.Select(x=>Shader.PropertyToID(x.property)).ToArray();Need(ids.Distinct().Count()==5);
+     before=ids.Select(x=>Shader.GetGlobalTexture(x)).ToArray();
+     textures=new Texture[5];
+     for(int j=0;j<5;j++)textures[j]=Upload(tp.items[j],r);
+     Need(r.texture_uploads_exact==5&&r.source_slices_exact==24);
+     r.phase="setup";Need(SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBFloat)&&SystemInfo.SupportsTextureFormat(TextureFormat.RGBAHalf));
+     foreach(var c in FindObjectsOfType<Camera>())c.enabled=false;
+     r.no_local_probes=FindObjectsOfType<ReflectionProbe>().Length==0;Need(r.no_local_probes);
+     var a=Resources.Load<Shader>("Wm01AuthoredSkybox");var ps=Resources.Load<Shader>("Wm01EngineReflectionProbe");Need(a!=null&&ps!=null&&a.isSupported&&ps.isSupported);
+     authored=new Material(a);probe=new Material(ps);cube=Cube();
+     skyObj=new GameObject("WM01 sky camera");sky=skyObj.AddComponent<Camera>();sky.enabled=false;sky.cullingMask=0;
+     sky.fieldOfView=90;sky.aspect=1;sky.nearClipPlane=.1f;sky.farClipPlane=100;sky.renderingPath=RenderingPath.Forward;sky.allowHDR=true;sky.allowMSAA=false;
+     skyRT=Target(Side,Side,24);sky.targetTexture=skyRT;skyCpu=new Texture2D(Side,Side,TextureFormat.RGBAFloat,false,true);
+     obj=new GameObject("WM01 reflection quad");obj.layer=30;var mr=obj.AddComponent<MeshRenderer>();var mf=obj.AddComponent<MeshFilter>();mesh=new Mesh();
+     mesh.vertices=new[]{new Vector3(-9,-.5f,0),new Vector3(9,-.5f,0),new Vector3(9,.5f,0),new Vector3(-9,.5f,0)};
+     mesh.uv=new[]{new Vector2(0,0),new Vector2(1,0),new Vector2(1,1),new Vector2(0,1)};mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateNormals();mesh.RecalculateBounds();
+     mf.sharedMesh=mesh;mr.sharedMaterial=probe;mr.lightProbeUsage=LightProbeUsage.Off;mr.reflectionProbeUsage=ReflectionProbeUsage.BlendProbes;mr.shadowCastingMode=ShadowCastingMode.Off;mr.receiveShadows=false;
+     probeObj=new GameObject("WM01 reflection camera");cam=probeObj.AddComponent<Camera>();cam.enabled=false;cam.cullingMask=1<<30;cam.transform.position=new Vector3(0,0,-2);
+     cam.orthographic=true;cam.orthographicSize=.5f;cam.aspect=18;cam.nearClipPlane=.1f;cam.farClipPlane=10;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(-1,-1,-1,1);cam.renderingPath=RenderingPath.Forward;cam.allowHDR=true;cam.allowMSAA=false;
+     probeRT=Target(Width,1,0);cam.targetTexture=probeRT;probeCpu=new Texture2D(Width,1,TextureFormat.RGBAFloat,false,true);r.float_target=true;
+     RenderSettings.sun=null;RenderSettings.fog=false;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=Color.black;RenderSettings.reflectionIntensity=1;setup=true;
+   }catch(Exception e){r.failure_category=e.GetType().Name;}
+   if(setup){
+     for(int i=0;i<Labels.Length;i++){
+       var row=new Row{label=Labels[i],sky_base64=new string[24],probe_base64=new string[14]};r.phase=row.label;bool configured=false;
+       Material wanted=i<2?null:(i>=4&&i<13)?source:authored;var mode=i==1?DefaultReflectionMode.Custom:DefaultReflectionMode.Skybox;
+       try{
+         row.global_mask=Masks[i];row.global_readback_exact=SetGlobals(ids,before,textures,row.global_mask);Need(row.global_readback_exact);
+         if(wanted==authored)authored.SetVector("_DiagnosticColor",i==3?new Vector4(.75f,.125f,.5f,1):new Vector4(.25f,.5f,.125f,1));
+         RenderSettings.skybox=wanted;RenderSettings.defaultReflectionMode=mode;RenderSettings.customReflection=i==1?cube:null;
+         sky.clearFlags=wanted==null?CameraClearFlags.SolidColor:CameraClearFlags.Skybox;row.default_mode=(int)mode;
+         if(wanted!=null){row.environment_update_requested=true;try{DynamicGI.UpdateEnvironment();}catch(Exception){row.environment_update_exception=true;}}
+         configured=true;
+       }catch(Exception e){r.failure_category=e.GetType().Name;}
+       if(!configured)break;
+       for(int frame=0;frame<12;frame++)yield return null;
+       try{
+         row.sky_repeat_exact=true;row.probe_repeat_exact=true;
+         for(int f=0;f<Dirs.Length;f++){
+           sky.transform.rotation=Quaternion.LookRotation(Dirs[f],Math.Abs(Dirs[f].y)>.5f?Vector3.forward:Vector3.up);
+           for(int j=0;j<2;j++){
+             sky.backgroundColor=Clears[j];
+             byte[] x=Read(sky,skyRT,skyCpu,Side,Side,true),y=Read(sky,skyRT,skyCpu,Side,Side,true);
+             row.sky_base64[f*4+j*2]=Convert.ToBase64String(x);row.sky_base64[f*4+j*2+1]=Convert.ToBase64String(y);row.sky_repeat_exact&=x.SequenceEqual(y);
+           }
+         }
+         int[] fields={0,1,2,3,4,5,12};
+         for(int j=0;j<fields.Length;j++){
+           var x=Probe(cam,probeRT,probeCpu,probe,fields[j]);var y=Probe(cam,probeRT,probeCpu,probe,fields[j]);
+           row.probe_base64[j*2]=Convert.ToBase64String(x);row.probe_base64[j*2+1]=Convert.ToBase64String(y);row.probe_repeat_exact&=x.SequenceEqual(y);
+           if(fields[j]==12)Need(Control(x)&&Control(y));
+         }
+         r.authored_control_exact=true;
+         row.settings_exact=RenderSettings.skybox==wanted&&RenderSettings.defaultReflectionMode==mode&&RenderSettings.customReflection==(i==1?cube:null)&&RenderSettings.reflectionIntensity==1f&&sky.actualRenderingPath==RenderingPath.Forward&&cam.actualRenderingPath==RenderingPath.Forward&&FindObjectsOfType<ReflectionProbe>().Length==0;
+         Need(row.settings_exact);row.global_readback_exact&=Enumerable.Range(0,ids.Length).All(j=>Shader.GetGlobalTexture(ids[j])==((row.global_mask&(1<<j))!=0?textures[j]:before[j]));Need(row.global_readback_exact);r.rows.Add(row);
+       }catch(Exception e){r.failure_category=e.GetType().Name;break;}
+     }
+     if(r.rows.Count==Labels.Length){r.status="OBSERVED";r.phase="complete";}
+   }
+   try{
+     if(ids!=null&&before!=null&&textures!=null){r.global_restore_exact=SetGlobals(ids,before,textures,0);Need(r.global_restore_exact);foreach(var t in textures)if(t!=null)Destroy(t);}
+     RenderSettings.skybox=null;RenderSettings.customReflection=null;RenderSettings.defaultReflectionMode=DefaultReflectionMode.Skybox;
+     if(sky!=null)sky.targetTexture=null;if(cam!=null)cam.targetTexture=null;
+     if(skyRT!=null){skyRT.Release();Destroy(skyRT);}if(probeRT!=null){probeRT.Release();Destroy(probeRT);}
+     if(skyCpu!=null)Destroy(skyCpu);if(probeCpu!=null)Destroy(probeCpu);if(obj!=null)Destroy(obj);if(skyObj!=null)Destroy(skyObj);if(probeObj!=null)Destroy(probeObj);
+     if(mesh!=null)Destroy(mesh);if(authored!=null)Destroy(authored);if(probe!=null)Destroy(probe);if(cube!=null)Destroy(cube);if(bundle!=null)bundle.Unload(true);
+   }catch(Exception e){r.status="INCONCLUSIVE";r.phase="cleanup";r.failure_category=e.GetType().Name;}
+   if(root!=null&&Directory.Exists(root)){try{File.WriteAllText(Path.Combine(root,"receipt.json.tmp"),JsonUtility.ToJson(r));File.Move(Path.Combine(root,"receipt.json.tmp"),Path.Combine(root,"receipt.json"));}catch(Exception){}}
+   float end=Time.realtimeSinceStartup+90;
+   while(root!=null&&!File.Exists(Path.Combine(root,"ack"))&&Time.realtimeSinceStartup<end)yield return null;
+   using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+   using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity")){
+     activity.Call("runOnUiThread",new AndroidJavaRunnable(()=>{
+       using(var uiPlayer=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+       using(var uiActivity=uiPlayer.GetStatic<AndroidJavaObject>("currentActivity"))uiActivity.Call("finish");
+     }));
+   }
+ }
+}
