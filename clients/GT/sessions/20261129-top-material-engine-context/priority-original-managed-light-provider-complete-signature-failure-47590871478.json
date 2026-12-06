@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED_SECOND_SYNTHETIC_COMPLETE_SIGNATURE_CONTROL_13",
+  "run": 47590871478,
+  "job": 145896683153,
+  "head": "5d42267148f3d691a8875c7b763a19dfbae7e9e9",
+  "conclusion": "failure",
+  "prior_controls_passed": 78,
+  "new_control_failed": 13,
+  "original_acquisition_skipped": true,
+  "synthetic_checks": {
+    "rawOk": true,
+    "ownerOk": false,
+    "paramOk": false,
+    "assemblyOk": false,
+    "complete": false,
+    "scopeMatches": false
+  },
+  "actual_observed": false,
+  "artifact_published": false,
+  "strict_gate_unchanged": true,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Run source-free exact field diagnostic, normalize only empty/neutral culture representation, persist full four-part fixture version. If still blocked use exact authored field evidence."
+}

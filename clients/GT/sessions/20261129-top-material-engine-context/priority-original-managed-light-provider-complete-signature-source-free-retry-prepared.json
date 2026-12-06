@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_SOURCE_FREE_EXACT_ASSEMBLYREF_FIELD_ISOLATION",
+  "prior_failed_run": 47590871478,
+  "prior_receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47590871478.json",
+  "scanner": "tools/gt_original_light_provider_complete_signature_source_free/Program.cs",
+  "workflow": ".github/workflows/raft-gt-original-managed-light-provider-complete-signature-source-free.yml",
+  "expected_controls": 99,
+  "scope": "Authored fixture only, no original acquisition, compare raw and Cecil AssemblyRef identity fields directly. Empty/neutral culture canonical representation only, full four-part version in fixture; no strict gate changes.",
+  "actual_observed": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "next": "Inspect source-free output before changing actual original workflow."
+}

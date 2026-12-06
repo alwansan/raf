@@ -1,0 +1,44 @@
+name: GT G6 complete signature AssemblyRef authored fixture isolation (CPU ONLY)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-managed-light-provider-complete-signature-source-free.yml
+      - tools/gt_original_light_provider_complete_signature_source_free/Program.cs
+permissions:
+  contents: read
+jobs:
+  source-free:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          lfs: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/gt_original_light_provider_complete_signature_source_free/Program.cs
+            /tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj
+            /clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-complete-signature-failure-47590871478.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Execute authored persisted fixture only
+        run: |
+          set -euo pipefail
+          test ! -e Raft
+          d="$RUNNER_TEMP/gt-complete-fixture"
+          mkdir -m 700 "$d"
+          cp tools/gt_original_light_provider_complete_signature_source_free/Program.cs "$d/Program.cs"
+          cp tools/gt_original_script_owner_il/OriginalScriptOwnerIL.csproj "$d/OriginalScriptOwnerIL.csproj"
+          cd "$d"
+          dotnet publish OriginalScriptOwnerIL.csproj -c Release --self-contained false -o "$d/bin-private"
+          dotnet "$d/bin-private/OriginalScriptOwnerIL.dll" --selftest
+      - name: Cleanup authored temporary tools
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/gt-complete-fixture"
