@@ -1,0 +1,140 @@
+{
+  "run_id": 47612508090,
+  "run_attempt": 1,
+  "job_id": 145965144031,
+  "head_sha": "6b8516d031808ffb2c8bbec517e56fc38b7b30ec",
+  "conclusion": "success",
+  "authored_controls": 4,
+  "observation": {
+    "XAPK": false,
+    "cube_owner_dimension_population": {
+      "Cubemap": {
+        "admitted": 1,
+        "dimension_counts": {
+          "image_6_dimension_2": 1
+        },
+        "headers": 1,
+        "sampled": 1,
+        "whole_population_sampled": true
+      },
+      "Texture2D": {
+        "admitted": 0,
+        "dimension_counts": {},
+        "headers": 0,
+        "sampled": 0,
+        "whole_population_sampled": true
+      }
+    },
+    "custom_reflection_pointer_null": true,
+    "exact_cubemap_edge_role": "m_GeneratedSkyboxReflection",
+    "game_runtime": false,
+    "legacy_and_bc6h_descriptor_contracts_exact": true,
+    "original_dimension_semantics_verified": false,
+    "original_face_order_verified": false,
+    "original_payload_exported": false,
+    "original_signedness_verified": false,
+    "original_skybox_render_verified": false,
+    "owner_versions": {
+      "cubemap": {
+        "serialized_file_format": 22,
+        "unity_version": "2021.3.45f2"
+      },
+      "render_settings": {
+        "serialized_file_format": 22,
+        "unity_version": "2021.3.45f2"
+      },
+      "skybox_material": {
+        "serialized_file_format": 22,
+        "unity_version": "2021.3.45f2"
+      },
+      "skybox_shader": {
+        "serialized_file_format": 22,
+        "unity_version": "2021.3.45f2"
+      }
+    },
+    "phase": "complete",
+    "same_cubemap_descriptor": true,
+    "skybox_material": {
+      "saved_keyword_count": 0,
+      "saved_keywords_in_shader": 0,
+      "saved_property_groups": {
+        "m_Colors": {
+          "declared_name_matches": 0,
+          "declared_type_counts": {},
+          "entries": 6,
+          "finite_numeric_or_color_entries": 6,
+          "state": "observed",
+          "undeclared_names": 6
+        },
+        "m_Floats": {
+          "declared_name_matches": 0,
+          "declared_type_counts": {},
+          "entries": 20,
+          "finite_numeric_or_color_entries": 20,
+          "state": "observed",
+          "undeclared_names": 20
+        },
+        "m_Ints": {
+          "declared_name_matches": 0,
+          "declared_type_counts": {},
+          "entries": 0,
+          "finite_numeric_or_color_entries": 0,
+          "state": "observed",
+          "undeclared_names": 0
+        },
+        "m_TexEnvs": {
+          "declared_name_matches": 0,
+          "declared_type_counts": {},
+          "entries": 0,
+          "finite_numeric_or_color_entries": 0,
+          "state": "observed",
+          "undeclared_names": 0
+        }
+      },
+      "shader_keyword_count": 4,
+      "shader_properties": 0,
+      "shader_property_type_counts": {}
+    },
+    "skybox_routes": {
+      "distinct_linked_stage_programs": 2,
+      "exact_source_pairs": 1,
+      "linked_source_pairs": 1,
+      "pass_count": 1,
+      "pass_rows": [
+        {
+          "exact_pairs": 1,
+          "fragment_variants": 1,
+          "link_unproved_pairs": 0,
+          "linked_pairs": 1,
+          "orphan_fragment": 0,
+          "orphan_vertex": 0,
+          "pass_ordinal": 0,
+          "pass_type": 0,
+          "vertex_variants": 1
+        }
+      ],
+      "platform_codes": [
+        4
+      ],
+      "subshader_count": 1,
+      "translation_verified": false
+    },
+    "source_default_reflection_mode": 0,
+    "source_owners_rehashed": true,
+    "status": "OBSERVED_ORIGINAL_SKYBOX_REFLECTION_PROVENANCE",
+    "stream_payloads_acquired": false,
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15971778617,
+    "name": "wm01-original-skybox-provenance-47612508090-1",
+    "size_in_bytes": 966,
+    "digest": "sha256:0d791f2693fbffd87de18da6bbf68348f2db2ac29e3df5900ba7ceba1e4b1168",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
