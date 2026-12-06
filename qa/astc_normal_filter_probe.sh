@@ -16,7 +16,9 @@ cleanup(){
 trap cleanup EXIT
 phase=authored-reference
 python3 qa/astc_normal_filter_audit.py --self-test
-test "$(git hash-object qa/bc_filter_probe.comp)" = 3fa8a494448b3df3800f2808edc4f435eaf9aaa8
+shader=qa/bc_filter_probe.comp
+test -s "$shader"
+test "$(git hash-object "$shader")" = 3fa8a494448b3df3800f2808edc4f435eaf9aaa8
 phase=sdk-discovery
 root=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}
 if [[ ! -d "$root" ]]; then
@@ -105,7 +107,7 @@ if ! command -v glslangValidator >/dev/null || ! command -v spirv-val >/dev/null
   sudo apt-get update -qq
   sudo apt-get install -y --no-install-recommends glslang-tools spirv-tools
 fi
-glslangValidator -V --target-env vulkan1.0 -S comp -o "$tmp/bc.spv" qa/astc_normal_filter_probe.comp
+glslangValidator -V --target-env vulkan1.0 -S comp -o "$tmp/bc.spv" "$shader"
 spirv-val --target-env vulkan1.0 "$tmp/bc.spv"
 python3 - "$tmp" <<'PY'
 from pathlib import Path
@@ -116,7 +118,7 @@ w=struct.unpack("<"+"I"*(len(data)//4),data)
 assert w[0]==0x07230203
 (p/"bc_filter_spirv.h").write_text("#include <stdint.h>\nstatic const uint32_t array_sample[]={"+",".join(f"0x{x:08x}u" for x in w)+"};\n")
 PY
-sha256sum qa/astc_normal_filter_probe.comp "$tmp/bc.spv" "$tmp/bc_filter_spirv.h" | tee evidence/anf-shaders.txt
+sha256sum "$shader" "$tmp/bc.spv" "$tmp/bc_filter_spirv.h" | tee evidence/anf-shaders.txt
 ndk=27.2.12479018
 cc="$root/ndk/$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android24-clang"
 if [[ ! -x "$cc" ]]; then sdkmanager "ndk;$ndk"; fi
