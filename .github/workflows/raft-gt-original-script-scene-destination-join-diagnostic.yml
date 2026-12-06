@@ -35,7 +35,7 @@ jobs:
           test "$(git hash-object scripts/gt_original_script_scene_destination_join.py)" = ecc7c2e89b2939a859cad3683059b817b4b83036
           test "$(git hash-object scripts/gt_original_script_full_initializer_promotion.py)" = cd69c74b04dd16718fc1546a7482318390e249cb
           test "$(git hash-object scripts/gt_original_script_scene_destination_join_diagnostic.py)" = e5a019b3d61a4729623277362f9b9f9b7659eace
-          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 697f90a0e3ff535b39ddbaf0f0fbaa8b7b7f2a1f
+          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 49ba168fe411bca423eba2d1baa3565b7636ee8b
           test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-constructor-suffix-actual-47595139469.json)" = efa7c7f87e9d7619a24190caed99a0c9e99c25d5
           python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
       - name: Exercise authored scene join and conditional query pin without original acquisition
