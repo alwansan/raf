@@ -1,4 +1,39 @@
 {
+  "latest_g6_original_managed_light_sink_association_checkpoint": {
+    "status": "PREPARED_ORIGINAL_INTERPOLATION_RENDERSETTINGS_SINK_ASSOCIATION",
+    "head": "7cfa2667b8740fdd3e7991dbad0874938d26b977",
+    "prior_run": 47643336439,
+    "prior_receipt_blob": "2edf7830ebb2d8dba0e3fba183f25b5349d78dc9",
+    "unity_run": 47644232538,
+    "unity_receipt_blob": "4d0b2b414883e974598070c7c99ec36a23b12306",
+    "source": "tools/gt_original_light_provider_sink_association/SinkAssociation.cs",
+    "source_blob": "feafca67efe66c8fbab15e7a57862a3a88fba05d",
+    "workflow": ".github/workflows/raft-gt-original-managed-light-provider-sink-association.yml",
+    "workflow_blob": "3069fa49de0a07a58b6926463858f120f3ae9d24",
+    "run": 47646818535,
+    "status_at_observation": "in_progress",
+    "runner_guard_run": 47646818295,
+    "expected_prior_controls": 314,
+    "planned_new_controls": 8,
+    "planned_total_controls": 322,
+    "expected_providers": 151,
+    "expected_trace_occurrences": [
+      1,
+      3
+    ],
+    "scope": "Keep exact original caller, sink and origin instructions through the already accepted reference trace. Authenticate both raw call operands and containing bounded IL body, deduplicate method/sink/origin site, partition by public RenderSettings setter, distinguish direct vs indirect association, classify each of three argument origins and bounded stack outcomes. Exact prior aggregate and isolated Unity proof pinned. No relaxed signature resolution, no original execution or live input claim.",
+    "actual_observed": false,
+    "scene_association_verified": false,
+    "actual_sh_values_verified": false,
+    "runtime_reachability_verified": false,
+    "method_signature_resolution_verified": false,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-sink-association-prepared.json",
+    "next": "Observe exact 322 authored controls and 151 authenticated providers twice. Require exact prior 47643336439 aggregate and inspect distinct original caller/setter association, rejected or unknown inputs explicitly preserved. If admitted, trace actual argument storage roles without guessing; G4 independent remains pending."
+  },
   "latest_g4_scene_frontier_unavailable_checkpoint": {
     "status": "PREPARED_ORIGINAL_FRONTIER_UNAVAILABLE_SIZE_CENSUS_CORRECTED_PIN",
     "head": "659805914d9006abe1ac31f75d27306be0139753",
@@ -13,7 +48,7 @@
     "workflow": ".github/workflows/raft-gt-original-scene-frontier-unavailable-actual.yml",
     "workflow_blob": "a36761ed9bf4ecbafeedcb04db8f0fda1eccc3e7",
     "run": 47645920905,
-    "status_at_observation": "queued",
+    "status_at_observation": "in_progress",
     "runner_guard_run": 47645920859,
     "planned_new_controls": 9,
     "prior_reciprocal_pairs": 6519,
@@ -36,7 +71,13 @@
     "previous_failed_run": 47645134501,
     "previous_failure_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-unavailable-actual-failed-47645134501.json",
     "previous_failure_receipt_blob": "2bbc4f9ac6a5572bf9bca83f9ddc41ea0bcb7626",
-    "correction": "Exact prior receipt SHA restored from GitHub object metadata; correct nine-control marker. All 14 other pins in failed step matched at the failed commit. Original scripts and strict gates unchanged."
+    "correction": "Exact prior receipt SHA restored from GitHub object metadata; correct nine-control marker. All 14 other pins in failed step matched at the failed commit. Original scripts and strict gates unchanged.",
+    "runner_guard_conclusion": "success",
+    "preflight_controls_step": "success",
+    "original_134_input_authentication_step": "success",
+    "genuine_exporter_step": "success",
+    "current_phase": "Replay exact original scene proof and stage authenticated script projection",
+    "census_observed": false
   },
   "latest_g4_scene_frontier_unavailable_pin_failure_checkpoint": {
     "status": "ACTUAL_CENSUS_NOT_REACHED_PIN_TYPO_BEFORE_SOURCE_ACQUISITION",
