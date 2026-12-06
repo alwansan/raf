@@ -13,7 +13,7 @@ from scripts.gt_original_scene_dependency_closure import (
 KINDS=("gameobject","transform","monobehaviour","mesh_renderer_filter",
        "other_supported","unsupported","stripped")
 ROUTES=("component_owner","gameobject_component","transform_parent",
-        "transform_child","structural_shape_or_target_mismatch","other_local")
+        "transform_child","structural_shape_or_target_unadmitted","other_local")
 COMPONENTS=set(LABELS)-{1,1001}
 
 def kind(hit):
@@ -29,7 +29,7 @@ def route(src,path,dst):
         return 0 if path==("m_GameObject",) and dst==1 else 4
     if src==1 and path and path[0]=="m_Component":
         return 1 if (len(path)==3 and type(path[1]) is int and path[1]>=0
-                     and path[2]=="component" and dst!=1) else 4
+                     and path[2]=="component" and dst in COMPONENTS) else 4
     if src in (4,224) and path and path[0]=="m_Father":
         return 2 if path==("m_Father",) and dst in (4,224) else 4
     if src in (4,224) and path and path[0]=="m_Children":
