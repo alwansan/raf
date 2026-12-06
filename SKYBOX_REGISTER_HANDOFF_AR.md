@@ -15,3 +15,5 @@ python3 qa/hlsl_register_layout_audit.py /private/scratch/combined.hlsl
 - يسجل التداخل بين قيم register من النوع نفسه والـspace نفسه، والتصادم اللفظي بين أسماء الحقول في buffers مختلفة، دون اعتبار تساوي register بين b/t/s/u تعارضاً تلقائياً.
 - التصريحات غير المدعومة أو implicit offsets أو الشروط المسبقة للترجمة لا تُعامل على أنها خالية من التعارض. سجل `explicit_layout_census_complete=false` يعني أن النتيجة جزئية. إذا كانت هناك تعاريف مرحلية شرطية افحص ملفاً preprocessed محلياً لكل مرحلة، دون نشره.
 - لا يُخرج أسماء أصلية أو offsets أو نص الشيدر أو ملفات private. لا يعدّل الشيدر ولا يجيز إزالة padding أو إعادة توزيع السجلات. البصمة المحجوزة conservative؛ يجب مطابقتها مع رسالة المترجم الخاصة وSPIR-V الفعلي لتحديد السبب، والحفاظ على original offsets وresource names/types وIO ثم قياس Android runtime. نتيجة بلا تداخل لا تستبعد مشكلة DXC/Unity.
+
+نجح [47615749939/job145975373432](https://github.com/alwansan/raf/actions/runs/47615749939/job/145975373432): 7 اختبارات مؤلفة، 5 خطوات ناجحة وHLSL_REGISTER_LAYOUT_CONTROLS_PASS. لم يُفحص شيدر الأصل بهذه الأداة بعد.
