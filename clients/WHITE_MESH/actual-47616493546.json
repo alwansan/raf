@@ -1,0 +1,39 @@
+{
+  "run_id": 47616493546,
+  "run_attempt": 1,
+  "job_id": 145978619655,
+  "head_sha": "b11f58f94c7e29d5144ab27dbe5b4dac0fd944fb",
+  "conclusion": "failure",
+  "authored_controls": 3,
+  "observation": {
+    "XAPK": false,
+    "failure_reason": "private_failure",
+    "failure_type": "ValueError",
+    "game_runtime": false,
+    "offline_pair_receipt_exact": true,
+    "original_payload_exported": false,
+    "phase": "composer_sections",
+    "physical_phone": false,
+    "saved_color_rows": 6,
+    "saved_float_rows": 20,
+    "section_join_exact": false,
+    "source_custom_editor_present": false,
+    "source_fallback_present": false,
+    "source_owners_rehashed": true,
+    "source_property_count": 0,
+    "status": "INCONCLUSIVE",
+    "white_mesh_repair_verified": false
+  },
+  "artifact": {
+    "id": 15973966327,
+    "name": "wm01-skybox-compiler-variants-47616493546-1",
+    "size_in_bytes": 412,
+    "digest": "sha256:f3cae90605220bd7e76eb9fdc7fcabca952f60b9717db7a7b9c9b451a5940b88",
+    "zip_opened": false
+  },
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, safe aggregate log JSON and upload metadata; ZIP unopened"
+}
