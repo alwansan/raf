@@ -1,6 +1,27 @@
 {
+  "latest_g6_original_managed_light_raw_signature_checkpoint": {
+    "status": "PREPARED_EXACT_RAW_MEMBERREF_METHODDEF_SIGNATURE_FORM_CENSUS",
+    "run": 47588158333,
+    "head": "22ebb7f247b4c18c8fc34a8676708d89e0ee4ae3",
+    "prior_run": 47587300069,
+    "planned_new_controls": 16,
+    "expected_scope_slot_counts": [
+      4,
+      1,
+      7,
+      2
+    ],
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-raw-signature-prepared.json",
+    "actual_observed": false,
+    "strict_gate_unchanged": true,
+    "production": false,
+    "device": false,
+    "XAPK": false,
+    "all_gates_open": true,
+    "next": "Observe 16 new controls, exact prior replay, and count-only raw intrinsic/coded-handle diagnostics; no method equivalence or runtime inference."
+  },
   "latest_g6_original_managed_light_scope_identity_checkpoint": {
-    "status": "PREPARED_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
+    "status": "ACTUAL_EXACT_SCOPE_IDENTITY_AND_EXPLICIT_FORWARDER_CENSUS",
     "run": 47587300069,
     "head": "916fd346610c4ad220fa5bee4b661d905ecc99e8",
     "prior_run": 47586376620,
@@ -11,14 +32,33 @@
       7,
       2
     ],
-    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-prepared.json",
-    "actual_observed": false,
+    "receipt": "clients/GT/sessions/20261129-top-material-engine-context/priority-original-managed-light-provider-scope-identity-actual-47587300069.json",
+    "actual_observed": true,
     "strict_gate_unchanged": true,
     "production": false,
     "device": false,
     "XAPK": false,
     "all_gates_open": true,
-    "next": "Observe exact prior replay, explicit provider graph diagnostics only; no method or runtime identity inference."
+    "next": "Independent private raw MemberRef/MethodDef signature form census; preserve strict comparison and do not infer runtime binding.",
+    "job": 145885228006,
+    "artifact": 15960434930,
+    "controls_passed": [
+      16,
+      14,
+      16,
+      16
+    ],
+    "provider_authentication": [
+      151,
+      151
+    ],
+    "scope_slots": 14,
+    "scope_identity_mask": 11,
+    "reference_forwarded": 14,
+    "definition_exact_provider_missing": 14,
+    "same_exact_endpoints": 0,
+    "method_signature_resolution_verified": false,
+    "original_runtime_binding_verified": false
   },
   "latest_g6_original_managed_light_focus_signature_difference_checkpoint": {
     "status": "ACTUAL_ORIGINAL_MANAGED_LIGHT_FOCUS_SIGNATURE_DIFFERENCES",
