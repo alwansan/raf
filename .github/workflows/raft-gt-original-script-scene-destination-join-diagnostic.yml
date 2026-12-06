@@ -1,0 +1,47 @@
+name: GT G4 destination join authored diagnostic controls (NO ORIGINAL)
+on:
+  push:
+    branches: [feature/android-native-port]
+    paths:
+      - .github/workflows/raft-gt-original-script-scene-destination-join-diagnostic.yml
+      - scripts/gt_original_script_scene_destination_join_diagnostic.py
+      - tests/test_gt_original_script_scene_destination_join_diagnostic.py
+permissions:
+  contents: read
+concurrency:
+  group: gt-g4-scene-join-diagnostic-controls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  authored-controls:
+    if: github.repository == 'alwansan/raf' && github.ref == 'refs/heads/feature/android-native-port'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+            config
+            clients/GT/sessions/20261203-nonfft-compute-translation
+      - name: Authenticate prior scripts and authored controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join.py)" = ecc7c2e89b2939a859cad3683059b817b4b83036
+          test "$(git hash-object scripts/gt_original_script_full_initializer_promotion.py)" = cd69c74b04dd16718fc1546a7482318390e249cb
+          test "$(git hash-object scripts/gt_original_script_scene_destination_join_diagnostic.py)" = e5a019b3d61a4729623277362f9b9f9b7659eace
+          test "$(git hash-object tests/test_gt_original_script_scene_destination_join_diagnostic.py)" = 697f90a0e3ff535b39ddbaf0f0fbaa8b7b7f2a1f
+          test "$(git hash-object clients/GT/sessions/20261203-nonfft-compute-translation/original-script-constructor-suffix-actual-47595139469.json)" = efa7c7f87e9d7619a24190caed99a0c9e99c25d5
+          python3 -m pip install --disable-pip-version-check -q UnityPy==1.25.4 PyYAML==6.0.3 dnfile==0.18.0
+      - name: Exercise authored scene join and conditional query pin without original acquisition
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/gt_original_script_scene_destination_join_diagnostic.py tests/test_gt_original_script_scene_destination_join_diagnostic.py
+          python3 -B -c 'from scripts.gt_original_script_scene_destination_join import selftest; selftest()'
+          python3 -B -m unittest discover -s tests -p test_gt_original_script_scene_destination_join_diagnostic.py -v
+          echo GT_G4_AUTHORED_JOIN_DIAGNOSTIC_CONTROLS_PASS
