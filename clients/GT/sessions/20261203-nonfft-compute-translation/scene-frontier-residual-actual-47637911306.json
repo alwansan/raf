@@ -1,0 +1,714 @@
+{
+  "status": "ACTUAL_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_ADMISSION_PASS",
+  "base": "5ba4a1068cb44c29d1ade32d2c001633032f1625",
+  "head": "5dea78bdc5c33a9ea13d43ed043c6cc685b45afa",
+  "prior_nonchild_run": 47630846536,
+  "prior_nonchild_receipt_blob": "ea98cbd6f7d572940981514d7a93420900a10e7c",
+  "prior_stream_run": 47634344962,
+  "prior_stream_receipt_blob": "6364fb7ba2e3b26ef779ebf1826bc38350edced3",
+  "controls_run": 47637271097,
+  "controls_receipt_blob": "c61670799fd4a548f868026299e7aebff3330618",
+  "source": "scripts/gt_original_scene_frontier_residual_actual.py",
+  "source_blob": "331fb7c50d9852c89c48f2f00405579cd672e296",
+  "residual_source_blob": "5918ddb8bed18de576f7a64a6ce7cf46622cabbd",
+  "tests_blob": "75d8fa1ec9a54602fee295294af2e8cfe0cd29aa",
+  "workflow": ".github/workflows/raft-gt-original-scene-frontier-residual-actual.yml",
+  "workflow_blob": "4e5745f28858fb736221b2d0d291a4173ac49e42",
+  "run": 47637911306,
+  "status_at_observation": "completed",
+  "runner_guard_run": 47637911192,
+  "runner_guard_conclusion": "success",
+  "planned_residual_controls": 17,
+  "planned_prior_gap_controls": 41,
+  "prior_reciprocal_pairs": 6511,
+  "prior_frontier_pairs": 6520,
+  "expected_residual_pairs": 8,
+  "retained_nonchild_unavailable": 1,
+  "full_transform_stream_repeated": false,
+  "actual_observed": true,
+  "whole_frontier_verified": false,
+  "projection_authorized": false,
+  "original_scene_loaded": false,
+  "production": false,
+  "device": false,
+  "XAPK": false,
+  "all_gates_open": true,
+  "receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-47637911306.json",
+  "next": "All eight original previously unadmitted GameObject component paths have exact concrete public Component schemas and reciprocal owner links. 6519/6520 explicit frontier pairs verified. Last unresolved route1 endpoint body exceeded or otherwise failed bounded availability; identify exact reason with bounded size-only census, then use narrow structural parsing without increasing arbitrary memory limits. Whole frontier, runtime and projection remain unverified.",
+  "job": 146045279826,
+  "conclusion": "success",
+  "authored_residual_controls_passed": 17,
+  "authored_prior_gap_controls_passed": 41,
+  "independent_aggregate_pass": true,
+  "exact_prior_nonchild_aggregate_replayed": true,
+  "cleanup_pass": true,
+  "artifact": 15983627978,
+  "prepared_receipt": "clients/GT/sessions/20261203-nonfft-compute-translation/scene-frontier-residual-actual-prepared.json",
+  "totals": {
+    "combined_frontier": 6520,
+    "combined_reciprocal": 6519,
+    "prior_nonchild_reciprocal": 81,
+    "prior_nonchild_unavailable": 1,
+    "prior_transform_pairs": 6430,
+    "residual_outcomes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    "residual_pairs": 8,
+    "unresolved_frontier": 1
+  },
+  "observed": {
+    "XAPK": false,
+    "device": false,
+    "dispatch_executed": false,
+    "exact_prior_nonchild_aggregate_replayed": true,
+    "external_resolution_verified": false,
+    "full_transform_stream_repeated": false,
+    "max_residual_pairs": 8,
+    "original_export_unchanged": true,
+    "original_scene_loaded": false,
+    "outcome_columns": [
+      "not_admitted",
+      "missing_header",
+      "stripped_header",
+      "invalid_document",
+      "owner_mismatch",
+      "component_missing",
+      "component_duplicate",
+      "reciprocal"
+    ],
+    "path_family_columns": [
+      "component_owner",
+      "gameobject_component",
+      "transform_parent",
+      "transform_child"
+    ],
+    "prior_full_transform_receipt_authenticated": true,
+    "production": false,
+    "projection_authorized": false,
+    "public_schema_columns": [
+      "not_applicable",
+      "unknown_class",
+      "not_component",
+      "component_schema"
+    ],
+    "reason_columns": [
+      "path_mismatch",
+      "target_class_unadmitted",
+      "both"
+    ],
+    "scene_aggregates": [
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            11,
+            29,
+            12,
+            220,
+            6,
+            29
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            8,
+            224,
+            9,
+            0,
+            0,
+            5,
+            0
+          ],
+          "frontier_origin_counts": [
+            8,
+            9,
+            12,
+            212,
+            5,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              212,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            37,
+            38,
+            34,
+            226,
+            6,
+            29
+          ],
+          "prior": {
+            "already_discovered_local_edges": 63,
+            "depth_counts": [
+              3,
+              32,
+              29
+            ],
+            "direct_other_local_partition": [
+              23,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 310,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 246,
+            "local_closure_complete": false,
+            "local_edges": 370,
+            "missing_local_edges": 0,
+            "null_edges": 272,
+            "outcomes": [
+              63,
+              0,
+              1,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "prior_nonchild_reciprocal": 29,
+        "prior_nonchild_unavailable": 0,
+        "prior_transform_pairs": 212,
+        "residual": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "external_resolution_verified": false,
+          "new_component_schema_admitted": 5,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "not_admitted",
+            "missing_header",
+            "stripped_header",
+            "invalid_document",
+            "owner_mismatch",
+            "component_missing",
+            "component_duplicate",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          "path_families": [
+            0,
+            5,
+            0,
+            0
+          ],
+          "production": false,
+          "projection_authorized": false,
+          "public_schema_partition": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "reason_partition": [
+            0,
+            5,
+            0
+          ],
+          "residual_pairs": 5,
+          "selected_endpoint_documents": 10,
+          "target_kind_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "unavailable_endpoint_documents": 0
+        }
+      },
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            26,
+            13,
+            1,
+            4302,
+            6,
+            13
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            18,
+            4280,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "frontier_origin_counts": [
+            18,
+            0,
+            1,
+            4279,
+            2,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4279,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            41,
+            26,
+            34,
+            4307,
+            6,
+            21
+          ],
+          "prior": {
+            "already_discovered_local_edges": 74,
+            "depth_counts": [
+              3,
+              16,
+              22,
+              23
+            ],
+            "direct_other_local_partition": [
+              8,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 4364,
+            "distinct_external": 4,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              7
+            ],
+            "frontier": 4300,
+            "local_closure_complete": false,
+            "local_edges": 4435,
+            "missing_local_edges": 0,
+            "null_edges": 246,
+            "outcomes": [
+              57,
+              0,
+              4,
+              3
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "prior_nonchild_reciprocal": 19,
+        "prior_nonchild_unavailable": 0,
+        "prior_transform_pairs": 4279,
+        "residual": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "external_resolution_verified": false,
+          "new_component_schema_admitted": 2,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "not_admitted",
+            "missing_header",
+            "stripped_header",
+            "invalid_document",
+            "owner_mismatch",
+            "component_missing",
+            "component_duplicate",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "path_families": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "production": false,
+          "projection_authorized": false,
+          "public_schema_partition": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "reason_partition": [
+            0,
+            2,
+            0
+          ],
+          "residual_pairs": 2,
+          "selected_endpoint_documents": 4,
+          "target_kind_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "unavailable_endpoint_documents": 0
+        }
+      },
+      {
+        "frontier_replay": {
+          "first_discovery_route_counts": [
+            9,
+            28,
+            19,
+            1945,
+            6,
+            28
+          ],
+          "frontier_bodies_loaded": 0,
+          "frontier_kind_counts": [
+            6,
+            1958,
+            9,
+            0,
+            0,
+            1,
+            0
+          ],
+          "frontier_origin_counts": [
+            6,
+            9,
+            19,
+            1939,
+            1,
+            0
+          ],
+          "frontier_route_kind_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1939,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "local_route_counts": [
+            34,
+            37,
+            31,
+            1951,
+            6,
+            28
+          ],
+          "prior": {
+            "already_discovered_local_edges": 52,
+            "depth_counts": [
+              3,
+              31,
+              30
+            ],
+            "direct_other_local_partition": [
+              22,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "discovered": 2038,
+            "distinct_external": 3,
+            "distinct_missing_local": 0,
+            "external_edges": [
+              6,
+              3
+            ],
+            "frontier": 1974,
+            "local_closure_complete": false,
+            "local_edges": 2087,
+            "missing_local_edges": 0,
+            "null_edges": 259,
+            "outcomes": [
+              59,
+              0,
+              5,
+              0
+            ],
+            "seeds": 3,
+            "visited": 64
+          }
+        },
+        "prior_nonchild_reciprocal": 33,
+        "prior_nonchild_unavailable": 1,
+        "prior_transform_pairs": 1939,
+        "residual": {
+          "XAPK": false,
+          "callback_safety_verified": false,
+          "device": false,
+          "external_resolution_verified": false,
+          "new_component_schema_admitted": 1,
+          "original_scene_loaded": false,
+          "outcome_columns": [
+            "not_admitted",
+            "missing_header",
+            "stripped_header",
+            "invalid_document",
+            "owner_mismatch",
+            "component_missing",
+            "component_duplicate",
+            "reciprocal"
+          ],
+          "outcomes": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "path_families": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "production": false,
+          "projection_authorized": false,
+          "public_schema_partition": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "reason_partition": [
+            0,
+            1,
+            0
+          ],
+          "residual_pairs": 1,
+          "selected_endpoint_documents": 2,
+          "target_kind_partition": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "unavailable_endpoint_documents": 0
+        }
+      }
+    ],
+    "scene_count": 3,
+    "script_callback_safety_verified": false,
+    "semantic_binding_verified": false,
+    "status": "OBSERVED_ORIGINAL_FRONTIER_RESIDUAL_COMPONENT_ADMISSION",
+    "totals": {
+      "combined_frontier": 6520,
+      "combined_reciprocal": 6519,
+      "prior_nonchild_reciprocal": 81,
+      "prior_nonchild_unavailable": 1,
+      "prior_transform_pairs": 6430,
+      "residual_outcomes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "residual_pairs": 8,
+      "unresolved_frontier": 1
+    },
+    "whole_frontier_verified": false
+  },
+  "evidence_source": "Actual independent aggregate log, completed job/step outcomes, artifact metadata; artifact ZIP not separately downloaded."
+}
