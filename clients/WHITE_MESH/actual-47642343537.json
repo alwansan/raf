@@ -1,0 +1,16 @@
+{
+  "run_id": 47642343537,
+  "run_attempt": 1,
+  "job_id": 146059348357,
+  "head_sha": "db4d87d153722da8c93cacd0d6c6f768daebd64f",
+  "conclusion": "failure",
+  "failure_stage": "Verify source-free skybox pair receipt and material binding controls",
+  "failure_reason": "ModuleNotFoundError: No module named UnityPy.helpers.UnityVersion in public version catalog control",
+  "observations": {},
+  "artifacts": [],
+  "cleanup": {
+    "job_step": "success",
+    "private_payload_published": false
+  },
+  "source": "GitHub Actions completed job steps, bounded log diagnostics and artifact metadata; ZIP unopened"
+}
