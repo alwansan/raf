@@ -84,27 +84,52 @@ def verify(a,o):
     p=native.load(ROOT/"input.json");r=native.load(ROOT/"compiler-receipt.json")
     need(p["run_id"]==r["run_id"]==a.run_id and r["input_sha256"]==native.sha((ROOT/"input.json").read_bytes()) and r["unity_version"]=="2021.3.45f2" and r["vulkan_only"] is True and r["private_guard"] is True and r["complete"] is True)
     need((ROOT/"editor-output-private").read_text().strip()==a.run_id and (ROOT/"editor-exit-code").read_text().strip()=="0" and len(r["rows"])==4)
-    controls={};source=None;o["phase"]="bundle_decode"
+    controls={};source=None
+    o["same_run_controls"]=controls
+    o["bundle_rows"]=[]
     for x,v in zip(p["variants"],r["rows"],strict=True):
-        label=x["label"];need(v["label"]==label and native.sha((ROOT/(label+".shader")).read_bytes())==x["sha256"] and v["built"] is True and v["shader_errors"]==0)
-        data=(ROOT/label/"wm01-skybox").read_bytes();need(0<len(data)<=16*1024**2 and native.sha(data)==v["bundle_sha256"])
-        env=UnityPy.load(data);owners=[z for z in env.objects if z.type.name=="AssetBundle"];need(len(owners)==1)
-        assets=native.serialized_container(owners[0],owners[0].read_typetree(),{"wm01_skybox_shader":"Shader"}|({} if x["control"] else {"wm01_skybox_material":"Material"}),{})
-        sh=assets["wm01_skybox_shader"];tree=sh.read_typetree();z=tree["m_ParsedForm"]
-        need(z["m_Name"]==x["shader_name"] and len(z["m_PropInfo"]["m_Props"])==x["property_count"] and list(tree["platforms"])==[18] and len(z["m_SubShaders"])==1 and len(z["m_SubShaders"][0]["m_Passes"])==1)
-        sub=z["m_SubShaders"][0];sp=sub["m_Passes"][0];(platform,segments),=list(native.pair.prior.decoded_platforms(tree));need(platform==18)
-        entries=native.pair.prior.records(segments);tmp=ROOT/("audit-"+label);tmp.mkdir(mode=0o700)
-        modules=native.sample.pass_modules(sp,entries,a.decoder,tmp,binding_audit=True)
-        need(len(modules["0"])==len(modules["4"])==1)
-        tables=cal.metadata_tables(sp,entries)
-        if x["control"]:
-            name,fn=CONTROLS[label];need(fn("default")==(ROOT/(label+".shader")).read_bytes())
-            controls[label]=(cal.calibrate if label=="binding_control" else shared.calibrate_control if label=="shared_control" else direct.calibrate_control)(tables,modules["4"])
-        else:
-            m=assets["wm01_skybox_material"].read_typetree();need(m["m_Shader"]==dict(m_FileID=0,m_PathID=sh.path_id))
-            o["material"]=native.values(m,p);source=(sub,sp,modules,tables)
-    o["same_run_controls"]=controls;o["phase"]="calibrated_metadata"
-    need(controls["binding_control"]["image_candidates"]==controls["binding_control"]["sampler_candidates"]==["tag08_set0_low8"] and controls["shared_control"]["shared_sentinel_calibrated"] is True and controls["samplerless_control"]["measurement_complete"] is True)
+        label=x["label"];need(label in ("raw_default",*CONTROLS) and v["label"]==label)
+        row=dict(label=label,phase="editor_result",built=v["built"],shader_errors=v["shader_errors"],editor_phase=v["phase"] if v["phase"] in {"entry","import","material","bundle","directory","build_call","manifest_check","compiler_check","size_check","complete"} else "other")
+        o["bundle_rows"].append(row)
+        try:
+            cats=v.get("diagnostics") or [];need(len(cats)<=64 and set(cats)<=prev.diag.CLASSES)
+            row["diagnostic_classes"]={k:cats.count(k) for k in sorted(set(cats))}
+            need(v["built"] is True and v["shader_errors"]==0)
+            row["phase"]="source_hash"
+            need(native.sha((ROOT/(label+".shader")).read_bytes())==x["sha256"])
+            row["phase"]="bundle_hash"
+            data=(ROOT/label/"wm01-skybox").read_bytes();need(0<len(data)<=16*1024**2 and native.sha(data)==v["bundle_sha256"])
+            row["phase"]="bundle_container"
+            env=UnityPy.load(data);owners=[z for z in env.objects if z.type.name=="AssetBundle"];need(len(owners)==1)
+            assets=native.serialized_container(owners[0],owners[0].read_typetree(),{"wm01_skybox_shader":"Shader"}|({} if x["control"] else {"wm01_skybox_material":"Material"}),row)
+            row["phase"]="shader_schema"
+            sh=assets["wm01_skybox_shader"];tree=sh.read_typetree();z=tree["m_ParsedForm"]
+            row.update(shader_name_exact=z["m_Name"]==x["shader_name"],actual_property_count=len(z["m_PropInfo"]["m_Props"]),android_vulkan_only=list(tree["platforms"])==[18],subshader_count=len(z["m_SubShaders"]),pass_count=sum(len(q["m_Passes"]) for q in z["m_SubShaders"]))
+            need(row["shader_name_exact"] and row["actual_property_count"]==x["property_count"] and row["android_vulkan_only"] and row["subshader_count"]==row["pass_count"]==1)
+            sub=z["m_SubShaders"][0];sp=sub["m_Passes"][0]
+            row["phase"]="module_decode"
+            (platform,segments),=list(native.pair.prior.decoded_platforms(tree));need(platform==18)
+            entries=native.pair.prior.records(segments);tmp=ROOT/("audit-"+label);tmp.mkdir(mode=0o700)
+            modules=native.sample.pass_modules(sp,entries,a.decoder,tmp,binding_audit=True)
+            row.update(vertex_modules=len(modules["0"]),fragment_modules=len(modules["4"]))
+            need(len(modules["0"])==len(modules["4"])==1)
+            m=modules["4"][0]
+            row["fragment_measurement"]=dict(image_count=len(cal.descriptors(m,"separate_images")),sampler_count=len(cal.descriptors(m,"separate_samplers")),sampled_edges=m["sampled_pairs"]["total"],sampled_unknown=m["sampled_pairs"]["unknown"],direct_ops=m["image_accesses"]["total"],direct_unknown=m["image_accesses"]["unknown"])
+            row["phase"]="metadata_tables"
+            tables=cal.metadata_tables(sp,entries)
+            row["metadata_table_sizes"]=[len(t) for t in tables]
+            row["metadata_table_count"]=len(tables)
+            row["phase"]="material_or_control"
+            if x["control"]:
+                name,fn=CONTROLS[label];need(fn("default")==(ROOT/(label+".shader")).read_bytes())
+                row["phase"]="control_calibration"
+                controls[label]=(cal.calibrate if label=="binding_control" else shared.calibrate_control if label=="shared_control" else direct.calibrate_control)(tables,modules["4"])
+            else:
+                m=assets["wm01_skybox_material"].read_typetree();need(m["m_Shader"]==dict(m_FileID=0,m_PathID=sh.path_id))
+                o["material"]=native.values(m,p);source=(sub,sp,modules,tables)
+            row["phase"]="complete"
+        except Exception as e:row["failure_type"]=prev.safe_error(e)
+    o["phase"]="source_bundle_admission";need(source is not None)
     sub,sp,actual,tables=source;expected=p["binding_modules"];layout=p["source_layout"]
     o["phase"]="interface_and_state"
     o["interface"]={side:io_shape(expected[k][z],actual[k][0][z]) for side,k,z in (("vertex_inputs","0","inputs"),("vertex_outputs","0","outputs"),("fragment_inputs","4","inputs"),("fragment_outputs","4","outputs"))}
@@ -116,6 +141,9 @@ def verify(a,o):
     allowed={"m_Name","m_LOD","gpuProgramID","m_Tags","rtBlend0","rtBlend1","rtBlend2","rtBlend3","rtBlend4","rtBlend5","rtBlend6","rtBlend7","rtSeparateBlend","zTest","zWrite","zClip","culling","offsetFactor","offsetUnits","alphaToMask","fogColor","fogMode","fogDensity","fogStart","fogEnd","stencilOp","stencilOpFront","stencilOpBack","stencilRef","stencilReadMask","stencilWriteMask","lighting","conservative"}
     diffs={k for k in set(sp["m_State"])|set(layout["state"]) if canonical(sp["m_State"].get(k))!=canonical(layout["state"].get(k))}
     o["state_difference_fields"]=sorted(diffs&allowed);o["other_state_difference_count"]=len(diffs-allowed)
+    o["phase"]="calibrated_metadata"
+    need(set(controls)==set(CONTROLS))
+    need(controls["binding_control"]["image_candidates"]==controls["binding_control"]["sampler_candidates"]==["tag08_set0_low8"] and controls["shared_control"]["shared_sentinel_calibrated"] is True and controls["samplerless_control"]["measurement_complete"] is True)
     o["phase"]="named_image_graph";o["metadata_table_count"]=len(tables)
     o["graph_rows"]=[graph_check(t,actual["4"][0],expected["4"],controls["shared_control"],controls["samplerless_control"]) for t in tables]
     need(bool(o["graph_rows"]))
@@ -132,6 +160,9 @@ def main():
     return 0 if o["phase"]=="complete" else 2
 class Controls(unittest.TestCase):
     def test_history(self):history()
+    def test_previous_partial(self):
+        r=native.load(Path("clients/WHITE_MESH/actual-47618177759.json"))
+        need(r["conclusion"]=="failure" and r["observation"]["phase"]=="bundle_decode" and r["observation"]["material"]["colors_exact"]==6 and r["observation"]["material"]["floats_exact"]==20)
     def test_interface(self):
         q=io_shape({"0":"vec4","1":"vec4"},{"2":"vec4","3":"vec4"})
         self.assertTrue(q["type_multiset_exact"]);self.assertFalse(q["unique_type_only_bijection"]);self.assertFalse(q["locations_exact"])
